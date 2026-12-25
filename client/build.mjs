@@ -1,10 +1,14 @@
 // Client bundle for the space.
 //
-// Bundling is owned by the SDK so every space produces an identical
-// production-mode React bundle. See @hatch/space-sdk/build for the
-// canonical Bun.build() configuration (entrypoint, outdir, NODE_ENV
-// define, asset naming, tailwind plugin).
+// First compile the markdown canon (pages/*.md + chapters/*.md) into
+// client/src/content.generated.json — the .md files are the source of
+// truth, so every build picks up page edits. Then bundle with the SDK
+// (identical production-mode React bundle for every space).
 
 import { buildClient } from "@hatch/space-sdk/build";
+import { buildContent } from "../scripts/build-content.mjs";
+
+const r = buildContent();
+console.log(`content: ${r.pageCount} pages, ${r.chapterCount} chapters compiled from markdown`);
 
 await buildClient();

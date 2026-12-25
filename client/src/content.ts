@@ -1,10 +1,13 @@
-// Canon content, parsed at build time from Nico's handoff file
-// (workspace/user/files/ordaren-handoff.md, state of 25 December 2026).
-// Body text is the handoff's own wording; nothing here is invented.
-import raw from "./content.json";
+// Canon content, compiled at build time from the markdown pages in
+// pages/*.md + chapters/*.md (see scripts/build-content.mjs) — those
+// files are the source of truth; edit one .md file to edit a page.
+import raw from "./content.generated.json";
+import { pagePictures } from "./pictures.generated";
 
 export type PageKind =
   | "section" | "place" | "order" | "school" | "beast" | "plant" | "animal" | "clan";
+
+export type PageStatus = "decided" | "proposal" | "open";
 
 export interface WikiPage {
   slug: string;
@@ -14,13 +17,20 @@ export interface WikiPage {
   chapter: number;
   chapterTitle: string;
   parent: string | null;
+  status: PageStatus;
+  tags: string[];
+  /** Filename in pictures/ named in front matter, if any. */
+  picture: string | null;
+  pictureCaption: string;
+  /** Bundled URL of the front-matter picture, if any. */
+  pictureUrl: string | null;
   body: string;
-  names: string[];
   children: string[];
 }
 
 export interface Chapter {
   num: number;
+  slug: string;
   title: string;
   intro: string;
   pages: string[];
@@ -28,26 +38,39 @@ export interface Chapter {
 
 interface Content {
   chapters: Chapter[];
-  pages: WikiPage[];
+  pages: Omit<WikiPage, "pictureUrl">[];
   links: Record<string, string>;
   state: string;
 }
 
-const content = raw as Content;
+const content = raw as unknown as Content;
 
 export const chapters = content.chapters;
-export const pages = content.pages;
+export const pages: WikiPage[] = content.pages.map((p) => ({
+  ...p,
+  pictureUrl: pagePictures[p.slug] ?? null,
+}));
 export const stateDate = content.state;
 
 export const pageBySlug = new Map(pages.map((p) => [p.slug, p]));
 export const chapterByNum = new Map(chapters.map((c) => [c.num, c]));
 
-// Name -> slug for wiki cross-links, plus a few aliases the text uses.
+// Name -> slug for wiki cross-links: entry titles plus the aliases
+// declared in front matter (e.g. Mere, Cindeval, Tranelle).
 export const linkNames: Record<string, string> = { ...content.links };
-const mere = pages.find((p) => p.title === "The Mere" && p.chapter === 4);
-if (mere) linkNames["Mere"] = mere.slug;
-const cindeval = pages.find((p) => p.title === "The Cindeval");
-if (cindeval) linkNames["Cindeval"] = cindeval.slug;
+
+// Tag index: every tag from front matter, with its pages.
+export const tagIndex = new Map<string, WikiPage[]>();
+for (const p of pages) {
+  for (const tag of p.tags) {
+    const arr = tagIndex.get(tag) ?? [];
+    arr.push(p);
+    tagIndex.set(tag, arr);
+  }
+}
+export const allTags = [...tagIndex.entries()]
+  .map(([tag, tagged]) => ({ tag, count: tagged.length }))
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 
 export const KIND_LABEL: Record<PageKind, string> = {
   section: "Subject",
@@ -121,10 +144,10 @@ export function searchWiki(query: string): SearchHit[] {
       const start = Math.max(0, idx - 70);
       snippet =
         (start > 0 ? "…" : "") +
-        p.body.slice(start, idx + q.length + 90).replace(/[#*|`]/g, "").replace(/\s+/g, " ") +
+        p.body.slice(start, idx + q.length + 90).replace(/[#*|`[\]]/g, "").replace(/\s+/g, " ") +
         "…";
     } else {
-      snippet = p.body.replace(/[#*|`]/g, "").replace(/\s+/g, " ").slice(0, 160) + "…";
+      snippet = p.body.replace(/[#*|`[\]]/g, "").replace(/\s+/g, " ").slice(0, 160) + "…";
     }
     hits.push({ page: p, snippet, titleMatch: titleHit });
   }
@@ -164,6 +187,6 @@ export function boardItems(): { conflicts: BoardItem[]; open: BoardItem[]; rejec
 }
 
 export function excerpt(page: WikiPage, len = 150): string {
-  const text = page.body.replace(/[#*|`]/g, "").replace(/\s+/g, " ").trim();
+  const text = page.body.replace(/[#*|`[\]]/g, "").replace(/\s+/g, " ").trim();
   return text.length > len ? text.slice(0, len).trimEnd() + "…" : text;
 }

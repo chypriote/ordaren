@@ -1,13 +1,8 @@
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim, fileToBase64 } from "@hatch/space-sdk/client";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-import { api, type ApiResponse } from "./api";
-
-const FIELDS = actionFields<typeof Actions>();
 import {
   KIND_LABEL,
+  allTags,
   backlinks,
   boardItems,
   chapterByNum,
@@ -18,21 +13,19 @@ import {
   pages,
   searchWiki,
   stateDate,
+  tagIndex,
   type WikiPage,
 } from "./content";
 import { Markdown, type Nav } from "./markdown";
-
-type Workspace = ApiResponse<typeof api, "getWorkspace">;
-type Note = Workspace["notes"][number];
-type NoteKind = Note["kind"];
-
-type View =
-  | { type: "home" }
-  | { type: "chapter"; num: number }
-  | { type: "page"; slug: string }
-  | { type: "board" }
-  | { type: "pins" }
-  | { type: "search"; q: string };
+import { parseHash, viewToHash, type View } from "./router";
+import { FIELDS } from "./fields";
+import {
+  api,
+  fileToBase64,
+  type NoteKind,
+  type Workspace,
+  type WorkspaceNote as Note,
+} from "./workspace-api";
 
 const NOTE_KIND_LABEL: Record<NoteKind, string> = {
   note: "Note",
@@ -49,38 +42,80 @@ function kindChipStyle(kind: NoteKind): React.CSSProperties {
 }
 
 export function App() {
-  const [view, setView] = useState<View>({ type: "home" });
-  const [history, setHistory] = useState<View[]>([]);
+  // Hash routing: the URL names the current page (#/page/the-mere), so
+  // browser back/forward work and any page can be linked directly.
+  const [view, setView] = useState<View>(() => parseHash(window.location.hash));
+  const [depth, setDepth] = useState(0);
   const [drawer, setDrawer] = useState(false);
   const [searchText, setSearchText] = useState("");
+  const viewRef = useRef(view);
+  viewRef.current = view;
 
   const workspace = useQuery({
     queryKey: ["workspace"],
-    queryFn: () => api.getWorkspace({}),
+    queryFn: () => api.getWorkspace(),
   });
   const ws: Workspace = workspace.data ?? { notes: [], pins: [], pictures: [], board: [] };
 
+  useEffect(() => {
+    window.history.replaceState({ idx: 0 }, "");
+    const onPop = (e: PopStateEvent) => {
+      setView(parseHash(window.location.hash));
+      setDepth(typeof e.state?.idx === "number" ? e.state.idx : 0);
+      setDrawer(false);
+      window.scrollTo({ top: 0 });
+    };
+    const onHash = () => {
+      // Manual hash edit or an anchor we did not intercept.
+      if (window.location.hash !== viewToHash(viewRef.current)) {
+        setView(parseHash(window.location.hash));
+        window.scrollTo({ top: 0 });
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (view.type === "search") setSearchText(view.q);
+    const page = view.type === "page" ? pageBySlug.get(view.slug) : undefined;
+    const chapter = view.type === "chapter" ? chapterByNum.get(view.num) : undefined;
+    document.title = page
+      ? `${page.title} · Ordaren`
+      : chapter
+        ? `${chapter.title} · Ordaren`
+        : view.type === "board"
+          ? "Open points · Ordaren"
+          : view.type === "pins"
+            ? "Session pins · Ordaren"
+            : view.type === "tag"
+              ? `#${view.tag} · Ordaren`
+              : "Ordaren Workspace";
+  }, [view]);
+
   const go = (v: View) => {
-    setHistory((h) => [...h.slice(-40), view]);
+    const hash = viewToHash(v);
+    if (hash !== window.location.hash) {
+      const idx = depth + 1;
+      window.history.pushState({ idx }, "", hash);
+      setDepth(idx);
+    }
     setView(v);
     setDrawer(false);
     window.scrollTo({ top: 0 });
   };
-  const back = () => {
-    const prev = history[history.length - 1];
-    if (prev) {
-      setHistory(history.slice(0, -1));
-      setView(prev);
-      window.scrollTo({ top: 0 });
-    }
-  };
+  const back = () => window.history.back();
   const nav: Nav = useMemo(
     () => ({
       openPage: (slug) => go({ type: "page", slug }),
       openChapter: (num) => go({ type: "chapter", num }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [view, history],
+    [depth],
   );
 
   const submitSearch = (e: FormEvent) => {
@@ -97,10 +132,10 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-[var(--bg)]" style={{ height: "env(safe-area-inset-top)" }} />
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 pt-safe backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2">
-          {history.length > 0 ? (
+          {depth > 0 ? (
             <button
               type="button"
               aria-label="Back"
@@ -182,6 +217,7 @@ export function App() {
           {view.type === "board" && <BoardView nav={nav} ws={ws} />}
           {view.type === "pins" && <PinsView go={go} ws={ws} />}
           {view.type === "search" && <SearchView q={view.q} go={go} />}
+          {view.type === "tag" && <TagView tag={view.tag} go={go} ws={ws} />}
         </main>
       </div>
     </div>
@@ -192,10 +228,10 @@ function ChapterNav({ current, go }: { current?: number; go: (v: View) => void }
   return (
     <nav aria-label="Chapters" className="space-y-0.5">
       {chapters.map((c) => (
-        <button
+        <a
           key={c.num}
-          type="button"
-          onClick={() => go({ type: "chapter", num: c.num })}
+          href={`#/chapter/${c.num}`}
+          onClick={(e) => { e.preventDefault(); go({ type: "chapter", num: c.num }); }}
           className={`flex w-full items-baseline gap-2 whitespace-normal rounded-lg px-2.5 py-1.5 text-left text-sm ${
             current === c.num
               ? "bg-[var(--surface2)] font-semibold text-[var(--accent)]"
@@ -204,10 +240,10 @@ function ChapterNav({ current, go }: { current?: number; go: (v: View) => void }
         >
           <span className="w-5 shrink-0 text-right font-serif text-xs text-[var(--copper)]">{c.num}</span>
           <span className="min-w-0 flex-1 leading-snug">{c.title}</span>
-        </button>
+        </a>
       ))}
       <p className="px-2.5 pt-4 text-xs leading-relaxed text-[var(--dim)]">
-        Canon: handoff of {stateDate}. Unmarked facts are decided;{" "}
+        Canon: markdown pages, state of {stateDate}. Unmarked facts are decided;{" "}
         <span className="font-semibold" style={{ color: "var(--proposal)" }}>proposal</span> and{" "}
         <span className="font-semibold" style={{ color: "var(--open)" }}>open</span> marks are kept
         as written.
@@ -220,10 +256,10 @@ function PageCard({ page, go, ws }: { page: WikiPage; go: (v: View) => void; ws:
   const noteCount = ws.notes.filter((n) => n.pageSlug === page.slug).length;
   const pinned = ws.pins.includes(page.slug);
   return (
-    <button
-      type="button"
-      onClick={() => go({ type: "page", slug: page.slug })}
-      className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left"
+    <a
+      href={`#/page/${page.slug}`}
+      onClick={(e) => { e.preventDefault(); go({ type: "page", slug: page.slug }); }}
+      className="block w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left"
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-serif text-lg font-semibold leading-snug">{page.title}</span>
@@ -239,7 +275,7 @@ function PageCard({ page, go, ws }: { page: WikiPage; go: (v: View) => void; ws:
           {page.children.length} pages inside
         </div>
       )}
-    </button>
+    </a>
   );
 }
 
@@ -328,6 +364,22 @@ function Home({ go, nav, ws }: { go: (v: View) => void; nav: Nav; ws: Workspace 
           </ul>
         </section>
       )}
+
+      <section className="mt-10">
+        <h2 className="font-serif text-2xl font-semibold text-[var(--accent)]">Browse by tag</h2>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {allTags.map(({ tag, count }) => (
+            <a
+              key={tag}
+              href={`#/tag/${encodeURIComponent(tag)}`}
+              onClick={(e) => { e.preventDefault(); go({ type: "tag", tag }); }}
+              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm text-[var(--glow)]"
+            >
+              {tag} <span className="text-xs text-[var(--dim)]">{count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-10">
         <h2 className="font-serif text-2xl font-semibold text-[var(--accent)]">The nineteen chapters</h2>
@@ -443,6 +495,25 @@ function PageView({ slug, go, nav, ws }: { slug: string; go: (v: View) => void; 
 
       <h1 className="mt-2 font-serif text-4xl font-semibold leading-tight text-[var(--accent)]">{page.title}</h1>
       {page.subtitle && <p className="mt-1 font-serif text-xl italic text-[var(--copper)]">{page.subtitle}</p>}
+      {(page.status !== "decided" || page.tags.length > 0) && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {page.status !== "decided" && (
+            <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={kindChipStyle(page.status)}>
+              {page.status}
+            </span>
+          )}
+          {page.tags.map((tag) => (
+            <a
+              key={tag}
+              href={`#/tag/${encodeURIComponent(tag)}`}
+              onClick={(e) => { e.preventDefault(); go({ type: "tag", tag }); }}
+              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--glow)]"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      )}
 
       {showSlot && <PictureSlot page={page} picture={picture} />}
 
@@ -569,6 +640,21 @@ function PictureSlot({
     );
   }
 
+  if (page.pictureUrl) {
+    return (
+      <figure className="mt-4">
+        <img
+          src={page.pictureUrl}
+          alt={page.pictureCaption || `Picture of ${page.title}`}
+          className="max-h-[32rem] w-full rounded-[var(--radius)] border border-[var(--border)] object-contain bg-[var(--surface)]"
+        />
+        {page.pictureCaption && (
+          <figcaption className="mt-1.5 text-sm text-[var(--dim)]">{page.pictureCaption}</figcaption>
+        )}
+      </figure>
+    );
+  }
+
   return (
     <div className="mt-4 rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--surface)] px-4 py-5 text-center">
       <svg aria-hidden className="mx-auto h-10 w-10 text-[var(--dim)]" viewBox="0 0 200 200">
@@ -633,7 +719,7 @@ function NotesSection({ page, ws }: { page: WikiPage; ws: Workspace }) {
       <h2 className="font-serif text-2xl font-semibold text-[var(--accent)]">Workspace</h2>
       <p className="mt-1 text-sm text-[var(--dim)]">
         Developing {page.title}: new ideas start as proposals, undecided questions as open points —
-        canon above stays as the handoff states it.
+        canon above stays as the page states it.
       </p>
       {notes.length > 0 && (
         <ul className="mt-4 space-y-2.5">
@@ -933,6 +1019,28 @@ function PinsView({ go, ws }: { go: (v: View) => void; ws: Workspace }) {
   );
 }
 
+function TagView({ tag, go, ws }: { tag: string; go: (v: View) => void; ws: Workspace }) {
+  const tagged = tagIndex.get(tag) ?? [];
+  return (
+    <div>
+      <div className="text-sm font-medium uppercase tracking-wide text-[var(--copper)]">Tag</div>
+      <h1 className="mt-1 font-serif text-3xl font-semibold text-[var(--accent)]">{tag}</h1>
+      <p className="mt-1 text-sm text-[var(--dim)]">
+        {tagged.length} page{tagged.length === 1 ? "" : "s"} carry this tag in their front matter.
+      </p>
+      {tagged.length === 0 ? (
+        <p className="mt-6 text-sm text-[var(--dim)]">No page carries this tag yet.</p>
+      ) : (
+        <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+          {tagged.map((p) => (
+            <PageCard key={p.slug} page={p} go={go} ws={ws} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SearchView({ q, go }: { q: string; go: (v: View) => void }) {
   const hits = useMemo(() => searchWiki(q), [q]);
   return (
@@ -945,7 +1053,7 @@ function SearchView({ q, go }: { q: string; go: (v: View) => void }) {
       </p>
       {hits.length === 0 ? (
         <p className="mt-6 text-sm text-[var(--dim)]">
-          Nothing in the handoff matches. If it should exist, that is an open point worth noting on
+          Nothing in the pages matches. If it should exist, that is an open point worth noting on
           the nearest page.
         </p>
       ) : (

@@ -8,3 +8,7 @@ blobs/
 *.tsbuildinfo
 audits/
 .harness/
+local/dist/
+local/node_modules/
+.space-build-cloudflare/
+.space-build-cvm/

@@ -25,3 +25,34 @@
   **Why rejected**: Handoff rule 10 — Nico makes the pictures; slots with upload instead.
 - **Tried**: One endless page per chapter
   **Why rejected**: Accepted proposal is one page per subject with links; animals/plants browsable by biome.
+
+## Update 2026-12-26: markdown pages are the source of truth
+- At Nico's request the canon moved out of the build-time handoff parse
+  into one markdown file per page: `pages/<slug>.md` (399 files, front
+  matter title/slug/subtitle/kind/chapter/parent/order/status/tags/
+  aliases/picture) + `chapters/NN-<slug>.md` (19, chapter intros + state
+  date) + `pictures/`. `ordaren-handoff.md` is kept in the repo as the
+  original source document and is no longer parsed.
+- Migration was mechanical from the previous content bundle: slugs
+  unchanged (notes/pins/pictures/board in the DB stay attached), bodies
+  verbatim except first plain-text mentions of linked subjects wrapped
+  in `[[...]]` (verified: stripping the brackets reproduces the old
+  bodies exactly; metadata, chapter lists and link names identical,
+  plus the former hardcoded Mere/Cindeval aliases now in front matter).
+- `scripts/build-content.mjs` (plain Node, no deps) compiles the
+  markdown into `client/src/content.generated.json` +
+  `pictures.generated.ts` on every build — Space client build and local
+  Vite build alike. Tags derive from kind/land/region/chapter at
+  migration and are editable in front matter; tag browse pages and
+  status chips render from them.
+- Hash routing (`#/page/<slug>`, `#/chapter/<n>`, `#/board`, `#/pins`,
+  `#/search/<q>`, `#/tag/<tag>`; legacy `#<slug>` still resolves) gives
+  deep links and browser back/forward in both runtimes.
+- Local runtime: `local/` is a standalone Vite app reusing
+  `client/src` UI; the workspace layer (notes/pins/board/picture slots)
+  is behind `client/src/workspace-api.ts` — server actions in the Space,
+  localStorage locally. No Muse SDK in the local bundle.
+- Repo `chypriote/ordaren` mirrors this source (pages, chapters,
+  pictures, handoff, app, local app, README). Snapshot pushes cannot
+  delete files, so the old `client/src/content.json` in the repo is
+  overwritten with a pointer to `pages/`.

@@ -1,7 +1,8 @@
-// Small markdown renderer for the handoff's own constructs: headings,
-// paragraphs, lists, tables, bold/italic/code, links — plus wiki
-// cross-links on known subject names (first mention per page) and
-// status chips for (proposal) / (open) marks.
+// Small markdown renderer for the pages' own constructs: headings,
+// paragraphs, lists, tables, bold/italic/code, links — plus explicit
+// [[Page Name]] / [[Page Name|label]] wiki links, auto cross-links on
+// known subject names (first mention per page), and status chips for
+// (proposal) / (open) marks.
 import { useMemo, type ReactNode } from "react";
 import { linkNames } from "./content";
 
@@ -68,7 +69,7 @@ function linkify(text: string, ctx: Ctx): ReactNode[] {
               <a
                 key={ctx.key++}
                 className="wiki-link"
-                href={`#${slug}`}
+                href={`#/page/${slug}`}
                 onClick={(e) => { e.preventDefault(); ctx.nav.openPage(slug); }}
               >
                 {lm[0]}
@@ -87,7 +88,7 @@ function linkify(text: string, ctx: Ctx): ReactNode[] {
           <a
             key={ctx.key++}
             className="wiki-link"
-            href={`#chapter-${num}`}
+            href={`#/chapter/${num}`}
             onClick={(e) => { e.preventDefault(); ctx.nav.openChapter(num); }}
           >
             {cm[0]}
@@ -117,13 +118,34 @@ function linkify(text: string, ctx: Ctx): ReactNode[] {
 // Inline: **bold**, *italic*, `code`, [text](url), bare URLs.
 function inline(text: string, ctx: Ctx): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s)]+)/g;
+  const re = /(\[\[[^\]]+\]\]|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s)]+)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(...linkify(text.slice(last, m.index), ctx));
     const tok = m[0];
-    if (tok.startsWith("**")) {
+    if (tok.startsWith("[[")) {
+      const inner = tok.slice(2, -2);
+      const [namePart, labelPart] = inner.split("|");
+      const name = (namePart ?? "").trim();
+      const label = (labelPart ?? namePart ?? "").trim();
+      const slug = linkNames[name];
+      if (slug && slug !== ctx.selfSlug) {
+        ctx.seen.add(slug);
+        out.push(
+          <a
+            key={ctx.key++}
+            className="wiki-link"
+            href={`#/page/${slug}`}
+            onClick={(e) => { e.preventDefault(); ctx.nav.openPage(slug); }}
+          >
+            {label}
+          </a>,
+        );
+      } else {
+        out.push(label);
+      }
+    } else if (tok.startsWith("**")) {
       out.push(<strong key={ctx.key++}>{inline(tok.slice(2, -2), ctx)}</strong>);
     } else if (tok.startsWith("`")) {
       out.push(<code key={ctx.key++}>{tok.slice(1, -1)}</code>);

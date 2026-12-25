@@ -1,94 +1,136 @@
 # Ordaren Workspace
 
 A design-workspace wiki for **Ordaren**, Nico's mid-fantasy RPG world: one
-cross-linked page per subject (peoples, places, knight orders, Sorenai clans,
-sword schools, huge beasts, plants, animals), built like a DM's campaign wiki,
-with a working layer on top for continuing to develop the world.
+cross-linked page per subject (peoples, places, knight orders, Sorenai
+clans, sword schools, huge beasts, plants, animals), built like a DM's
+campaign wiki, with a working layer on top for continuing to develop the
+world.
 
-This repository is an exported copy of the app that runs as a Space in Muse
-("Ordaren Workspace"). The live Space remains the running version; this repo is
-the copy Nico owns, can read, and can edit himself.
-
-Exported 26 December 2026.
+**The markdown pages are the source of truth.** Each subject is one `.md`
+file with front matter; editing a page means editing that one file — on
+GitHub, in any text editor, or by asking Muse in the side chat. The same
+files build both the Muse Space and a plain local static site.
 
 ## What's in here
 
 ```
-client/
-  index.html            page shell
-  build.mjs             client bundling (esbuild + Tailwind)
-  src/
-    App.tsx             the whole UI: home, chapters, pages, board, pins, search
-    content.json        the canon, parsed from the handoff (see below)
-    content.ts          types + indexes over content.json, cross-link/backlink logic
-    markdown.tsx        markdown renderer with wiki links and status chips
-    api.ts              typed client for the server actions
-    theme.css           colours and type (light + dark)
-    main.tsx, globals.d.ts
-server/
-  src/
-    actions.ts          server actions: notes, pins, pictures, board state
-    schema.ts           database schema (Drizzle)
-drizzle/                SQL migrations for the workspace tables
-package.json, bun.lock, bunfig.toml, tsconfig*.json
-space.json              Muse Space metadata (name, slug, entry point)
-DATA-PLAN.md            how the content was sourced and structured
-AGENTS.md               instructions Muse follows when editing the Space
+pages/            399 subject pages, one .md file each (the canon)
+chapters/         19 chapter files: title, order, and the chapter intro
+pictures/         picture files named from page front matter
+ordaren-handoff.md  the original handoff the pages were split from
+                  (kept as the source document; no longer parsed)
+scripts/
+  build-content.mjs  compiles pages/ + chapters/ into the app bundle
+client/src/       the wiki UI (shared by the Space and the local site)
+server/src/       Muse Space server actions (notes, pins, pictures, board)
+local/            plain Node/Vite app: run the wiki without Muse
+drizzle/          SQL migrations for the Space workspace tables
 ```
 
-## Where the canon comes from
+## Editing a page
 
-The wiki text is **not hand-written in the app**. It was parsed at build time
-from Nico's handoff file, `ordaren-handoff.md` (19 chapters, state of
-25 December 2026), into `client/src/content.json`:
+Open `pages/<slug>.md`, edit, save. Example:
 
-- every `###` section became a page under its `##` chapter;
-- entry-level subjects became their own pages — the 8 knight orders, 5 sword
-  schools, 7 huge beasts, 29 plants, 108 animals (browsable by land), the
-  Sorenai clans, and the place entries of chapter 8 — 399 pages in total;
-- body text is the handoff's own wording, with its status marks preserved:
-  unmarked = decided, `(proposal)`, `(open)`;
-- cross-links and "Mentioned on" backlinks are generated from subject names
-  mentioned in the text; "Chapter N" references link to chapter indexes;
-- chapter 18 (conflicts, open points, rejected ideas) became the working
-  board in the UI.
+```markdown
+---
+title: "The Mere"
+slug: the-mere
+kind: section
+chapter: the-lands-and-the-waters
+order: 11
+status: decided
+tags: [the-lands-and-the-waters]
+aliases: ["Mere", "The Mere"]
+---
 
-The handoff file itself is not in this repo; `content.json` is its parsed
-form. `DATA-PLAN.md` records the parsing decisions in detail.
+One huge, shallow lake in an old impact crater. The [[Olmiri]] …
+```
 
-## The living layer (not in this repo)
+Front-matter fields:
 
-Notes/proposals per page, session pins, chapter-18 decisions, and pictures
-placed in page slots are **user data**, stored in the Space's own database and
-blob storage — deliberately not exported here. That includes the 9 pictures
-already placed in the Space: they stay in the Space, not in this repo.
+| field | meaning |
+| --- | --- |
+| `title` | page title (quote it) |
+| `slug` | stable URL id (`#/page/the-mere`); **don't rename** — notes, pins and pictures are keyed by it. Keep the filename `<slug>.md` |
+| `subtitle` | optional gloss under the title |
+| `kind` | `section`, `place`, `order`, `school`, `beast`, `plant`, `animal` or `clan` |
+| `chapter` | slug of a file in `chapters/` |
+| `parent` | slug of the parent page, for entries (an animal under its land, a place under its region…) |
+| `order` | position in reading order (lower first) |
+| `status` | `decided` (default), `proposal` or `open` — shown as a chip when not decided |
+| `tags` | list of tags; each tag gets a browse page (`#/tag/animal`) |
+| `aliases` | extra names that link to this page in text (entry kinds already link by title) |
+| `linkable: false` | opt out of title auto-linking (e.g. Ur, the Silence) |
+| `picture` | filename in `pictures/` to show on the page |
+| `picture_caption` | caption for that picture |
 
-## Making edits yourself
+Body text is markdown: paragraphs, `-` lists, `1.` lists, tables,
+`**bold**`, `*italic*`, `` `code` ``, `[text](url)`. Link to another
+subject with `[[Page Name]]` or `[[Page Name|the words shown]]` — the
+name must be a page title (for entries) or one of its `aliases`. Known
+subject names also auto-link on first mention, and every page lists
+"See also" and "Mentioned on" backlinks. `Chapter 12` in text links to
+that chapter. Keep the status marks in prose: unmarked = decided,
+`(proposal)`, `(open)`.
 
-- **Canon text**: edit the `body` of a page in `client/src/content.json`
-  (keep the markdown and the `(proposal)` / `(open)` marks), or — easier —
-  update the handoff and ask Muse to re-parse it into the Space, then
-  re-export. If a fact changes, change it on every page that states it.
-- **Pictures**: the app takes one picture per page through the "Add picture"
-  slot in the UI (PNG/JPEG/WebP/GIF, up to 10 MB). To keep picture files in
-  this repo as well, drop them in a `pictures/` folder named after the page
-  slug (e.g. `pictures/the-mere.png`) and ask Muse to place them, or upload
-  through the slot directly.
-- **Look and behaviour**: `client/src/App.tsx` and `client/src/theme.css`.
-- **Workspace features**: `server/src/actions.ts` + `server/src/schema.ts`,
-  with a new file in `drizzle/` for any schema change.
+**Adding a page:** create `pages/<slug>.md` with the fields above (pick
+an `order` between its neighbours). **Adding a picture:** drop the file
+in `pictures/`, then add `picture: file.jpg` (and optionally
+`picture_caption:`) to the page's front matter.
 
-## Running it
+Chapter intros live in `chapters/NN-<slug>.md`; chapter 1's file also
+carries the canon `state:` date shown in the sidebar.
 
-The app is a Muse Space (React + TypeScript client, typed server actions,
-SQLite via Drizzle); it is built and hosted by Muse, and `package.json`
-references Muse's space SDK, so it does not run standalone outside Muse
-without adapting that layer. The canon (`content.json`) and all UI code are
-plain, portable files.
+After editing, rebuild (below) — or ask Muse to sync the repo into the
+Space, which rebuilds it from these files. The compiler validates front
+matter and warns about `[[links]]` that resolve to nothing.
+
+## Running it locally (no Muse)
+
+Needs Node.js 20+. From this repo:
+
+```sh
+cd local
+npm install
+npm run dev      # dev server with the current pages
+```
+
+For a static site you can host anywhere (or open through any static
+file server):
+
+```sh
+cd local
+npm install
+npm run build    # writes local/dist/
+npm run preview  # serve the built site locally
+```
+
+Both commands first compile `pages/` + `chapters/` into the bundle, so
+page edits show up on the next build/dev restart. Routing is by hash
+(`#/page/the-mere`), so deep links, browser back/forward and static
+hosting all work without server rewrites. Serve `local/dist/` over HTTP
+rather than opening it as `file://` (browsers block module scripts from
+files).
+
+## What works where
+
+| | Muse Space | Local site |
+| --- | --- | --- |
+| Canon pages, search, tags, cross-links, backlinks | ✓ | ✓ |
+| Deep links (`#/page/<slug>`), back/forward | ✓ | ✓ |
+| Front-matter pictures (`pictures/`) | ✓ | ✓ |
+| Notes / proposals / open points per page | ✓ saved in the Space database | ✓ saved in your browser (localStorage) |
+| Session pins | ✓ Space database | ✓ localStorage |
+| Chapter-18 board decisions | ✓ Space database | ✓ localStorage |
+| Picture slots (upload in the UI) | ✓ stored in the Space | ✓ stored in localStorage as data URLs — browser storage is limited, so large pictures belong in `pictures/` + front matter |
+| Sync between the two | — | no: the workspace layers are separate; canon syncs through these files |
+
+The 9 pictures already placed through the Space's picture slots live in
+the Space, not in this repo; the repo's `pictures/` starts empty.
 
 ## Working rules (from the handoff)
 
-Land first, no catalog. Mark new ideas `(proposal)` and undecided questions
-`(open)`; unmarked facts are decided. When a fact changes, change every page
-that states it. Nico makes the pictures — slots wait for his images, no
-generated world imagery.
+Land first, no catalog. Mark new ideas `(proposal)` and undecided
+questions `(open)`; unmarked facts are decided. When a fact changes,
+change every page that states it. Nico makes the pictures — slots wait
+for his images, no generated world imagery.
