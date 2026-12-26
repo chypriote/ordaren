@@ -18,3 +18,4 @@ The people of the tides are a mix of the tall people from the old coast and the 
 - **Land:** The shores of the [Mere](the-mere.md), the river Vell, the small sea [Mirova](mirova.md) and the cold land of [Medrenne](medrenne.md). Most people live in the farm valleys, west of the crevices and east of the volcanoes.
 - **Food:** Mostly grain, leaves, roots and flowers, and fish from the Mere. Only the very rich make meat safe to eat.
 - **Metal:** It comes from the crater rims around the Mere. Small towns dig it out, and many blacksmiths work there.
+- **Arms:** They fight with swords and spears. They have no strong bows, because floated wood breaks and the trees of the far face are low and crooked. They throw spears and stones instead. In the low gravity these fly far, but they fall with little force, so a shield or plate armor stops them. A machine that throws stones does not help against a wall for the same reason.
