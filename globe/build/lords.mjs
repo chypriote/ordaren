@@ -11,7 +11,9 @@ const REACH = {
 };
 // No lord rules here. The villages near these towns stay free.
 const FREE = { 150: ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'] };
-const KINDS = { 1: 'farm village', 2: 'shore village', 4: 'wood village', 5: 'hill village', 8: 'stilt village' };
+const KINDS = { 1: 'farm village', 2: 'shore village', 4: 'wood village', 5: 'hill village', 8: 'stilt village', 14: 'mining village', 15: 'melting place', 16: 'wood landing' };
+// The seven places along the Brunn belong to Caldrun, also past its reach.
+const OF_CALDRUN = [14, 15, 16];
 
 const data = readFileSync(new URL('../page/data.js', import.meta.url), 'utf8');
 const { PLACES, VILLAGES } = new Function(`${data};return { PLACES, VILLAGES }`)();
@@ -33,7 +35,8 @@ for (const [x, y, kind] of VILLAGES) {
     .map((power) => ({ ...power, part: km(village, power.place) / power.reach }))
     .filter(({ part }) => part <= 1)
     .sort((a, b) => a.part - b.part);
-  if (near && !near.free) rows.push([near.name, village.x, village.y, KINDS[kind]]);
+  if (OF_CALDRUN.includes(kind)) rows.push(['Caldrun', village.x, village.y, KINDS[kind]]);
+  else if (near && !near.free) rows.push([near.name, village.x, village.y, KINDS[kind]]);
 }
 rows.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1] || a[2] - b[2]);
 
