@@ -1,0 +1,20 @@
+---
+title: "Tranelle: the coast"
+slug: tranelle-the-coast
+kind: section
+chapter: the-regions-of-the-ondavan
+order: 58
+status: decided
+tags: [the-regions-of-the-ondavan]
+---
+
+The coastal towns stand between two worlds. The lords have walls and harbours, and the people of the water have the rafts.
+
+- **Two towns in one.** The upper town stands on firm ground, in stone, with the lord and the store houses. The lower town stands on stilts, with the people who load the rafts.
+- **Work at high tide.** Rafts can load only then, by day or by night. So the lower town wakes and sleeps with the tide, and the upper town with the sun.
+- **The mud market.** At low tide, water people and ground people meet on the open mud and trade. When the horn blows, everybody packs and leaves.
+- **One scale, two keepers.** All moneys meet here, and money counts by weight. So each harbour has one public scale, with one keeper from the town and one from the people of the water.
+- **A lord has no fleet.** A lord who wants to fight on the water must hire fishing families. Rival families sell their rafts to rival lords. Without pay, they go home.
+- **Nobody wants the great war.** The people of the water can close the [[Mere]], and the lords can stop the grain and the wood. A full war would destroy both sides. So they settle most quarrels with small skirmishes.
+
+The six towns of the coast are [[Selmarc]], [[Maufan]], [[Tendelo]], [[Bostre]], [[Caudrun]] and [[Tagnova]].

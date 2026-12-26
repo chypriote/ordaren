@@ -1,0 +1,22 @@
+---
+title: "Tranelle: the towns on the water"
+slug: tranelle-the-towns-on-the-water
+kind: section
+chapter: the-regions-of-the-ondavan
+order: 57
+status: decided
+tags: [the-regions-of-the-ondavan]
+aliases: ["Tranelle"]
+---
+
+On the [[Mere]], life follows the tide more than the day. The water is rather shallow, and at low tide much of it is mud.
+
+- **The tide watch.** At each low tide, one house watches the stilts and the mud. When the water turns, it blows a horn, and everybody leaves the mud, because the large fish come back with the water: the [[Girel]] (circler) and the [[Morvena]] (serpent fish). Each house takes its turn.
+- **No house is old.** The [[Tarlin]] (stilt borer) eats the wood, so a town replaces its stilts all the time. Everybody works on the shared roads and stilts. A family that does not help loses its place.
+- **The red line.** The [[Setara]] (water caller) is a worm that goes through wet skin. It must be cut out on the first day. So after work, people check each other’s skin for a red line. To ask a person to check yours for life is to ask for marriage.
+- **Bones in the deep water.** The dead lie on the mud until the [[Lavossa]] (bone washer) leaves clean bones. The family sinks them at its fishing place. “Our dead lie here” is how a family claims that place.
+- **The fishing families lead.** The good fishing places pass from mother to daughter. So the oldest women of these families decide together for the town.
+- **Many families, one enemy.** The families fight each other for the deep places. But when a lord or a knight order attacks one of them, all of them fight together. Then they are the strongest force in Tranelle.
+- **The coast pays.** No raft goes out without the people of the water, so each lord of a harbour pays them in grain and wood. They need both: they have no fields, and their stilts always need new wood.
+- **Two ways to fight.** A fight does not stop when the tide turns. At low tide, people fight on foot in the mud. When the water rises, they go on from the rafts. A fighter who stands still is in danger, because the fish come back.
+- **Peace at the dark noon.** Twice a year, the giant hides the sun on about five long days. The hunters of the night wake up, so no raft goes out. The lords use this time to meet at the old law court of [[Selmarc]].

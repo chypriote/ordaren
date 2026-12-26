@@ -1,0 +1,50 @@
+---
+title: "The smaller lands"
+slug: the-smaller-lands
+kind: section
+chapter: the-lands-and-the-waters
+order: 20
+status: decided
+tags: [the-lands-and-the-waters]
+---
+
+| Land | Where | Cause | People there |
+| --- | --- | --- | --- |
+| Ring hills | Two broken rings around the [[Mere]], outside the rim | The great impact pushed them up | Old watch towers, small mines, people who gather herbs |
+| Burnt woodland | Between the rim and the hills | The long war. Groups of trees stand between open fields and dead roots | Charcoal burners, new farms, villages |
+| Steppe | Between the burnt woodland and the dry lands | Less rain with each step to the south | Families that move with the plants |
+| Lake country of the Lorn | North-east, below the high range | Old ice dug hundreds of holes, and meltwater fills them | Raft people, reed cutters |
+| Lava tableland | Between the Lorn and the volcanoes | Very old lava floods, cut into giant steps | Few towns, on the steps where springs come out |
+| Badlands | South-east, near the old coast | The soft floor of an older, higher sea. Rain cuts it into red ridges | Slave hunters use the hidden valleys |
+| Plain and marsh of the Sarn | West of the Mere | The river slows down before the highland | Villages on low hills, rafts |
+| Rift highland | East side of the crevices | The ground rises where the plates pull apart | Cold, windy and poor. The strongholds of the orders stand along its west edge |
+| Sand desert | South-west | Wind carries the old seabed over the low coast | Nobody stays. Ducashon goes around its north edge |
+| Fold hills | South of the old shield | The crevices push the ground to the west and fold it | Villages in the long valleys, and fruit terraces at [[Vauquet]] |
+| Old shield | Between the great lake and the west farm valleys | The oldest rock of the world, worn flat, with thin soil and a thousand small lakes | Few people. Stone cutters at [[Permol]] |
+| Great lake | Middle of the western farmland | The lowest ground, where all rivers meet | [[Solvano]] and hundreds of villages |
+| Far range | Middle of the far face, from the high range to the south | Two plates met here and stopped | [[Cadorle]] keeps the pass open. Boat builders use the woods on the wet west side |
+| Salt basin | East of the far range | The range stops the rain, and no river leaves the basin | Salt cutters at [[Gadolz]] |
+| Dead cones | North of the farmlands | An old line of volcanoes, cold for a very long time | The best soil. Terraces go up the sides |
+| Far low range | South of the farmlands | The same old plate edge as the low range near the Mere | It stops the last rain, so a second sand desert lies behind it |
+
+The ground at the crevices broke in three directions, to the north, to the south and to the west. The west arm goes about 4,000 km below the high range. It broke the north side of the old shield and stopped there, because that rock is too hard.
+
+More about some of them:
+
+- **High range.** Young, sharp mountains along the whole edge of the ash waste, on both faces. Rain and snow here feed the rivers of the world.
+- **Ring hills.** The great impact pushed up two rings of hills outside the rim. They are old and broken now. Small lakes and old watch towers stand between them.
+- **Lava tableland.** Very old floods of lava, one above the other. The rivers cut them into giant steps.
+- **Badlands.** The soft floor of an older, higher sea. Rain cuts it into red ridges. Hunters of slaves use its hidden valleys.
+- **Sand desert.** The wind from the Dry Sea carries the old seabed over the low coast. Nobody stays here.
+- **Steppe.** Dry grass with deep roots. Each step to the south has less rain. Near the coast, the wind from the Dry Sea brings salt, and no field can live there.
+- **Old low range.** Two plates collided here long ago. The mountains are old, low and round now.
+- **East farm valleys.** Old lava made the soil, and the rivers of the high range bring the water. Fields follow the rivers. Between them, the land stays wild.
+- **West farm valleys.** Dust and springs of the crevices made a deep soil. The first settlers who crossed the crevices came here, and [[Maigel]], [[Benarve]] and [[Campouvre]] grew from their villages.
+- **Dead cones.** An old line of volcanoes, cold for a very long time. Terraces go up their sides.
+- **Far range.** Two plates met here and stopped. The mountains take the rain that comes from the great lake: woods on the west side, a dry basin on the other.
+- **Salt basin.** No river leaves this basin, so the water dries and the salt stays. It lies behind the far range, where little rain comes.
+- **Old shield.** The oldest rock of the world, worn flat. The west arm of the crevices broke its north side. Thin soil, bushes and a thousand small lakes. The rock lets no roots in, so only the stone cutters of Permol and a few camps live here.
+- **Fold hills.** The crevices push the ground to the west and fold it into long ridges. Woods stand on the ridges, and villages in the valleys between them.
+- **Empty strip.** Cold land below the high range, with floods in each melt season and no old town. People also say that the ground there brings bad luck. Nobody remembers that the huge beasts came down here.
+- **Stone forest.** River mud buried the forest of the old coast. Its trunks turned to stone, and the wind uncovered them.
+- **South ice.** The world became colder, and the ice took the water of the southern sea.

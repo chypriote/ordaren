@@ -1,0 +1,23 @@
+---
+title: "Where nobody lives, and why"
+slug: where-nobody-lives-and-why
+kind: section
+chapter: the-lands-and-the-waters
+order: 21
+status: decided
+tags: [the-lands-and-the-waters]
+---
+
+A village needs five things: water in all seasons, food or work, safety, neighbors, and a market that people can reach. So villages stand in groups, along a valley, a shore or the edge of a wood. Between the groups there is nothing. Almost a quarter of the dry land is more than 300 km from any house. Hunters camp at small waters in the empty grass and move with the animals, and miners rest along the paths through the crevices.
+
+- **Coast along the Dry Sea:** The wind brings salt. It kills the fields and makes the wells bitter.
+- **Grass far from the large rivers:** The small rivers run only in the melt season, so there is no water for the rest of the year.
+- **Strip below the high range:** The ground is frozen for half of the year, and then the melting snow floods it. People also say that it brings bad luck.
+- **Great forest:** The [[Olmiri]] hold it, and other people do not go in.
+- **Middle of the far forests:** No light reaches the ground, so no food grows.
+- **Rift highland and tableland:** The rain runs away through the cracks in the rock.
+- **Crevices:** Hunters of the deep come up at night. Only miners stay.
+- **Old shield:** The soil is too thin for fields, and the small lakes freeze.
+- **Salt basin:** No sweet water, except the spring of [[Gadolz]].
+- **Sand and badlands:** The sand covers the wells, and the soft ground slides away in the rain.
+- **Lava fields and volcanoes:** Young rock without soil, bad air and earthquakes.
