@@ -11,4 +11,4 @@ aliases: ["Tarras"]
 
 *Ruin of Estevarre, the fallen kingdom*
 
-Ruin of Estevarre, the fallen kingdom, 90.5° W, 3.5° S. *Burned city.* It was a rich farm city that stayed with the king until the end, so the other cities burned it. Nobody lives here. Its people moved to other cities, many of them to [Campouvre](campouvre.md). Name: from “Terra arsa”, then Terrars: burned land. The winners forbade the old name. Key: `Brusalond`.
+Ruin of Estevarre, the fallen kingdom, 90.5° W, 3.5° S. *Burned city.* It was a rich farm city that stayed with the king until the end, so the other cities burned it. Its people moved to other cities, many of them to [Campouvre](campouvre.md). Today the fields around it are good again, and its salted wells are almost sweet. Armed settlers from Campouvre and [Maigel](maigel.md) fight for them. Name: from “Terra arsa”, then Terrars: burned land. The winners forbade the old name. Key: `Brusalond`.

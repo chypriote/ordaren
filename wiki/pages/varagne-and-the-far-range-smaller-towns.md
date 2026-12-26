@@ -9,7 +9,7 @@ aliases: ["Varagne and the far range: smaller towns"]
 
 [Chapter 8: All places](../chapters/08-all-places.md)
 
-[Cantermon](cantermon.md), [Cadorle](cadorle.md) and [Attenport](attenport.md) stand at the border of [Medrenne](medrenne.md). [Grassaut](grassaut.md) stands on the west arm of the crevices.
+[Cantermon](cantermon.md), [Cadorle](cadorle.md) and [Attenport](attenport.md) stand at the border of [Medrenne](medrenne.md). [Grassaut](grassaut.md) stands on the west arm of the crevices, and belongs to no region.
 
 ## In this part
 

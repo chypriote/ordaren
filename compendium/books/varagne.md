@@ -78,7 +78,7 @@ A town at the forest on the high hills. The trees are low and crooked, so they m
 
 ### Grassaut
 
-A town at the edge of the crevices, in the north. A whole river falls there from the cold land, and you feel it in your chest. The water opened the rock, so the stones are easy to reach. When the snow melts, everybody packs and leaves the town to the flood. Then they come back and count the houses.
+A town at the edge of the crevices, in the north. A whole river falls there from the cold land, and you feel it in your chest. The water opened the rock, so the stones are easy to reach. When the snow melts, everybody packs and leaves the town to the flood. Then they come back, throw the bandits out and count the houses.
 
 ## At the great lake and beyond
 
@@ -102,7 +102,7 @@ A city on a smaller lake in the south. Its shore is quiet when the great lake ha
 
 ### Ridouce
 
-A town at a small lake with sweet water, where all the roads of the south meet. The people keep inns, fish and farm the shore.
+A town at a small lake with sweet water, where all the roads of the south meet. Solvano wants the toll of these roads and sends hired fighters after each harvest. So far, the people of Ridouce have thrown all of them out. The people keep inns, fish and farm the shore.
 
 ### Quires
 
@@ -110,7 +110,7 @@ A town at a long lake in dry land, on the road from [Durrive](#durrive) to Ridou
 
 ### Permol
 
-A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Almost nothing grows, so they trade both for food.
+A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan there for a toll.
 
 ### Cantermon
 
@@ -121,7 +121,7 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ### Cadorle
 
-The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time.
+The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. The house of Orella rules the town, and it wants every caravan on its own pass.
 
 ### Attenport
 
@@ -133,7 +133,7 @@ A small town at the low pass. There is almost no snow here, but also little wate
 
 ![Half of a great bridge above the crevices](../pictures/06-the-places/mespont-postcard.webp "wide")
 
-A king started a bridge over the crevices, to march to the east without the help of the knights. It goes out over the edge and stops. A person can walk to the end and look down on both sides.
+A king started a bridge over the crevices, to march to the east without the help of the knights. It goes out over the edge and stops. A person can walk to the end and look down on both sides. Go there with friends: robbers live in the ruin.
 
 ### Mirasol
 
@@ -141,8 +141,8 @@ The first palace of the kings, across the lake from Solvano. The farm cities bur
 
 ### Tarras
 
-A rich city that stayed with the last king. The other cities burned it and put salt into its wells. The fields around it are good, and nobody has built there again.
+A rich city that stayed with the last king. The other cities burned it and put salt into its wells. The fields around it are good again. Armed settlers from Campouvre and Maigel fight for them, and burn the huts of the others.
 
 ### Vensenc
 
-A large house on the bare rock of the [old shield](the-lands.md#the-old-shield), far from everything. Soldiers and messengers of the kings slept here. The roof is gone.
+A large house on the bare rock of the [old shield](the-lands.md#the-old-shield), far from everything. Soldiers and messengers of the kings slept here. Now fighters of Permol sit in it, on the great road, and stop each caravan.

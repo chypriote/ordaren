@@ -40,7 +40,7 @@ Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun
 
 Lorcal Shon has the name of a road, but it is only small paths. They go along the east edge of the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 
-Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it, and nobody takes a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport).
+Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport).
 
 On the Mere, wooden roads on stilts join the towns. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 

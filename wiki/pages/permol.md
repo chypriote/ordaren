@@ -11,4 +11,4 @@ aliases: ["Permol"]
 
 *Town on the old shield*
 
-Town on the old shield, 131° W, 19° N. *Stone cutting and trade.* The rock here is very old and hard. Stone cutters came for it from [Solvano](solvano.md). Venross, the metal of the farm coins, is in thin veins of the same rock. People cut stone, dig a little metal and trade both for food, because the soil is thin. Name: from “Pietra mola”, then Permola: mill stone. Key: `Petrara`.
+Town on the old shield, 131° W, 19° N. *Stone cutting and trade.* The rock here is very old and hard. Stone cutters came for it from [Solvano](solvano.md). Venross, the metal of the farm coins, is in thin veins of the same rock. People cut stone, dig a little metal and trade both for food, because the soil is thin. One noble family owns the veins, and it rules the town like a small kingdom. Its fighters hold the ruin [Vensenc](vensenc.md). Name: from “Pietra mola”, then Permola: mill stone. Key: `Petrara`.

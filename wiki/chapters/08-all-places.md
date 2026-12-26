@@ -23,14 +23,14 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
   - [Coflens](../pages/coflens.md): Duchy on the river Lorn
   - [Narmay](../pages/narmay.md): Duchy at the river Vell
-- [Tranelle: counties, and Vetroner, which is free](../pages/tranelle-counties-and-vetroner-which-is-free.md)
+- [Tranelle: counties](../pages/tranelle-counties.md)
   - [Valmor](../pages/valmor.md): County
   - [Vassarn](../pages/vassarn.md): County at the ford of the river Sarn
   - [Timpoz](../pages/timpoz.md): County at the red hills
   - [Lirost](../pages/lirost.md): County on the river Lorn
   - [Graddon](../pages/graddon.md): County on the lava steps
   - [Boccalt](../pages/boccalt.md): County at the edge of the ring hills
-  - [Vetroner](../pages/vetroner.md): Free town in the old lava
+  - [Vetroner](../pages/vetroner.md): County in the old lava
 - [Mirova](../pages/mirova-2.md)
   - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
   - [Piassut](../pages/piassut.md): City on the shore of Mirova
