@@ -2,7 +2,7 @@
 
 This folder is the source of truth. It holds every decided fact about the world, with all its secrets, so it is not for players. State: 26 December 2026.
 
-It is plain Markdown. Read it on GitHub, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
+It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordaren/wiki/, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
 
 ## Chapters
 

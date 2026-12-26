@@ -12,7 +12,7 @@ The books are the Markdown files in [`books/`](books/00-ordaren.md). You can rea
 python -m http.server
 ```
 
-GitHub puts this folder online at https://chypriote.github.io/ordaren/ each time it changes on `main`. Nothing outside this folder goes there. The folder also works alone on any other web host.
+It is online at https://chypriote.github.io/ordaren/compendium/. The folder also works alone on any other web host.
 
 ## How to change a book
 

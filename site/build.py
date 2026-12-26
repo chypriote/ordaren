@@ -1,0 +1,125 @@
+"""Puts the website together in _site/: a front page, the wiki, the compendium, the globe and the map.
+
+    pip install markdown
+    python site/build.py
+    python -m http.server --directory _site
+
+The wiki stays plain Markdown. This script only makes web pages from it.
+"""
+import html, json, os, re, shutil
+from pathlib import Path
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "_site"
+WIKI = ROOT / "wiki"
+
+# Address on the website -> folder in the repository.
+COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures"}
+
+
+def read(path):
+    """The names in the front matter, and the text without it."""
+    text = path.read_text(encoding="utf-8")
+    names = {}
+    if text.startswith("---\n"):
+        head, text = text[4:].split("\n---\n", 1)
+        names = dict(line.split(": ", 1) for line in head.split("\n") if ": " in line)
+    return names, text.strip()
+
+
+def web(link):
+    return re.sub(r"README\.html", "index.html", re.sub(r"\.md(?=#|$)", ".html", link))
+
+
+def to_html(text):
+    # Python-Markdown needs an empty line before a list that follows a paragraph.
+    text = re.sub(r"^(?![-|#]|\* |\d+\. |\s)(.+)\n(?=- |\d+\. )", r"\1\n\n", text, flags=re.M)
+    out = markdown.markdown(text, extensions=["tables", "sane_lists", "toc", "fenced_code"], tab_length=2)
+    out = re.sub(r'href="(?!https?:)([^"]+)"', lambda m: f'href="{web(m[1])}"', out)
+    out = out.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+    return out.replace("<img ", '<img loading="lazy" ')
+
+
+def plain(text):
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    return re.sub(r"\s+", " ", re.sub(r"[*#|`]|-{3,}", " ", text)).strip()
+
+
+def own_text(text):
+    """The text of a page without its title, the line of links above it and the lists of pages."""
+    text = re.split(r"^## (?:In this part|Pages|More pictures)$", text, flags=re.M)[0]
+    return re.sub(r"\A# .*\n+(?:\[(?:Chapter|All chapters).*\n*)?", "", text)
+
+
+def main():
+    shutil.rmtree(OUT, ignore_errors=True)
+    for address, folder in COPIES.items():
+        shutil.copytree(ROOT / folder, OUT / address)
+    for name in ("index.html", "wiki.css", "wiki.js"):
+        shutil.copy(ROOT / "site" / name, OUT / name)
+
+    files = {p.relative_to(WIKI).as_posix(): read(p) for p in sorted(WIKI.rglob("*.md"))}
+    title = {f: re.search(r"^# (.+)$", text, re.M)[1] for f, (_, text) in files.items()}
+    chapters = [f for f in files if f.startswith("chapters/")]
+
+    # Which pages mention a page?
+    mentions = {f: [] for f in files}
+    for f, (_, text) in files.items():
+        if f.startswith("pages/"):
+            for name in sorted(set(re.findall(r"\]\(([\w-]+\.md)", own_text(text)))):
+                if f"pages/{name}" != f:
+                    mentions[f"pages/{name}"].append(f)
+
+    search = []
+    for f, (names, text) in files.items():
+        url = web(f)
+        up = "../" * f.count("/")
+        place = re.search(r"chapters/([\w-]+\.md)", text) if f.startswith("pages/") else None
+        here = f"chapters/{place[1]}" if place else f
+        menu = "".join(
+            f'<li><a href="{up}{web(c)}"{" aria-current=\"true\"" if c == here else ""}>{html.escape(title[c])}</a></li>'
+            for c in chapters)
+        body = to_html(text)
+        if names.get("status", "decided") != "decided":
+            body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
+        if mentions[f]:
+            body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
+                f'<a href="{web(m)[6:]}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"
+        page = OUT / "wiki" / url
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(PAGE.format(title=html.escape(title[f]), up=up, root=up + "../", menu=menu, body=body), encoding="utf-8", newline="\n")
+        search.append([url, title[f], plain(own_text(text))])
+    (OUT / "wiki" / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(files)} wiki pages in {OUT}")
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{title} · Ordaren wiki</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<link rel="stylesheet" href="{root}compendium/style.css">
+<link rel="stylesheet" href="{root}wiki.css">
+</head>
+<body data-wiki="{up}">
+<a class="skip" href="#page">Go to the text</a>
+<header>
+  <a class="name" href="{root}index.html">Ordaren</a>
+  <button id="menu" aria-expanded="false" aria-controls="books">Chapters</button>
+  <input id="search" type="search" placeholder="Search the wiki" aria-label="Search the wiki">
+</header>
+<div id="wrap">
+  <nav id="books" aria-label="Chapters"><ol><li><a href="{up}index.html">The wiki, for the DM</a></li>{menu}</ol></nav>
+  <main id="page" tabindex="-1">{body}</main>
+</div>
+<script src="{root}wiki.js"></script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    main()

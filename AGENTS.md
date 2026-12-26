@@ -15,7 +15,7 @@ This repository is a fantasy world, written in Markdown, and the source of truth
 1. Change its page in `wiki/`, then every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
 2. Change the compendium if an ordinary person there would notice.
 3. Tell Nico if the globe or the parchment map now shows something else.
-4. Check that every link and picture in the changed files leads to a file, and every `#part` to a heading.
+4. Check that every link and picture in the changed files leads to a file, and every `#part` to a heading. Run `python site/build.py` to see that the wiki still becomes a website.
 
 ## How to write
 
@@ -23,7 +23,7 @@ Use Simplified Technical English: short sentences, common words, active voice, a
 
 ## Limits
 
-- **`compendium/` goes online when it reaches `main`.** Before you commit there, compare the text and the file names with the list of secrets in [README.md](README.md). Look at each picture too: the postcard of the glass trees shows the legs of a huge beast.
+- **Everything on `main` goes online**, and players read `compendium/`. Before you commit there, compare the text and the file names with the list of secrets in [README.md](README.md). Look at each picture too: the postcard of the glass trees shows the legs of a huge beast.
 - **Nico makes the pictures.** When one is missing, describe what it must show and where the thing lives.
 - **`maps/` stays as it is** until Nico says that the full map is final. `world/` starts when Nico asks for it.
 - **Work in a branch and open a pull request.** Nico merges it.

@@ -11,6 +11,12 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 
 The living 2D world gets its own folder, `world/`, when the work on it starts.
 
+## The website
+
+Each change on `main` goes online at https://chypriote.github.io/ordaren/, with every folder at its own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/) and [`/maps/`](https://chypriote.github.io/ordaren/maps/). Everybody can open all of it, so give players the address of the compendium.
+
+`site/build.py` makes the website, and tells how to try it on your own computer.
+
 ## Which text wins
 
 The wiki decides. The people in the compendium can be wrong, and often they are. When a fact in the wiki changes, check if somebody in the compendium can see the change, and check the globe and the map too.
