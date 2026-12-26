@@ -12,8 +12,8 @@ aliases: ["Tranelle: the coast of the Mere"]
 ## In this part
 
 - [Selmarc](selmarc.md): City on the shore of the Mere
-- [Maufan](maufan.md): Stilt town on the shore of the Mere
+- [Malfan](malfan.md): Stilt town on the shore of the Mere
 - [Tendelo](tendelo.md): Stilt town on the shore of the Mere
 - [Bostre](bostre.md): Stilt town on the shore of the Mere
-- [Caudrun](caudrun.md): Stilt town on the shore of the Mere
+- [Caldrun](caldrun.md): Stilt town on the shore of the Mere
 - [Tagnova](tagnova.md): City on the shore of the Mere

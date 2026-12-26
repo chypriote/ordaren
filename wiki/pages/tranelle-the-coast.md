@@ -18,4 +18,4 @@ The coastal towns stand between two worlds. The lords have walls and harbours, a
 - **A lord has no fleet.** A lord who wants to fight on the water must hire fishing families. Rival families sell their rafts to rival lords. Without pay, they go home.
 - **Nobody wants the great war.** The people of the water can close the [Mere](the-mere.md), and the lords can stop the grain and the wood. A full war would destroy both sides. So they settle most quarrels with small skirmishes.
 
-The six towns of the coast are [Selmarc](selmarc.md), [Maufan](maufan.md), [Tendelo](tendelo.md), [Bostre](bostre.md), [Caudrun](caudrun.md) and [Tagnova](tagnova.md).
+The six towns of the coast are [Selmarc](selmarc.md), [Malfan](malfan.md), [Tendelo](tendelo.md), [Bostre](bostre.md), [Caldrun](caldrun.md) and [Tagnova](tagnova.md).

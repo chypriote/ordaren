@@ -7,7 +7,7 @@ aliases: ["Vassarn"]
 
 # Vassarn
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties, and Vednar, which is free](tranelle-counties-and-vednar-which-is-free.md)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties, and Vetroner, which is free](tranelle-counties-and-vetroner-which-is-free.md)
 
 *County at the ford of the river Sarn*
 

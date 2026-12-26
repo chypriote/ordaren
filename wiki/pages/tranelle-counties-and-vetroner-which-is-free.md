@@ -2,10 +2,10 @@
 kind: section
 status: decided
 tags: [all-places]
-aliases: ["Tranelle: counties, and Vednar, which is free"]
+aliases: ["Tranelle: counties, and Vetroner, which is free"]
 ---
 
-# Tranelle: counties, and Vednar, which is free
+# Tranelle: counties, and Vetroner, which is free
 
 [Chapter 8: All places](../chapters/08-all-places.md)
 
@@ -16,4 +16,4 @@ aliases: ["Tranelle: counties, and Vednar, which is free"]
 - [Timpoz](timpoz.md): County at the red hills
 - [Lirost](lirost.md): County on the river Lorn
 - [Graddon](graddon.md): County on the lava steps
-- [Vednar](vednar.md): Free town in the old lava
+- [Vetroner](vetroner.md): Free town in the old lava

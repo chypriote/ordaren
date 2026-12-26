@@ -128,9 +128,9 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 ## Who holds the land today
 
-**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md) and [Graddon](graddon.md) are counties. [Vednar](vednar.md) is free, because it is out of reach. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
+**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md) and [Graddon](graddon.md) are counties. [Vetroner](vetroner.md) is free, because it is out of reach. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
 
-**Protection on the coast.** Foscar protects [Selmarc](selmarc.md), Vassarn protects [Maufan](maufan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), Coflens protects [Caudrun](caudrun.md), and Lirost protects [Tagnova](tagnova.md).
+**Protection on the coast.** Foscar protects [Selmarc](selmarc.md), Vassarn protects [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), Coflens protects [Caldrun](caldrun.md), and Lirost protects [Tagnova](tagnova.md).
 
 **At Mirova.** The knights guard the trade roads and not this sea, so people fight here more often than elsewhere. Four companies of fighters are the best known: the Senzasa at the mouth of the Vell, the Scannari outside [Piassut](piassut.md), the Dolaqua at the wells near Timpoz, and the Malisti, outlaws with the best rafts, on the south-west shore. Nobody tries to rule [Ovarim](ovarim.md) and Piassut, because everybody needs a place to rest.
 

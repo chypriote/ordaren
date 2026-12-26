@@ -98,6 +98,6 @@ The land falls here in giant black steps of old lava. No cart can go down, so pe
 
 The last good wells before the red hills in the south-east. The people sell food and water to everybody who passes. Slave hunters pass too. Their money buys what other money buys, and nobody at the table talks to them.
 
-### Vednar
+### Vetroner
 
 A free town between fields of old lava, with small pieces of good soil. It is so far from every lord that it stayed free. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
