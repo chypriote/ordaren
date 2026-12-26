@@ -1,0 +1,1 @@
+{"moved": "The canon no longer lives in this file. Each subject is a markdown page in pages/<slug>.md at the repo root; app/scripts/build-content.mjs compiles them at build time. See README.md."}
