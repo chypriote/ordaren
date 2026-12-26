@@ -11,7 +11,9 @@ Ordaren always turns the same face to a giant. The giant fills a large piece of 
 
 Above the [Mere](the-lands.md#the-mere), the giant stands straight over your head. At the crevices it hangs in the east of the sky, and at the volcanoes in the west. The farther you go, the lower it stands. In the first farm cities it touches the hills, and behind them it is gone.
 
-When the sun is down, the giant is bright. People here load rafts and walk home by its light, without a lamp.
+Its face is pale: white and cream bands, with soft brown and rust bands between them. Slow storms turn in the bands and break them into long curls. In the day, it stands pale in the blue sky. When the sun is down, it is bright, and its light is warm and soft. People here load rafts and walk home by its light, without a lamp.
+
+![The giant at night over the Mere, with the small yellow moon at its edge](../pictures/01-the-world/the-giant-at-night.webp "wide")
 
 A small yellow moon crosses the giant once in each long day. It is the clock of this side. "When the moon is at the edge" is a time that everybody understands.
 
