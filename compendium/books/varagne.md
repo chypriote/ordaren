@@ -22,7 +22,7 @@ Each child gets a small [colored stone](stones-and-magic.md#for-luck) and wears 
 
 ## In the cities
 
-There are no elections. One family has the gate, another has the scales, another the water and another the grain. A king gave them these offices, and together they are the council.
+There are no elections. One family has the gate, another has the scales, another the water and another the grain. A king gave them these offices, and together they are the council. The first child gets the office. These families also have a family name, which almost nobody else in Varagne has.
 
 On one long day in each year, the gates stay closed. Nobody trades, and people eat only what they stored. Many people do not know the reason anymore.
 

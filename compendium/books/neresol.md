@@ -30,7 +30,7 @@ The walls are lava stone and stay behind. The roof beams are rare wood, so each 
 
 ## In the cities
 
-Around the cities the ground is quiet, so the first families kept their fields and became the nobles. They set their border stones a little farther into the fields of the villages each year, and the villagers pull them out at night. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
+Around the cities the ground is quiet, so the first families kept their fields and became the nobles. They have a family name, and most other people have only one name. They set their border stones a little farther into the fields of the villages each year, and the villagers pull them out at night. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
 
 Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 

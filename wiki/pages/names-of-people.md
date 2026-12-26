@@ -19,6 +19,14 @@ Most parents give a big name, one that many people around them already have. So 
 
 An Ondavan name is for a woman or for a man. The names of the Olmiri and the Sorenai are for anyone.
 
+## Who has a family name
+
+Most people have only one name. When two people have the same one, others add the place: Severo of [Ferrun](ferrun.md). If both live in one house, the later one is "the younger".
+
+- **Families with a family name.** They own something in a town, and must prove it for generations: the noble families of the [cities of Neresol](neresol-the-cities.md), the families with an office in the [cities of Varagne](varagne-the-cities.md), and the families who rule a [small town](living-memory.md#who-holds-the-land-today), such as the house of Orella in [Cadorle](cadorle.md).
+- **What it comes from.** A founder, a piece of land or an office. It wears down like the name of a place, so most people do not hear the old words in it.
+- **Who needs none.** For a lord around the [Mere](the-mere.md), "of Ferrun" says enough. The [Sorenai](sorenai.md) say their clan, and the [Olmiri](olmiri.md) their grove.
+
 ## Where a person is born
 
 A position on the globe belongs to the region of its nearest town: [Tranelle](tranelle-the-towns-on-the-water.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md) or [Medrenne](medrenne.md). At a border, people speak both ways, so halfway between two towns of different regions, half of the names have each accent. The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) do not take names from others. A person of the Olmiri or the Sorenai gets a name of their own people, wherever they are born.
