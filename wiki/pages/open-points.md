@@ -9,9 +9,6 @@ aliases: ["Open points"]
 
 [Chapter 18: Conflicts, open points and rejected ideas](../chapters/18-conflicts-open-points-and-rejected-ideas.md)
 
-**Story**
-1. **Who else knows the steps of a sword** (proposal). Olmiri who lived in a border town such as [Tagnova](tagnova.md) taught some families there. These families know the steps in words. They cannot do the step with the living wood, and they do not know that the orders look for this.
-
 **Life**
 - Recipes.
 
