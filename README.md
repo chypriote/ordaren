@@ -13,18 +13,24 @@ files build both the Muse Space and a plain local static site.
 
 ## What's in here
 
+The repo root is the content; all code and configuration lives in
+`app/`:
+
 ```
 pages/            399 subject pages, one .md file each (the canon)
 chapters/         19 chapter files: title, order, and the chapter intro
 pictures/         picture files named from page front matter
 ordaren-handoff.md  the original handoff the pages were split from
                   (kept as the source document; no longer parsed)
-scripts/
-  build-content.mjs  compiles pages/ + chapters/ into the app bundle
-client/src/       the wiki UI (shared by the Space and the local site)
-server/src/       Muse Space server actions (notes, pins, pictures, board)
-local/            plain Node/Vite app: run the wiki without Muse
-drizzle/          SQL migrations for the Space workspace tables
+README.md         this file
+app/              the application and its configuration
+  client/src/       the wiki UI (shared by the Space and the local site)
+  server/src/       Muse Space server actions (notes, pins, pictures, board)
+  local/            plain Node/Vite app: run the wiki without Muse
+  scripts/
+    build-content.mjs  compiles ../pages + ../chapters into the app bundle
+  drizzle/          SQL migrations for the Space workspace tables
+  package.json, space.json, …  Space/build configuration
 ```
 
 ## Editing a page
@@ -90,7 +96,7 @@ matter and warns about `[[links]]` that resolve to nothing.
 Needs Node.js 20+. From this repo:
 
 ```sh
-cd local
+cd app/local
 npm install
 npm run dev      # dev server with the current pages
 ```
@@ -99,16 +105,16 @@ For a static site you can host anywhere (or open through any static
 file server):
 
 ```sh
-cd local
+cd app/local
 npm install
-npm run build    # writes local/dist/
+npm run build    # writes app/local/dist/
 npm run preview  # serve the built site locally
 ```
 
 Both commands first compile `pages/` + `chapters/` into the bundle, so
 page edits show up on the next build/dev restart. Routing is by hash
 (`#/page/the-mere`), so deep links, browser back/forward and static
-hosting all work without server rewrites. Serve `local/dist/` over HTTP
+hosting all work without server rewrites. Serve `app/local/dist/` over HTTP
 rather than opening it as `file://` (browsers block module scripts from
 files).
 
