@@ -17,7 +17,7 @@ These quarrels exist on [the first day](the-first-day.md). Each one has a cause 
 
 | Who | Against whom | Why, and what happens |
 | --- | --- | --- |
-| [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal |
+| [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal, and the ore of [Rialta](rialta.md). Since Foscar sells ore too, Ferrun gets less for its own |
 | [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Coflens says that they were a wedding gift about 60 years ago, and Narmay says no. Three wars in twenty years |
 | [Lirost](lirost.md) | [Graddon](graddon.md) | The farms between them, only 270 km apart |
 | [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Then the duke of Foscar built a stone bridge over the same river, and they go there now |

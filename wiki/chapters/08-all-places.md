@@ -21,6 +21,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
+  - [Rialta](../pages/rialta.md): Mining town at the west rim
   - [Coflens](../pages/coflens.md): Duchy on the river Lorn
   - [Narmay](../pages/narmay.md): Duchy at the river Vell
 - [Tranelle: counties](../pages/tranelle-counties.md)

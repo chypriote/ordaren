@@ -14,6 +14,7 @@ aliases: ["Rivers, lakes and seas"]
 - **Vell** (veil): the river from the Mere to [Mirova](mirova.md). It leaves the Mere at [Bostre](bostre.md) and passes [Narmay](narmay.md).
 - **Mirova** (mirror): a small salt sea in the second crater, about 111,000 km². It holds the last water of the dead southern sea.
 - **Sarn:** from the high range to the first rift lake, at [Cambarca](cambarca.md). [Vassarn](vassarn.md) stands at its ford, and [Foscar](foscar.md) has a bridge. Then the river goes through the rift highland in a narrow valley below [Dobeve](dobeve.md).
+- **The river of Rialta:** from the hills west of the rim, through a break in the rim at [Rialta](rialta.md), to the Mere at [Malfan](malfan.md).
 - **Lorn:** from the lake country past [Lirost](lirost.md) and [Coflens](coflens.md) to Mirova. It ends at [Piassut](piassut.md).
 - **The lake country:** about 120 lakes below the high range, where the Lorn starts. Two are huge, a few are big, and many are small. Old ice dug them, and short rivers join them.
 - **The young lava:** no river crosses it. Rain sinks into the cracks and comes out at the edge in strong springs. The farm rivers of [Neresol](neresol-the-villages.md) start there.
