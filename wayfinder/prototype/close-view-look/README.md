@@ -10,3 +10,7 @@ Run: `python3 -m http.server` in this folder, then open http://localhost:8000/#i
 - `three.min.js` is Three.js 0.188.0 (MIT). `severast-knight.webp` is a drawing by Nico.
 
 The houses, the plan of the street and the number of people are placeholders. They are not facts of Ordaren.
+
+## In the manner of Mossmere
+
+Nico wants the close view like [Mossmere](https://github.com/emollick/mossmere). The folder `mossmere-way/` shows the decided plan of Valmor as small 3D models with Three.js. Run `python -m http.server` in that folder and open the page. `lens.js` and `surfaces.js` come from Mossmere (MIT licence, see `MOSSMERE-LICENSE.txt`). The shape of the castle, the gates and the clothes are placeholders, not facts.
