@@ -15,16 +15,21 @@ Grain in Varagne with enough stones,750,kg from a hectare at each harvest,800 on
 Grain in Varagne without stones,400,kg from a hectare at each harvest,A village then feeds only two thirds of its own people
 Stones that the fields of Varagne need,42000,in a year,40 for each farm village. The parents used 13
 Stones for all other uses,8000,in a year,"Water, amulets, altars, weapons, meat"
-Colored stones that one slave finds,7,in a year,"5,000 slaves find 35,000"
-Free miners,3000,people,25 in each of 120 camps
-Colored stones that one free miner finds,5,in a year,"15,000 in all"
+Colored stones that one Sorenai slave finds,7,in a year,"5,000 slaves find 35,000"
+Free miners,2300,people,"In 120 camps, together with war prisoners"
+Colored stones that one free miner finds,5,in a year,"11,500 in all"
 Colored stones for one white stone,500,stones,So about 100 white stones in a year
-"Free miners, change",2,of 100 in a year,"The price of the stones rises, so more people come"
+War prisoners in the mines,700,people,"Farmers of the losing side, from the wars around the Mere"
+War prisoners sold to slave caravans,70,in a normal year,"After a large battle, up to 200 at one time"
+"War prisoners sold, change",9,of 100 in a year,"Harder wars, and fewer Sorenai to buy"
+War prisoners who die,1,of 10 in a year,They do not know the walls of the crevices
+Colored stones that one war prisoner finds,5,in a year,"3,500 in all"
+"Free miners, change",1,of 100 in a year,"The price of the stones rises, so more people come"
 Easy stones lost,0.5,of 100 in a year,The miners go deeper
 "Stones that leave at Luscet, Dobeve and Fincrev","60, 30 and 10",of 100,Most of them go to the west
-Slaves caught in the first year,300,people,"30 hunts with 25 hunters, 10 prisoners each"
-"Slaves caught, change",-3,of 100 in a year,"After 20 years, about a quarter of the slaves are gone"
-Slaves who die,1,of 15 in a year,15 years in the crevices
+Sorenai caught in the first year,300,people,"30 hunts with 25 hunters, 10 prisoners each"
+"Sorenai caught, change",-3,of 100 in a year,"After 20 years, about a quarter of the Sorenai slaves are gone"
+Sorenai slaves who die,1,of 15 in a year,15 years in the crevices
 Stones in one school,1000,stones,The orders pay for 300 years. There are about 60 schools
 Village that sends all its houses to war,300,km from its lord,100 fighters from a village of 500
 Village that sends half of its houses to war,600,km from its lord,They walk up to 20 days
