@@ -52,7 +52,7 @@ The wood harbour. A river brings the trunks from the [great forest](the-lands.md
 
 ![The arms of Malfan](../pictures/06-the-places/malfan.webp "left small")
 
-The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Malfan kept it. Ore and metal from [Rialta](tranelle.md#rialta) come down the river here, and the rafts take them on.
+The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Malfan kept it. Ore and metal from [Rialta](tranelle.md#rialta) come down the river and the road beside it, and the rafts take them on.
 
 ### Tendelo
 

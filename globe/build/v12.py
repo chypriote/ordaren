@@ -1,5 +1,5 @@
 # Version 12: the clans of Medrenne, the clan Doloneshi, and the clan of each Sorenai settlement (2026-12-26).
-# Run it once in globe/build, on the files of version 11: python3 v12.py
+# Run it once in globe/build, on the files of version 11b: python3 v12.py
 import json,re
 import numpy as np
 from PIL import Image

@@ -11,7 +11,7 @@ aliases: ["Wood school"]
 
 *One of the five sword schools*
 
-![A knight of Arborun, the first order of wood](../pictures/11-great-swords-schools-and-duels/arborun-in-action.webp)
+![In a deep forest, a knight in armor of bark and branches lifts a long, lightly curved sword. Vines and green light turn around the blade](../pictures/11-great-swords-schools-and-duels/arborun-painting.webp)
 
 *A knight of Arborun, the first order of wood*
 
@@ -31,6 +31,10 @@ The school is called Arv today. Its very old name was Arborun.
 - **What remains today:** A dance with branching movements, judged on its beauty, and words from the garden.
 
 ## More pictures
+
+![Knight of Arborun in action](../pictures/11-great-swords-schools-and-duels/arborun-in-action.webp)
+
+*Knight of Arborun in action*
 
 ![Knight of Arborun](../pictures/11-great-swords-schools-and-duels/arborun-knight.webp)
 

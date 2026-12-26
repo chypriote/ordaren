@@ -11,7 +11,7 @@ aliases: ["Earth school"]
 
 *One of the five sword schools*
 
-![A knight of Terradur, the first order of earth](../pictures/11-great-swords-schools-and-duels/terradur-in-action.webp)
+![Between high walls of rock, a huge knight in armor like cracked stone rests both hands on a very wide sword. The ground breaks around its tip](../pictures/11-great-swords-schools-and-duels/terradur-painting.webp)
 
 *A knight of Terradur, the first order of earth*
 
@@ -31,6 +31,10 @@ The school is called Terr today. Its very old name was Terradur.
 - **What remains today:** Tests of posture, stamping, and meditation.
 
 ## More pictures
+
+![Knight of Terradur in action](../pictures/11-great-swords-schools-and-duels/terradur-in-action.webp)
+
+*Knight of Terradur in action*
 
 ![Knight of Terradur](../pictures/11-great-swords-schools-and-duels/terradur-knight.webp)
 

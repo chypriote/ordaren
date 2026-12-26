@@ -11,7 +11,7 @@ aliases: ["Water school"]
 
 *One of the five sword schools*
 
-![A knight of Waturun, the first order of water](../pictures/11-great-swords-schools-and-duels/waturun-in-action.webp)
+![In shallow water between walls of ice, a knight in blue-grey armor stretches out a thin sword. A ring of water and ice turns around the knight](../pictures/11-great-swords-schools-and-duels/waturun-painting.webp)
 
 *A knight of Waturun, the first order of water*
 
@@ -31,6 +31,10 @@ The school is called Vad today. Its very old name was Waturun.
 - **What remains today:** A slow, elegant dance, and baths in cold water.
 
 ## More pictures
+
+![Knight of Waturun in action](../pictures/11-great-swords-schools-and-duels/waturun-in-action.webp)
+
+*Knight of Waturun in action*
 
 ![Knight of Waturun](../pictures/11-great-swords-schools-and-duels/waturun-knight.webp)
 
