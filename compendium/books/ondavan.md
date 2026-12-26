@@ -50,6 +50,8 @@ The Ondavan fight each other more than they fight anybody else. The lords of Tra
 
 At the Mere, a fight does not stop when the tide turns. It goes on from the rafts. A fighter who stands still in the mud is in danger, because the large fish come back with the water.
 
+Hard metal is expensive, so each land has its own armor. People on the water wear a vest of reeds that floats. In Varagne, small plates are sewn on a coat, and in Neresol, the plates come from the [iron snail](animals-of-the-volcanoes.md#ferluma). The clans of Medrenne wear layers of hard skin. A guard has an iron hat with a wide brim.
+
 ## Money
 
 Money is metal, and it counts by weight. Nobody asks who made a coin. The farther it is from home, the less it is worth.
