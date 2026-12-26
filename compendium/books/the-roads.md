@@ -42,7 +42,7 @@ Lorcal Shon has the name of a road, but it is only small paths. They go along th
 
 Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport).
 
-On the Mere, wooden roads on stilts join the towns. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
+On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 
 ## Over the rivers
 

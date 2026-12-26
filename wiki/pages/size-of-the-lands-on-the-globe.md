@@ -26,4 +26,4 @@ All numbers here come from the globe.
 | Fields | About 7,200 km², one part in a thousand of the good soil. The [rest is wild](the-wild-land-of-the-farm-valleys.md) |
 | Dry Sea | 16,300,000 km², lowest point -3,160 m |
 | South ice | 2,800,000 km² |
-| Settlements | 98 named places, about 630 inns, 4,060 villages and camps. The page [How many people live there](how-many-people-live-there.md) gives the people |
+| Settlements | 98 named places, about 630 inns, 4,080 villages and camps. The page [How many people live there](how-many-people-live-there.md) gives the people |
