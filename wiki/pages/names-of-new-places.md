@@ -31,7 +31,7 @@ The old words come from the pages of the places that have a name today. Most new
 
 ## Rivers
 
-(proposal) A river has the oldest name in its land, and everyone who lives along it says it. So a river of the [Ondavan](ondavan.md) is one old word, worn down to one or two syllables, as Vell comes from "velo", a veil. The Olmiri and the Sorenai use two words.
+A river has the oldest name in its land, and everyone who lives along it says it. So a river of the [Ondavan](ondavan.md) is one old word, worn down to one or two syllables, as Vell comes from "velo", a veil. The Olmiri and the Sorenai use two words.
 
 | People | Old words |
 | --- | --- |
@@ -41,7 +41,7 @@ The old words come from the pages of the places that have a name today. Most new
 
 ## Mountains
 
-(proposal) A mountain gets two words: a shape, such as a tooth or a back, and what people see there. "Dente rotto" can become Denrot.
+A mountain gets two words: a shape, such as a tooth or a back, and what people see there. "Dente rotto" can become Denrot.
 
 | People | Old words |
 | --- | --- |
