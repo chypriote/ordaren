@@ -13,8 +13,8 @@ aliases: ["Solfiora"]
 
 ![Solfiora](../pictures/14-plants-food-and-spices/solfiora.webp)
 
-*Crop · Knee high to the waist.* `fruit-flowers`. Large yellow flowers that open on the first day. They need the [Vesparo](vesparo.md): without it, there is no fruit. Name: sole, sun, and fiore, a flower.
+*Crop · Knee high to the waist.* `fruit-flowers`. Large yellow flowers that open in the morning. They need the [Vesparo](vesparo.md): without it, there is no fruit. Name: sole, sun, and fiore, a flower.
 
 - **Eaten by:** Vesparo, [Faleni](faleni.md) (nectar).
-- **People:** People eat the petals and the fruit. A flower without petals gives no fruit. They pick at the start of the first day, when the Vesparo are still slow.
+- **People:** People eat the petals and the fruit. A flower without petals gives no fruit. They pick at the start of the morning, when the Vesparo are still slow.
 - **Defence:** The Vesparo around them.

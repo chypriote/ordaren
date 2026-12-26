@@ -9,7 +9,7 @@ aliases: ["The Dry Sea"]
 
 [Chapter 15: Animals](../chapters/15-animals.md)
 
-Both faces. The first day and the first night are good for life. The second day is too hot, and the second night is below freezing. There is little wind, so there are few flyers. Only near the south ice, a cold wind falls from the ice. Bare stone and brine stop ground swimmers.
+Both faces. The morning and the evening are good for life. The afternoon is too hot, and the deep night is below freezing. There is little wind, so there are few flyers. Only near the south ice, a cold wind falls from the ice. Bare stone and brine stop ground swimmers.
 
 - **The one clear sign:** The [Michirune](michirune.md) walks south: the meltwater comes. At all other times it only walks from plant to plant.
 - **Young and eggs:** The [Ashirane](ashirane.md) buries its eggs in the powder. The young of the [Dajimo](dajimo.md) are the only ones that people can use.

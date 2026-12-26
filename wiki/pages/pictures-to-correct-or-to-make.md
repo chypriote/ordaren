@@ -20,19 +20,13 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
-- **[Selmarc](selmarc.md) and [Tendelo](tendelo.md):** the corner square is red for [Foscar](foscar.md) and gold for [Ferrun](ferrun.md), without the black of their shields.
-- **[Malfan](malfan.md):** the corner square is red for [Foscar](foscar.md).
-- **[Caldrun](caldrun.md) and [Tagnova](tagnova.md):** the corner square is orange for [Boccalt](boccalt.md).
-- **[Durrive](durrive.md) and [Labrig](labrig.md):** both have the broken gold bar of [Varagne](varagne-the-villages.md).
+- **[Coats of arms](coats-of-arms.md):** all 54 are new. Still different: the signs of [Valmor](valmor.md), [Malfan](malfan.md), [Tagnova](tagnova.md) and [Ferrun](ferrun.md) are white, not silver grey. The fist of Ferrun is a bare hand, not steel. The giant of [Bandur](bandur.md) has no bands. The gap in the bar of [Vauquet](vauquet.md) is closed.
+- **[Tessalorn](tessalorn.md), [Ambrast](ambrast.md) and [Quintavorn](quintavorn.md):** the arms are new. Still different: the line symbol and the drawing of the knight have the older sign.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 
 ## To make
-
-### All coats of arms
-- **What they look like:** the page [Coats of arms](coats-of-arms.md) gives the sign and the colors of all 54.
-- **Where:** they replace the older pictures on the pages of the places, the companies and the orders.
 
 ### The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.

@@ -16,7 +16,7 @@ A caravan that wants to cross the [crevices](the-lands.md#the-crevices) or pass 
 
 No order owns a road. Each one guards parts of several roads, and the orders win and lose these parts all the time. This page tells how it is today.
 
-The orders do not join the wars of the lords. They say that they are above this. They sell metal to everybody except the [Olmiri](olmiri.md) and the [Sorenai](sorenai.md).
+The orders do not join the wars of the lords. They say that they are above this. They sell metal to everybody who can pay.
 
 ## Where they live
 

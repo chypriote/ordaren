@@ -9,7 +9,7 @@ aliases: ["Coats of arms"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-A coat of arms says who holds a place, and often how the owner got it. This page gives the coats of today. **The pictures on the other pages still show older designs.** Nico makes new ones.
+A coat of arms says who holds a place, and often how the owner got it. This page gives the coats of today. The page of each owner has the picture.
 
 The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to design one.
 
@@ -117,7 +117,7 @@ Only the orders have a helmet and a crest above the shield.
 | [Nagarast](nagarast.md) | Right half of a silver grey star on black | The same sword, dull |
 | [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
 | [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
-| [Tessalorn](tessalorn.md) | Black hammer on silver grey | Stone hammer |
+| [Tessalorn](tessalorn.md) | Black hammer on silver grey | The same hammer |
 | [Ambrast](ambrast.md) | White star with four rays on dark blue | Lantern |
 | [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
 | [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |

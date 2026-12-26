@@ -50,10 +50,10 @@ A village that kills its [Vesparo](vesparo.md) loses its fruit, but not its brea
 
 ## The long day of a plant
 
-1. **First day:** Plants open. At dawn, people cut the day leaves and pick petals.
-2. **Second day:** Hot at the end. The fruit flowers are still open.
-3. **First night:** The shade flowers open at dusk. The day leaves are bitter now.
-4. **Second night:** Cold. Plants close.
+1. **Morning:** Plants open. At dawn, people cut the day leaves and pick petals.
+2. **Afternoon:** Hot at the end. The fruit flowers are still open.
+3. **Evening:** The shade flowers open at dusk. The day leaves are bitter now.
+4. **Deep night:** Cold. Plants close.
 
 ## The two spices
 

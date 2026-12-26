@@ -93,7 +93,7 @@ Mountains in the middle of the far side, with wet woods on the east slopes and a
 
 ![Ruins, stone trees and white salt globes in the Dry Sea](../pictures/02-the-lands-and-the-waters/the-dry-sea.jpg "wide")
 
-This was a sea, a very long time ago. Now it is white and flat, and it hurts the eyes. Harbour walls stand without water, one behind the other, always farther to the south. There is a forest where all the trees are stone. The second day is hot enough to kill, and the second night freezes. The [Sorenai](sorenai.md) live somewhere out there.
+This was a sea, a very long time ago. Now it is white and flat, and it hurts the eyes. Harbour walls stand without water, one behind the other, always farther to the south. There is a forest where all the trees are stone. The afternoon is hot enough to kill, and the deep night freezes. The [Sorenai](sorenai.md) live somewhere out there.
 
 ### The red hills
 

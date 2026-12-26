@@ -17,14 +17,14 @@ They are the coast people who stayed in the Dry Sea. The coarse salt and the dry
 - **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
 - **Land:** The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea. Some live at [Mirova](mirova.md). Most never leave the south.
 - **Food:** [Mamerai](mamerai.md) (lava beans), [Marumizai](marumizai.md) (salt globes) for food and water, and the [Benibine](benibine.md) (red shrimp), which comes with the meltwater for some weeks.
-- **Arms:** The knight orders give them no metal, but they have their own in the deep south. It is lighter and softer, and it stops a blow just as well.
+- **Arms:** The hard metal of the crater rims does not reach them, because no trader knows where they live. They have their own metal in the deep south. It is lighter and softer, and it stops a blow just as well.
 
 ## Life in a clan
 
 A clan is all the people who live from one water: a crater lake, a river from the ice, or a row of mist nets. A village is one clan. A small city is several clans that share a larger water. The Sorenai use no coins among themselves: they give goods for goods.
 
 - **The water keeper.** The water belongs to the whole clan, never to one person. A keeper measures it and divides it. The clan chooses a keeper each year, before the meltwater comes. The keeper gets the smallest share, so nobody wants the task for the water.
-- **When they work.** The first day and the first night are good. The second day is too hot, and the second night freezes. They spend these behind thick walls, where they sleep, repair, cook and teach the children.
+- **When they work.** The morning and the evening are good. The afternoon is too hot, and the deep night freezes. They spend these behind thick walls, where they sleep, repair, cook and teach the children.
 - **The Dajimo.** The [Dajimo](dajimo.md) (work digger) is a tame animal that digs for them. Its egg is a treasure. A child stands at the egg, because the animal follows only the first person it sees, for about forty years.
 - **Fights between clans.** Clans fight for a place for mist nets, a field, or the egg of a Dajimo. These are skirmishes, and only rarely a full war. Nobody may break a tank or a well, or help the slave hunters. When slave hunters or a warlord come, the fight stops.
 - **Defense.** Children learn to walk from bare stone to bare stone, away from the soft salt where the [Ashirane](ashirane.md) (step follower) hunts. Against a stronger enemy, the clans cover the wells, move the marks of the paths, and lead the enemy onto the soft salt. They fight in the open only for the fields.

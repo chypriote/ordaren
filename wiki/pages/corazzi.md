@@ -16,5 +16,5 @@ aliases: ["Corazzi"]
 *Young giant tree · 5 to 10 persons.* `bark-tree`. Thin and straight, with bark as hard as metal. If nobody cuts it, it becomes an [Olmari](olmari.md). Name: corazza, armor.
 
 - **Eaten by:** [Scorzi](scorzi.md), which needs a year for one tree.
-- **People:** The [Olmiri](olmiri.md) get no metal, so they make armor and weapons from this bark. They hunt the Scorzi.
+- **People:** The [Olmiri](olmiri.md) have almost no metal, so they make armor and weapons from this bark. They hunt the Scorzi.
 - **Defence:** The bark.

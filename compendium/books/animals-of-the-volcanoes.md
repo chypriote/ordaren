@@ -74,7 +74,7 @@ It runs over the acid lakes on wide, oily feet, as if they were ice.
 
 *Iron snail · As large as a fist · Regular*
 
-A snail with a shell of metal. The orders forbid everybody to collect the shells. Smugglers do it at night, because the [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) can buy no other hard metal.
+A snail with a shell of metal. Smugglers collect the shells at night and carry them past the tolls, so this metal is cheaper than the metal from the mines.
 
 - **What to do:** Do not put your hand in the water. It is hot.
 
