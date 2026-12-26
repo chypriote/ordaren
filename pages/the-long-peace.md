@@ -16,6 +16,8 @@ The schools wrote down the history of the orders. A written name does not wear d
 
 The book also tells the story of the [[Cindeval]]. Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [[Olmiri]], who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Doromaru became Dolmar.
 
+The book gives the rules of the knights, but not the reason for them. At that time everybody still knew the reason, so nobody wrote it down.
+
 **What people believe:** They think that Ambra means “amber” and that Dolmar means “from over the sea”. Both are wrong.
 
 **What was forgotten:** The book does not say that other peoples were ever knights. So today nobody knows it.
@@ -24,9 +26,11 @@ The book also tells the story of the [[Cindeval]]. Nobody wanted to hear that on
 
 About 900 years ago, one beast still crossed the lands of people. The knights followed the old rules and let it pass, and nobody fought it. No beast came after it. The grandchildren of these knights kept the rules and forgot the reason. This is why knights still bury their swords before a storm.
 
+About 820 years ago, the last people who had seen a beast were dead. Two more rules had no reason now: always carry your sword, and never leave the line of watch empty. The watch brought no money, and the tolls did. So each order took more and more knights away from the watch, to fight for the roads. For 200 years, these wars became larger.
+
 In the south, the clan [[Umiranshi]] walked back to [[Mirova]] 800 years ago. For the [[Sorenai]], it is the last water of the sea of their ancestors. They took the south-east shore, where the salt kills every field, because salt does not hurt their skin. There they built [[Modorumi]]. And 700 years ago, a clan died whose name nobody says. It had shown the slave hunters the way to other clans.
 
-The last war of the orders was about 600 years ago. All of them fought for the crossroads in the west: [[Benarve]], [[Campouvre]] and [[Catrovie]]. Nobody won, and all had lost too many knights. After it, they still took roads from each other, but with money, bribes and small fights. They hung their best swords on the wall, as an honor.
+The last war of the orders was about 600 years ago. All of them fought for the crossroads in the west: [[Benarve]], [[Campouvre]] and [[Catrovie]]. For the first time, all the lines of watch were empty, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. After it, they still took roads from each other, but with money, bribes and small fights. They hung their best swords on the wall, as an honor.
 
 **What nobody knows:** The magic of a sword lives only while somebody uses it. The honor killed the swords. Without use, the magic is gone after 100 to 150 years, and it never wakes again.
 
@@ -34,7 +38,7 @@ The last war of the orders was about 600 years ago. All of them fought for the c
 
 #### The dying swords (300 to 230 years ago)
 
-About 300 years ago, [[Belisond]] found that the sword of its hero was dead. It had hung on a wall for three generations, and it did not wake. The order told it to the whole world. The other orders tried the swords on their own walls, and many of them were dead too. They believed that the swords were old.
+About 300 years ago, [[Belisond]] found that the sword of its hero was dead. The order had used it longer than the others used theirs, and hung it up about 430 years ago. So it had hung on a wall for three generations, and it did not wake. The order told it to the whole world. The other orders tried the swords on their own walls, and many of them were dead too. They believed that the swords were old.
 
 Two other orders had the sword of a hero, [[Severast]] and [[Luctarond]]. Their swords were also dead, and they hid it.
 

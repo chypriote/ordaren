@@ -37,12 +37,12 @@ tags: [history]
 | 1,300 years ago | Sorenai | The first slave hunters go south | The stones become a great business, and the crevices need workers. |
 | 1,200 years ago | Sorenai | The last Sorenai knight walks home | The Mirage eats the knight, together with the sword of Doromaru. |
 | 1,100 years ago | Olmiri | The last Olmiri knights leave |  |
-| 1,000 years ago | Knight orders | The first book of the orders | Lirovast breaks into [[Ambrast]] and [[Tessalorn]], the names stop changing, and the priests change two names. |
+| 1,000 years ago | Knight orders | The first book of the orders | Lirovast breaks into [[Ambrast]] and [[Tessalorn]], the names stop changing, and the priests change two names. The book gives the rules of the knights, but not the reason. |
 | **1,000 to 170 years ago** |  | **The long peace** |  |
-| 900 years ago | Wizards and beasts | The last beast crosses the lands of people |  |
+| 900 years ago | Wizards and beasts | The last beast crosses the lands of people | About 820 years ago, the last people who saw it are dead. The orders leave the watch and fight for the roads. |
 | 800 years ago | Sorenai | The [[Umiranshi]] walk back to Mirova |  |
 | 700 years ago | Sorenai | A clan dies, and nobody says its name |  |
-| 600 years ago | Knight orders | The last war of the orders | Nobody wins. The knights hang their best swords on the wall, and the peace begins. |
+| 600 years ago | Knight orders | The last war of the orders | All lines of watch are empty, and no beast comes. Nobody wins. The knights hang their best swords on the wall, and the peace begins. |
 | 300 years ago | Knight orders | The first dead sword | Belisond finds that the sword of its hero is dead, and tells it to the whole world. |
 | 300 years ago | Varagne | The rush for white stones | For each white stone, hundreds of colored ones go to the fields of Varagne. Three orders become rich. |
 | 300 to 230 years ago | Sorenai | The slave hunt becomes a trade |  |

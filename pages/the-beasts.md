@@ -18,7 +18,7 @@ The wizards used magic for thousands of years, and it built up in the land aroun
 
 For a long time, the beasts decided where people could live.
 
-**What nobody knows:** The stones did not call the beasts, because they grow deep in the crevices. The magic of the wizards did.
+**What nobody knows:** The stones did not call the beasts, because they grow deep in the crevices and far apart. The magic of the wizards did.
 
 **Still there today:** The land below the high range has good water and no old town. People say that this ground brings bad luck. The beasts came down there.
 

@@ -46,7 +46,7 @@ The war ended because both sides were tired. The people from the coast had won. 
 
 The Mere became too full. Some families crossed the crevices to the west, and others went past the volcanoes to the east. Both groups found dark soil, made from very old lava, under a sky where the giant is very low or never rises.
 
-The good soil lay only along the rivers, at the great lake and next to the old lava. So the farmland became a net of valleys, about 6% of the world, and between the valleys the land stayed wild. With two harvests in a year, these villages grew faster than all others.
+The good soil lay only along the rivers, at the great lake and next to the old lava. So the good soil is a net of valleys, about 6% of the world. People had only their hands to work it, so they made fields near the water and the mills, and the rest stayed wild. With two harvests in a year, these villages grew faster than all others.
 
 The new valleys had grain, but little wood and no hard metal. The Mere had wood and metal, but not enough grain. From this time on, the two faces of the world needed each other.
 

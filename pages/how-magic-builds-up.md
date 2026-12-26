@@ -1,0 +1,32 @@
+---
+title: "How magic builds up"
+slug: how-magic-builds-up
+kind: section
+chapter: magic-stones-and-elements
+order: 199
+status: decided
+tags: [magic-stones-and-elements]
+aliases: ["How magic builds up"]
+---
+
+Each magical stone leaks a little of its magic, and only a huge beast can smell it. Nobody in the world knows these rules.
+
+1. **One stone:** The leak is too weak to do anything for a person. This is why an amulet does nothing.
+2. **A stack:** The leaks add up. A beast smells one stone from 10 m, and each stone in the same place adds 10 m. So 100 stones reach 1 km, and 5,000 stones reach 50 km.
+3. **A ground stone:** Its magic goes into the grain, the water or the fire, and it is gone. It adds nothing to a stack.
+4. **Magic that people cast:** A part of it stays in the ground. The ground loses half of it in about 300 years. The wizards cast in the same places for thousands of years, so the beasts smelled their schools from the ash waste.
+
+The stones in the walls of the crevices do not call a beast out. They are far apart, and beasts are already there because of them. A beast goes to the strongest smell, and a stack is stronger than a wall.
+
+**Today:** A rich order has about 5,000 white stones, so a beast smells its stronghold from 50 km. Most beasts are farther away. If one rich order takes the stones of another, the distance doubles.
+
+#### What shows it
+
+- The [[Sunari]] (stone mites) eat the dust of the stones and appear in the cellars of the strongholds. The knights think that they are dirt.
+- Living swords wake more easily near a large stack, because a sword uses the magic around it. The rich orders think that their recruits are better.
+
+#### What stops it
+
+- **Spread the stones, or grind them and use them.** The smell is gone at once.
+- **Pack them in salt.** The salt holds the leak, as salt and cold ease the pain of an old beast. The [[Sorenai]] have the salt.
+- **Ground that is full of cast magic** is different. It needs centuries.
