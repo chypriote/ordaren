@@ -14,7 +14,10 @@ aliases: ["Open points"]
 
 **Names**
 
-2. **The hero behind Dolmarast** (proposal). The order has had its name for 3,300 years, but the priests made the name Dolmar only 1,000 years ago. So the first name of the hero becomes Dolmaru, not Doromaru. Dolmaru and asta give Dolmarast from the start, and the priests only cut the last letter.
+2. **New names for Dolmarast and its hero** (proposal). The order has had its name for 3,300 years, but the priests made the name Dolmar only 1,000 years ago. So the hero and the order get new names. The priests change only the end of the hero's name, and this end is lost before -ast. So the name of the order is true before and after the change. Three pairs:
+   - Nagare, in the book Nagaro: Nagarast. The sword becomes Brangelnar.
+   - Marenu, in the book Mareno: Marenast. The sword becomes Brangelmar.
+   - Riomaru, in the book Riomar: Riomarast. The sword becomes Brangelrio.
 
 **Life**
 - Recipes.
