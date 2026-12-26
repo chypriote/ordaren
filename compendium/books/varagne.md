@@ -110,6 +110,8 @@ A town at a long lake in dry land, on the road from [Durrive](#durrive) to Ridou
 
 ### Permol
 
+![The arms of Permol](../pictures/06-the-places/permol.webp "left small")
+
 A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan there for a toll.
 
 ### Cantermon
