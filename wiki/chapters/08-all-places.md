@@ -15,7 +15,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Malfan](../pages/malfan.md): Stilt town on the shore of the Mere
   - [Tendelo](../pages/tendelo.md): Stilt town on the shore of the Mere
   - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
-  - [Caldrun](../pages/caldrun.md): Stilt town on the shore of the Mere
+  - [Caldrun](../pages/caldrun.md): City at a river mouth on the Mere
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
   - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
 - [Tranelle: duchies](../pages/tranelle-duchies.md)

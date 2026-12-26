@@ -73,7 +73,9 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 
 ![The arms of Caldrun](../pictures/06-the-places/caldrun.webp "right small")
 
-Two roads meet the water here. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food before you see the houses.
+The gate to the north and the east. Three roads and the river Brunn meet the water here, and the city follows both banks for half a day on foot. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food first, and then the smoke of the forges.
+
+The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
 
 ### Bomola
 

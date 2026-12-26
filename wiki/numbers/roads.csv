@@ -51,8 +51,8 @@ Vasolson,Narmay,Ovarim,,,0,500,600,0,0,40
 Orshon,Lacaten,Coflens,Vorbort,,8000,12000,3500,0,0,8
 Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
 Zengalz,Mondorm,Lirost,Graddon,,1500,2200,1200,0,0,10
-Zengalz,Lirost,Caldrun,,,1000,2000,1200,0,0,10
-Brascalon,Caldrun,Coflens,,,2500,3500,1500,0,0,8
+Zengalz,Lirost,Caldrun,,,1000,2500,1200,0,0,10
+Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
 Brascalon,Coflens,Picendre,,,500,2000,1500,0,0,10
 Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Foscar,Valmor,,,0,1000,1200,0,0,10
@@ -88,6 +88,7 @@ Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Tendelo,Caldrun,Bostre,,0,2000,3000,0,0,5
 ,Caldrun,Tagnova,,,0,1500,2500,0,0,5
 ,Porzate,Caldrun,,,0,0,800,0,0,5
+,Caldrun,The mines and the wood landing on the Brunn,,,0,6000,4000,0,0,3
 ,Madrel,The island beside it,,,0,0,500,0,0,5
 ,Tendelo,The islands to the north-east,,,0,0,400,0,0,5
 ,Tendelo,The island to the north,,,0,0,300,0,0,5

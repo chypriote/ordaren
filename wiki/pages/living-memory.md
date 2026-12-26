@@ -128,7 +128,7 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 ## Who holds the land today
 
-**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal, and both sell ore. Coflens and Narmay fight for the fields between their two rivers.
+**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal, and both sell ore. [Caldrun](caldrun.md) sells ore too. Coflens and Narmay fight for the fields between their two rivers.
 
 **Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
 
