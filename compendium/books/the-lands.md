@@ -13,7 +13,7 @@ A village needs water in all seasons, food, neighbours and a market that people 
 
 ![The Mere at low tide, with the giant above the cliffs](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
 
-One huge, shallow lake inside a broken ring of cliffs. Nobody sees across it. At low tide a wide belt along the shore is mud with channels, and at high tide it is water again, two times in each long day. The towns stand [on stilts](towns-of-the-mere.md), and rafts are faster than any road on land. The best metal of the world comes from the cliffs.
+One huge, shallow lake inside a broken ring of cliffs. Nobody sees across it. At low tide a wide belt along the shore is mud with channels, and at high tide it is water again, two times in each long day. The water rises as high as a tower, and then rafts go where people walked. The towns stand [on stilts](towns-of-the-mere.md), and rafts are faster than any road on land. The best metal of the world comes from the cliffs.
 
 ### The ring hills and the burnt land
 
@@ -56,7 +56,7 @@ Behind the high range, the sky is black and full of lightning. The wind carries 
 
 ![A deep crevice with hot lakes and shining stones](../pictures/02-the-lands-and-the-waters/the-rift-lakes-and-the-crevices.jpg "left large")
 
-The ground pulls apart here and breaks. Ravines go down until they are only dark, and steam comes up. Separate lakes lie between them, one here and one there. The [magical stones](stones-and-magic.md) grow on the warm walls.
+The ground pulls apart here and breaks. Ravines go down until they are only dark, and steam comes up. The largest are as deep as a mountain is high. Separate lakes lie between them, one here and one there. The [magical stones](stones-and-magic.md) grow on the warm walls.
 
 This land lies between the Mere and the western farm valleys, so all trade must cross it. The [roads](the-roads.md) go down on stairs, over bridges that move, and up again. Bandits live near some of them, and large animals without eyes hunt on the walls. Along the east edge stand the strongholds of the [knights](the-knights.md).
 

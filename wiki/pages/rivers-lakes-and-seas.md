@@ -10,7 +10,7 @@ aliases: ["Rivers, lakes and seas"]
 [Chapter 4: The lands and the waters](../chapters/04-the-lands-and-the-waters.md)
 
 - Rain and snow on the high range feed the rivers. They go to the [Mere](the-mere.md), to the rift lakes and to the farm valleys. No river crosses the grassland to die in the Dry Sea.
-- **The Mere:** about 2,000 km across, 2,400,000 km². Shallow, with huge tides. A belt of mud, about 50 km wide, lies along the shore and around the islands at low tide. Deep places are rare, and only they have fish that are safe to eat.
+- **The Mere:** about 2,000 km across, 2,400,000 km². Shallow, with huge tides of about 20 m. A belt of mud, about 50 km wide, lies along the shore and around the islands at low tide. Deep places are rare, and only they have fish that are safe to eat.
 - **Vell** (veil): the river from the Mere to [Mirova](mirova.md). It leaves the Mere at [Bostre](bostre.md) and passes [Narmay](narmay.md).
 - **Mirova** (mirror): a small salt sea in the second crater, about 111,000 km². It holds the last water of the dead southern sea.
 - **Sarn:** from the high range to the first rift lake, at [Cambarca](cambarca.md). [Vassarn](vassarn.md) stands at its ford, and [Foscar](foscar.md) has a bridge. Then the river goes through the rift highland in a narrow valley below [Dobeve](dobeve.md).
