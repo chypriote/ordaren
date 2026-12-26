@@ -54,7 +54,7 @@ A farm city on soft, deep dust. The kings put their army here, because the roads
 
 ![The arms of Vauquet](../pictures/06-the-places/vauquet.webp "left small")
 
-The last palace of the kings stands here, in a valley between two long ridges that stop the wind. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
+The last palace of the kings stands here, in a valley between two long ridges that stop the wind. A king married into the family of the valley, and the city still talks about it. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
 
 ### Luscet
 

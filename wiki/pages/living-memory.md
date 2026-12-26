@@ -91,7 +91,7 @@ Slave hunters had made [Timpoz](timpoz.md) their base, and some old families did
 
 *The last 30 years · [Tranelle](tranelle-the-towns-on-the-water.md)*
 
-[Narmay](narmay.md) and [Coflens](coflens.md) fought three wars in twenty years for the fields between the Vell and the Lorn. The border is where it was. After the first war, both dukes had spent their Astrel on ransom, so they did not pay their soldiers. The soldiers took their weapons and went down the Vell to Mirova. They are the Senzasa now.
+[Narmay](narmay.md) and [Coflens](coflens.md) fought three wars in twenty years for the fields between the Vell and the Lorn. About 60 years ago, the ruler of Coflens married a younger child of Narmay. Coflens says that the fields were the wedding gift, and Narmay says that it never gave them. The border is where it was. After the first war, both dukes had spent their Astrel on ransom, so they did not pay their soldiers. The soldiers took their weapons and went down the Vell to Mirova. They are the Senzasa now.
 
 ## The hunters go too far
 

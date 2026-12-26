@@ -18,7 +18,7 @@ These quarrels exist on [the first day](the-first-day.md). Each one has a cause 
 | Who | Against whom | Why, and what happens |
 | --- | --- | --- |
 | [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal |
-| [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Three wars in twenty years |
+| [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Coflens says that they were a wedding gift about 60 years ago, and Narmay says no. Three wars in twenty years |
 | [Lirost](lirost.md) | [Graddon](graddon.md) | The farms between them, only 270 km apart |
 | [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Then the duke of Foscar built a stone bridge over the same river, and they go there now |
 | Coflens | [Boccalt](boccalt.md) | The road from Coflens meets the water at [Caldrun](caldrun.md). This harbour is under the protection of Boccalt, 810 km away, and the duke wants it for himself |
@@ -63,7 +63,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | Villages near [Durrive](durrive.md) | Their mill families | The tired soil gives less each year, but the mill takes the same part. In three villages, people killed the family and broke the mill |
 | Mill families | The next mill on the same river | A mill that holds the water back stops all mills below it. In a dry season, villages break the dams of others at night, and guards wait for them |
 | Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Ambrast for stones |
-| Vauquet | Solvano | The first seat of the kings and the last one. Each city says that the empty seat in the council hall of Solvano is for its own families |
+| Vauquet | Solvano | The first seat of the kings and the last one. A king married into the old family of Vauquet. Each city says that the empty seat in the council hall of Solvano is for its own families |
 | Durrive | Solvano | Durrive sells its grain to Solvano, and Solvano makes the price |
 | Solvano | Permol | Permol digs Venross, the metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |
 

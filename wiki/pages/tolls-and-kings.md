@@ -33,7 +33,7 @@ Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 year
 
 *1,900 years ago · [Varagne](varagne-the-villages.md)*
 
-The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at the great lake, made the price of bread. Its lord Estevar used this price to make the other cities of the west obey, one after the other. He became the first king, and the kingdom took his name. For 300 years, Estevarre went from [Benarve](benarve.md) at the crevices to the great lake, with a guarded road to the far range.
+The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at the great lake, made the price of bread. Its lord Estevar used this price to make the other cities of the west obey, one after the other. He became the first king, and the kingdom took his name. He put a sand bar over his [coat of arms](coats-of-arms.md), and each city that obeyed had to add it. For 300 years, Estevarre went from [Benarve](benarve.md) at the crevices to the great lake, with a guarded road to the far range.
 
 **Still there today:** The council hall of Solvano is far too large for the council. One seat in it stays empty, and nobody agrees who may sit there.
 
@@ -49,7 +49,7 @@ No army could carry its food over the passes of the far range, at [Cadorle](cado
 
 *1,700 years ago · [Varagne](varagne-the-villages.md)*
 
-The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. The heirs of Estevar wanted to march on to the east. About 1,700 years ago, they moved there. Their new palace stood in [Vauquet](vauquet.md), in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
+The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. The heirs of Estevar wanted to march on to the east. About 1,700 years ago, they moved there. A king married the heir of [Vauquet](vauquet.md), and the new palace stood there, in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
 
 | Solvano, the start | Vauquet, the palace | Campouvre, the army |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ The orders took all their knights to the crevices, to keep the roads closed. Nob
 
 Estevarre wanted its own gate at the crevices and its own metal. All orders closed their roads to the west together, and the orders at the volcanoes let no hard metal pass to the far range. It is the only time that they ever acted together. Two weak orders, Nerodan and Tarvudan, joined to become [Galbrond](galbrond.md).
 
-The west has no hard metal, so the king could not replace his weapons and tools. No stones came for the fields, so the harvests became small. The cities near the crevices made their own peace, to sell their grain again. About 1,600 years ago, Estevarre broke.
+The west has no hard metal, so the king could not replace his weapons and tools. No stones came for the fields, so the harvests became small. The cities near the crevices made their own peace, to sell their grain again. About 1,600 years ago, Estevarre broke. The cities broke the bar on their coats of arms too, but they kept it.
 
 ### The ruins of Estevarre
 

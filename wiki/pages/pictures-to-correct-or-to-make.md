@@ -30,6 +30,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ## To make
 
+### All coats of arms
+- **What they look like:** the page [Coats of arms](coats-of-arms.md) gives the sign and the colors of all 54.
+- **Where:** they replace the older pictures on the pages of the places, the companies and the orders.
+
 ### The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.

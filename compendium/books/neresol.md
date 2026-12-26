@@ -103,4 +103,4 @@ Strong springs push out of the ground, and behind the last house the dry land st
 
 ![The arms of Gadolz](../pictures/06-the-places/gadolz.webp "right small")
 
-A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. One family owns the spring, rules the town and sells the water dear. The people cut salt and trade it for grain.
+A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. One family owns the spring, rules the town and sells the water dear. It is related to the house of Orella in [Cadorle](varagne.md#cadorle). The people cut salt and trade it for grain.

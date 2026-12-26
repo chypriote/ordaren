@@ -1,0 +1,135 @@
+---
+kind: section
+status: decided
+tags: [the-regions-of-the-ondavan]
+aliases: ["Coats of arms"]
+---
+
+# Coats of arms
+
+[Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
+
+A coat of arms says who holds a place, and often how the owner got it. This page gives the coats of today. **The pictures on the other pages still show older designs.** Nico makes new ones.
+
+The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to design one.
+
+## How coats changed
+
+| When | Who | What changed |
+| --- | --- | --- |
+| 1,900 years ago | The kings of Estevarre | Lord Estevar had the rays of [Solvano](solvano.md). As king, he put a whole sand bar over them. Each city that obeyed had to add the same bar. Dark blue was the color of the kings |
+| 1,700 years ago | [Vauquet](vauquet.md) | A king married the heir of the old family. The city has worn half of the coat of the kings since then |
+| 1,600 years ago | The cities of [Varagne](varagne-the-cities.md) | The kingdom broke, so the cities broke the bar. They kept it |
+| 170 years ago | The lords of the [coast](tranelle-the-coast.md) | After the [closed Mere](the-long-peace.md#the-closed-mere), each lord added the square of the protector |
+| About 150 years ago | [Vetroner](vetroner.md) | A younger child of [Graddon](graddon.md) took the land. The border is the sign of a younger branch |
+| 120 years ago | [Zommar](zommar.md) | After the [great shaking](living-memory.md#the-great-shaking), the people chose their council. They kept the four corners of the nobles, but changed the purple to the black of the old lava |
+| 100 to 30 years ago | [Dolaqua](tranelle-the-companies-of-mirova.md) | They left [Timpoz](timpoz.md) and turned its colors around |
+| About 60 years ago | [Coflens](coflens.md) | A wedding with [Narmay](narmay.md). The half of Narmay is a claim to the fields between the rivers |
+| About 40 years ago | [Gadolz](gadolz.md) | A wedding with the house of Orella in [Cadorle](cadorle.md) |
+| The last 30 years | [Senzasa](tranelle-the-companies-of-mirova.md) | Soldiers of Narmay and Coflens left without pay, and kept both colors |
+
+The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. [Ambrast](ambrast.md) and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The quarters of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
+
+## The shore of the Mere
+
+The corner square has the color of the protector.
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| [Selmarc](selmarc.md) | White [Lontavel](lontavel.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
+| [Malfan](malfan.md) | Silver grey [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
+| [Tendelo](tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
+| [Bostre](bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
+| [Caldrun](caldrun.md) | Dark blue upright cross on white, orange square | Two roads meet the water |
+| [Tagnova](tagnova.md) | Two crossed silver grey axes on green, orange square | A young town of wood cutters |
+
+## Duchies and counties
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| [Valmor](valmor.md) | Two crossed silver grey bands on purple | Many roads meet in the town |
+| [Vassarn](vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
+| [Foscar](foscar.md) | Black [Fiamavel](fiamavel.md) on sand | It carries fire over the dry grass of the burnt woodland |
+| [Ferrun](ferrun.md) | Silver grey steel fist on red | The duke holds the ore |
+| [Narmay](narmay.md) | White upright band on sky blue | The Vell between its two banks |
+| [Coflens](coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |
+| [Boccalt](boccalt.md) | Black cave on orange | The water comes out of the ring hills |
+| [Lirost](lirost.md) | White tower on dark blue | The old fortress of Lirovast |
+| [Graddon](graddon.md) | Black and red stripes across | The steps of old lava |
+| [Vetroner](vetroner.md) | Three black blades of glass on red, black border | Black glass, and a younger branch of Graddon |
+| [Timpoz](timpoz.md) | Wine red peak on orange | The red hills behind the last wells |
+
+## Companies of Mirova
+
+They have banners.
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| Senzasa | White [Morvalba](morvalba.md) on sky blue and green | The colors of the two dukes who did not pay |
+| Scannari | Green and sand upright stripes | The reeds |
+| Dolaqua | Orange drop on wine red | Their wells, in the colors of Timpoz |
+| Malisti | Silver grey hook on black | Their fights on the rafts |
+
+## Cities of Varagne
+
+All have the broken sand bar of the kings on top.
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| [Solvano](solvano.md) | Dark blue and white rays | Many rivers run into one lake |
+| [Durrive](durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
+| [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | The kings married into the old family of the valley |
+| [Labrig](labrig.md) | Black lightning on sky blue | The storms of the great lake |
+| [Campouvre](campouvre.md) | Two crossed black swords on red | The army of the kings |
+| [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
+| [Maigel](maigel.md) | White band like a V, on green | The deep valley |
+| [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The way out of the crevices |
+
+## Cities of Neresol
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| [Bandur](bandur.md) | Orange low giant on brown | The giant stands very low here |
+| [Galzot](galzot.md) | Sky blue [Orzina](orzina.md) on black | Grain on old black soil |
+| [Zommar](zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
+| [Girest](girest.md) | White volcano with a drop, on green | Dead cones that hold water |
+| [Mezzau](mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |
+| [Ruvalda](ruvalda.md) | White ear of grain on orange | The harvest of the river |
+| [Bevvig](bevvig.md) | Sky blue and white arcs | The strong springs |
+
+## Families of small towns, and Fierpel
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| [Permol](permol.md) | Red slanted band on silver grey | The vein of metal in the old rock |
+| [Cadorle](cadorle.md) | Two white mountains on black | The main pass |
+| [Bangald](bangald.md) | Black head of the [Caldorso](caldorso.md) on orange | An animal that feels heat, on warm ground |
+| [Gadolz](gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
+| [Fierpel](fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
+
+## Knight orders
+
+Only the orders have a helmet and a crest above the shield.
+
+| Order | Shield | Crest |
+| --- | --- | --- |
+| [Severast](severast.md) | Left half of a sand star on red | Sword with the whole star |
+| [Nagarast](nagarast.md) | Right half of a silver grey star on black | The same sword, dull |
+| [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
+| [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
+| [Tessalorn](tessalorn.md) | Black hammer on silver grey | Stone hammer |
+| [Ambrast](ambrast.md) | White star with four rays on dark blue | Lantern |
+| [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
+| [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |
+
+## The five first orders
+
+They are gone. Their crest shows the same sign as the shield, but the crest of Arborun is a branch.
+
+| Order | Shield |
+| --- | --- |
+| Arborun | Sand tree on green |
+| Ignarun | Orange flame on wine red |
+| Terradur | Sand mountain in three layers, on brown |
+| Ferrudan | Black sword on silver grey |
+| Waturun | Sky blue wave on black |

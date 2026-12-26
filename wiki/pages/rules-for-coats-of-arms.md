@@ -11,7 +11,7 @@ aliases: ["Rules for coats of arms"]
 
 Nico makes the pictures. This page tells how to write a prompt that works the first time. The page [What a writer must know about the regions](what-a-writer-must-know-about-the-regions.md) says who has a coat of arms.
 
-**All coats of arms will be made again** with these rules. The pictures of today stay on the pages until the new ones arrive.
+The page [Coats of arms](coats-of-arms.md) lists the design of each coat. **Nico makes all pictures again** with these rules. The older pictures stay on the pages until the new ones arrive.
 
 ## Colors
 
