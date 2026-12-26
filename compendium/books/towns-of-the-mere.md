@@ -16,7 +16,7 @@ The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so 
 
 The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
 
-A small worm eats the stilts, so no house is old and every family helps with the repairs. Wooden roads on stilts join the towns, and nobody owns them. If somebody breaks one, all the towns join against them.
+A small worm eats the stilts, so no house is old and every family helps with the repairs. Wooden roads on stilts join the towns, and floating paths join some of the islands. Nobody owns them. If somebody breaks one, all the towns join against them.
 
 ## On the islands
 
@@ -26,11 +26,11 @@ Families that followed the tide built the first huts here. The island is small, 
 
 ### Madrel
 
-Black rocks to the north-west break the waves, so rafts are safe here at high tide. From here, the rafts go to Selmarc and Bomola. The people fish and dry water moss on their roofs. They sell both on the shore and bring back grain.
+Black rocks to the north-west break the waves, so rafts are safe here at high tide. From here, the rafts go to Selmarc and Bomola. The people fish and dry water moss on their roofs. They sell both on the shore and bring back grain. A floating path goes to the villages on the island beside it.
 
 ### Porzate
 
-Porzate lies between the deep water and the east shore, beside a small island. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore.
+Porzate lies between the deep water and the east shore, beside a small island. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore. If you do not like rafts, a floating path also goes to Caldrun, 16 days on foot.
 
 ## On the shore
 
@@ -58,7 +58,7 @@ The mud is wider here than in any other place, and its stones carry water moss. 
 
 ![The arms of Tendelo](../pictures/drawings/tendelo-arms.webp "right small")
 
-The landing place closest to the mines in the west. Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here.
+The landing place closest to the mines in the west. Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here. Two floating paths go to the islands off the shore.
 
 ### Bostre
 

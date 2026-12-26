@@ -26,7 +26,7 @@ Around the Mere, a village belongs to the nearest lord who can reach it. A duke 
 
 | Lord | Reach | Villages |
 | --- | --- | --- |
-| Dukes | 600 km, 20 days on foot | [Ferrun](ferrun.md) 72, [Foscar](foscar.md) 57, [Coflens](coflens.md) 38, [Narmay](narmay.md) 29 |
+| Dukes | 600 km, 20 days on foot | [Ferrun](ferrun.md) 72, [Foscar](foscar.md) 57, [Coflens](coflens.md) 38, [Narmay](narmay.md) 38 |
 | Counts | 300 km, 10 days | [Lirost](lirost.md) 28, [Boccalt](boccalt.md) 23, [Graddon](graddon.md) 19, [Valmor](valmor.md) 12, [Vassarn](vassarn.md) 11, [Timpoz](timpoz.md) 11, [Vetroner](vetroner.md) 3 |
 | Lords of the coast | 150 km, 5 days | [Malfan](malfan.md) 18, [Bostre](bostre.md) 17, [Tagnova](tagnova.md) 15, [Selmarc](selmarc.md) 14, [Caldrun](caldrun.md) 14, [Tendelo](tendelo.md) 9 |
 
