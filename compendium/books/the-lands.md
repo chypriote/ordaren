@@ -3,7 +3,7 @@ title: "The lands and the waters"
 subtitle: "Good ground in pieces, and much between them"
 ---
 
-![A giant tree alone in the grass, with the giant behind the clouds](../pictures/06-the-places/tornasel.jpg "opener")
+![Green and golden fields below the volcanoes](../pictures/02-the-lands-and-the-waters/the-volcanoes-and-the-farmlands.jpg "opener")
 
 A village needs water in all seasons, food, neighbours and a market that people can reach. Few places have all of them. So people live along the rivers and the shores, and a traveller can walk for many days between two good places and meet nobody. The rest is too dry, too cold, too salty or too dangerous.
 
@@ -80,8 +80,6 @@ All rivers of the western valleys end in one lake, and no river leaves it. When 
 A long line of volcanoes, with black fields of sharp lava and round lakes between them. Some lakes are hot or full of acid, with yellow, orange and green rings around them. The ground shakes often. Farther south the volcanoes become lower and older, until they stand cold in the Dry Sea.
 
 ### The farm valleys
-
-![Green and golden fields below the volcanoes](../pictures/02-the-lands-and-the-waters/the-volcanoes-and-the-farmlands.jpg "wide")
 
 Very old lava became deep, black soil, and the wind blows the ash away to the north, so the sky is clear. Most people of the world live in these valleys and in those of the west. But the fields are only narrow strips next to the villages. After the last field come reeds, small trees and grass, and the next village is more than a day away. The soil there is as good, and there are not enough hands to work it.
 
