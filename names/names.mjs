@@ -13,7 +13,7 @@ import { nearestRegions, positionOf } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 // The year of today, counted from the first book of the orders. sounds.mjs counts in years ago.
-const TODAY = 1000;
+const TODAY = 1041;
 
 const MIXED = 0.15;
 // Names cross the borders since the lines of watch became trade roads. A name then goes about 1 km farther each year,

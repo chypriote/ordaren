@@ -41,7 +41,7 @@ A year has a hundred long days and two halves. When the north is warm, the south
 
 In the middle of the world people notice little of this. The Mere and the farm valleys bring in two harvests in each year.
 
-This is the year 1,000. The schools count from the first book of the knight orders, and everybody uses their count. Older years count back from it: the first king of the west began to rule in the year 900 before the Book.
+This is the year 1,041. The schools count from the first book of the knight orders, and everybody uses their count. Older years count back from it: the first king of the west began to rule about 900 years before the Book.
 
 ## The dark noon
 
