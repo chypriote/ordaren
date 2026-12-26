@@ -4,4 +4,4 @@ Throwaway code for the ticket "Do the rules give a believable hundred years?" (i
 
 - `node build.mjs` writes `hundred-years.html`. Open that file in a browser and read the stories.
 - `node run.mjs 1 7 2` prints the important events of century 7. `node run.mjs 200` prints what 200 centuries have in common.
-- `rules.mjs` holds the causes. `stories.mjs` holds magic, sicknesses, fights and the great stories. `data.mjs` reads `wiki/numbers/`.
+- `rules.mjs` holds the causes. `stories.mjs` holds magic, sicknesses and fights. `epics.mjs` holds the great stories, and who stands next to whom. `data.mjs` reads `wiki/numbers/`.
