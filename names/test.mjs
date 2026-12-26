@@ -1,0 +1,37 @@
+// node --test names/test.mjs
+import { readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { BIG_NAMES } from './big-names.mjs';
+import { mix } from './names.mjs';
+import { wear } from './sounds.mjs';
+
+const wiki = new URL('../wiki/pages/', import.meta.url);
+const today = Object.entries(BIG_NAMES).flatMap(([where, lists]) =>
+  Object.values(lists).flat().map((old) => ({ where, name: wear(old, where, 0) })));
+
+test('the names agree with the decided names of the past', () => {
+  for (const hero of ['Severo', 'Belisa', 'Galbren']) assert.equal(wear(hero, 'tranelle', 4500), hero);
+  assert.equal(wear('Ambarui', 'olmiri', 4500), 'Ambarui');
+  assert.equal(wear('Nagare', 'sorenai', 4500), 'Nagare');
+  assert.equal(wear('Estevaro', 'varagne', 1900), 'Estevar');
+});
+
+test('the names of today follow the rules for names', () => {
+  const places = new Set(readdirSync(wiki).map((file) => file.replace('.md', '')));
+  for (const { where, name } of today) {
+    assert.doesNotMatch(name, where === 'sorenai' ? /k/i : /[kh]/i);
+    if (where !== 'sorenai') assert.ok(name.match(/[aeiou]+/gi).length <= 3, `${name} is too long`);
+    assert.ok(!places.has(name.toLowerCase()), `${name} is the name of something else`);
+  }
+});
+
+test('a mixed name takes the start of one name and the end of the other', () => {
+  assert.equal(mix('Belisa', 'Orella'), 'Belella');
+  assert.equal(mix('Pasquale', 'Galbren'), 'Pasen');
+});
+
+test('the wiki page lists every name of today', () => {
+  const page = readFileSync(new URL('names-of-people.md', wiki), 'utf8');
+  for (const { name } of today) assert.match(page, new RegExp(`\\b${name}\\b`));
+});

@@ -19,3 +19,5 @@ aliases: ["Rules for names"]
 8. The name of a hero does not show the people or the element. The name of an order does not say what the order does.
 9. A name of money must not mean "useless".
 10. Give important places different first letters.
+
+The page [Names of people](names-of-people.md) tells how a person gets a name.

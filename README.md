@@ -8,6 +8,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 | [`compendium/`](compendium/README.md) | The illustrated book of the world, with a small website | Players |
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
+| [`names/`](names/README.md) | The name generator for people | The DM |
 
 The living 2D world gets its own folder, `world/`, when the work on it starts.
 
