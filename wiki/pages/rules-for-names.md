@@ -9,7 +9,7 @@ aliases: ["Rules for names"]
 
 [Chapter 17: Names: rules and meanings](../chapters/17-names-rules-and-meanings.md)
 
-1. Soft, invented words of two or three syllables that are easy to remember. [Sorenai](sorenai.md) names are longer, and names from the ash waste can have one syllable. No K. Use H only in "shon" and in the letters "sh".
+1. Soft, invented words of two or three syllables that are easy to remember. [Sorenai](sorenai.md) names are longer, and names from the ash waste can have one syllable. No K. The sounds "sh" and "ch" belong to the Sorenai: their clans, their places and the animals that they named, such as [Chirine](chirine.md) and [Michirune](michirune.md). The only other word with an H is "shon", the road.
 2. A name does not explain itself. It is not close to an existing name.
 3. No name starts with "The". [The Mere](the-mere.md) is the only exception. The lands (biomes) have plain labels and no names.
 4. A place name starts as plain words that the first people said about the place: a job, a danger, a joke, an insult, a founder, a number, a mother town, or words of another people. Then many mouths make it shorter, until most people do not know the first meaning. Nico's example: "coastal village" becomes "Kostvan", and then something else.
