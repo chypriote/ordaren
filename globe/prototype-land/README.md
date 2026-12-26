@@ -8,6 +8,6 @@ It shows five places, each a piece of 640 km cut out of the globe: crevices, a v
 
 - **From the globe** (`extract.py` makes `spots.js`): heights each 10 km, kinds of land, shores, forests, lake levels, rivers, roads, villages, volcanoes.
 - **Invented by code** (`land.js`): all that is smaller. The same place always gives the same ground.
-- **Placeholders, not facts:** depth of the crevices and of the tide, shape of the volcano, lava, crystals, sacred tree, stilt houses, outpost, clothes.
+- **Placeholders, not facts:** shape of the volcano, lava, crystals, sacred tree, stilt houses, outpost, clothes.
 
 `three.min.js` is Three.js (MIT). `small.js` and `models.js` use helpers from Mossmere (MIT, see `MOSSMERE-LICENSE.txt`).
