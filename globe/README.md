@@ -41,4 +41,6 @@ Version 10 (2026-12-26): the corrections after the third review. It starts from 
 
 Version 11 (2026-12-26): more places with ore. Run `python3 v11.py` once on the files of version 10. It needs only the published page. It adds Rialta and its road, makes Caldrun a city on the river Brunn, adds nine farm villages and seven working places, moves Brascalon to the south bank of the river, and paints the fields, the houses and the wider river into `page/t`. It also makes the footpaths around the river again: each village takes the easiest way to a road, and uses the paths that are there already. Kind 14 is a mining village, 15 a melting place, 16 a wood landing.
 
+Version 11b (2026-12-26): the road from Rialta to Malfan. Run `python3 v11b.py` once on the files of version 11. It draws the road on the north bank of the river, and makes the footpaths beside it again, as version 11 does at the Brunn.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
