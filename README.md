@@ -5,7 +5,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 | Folder | What it is | For whom |
 | --- | --- | --- |
 | [`wiki/`](wiki/README.md) | Every decided fact, in plain Markdown | The DM only |
-| [`compendium/`](compendium/README.md) | The world as the people who live there tell it, with a small website | Players |
+| [`compendium/`](compendium/README.md) | The illustrated book of the world, with a small website | Players |
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
 
@@ -19,11 +19,12 @@ Each change on `main` goes online at https://chypriote.github.io/ordaren/, with 
 
 ## Which text wins
 
-The wiki decides. The people in the compendium can be wrong, and often they are. When a fact in the wiki changes, check if somebody in the compendium can see the change, and check the globe and the map too.
+The wiki decides. When a fact in the wiki changes, change it in the compendium too if players can read it there, and check the globe and the map.
 
 ## How to write for the compendium
 
-- Somebody tells each part: a person with a trade and a home, such as a carrier or an innkeeper. Do not give the person a name.
-- They tell only what they see, hear, smell, pay for or were told. They do not know the reason.
-- They can believe something false. Do not correct it in the compendium.
+- Write it like an encyclopedia: short entries, facts first, and a drawing next to its text.
+- Tell only what people can see, visit, pay for or ask about. If nobody in the world knows the reason, leave the reason out.
+- What the text says is true. A wrong belief stands only in a quote, or after "people say".
+- Put a quote on a page that deserves one, not on every page. A person with a trade and a home says it, such as an innkeeper from Mondorm. Do not give the person a name.
 - Some things must never appear there: the true names, the pictures and the facts of the seven huge beasts, the hidden settlements and the clans of the Sorenai, the groves other than Fermafoi and Tornasel, how a great sword is made or dies, the dark cult among the priests, and what the stones really do.

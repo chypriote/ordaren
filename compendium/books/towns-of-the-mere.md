@@ -1,0 +1,76 @@
+---
+title: "Towns of the Mere"
+subtitle: "On stilts, between the mud and the water"
+---
+
+![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
+
+The [Mere](02-the-lands-and-the-waters.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Six stand on the shore, where the rafts meet the roads.
+
+> "When the water turns, I blow the horn, and everybody runs."
+> — a boy from Lumera, on tide watch
+
+## Between two tides
+
+![The Mere at low tide](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
+
+At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
+
+A small worm eats the stilts, so no house is old and every family helps with the repairs. Wooden roads on stilts join the towns, and nobody owns them. If somebody breaks one, all the towns join against them.
+
+## On the islands
+
+### Lumera
+
+Families that followed the tide built the first huts here. The island lies next to deep water, and only the deep water has fish that are safe to eat. Most families fish from rafts, also at night, with a lamp on each raft. You see the lights long before you see the town.
+
+### Madrel
+
+Black rocks on the north-west side break the waves, so rafts are safe here at high tide. The people fish and dry water moss on their roofs. They sell both on the shore and bring back grain.
+
+### Porzate
+
+Porzate lies between the deep water and the north shore. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore.
+
+## On the shore
+
+Each of these towns is two towns. The lord, the walls and the stores stand on firm ground, and that part sleeps at night. The rest stands on stilts, and it wakes when the tide lets the rafts go out.
+
+### Selmarc
+
+![The arms of Selmarc](../pictures/drawings/selmarc-arms.webp "left small")
+
+One of the oldest towns of the shore. Wood from the forest and rafts from the lake met here before there were walls. The old law court of the Mere stands at the top of the town. At the [dark noon](01-the-world.md#the-dark-noon), the lords of all the coast meet in it.
+
+### Tagnova
+
+![The arms of Tagnova](../pictures/06-the-places/tagnova.webp "right small")
+
+The wood harbour. A river brings the trunks from the [great forest](02-the-lands-and-the-waters.md#the-great-forest), and the rafts take them to every town on stilts. The city is young, and its wood is still yellow. Young [Olmiri](olmiri.md) come here to see the world. They do not like what they see in the harbour.
+
+### Maufan
+
+![The arms of Maufan](../pictures/06-the-places/maufan.webp "left small")
+
+The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Maufan kept it.
+
+### Tendelo
+
+![The arms of Tendelo](../pictures/drawings/tendelo-arms.webp "right small")
+
+The landing place closest to the mines in the west. Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here.
+
+### Bostre
+
+![The arms of Bostre](../pictures/06-the-places/bostre.webp "left small")
+
+The river Vell leaves the Mere here, through a narrow mouth. All rafts to the south must pass it, so the lord takes a toll. The current is strong. Most rafts take a guide from the town.
+
+> "Pay the toll, and do not argue in the current."
+> — a raft loader from Bostre
+
+### Caudrun
+
+![The arms of Caudrun](../pictures/06-the-places/caudrun.webp "right small")
+
+Two roads meet the water here. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food before you see the houses.
