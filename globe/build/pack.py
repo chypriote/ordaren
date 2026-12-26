@@ -1,6 +1,7 @@
 # Makes the web files: ground pictures (4 levels), heights, places.
-import patois, sys,json,numpy as np;from PIL import Image;from concurrent.futures import ThreadPoolExecutor as X
+import os,patois, sys,json,numpy as np;from PIL import Image;from concurrent.futures import ThreadPoolExecutor as X
 O='../g3/'
+K='old'  # ground pictures of the version before; used where raw/ has no picture or says that nothing changed
 def pics():
     from PIL import ImageDraw;from scipy import ndimage as nd
     b=np.load('base4096.npz');h=b['F'][0];wt=nd.gaussian_filter((b['mere']|b['mir']|b['rl']|b['fl']).astype('f4'),1);cl=np.maximum(np.cos(np.radians(90-(np.arange(2048)+.5)*180/2048)),.08)[:,None]
@@ -18,8 +19,12 @@ def pics():
                 d.line([((x+o+.5)*c-ox*S,(y+.5)*c-oy*S) for x,y in p[::2]],fill=int(255*min(1,k+wd[1]*.18)),width=2 if wd[1]<3 else 3)
         im.paste((58,108,122),(0,0),m.resize(im.size,Image.BOX));return im
     def one(a):
-        x,y=a;i=Image.open(f'raw/{x}_{y}.png');m=np.asarray(MI.resize((2048,2048),Image.BICUBIC,box=(64+x*512,y*512,576+x*512,512+y*512)))
-        i=Image.fromarray(np.clip(np.asarray(i,'f4')*m[...,None],0,255).astype('u1'));i.save(f'{O}t/3_{x}_{y}.webp',quality=74,method=4);return a,i.resize((1024,1024),Image.LANCZOS)
+        x,y=a
+        if not os.path.exists(f'raw/{x}_{y}.png'): i=Image.open(f'{K}/3_{x}_{y}.webp').convert('RGB');return a,i.resize((1024,1024),Image.LANCZOS)
+        i=Image.open(f'raw/{x}_{y}.png');al=i.getchannel(3) if i.mode=='RGBA' else None;i=i.convert('RGB');m=np.asarray(MI.resize((2048,2048),Image.BICUBIC,box=(64+x*512,y*512,576+x*512,512+y*512)))
+        i=Image.fromarray(np.clip(np.asarray(i,'f4')*m[...,None],0,255).astype('u1'))
+        if al: i=Image.composite(i,Image.open(f'{K}/3_{x}_{y}.webp').convert('RGB'),al)  # only the changed ground is new
+        i.save(f'{O}t/3_{x}_{y}.webp',quality=74,method=4);return a,i.resize((1024,1024),Image.LANCZOS)
     with X(4) as e: R=dict(e.map(one,[(x,y) for y in range(4) for x in range(8)]))
     L=Image.new('RGB',(8192,4096))
     for (x,y),i in R.items(): L.paste(i,(x*1024,y*1024))
@@ -69,8 +74,11 @@ def data():
     ('Rift lakes and crevices',[[-58,-6],[-107,36]],15,0,'The plates pull apart here. The ground broke in three directions: to the north, to the south, and to the west into the old shield. Separate lakes lie all over the land, between long ravines. Eight orders each hold one way through it, with small outposts on the rocks. Other paths have no guard. The orders keep each stone with a white core.',[['Lakes on this map',str(s['lakes'])]]+a('rift')),
     ('Volcanoes',[[62,14]],14,1.2,'The belt goes from the high range far into the Dry Sea. In the south, the volcanoes are extinct and lower.',[]),
     ('Lava fields',[[72,2]],13,1,'Black, young lava next to the volcanoes. Very old lava breaks down into rich, dark soil.',a('lava')),
-    ('East farm valleys',[[97,2]],14,0,'Old lava made the soil, and the rivers of the high range bring the water. Fields follow the rivers. People work the soil by hand, so they use less than 1% of it, and the rest stays wild.',[['All good farm soil',n(s['farm'])],['Part of the world',f"{s['farm']/s['total']*100:.0f}%"]]),
-    ('West farm valleys',[[-90,13]],12,1,'Dust and springs of the crevices made a deep soil. The first settlers who crossed the crevices came here, and Vallaro, Bonavo and Ventaro grew from their villages.',[['All good farm soil',n(s['farm'])]]),
+    ('East farm valleys',[[97,2]],14,0,'Old lava made the soil, and the rivers of the high range bring the water. The fields are only narrow strips next to the villages: people work the soil by hand, and one person can work about one hectare. The rest stays wild. Small trees grow in the wet valleys and reeds along the slow rivers. Grass stands between the rivers, and steppe where little rain falls.',[['Good soil, east and west',n(s['farm'])],['Part of the world',f"{s['farm']/s['total']*100:.0f}%"],['Fields','about 7,200 km²']]),
+    ('West farm valleys',[[-90,13]],12,1,'Dust and springs of the crevices made a deep soil. The first settlers who crossed the crevices came here, and Vallaro, Bonavo and Ventaro grew from their villages. Today, too, people work only the soil next to a village.',[['Good soil, east and west',n(s['farm'])],['Fields','about 7,200 km²']]),
+    ('Sunk rows', [[87.5, 11], [84.5, -7]], 10, 2.2, 'The good soil lies on very old lava, and long, empty tubes run through that lava. Where a roof fell in, water filled the hole. So a black, narrow swamp crosses the dry grass, a few steps wide and many kilometers long. Trees grow only down there, and their tops stand at the height of your feet. The ground next to it sounds hollow. No cart can cross it, so the paths go around.', []),
+    ('Walking meadow', [[-164.6, 11.2], [-155.6, -4.2]], 10, 2.2, 'No river leaves the great lake, so the water rises in each melt season. The grass at the river mouths does not drown. It lets go of the ground and floats, thick enough to carry a person and small trees. The wind moves it, so the path of last week can end in open water.', []),
+    ("King's ditches", [[-168.6, -3.1], [-163.4, -9.6], [-92, 8.6]], 10, 2.2, 'Estevarre dug ditches for many more fields than people work today. When the kingdom broke, nobody cleaned them, and the water came back. Now a swamp forest stands there. Its trees still follow the ditches in broken lines, with wild grain between them. Mill stones and door steps lie under the water.', []),
     ('Dead cones',[[106,25]],11,1.7,'An old line of volcanoes, cold for a very long time. Terraces go up their sides.',[]),
     ('Far range',[[168,-8],[156,33]],13,0,'Two plates met here and stopped. The mountains take the rain that comes from the great lake: woods on the west side, a dry basin on the other.',[]),
     ('Salt basin',[[143,-2]],12,1.2,'No river leaves this basin, so the water dries and the salt stays. It lies behind the far range, where little rain comes.',[]),
@@ -87,7 +95,7 @@ def data():
     AB=f"""<button class="x" aria-label="Close" onclick="document.getElementById('about').click()">×</button><h2>About this map</h2><p class="kind">The whole globe at true scale</p>
 <p>Ordaren is about 6,400 km across and 20,000 km around. The globe shows shapes and sizes as they are. The flat map is an Equal Earth map: areas are true, and shapes near the poles are not.</p><p>Longitude 0° looks at the giant. The dashed line is the border between the near face and the far face.</p>
 <h3>Decided</h3><ul><li>The size: 20,000 km around, 6,400 km across</li><li>The large lands and why they are there</li><li>The west was one kingdom, Estevarre, until the orders broke it 1,600 years ago</li><li>The orders guard only the dangerous stages of the roads</li><li>Each order has a stronghold on the east edge of the crevices</li><li>The Ondavan live in four zones, and each one has its own accent and money</li><li>The names and positions of all places, and the life of each town</li><li>The history behind the map, and its dates</li><li>Inns stand on the roads. Villages stand away from them, only where people can live</li><li>All shapes, heights, rivers, roads, paths and villages</li><li>About 2.25 million people live on Ordaren. A normal village has about 500</li></ul>
-<h3>How the ground was made</h3><p>A model builds the land from its causes: impacts, colliding plates, a rift, a volcano belt and a dead sea. Then rain and rivers cut the valleys. Roads take the easiest ground between their places. Each piece of land gets a value for water, food, work, danger and the way to the next market. People live only where this value is high. Tap empty land to read why nobody lives there. Inns stand at water, a pass or a busy part of a road. Fields follow the rivers.</p>"""
+<h3>How the ground was made</h3><p>A model builds the land from its causes: impacts, colliding plates, a rift, a volcano belt and a dead sea. Then rain and rivers cut the valleys. Roads take the easiest ground between their places. Each piece of land gets a value for water, food, work, danger and the way to the next market. People live only where this value is high. Tap empty land to read why nobody lives there. Inns stand at water, a pass or a busy part of a road. Fields lie next to the villages, and the map draws them larger than they are.</p>"""
     J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     open(O+'data.js','w').write(patois.say('// Made by pack.py. Do not edit.\nconst PLACES='+J(j['places'])+';\nconst ROADS='+J(j['roads'])+';\nconst VILLAGES='+J([[round(a*20),round(b*20),t] for a,b,t in j['vil']])+';\nconst PATHS='+J(dl(j['fp']))+';\nconst LANDS='+J(L)+';\nconst RIVERS='+J(V)+';\nconst ABOUT='+J(AB)+';\n'));print(T)
 if 'data' in sys.argv: data()

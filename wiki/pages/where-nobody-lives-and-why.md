@@ -13,6 +13,7 @@ A village needs five things: water in all seasons, food or work, safety, neighbo
 
 - **Coast along the Dry Sea:** The wind brings salt. It kills the fields and makes the wells bitter.
 - **Grass far from the large rivers:** The small rivers run only in the melt season, so there is no water for the rest of the year.
+- **Good soil far from a village:** There are too few hands to work it. A new field needs ditches, a mill and years of work. The page [The wild land of the farm valleys](the-wild-land-of-the-farm-valleys.md) tells what grows there.
 - **Strip below the high range:** The ground is frozen for half of the year, and then the melting snow floods it. People also say that it brings bad luck.
 - **Great forest:** The [Olmiri](olmiri.md) hold it, and other people do not go in.
 - **Middle of the far forests:** No light reaches the ground, so no food grows.

@@ -43,7 +43,7 @@ Only one group ever killed a beast. It was the eighth of the huge beasts, the We
 
 Three of them were [Ondavan](ondavan.md): Severo, Belisa and Galbren. Ambarui was an Olmiri, and Doromaru was a [Sorenai](sorenai.md). They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Doromaru fire, Belisa earth, Ambarui metal and Galbren water.
 
-They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [Valmor](valmor.md). It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies deep below the market, and nobody knows it. Later, five orders took the names of the heroes. They are [Severast](severast.md), Belisond, [Galbrond](galbrond.md), [Ambrast](ambrast.md) and [Dolmarast](dolmarast.md).
+They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [Valmor](valmor.md). It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies whole below the market, and nobody knows it. Later, five orders took the names of the heroes. They are [Severast](severast.md), Belisond, [Galbrond](galbrond.md), [Ambrast](ambrast.md) and [Dolmarast](dolmarast.md).
 
 **What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
 

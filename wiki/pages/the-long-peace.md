@@ -63,7 +63,7 @@ Until then, some clans still came to [Porsenza](porsenza.md) to sell salt and th
 
 ## The closed [Mere](the-mere.md) (230 to 170 years ago)
 
-About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to [Nemuriz](nemuriz.md), the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day.
+About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to [Nemuriz](nemuriz.md), the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day, and the page [How the Sorenai stay hidden](how-the-sorenai-stay-hidden.md) tells how.
 
 At the Mere, cheap grain from Varagne had fed the shores for two generations. There were more people, more stilts and more rafts than ever, but not more fish. The lords of the coast sent their fighters to take the deep places from the fishing families.
 

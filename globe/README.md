@@ -27,6 +27,8 @@ Version 5 (2026-12-25): each order has a stronghold on the east edge of the crev
 
 Version 6 (2026-12-25): fallen kingdom. 5 farm cities, 5 volcano towns, 6 ruins (type 'fall').
 
+Version 7 (2026-12-26): people work only the soil next to their villages. wild.py paints the fields (larger than true, so that you can see them), the woods, the steppe, the reed marsh and the three strange places on the good soil. final.py also writes which ground changed, and pack.py takes all other ground from the pictures of the version before: copy `page/t` to `build/old` before you run it. base4096.npz is not in the repository. Make it again with the order of version 4, but keep rivers.json.
+
 Names: places.py and towns.py keep the first spelling (Bonavo) as the key. build/patois.py replaces it with the accepted name from /mnt/project-files/names/places-names.json when pack.py writes data.js.
 
 Ladrashon (accepted 2026-12-26): build/ladrashon.json holds the line and the text; places.py adds it to the roads. A road can have a text "d", which its card shows. Two outposts (kind 11) on it are added by hand in places.json.

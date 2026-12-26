@@ -1,0 +1,33 @@
+---
+kind: section
+status: decided
+tags: [the-lands-and-the-waters]
+aliases: ["The wild land of the farm valleys"]
+---
+
+# The wild land of the farm valleys
+
+[Chapter 4: The lands and the waters](../chapters/04-the-lands-and-the-waters.md)
+
+People work only the good soil next to their villages, about one part in a thousand. There are too few hands for more, and a new field needs ditches, a mill and years of work. So the next farm village is usually 40 to 50 km away, more than a day of walking. A traveller sees a narrow strip of fields, then wild land for a day, then the next strip.
+
+The water decides what grows there:
+
+- **Woods of small trees** in the wet valleys and along the rivers. They give fuel and poles, but no beams, so large wood still comes from the [great forest](the-great-forest.md). Near a village, people cut the wood long ago.
+- **Grass** between the rivers, with deep roots.
+- **Steppe** where little rain falls.
+- **Reed marsh and wet meadows** where a river is slow.
+
+## Three strange places
+
+### The sunk rows
+
+East, near the volcanoes. The good soil lies on very old lava, and long, empty tubes run through that lava. Where a roof fell in, water filled the hole. So a black, narrow swamp crosses the dry grass, a few steps wide and many kilometers long. Trees grow only down there, and their tops stand at the height of your feet. The ground next to it sounds hollow. No cart can cross it, so the paths go around.
+
+### The walking meadow
+
+At the river mouths of the great lake, near [Solvano](solvano.md). No river leaves this lake, so the water rises in each melt season. The grass there does not drown. It lets go of the ground and floats, thick enough to carry a person and small trees. The wind moves it, so the path of last week can end in open water.
+
+### The king's ditches
+
+West, in [Varagne](varagne-the-villages.md). Estevarre dug ditches for many more fields than people work today. When the kingdom broke, nobody cleaned them, and the water came back. Now a swamp forest stands there. Its trees still follow the ditches in broken lines, with wild grain between them. Mill stones and door steps lie under the water.

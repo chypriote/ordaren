@@ -22,20 +22,19 @@ The nine corrected pictures are on the pages of their subjects, and so are all o
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
 - **[Selmarc](selmarc.md) and [Tendelo](tendelo.md):** the corner square is red for [Foscar](foscar.md) and gold for [Ferrun](ferrun.md), without the black of their shields.
 - **[Durrive](durrive.md) and [Labrig](labrig.md):** both have the broken gold bar of [Varagne](varagne-the-villages.md).
+- **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 
 ## To make
 
-### 1. The Weight (true name Orgomur)
-- **What it is:** the eighth huge beast, the only one that people ever killed. The bestiary has a text for it, but no picture.
-- **Decided:** it was born as the same animal as the others: pale, no eyes, six legs. Near it, everything became heavy. Arrows fell to the ground, and armor held the knights down where they stood. It pressed a wide, round hollow into the ground.
-- **The look (proposal):** low and very wide, with six thick legs that sink into the ground. The land bends down below it like cloth below a stone. Around it, everything points down: grass lies flat, arrows stand in the ground in a ring, and knights kneel in their armor and cannot rise.
-- **Where:** the land west of the [Mere](the-mere.md), with groups of trees and rings of old, broken hills. The giant planet stands in the sky.
-- **Style and size:** the same dark ink and pale paper as the other seven, about 2000 x 850.
-
-### 2. The second moon
+### 1. The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.
 - **Use:** no picture of its own is necessary. Add it when you make a new landscape of the near face.
+
+### 2. The three strange places of the farm valleys
+- **What they look like:** the sunk rows, the walking meadow and the king's ditches, on the page [The wild land of the farm valleys](the-wild-land-of-the-farm-valleys.md).
+- **Where:** the far face, so there is no giant in the sky.
+- **Style and size:** as the pictures of the lands in chapter 4.
 
 ## Optional
 

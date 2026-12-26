@@ -25,6 +25,7 @@
   - [Garaneshi](../pages/garaneshi.md): Sorenai clan
   - [Yunoranshi](../pages/yunoranshi.md): Sorenai clan
   - [Oruneshi](../pages/oruneshi.md): Sorenai clan
+- [How the Sorenai stay hidden](../pages/how-the-sorenai-stay-hidden.md)
 - [Ondavan](../pages/ondavan.md)
 - [How many people live there](../pages/how-many-people-live-there.md)
 - [How the peoples live together](../pages/how-the-peoples-live-together.md)
