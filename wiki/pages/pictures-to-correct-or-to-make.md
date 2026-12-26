@@ -20,7 +20,6 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
-- **[Coats of arms](coats-of-arms.md):** all 54 are new. Still different: the signs of [Valmor](valmor.md), [Malfan](malfan.md), [Tagnova](tagnova.md) and [Ferrun](ferrun.md) are white, not silver grey. The fist of Ferrun is a bare hand, not steel. The giant of [Bandur](bandur.md) has no bands. The gap in the bar of [Vauquet](vauquet.md) is closed.
 - **[Tessalorn](tessalorn.md), [Ambrast](ambrast.md) and [Quintavorn](quintavorn.md):** the arms are new. Still different: the line symbol and the drawing of the knight have the older sign.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
