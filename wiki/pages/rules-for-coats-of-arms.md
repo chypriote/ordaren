@@ -11,6 +11,8 @@ aliases: ["Rules for coats of arms"]
 
 Nico makes the pictures. This page tells how to write a prompt that works the first time. The page [What a writer must know about the regions](what-a-writer-must-know-about-the-regions.md) says who has a coat of arms.
 
+**(proposal)** Nico did not accept these rules yet, and the heraldry of Ordaren is still in work. Decided are the marks of the owners on the pictures that exist, no daily objects for a lord, and no animals of Earth: an animal on a shield is a simple picture of an animal of Ordaren, mostly a noble one or a hunter at the top.
+
 ## The design
 
 1. **Ask what the owner holds.** It can be a pass, a spring, a river or good soil. The sign shows this as power over something. The page of the place gives the answer.
@@ -42,13 +44,13 @@ In the middle, very large: [the sign].
 [A second, small sign and its place, or nothing.]
 [The line of the owner.]
 Only these colors: [four at most].
-No crown, helmet, ribbon, animal, person, text, border or shadow. Portrait format 2:3.
+No crown, helmet, ribbon, person, text, border or shadow. Portrait format 2:3.
 ```
 
 - **Describe shapes, not meanings.** Write "a thick, smooth black ring" and not "a fortress wall seen from above".
 - **Say where each shape starts, where it ends and what it touches.**
 - **Do not depend on a number above five.** The tool drew twelve battlements for eight.
-- **Give one design and one prompt.** Say in one line what the sign means, so that Nico can refuse it before the picture exists.
+- **Ask before the prompt.** Tell Nico the sign, the colors and the pattern in one line. Write the prompt after the yes.
 
 **Example, [Gadolz](gadolz.md).** The family holds the only spring of the salt basin. Waves in a disc are an old sign for a spring, and the ring closes it.
 
@@ -58,7 +60,7 @@ Field: mustard yellow, with white diamonds in even rows.
 In the middle, very large: a round disc with broad wavy stripes from side to side, bright blue and white in turn. A thick, smooth black ring goes around the disc and touches it.
 No square in the corner, no wall and no bar along the top edge.
 Only these colors: mustard yellow, white, bright blue, black.
-No crown, helmet, ribbon, animal, person, text, border or shadow. Portrait format 2:3.
+No crown, helmet, ribbon, person, text, border or shadow. Portrait format 2:3.
 ```
 
 ## A correction
