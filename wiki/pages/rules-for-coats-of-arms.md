@@ -18,11 +18,11 @@ Nico makes the pictures. This page tells how to write a prompt that works the fi
 - **Light:** white, silver grey, sand, lilac.
 - **Dark:** black, dark blue, sky blue, green, red, wine red, purple, orange, brown.
 - **Contrast:** the sign must be clear from far away. A light and a dark color always work. Two dark colors also work when one is brighter, such as sky blue on dark blue, red on black or orange on wine red.
-- **White and sand:** use them only with a reason, such as snow, salt or dry grass. Most coats have two strong colors.
+- **White and sand:** do not use them too often. They fit snow, salt or dry grass.
 
 There is no gold: no region mines it, so sand takes its place.
 
-Two coats can have the same colors or the same pattern, most of all when the owners live near each other or have a common past. People also take the colors of their land. At the [Mere](the-mere.md), these are the blue of the water and the brown of the mud, and no town there has a white field. But this is never a fixed rule for a region: one or two neighbours always have other colors.
+Two coats can have the same colors or the same pattern, most of all when the owners live near each other or have a common past. People also take the colors of their land. At the [Mere](the-mere.md), these are the blue of the water and the brown of the mud, and no town there has a white field. This is not a fixed rule: a neighbour can have other colors.
 
 ## Marks with a meaning
 
