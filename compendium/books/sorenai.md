@@ -11,7 +11,7 @@ The Sorenai live in the south, in the salt and the stone of the [Dry Sea](the-la
 | --- | --- |
 | Home | The Dry Sea. One town, [Modorumi](mirova.md#modorumi), stands at the small sea |
 | Food | [Beans](plants-and-food.md#mamerai), [salt globes](plants-and-food.md#marumizai) and red shrimps |
-| Known for | They find the best magical stones |
+| Known for | They find the strongest magical stones |
 | Where you meet them | At Mirova, at the last wells, and in the crevices |
 
 > "They poured out a little water before they drank. I asked why. They said: for the sea."
@@ -43,9 +43,9 @@ In the north, a Sorenai hides the face and does not stay long. In an inn, everyb
 
 ## The slaves in the crevices
 
-Almost everybody who works on the walls of the crevices is a Sorenai, caught in the south and sold to a mine. The hunters start at [Timpoz](tranelle.md#timpoz) with nets and chains. They go farther each year, stay away longer and come back with fewer people.
+More than half of the people on the walls of the crevices are Sorenai, caught in the south and sold to a mine. Farmers whom a lord sold hang next to them, and free miners who hope for a good year. The hunters start at [Timpoz](tranelle.md#timpoz) with nets and chains. They go farther each year, stay away longer and come back with fewer people.
 
-A Sorenai looks into a stone and knows if it is good. Nobody else can do it so well, and the hunters do not know why. Without these slaves, few [stones](stones-and-magic.md) would come up.
+Anybody can find a [stone](stones-and-magic.md). But a Sorenai looks into it and knows if it is strong. Nobody else can do it so well, and the hunters do not know why. When fewer Sorenai come, the ropes do not stay empty, but fewer strong stones come up.
 
 > "I sell the rope, and I know who hangs on it. Do not ask me how I sleep."
 > — a rope maker from Salpian

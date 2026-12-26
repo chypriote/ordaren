@@ -69,7 +69,7 @@ For one white stone, miners bring up hundreds of colored ones. The orders sold t
 
 *300 to 230 years ago · [Sorenai](sorenai.md)*
 
-The mines needed many more people who could find stones. Before this, slave hunters were small groups. Now there were camps, prices and buyers, and [Timpoz](timpoz.md) became their base.
+The orders wanted white stones, and nobody sees the strongest stones so well as a Sorenai. Before this, slave hunters were small groups. Now there were camps, prices and buyers, and [Timpoz](timpoz.md) became their base.
 
 ## Nagarast loses its travellers
 
