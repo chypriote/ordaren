@@ -1,4 +1,4 @@
-# Makes data.js and img/ from the project files (fauna, codex, atlas, pictures). Run: python3 build.py
+# How data.js and img/ were first made, from project files with the old names. Do not run it again: change data.js by hand.
 import re,json,subprocess,os,glob
 from PIL import Image
 P='/mnt/project-files/'

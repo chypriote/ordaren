@@ -3,6 +3,7 @@ kind: order
 status: decided
 tags: [knight-order]
 aliases: ["Nagarast"]
+old: dolmarast
 ---
 
 # Nagarast

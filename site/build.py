@@ -90,10 +90,23 @@ def main():
         page = OUT / "wiki" / url
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(PAGE.format(title=html.escape(title[f]), up=up, root=up + "../", menu=menu, body=body), encoding="utf-8", newline="\n")
+        if "old" in names:
+            page.with_name(names["old"] + ".html").write_text(MOVED.format(to=page.name), encoding="utf-8", newline="\n")
         search.append([url, title[f], plain(own_text(text))])
     (OUT / "wiki" / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
     print(f"{len(files)} wiki pages in {OUT}")
 
+
+# The old address of a page that has a new name.
+MOVED = """<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>This page has a new name</title>
+<meta http-equiv="refresh" content="0; url={to}">
+<link rel="canonical" href="{to}">
+<p>This page has a new name: <a href="{to}">{to}</a></p>
+</html>
+"""
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">

@@ -3,6 +3,7 @@ kind: place
 status: decided
 tags: [place, varagne]
 aliases: ["Tabui"]
+old: tabuis
 ---
 
 # Tabui
