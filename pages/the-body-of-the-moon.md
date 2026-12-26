@@ -1,0 +1,24 @@
+---
+title: "The body of the moon"
+slug: the-body-of-the-moon
+kind: section
+chapter: the-world
+order: 6
+status: decided
+tags: [the-world]
+---
+
+| Subject | Fact |
+| --- | --- |
+| Kind | A moon of a giant planet. One face always looks at the giant |
+| Size | About 6,400 km across and 20,000 km around |
+| Surface | About a quarter of the surface of Earth |
+| Mass | About 15% of Earth, with a large core of metal |
+| Gravity | About 60% of ours |
+| Air | As thick as ours |
+| Long day | About four of our days: two of light and two of dark |
+| Year | 100 long days, 400 of our days |
+| Heat inside | The pull of the giant and of a second moon |
+| Second moon | It exists. Its look is (open) |
+
+The left and the right edge of a flat map join. The world has no single grassland and no single farmland.

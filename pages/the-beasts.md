@@ -1,0 +1,66 @@
+---
+title: "The beasts"
+slug: the-beasts
+kind: section
+chapter: history
+order: 28
+status: decided
+tags: [history]
+---
+
+*14,000 to 3,600 years ago*
+
+#### The wizards (14,000 to 10,000 years ago)
+
+Some people learned to use the magic that the storms bring from the north. They were the first wizards, and they founded schools in the middle of the peopled lands, in the east, where the sacred trees grow. In these schools they made the great swords, from a stone of the crevices and the wood of a sacred tree. Each sword cost a tree. The [[Olmiri]] never forgave this.
+
+The wizards used magic for thousands of years, and it built up in the land around their schools. In the ash waste, the huge beasts smelled it. A hunger for magic had always pulled them south, first to the ice and then to the crevices. Now they walked to the schools.
+
+For a long time, the beasts decided where people could live.
+
+**What nobody knows:** The stones did not call the beasts, because they grow deep in the crevices. The magic of the wizards did.
+
+**Still there today:** The land below the high range has good water and no old town. People say that this ground brings bad luck. The beasts came down there.
+
+10,000 years ago
+
+#### The watch (10,000 years ago)
+
+Five orders of knights were made to stop the beasts: Arborun, Ignarun, Terradur, Ferrudan and Waturun. Most of the beasts were in the crevices, and they came out on the east side, because the schools stood in the east. The west had only farmers. So the first knights stood on the east edge of the crevices, and the strongholds of the orders still stand there.
+
+The roads of today began as lines of watch. From a high edge, a guard could see a beast days before it came. Along each line stood shelters with a fire, to pass the warning on. Narrow mountain paths joined the fortresses, so that messengers never needed the open land. The strongest orders also built strongholds at the volcanoes, on the other side of the [[Mere]].
+
+The strongholds at the volcanoes were very far from the crevices, and this is how some orders broke. The east part made itself free, then came west and claimed its own place at the crevices. About 4,000 years ago, Sulvarun broke in this way. Its east part had become strong at the gate of [[Lacaten]]. It took the name [[Luctarond]], came west and built [[Falsariva]] next to [[Torlamp]], the stronghold of its sister order [[Belisond]].
+
+**Still there today:** The old shelters with good water are inns now. The others are ruins, so on empty land the next inn can be ten days away.
+
+**All the orders:** Chapter 9 shows which order came from which, over 10,000 years.
+
+#### [[The Cindeval]] (4,900 to 4,000 years ago)
+
+Only one group ever killed a beast. They were five knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
+
+Three of them were [[Ondavan]]: Severo, Belisa and Galbren. Ambarui was an Olmiri, and Doromaru was a [[Sorenai]]. They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Doromaru fire, Belisa earth, Ambarui metal and Galbren water.
+
+They killed the beast on the land west of the Mere, on its way from the crevices. Pilgrims came to see the place, and a city grew around it: [[Valmor]]. Later, five orders took the names of the heroes. They are [[Severast]], Belisond, [[Galbrond]], [[Ambrast]] and [[Dolmarast]].
+
+**What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
+
+**Still there today:** Recruits learn the names of the five heroes. Two of the names sound a little strange, and nobody asks why.
+
+#### The silence of the wizards (3,600 years ago)
+
+The wizards needed a very long time to understand what called the beasts. When they knew, they stopped their magic on purpose and hid the reason. They closed the schools. They burned the books about the making of swords, and locked away the books about casting.
+
+They kept only the exercises and called them traditions, because the world still needed knights who were strong enough to fight the beasts that roamed. But they did not teach the knights everything. So the power of the knights stayed low, and it did not draw the great beasts.
+
+Only the most powerful wizards knew the reason, and they kept it jealously. Over time, it was lost. This one decision explains much of today:
+
+- The schools became churches, and the priests do not know what their traditions are for.
+- No Ondavan can make a great sword.
+- The wizards who did not obey had to hide, and the last ones still do.
+- The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.
+
+**What nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
+
+**The danger:** A person who learns to cast magic from a forgotten book can start it all again. Many new great swords can do the same.

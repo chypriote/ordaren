@@ -1,0 +1,17 @@
+---
+title: "Rovali"
+slug: rovali
+subtitle: "edge bramble"
+kind: plant
+chapter: plants-food-and-spices
+parent: the-great-forest-2
+order: 237
+status: decided
+tags: [plant, the-great-forest]
+---
+
+*Bramble · Size not decided.* `edge-bramble`. Green. It grows at the edge of the forest near the grove [[Tornasel]], and is the first plant after a fire. Name: rovo, a bramble.
+
+- **Eaten by:** Not decided.
+- **People:** The [[Olmiri]] of Tornasel use its poison against wood cutters.
+- **Defence:** The thorns. They make a hand swell, so it cannot hold a tool for some days.
