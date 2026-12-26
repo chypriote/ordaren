@@ -21,12 +21,15 @@ Nico makes the pictures. This page tells how to write a prompt that works the fi
 
 There is no gold: no region mines it, so sand takes its place.
 
+Two coats can have the same colors or the same pattern, most of all when the owners live near each other or have a common past. People also take the colors of their land. At the [Mere](the-mere.md), these are the blue of the water and the brown of the mud.
+
 ## Marks with a meaning
 
 | Mark | Who has it | Line for the prompt |
 | --- | --- | --- |
 | Broken bar | An old city of [Estevarre](ruins-of-estevarre.md), in [Varagne](varagne-the-cities.md) | `Along the whole top edge, a sand bar with a broken gap in the middle.` |
 | Corner square | A town of the coast. It has the color of its protector | `In the top left corner, one plain [color] square, a quarter of the width.` |
+| Two coats side by side | A family after a wedding with another noble family. Cities and towns seldom have it | `The shield is divided down the middle. Left half: [the first coat]. Right half: [the second coat].` |
 | Border | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 
