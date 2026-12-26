@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 40px;color:var(--soft
 <script>
 {/*RULES*/
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),n=y=>Math.round(y).toLocaleString('en-US'),esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-let seed=1,level=2,R,extra=[];const base=[1,2,212,43,420,4,105,21,164,532,324,145],names={},name=(s,r)=>names[s]??=(r??simulate(D,s,{})).epics.map(e=>e.title).join('; ');
+let seed=1,level=2,R,extra=[];const base=[1,2,212,43,420,4,105,21,621,532,324,145],names={},name=(s,r)=>names[s]??=(r??simulate(D,s,{})).epics.map(e=>e.title).join('; ');
 const real=y=>{const d=(y-1041)*8.4/24;return d<1?'the first day':`day ${Math.round(d)}`};
 function seeds(){$('seeds').innerHTML=[...base,...extra].map((s,i)=>`<option value="${s}"${s===seed?' selected':''}>${i+1}. ${esc(name(s))}</option>`).join('')}
 function row(e){return `<article class="ev t${e.tier}"><time>${n(e.year)}<br>${e.half===1?'first':'second'} half</time><div><p>${esc(e.text)}</p><p class="why"><b>${esc(e.cause)}.</b> ${esc(e.why)}</p></div></article>`}
