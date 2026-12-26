@@ -36,7 +36,7 @@ All groves share one way of life, and a guest from another grove feels at home a
 
 The main food is the fruit of the [Olmari](12-plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
 
-The next grove is about a month away on foot. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
+The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch, and hold on with their hands, feet and tail. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
 
 ## The sacred tree
 
@@ -76,7 +76,7 @@ They also hunt the [Scorzi](13-animals.md#scorzi), but not for meat. It eats the
 
 ![Shade flowers, with their blue-black seeds](../pictures/12-plants-and-food/velluri.jpg "left medium")
 
-Young Olmiri walk to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](12-plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
+Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](12-plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
 
 ## The groves that strangers know
 

@@ -14,7 +14,7 @@ The [Mere](02-the-lands-and-the-waters.md#the-mere) is so wide that nobody sees 
 
 ![The Mere at low tide](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
 
-At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
+The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
 
 A small worm eats the stilts, so no house is old and every family helps with the repairs. Wooden roads on stilts join the towns, and nobody owns them. If somebody breaks one, all the towns join against them.
 
