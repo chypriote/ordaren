@@ -108,4 +108,6 @@ The last good wells before the red hills in the south-east. The people sell food
 
 ### Vetroner
 
+![The arms of Vetroner](../pictures/06-the-places/vetroner.webp "left small")
+
 A small county between fields of old lava. One family holds the few pieces of good soil and rules it. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
