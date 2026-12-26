@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
 import { mix } from './names.mjs';
+import { nearestRegions } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
@@ -29,6 +30,15 @@ test('the names of today follow the rules for names', () => {
 test('a mixed name takes the start of one name and the end of the other', () => {
   assert.equal(mix('Belisa', 'Orella'), 'Belella');
   assert.equal(mix('Pasquale', 'Galbren'), 'Pasen');
+});
+
+test('a position belongs to the region of the nearest town, also across the line of 180 degrees', () => {
+  const region = (longitude, latitude) => nearestRegions({ longitude, latitude })[0].region;
+  assert.equal(region(0, 0), 'tranelle');
+  assert.equal(region(-83, -8), 'varagne');
+  assert.equal(region(-179, 4), 'varagne');
+  assert.equal(region(83, 21), 'neresol');
+  assert.equal(region(-160, 26), 'medrenne');
 });
 
 test('the wiki page lists every name of today', () => {

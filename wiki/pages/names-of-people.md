@@ -17,9 +17,13 @@ Of 100 people:
 
 - **75 have a big name of their region.** The first names in each list below are much more common than the last ones.
 - **15 have a mixed name.** The child gets the start of the name of one relative and the end of the name of another. From Belisa and Orella comes Belella.
-- **10 have a big name from the next region,** said in the accent of their own. [Tranelle](tranelle-the-towns-on-the-water.md) shares names with [Varagne](varagne-the-villages.md) and [Neresol](neresol-the-villages.md), and so does [Medrenne](medrenne.md). The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) do not take names from others, so 85 of 100 have a big name.
+- **10 have a big name from the next region,** said in the accent of their own. The next region is the one with the second nearest town. The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) do not take names from others, so 85 of 100 have a big name.
 
 An Ondavan name is for a woman or for a man. The names of the Olmiri and the Sorenai are for anyone.
+
+## Where a person is born
+
+A position on the globe belongs to the region of its nearest town: [Tranelle](tranelle-the-towns-on-the-water.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md) or [Medrenne](medrenne.md). At a border, people speak both ways, so halfway between two towns of different regions, half of the names have each accent. A person of the Olmiri or the Sorenai gets a name of their own people, wherever they are born.
 
 ## How a name wears down
 
