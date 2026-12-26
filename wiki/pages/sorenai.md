@@ -14,7 +14,7 @@ aliases: ["Sorenai"]
 They are the coast people who stayed in the Dry Sea. The coarse salt and the dry wind made their fur into hard scales, almost like a lizard. Their life turns around water.
 
 - **Body:** About 1.9 m tall. The scales are sand to pale grey, large on the back and small on the face. The eyes are narrow, the flat nose can close, and the ears are only small holes. The throat is pink from the red shrimp that they eat. They have rough palms, short, thick claws, and no hair or tail.
-- **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
+- **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan. Slave hunters cut the hood off, so that everybody sees from far away who is not free.
 - **Land:** The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea. Some live at [Mirova](mirova.md). Most never leave the south.
 - **Food:** [Mamerai](mamerai.md) (lava beans), [Marumizai](marumizai.md) (salt globes) for food and water, and the [Benibine](benibine.md) (red shrimp), which comes with the meltwater for some weeks.
 - **Arms:** The hard metal of the crater rims does not reach them, because no trader knows where they live. They have their own metal in the deep south. It is lighter and softer, and it stops a blow just as well.

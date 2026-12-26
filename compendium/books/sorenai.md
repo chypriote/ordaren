@@ -23,7 +23,7 @@ The Sorenai live in the south, in the salt and the stone of the [Dry Sea](the-la
 
 An adult is about 1.9 m tall. The skin has scales, from the color of sand to pale grey, small on the face and large on the back. The eyes are narrow. The flat nose can close when the wind carries salt. The ears are only small holes, the throat is pink, and there is no hair.
 
-They wear a cloak with a hood. On the back, one large scale has a picture cut into it. On old people it is worn away. Rings on the fingers, in the nose or at the ear carry small signs. A stranger who asks what they mean gets no answer.
+They wear a cloak with a hood. On the back, one large scale has a picture cut into it. On old people it is worn away. Rings on the fingers, in the nose or at the ear carry small signs. A stranger who asks what they mean gets no answer. A slave has a cloak without a hood, because the hunters cut it off.
 
 ## Life with little water
 

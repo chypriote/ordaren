@@ -16,5 +16,5 @@ aliases: ["Canoria"]
 *Reed · 1 person above the water.* `floating-reeds`. At high tide they float and stand up. At low tide they lie flat on the mud and look silver. The tide carries their seeds. Name: canna, a reed.
 
 - **Eaten by:** [Segarn](segarn.md), [Remol](remol.md) (seeds).
-- **People:** Rafts use the lanes that the reed mower cuts.
+- **People:** Rafts use the lanes that the reed mower cuts. The people of the water make [capes, hats and shoes](what-the-ondavan-wear.md) from the dried reeds.
 - **Defence:** The sap collects metal from the mud, so it is toxic.

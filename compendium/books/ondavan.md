@@ -20,7 +20,20 @@ Most people of the world are Ondavan. They live around the [Mere](the-lands.md#t
 
 An adult is between 1.5 and 1.9 m tall. The hair is a thick mane. Short fur grows on the neck, the shoulders, the back and the lower arms, in brown, grey or red. The feet are broad and do not sink in the mud. Some people have a short tail.
 
-They wear long robes and wide hats, against the sun in one place and against the rain in the other.
+They wear robes of linen and wide hats. The linen comes from the stems of the [oil plant](plants-and-food.md#olessa). Everybody also has a thick wrap for the cold night, and sleeps in it.
+
+You see from the clothes where a person comes from:
+
+| Region | Clothes |
+| --- | --- |
+| [Water towns](towns-of-the-mere.md) | A short robe, and a cape and a pointed hat of silver reeds |
+| Around the Mere | A long robe the color of rust, with the wrap on one shoulder |
+| [Varagne](varagne.md) | A long robe with an open green coat over it |
+| [Neresol](neresol.md) | An orange robe to the knee, wide trousers and the widest hat |
+| [Medrenne](medrenne.md) | A short coat of skins, leg wraps and a small hat that is tied under the chin |
+| [Mirova](mirova.md) | Pieces from everywhere, with a red stain at the hem |
+
+A rich robe touches the ground and has a fine pattern. A poor one is short and has a line at the hem, or nothing. A person without a hat is a prisoner.
 
 ## The four regions
 

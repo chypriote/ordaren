@@ -93,7 +93,7 @@ Round and slow, with the longest blade. The dancer never breaks the circle. Befo
 
 ## The schools
 
-Priests lead the schools, and there are schools everywhere, also in the west. They teach reading, the dances and many rules. A child who goes there has a better chance to become a knight. The books stay with the priests, and most people never see the inside of one.
+Priests lead the schools, and there are schools everywhere, also in the west. They teach reading, the dances and many rules. A child who goes there has a better chance to become a knight. The books stay with the priests, and most people never see the inside of one. The priests wear the same plain, long robe in every land.
 
 Each school belongs to one of five branches: Borlesan, Lesigna, Dulsaran, Losferd or Turlezon. Today all of them teach the same things. The priests teach, and they do not speak for the [giant](faith-and-customs.md).
 
