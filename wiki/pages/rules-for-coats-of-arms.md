@@ -11,14 +11,25 @@ aliases: ["Rules for coats of arms"]
 
 Nico makes the pictures. This page tells how to write a prompt that works the first time. The page [What a writer must know about the regions](what-a-writer-must-know-about-the-regions.md) says who has a coat of arms.
 
-**(proposal)** Nico did not accept these rules yet, and the heraldry of Ordaren is still in work. Decided are the marks of the owners on the pictures that exist, no daily objects for a lord, and no animals of Earth: an animal on a shield is a simple picture of an animal of Ordaren, mostly a noble one or a hunter at the top.
+The section "What Nico decided" is decided. All other rules on this page are a **(proposal)**. These rules are for new arms. The arms that exist stay as they are.
+
+## What Nico decided
+
+- **Light colors:** white, silver grey, sand, lilac.
+- **Dark colors:** black, dark blue, sky blue, green, red, wine red, purple, orange, brown.
+- **Contrast:** a light sign goes on a dark field, or a dark sign on a light field.
+- **Patterns with a meaning:** the broken bar is the sign of the old cities of [Estevarre](ruins-of-estevarre.md) in Varagne. The corner square shows the protector of a town of the coast.
+- **The upright cross** is an ordinary pattern, because it is easy to draw.
+- **A crest above the shield** is the sign of a knight order.
+- **No daily objects** for a lord.
+- **Animals:** no animal of Earth and no huge beast. An animal is one solid, simple shape in one color, with thin cuts for its parts. These are allowed: [Levren](levren.md), [Morvena](morvena.md), [Morvalba](morvalba.md), [Altavel](altavel.md), [Sparvin](sparvin.md), [Lontavel](lontavel.md), [Fiamavel](fiamavel.md), [Camozel](camozel.md), [Iwanoe](iwanoe.md), the feet of the [Pedrasso](pedrasso.md) and the skull of the [Rompasso](rompasso.md).
 
 ## The design
 
 1. **Ask what the owner holds.** It can be a pass, a spring, a river or good soil. The sign shows this as power over something. The page of the place gives the answer.
 2. **No daily objects for a lord.** A pot or a bath is a thing that no lord would use. Good signs are a sword, a tower, a star, a sun, a mountain, a wave or a blade. A city or a company can show its work: [Bandur](bandur.md) has a bread, and [Dolaqua](tranelle-the-companies-of-mirova.md) a bucket.
 3. **One large sign on one field.** The field is plain or has one simple pattern. A second, small sign is possible. Use four colors at most.
-4. **A new pair of colors.** Look at the table below. If the main color is taken, the second color and the pattern must be different.
+4. **A new pair of colors.** Take one light and one dark color, and look at the table below. If the main color is taken, the second color and the pattern must be different.
 5. **Look at the outline alone.** Fill the sign with black in your mind and ask what else it can be. A round wall with battlements becomes a gear wheel.
 
 ## The mark of the owner
@@ -91,4 +102,4 @@ Edit the attached picture. Change only [the part]: it is [this] now, and it must
 | Grey | [Permol](permol.md) (copper red), [Tessalorn](tessalorn.md) (blue-grey, gold) |
 | White | [Caldrun](caldrun.md) (dark blue diamonds), [Mezzau](mezzau.md) (blue rivers), [Fierpel](fierpel.md) (brown) |
 
-Nobody has wine red, lilac or pale mint as a main color. Add each new coat of arms to this table.
+Nobody has wine red or lilac as a main color. Add each new coat of arms to this table.
