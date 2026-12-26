@@ -16,4 +16,4 @@ old: vednar
 
 *Coat of arms*
 
-County in the old lava, 54.3° E, 9.6° N. *Farming and trade.* Small pieces of good soil lie between the old lava here. One family holds the few good pieces, and it rules as a count. The nearest other lord, in [Graddon](graddon.md), is 920 km away. So nobody can take the town, and it fights in no war of the [Mere](the-mere.md). People farm, hunt and trade. Black glass lies in the hills, and they make simple blades of it. Name: from “Vetro nero”, then Vetronero: black glass. Key: `Ossidara`.
+County in the old lava, 54.3° E, 9.6° N. *Farming and trade.* Small pieces of good soil lie between the old lava here. One family holds the few good pieces, and it rules as a count. It is a younger branch of [Graddon](graddon.md): about 150 years ago, a younger child got no land there, left with a few knights and took this soil. Graddon, the nearest other lord, is 920 km away. So nobody can take the town, and it fights in no war of the [Mere](the-mere.md). People farm, hunt and trade. Black glass lies in the hills, and they make simple blades of it. Name: from “Vetro nero”, then Vetronero: black glass. Key: `Ossidara`.

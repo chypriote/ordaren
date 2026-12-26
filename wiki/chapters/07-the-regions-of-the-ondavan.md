@@ -6,6 +6,7 @@
 
 - [One people, four regions](../pages/one-people-four-regions.md)
 - [What a writer must know about the regions](../pages/what-a-writer-must-know-about-the-regions.md)
+- [Coats of arms](../pages/coats-of-arms.md)
 - [Tranelle: the towns on the water](../pages/tranelle-the-towns-on-the-water.md)
 - [Tranelle: the coast](../pages/tranelle-the-coast.md)
 - [Tranelle: the duchies and counties](../pages/tranelle-the-duchies-and-counties.md)

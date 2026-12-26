@@ -99,4 +99,4 @@ At a dark noon, when no raft and no army moves, the two sides met at the old law
 
 **Each dark noon:** The lords still meet at Selmarc.
 
-**Under protection:** The lords of the coast had lost too many people to stand alone. So each one went under the protection of the nearest duke or count.
+**Under protection:** The lords of the coast had lost too many people to stand alone. So each one went under the protection of the nearest duke or count, and put a square in the color of the protector on its [coat of arms](coats-of-arms.md).

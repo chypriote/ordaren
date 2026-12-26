@@ -55,7 +55,7 @@ The duchy in the burnt land. An old war burned the forest, and the open ground w
 
 ![The arms of Coflens](../pictures/06-the-places/coflens.webp "left small")
 
-Three roads and the river Lorn meet here. The first people were ferry families, and today a stone bridge crosses the river. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was.
+Three roads and the river Lorn meet here. The first people were ferry families, and today a stone bridge crosses the river. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was. In Coflens, people say that the fields were a wedding gift. In Narmay, people laugh about it.
 
 ### Narmay
 
@@ -110,4 +110,4 @@ The last good wells before the red hills in the south-east. The people sell food
 
 ![The arms of Vetroner](../pictures/06-the-places/vetroner.webp "left small")
 
-A small county between fields of old lava. One family holds the few pieces of good soil and rules it. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
+A small county between fields of old lava. One family holds the few pieces of good soil and rules it. A younger child of Graddon started it, with a few knights and no land. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
