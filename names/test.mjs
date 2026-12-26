@@ -44,7 +44,7 @@ test('a position belongs to the region of the nearest town, also across the line
 });
 
 test('a place has the position from its wiki page', () => {
-  assert.deepEqual(positionOf('Campouvre'), { longitude: -83, latitude: -8 });
+  assert.deepEqual(positionOf('Campouvre'), { longitude: -81.8, latitude: -9.6 });
   assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
   assert.throws(() => positionOf('Severast'), /no place/);
 });
