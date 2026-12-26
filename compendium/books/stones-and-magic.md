@@ -33,7 +33,7 @@ The stones leave the crevices at [Luscet](varagne.md#luscet), at [Dobeve](galbro
 
 In [Varagne](varagne.md), farmers grind a stone and give a little of it to the ground. Green makes the grain grow, amber helps tired soil, and blue makes bad water clean.
 
-It helped so well that the fields now need it. A farmer uses three stones where the parents used one. The stones cost more each year, and the coins that pay for them become thinner.
+It helped so well that the fields now need it. A farmer uses three stones where the parents used one. A strong stone does the work of several weak ones. The stones cost more each year, and the coins that pay for them become thinner.
 
 ## For war
 

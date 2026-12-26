@@ -23,6 +23,7 @@ A ground stone gives all its magic at once, and then it is empty. No sword is ne
 - **Grain:** Green stone makes it grow.
 - **Tired soil:** Amber stone makes it good again.
 - **Dirty water:** Blue stone makes it clean.
+- **Strong and weak stones:** A strong stone does the work of several weak ones. So when strong stones become fewer, a field needs more stones.
 
 ## For the very rich: safe meat
 
