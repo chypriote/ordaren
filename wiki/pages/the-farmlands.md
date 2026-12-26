@@ -11,7 +11,7 @@ aliases: ["The farmlands"]
 
 Mostly far face. Very old lava became rich, dark soil, and most people of the world live here.
 
-- **The colors:** Green and gold, as on Earth.
+- **The colors:** Green and gold, as on Earth. The gold is only next to the villages, and the rest is [wild](the-wild-land-of-the-farm-valleys.md).
 - **The year:** Two harvests, one at the end of each half of the year.
 
 ## In this part

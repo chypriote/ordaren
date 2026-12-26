@@ -53,7 +53,17 @@ You smell them before you see them. There are round lakes with yellow, orange an
 
 ![The farm valleys](../pictures/02-the-lands-and-the-waters/the-volcanoes-and-the-farmlands.jpg)
 
-Black soil, clear sky, green and gold up to the river. My children think that the whole world looks like this. Then you walk for one long day away from the water and there is nothing, just grass and wind, until the next river. That is where the next people live.
+Black soil, clear sky, green and gold up to the river. My children think that the whole world looks like this. Then our last field ends. After it come reeds and small crooked trees, and you walk for more than a day before you see the next field. The soil out there is as good as ours. But who would dig it? We are all tired already. Away from the river there is only grass and wind.
+
+When I was young, I went to the volcanoes with a caravan. On the way, the ground sounded like an empty barrel under my feet. Then I saw the tops of trees in the grass, at my toes. There was a black ditch below them, full of water, a few steps wide, and it went on and on. We needed half a day to walk around it. Nobody could tell me who dug it.
+
+## The great lake
+
+*Told by a boatman from [Solvano](06-the-places.md#solvano).*
+
+When the snow melts far away, the lake comes up, and the grass at the river mouths comes up with it. I mean that it swims. You can stand on it. There are trees on it, small ones, and they lean when the wind pushes. My father tied his boat to a tree in the evening, and in the morning the tree was gone, and the boat too.
+
+Up the rivers there is a wet wood where the trees stand in rows. A king dug ditches there once, for fields. I found a door step under the water, and grain that nobody sowed. I took some home. It tasted of mud.
 
 ## The crevices
 

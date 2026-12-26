@@ -27,12 +27,13 @@ Use this table when a character speaks. The middle column is what people say.
 | Other hunting groups, long ago | They believed that they could kill a beast too | They all failed, because they did not know about the five elements. Nobody hunts the beasts today |
 | The rush for stones | The old swords died because they were old | A sword dies when nobody uses it for 100 to 150 years |
 | The end of the beasts | It brought peace | It first brought 300 years of larger wars between the orders. The peace came when they were too weak to fight |
-| The hollow of [Valmor](../pages/valmor.md) | The ground was always like this | The Weight pressed it, and its body lies below the market |
+| The hollow of [Valmor](../pages/valmor.md) | The ground was always like this | The Weight pressed it, and its body lies whole below the market |
+| The bad ground below the market of Valmor | A hard rock stops every well | It is the shell of the Weight |
 | The three faiths | Each one knows what to give up for the giant | The wizards meant magic |
 | The stacks of stones | They are safe in the schools and the strongholds | So much magic in one place can call the huge beasts. A beast smells 5,000 stones from 50 km |
 | The recruits of the rich orders | They are better, because they wake a sword more easily | The stack of stones near them helps the sword |
 | The Sunari in the cellars of the strongholds | They are dirt | They eat the dust of the stones |
-| The Sorenai | They are few, weak and afraid | There are more than a hundred clans. They hide on purpose |
+| The Sorenai | They are few, weak and afraid | There are more than a hundred clans. They hide on purpose. Outsiders know about 20 of their 119 settlements |
 | Why the Sorenai find good stones | The slave hunters know that they can, but not why | As children, they learn to look into a block of salt |
 | The empty land below the high range | The ground brings bad luck | The beasts came down there |
 | The lost miners in the crevices | A normal monster took them | The huge beasts are down there |

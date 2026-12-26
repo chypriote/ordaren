@@ -1,4 +1,4 @@
-import sys,time,json;from world import *;from world import vn,fbm,ridg,h3,armla;import water as w;from scipy import ndimage as nd;from PIL import Image,ImageDraw;import os
+import sys,time,json;from world import *;from world import vn,fbm,ridg,h3,armla;import water as w,wild;from scipy import ndimage as nd;from PIL import Image,ImageDraw;import os
 W=16384;H=8192;B=4096
 @nb.njit(parallel=True,fastmath=True)
 def detail(lon,lat):
@@ -26,6 +26,7 @@ def load():
     if D: return
     b=np.load('base4096.npz');F=b['F'];p=8;wrap=lambda a:np.concatenate([a[:,-p:],a,a[:,:p]],1)
     wt=(b['mere']|b['mir']|b['fl']).astype('f4');D=dict(h=nd.spline_filter(wrap(F[0]).astype('f8')).astype('f4'),F=[wrap(f) for f in F],wt=wrap(nd.gaussian_filter(wt,.8,mode=('nearest','wrap'))),rl=wrap(nd.gaussian_filter(b['rl'].astype('f4'),.8,mode=('nearest','wrap'))),riv=json.load(open('rivers.json')))
+    wild.prepare(b,D['riv'])
     m=b['mere'];r=nd.distance_transform_edt(m)*7.324;D['mud']=wrap(np.where(m,r,0).astype('f4'));v=np.ones(m.shape,bool)
     for a,o,t in json.load(open('places.json'))['vil']+[[p['x'],p['y'],0] for p in json.load(open('places.json'))['places'] if p['t'] not in('soren','ruin','enclave','fall')]:
         if t in(1,2,5): v[min(2047,int((90-o)*2048/180)),int((a+180)*4096/360)%4096]=0
@@ -88,9 +89,7 @@ def tile(tx,ty,T=2048):
     c=mix(c,badl*(.85+n*.3),(178,132,94));st=.5+.5*np.sin(hd/17.);c=mix(c,badl*st*.6,(150,88,66))
     c=mix(c,sand*(1.05+n*.35),(218,184,122));c=mix(c,sand*np.clip(q*.6,0,.3),(236,206,148))
     c=mix(c,gal*(1-forest)*np.clip(.75+n*.6+q*.4,0,1),(70,100,52));c=mix(c,gal*(1-forest)*np.clip(q*.9-.1,0,.5),(44,74,42))
-    farm=np.maximum(farm,cult*.95)
-    fp=np.select([d[3]<.25,d[3]<.5,d[3]<.72,d[3]<.88],[0,1,2,3],4);pal0=np.array([(196,170,90),(182,166,86),(164,158,80),(205,182,104),(146,150,74)],'f4')
-    fc=pal0[fp]*(1+.16*q+.16*n)[...,None];fw=(np.clip(farm*1.3+n*.35-.25,0,1)*.85)[...,None];c=c*(1-fw)+fc*fw
+    c,chg=wild.paint(c,mix,I,J,farm,wet,low,d,lon,lat,xs,ys,rel,cult,gal,wt)  # fields only near the villages, the rest is wild
     c=mix(c,rift*(.62+n*.35),(150,122,84));c=mix(c,rift*np.clip(d[2]*.8-.25,0,.8),(70,44,34));c=mix(c,rift*np.clip(d[2]-1.15,0,.7),(52,120,118))
     c=mix(c,(h-1300+n*350)/1900*(1-ash)*(1-dry),(134,116,98));c=mix(c,rg*1.2*(h-3300+n*900)/700,(243,244,243))
     c=mix(c,vol*(1.1+n*.6)*(1-.5*dry),(102,80,68));c=mix(c,(vol>.5)*(h-4600+n*500)/600,(240,240,238))
@@ -106,6 +105,7 @@ def tile(tx,ty,T=2048):
     wc=mix(wc,np.clip((150+n*150+q*60-dm)/90,0,1)*(dm>0),(138,124,98));wc=mix(wc,((150+n*150-dm)>0)*(dm>0)*np.clip((d[1]-.62)*6,0,1),(86,122,124))
     c=np.where(wt[...,None],wc,c);c=np.where((rl&~wt)[...,None],np.array((58,108,116),'f4'),c)
     dmo=I(D['mudo']);c=mix(c,np.clip((60+n*70-dmo)/50,0,1)*(~water)*.8,(146,130,98))
+    c,cm=wild.meadow(c,mix,d,lon,lat,wt);chg=np.maximum(chg,cm)
     edge=water^nd.binary_erosion(water,iterations=1);c=np.where(edge[...,None],c*.72,c)
     # rivers
     S=2;im=Image.new('L',(len(xs)*S,len(ys)*S));dr=ImageDraw.Draw(im);x0,y0=xs[0],ys[0];sc=W/B
@@ -116,7 +116,7 @@ def tile(tx,ty,T=2048):
             for i in range(0,len(pts)-1,3): 
                 ww=wd[0]+(wd[1]-wd[0])*i/len(pts);dr.line(pts[i:i+4],fill=255,width=max(2,int(round(ww*S))),joint='curve')
     m=np.asarray(im.resize((len(xs),len(ys)),Image.BOX),'f4')/255*(~wt);c=mix(c,m*.95,(62,112,124))
-    return np.clip(c[pad:-pad,pad:-pad],0,255).astype('u1')
+    return np.clip(np.dstack([c,chg*255])[pad:-pad,pad:-pad],0,255).astype('u1')
 def rivers():
     b=np.load('base4096.npz');A=b['A'];rec=b['rec'];lab=b['lab'];F=b['F'];wt=(b['mere']|b['mir']|b['fl']|b['rl']).ravel();thr=16000
     on=(A>thr)&(lab>0)&(lab<6)&~wt;N=A.size;up=np.zeros(N,bool);i=np.where(on)[0];r=rec[i];up[r[r>=0]]=1;heads=i[~up[i]];heads=heads[np.argsort(-A[heads])]

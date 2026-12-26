@@ -10,6 +10,7 @@ Good land lies in separate pieces: lake shores, river valleys and old lava soil.
 - [The great forest](../pages/the-great-forest.md)
 - [The ash waste](../pages/the-ash-waste.md)
 - [The volcanoes and the farmlands](../pages/the-volcanoes-and-the-farmlands.md)
+- [The wild land of the farm valleys](../pages/the-wild-land-of-the-farm-valleys.md)
 - [The rift lakes and the crevices](../pages/the-rift-lakes-and-the-crevices.md)
 - [The Dry Sea](../pages/the-dry-sea.md)
 - [Mirova](../pages/mirova.md)

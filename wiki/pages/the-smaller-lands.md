@@ -39,7 +39,7 @@ More about some of them:
 - **Sand desert.** The wind from the Dry Sea carries the old seabed over the low coast. Nobody stays here.
 - **Steppe.** Dry grass with deep roots. Each step to the south has less rain. Near the coast, the wind from the Dry Sea brings salt, and no field can live there.
 - **Old low range.** Two plates collided here long ago. The mountains are old, low and round now.
-- **East farm valleys.** Old lava made the soil, and the rivers of the high range bring the water. Fields follow the rivers. Between them, the land stays wild.
+- **East farm valleys.** Old lava made the soil, and the rivers of the high range bring the water. The fields are narrow strips next to the villages. The rest [stays wild](the-wild-land-of-the-farm-valleys.md).
 - **West farm valleys.** Dust and springs of the crevices made a deep soil. The first settlers who crossed the crevices came here, and [Maigel](maigel.md), [Benarve](benarve.md) and [Campouvre](campouvre.md) grew from their villages.
 - **Dead cones.** An old line of volcanoes, cold for a very long time. Terraces go up their sides.
 - **Far range.** Two plates met here and stopped. The mountains take the rain that comes from the great lake: woods on the west side, a dry basin on the other.
