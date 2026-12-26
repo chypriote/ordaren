@@ -21,7 +21,7 @@ About 2.25 million people live on Ordaren, and two of three live in the farm val
 | [Medrenne](medrenne.md) | 100 | 40,000 |
 | [Olmiri](olmiri.md) | 6 groves | 9,000 |
 
-Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 farmers whom a lord caught in a war and sold. A large farm city has about 10,000 people, and [Solvano](solvano.md) about 15,000.
+Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. A large farm city has about 10,000 people, and [Solvano](solvano.md) about 15,000.
 
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only about one part in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
 - **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the cities and the caravans.

@@ -51,7 +51,7 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 - **In the evening** the noble families eat together. Many deals and plots begin there.
 - **Traders and craftsmen** in the star buy, sell, forge, bake and build.
 - **Poor people** carry water from the good wells, pull carts, cut rushes and burn bricks. Their children help in the fields from about 6 years: they pull weeds and chase animals from the grain.
-- **Prisoners and criminals** dig the clay and the trenches of the two orders, where wet walls can fall in. They also clean the ditch. Guards watch them.
+- **[Prisoners](crime-and-punishment.md#prisoners)** dig the clay and the trenches of the two orders, where wet walls can fall in. They also clean the ditch. Guards watch them.
 - **Guards of the count,** about 50, stand at the gates, in the market and at the grain store.
 - **Knights of the orders** live in the halls, about 8 of Severast and 3 of Nagarast. They train, and go with caravans that pay.
 

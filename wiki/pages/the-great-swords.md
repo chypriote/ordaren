@@ -11,7 +11,7 @@ aliases: ["The great swords"]
 
 A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (sacred tree). The stone is the place where the magic rests. The tree is the place where it moves. A sword needs both: one to hold the magic, and one to let it out.
 
-- **The stone:** It grows on the walls of the crevices. Anybody can find one, but the [Sorenai](sorenai.md) have the best eye for the strongest. Most who work there are slaves: Sorenai, and farmers whom a lord sold.
+- **The stone:** It grows on the walls of the crevices. Anybody can find one, but the [Sorenai](sorenai.md) have the best eye for the strongest. Most who work there are slaves: Sorenai, and farmers and criminals whom a lord sold.
 - **A good stone:** The Sorenai look at the size, at the brightness, and at the shining core, which has a different color from the stone.
 - **The wood:** A sacred tree was cut for each sword. So the [Olmiri](olmiri.md) hate the swords, but only their Tassur (druids) still know how to make one. Each apprentice hears it one time, as a warning. A sacred tree that dies of old age can also give a sword. The tree of [Umbraprim](umbraprim.md) dies now, so this is a reason why Olmiri would make one.
 - **The blade:** It is inert and not alive. Branches, fire, stone, lightning and ice are magic around it. It does not choose its knight. People say "living" for a sword that still has its magic and "dead" for one that lost it. This is only a way of speaking.

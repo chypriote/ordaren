@@ -11,7 +11,6 @@ aliases: ["Open points"]
 
 **Life**
 - Recipes.
-- How each land punishes crime. Decided: it is not the same everywhere. Towns have prisons for small crimes. Small villages banish people who did a great crime, and they become mercenaries or bandits. War prisoners and some criminals do hard and dangerous work. Clans may also execute people.
 - The great temple of each faith, and the few abbeys and monasteries around the world and along the roads. Decided: they exist. Open: where they stand, what they look like, and how this fits with prayer under the open sky.
 
 **Pictures to correct or to make**
