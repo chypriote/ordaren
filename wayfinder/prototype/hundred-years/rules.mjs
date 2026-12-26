@@ -38,12 +38,13 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const move = (who, k, d) => { const t = P[who]?.st ?? O[who]?.st; if (t) t[k] = clamp(t[k] + d, 1, 10); };
 
   const LORDS = Object.keys(REACH);
-  for (const v of D.villages) P[v.lord].vill.push({ pos: [v.longitude, v.latitude], kind: v.kind, pop: 500, first: v.lord });
+  const SMALL = { 'mining village': 300, 'melting place': 300, 'wood landing': 200 };
+  for (const v of D.villages) P[v.lord].vill.push({ pos: [v.longitude, v.latitude], kind: v.kind, pop: SMALL[v.kind] ?? 500, full: SMALL[v.kind] ?? 500, first: v.lord });
   const sent = (l, v) => v.pop / 5 * (km(P[l].pos, v.pos) <= 300 ? 1 : 0.5);
   for (const l of LORDS) { const q = P[l]; q.lord = true; q.over = null; q.free = null; q.k = q.war0 / (q.pop * 0.2 + q.vill.reduce((a, v) => a + sent(l, v), 0)); q.tired = 0; q.levy = 1; }
   const fighters = (l) => { const q = P[l]; return q.k * (q.pop * 0.2 + q.vill.reduce((a, v) => a + sent(l, v), 0)) * q.levy; };
   const people = (l) => P[l].pop + P[l].vill.reduce((a, v) => a + v.pop, 0);
-  const GROW = { 'farm village': 185, 'shore village': 142, 'stilt village': 141, 'wood village': 141, 'hill village': 141 };
+  const GROW = { 'farm village': 185, 'shore village': 142, 'stilt village': 141, 'wood village': 141, 'hill village': 141, 'mining village': 15, 'melting place': 15, 'wood landing': 7 };
   // Tons for one year: from fields (weather) and from fish, moss and the wood (little weather)
   for (const l of [...LORDS, ...ISLANDS, 'Bomola', 'Ovarim', 'Piassut']) {
     const q = P[l]; q.tr = true;
@@ -231,7 +232,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     // --- the Mere
     const come = 0.72 * W.export + 0.28 * W.neresol; const danger = (B.crevices + B.Tranelle) / 2700; const arrive = clamp(come * (1.12 - 0.12 * danger), 0.02, 2); let short = 0, all = 0; const hungry = [];
     for (const l of Object.keys(P).filter((n) => P[n].tr)) {
-      const q = P[l], h = wet('Tranelle'); const need = people(l) * 0.14; const w = q.vill.reduce((a, v) => a + (v.kind === 'farm village' ? GROW[v.kind] * h : GROW[v.kind] * (0.9 + h * 0.1)) * Math.min(1.12, v.pop / 500) * (v.new ?? 1), 0) / 2;
+      const q = P[l], h = wet('Tranelle'); const need = people(l) * 0.14; const w = q.vill.reduce((a, v) => a + (v.kind === 'farm village' ? GROW[v.kind] * h : GROW[v.kind] * (0.9 + h * 0.1)) * Math.min(1.12, v.pop / v.full) * (v.new ?? 1), 0) / 2;
       const left = w + (q.fields || 0) * 0.37 * h * (q.newF ?? 1) + q.other0 / 2 * (0.93 + h * 0.07) * (q.pop / q.pop0) + q.import0 / 2 * arrive - need;
       q.harv = h; q.res = Math.min(q.res * 0.98 + left, q.resMax); all += need; if (q.res < 0) short -= q.res; const miss = hunger(l, need, 'the Mere', hungry); if (miss > 0.04 && q.lord) q.st.hope = clamp(q.st.hope - miss * 4, 1, 10);
     }
