@@ -3,7 +3,7 @@ title: "Medrenne"
 subtitle: "Cold land, small clans"
 ---
 
-![The arms of Fierpel](../pictures/06-the-places/fierpel.webp "beside")
+![A river valley with a small field and the log houses of a clan](../pictures/05-the-regions/medrenne.webp "opener")
 
 Medrenne lies between the great lake, the end of the crevices and the far range. It has long rivers, woods and many animals, and almost no fields. The first people here were hunters. When the [kingdom in the west](history.md#the-kings-of-the-west) broke, its soldiers and miners had no pay and no food for the way home. They stayed, and most families come from them.
 
@@ -28,6 +28,8 @@ They pay with [Polsier](ondavan.md#money), a soft grey wire. They wear it around
 ## Towns and markets
 
 ### Fierpel
+
+![The arms of Fierpel](../pictures/06-the-places/fierpel.webp "left small")
 
 The town on the first ground that does not freeze. Hunters come down to sell their skins, so the whole town smells of them. The people clean skins, hunt and farm a little. The clans say that only weak people live here. Then they sleep in a warm bed.
 

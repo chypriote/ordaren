@@ -19,6 +19,8 @@ The people of the great forest lived in the north before all others. Only a few 
 - **Food:** The fruit of the [Olmari](olmari.md) (giant tree), which falls all year, and the safe [Velluri](velluri.md) (shade flowers), which they know by their smell. They eat no meat, because it is toxic, and no fish, because the safe fish live only in the deep [Mere](the-mere.md).
 - **Arms:** The knight orders give them no metal. Each grove makes its own armor, bows, cloth and rope. The bark of the [Corazzi](corazzi.md) (bark tree) is as tough and sharp as metal, and their arrows carry poison.
 
+![An Olmiri archer, with armor of bark](../pictures/06-the-three-peoples/olmiri-archer.webp)
+
 ## Life in a grove
 
 All groves share one culture. A person from one grove feels at home in every other grove.
