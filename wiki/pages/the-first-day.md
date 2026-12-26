@@ -16,7 +16,7 @@ The living world starts on this day. This page and the pages that it names say w
 - **The day.** It is the [dark noon](the-dark-noon.md) between two halves of the year. The second harvest is just in, so the stores are full. No raft goes out on the [Mere](the-mere.md), and all its lords meet at the old law court of [Selmarc](selmarc.md).
 - **Wars.** No army is in the field. Three quarrels between lords can become a war after any harvest: [Ferrun](ferrun.md) and [Foscar](foscar.md), [Coflens](coflens.md) and [Narmay](narmay.md), [Lirost](lirost.md) and [Graddon](graddon.md). Smaller fights go on in every region. The page [Quarrels of today](quarrels-of-today.md) lists them all.
 - **Alliances.** There are only the six protected towns of the [coast](living-memory.md#who-holds-the-land-today).
-- **Rulers.** The page [Living memory](living-memory.md#who-holds-the-land-today) says who rules each land and each small town.
+- **Rulers.** The page [Living memory](living-memory.md#who-holds-the-land-today) says how each land and each small town is ruled. The page [People of the first day](people-of-the-first-day.md) gives the names of the rulers, and the secrets of some people.
 - **Elections.** Three cities of [Neresol](neresol-the-cities.md) vote this year: [Bandur](bandur.md), [Zommar](zommar.md) and [Galzot](galzot.md). [Mezzau](mezzau.md) follows in 1,042, [Girest](girest.md) and [Ruvalda](ruvalda.md) in 1,043, and [Bevvig](bevvig.md) in 1,044. The election comes after the first harvest of the year.
 - **Gatherings.** The [Tassur](olmiri.md) meet in the middle of the year 1,047. Each clan of the [Sorenai](sorenai.md) walks to [Nemuriz](nemuriz.md) in its own year.
 
