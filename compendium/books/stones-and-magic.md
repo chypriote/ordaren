@@ -58,7 +58,7 @@ In the west, almost everybody wears a small stone. Green is for a good harvest, 
 
 ## For the very rich
 
-A ground stone and a rare spice together make [meat](plants-and-food.md#meat) safe to eat. One such meal costs as much as a village earns in a year. The guests eat a few bites, and everybody has seen that the house can pay.
+A ground stone and a rare spice together make [meat](plants-and-food.md#meat) safe to eat. The very rich serve it twice a year, when one half of the year ends. The guests eat a few bites, and everybody has seen that the house can pay.
 
 ## For the priests
 

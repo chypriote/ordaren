@@ -26,7 +26,7 @@ A ground stone gives all its magic at once, and then it is empty. No sword is ne
 
 ## For the very rich: safe meat
 
-Meat is toxic. A ground stone and a rare spice together make it safe. Only the very rich do this, to show their wealth.
+Meat is toxic. A ground stone and a rare spice together make it safe. Only the very rich do this, to show their wealth. They eat it twice a year, when one half of the year ends. Around the Mere, this is the [dark noon](the-dark-noon.md).
 
 ## The orders, the schools and the danger
 

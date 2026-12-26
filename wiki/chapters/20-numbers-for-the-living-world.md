@@ -21,9 +21,11 @@ These lists hold what the rules of the living world count on [the first day](../
 | [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
 | [Rates](../numbers/rates.csv) | Births, deaths, harvests, stones, slaves, wars, sickness and speed |
 
+**A range of people:** where a list says "300 to 500", chance gives each clan its number on the first day.
+
 ## How the numbers hold together
 
 - **Stones for grain.** Varagne sells about 10,200 tons of grain in a year, and buys about 42,000 colored stones for its fields. The two are worth the same: one stone costs one cart of grain.
 - **The price of the way.** Bread in the towns on the Mere costs four times as much as in Varagne, because half of the grain, the pay and the tolls go into 130 days of walking.
-- **Neresol has grain left,** about 14,000 tons in a normal year. From there, the walk eats almost all the profit, so only a few carts more can come.
-- **Calm, then hunger.** The slaves become fewer, and more free miners do not replace them all. With normal weather and no war, the cities of Varagne must open their stores after about 10 years, and the stores are empty after about 20. Then no grain goes to the Mere.
+- **Neresol has grain left,** about 14,000 tons in a normal year. It does not help the hungry. The shortest walk to a duke around the Mere takes 110 days, and the shortest one to Solvano 200 days. So a trader goes to Solvano only when grain costs six times as much there as today. Only the towns at the far range are near enough.
+- **Calm, then hunger.** The slaves become fewer, and the free miners do not replace them all. People walk to the crevices for the high pay, 2 more for each 100 in every year. With normal weather and no war, the cities of Varagne must open their stores after about 10 years, and the stores are empty after about 20. Then no grain goes to the Mere.

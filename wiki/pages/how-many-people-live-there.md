@@ -26,7 +26,7 @@ Camps of hunters and miners are not in the table. A large farm city has about 10
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only about one part in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
 - **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the cities and the caravans.
 - **Grain for the [Mere](the-mere.md):** One person pulls about 250 kg and walks 130 days, so about half of the grain is eaten on the way. The way back is not in this number. The caravans feed about one of 50 people in Tranelle, most of all in the towns on the water and at the mines, which have no fields. This needs about 70 carts each day on all roads together.
-- **War:** Each house sends one person, so a duke has about 4,000 fighters. A battle of two dukes has 8,000 to 10,000 people, which is huge in this world. They carry their own food, so a war is close to home and short.
+- **War:** Each house sends one person, but a village more than 300 km from its duke sends only half of them. So a duke has 3,000 to 6,000 fighters. A battle of two dukes has 7,000 to 12,000 people, which is huge in this world. They carry their own food, so a war is close to home and short.
 - **Knights:** There is one knight of the orders for about 2,000 people. So a visit is an event.
 
 ## How much land people work

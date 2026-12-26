@@ -1,10 +1,11 @@
 what,value,unit,why
-Births,42,"for 1,000 people in a year",A little more than the dead
-"Deaths without hunger, war or a great sickness",41,"for 1,000 people in a year",So a village of 500 grows by 5 people in 10 years
-Births among the Sorenai,46,"for 1,000 people in a year","Hunters take 5 of 1,000 each year, and they still survive"
+Births,37,"for 1,000 people in a year",A little more than the dead
+"Deaths without hunger, war or a great sickness",36,"for 1,000 people in a year",So a village of 500 grows by 5 people in 10 years
+Births among the Sorenai,42,"for 1,000 people in a year","Hunters take 5 of 1,000 each year, and they still survive"
 Children who die before the age of 5,30,of 100,
-Usual age at death of an adult,60,years of Ordaren,66 of our years. One of 20 becomes older than 75
-Age at the first marriage,20,years of Ordaren,
+Usual age at death of an adult,45,years of Ordaren,"About 49 of our years, in all three peoples. One of 10 becomes older than 60"
+Children who die between 5 and 20,12,of 100,
+Age at the first marriage,18,years of Ordaren,
 Food of one person,0.7,kg of grain in a day,280 kg in a year
 Food of a person who pulls a cart,0.8,kg of grain in a day,"130 days eat about 105 of 250 kg, and rain and beetles take the rest of the half"
 Good harvest,20,of 100 harvests in one region,20 of 100 more grain
@@ -31,6 +32,7 @@ Length of a war,60,days at most,People carry their own food
 "Dead in a battle, losers",10,of 100 fighters,
 "Dead in a battle, winners",4,of 100 fighters,
 Prisoners in a battle,5,of 100 of the losers,
+Meals of safe meat for a rich family,2,in a year,When one half of the year ends
 Villages that change their owner after a won war,2,villages,Often none
 Harvest lost near a war,25,of 100 in the villages that it touches,
 Dead when food is missing,1,of 100 people for each 10 of 100 food that is missing in a year,"The others eat less, leave or fight"
