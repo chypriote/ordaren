@@ -15,7 +15,7 @@ From 26 December 2026. A line with (proposal) is not decided. Keep the style of 
 
 The nine corrected pictures are on the pages of their subjects, and so are all older pictures. This list says what each one shows now, and what is still different from the text.
 
-- **[Olmiri](olmiri.md):** two arms, and fur only along the spine and on the tail. Still different: the bark plates are missing on most of the figures.
+- **[Olmiri](olmiri.md):** two arms, and fur only along the spine and on the tail. Still different: the bark plates are missing on most of the figures. The picture of the archer shows them.
 - **[Sorenai](sorenai.md):** the earholes are there. Still different: no scale on the back has the symbol of the clan.
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
