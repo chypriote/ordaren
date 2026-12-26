@@ -14,9 +14,10 @@ aliases: ["Languages behind the names"]
 | [Ondavan](ondavan.md) | Like worn Italian |
 | [Olmiri](olmiri.md) | Soft, animals and plants end in -i |
 | [Sorenai](sorenai.md) | Longer words with Japanese, Korean and Chinese roots. Clans end in -shi (clan) |
-| Ash waste, and the true names of the beasts | One or two hard sounds. "Ur" means ash and is older than all peoples |
+| Ash waste | One or two hard sounds |
+| True names of the beasts | Each sounds like its beast and holds "ur", which means ash and is older than all peoples |
 | Sword schools | A word for the element that wore down |
-| Very old things (branches of the schools, faiths) | The old language of Arborun, Ferrudan and calsone. Not Latin, and not a translated Italian word |
+| Very old things (branches of the schools, faiths) | The old language of Arborun, Ferrudan and calsone. Not Latin, and not a direct translation of an Italian word: old parts join and wear down |
 
 ## Who named the animals and the plants
 

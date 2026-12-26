@@ -2,7 +2,7 @@
 
 The illustrated book of the world, for players.
 
-The pages are the Markdown files in [`books/`](books/00-ordaren.md). You can read them on GitHub, or as a website.
+The pages are the Markdown files in [`books/`](books/ordaren.md). You can read them on GitHub, or as a website.
 
 ## The website
 
@@ -25,7 +25,7 @@ It is online at https://chypriote.github.io/ordaren/compendium/. The folder also
 | A table with an empty second title: `\| At a glance \| \|` | The box with the facts |
 | `[Lumera](towns-of-the-mere.md#lumera)` | A link |
 
-To add a page, also write its name in the list at the top of `site.js`.
+To add a page, also write its name in the list at the top of `site.js`, in the group where it belongs. The list sets the order of the pages and of the contents.
 
 ## How to place a picture
 
@@ -36,4 +36,4 @@ Write the place in quotes after the address: `![A Triocco](../pictures/drawings/
 - `left` or `right`, with `small`, `medium` or `large`: the text goes around it.
 - `wide`: the full width of its part or its entry.
 
-A `.jpg` or a postcard gets a painted edge. The drawings in `pictures/drawings/` are cut out of the pictures of Nico and have no background, so the text follows their shape. `paper/` holds the paper and the edges.
+A `.jpg`, a postcard or a plant gets a painted edge. The drawings in `pictures/drawings/` are cut out of the pictures of Nico and have no background, so the text follows their shape. `paper/` holds the paper and the edges.

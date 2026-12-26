@@ -9,12 +9,12 @@ aliases: ["What moves on the roads"]
 
 [Chapter 10: Magic, stones and elements](../chapters/10-magic-stones-and-elements.md)
 
-No land has everything, so goods move all the time. Almost no trader goes the whole way. Goods change hands at each market city.
+No land has everything, so goods move all the time. Almost no trader goes the whole way. Goods change hands at each market city. People pull the carts, because no animal here can do it.
 
 | Goods | From | To | Why they need it |
 | --- | --- | --- | --- |
 | Grain, oil, dried fruit | Farmlands | [The Mere](the-mere.md), the rims, the river cities | Mud and stilts give no fields |
-| Metal | Crater rims | Everywhere | Only the craters have hard metal |
+| Metal | Crater rims | Everywhere, except to the [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) | Only the craters have hard metal |
 | Wood | Great forest, by raft | The Mere, then the farmlands | Borers eat the stilts, and the farmlands have only small trees |
 | Charcoal | Burned land west of the Mere | The smiths on the rims | Dead roots burn hotter than fresh wood |
 | Stones | Crevices | Knights, schools, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |

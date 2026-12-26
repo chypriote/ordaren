@@ -99,7 +99,7 @@ function parse(id, text) {
   return { id, title: get('title'), subtitle: get('subtitle'), body: body.trim(), parts, first: /!\[[^\]]*\]\(\.\.\/([^)\s]+)/.exec(body)?.[1] };
 }
 
-const grouped = (show) => Object.entries(GROUPS).map(([name, ids]) => `<h2>${name}</h2>${show(ids.map((id) => books.find((b) => b.id === id)))}`).join('');
+const grouped = (show) => Object.entries(GROUPS).map(([name, ids]) => `<section><h2>${name}</h2>${show(ids.map((id) => books.find((b) => b.id === id)))}</section>`).join('');
 
 function menu(current) {
   const line = (b) => {
@@ -107,8 +107,10 @@ function menu(current) {
     const sub = here ? `<ol>${b.parts.filter((p) => p.level === 2).map((p) => `<li><a href="#/${b.id}/${slug(p.title)}">${esc(p.title)}</a></li>`).join('')}</ol>` : '';
     return `<li><a href="#/${b.id}"${here ? ' aria-current="page"' : ''}>${esc(b.title)}</a>${sub}</li>`;
   };
-  $('books').innerHTML = grouped((list) => `<ol>${list.map(line).join('')}</ol>`);
+  $('books').innerHTML = `<div>${grouped((list) => `<ol>${list.map(line).join('')}</ol>`)}</div>`;
 }
+
+const close = () => { $('books').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); };
 
 function search(words) {
   const q = words.toLowerCase(), hits = [];
@@ -118,7 +120,9 @@ function search(words) {
   }
   hits.sort((x, y) => y.inTitle - x.inTitle);
   const show = (t) => esc(t).replace(new RegExp(esc(words).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '<mark>$&</mark>');
+  close();
   menu('');
+  $('page').className = '';
   $('page').innerHTML = `<h1>Search</h1><p class="sub">${hits.length ? `${hits.length} ${hits.length === 1 ? 'place' : 'places'} in the books` : 'Nobody here has heard of it. Try another word.'}</p>` +
     hits.slice(0, 60).map(({ b, p, at }) => {
       const from = Math.max(0, at - 60);
@@ -144,7 +148,7 @@ function go() {
   const [id, part] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const n = books.findIndex((b) => b.id === id), b = books[n < 0 ? 0 : n];
   $('search').value = '';
-  $('books').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false');
+  close();
   menu(b.id);
   document.title = n > 0 ? `${b.title} · Ordaren` : 'The compendium of Ordaren';
   const card = (x) => `<li><a href="#/${x.id}">${x.first ? `<img src="${esc(x.first)}" alt="" loading="lazy">` : ''}<b>${esc(x.title)}</b><span>${esc(x.subtitle)}</span></a></li>`;

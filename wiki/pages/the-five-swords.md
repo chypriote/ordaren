@@ -12,7 +12,7 @@ aliases: ["The five swords"]
 | Name today | The old phrase | Meaning | True element |
 | --- | --- | --- | --- |
 | Dardembra | spada ardente d’Ambra | The burning sword of Ambra | Metal |
-| Brangeldol | brando gelido di Dolmar | The ice-cold sword of Dolmar | Fire |
+| Brangelnar | brando gelido di Nagaro | The ice-cold sword of Nagaro | Fire |
 | Argorsev | acciaro folgorante di Severo | The steel of Severo that strikes like lightning | Wood |
 | Maforlis | lama fiorita di Belisa | The blade of Belisa that flowers | Earth |
 | Dongreval | padon greve di Galbren | The heavy great sword of Galbren | Water |

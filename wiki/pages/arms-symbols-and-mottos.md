@@ -9,7 +9,7 @@ aliases: ["Arms, symbols and mottos"]
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-Nico made a coat of arms, a one-color line symbol and a pencil drawing of a knight for each of the eight orders of today and for the five first orders.
+Each of the eight orders of today and each of the five first orders has a coat of arms, a one-color line symbol and a drawing of a knight.
 
 | First order | Element | Arms |
 | --- | --- | --- |
@@ -23,8 +23,8 @@ A motto is an ideal from the past. It does not have to fit the order of today. W
 
 | Old order | The two halves today |
 | --- | --- |
-| Valmorast: "Name the dead, and stand in their place." | [Severast](severast.md): Name the dead. [Dolmarast](dolmarast.md): Stand in their place. |
+| Valmorast: "Name the dead, and stand in their place." | [Severast](severast.md): Name the dead. [Nagarast](nagarast.md): Stand in their place. |
 | Sulvarun | [Luctarond](luctarond.md): Last through the gate. [Belisond](belisond.md): First across the bridge. |
 | Lirovast | [Tessalorn](tessalorn.md): Leave a road behind you. [Ambrast](ambrast.md): Leave a light behind you. |
 
-The lost orders between the first five and today have no arms yet.
+The lost orders between the first five and today need no arms. Only Valmorast has a sign, the full star.

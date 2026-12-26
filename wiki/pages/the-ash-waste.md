@@ -15,6 +15,6 @@ aliases: ["The ash waste"]
 
 A harsh desert behind the high range. Both go all around the north pole, on both faces. To live there is almost impossible.
 
-- Strong north winds carry ash from the volcanoes. It falls like rain, and it burns.
+- Strong winds blow to the north and carry the ash of the volcanoes here. It falls like rain, and it burns.
 - The clouds clash. This makes acid rain and electric storms.
 - Thick ash covers the old ice, so none is visible. The buried ice is rare clean water.

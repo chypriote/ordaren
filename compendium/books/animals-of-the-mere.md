@@ -176,7 +176,7 @@ It scratches the worms out of the stilts with a mouth like a scraper. Nobody own
 
 ### Pendavel
 
-![A Pendavel below a roof](../pictures/drawings/pendavel.webp "right medium")
+![A Pendavel below a roof](../pictures/drawings/pendavel.webp "right small")
 
 *Roof hanger · As long as a hand · Common*
 

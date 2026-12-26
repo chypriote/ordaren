@@ -7,6 +7,13 @@ subtitle: "The people of the Dry Sea"
 
 The Sorenai live in the south, in the salt and the stone of the [Dry Sea](the-lands.md#the-dry-sea). Few people have ever visited them, and few of them come north. Many people have only seen the ones who hang on ropes in the [crevices](the-lands.md#the-crevices), and those are slaves.
 
+| At a glance | |
+| --- | --- |
+| Home | The Dry Sea. One town, [Modorumi](mirova.md#modorumi), stands at the small sea |
+| Food | [Beans](plants-and-food.md#mamerai), [salt globes](plants-and-food.md#marumizai) and red shrimps |
+| Known for | They find the best magical stones |
+| Where you meet them | At Mirova, at the last wells, and in the crevices |
+
 > "They poured out a little water before they drank. I asked why. They said: for the sea."
 > — a well keeper from Vannot
 
@@ -17,13 +24,6 @@ The Sorenai live in the south, in the salt and the stone of the [Dry Sea](the-la
 An adult is about 1.9 m tall. The skin has scales, from the color of sand to pale grey, small on the face and large on the back. The eyes are narrow. The flat nose can close when the wind carries salt. The ears are only small holes, the throat is pink, and there is no hair.
 
 They wear a cloak with a hood. On the back, one large scale has a picture cut into it. On old people it is worn away. Rings on the fingers, in the nose or at the ear carry small signs. A stranger who asks what they mean gets no answer.
-
-| At a glance | |
-| --- | --- |
-| Home | The Dry Sea. One town, [Modorumi](mirova.md#modorumi), stands at the small sea |
-| Food | [Beans](plants-and-food.md#mamerai), [salt globes](plants-and-food.md#marumizai) and red shrimps |
-| Known for | They find the best magical stones |
-| Where you meet them | At Mirova, at the last wells, and in the crevices |
 
 ## Life with little water
 
