@@ -11,7 +11,7 @@ aliases: ["Fire school"]
 
 *One of the five sword schools*
 
-![Between volcanoes and streams of lava, a knight in dark armor with flames on the helmet and the shoulders holds a burning sword](../pictures/11-great-swords-schools-and-duels/ignarun-painting.webp)
+![Between volcanoes and streams of lava, a knight in dark armor with flames on the helmet and the shoulders points a broad, burning sword low in front](../pictures/11-great-swords-schools-and-duels/ignarun-painting.webp)
 
 *A knight of Ignarun, the first order of fire*
 

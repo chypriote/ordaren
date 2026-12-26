@@ -21,8 +21,6 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
 - **[Tessalorn](tessalorn.md), [Ambrast](ambrast.md) and [Quintavorn](quintavorn.md):** the arms are new. Still different: the line symbol and the drawing of the knight have the older sign.
-- **[Wood school](school-wood.md):** the painting of the knight is there. Still different: the blade is straight, without the light curve.
-- **[Fire school](school-fire.md):** the painting of the knight is there. Still different: the blade has waves on both edges and becomes narrow at the front, and the knight holds it high.
 - **[Earth school](school-earth.md), [Metal school](school-metal.md) and [Water school](school-water.md):** the paintings of the knights are there. Still different: the armor has the older sign.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.

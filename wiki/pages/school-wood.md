@@ -11,7 +11,7 @@ aliases: ["Wood school"]
 
 *One of the five sword schools*
 
-![In a deep forest, a knight in armor of bark and branches lifts a long sword. Leaves and green light follow the blade](../pictures/11-great-swords-schools-and-duels/arborun-painting.webp)
+![In a deep forest, a knight in armor of bark and branches lifts a long, lightly curved sword. Vines and green light turn around the blade](../pictures/11-great-swords-schools-and-duels/arborun-painting.webp)
 
 *A knight of Arborun, the first order of wood*
 
