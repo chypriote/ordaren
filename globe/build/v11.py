@@ -45,11 +45,68 @@ FARM=[(17.42,4.29),(17.63,4.17),(17.77,4.33),(18.26,4.88),(18.42,5.03),(19.04,5.
 WORK={14:[(20.72,4.34),(20.38,3.5),(21.95,3.72)],15:[(18.1,4.6),(19.42,4.88),(20.22,5.2)],16:[(21.4,6.25)]}
 new=[[x,y,1] for x,y in FARM]+[[x,y,k] for k,l in WORK.items() for x,y in l]
 for v in new: assert not wet[cell(v)] and min(km(v,o) for o in Z['vil'])>8,v
-old=[v[:2] for v in Z['vil'] if v[2] in(0,1) and km(v,C)<340 and v[0]>C[0]];Z['vil']+=new
-net=[C]+old;todo=[v[:2] for v in new]
-while todo:
-    u,q=min(((u,q) for u in net for q in todo),key=lambda z:km(*z));todo.remove(q);net.append(q);e=[q[1]-u[1],u[0]-q[0]]
-    Z['fp'].append([[round(u[0]+(q[0]-u[0])*k+e[0]*.1*math.sin(6*k),2),round(u[1]+(q[1]-u[1])*k+e[1]*.1*math.sin(6*k),2)] for k in(0,.25,.5,.75)]+[list(q)])
+Z['vil']+=new
+# Brascalon goes up on the south bank of the Brunn to the wood landing, and turns east there; its inns move with it
+B=next(r for r in Z['roads'] if r['n']=='Brashon' and r['a']=='Jovana');k=np.array([1,2,3,2,1])/9;g=np.array(upto(304))
+for _ in range(3): g[2:-2]=np.stack([np.convolve(g[:,i],k,'valid') for i in(0,1)],1)
+t=np.gradient(g,axis=0);t/=np.hypot(*t.T)[:,None];g=(g+np.stack([t[:,1],-t[:,0]],1)*.085)[10:]
+for _ in range(3): g[2:-2]=np.stack([np.convolve(g[:,i],k,'valid') for i in(0,1)],1)
+j=next(i for i,q in enumerate(B['p']) if q[0]>22);p=[C]+[[round(float(x),2),round(float(y),2)] for x,y in g[::3]]+[[21.72,6.13]]+B['p'][j:]
+def thick(p,s=2.): return [(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n) for a,b in zip(p,p[1:]) if abs(a[0]-b[0])<90 for n in[max(1,int(km(a,b)/s))] for i in range(n)]+[tuple(p[-1])]
+o=B['p'][:j+1];d=thick(p[:-(len(B['p'])-j)+1])
+for v in Z['vil']:
+    if v[2]==0 and v[0]<22 and min(km(v,q) for q in thick(o))<6: q=min(d,key=lambda q:km(v,q));v[:2]=[round(q[0],2),round(q[1],2)]
+n=lambda p:sum(km(a,b) for a,b in zip(p,p[1:]))
+B['km']=round((B['km']+n(p)-n(B['p']))/10)*10.;B['s']=[B['km']];B['p']=p;print('Brascalon',B['km'])
+# footpaths of the land around the Brunn: each village takes the easiest way to a road, and uses the paths that are there already
+x0,x1,y0,y1=16.2,24.7,2.2,9.7;ST=.03;NX,NY=int((x1-x0)/ST)+1,int((y1-y0)/ST)+1
+inn=lambda q:x0<q[0]<x1 and y0<q[1]<y1
+ce=lambda q:(min(NY-1,max(0,round((q[1]-y0)/ST))),min(NX-1,max(0,round((q[0]-x0)/ST))));xy=lambda c:(x0+c[1]*ST,y0+c[0]*ST)
+def hh(q):
+    a,b=(90-q[1])*H/180-.5,(q[0]+180)*W/360-.5;i,j=int(a),int(b);a-=i;b-=j
+    return (1-a)*((1-b)*h[i,j]+b*h[i,j+1])+a*((1-b)*h[i+1,j]+b*h[i+1,j+1])
+HF=np.array([[hh(xy((i,j))) for j in range(NX)] for i in range(NY)]);X=np.zeros((NY,NX))
+rs=np.random.RandomState(4);U=np.asarray(Image.fromarray(rs.rand(NY//6,NX//6).astype('f4')).resize((NX,NY),Image.BICUBIC))+np.asarray(Image.fromarray(rs.rand(NY//3,NX//3).astype('f4')).resize((NX,NY),Image.BICUBIC))  # small hills and wet spots that the heights do not show
+for i in range(NY):
+    for j in range(NX): X[i,j]=30*bool(wet[cell(xy((i,j)))])
+for r in json.load(open('rivers.json')):
+    l=[((x+.5)*360/4096-180,90-(y+.5)*360/4096) for x,y in r[0]]
+    for q in thick(l,1.):
+        if inn(q): X[ce(q)]=max(X[ce(q)],5)
+net={}
+def add(p):
+    for q in thick(p,1.):
+        if inn(q): net.setdefault(ce(q),q)
+for r in Z['roads']:
+    if r['k']=='r': add(r['p'])
+road=set(net);far_=lambda v:min(km(v,net[c]) for c in road)
+todo=sorted((v[:2] for v in Z['vil'] if inn(v) and v[2] not in(0,8)),key=far_)
+out=[f for f in Z['fp'] if not(inn(f[0]) and inn(f[-1]))];cut=len(Z['fp'])-len(out)
+isle=[]  # a village behind the water keeps its old paths
+for v in todo:
+    s=ce(v);D={s:0};pr={};Q=[(0,s)];seen=set()
+    if s in net: continue
+    while Q:
+        d,c=heapq.heappop(Q)
+        if c in seen: continue
+        seen.add(c)
+        if c in road: break
+        for i in(-1,0,1):
+            for j in(-1,0,1):
+                e=(c[0]+i,c[1]+j)
+                if e==c or not(0<=e[0]<NY and 0<=e[1]<NX): continue
+                t=d+(math.hypot(i,j)*ST*DEG*(.4+U[e])+abs(HF[e]-HF[c])/10+X[e])*(.3 if e in net and c in net else 1)
+                if t<D.get(e,1e9): D[e]=t;pr[e]=c;heapq.heappush(Q,(t,e))
+    p=[c]
+    while p[-1]!=s: p.append(pr[p[-1]])
+    if sum(X[c]>=30 for c in p)>4: isle.append(v);continue
+    p=p[::-1];p=p[:next(i for i,c in enumerate(p) if c in net)+1];g=np.array([xy(c) for c in p]);g[0]=v;g[-1]=net[p[-1]]
+    for _ in range(12):
+        if len(g)>2: g[1:-1]=(g[:-2]+2*g[1:-1]+g[2:])/4
+    m=max(2,int(n(g.tolist())/8)+1);g=g[np.unique(np.linspace(0,len(g)-1,m).round().astype(int))]
+    g=[[round(float(a),2),round(float(b),2)] for a,b in g];out.append(g);add(g)
+out+=[f for f in Z['fp'] if inn(f[0]) and inn(f[-1]) and all(any(km(q,v)<1 for v in isle) for q in(f[0],f[-1]))];print('behind the water',isle)
+print('footpaths there before',cut,'now',len(out)-len(Z['fp'])+cut);Z['fp']=out
 # the ground: fields at the new villages and the city, a wider river up to the wood landing, and the houses of the city
 rs=np.random.RandomState(11);S=4
 x0,x1,y0,y1=16.7,22.2,3.2,6.9
