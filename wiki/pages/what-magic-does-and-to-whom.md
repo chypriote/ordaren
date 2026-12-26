@@ -20,4 +20,4 @@ aliases: ["What magic does, and to whom"]
 - **The books:** The old books of the schools still explain how to cast magic. A cabal of priests knows this and hides it. A person who can read could learn it by accident.
 - **What it costs:** Magic uses up the magic around, and also the Lenn in the person. In a barren place, almost all of it comes from the Lenn, so a fight there costs a lot.
 - **Artifacts:** Some magical artifacts still exist. Many people look for them, and they cause conflicts.
-- **The huge beasts:** A beast takes in magic and never lets it go. In the oldest, the magic has stopped, and it burns. Five ultimates, in the order of the circle, make it move again and pull it out of the beast. This is why the [Cindeval](the-cindeval.md), the five knights who killed a beast, needed all five elements.
+- **The huge beasts:** A beast takes in magic and never lets it go. In the oldest, the magic has stopped, and it burns. Five ultimates, one of each element and in any order, make it move again and pull it out of the beast. This is why the [Cindeval](the-cindeval.md), the five knights who killed a beast, needed all five elements.
