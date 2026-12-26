@@ -5,3 +5,4 @@ globe/build/raw/
 globe/build/*.npz
 globe/build/*.log
 __pycache__/
+_site/

@@ -12,7 +12,7 @@ The books are the Markdown files in [`books/`](books/00-ordaren.md). You can rea
 python -m http.server
 ```
 
-To put it online, upload this folder alone to any web host. It needs no other folder.
+It is online at https://chypriote.github.io/ordaren/compendium/. The folder also works alone on any other web host.
 
 ## How to change a book
 
