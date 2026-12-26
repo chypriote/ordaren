@@ -8,6 +8,7 @@ parent: the-high-range-2
 order: 329
 status: decided
 tags: [animal, the-high-range]
+picture: 15-animals/altavel.jpg
 ---
 
 *Sail · 8 persons wide · Only a few.* `H8`. The largest ordinary flyer. It attacks the [[Ossavel]] from above and takes its prey in the air. Name: alto, high.

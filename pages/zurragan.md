@@ -8,6 +8,7 @@ parent: the-seven
 order: 218
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/zurragan.webp
 ---
 
 *Ash waste. Its name sounds like rolling thunder.*

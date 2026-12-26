@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 182
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/severast-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/severast-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/severast-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/severast-map.jpg | The roads that Severast guards"]
 ---
 
 *“Name the dead”*

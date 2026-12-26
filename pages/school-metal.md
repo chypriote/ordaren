@@ -8,6 +8,9 @@ parent: the-five-schools
 order: 203
 status: decided
 tags: [sword-school]
+picture: 11-great-swords-schools-and-duels/ferrudan-in-action.webp
+picture_caption: "A knight of Ferrudan, the first order of metal"
+gallery: ["11-great-swords-schools-and-duels/ferrudan-knight.webp | Knight of Ferrudan", "11-great-swords-schools-and-duels/ferrudan-arms.webp | Coat of arms of Ferrudan", "11-great-swords-schools-and-duels/ferrudan-symbol.svg | Symbol of Ferrudan"]
 ---
 
 The school is called Ird today. Its very old name was Ferrudan.

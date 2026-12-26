@@ -8,6 +8,7 @@ parent: the-farmlands-2
 order: 314
 status: decided
 tags: [animal, the-farmlands]
+picture: 15-animals/vesparo.jpg
 ---
 
 *Many-winged · 1 hand · Common.* `F4`. Black and yellow-green, with six wings. The fruit flowers need it, but grain does not. Farmers work at the start of the first day, when it is still cold and slow. Name: vespa, a wasp.

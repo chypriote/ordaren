@@ -8,6 +8,7 @@ parent: the-river-the-small-sea-and-the-old-ruins
 order: 259
 status: decided
 tags: [plant, the-river-the-small-sea-and-the-old-ruins]
+picture: 14-plants-food-and-spices/salcanna.jpg
 ---
 
 *Reed · 1 person above the water.* `salt-reeds`. Green and stiff, with a white crust of salt on the stem. They stand in shallow water and do not float. The [[Gambrosa]] hides between them. Name: sale, salt, and canna, a reed.

@@ -7,6 +7,7 @@ order: 53
 status: decided
 tags: [the-three-peoples]
 aliases: ["Ondavan"]
+picture: 06-the-three-peoples/ondavan.webp
 ---
 
 The people of the tides are a mix of the tall people from the old coast and the [[Olmiri]]. They are most of the population of the world. No pure coast people remain.

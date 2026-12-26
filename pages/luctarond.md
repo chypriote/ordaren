@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 183
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/luctarond-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/luctarond-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/luctarond-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/luctarond-map.jpg | The roads that Luctarond guards"]
 ---
 
 *“Last through the gate”*

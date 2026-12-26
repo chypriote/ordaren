@@ -6,6 +6,8 @@ chapter: the-lands-and-the-waters
 order: 23
 status: decided
 tags: [the-lands-and-the-waters]
+picture: 04-the-lands-and-the-waters/world-map.webp
+picture_caption: "Flat map of the whole world, with its towns, strongholds and roads"
 ---
 
 All numbers here come from the globe.

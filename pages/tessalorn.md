@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 185
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/tessalorn-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/tessalorn-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/tessalorn-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/tessalorn-map.jpg | The roads that Tessalorn guards"]
 ---
 
 *“Leave a road behind you”*

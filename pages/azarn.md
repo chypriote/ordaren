@@ -8,6 +8,7 @@ parent: the-ash-waste-3
 order: 348
 status: decided
 tags: [animal, the-ash-waste]
+picture: 15-animals/azarn.jpg
 ---
 
 *Sail · 6 persons wide · Only a few.* `A7`. Thin and almost clear, with lights inside. It feeds on the magic in the clouds and never lands. It carries its eggs on its back. When it is old, it falls and becomes a [[Zarn]]. This is a normal part of its life, as when a worm becomes a moth. Some fall far in the south, and people fight for them, because their magic is gone after some weeks. Name: thunder far above.

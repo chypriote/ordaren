@@ -8,6 +8,7 @@ parent: the-crevices-and-the-rift-lakes-2
 order: 353
 status: decided
 tags: [animal, the-crevices-and-the-rift-lakes]
+picture: 15-animals/narimei.jpg
 ---
 
 *Shelled, eight legs · 2 persons long · Rare.* `C2`. A short body like a barrel, with a tight skin on its back. It makes a tone that people feel but do not hear. They become dizzy and fall. Near it, other sounds seem weak. So people who meet the Silence (Ur) think that it was a Narimei. Name: nari, a sound that rings (Japanese).

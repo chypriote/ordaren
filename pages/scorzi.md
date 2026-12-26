@@ -8,6 +8,7 @@ parent: the-great-forest-3
 order: 287
 status: decided
 tags: [animal, the-great-forest]
+picture: 15-animals/scorzi.jpg
 ---
 
 *Arm climber · 1 person · Rare.* `T2`. Short, thick arms, all around one trunk. The oldest trees are too wide for its arms, so they are safe. It needs a year for one young tree. The bark for armor comes from young trees of the same kind. So the [[Olmiri]] hunt it: each Scorzi costs them armor. Name: scorza, bark.

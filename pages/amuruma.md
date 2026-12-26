@@ -8,6 +8,7 @@ parent: the-seven
 order: 221
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/amuruma.webp
 ---
 
 *Ash waste and Dry Sea. Its name sounds like a word and its reflection, the same from both sides.*

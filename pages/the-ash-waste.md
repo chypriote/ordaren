@@ -6,6 +6,7 @@ chapter: the-lands-and-the-waters
 order: 13
 status: decided
 tags: [the-lands-and-the-waters]
+picture: 04-the-lands-and-the-waters/the-ash-waste.jpg
 ---
 
 A harsh desert behind the high range. Both go all around the north pole, on both faces. To live there is almost impossible.

@@ -8,6 +8,7 @@ parent: the-seven
 order: 217
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/undamur.webp
 ---
 
 *Ash waste. Its name sounds like three slow, heavy steps.*

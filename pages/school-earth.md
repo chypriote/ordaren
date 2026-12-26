@@ -8,6 +8,9 @@ parent: the-five-schools
 order: 207
 status: decided
 tags: [sword-school]
+picture: 11-great-swords-schools-and-duels/terradur-in-action.webp
+picture_caption: "A knight of Terradur, the first order of earth"
+gallery: ["11-great-swords-schools-and-duels/terradur-knight.webp | Knight of Terradur", "11-great-swords-schools-and-duels/terradur-arms.webp | Coat of arms of Terradur", "11-great-swords-schools-and-duels/terradur-symbol.svg | Symbol of Terradur"]
 ---
 
 The school is called Terr today. Its very old name was Terradur.

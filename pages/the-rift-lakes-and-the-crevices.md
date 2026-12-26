@@ -6,6 +6,7 @@ chapter: the-lands-and-the-waters
 order: 15
 status: decided
 tags: [the-lands-and-the-waters]
+picture: 04-the-lands-and-the-waters/the-rift-lakes-and-the-crevices.jpg
 ---
 
 The plates pull apart here, and the ground breaks. Separate lakes lie all over this land, between long, deep ravines. Rivers from the high range feed the lakes.

@@ -9,6 +9,7 @@ order: 220
 status: decided
 tags: [huge-beast]
 linkable: false
+picture: 12-the-seven-huge-beasts/ur.webp
 ---
 
 *Ash waste and crevices. Its name sounds like a name that lost the rest of its sound.*

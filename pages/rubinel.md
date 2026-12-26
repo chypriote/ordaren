@@ -8,6 +8,7 @@ parent: the-high-range-2
 order: 326
 status: decided
 tags: [animal, the-high-range]
+picture: 15-animals/rubinel.jpg
 ---
 
 *Mite · A grain of dust · Very many.* `H5`. Red, because the ash gives it metal. Red snow is toxic. Name: rubino, a ruby, for its red color.

@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 188
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/ambrast-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/ambrast-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/ambrast-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/ambrast-map.jpg | The roads that Ambrast guards"]
 ---
 
 *“Leave a light behind you”*

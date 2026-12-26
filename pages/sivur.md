@@ -8,6 +8,7 @@ parent: the-ash-waste-3
 order: 343
 status: decided
 tags: [animal, the-ash-waste]
+picture: 15-animals/sivur.jpg
 ---
 
 *Ground swimmer · 5 persons long · Rare.* `A2`. Broad and flat, with a mouth as wide as its body. It filters the ash all the time and never hurries. After a storm, the ash is full of dead [[Lumm]]. It takes no notice of people. The ash behind it is soft and dangerous. Name: to sift, and ur, ash.

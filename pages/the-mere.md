@@ -7,6 +7,7 @@ order: 11
 status: decided
 tags: [the-lands-and-the-waters]
 aliases: ["Mere", "The Mere"]
+picture: 04-the-lands-and-the-waters/the-mere.jpg
 ---
 
 One huge, shallow lake in an old impact crater. A broken ring of cliffs, rich in metal ore, stands around it. Rivers from the high range feed it.

@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 186
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/galbrond-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/galbrond-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/galbrond-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/galbrond-map.jpg | The roads that Galbrond guards"]
 ---
 
 *“Joined, we hold”*

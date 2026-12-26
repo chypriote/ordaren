@@ -8,6 +8,7 @@ parent: the-grassland-and-the-old-low-range-2
 order: 302
 status: decided
 tags: [animal, the-grassland-and-the-old-low-range]
+picture: 15-animals/levren.jpg
 ---
 
 *Three legs · 1.5 persons high · Rare.* `G2`. A narrow body, a deep chest and a thin neck. It hunts only in the cold second night, when its prey becomes cold and slow. The run keeps it warm. At dawn it becomes too hot and must stop. Name: levriero, a greyhound.

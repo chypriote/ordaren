@@ -8,6 +8,7 @@ parent: the-dry-sea-3
 order: 377
 status: decided
 tags: [animal, the-dry-sea]
+picture: 15-animals/matsuroi.jpg
 ---
 
 *Four legs · 1.5 persons long · Rare.* `D3`. High, thin legs, a hump and a low head. It walks behind for days in open view and waits until its prey falls. It never attacks a strong animal. Name: matsu, to wait (Japanese).

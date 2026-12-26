@@ -8,6 +8,7 @@ parent: the-seven
 order: 219
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/issurit.webp
 ---
 
 *Ash waste and crevices. Its name sounds like breaking glass.*

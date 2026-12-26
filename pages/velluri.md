@@ -8,6 +8,7 @@ parent: the-great-forest-2
 order: 233
 status: decided
 tags: [plant, the-great-forest]
+picture: 14-plants-food-and-spices/velluri.jpg
 ---
 
 *Flowers and jungle · Knee high to 1 person.* `shade-flowers`. Crimson, copper and deep blue. On some plants, whole leaves have these colors. The flowers open at dusk and give nectar and pollen. Name: velluto, velvet.

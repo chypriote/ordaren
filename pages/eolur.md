@@ -8,6 +8,7 @@ parent: the-seven
 order: 222
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/eolur.webp
 ---
 
 *Dry Sea. Its name sounds like a long breath of air.*

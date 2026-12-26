@@ -8,6 +8,7 @@ parent: the-ash-waste-3
 order: 347
 status: decided
 tags: [animal, the-ash-waste]
+picture: 15-animals/lumm.jpg
 ---
 
 *Floater · A grain of rice · Very many.* `A6`. Tiny lights around the glass trees. Name: a weak light.

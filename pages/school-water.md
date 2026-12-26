@@ -8,6 +8,9 @@ parent: the-five-schools
 order: 204
 status: decided
 tags: [sword-school]
+picture: 11-great-swords-schools-and-duels/waturun-in-action.webp
+picture_caption: "A knight of Waturun, the first order of water"
+gallery: ["11-great-swords-schools-and-duels/waturun-knight.webp | Knight of Waturun", "11-great-swords-schools-and-duels/waturun-arms.webp | Coat of arms of Waturun", "11-great-swords-schools-and-duels/waturun-symbol.svg | Symbol of Waturun"]
 ---
 
 The school is called Vad today. Its very old name was Waturun.

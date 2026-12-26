@@ -8,6 +8,7 @@ parent: the-farmlands
 order: 242
 status: decided
 tags: [plant, the-farmlands]
+picture: 14-plants-food-and-spices/orzina.jpg
 ---
 
 *Crop · Knee high to the waist.* `grain`. Golden, with seed heads like small bells. The wind carries the pollen, so grain needs no insect. Name: orzo, barley.

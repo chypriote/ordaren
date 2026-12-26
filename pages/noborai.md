@@ -8,6 +8,7 @@ parent: the-crevices-and-the-rift-lakes-2
 order: 354
 status: decided
 tags: [animal, the-crevices-and-the-rift-lakes]
+picture: 15-animals/noborai.jpg
 ---
 
 *Shelled, eight legs · 2.5 persons long · Rare.* `C3`. A long, flat body with two hooks in front and a tail like a paddle. It lives in the rift lakes and climbs the cliffs at night. Name: nobori, to climb (Japanese).

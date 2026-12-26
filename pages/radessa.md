@@ -8,6 +8,7 @@ parent: the-grassland-and-the-old-low-range
 order: 239
 status: decided
 tags: [plant, the-grassland-and-the-old-low-range]
+picture: 14-plants-food-and-spices/radessa.jpg
 ---
 
 *Grass · Up to the waist.* `deep-root-grass`. Green, with very deep roots. After the seeds, it becomes dry and burns easily. The roots survive the fire. Name: radice, a root.

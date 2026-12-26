@@ -8,6 +8,7 @@ parent: the-dry-sea-3
 order: 383
 status: decided
 tags: [animal, the-dry-sea]
+picture: 15-animals/binganai.jpg
 ---
 
 *Sail · 2 persons wide · Only a few.* `D9`. Blue-white. It falls from the ice with the cold air. It must climb the ice again with its hook, and this takes days. So it falls only when the [[Seolmire]] is heavy with food: it sees from the ice how red the body is. Name: bing, ice (Chinese).

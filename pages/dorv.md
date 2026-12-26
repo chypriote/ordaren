@@ -8,6 +8,7 @@ parent: the-ash-waste-3
 order: 345
 status: decided
 tags: [animal, the-ash-waste]
+picture: 15-animals/dorv.jpg
 ---
 
 *Shelled, many legs · 2 persons long · Rare.* `A4`. A flat head as wide as the tunnel, like a door. It closes the tunnel on both sides of its prey and waits until there is no air. Name: a door that closes.

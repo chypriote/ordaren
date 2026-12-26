@@ -8,6 +8,7 @@ parent: the-dry-sea-2
 order: 262
 status: decided
 tags: [plant, the-dry-sea]
+picture: 14-plants-food-and-spices/noranai.jpg
 ---
 
 *Low flowers · Flat.* `yellow-carpets`. Bright yellow and thick. The seeds sleep in the salt for years, until the meltwater reaches them. Then they flower for a few days and die. Name: norang, yellow (Korean).

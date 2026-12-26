@@ -8,6 +8,7 @@ parent: the-mere-3
 order: 277
 status: decided
 tags: [animal, the-mere]
+picture: 15-animals/lontavel.jpg
 ---
 
 *Sail · 4 persons wide · Rare.* `M10`. Narrow and grey. Its body is not heavier than a child, so about twenty small fish in a day are enough. It drinks while it touches the water and sleeps for minutes while it glides. Fishing crews follow it, so many fights start below it. Name: lontano, far.

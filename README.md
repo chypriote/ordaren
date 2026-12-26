@@ -19,7 +19,7 @@ The repo root is the content; all code and configuration lives in
 ```
 pages/            405 subject pages, one .md file each (the canon)
 chapters/         19 chapter files: title, order, and the chapter intro
-pictures/         picture files named from page front matter
+pictures/         one folder per chapter, files named from page front matter
 README.md         this file
 app/              the application and its configuration
   client/src/       the wiki UI (shared by the Space and the local site)
@@ -65,8 +65,9 @@ Front-matter fields:
 | `tags` | list of tags; each tag gets a browse page (`#/tag/animal`) |
 | `aliases` | extra names that link to this page in text (entry kinds already link by title) |
 | `linkable: false` | opt out of title auto-linking (e.g. Ur, the Silence) |
-| `picture` | filename in `pictures/` to show on the page |
+| `picture` | main picture: path in `pictures/`, such as `15-animals/dajimo.jpg` |
 | `picture_caption` | caption for that picture |
+| `gallery` | more pictures, shown below the text: `["<path> \| <caption>", ...]` |
 
 Body text is markdown: paragraphs, `-` lists, `1.` lists, tables,
 `**bold**`, `*italic*`, `` `code` ``, `[text](url)`. Link to another
@@ -78,9 +79,11 @@ that chapter. Keep the status marks in prose: unmarked = decided,
 `(proposal)`, `(open)`.
 
 **Adding a page:** create `pages/<slug>.md` with the fields above (pick
-an `order` between its neighbours). **Adding a picture:** drop the file
-in `pictures/`, then add `picture: file.jpg` (and optionally
-`picture_caption:`) to the page's front matter.
+an `order` between its neighbours). **Adding a picture:** `pictures/`
+has one folder per chapter, with the same name as the chapter file. Drop
+the file in the folder of the page's chapter, then add
+`picture: NN-<chapter>/file.jpg` (and optionally `picture_caption:`) to
+the page's front matter. Use `gallery:` for more pictures on the same page.
 
 Chapter intros live in `chapters/NN-<slug>.md`; chapter 1's file also
 carries the canon `state:` date shown in the sidebar.
@@ -136,9 +139,9 @@ original picture (WebP bytes embedded unchanged; the four coats of arms
 re-encoded losslessly from PNG, pixels identical) because the GitHub
 connector Muse saves through carries text only, not binary files.
 GitHub previews them as images and the wiki shows them like any
-front-matter picture. To replace one with a plain image file, upload
-`pictures/<name>.webp` (or `.png`) on GitHub, set
-`picture: <name>.webp` in `pages/<name>.md`, and delete the `.svg`.
+front-matter picture. All other pictures are plain image files. To replace one with a plain image file, upload
+`<name>.webp` (or `.png`) to the same folder on GitHub, set
+`picture: NN-<chapter>/<name>.webp` in `pages/<name>.md`, and delete the `.svg`.
 The same 9 pictures also sit in the Space's picture slots; the slot
 copy wins on screen, the front-matter copy is the repo's record.
 
