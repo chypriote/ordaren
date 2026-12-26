@@ -45,6 +45,6 @@ Version 11b (2026-12-26): the road from Rialta to Malfan. Run `python3 v11b.py` 
 
 Version 12 (2026-12-26): the groves and the clans. Run `python3 v12.py` once on the files of version 11b. It adds the six named clans of Medrenne and the clan Doloneshi as places of type 'clan', and gives each settlement of the Sorenai the list `c` of its clans. globe.js shows a grove as a tree, a clan as a flag, and writes the clans of a settlement below its name when you zoom in.
 
-Version 13 (2026-12-26): the families. Run `python3 v13.py` on the files of version 12. It gives each town the list `f` of its families from `wiki/numbers/family-names.csv`, and the search of the globe finds them. Run it again when that list changes.
+Version 13 (2026-12-26): the families and the arms. Run `python3 v13.py` on the files of version 12. It gives each town the list `f` of its families from `wiki/numbers/family-names.csv`, and each place its picture `i` and its region `r` from the wiki. The search, the list of places and the cards show the picture beside the name. The page takes the pictures from `../wiki/pictures/`, so you see them only on the website that `site/build.py` makes. Run it again when the families change, or when a place gets new arms.
 
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
