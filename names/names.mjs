@@ -2,7 +2,7 @@
 //
 //   node names/names.mjs Campouvre ondavan          some people of today
 //   node names/names.mjs -83 -8 ondavan             the same, with the longitude and the latitude
-//   node names/names.mjs Campouvre ondavan 1900     some people who were born 1,900 years ago
+//   node names/names.mjs Campouvre ondavan -900     some people who were born in the year 900 before the Book
 //
 // Longitude and latitude are as on the globe. West and south are below zero.
 import { readdirSync } from 'node:fs';
@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { BIG_NAMES } from './big-names.mjs';
 import { nearestRegions, positionOf } from './regions.mjs';
 import { wear } from './sounds.mjs';
+
+// The year of today, counted from the first book of the orders. sounds.mjs counts in years ago.
+const TODAY = 1000;
 
 const MIXED = 0.15;
 // Names cross the borders since the lines of watch became trade roads. A name then goes about 1 km farther each year,
@@ -46,7 +49,8 @@ export function borderNames(home, regions, bornYearsAgo) {
 // Give a place, or a longitude and a latitude.
 // people: 'ondavan', 'olmiri' or 'sorenai'. Only the names of the Ondavan depend on the position,
 // and only they need who: 'women' or 'men'.
-export function personName({ place, longitude, latitude, people, who, bornYearsAgo = 0 }) {
+export function personName({ place, longitude, latitude, people, who, born = TODAY }) {
+  const bornYearsAgo = TODAY - born;
   const regions = people === 'ondavan' ? nearestRegions(place ? positionOf(place) : { longitude, latitude }) : [];
   const home = regions.length ? speechAt(regions) : { region: people };
   const fromAbroad = borderNames(home, regions, bornYearsAgo);
@@ -73,7 +77,7 @@ export function personName({ place, longitude, latitude, people, who, bornYearsA
     came = mixed;
   }
   const name = wear(form, home.region, bornYearsAgo, came);
-  return TAKEN.has(name.toLowerCase()) ? personName({ place, longitude, latitude, people, who, bornYearsAgo }) : name;
+  return TAKEN.has(name.toLowerCase()) ? personName({ place, longitude, latitude, people, who, born }) : name;
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
@@ -81,9 +85,10 @@ if (argv[1] === fileURLToPath(import.meta.url)) {
   const where = Number.isNaN(Number(inputs[0]))
     ? { place: inputs.shift() }
     : { longitude: Number(inputs.shift()), latitude: Number(inputs.shift()) };
-  const [people, years] = inputs;
+  const [people, year] = inputs;
+  const born = year && Number(year);
   for (const who of people === 'ondavan' ? ['women', 'men'] : ['anyone']) {
-    const person = { ...where, people, who, bornYearsAgo: Number(years ?? 0) };
+    const person = { ...where, people, who, born };
     console.log(`${who}: ${Array.from({ length: 12 }, () => personName(person)).join(', ')}`);
   }
 }

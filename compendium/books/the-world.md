@@ -41,6 +41,8 @@ A year has a hundred long days and two halves. When the north is warm, the south
 
 In the middle of the world people notice little of this. The Mere and the farm valleys bring in two harvests in each year.
 
+This is the year 1,000. The schools count from the first book of the knight orders, and everybody uses their count. Older years count back from it: the first king of the west began to rule in the year 900 before the Book.
+
 ## The dark noon
 
 Two times in each year, when one half of the year ends, the giant hides the sun at noon. This lasts for a few hours, on about five long days, one after the other. It is darker than any night, because the giant is dark too.

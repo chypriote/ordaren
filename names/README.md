@@ -5,14 +5,14 @@ Gives a name to a new person, from the place of birth, the people and the time. 
 ```
 node names/names.mjs Campouvre ondavan
 node names/names.mjs -83 -8 ondavan
-node names/names.mjs Campouvre ondavan 1900
+node names/names.mjs Campouvre ondavan -900
 ```
 
 1. The place, or its position. A place is any city, village, stronghold, grove or ruin with a page in the wiki. A position is the longitude and the latitude, as the globe shows them. West and south are below zero, so 83° W, 8° S is `-83 -8`.
 2. The people: `ondavan`, `olmiri` or `sorenai`. Only the names of the Ondavan change with the position.
-3. How many years ago the person was born. Without it, the person is of today.
+3. The year of birth, [counted from the first book of the orders](../wiki/pages/how-people-count-the-years.md). Years before the Book are below zero. Without a year, the person is of today.
 
-In code: `personName({ place: 'Campouvre', people: 'ondavan', who: 'women' })`, or `longitude` and `latitude` instead of `place`.
+In code: `personName({ place: 'Campouvre', people: 'ondavan', who: 'women' })`, or `longitude` and `latitude` instead of `place`. Add `born: -900` for a year.
 
 | File | What it holds |
 | --- | --- |
