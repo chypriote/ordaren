@@ -8,6 +8,7 @@ parent: the-farmlands
 order: 245
 status: decided
 tags: [plant, the-farmlands]
+picture: solfiora.svg
 ---
 
 *Crop · Knee high to the waist.* `fruit-flowers`. Large yellow flowers that open on the first day. They need the [[Vesparo]]: without it, there is no fruit. Name: sole, sun, and fiore, a flower.

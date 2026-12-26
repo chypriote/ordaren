@@ -131,8 +131,18 @@ files).
 | Picture slots (upload in the UI) | ✓ stored in the Space | ✓ stored in localStorage as data URLs — browser storage is limited, so large pictures belong in `pictures/` + front matter |
 | Sync between the two | — | no: the workspace layers are separate; canon syncs through these files |
 
-The 9 pictures already placed through the Space's picture slots live in
-the Space, not in this repo; the repo's `pictures/` starts empty.
+The 9 corrected pictures (Olmiri, Sorenai, Solfiora, Olmari, Jaemire,
+Selmarc, Tendelo, Durrive, Labrig) are saved in `pictures/` and named
+in their pages' front matter. They are `.svg` files wrapping the
+original picture (WebP bytes embedded unchanged; the four coats of arms
+re-encoded losslessly from PNG, pixels identical) because the GitHub
+connector Muse saves through carries text only, not binary files.
+GitHub previews them as images and the wiki shows them like any
+front-matter picture. To replace one with a plain image file, upload
+`pictures/<name>.webp` (or `.png`) on GitHub, set
+`picture: <name>.webp` in `pages/<name>.md`, and delete the `.svg`.
+The same 9 pictures also sit in the Space's picture slots; the slot
+copy wins on screen, the front-matter copy is the repo's record.
 
 ## Working rules (from the handoff)
 

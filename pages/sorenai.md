@@ -7,6 +7,7 @@ order: 35
 status: decided
 tags: [the-three-peoples]
 aliases: ["Sorenai"]
+picture: sorenai.svg
 ---
 
 They are the coast people who stayed in the Dry Sea. The coarse salt and the dry wind made their fur into hard scales, almost like a lizard. Their life turns around water.

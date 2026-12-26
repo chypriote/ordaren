@@ -63,3 +63,17 @@
   the same content folders beside it; `scripts/build-content.mjs`
   detects either layout. Stale root app files from the first export
   were deleted from the repo after the `app/` copies landed.
+
+## Update 2026-12-26: 9 corrected pictures saved to the repo
+- At Nico's request ("save these to the repo") the 9 corrected
+  Open-points pictures (Olmiri/Sorenai vitruvian sheets, Solfiora/
+  Olmari/Jaemire herbal illuminations, Selmarc/Tendelo/Durrive/Labrig
+  coats of arms) are in `pictures/` and named in each page's
+  front matter (`picture: <name>.svg`).
+- The GitHub connector carries UTF-8 text only (snapshot push rejects
+  binary), so each picture is an `.svg` wrapping the image as an
+  embedded data URI: the 5 WebP sheets byte-identical to Nico's files,
+  the 4 PNG arms re-encoded as lossless WebP (pixels verified
+  identical) so the whole batch fits one snapshot push. README
+  documents how to swap in a plain binary upload later. The Space DB
+  picture slots keep their copies; slugs unchanged.

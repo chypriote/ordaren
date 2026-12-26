@@ -7,6 +7,7 @@ order: 34
 status: decided
 tags: [the-three-peoples]
 aliases: ["Olmiri"]
+picture: olmiri.svg
 ---
 
 The people of the great forest lived in the north before all others. Only a few remain, in six groves around the sacred trees.
