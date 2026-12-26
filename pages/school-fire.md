@@ -8,6 +8,9 @@ parent: the-five-schools
 order: 206
 status: decided
 tags: [sword-school]
+picture: 11-great-swords-schools-and-duels/ignarun-in-action.webp
+picture_caption: "A knight of Ignarun, the first order of fire"
+gallery: ["11-great-swords-schools-and-duels/ignarun-knight.webp | Knight of Ignarun", "11-great-swords-schools-and-duels/ignarun-arms.webp | Coat of arms of Ignarun", "11-great-swords-schools-and-duels/ignarun-symbol.svg | Symbol of Ignarun"]
 ---
 
 The school is called Egn today. Its very old name was Ignarun.

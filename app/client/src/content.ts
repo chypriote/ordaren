@@ -2,12 +2,18 @@
 // pages/*.md + chapters/*.md (see scripts/build-content.mjs) — those
 // files are the source of truth; edit one .md file to edit a page.
 import raw from "./content.generated.json";
-import { pagePictures } from "./pictures.generated";
+import { pictureUrls } from "./pictures.generated";
 
 export type PageKind =
   | "section" | "place" | "order" | "school" | "beast" | "plant" | "animal" | "clan";
 
 export type PageStatus = "decided" | "proposal" | "open";
+
+export interface GalleryPicture {
+  file: string;
+  caption: string;
+  url: string;
+}
 
 export interface WikiPage {
   slug: string;
@@ -19,11 +25,13 @@ export interface WikiPage {
   parent: string | null;
   status: PageStatus;
   tags: string[];
-  /** Filename in pictures/ named in front matter, if any. */
+  /** Path in pictures/ named in front matter, if any. */
   picture: string | null;
   pictureCaption: string;
   /** Bundled URL of the front-matter picture, if any. */
   pictureUrl: string | null;
+  /** More pictures, shown below the text. */
+  gallery: GalleryPicture[];
   body: string;
   children: string[];
 }
@@ -38,7 +46,7 @@ export interface Chapter {
 
 interface Content {
   chapters: Chapter[];
-  pages: Omit<WikiPage, "pictureUrl">[];
+  pages: (Omit<WikiPage, "pictureUrl" | "gallery"> & { gallery: Omit<GalleryPicture, "url">[] })[];
   links: Record<string, string>;
   state: string;
 }
@@ -48,7 +56,8 @@ const content = raw as unknown as Content;
 export const chapters = content.chapters;
 export const pages: WikiPage[] = content.pages.map((p) => ({
   ...p,
-  pictureUrl: pagePictures[p.slug] ?? null,
+  pictureUrl: p.picture ? pictureUrls[p.picture] ?? null : null,
+  gallery: p.gallery.map((g) => ({ ...g, url: pictureUrls[g.file] ?? "" })),
 }));
 export const stateDate = content.state;
 

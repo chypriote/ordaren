@@ -13,7 +13,7 @@ From 26 December 2026. A line with (proposal) is not decided. Keep the style of 
 
 #### Corrected
 
-The nine corrected pictures are on the pages of their subjects. This list says what each one shows now, and what is still different from the text.
+The nine corrected pictures are on the pages of their subjects, and so are all older pictures. This list says what each one shows now, and what is still different from the text.
 
 - **[[Olmiri]]:** two arms, and fur only along the spine and on the tail. Still different: the bark plates are missing on most of the figures.
 - **[[Sorenai]]:** the earholes are there. Still different: no scale on the back has the symbol of the clan.

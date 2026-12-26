@@ -8,6 +8,7 @@ parent: the-crevices-and-the-rift-lakes-2
 order: 356
 status: decided
 tags: [animal, the-crevices-and-the-rift-lakes]
+picture: 15-animals/sunari.jpg
 ---
 
 *Mite · A grain of dust · Very many.* `C5`. It shines and lives on magical stones, but also on bare rock. People do not agree what its light means. The [[Sorenai]] find good stones with their own skill, not with the mites. Name: suna, sand (Japanese).

@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 187
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/quintavorn-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/quintavorn-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/quintavorn-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/quintavorn-map.jpg | The roads that Quintavorn guards"]
 ---
 
 *“The weight is ours”*

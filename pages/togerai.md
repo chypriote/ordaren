@@ -8,6 +8,7 @@ parent: the-crevices-and-the-rift-lakes-2
 order: 352
 status: decided
 tags: [animal, the-crevices-and-the-rift-lakes]
+picture: 15-animals/togerai.jpg
 ---
 
 *Shelled, twelve thin legs · 3 persons long · Rare.* `C1`. A long body covered with broken crystals. It runs along the walls for a short distance only. From far away it looks like the Shatterer ([[Issurit]]), but it is much smaller. After an attack of the Shatterer, people think that it was this animal. Name: toge, a thorn (Japanese).

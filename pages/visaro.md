@@ -8,6 +8,7 @@ parent: the-river-the-small-sea-and-the-old-ruins-2
 order: 367
 status: decided
 tags: [animal, the-river-the-small-sea-and-the-old-ruins]
+picture: 15-animals/visaro.jpg
 ---
 
 *Soft, many arms · 1.5 persons from arm to arm · Rare.* `S3`. It copies the shape and color of what is near. This is only to hide: it is not intelligent. In the ruins that the high tide covers, it looks like the carved faces. Name: viso, a face.

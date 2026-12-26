@@ -8,6 +8,7 @@ parent: the-farmlands
 order: 244
 status: decided
 tags: [plant, the-farmlands]
+picture: 14-plants-food-and-spices/bulbora.jpg
 ---
 
 *Crop · Below the ground.* `root-bulbs`. Green tops and thick, pale roots. They grow after the grain and keep for a long time. Name: bulbo, a bulb.

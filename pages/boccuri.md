@@ -8,6 +8,7 @@ parent: the-great-forest-3
 order: 297
 status: decided
 tags: [animal, the-great-forest]
+picture: 15-animals/boccuri.jpg
 ---
 
 *Four legs · Knee high · Very common.* `T12`. A round, plain body with the mouth on the underside. It walks above its food. Name: bocca, a mouth.

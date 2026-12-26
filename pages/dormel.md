@@ -8,6 +8,7 @@ parent: the-grassland-and-the-old-low-range-2
 order: 301
 status: decided
 tags: [animal, the-grassland-and-the-old-low-range]
+picture: 15-animals/dormel.jpg
 ---
 
 *Three legs · 2 persons high · Regular.* `G1`. Thin and grey. It sleeps standing and looks like a dead tree. Name: dormire, to sleep.

@@ -8,6 +8,7 @@ parent: the-volcanoes-lava-fields-and-crater-lakes-2
 order: 333
 status: decided
 tags: [animal, the-volcanoes-lava-fields-and-crater-lakes]
+picture: 15-animals/caldorso.jpg
 ---
 
 *Four legs · 2 persons long · Rare.* `V2`. Long and black, with its belly almost on the ground. It has no eyes, only rows of deep holes in its head that feel heat. The [[Forbizo]] is its usual food. It attacks people by mistake, because they are warm. Name: caldo, hot.

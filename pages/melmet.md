@@ -8,6 +8,7 @@ parent: the-mere-3
 order: 280
 status: decided
 tags: [animal, the-mere]
+picture: 15-animals/melmet.jpg
 ---
 
 *Shrimp · 1 fingernail · Very many.* `M13`. Clear, and always full of mud, so people do not eat it. Almost all life in the [[Mere]] depends on it. Name: melma, mud.

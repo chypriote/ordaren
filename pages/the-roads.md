@@ -6,6 +6,8 @@ chapter: the-knight-orders-and-the-roads
 order: 193
 status: decided
 tags: [the-knight-orders-and-the-roads]
+picture: 09-the-knight-orders-and-the-roads/roads-map.jpg
+picture_caption: "The roads through the crevices. Each road has the color of the order that guards it"
 ---
 
 | Road | First words and meaning | Guarded part | Length | Guards it today | Key |

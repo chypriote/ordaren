@@ -8,6 +8,7 @@ parent: the-seven
 order: 223
 status: decided
 tags: [huge-beast]
+picture: 12-the-seven-huge-beasts/domurdom.webp
 ---
 
 *Volcano range. Its name sounds like a drum.*

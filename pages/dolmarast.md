@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 189
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/dolmarast-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/dolmarast-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/dolmarast-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/dolmarast-map.jpg | The roads that Dolmarast guards"]
 ---
 
 *“Stand in their place”*

@@ -7,6 +7,8 @@ parent: the-orders-one-by-one
 order: 184
 status: decided
 tags: [knight-order]
+picture: 09-the-knight-orders-and-the-roads/belisond-knight.webp
+gallery: ["09-the-knight-orders-and-the-roads/belisond-arms.webp | Coat of arms", "09-the-knight-orders-and-the-roads/belisond-symbol.svg | Symbol", "09-the-knight-orders-and-the-roads/belisond-map.jpg | The roads that Belisond guards"]
 ---
 
 *“First across the bridge”*

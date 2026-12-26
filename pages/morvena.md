@@ -8,6 +8,7 @@ parent: the-mere-3
 order: 268
 status: decided
 tags: [animal, the-mere]
+picture: 15-animals/morvena.jpg
 ---
 
 *Fish, no legs · 10 persons long · Only a few of these fish in the whole Mere.* `M1`. A long, dark body with a flat tail and the eyes on top of the head. It comes up the channels with the high tide and goes back to the deep water before low tide. Name: murena, the moray.

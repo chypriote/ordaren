@@ -8,6 +8,9 @@ parent: the-five-schools
 order: 205
 status: decided
 tags: [sword-school]
+picture: 11-great-swords-schools-and-duels/arborun-in-action.webp
+picture_caption: "A knight of Arborun, the first order of wood"
+gallery: ["11-great-swords-schools-and-duels/arborun-knight.webp | Knight of Arborun", "11-great-swords-schools-and-duels/arborun-arms.webp | Coat of arms of Arborun", "11-great-swords-schools-and-duels/arborun-symbol.svg | Symbol of Arborun"]
 ---
 
 The school is called Arv today. Its very old name was Arborun.

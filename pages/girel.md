@@ -8,6 +8,7 @@ parent: the-mere-3
 order: 271
 status: decided
 tags: [animal, the-mere]
+picture: 15-animals/girel.jpg
 ---
 
 *Fish, no legs · 2 persons long · Regular.* `M4`. The young of the [[Morvena]], with a high fin along its back. It hunts in the lanes of the [[Segarn]] and swims in a ring until the water turns. Adults eat most of the young, so only a few become large. Name: girare, to turn.

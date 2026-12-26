@@ -6,6 +6,7 @@ chapter: the-three-peoples
 order: 33
 status: decided
 tags: [the-three-peoples]
+picture: 06-the-three-peoples/three-peoples-heights.webp
 ---
 
 | | [[Olmiri]] | [[Ondavan]] | [[Sorenai]] |

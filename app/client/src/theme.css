@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tailwindcss-safe-area";
+/* The local site has its root in app/local, so name this folder for the class scan. */
+@source "./";
 
 @theme {
   --text-xs: 12px;

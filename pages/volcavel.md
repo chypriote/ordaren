@@ -8,6 +8,7 @@ parent: the-volcanoes-lava-fields-and-crater-lakes-2
 order: 337
 status: decided
 tags: [animal, the-volcanoes-lava-fields-and-crater-lakes]
+picture: 15-animals/volcavel.jpg
 ---
 
 *Sail · 3 persons wide · Regular.* `V6`. Grey, with a bare, red head. It rides the hot air and eats the dead. Name: vulcano, a volcano.

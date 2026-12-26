@@ -6,6 +6,7 @@ chapter: the-regions-of-the-ondavan
 order: 60
 status: decided
 tags: [the-regions-of-the-ondavan]
+gallery: ["07-the-regions-of-the-ondavan/arms-senzasa.webp | Coat of arms of Senzasa", "07-the-regions-of-the-ondavan/arms-scannari.webp | Coat of arms of Scannari", "07-the-regions-of-the-ondavan/arms-dolaqua.webp | Coat of arms of Dolaqua", "07-the-regions-of-the-ondavan/arms-malisti.webp | Coat of arms of Malisti"]
 ---
 
 [[Mirova]] is a small salt sea without law. The knights of the orders are busy with the trade roads, so nobody keeps order here.

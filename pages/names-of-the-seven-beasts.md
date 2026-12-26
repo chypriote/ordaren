@@ -1,5 +1,5 @@
 ---
-title: "Names of the seven beasts"
+title: "Names of the seven living beasts and the slain eighth"
 slug: names-of-the-seven-beasts
 kind: section
 chapter: names-rules-and-meanings
@@ -17,4 +17,6 @@ tags: [names-rules-and-meanings]
 | Mirage | [[Amuruma]] | The same from both sides, like a reflection |
 | Drifter | [[Eolur]] | A long breath of air |
 | Tremor | [[Domurdom]] | A drum: DOM, ur, DOM |
-| Weight (dead) | [[Orgomur]] | |
+| Weight (slain eighth) | [[Orgomur]] | |
+
+Seven huge beasts live today. Orgomur was the eighth, and the only one killed: the [[Cindeval]] slew it at [[Valmor]].

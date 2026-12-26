@@ -8,6 +8,7 @@ parent: the-ash-waste-3
 order: 349
 status: decided
 tags: [animal, the-ash-waste]
+picture: 15-animals/razur.jpg
 ---
 
 *Many-winged · 2 persons wide · Rare.* `A8`. Six stiff, black wings. It sees only during lightning, so it moves one flash at a time. Name: a short flash.

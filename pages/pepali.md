@@ -8,6 +8,7 @@ parent: the-great-forest-2
 order: 235
 status: decided
 tags: [plant, the-great-forest]
+picture: 14-plants-food-and-spices/pepali.jpg
 ---
 
 *Water plant · 1 hand.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the [[Olmari]], near the grove [[Pluvisem]]. Name: pepe, pepper.

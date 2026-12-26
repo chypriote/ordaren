@@ -8,6 +8,7 @@ parent: the-dry-sea-2
 order: 263
 status: decided
 tags: [plant, the-dry-sea]
+picture: 14-plants-food-and-spices/mamerai.jpg
 ---
 
 *Crop · Knee high at most.* `lava-beans`. Grey-green, with pods on the ground. They grow only on the old lava around the extinct volcanoes. The roots are short. Name: mame, a bean (Japanese).

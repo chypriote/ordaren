@@ -8,6 +8,7 @@ parent: the-dry-sea-3
 order: 375
 status: decided
 tags: [animal, the-dry-sea]
+picture: 15-animals/ashirane.jpg
 ---
 
 *Ground swimmer · 2.5 persons long · Rare.* `D1`. Narrow, with sharp plates. It swims only in the soft powder below the salt crust and feels steps. Nobody sees it. Name: ashi, a foot (Japanese).

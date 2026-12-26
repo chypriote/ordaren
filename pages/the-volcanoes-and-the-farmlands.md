@@ -6,6 +6,7 @@ chapter: the-lands-and-the-waters
 order: 14
 status: decided
 tags: [the-lands-and-the-waters]
+picture: 04-the-lands-and-the-waters/the-volcanoes-and-the-farmlands.jpg
 ---
 
 A volcano belt with round crater lakes, some hot or acid. The ash goes north, so the sky is clear here. Very old lava breaks down into rich, dark soil, and the rivers bring water. So most people of the world live in the farm valleys, most of them on the far face. The fields follow the rivers, and the land between the valleys stays wild.

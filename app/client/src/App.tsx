@@ -521,6 +521,27 @@ function PageView({ slug, go, nav, ws }: { slug: string; go: (v: View) => void; 
         <Markdown body={page.body} nav={nav} selfSlug={page.slug} />
       </div>
 
+      {page.gallery.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-serif text-2xl font-semibold text-[var(--accent)]">Pictures</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {page.gallery.map((g) => (
+              <figure key={g.file}>
+                <a href={g.url} target="_blank" rel="noreferrer">
+                  <img
+                    src={g.url}
+                    alt={g.caption || `Picture of ${page.title}`}
+                    loading="lazy"
+                    className="h-72 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[#f4f1e8] object-contain"
+                  />
+                </a>
+                {g.caption && <figcaption className="mt-1.5 text-sm text-[var(--dim)]">{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {children.length > 0 && (
         <section className="mt-8">
           <h2 className="font-serif text-2xl font-semibold text-[var(--accent)]">
@@ -646,7 +667,7 @@ function PictureSlot({
         <img
           src={page.pictureUrl}
           alt={page.pictureCaption || `Picture of ${page.title}`}
-          className="max-h-[32rem] w-full rounded-[var(--radius)] border border-[var(--border)] object-contain bg-[var(--surface)]"
+          className="max-h-[32rem] w-full rounded-[var(--radius)] border border-[var(--border)] object-contain bg-[#f4f1e8]"
         />
         {page.pictureCaption && (
           <figcaption className="mt-1.5 text-sm text-[var(--dim)]">{page.pictureCaption}</figcaption>

@@ -8,6 +8,7 @@ parent: the-high-range-2
 order: 327
 status: decided
 tags: [animal, the-high-range]
+picture: 15-animals/ossavel.jpg
 ---
 
 *Sail · 5 persons wide · Rare.* `H6`. Brown, with a thick hook. It can lift an animal that is knee high. It cannot lift a person, but it can push a person off a path. It eats what is inside the bones. It takes prey only near a cliff edge, because it must fall to start. Name: ossa, bones.

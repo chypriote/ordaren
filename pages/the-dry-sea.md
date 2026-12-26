@@ -6,6 +6,7 @@ chapter: the-lands-and-the-waters
 order: 16
 status: decided
 tags: [the-lands-and-the-waters]
+picture: 04-the-lands-and-the-waters/the-dry-sea.jpg
 ---
 
 The floor of a sea that died about 100,000 years ago. The world became colder, and the south ice locked up the water. From north to south, the land slowly changes from dry plains to old coast, bare seabed and ice.

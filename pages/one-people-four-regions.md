@@ -6,6 +6,7 @@ chapter: the-regions-of-the-ondavan
 order: 55
 status: decided
 tags: [the-regions-of-the-ondavan]
+gallery: ["07-the-regions-of-the-ondavan/symbol-tranelle.svg | Symbol of Tranelle", "07-the-regions-of-the-ondavan/symbol-varagne.svg | Symbol of Varagne", "07-the-regions-of-the-ondavan/symbol-neresol.svg | Symbol of Neresol", "07-the-regions-of-the-ondavan/symbol-medrenne.svg | Symbol of Medrenne"]
 ---
 
 The [[Ondavan]] are not united. Their world has four regions, each with its own accent: [[Tranelle]] around the [[Mere]], [[Varagne]] in the west, beyond the crevices, [[Neresol]] between the volcanoes and the far range, and [[Medrenne]] between Varagne and the far range. Medrenne is a land of long rivers, wood and hunters. When the old kingdom, Estevarre, broke, its soldiers and diggers there had no pay and no food for the way home, so they stayed.

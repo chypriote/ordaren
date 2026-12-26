@@ -8,6 +8,7 @@ parent: the-great-forest-3
 order: 290
 status: decided
 tags: [animal, the-great-forest]
+picture: 15-animals/manivi.jpg
 ---
 
 *Arm climber · It covers a head and shoulders · Regular.* `T5`. Five flat arms like a hand. It drops without a sound and closes. Name: mano, a hand.

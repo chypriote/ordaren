@@ -8,6 +8,7 @@ parent: the-mere-3
 order: 273
 status: decided
 tags: [animal, the-mere]
+picture: 15-animals/pozzin.jpg
 ---
 
 *Fish on two fin-legs · 1 forearm · Common.* `M6`. At low tide it guards one pool and fights all others with its fins raised. Name: pozza, a pool.

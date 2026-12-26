@@ -8,6 +8,7 @@ parent: the-great-forest-3
 order: 292
 status: decided
 tags: [animal, the-great-forest]
+picture: 15-animals/venessi.jpg
 ---
 
 *No legs · 1 arm · Rare.* `T7`. Flat and striped. It keeps the poison of the [[Ranili]]. The same poison makes its life short, and the [[Tessuli]] eats its eggs, so there are never many. Name: veleno, poison.
