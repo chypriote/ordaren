@@ -22,7 +22,7 @@ tags: [history]
 | 10,000 years ago | Knight orders | Five orders keep the watch | The first knights stand on the east edge of the crevices, where the beasts come out. |
 | 4,900 to 4,000 years ago | Knight orders | [[The Cindeval]] kill a beast | Five knights who happen to come from Valmorast do it. Nobody did it before, and nobody did it again. |
 | 4,000 years ago | Knight orders | Sulvarun breaks in two | Its halves are [[Luctarond]] and [[Belisond]], the oldest orders of today. |
-| 3,600 years ago | Wizards and beasts | The wizards stop their magic | They do it on purpose and hide the reason: their magic called the beasts. The schools become churches. |
+| 3,600 years ago | Wizards and beasts | The wizards stop their magic | They do it on purpose and hide the reason: their magic called the beasts. Today only priests lead the schools. |
 | **3,600 to 1,000 years ago** |  | **Tolls and kings** |  |
 | From 3,600 years ago | Knight orders | The watch becomes a toll | The beasts come less and less. Traders use the lines of watch, and the knights ask for money. |
 | 3,300 years ago | Knight orders | Valmorast breaks in two |  |
@@ -31,6 +31,7 @@ tags: [history]
 | 1,700 years ago | Varagne | The kings move their power east | [[Vauquet]] gets the palace, and [[Campouvre]] gets the army. |
 | 1,700 to 1,600 years ago | Tranelle | Tranelle gets its dukes |  |
 | 1,600 years ago | Varagne | The orders break Estevarre | All orders close their roads together. It is the only time that they ever acted together. |
+| 1,600 years ago | Knight orders | Luctarond opens Ladrashon | The roads are open again, and heavy caravans need a lower way out of the crevices. |
 | After the fall | Varagne | The families keep their keys |  |
 | After the fall | [[Medrenne]] | Medrenne gets its people | The soldiers and the diggers of the kingdom have no pay and no food for the way home. They stay. |
 | 1,300 years ago | Sorenai | The first slave hunters go south | The stones become a great business, and the crevices need workers. |
@@ -64,6 +65,6 @@ tags: [history]
 | The last 30 years | Sorenai | The hunters go too far |  |
 | The last 30 years | Wizards and beasts | The mines go too deep |  |
 | The last 30 years | Knight orders | The east asks questions |  |
-| Today | The whole world | Five things press on this world | Fewer slaves, less grain, more war, no new sword, and stacks of stones that can call the beasts. |
+| Today | The whole world | Six things press on this world | Fewer slaves, less grain, more war, no new sword, stacks of stones that can call the beasts, and orders that want land. |
 
 All dates and events are decided. The stories below tell each event in full.

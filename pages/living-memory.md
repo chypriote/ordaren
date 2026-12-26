@@ -60,13 +60,14 @@ A miner who finds a white stone hides it, because an order would take it. No ord
 
 #### A world under pressure (today)
 
-Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [[Sorenai]] as slaves, and the wood cutters come nearer to the [[Olmiri]]. Five things press on this world:
+Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [[Sorenai]] as slaves, and the wood cutters come nearer to the [[Olmiri]]. Six things press on this world:
 
 - **Fewer slaves.** The Sorenai hide better each year, so fewer stones come up from the crevices.
 - **Less grain.** The fields of Varagne need stones for each harvest, and the stones become expensive.
 - **More war.** The lords around the Mere buy this grain. When it is expensive, they fight harder for fields of their own.
 - **No new sword.** After 300 years of white stones, the orders have made nothing.
-- **The stacks of stones.** The churches and the knights keep more and more stones in one place.
+- **The stacks of stones.** The schools and the knights keep more and more stones in one place.
+- **Orders that want land.** The richest orders think about soldiers without affinity. Severast and Luctarond both want all of Orshon.
 
 **What nobody knows:** The stacks can draw the huge beasts out of their lands. The wizards once made the same mistake.
 

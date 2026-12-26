@@ -10,7 +10,7 @@ status: decided
 tags: [plant, the-great-forest]
 ---
 
-*Flowers and jungle · Size not decided.* `shade-flowers`. Crimson, copper and deep blue. On some plants, whole leaves have these colors. The flowers open at dusk and give nectar and pollen. Name: velluto, velvet.
+*Flowers and jungle · Knee high to 1 person.* `shade-flowers`. Crimson, copper and deep blue. On some plants, whole leaves have these colors. The flowers open at dusk and give nectar and pollen. Name: velluto, velvet.
 
 - **Eaten by:** [[Faleni]] (nectar), [[Filandri]] (pollen).
 - **People:** The [[Olmiri]] eat the safe ones, and know them by their smell. The blue-black seeds of some flowers are the shade spice.

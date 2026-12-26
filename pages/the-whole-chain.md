@@ -18,4 +18,4 @@ Nobody alive knows this chain. Each step down is the cause of the step above it.
 6. **3,600 years ago:** The beasts stayed away because the wizards had stopped their magic, on purpose.
 7. **10,000 years ago:** The wizards stopped because their magic had called the beasts.
 
-Ages in this file are years of Ordaren, counted back from today. The older an age is, the rounder its number.
+Ages in this wiki are years of Ordaren, counted back from today. The older an age is, the rounder its number.

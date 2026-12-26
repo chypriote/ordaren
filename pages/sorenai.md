@@ -13,7 +13,7 @@ picture: sorenai.svg
 They are the coast people who stayed in the Dry Sea. The coarse salt and the dry wind made their fur into hard scales, almost like a lizard. Their life turns around water.
 
 - **Body:** About 1.9 m tall. The scales are sand to pale grey, large on the back and small on the face. The eyes are narrow, the flat nose can close, and the ears are only small holes. The throat is pink from the red shrimp that they eat. They have rough palms, short, thick claws, and no hair or tail.
-- **Clothes:** Hooded cloaks, with the symbol of the clan. Some perhaps have it as a tattoo. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
+- **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
 - **Land:** The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea. Some live at [[Mirova]]. Most never leave the south.
 - **Food:** [[Mamerai]] (lava beans), [[Marumizai]] (salt globes) for food and water, and the [[Benibine]] (red shrimp), which comes with the meltwater for some weeks.
 - **Arms:** The knight orders give them no metal, but they have their own in the deep south. It is lighter and softer, and it stops a blow just as well.
@@ -29,11 +29,11 @@ A clan is all the people who live from one water: a crater lake, a river from th
 - **Defense.** Children learn to walk from bare stone to bare stone, away from the soft salt where the [[Ashirane]] (step follower) hunts. Against a stronger enemy, the clans cover the wells, move the marks of the paths, and lead the enemy onto the soft salt. They fight in the open only for the fields.
 - **A hidden strength.** The north thinks that the Sorenai are few, weak and afraid. They let it think so. No outsider knows how many clans there are, or how far their paths go.
 - **Why they find the best stones.** Each child learns to look into the center of a block of salt, because a cloudy center means bitter salt that makes people sick. In the crevices, the same look finds the core of a magical stone. The slave hunters know that they can do this, but not why.
-- **The return of the sea.** They believe that the ice will give the sea back one day. A hidden basin below the ruins of [[Sorenamai]], the city of their ancestors, holds its first water. Nobody may drink it, and only the keepers know how much there is.
-- **The book and the main tank.** Each clan has a book with the names of its people, and marks the ones that slave hunters took. Every five years, each clan walks to the basin with a part of its water, and writes the names of the taken there. Few of the taken come back.
+- **The return of the sea.** They believe that the ice will give the sea back one day. So all clans give it water at [[Nemuriz]] ("the sleeping water"), the main tank at the edge of the south ice. Nobody may drink there. [[Sorenamai]] is only a ruin.
+- **The book and the main tank.** Each clan has a book with the names of its people, and marks the ones that slave hunters took. Every five years, each clan walks to Nemuriz and pours a part of its water at the edge of the ice, where it freezes. For the names of the taken, a Sorenai pulls out one of their own scales, writes the names on it, and sets it into the ice, which keeps it. Few of the taken come back.
 - **The last share.** When a person dies, everyone in the clan drinks a little of that person’s last share of water. The body goes into the salt, which keeps it as it was. The dead wait there for the sea.
 - **When a clan dies.** A clan lives as long as one of its people lives, also as a slave in the crevices. When the last one is dead, all clans stop their fights for one silent year.
-- **The closed tank.** In the silent year, every keeper walks to the tank of the dead clan. Together, they carry its last water to the basin and close the tank with salt. Nobody lives from that water or uses the name again.
+- **The closed tank.** In the silent year, every keeper walks to the tank of the dead clan. Together, they carry its last water to Nemuriz and close the tank with salt. Nobody lives from that water or uses the name again.
 
 #### The old clans
 

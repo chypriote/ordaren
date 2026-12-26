@@ -24,6 +24,8 @@ tags: [conflicts-open-points-and-rejected-ideas]
 
 **Animals and plants:** herds with horns; horses, camels or pack animals; only four or six legs; glow threads in the ash waste; a third spice for meat.
 
-**Names:** one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
+**Religion and schools:** splits of the faiths by the place of the giant in the sky, or into covered, bare and marked people; churches that differ in what they venerate; cults that worship the seven beasts.
+
+**Names:** Lascot, Golent, Ramstor, Dinter, Sedas, Scozzit, Goscola, Colderam, Dinescol, Pescol, Sillud, Guttal, Lusram, Ludust, Callud (schools); Nedia, Manvas, Vulnar (faiths); one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
 
 **How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas.

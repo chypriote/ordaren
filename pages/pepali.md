@@ -10,7 +10,7 @@ status: decided
 tags: [plant, the-great-forest]
 ---
 
-*Water plant · Size not decided.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the [[Olmari]], near the grove [[Pluvisem]]. Name: pepe, pepper.
+*Water plant · 1 hand.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the [[Olmari]], near the grove [[Pluvisem]]. Name: pepe, pepper.
 
-- **Eaten by:** Not decided.
+- **Eaten by:** [[Tessuli]].
 - **People:** The sharp seeds give taste to food. They do not make meat safe, so this is not one of the two spices.

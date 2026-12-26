@@ -31,8 +31,8 @@
   into one markdown file per page: `pages/<slug>.md` (399 files, front
   matter title/slug/subtitle/kind/chapter/parent/order/status/tags/
   aliases/picture) + `chapters/NN-<slug>.md` (19, chapter intros + state
-  date) + `pictures/`. `ordaren-handoff.md` is kept in the repo as the
-  original source document and is no longer parsed.
+  date) + `pictures/`. The handoff file is not in the repo: the pages
+  replace it.
 - Migration was mechanical from the previous content bundle: slugs
   unchanged (notes/pins/pictures/board in the DB stay attached), bodies
   verbatim except first plain-text mentions of linked subjects wrapped
@@ -53,11 +53,11 @@
   is behind `client/src/workspace-api.ts` — server actions in the Space,
   localStorage locally. No Muse SDK in the local bundle.
 - Repo `chypriote/ordaren` mirrors this source (pages, chapters,
-  pictures, handoff, app, local app, README). Snapshot pushes cannot
+  pictures, app, local app, README). Snapshot pushes cannot
   delete files, so the old `client/src/content.json` in the repo is
   overwritten with a pointer to `pages/`.
 - Repo layout (Nico, 2026-12-26): repo root holds only content —
-  `pages/`, `chapters/`, `pictures/`, `ordaren-handoff.md`, `README.md`
+  `pages/`, `chapters/`, `pictures/`, `README.md`
   (plus `.gitignore`); all app code/config lives in `app/`. The Space
   artifact keeps app code at its own root (platform requirement) with
   the same content folders beside it; `scripts/build-content.mjs`
