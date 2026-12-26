@@ -1,0 +1,51 @@
+what,where,price,coin,in_grams_of_astrel
+"Loaf of bread, 400 g",Varagne,1,Megre,0.05
+"Loaf of bread, 400 g",Neresol,0.5,Dadd,0.05
+"Loaf of bread, 400 g",Medrenne,2,"Polsier, 1 finger of wire",0.1
+"Loaf of bread, 400 g",Farms around the Mere,2,"Nodra, 1 gram",0.1
+"Loaf of bread, 400 g",Towns on the Mere,4,"Nodra, 1 gram",0.2
+"Cart of grain, 250 kg",Varagne,5,Sanc,25
+"Cart of grain, 250 kg",Neresol,50,Torr,20
+"Cart of grain, 250 kg",Medrenne,100,"Polsier, 1 turn around the wrist",50
+"Cart of grain, 250 kg",Strongholds and crevices,55,"Astrel, 1 gram",55
+"Cart of grain, 250 kg",Farms around the Mere,60,"Astrel, 1 gram",60
+"Cart of grain, 250 kg",Towns on the Mere,125,"Astrel, 1 gram",125
+"Fish and moss for one person, 1 day",Towns on the Mere,3,"Nodra, 1 gram",0.15
+Colored stone,Crevices,20,"Astrel, 1 gram",20
+Colored stone,Varagne,5,Sanc,25
+Colored stone,Neresol,75,Torr,30
+Colored stone,Tranelle,30,"Astrel, 1 gram",30
+"White stone, sold in secret",Fincrev,1000,"Astrel, 1 gram",1000
+Handful of reed seeds,Mirova,4500,"Astrel, 1 gram",4500
+Safe meat meal for a table of ten,Tranelle,4530,"Astrel, 1 gram",4530
+Slave,Timpoz,300,"Astrel, 1 gram",300
+"Work of one day, with food",Varagne,2,Megre,0.1
+"Work of one day, with food",Neresol,1,Dadd,0.1
+"Work of one day, with food",Tranelle,4,"Nodra, 1 gram",0.2
+"Hired fighter, 1 day, with food",Varagne,4,Megre,0.2
+"Hired fighter, 1 day, with food",Neresol,2,Dadd,0.2
+"Hired fighter, 1 day, with food",Tranelle,8,"Nodra, 1 gram",0.4
+"Night at an inn, with bread",Varagne,2,Megre,0.1
+"Night at an inn, with bread",Neresol,1,Dadd,0.1
+"Night at an inn, with bread",Tranelle,5,"Nodra, 1 gram",0.25
+"Night at an inn, with bread",Crevices,8,"Nodra, 1 gram",0.4
+Hoe of hard metal,Tranelle,10,"Astrel, 1 gram",10
+Hoe of hard metal,Varagne,5,Sanc,25
+Hoe of hard metal,Neresol,60,Torr,24
+Sword of a court knight,Tranelle,150,"Astrel, 1 gram",150
+Plate armor,Tranelle,1500,"Astrel, 1 gram",1500
+Fire pot,Tranelle,50,"Astrel, 1 gram",50
+Beam of the great forest,Towns on the Mere,5,"Astrel, 1 gram",5
+Beam of the great forest,Neresol,50,Torr,20
+House of a farmer,Varagne,30,Sanc,150
+House of a farmer,Neresol,300,Torr,120
+Stilt house,Towns on the Mere,200,"Astrel, 1 gram",200
+House in a city,Varagne,120,Sanc,600
+House in a city,Neresol,1500,Torr,600
+Large stone house of a rich family,Any city,4500,"Astrel, 1 gram",4500
+Vote for the mayor,Neresol,20,Torr,8
+Letter from one stronghold to the next,Strongholds,5,"Astrel, 1 gram",5
+Visit of a knight at a festival,Tranelle,50,"Astrel, 1 gram",50
+Ransom of a court knight,Tranelle,500,"Astrel, 1 gram",500
+Ransom of a count or an heir,Tranelle,10000,"Astrel, 1 gram",10000
+Ransom of a duke,Tranelle,50000,"Astrel, 1 gram",50000

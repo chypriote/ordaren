@@ -33,6 +33,7 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 17. [Names: rules and meanings](chapters/17-names-rules-and-meanings.md)
 18. [Conflicts, open points and rejected ideas](chapters/18-conflicts-open-points-and-rejected-ideas.md)
 19. [Sources, files and pictures](chapters/19-sources-files-and-pictures.md)
+20. [Numbers for the living world](chapters/20-numbers-for-the-living-world.md)
 
 ## What is where
 

@@ -1,0 +1,142 @@
+who,stat,value,why
+Coflens,trust in neighbors,2,Three wars with Narmay in twenty years
+Coflens,war training,8,Three wars in twenty years
+Coflens,loyalty to their ruler,4,The duke did not pay his soldiers
+Coflens,hope,4,"The border did not move, and farmers died for it"
+Narmay,trust in neighbors,2,Three wars with Coflens in twenty years
+Narmay,war training,8,Three wars in twenty years
+Narmay,defense,6,"A wall and the river, repaired after each war"
+Narmay,loyalty to their ruler,4,The duke did not pay his soldiers
+Narmay,hope,4,"The border did not move, and farmers died for it"
+Ferrun,trust in neighbors,3,"Quarrels with Foscar, Narmay and Severast"
+Ferrun,war training,7,Small wars with Foscar
+Ferrun,defense,7,It stands on the rim and has the metal
+Ferrun,fame,7,All the world buys its ore
+Foscar,trust in neighbors,3,Quarrels with Ferrun and Vassarn
+Foscar,war training,7,Small wars with Ferrun
+Foscar,welcome to strangers,7,Four trade roads and the bridge
+Foscar,fame,6,It built the stone bridge
+Lirost,trust in neighbors,3,Graddon is 270 km away and wants the same farms
+Lirost,war training,6,Small wars with Graddon
+Graddon,trust in neighbors,3,Lirost is 270 km away and wants the same farms
+Graddon,war training,6,Small wars with Lirost
+Graddon,defense,6,It stands high on the lava steps
+Vassarn,welcome to strangers,7,It lives from travellers
+Vassarn,hope,4,The bridge of Foscar took its travellers
+Valmor,welcome to strangers,8,All caravans go through the town
+Valmor,fame,7,The heroes killed the beast here
+Valmor,defense,4,"The town has no wall, only wet ground"
+Valmor,loyalty to their ruler,4,Farmers move to Nocant
+Timpoz,trust in neighbors,3,"The Dolaqua, Nagarast and all Sorenai hate the hunters"
+Timpoz,welcome to strangers,4,"Hunters come and go, and old families left"
+Timpoz,hope,4,The hunters come back with fewer people
+Boccalt,trust in neighbors,4,Coflens wants Caldrun
+Vetroner,trust in neighbors,6,It is too far away for the wars
+Vetroner,war training,3,It is too far away for the wars
+Selmarc,fame,7,The law court of the Mere
+Selmarc,welcome to strangers,7,All lords meet here twice a year
+Malfan,trust in neighbors,4,Selmarc takes its moss
+Bostre,welcome to strangers,7,It lives from the toll of the rafts
+Bostre,defense,6,Each raft must pass its narrow mouth
+Caldrun,hope,4,Two lords want the same harbour
+Lumera,trust in neighbors,4,The fishing places between it and Madrel
+Lumera,defense,8,Nobody crosses the water without its people
+Lumera,loyalty to their ruler,7,The oldest women of their own families decide
+Madrel,trust in neighbors,4,The fishing places between it and Lumera
+Madrel,defense,8,Nobody crosses the water without its people
+Madrel,loyalty to their ruler,7,The oldest women of their own families decide
+Porzate,defense,8,Nobody crosses the water without its people
+Porzate,loyalty to their ruler,7,The oldest women of their own families decide
+Ovarim,welcome to strangers,8,Everybody rests here
+Ovarim,trust in neighbors,3,A sea without law
+Piassut,welcome to strangers,8,Everybody drinks here
+Piassut,trust in neighbors,3,A sea without law
+Benarve,trust in neighbors,3,It hanged two traders of Luscet
+Benarve,welcome to strangers,7,Two guarded roads end here
+Campouvre,trust in neighbors,4,It fights Maigel for the fields around Tarras
+Campouvre,war training,6,Its settlers go to Tarras with weapons
+Maigel,trust in neighbors,4,It fights Campouvre for the fields around Tarras
+Maigel,war training,6,Its settlers go to Tarras with weapons
+Luscet,trust in neighbors,3,It broke the last league
+Luscet,welcome to strangers,7,The stones leave the crevices here
+Vauquet,fame,6,The last seat of the kings
+Vauquet,hope,4,Empty halls and tired soil
+Solvano,trust in neighbors,2,"It fights or presses Ridouce, Permol, Durrive and Vauquet"
+Solvano,fame,8,"The first king, and the price of bread"
+Durrive,loyalty to their ruler,2,Three villages killed their mill family
+Durrive,hope,3,"Tired soil, and Solvano makes the price"
+Labrig,hope,4,Tired soil
+Permol,trust in neighbors,2,It takes a toll from every caravan
+Permol,war training,6,Its fighters hold Vensenc
+Ridouce,war training,7,It throws out the fighters of Solvano each year
+Ridouce,loyalty to their ruler,8,"All houses decide, and they fight together"
+Grassaut,war training,6,It takes its own town back each year
+Grassaut,hope,4,Bandits sit in the houses after each flood
+Cadorle,trust in neighbors,3,It poisons the wells of Attenport and fights the Sevin
+Cadorle,defense,8,A town on a pass
+Attenport,trust in neighbors,2,"Cadorle poisons its wells, and a caravan died of thirst at Gadolz"
+Attenport,hope,4,Few caravans take the low pass
+Gadolz,trust in neighbors,2,It let a caravan die of thirst
+Gadolz,loyalty to their ruler,4,The ruler sells the water dear
+Bangald,trust in neighbors,3,Ten people died at a bridge last winter
+Bandur,hope,6,An election this year
+Bandur,trust in neighbors,4,Zengalz is closed for months after each earthquake
+Zommar,trust in neighbors,3,It hanged three people of Ruvalda
+Zommar,loyalty to their ruler,3,A murdered man who wanted to be mayor
+Zommar,welcome to strangers,7,All roads of the east valleys meet here
+Galzot,hope,6,An election this year
+Ruvalda,trust in neighbors,3,Zommar takes its water
+Ruvalda,hope,4,Less water and less mud come down the river
+Mezzau,trust in neighbors,3,Two small wars with Girest
+Mezzau,war training,6,Two small wars with Girest
+Girest,trust in neighbors,4,Two small wars with Mezzau
+Girest,war training,6,Two small wars with Mezzau
+Bevvig,trust in neighbors,6,No open quarrel
+Vorbort,trust in neighbors,3,The knights search its store houses
+Fierpel,defense,3,It pays bandits for protection
+Fierpel,fame,3,The clans call it a place for the weak
+Barlegne,welcome to strangers,8,It exists for its markets
+Barlegne,defense,7,Walls and few people
+Fincrev,welcome to strangers,7,Nobody asks questions
+Fincrev,defense,7,Walls against bandits
+Severast,fame,8,The sword of Severo
+Severast,war training,7,"Two busy, dangerous ways"
+Severast,trust in neighbors,3,Quarrels with four orders
+Severast,hope,6,Rich
+Luctarond,fame,8,The richest gate and the sword of Galbren
+Luctarond,trust in neighbors,2,Quarrels with three orders and two dukes
+Luctarond,hope,7,Rich
+Belisond,war training,8,The knights really have to fight
+Belisond,fame,7,"First across the bridge, but with a dead sword"
+Belisond,trust in neighbors,3,Quarrels with three orders
+Tessalorn,loyalty to their ruler,4,Mondorm asks where its money goes
+Tessalorn,hope,4,The repairs eat the toll
+Galbrond,loyalty to their ruler,4,Picendre asks where its money goes
+Galbrond,trust in neighbors,4,It reads the letters of others
+Quintavorn,war training,2,Most knights have never been in a real battle
+Quintavorn,fame,4,A knight for festivals
+Quintavorn,hope,3,No caravans
+Ambrast,welcome to strangers,6,It leads travellers with a lantern
+Ambrast,hope,4,Few people take its road
+Nagarast,hope,2,Close to collapse
+Nagarast,fame,3,It lost its sword
+Nagarast,loyalty to their ruler,7,Who comes here wants to belong to the heroes
+Senzasa,trust in neighbors,2,Two dukes did not pay them
+Senzasa,war training,8,They were soldiers in three wars
+Scannari,war training,7,A fight in each harvest
+Dolaqua,trust in neighbors,3,Their families left because of the hunters
+Malisti,trust in neighbors,1,Outlaws
+Malisti,fame,3,Outlaws
+Solnar,war training,6,A blood feud with the Brandig
+Brandig,war training,6,A blood feud with the Solnar
+Orsar,hope,3,It comes down for food in hungry winters
+Any clan of Medrenne,loyalty to their ruler,8,Nobody is left behind
+Any clan of Medrenne,trust in neighbors,3,Quarrels that are centuries old
+Any clan of the Sorenai,loyalty to their ruler,8,They hide together
+Any clan of the Sorenai,welcome to strangers,1,Slave hunters
+Any grove of the Olmiri,loyalty to their ruler,8,They live around one tree
+Any grove of the Olmiri,welcome to strangers,3,Wood cutters
+Any village of Varagne,hope,4,Each harvest needs more stones
+Any village near Durrive,loyalty to their ruler,2,The mill takes the same part of a smaller harvest
+Any village of Neresol,loyalty to their ruler,6,Each house has a voice
+Any village between two lords,hope,4,The next war comes through their fields

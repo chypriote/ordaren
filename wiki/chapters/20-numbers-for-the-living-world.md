@@ -1,0 +1,29 @@
+# 20. Numbers for the living world
+
+[All chapters](../README.md)
+
+These lists hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
+
+## Lists
+
+| List | What it holds |
+| --- | --- |
+| [Coins](../numbers/coins.csv) | The worth of each coin in Astrel |
+| [Prices](../numbers/prices.csv) | What things cost, in the money of each place |
+| [Food by region](../numbers/food-by-region.csv) | What each region grows, buys, eats and sells in a year |
+| [Villages by kind](../numbers/villages-by-kind.csv) | People, fields, food and coins of a normal village |
+| [Villages of the lords](../numbers/villages-of-the-lords.csv) | Which village belongs to which lord |
+| [Places](../numbers/places.csv) | People, fighters, fields, food and coins of each place |
+| [Roads](../numbers/roads.csv) | Carts, travellers, tolls and danger on each road |
+| [Orders](../numbers/orders.csv) | Knights, money and white stones |
+| [Companies and clans](../numbers/companies-and-clans.csv) | People, fighters and coins |
+| [Quarrels](../numbers/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
+| [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
+| [Rates](../numbers/rates.csv) | Births, deaths, harvests, stones, slaves, wars, sickness and speed |
+
+## How the numbers hold together
+
+- **Stones for grain.** Varagne sells about 10,200 tons of grain in a year, and buys about 42,000 colored stones for its fields. The two are worth the same: one stone costs one cart of grain.
+- **The price of the way.** Bread in the towns on the Mere costs four times as much as in Varagne, because half of the grain, the pay and the tolls go into 130 days of walking.
+- **Neresol has grain left,** about 14,000 tons in a normal year. From there, the walk eats almost all the profit, so only a few carts more can come.
+- **Calm, then hunger.** The slaves become fewer, and more free miners do not replace them all. With normal weather and no war, the cities of Varagne must open their stores after about 10 years, and the stores are empty after about 20. Then no grain goes to the Mere.
