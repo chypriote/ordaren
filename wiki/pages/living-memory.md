@@ -73,7 +73,7 @@ The cities of Varagne tried to buy stones together. Each time, one city made its
 
 *100 to 30 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
 
-Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners back to pay for the next war.
+Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners to pay for the next war: the nobles back to their families, and the farmers to slave caravans that go west to the crevices.
 
 ## The caravans leave Quintavorn
 
@@ -117,7 +117,7 @@ The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all the
 
 Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [Sorenai](sorenai.md) as slaves, and the wood cutters come nearer to the [Olmiri](olmiri.md). Six things press on this world:
 
-- **Fewer slaves.** The Sorenai hide better each year, so fewer stones come up from the crevices.
+- **Fewer slaves.** The Sorenai hide better each year, so fewer stones come up from the crevices. More farmers from the wars around the Mere go down there now, but they find fewer stones.
 - **Less grain.** The fields of Varagne need stones for each harvest, and the stones become expensive.
 - **More war.** The lords around the Mere buy this grain. When it is expensive, they fight harder for fields of their own.
 - **No new sword.** After 300 years of white stones, the orders have made nothing.
@@ -137,6 +137,8 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 **Who fights whom.** The page [Quarrels of today](quarrels-of-today.md) lists all quarrels and open fights.
 
 **At Mirova.** The knights guard the trade roads and not this sea, so people fight here more often than elsewhere. Four companies of fighters are the best known: the Senzasa at the mouth of the Vell, the Scannari outside [Piassut](piassut.md), the Dolaqua at the wells near Timpoz, and the Malisti, outlaws with the best rafts, on the south-west shore. Nobody tries to rule [Ovarim](ovarim.md) and Piassut, because everybody needs a place to rest.
+
+**Bandits.** They roam in every region of the [Ondavan](ondavan.md), not only in the crevices. So each town has people who guard it every day, and no road is quite safe.
 
 **In the far south.** Families who fled from the slave hunters walked east and west along the old seabed until they found water. Their settlements are small. No slave hunter comes so far, but no trader comes either, so news needs years.
 

@@ -23,7 +23,7 @@ Each stone has a core, and the core shines. Its color can be different from the 
 
 ## Where they come from
 
-Miners look for the stones on ropes, above the steam. Most of them are [Sorenai](sorenai.md#the-slaves-in-the-crevices), and they are slaves. They find the good stones, and other people do not. The easy stones near the paths are gone. So the miners go deeper each year, and more of them do not come back.
+Miners look for the stones on ropes, above the steam. Most of them are [Sorenai](sorenai.md#the-slaves-in-the-crevices), and they are slaves. They find the good stones, and other people do not. Some of the others are farmers from the Mere, whom a lord caught in a war and sold. The easy stones near the paths are gone. So the miners go deeper each year, and more of them do not come back.
 
 The stones leave the crevices at [Luscet](varagne.md#luscet), at [Dobeve](galbrond.md#dobeve), and at [Fincrev](medrenne.md#fincrev), where nobody asks questions.
 
@@ -58,7 +58,7 @@ In the west, almost everybody wears a small stone. Green is for a good harvest, 
 
 ## For the very rich
 
-A ground stone and a rare spice together make [meat](plants-and-food.md#meat) safe to eat. One such meal costs as much as a village earns in a year. The guests eat a few bites, and everybody has seen that the house can pay.
+A ground stone and a rare spice together make [meat](plants-and-food.md#meat) safe to eat. The very rich serve it twice a year, when one half of the year ends. The guests eat a few bites, and everybody has seen that the house can pay.
 
 ## For the priests
 

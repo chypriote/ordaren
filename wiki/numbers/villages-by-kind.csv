@@ -1,0 +1,15 @@
+kind,where,people,fighters,fields_in_hectares,grain_left_in_tons,food_store_in_days,coins_in_grams_of_astrel
+Farm village,Tranelle,500,100,250,45,220,1500
+Farm village,Varagne,500,100,250,34,220,1000
+Farm village,Neresol,535,107,267,30,200,1500
+Farm village,Medrenne,380,95,60,0,150,300
+Shore village,Everywhere,500,100,20,0,100,800
+Stilt village,Tranelle,500,100,0,0,100,1000
+Wood village,Everywhere,500,100,30,0,120,1000
+Hill village,Everywhere,500,100,80,0,150,600
+Village of the Sorenai,The Dry Sea,480,120,60,0,150,0
+Shore village of the Sorenai,Mirova,480,120,0,0,60,0
+Miner camp,Crevices,25,10,0,0,30,500
+Hunter camp,Everywhere,30,20,0,0,30,200
+Inn,Everywhere,15,4,2,0,60,300
+Outpost in the crevices,Crevices,40,15,0,0,60,1000

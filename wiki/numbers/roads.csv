@@ -1,0 +1,96 @@
+road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
+Rancasson,Donselva,Luscet,,Ambrast,200,600,300,2,3,20
+Rancasson,Donselva,Bomola,Vosperse,Ambrast,0,1000,600,1,2,10
+Nova Shon,Montrem,Benarve,,Tessalorn,1200,1800,800,3,4,20
+Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
+Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
+Pashon Shon,Falsariva,Campouvre,Rocaud,Luctarond,1200,1800,800,3,4,20
+Sarshon,Dobeve,Campouvre,Cambarca,Galbrond,800,1200,900,3,4,20
+Ducashon,Trepass,Catrovie,,Severast,3400,5100,2500,4,5,20
+Ducashon,Nocant,Catrovie,,Severast,2200,3300,1500,4,5,20
+Vasolson,Passavent,Catrovie,,Quintavorn,200,300,400,1,2,8
+Salcassen,Soffisal,Catrovie,,Nagarast,0,40,60,1,1,60
+Salcassen,Soffisal,Porsenza,,Nagarast,0,20,30,1,1,40
+Salcassen,Porsenza,Sorenamai,,Nagarast,0,5,10,0,0,60
+Lorcal Shon,Donselva,Montrem,,,0,0,60,0,0,40
+Lorcal Shon,Montrem,Torlamp,,,0,0,60,0,0,40
+Lorcal Shon,Torlamp,Falsariva,,,0,0,60,0,0,40
+Lorcal Shon,Falsariva,Dobeve,,,0,0,60,0,0,40
+Lorcal Shon,Dobeve,Trepass,,,0,0,60,0,0,40
+Lorcal Shon,Trepass,Nocant,,,0,0,80,0,0,30
+Lorcal Shon,Nocant,Passavent,,,0,0,80,0,0,30
+Lorcal Shon,Passavent,Soffisal,,,0,0,40,0,0,40
+Orshon,Colsass,Lacaten,Vannot,Luctarond,10000,15000,4000,5,6,10
+Zengalz,Bandur,Mondorm,Bangald,Tessalorn,2000,3000,1500,3,4,15
+Brascalon,Picendre,Lacaten,,Galbrond,2000,6000,4000,0.5,1,8
+Grancausse,Benarve,Vauquet,,,1500,4000,2000,0,0,10
+Grancausse,Vauquet,Solvano,,,500,2500,1000,0,0,15
+Grancausse,Solvano,Cadorle,Cantermon,,0,1500,800,0,0,10
+Grancausse,Cadorle,Girest,Bevvig,,0,1200,900,0,0,5
+Grancausse,Girest,Bandur,,,2500,5000,2500,0,0,5
+Grancausse,Benarve,Campouvre,,,1500,3000,2000,0,0,10
+Grancausse,Campouvre,Catrovie,,,3500,4500,2000,0,0,8
+,Cantermon,Gadolz,Attenport,,0,300,150,0,0,25
+Grancausse,Gadolz,Ruvalda,,,0,500,300,0,0,10
+Grancausse,Ruvalda,Zommar,,,3000,4500,2500,0,0,5
+Grancausse,Zommar,Colsass,,,10000,14000,3500,0,0,5
+Grancausse,Bandur,Zommar,Galzot,,2000,4000,3000,0,0,5
+Grancausse,Girest,Ruvalda,Mezzau,,1000,3000,2500,0,0,5
+Grancausse,Benarve,Campouvre,Maigel,,500,1500,900,0,0,12
+Grancausse,Solvano,Labrig,,,800,2000,1500,0,0,5
+Secorshon,Torlamp,Vassarn,,,2000,3500,1500,0,0,8
+Secorshon,Vassarn,Selmarc,Foscar,,1800,4000,2500,0,0,8
+Nova Shon,Montrem,Vassarn,,,1000,1500,700,0,0,8
+Pashon Shon,Falsariva,Foscar,,,1500,2200,900,0,0,8
+Sarshon,Dobeve,Foscar,,,500,1200,1200,0,0,8
+Ducashon,Trepass,Valmor,,,3000,4500,2000,0,0,8
+Ducashon,Nocant,Valmor,,,1800,2800,1500,0,0,8
+Ducashon,Valmor,Tendelo,Ferrun,,4000,7000,3500,0,0,8
+Vasolson,Passavent,Narmay,Valmor and Ferrun and Bonripos,,200,1500,2000,0,0,8
+Vasolson,Narmay,Ovarim,,,0,500,600,0,0,40
+Orshon,Lacaten,Coflens,Vorbort,,8000,12000,3500,0,0,8
+Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
+Zengalz,Mondorm,Lirost,Graddon,,1500,2200,1200,0,0,10
+Zengalz,Lirost,Caldrun,,,1000,2000,1200,0,0,10
+Brascalon,Caldrun,Coflens,,,2500,3500,1500,0,0,8
+Brascalon,Coflens,Picendre,,,500,2000,1500,0,0,10
+Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
+,Foscar,Valmor,,,0,1000,1200,0,0,10
+,Benarve,Solvano,Luscet and Permol,,300,1500,900,0,0,15
+,Tagnova,Caldrun,,,200,1500,1500,0,0,8
+,Narmay,Bostre,,,1000,3500,2500,0,0,8
+,Vauquet,Campouvre,,,300,1000,700,0,0,10
+,Ridouce,Durrive,Quires,,1000,2000,1200,0,0,10
+,Durrive,Campouvre,Centelay,,1500,2000,900,0,0,8
+,Vauquet,Tabui,,,300,700,500,0,0,8
+,Tabui,Durrive,,,300,600,400,0,0,8
+,Solvano,Permol,Fierpel,,300,900,500,0,0,12
+,Fierpel,Barlegne,,,50,300,500,0,0,20
+,Fierpel,Fincrev,,,50,300,600,0,0,30
+,Graddon,Vetroner,,,0,200,300,0,0,10
+,Bandur,Zommar,,,1500,2500,1800,0,0,5
+,Rocaud,Cambarca,,,0,0,100,0,0,80
+,Rocaud,Salpian,,,0,0,150,0,0,80
+,Permol,Grassaut,,,0,0,50,0,0,60
+,Fincrev,Grassaut,,,0,0,80,0,0,60
+,Grassaut,Luscet,,,0,0,60,0,0,80
+,Barlegne,Fincrev,,,0,50,300,0,0,30
+,Cambarca,Catrovie,,,0,0,80,0,0,80
+,Mondorm,Picendre,Vetroner,,0,50,150,0,0,40
+,Ovarim,Ovarim,Piassut and Modorumi,,0,300,1200,0,0,50
+,Modorumi,Anganato,Sorenamai,,0,0,100,0,0,20
+,Anganato,Baitegan,Mamenoga and Nunosemi,,0,0,300,0,0,10
+,Baitegan,Anganato,Oremul and Shionate,,0,0,300,0,0,10
+,Meonangi,Benisho,,,0,0,30,0,0,10
+,Tagnova,Tendelo,Bomola and Selmarc and Malfan,,0,3000,5000,0,0,5
+,Tendelo,Caldrun,Bostre,,0,2000,3000,0,0,5
+,Caldrun,Tagnova,,,0,1500,2500,0,0,5
+,Tagnova,Boccalt,,,300,1200,1200,0,0,8
+Pashon Shon,Falsariva,Vassarn,,,1000,1600,700,0,0,8
+Secorshon,Torlamp,Foscar,,,1000,2000,1000,0,0,8
+Sarshon,Dobeve,Valmor,,,200,500,600,0,0,10
+Famashon,Soffisal,Valmor,,,0,40,100,0,0,30
+Famashon,Soffisal,Ferrun,,,0,40,80,0,0,30
+Famashon,Soffisal,Bonripos,,,0,10,40,0,0,30
+Grancausse,Mezzau,Galzot,,,1000,2500,1800,0,0,5
+,Maigel,Vauquet,,,0,0,300,0,0,20
