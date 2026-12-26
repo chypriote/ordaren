@@ -32,7 +32,7 @@ On firm ground, dukes and counts own the land. A lord gives a piece of it to a k
 
 A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. A noble who is caught goes home for a ransom of Astrel. A farmer has no ransom. The lord sells the farmer to a slave caravan, and it goes west to the crevices.
 
-These court knights have good armor and no great sword. The [orders](the-knights.md) do not join their wars.
+These court knights wear a breastplate and a helmet, with the arms of the lord painted on them, and they have no great sword. The farmers come in their own clothes, with the night wrap tied on the chest. In the battle, everybody looks for the banner. The [orders](the-knights.md) do not join their wars.
 
 > "They wrote a letter about the count's nephew. Nobody wrote about my brother."
 > — a farmer from below Ferrun

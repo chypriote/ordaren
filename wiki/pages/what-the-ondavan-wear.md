@@ -29,7 +29,7 @@ The plants of a land give its cloth, its color and its shape. So a guard at a ga
 | [Medrenne](medrenne-the-clans.md) | A short, thick coat of animal skins over a short robe. Leg wraps, and a small hat of skin that is tied under the chin | The colors of the skins | It is cold, and there are many hunters and almost no fields |
 | [Mirova](tranelle-the-companies-of-mirova.md) | Pieces from every land. A light armor of stiff [Salcanna](salcanna.md) reeds | A hem stained purple red | People come here from everywhere. The red water stains each hem, so everybody sees later who was there |
 
-The styles mix where two regions meet.
+The styles mix where two regions meet. The page [What fighters wear](what-fighters-wear.md) tells about armor.
 
 ## Rich and poor
 

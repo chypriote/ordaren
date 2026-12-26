@@ -30,6 +30,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **What it shows:** six Ondavan side by side, each in the style of one region: the water towns, the dry ground around the [Mere](the-mere.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md), [Medrenne](medrenne.md) and [Mirova](mirova.md). The page [What the Ondavan wear](what-the-ondavan-wear.md) describes each one. A second picture can show rich people with patterns.
 - **Where:** on that page.
 
+### The armor of the fighters
+- **What it shows:** a knight of an order, a court knight, a guard of a lord and a farmer at war side by side. A second picture can show the armor of the water towns, [Varagne](varagne-the-cities.md), [Neresol](neresol-the-cities.md), [Medrenne](medrenne-the-clans.md) and [Mirova](tranelle-the-companies-of-mirova.md). The page [What fighters wear](what-fighters-wear.md) describes each one.
+- **Where:** on that page.
+
 ### The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.

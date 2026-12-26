@@ -52,7 +52,7 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 - **Traders and craftsmen** in the star buy, sell, forge, bake and build.
 - **Poor people** carry water from the good wells, pull carts, cut rushes and burn bricks. Their children help in the fields from about 6 years: they pull weeds and chase animals from the grain.
 - **Prisoners and criminals** dig the clay and the trenches of the two orders, where wet walls can fall in. They also clean the ditch. Guards watch them.
-- **Guards of the count,** about 50, stand at the gates, in the market and at the grain store.
+- **Guards of the count,** about 50, wear an [iron hat](what-fighters-wear.md) and carry a purple shield with two crossed white bands. They stand at the gates, in the market and at the grain store.
 - **Knights of the orders** live in the halls, about 8 of Severast and 3 of Nagarast. They train, and go with caravans that pay.
 
 **Clothes.** The page [What the Ondavan wear](what-the-ondavan-wear.md#whom-you-see-in-valmor) tells how you recognize rich people, strangers, priests and prisoners.
