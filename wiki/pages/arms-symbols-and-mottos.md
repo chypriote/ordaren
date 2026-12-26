@@ -9,7 +9,7 @@ aliases: ["Arms, symbols and mottos"]
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-Each of the eight orders of today and each of the five first orders has a coat of arms, a one-color line symbol and a drawing of a knight. The page [Coats of arms](coats-of-arms.md) gives the colors and the sign of each coat.
+Each of the eight orders of today and each of the five first orders has a coat of arms, a one-color line symbol and a drawing of a knight. The five first orders also have a painting of a knight, on the pages of the [five schools](the-five-schools.md). The page [Coats of arms](coats-of-arms.md) gives the colors and the sign of each coat.
 
 | First order | Element | Arms |
 | --- | --- | --- |
