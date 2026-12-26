@@ -7,6 +7,8 @@ subtitle: "Eight orders, a thousand people in armor"
 
 The visit of a knight is an event. People hear about it days before and come from villages far away. There are eight orders of knights, and all eight together have about a thousand people. They guard the dangerous roads and take a toll for it. Officially, they serve the greater peace of the world.
 
+Nobody else in the world wears full plate. A suit costs what a farmer earns in almost twenty years, so it goes from a dead knight to a new one.
+
 > "Then the helmet comes off, and the knight asks for soup like anybody else."
 > — an innkeeper from Vassarn
 

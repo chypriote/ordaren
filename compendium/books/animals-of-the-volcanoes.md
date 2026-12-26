@@ -74,7 +74,7 @@ It runs over the acid lakes on wide, oily feet, as if they were ice.
 
 *Iron snail · As large as a fist · Regular*
 
-A snail with a shell of metal. Smugglers collect the shells at night and carry them past the tolls, so this metal is cheaper than the metal from the mines.
+A snail with a shell of metal. Smugglers collect the shells at night and carry them past the tolls, so this metal is cheaper than the metal from the mines. The snail drops its outer plates each year, and the fighters of [Neresol](neresol.md) wear them.
 
 - **What to do:** Do not put your hand in the water. It is hot.
 
