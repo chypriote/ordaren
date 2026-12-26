@@ -9,6 +9,8 @@ aliases: ["The road of the magic"]
 
 [Chapter 10: Magic, stones and elements](../chapters/10-magic-stones-and-elements.md)
 
+![A cut through the moon. Magic starts in the storm, falls into the buried ice, flows under the forest where old roots drink it, goes down to the deep heat, and rises in the crevices, where it becomes stone. A volcano throws ash into the sky, and the wind takes it back to the storm](../pictures/10-magic-stones-and-elements/the-road-of-the-magic.svg)
+
 The storm makes the magic. It falls into the ice, goes into the groundwater, and ends as stones in the crevices or in the oldest trees. In five places on this road, the moon does something different to it. Each place gives one element.
 
 - **The storm: metal.** Clouds full of ash and metal dust clash above the waste. The magic is born as tension, and it breaks out in one line.

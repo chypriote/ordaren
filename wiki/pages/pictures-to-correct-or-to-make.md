@@ -38,4 +38,4 @@ The nine corrected pictures are on the pages of their subjects, and so are all o
 
 ## Optional
 
-- **Crevices and farmlands:** the full pictures show horses and pack animals, which this world does not have. The atlas shows only a part of each picture for this reason. People there walk and carry.
+- **Crevices and farmlands:** the full pictures show horses and pack animals, which this world does not have. People there walk and carry.

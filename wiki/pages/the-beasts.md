@@ -11,7 +11,11 @@ aliases: ["The beasts"]
 
 *14,000 to 3,600 years ago*
 
-## The wizards (14,000 to 10,000 years ago)
+The [timeline](timeline-of-ordaren.md) shows all ages and events.
+
+## The wizards call the beasts
+
+*14,000 to 10,000 years ago · wizards and beasts*
 
 Some people learned to use the magic that the storms bring from the north. They were the first wizards, and they founded schools in the middle of the peopled lands, in the east, where the sacred trees grow. In these schools they made the great swords, from a stone of the crevices and the wood of a sacred tree. Each sword cost a tree. The [Olmiri](olmiri.md) never forgave this.
 
@@ -23,23 +27,23 @@ For a long time, the beasts decided where people could live.
 
 **Still there today:** The land below the high range has good water and no old town. People say that this ground brings bad luck. The beasts came down there.
 
-10,000 years ago
+## Five orders keep the watch
 
-## The watch (10,000 years ago)
+*10,000 years ago · knight orders*
 
 Five orders of knights were made to stop the beasts: Arborun, Ignarun, Terradur, Ferrudan and Waturun. Most of the beasts were in the crevices, and they came out on the east side, because the schools stood in the east. The west had only farmers. So the first knights stood on the east edge of the crevices, and the strongholds of the orders still stand there.
 
 The roads of today began as lines of watch. From a high edge, a guard could see a beast days before it came. Along each line stood shelters with a fire, to pass the warning on. Narrow mountain paths joined the fortresses, so that messengers never needed the open land. The strongest orders also built strongholds at the volcanoes, on the other side of the [Mere](the-mere.md).
 
-The strongholds at the volcanoes were very far from the crevices, and this is how some orders broke. The east part made itself free, then came west and claimed its own place at the crevices. About 4,000 years ago, Sulvarun broke in this way. Its east part had become strong at the gate of [Lacaten](lacaten.md). It took the name [Luctarond](luctarond.md), came west and built [Falsariva](falsariva.md) next to [Torlamp](torlamp.md), the stronghold of its sister order [Belisond](belisond.md).
-
 **Still there today:** The old shelters with good water are inns now. The others are ruins, so on empty land the next inn can be ten days away.
 
-**All the orders:** Chapter [9](../chapters/09-the-knight-orders-and-the-roads.md) shows which order came from which, over 10,000 years.
+**All the orders:** The [history of the knight orders](history-of-the-knight-orders.md) shows which order came from which, over 10,000 years.
 
-## [The Cindeval](the-cindeval.md) (4,900 to 4,000 years ago)
+## The Cindeval kill a beast
 
-Only one group ever killed a beast. It was the eighth of the huge beasts, the Weight (true name [Orgomur](orgomur.md)). The five were knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
+*4,900 to 4,000 years ago · knight orders*
+
+Only one group ever killed a beast, the [Cindeval](the-cindeval.md). It was the eighth of the huge beasts, the Weight (true name [Orgomur](orgomur.md)). Near it, everything became heavy, arrows fell, and armor held the knights to the ground. The five were knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
 
 Three of them were [Ondavan](ondavan.md): Severo, Belisa and Galbren. Ambarui was an Olmiri, and Doromaru was a [Sorenai](sorenai.md). They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Doromaru fire, Belisa earth, Ambarui metal and Galbren water.
 
@@ -47,9 +51,17 @@ They killed the beast on the land west of the Mere, on its way from the crevices
 
 **What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
 
-**Still there today:** Recruits learn the names of the five heroes. Two of the names sound a little strange, and nobody asks why.
+**Still there today:** Statues of the five heroes stand all around the Mere, and recruits learn their names. Two of the names sound a little strange, and nobody asks why.
 
-## The silence of the wizards (3,600 years ago)
+## Sulvarun breaks in two
+
+*4,000 years ago · knight orders*
+
+The strongholds at the volcanoes were very far from the crevices, and this is how some orders broke. The east part made itself free, then came west and claimed its own place at the crevices. About 4,000 years ago, Sulvarun broke in this way. Its east part had become strong at the gate of [Lacaten](lacaten.md). It took the name [Luctarond](luctarond.md), came west and built [Falsariva](falsariva.md) next to [Torlamp](torlamp.md), the stronghold of its sister order [Belisond](belisond.md).
+
+## The wizards stop their magic
+
+*3,600 years ago · wizards and beasts*
 
 The wizards needed a very long time to understand what called the beasts. When they knew, they stopped their magic on purpose and hid the reason. They closed the schools. They burned the books about the making of swords, and locked away the books about casting.
 
