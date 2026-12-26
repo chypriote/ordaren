@@ -14,3 +14,5 @@ The houses, the plan of the street and the number of people are placeholders. Th
 ## In the manner of Mossmere
 
 Nico wants the close view like [Mossmere](https://github.com/emollick/mossmere). The folder `mossmere-way/` shows the decided plan of Valmor as small 3D models with Three.js. Run `python -m http.server` in that folder and open the page. `lens.js` and `surfaces.js` come from Mossmere (MIT licence, see `MOSSMERE-LICENSE.txt`). The shape of the castle, the gates and the clothes are placeholders, not facts.
+
+The buttons change the style of the people (`people.js`: Nico's plate, figurines, tall and grand, carved wood) and of the picture (miniature, clear air, low sun, painted). The bodies follow `wiki/pages/ondavan.md`. The cuts and colours of the clothes are proposals.

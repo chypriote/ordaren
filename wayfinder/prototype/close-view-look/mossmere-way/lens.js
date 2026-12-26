@@ -30,7 +30,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
   const u={
     projection:{value:new T.Vector4()},plate:{value:target.texture},depth:{value:target.depthTexture},pixel:{value:new T.Vector2()},radius:{value:1},edge:{value:1},
     light:{value:1},sky:{value:null},scatter:{value:diffusion.texture},halo:{value:bloom.texture},
-    eyeToWorld:{value:new T.Matrix4()},clock:{value:0},altitude:{value:15},cloudiness:{value:0},outside:{value:false}
+    eyeToWorld:{value:new T.Matrix4()},clock:{value:0},altitude:{value:15},cloudiness:{value:0},outside:{value:false},haze3:{value:new T.Vector3()},gain:{value:new T.Vector3(1,1,1)},sat:{value:1},paint:{value:0}
   }
   const pass=shader(u,`
     uniform sampler2D plate,depth,scatter,halo,sky;
@@ -43,12 +43,17 @@ export function makeLens(renderer,scene,defaultCamera,soft){
         mix(projection.x,projection.y,z);
     }
     uniform bool outside;
+    uniform vec3 haze3,gain;uniform float sat,paint;
     float occ(float z,vec2 offset){
       float dz=z-distanceAt(texture2D(depth,v+offset).x);
       return smoothstep(.08,.5,dz)*(1.-smoothstep(.8,4.5,dz));
     }
     void main(){
       vec3 c=texture2D(plate,v).rgb;
+      if(paint>.5){ // brush marks: the calmest of eight sectors around each point
+        float R=max(2.,radius*.36);float best=1e9;vec3 pick=c;
+        for(int s=0;s<8;s++){float a0=float(s)*.7854;vec3 m=vec3(0.),q2=vec3(0.);for(int i=0;i<3;i++)for(int j=0;j<3;j++){float a=a0+float(j-1)*.3,d=R*(.34+.33*float(i));vec3 k=min(texture2D(plate,v+pixel*vec2(cos(a),sin(a))*d).rgb,vec3(2.));m+=k;q2+=k*k;}m/=9.;q2=q2/9.-m*m;float e=q2.r+q2.g+q2.b;if(e<best){best=e;pick=m;}}
+        float g=fract(sin(dot(floor(gl_FragCoord.xy/2.),vec2(12.99,78.23)))*43758.5);c=pick*(.97+.06*g);}
       float rawZ=texture2D(depth,v).x;
       float z=distanceAt(rawZ);
       bool photo=projection.w>.5;
@@ -91,13 +96,13 @@ export function makeLens(renderer,scene,defaultCamera,soft){
         // Warm scattering into the cool shadow of the ridge.
         float haze=pow(max(0.,1.-1.27*length(v-vec2(.11,1.06))),3.);
         float beam=.74+.14*sin(v.x*18.-v.y*7.)+.07*sin(v.x*43.+v.y*22.);
-        c+=vec3(.63,.37,.137)*haze*sun*beam;
+        c+=haze3*haze*sun*beam;
         c+=vec3(.009,.007,.004)*sun;
       }
       vec3 glow=texture2D(scatter,v).rgb*.13+texture2D(halo,v).rgb*.39;
       c+=glow*mix(.91,.36,light)*vec3(1.,.91,.79);
       float lum=dot(c,vec3(.213,.715,.072));
-      c=mix(vec3(lum),c,1.055);
+      c=mix(vec3(lum),c,sat)*gain;
       c*=vec3(1.071,1.045,1.046);
       c+=vec3(.001,.003,.009)*(1.-smoothstep(.0,.12,lum));
       c*=1.+.118*smoothstep(.12,.54,lum);
@@ -109,7 +114,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
       #include <colorspace_fragment>
     }`)
   const screen=new T.Mesh(new T.PlaneGeometry(2,2),pass);plate.add(screen)
-  return (night,enabled=true,subject=scene,camera=defaultCamera)=>{
+  return (night,enabled=1,look,subject=scene,camera=defaultCamera)=>{u.haze3.value.fromArray(look.haze);u.gain.value.fromArray(look.gain);u.sat.value=look.sat;u.paint.value=look.paint;
     u.projection.value.set(camera.near,camera.far,camera.userData.focus||50,camera.isPerspectiveCamera?1:0)
     const w=renderer.domElement.width,h=renderer.domElement.height
     if(target.width!==w||target.height!==h){
@@ -122,7 +127,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
     u.clock.value=air?.time.value||0;u.cloudiness.value=Math.max(air?.rain.value||0,air?.snow.value||0,air?.mist.value||0)
     u.eyeToWorld.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
     u.pixel.value.set(1/w,1/h);u.radius.value=clamp(h/camera.top*.3,3,18)
-    u.edge.value=enabled?clamp(h/935,.74,1.34):0;u.light.value=1-night;u.altitude.value=camera.top
+    u.edge.value=enabled*clamp(h/935,.74,1.34);u.light.value=1-night;u.altitude.value=camera.top
     renderer.setRenderTarget(target);renderer.render(subject,camera)
     const l=lightMap.uniforms
     screen.material=lightMap
