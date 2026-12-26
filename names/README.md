@@ -3,21 +3,22 @@
 Gives a name to a new person, from the place of birth, the people and the time. The rules and all big names are on the wiki page [Names of people](../wiki/pages/names-of-people.md). You need Node.js.
 
 ```
+node names/names.mjs Campouvre ondavan
 node names/names.mjs -83 -8 ondavan
-node names/names.mjs -83 -8 ondavan 1900
+node names/names.mjs Campouvre ondavan 1900
 ```
 
-1. The longitude and the latitude, as the globe shows them. West and south are below zero, so 83° W, 8° S is `-83 -8`.
+1. The place, or its position. A place is any city, village, stronghold, grove or ruin with a page in the wiki. A position is the longitude and the latitude, as the globe shows them. West and south are below zero, so 83° W, 8° S is `-83 -8`.
 2. The people: `ondavan`, `olmiri` or `sorenai`. Only the names of the Ondavan change with the position.
 3. How many years ago the person was born. Without it, the person is of today.
 
-In code: `personName({ longitude: -83, latitude: -8, people: 'ondavan', who: 'women' })`.
+In code: `personName({ place: 'Campouvre', people: 'ondavan', who: 'women' })`, or `longitude` and `latitude` instead of `place`.
 
 | File | What it holds |
 | --- | --- |
 | `big-names.mjs` | The names that most people give, in their old form, the most common first |
 | `sounds.mjs` | How a name changes in each region, and when |
-| `regions.mjs` | Finds the region of a position, from the towns in the wiki |
+| `regions.mjs` | Finds the position of a place, and the region of a position, from the wiki |
 | `names.mjs` | Picks a name, or mixes two |
 | `test.mjs` | Checks the names against the wiki: `node --test names/test.mjs` |
 

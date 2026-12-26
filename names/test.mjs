@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
 import { mix } from './names.mjs';
-import { nearestRegions } from './regions.mjs';
+import { nearestRegions, positionOf } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
@@ -39,6 +39,12 @@ test('a position belongs to the region of the nearest town, also across the line
   assert.equal(region(-179, 4), 'varagne');
   assert.equal(region(83, 21), 'neresol');
   assert.equal(region(-160, 26), 'medrenne');
+});
+
+test('a place has the position from its wiki page', () => {
+  assert.deepEqual(positionOf('Campouvre'), { longitude: -83, latitude: -8 });
+  assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
+  assert.throws(() => positionOf('Severast'), /no place/);
 });
 
 test('the wiki page lists every name of today', () => {

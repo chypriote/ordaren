@@ -1,14 +1,15 @@
 // Gives a name to a new person.
 //
-//   node names/names.mjs -83 -8 ondavan          some people of today
-//   node names/names.mjs -83 -8 ondavan 1900     some people who were born 1,900 years ago
+//   node names/names.mjs Campouvre ondavan          some people of today
+//   node names/names.mjs -83 -8 ondavan             the same, with the longitude and the latitude
+//   node names/names.mjs Campouvre ondavan 1900     some people who were born 1,900 years ago
 //
-// The numbers are the longitude and the latitude, as on the globe. West and south are below zero.
+// Longitude and latitude are as on the globe. West and south are below zero.
 import { readdirSync } from 'node:fs';
 import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { BIG_NAMES } from './big-names.mjs';
-import { nearestRegions } from './regions.mjs';
+import { nearestRegions, positionOf } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 // Of 100 people, 15 have a mixed name and 10 have a name from the next region. The others have a big name.
@@ -34,23 +35,29 @@ function speechAt(position) {
   return Math.random() < other ? [next.region, near.region] : [near.region, next.region];
 }
 
+// Give a place, or a longitude and a latitude.
 // people: 'ondavan', 'olmiri' or 'sorenai'. Only the names of the Ondavan depend on the position,
 // and only they need who: 'women' or 'men'.
-export function personName({ longitude, latitude, people, who, bornYearsAgo = 0 }) {
-  const [speech, nextRegion] = people === 'ondavan' ? speechAt({ longitude, latitude }) : [people];
+export function personName({ place, longitude, latitude, people, who, bornYearsAgo = 0 }) {
+  const position = place ? positionOf(place) : { longitude, latitude };
+  const [speech, nextRegion] = people === 'ondavan' ? speechAt(position) : [people];
   const names = (where) => BIG_NAMES[where][who] ?? BIG_NAMES[where].anyone;
   const roll = Math.random();
   let old = pickBig(names(speech));
   if (roll < MIXED) old = mix(pickBig(Object.values(BIG_NAMES[speech]).flat()), old);
   else if (roll < MIXED + FROM_NEXT_REGION && nextRegion) old = pickBig(names(nextRegion));
   const name = wear(old, speech, bornYearsAgo);
-  return TAKEN.has(name.toLowerCase()) ? personName({ longitude, latitude, people, who, bornYearsAgo }) : name;
+  return TAKEN.has(name.toLowerCase()) ? personName({ ...position, people, who, bornYearsAgo }) : name;
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
-  const [longitude, latitude, people, years] = argv.slice(2);
+  const inputs = argv.slice(2);
+  const where = Number.isNaN(Number(inputs[0]))
+    ? { place: inputs.shift() }
+    : { longitude: Number(inputs.shift()), latitude: Number(inputs.shift()) };
+  const [people, years] = inputs;
   for (const who of people === 'ondavan' ? ['women', 'men'] : ['anyone']) {
-    const person = { longitude: Number(longitude), latitude: Number(latitude), people, who, bornYearsAgo: Number(years ?? 0) };
+    const person = { ...where, people, who, bornYearsAgo: Number(years ?? 0) };
     console.log(`${who}: ${Array.from({ length: 12 }, () => personName(person)).join(', ')}`);
   }
 }
