@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zoom test of Ordaren</title>
+<meta name="claude:search" content="A rough throwaway test: three ways to zoom from the globe of a fantasy moon to one town, a caravan, a battle and a huge beast. Boxes stand for houses and people. A bar at the bottom changes between the three ways.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../compendium/fonts/fonts.css">
+<style>
+:root{--bg:#10161a;--pan:#192126;--ink:#ece5d3;--soft:#a9aea6;--line:#3b474c;--hot:#ffd98a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}#lab{touch-action:none;cursor:grab;outline:none}#lab.drag{cursor:grabbing}
+button{font:inherit;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:0 13px;cursor:pointer}button:hover{background:#24303a}button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#go,#show{position:fixed;top:16px;display:flex;gap:6px;flex-wrap:wrap}#go{left:16px;max-width:60%}#show{right:16px;flex-direction:column;align-items:stretch}#show button{min-height:34px;font-size:16px;text-align:left}
+#cap{position:fixed;left:16px;top:70px;width:330px;background:rgba(25,33,38,.92);border:1px solid var(--line);border-radius:6px;padding:12px 15px}#cap h2{font:600 26px/1.1 "Grenze Gotisch",serif;margin:0 0 4px}#cap p{margin:0 0 6px}#cap p:last-child{margin:0;color:var(--soft);font-size:16px}
+#foot{position:fixed;left:16px;bottom:18px;pointer-events:none;font-size:16px;text-shadow:0 0 4px var(--bg),0 0 9px var(--bg);font-variant-numeric:tabular-nums}#bar{height:7px;border:1.5px solid var(--ink);border-top:0;margin:2px 0 4px}
+#zoom{position:fixed;right:16px;bottom:18px;display:grid;gap:6px}#zoom button{width:44px;height:44px;padding:0;font-size:23px}
+#sw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;background:var(--hot);color:#1c1608;border-radius:24px;box-shadow:0 3px 14px rgba(0,0,0,.5);padding:3px}#sw button{background:none;border:0;color:inherit;width:44px;padding:0;font-size:22px;border-radius:22px}#sw button:hover{background:rgba(0,0,0,.12)}#sw div{min-width:216px;text-align:center;line-height:1.15}#sw b{display:block}#sw span{font-size:15px}
+@media(max-width:760px){#go{max-width:none;right:16px;gap:4px}#go button{padding:0 9px;min-height:38px;font-size:16px}#show{display:none}#cap{top:104px;right:16px;width:auto;padding:9px 12px}#sw{bottom:8px}#sw div{min-width:150px}#sw span{display:none}#foot{bottom:66px}#zoom{bottom:64px;right:10px;grid-auto-flow:column}}
+</style></head><body>
+<canvas id="gl"></canvas><canvas id="lab" tabindex="0" aria-label="Test map. Drag to move, scroll or pinch to zoom."></canvas>
+<nav id="go" aria-label="Go to"><button data-g="moon">Whole moon</button><button data-g="town">Valmor</button><button data-g="caravan">A caravan</button><button data-g="battle">A battle</button><button data-g="beast">A huge beast</button></nav>
+<div id="show" role="group" aria-label="Show on the moon view"></div>
+<section id="cap" hidden aria-live="polite"></section>
+<div id="foot"><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
+<div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
+<div id="sw"><button id="pv" aria-label="Way before">←</button><div><b id="sn"></b><span id="sd"></span></div><button id="nx" aria-label="Next way">→</button></div>
+<script src="../page/data.js"></script><script src="rivers-near.js"></script><script src="proto.js"></script></body></html>
