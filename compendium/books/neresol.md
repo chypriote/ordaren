@@ -11,7 +11,7 @@ Neresol lies east of the [volcanoes](the-lands.md#the-volcanoes), on old lava th
 
 ![Broad green leaves in rows](../pictures/12-plants-and-food/albela.jpg "right medium")
 
-There is little wood, so a village has one oven. Everybody bakes on the first evening of each long day, and when the bread is done, everybody knows the news.
+There is little wood, so a village has one oven. Everybody bakes in the evening of each long day, and when the bread is done, everybody knows the news.
 
 The fields belong to all. Each family gets some for a few years, and then the village divides them again. The ground moves here, and a fence does not last. There is no lord. Each house has one voice at the oven.
 
@@ -34,7 +34,7 @@ Around the cities the ground is quiet, so the first families kept their fields a
 
 Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 
-In the first night, the market is open, with oil lamps in cages. In the second night there is frost, and the streets are empty.
+In the evening, the market is open, with oil lamps in cages. In the deep night there is frost, and the streets are empty.
 
 > "So far they offered me a new roof, and my cousin's debt."
 > — an oil presser from Zommar, before an election

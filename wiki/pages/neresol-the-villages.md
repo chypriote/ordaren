@@ -12,7 +12,7 @@ aliases: ["Neresol: the villages", "Neresol"]
 Neresol is the land of black soil. No king ever ruled it. All its villages share these customs, and each custom has a cause in the land.
 
 - **Shared land.** The village owns the fields. Each family gets some for a few years, then the village divides them again. Lava, rivers and the [Aratol](aratol.md) (soil turner) change the ground, so fixed borders do not last.
-- **One oven.** There is little wood, so each village has one oven. All bread is baked there on the first evening of each long day. News, deals and quarrels also go there.
+- **One oven.** There is little wood, so each village has one oven. All bread is baked there in the evening of each long day. News, deals and quarrels also go there.
 - **No lord.** Each house has one voice at the oven. The village sends a speaker to the city council, from one harvest to the next. Then another house sends one.
 - **Ready to leave.** Near the lava, everybody goes when the [Vaporin](vaporin.md) (steam jumpers) leave the slopes, because an eruption comes. Each village has a partner village that must take it in. At the last eruption, some did not, and people died in the ash. Their families still take revenge.
 - **The roof goes with you.** The walls are lava stone and stay behind. The roof beams are rare wood, so families carry them away. At a wedding, both families give beams for the new house.

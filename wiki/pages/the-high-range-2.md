@@ -9,7 +9,7 @@ aliases: ["The high range"]
 
 [Chapter 15: Animals](../chapters/15-animals.md)
 
-Both faces. Snow falls on the side of the forest, and ash falls on the north side. Nothing large moves in the second night.
+Both faces. Snow falls on the side of the forest, and ash falls on the north side. Nothing large moves in the deep night.
 
 - **The one clear sign:** The [Cenerin](cenerin.md) closes its holes: ash comes within a day.
 - **Young and eggs:** The young of the [Camozel](camozel.md) cannot jump. They stay in one crack for about 100 days, and the [Ossavel](ossavel.md) looks for them.

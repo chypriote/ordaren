@@ -15,6 +15,7 @@ The people of the tides are a mix of the tall people from the old coast and the 
 
 - **Body:** From 1.5 to 1.9 m tall, with a human face and a thick mane. Short brown, grey or russet fur grows on the neck, shoulders, back and forearms. The feet are broad, and some people have a short tail.
 - **Clothes:** Long robes and wide hats.
+- **Sleep:** Two times in each [long day](how-life-works.md#the-long-day): a short sleep in the heat of the afternoon, and a long one in the cold deep night. So the evening is the busiest time in a town.
 - **Land:** The shores of the [Mere](the-mere.md), the river Vell, the small sea [Mirova](mirova.md) and the cold land of [Medrenne](medrenne.md). Most people live in the farm valleys, west of the crevices and east of the volcanoes.
 - **Food:** Mostly grain, leaves, roots and flowers, and fish from the Mere. Only the very rich make meat safe to eat.
 - **Metal:** It comes from the crater rims around the Mere. Small towns dig it out, and many blacksmiths work there.
