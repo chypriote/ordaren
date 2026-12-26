@@ -65,7 +65,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Ambrast for stones |
 | Vauquet | Solvano | The first seat of the kings and the last one. Each city says that the empty seat in the council hall of Solvano is for its own families |
 | Durrive | Solvano | Durrive sells its grain to Solvano, and Solvano makes the price |
-| Solvano | Permol | Permol digs the red metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |
+| Solvano | Permol | Permol digs Venross, the metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |
 
 ## Neresol
 
