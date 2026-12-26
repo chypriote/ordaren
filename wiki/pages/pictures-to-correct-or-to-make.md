@@ -24,8 +24,8 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Malfan](malfan.md):** the corner square is red for [Foscar](foscar.md).
 - **[Caldrun](caldrun.md) and [Tagnova](tagnova.md):** the corner square is orange for [Boccalt](boccalt.md).
 - **[Durrive](durrive.md) and [Labrig](labrig.md):** both have the broken gold bar of [Varagne](varagne-the-villages.md).
-- **[The Mere](the-mere.md):** the giant has only bands, and no large round storm. Still different: the giant stands low behind the cliffs. At the Mere it is straight above.
-- **[The Dry Sea](the-dry-sea.md):** the giant has only bands, and no large round storm. Still different: the second moon is white, not yellow like sulphur. The giant stands above the ice, but the ice is in the south, and from the Dry Sea the giant is in the north of the sky.
+- **[The Mere](the-mere.md):** the giant stands straight above, and its slow storms break the bands into long curls.
+- **[The Dry Sea](the-dry-sea.md):** the giant stands in the north of the sky, its slow storms break the bands into long curls, and the second moon is yellow like sulphur.
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 
 ## To make
