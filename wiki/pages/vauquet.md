@@ -1,0 +1,20 @@
+---
+kind: place
+status: decided
+tags: [place, varagne]
+aliases: ["Vauquet"]
+---
+
+# Vauquet
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: west valleys](varagne-west-valleys.md)
+
+*Farm city, last seat of the kings*
+
+![Seven people at a small table in an enormous dusty hall, with the broken statue of a king behind them](../pictures/08-all-places/vauquet-postcard.webp)
+
+![Coat of arms](../pictures/08-all-places/vauquet.webp)
+
+*Coat of arms*
+
+Farm city, last seat of the kings, 107° W, 5° N. *Farming and trade.* Long ridges hold the rain and stop the wind. When the war with the orders came near, the kings moved their palace here. People farm the valleys and trade. The rulers of today still use the palace, but only a few of its rooms. Name: from “Valle quieta”, then Valquet: quiet valley. Key: `Tamaro`.

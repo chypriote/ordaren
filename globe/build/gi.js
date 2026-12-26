@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1280,height:760}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('requestfailed',r=>console.log('FAIL',r.url()));
+await p.goto('http://127.0.0.1:8126/index.html');await p.waitForFunction('window.GLOBE');const id=()=>p.waitForFunction('GLOBE.idle()',null,{timeout:25000});await id();const c=()=>p.evaluate('GLOBE.c.map(v=>+v.toFixed(1))+""'),card=()=>p.evaluate('document.getElementById("card").hidden?"-":document.getElementById("card").innerText.replace(/\\s+/g," ").slice(0,230)');
+console.log('start',await c());await p.mouse.move(600,380);await p.mouse.down();await p.mouse.move(400,380,{steps:5});await p.mouse.up();await p.waitForTimeout(1200);console.log('drag',await c());
+await p.mouse.move(700,300);for(let i=0;i<4;i++){await p.mouse.wheel(0,-300);await p.waitForTimeout(60)}await id();console.log('wheel',await c());
+await p.click('#in');await p.waitForTimeout(500);console.log('+',await c());await p.click('#all');await p.waitForTimeout(2500);console.log('all',await c());
+await p.evaluate('GLOBE.cam(-60,0)');await id();await p.mouse.click(640,380);await p.waitForTimeout(200);console.log('ground:',await card());await p.waitForTimeout(400);
+await p.click('#mf');await id();await p.mouse.click(640,385);await p.waitForTimeout(200);console.log('flat Mere:',await card());await p.keyboard.press('Escape');console.log('esc',await card());await p.waitForTimeout(400);
+for(const n of['Brashon','Old shield','Lianoramai','Granshon']){await p.click('#open');await p.locator('#list .r',{hasText:n}).first().click();await p.waitForTimeout(2500);await id();console.log(n,await c(),await card())}
+await p.click('#mg');await p.click('#about');await id();await p.screenshot({path:'i1.png'});await p.click('#list .x');console.log('about closed',await p.evaluate('document.getElementById("list").hidden'));
+const bad=await p.evaluate(`PLACES.map(p=>p.n).filter((n,i,a)=>a.indexOf(n)!=i)`);console.log('double',bad);await b.close()})()

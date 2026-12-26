@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, varagne]
+aliases: ["Benarve"]
+---
+
+# Benarve
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: west valleys](varagne-west-valleys.md)
+
+*Farm city*
+
+![Coat of arms](../pictures/08-all-places/benarve.webp)
+
+*Coat of arms*
+
+Farm city, 76° W, 19° N. *Farming and trade.* The first settlers who crossed the crevices to the west found black soil and springs here. People farm, press oil and trade. Caravans to the [Mere](the-mere.md) start here. Name: from “Ben arrivati”, then Benarvat: well arrived, said by the first families after the crevices. Key: `Bonavo`.

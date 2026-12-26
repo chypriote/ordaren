@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, neresol]
+aliases: ["Zommar"]
+---
+
+# Zommar
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Neresol: volcano side](neresol-volcano-side.md)
+
+*Farm city*
+
+![Coat of arms](../pictures/08-all-places/zommar.webp)
+
+*Coat of arms*
+
+Farm city, 84° E, 14° S. *Farming and trade.* It lies between the farm rivers and the southern gap, so all roads from the east valleys meet here. Most people farm or work for the caravans. There are large grain stores. Name: from “Someria”, then Sommar: the place of loads. Key: `Palumo`.

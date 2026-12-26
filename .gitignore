@@ -1,14 +1,7 @@
-node_modules/
-dist/
-.space-build/
-app.db
-app.db-shm
-app.db-wal
-blobs/
-*.tsbuildinfo
-audits/
-.harness/
-local/dist/
-local/node_modules/
-.space-build-cloudflare/
-.space-build-cvm/
+# Obsidian keeps its own settings here
+.obsidian/
+# files that the globe build makes
+globe/build/raw/
+globe/build/*.npz
+globe/build/*.log
+__pycache__/

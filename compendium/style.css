@@ -1,0 +1,58 @@
+:root{color-scheme:light dark;--bg:#f4f1e8;--card:#fbf9f2;--line:#d8d0ba;--text:#22302f;--dim:#5f6963;--head:#16323a;--link:#1a6b60;--mark:#f3e0b0;--teller:#8c4c1a}
+@media (prefers-color-scheme:dark){:root{--bg:#10191c;--card:#172326;--line:#33474c;--text:#e7e2d2;--dim:#9aa79e;--head:#cfe3dc;--link:#6fcdbd;--mark:#5a4715;--teller:#d99a5b}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 19px/1.6 Alegreya,Palatino,Georgia,serif}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+#page:focus{outline:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);padding:8px}
+header{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:10px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.name{font:600 34px/1 "Grenze Gotisch",serif;color:var(--head);text-decoration:none}
+input,button{font:400 17px/1.2 "Alegreya Sans",system-ui,sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px}
+input{margin-left:auto;width:min(340px,100%);min-width:0}
+button{cursor:pointer;display:none}
+#wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 66px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:28px 0;font:400 17px/1.35 "Alegreya Sans",system-ui,sans-serif}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:6px 10px;border-radius:4px;color:var(--text);text-decoration:none}
+nav a:hover{background:var(--card)}
+nav a[aria-current]{background:var(--card);color:var(--link);font-weight:700}
+nav ol ol{margin:2px 0 8px 14px;border-left:1px solid var(--line)}
+nav ol ol a{padding:4px 12px;color:var(--dim);font-size:16px}
+main{padding:32px 0 96px;max-width:760px}
+h1{font:600 clamp(40px,7vw,60px)/1 "Grenze Gotisch",serif;color:var(--head);margin:0 0 8px;text-wrap:balance}
+h2{font:600 34px/1.1 "Grenze Gotisch",serif;color:var(--head);margin:64px 0 8px;clear:both}
+h3{font:700 22px/1.25 "Alegreya Sans",sans-serif;margin:0 0 4px}
+.sub{font-size:22px;color:var(--dim);margin:0 0 28px}
+.teller{color:var(--teller);font-style:italic;margin:0 0 16px}
+p{margin:0 0 16px}
+ul,ol{padding-left:24px;margin:0 0 16px}li{margin-bottom:8px}
+img{display:block;max-width:100%;height:auto;border-radius:4px}
+.wide{margin:0 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 20px}.row img{height:150px;width:auto}
+.entry{display:flow-root;padding:22px 0;border-top:1px solid var(--line)}
+.entry .row{float:right;margin:2px 0 8px 24px;flex-wrap:nowrap;max-width:60%}
+.entry .row img{height:auto;width:170px;max-height:250px;object-fit:contain}
+.entry .row.two img{width:130px}
+.entry .post{float:none;margin:0 0 14px;max-width:100%}.entry .post img{width:100%;max-height:none}
+.entry p:last-child{margin-bottom:0}
+.table{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font:400 17px/1.4 "Alegreya Sans",sans-serif}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+.shelf{list-style:none;padding:0;margin:32px 0 0}.shelf li{margin:0;border-top:1px solid var(--line)}
+.shelf a{display:block;padding:14px 0;color:inherit;text-decoration:none}.shelf b{font:600 28px/1.1 "Grenze Gotisch",serif;color:var(--head)}.shelf a:hover b{color:var(--link)}.shelf span{display:block;color:var(--dim)}
+.next{display:flex;justify-content:space-between;gap:24px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);clear:both}
+.hit{padding:14px 0;border-top:1px solid var(--line)}.hit small{color:var(--dim);font:400 16px "Alegreya Sans",sans-serif}.hit p{margin:2px 0 0}
+mark{background:var(--mark);color:inherit}
+@media (max-width:860px){
+ body{font-size:18px}
+ #wrap{display:block;padding:0 18px}
+ header{padding:8px 18px;gap:12px}.name{font-size:28px}
+ button{display:block}
+ nav{display:none;position:static;max-height:none;padding:12px 0;border-bottom:1px solid var(--line)}nav.open{display:block}
+ nav a{padding:10px}
+ .entry .row{max-width:46%;margin-left:16px}.entry .row.two{float:none;margin:0 0 12px;max-width:100%}
+ .entry .row img{width:140px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

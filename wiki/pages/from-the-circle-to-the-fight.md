@@ -1,0 +1,24 @@
+---
+kind: section
+status: decided
+tags: [great-swords-schools-and-duels]
+aliases: ["From the circle to the fight"]
+---
+
+# From the circle to the fight
+
+[Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
+
+Magic lives while it moves. When it stops for too long, it fades, or it breaks out. All rules of the schools come from this.
+
+- **Forward: momentum:** A fighter who goes from style to style in the order of the circle moves with the road of the magic. The sword collects momentum.
+- **Backward: clumsy:** From fire back to wood, for example, the fighter moves against the road. The body resists, the momentum is lost, and the enemy gets an opening.
+- **Quench: into the style that beats yours:** A clean, sudden stop. From fire to water, for example, the advance steps to the side and begins to circle. The momentum is spent, and the fighter starts again.
+- **Forcing: into the style that yours beats:** Aggressive and not stable. From water to fire, for example, cold stillness breaks into a burst of steam. It builds no momentum.
+- **Too long in one style:** The property becomes deeper, but it also turns on the wielder. Wood overgrows, fire overheats, earth sinks, metal loses its pitch, and water freezes the hands.
+- **Surge:** The fighter spends a part of the momentum for one strong attack or defense. A surge can stop another surge, unless the attack is the element that beats the defense.
+- **The wrong attack:** A surge can also feed the enemy. Wood against a defense of fire is only fuel, and the defender gets momentum from it.
+- **Ultimate:** One full circle: the whole road of the magic, in one body, in one fight. Nothing can block it. An enemy can only stop the fighter before the circle is complete.
+- **Why it can kill the wielder:** After an ultimate, the magic wants to go on to the next place on its road. If the fighter does not move into the next style, it goes on through the fighter.
+- **A sword in a foreign style:** The sword decides the substance, and the style decides the shape. A fire sword in the style of earth raises a wall of ash and stone. In the style of water, it makes a veil of steam.
+- **A sword that nobody wields:** Without a hand that moves it, its magic is gone after 100 to 150 years, and it never wakes again. The blade does not break and stays sharp, so knights still use the dead swords.

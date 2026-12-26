@@ -1,0 +1,19 @@
+---
+kind: section
+status: decided
+tags: [all-places]
+aliases: ["Tranelle: the coast of the Mere"]
+---
+
+# Tranelle: the coast of the Mere
+
+[Chapter 8: All places](../chapters/08-all-places.md)
+
+## In this part
+
+- [Selmarc](selmarc.md): City on the shore of the Mere
+- [Maufan](maufan.md): Stilt town on the shore of the Mere
+- [Tendelo](tendelo.md): Stilt town on the shore of the Mere
+- [Bostre](bostre.md): Stilt town on the shore of the Mere
+- [Caudrun](caudrun.md): Stilt town on the shore of the Mere
+- [Tagnova](tagnova.md): City on the shore of the Mere

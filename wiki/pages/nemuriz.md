@@ -1,0 +1,16 @@
+---
+kind: place
+status: decided
+tags: [place, sorenai]
+aliases: ["Nemuriz"]
+---
+
+# Nemuriz
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Places of the Sorenai](places-of-the-sorenai.md)
+
+*Main tank of the Sorenai*
+
+![A line of people in hooded cloaks at a wall of blue ice with thousands of scales in it, and the giant planet above](../pictures/08-all-places/nemuriz-postcard.webp)
+
+Main tank of the [Sorenai](sorenai.md), 24.6° E, 72.4° S. Nobody lives here. All clans pour water at the edge of the south ice every five years. Name: from "nemuru mizu", sleeping water.

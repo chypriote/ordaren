@@ -1,0 +1,45 @@
+# The wiki of Ordaren, for the DM
+
+This folder is the source of truth. It holds every decided fact about the world, with all its secrets, so it is not for players. State: 26 December 2026.
+
+It is plain Markdown. Read it on GitHub, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
+
+## Chapters
+
+1. [How to use this wiki](chapters/01-how-to-use-this-file.md)
+2. [Ordaren in short](chapters/02-ordaren-in-short.md)
+3. [The world](chapters/03-the-world.md)
+4. [The lands and the waters](chapters/04-the-lands-and-the-waters.md)
+5. [History](chapters/05-history.md)
+6. [The three peoples](chapters/06-the-three-peoples.md)
+7. [The regions of the Ondavan](chapters/07-the-regions-of-the-ondavan.md)
+8. [All places](chapters/08-all-places.md)
+9. [The knight orders and the roads](chapters/09-the-knight-orders-and-the-roads.md)
+10. [Magic, stones and elements](chapters/10-magic-stones-and-elements.md)
+11. [Great swords, schools and duels](chapters/11-great-swords-schools-and-duels.md)
+12. [The seven huge beasts](chapters/12-the-seven-huge-beasts.md)
+13. [What people believe, and what is true](chapters/13-what-people-believe-and-what-is-true.md)
+14. [Plants, food and spices](chapters/14-plants-food-and-spices.md)
+15. [Animals](chapters/15-animals.md)
+16. [The main story](chapters/16-the-main-story.md)
+17. [Names: rules and meanings](chapters/17-names-rules-and-meanings.md)
+18. [Conflicts, open points and rejected ideas](chapters/18-conflicts-open-points-and-rejected-ideas.md)
+19. [Sources, files and pictures](chapters/19-sources-files-and-pictures.md)
+
+## What is where
+
+| Folder | What it holds |
+| --- | --- |
+| `chapters/` | One file for each chapter, with a short introduction and the list of its pages |
+| `pages/` | One file for each subject |
+| `pictures/` | One folder for each chapter |
+
+## How to change a page
+
+- **Edit** the file and save it. When a fact changes, change every page that states it.
+- **Link** to another page with `[Mere](the-mere.md)`. In a chapter file, write `[Mere](../pages/the-mere.md)`.
+- **Add a page:** make a file in `pages/`, then add it to the list of its chapter, or to "In this part" on the page above it.
+- **Add a picture:** put the file in the folder of the chapter, then write `![What it shows](../pictures/08-all-places/lumera.webp)` in the page.
+- **Do not rename a file** without changing the links to it.
+
+The lines between `---` at the top are for search and for Obsidian: the kind of page, its status, its tags and its other names. The status is `decided`, `proposal` or `open`. In a text, a fact without a mark is decided. Mark a new idea with `(proposal)` and a question that nobody decided with `(open)`.

@@ -1,0 +1,20 @@
+---
+kind: plant
+status: decided
+tags: [plant, the-farmlands]
+aliases: ["Olessa"]
+---
+
+# Olessa
+
+[Chapter 14: Plants, food and spices](../chapters/14-plants-food-and-spices.md) › [The farmlands](the-farmlands.md)
+
+*oil seeds*
+
+![Olessa](../pictures/14-plants-food-and-spices/olessa.jpg)
+
+*Crop · Knee high to the waist.* `oil-seeds`. Small, dark seeds in dry pods. Pods that stay too long break open and lose the seeds. They need no [Vesparo](vesparo.md). Name: olio, oil.
+
+- **Eaten by:** Only people.
+- **People:** People press them for lamps and for cooking. Lamps keep the [Pascol](pascol.md) away, but they attract the [Lampavel](lampavel.md). So farmers do not agree about lamps.
+- **Defence:** A bitter husk.

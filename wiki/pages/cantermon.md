@@ -1,0 +1,14 @@
+---
+kind: place
+status: decided
+tags: [place, varagne]
+aliases: ["Cantermon"]
+---
+
+# Cantermon
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md)
+
+*Town at the far range*
+
+Town at the far range, 173° E, 4° N. *Wood and boats.* Rain from the lake falls on this side of the far range, so tall trees grow here. People cut wood, build boats and carry both down to the lake. Name: from “Cantiere monte”, then Cantiermont: boat yard on the mountain. In [Solvano](solvano.md), people still laugh about it. Key: `Boscara`.

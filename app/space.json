@@ -1,8 +1,0 @@
-{
-  "description": "A design workspace wiki for Nico's mid-fantasy RPG world Ordaren, built from his handoff file, with one linked page per subject for a DM running a campaign and for continuing to develop the world.",
-  "entry": "client/dist/index.html",
-  "name": "Ordaren Workspace",
-  "platformVersion": 33,
-  "runtime": "typescript",
-  "slug": "ordaren-workspace"
-}

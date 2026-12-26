@@ -1,0 +1,14 @@
+---
+kind: place
+status: decided
+tags: [place, medrenne]
+aliases: ["Fincrev"]
+---
+
+# Fincrev
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Medrenne](medrenne-2.md)
+
+*Fortified trading outpost at the west end of the crevices*
+
+Fortified trading outpost at the west end of the crevices, 151.2° W, 37.2° N. *Trading outpost.* The crevices end here in the west, and no order guards this end. Miners came first, then bandits, so the traders built walls. Several times a year, the clans and the miners meet here to trade. Between these times, most houses are empty. Name: from “Fine crepa”, then Fincrepa: end of the crack: the crevices stop here. Key: `Torvano`.

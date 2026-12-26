@@ -1,0 +1,14 @@
+---
+kind: place
+status: decided
+tags: [place, neresol]
+aliases: ["Gadolz"]
+---
+
+# Gadolz
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Neresol: smaller towns](neresol-smaller-towns.md)
+
+*Town in the salt basin*
+
+Town in the salt basin, 142° E, 5° S. *Salt and farming.* No river leaves this basin, so the water dries and the salt stays. People settled at the only sweet spring. People cut salt, farm near the spring and trade the salt for grain. Name: from “Acqua dolce”, then Agadolz: sweet water. A salt town named after its only good spring. Key: `Salvena`.

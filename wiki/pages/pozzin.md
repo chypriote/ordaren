@@ -1,0 +1,23 @@
+---
+kind: animal
+status: decided
+tags: [animal, the-mere]
+aliases: ["Pozzin"]
+---
+
+# Pozzin
+
+[Chapter 15: Animals](../chapters/15-animals.md) › [The Mere](the-mere-3.md)
+
+*pool keeper*
+
+![Pozzin](../pictures/15-animals/pozzin.jpg)
+
+*Fish on two fin-legs · 1 forearm · Common.* `M6`. At low tide it guards one pool and fights all others with its fins raised. Name: pozza, a pool.
+
+- **Eats:** [Luzen](luzen.md), [Melmet](melmet.md), [Zanzel](zanzel.md).
+- **Eaten by:** [Morvena](morvena.md), [Ardel](ardel.md), [Girel](girel.md), [Unzavel](unzavel.md), [Setara](setara.md), [Morvalba](morvalba.md).
+- **Sign:** Raised fins.
+- **Danger:** A small, painful bite.
+- **Escape:** Step around the pool.
+- **Lives in:** [Mere](the-mere.md), river, small sea

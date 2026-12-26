@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, tranelle]
+aliases: ["Tagnova"]
+---
+
+# Tagnova
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: the coast of the Mere](tranelle-the-coast-of-the-mere.md)
+
+*City on the shore of the Mere*
+
+![Coat of arms](../pictures/08-all-places/tagnova.webp)
+
+*Coat of arms*
+
+City on the shore of the [Mere](the-mere.md), 1.7° E, 18.2° N. *Loading rafts.* A river brings wood from the great forest to the shore here. People load wood and grain, fish and trade. The [Olmiri](olmiri.md) do not like the wood cutters. The lord is under the protection of the count of [Lirost](lirost.md). Name: from “Tagliata nova”: new cutting. A young town, so the name is almost whole. Key: `Lignara`.

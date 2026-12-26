@@ -1,0 +1,36 @@
+---
+kind: order
+status: decided
+tags: [knight-order]
+aliases: ["Tessalorn"]
+---
+
+# Tessalorn
+
+[Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md) › [The orders one by one](the-orders-one-by-one.md)
+
+![Tessalorn](../pictures/09-the-knight-orders-and-the-roads/tessalorn-knight.webp)
+
+*“Leave a road behind you”*
+
+Tessalorn guards parts of two roads that are very far apart: Nova Shon through the crevices, and Zengalz between the volcanoes and the high range. Earthquakes break Zengalz again and again. Nobody suspects that some of them are the steps of the Tremor.
+
+- **The motto:** The work was a gift to the people who come later. Today each repair is a reason for a toll. [Ambrast](ambrast.md) has the other half: both come from Lirovast.
+- **The knights:** After each earthquake, they clear the rocks and repair the road, so they carry a hammer and ropes next to the sword. The repairs cost much of the toll money. This is why the order only gets by.
+- **The arms:** A golden road between a burning volcano and a mountain with snow. A stone hammer stands above the helmet.
+- **The roads that it guards today:** Nova Shon goes from [Montrem](montrem.md) through the crevices to [Benarve](benarve.md), where Secorshon also ends. Zengalz goes from [Mondorm](mondorm.md), the only northern pass, around the lava fields to [Bandur](bandur.md).
+- **Where it comes from:** It was the east part of the order Lirovast, at Mondorm. It broke away 1,000 years ago, came west and built Montrem close to [Donselva](donselva.md), the stronghold of Ambrast. They are the two youngest orders.
+
+## More pictures
+
+![Coat of arms](../pictures/09-the-knight-orders-and-the-roads/tessalorn-arms.webp)
+
+*Coat of arms*
+
+![Symbol](../pictures/09-the-knight-orders-and-the-roads/tessalorn-symbol.svg)
+
+*Symbol*
+
+![The roads that Tessalorn guards](../pictures/09-the-knight-orders-and-the-roads/tessalorn-map.jpg)
+
+*The roads that Tessalorn guards*

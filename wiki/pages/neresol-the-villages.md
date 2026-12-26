@@ -1,0 +1,21 @@
+---
+kind: section
+status: decided
+tags: [the-regions-of-the-ondavan]
+aliases: ["Neresol: the villages", "Neresol"]
+---
+
+# Neresol: the villages
+
+[Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
+
+Neresol is the land of black soil. No king ever ruled it. All its villages share these customs, and each custom has a cause in the land.
+
+- **Shared land.** The village owns the fields. Each family gets some for a few years, then the village divides them again. Lava, rivers and the [Aratol](aratol.md) (soil turner) change the ground, so fixed borders do not last.
+- **One oven.** There is little wood, so each village has one oven. All bread is baked there on the first evening of each long day. News, deals and quarrels also go there.
+- **No lord.** Each house has one voice at the oven. The village sends a speaker to the city council, from one harvest to the next. Then another house sends one.
+- **Ready to leave.** Near the lava, everybody goes when the [Vaporin](vaporin.md) (steam jumpers) leave the slopes, because an eruption comes. Each village has a partner village that must take it in.
+- **The roof goes with you.** The walls are lava stone and stay behind. The roof beams are rare wood, so families carry them away. At a wedding, both families give beams for the new house.
+- **The empty store.** Before each of the two harvests, the village eats the old grain with its neighbours and any travellers, then cleans the store. Old grain would bring the [Granel](granel.md) (grain beetle) into the new grain.
+- **The first walk.** Each young person goes once with a caravan to the volcanoes and back. People from the east valleys then see the giant planet for the first time, because it never rises above their horizon.
+- **The dead go to the field.** They are buried without a stone, and the field rests for one harvest. Nobody keeps the place.

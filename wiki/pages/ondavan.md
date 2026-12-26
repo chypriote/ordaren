@@ -1,0 +1,20 @@
+---
+kind: section
+status: decided
+tags: [the-three-peoples]
+aliases: ["Ondavan"]
+---
+
+# Ondavan
+
+[Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
+
+![Ondavan](../pictures/06-the-three-peoples/ondavan.webp)
+
+The people of the tides are a mix of the tall people from the old coast and the [Olmiri](olmiri.md). They are most of the population of the world. No pure coast people remain.
+
+- **Body:** From 1.5 to 1.9 m tall, with a human face and a thick mane. Short brown, grey or russet fur grows on the neck, shoulders, back and forearms. The feet are broad, and some people have a short tail.
+- **Clothes:** Long robes and wide hats.
+- **Land:** The shores of the [Mere](the-mere.md), the river Vell, the small sea [Mirova](mirova.md) and the cold land of [Medrenne](medrenne.md). Most people live in the farm valleys, west of the crevices and east of the volcanoes.
+- **Food:** Mostly grain, leaves, roots and flowers, and fish from the Mere. Only the very rich make meat safe to eat.
+- **Metal:** It comes from the crater rims around the Mere. Small towns dig it out, and many blacksmiths work there.
