@@ -11,37 +11,65 @@ aliases: ["Tolls and kings"]
 
 *3,600 to 1,000 years ago*
 
-## From watch to toll (3,600 to 1,900 years ago)
+The [timeline](timeline-of-ordaren.md) shows all ages and events.
+
+## The watch becomes a toll
+
+*From 3,600 years ago · knight orders*
 
 The beasts came less and less. The towers and the shelters along the lines of watch were still there, so traders used them. The knights asked for a little money to repair the towers, and this became the toll.
 
-From now on, danger was worth money. Where a road was busy and still dangerous, an order became rich. Where the danger was gone, an order had nothing to sell. The orders with busy roads grew, and weak ones died or joined. Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Dolmarast](dolmarast.md), and each one says that it is the true heir.
+From now on, danger was worth money. Where a road was busy and still dangerous, an order became rich. Where the danger was gone, an order had nothing to sell. The orders with busy roads grew, and weak ones died or joined.
 
 **Still there today:** Villages do not stand on the road, because bandits use the road too. They stand farther away, near their fields, their water or their wood, and footpaths join them to the nearest inn.
 
-## Estevarre (1,900 to 1,600 years ago)
+## Valmorast breaks in two
+
+*3,300 years ago · knight orders*
+
+Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Dolmarast](dolmarast.md), and each one says that it is the true heir.
+
+## Estevar becomes the first king
+
+*1,900 years ago · [Varagne](varagne-the-villages.md)*
 
 The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at the great lake, made the price of bread. Its lord Estevar used this price to make the other cities of the west obey, one after the other. He became the first king, and the kingdom took his name. For 300 years, Estevarre went from [Benarve](benarve.md) at the crevices to the great lake, with a guarded road to the far range.
 
+**Still there today:** The council hall of Solvano is far too large for the council. One seat in it stays empty, and nobody agrees who may sit there.
+
+**Green coins:** The kings made Venross coins with their faces on them. The coins are green now, and people still pay with them. Only the name of the first king is remembered.
+
+## Neresol becomes independent
+
+*1,900 to 1,600 years ago · [Neresol](neresol-the-villages.md)*
+
+No army could carry its food over the pass at [Cadorle](cadorle.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
+
+## The kings move their power east
+
+*1,700 years ago · [Varagne](varagne-the-villages.md)*
+
 The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. About 1,700 years ago, the kings moved east. Their new palace stood in [Vauquet](vauquet.md), in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
 
-### How it broke
+| Solvano, the start | Vauquet, the palace | Campouvre, the army |
+| --- | --- | --- |
+| ![The arms of Solvano](../pictures/08-all-places/solvano.webp) | ![The arms of Vauquet](../pictures/08-all-places/vauquet.webp) | ![The arms of Campouvre](../pictures/08-all-places/campouvre.webp) |
+
+**Empty halls:** Vauquet and Campouvre have huge halls. The rulers of today have too few people and too little need for them, so they are dusty. Most of the statues are broken.
+
+## Tranelle gets its dukes
+
+*1,700 to 1,600 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
+
+The orders took all their knights to the crevices, to keep the roads closed. Nobody guarded the villages around the [Mere](the-mere.md). Local families with a few armed people did it, and took land and grain for it. When the knights came back, these families kept the land. So the lords of today have their own knights, and they never needed the orders.
+
+## The orders break Estevarre
+
+*1,600 years ago · [Varagne](varagne-the-villages.md)*
 
 Estevarre wanted its own gate at the crevices and its own metal. All orders closed their roads to the west together, and the orders at the volcanoes let no hard metal pass to the far range. It is the only time that they ever acted together. Two weak orders, Nerodan and Tarvudan, joined to become [Galbrond](galbrond.md).
 
 The west has no hard metal, so the king could not replace his weapons and tools. No stones came for the fields, so the harvests became small. The cities near the crevices made their own peace, to sell their grain again. About 1,600 years ago, Estevarre broke.
-
-### What it did to other lands
-
-**Neresol became independent.** No army could carry its food over the pass at [Cadorle](cadorle.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
-
-**Tranelle got its dukes.** The orders took all their knights to the crevices, to keep the roads closed. Nobody guarded the villages around the [Mere](the-mere.md). Local families with a few armed people did it, and took land and grain for it. When the knights came back, these families kept the land. So the lords of today have their own knights, and they never needed the orders.
-
-**Still there today:** The council hall of Solvano is far too large for the council. One seat in it stays empty, and nobody agrees who may sit there.
-
-**Empty halls:** Vauquet and Campouvre have huge halls. The rulers of today have too few people and too little need for them, so they are dusty. Most of the statues are broken.
-
-**Green coins:** The kings made Venross coins with their faces on them. The coins are green now, and people still pay with them. Only the name of the first king is remembered.
 
 ### The ruins of Estevarre
 
@@ -56,24 +84,62 @@ Most of the first names are forgotten. These are the names that farmers and cara
 | [Murvec](murvec.md) | Pass of the far range, near Cadorle | East gate. When the harvests became small, nobody sent food to its soldiers |
 | [Nienfer](nienfer.md) | Far range, west of the pass | The last king dug for metal here and found only a soft grey one, useless for weapons |
 
-## After the kingdom (1,600 to 1,000 years ago)
+## Luctarond opens Ladrashon
 
-**[Luctarond](luctarond.md) opened Ladrashon.** When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. Luctarond opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at [Falsariva](falsariva.md), 770 m lower than [Torlamp](torlamp.md). In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
+*1,600 years ago · knight orders*
 
-**Varagne kept the form of Estevarre.** There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and carries its own food. And the cities have different needs, so they do not want the same laws.
+When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. [Luctarond](luctarond.md) opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at [Falsariva](falsariva.md), 770 m lower than [Torlamp](torlamp.md). In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
 
-**Medrenne got its people.** Only hunters and wood cutters lived in this cold land. When Estevarre broke, the soldiers of Murvec and the diggers of Nienfer had no pay and no food for the way home, so they stayed. Carriers from [Neresol](neresol-the-villages.md) came over the pass and married into their families. In [Varagne](varagne-the-villages.md), people said that the soldiers “never came back”, and this became the name of the land. In the first hard winters, they all needed the same few fields. Their clans still remember who took which field.
+## The families keep their keys
 
-**The stones became a great business.** The cities of Varagne were free, but their soil was tired, and the orders held all roads. So the orders sold stones for grain, and each side needed the other. The [Ondavan](ondavan.md) did not like to work in the crevices. The [Sorenai](sorenai.md) found the best stones, and at first some came freely. About 1,300 years ago, that was not enough, and the first slave hunters went south. The clan [Sazaneshi](sazaneshi.md) fled from them 1,200 years ago. After this, no order wanted a knight from a people of slaves.
+*After the fall · [Varagne](varagne-the-villages.md)*
 
-### The last knights of other peoples
+There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and carries its own food. And the cities have different needs, so they do not want the same laws.
+
+## Medrenne gets its people
+
+*After the fall · [Medrenne](medrenne.md)*
+
+Only hunters and wood cutters lived in this cold land. When Estevarre broke, the soldiers of Murvec and the diggers of Nienfer had no pay and no food for the way home, so they stayed. Carriers from [Neresol](neresol-the-villages.md) came over the pass and married into their families. In [Varagne](varagne-the-villages.md), people said that the soldiers “never came back”, and this became the name of the land. In the first hard winters, they all needed the same few fields. Their clans still remember who took which field.
+
+**Life there now:** Chapter [7](../chapters/07-the-regions-of-the-ondavan.md) tells how people live in the four regions today.
+
+## The first slave hunters go south
+
+*1,300 years ago · [Sorenai](sorenai.md)*
+
+The cities of Varagne were free, but their soil was tired, and the orders held all roads. So the orders sold stones for grain, and each side needed the other. The [Ondavan](ondavan.md) did not like to work in the crevices. The [Sorenai](sorenai.md) found the best stones, and at first some came freely. About 1,300 years ago, that was not enough, and the first slave hunters went south. The clan [Sazaneshi](sazaneshi.md) fled from them 1,200 years ago. After this, no order wanted a knight from a people of slaves.
+
+## The last Sorenai knight walks home
+
+*1,200 years ago · [Sorenai](sorenai.md)*
 
 About 1,200 years ago, the last Sorenai knight took the sword of Doromaru and walked home into the Dry Sea. The knight saw the Mirage on the horizon and thought that it was far away. The beast ate the knight and the sword.
 
-About 1,100 years ago, the new mines and their camps needed wood, and the cutters went into the great forest. The [Olmiri](olmiri.md) knights asked their orders to guard the trees. The orders answered that they were neutral, and that they needed the wood too. The Olmiri left by themselves. After one generation, no order had one.
+![Old drawing: two small figures stand on the dry seabed under the hanging shape of the Mirage](../pictures/12-the-seven-huge-beasts/amuruma.webp)
+
+*The Mirage ([Amuruma](amuruma.md)), in the Dry Sea.*
 
 **What nobody knows:** The orders know only that the sword is lost. The magic in the Mirage could have kept it alive to this day.
 
 **Still there today:** Since then, the sword on the arms of Dolmarast is dull. The order still says that it is the heir of the hero.
 
-**Life there now:** Chapters [6](../chapters/06-the-three-peoples.md) and [7](../chapters/07-the-regions-of-the-ondavan.md) tell how people live today.
+## The last Olmiri knights leave
+
+*1,100 years ago · [Olmiri](olmiri.md)*
+
+About 1,100 years ago, the new mines and their camps needed wood, and the cutters went into the great forest. The [Olmiri](olmiri.md) knights asked their orders to guard the trees. The orders answered that they were neutral, and that they needed the wood too. The Olmiri left by themselves. After one generation, no order had one.
+
+## The first book of the orders
+
+*1,000 years ago · knight orders*
+
+The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 370 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
+
+The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [Olmiri](olmiri.md), who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Doromaru became Dolmar.
+
+The book gives the rules of the knights, but not the reason for them. At that time everybody still knew the reason, so nobody wrote it down.
+
+**What people believe:** They think that Ambra means “amber” and that Dolmar means “from over the sea”. Both are wrong.
+
+**What was forgotten:** The book does not say that other peoples were ever knights. So today nobody knows it.

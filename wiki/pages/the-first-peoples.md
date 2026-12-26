@@ -11,7 +11,11 @@ aliases: ["The first peoples"]
 
 *From the first rock to 14,000 years ago*
 
-## The ground (before all peoples)
+The [timeline](timeline-of-ordaren.md) shows all ages and events.
+
+## Two rocks make the Mere and Mirova
+
+*Before all peoples · the whole world*
 
 Two rocks fell from space. The larger one made the crater of the [Mere](the-mere.md), and the smaller one made [Mirova](mirova.md). They brought hard metal, and it still lies in the rims of the two craters.
 
@@ -21,31 +25,59 @@ The rivers did the rest. They brought soil from the high range and cut valleys, 
 
 **Still there today:** Almost every old city stands on a river, on a shore or on the rim of a crater.
 
-## The sea dies (100,000 to 30,000 years ago)
+## Two peoples who hardly know each other
+
+*Before the sea died · the whole world*
 
 Two peoples lived on Ordaren. The small [Olmiri](olmiri.md) lived in the forest of the north. This forest was much larger than it is now: it went around the Mere and followed the rivers south, almost to the old low range. Tall, furred people lived on the coast of the southern sea and built harbors at the mouths of the rivers. The two peoples hardly knew each other.
 
+## The southern sea dies
+
+*100,000 years ago · [Sorenai](sorenai.md)*
+
 About 100,000 years ago, the world became colder, and the ice in the south took the water of the sea. It went away slowly, over many generations. Each time, the coast people built a new harbor closer to the water, and each time they lost it too. At last, each family had to choose. Some followed the water to the south and stayed on the dry seabed. The salt and the wind changed them, and they became the [Sorenai](sorenai.md).
 
-Most of the others went north. Nobody planned this. It took thousands of years, because each generation moved only to the next good water. They built the last cities of the coast people on the shore of Mirova, then went up the Vell, and at last came to the south shore of the Mere. There they found a huge lake that is water and then ground. They learned to live on stilts and on rafts.
+![The Dry Sea: broken arches of a dead harbor and trunks of stone stand on white salt under the giant planet](../pictures/04-the-lands-and-the-waters/the-dry-sea.jpg)
+
+*A dead harbor of the coast people, in the Dry Sea.*
 
 **Still there today:** Lines of dead harbors cross the Dry Sea like steps. The newest one is the farthest south. [Sorenamai](sorenamai.md) is the oldest and the largest, on the first coast.
 
+## The coast people walk north
+
+*100,000 to 30,000 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
+
+Most of the others went north. Nobody planned this. It took thousands of years, because each generation moved only to the next good water. They built the last cities of the coast people on the shore of Mirova, then went up the Vell, and at last came to the south shore of the Mere. There they found a huge lake that is water and then ground. They learned to live on stilts and on rafts.
+
+![The Mere at low tide: houses on stilts above wide mud, with the giant planet in the sky](../pictures/04-the-lands-and-the-waters/the-mere.jpg)
+
+*The Mere at low tide. The coast people came here at the end of their long walk.*
+
 **Still there today:** The oldest towns of the [Ondavan](ondavan.md) stand on the way that they walked: [Ovarim](ovarim.md), [Narmay](narmay.md) and [Bostre](bostre.md).
 
-## The burned forest (30,000 to 20,000 years ago)
+## The long war burns the forest
+
+*30,000 to 20,000 years ago · [Olmiri](olmiri.md)*
 
 The people from the old coast went to war with the Olmiri, and the war was long. The people from the coast could not win under the trees, so they burned them. In each dry season, the fire went farther. Grass with deep roots took the open ground, and the trees never came back.
 
 The war ended because both sides were tired. The people from the coast had won. In the generations after it they mixed with many of the Olmiri, and their children are the Ondavan. A few Olmiri stayed apart. They kept the wet north, where the forest does not burn.
 
+![The grove Tornasel: one sacred tree with a village, alone in open grassland](../pictures/08-all-places/tornasel.jpg)
+
+*Tornasel. The forest around this tree burned, and its people refused to leave it.*
+
 **Still there today:** The open land around the Mere is the scar of this war. Under the grass, the roots of giant trees are still in the ground, and farmers hit them when they dig.
 
 **Two groves:** At [Fermafoi](fermafoi.md), a wet valley stopped the fire. [Tornasel](tornasel.md) is far from the other groves, because the forest between them is gone.
 
-## The dark soil (20,000 to 14,000 years ago)
+## Farmers find the dark soil
 
-The Mere became too full. Some families crossed the crevices to the west, and others went past the volcanoes to the east. Both groups found dark soil, made from very old lava, under a sky where the giant is very low or never rises.
+*20,000 years ago · [Varagne](varagne-the-villages.md) and [Neresol](neresol-the-villages.md)*
+
+The Mere became too full. Some families crossed the crevices to the west, and others went past the volcanoes to the east. Both groups found dark soil, under a sky where the giant is very low or never rises.
+
+In the east, very old lava made this soil. In the west, dust and springs of the crevices made it.
 
 The good soil lay only along the rivers, at the great lake and next to the old lava. So the good soil is a net of valleys, about 6% of the world. People had only their hands to work it, so they made fields near the water and the mills, and the rest stayed wild. With two harvests in a year, these villages grew faster than all others.
 

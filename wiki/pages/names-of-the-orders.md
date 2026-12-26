@@ -9,15 +9,15 @@ aliases: ["Names of the orders"]
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-| Order | First words | Meaning |
-| --- | --- | --- |
-| [Severast](severast.md) | Severo, asta | lance of Severo, one of the [Cindeval](the-cindeval.md) |
-| [Luctarond](luctarond.md) | Lucta e onda | fight and wave |
-| [Belisond](belisond.md) | Belisa, onda | wave of Belisa, one of the Cindeval |
-| [Tessalorn](tessalorn.md) | Testa al corno | head to the horn |
-| [Galbrond](galbrond.md) | Galbren, onda | wave of Galbren, one of the Cindeval |
-| [Quintavorn](quintavorn.md) | Quinto corno | fifth horn |
-| [Ambrast](ambrast.md) | Ambra, asta | lance of Ambra, one of the Cindeval. People think that the name means amber, but this is wrong. It comes from Ambarui, an [Olmiri](olmiri.md) name |
-| [Dolmarast](dolmarast.md) | Dolmar, asta | lance of Dolmar, one of the Cindeval. People think that this name means “from over the sea” (d’oltremare), but this is wrong. It comes from Doromaru, a [Sorenai](sorenai.md) name |
+| Order | First words | Meaning | Sign, and where it comes from |
+| --- | --- | --- | --- |
+| [Severast](severast.md) | Severo, asta | lance of Severo, one of the [Cindeval](the-cindeval.md) | The lance, from Valmorast |
+| [Luctarond](luctarond.md) | Lucta e onda | fight and wave | The wave, from Waturun, the old water order |
+| [Belisond](belisond.md) | Belisa, onda | wave of Belisa, one of the Cindeval | The wave, from Waturun |
+| [Tessalorn](tessalorn.md) | Testa al corno | head to the horn | The horn, a new sign after the split of Lirovast |
+| [Galbrond](galbrond.md) | Galbren, onda | wave of Galbren, one of the Cindeval | The wave, from Waturun, through Nerodan |
+| [Quintavorn](quintavorn.md) | Quinto corno | fifth horn | The horn, chosen at the merge |
+| [Ambrast](ambrast.md) | Ambra, asta | lance of Ambra, one of the Cindeval. People think that the name means amber, but this is wrong. It comes from Ambarui, an [Olmiri](olmiri.md) name | The lance, from Lirovast |
+| [Dolmarast](dolmarast.md) | Dolmar, asta | lance of Dolmar, one of the Cindeval. People think that this name means “from over the sea” (d’oltremare), but this is wrong. It comes from Doromaru, a [Sorenai](sorenai.md) name | The lance, from Valmorast |
 
-The ending is an old sign that goes from an order to its heirs: -ast is the lance (asta), -orn is the horn (corno), -ond is the wave (onda). People think that Ambrast comes from amber, and Dolmarast from "over the sea" (d’oltremare). Both are wrong. The names stopped to change about 1,000 years ago, so they kept the old form, while the names of cities continued to wear down.
+The endings are old signs: -ast is the lance (asta), -orn is the horn (corno), -ond is the wave (onda). Some heirs kept the sign of their old order: [Severast](severast.md) and [Dolmarast](dolmarast.md) from Valmorast, and [Ambrast](ambrast.md) from Lirovast. People think that Ambrast comes from amber, and Dolmarast from "over the sea" (d’oltremare). Both are wrong. The names stopped changing about 1,000 years ago, so they kept the old form, while the names of cities continued to wear down.

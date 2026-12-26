@@ -13,7 +13,7 @@ GitHub is the source of truth: [this wiki](../README.md), the compendium for pla
 
 | Path | What it holds |
 | --- | --- |
-| `atlas/`, `timeline/`, `codex/`, `codex-magic/`, `codex-peoples/`, `bestiary/` | Source of each page, with pictures in `img/` |
+| `atlas/`, `timeline/`, `codex/` (knights), `codex-magic/`, `codex-peoples/`, `bestiary/`, `postcards/` | Source of an older illustrated page about the subject, with pictures in `img/` |
 | `fauna/ordaren-animals-v7.md`, `fauna/bestiary-page/` | The accepted animals, and the page that `build.py` makes from them |
 | `flora/ordaren-flora-v2.md`, `flora/herbary/` | The accepted plants, and the page that `build.py` makes |
 | `globe/`, now also on GitHub | Page and build steps of the globe. Read `globe/README.md` first. `globe/build/towns.py` has the texts of the places, and `globe/build/places.json` their positions |
