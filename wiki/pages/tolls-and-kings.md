@@ -27,7 +27,7 @@ From now on, danger was worth money. Where a road was busy and still dangerous, 
 
 *3,300 years ago · knight orders*
 
-Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Dolmarast](dolmarast.md), and each one says that it is the true heir.
+Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Dolmarast](dolmarast.md), and each one says that it is the true heir. Some knights went to other orders and took their swords with them. This is how [three swords of the Cindeval](the-five-swords-of-the-cindeval.md) left the order.
 
 ## Estevar becomes the first king
 

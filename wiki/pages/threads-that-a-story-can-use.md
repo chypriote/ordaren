@@ -18,7 +18,7 @@ All of these are facts of the world today:
 - The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the west. This is how orders broke before.
 - Miners go down to places where the huge beasts are, and disappear.
 - The clan [Oruneshi](oruneshi.md) is perhaps not dead: one person could still live in the crevices. All clans wait.
-- A large branch of the tree of [Umbraprim](umbraprim.md) has no leaves this year.
+- A large branch of the tree of [Umbraprim](umbraprim.md) has no leaves this year, because the tree dies of old age. A tree that dies anyway can give one last great sword, and nobody has to kill a tree for it.
 - The wood cutters of [Lirost](lirost.md) come nearer to [Tornasel](tornasel.md) each year.
 - Somebody sold seeds of the shade spice from [Pluvisem](pluvisem.md) without permission.
 - The council hall of [Solvano](solvano.md) has one empty seat, and nobody agrees who may sit there.

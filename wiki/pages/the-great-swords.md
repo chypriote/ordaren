@@ -13,7 +13,7 @@ A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (s
 
 - **The stone:** It grows on the walls of the crevices. The [Sorenai](sorenai.md) are the best at finding it, and almost all who work there are slaves.
 - **A good stone:** The Sorenai look at the size, at the brightness, and at the shining core, which has a different color from the stone.
-- **The wood:** A sacred tree was cut for each sword. So the [Olmiri](olmiri.md) hate the swords, but only their Tassur (druids) still know how to make one. Each apprentice hears it one time, as a warning.
+- **The wood:** A sacred tree was cut for each sword. So the [Olmiri](olmiri.md) hate the swords, but only their Tassur (druids) still know how to make one. Each apprentice hears it one time, as a warning. A sacred tree that dies of old age can also give a sword. The tree of [Umbraprim](umbraprim.md) dies now, so this is a reason why Olmiri would make one.
 - **The blade:** It is inert and not alive. Branches, fire, stone, lightning and ice are magic around it. It does not choose its knight. People say "living" for a sword that still has its magic and "dead" for one that lost it. This is only a way of speaking.
 - **The element:** The core of the stone decides it. If the core has several colors, the largest one becomes the element, and the others make the sword more powerful. A white core holds all five and is the purest. It makes the most powerful swords, but chance decides the element, and nobody knows it before the sword is made.
 - **How many:** Before the long peace, about 600 years ago, the orders had about 400 living swords, several for each element. Today they have about 120. All come from the time of the wizards, and nobody makes them now.
@@ -21,7 +21,7 @@ A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (s
 **Why it stays a secret**
 
 - **The step that nobody can copy.** While the cut tree dies, its wood must close around the stone. The wizards did this with their magic. Today only a Tassur can make living wood grow. A stranger who hears all the steps still cannot make a sword.
-- **Nobody sees the wood.** It is inside the hilt, around the stone, and nobody opens a living sword.
+- **Nobody sees the wood.** It is inside the hilt, around the stone, and nobody opens a living sword. A dead sword never breaks either, so nobody can open its hilt.
 - **The orders do not know whom to ask.** The last Olmiri knights left 1,100 years ago, when the swords still lived and nobody needed a new one. When the orders started to search, 300 years ago, they had forgotten that Olmiri were ever knights. So they look in the books of the schools.
 - **No law stops an apprentice.** But the tree is the center of a village, and everyone guards it. The stone comes from the crevices, and the orders give the Olmiri no metal for a blade.
 - **The danger.** An apprentice can still tell the secret. The weak places are [Tagnova](tagnova.md) and [Fermafoi](fermafoi.md), where young Olmiri and young [Ondavan](ondavan.md) meet. If an order learns whom to ask, it will hunt the Tassur, as others hunt the Sorenai.
