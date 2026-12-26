@@ -43,4 +43,6 @@ Version 11 (2026-12-26): more places with ore. Run `python3 v11.py` once on the 
 
 Version 11b (2026-12-26): the road from Rialta to Malfan. Run `python3 v11b.py` once on the files of version 11. It draws the road on the north bank of the river, and makes the footpaths beside it again, as version 11 does at the Brunn.
 
+Version 12 (2026-12-26): the groves and the clans. Run `python3 v12.py` once on the files of version 11b. It adds the six named clans of Medrenne and the clan Doloneshi as places of type 'clan', and gives each settlement of the Sorenai the list `c` of its clans. globe.js shows a grove as a tree, a clan as a flag, and writes the clans of a settlement below its name when you zoom in.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

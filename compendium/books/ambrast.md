@@ -31,7 +31,7 @@ In old times, the knights left lanterns along the road, so that the next travell
 
 The shield shows a white star with four rays, on dark blue. A lantern stands on the helmet. The cloth on both sides of it is dark blue and white, and a little torn.
 
-A knight wears the lantern on the chest plate, under a cloak with a hood.
+A knight wears the star on the chest plate, under a cloak with a hood.
 
 ## One order that became two
 

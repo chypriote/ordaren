@@ -70,7 +70,7 @@ A river cut a deep valley, and the city lies at the bottom of it. The wind stays
 
 ### Centelay
 
-A town in the hills south of Vauquet. Fast streams come down from the ridges and turn the wheels. The people farm the valley, spin and weave. You cannot talk in the street, because the looms are so loud.
+A town in the hills south of Vauquet. Fast streams come down from the ridges and turn the wheels. The people farm the valley, spin and weave linen. You cannot talk in the street, because the looms are so loud.
 
 ### Tabui
 

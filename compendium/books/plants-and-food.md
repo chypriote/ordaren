@@ -33,7 +33,7 @@ A ground [stone](stones-and-magic.md) and one of two rare spices make meat safe.
 
 *Reed · Higher than a person*
 
-The reeds of the Mere stand up when the water comes. When it goes, they lie flat on the mud, and the whole shore looks like silver. The sap is full of metal, so nobody chews them. The [Segarn](animals-of-the-mere.md#segarn) cuts open lanes in them, and rafts use these lanes.
+The reeds of the Mere stand up when the water comes. When it goes, they lie flat on the mud, and the whole shore looks like silver. The sap is full of metal, so nobody chews them. The [Segarn](animals-of-the-mere.md#segarn) cuts open lanes in them, and rafts use these lanes. The people of the water make capes, hats and shoes from the dried reeds.
 
 ### Verdilla
 
@@ -146,7 +146,7 @@ The bread of the world. The golden heads look like small bells, and you hear the
 
 *Leaves · Up to the knee*
 
-Broad green leaves. At dawn they are sweet, and in the evening they are too bitter to eat. They grow again after each cut, so one planting feeds a house for half a year.
+Broad green leaves. At dawn they are sweet, and in the evening they are too bitter to eat. They grow again after each cut, so one planting feeds a house for half a year. In [Varagne](varagne.md), they also make the green of the coats.
 
 ### Bulbora
 
@@ -170,7 +170,7 @@ Large yellow flowers and red fruit, and people eat both. A flower without petals
 
 *Oil seeds · Up to the waist*
 
-Small dark seeds in dry pods. People press them for lamps and for the pan. If they wait too long, the pods open and the seeds lie in the field.
+Small dark seeds in dry pods. People press them for lamps and for the pan. If they wait too long, the pods open and the seeds lie in the field. The stems give linen, so the same field lights the lamp and makes the robe.
 
 ## In the mountains and at the volcanoes
 
@@ -188,7 +188,7 @@ Low grey bushes between the rocks. They make a bad fire and a worse tea.
 
 *Fern · 1 to 2 persons high*
 
-Ferns that shine like new metal, because they are full of it. They stand in the steam of the lava fields. They are very poisonous, and visitors want to take one home.
+Ferns that shine like new metal, because they are full of it. They stand in the steam of the lava fields. They are very poisonous, and visitors want to take one home. The richest people of [Neresol](neresol.md) have a shining thread from them in their robes.
 
 ### Iridella
 
@@ -196,7 +196,7 @@ Ferns that shine like new metal, because they are full of it. They stand in the 
 
 *Living rings · Flat*
 
-The yellow, orange and green rings around the hot lakes are alive. They need the heat and not the light. Look at them from the road.
+The yellow, orange and green rings around the hot lakes are alive. They need the heat and not the light. Look at them from the road. The orange of the robes in [Neresol](neresol.md) comes from here.
 
 ## In the ash and in the crevices
 
@@ -232,7 +232,7 @@ Pale slime on the warm walls of the crevices. Almost everything down there eats 
 
 *Reed · Higher than a person*
 
-Stiff green reeds with a white crust of salt, on one narrow strip of the shore of [Mirova](mirova.md). The dry seeds are the reed spice. A handful is worth as much as a house, and people fight for each harvest.
+Stiff green reeds with a white crust of salt, on one narrow strip of the shore of [Mirova](mirova.md). The dry seeds are the reed spice. A handful is worth as much as a house, and people fight for each harvest. The stiff stems make a light armor.
 
 > "That is why I have this scar."
 > — a reed cutter from Piassut
@@ -243,7 +243,7 @@ Stiff green reeds with a white crust of salt, on one narrow strip of the shore o
 
 *Water plant · As large as a hand*
 
-Red plants in the salt water. When the wind comes from the right side, the waves are red too.
+Red plants in the salt water. When the wind comes from the right side, the waves are red too. They stain the hem of every robe, and the stain stays.
 
 ## In the Dry Sea
 

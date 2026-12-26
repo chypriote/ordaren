@@ -94,7 +94,7 @@ The page [Medrenne: the clans](medrenne-the-clans.md) says where each clan lives
 | Orsar | [Fierpel](fierpel.md) | The clan comes in hungry winters and takes the stores of the farms around Fierpel. The town pays bandits for protection now |
 | Orsar | Bandits and miners at Fincrev | Miners cut the wood of the clan and hunt its animals. The clan hangs the ones that it finds on the walls of the crevices |
 | Crizev | Farmers from Solvano | Farmers with tired soil come north around the lake and take the few good fields. The clan burns their houses before each winter |
-| Sevin | Cadorle | The grey metal of the money comes from the old mines of [Nienfer](nienfer.md). The clan dug there first, but Cadorle stands 60 km away and holds the way in. They fight in the tunnels |
+| Sevin | Cadorle | The grey metal of the money comes from the old mines of [Nienfer](nienfer.md). The clan dug there first, and once a year a group walks 38 days to the mines. But Cadorle stands 60 km away and holds the way in. They fight in the tunnels |
 
 ## Mirova, the south and the forest
 

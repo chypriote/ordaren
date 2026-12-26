@@ -19,7 +19,7 @@ aliases: ["The three peoples side by side"]
 | Head | Large dark eyes, large ears, short curly hair | Human face without fur | Narrow eyes, flat nose that can close, small earholes, pink throat, no hair |
 | Hands and feet | Long fingers and toes that grip | Broad feet | Rough palms, short thick claws |
 | Tail | As long as the body | Some people have a short one | None |
-| Clothes | Short, light, bark plates | Long robes, wide hats | Hooded cloaks with the symbol of the clan, rings with name and clan |
+| Clothes | Short, light, bark plates | Linen robes, wide hats, [a style for each region](what-the-ondavan-wear.md) | Hooded cloaks with the symbol of the clan, rings with name and clan |
 | Where | Six groves in the great forest | Everywhere else | Dry Sea, and [Mirova](mirova.md) |
 | Food | Fruit of the [Olmari](olmari.md), safe [Velluri](velluri.md) | Grain, leaves, roots, petals, water moss, a little fish | [Mamerai](mamerai.md), [Marumizai](marumizai.md), [Benibine](benibine.md) |
 | Metal | Almost none. Bark of the [Corazzi](corazzi.md) | Hard metal from the crater rims | Their own, lighter and softer |

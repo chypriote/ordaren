@@ -16,5 +16,5 @@ aliases: ["Salcanna"]
 *Reed · 1 person above the water.* `salt-reeds`. Green and stiff, with a white crust of salt on the stem. They stand in shallow water and do not float. The [Gambrosa](gambrosa.md) hides between them. Name: sale, salt, and canna, a reed.
 
 - **Eaten by:** No animal.
-- **People:** The dry seeds are the reed spice. The reeds grow only on a narrow strip of shore, and the [Ondavan](ondavan.md) fight each other for it.
+- **People:** The dry seeds are the reed spice. The reeds grow only on a narrow strip of shore, and the [Ondavan](ondavan.md) fight each other for it. The stiff stems become a light armor.
 - **Defence:** The salt crust and bitter sap.

@@ -16,4 +16,5 @@ aliases: ["Iridella"]
 *Living layer · Flat.* `lake-mats`. Rings of yellow, orange and green around the hot water. They live on hot water, not on light. Name: iride, a rainbow.
 
 - **Eaten by:** [Patinel](patinel.md), [Ferluma](ferluma.md), [Zolfin](zolfin.md).
+- **People:** In [Neresol](neresol-the-villages.md), they dye the cloth orange.
 - **Defence:** Heat.

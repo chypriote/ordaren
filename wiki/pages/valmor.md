@@ -55,6 +55,8 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 - **Guards of the count,** about 50, stand at the gates, in the market and at the grain store.
 - **Knights of the orders** live in the halls, about 8 of Severast and 3 of Nagarast. They train, and go with caravans that pay.
 
+**Clothes.** The page [What the Ondavan wear](what-the-ondavan-wear.md#whom-you-see-in-valmor) tells how you recognize rich people, strangers, priests and prisoners.
+
 **Harvest.** In the last five long days of each half of the year, most people of the town help in the fields. Carts from the twelve villages bring grain to the count.
 
 **The dark noon.** In the next five long days, the market is closed, no caravan leaves, and few people go out.
