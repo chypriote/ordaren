@@ -11,4 +11,4 @@ aliases: ["Ridouce"]
 
 *Town at the north lake*
 
-Town at the north lake, 155.8° W, 6.6° S. *Inns and farming.* Three branches of Grancausse meet at this lake, on the way from [Solvano](solvano.md) to [Labrig](labrig.md). Its water is sweet, so caravans stop here. People farm the shore, fish and keep inns. Name: from “Riva dolce”, then Ridolce: sweet shore. Key: `Ridouce`.
+Town at the north lake, 155.8° W, 6.6° S. *Inns and farming.* Three branches of Grancausse meet at this lake, on the way from [Solvano](solvano.md) to [Labrig](labrig.md). The road from [Quires](quires.md) and [Durrive](durrive.md) ends here. Its water is sweet, so caravans stop here. People farm the shore, fish and keep inns. Name: from “Riva dolce”, then Ridolce: sweet shore. Key: `Ridouce`.

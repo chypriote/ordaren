@@ -13,7 +13,7 @@ A village needs water in all seasons, food, neighbours and a market that people 
 
 ![The Mere at low tide, with the giant above the cliffs](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
 
-One huge, shallow lake inside a broken ring of cliffs. Nobody sees across it. At low tide much of it is mud with channels, and at high tide it is water again, two times in each long day. The towns stand [on stilts](towns-of-the-mere.md), and rafts are faster than any road on land. The best metal of the world comes from the cliffs.
+One huge, shallow lake inside a broken ring of cliffs. Nobody sees across it. At low tide a wide belt along the shore is mud with channels, and at high tide it is water again, two times in each long day. The towns stand [on stilts](towns-of-the-mere.md), and rafts are faster than any road on land. The best metal of the world comes from the cliffs.
 
 ### The ring hills and the burnt land
 

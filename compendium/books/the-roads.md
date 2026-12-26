@@ -52,6 +52,8 @@ A stone bridge costs more than a village owns. So you find one only near a city,
 
 A few paths go through the crevices without a guard, a toll or a good bridge. They have ropes and stairs. Miners, smugglers and people who run away use them.
 
+One small path goes over the ridges from [Maigel](varagne.md#maigel) to [Vauquet](varagne.md#vauquet). It is much shorter than the great road, but no cart can use it.
+
 Footpaths join the villages with the nearest inn. No village stands on a large road, because bandits use the road too.
 
 ## Good advice

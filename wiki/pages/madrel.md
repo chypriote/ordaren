@@ -11,4 +11,4 @@ aliases: ["Madrel"]
 
 *Stilt town on an island of the Mere*
 
-Stilt town on an island of the [Mere](the-mere.md), 8.6° W, 8.6° N. *Fishing.* The rocks on the north-west side break the waves, so rafts are safe here at high tide. People fish, dry water moss and repair the stilts. They sell the fish on the shore and buy grain. Name: from “Madreperla”, then Madrepel: mother-of-pearl, what the first divers sold. Key: `Perla`.
+Stilt town on an island of the [Mere](the-mere.md), 9° W, 8.7° N. *Fishing.* The town stands on the mud at the west side of a small island, because the rafts go from there to [Selmarc](selmarc.md) and [Bomola](bomola.md). Rocks to the north-west break the waves, so rafts are safe here at high tide. People fish, dry water moss and repair the stilts. They sell the fish on the shore and buy grain. Name: from “Madreperla”, then Madrepel: mother-of-pearl, what the first divers sold. Key: `Perla`.

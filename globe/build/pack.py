@@ -44,7 +44,7 @@ def data():
     c[k(3)>.45]=3;c[k(9)>.45]=11;c[k(8)>.45]=10;c[k(10)>.35]=12;c[k(7)>.45]=9;c[(k(2)>.4)&(h>1500)]=2;c[k(1)>.5]=1;c[k(5)>.5]=7;c[k(6)>.5]=8
     c[f(b['rl'].astype('f4'))+f(b['fl'].astype('f4'))>.5]=6;c[f(b['mir'].astype('f4'))>.5]=5
     from scipy import ndimage as nd
-    m=b['mere'];d=f(np.where(m,nd.distance_transform_edt(m)*7.32,0));mm=f(m.astype('f4'))>.5;c[mm]=np.where(d[mm]<140,13,4)
+    m=b['mere'];d=f(np.load('mud.npy'));mm=f(m.astype('f4'))>.5;c[mm]=np.where(d[mm]<140,13,4)
     v=np.clip(np.round(h+4000),0,65535).astype(int);Image.fromarray(np.stack([v>>8,v&255,c.astype(int)*8+np.load('cause.npy')],-1).astype('u1')).save(O+'height.png',optimize=True)
     area=np.cos(np.radians(90-(np.arange(2048)+.5)*180/2048))[:,None]*4.883**2;ar=lambda m:float((m*area).sum())
     s=dict(mere=ar(m),mir=ar(b['mir']),rl=ar(b['rl']),forest=ar((F[3]>.5)&(np.abs(np.arange(4096)*360/4096-180)<75)),farm=ar(F[9]>.5),rift=ar(F[8]>.5),dry=ar((F[5]>.5)&(F[6]<.5)),ice=ar(F[6]>.5),ash=ar(F[1]>.5),lava=ar(F[7]>.5),lakes=int(nd.label(b['rl'])[1]),total=ar(np.ones((2048,4096))),hmax=float(F[0].max()),hmin=float(F[0][F[5]>.5].min()))

@@ -9,6 +9,6 @@ aliases: ["Quires"]
 
 [Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md)
 
-*Town at the south end of the lake*
+*Town on the long lake, on the road to Durrive*
 
-Town at the south end of the lake, 164.6° W, 14.7° S. *Farming and boats.* The lake of [Labrig](labrig.md) is long. Goods from the south go onto boats here, and the boats go 290 km north to Labrig. People farm, fish and load boats. Name: from “Qui resto”, then Quirest: I stay here. Key: `Quires`.
+Town on the long lake, 155.3° W, 18.1° S. *Inns and farming.* The road from [Durrive](durrive.md) to [Ridouce](ridouce.md) and [Solvano](solvano.md) goes along this lake, because the land around it is dry. Caravans rest here and fill their water. People farm the shore, fish and keep inns. Name: from “Qui resto”, then Quirest: I stay here. Key: `Quires`.

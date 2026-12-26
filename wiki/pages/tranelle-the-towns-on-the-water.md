@@ -9,7 +9,7 @@ aliases: ["Tranelle: the towns on the water", "Tranelle"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-On the [Mere](the-mere.md), life follows the tide more than the day. The water is rather shallow, and at low tide much of it is mud.
+On the [Mere](the-mere.md), life follows the tide more than the day. The water is rather shallow, and at low tide a wide belt along the shore is mud.
 
 - **The tide watch.** At each low tide, one house watches the stilts and the mud. When the water turns, it blows a horn, and everybody leaves the mud, because the large fish come back with the water: the [Girel](girel.md) (circler) and the [Morvena](morvena.md) (serpent fish). Each house takes its turn.
 - **No house is old.** The [Tarlin](tarlin.md) (stilt borer) eats the wood, so a town replaces its stilts all the time. Everybody works on the shared roads and stilts. A family that does not help loses its place.

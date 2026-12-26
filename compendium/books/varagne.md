@@ -102,11 +102,11 @@ A city on a smaller lake in the south. Its shore is quiet when the great lake ha
 
 ### Ridouce
 
-A town at a small lake with sweet water, where three roads meet. The people keep inns, fish and farm the shore.
+A town at a small lake with sweet water, where all the roads of the south meet. The people keep inns, fish and farm the shore.
 
 ### Quires
 
-A town at the south end of the long lake of [Labrig](#labrig). Goods from the south go onto boats here. The people load them, farm and fish.
+A town at a long lake in dry land, on the road from [Durrive](#durrive) to Ridouce. Caravans rest here and fill their water. The people keep inns, farm the shore and fish.
 
 ### Permol
 
