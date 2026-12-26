@@ -17,4 +17,4 @@ aliases: ["Open points"]
 
 **Pages and format**
 - The parchment map waits: Nico still reviews the full map (2026-12-26).
-- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. The first place will be [Bostre](bostre.md), [Valmor](valmor.md) or [Ferrun](ferrun.md), not chosen yet. Do not build anything until Nico says so.
+- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. The first place is [Valmor](valmor.md), and the second is [Bostre](bostre.md). Do not build anything until Nico says so.
