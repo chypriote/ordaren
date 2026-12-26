@@ -12,7 +12,7 @@ The pages are the Markdown files in [`books/`](books/ordaren.md). You can read t
 python -m http.server
 ```
 
-It is online at https://chypriote.github.io/ordaren/compendium/. The folder also works alone on any other web host.
+It is online at https://chypriote.github.io/ordaren/compendium/. The folder also works alone on any other web host. `fonts/` has the fonts, and the wiki, the globe and the map use them from there.
 
 ## How to write a page
 

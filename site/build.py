@@ -114,7 +114,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <title>{title} · Ordaren wiki</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<link rel="stylesheet" href="{root}compendium/fonts/fonts.css">
 <link rel="stylesheet" href="{root}wiki.css">
 </head>
 <body data-wiki="{up}">
