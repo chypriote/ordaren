@@ -10,7 +10,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
 | [`names/`](names/README.md) | The name generator for people, towns, villages, rivers and mountains | The DM |
 
-The living 2D world gets its own folder, `world/`, when the work on it starts.
+The living 3D world gets its own folder, `world/`, when the work on it starts.
 
 ## The website
 

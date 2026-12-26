@@ -13,6 +13,7 @@ aliases: ["Medrenne: the clans"]
 
 - **Old rivals.** The clans fight each other for the small fields. They seldom make alliances, and many rivalries are centuries old.
 - **Clans with a name in this wiki.** A clan carries the name of the first person who took a field. **Solnar** and **Brandig** live in the valleys near [Barlegne](barlegne.md), **Petroz** in the cold north, **Orsar** in the hills near [Fincrev](fincrev.md), **Crizev** in the south near the great lake, and **Sevin** in the west below the far range. There are many more. The page [Quarrels of today](quarrels-of-today.md) tells whom they fight.
+- **The leader.** The clan chooses its leader.
 - **Nobody is left behind.** In this land, a clan needs each person. When somebody does not come back, the others go out to search.
 - **The old and the injured.** People who can no longer hunt or fight learn a craft, an art or the knowledge of the clan. So they still do their part.
 - **Equal parts.** All food of the clan is divided equally.

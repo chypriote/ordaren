@@ -11,7 +11,7 @@ aliases: ["Varagne: the cities"]
 
 The cities have no elections. Their halls were built for a kingdom, and they are far too large for the people of today.
 
-- **Inherited offices.** The king gave the gate, the scales, the water and the grain stores each to one family. These families still have them, and together they are the council.
+- **Inherited offices.** The king gave the gate, the scales, the water and the grain stores each to one family. These families still have them, and together they are the council. The first child gets the office.
 - **Small wars.** No large army marches here, because the valleys lie weeks apart. So the cities send hired fighters and armed settlers. The page [Quarrels of today](quarrels-of-today.md) tells who fights whom.
 - **The closed day.** On one long day each year, the gates stay shut, nobody trades, and people eat only what they stored. It started when the knight orders closed the roads. Many people do not know the reason anymore.
 - **Halls of the king.** Estevarre started in [Solvano](solvano.md). Later it moved its places of power east, to [Vauquet](vauquet.md) and [Campouvre](campouvre.md), to be closer to the stones of the crevices and to the war. Both cities have huge buildings from the glory of Estevarre. The rulers of today still use them, but they have too few people and too little need for them. The halls feel empty, and dust gathers. Other towns have such buildings too, but fewer.

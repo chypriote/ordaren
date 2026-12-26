@@ -20,6 +20,7 @@ No land has everything, so goods move all the time. Almost no trader goes the wh
 | Stones | Crevices | Knights, schools, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |
 | Spices | Great forest and [Mirova](mirova.md) | The very rich | Meat needs a spice and a stone |
 | [Sorenai](sorenai.md) slaves | Dry Sea | Crevices | They are the best at finding stones |
+| War prisoners | Farms around the Mere | Crevices | A farmer has no ransom, and the mines need more people |
 
 ## The stones in the west
 

@@ -9,6 +9,6 @@ aliases: ["Decided on 26 December 2026, for old questions"]
 
 [Chapter 18: Conflicts, open points and rejected ideas](../chapters/18-conflicts-open-points-and-rejected-ideas.md)
 
-- One safe meat meal costs as much as a village earns in a year. Shells of the [Ferluma](ferluma.md) are sold in secret to the [Olmiri](olmiri.md) and, on another way, to the [Sorenai](sorenai.md). The two peoples do not trade with each other.
+- The very rich eat safe meat twice a year, when one half of the year ends. Around the Mere, this is the [dark noon](the-dark-noon.md). Shells of the [Ferluma](ferluma.md) are sold in secret to the [Olmiri](olmiri.md) and, on another way, to the [Sorenai](sorenai.md). The two peoples do not trade with each other.
 - The lost orders between the first five and today need no arms. Only Valmorast has a sign, the full star.
 - The shape of a sword comes from its school, not from a people.

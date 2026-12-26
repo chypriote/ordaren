@@ -30,7 +30,7 @@ At low tide, there is a market on the open mud. When the horn blows, everybody p
 
 On firm ground, dukes and counts own the land. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war.
 
-A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. A noble who is caught goes home for a ransom of Astrel. A farmer has no ransom.
+A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. A noble who is caught goes home for a ransom of Astrel. A farmer has no ransom. The lord sells the farmer to a slave caravan, and it goes west to the crevices.
 
 These court knights have good armor and no great sword. The [orders](the-knights.md) do not join their wars.
 
