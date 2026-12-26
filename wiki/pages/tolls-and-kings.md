@@ -49,7 +49,7 @@ No army could carry its food over the pass at [Cadorle](cadorle.md), so the lava
 
 *1,700 years ago · [Varagne](varagne-the-villages.md)*
 
-The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. About 1,700 years ago, the kings moved east. Their new palace stood in [Vauquet](vauquet.md), in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
+The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. The heirs of Estevar wanted to march on to the east. About 1,700 years ago, they moved there. Their new palace stood in [Vauquet](vauquet.md), in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
 
 | Solvano, the start | Vauquet, the palace | Campouvre, the army |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Most of the first names are forgotten. These are the names that farmers and cara
 | Ruin | Where | What happened |
 | --- | --- | --- |
 | Mirasol | Great lake, across from Solvano | First seat of the kings. The farm cities burned it at the end |
-| [Mespont](mespont.md) | West edge of the crevices, near Benarve | West gate of the crevices. Its great bridge was never finished |
+| [Mespont](mespont.md) | West edge of the crevices, near Benarve | West gate of the crevices. A later king, not Estevar, started its great bridge, and it was never finished |
 | [Tarras](tarras.md) | West valleys, near Campouvre | It stayed with the king. The other cities burned it and put salt into its wells |
 | [Vensenc](vensenc.md) | Old shield, between Vauquet and Solvano | House for the soldiers of the king’s road, between the old seat and the new palace |
 | [Murvec](murvec.md) | Pass of the far range, near Cadorle | East gate. When the harvests became small, nobody sent food to its soldiers |
