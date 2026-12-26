@@ -61,6 +61,8 @@ A farm city on lava that has been cold for a very long time. The black ground ho
 
 ### Bangald
 
+![The arms of Bangald](../pictures/06-the-places/bangald.webp "right small")
+
 A town between the forest and the volcanoes. Warm springs keep the ground free of frost. The people farm small fields and keep inns, and the baths are full of travellers who crossed the pass. One family owns the warm ground and rules the town. It takes a toll on the road, and so do the knights of [Tessalorn](tessalorn.md). They have fought about it.
 
 ### Vannot
@@ -98,5 +100,7 @@ Long lakes lie here in the middle of drier land. Families from Girest and famili
 Strong springs push out of the ground, and behind the last house the dry land starts. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
 
 ### Gadolz
+
+![The arms of Gadolz](../pictures/06-the-places/gadolz.webp "right small")
 
 A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. One family owns the spring, rules the town and sells the water dear. The people cut salt and trade it for grain.
