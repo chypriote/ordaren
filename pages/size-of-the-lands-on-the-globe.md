@@ -19,7 +19,7 @@ All numbers here come from the globe.
 | Great forest | 12,500,000 km² |
 | Rift lakes and crevices | 7,900,000 km², 551 lakes |
 | Lava fields | 2,600,000 km² |
-| All farmland | 7,600,000 km², 6% of the world |
+| All farmland (soil that is good for fields) | 7,600,000 km², 6% of the world. People work less than 1% of it |
 | Dry Sea | 16,300,000 km², lowest point -3,160 m |
 | South ice | 2,800,000 km² |
-| Settlements | 92 named places, about 430 inns, 4,060 villages and camps |
+| Settlements | 92 named places, about 430 inns, 4,060 villages and camps. The page [[How many people live there]] gives the people |

@@ -78,7 +78,7 @@ Volcanic metals collect in the meat. It is worst near the volcanoes and in the a
 | Food | Safe? |
 | --- | --- |
 | Grain, plants and flowers | Yes |
-| [[Lamin]] and [[Gambrosa]] | Yes. They live for a short time |
+| [[Lamin]] and the red shrimp ([[Gambrosa]], [[Benibine]]) | Yes. They live for a short time |
 | Plant eaters | No. A person becomes sick |
 | Hunters | No. A person dies |
 | Anything from the volcanoes, the ash waste and the crevices | No |
