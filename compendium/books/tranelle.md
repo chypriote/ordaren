@@ -1,0 +1,103 @@
+---
+title: "Tranelle"
+subtitle: "The land around the Mere"
+---
+
+![The Mere at low tide](../pictures/02-the-lands-and-the-waters/the-mere.jpg "opener")
+
+Tranelle is the land around the [Mere](the-lands.md#the-mere). Metal lies in its cliffs, fish in its deep places and grain on its few good fields, and somebody fights for each of them. The people of the water, the lords of the coast and the dukes behind them need each other. So they fight often and never to the end.
+
+## On the water
+
+Life in the [towns on stilts](towns-of-the-mere.md) follows the tide. The good fishing places go from mother to daughter, so the oldest women of these families decide for the town. The families quarrel with each other all the time. When a lord attacks one of them, all of them fight the lord.
+
+After work, somebody looks at your back and your legs for the red line of the [Setara](animals-of-the-mere.md#setara). To ask a person to look for the red line for life is to ask for marriage.
+
+The dead lie on the mud until only clean bones are left. Then the family sinks the bones at its fishing place, and everybody knows whose place it is.
+
+## On the coast
+
+A lord on the coast has walls, a harbour and no rafts. The people of the water have the rafts and no fields. So the lord pays them with grain and wood, and they carry the goods.
+
+All money meets here, and it counts by weight. Each harbour has one public scale and two keepers, one from the town and one from the water.
+
+At low tide, there is a market on the open mud. When the horn blows, everybody packs and leaves in a moment.
+
+> "The other keeper and I do not like each other. That is why it works."
+> — a scale keeper from Selmarc
+
+## At the duke's
+
+On firm ground, dukes and counts own the land. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war.
+
+A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. A noble who is caught goes home for a ransom of Astrel. A farmer has no ransom.
+
+These court knights have good armor and no great sword. The [orders](the-knights.md) do not join their wars.
+
+> "They wrote a letter about the count's nephew. Nobody wrote about my brother."
+> — a farmer from below Ferrun
+
+## The duchies
+
+### Ferrun
+
+![The arms of Ferrun](../pictures/06-the-places/ferrun.webp "left small")
+
+The duchy at the west cliffs. Good ore lies close to the surface here, and miners came long before the duke. The dust is red, and the hammers do not stop at night. The duke sells the ore to all the orders. If you own a good knife, it probably started here.
+
+### Foscar
+
+![The arms of Foscar](../pictures/06-the-places/foscar.webp "right small")
+
+The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots.
+
+### Coflens
+
+![The arms of Coflens](../pictures/06-the-places/coflens.webp "left small")
+
+Three roads and the river Lorn meet here. The first people were ferry families. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was.
+
+### Narmay
+
+![The arms of Narmay](../pictures/06-the-places/narmay.webp "right small")
+
+The duchy on the river Vell. The water is slow and brown here, so people could always cross it, and there has always been a ferry. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
+
+## The counties and a free town
+
+### Valmor
+
+![The arms of Valmor](../pictures/06-the-places/valmor.webp "left small")
+
+The [five heroes](history.md#the-five-heroes) killed their beast here. The town lies in a wide, round hollow like a bowl. Severast has a hall on one side, Nagarast on the other, and each one says that the beast fell on its side.
+
+> "I am Belisa. My brother must be the beast, because he is small."
+> — a child from Valmor
+
+### Vassarn
+
+![The arms of Vassarn](../pictures/06-the-places/vassarn.webp "right small")
+
+A good ford crosses the river Sarn here, but only at low water. Travellers to the crevices wait for it, so the town is mostly inns. Some of the people who waited never left.
+
+### Lirost
+
+![The arms of Lirost](../pictures/06-the-places/lirost.webp "left small")
+
+An order of knights had its main fortress here, until it broke in two about a thousand years ago. The knights left, and the people stayed. The count lives in the old fortress, which is much too large. Cut wood lies around it in long piles, and the edge of the [forest](the-lands.md#the-great-forest) is farther away each year.
+
+### Graddon
+
+![The arms of Graddon](../pictures/06-the-places/graddon.webp "right small")
+
+The land falls here in giant black steps of old lava. No cart can go down, so people carry the loads on their backs and keep inns for those who wait. The count fights Lirost for the farms between them.
+
+### Timpoz
+
+![The arms of Timpoz](../pictures/06-the-places/timpoz.webp "left small")
+
+The last good wells before the red hills in the south-east. The people sell food and water to everybody who passes. Slave hunters pass too. Their money buys what other money buys, and nobody at the table talks to them.
+
+### Vednar
+
+A free town between fields of old lava, with small pieces of good soil. It is so far from every lord that it stayed free. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.

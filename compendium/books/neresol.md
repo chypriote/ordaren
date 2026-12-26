@@ -1,0 +1,102 @@
+---
+title: "Neresol"
+subtitle: "Black soil below the volcanoes"
+---
+
+![Harvest below the round hills of Girest](../pictures/06-the-places/girest-postcard.webp "opener")
+
+Neresol lies east of the [volcanoes](the-lands.md#the-volcanoes), on old lava that became rich, black soil. No king ever ruled it. The ground gives much here and takes it back without a warning. So the villages are always ready to leave, and the cities stand where the ground is quiet.
+
+## In the villages
+
+![Broad green leaves in rows](../pictures/12-plants-and-food/albela.jpg "right medium")
+
+There is little wood, so a village has one oven. Everybody bakes on the first evening of each long day, and when the bread is done, everybody knows the news.
+
+The fields belong to all. Each family gets some for a few years, and then the village divides them again. The ground moves here, and a fence does not last. There is no lord. Each house has one voice at the oven.
+
+Before the harvest, the village empties its store and eats the old grain, with the neighbours and with everybody who walks past. The dead go to the field without a stone, and the field rests for one harvest.
+
+> "It is the best time to walk past."
+> — a farmer from near Ruvalda, about the empty store
+
+## When the lava comes
+
+![A Vaporin sits in the steam](../pictures/drawings/vaporin.webp "left small")
+
+On the slopes live the [Vaporin](animals-of-the-volcanoes.md#vaporin), small jumpers in the steam. When all of them go down the hill, everybody leaves the village. Each village has a partner that must take it in.
+
+The walls are lava stone and stay behind. The roof beams are rare wood, so each family carries its beams away. When two people marry, both families give beams for the new house.
+
+## In the cities
+
+Around the cities the ground is quiet, so the first families kept their fields and became the nobles. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
+
+Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
+
+In the first night, the market is open, with oil lamps in cages. In the second night there is frost, and the streets are empty.
+
+> "So far they offered me a new roof, and my cousin's debt."
+> — an oil presser from Zommar, before an election
+
+## On the volcano side
+
+### Bandur
+
+![The arms of Bandur](../pictures/06-the-places/bandur.webp "left small")
+
+The first settlers who crossed the volcano pass found good soil here, at the edge of the old lava. Most people farm. The bakers make two kinds of bread. One is for the caravans, and it is so hard that you can sit on it.
+
+### Zommar
+
+![The arms of Zommar](../pictures/06-the-places/zommar.webp "right small")
+
+All roads from the eastern valleys meet here, and all loads change backs. The store houses are as long as streets. Most people farm or work for the caravans.
+
+### Galzot
+
+![The arms of Galzot](../pictures/06-the-places/galzot.webp "left small")
+
+A farm city on lava that has been cold for a very long time. The black ground holds small drops of Moltren, the blue metal of the money. The water comes warm out of the wells.
+
+### Bangald
+
+A town between the forest and the volcanoes. Warm springs keep the ground free of frost. The people farm small fields and keep inns, and the baths are full of travellers who crossed the pass.
+
+### Vannot
+
+The last wells before the gap between the lava and the [Dry Sea](the-lands.md#the-dry-sea). The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
+
+### Vorbort
+
+Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders did not want to pay the toll two times, so they built their stores outside. A town grew around them.
+
+## In the eastern valleys
+
+### Girest
+
+![The arms of Girest](../pictures/06-the-places/girest.webp "right small")
+
+The city lies between old volcanoes that are round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. The slopes are safe from floods, and the soil is the best that there is.
+
+### Ruvalda
+
+![The arms of Ruvalda](../pictures/06-the-places/ruvalda.webp "left small")
+
+A city on the high bank of a wide river. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. The harvest goes north on rafts.
+
+### Mezzau
+
+![The arms of Mezzau](../pictures/06-the-places/mezzau.webp "right small")
+
+Long lakes lie here in the middle of drier land. Families from Girest and families from Ruvalda met on the shore. The people farm, fish and trade between the north and the south.
+
+### Bevvig
+
+![The arms of Bevvig](../pictures/06-the-places/bevvig.webp "left small")
+
+Strong springs push out of the ground, and behind the last house the dry land starts. Caravans fill everything that they have.
+
+### Gadolz
+
+A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. The people cut salt and trade it for grain.

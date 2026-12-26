@@ -1,0 +1,59 @@
+---
+title: "Ondavan"
+subtitle: "The people of the tides"
+---
+
+![An Ondavan with a wide hat walks past](../pictures/drawings/ondavan-walking.webp "beside")
+
+Most people of the world are Ondavan. They live around the [Mere](the-lands.md#the-mere), along the rivers and in the farm valleys on both sides of the world. They have no king and no common law. A person from the coast and a person from the farm valleys understand each other, and each one hears after three words where the other one comes from.
+
+| At a glance | |
+| --- | --- |
+| Home | The Mere, the farm valleys, the small sea and the cold land |
+| Food | Bread, leaves, roots, petals, and fish at the Mere |
+| Who rules | Lords, councils, companies or clans. It depends on the region |
+| Weapons | Swords and spears of good steel |
+
+## Body and clothes
+
+![The face of an Ondavan](../pictures/drawings/ondavan-face.webp "left medium")
+
+An adult is between 1.5 and 1.9 m tall. The hair is a thick mane. Short fur grows on the neck, the shoulders, the back and the lower arms, in brown, grey or red. The feet are broad and do not sink in the mud. Some people have a short tail.
+
+They wear long robes and wide hats, against the sun in one place and against the rain in the other.
+
+## The four regions
+
+- [Tranelle](tranelle.md) lies around the Mere. Fishing families lead on the water, and dukes and counts rule on firm ground. The shore of [Mirova](mirova.md) in the south belongs to companies of fighters.
+- [Varagne](varagne.md) lies in the west, behind the crevices. It was a kingdom once. Old families keep the gates, the scales and the grain.
+- [Neresol](neresol.md) lies in the east, behind the volcanoes. The villages share their fields, and the cities hold elections.
+- [Medrenne](medrenne.md) lies in the cold north between them. Small clans of hunters live there.
+
+## How they fight
+
+![An Ondavan swings a sword](../pictures/drawings/ondavan-fighting.webp "right medium")
+
+The Ondavan fight each other more than they fight anybody else. The lords of Tranelle fight for fields, the water towns for fishing places, the companies for the salt reeds, and the clans of Medrenne for the few fields that do not freeze.
+
+At the Mere, a fight does not stop when the tide turns. It goes on from the rafts. A fighter who stands still in the mud is in danger, because the large fish come back with the water.
+
+## Money
+
+Money is metal, and it counts by weight. Nobody asks who made a coin. The farther it is from home, the less it is worth.
+
+| Money | Where | What it looks like |
+| --- | --- | --- |
+| Astrel | [Tranelle](tranelle.md), and good everywhere | A pale metal that never rusts. The best money there is |
+| Nodra | The [Mere](the-lands.md#the-mere) | Small, dark chips from the mud, for bread and small things |
+| Venross | [Varagne](varagne.md) | Red Sanc is worth the most, then green Foy. Yellow Megre is thin, and people use it every day |
+| Moltren | [Neresol](neresol.md) | Dark blue discs with a hole. A Torr snaps into two Zest or four Dadd, and the pieces join again when they touch |
+| Polsier | [Medrenne](medrenne.md) | Grey wire around the wrist. You cut off a piece to pay |
+
+> "I weigh it. If you want to tell me about it, that costs nothing."
+> — a money changer from Benarve
+
+## The three peoples side by side
+
+In the towns of the Ondavan, an [Olmiri](olmiri.md) is a visitor and a [Sorenai](sorenai.md) is a surprise. A few people have parents from two peoples, and most travellers never meet one of them.
+
+No order of knights sells metal to the Olmiri or to the Sorenai. This is the rule, and nobody explains it.

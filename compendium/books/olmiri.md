@@ -1,0 +1,95 @@
+---
+title: "Olmiri"
+subtitle: "The people of the great forest"
+---
+
+![The great forest, with a white tree and rope bridges](../pictures/02-the-lands-and-the-waters/the-great-forest.jpg "opener")
+
+![The face of an Olmiri](../pictures/drawings/olmiri-face.webp "right small")
+
+The Olmiri live where the rain almost never stops. Their home is the [great forest](the-lands.md#the-great-forest), under trees so high that the ground is dark at noon. They lived in the north before all other peoples. Today only a few remain, in villages that they call groves, and each grove stands around a sacred tree.
+
+> "They hold things with their feet. I still look each time."
+> — a cloth seller from Tagnova
+
+## Body and clothes
+
+![An Olmiri with open arms, seen from the front](../pictures/drawings/olmiri-figure.webp "right large")
+
+An adult is about 1.4 m tall and reaches the shoulder of an [Ondavan](ondavan.md). The body is slim, with brown skin and short, curly hair. The eyes are large and dark, and the ears are large too. The long fingers and toes can grip a branch. Fine fur grows only along the spine and the tail. The tail is as long as the body and gives balance in the trees.
+
+Their clothes are short and light, with plates of bark on the chest and the arms.
+
+| At a glance | |
+| --- | --- |
+| Home | The great forest, north of the [Mere](the-lands.md#the-mere) |
+| Food | Fruit, and flowers that they know by their smell |
+| Money | None. They give goods for goods |
+| Weapons | Bows, bark blades and poisoned arrows |
+| Where you meet them | [Tagnova](towns-of-the-mere.md#tagnova), the wood harbour |
+
+## Life in a grove
+
+![An Olmiri walks along a branch](../pictures/drawings/olmiri-walking.webp "left small")
+
+All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
+
+The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
+
+The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch, and hold on with their hands, feet and tail. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
+
+## The sacred tree
+
+![An Olmalbi, with houses between its roots](../pictures/12-plants-and-food/olmalbi.jpg "right medium")
+
+An [Olmalbi](plants-and-food.md#olmalbi) is a giant tree that has become very old. Its bark is white, and its turquoise leaves shine at night. It can be 150 m high, and a whole grove lives between its roots and on its branches. The tree gives no fruit. In the evening, large white [Faleni](animals-of-the-great-forest.md#faleni) fly around its light.
+
+These trees are sacred to the Olmiri, and they fight for them.
+
+## When the rain stops
+
+![A Seccori hangs from its open sail](../pictures/drawings/seccori.webp "left medium")
+
+The rain is loud, and it makes the [Seccori](animals-of-the-great-forest.md#seccori) deaf. When the rain stops, this hunter wakes up and attacks each sound that it hears. So the Olmiri go inside and wait, and they make no sound until the rain comes back.
+
+> "When it stops, we are inside, and nobody even coughs."
+> — a young Olmiri from Fermafoi
+
+## The Tassur
+
+The Tassur are the old, wise druids of a grove. Each one takes a few apprentices and gives them everything that they know. A Tassur has a magic of growth: roots close a path, a branch becomes a bridge, and a cut in the bark heals.
+
+Every ten years, all the Tassur leave their groves and meet. The apprentices then guard the trees alone, and for many of them this is the first real test.
+
+> "The old one put a hand on the cut, and the cut closed. I saw it."
+> — a young Olmiri from Fermafoi
+
+## How they fight
+
+![A Scorzi eats the bark of a young tree](../pictures/drawings/scorzi.webp "right small")
+
+Everyone in a grove learns to fight. The knight orders sell the Olmiri no metal, so they cut armor and blades from the bark of the [Corazzi](plants-and-food.md#corazzi), which is as hard and sharp as metal. Their arrows carry the poison of the [Ranili](animals-of-the-great-forest.md#ranili). They fight only against outsiders, and only for their trees.
+
+They also hunt the [Scorzi](animals-of-the-great-forest.md#scorzi), but not for meat. It eats the bark of a young tree all around, and then the tree dies.
+
+## Olmiri in the towns
+
+![Shade flowers, with their blue-black seeds](../pictures/12-plants-and-food/velluri.jpg "left medium")
+
+Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
+
+## The groves that strangers know
+
+![Tornasel at night, alone in the grass](../pictures/06-the-places/tornasel-postcard.webp "wide")
+
+### Fermafoi
+
+![Fermafoi, above its wet valley](../pictures/06-the-places/fermafoi.jpg "wide")
+
+Fermafoi stands on a slope above a wet valley, between copper flowers. It is the grove closest to the [Ondavan](ondavan.md). Young Ondavan walk there to listen to the Tassur, and young Olmiri leave from there to see the world. The grove does not agree if these visits are good for it.
+
+### Tornasel
+
+![Tornasel by day](../pictures/06-the-places/tornasel.jpg "wide")
+
+Tornasel stands alone in the grass, far to the east. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.

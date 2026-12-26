@@ -1,0 +1,136 @@
+---
+title: "Varagne"
+subtitle: "The western farm valleys, with halls that are too large"
+---
+
+![The falls of Grassaut at night](../pictures/06-the-places/grassaut-postcard.webp "opener")
+
+Varagne lies behind the [crevices](the-lands.md#the-crevices), on the side of the world that never sees the giant. It has deep soil, springs and the great lake. For three hundred years this was a kingdom with the name Estevarre. The [kings](history.md#the-kings-of-the-west) are gone. Their halls, their offices and their borders are still here.
+
+## In the villages
+
+![Heads of grain like small bells](../pictures/12-plants-and-food/orzina.jpg "right medium")
+
+A village stands on a river, around its mill. A king once gave each mill to one family, and that family still leads the village and settles its quarrels. It keeps a part of all the flour.
+
+The borders of the fields are very old. Once a year, people walk along them with their children and show them each stone. It takes a whole day.
+
+Each child gets a small [colored stone](stones-and-magic.md#for-luck) and wears it for life. After the death, the family grinds the stone and gives it to the field, and the grain there grows better. People say that the dead person helps.
+
+> "Mine is green. One day it will be bread."
+> — a miller's daughter from near Labrig
+
+## In the cities
+
+There are no elections. One family has the gate, another has the scales, another the water and another the grain. A king gave them these offices, and together they are the council.
+
+On one long day in each year, the gates stay closed. Nobody trades, and people eat only what they stored. Many people do not know the reason anymore.
+
+The soil is tired. For generations the farmers have used [stones](stones-and-magic.md#in-the-fields) for each harvest, and without them the fields give only straw. The stones cost more each year. So the yellow coins become thinner.
+
+> "When one farmer walks through this gate, you hear each step."
+> — a guard from Campouvre
+
+## The valleys near the crevices
+
+### Benarve
+
+![The arms of Benarve](../pictures/06-the-places/benarve.webp "left small")
+
+The first good soil after the crevices, with springs. The first settlers who crossed them stopped here. Two roads through the crevices end in this city, and the grain for the Mere starts here. The people farm, press oil and trade.
+
+> "I have seen carriers cry here. It was the bread."
+> — an innkeeper from Benarve
+
+### Campouvre
+
+![The arms of Campouvre](../pictures/06-the-places/campouvre.webp "right small")
+
+A farm city on soft, deep dust. The kings put their army here, because the roads from the southern crevices meet in this place. The army is gone, and the council meets in one of its halls. Broken statues stand along the main street, most of them without a head.
+
+### Vauquet
+
+![A council sits in the great hall of the kings](../pictures/06-the-places/vauquet-postcard.webp "wide")
+
+![The arms of Vauquet](../pictures/06-the-places/vauquet.webp "left small")
+
+The last palace of the kings stands here, in a valley between two long ridges that stop the wind. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
+
+### Luscet
+
+![The arms of Luscet](../pictures/06-the-places/luscet.webp "right small")
+
+The city at the north door of the crevices, next to the last good soil. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
+
+### Maigel
+
+![The arms of Maigel](../pictures/06-the-places/maigel.webp "left small")
+
+A river cut a deep valley, and the city lies at the bottom of it. The wind stays above, so the winter is mild. From the edge, you look down on the roofs.
+
+### Centelay
+
+A town in the hills south of Vauquet. Fast streams come down from the ridges and turn the wheels. The people farm the valley, spin and weave. You cannot talk in the street, because the looms are so loud.
+
+### Tabuis
+
+A town at the largest forest of the west. The people cut trees in the cold half of the year and farm in the warm one.
+
+### Grassaut
+
+A town at the edge of the crevices, in the north. A whole river falls there from the cold land, and you feel it in your chest. The water opened the rock, so the stones are easy to reach. When the snow melts, everybody packs and leaves the town to the flood. Then they come back and count the houses.
+
+## At the great lake and beyond
+
+### Solvano
+
+![The arms of Solvano](../pictures/06-the-places/solvano.webp "right small")
+
+The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
+
+### Durrive
+
+![The arms of Durrive](../pictures/drawings/durrive-arms.webp "left small")
+
+Two rivers come close together here, and the city lies between them. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
+
+### Labrig
+
+![The arms of Labrig](../pictures/drawings/labrig-arms.webp "right small")
+
+A city on a smaller lake in the south. Its shore is quiet when the great lake has a storm, so all boats come here then, and the inns are full. The people farm, fish and carry grain.
+
+### Permol
+
+A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Almost nothing grows, so they trade both for food.
+
+### Cantermon
+
+A town high in the far range, in tall, wet woods. The people build boats on a mountain and carry them down to the lake.
+
+> "In Solvano they laugh about us. In boats from Cantermon."
+> — a boat builder from Cantermon
+
+### Cadorle
+
+The town at the lowest pass over the far range. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time.
+
+## Ruins of the kingdom
+
+### Mespont
+
+![Half of a great bridge above the crevices](../pictures/06-the-places/mespont-postcard.webp "wide")
+
+A king started a bridge over the crevices, to march to the east without the help of the knights. It goes out over the edge and stops. A person can walk to the end and look down on both sides.
+
+### Mirasol
+
+The first palace of the kings, across the lake from Solvano. The farm cities burned it when the kingdom fell. Farmers have taken its stones for their walls ever since. So walls all around the lake have a piece with a carved flower in them.
+
+### Tarras
+
+A rich city that stayed with the last king. The other cities burned it and put salt into its wells. The fields around it are good, and nobody has built there again.
+
+### Vensenc
+
+A large house on the bare rock of the [old shield](the-lands.md#the-old-shield), far from everything. Soldiers and messengers of the kings slept here. The roof is gone.
