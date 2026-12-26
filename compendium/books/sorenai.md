@@ -29,7 +29,7 @@ They wear a cloak with a hood. On the back, one large scale has a picture cut in
 
 ![The head of a Sorenai from the side](../pictures/drawings/sorenai-profile.webp "left medium")
 
-Everything in their life turns around water. They catch the morning mist, they grow white globes that hold water, and they eat the red shrimps that come when the ice melts. They work in the first day and in the first night. The second day is too hot and the second night is too cold, so they spend both behind thick walls.
+Everything in their life turns around water. They catch the morning mist, they grow white globes that hold water, and they eat the red shrimps that come when the ice melts. They work in the morning and in the evening. The afternoon is too hot and the deep night is too cold, so they spend both behind thick walls.
 
 On soft salt they walk only from bare stone to bare stone. Something hunts [below the crust](animals-of-the-dry-sea.md#ashirane).
 

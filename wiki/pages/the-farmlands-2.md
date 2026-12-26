@@ -9,9 +9,9 @@ aliases: ["The farmlands"]
 
 [Chapter 15: Animals](../chapters/15-animals.md)
 
-Mostly far face, so the nights are fully dark. Only near the volcanoes and the crevices, the giant stands low above the horizon. Farmers work at the start of the first day, before the [Vesparo](vesparo.md) are warm. Wet ditches stop ground swimmers.
+Mostly far face, so the nights are fully dark. Only near the volcanoes and the crevices, the giant stands low above the horizon. Farmers work at the start of the morning, before the [Vesparo](vesparo.md) are warm. Wet ditches stop ground swimmers.
 
-- **The one clear sign:** The Vesparo stays in its holes during the first night: the second night brings frost.
+- **The one clear sign:** The Vesparo stays in its holes during the evening: the deep night brings frost.
 - **Young and eggs:** The [Aratin](aratin.md) is the young of the [Aratol](aratol.md). A farmer who kills all Aratin loses the Aratol.
 - **Also here:** [Saltin](saltin.md), [Pascol](pascol.md), [Faleni](faleni.md)
 

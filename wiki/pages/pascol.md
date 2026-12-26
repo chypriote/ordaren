@@ -17,7 +17,7 @@ aliases: ["Pascol"]
 
 - **Eats:** Grass, grain.
 - **Eaten by:** [Levren](levren.md), Fiamavel, [Morvalba](morvalba.md), [Matsuroi](matsuroi.md).
-- **What limits it:** Grass. In the dry season the old and the young starve, and the cold second nights kill others. Without its hunters it would eat the grassland to bare soil.
+- **What limits it:** Grass. In the dry season the old and the young starve, and the cold deep nights kill others. Without its hunters it would eat the grassland to bare soil.
 - **Sign:** Short grass.
 - **Danger:** It bites and pushes.
 - **Escape:** Give it space.
