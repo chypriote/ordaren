@@ -13,7 +13,7 @@ aliases: ["Tessalorn"]
 
 *“Leave a road behind you”*
 
-Tessalorn guards parts of two roads that are very far apart: Nova Shon through the crevices, and Zengalz between the volcanoes and the high range. Earthquakes break Zengalz again and again. Nobody suspects that some of them are the steps of the Tremor.
+Tessalorn guards parts of two roads that are very far apart: Nova Shon through the crevices, and Zengalz between the volcanoes and the high range. Earthquakes break Zengalz again and again. Nobody suspects that the worst ones are the steps of the Tremor.
 
 - **The motto:** The work was a gift to the people who come later. Today each repair is a reason for a toll. [Ambrast](ambrast.md) has the other half: both come from Lirovast.
 - **The knights:** After each earthquake, they clear the rocks and repair the road, so they carry a hammer and ropes next to the sword. The repairs cost much of the toll money. This is why the order only gets by.
