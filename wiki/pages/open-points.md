@@ -12,9 +12,6 @@ aliases: ["Open points"]
 **Life**
 - Recipes.
 
-**The huge beasts**
-- How [Issurit](issurit.md) travels: it is fast, but a beast that comes back must be slow.
-
 **Pictures to correct or to make**
 - The list is on the page [Pictures to correct or to make](pictures-to-correct-or-to-make.md).
 
