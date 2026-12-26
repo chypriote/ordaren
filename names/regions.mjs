@@ -4,7 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 const wiki = (file) => readFileSync(new URL(`../wiki/${file}`, import.meta.url), 'utf8');
 
 // The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin.
+// The name of a region gives the position of one of its towns.
 export function positionOf(place) {
+  if (REGIONS.includes(place.toLowerCase())) {
+    const towns = TOWNS.filter(({ region }) => region === place.toLowerCase());
+    return towns[Math.floor(Math.random() * towns.length)];
+  }
   const page = `pages/${place.toLowerCase()}.md`;
   const found = existsSync(new URL(`../wiki/${page}`, import.meta.url)) && wiki(page).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
   if (!found) throw new Error(`The wiki has no place with the name ${place}`);
@@ -15,7 +20,7 @@ export function positionOf(place) {
 const REGIONS = ['tranelle', 'varagne', 'neresol', 'medrenne'];
 const MIROVA_IS_IN = 'tranelle';
 
-// The towns come from the list of all places in the wiki.
+// The towns come from the list of all places in the wiki. Most pages tell the first words of the name.
 function readTowns() {
   const towns = [];
   let region;
@@ -26,12 +31,13 @@ function readTowns() {
       const first = title.match(/\w+/)[0].toLowerCase();
       region = first === 'mirova' ? MIROVA_IS_IN : REGIONS.find((name) => name === first);
     } else if (region) {
-      towns.push({ region, ...positionOf(page) });
+      const [, words] = wiki(`pages/${page}.md`).match(/Name: from “(.+? .+?)”/) ?? [];
+      towns.push({ region, name: title, words: words?.toLowerCase(), ...positionOf(page) });
     }
   }
   return towns;
 }
-const TOWNS = readTowns();
+export const TOWNS = readTowns();
 
 const KM_AROUND_THE_WORLD = 20000;
 

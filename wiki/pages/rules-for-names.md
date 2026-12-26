@@ -20,4 +20,4 @@ aliases: ["Rules for names"]
 9. A name of money must not mean "useless".
 10. Give important places different first letters.
 
-The page [Names of people](names-of-people.md) tells how a person gets a name.
+The page [Names of people](names-of-people.md) tells how a person gets a name, and [Names of new towns](names-of-new-towns.md) how old words become a town.

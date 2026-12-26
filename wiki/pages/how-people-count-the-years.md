@@ -13,7 +13,7 @@ People count the years from [the first book of the orders](tolls-and-kings.md#th
 
 - **Today is the year 1,041.** To find the year of an event, take 1,041 minus the "years ago" of the [timeline](timeline-of-ordaren.md). Those numbers are round, so the year is not exact.
 - **Before the Book.** Older years count back from it. Estevar became king about 900 before the Book.
-- **A day in the year.** (proposal) A [year](words-and-measures.md) has 100 long days in two halves, so a date is the half and the long day in it: "year 1,041, second half, long day 12". Each half starts at the [dark noon](the-dark-noon.md), which is the date of the [fast](faith-and-dark-cults.md) on the far face.
+- **A day in the year.** A [year](words-and-measures.md) has 100 long days in two halves, so a date is the half and the long day in it: "year 1,041, second half, long day 12". Each half starts at the [dark noon](the-dark-noon.md), which is the date of the [fast](faith-and-dark-cults.md) on the far face.
 
 | Event | Years ago | Year, about |
 | --- | --- | --- |

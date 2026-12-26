@@ -3,8 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
-import { borderNames, mix } from './names.mjs';
-import { nearestRegions, positionOf } from './regions.mjs';
+import { borderNames, mix, placeName } from './names.mjs';
+import { placeForms } from './places.mjs';
+import { nearestRegions, positionOf, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
@@ -45,6 +46,17 @@ test('a place has the position from its wiki page', () => {
   assert.deepEqual(positionOf('Campouvre'), { longitude: -83, latitude: -8 });
   assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
   assert.throws(() => positionOf('Severast'), /no place/);
+});
+
+test('old words wear down to the towns of today', () => {
+  assert.deepEqual(placeForms('tagliata nova', 'tranelle', 4000), ['Tagliata nova']);
+  const reached = TOWNS.filter(({ region, name, words }) => words && placeForms(words, region, 0).includes(name));
+  for (const name of ['Tagnova', 'Campouvre', 'Gadolz', 'Fincrev']) assert.ok(reached.some((town) => town.name === name), name);
+});
+
+test('the name of a region gives its real towns too', () => {
+  const names = Array.from({ length: 3000 }, () => placeName({ place: 'Tranelle' }).name);
+  assert.ok(names.includes('Tagnova'));
 });
 
 test('names from across a border become more common over the years, and less common farther away', () => {
