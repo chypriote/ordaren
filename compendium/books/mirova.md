@@ -3,7 +3,9 @@ title: "Mirova"
 subtitle: "The small sea without law"
 ---
 
-![Red water plants in the salt water of Mirova](../pictures/12-plants-and-food/porporina.jpg "beside")
+![The reed harvest at the red shore of Mirova, with armed guards](../pictures/05-the-regions/mirova.webp "opener")
+
+![Red water plants in the salt water of Mirova](../pictures/12-plants-and-food/porporina.jpg "right small")
 
 Mirova looks like a smaller [Mere](the-lands.md#the-mere), and its water is salt. You can die of thirst here with your feet in the waves. Red shrimps color the water, and red plants grow in it. The [knights](the-knights.md) guard the trade roads and not this sea, so no law reaches it. Companies of fighters rule the shore.
 
