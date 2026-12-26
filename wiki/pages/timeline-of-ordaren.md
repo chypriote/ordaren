@@ -13,7 +13,7 @@ A sea died, a forest burned, huge beasts walked south, and the roads that watche
 
 ![Overview of all ages, with one row for each people and group. Each number is an event in the tables below](../pictures/05-history/timeline-of-ordaren.svg)
 
-The name of an event leads to its full story. Ages are years of Ordaren, counted back from today. All dates and events are decided.
+The name of an event leads to its full story. Ages are years of Ordaren, counted back from today. The page [How people count the years](how-people-count-the-years.md) tells which year that is in the world. All dates and events are decided.
 
 - [The whole chain](the-whole-chain.md) tells how one age caused the next one.
 - [History of the knight orders](history-of-the-knight-orders.md) follows the orders from the first five to the eight of today.

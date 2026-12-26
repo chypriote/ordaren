@@ -140,6 +140,8 @@ The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted 
 
 The book gives the rules of the knights, but not the reason for them. At that time everybody still knew the reason, so nobody wrote it down.
 
+**Still there today:** People [count the years](how-people-count-the-years.md) from this book.
+
 **What people believe:** They think that Ambra means “amber” and that Nagaro means “the drowned one”. Both are wrong.
 
 **What was forgotten:** The book does not say that other peoples were ever knights. So today nobody knows it.
