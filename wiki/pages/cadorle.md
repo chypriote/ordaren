@@ -11,4 +11,8 @@ aliases: ["Cadorle"]
 
 *Town at the main pass*
 
-Town at the main pass, 156.4° E, 24.4° N. *Inns and carrying.* It is the main pass over the [far range](the-smaller-lands.md), 2,300 m high. The town stands at a small lake, next to the ruin [Nienfer](nienfer.md). Travellers had to wait here for good weather. People keep inns, clear the snow and carry loads over the pass. Name: from “Ca’ d’Orella”, then Cadorell: house of Orella, who opened the kitchen in the snow. Key: `Varcona`.
+![Coat of arms](../pictures/08-all-places/cadorle.webp)
+
+*Coat of arms*
+
+Town at the main pass, 156.4° E, 24.4° N. *Inns and carrying.* It is the main pass over the [far range](the-smaller-lands.md), 2,300 m high. The town stands at a small lake, next to the ruin [Nienfer](nienfer.md). Travellers had to wait here for good weather. People keep inns, clear the snow and carry loads over the pass. The house of Orella still rules the town and the pass, like a small kingdom. Name: from “Ca’ d’Orella”, then Cadorell: house of Orella, who opened the kitchen in the snow. Key: `Varcona`.

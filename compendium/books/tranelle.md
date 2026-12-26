@@ -63,13 +63,15 @@ Three roads and the river Lorn meet here. The first people were ferry families, 
 
 The duchy on the river Vell. The water is slow and brown here, so people could always cross it. First there was a ferry, and now there is a stone bridge. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
 
-## The counties and a free town
+## The counties
 
 ### Valmor
 
 ![The arms of Valmor](../pictures/06-the-places/valmor.webp "left small")
 
-The [five heroes](history.md#the-five-heroes) killed their beast here. The town lies in a wide, round hollow like a bowl. Severast has a hall on one side, Nagarast on the other, and each one says that the beast fell on its side.
+The [five heroes](history.md#the-five-heroes) killed their beast here. The town lies in a wide, round hollow like a bowl, and from the edge it looks like a star. The ground around it is wet, so six streets are the only ways in. Every caravan goes down there, and thieves like the crowd. The count and the nobles live apart, behind a stone wall on the west edge.
+
+In the market, statues of the heroes stand around an empty place. Next to them, stairs go down into the dry well, where traders keep their goods cool. Severast has a hall in the west and Nagarast in the south-east. Each one says that the beast fell on its side, and digs for the bones.
 
 > "I am Belisa. My brother must be the beast, because he is small."
 > — a child from Valmor
@@ -106,4 +108,6 @@ The last good wells before the red hills in the south-east. The people sell food
 
 ### Vetroner
 
-A free town between fields of old lava, with small pieces of good soil. It is so far from every lord that it stayed free. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
+![The arms of Vetroner](../pictures/06-the-places/vetroner.webp "left small")
+
+A small county between fields of old lava. One family holds the few pieces of good soil and rules it. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.

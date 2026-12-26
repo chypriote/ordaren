@@ -11,4 +11,6 @@
 - [Tolls and kings](../pages/tolls-and-kings.md)
 - [The long peace](../pages/the-long-peace.md)
 - [Living memory](../pages/living-memory.md)
+- [The first day](../pages/the-first-day.md): the state of the world at the start of the year 1,041
+- [Quarrels of today](../pages/quarrels-of-today.md)
 - [History of the knight orders](../pages/history-of-the-knight-orders.md)

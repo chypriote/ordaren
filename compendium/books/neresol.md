@@ -24,13 +24,13 @@ Before the harvest, the village empties its store and eats the old grain, with t
 
 ![A Vaporin sits in the steam](../pictures/drawings/vaporin.webp "left small")
 
-On the slopes live the [Vaporin](animals-of-the-volcanoes.md#vaporin), small jumpers in the steam. When all of them go down the hill, everybody leaves the village. Each village has a partner that must take it in.
+On the slopes live the [Vaporin](animals-of-the-volcanoes.md#vaporin), small jumpers in the steam. When all of them go down the hill, everybody leaves the village. Each village has a partner that must take it in. Not every partner opened the door the last time, and nobody has forgotten it.
 
 The walls are lava stone and stay behind. The roof beams are rare wood, so each family carries its beams away. When two people marry, both families give beams for the new house.
 
 ## In the cities
 
-Around the cities the ground is quiet, so the first families kept their fields and became the nobles. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
+Around the cities the ground is quiet, so the first families kept their fields and became the nobles. They set their border stones a little farther into the fields of the villages each year, and the villagers pull them out at night. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
 
 Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 
@@ -61,7 +61,9 @@ A farm city on lava that has been cold for a very long time. The black ground ho
 
 ### Bangald
 
-A town between the forest and the volcanoes. Warm springs keep the ground free of frost. The people farm small fields and keep inns, and the baths are full of travellers who crossed the pass.
+![The arms of Bangald](../pictures/06-the-places/bangald.webp "right small")
+
+A town between the forest and the volcanoes. Warm springs keep the ground free of frost. The people farm small fields and keep inns, and the baths are full of travellers who crossed the pass. One family owns the warm ground and rules the town. It takes a toll on the road, and so do the knights of [Tessalorn](tessalorn.md). They have fought about it.
 
 ### Vannot
 
@@ -99,4 +101,6 @@ Strong springs push out of the ground, and behind the last house the dry land st
 
 ### Gadolz
 
-A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. The people cut salt and trade it for grain.
+![The arms of Gadolz](../pictures/06-the-places/gadolz.webp "right small")
+
+A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. One family owns the spring, rules the town and sells the water dear. The people cut salt and trade it for grain.
