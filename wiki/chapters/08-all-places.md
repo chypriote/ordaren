@@ -12,23 +12,23 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Porzate](../pages/porzate.md): Stilt town on an island of the Mere
 - [Tranelle: the coast of the Mere](../pages/tranelle-the-coast-of-the-mere.md)
   - [Selmarc](../pages/selmarc.md): City on the shore of the Mere
-  - [Maufan](../pages/maufan.md): Stilt town on the shore of the Mere
+  - [Malfan](../pages/malfan.md): Stilt town on the shore of the Mere
   - [Tendelo](../pages/tendelo.md): Stilt town on the shore of the Mere
   - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
-  - [Caudrun](../pages/caudrun.md): Stilt town on the shore of the Mere
+  - [Caldrun](../pages/caldrun.md): Stilt town on the shore of the Mere
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
   - [Coflens](../pages/coflens.md): Duchy on the river Lorn
   - [Narmay](../pages/narmay.md): Duchy at the river Vell
-- [Tranelle: counties, and Vednar, which is free](../pages/tranelle-counties-and-vednar-which-is-free.md)
+- [Tranelle: counties, and Vetroner, which is free](../pages/tranelle-counties-and-vetroner-which-is-free.md)
   - [Valmor](../pages/valmor.md): County
   - [Vassarn](../pages/vassarn.md): County at the ford of the river Sarn
   - [Timpoz](../pages/timpoz.md): County at the red hills
   - [Lirost](../pages/lirost.md): County on the river Lorn
   - [Graddon](../pages/graddon.md): County on the lava steps
-  - [Vednar](../pages/vednar.md): Free town in the old lava
+  - [Vetroner](../pages/vetroner.md): Free town in the old lava
 - [Mirova](../pages/mirova-2.md)
   - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
   - [Piassut](../pages/piassut.md): City on the shore of Mirova
@@ -45,7 +45,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
 - [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
   - [Permol](../pages/permol.md): Town on the old shield
   - [Centelay](../pages/centelay.md): Town in the fold hills
-  - [Tabuis](../pages/tabuis.md): Town at the west forest
+  - [Tabui](../pages/tabui.md): Town at the west forest
   - [Grassaut](../pages/grassaut.md): Town at the great falls
   - [Cantermon](../pages/cantermon.md): Town at the far range
   - [Cadorle](../pages/cadorle.md): Town at the pass

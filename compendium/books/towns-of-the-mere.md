@@ -48,11 +48,11 @@ One of the oldest towns of the shore. Wood from the forest and rafts from the la
 
 The wood harbour. A river brings the trunks from the [great forest](the-lands.md#the-great-forest), and the rafts take them to every town on stilts. The city is young, and its wood is still yellow. Young [Olmiri](olmiri.md) come here to see the world. They do not like what they see in the harbour.
 
-### Maufan
+### Malfan
 
-![The arms of Maufan](../pictures/06-the-places/maufan.webp "left small")
+![The arms of Malfan](../pictures/06-the-places/malfan.webp "left small")
 
-The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Maufan kept it.
+The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Malfan kept it.
 
 ### Tendelo
 
@@ -69,8 +69,8 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 > "Pay the toll, and do not argue in the current."
 > — a raft loader from Bostre
 
-### Caudrun
+### Caldrun
 
-![The arms of Caudrun](../pictures/06-the-places/caudrun.webp "right small")
+![The arms of Caldrun](../pictures/06-the-places/caldrun.webp "right small")
 
 Two roads meet the water here. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food before you see the houses.
