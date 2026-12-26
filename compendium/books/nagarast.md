@@ -11,7 +11,7 @@ Nagarast guards the southernmost road through the [crevices](the-lands.md#the-cr
 | --- | --- |
 | Stronghold | [Soffisal](#soffisal) |
 | Road today | Salcassen, to Catrovie and to the salt |
-| Arms | The right half of a silver star, on black |
+| Arms | The right half of a silver grey star, on black |
 | Named after | Nagaro, one of the [five heroes](history.md#the-five-heroes) |
 
 > "I gave them bread. They wanted to pay for it."
@@ -31,7 +31,7 @@ Nagarast and [Severast](severast.md) were one order, the order of the five heroe
 
 ![The arms of Nagarast](../pictures/07-the-knights-and-the-roads/nagarast-arms.webp "left small")
 
-The shield shows half of a silver star on black. The cloth is torn. The sword above the helmet is dull, because the order lost the sword of its hero.
+The shield shows half of a silver grey star on black. The cloth is torn. The sword above the helmet is dull, because the order lost the sword of its hero.
 
 ## The lost sword
 

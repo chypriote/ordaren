@@ -11,7 +11,7 @@ Quintavorn guards Vasolson, a quiet road through the south of the [crevices](the
 | --- | --- |
 | Stronghold | [Passavent](#passavent) |
 | Road today | Vasolson, from Passavent to Catrovie |
-| Arms | A feather, half red and half gold, on blue and silver |
+| Arms | Four quarters, wine red and sky blue |
 | Known for | Plumes, polished armor and festivals |
 
 > "I walked for eleven long days and met a knight. We were both very glad."
@@ -27,7 +27,7 @@ A town pays the order, and a few knights come to its festival in full armor. The
 
 ![The arms of Quintavorn](../pictures/07-the-knights-and-the-roads/quintavorn-arms.webp "left small")
 
-The shield shows one feather, half red and half gold, on squares of blue and silver. Three great plumes stand above the helmet.
+The shield has four quarters, wine red and sky blue. Three great feathers in the same colors stand above the helmet.
 
 The motto says that the knights carry the weight, so that other people can live as light as a feather.
 
