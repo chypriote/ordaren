@@ -29,7 +29,7 @@ aliases: ["The roads"]
 | Sarshon | “Sarn calsone”, then Sarncalson: road of the river Sarn | [Dobeve](dobeve.md) to [Cambarca](cambarca.md) and Campouvre | 2,550 km | [Galbrond](galbrond.md) | `Pelshon` |
 | Ducashon | “Due carri calsone”, then Ducarcalson and Ducarshon: road of two carts, side by side | [Trepass](trepass.md) and [Nocant](nocant.md) to [Catrovie](catrovie.md), two ways | 1,850 km | [Severast](severast.md) | `Fonshon` |
 | Vasolson | “Va solo calsone”, then Vasolshon: go-alone road, because it is safe | [Passavent](passavent.md) to Catrovie | 1,750 km | [Quintavorn](quintavorn.md) | `Fershon` |
-| Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie. Also the old road from Soffisal past [Porsenza](porsenza.md) to [Sorenamai](sorenamai.md) | 1,900 km to Catrovie | [Dolmarast](dolmarast.md) | `Salshon` |
+| Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie. Also the old road from Soffisal past [Porsenza](porsenza.md) to [Sorenamai](sorenamai.md) | 1,900 km to Catrovie | [Nagarast](nagarast.md) | `Salshon` |
 | Lorcal Shon | “L’orlo calsone”, then Lorlcalson and Lorcal: road on the edge. The oldest one. People forgot that -cal is already “road” | The edge road that joins all strongholds, from north to south | 4,100 km | Seven orders | `Vorshon` |
 | Orshon | “Orzo calsone”, then Orzcalson: barley road. The name stays | [Colsass](colsass.md) to [Lacaten](lacaten.md), between the lava and the Dry Sea | 1,300 km | Luctarond, with Severast at Colsass | `Orshon` |
 | Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to [Mondorm](mondorm.md), with earthquakes and eruptions | 1,850 km | Tessalorn | `Cinshon` |
@@ -38,7 +38,7 @@ aliases: ["The roads"]
 
 A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
-**The west ends.** The orders also have guard houses where the roads end, to protect the grain caravans and to take the toll. Ambrast has one at Luscet, Tessalorn and Belisond at Benarve, Luctarond and Galbrond at Campouvre, and Quintavorn and Dolmarast at Catrovie. Belisond and Severast are rich, so they also built Salpian and Catrovie. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
+**The west ends.** The orders also have guard houses where the roads end, to protect the grain caravans and to take the toll. Ambrast has one at Luscet, Tessalorn and Belisond at Benarve, Luctarond and Galbrond at Campouvre, and Quintavorn and Nagarast at Catrovie. Belisond and Severast are rich, so they also built Salpian and Catrovie. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
 
 **The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Bandur and Zommar are about 170 days from it, past the volcanoes. In the farm valleys, the next inn is one to three days away. On the old Salcassen to Porsenza, travellers walk more than 20 days without one.
 

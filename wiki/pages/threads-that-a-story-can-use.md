@@ -13,7 +13,7 @@ All of these are facts of the world today:
 
 - Two leaders, of [Severast](severast.md) and of [Luctarond](luctarond.md), know that the famous swords of their orders are dead.
 - A knight of [Ambrast](ambrast.md) fights with Dardembra, a sword of the [Cindeval](the-cindeval.md), and does not know it.
-- Brangeldol lies in the Mirage, in the Dry Sea. The magic in the beast could have kept it alive.
+- Brangelnar lies in the Mirage, in the Dry Sea. The magic in the beast could have kept it alive.
 - [Galbrond](galbrond.md) wants the sword of Galbren back from Luctarond.
 - The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the west. This is how orders broke before.
 - Miners go down to places where the huge beasts are, and disappear.

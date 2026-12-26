@@ -27,7 +27,7 @@ From now on, danger was worth money. Where a road was busy and still dangerous, 
 
 *3,300 years ago · knight orders*
 
-Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Dolmarast](dolmarast.md), and each one says that it is the true heir. Some knights went to other orders and took their swords with them. This is how [three swords of the Cindeval](the-five-swords-of-the-cindeval.md) left the order.
+Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 years ago. Its halves are [Severast](severast.md) and [Nagarast](nagarast.md), and each one says that it is the true heir. Some knights went to other orders and took their swords with them. This is how [three swords of the Cindeval](the-five-swords-of-the-cindeval.md) left the order.
 
 ## Estevar becomes the first king
 
@@ -114,7 +114,7 @@ The cities of Varagne were free, but their soil was tired, and the orders held a
 
 *1,200 years ago · [Sorenai](sorenai.md)*
 
-About 1,200 years ago, the last Sorenai knight took the sword of Doromaru and walked home into the Dry Sea. The knight saw the Mirage on the horizon and thought that it was far away. The beast ate the knight and the sword.
+About 1,200 years ago, the last Sorenai knight took the sword of Nagare and walked home into the Dry Sea. The knight saw the Mirage on the horizon and thought that it was far away. The beast ate the knight and the sword.
 
 ![Old drawing: two small figures stand on the dry seabed under the hanging shape of the Mirage](../pictures/12-the-seven-huge-beasts/amuruma.webp)
 
@@ -122,7 +122,7 @@ About 1,200 years ago, the last Sorenai knight took the sword of Doromaru and wa
 
 **What nobody knows:** The orders know only that the sword is lost. The magic in the Mirage could have kept it alive to this day.
 
-**Still there today:** Since then, the sword on the arms of Dolmarast is dull. The order still says that it is the heir of the hero.
+**Still there today:** Since then, the sword on the arms of Nagarast is dull. The order still says that it is the heir of the hero.
 
 ## The last Olmiri knights leave
 
@@ -136,10 +136,10 @@ About 1,100 years ago, the new mines and their camps needed wood, and the cutter
 
 The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 370 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
 
-The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [Olmiri](olmiri.md), who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Doromaru became Dolmar.
+The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [Olmiri](olmiri.md), who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Nagare became Nagaro. The name of Nagarast did not change, because it never had the last letter of the hero.
 
 The book gives the rules of the knights, but not the reason for them. At that time everybody still knew the reason, so nobody wrote it down.
 
-**What people believe:** They think that Ambra means “amber” and that Dolmar means “from over the sea”. Both are wrong.
+**What people believe:** They think that Ambra means “amber” and that Nagaro means “the drowned one”. Both are wrong.
 
 **What was forgotten:** The book does not say that other peoples were ever knights. So today nobody knows it.

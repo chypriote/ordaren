@@ -19,7 +19,7 @@ aliases: ["Rejected by Nico: do not propose again"]
 
 **Swords:** swords that are alive or choose a knight; the five swords of the [Cindeval](the-cindeval.md) as one special set that the orders divided; names made of a hero and an element (Fiambra, Ondolmar, Fersever, Selvelis, Rocalbren).
 
-**History:** the closed Mere as the cause of the rule of the first heir; a closed Mere of only half a year; the last Olmiri knights 200 years ago; Neresol as really rich; fewer people at [Dolmarast](dolmarast.md) since the loss of the sword; the stones that people bring out of the crevices as the cause of the old walks of the beasts (the magic of the wizards was the cause).
+**History:** the closed Mere as the cause of the rule of the first heir; a closed Mere of only half a year; the last Olmiri knights 200 years ago; Neresol as really rich; fewer people at [Nagarast](nagarast.md) since the loss of the sword; the stones that people bring out of the crevices as the cause of the old walks of the beasts (the magic of the wizards was the cause).
 
 **Money:** stones as money; coins of one order that are better than those of another; copper as a measure; the names Brasca, Bonnul and Pagnost; pieces like locked bricks; stamps of regions on goods.
 
@@ -27,6 +27,6 @@ aliases: ["Rejected by Nico: do not propose again"]
 
 **Religion and schools:** splits of the faiths by the place of the giant in the sky, or into covered, bare and marked people; faiths that differ in what they venerate; cults that worship the seven beasts.
 
-**Names:** Lascot, Golent, Ramstor, Dinter, Sedas, Scozzit, Goscola, Colderam, Dinescol, Pescol, Sillud, Guttal, Lusram, Ludust, Callud (schools); Nedia, Manvas, Vulnar (faiths); one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
+**Names:** Lascot, Golent, Ramstor, Dinter, Sedas, Scozzit, Goscola, Colderam, Dinescol, Pescol, Sillud, Guttal, Lusram, Ludust, Callud (schools); Nedia, Manvas, Vulnar (faiths); one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric, Dolmarast, Marenast, Riomarast (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Doromaru, Dolmar, Dolmaru, Marenu, Riomaru, Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
 
 **How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas.

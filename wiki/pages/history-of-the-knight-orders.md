@@ -46,7 +46,7 @@ The names of the orders sound old. Five of them carry the name of one of the [Ci
 | 5,400 | Arborun dies out | 7 |
 | 4,900 | Moravun breaks into Lirovast and Valmorast | 8 |
 | 4,000 | Sulvarun breaks into [Luctarond](luctarond.md) and [Belisond](belisond.md) | 9 |
-| 3,300 | Valmorast breaks into [Severast](severast.md) and [Dolmarast](dolmarast.md) | 10 |
+| 3,300 | Valmorast breaks into [Severast](severast.md) and [Nagarast](nagarast.md) | 10 |
 | 2,700 | Terradur, the last of the first five, dies out | 9 |
 | 2,100 | Gorvadun and Rosmadur merge into [Quintavorn](quintavorn.md) | 8 |
 | 1,600 | Tarvudan and Nerodan merge into [Galbrond](galbrond.md) | 7 |
@@ -76,7 +76,7 @@ Each event leads to its full story. The [timeline](timeline-of-ordaren.md) shows
 | 600 years ago | [The last war of the orders](the-long-peace.md#the-last-war-of-the-orders) |
 | 300 years ago | [The first dead sword](the-long-peace.md#the-first-dead-sword) |
 | 300 years ago | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) |
-| 300 to 230 years ago | [Dolmarast loses its travellers](the-long-peace.md#dolmarast-loses-its-travellers) |
+| 300 to 230 years ago | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) |
 | 120 years ago | [Severast buys the wells of Colsass](living-memory.md#severast-buys-the-wells-of-colsass) |
 | 100 to 30 years ago | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) |
 | The last 30 years | [The east asks questions](living-memory.md#the-east-asks-questions) |

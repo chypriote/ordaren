@@ -20,4 +20,4 @@ The order of this list has no meaning.
 - [Galbrond](galbrond.md)
 - [Quintavorn](quintavorn.md)
 - [Ambrast](ambrast.md)
-- [Dolmarast](dolmarast.md)
+- [Nagarast](nagarast.md)

@@ -14,7 +14,7 @@ Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place
 | Hero | People | Element | Name in the book of the priests | Order that took the name |
 | --- | --- | --- | --- | --- |
 | Severo | [Ondavan](ondavan.md) | Wood | Severo | [Severast](severast.md) |
-| Doromaru | [Sorenai](sorenai.md) | Fire | Dolmar | [Dolmarast](dolmarast.md) |
+| Nagare | [Sorenai](sorenai.md) | Fire | Nagaro | [Nagarast](nagarast.md) |
 | Belisa | Ondavan | Earth | Belisa | [Belisond](belisond.md) |
 | Ambarui | [Olmiri](olmiri.md) | Metal | Ambra | [Ambrast](ambrast.md) |
 | Galbren | Ondavan | Water | Galbren | [Galbrond](galbrond.md) |

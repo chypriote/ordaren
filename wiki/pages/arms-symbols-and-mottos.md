@@ -23,7 +23,7 @@ A motto is an ideal from the past. It does not have to fit the order of today. W
 
 | Old order | The two halves today |
 | --- | --- |
-| Valmorast: "Name the dead, and stand in their place." | [Severast](severast.md): Name the dead. [Dolmarast](dolmarast.md): Stand in their place. |
+| Valmorast: "Name the dead, and stand in their place." | [Severast](severast.md): Name the dead. [Nagarast](nagarast.md): Stand in their place. |
 | Sulvarun | [Luctarond](luctarond.md): Last through the gate. [Belisond](belisond.md): First across the bridge. |
 | Lirovast | [Tessalorn](tessalorn.md): Leave a road behind you. [Ambrast](ambrast.md): Leave a light behind you. |
 

@@ -15,7 +15,7 @@ aliases: ["Orgomur"]
 
 *Low and very wide, with six thick legs below a skirt of heavy folds. Arrows fall, and the knights cannot stand up in their armor.*
 
-The only beast that people ever killed. [The Cindeval](the-cindeval.md) killed it at [Valmor](valmor.md). Near it, everything became heavy: arrows fell, and armor held knights to the ground. The town stands in the wide hollow that it pressed, and people think that the hollow is natural. [Severast](severast.md) and [Dolmarast](dolmarast.md) have halls on opposite sides of the town, and each says that the beast fell on its side. The motto of [Quintavorn](quintavorn.md), "The weight is ours", and its feather come from this beast, and nobody knows it.
+The only beast that people ever killed. [The Cindeval](the-cindeval.md) killed it at [Valmor](valmor.md). Near it, everything became heavy: arrows fell, and armor held knights to the ground. The town stands in the wide hollow that it pressed, and people think that the hollow is natural. [Severast](severast.md) and [Nagarast](nagarast.md) have halls on opposite sides of the town, and each says that the beast fell on its side. The motto of [Quintavorn](quintavorn.md), "The weight is ours", and its feather come from this beast, and nobody knows it.
 
 ## The body today
 
@@ -24,7 +24,7 @@ Nobody knows that the body is still there.
 - **What is left:** The shell and the six legs are whole. They lie in wet clay, about 30 m below the market of Valmor. The soft parts are gone, and clay fills the space. From leg to leg, the body is about 300 m wide.
 - **How it got there:** In the fight, the ground below the beast became mud. When it died, its own weight pulled it down in one day. The hollow has no way out for water, so it was a lake for some centuries. Rain washed clay in, and the clay closed over the body. No air comes in, so the shell does not decay.
 - **No magic left:** The five ultimates pulled the magic out of the beast. So the body is not heavy now, and no other beast smells it.
-- **Why nobody found it:** The first visitors saw only a lake. They told that the ground took the beast, and later people thought that this was only a way of speaking. Severast and Dolmarast look for bones on the surface, each on its own side. Both are right about the place, because the body lies below both halls.
+- **Why nobody found it:** The first visitors saw only a lake. They told that the ground took the beast, and later people thought that this was only a way of speaking. Severast and Nagarast look for bones on the surface, each on its own side. Both are right about the place, because the body lies below both halls.
 - **What it can start:** One deep hole is enough to prove it. Then two orders that both claim the Cindeval stand above the same body.
 
 The signs in the town are on the page of [Valmor](valmor.md).

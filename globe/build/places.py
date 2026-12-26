@@ -52,7 +52,7 @@ SF=coast(-33)
 def St(n,o,*legs): return [[n,o,l.split()] for l in legs]
 # each order holds one way through the crevices, from its stronghold on the east edge to a market in the west
 R=St('Virshon','Ambrast','Lirand _v1 Corvaro','Lirand Sombrand Lignara')+St('Nershon','Tessalorn','Tremond Bonavo')+St('Lumshon','Belisond','Fulmand Vitrand Bonavo')+St('Marshon','Luctarond','Morgand Cavara Ventaro')+St('Pelshon','Galbrond','Ondrant Pelora Ventaro')\
-+St('Fonshon','Severast','Grallant Ravand','Sordant Ravand')+St('Fershon','Quintavorn','Dervand _f1 Ravand')+St('Salshon','Dolmarast','Bassand _b1 Ravand','Bassand Selmand','Selmand Sorenamai')
++St('Fonshon','Severast','Grallant Ravand','Sordant Ravand')+St('Fershon','Quintavorn','Dervand _f1 Ravand')+St('Salshon','Nagarast','Bassand _b1 Ravand','Bassand Selmand','Selmand Sorenamai')
 # the edge road along the crevices: each order holds the part next to its stronghold
 for o,l in(('Ambrast','Lirand Tremond'),('Tessalorn','Tremond Fulmand'),('Belisond','Fulmand Morgand'),('Luctarond','Morgand Ondrant'),('Galbrond','Ondrant Grallant'),('Severast','Grallant Sordant'),('Severast','Sordant Dervand'),('Quintavorn','Dervand Bassand')): R+=St('Vorshon',o,l)
 # the three roads at the volcanoes

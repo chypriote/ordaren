@@ -17,7 +17,7 @@
   - [Galbrond](../pages/galbrond.md)
   - [Quintavorn](../pages/quintavorn.md)
   - [Ambrast](../pages/ambrast.md)
-  - [Dolmarast](../pages/dolmarast.md)
+  - [Nagarast](../pages/nagarast.md)
 - [Arms, symbols and mottos](../pages/arms-symbols-and-mottos.md)
 - [Names of the orders](../pages/names-of-the-orders.md)
 - [The roads](../pages/the-roads.md)

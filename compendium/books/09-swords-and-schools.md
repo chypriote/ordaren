@@ -29,7 +29,7 @@ Each of the five had a sword, and each sword has a name.
 - **Dongreval**, the sword of Galbren, is as heavy as a hill. [Luctarond](07-the-knights-and-the-roads.md#luctarond) has it, and it lives too.
 - **Maforlis**, the sword of Belisa, had flowers on its blade. [Belisond](07-the-knights-and-the-roads.md#belisond) has it. It is dead.
 - **Dardembra**, the sword of Ambra, burned. It is lost.
-- **Brangeldol**, the sword of Dolmar, was as cold as ice. It is lost too, and [Dolmarast](07-the-knights-and-the-roads.md#dolmarast) has carried a dull sword on its arms ever since.
+- **Brangelnar**, the sword of Nagaro, was as cold as ice. It is lost too, and [Nagarast](07-the-knights-and-the-roads.md#nagarast) has carried a dull sword on its arms ever since.
 
 Some people spend their life looking for the two lost ones. If you find a burning sword, sell it to me first.
 
