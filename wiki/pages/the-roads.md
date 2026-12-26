@@ -48,6 +48,8 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - Secorshon and Pashon Shon each have two arms: one goes to [Vassarn](vassarn.md), and one to [Foscar](foscar.md).
 - Sarshon follows the south bank of the river Sarn from Dobeve to Foscar, 1,100 km. An arm goes to Valmor.
 - Ducashon goes from Trepass and Nocant to Valmor and Ferrun, and to [Tendelo](tendelo.md) at the Mere.
+- The river Brunn works like a road for [Caldrun](caldrun.md). People dug it wider and deeper for 300 km, and boats go up and down every day. From Caldrun, Brascalon follows its south bank for 300 km, and then turns east to [Coflens](coflens.md).
+- A road without a name goes from Foscar to the mines of [Rialta](rialta.md), 540 km. Charcoal and grain go there, and ore comes back.
 - Vasolson goes from Passavent to Valmor and Ferrun, then past Bonripos to [Narmay](narmay.md).
 
 **The paved road.** Between Colsass and [Vannot](vannot.md), Orshon is made of stone for 336 km, with bridges over the deep cracks of the young lava. The [first watch](the-beasts.md#five-orders-keep-the-watch) built it, to reach the volcanoes fast. No cart can cross the lava without it, so the toll is high.

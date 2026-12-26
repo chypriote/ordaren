@@ -52,13 +52,13 @@ The wood harbour. A river brings the trunks from the [great forest](the-lands.md
 
 ![The arms of Malfan](../pictures/06-the-places/malfan.webp "left small")
 
-The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Malfan kept it.
+The mud is wider here than in any other place, and its stones carry water moss. Families without a place on the older shores settled on it. The name means bad mud. It was an insult from the neighbours, and the people of Malfan kept it. Ore and metal from [Rialta](tranelle.md#rialta) come down the river here, and the rafts take them on.
 
 ### Tendelo
 
 ![The arms of Tendelo](../pictures/drawings/tendelo-arms.webp "right small")
 
-The landing place closest to the mines in the west. Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here. Two floating paths go to the islands off the shore.
+The landing place closest to the mines of [Ferrun](tranelle.md#ferrun). Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here. Two floating paths go to the islands off the shore.
 
 ### Bostre
 
@@ -73,7 +73,9 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 
 ![The arms of Caldrun](../pictures/06-the-places/caldrun.webp "right small")
 
-Two roads meet the water here. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food before you see the houses.
+The gate to the north and the east. Three roads and the river Brunn meet the water here, and the city follows both banks for half a day on foot. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food first, and then the smoke of the forges.
+
+The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
 
 ### Bomola
 

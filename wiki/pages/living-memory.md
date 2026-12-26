@@ -103,7 +103,7 @@ The clans near the north edge of the Dry Sea are well hidden now, and the towns 
 
 *The last 30 years · wizards and beasts*
 
-The good stones near the paths are gone. The miners go down to places where nobody went before, and more of them disappear. People blame normal monsters. In truth, the huge beasts are down there.
+The easy stones near the paths are gone. The miners go down to places where nobody went before, and more of them disappear. People blame normal monsters. In truth, the huge beasts are down there.
 
 ## The east asks questions
 
@@ -117,7 +117,7 @@ The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all the
 
 Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [Sorenai](sorenai.md) as slaves, and the wood cutters come nearer to the [Olmiri](olmiri.md). Six things press on this world:
 
-- **Fewer slaves.** The Sorenai hide better each year, so fewer stones come up from the crevices. More farmers from the wars around the Mere go down there now, but they find fewer stones.
+- **Fewer strong stones.** The Sorenai hide better each year, so fewer of them hang on the ropes in the crevices. The work does not stop, because sold farmers and free miners take their places, and anybody can find a stone. But nobody else sees so well which stones are the strongest, so fewer of those come up.
 - **Less grain.** The fields of Varagne need stones for each harvest, and the stones become expensive.
 - **More war.** The lords around the Mere buy this grain. When it is expensive, they fight harder for fields of their own.
 - **No new sword.** After 300 years of white stones, the orders have made nothing.
@@ -128,7 +128,7 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 ## Who holds the land today
 
-**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
+**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal, and both sell ore. [Caldrun](caldrun.md) sells ore too. Coflens and Narmay fight for the fields between their two rivers.
 
 **Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
 

@@ -15,7 +15,7 @@ About 2.25 million people live on Ordaren, and two of three live in the farm val
 | --- | --- | --- |
 | [Neresol](neresol-the-villages.md) | 1,350 | 800,000 |
 | [Varagne](varagne-the-villages.md) | 1,240 | 700,000 |
-| [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 860 | 550,000 |
+| [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 880 | 570,000 |
 | Strongholds and the edge of the crevices | 130 | 80,000 |
 | [Sorenai](sorenai.md) | 119 | 70,000, of these about 5,000 slaves |
 | [Medrenne](medrenne.md) | 100 | 40,000 |
@@ -39,7 +39,7 @@ One person who works in the fields can keep about one hectare, a square of 100 m
 | A house of 5 people, with 2 or 3 workers | 2.5 hectares |
 | A farm village of 500 people | 250 hectares: a strip along the river, 500 m wide and 5 km long |
 | A duke with 4,000 houses in 40 villages | 100 km² |
-| All 2,902 farm villages | About 7,300 km², of 7,600,000 km² of good soil |
+| All 2,911 farm villages | About 7,300 km², of 7,600,000 km² of good soil |
 
 The food of one village in a year:
 

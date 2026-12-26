@@ -43,13 +43,17 @@ These court knights have good armor and no great sword. The [orders](the-knights
 
 ![The arms of Ferrun](../pictures/06-the-places/ferrun.webp "left small")
 
-The duchy at the west cliffs. Good ore lies close to the surface here, and miners came long before the duke. The dust is red, and the hammers do not stop at night. The duke sells the ore to all the orders. If you own a good knife, it probably started here.
+The duchy at the west cliffs. Good ore lies close to the surface here, and miners came long before the duke. The dust is red, and the hammers do not stop at night. The duke sells the ore to all the orders. No other mines are so large. If you own a good knife, it probably started here.
 
 ### Foscar
 
 ![The arms of Foscar](../pictures/06-the-places/foscar.webp "right small")
 
 The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge.
+
+### Rialta
+
+A mining town where a river breaks through the cliffs. The water washed the ore free, so people dig on both banks. The mines belong to the duke of Foscar, and his charcoal burns in the furnaces. Rafts with metal go down to [Malfan](towns-of-the-mere.md#malfan). The duke of Ferrun does not like to hear the name of this town.
 
 ### Coflens
 

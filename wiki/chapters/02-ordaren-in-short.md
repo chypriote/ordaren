@@ -12,7 +12,7 @@ Ten thousand years ago, the magic of the wizards called the huge beasts to the s
 
 Nobody can make a great sword today, and the old ones die. The orders collect white stones, because they believe that these are enough. The [Sorenai](../pages/sorenai.md) pay for this as slaves in the crevices. The stacks of stones can call the beasts again, and nobody knows it.
 
-The Olmiri know how to make the swords. The Sorenai know how to find the stones. The [Ondavan](../pages/ondavan.md) pushed both of them aside. This is the main story.
+The Olmiri know how to make the swords. The Sorenai know how to find the strongest stones. The [Ondavan](../pages/ondavan.md) pushed both of them aside. This is the main story.
 
 ## Pages
 

@@ -11,7 +11,7 @@ aliases: ["Fire school"]
 
 *One of the five sword schools*
 
-![A knight of Ignarun, the first order of fire](../pictures/11-great-swords-schools-and-duels/ignarun-in-action.webp)
+![Between volcanoes and streams of lava, a knight in dark armor with flames on the helmet and the shoulders points a broad, burning sword low in front](../pictures/11-great-swords-schools-and-duels/ignarun-painting.webp)
 
 *A knight of Ignarun, the first order of fire*
 
@@ -31,6 +31,10 @@ The school is called Egn today. Its very old name was Ignarun.
 - **What remains today:** Rituals of courage, and a dance that never stops.
 
 ## More pictures
+
+![Knight of Ignarun in action](../pictures/11-great-swords-schools-and-duels/ignarun-in-action.webp)
+
+*Knight of Ignarun in action*
 
 ![Knight of Ignarun](../pictures/11-great-swords-schools-and-duels/ignarun-knight.webp)
 

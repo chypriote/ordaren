@@ -34,7 +34,7 @@ Use this table when a character speaks. The middle column is what people say.
 | The recruits of the rich orders | They are better, because they wake a sword more easily | The stack of stones near them helps the sword |
 | The Sunari in the cellars of the strongholds | They are dirt | They eat the dust of the stones |
 | The Sorenai | They are few, weak and afraid | There are more than a hundred clans. They hide on purpose. Outsiders know about 20 of their 119 settlements |
-| Why the Sorenai find good stones | The slave hunters know that they can, but not why | As children, they learn to look into a block of salt |
+| Why the Sorenai find the strongest stones | The slave hunters know that they can, but not why | As children, they learn to look into a block of salt |
 | The empty land below the high range | The ground brings bad luck | The beasts came down there |
 | The lost miners in the crevices | A normal monster took them | The huge beasts are down there |
 | Knights of other peoples | All knights were always Ondavan | Olmiri and Sorenai were knights until about 1,100 and 1,200 years ago |
