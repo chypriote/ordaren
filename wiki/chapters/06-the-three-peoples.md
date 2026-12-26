@@ -29,3 +29,4 @@
 - [Ondavan](../pages/ondavan.md)
 - [How many people live there](../pages/how-many-people-live-there.md)
 - [How the peoples live together](../pages/how-the-peoples-live-together.md)
+- [Crime and punishment](../pages/crime-and-punishment.md)

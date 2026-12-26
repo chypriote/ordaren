@@ -33,7 +33,7 @@ You see from the clothes where a person comes from:
 | [Medrenne](medrenne.md) | A short coat of skins, leg wraps and a small hat that is tied under the chin |
 | [Mirova](mirova.md) | Pieces from everywhere, with a red stain at the hem |
 
-A rich robe touches the ground and has a fine pattern. A poor one is short and has a line at the hem, or nothing. A person without a hat is a prisoner.
+A rich robe touches the ground and has a fine pattern. A poor one is short and has a line at the hem, or nothing. A person without a hat is a [prisoner](#crime-and-punishment).
 
 ## The four regions
 
@@ -51,6 +51,14 @@ The Ondavan fight each other more than they fight anybody else. The lords of Tra
 At the Mere, a fight does not stop when the tide turns. It goes on from the rafts. A fighter who stands still in the mud is in danger, because the large fish come back with the water.
 
 Hard metal is expensive, so each land has its own armor. People on the water wear a vest of reeds that floats. In Varagne, small plates are sewn on a coat, and in Neresol, the plates come from the [iron snail](animals-of-the-volcanoes.md#ferluma). The clans of Medrenne wear layers of hard skin. A guard has an iron hat with a wide brim.
+
+## Crime and punishment
+
+There is no written law. A lord, a council, a mill family or a whole clan judges, and decides each time in a new way. For the same theft, one village asks for two harvests of hard work, and the next one asks for three.
+
+Towns lock up a thief for some weeks. Villages send a robber away, and many of these people become bandits. Around the Mere, prisoners dig mud and carry wood, or a lord sells them to a slave caravan. Famous criminals and rebels die in public, and the whole town comes to look.
+
+A rich person pays and goes home. Everybody knows it, and nobody has forgotten it.
 
 ## Money
 
