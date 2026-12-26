@@ -13,4 +13,4 @@ aliases: ["Tendelo"]
 
 ![Tendelo](../pictures/08-all-places/tendelo.webp)
 
-Stilt town on the shore of the [Mere](the-mere.md), 16.3° W, 1.4° S. *Loading rafts.* It is the nearest landing place to the west rim. Carriers put up huts to wait for the high tide. People load rafts, fish and trade. Ore goes down to the water, and food goes up. The lord is under the protection of the duke of [Ferrun](ferrun.md). Name: from “Attendi l’onda”, then Tendelonda: wait for the wave: carriers waited here for the high tide. Key: `Runela`.
+Stilt town on the shore of the [Mere](the-mere.md), 16.3° W, 1.4° S. *Loading rafts.* It is the nearest landing place to the west rim. Carriers put up huts to wait for the high tide. People load rafts, fish and trade. Ore goes down to the water, and food goes up. Two floating paths go to the villages on the islands off the shore. The lord is under the protection of the duke of [Ferrun](ferrun.md). Name: from “Attendi l’onda”, then Tendelonda: wait for the wave: carriers waited here for the high tide. Key: `Runela`.

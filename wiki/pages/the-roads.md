@@ -63,9 +63,10 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - Six more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them.
 - A small path of 800 km goes over the ridges between [Maigel](maigel.md) and [Vauquet](vauquet.md). Carts go around the ridges, 2,580 km.
 - One mountain path is left, from Mondorm to Picendre along the volcanoes.
-- Wooden roads stand on stilts above the mud and join the towns of the Mere.
+- Wooden roads stand on stilts above the mud and join the towns of the Mere. They follow the shore, and they never cross deep water. At high tide, people walk on them and pull rafts of goods with ropes.
+- Floating paths join islands of the Mere that are near each other and often visited. They are tree trunks, tied together. Ropes and stones hold them, so they rise and fall with the tide. Fish swim under them, and one part opens to let rafts pass. One goes from [Porzate](porzate.md) to [Caldrun](caldrun.md), 40 km of it on the water. One goes from [Madrel](madrel.md) to the island beside it, 15 km on the water. Two go from [Tendelo](tendelo.md) to the islands off its shore, 55 and 75 km on the water.
 - The shore path of [Mirova](mirova.md) goes around the small sea at the water, about 1,300 km. Everybody needs it, and nobody owns it.
-- The paths of the [Sorenai](sorenai.md) join their cities in the Dry Sea and go north to Mirova.
+- The paths of the [Sorenai](sorenai.md) join their cities in the Dry Sea and go north to Mirova. One goes south from [Oremul](oremul.md) to the main tank, [Nemuriz](nemuriz.md).
 - Footpaths join the villages, most of all around the Mere and in the farm valleys.
 
 The old word for road is calsone. It became calshon, then shon. The name stands before it. Old roads hide the old word in the name (-cal, -cass, -galz). Some names lost it so completely that people added Shon again. So do not write "the road Secorshon".
