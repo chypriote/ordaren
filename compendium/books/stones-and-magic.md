@@ -23,7 +23,7 @@ Each stone has a core, and the core shines. Its color can be different from the 
 
 ## Where they come from
 
-Miners look for the stones on ropes, above the steam. Anybody can find one. More than half of the miners are [Sorenai](sorenai.md#the-slaves-in-the-crevices), and they are slaves, because nobody else sees so well which stones are the strongest. The others are free miners, and farmers from the Mere whom a lord caught in a war and sold. The easy stones near the paths are gone. So the miners go deeper each year, and more of them do not come back.
+Miners look for the stones on ropes, above the steam. Anybody can find one. More than half of the miners are [Sorenai](sorenai.md#the-slaves-in-the-crevices), and they are slaves, because nobody else sees so well which stones are the strongest. The others are free miners, and war prisoners and criminals from the Mere whom a lord sold. The easy stones near the paths are gone. So the miners go deeper each year, and more of them do not come back.
 
 The stones leave the crevices at [Luscet](varagne.md#luscet), at [Dobeve](galbrond.md#dobeve), and at [Fincrev](medrenne.md#fincrev), where nobody asks questions.
 

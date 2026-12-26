@@ -43,7 +43,7 @@ In the north, a Sorenai hides the face and does not stay long. In an inn, everyb
 
 ## The slaves in the crevices
 
-More than half of the people on the walls of the crevices are Sorenai, caught in the south and sold to a mine. Farmers whom a lord sold hang next to them, and free miners who hope for a good year. The hunters start at [Timpoz](tranelle.md#timpoz) with nets and chains. They go farther each year, stay away longer and come back with fewer people.
+More than half of the people on the walls of the crevices are Sorenai, caught in the south and sold to a mine. Farmers and criminals whom a lord sold hang next to them, and free miners who hope for a good year. The hunters start at [Timpoz](tranelle.md#timpoz) with nets and chains. They go farther each year, stay away longer and come back with fewer people.
 
 Anybody can find a [stone](stones-and-magic.md). But a Sorenai looks into it and knows if it is strong. Nobody else can do it so well, and the hunters do not know why. When fewer Sorenai come, the ropes do not stay empty, but fewer strong stones come up.
 

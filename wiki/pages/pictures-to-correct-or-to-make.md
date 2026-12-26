@@ -20,7 +20,6 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
-- **[Metal school](school-metal.md):** the knight wears the sword of the new arms. Still different: in the pencil drawing, this sword points down.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
@@ -29,6 +28,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ### The clothes of the regions
 - **What it shows:** six Ondavan side by side, each in the style of one region: the water towns, the dry ground around the [Mere](the-mere.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md), [Medrenne](medrenne.md) and [Mirova](mirova.md). The page [What the Ondavan wear](what-the-ondavan-wear.md) describes each one. A second picture can show rich people with patterns.
+- **Where:** on that page.
+
+### The armor of the fighters
+- **What it shows:** a knight of an order, a court knight, a guard of a lord and a farmer at war side by side. A second picture can show the armor of the water towns, [Varagne](varagne-the-cities.md), [Neresol](neresol-the-cities.md), [Medrenne](medrenne-the-clans.md) and [Mirova](tranelle-the-companies-of-mirova.md). The page [What fighters wear](what-fighters-wear.md) describes each one.
 - **Where:** on that page.
 
 ### The second moon
