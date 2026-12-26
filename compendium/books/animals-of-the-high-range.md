@@ -5,7 +5,7 @@ subtitle: "Snow falls on one side, and ash on the other"
 
 ![An Altavel with its sail open](../pictures/drawings/altavel.webp "beside")
 
-The [high range](02-the-lands-and-the-waters.md#the-high-range) is a wall of sharp mountains. Snow falls on the side of the great forest, and ash falls on the north side. Plants grow only where no ash falls: moss, and low bushes with small grey leaves. Most animals here live in a crack, on a cliff or in the air. In the second night it is so cold that nothing large moves.
+The [high range](the-lands.md#the-high-range) is a wall of sharp mountains. Snow falls on the side of the great forest, and ash falls on the north side. Plants grow only where no ash falls: moss, and low bushes with small grey leaves. Most animals here live in a crack, on a cliff or in the air. In the second night it is so cold that nothing large moves.
 
 > "If the wide tracks above the path are fresh, stay here and have another soup."
 > — an innkeeper from Mondorm

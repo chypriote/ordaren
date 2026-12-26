@@ -5,14 +5,14 @@ subtitle: "“Leave a light behind you”"
 
 ![A knight of Ambrast holds up a lantern](../pictures/drawings/ambrast-knight.webp "beside")
 
-Ambrast is one of the eight orders of knights. It guards the northernmost road through the [crevices](02-the-lands-and-the-waters.md#the-crevices), and the quiet road under the trees of the [great forest](02-the-lands-and-the-waters.md#the-great-forest). Shorter roads lead to the farm valleys, so few travellers come this way.
+Ambrast is one of the eight orders of knights. It guards the northernmost road through the [crevices](the-lands.md#the-crevices), and the quiet road under the trees of the [great forest](the-lands.md#the-great-forest). Shorter roads lead to the farm valleys, so few travellers come this way.
 
 | At a glance | |
 | --- | --- |
 | Stronghold | [Donselva](#donselva) |
-| Road today | Rancasson, from the farm valleys to the [Mere](02-the-lands-and-the-waters.md#the-mere) |
+| Road today | Rancasson, from the farm valleys to the [Mere](the-lands.md#the-mere) |
 | Arms | A lit lantern over silver waves, on dark blue |
-| Named after | Ambra, one of the [five heroes](03-what-people-remember.md#the-five-heroes) |
+| Named after | Ambra, one of the [five heroes](history.md#the-five-heroes) |
 
 > "I did not see my own hands. I saw the lantern, and I walked behind it."
 > — a trader who took the forest road once
@@ -35,7 +35,7 @@ A knight wears the lantern on the chest plate too, under a cloak with a hood.
 
 ## One order that became two
 
-About a thousand years ago, there was an order with the name Lirovast. It broke in two. The west part became Ambrast, and the east part became [Tessalorn](07-the-knights-and-the-roads.md#tessalorn). Each one kept half of the old motto. Ambrast says "Leave a light behind you", and Tessalorn says "Leave a road behind you".
+About a thousand years ago, there was an order with the name Lirovast. It broke in two. The west part became Ambrast, and the east part became [Tessalorn](tessalorn.md). Each one kept half of the old motto. Ambrast says "Leave a light behind you", and Tessalorn says "Leave a road behind you".
 
 ## Neighbours in the forest
 
@@ -45,7 +45,7 @@ But Ambrast sells them no metal, and neither does any other order. All the order
 
 ## The road Rancasson
 
-Rancasson starts at [Luscet](06-the-places.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva and continues under the trees to the shore of the Mere.
+Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva and continues under the trees to the shore of the Mere.
 
 ### Luscet
 

@@ -1,6 +1,14 @@
 // Shows the Markdown books in books/. No build: change a book, reload the page.
-// To add a book, put its file in books/ and its name in this list.
-const BOOKS = ['00-ordaren', '01-the-world', '02-the-lands-and-the-waters', '03-what-people-remember', '04-the-three-peoples', 'olmiri', '05-the-regions', '06-the-places', 'towns-of-the-mere', '07-the-knights-and-the-roads', 'ambrast', '08-stones-and-magic', '09-swords-and-schools', '10-stories-for-children', '11-faith-and-customs', '12-plants-and-food', '13-animals', 'animals-of-the-high-range'];
+// To add a page, put its file in books/ and its name in this list.
+const GROUPS = {
+  'The world': ['ordaren', 'the-world', 'the-lands', 'history'],
+  'The peoples': ['ondavan', 'olmiri', 'sorenai'],
+  'The regions': ['tranelle', 'towns-of-the-mere', 'mirova', 'varagne', 'neresol', 'medrenne'],
+  'The knights': ['the-knights', 'severast', 'luctarond', 'belisond', 'tessalorn', 'galbrond', 'quintavorn', 'ambrast', 'nagarast', 'the-roads'],
+  'Magic and customs': ['stones-and-magic', 'swords-and-schools', 'faith-and-customs', 'stories-for-children'],
+  'Plants and animals': ['plants-and-food', 'animals', 'animals-of-the-mere', 'animals-of-the-great-forest', 'animals-of-the-grass', 'animals-of-the-farm-valleys', 'animals-of-the-high-range', 'animals-of-the-volcanoes', 'animals-of-the-ash-waste', 'animals-of-the-crevices', 'animals-of-the-rivers', 'animals-of-the-dry-sea'],
+};
+const BOOKS = Object.values(GROUPS).flat();
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -20,12 +28,12 @@ function inline(text, book) {
 }
 
 // The words after the address of a picture say where it stands and how large it is.
-// A .jpg or a postcard is a painting and gets a painted edge. The rest is cut out, and the text follows its shape.
+// A .jpg, a postcard or a plant is a painting and gets a painted edge. The rest is cut out, and the text follows its shape.
 function picture(m, inEntry, n) {
   const src = esc(m[2]), place = m[3] || (inEntry ? 'right small' : 'wide');
   const tag = (more = '') => `<img src="${src}" alt="${esc(m[1])}" loading="${n ? 'lazy' : 'eager'}"${more}>`, img = tag();
   if (place === 'opener') return `<div class="opener">${img}</div>`;
-  if (/\.jpg$|-postcard/.test(src)) return `<div class="pic painted edge${n % 3}${/\/1[23]-/.test(src) ? ' framed' : ''} ${place}">${img}</div>`;
+  if (/\.jpg$|-postcard|\/12-/.test(src)) return `<div class="pic painted edge${n % 3}${/\/1[23]-/.test(src) ? ' framed' : ''} ${place}">${img}</div>`;
   return tag(` class="pic ${place}"${/-arms/.test(src) ? '' : ` style="shape-outside:url(${src})"`}`);
 }
 
@@ -91,12 +99,15 @@ function parse(id, text) {
   return { id, title: get('title'), subtitle: get('subtitle'), body: body.trim(), parts, first: /!\[[^\]]*\]\(\.\.\/([^)\s]+)/.exec(body)?.[1] };
 }
 
+const grouped = (show) => Object.entries(GROUPS).map(([name, ids]) => `<h2>${name}</h2>${show(ids.map((id) => books.find((b) => b.id === id)))}`).join('');
+
 function menu(current) {
-  $('books').innerHTML = `<ol>${books.map((b) => {
+  const line = (b) => {
     const here = b.id === current;
     const sub = here ? `<ol>${b.parts.filter((p) => p.level === 2).map((p) => `<li><a href="#/${b.id}/${slug(p.title)}">${esc(p.title)}</a></li>`).join('')}</ol>` : '';
     return `<li><a href="#/${b.id}"${here ? ' aria-current="page"' : ''}>${esc(b.title)}</a>${sub}</li>`;
-  }).join('')}</ol>`;
+  };
+  $('books').innerHTML = grouped((list) => `<ol>${list.map(line).join('')}</ol>`);
 }
 
 function search(words) {
@@ -136,7 +147,8 @@ function go() {
   $('books').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false');
   menu(b.id);
   document.title = n > 0 ? `${b.title} · Ordaren` : 'The compendium of Ordaren';
-  const shelf = n <= 0 ? `<ol class="shelf">${books.slice(1).map((x) => `<li><a href="#/${x.id}">${x.first ? `<img src="${esc(x.first)}" alt="" loading="lazy">` : ''}<b>${esc(x.title)}</b><span>${esc(x.subtitle)}</span></a></li>`).join('')}</ol>` : '';
+  const card = (x) => `<li><a href="#/${x.id}">${x.first ? `<img src="${esc(x.first)}" alt="" loading="lazy">` : ''}<b>${esc(x.title)}</b><span>${esc(x.subtitle)}</span></a></li>`;
+  const shelf = n <= 0 ? `<div class="shelves">${grouped((list) => `<ol class="shelf">${list.filter((x) => x !== books[0]).map(card).join('')}</ol>`)}</div>` : '';
   const i = books.indexOf(b), link = (x) => (x ? `<a href="#/${x.id}">${esc(x.title)}</a>` : '<span></span>');
   const { lead, rest } = render(b), top = b.top || '', title = `<div class="title"><h1>${esc(b.title)}</h1><p class="sub">${esc(b.subtitle)}</p></div>`;
   $('page').className = top.includes('"opener"') ? 'has-opener' : '';

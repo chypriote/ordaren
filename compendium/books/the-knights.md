@@ -1,0 +1,118 @@
+---
+title: "The knights"
+subtitle: "Eight orders, a thousand people in armor"
+---
+
+![A knight stands on guard with both hands on the sword](../pictures/drawings/severast-guard.webp "beside")
+
+The visit of a knight is an event. People hear about it days before and come from villages far away. There are eight orders of knights, and all eight together have about a thousand people. They guard the dangerous roads and take a toll for it. Officially, they serve the greater peace of the world.
+
+> "Then the helmet comes off, and the knight asks for soup like anybody else."
+> — an innkeeper from Vassarn
+
+## What they do
+
+A caravan that wants to cross the [crevices](the-lands.md#the-crevices) or pass the [volcanoes](the-lands.md#the-volcanoes) pays an order. The knights walk with it, or they guard the bridges and the inns. A road that is busy and dangerous makes an order rich. A quiet road does not.
+
+No order owns a road. Each one guards parts of several roads, and the orders win and lose these parts all the time. This page tells how it is today.
+
+The orders do not join the wars of the lords. They say that they are above this. They sell metal to everybody except the [Olmiri](olmiri.md) and the [Sorenai](sorenai.md).
+
+## Where they live
+
+All eight main strongholds stand in one long line on the east edge of the crevices. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Some orders have a second stronghold at the volcanoes.
+
+The farm cities in the west allow no stronghold. The orders have only guard houses there, where the roads end.
+
+## How a person becomes a knight
+
+![A knight blocks the way with a raised hand](../pictures/drawings/luctarond-gate.webp "right medium")
+
+Priests from the [schools](swords-and-schools.md#the-schools) travel and look for children with a talent. The others walk to a stronghold and hope.
+
+The orders choose at the [dark noon](the-world.md#the-dark-noon). First come fights with plain swords. The winners may then hold a living sword, in the dark. If it wakes, everybody sees the glow, and the person stays. By tradition, an order takes two people at each dark noon.
+
+Most new knights went to a school first. Its strange rules seem to help.
+
+> "Mine stayed dark. I carry loads now, and I still tell the story."
+> — a carrier from Nocant
+
+## Ranks
+
+- **Recruits** learn the sword, the five [dances](swords-and-schools.md#the-five-dances) and the rules of the order.
+- **Knights** guard the roads and the gates. They carry a sword that stays sharp and has no glow, or a plain one.
+- **Sword bearers** carry a living great sword. Only about one knight in seven does.
+- **The leader** rules for life. When the leader dies, the sword bearers fight for the place, one against one, until somebody gives up.
+
+## Customs that nobody explains
+
+- Before a storm, the knights bury their swords in the ground.
+- They practise signs with their hands for hours, and nobody says a word.
+- In some halls, nobody may wear a ring or a chain.
+- Ask for the reason, and they say: tradition.
+
+## The eight orders
+
+### Severast
+
+![The arms of Severast](../pictures/07-the-knights-and-the-roads/severast-arms.webp "left small")
+
+*"Name the dead"*
+
+[Severast](severast.md) guards two busy ways through the south of the crevices. It says that it is the true heir of the five heroes.
+
+### Luctarond
+
+![The arms of Luctarond](../pictures/07-the-knights-and-the-roads/luctarond-arms.webp "left small")
+
+*"Last through the gate"*
+
+[Luctarond](luctarond.md) holds the richest gate of the world, where the grain of the east comes through.
+
+### Belisond
+
+![The arms of Belisond](../pictures/07-the-knights-and-the-roads/belisond-arms.webp "left small")
+
+*"First across the bridge"*
+
+[Belisond](belisond.md) guards the shortest way through the crevices, over the old bridges.
+
+### Tessalorn
+
+![The arms of Tessalorn](../pictures/07-the-knights-and-the-roads/tessalorn-arms.webp "left small")
+
+*"Leave a road behind you"*
+
+[Tessalorn](tessalorn.md) guards the newest road in the crevices and the road that breaks most often, at the volcanoes.
+
+### Galbrond
+
+![The arms of Galbrond](../pictures/07-the-knights-and-the-roads/galbrond-arms.webp "left small")
+
+*"Joined, we hold"*
+
+[Galbrond](galbrond.md) guards the longest way through the crevices and carries letters.
+
+### Quintavorn
+
+![The arms of Quintavorn](../pictures/07-the-knights-and-the-roads/quintavorn-arms.webp "left small")
+
+*"The weight is ours"*
+
+[Quintavorn](quintavorn.md) guards a quiet road that few caravans use. Towns pay it to come to their festivals.
+
+### Ambrast
+
+![The arms of Ambrast](../pictures/07-the-knights-and-the-roads/ambrast-arms.webp "left small")
+
+*"Leave a light behind you"*
+
+[Ambrast](ambrast.md) guards the road in the north and the dark road under the trees.
+
+### Nagarast
+
+![The arms of Nagarast](../pictures/07-the-knights-and-the-roads/nagarast-arms.webp "left small")
+
+*"Stand in their place"*
+
+[Nagarast](nagarast.md) guards the road to the salt. It also says that it is the true heir of the five heroes.

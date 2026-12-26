@@ -5,7 +5,7 @@ subtitle: "On stilts, between the mud and the water"
 
 ![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
 
-The [Mere](02-the-lands-and-the-waters.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Six stand on the shore, where the rafts meet the roads.
+The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Six stand on the shore, where the rafts meet the roads.
 
 > "When the water turns, I blow the horn, and everybody runs."
 > — a boy from Lumera, on tide watch
@@ -40,13 +40,13 @@ Each of these towns is two towns. The lord, the walls and the stores stand on fi
 
 ![The arms of Selmarc](../pictures/drawings/selmarc-arms.webp "left small")
 
-One of the oldest towns of the shore. Wood from the forest and rafts from the lake met here before there were walls. The old law court of the Mere stands at the top of the town. At the [dark noon](01-the-world.md#the-dark-noon), the lords of all the coast meet in it.
+One of the oldest towns of the shore. Wood from the forest and rafts from the lake met here before there were walls. The old law court of the Mere stands at the top of the town. At the [dark noon](the-world.md#the-dark-noon), the lords of all the coast meet in it.
 
 ### Tagnova
 
 ![The arms of Tagnova](../pictures/06-the-places/tagnova.webp "right small")
 
-The wood harbour. A river brings the trunks from the [great forest](02-the-lands-and-the-waters.md#the-great-forest), and the rafts take them to every town on stilts. The city is young, and its wood is still yellow. Young [Olmiri](olmiri.md) come here to see the world. They do not like what they see in the harbour.
+The wood harbour. A river brings the trunks from the [great forest](the-lands.md#the-great-forest), and the rafts take them to every town on stilts. The city is young, and its wood is still yellow. Young [Olmiri](olmiri.md) come here to see the world. They do not like what they see in the harbour.
 
 ### Maufan
 

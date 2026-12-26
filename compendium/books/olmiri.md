@@ -7,7 +7,7 @@ subtitle: "The people of the great forest"
 
 ![The face of an Olmiri](../pictures/drawings/olmiri-face.webp "right small")
 
-The Olmiri live where the rain almost never stops. Their home is the [great forest](02-the-lands-and-the-waters.md#the-great-forest), under trees so high that the ground is dark at noon. They lived in the north before all other peoples. Today only a few remain, in villages that they call groves, and each grove stands around a sacred tree.
+The Olmiri live where the rain almost never stops. Their home is the [great forest](the-lands.md#the-great-forest), under trees so high that the ground is dark at noon. They lived in the north before all other peoples. Today only a few remain, in villages that they call groves, and each grove stands around a sacred tree.
 
 > "They hold things with their feet. I still look each time."
 > — a cloth seller from Tagnova
@@ -16,13 +16,13 @@ The Olmiri live where the rain almost never stops. Their home is the [great fore
 
 ![An Olmiri with open arms, seen from the front](../pictures/drawings/olmiri-figure.webp "right large")
 
-An adult is about 1.4 m tall and reaches the shoulder of an [Ondavan](04-the-three-peoples.md#ondavan). The body is slim, with brown skin and short, curly hair. The eyes are large and dark, and the ears are large too. The long fingers and toes can grip a branch. Fine fur grows only along the spine and the tail. The tail is as long as the body and gives balance in the trees.
+An adult is about 1.4 m tall and reaches the shoulder of an [Ondavan](ondavan.md). The body is slim, with brown skin and short, curly hair. The eyes are large and dark, and the ears are large too. The long fingers and toes can grip a branch. Fine fur grows only along the spine and the tail. The tail is as long as the body and gives balance in the trees.
 
 Their clothes are short and light, with plates of bark on the chest and the arms.
 
 | At a glance | |
 | --- | --- |
-| Home | The great forest, north of the [Mere](02-the-lands-and-the-waters.md#the-mere) |
+| Home | The great forest, north of the [Mere](the-lands.md#the-mere) |
 | Food | Fruit, and flowers that they know by their smell |
 | Money | None. They give goods for goods |
 | Weapons | Bows, bark blades and poisoned arrows |
@@ -34,7 +34,7 @@ Their clothes are short and light, with plates of bark on the chest and the arms
 
 All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
 
-The main food is the fruit of the [Olmari](12-plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
+The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
 
 The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch, and hold on with their hands, feet and tail. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
 
@@ -42,7 +42,7 @@ The Olmiri do not walk on the ground of the forest. They travel through the tree
 
 ![An Olmalbi, with houses between its roots](../pictures/12-plants-and-food/olmalbi.jpg "right medium")
 
-An [Olmalbi](12-plants-and-food.md#olmalbi) is a giant tree that has become very old. Its bark is white, and its turquoise leaves shine at night. It can be 150 m high, and a whole grove lives between its roots and on its branches. The tree gives no fruit. In the evening, large white [Faleni](13-animals.md#faleni) fly around its light.
+An [Olmalbi](plants-and-food.md#olmalbi) is a giant tree that has become very old. Its bark is white, and its turquoise leaves shine at night. It can be 150 m high, and a whole grove lives between its roots and on its branches. The tree gives no fruit. In the evening, large white [Faleni](animals-of-the-great-forest.md#faleni) fly around its light.
 
 These trees are sacred to the Olmiri, and they fight for them.
 
@@ -50,7 +50,7 @@ These trees are sacred to the Olmiri, and they fight for them.
 
 ![A Seccori hangs from its open sail](../pictures/drawings/seccori.webp "left medium")
 
-The rain is loud, and it makes the [Seccori](13-animals.md#seccori) deaf. When the rain stops, this hunter wakes up and attacks each sound that it hears. So the Olmiri go inside and wait, and they make no sound until the rain comes back.
+The rain is loud, and it makes the [Seccori](animals-of-the-great-forest.md#seccori) deaf. When the rain stops, this hunter wakes up and attacks each sound that it hears. So the Olmiri go inside and wait, and they make no sound until the rain comes back.
 
 > "When it stops, we are inside, and nobody even coughs."
 > — a young Olmiri from Fermafoi
@@ -68,15 +68,15 @@ Every ten years, all the Tassur leave their groves and meet. The apprentices the
 
 ![A Scorzi eats the bark of a young tree](../pictures/drawings/scorzi.webp "right small")
 
-Everyone in a grove learns to fight. The knight orders sell the Olmiri no metal, so they cut armor and blades from the bark of the [Corazzi](12-plants-and-food.md#corazzi), which is as hard and sharp as metal. Their arrows carry the poison of the [Ranili](13-animals.md#ranili). They fight only against outsiders, and only for their trees.
+Everyone in a grove learns to fight. The knight orders sell the Olmiri no metal, so they cut armor and blades from the bark of the [Corazzi](plants-and-food.md#corazzi), which is as hard and sharp as metal. Their arrows carry the poison of the [Ranili](animals-of-the-great-forest.md#ranili). They fight only against outsiders, and only for their trees.
 
-They also hunt the [Scorzi](13-animals.md#scorzi), but not for meat. It eats the bark of a young tree all around, and then the tree dies.
+They also hunt the [Scorzi](animals-of-the-great-forest.md#scorzi), but not for meat. It eats the bark of a young tree all around, and then the tree dies.
 
 ## Olmiri in the towns
 
 ![Shade flowers, with their blue-black seeds](../pictures/12-plants-and-food/velluri.jpg "left medium")
 
-Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](12-plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
+Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
 
 ## The groves that strangers know
 
@@ -86,10 +86,10 @@ Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world,
 
 ![Fermafoi, above its wet valley](../pictures/06-the-places/fermafoi.jpg "wide")
 
-Fermafoi stands on a slope above a wet valley, between copper flowers. It is the grove closest to the [Ondavan](04-the-three-peoples.md#ondavan). Young Ondavan walk there to listen to the Tassur, and young Olmiri leave from there to see the world. The grove does not agree if these visits are good for it.
+Fermafoi stands on a slope above a wet valley, between copper flowers. It is the grove closest to the [Ondavan](ondavan.md). Young Ondavan walk there to listen to the Tassur, and young Olmiri leave from there to see the world. The grove does not agree if these visits are good for it.
 
 ### Tornasel
 
 ![Tornasel by day](../pictures/06-the-places/tornasel.jpg "wide")
 
-Tornasel stands alone in the grass, far to the east. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The wood cutters of [Lirost](06-the-places.md#lirost) come nearer each year.
+Tornasel stands alone in the grass, far to the east. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.
