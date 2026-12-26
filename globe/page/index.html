@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Globe of Ordaren</title>
+<meta name="claude:search" content="A geographic map of the whole world of Ordaren at true scale: a globe that you can turn, and a flat map with true areas. Relief, rivers, lakes, forest, crevices, volcanoes, lava, Dry Sea, ash waste and south ice, with cities, fortresses, knight roads, distances in kilometres, coordinates and heights. World map, atlas, planet, satellite view, fantasy geography.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Grenze+Gotisch:wght@500;600&display=swap">
+<style>
+:root{--bg:#10161a;--pan:#192126;--ink:#ece5d3;--soft:#a9aea6;--line:#3b474c;--water:#8cc3c9;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}#lab{touch-action:none;cursor:grab;outline:none}#lab.drag{cursor:grabbing}#lab.hit{cursor:pointer}#lab:focus-visible{outline:2px solid var(--water);outline-offset:-4px}
+button{font:inherit;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 15px;cursor:pointer}button:hover{background:#24303a}button:focus-visible{outline:2px solid var(--water);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#head{position:fixed;left:24px;top:18px;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 14px var(--bg)}h1{font:600 40px/1 "Grenze Gotisch","Old English Text MT",serif;margin:0}
+#tools{position:fixed;right:20px;top:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0;border-left:0}
+#zoom{position:fixed;right:20px;bottom:24px;display:grid;gap:8px;justify-items:end}#zoom .z{width:48px;height:48px;padding:0;font-size:24px}
+#foot{position:fixed;left:24px;bottom:22px;pointer-events:none;font-size:16px;text-shadow:0 0 4px var(--bg),0 0 10px var(--bg);font-variant-numeric:tabular-nums}#bar{height:7px;border:1.5px solid var(--ink);border-top:0;margin:2px 0 4px}
+.pan{position:fixed;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:18px 20px;overflow:auto;overscroll-behavior:contain}
+#card{left:24px;top:84px;width:340px;max-height:calc(100% - 200px)}#list{right:20px;top:76px;width:330px;max-height:calc(100% - 100px)}
+.pan h2{font:600 32px/1.05 "Grenze Gotisch",serif;margin:0 40px 2px 0}.pan h3{font:600 22px/1.2 "Grenze Gotisch",serif;margin:20px 0 4px}#list h3:first-child{margin-top:0}.kind{color:var(--soft);margin:0 0 10px}.pan p{margin:0 0 10px}
+.x{position:absolute;right:8px;top:8px;border:0;background:none;width:44px;padding:0;font-size:22px}
+dl{margin:12px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+#list button.r{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:9px 0;text-align:start;align-items:baseline}#list button.r span{color:var(--soft);font-size:15px;text-align:end}
+ul{padding-left:18px;margin:4px 0 10px}
+@media(max-width:700px){#head{left:16px;top:14px}h1{font-size:28px}#tools{right:10px;top:12px;gap:5px;flex-wrap:nowrap}#tools button{padding:0 9px;font-size:16px}#zoom{right:12px;bottom:calc(16px + env(safe-area-inset-bottom))}#foot{left:16px;bottom:18px}
+#card{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:44%}#list{left:8px;right:8px;width:auto;top:66px;max-height:calc(100% - 74px)}.card #zoom,.card #foot{display:none}}
+</style></head><body>
+<canvas id="gl"></canvas><canvas id="lab" tabindex="0" role="application" aria-label="Map of Ordaren. Drag to turn, scroll or pinch to zoom. Arrow keys turn, plus and minus zoom. All places are also in the Places list."></canvas>
+<header id="head"><h1>Ordaren</h1></header>
+<div id="tools"><div class="seg" role="group" aria-label="View"><button id="mg" aria-pressed="true">Globe</button><button id="mf" aria-pressed="false">Flat</button></div><button id="open" aria-expanded="false">Places</button><button id="about" aria-expanded="false">About</button></div>
+<div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button id="all">Whole world</button></div>
+<div id="foot"><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
+<section id="card" class="pan" hidden aria-live="polite"></section><section id="list" class="pan" hidden></section>
+<script src="data.js"></script><script src="globe.js"></script></body></html>

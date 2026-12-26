@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, neresol]
+aliases: ["Bandur"]
+---
+
+# Bandur
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Neresol: volcano side](neresol-volcano-side.md)
+
+*Farm city*
+
+![Coat of arms](../pictures/08-all-places/bandur.webp)
+
+*Coat of arms*
+
+Farm city, 83° E, 21° N. *Farming and trade.* The first settlers who crossed the volcano pass found good black soil here, at the edge of the old lava. Most people farm. The others bake, build, forge and trade. Caravans stop here before the pass. Name: from “Pan duro”, then Banduro: hard bread, for the caravans. Key: `Orzello`.

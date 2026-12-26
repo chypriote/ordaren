@@ -1,0 +1,14 @@
+---
+kind: place
+status: decided
+tags: [place, neresol]
+aliases: ["Bangald"]
+---
+
+# Bangald
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Neresol: smaller towns](neresol-smaller-towns.md)
+
+*Town below the volcanoes*
+
+Town below the volcanoes, 75.6° E, 34° N. *Farming and inns.* Warm springs keep the ground free of frost, between the forest and the volcanoes. Travellers rested here before the pass. People farm small fields, keep inns and work for the caravans. Name: from “Bagni caldi”, then Bangaldi: warm baths. Key: `Fumara`.

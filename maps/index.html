@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Map of Ordaren</title>
+<meta name="claude:search" content="A zoomable fantasy map of Ordaren, drawn in ink and water colour on old parchment. Zoom out to see the whole world, or zoom in to find towns, fortresses, roads with travellers, animals and huge beasts. Tap a place to read about it, or search the list of places. Also an interactive world map, atlas, cartography or lore explorer, like an online street map for an invented world.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f1e3bf;--ink:#33210f;--soft:#6a4d2c;--line:#a98955;--red:#8f2418}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#2c2018;color:var(--ink);font:400 17px/1.45 "Alegreya Sans",Optima,Candara,sans-serif;overscroll-behavior:none}
+#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block;outline:none}#map.drag{cursor:grabbing}#map.hit{cursor:pointer}
+#edge{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 12px rgba(74,42,14,.5),inset 0 0 14px 3px rgba(50,26,8,.55);border:5px solid #4a3018;outline:1.5px solid #4a3018;outline-offset:-11px}
+h1,h2,h3{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:600;line-height:1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;min-width:44px;min-height:44px;padding:0 12px;cursor:pointer;font-weight:500}
+button:hover{background:#fff3d2}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#title{position:fixed;left:24px;top:22px;padding:9px 20px 10px;background:var(--paper);border:1.5px solid var(--ink);box-shadow:0 0 0 4px var(--paper),0 0 0 5.5px var(--ink),0 5px 14px rgba(40,20,5,.4)}
+#title h1{font-size:38px}#here{font:italic 17px/1.2 "IM Fell English",Georgia,serif;margin:2px 0 0;color:var(--soft)}
+#tools{position:fixed;right:22px;top:20px;display:flex;gap:8px}#zoom{position:fixed;right:22px;bottom:24px;display:grid;gap:8px;justify-items:end}#zoom .z{width:46px;height:46px;padding:0;font-size:25px;line-height:1}
+.pan{position:fixed;background:var(--paper);border:1.5px solid var(--ink);box-shadow:0 8px 26px rgba(40,20,5,.5);overflow-y:auto;overscroll-behavior:contain;z-index:3}
+.pan[hidden]{display:none}
+#card{left:24px;top:132px;bottom:auto;max-height:calc(100% - 160px);width:348px;padding:18px 20px 20px}
+#card h2{font-size:35px;padding-right:44px}#card .k{font:italic 18px/1.3 "IM Fell English",Georgia,serif;color:var(--soft);margin:5px 0 10px}#card p{margin:0 0 10px}#card img.p{display:block;width:100%;height:auto;margin:0 0 12px;border:1px solid var(--line)}
+#card .arms{display:grid;grid-template-columns:76px 1fr;gap:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}#card .arms img{width:76px;height:auto}#card h3{font-size:25px;margin-bottom:4px}#card .m{font:italic 18px/1.3 "IM Fell English",Georgia,serif}
+#card dl{margin:0;display:grid;gap:7px}#card dt{font-weight:700}#card dd{margin:0}#card .n{color:var(--soft);font-size:15px;margin:12px 0 0}
+.x{position:absolute;right:10px;top:10px;padding:0;font-size:24px;line-height:1;border:0;background:none}
+#list{right:22px;top:76px;width:330px;max-height:calc(100% - 100px);padding:14px 16px}
+#q{width:100%;height:46px;font-size:17px;padding:0 12px;background:#fff8e3;border:1.5px solid var(--ink);border-radius:3px}
+#sw{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 4px}#sw label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}#sw input{width:19px;height:19px;accent-color:var(--red);margin:0}
+#res h3{font-size:24px;margin:14px 0 4px}#res button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;text-align:start;border:0;border-bottom:1px solid #d3bd8b;border-radius:0;padding:8px 2px;background:none}#res button:hover{background:#fbefcc}#res span{color:var(--soft);font-size:15px;text-align:end}
+#hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:3px;pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100% - 190px);text-align:center}
+@media(max-width:700px){#title{left:16px;top:16px;padding:6px 13px 7px}#title h1{font-size:28px}#here{font-size:15px;max-width:40vw}#tools{right:14px;top:14px}#zoom{right:14px;bottom:18px}
+#edge{border-width:3px;outline-offset:-7px;box-shadow:inset 0 0 50px 4px rgba(74,42,14,.45)}
+#card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%;padding:14px 16px}#card img.p{width:42%;float:right;margin:0 0 8px 12px}#card h2{font-size:30px}#card .arms,#card dl{clear:both}
+#list{left:8px;right:8px;top:66px;width:auto;max-height:calc(100% - 76px)}#hint{left:14px;transform:none;bottom:18px;max-width:200px;font-size:16px;text-align:start}.card #zoom{display:none}}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+</style></head><body>
+<canvas id="map" tabindex="0" role="application" aria-label="Map of Ordaren. Drag to move, scroll or pinch to zoom, arrow keys to move, plus and minus to zoom. All places are also in the Places list."></canvas>
+<div id="edge"></div>
+<header id="title"><h1>Ordaren</h1><p id="here" aria-live="polite">The whole world</p></header>
+<div id="tools"><button id="open" aria-expanded="false" aria-controls="list">Places</button></div>
+<div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button id="all">Whole world</button></div>
+<section id="card" class="pan" hidden aria-label="About this place"></section>
+<section id="list" class="pan" hidden aria-label="Places"><input id="q" type="search" placeholder="Search places, animals, beasts" aria-label="Search places, animals and beasts"><div id="sw"><label><input type="checkbox" id="sa" checked>Animals</label><label><input type="checkbox" id="sb" checked>Huge beasts</label><label><input type="checkbox" id="sr" checked>Road names</label></div><div id="res"></div></section>
+<div id="hint">Zoom in to explore. Tap a place to read about it.</div>
+<script src="data.js"></script><script src="places.js"></script><script src="glyphs.js"></script><script src="terrain.js"></script><script src="app.js"></script>
+</body></html>

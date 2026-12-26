@@ -1,0 +1,128 @@
+# 15. Animals
+
+[All chapters](../README.md)
+
+107 animals, all accepted. The [Gambrosa](../pages/gambrosa.md) and the [Benibine](../pages/benibine.md) are one animal, the red shrimp, with a name in each of its two lands. So there are 108 entries. The code after the size is the code of the animal in the files.
+
+## Pages
+
+- [How to read an entry](../pages/how-to-read-an-entry.md)
+- [How life works](../pages/how-life-works.md)
+- [The Mere](../pages/the-mere-3.md)
+  - [Morvena](../pages/morvena.md): serpent fish
+  - [Ardel](../pages/ardel.md): tide-line fisher
+  - [Segarn](../pages/segarn.md): reed mower
+  - [Girel](../pages/girel.md): circler
+  - [Lamin](../pages/lamin.md): deep fish
+  - [Pozzin](../pages/pozzin.md): pool keeper
+  - [Tarlin](../pages/tarlin.md): stilt borer
+  - [Raspel](../pages/raspel.md): stilt cleaner
+  - [Luzen](../pages/luzen.md): light worm
+  - [Lontavel](../pages/lontavel.md): far sail
+  - [Pendavel](../pages/pendavel.md): roof hanger
+  - [Unzavel](../pages/unzavel.md): drowner
+  - [Melmet](../pages/melmet.md): silt shrimp
+  - [Lavossa](../pages/lavossa.md): bone washer
+  - [Setara](../pages/setara.md): water caller
+  - [Zanzel](../pages/zanzel.md): mud fly
+  - [Remol](../pages/remol.md): reed rower
+- [The great forest](../pages/the-great-forest-3.md)
+  - [Ramori](../pages/ramori.md): hanging grazer
+  - [Scorzi](../pages/scorzi.md): bark ringer
+  - [Semeri](../pages/semeri.md): seed carrier
+  - [Stelvi](../pages/stelvi.md): tumbler
+  - [Manivi](../pages/manivi.md): closing hand
+  - [Ranili](../pages/ranili.md): pool jumper
+  - [Venessi](../pages/venessi.md): poison ribbon
+  - [Vociri](../pages/vociri.md): voice thief
+  - [Tessuli](../pages/tessuli.md): leaf weaver
+  - [Faleni](../pages/faleni.md): pollen wing
+  - [Seccori](../pages/seccori.md): dry-hour hunter
+  - [Boccuri](../pages/boccuri.md): under-mouth
+  - [Filandri](../pages/filandri.md): thread floater
+  - [Fossari](../pages/fossari.md): grave digger
+- [The grassland and the old low range](../pages/the-grassland-and-the-old-low-range-2.md)
+  - [Dormel](../pages/dormel.md): standing sleeper
+  - [Levren](../pages/levren.md): long chaser
+  - [Rompasso](../pages/rompasso.md): mound breaker
+  - [Spinarda](../pages/spinarda.md): spine back
+  - [Formigo](../pages/formigo.md): mound builder
+  - [Saltin](../pages/saltin.md): leaper
+  - [Piovetta](../pages/piovetta.md): rain floater
+  - [Sparvin](../pages/sparvin.md): top catcher
+  - [Fiamavel](../pages/fiamavel.md): fire carrier
+  - [Pascol](../pages/pascol.md): plain grazer
+- [The farmlands](../pages/the-farmlands-2.md)
+  - [Aratol](../pages/aratol.md): soil turner
+  - [Aratin](../pages/aratin.md): root puller
+  - [Vesparo](../pages/vesparo.md): pollen stinger
+  - [Granel](../pages/granel.md): grain beetle
+  - [Polvin](../pages/polvin.md): dust blower
+  - [Ladrin](../pages/ladrin.md): seed thief
+  - [Lampavel](../pages/lampavel.md): lamp hunter
+  - [Lombrin](../pages/lombrin.md): field worm
+  - [Mascel](../pages/mascel.md): jaw listener
+- [The high range](../pages/the-high-range-2.md)
+  - [Camozel](../pages/camozel.md): ledge leaper
+  - [Valangor](../pages/valangor.md): slide maker
+  - [Cenerin](../pages/cenerin.md): ash sleeper
+  - [Nastrel](../pages/nastrel.md): crack ribbon
+  - [Rubinel](../pages/rubinel.md): red snow mite
+  - [Ossavel](../pages/ossavel.md): bone dropper
+  - [Nidel](../pages/nidel.md): crack nester
+  - [Altavel](../pages/altavel.md): great sail
+  - [Triocco](../pages/triocco.md): three-eye
+- [The volcanoes, lava fields and crater lakes](../pages/the-volcanoes-lava-fields-and-crater-lakes-2.md)
+  - [Pedrasso](../pages/pedrasso.md): stone foot
+  - [Caldorso](../pages/caldorso.md): heat hunter
+  - [Patinel](../pages/patinel.md): acid skater
+  - [Ferluma](../pages/ferluma.md): iron snail
+  - [Vaporin](../pages/vaporin.md): steam jumper
+  - [Volcavel](../pages/volcavel.md): smoke sail
+  - [Lanterel](../pages/lanterel.md): ember floater
+  - [Forbizo](../pages/forbizo.md): fern cutter
+  - [Zolfin](../pages/zolfin.md): vent fly
+- [The ash waste](../pages/the-ash-waste-3.md)
+  - [Urm](../pages/urm.md): pale tunneler
+  - [Sivur](../pages/sivur.md): ash sifter
+  - [Zarn](../pages/zarn.md): lightning caller
+  - [Dorv](../pages/dorv.md): tunnel closer
+  - [Issen](../pages/issen.md): glass beetle
+  - [Lumm](../pages/lumm.md): glow drifter
+  - [Azarn](../pages/azarn.md): storm sail
+  - [Razur](../pages/razur.md): flash hunter
+  - [Nizz](../pages/nizz.md): web cutter
+- [The crevices and the rift lakes](../pages/the-crevices-and-the-rift-lakes-2.md)
+  - [Togerai](../pages/togerai.md): splinter back
+  - [Narimei](../pages/narimei.md): hummer
+  - [Noborai](../pages/noborai.md): lake climber
+  - [Iwanoe](../pages/iwanoe.md): stone shell
+  - [Sunari](../pages/sunari.md): stone mite
+  - [Sarane](../pages/sarane.md): wall cleaner
+  - [Yubine](../pages/yubine.md): hot shrimp
+  - [Itoramo](../pages/itoramo.md): rope spinner
+  - [Chirine](../pages/chirine.md): click rower
+  - [Shuname](../pages/shuname.md): comb
+  - [Baimorei](../pages/baimorei.md): pale lake fish
+  - [Mogine](../pages/mogine.md): pool fly
+- [The river, the small sea and the old ruins](../pages/the-river-the-small-sea-and-the-old-ruins-2.md)
+  - [Morvalba](../pages/morvalba.md): pale serpent fish
+  - [Salvasco](../pages/salvasco.md): salt grazer
+  - [Visaro](../pages/visaro.md): face copier
+  - [Rovinel](../pages/rovinel.md): ruin gatherer
+  - [Gambrosa](../pages/gambrosa.md): red shrimp
+  - [Fiumel](../pages/fiumel.md): river runner
+  - [Cantavel](../pages/cantavel.md): singing sail
+  - [Tufavel](../pages/tufavel.md): wall diver
+  - [Pulzet](../pages/pulzet.md): river louse
+- [The Dry Sea](../pages/the-dry-sea-3.md)
+  - [Ashirane](../pages/ashirane.md): step follower
+  - [Michirune](../pages/michirune.md): plant walker
+  - [Matsuroi](../pages/matsuroi.md): thirst follower
+  - [Dajimo](../pages/dajimo.md): work digger
+  - [Benibine](../pages/benibine.md): red shrimp
+  - [Angarei](../pages/angarei.md): mist beetle
+  - [Asarumi](../pages/asarumi.md): crust runner
+  - [Seolmire](../pages/seolmire.md): meltwater rower
+  - [Binganai](../pages/binganai.md): cold diver
+  - [Shiomine](../pages/shiomine.md): salt scraper

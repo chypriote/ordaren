@@ -1,0 +1,119 @@
+# 8. All places
+
+[All chapters](../README.md)
+
+Each entry gives the kind of place, the position, the main work, why people settled there, what they do today, and where the name comes from. No town has a special skill.
+
+## Pages
+
+- [Tranelle: islands of the Mere](../pages/tranelle-islands-of-the-mere.md)
+  - [Lumera](../pages/lumera.md): Stilt town on an island of the Mere
+  - [Madrel](../pages/madrel.md): Stilt town on an island of the Mere
+  - [Porzate](../pages/porzate.md): Stilt town on an island of the Mere
+- [Tranelle: the coast of the Mere](../pages/tranelle-the-coast-of-the-mere.md)
+  - [Selmarc](../pages/selmarc.md): City on the shore of the Mere
+  - [Maufan](../pages/maufan.md): Stilt town on the shore of the Mere
+  - [Tendelo](../pages/tendelo.md): Stilt town on the shore of the Mere
+  - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
+  - [Caudrun](../pages/caudrun.md): Stilt town on the shore of the Mere
+  - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
+- [Tranelle: duchies](../pages/tranelle-duchies.md)
+  - [Ferrun](../pages/ferrun.md): Duchy at the west rim
+  - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
+  - [Coflens](../pages/coflens.md): Duchy on the river Lorn
+  - [Narmay](../pages/narmay.md): Duchy at the river Vell
+- [Tranelle: counties, and Vednar, which is free](../pages/tranelle-counties-and-vednar-which-is-free.md)
+  - [Valmor](../pages/valmor.md): County
+  - [Vassarn](../pages/vassarn.md): County at the ford of the river Sarn
+  - [Timpoz](../pages/timpoz.md): County at the red hills
+  - [Lirost](../pages/lirost.md): County on the river Lorn
+  - [Graddon](../pages/graddon.md): County on the lava steps
+  - [Vednar](../pages/vednar.md): Free town in the old lava
+- [Mirova](../pages/mirova-2.md)
+  - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
+  - [Piassut](../pages/piassut.md): City on the shore of Mirova
+- [Varagne: west valleys](../pages/varagne-west-valleys.md)
+  - [Benarve](../pages/benarve.md): Farm city
+  - [Campouvre](../pages/campouvre.md): Farm city
+  - [Vauquet](../pages/vauquet.md): Farm city, last seat of the kings
+  - [Luscet](../pages/luscet.md): Farm city at the north door of the crevices
+  - [Maigel](../pages/maigel.md): Farm city in the deep valley
+- [Varagne: great lake](../pages/varagne-great-lake.md)
+  - [Solvano](../pages/solvano.md): Farm city on the great lake
+  - [Durrive](../pages/durrive.md): Farm city between two rivers
+  - [Labrig](../pages/labrig.md): Farm city on the south lake
+- [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
+  - [Permol](../pages/permol.md): Town on the old shield
+  - [Centelay](../pages/centelay.md): Town in the fold hills
+  - [Tabuis](../pages/tabuis.md): Town at the west forest
+  - [Grassaut](../pages/grassaut.md): Town at the great falls
+  - [Cantermon](../pages/cantermon.md): Town at the far range
+  - [Cadorle](../pages/cadorle.md): Town at the pass
+- [Neresol: volcano side](../pages/neresol-volcano-side.md)
+  - [Bandur](../pages/bandur.md): Farm city
+  - [Zommar](../pages/zommar.md): Farm city
+  - [Galzot](../pages/galzot.md): Farm city on old, cold lava ground
+- [Neresol: east valleys](../pages/neresol-east-valleys.md)
+  - [Girest](../pages/girest.md): Farm city
+  - [Ruvalda](../pages/ruvalda.md): Farm city
+  - [Mezzau](../pages/mezzau.md): Farm city on the long lakes
+  - [Bevvig](../pages/bevvig.md): Farm city at the last springs
+- [Neresol: smaller towns](../pages/neresol-smaller-towns.md)
+  - [Bangald](../pages/bangald.md): Town below the volcanoes
+  - [Vannot](../pages/vannot.md): Town at the last wells
+  - [Vorbort](../pages/vorbort.md): Town before the gate
+  - [Gadolz](../pages/gadolz.md): Town in the salt basin
+- [Medrenne](../pages/medrenne-2.md)
+  - [Fierpel](../pages/fierpel.md): Market town
+  - [Barlegne](../pages/barlegne.md): Fortified trading outpost where two rivers meet
+  - [Fincrev](../pages/fincrev.md): Fortified trading outpost at the west end of the crevices
+- [Ruins of Estevarre](../pages/ruins-of-estevarre.md)
+  - [Mirasol](../pages/mirasol.md): Ruin of Estevarre, the fallen kingdom
+  - [Murvec](../pages/murvec.md): Ruin of Estevarre, the fallen kingdom
+  - [Mespont](../pages/mespont.md): Ruin of Estevarre, the fallen kingdom
+  - [Nienfer](../pages/nienfer.md): Ruin of Estevarre, the fallen kingdom
+  - [Tarras](../pages/tarras.md): Ruin of Estevarre, the fallen kingdom
+  - [Vensenc](../pages/vensenc.md): Ruin of Estevarre, the fallen kingdom
+- [Main strongholds of the orders, from north to south](../pages/main-strongholds-of-the-orders-from-north-to-south.md)
+  - [Donselva](../pages/donselva.md): Main stronghold of Ambrast
+  - [Montrem](../pages/montrem.md): Main stronghold of Tessalorn
+  - [Torlamp](../pages/torlamp.md): Main stronghold of Belisond
+  - [Falsariva](../pages/falsariva.md): Main stronghold of Luctarond
+  - [Dobeve](../pages/dobeve.md): Main stronghold of Galbrond
+  - [Trepass](../pages/trepass.md): Main stronghold of Severast
+  - [Passavent](../pages/passavent.md): Main stronghold of Quintavorn
+  - [Soffisal](../pages/soffisal.md): Main stronghold of Dolmarast
+- [Strongholds at the volcanoes](../pages/strongholds-at-the-volcanoes.md)
+  - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
+  - [Picendre](../pages/picendre.md): East stronghold of Galbrond
+  - [Lacaten](../pages/lacaten.md): East stronghold of Luctarond
+  - [Colsass](../pages/colsass.md): East stronghold of Severast
+- [Settlements and outposts of the orders](../pages/settlements-and-outposts-of-the-orders.md)
+  - [Nocant](../pages/nocant.md): Settlement of Severast
+  - [Catrovie](../pages/catrovie.md): Settlement of Severast
+  - [Salpian](../pages/salpian.md): Settlement of Belisond
+  - [Bonripos](../pages/bonripos.md): Settlement of Quintavorn
+  - [Vosperse](../pages/vosperse.md): Settlement of Ambrast
+  - [Porsenza](../pages/porsenza.md): Settlement of Dolmarast
+  - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
+  - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
+- [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
+  - [Umbraprim](../pages/umbraprim.md): Enclave of the Olmiri
+  - [Pluvisem](../pages/pluvisem.md): Enclave of the Olmiri
+  - [Acolinoi](../pages/acolinoi.md): Enclave of the Olmiri
+  - [Tornasel](../pages/tornasel.md): Enclave of the Olmiri
+  - [Fermafoi](../pages/fermafoi.md): Enclave of the Olmiri
+  - [Nebianova](../pages/nebianova.md): Enclave of the Olmiri
+- [Places of the Sorenai](../pages/places-of-the-sorenai.md)
+  - [Nemuriz](../pages/nemuriz.md): Main tank of the Sorenai
+  - [Sorenamai](../pages/sorenamai.md): Ruined city
+  - [Mamenoga](../pages/mamenoga.md): Settlement of the Sorenai
+  - [Nunosemi](../pages/nunosemi.md): Settlement of the Sorenai
+  - [Baitegan](../pages/baitegan.md): Settlement of the Sorenai
+  - [Modorumi](../pages/modorumi.md): Town of the Sorenai at Mirova
+  - [Anganato](../pages/anganato.md): Small city of the Sorenai in a dead harbour
+  - [Shionate](../pages/shionate.md): Small city of the Sorenai at the salt flat
+  - [Oremul](../pages/oremul.md): Small city of the Sorenai on a meltwater river
+  - [Meonangi](../pages/meonangi.md): Village of the Sorenai at two salt lakes
+  - [Benisho](../pages/benisho.md): Village of the Sorenai on a meltwater river
+  - [Mizubari](../pages/mizubari.md): Village of the Sorenai below the south ice

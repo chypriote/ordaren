@@ -1,0 +1,32 @@
+# Globe of Ordaren
+To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `maps/places.js` and the list `places-names.json`, which is not in this repository. The scripts look for both below `/mnt/project-files/`.
+
+`page/` is the published page. `build/` makes it (Python 3 with numpy, numba, scipy, Pillow; Node for places.js).
+
+Run in a scratch folder `gw/` next to a folder `g3/` that holds a copy of `page/`:
+1. `python3 step1.py 4096 5` : terrain and water, writes base4096.npz (3 min)
+2. `python3 final.py rivers`, then `python3 places.py` : rivers, places, roads
+3. `python3 final.py t 0,0 1,0 ...` : 32 ground pictures (x 0-7, y 0-3), 40 s each, into raw/
+4. `python3 pack.py data pics` : writes data.js, height.png and t/ into ../g3
+
+Places and texts come from /mnt/project-files/map/places.js. Texts of the lands and of About are in pack.py.
+`node gi.js` and `node g.js` test the page on port 8125.
+
+Version 2 (2026-12-25): lands with causes, new and moved places, roads in stages, villages. run.sh does steps 2 (part) to 4. Positions, roads and place texts: places.py. History behind it: the doc in /channel_private/world-history.md.
+
+Version 3 (2026-12-25): the world is 20,000 km around (before: 30,000). In world.py, RK is the real number of km in one degree; KM = 83.33 is only an inner unit. Use at least 2048 for step1.py: 1024 fails.
+Fields come from soil and nearness to water (step1.py). New lands: far range, salt basin, old shield, fold hills. towns.py holds the life of each town. places.py also makes inns, villages, footpaths, mountain paths and crevice paths. run.sh makes everything; pk.log ends with END.
+
+Settlements (2026-12-25, wish of Nico): people.py runs after places.py. It gives each piece of land a value (water, food, danger, history, market) and puts inns, villages, camps and footpaths only where people have a reason to live. Barren land stays empty.
+
+Empty land (wish of Nico): people.py also writes cause.npy, one cause for each piece of empty land (list in the file). pack.py puts it in the low 3 bits of blue in height.png, and globe.js shows it as "Why nobody lives here". empty.py draws the empty areas as a check (em.png).
+
+Version 4 (2026-12-25): the crevices have a west arm (world.py, armla). Order: step1.py 4096 5, final.py rivers, endlakes.py, final.py rivers, dry.py, places.py, people.py, 32 tiles, pack.py data pics.
+
+Version 5 (2026-12-25): each order has a stronghold on the east edge of the crevices and holds a way through them (places.py, edge()). Outposts in the crevices are kind 11 (people.py). Pelora and Cavara are type 'post'.
+
+Version 6 (2026-12-25): fallen kingdom. 5 farm cities, 5 volcano towns, 6 ruins (type 'fall').
+
+Names: places.py and towns.py keep the first spelling (Bonavo) as the key. build/patois.py replaces it with the accepted name from /mnt/project-files/names/places-names.json when pack.py writes data.js.
+
+Ladrashon (accepted 2026-12-26): build/ladrashon.json holds the line and the text; places.py adds it to the roads. A road can have a text "d", which its card shows. Two outposts (kind 11) on it are added by hand in places.json.

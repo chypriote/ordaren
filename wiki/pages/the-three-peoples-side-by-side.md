@@ -1,0 +1,28 @@
+---
+kind: section
+status: decided
+tags: [the-three-peoples]
+aliases: ["The three peoples side by side"]
+---
+
+# The three peoples side by side
+
+[Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
+
+![The three peoples side by side](../pictures/06-the-three-peoples/three-peoples-heights.webp)
+
+| | [Olmiri](olmiri.md) | [Ondavan](ondavan.md) | [Sorenai](sorenai.md) |
+| --- | --- | --- | --- |
+| Also called in old notes | Forest people | Tide people | Salt people (do not use) |
+| Name from | Olmo, the elm | Onda, a wave | [Sorenamai](sorenamai.md), their ruined city |
+| Height | 1.4 m | 1.5 to 1.9 m | 1.9 m |
+| Skin | Brown skin, fine fur only on the spine and the tail | Short brown, grey or russet fur on neck, shoulders, back and forearms, thick mane | Scales, sand to pale grey, large on the back and small on the face |
+| Head | Large dark eyes, large ears, short curly hair | Human face without fur | Narrow eyes, flat nose that can close, small earholes, pink throat, no hair |
+| Hands and feet | Long fingers and toes that grip | Broad feet | Rough palms, short thick claws |
+| Tail | As long as the body | Some people have a short one | None |
+| Clothes | Short, light, bark plates | Long robes, wide hats | Hooded cloaks with the symbol of the clan, rings with name and clan |
+| Where | Six groves in the great forest | Everywhere else | Dry Sea, and [Mirova](mirova.md) |
+| Food | Fruit of the [Olmari](olmari.md), safe [Velluri](velluri.md) | Grain, leaves, roots, petals, water moss, a little fish | [Mamerai](mamerai.md), [Marumizai](marumizai.md), [Benibine](benibine.md) |
+| Metal | None. Bark of the [Corazzi](corazzi.md) | Hard metal from the crater rims | Their own, lighter and softer |
+
+One word serves for one person and for many. There are no plain humans and no fourth people. Use Nico's facts here where a picture shows something else.

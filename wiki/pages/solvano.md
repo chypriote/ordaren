@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, varagne]
+aliases: ["Solvano"]
+---
+
+# Solvano
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md)
+
+*Farm city on the great lake*
+
+![Coat of arms](../pictures/08-all-places/solvano.webp)
+
+*Coat of arms*
+
+Farm city on the great lake, 155.8° W, 0.6° N. *Farming and trade.* Many rivers end in the great lake, so grain came here on the water. Farmers from all sides of the lake met here, and Estevar became the first king here. People farm the lake shore, mill grain, fish and trade. The halls of Estevarre are much too large for them. Name: from “Sul vano”, then Sulvano: on the hollow: the basin where all rivers end. Kept: too many old contracts carry it.

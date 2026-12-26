@@ -1,0 +1,18 @@
+---
+kind: place
+status: decided
+tags: [place, neresol]
+aliases: ["Bevvig"]
+---
+
+# Bevvig
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Neresol: east valleys](neresol-east-valleys.md)
+
+*Farm city at the last springs*
+
+![Coat of arms](../pictures/08-all-places/bevvig.webp)
+
+*Coat of arms*
+
+Farm city at the last springs, 121° E, 28.4° N. *Farming and trade.* Strong springs come out of the ground here. The land behind it is dry until the far range. People farm near the springs. Caravans stop for water and food. Name: from “Bevi qui”, then Bevigui: drink here: the last strong springs. Key: `Fontaro`.

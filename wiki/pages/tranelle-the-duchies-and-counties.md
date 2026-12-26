@@ -1,0 +1,19 @@
+---
+kind: section
+status: decided
+tags: [the-regions-of-the-ondavan]
+aliases: ["Tranelle: the duchies and counties"]
+---
+
+# Tranelle: the duchies and counties
+
+[Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
+
+On firm ground, at the crater rims and the rivers, stand the great duchies and counties. Each one is a petty kingdom, and these are the most feudal places of the world.
+
+- **Duchies and counties.** The four duchies are the strongest. [Lirost](lirost.md) and [Graddon](graddon.md) stand close together, so they fight for the land between them. [Vednar](vednar.md) is free, because it is out of reach for all of them.
+- **Land for service.** A lord gives land to a knight, and the knight fights for the lord. Farmers work the land, and each house sends one person to war.
+- **Knights of the court.** They swear to a lord, and they do not use great swords. The knights of the orders do not take part in these petty wars, because they see themselves as above them.
+- **War after the harvest.** The lords lead huge wars for the land around the [Mere](the-mere.md). The farmers are the army, so a war starts after a harvest and stops when the fields need them. With two harvests, there are two times for war each year. A duke has about 4,000 fighters.
+- **Friends and traitors.** The lords make alliances and betray each other. There are no rules for it, because nobody could enforce them.
+- **Hostages and ransom.** A captured noble is sold back for Astrel, the best money, or kept as a hostage. So nobles seldom die in these wars, but farmers do.

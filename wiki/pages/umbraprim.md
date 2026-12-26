@@ -1,0 +1,16 @@
+---
+kind: place
+status: decided
+tags: [place, olmiri]
+aliases: ["Umbraprim"]
+---
+
+# Umbraprim
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Groves of the Olmiri](groves-of-the-olmiri.md)
+
+*Enclave of the Olmiri*
+
+![Umbraprim](../pictures/08-all-places/umbraprim.jpg)
+
+Enclave of the [Olmiri](olmiri.md), 14° W, 32° N. *Life of a grove.* It is the oldest grove. The tree is older than the long war, and its people have never moved. People hunt, gather, make what they need, and care for the tree. The shade flowers here are deep blue. Name: from “Umbra prima”: first shade: the oldest tree. Key: `Umbri`.
