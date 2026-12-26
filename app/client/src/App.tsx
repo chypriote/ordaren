@@ -462,7 +462,7 @@ function PageView({ slug, go, nav, ws }: { slug: string; go: (v: View) => void; 
   const backs = backlinks(page.slug).filter((p) => p.slug !== page.parent);
   const pinned = ws.pins.includes(page.slug);
   const picture = ws.pictures.find((p) => p.pageSlug === page.slug);
-  const showSlot = page.kind !== "section" || Boolean(picture);
+  const showSlot = page.kind !== "section" || Boolean(picture) || Boolean(page.pictureUrl);
 
   return (
     <article>
