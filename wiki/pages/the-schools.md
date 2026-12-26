@@ -14,6 +14,7 @@ aliases: ["The schools", "Borlesan", "Lesigna", "Dulsaran", "Losferd", "Turlezon
 - A person who attends a school and follows its traditions builds affinity. The orders pay the schools with stones for the altars.
 - The priests of the schools changed the names of the two heroes who were not [Ondavan](ondavan.md). [Severast](severast.md) and [Dolmarast](dolmarast.md) each say that they are the true heir, and the schools do not judge between them. This quarrel does not change politics.
 - The old books still explain how to cast magic. The cabal knows this and hides it. The same books hold the true names of the beasts, but the priests do not know what they mean.
+- These five branches are houses that teach. They are not the [five sword schools](the-five-schools.md), which are ways to fight.
 - The five branches are Borlesan (wood), Lesigna (fire), Dulsaran (earth), Losferd (metal) and Turlezon (water). The names come from the old word *lesoran*, a house where one person reads aloud and the others repeat, joined with the old name of the element. Nobody hears it in the names today.
 
 | Element | First words | Then | Today |
