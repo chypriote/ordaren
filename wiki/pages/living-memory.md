@@ -11,55 +11,109 @@ aliases: ["Living memory"]
 
 *From 170 years ago to today*
 
-## The great shaking (170 to 100 years ago)
+The [timeline](timeline-of-ordaren.md) shows all ages and events.
 
-About 120 years ago, the ground of [Neresol](neresol-the-villages.md) moved for days, and lava covered many villages. The people fled to the cities. The noble families kept their grain and waited for a better price. The bourgeois opened their stores and their furnaces. When the crowd broke the gates of the nobles, the bourgeois made the peace: the people with a house in the city would choose the council and the mayor, every five years. The nobles kept their land. They have tried to buy the elections since the first one.
+## A warlord takes the land of the Oruneshi
 
-The same shaking closed the road Zengalz for years. [Tessalorn](tessalorn.md) spent its money on stones and ropes, and it never became rich again. The caravans went south on Orshon, through the gate of [Luctarond](luctarond.md). [Severast](severast.md) saw this and bought the wells of [Colsass](colsass.md). So two rich orders now stand on one road, and each one wants all of it.
-
-### Children without land
+*140 years ago · [Sorenai](sorenai.md)*
 
 In [Tranelle](tranelle-the-towns-on-the-water.md), the first child of a lord gets everything. The other children learned to fight and got nothing. Some of them went south, to take land from people whom no order would protect. About 140 years ago, one of them took the lava field of the clan [Oruneshi](oruneshi.md), and the slave hunters took the people who were left.
 
-### The reed cutters take weapons
+## The great shaking
 
-The trade had made some families very rich, and they showed it with meat on the table. Meat needs the spice from the reeds of [Mirova](mirova.md). When the price went up, thieves came for each harvest. The reed cutters bought weapons, and after some years the weapons paid better than the reeds. They are the Scannari, the oldest company of Mirova.
+*120 years ago · [Neresol](neresol-the-villages.md)*
 
-### Walls at the end of the crevices
+About 120 years ago, the ground of [Neresol](neresol-the-villages.md) moved for days, and lava covered many villages. The people fled to the cities. The noble families kept their grain and waited for a better price. The bourgeois opened their stores and their furnaces. When the crowd broke the gates of the nobles, the bourgeois made the peace: the people with a house in the city would choose the council and the mayor, every five years. The nobles kept their land. They have tried to buy the elections since the first one.
 
-A miner who finds a white stone hides it, because an order would take it. No order stands at the west end of the crevices, so these stones went there. The traders built walls against bandits at [Fincrev](fincrev.md), and later at [Barlegne](barlegne.md). No clan of [Medrenne](medrenne.md) wanted another clan to own these places. So nobody owns them, and most of the houses stay empty between the markets.
+![Old drawing: the Tremor, a beast like a mountain with a shell, walks through a burning village](../pictures/12-the-seven-huge-beasts/domurdom.webp)
+
+*The Tremor ([Domurdom](domurdom.md)).*
 
 **What nobody knows:** It was not only an earthquake. The Tremor passed.
 
 **Still there today:** In Neresol, the election of the mayor is a great event, and each noble family tries to place its own people.
 
-## The good years end (100 to 30 years ago)
+## Severast buys the wells of Colsass
 
-**The soil of Varagne is tired.** For generations, farmers had used stones to take harvest after harvest, and gave the ground no rest. Now they learned that the fields gave almost nothing without stones. The help had become a need.
+*120 years ago · knight orders*
 
-**The coins become thin.** The easy stones were gone, so the price went up. People cut their Venross coins thinner to pay it. This is why most people in [Varagne](varagne-the-villages.md) pay with yellow Megre now, and see a red Sanc only for a large buy.
+The same shaking closed the road Zengalz for years. [Tessalorn](tessalorn.md) spent its money on stones and ropes, and it never became rich again. The caravans went south on Orshon, through the gate of [Luctarond](luctarond.md). [Severast](severast.md) saw this and bought the wells of [Colsass](colsass.md). So two rich orders now stand on one road, and each one wants all of it.
 
-**The leagues break.** The cities of Varagne tried to buy stones together. Each time, one city made its own deal with an order, and the league was dead. An order needs no army to keep the west weak.
+## The reed cutters take weapons
 
-**The small wars become huge.** Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners back to pay for the next war.
+*170 to 100 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
 
-**The caravans leave Quintavorn.** Severast opened its second way through the south of the crevices. It goes to the same town as Vasolson and is closer to the Mere. In ten years, almost no caravan paid [Quintavorn](quintavorn.md) anymore. Now its knights appear at festivals for money.
+The trade had made some families very rich, and they showed it with meat on the table. Meat needs the spice from the reeds of [Mirova](mirova.md). When the price went up, thieves came for each harvest. The reed cutters bought weapons, and after some years the weapons paid better than the reeds. They are the Scannari, the oldest company of Mirova.
 
-**The Dolaqua leave Timpoz.** Slave hunters had made [Timpoz](timpoz.md) their base, and some old families did not want to live with them. They left, took the small wells on the path to Mirova and learned to defend them.
+## Walls at the end of the crevices
 
-## What the old people saw (the last 30 years)
+*170 to 100 years ago · [Medrenne](medrenne.md)*
 
-**The wars for the two rivers.** [Narmay](narmay.md) and [Coflens](coflens.md) fought three wars in twenty years for the fields between the Vell and the Lorn. The border is where it was. After the first war, both dukes had spent their Astrel on ransom, so they did not pay their soldiers. The soldiers took their weapons and went down the Vell to Mirova. They are the Senzasa now.
+A miner who finds a white stone hides it, because an order would take it. No order stands at the west end of the crevices, so these stones went there. The traders built walls against bandits at [Fincrev](fincrev.md), and later at [Barlegne](barlegne.md). No clan of [Medrenne](medrenne.md) wanted another clan to own these places. So nobody owns them, and most of the houses stay empty between the markets.
 
-**The hunters go too far.** The clans near the north edge of the Dry Sea are well hidden now, and the towns at the old volcanoes defend themselves. So the slave hunters go deeper into the Dry Sea, stay away longer and come back with fewer people. Some do not come back.
+## The soil of Varagne is tired
 
-**The mines go too deep.** The good stones near the paths are gone. The miners go down to places where nobody went before, and more of them disappear.
+*100 to 30 years ago · [Varagne](varagne-the-villages.md)*
 
-**The east asks questions.** The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the strongholds in the west. This is how orders broke before.
+For generations, farmers had used stones to take harvest after harvest, and gave the ground no rest. Now they learned that the fields gave almost nothing without stones. The help had become a need.
 
-**What nobody knows:** People blame normal monsters for the lost miners. In truth, the huge beasts are down there.
+## The coins become thin
 
-## A world under pressure (today)
+*100 to 30 years ago · [Varagne](varagne-the-villages.md)*
+
+The easy stones were gone, so the price went up. People cut their Venross coins thinner to pay it. This is why most people in [Varagne](varagne-the-villages.md) pay with yellow Megre now, and see a red Sanc only for a large buy.
+
+## The leagues break
+
+*100 to 30 years ago · [Varagne](varagne-the-villages.md)*
+
+The cities of Varagne tried to buy stones together. Each time, one city made its own deal with an order, and the league was dead. An order needs no army to keep the west weak.
+
+## The small wars become huge
+
+*100 to 30 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
+
+Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners back to pay for the next war.
+
+## The caravans leave Quintavorn
+
+*100 to 30 years ago · knight orders*
+
+Severast opened its second way through the south of the crevices. It goes to the same town as Vasolson and is closer to the Mere. In ten years, almost no caravan paid [Quintavorn](quintavorn.md) anymore. Now its knights appear at festivals for money.
+
+## The Dolaqua leave Timpoz
+
+*100 to 30 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
+
+Slave hunters had made [Timpoz](timpoz.md) their base, and some old families did not want to live with them. They left, took the small wells on the path to Mirova and learned to defend them.
+
+## The wars for the two rivers
+
+*The last 30 years · [Tranelle](tranelle-the-towns-on-the-water.md)*
+
+[Narmay](narmay.md) and [Coflens](coflens.md) fought three wars in twenty years for the fields between the Vell and the Lorn. The border is where it was. After the first war, both dukes had spent their Astrel on ransom, so they did not pay their soldiers. The soldiers took their weapons and went down the Vell to Mirova. They are the Senzasa now.
+
+## The hunters go too far
+
+*The last 30 years · [Sorenai](sorenai.md)*
+
+The clans near the north edge of the Dry Sea are well hidden now, and the towns at the old volcanoes defend themselves. So the slave hunters go deeper into the Dry Sea, stay away longer and come back with fewer people. Some do not come back.
+
+## The mines go too deep
+
+*The last 30 years · wizards and beasts*
+
+The good stones near the paths are gone. The miners go down to places where nobody went before, and more of them disappear. People blame normal monsters. In truth, the huge beasts are down there.
+
+## The east asks questions
+
+*The last 30 years · knight orders*
+
+The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the strongholds in the west. This is how orders broke before.
+
+## Six things press on this world
+
+*Today · the whole world*
 
 Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [Sorenai](sorenai.md) as slaves, and the wood cutters come nearer to the [Olmiri](olmiri.md). Six things press on this world:
 
@@ -72,7 +126,7 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 **What nobody knows:** The stacks can draw the huge beasts out of their lands. The wizards once made the same mistake.
 
-### Who holds the land
+## Who holds the land today
 
 **Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md) and [Graddon](graddon.md) are counties. [Vednar](vednar.md) is free, because it is out of reach. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
 

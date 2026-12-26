@@ -11,10 +11,10 @@ aliases: ["Tranelle: the companies of Mirova"]
 
 [Mirova](mirova.md) is a small salt sea without law. The knights of the orders are busy with the trade roads, so nobody keeps order here.
 
-- **Senzasa** ("without a home", soldiers who got no pay). North-west shore, at the mouth of the Vell.
-- **Scannari** (the reed cutters, the oldest company). North-east shore, near [Piassut](piassut.md).
-- **Dolaqua** ("sweet water", they hold the small wells). East shore, toward [Timpoz](timpoz.md).
-- **Malisti** ("not welcome", outlaws). South-west shore.
+- **Senzasa** (from “senza casa”, without a home: soldiers who got no pay). North-west shore, at the mouth of the Vell.
+- **Scannari** (from “canna”, reed: the reed cutters, the oldest company). North-east shore, near [Piassut](piassut.md).
+- **Dolaqua** (from “dolce acqua”, sweet water: they hold the small wells). East shore, toward [Timpoz](timpoz.md).
+- **Malisti** (from “malvisti”, not welcome: outlaws). South-west shore.
 - **Companies rule.** Companies of fighters move around the sea and rule it. They are not families. When a leader dies in combat or in a duel, another fighter takes the place. Some people then run away, to a different place or a different company.
 - **Mercenaries and outlaws.** People come to Mirova to sell their weapons, or because no other town lets them in.
 - **Towns of rest.** [Ovarim](ovarim.md) and Piassut are like towns of pirates, without a real leader. Everybody needs a place to rest and be safe, so the companies do not try to take them.

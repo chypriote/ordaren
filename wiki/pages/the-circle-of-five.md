@@ -9,6 +9,10 @@ aliases: ["The circle of five"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
+![The circle of the five elements: wood feeds fire, fire feeds earth, earth feeds metal, metal feeds water, water feeds wood](../pictures/11-great-swords-schools-and-duels/the-circle-of-five.svg)
+
+*Thick lines: each element feeds the next one. Thin lines: each element beats another one.*
+
 ## Each one feeds the next
 
 In the world, and then in the body of the fighter.

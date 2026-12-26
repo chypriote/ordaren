@@ -9,11 +9,11 @@ aliases: ["The accents"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-| Region | What happens to a word |
-| --- | --- |
-| [Tranelle](tranelle-the-towns-on-the-water.md) | Slow speech. A long word loses its start or its middle |
-| [Varagne](varagne-the-villages.md) | The weak vowels go. An "l" before another sound becomes "u" |
-| [Neresol](neresol-the-villages.md) | Hard sounds become soft: c is g, t is d, p is b, s is z |
-| [Medrenne](medrenne.md) | Weak vowels go. A hard sound becomes soft only between two vowels |
+| Region | What happens to a word | Example |
+| --- | --- | --- |
+| [Tranelle](tranelle-the-towns-on-the-water.md) | Slow speech. A long word loses its start or its middle | “Wait for the wave” became [Tendelo](tendelo.md) |
+| [Varagne](varagne-the-villages.md) | The weak vowels go. An "l" before another sound becomes "u" | “Quiet valley” became [Vauquet](vauquet.md) |
+| [Neresol](neresol-the-villages.md) | Hard sounds become soft: c is g, t is d, p is b, s is z | “Hard bread” became [Bandur](bandur.md) |
+| [Medrenne](medrenne.md) | Weak vowels go. A hard sound becomes soft only between two vowels | “Never came back” became Medrenne |
 
-An accent changes the sounds inside a word. It is never one ending for all names. All [Ondavan](ondavan.md) understand each other.
+An accent changes the sounds inside a word. It is never one ending for all names. At the borders, people speak both ways. All [Ondavan](ondavan.md) understand each other.

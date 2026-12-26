@@ -19,7 +19,7 @@ These rules come from Nico. Follow them in all new work.
 6. Keep only details that matter to the world today. Think in very long times: a custom must be able to live for thousands of years.
 7. Do not state an assumption as a fact, also not inside a question. Mark each new idea as a proposal. Do not turn a remark of Nico into a stricter rule.
 8. Give something concrete, with one recommendation. Put a long list in one file.
-9. When a fact changes, change every page that states it. Each subject has its own illustrated page. The atlas has only the main ideas and links.
+9. When a fact changes, change every page that states it. Each subject has its own illustrated page.
 10. Nico makes the pictures. When asked, write a handoff that says what each thing looks like and where it lives. When pictures arrive, put them on the page of their subject and report what does not agree with the facts.
 11. Do not use Figma in the cloud. The Figma app on Nico's own computer is allowed.
 12. Do not make the parchment map again until the full map is final.
