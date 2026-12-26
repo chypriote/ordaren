@@ -1,0 +1,29 @@
+# Ordaren
+
+This repository is a fantasy world, written in Markdown, and the source of truth for it. [README.md](README.md) says what each folder is and who may read it. Nico owns the world and decides what is true in it.
+
+## Before you write
+
+- **Anything about the world:** read [Nico's working rules](wiki/pages/working-rules-with-nico.md) and the [status marks](wiki/pages/status-marks.md). Then read the page of your subject and every page that links to it.
+- **A new idea:** check the [rejected ideas](wiki/pages/rejected-by-nico-do-not-propose-again.md) and the [open points](wiki/pages/open-points.md). Mark it `(proposal)` until Nico accepts it.
+- **A name:** follow the [rules for names](wiki/pages/rules-for-names.md), and search the wiki for names that sound close to it.
+- **The compendium:** follow "How to write for the compendium" in [README.md](README.md).
+- **A page, a link or a picture:** [wiki/README.md](wiki/README.md) and [compendium/README.md](compendium/README.md) show how to write them.
+
+## When a fact changes
+
+1. Change its page in `wiki/`, then every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
+2. Change the compendium if an ordinary person there would notice.
+3. Tell Nico if the globe or the parchment map now shows something else.
+4. Check that every link and picture in the changed files leads to a file, and every `#part` to a heading.
+
+## How to write
+
+Use Simplified Technical English: short sentences, common words, active voice, and one word for one thing. Write what is true today. Leave out how the text was made and what it said before.
+
+## Limits
+
+- **`compendium/` goes online when it reaches `main`.** Before you commit there, compare the text and the file names with the list of secrets in [README.md](README.md). Look at each picture too: the postcard of the glass trees shows the legs of a huge beast.
+- **Nico makes the pictures.** When one is missing, describe what it must show and where the thing lives.
+- **`maps/` stays as it is** until Nico says that the full map is final. `world/` starts when Nico asks for it.
+- **Work in a branch and open a pull request.** Nico merges it.
