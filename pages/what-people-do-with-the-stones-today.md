@@ -23,9 +23,9 @@ A ground stone gives all its magic at once, and then it is empty. No sword is ne
 - **Tired soil:** Amber stone makes it good again.
 - **Dirty water:** Blue stone makes it clean.
 
-#### The orders, the churches and the danger
+#### The orders, the schools and the danger
 
 - **The orders:** They want to make new great swords, and they fail. They believe that they need a white core, so they keep every white stone from their roads. In truth, any color can become a sword. They miss the sacred wood and the knowledge of the [[Olmiri]].
-- **The churches:** They use stones for their altars. The orders pay them with stones, because the churches teach the young knights.
-- **The danger of the stacks:** The orders and the churches keep more and more stones in one place. So much magic together can draw the huge beasts, but nobody knows this.
+- **The schools:** Their priests use stones for the altars. The orders pay them with stones, because the schools teach the children who become knights.
+- **The danger of the stacks:** The orders and the schools keep more and more stones in one place. So much magic together can draw the huge beasts, but nobody knows this.
 - **Amulets:** In the west, people wear a stone for luck, for example a green one for a good harvest. But a whole stone does nothing without a sword around it. Only the priests know this.

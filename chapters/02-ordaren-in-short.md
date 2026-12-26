@@ -10,7 +10,7 @@ Three peoples live there, and there are no plain humans. The **Olmiri** are the 
 
 All magic starts in the storms of the north. It ends as stones on the walls of the crevices, and in the oldest trees. A great sword joins such a stone with the wood of a sacred tree.
 
-Ten thousand years ago, the magic of the wizards called seven huge beasts to the south. Orders of knights were made to stop them. The wizards then stopped their magic in secret, the beasts stopped coming, and everybody forgot the reason. The knights now guard trade roads and take tolls. Their traditions are old rules to survive a beast, and nobody knows it.
+Ten thousand years ago, the magic of the wizards called the huge beasts to the south. Orders of knights were made to stop them. The wizards then stopped their magic in secret, the beasts stopped coming, and everybody forgot the reason. The knights now guard trade roads and take tolls. Their traditions are old rules to survive a beast, and nobody knows it.
 
 Nobody can make a great sword today, and the old ones die. The orders collect white stones, because they believe that these are enough. The [[Sorenai]] pay for this as slaves in the crevices. The stacks of stones can call the beasts again, and nobody knows it.
 

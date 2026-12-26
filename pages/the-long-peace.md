@@ -12,7 +12,7 @@ tags: [history]
 
 #### The first book of the orders (1,000 years ago)
 
-The churches wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [[Mondorm]], became [[Tessalorn]] and built [[Montrem]], only 370 km from [[Donselva]], the stronghold of its sister order [[Ambrast]].
+The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [[Mondorm]], became [[Tessalorn]] and built [[Montrem]], only 370 km from [[Donselva]], the stronghold of its sister order [[Ambrast]].
 
 The book also tells the story of the [[Cindeval]]. Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [[Olmiri]], who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Doromaru became Dolmar.
 
@@ -42,7 +42,7 @@ Before the peace, the orders had about 400 living great swords. Today they have 
 
 ##### The rush for stones
 
-The orders wanted new swords, but nobody knew how to make one. The books of the churches said only that the best swords had a white stone. So each order started to collect white stones, and still does. The churches took stones for their altars as pay for the teaching of young knights.
+The orders wanted new swords, but nobody knew how to make one. The books of the schools said only that the best swords had a white stone. So each order started to collect white stones, and still does. The schools took stones for their altars as pay for the teaching of young knights.
 
 For one white stone, miners bring up hundreds of colored ones. The orders sold those to [[Varagne]] for almost nothing. The harvests became larger than in the time of the kings, the grain went east, and the roads through the crevices were full. The orders that were strong on the short and busy roads became rich. The others did not.
 
@@ -52,13 +52,13 @@ Until then, some clans still came to [[Porsenza]] to sell salt and their light m
 
 **What the orders miss:** A white core only makes a sword stronger. A new sword also needs the wood of a sacred tree and the knowledge of the Olmiri.
 
-**What nobody knows:** The churches and the knights have kept their stones in one place for 300 years. These stacks can call the huge beasts, as the schools once did.
+**What nobody knows:** The schools and the knights have kept their stones in one place for 300 years. These stacks can call the huge beasts, as the schools once did.
 
 **Still there today:** In the south, the old towers of Dolmarast look at an empty road.
 
 #### The closed [[Mere]] (230 to 170 years ago)
 
-About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to the basin below Sorenamai, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day.
+About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to [[Nemuriz]], the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day.
 
 At the Mere, cheap grain from Varagne had fed the shores for two generations. There were more people, more stilts and more rafts than ever, but not more fish. The lords of the coast sent their fighters to take the deep places from the fishing families.
 

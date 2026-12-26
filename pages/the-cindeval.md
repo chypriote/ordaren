@@ -19,4 +19,4 @@ Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place
 | Ambarui | [[Olmiri]] | Metal | Ambra | [[Ambrast]] |
 | Galbren | Ondavan | Water | Galbren | [[Galbrond]] |
 
-The element of a hero says nothing about the people or the order. Which beast they killed is (open).
+The element of a hero says nothing about the people or the order. They killed the Weight ([[Orgomur]]).

@@ -38,11 +38,11 @@ The strongholds at the volcanoes were very far from the crevices, and this is ho
 
 #### [[The Cindeval]] (4,900 to 4,000 years ago)
 
-Only one group ever killed a beast. They were five knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
+Only one group ever killed a beast. It was the eighth of the huge beasts, the Weight (true name [[Orgomur]]). The five were knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
 
 Three of them were [[Ondavan]]: Severo, Belisa and Galbren. Ambarui was an Olmiri, and Doromaru was a [[Sorenai]]. They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Doromaru fire, Belisa earth, Ambarui metal and Galbren water.
 
-They killed the beast on the land west of the Mere, on its way from the crevices. Pilgrims came to see the place, and a city grew around it: [[Valmor]]. Later, five orders took the names of the heroes. They are [[Severast]], Belisond, [[Galbrond]], [[Ambrast]] and [[Dolmarast]].
+They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [[Valmor]]. It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies deep below the market, and nobody knows it. Later, five orders took the names of the heroes. They are [[Severast]], Belisond, [[Galbrond]], [[Ambrast]] and [[Dolmarast]].
 
 **What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
 
@@ -56,7 +56,8 @@ They kept only the exercises and called them traditions, because the world still
 
 Only the most powerful wizards knew the reason, and they kept it jealously. Over time, it was lost. This one decision explains much of today:
 
-- The schools became churches, and the priests do not know what their traditions are for.
+- The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
+- The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.
 - No Ondavan can make a great sword.
 - The wizards who did not obey had to hide, and the last ones still do.
 - The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.

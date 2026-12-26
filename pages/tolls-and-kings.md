@@ -57,6 +57,8 @@ Most of the first names are forgotten. These are the names that farmers and cara
 
 #### After the kingdom (1,600 to 1,000 years ago)
 
+**[[Luctarond]] opened Ladrashon.** When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. Luctarond opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at [[Falsariva]], 770 m lower than [[Torlamp]]. In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
+
 **Varagne kept the form of Estevarre.** There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and carries its own food. And the cities have different needs, so they do not want the same laws.
 
 **Medrenne got its people.** Only hunters and wood cutters lived in this cold land. When Estevarre broke, the soldiers of Murvec and the diggers of Nienfer had no pay and no food for the way home, so they stayed. Carriers from [[Neresol]] came over the pass and married into their families. In [[Varagne]], people said that the soldiers “never came back”, and this became the name of the land. In the first hard winters, they all needed the same few fields. Their clans still remember who took which field.

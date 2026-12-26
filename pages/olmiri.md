@@ -27,8 +27,9 @@ All groves share one culture. A person from one grove feels at home in every oth
 - **Everyone can fight.** Everyone goes through martial training and can take up arms. The groves never fight each other, and they respect their differences. They fight only outsiders, to protect their trees.
 - **The Tassur.** The Tassur are old, wise druids. They take a few apprentices and give them their knowledge. A grove can have several, but one is the main Tassur. When this one dies, the others choose the next. If none is left, the gathering sends one.
 - **Magic of growth.** The magic of a Tassur comes from the living tree, so it needs no stone. It does what wood does: roots close a path, a branch becomes a bridge, a cut in the bark heals. Far from the tree, it is soon empty.
+- **The names of the beasts.** Only the Tassur still know the true names of the huge beasts.
 - **The secret of the swords.** Only the Tassur still know how to make a great sword. Each apprentice learns it as a warning, because each sword cost a sacred tree.
-- **The gathering.** Every ten years, all living Tassur meet at one of the groves. They share what they know and decide what to do next. The place changes each time, so that the long walk does not always fall on the same people.
+- **The gathering.** Every ten years, all living Tassur meet at one of the groves. They share what they know and decide what to do next. The place changes each time, so that the long walk does not always fall on the same people. The sky tells the place: at the dark noon, the Tassur look for the wandering star that stands closest to the giant.
 - **One dark noon to the next.** The Tassur leave at one dark noon and meet at the next, half a year later. All groves see it on the same day, so nobody has to send a message. The gathering lasts about five long days, or 20 of our days.
 - **Who stays.** The apprentices guard the groves alone until the Tassur return. For many, this is the first real test.
 

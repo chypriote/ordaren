@@ -16,7 +16,7 @@ No land has everything, so goods move all the time. Almost no trader goes the wh
 | Metal | Crater rims | Everywhere | Only the craters have hard metal |
 | Wood | Great forest, by raft | The Mere, then the farmlands | Borers eat the stilts, and the farmlands have only small trees |
 | Charcoal | Burned land west of the Mere | The smiths on the rims | Dead roots burn hotter than fresh wood |
-| Stones | Crevices | Knights, churches, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |
+| Stones | Crevices | Knights, schools, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |
 | Spices | Great forest and [[Mirova]] | The very rich | Meat needs a spice and a stone |
 | [[Sorenai]] slaves | Dry Sea | Crevices | They are the best at finding stones |
 

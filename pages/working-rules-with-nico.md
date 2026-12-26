@@ -22,4 +22,4 @@ These rules come from Nico. Follow them in all new work.
 10. Nico makes the pictures. When asked, write a handoff that says what each thing looks like and where it lives. When pictures arrive, put them on the page of their subject and report what does not agree with the facts.
 11. Do not use Figma in the cloud. The Figma app on Nico's own computer is allowed.
 12. Do not make the parchment map again until the full map is final.
-13. Nico wanted to define the world before any choice about how to show it (3D, 2D or video). That choice still waits.
+13. Nico wanted to define the world before any choice about how to show it. The final form is now decided (Chapter 18). Do not build anything until Nico says so.

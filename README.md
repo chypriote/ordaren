@@ -17,11 +17,11 @@ The repo root is the content; all code and configuration lives in
 `app/`:
 
 ```
-pages/            399 subject pages, one .md file each (the canon)
+pages/            405 subject pages, one .md file each (the canon)
 chapters/         19 chapter files: title, order, and the chapter intro
 pictures/         picture files named from page front matter
-ordaren-handoff.md  the original handoff the pages were split from
-                  (kept as the source document; no longer parsed)
+ordaren-handoff.md  the handoff the pages were split from, brought up to
+                  date with the pages on 26 December 2026 (not parsed)
 README.md         this file
 app/              the application and its configuration
   client/src/       the wiki UI (shared by the Space and the local site)

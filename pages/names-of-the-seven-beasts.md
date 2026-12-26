@@ -17,3 +17,4 @@ tags: [names-rules-and-meanings]
 | Mirage | [[Amuruma]] | The same from both sides, like a reflection |
 | Drifter | [[Eolur]] | A long breath of air |
 | Tremor | [[Domurdom]] | A drum: DOM, ur, DOM |
+| Weight (dead) | [[Orgomur]] | |

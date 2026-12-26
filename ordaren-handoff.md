@@ -1,6 +1,6 @@
 # Ordaren: full handoff of the world
 
-State of 25 December 2026. This one file holds the whole world of Ordaren. A person or an AI that knows nothing about the project can continue the work with it.
+State of 26 December 2026. This one file holds the whole world of Ordaren. A person or an AI that knows nothing about the project can continue the work with it.
 
 Nico is the author and decides what is true. Most texts come from the pages of the project, where Nico accepted the facts.
 
@@ -59,7 +59,7 @@ These rules come from Nico. Follow them in all new work.
 10. Nico makes the pictures. When asked, write a handoff that says what each thing looks like and where it lives. When pictures arrive, put them on the page of their subject and report what does not agree with the facts.
 11. Do not use Figma in the cloud. The Figma app on Nico's own computer is allowed.
 12. Do not make the parchment map again until the full map is final.
-13. Nico wanted to define the world before any choice about how to show it (3D, 2D or video). That choice still waits.
+13. Nico wanted to define the world before any choice about how to show it. The final form is now decided (Chapter 18). Do not build anything until Nico says so.
 
 ### Style that Nico wants
 
@@ -76,7 +76,7 @@ Three peoples live there, and there are no plain humans. The **Olmiri** are the 
 
 All magic starts in the storms of the north. It ends as stones on the walls of the crevices, and in the oldest trees. A great sword joins such a stone with the wood of a sacred tree.
 
-Ten thousand years ago, the magic of the wizards called seven huge beasts to the south. Orders of knights were made to stop them. The wizards then stopped their magic in secret, the beasts stopped coming, and everybody forgot the reason. The knights now guard trade roads and take tolls. Their traditions are old rules to survive a beast, and nobody knows it.
+Ten thousand years ago, the magic of the wizards called the huge beasts to the south. Orders of knights were made to stop them. The wizards then stopped their magic in secret, the beasts stopped coming, and everybody forgot the reason. The knights now guard trade roads and take tolls. Their traditions are old rules to survive a beast, and nobody knows it.
 
 Nobody can make a great sword today, and the old ones die. The orders collect white stones, because they believe that these are enough. The Sorenai pay for this as slaves in the crevices. The stacks of stones can call the beasts again, and nobody knows it.
 
@@ -112,7 +112,7 @@ The Olmiri know how to make the swords. The Sorenai know how to find the stones.
 | Long day | About four of our days: two of light and two of dark |
 | Year | 100 long days, 400 of our days |
 | Heat inside | The pull of the giant and of a second moon |
-| Second moon | It exists. Its look is (open) |
+| Second moon | Small, yellow like sulphur, nearer to the giant than Ordaren. It crosses the giant once each long day, so people on the near face use it as a clock. The far face never sees it. Some people could worship it |
 
 The left and the right edge of a flat map join. The world has no single grassland and no single farmland.
 
@@ -339,7 +339,7 @@ Ages in this file are years of Ordaren, counted back from today. The older an ag
 | 10,000 years ago | Knight orders | Five orders keep the watch | The first knights stand on the east edge of the crevices, where the beasts come out. |
 | 4,900 to 4,000 years ago | Knight orders | The Cindeval kill a beast | Five knights who happen to come from Valmorast do it. Nobody did it before, and nobody did it again. |
 | 4,000 years ago | Knight orders | Sulvarun breaks in two | Its halves are Luctarond and Belisond, the oldest orders of today. |
-| 3,600 years ago | Wizards and beasts | The wizards stop their magic | They do it on purpose and hide the reason: their magic called the beasts. The schools become churches. |
+| 3,600 years ago | Wizards and beasts | The wizards stop their magic | They do it on purpose and hide the reason: their magic called the beasts. Today only priests lead the schools. |
 | **3,600 to 1,000 years ago** |  | **Tolls and kings** |  |
 | From 3,600 years ago | Knight orders | The watch becomes a toll | The beasts come less and less. Traders use the lines of watch, and the knights ask for money. |
 | 3,300 years ago | Knight orders | Valmorast breaks in two |  |
@@ -348,6 +348,7 @@ Ages in this file are years of Ordaren, counted back from today. The older an ag
 | 1,700 years ago | Varagne | The kings move their power east | Vauquet gets the palace, and Campouvre gets the army. |
 | 1,700 to 1,600 years ago | Tranelle | Tranelle gets its dukes |  |
 | 1,600 years ago | Varagne | The orders break Estevarre | All orders close their roads together. It is the only time that they ever acted together. |
+| 1,600 years ago | Knight orders | Luctarond opens Ladrashon | The roads are open again, and heavy caravans need a lower way out of the crevices. |
 | After the fall | Varagne | The families keep their keys |  |
 | After the fall | Medrenne | Medrenne gets its people | The soldiers and the diggers of the kingdom have no pay and no food for the way home. They stay. |
 | 1,300 years ago | Sorenai | The first slave hunters go south | The stones become a great business, and the crevices need workers. |
@@ -381,7 +382,7 @@ Ages in this file are years of Ordaren, counted back from today. The older an ag
 | The last 30 years | Sorenai | The hunters go too far |  |
 | The last 30 years | Wizards and beasts | The mines go too deep |  |
 | The last 30 years | Knight orders | The east asks questions |  |
-| Today | The whole world | Five things press on this world | Fewer slaves, less grain, more war, no new sword, and stacks of stones that can call the beasts. |
+| Today | The whole world | Six things press on this world | Fewer slaves, less grain, more war, no new sword, stacks of stones that can call the beasts, and orders that want land. |
 
 All dates and events are decided. The stories below tell each event in full.
 
@@ -463,11 +464,11 @@ The strongholds at the volcanoes were very far from the crevices, and this is ho
 
 #### The Cindeval (4,900 to 4,000 years ago)
 
-Only one group ever killed a beast. They were five knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
+Only one group ever killed a beast. It was the eighth of the huge beasts, the Weight (true name Orgomur). The five were knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
 
 Three of them were Ondavan: Severo, Belisa and Galbren. Ambarui was an Olmiri, and Doromaru was a Sorenai. They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Doromaru fire, Belisa earth, Ambarui metal and Galbren water.
 
-They killed the beast on the land west of the Mere, on its way from the crevices. Pilgrims came to see the place, and a city grew around it: Valmor. Later, five orders took the names of the heroes. They are Severast, Belisond, Galbrond, Ambrast and Dolmarast.
+They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: Valmor. It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies deep below the market, and nobody knows it. Later, five orders took the names of the heroes. They are Severast, Belisond, Galbrond, Ambrast and Dolmarast.
 
 **What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
 
@@ -481,7 +482,8 @@ They kept only the exercises and called them traditions, because the world still
 
 Only the most powerful wizards knew the reason, and they kept it jealously. Over time, it was lost. This one decision explains much of today:
 
-- The schools became churches, and the priests do not know what their traditions are for.
+- The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
+- The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.
 - No Ondavan can make a great sword.
 - The wizards who did not obey had to hide, and the last ones still do.
 - The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.
@@ -541,6 +543,8 @@ Most of the first names are forgotten. These are the names that farmers and cara
 
 #### After the kingdom (1,600 to 1,000 years ago)
 
+**Luctarond opened Ladrashon.** When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. Luctarond opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at Falsariva, 770 m lower than Torlamp. In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
+
 **Varagne kept the form of Estevarre.** There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and carries its own food. And the cities have different needs, so they do not want the same laws.
 
 **Medrenne got its people.** Only hunters and wood cutters lived in this cold land. When Estevarre broke, the soldiers of Murvec and the diggers of Nienfer had no pay and no food for the way home, so they stayed. Carriers from Neresol came over the pass and married into their families. In Varagne, people said that the soldiers “never came back”, and this became the name of the land. In the first hard winters, they all needed the same few fields. Their clans still remember who took which field.
@@ -565,7 +569,7 @@ About 1,100 years ago, the new mines and their camps needed wood, and the cutter
 
 #### The first book of the orders (1,000 years ago)
 
-The churches wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at Mondorm, became Tessalorn and built Montrem, only 370 km from Donselva, the stronghold of its sister order Ambrast.
+The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at Mondorm, became Tessalorn and built Montrem, only 370 km from Donselva, the stronghold of its sister order Ambrast.
 
 The book also tells the story of the Cindeval. Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the Olmiri, who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Doromaru became Dolmar.
 
@@ -595,7 +599,7 @@ Before the peace, the orders had about 400 living great swords. Today they have 
 
 ##### The rush for stones
 
-The orders wanted new swords, but nobody knew how to make one. The books of the churches said only that the best swords had a white stone. So each order started to collect white stones, and still does. The churches took stones for their altars as pay for the teaching of young knights.
+The orders wanted new swords, but nobody knew how to make one. The books of the schools said only that the best swords had a white stone. So each order started to collect white stones, and still does. The schools took stones for their altars as pay for the teaching of young knights.
 
 For one white stone, miners bring up hundreds of colored ones. The orders sold those to Varagne for almost nothing. The harvests became larger than in the time of the kings, the grain went east, and the roads through the crevices were full. The orders that were strong on the short and busy roads became rich. The others did not.
 
@@ -605,13 +609,13 @@ Until then, some clans still came to Porsenza to sell salt and their light metal
 
 **What the orders miss:** A white core only makes a sword stronger. A new sword also needs the wood of a sacred tree and the knowledge of the Olmiri.
 
-**What nobody knows:** The churches and the knights have kept their stones in one place for 300 years. These stacks can call the huge beasts, as the schools once did.
+**What nobody knows:** The schools and the knights have kept their stones in one place for 300 years. These stacks can call the huge beasts, as the schools once did.
 
 **Still there today:** In the south, the old towers of Dolmarast look at an empty road.
 
 #### The closed Mere (230 to 170 years ago)
 
-About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to the basin below Sorenamai, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day.
+About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to Nemuriz, the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day.
 
 At the Mere, cheap grain from Varagne had fed the shores for two generations. There were more people, more stilts and more rafts than ever, but not more fish. The lords of the coast sent their fighters to take the deep places from the fishing families.
 
@@ -679,13 +683,14 @@ A miner who finds a white stone hides it, because an order would take it. No ord
 
 #### A world under pressure (today)
 
-Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the Sorenai as slaves, and the wood cutters come nearer to the Olmiri. Five things press on this world:
+Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the Sorenai as slaves, and the wood cutters come nearer to the Olmiri. Six things press on this world:
 
 - **Fewer slaves.** The Sorenai hide better each year, so fewer stones come up from the crevices.
 - **Less grain.** The fields of Varagne need stones for each harvest, and the stones become expensive.
 - **More war.** The lords around the Mere buy this grain. When it is expensive, they fight harder for fields of their own.
 - **No new sword.** After 300 years of white stones, the orders have made nothing.
-- **The stacks of stones.** The churches and the knights keep more and more stones in one place.
+- **The stacks of stones.** The schools and the knights keep more and more stones in one place.
+- **Orders that want land.** The richest orders think about soldiers without affinity. Severast and Luctarond both want all of Orshon.
 
 **What nobody knows:** The stacks can draw the huge beasts out of their lands. The wizards once made the same mistake.
 
@@ -754,8 +759,9 @@ All groves share one culture. A person from one grove feels at home in every oth
 - **Everyone can fight.** Everyone goes through martial training and can take up arms. The groves never fight each other, and they respect their differences. They fight only outsiders, to protect their trees.
 - **The Tassur.** The Tassur are old, wise druids. They take a few apprentices and give them their knowledge. A grove can have several, but one is the main Tassur. When this one dies, the others choose the next. If none is left, the gathering sends one.
 - **Magic of growth.** The magic of a Tassur comes from the living tree, so it needs no stone. It does what wood does: roots close a path, a branch becomes a bridge, a cut in the bark heals. Far from the tree, it is soon empty.
+- **The names of the beasts.** Only the Tassur still know the true names of the huge beasts.
 - **The secret of the swords.** Only the Tassur still know how to make a great sword. Each apprentice learns it as a warning, because each sword cost a sacred tree.
-- **The gathering.** Every ten years, all living Tassur meet at one of the groves. They share what they know and decide what to do next. The place changes each time, so that the long walk does not always fall on the same people.
+- **The gathering.** Every ten years, all living Tassur meet at one of the groves. They share what they know and decide what to do next. The place changes each time, so that the long walk does not always fall on the same people. The sky tells the place: at the dark noon, the Tassur look for the wandering star that stands closest to the giant.
 - **One dark noon to the next.** The Tassur leave at one dark noon and meet at the next, half a year later. All groves see it on the same day, so nobody has to send a message. The gathering lasts about five long days, or 20 of our days.
 - **Who stays.** The apprentices guard the groves alone until the Tassur return. For many, this is the first real test.
 
@@ -775,7 +781,7 @@ The groves differ in their place, their history and the plants around them. The 
 They are the coast people who stayed in the Dry Sea. The coarse salt and the dry wind made their fur into hard scales, almost like a lizard. Their life turns around water.
 
 - **Body:** About 1.9 m tall. The scales are sand to pale grey, large on the back and small on the face. The eyes are narrow, the flat nose can close, and the ears are only small holes. The throat is pink from the red shrimp that they eat. They have rough palms, short, thick claws, and no hair or tail.
-- **Clothes:** Hooded cloaks, with the symbol of the clan. Some perhaps have it as a tattoo. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
+- **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan.
 - **Land:** The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea. Some live at Mirova. Most never leave the south.
 - **Food:** Mamerai (lava beans), Marumizai (salt globes) for food and water, and the Benibine (red shrimp), which comes with the meltwater for some weeks.
 - **Arms:** The knight orders give them no metal, but they have their own in the deep south. It is lighter and softer, and it stops a blow just as well.
@@ -791,11 +797,11 @@ A clan is all the people who live from one water: a crater lake, a river from th
 - **Defense.** Children learn to walk from bare stone to bare stone, away from the soft salt where the Ashirane (step follower) hunts. Against a stronger enemy, the clans cover the wells, move the marks of the paths, and lead the enemy onto the soft salt. They fight in the open only for the fields.
 - **A hidden strength.** The north thinks that the Sorenai are few, weak and afraid. They let it think so. No outsider knows how many clans there are, or how far their paths go.
 - **Why they find the best stones.** Each child learns to look into the center of a block of salt, because a cloudy center means bitter salt that makes people sick. In the crevices, the same look finds the core of a magical stone. The slave hunters know that they can do this, but not why.
-- **The return of the sea.** They believe that the ice will give the sea back one day. A hidden basin below the ruins of Sorenamai, the city of their ancestors, holds its first water. Nobody may drink it, and only the keepers know how much there is.
-- **The book and the main tank.** Each clan has a book with the names of its people, and marks the ones that slave hunters took. Every five years, each clan walks to the basin with a part of its water, and writes the names of the taken there. Few of the taken come back.
+- **The return of the sea.** They believe that the ice will give the sea back one day. So all clans give it water at Nemuriz ("the sleeping water"), the main tank at the edge of the south ice. Nobody may drink there. Sorenamai is only a ruin.
+- **The book and the main tank.** Each clan has a book with the names of its people, and marks the ones that slave hunters took. Every five years, each clan walks to Nemuriz and pours a part of its water at the edge of the ice, where it freezes. For the names of the taken, a Sorenai pulls out one of their own scales, writes the names on it, and sets it into the ice, which keeps it. Few of the taken come back.
 - **The last share.** When a person dies, everyone in the clan drinks a little of that person’s last share of water. The body goes into the salt, which keeps it as it was. The dead wait there for the sea.
 - **When a clan dies.** A clan lives as long as one of its people lives, also as a slave in the crevices. When the last one is dead, all clans stop their fights for one silent year.
-- **The closed tank.** In the silent year, every keeper walks to the tank of the dead clan. Together, they carry its last water to the basin and close the tank with salt. Nobody lives from that water or uses the name again.
+- **The closed tank.** In the silent year, every keeper walks to the tank of the dead clan. Together, they carry its last water to Nemuriz and close the tank with salt. Nobody lives from that water or uses the name again.
 
 #### The old clans
 
@@ -853,7 +859,7 @@ The Ondavan are not united. Their world has four regions, each with its own acce
 - **Fields.** In the farmlands, old lava became rich, dark soil under a clear sky. People work the fields by hand.
 - **Who leads.** There is no single government. In Tranelle, dukes and counts rule. Around Mirova, companies of fighters choose their leaders without mercy. In Neresol, the villages share their land and the cities hold elections. In Varagne, old families keep the offices of the old kingdom, Estevarre. In Medrenne, small clans live alone.
 - **What they fight for.** They fight each other for Mirova, for the river that feeds it, and for the deep places in the Mere with safe fish. They fight in a way that uses both water and ground.
-- **Knights and churches.** Most young people dream of joining a knight order. The churches control books and education, so most people cannot read and do not know the history. Chapter 9 tells more.
+- **Knights and schools.** Most young people dream of joining a knight order. The schools control books and education, so most people cannot read and do not know the history. Chapter 9 tells more.
 
 ### What a writer must know about the regions
 
@@ -968,6 +974,20 @@ Medrenne is cold and hard, and it has little land for fields. Its people live in
 - **Towns that wait.** Barlegne and Fincrev are trading posts with walls. They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
 - **Fierpel.** Fierpel is closer to a normal town, where hunters sell their skins. The clans see it as a place for the weak.
 
+### Faith and dark cults
+
+A "school" teaches. A "faith" is religion. Do not mix them, and do not use the word "church".
+
+- **Three faiths.** All believe that the giant rules the world and decides the fate of each person. They pray outside, under the sky, and have no buildings. They differ in what a person gives up:
+  - **Molpane (food).** Twice a year, people eat nothing from the first dark noon to the next one. That is one long day, about four of our days, with only water. Children and ill people eat. On the far face, people fast on the same date, but nobody there knows why it is that date.
+  - **Rommola (goods).** When something good happens, such as a birth or a rich harvest, a person gives away a thing that they will miss. When somebody dies, the family keeps the house and the tools and gives away the rest. So the very rich seldom choose this faith.
+  - **Pelmora (their own body).** People pay before they ask. Before a journey, or when a child is ill, they kneel on sharp stones or walk barefoot for a long day. The pain must not leave a mark, because it is only for the giant.
+  - **The names.** All three hold the old word *molara*, "let it go", the last words of the wizards: molara pan (bread), roba molara (goods), pel molara (skin). Nobody notices it.
+- **The lost "what".** All three come from the last words of the wizards, "give it up". They meant magic. Nobody in the world knows it.
+- **Pilgrims.** People walk to see the giant, usually near the end of their life, to become clean.
+- **The Cindeval.** They are legendary warriors and an example, not a faith. Statues of them stand all around the Mere. People ask them for patronage, not for a blessing.
+- **Dark cults.** Before there were knights, some villages gave animals and people to a beast, so that it passed them by. Small, secret cults still do it. They do not worship the seven huge beasts. They believe that dark deeds bring beasts from hell that will clean the world. Most kill animals, sometimes a traveller. The Lenn of the dying builds up in the ground and could slowly call a real beast.
+
 ### Money
 
 Money is metal, and only the metal and its weight count. It does not matter who made a coin. Each metal comes from one kind of ground, so each region pays in its own way.
@@ -1027,7 +1047,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
 
 ### Tranelle: counties, and Vednar, which is free
 
-- **Valmor.** County, 32° W, 16° S. *Farming and trade.* The Cindeval, five knights, killed a huge beast here. Their camp became a village, and then a town. People farm, build and trade. Severast and Dolmarast each have a hall in the town. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
+- **Valmor.** County, 32° W, 16° S. *Farming and trade.* The Cindeval, five knights, killed a huge beast here. Their camp became a village, and then a town. It stands in a wide, round hollow, and people think that the hollow is natural. People farm, build and trade. Severast and Dolmarast each have a hall in the town. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
 - **Vassarn.** County at the ford of the river Sarn, 31.3° W, 16° N. *Farming and trade.* There is a good ford of the river Sarn here. Travellers had to wait for low water, and some of them stayed. People farm along the river, keep inns and trade with travellers to the crevices. Name: from “Vado Sarn”, then Vadsarn: ford of the Sarn. Key: `Veltra`.
 - **Timpoz.** County at the red hills, 47° E, 25° S. *Farming and trade.* It has the last good wells before the red badlands. People farm a few fields, and sell food and water to travellers. Slave hunters pass here on the way to the south. Name: from “Ultimi pozzi”, then Timpozzi: last wells. Key: `Rovena`.
 - **Lirost.** County on the river Lorn, 41.5° E, 25° N. *Farming and trade.* It was the main city of the old order Lirovast. The knights left 1,000 years ago, and the people stayed. People farm, build and trade. The count lives in the old fortress. Name: from “Lirovast”, then Lirvast: the old order Lirovast. The order is dead, but its city kept the name. Key: `Lirova`.
@@ -1108,7 +1128,7 @@ All stand on the east edge of the crevices. Most of the names hide a huge beast,
 - **Donselva.** Main stronghold of Ambrast, 45.3° W, 31.4° N. *Wood and farming.* The crevices meet the great forest here. The first knights kept the beasts out of the forest. The knights guard Rancasson to the market of Luscet. People farm, cut dead wood and trade. Name: from “Donata selva”, then Donaselva: gift of the forest: the Olmiri gave the ground. Key: `Lirand`.
 - **Montrem.** Main stronghold of Tessalorn, 47° W, 25° N. *Forging and farming.* Tessalorn was the east part of the old order Lirovast. After the split 1,000 years ago, it came west and took this hill. The knights guard Nova Shon to Benarve. People farm, forge and trade. Name: from “Monte trema”: the hill that shakes, because of the tremor. Key: `Tremond`.
 - **Torlamp.** Main stronghold of Belisond, 50.4° W, 16.6° N. *Forging and farming.* This high edge is near the place where the crevices break in three directions. The first knights built a tower here, to see far into all of them. The knights guard Secorshon and its bridges, the shortest way between Benarve and the Mere. People farm, forge and trade. Name: from “Torre lampi”, then Torlampi: tower of the flashes, because the storm carrier came here. Key: `Fulmand`.
-- **Falsariva.** Main stronghold of Luctarond, 50.4° W, 9.5° N. *Forging and farming.* Luctarond was the east part of the old order Sulvarun. It became rich at the gate of Lacaten, came west 4,000 years ago, and built its stronghold here. The knights guard Pashon Shon and the outpost Rocaud. People farm, forge and trade. Name: from “Falsa riva”: false shore: people saw water here, but there was none. It was the mirage. Key: `Morgand`.
+- **Falsariva.** Main stronghold of Luctarond, 50.4° W, 9.5° N. *Forging and farming.* Luctarond was the east part of the old order Sulvarun. It became rich at the gate of Lacaten, came west 4,000 years ago, and built its stronghold here. The knights guard Pashon Shon, the outpost Rocaud and Ladrashon, the easier way up for loaded caravans. People farm, forge and trade. Name: from “Falsa riva”: false shore: people saw water here, but there was none. It was the mirage. Key: `Morgand`.
 - **Dobeve.** Main stronghold of Galbrond, 44° W, 2.5° N. *Farming and trade.* The river Sarn enters the crevices below this hill. The old order Nerodan watched the river, because beasts drank there. The knights guard Sarshon and the outpost Cambarca. People farm and trade. The stones of the miners are weighed inside the walls. Name: from “Dove beve”, then Dovebeve: where it drinks. Nobody said what drank there. Key: `Ondrant`.
 - **Trepass.** Main stronghold of Severast, 42.4° W, 10° S. *Forging and farming.* A watch post on the high edge. Here, a beast had a short way to the Mere. The knights guard two busy roads to Catrovie. People farm, forge and trade. Name: from “Tre passi”, then Trepassi: three steps: the sound of the stilt walker. Key: `Grallant`.
 - **Passavent.** Main stronghold of Quintavorn, 39.9° W, 24° S. *Farming and trade.* A watch post on the high edge, from the time when beasts came up from the south. The knights guard Vasolson, which few caravans use. People farm and trade. Name: from “Passa il vento”, then Passavento: the wind goes past, a quiet word for the drifter. Key: `Dervand`.
@@ -1125,7 +1145,7 @@ All stand on the east edge of the crevices. Most of the names hide a huge beast,
 
 - **Nocant.** Settlement of Severast, 40° W, 17.5° S. *Inns and farming.* It stands where the road goes down into the crevices. Travellers always stopped here. The knights take travellers through the crevices. People farm and keep inns. Name: from “Non cantare”, then Nocantar: do not sing, because of the silence. Key: `Sordant`.
 - **Catrovie.** Settlement of Severast, 73° W, 21° S. *Inns and farming.* Four roads come out of the crevices here, and it is the first good water after them. Severast built a wall around it. The knights take a toll and guard the caravans. People farm behind the walls and keep inns. Name: from “Quattro vie”: four ways. Key: `Ravand`.
-- **Salpian.** Settlement of Belisond, 70.5° W, 14.5° N. *Inns and repairs.* It stands on the west edge, above the end of Secorshon. The knights guard the road and its bridges. People repair them and keep inns. Name: from “Sali piano”, then Salpiano: climb slowly, on the ropes and stairs. Key: `Vitrand`.
+- **Salpian.** Settlement of Belisond, 70.5° W, 14.5° N. *Inns and repairs.* It stands on the west edge, above the end of Secorshon. Caravans for Torlamp and for Falsariva go down here. The knights guard the road and its bridges. People repair them and keep inns. Name: from “Sali piano”, then Salpiano: climb slowly, on the ropes and stairs. Key: `Vitrand`.
 - **Bonripos.** Settlement of Quintavorn, 1.6° W, 19.4° S. *Farming.* The old low range gives clean water, and nothing dangerous comes here. The order sent its wounded knights here to rest. People grow food for the order, and young knights train here. Name: from “Buon riposo”, then Bonriposo: good rest, for the wounded. Key: `Calmand`.
 - **Vosperse.** Settlement of Ambrast, 12.8° W, 16.6° N. *Fishing and patrols.* The knights needed a dry place to sleep between two patrols of the forest road. The knights walk the road. The people fish and collect dead wood. Name: from “Voci perse”, then Vocperse: lost voices: the forest repeats your words. Key: `Sombrand`.
 - **Porsenza.** Settlement of Dolmarast, 6° W, 45.3° S. *Farming and patrols.* It stands where the steppe ends and the Dry Sea starts. It was a harbour, before the sea died. The knights walk their round. The people farm a little and bring old metal from the seabed. Name: from “Porto senza mare”, then Portosenza: harbour without a sea. Key: `Selmand`.
@@ -1147,7 +1167,8 @@ Chapter 6 tells more about each grove.
 
 Chapter 6 tells about the clans.
 
-- **Sorenamai.** Ruined city, 29° E, 37.1° S. *Ruin.* The largest harbour of the coast people, on the first coast. It died with the sea. Nobody lives here. Every five years, all clans of the Sorenai secretly carry water to the basin below the ruins, for the return of the sea. Name: from “Sorenamai”: the dead city. Nobody lives there, so nobody changed the name. Kept.
+- **Nemuriz.** Main tank of the Sorenai, 24.6° E, 72.4° S. Nobody lives here. All clans pour water at the edge of the south ice every five years. Name: from "nemuru mizu", sleeping water.
+- **Sorenamai.** Ruined city, 29° E, 37.1° S. *Ruin.* The largest harbour of the coast people, on the first coast. It died with the sea. Nobody lives here. The Sorenai come past on their way, and look at the city of their ancestors. Name: from “Sorenamai”: the dead city. Nobody lives there, so nobody changed the name. Kept.
 - **Mamenoga.** Settlement of the Sorenai, 69° E, 56.5° S. *Farming.* Very old lava became good soil here. The clan Tianoreshi found it first. People grow Mamerai beans and collect the morning mist. Warlords of the Ondavan try to take the fields. Name: from “Mame no oka”, then Mamenoka: hill of beans. Key: `Lianoramai`.
 - **Nunosemi.** Settlement of the Sorenai, 63° E, 61° S. *Farming.* An extinct volcano holds snow water in its crater. The clan Nunareshi has always lived from it. People lead the water to the fields and grow beans and salt globes. Name: from “Nun no saem”, then Nunosaemi: spring of snow, in the crater. Key: `Izumeramai`.
 - **Baitegan.** Settlement of the Sorenai, 58° E, 65.5° S. *Farming and smithing.* A deep well gives water here, and the light, soft metal of the south is near. The clan Jinorashi settled for both. People grow beans and salt globes, and make tools and armor. Name: from “Bai tie gane”, then Baitegane: white iron: the light metal of the south. Key: `Baranomai`.
@@ -1172,7 +1193,7 @@ Chapter 6 tells about the clans.
 | Order | State today | Main stronghold | Stronghold at the volcanoes | Settlement or outpost | Guards today | Color on maps |
 | --- | --- | --- | --- | --- | --- | --- |
 | Severast | Rich | Trepass | Colsass | Nocant, Catrovie | Ducashon | #a11d22 |
-| Luctarond | Rich | Falsariva | Lacaten | Rocaud (outpost) | Orshon, Pashon Shon | #e0a526, edge #0b4a3d |
+| Luctarond | Rich | Falsariva | Lacaten | Rocaud (outpost) | Orshon, Pashon Shon, Ladrashon | #e0a526, edge #0b4a3d |
 | Belisond | Rich | Torlamp | None | Salpian | Secorshon | #f3e6c4, edge #7a2413 |
 | Tessalorn | Gets by | Montrem | Mondorm | None | Nova Shon, Zengalz | #4a5d6b |
 | Galbrond | Gets by | Dobeve | Picendre | Cambarca (outpost) | Sarshon, Brascalon | #00664f |
@@ -1184,17 +1205,28 @@ Chapter 6 tells about the clans.
 
 Other rules: an order is not linked to an element, and it has no type of character. Describe knights by their work, money and history.
 
+### Becoming a knight, ranks and aims
+
+- **Two ways in.** Priests of the schools travel and look for children with affinity. A child at a school leaves when it feels ready and walks to a stronghold, or waits until an order visits the school and picks a few.
+- **The selection.** It is at the stronghold, at the dark noon. First come duels and contests of skill with bare swords. The winners are the first who may try to hold a living sword. In the dark, people see even a weak glow. Who wakes the sword may stay.
+- **Numbers.** By tradition, two new knights at each dark noon, so four a year. An order has about 100 knights, Severast and Luctarond about 200 each, Dolmarast about 40. In all, about 1,000. Children picked at a school skip the contests, must also wake a living sword, and do not count in the number.
+- **The west.** No knight visits the schools there. Nobody knows if a child who walks to the crevices arrives. Most die, or are rejected and join the army of a duke or a mercenary company.
+- **Ranks.** Recruit, knight, sword bearer (carries a living great sword, about one in seven).
+- **The leader.** Rules for life. After the death, the sword bearers duel until one gives up, and sometimes one dies. The top knights already know the bribes and the plans from the council. The new leader learns in the archives which swords are dead. The archives also hold the first reason of the orders, in a script that nobody can read, and the leaders do not know what they have.
+- **Aims.** They serve nobody. Officially they serve "the greater peace of the world". In truth they want more power. Severast and Luctarond think about knights without affinity and foot soldiers, and both want all of Orshon first. Belisond is against it. Nobody has started.
+- **The broken tradition.** Some orders take more than two. Their excuse: bandits in the west and on the roads (some of them paid by the orders), and the wars of the dukes.
+
 ### What all orders share
 
 - **Tolls:** Each order guards parts of several roads and sets its own prices there. The orders win and lose these parts all the time, and two orders can stand on the same road, as Luctarond and Severast do on Orshon. Four orders also hold a place at the volcanoes. The orders compete most in the west, where their roads meet: at Benarve, Campouvre and Catrovie.
 - **Strongholds and metal:** All eight main strongholds stand on the east edge of the crevices. The training grounds are there too. Small towns grew around them and give the knights what they need. The ore comes from the crater rims: the miners of Ferrun sell it, and many blacksmiths in the towns work with it. In the west, the orders have only guard houses where their roads end, because the farm cities permit no stronghold.
 - **Neutral in words:** All the world needs the metal, so the towns sell a lot of it raw. For this reason, the orders call themselves neutral. In truth, they often take bribes. They give no metal to the Olmiri, the forest people, or to the Sorenai.
 - **The wars of the lords:** The lords of Tranelle, the land around the Mere, often make war on each other. The orders take no part, because they see themselves as above these wars. The lords have their own court knights. A court knight swears to a lord and does not use a great sword.
-- **Who joins:** Today, the orders do not take Olmiri or Sorenai. In the past, both could become knights. People of every character join every order. The orders differ in their money and their history. Many knights attend a church first, because its traditions build magic affinity, which gives better control of a great sword.
+- **Who joins:** Today, the orders do not take Olmiri or Sorenai. In the past, both could become knights. People of every character join every order. The orders differ in their money and their history. Most new knights attended a school first, because its traditions build affinity.
 - **The great swords:** With enough affinity, a knight can use the simple property of a sword, usually only for attack or only for defense. A surge is very rare. Nobody alive has seen an ultimate. Only about 120 great swords still have their magic. They bring prestige, and the best knights use them. The dead ones never break and stay sharp, so other knights still use them.
-- **The five schools:** Every order teaches all five: Arv (wood), Egn (fire), Terr (earth), Ird (metal) and Vad (water). They survive as dances and rituals.
+- **The five sword schools:** Every order teaches all five: Arv (wood), Egn (fire), Terr (earth), Ird (metal) and Vad (water). They survive as dances and rituals.
 - **The white stones:** The orders want to make new great swords, but nobody knows how. They believe that they need stones with a white core. So they take every white stone that comes along their roads, and keep it.
-- **The churches:** The churches teach young knights. The orders pay them with stones for the altars.
+- **The schools:** They teach the children who become knights. The orders pay the priests with stones for the altars.
 
 ### The orders one by one
 
@@ -1216,12 +1248,12 @@ Severast guards Ducashon today, two ways through the south of the crevices. Both
 
 *“Last through the gate”*
 
-Luctarond holds the gate of Lacaten, the richest gate of Ordaren. Food from the farmlands comes past the volcanoes on Orshon, and everything goes through this gate.
+Luctarond is rich because it has two busy gates. In the east, food from the farmlands comes past the volcanoes on Orshon, through Lacaten, the richest gate of Ordaren. In the west, loaded caravans from Benarve leave Secorshon and come up to Falsariva on Ladrashon.
 
 - **The motto:** In danger, the knights closed the gate only when everybody was inside, and they came in last. Today they stand at the gate and take the toll. Belisond has the other half: both come from Sulvarun.
 - **The knights:** Some guard the travellers past the volcanoes. Many others work at the gates: they count the loads, write them in the toll book and keep order in the crowd.
 - **The arms:** A golden key in a stone gate, on green. Above the helmet stands a tower, with the same key in its door.
-- **The roads that it guards today:** Orshon goes from Colsass, south of the lava fields, to Lacaten. Severast owns the wells of Colsass, and each of the two orders wants the whole road. At the crevices, Pashon Shon goes from Falsariva past the outpost Rocaud to Campouvre, where Sarshon also ends.
+- **The roads that it guards today:** Orshon goes from Colsass, south of the lava fields, to Lacaten. Severast owns the wells of Colsass, and each of the two orders wants the whole road. At the crevices, Pashon Shon goes from Falsariva past the outpost Rocaud to Campouvre, where Sarshon also ends. Luctarond opened Ladrashon 1,600 years ago, after the fall of Estevarre. It leaves Secorshon in the middle of the crevices and goes up to Falsariva, which stands 770 m lower than Torlamp. So loaded caravans climb less. In Torlamp, people say that this road steals their caravans.
 - **Where it comes from:** It was the east part of the order Sulvarun, and it became rich at the gate of Lacaten. It broke away 4,000 years ago, came west and built Falsariva next to Torlamp, the stronghold of Belisond. The two oldest orders of today are sisters and rivals. The order keeps Dongreval, the sword of Galbren, one of the Cindeval, and this draws many knights.
 
 #### Belisond
@@ -1233,7 +1265,7 @@ Belisond guards the shortest road through the crevices, so it is busy. But bandi
 - **The motto:** A knight tested the way before anybody else had to walk it. They still go first today, but only for people who pay. Luctarond has the other half: both come from Sulvarun.
 - **The knights:** They go through the crevices with every group, and they really have to fight. Their armor gets new damage before the smiths can repair the old. The order is rich, but it always needs new knights.
 - **The arms:** A stone bridge over a black crevice, under a red sky. Above the helmet, a red pennant flies from a broken tower.
-- **The roads that it guards today:** Secorshon goes from Torlamp on the east edge, through the crevices to Salpian on the west edge, and ends at Benarve. Nova Shon, which Tessalorn guards, also ends there, so the two orders compete for the caravans.
+- **The roads that it guards today:** Secorshon goes from Torlamp on the east edge, through the crevices to Salpian on the west edge, and ends at Benarve. Nova Shon, which Tessalorn guards, also ends there, so the two orders compete for the caravans. In the middle of the crevices, Ladrashon leaves Secorshon and goes to Falsariva. Its caravans use the bridges of Belisond first, and pay Luctarond at the end. The two orders fight over these caravans.
 - **Where it comes from:** It was the west part of the order Sulvarun, which broke 4,000 years ago. Luctarond took the east part, so Belisond has no stronghold at the volcanoes. Its name comes from Belisa, one of the Cindeval. The order keeps Maforlis, the sword of Belisa. Everybody knows that it is dead, but it still draws knights.
 
 #### Tessalorn
@@ -1365,6 +1397,7 @@ The ending is an old sign that goes from an order to its heirs: -ast is the lanc
 | Nova Shon | “Nova shon”: new road. The youngest one | Montrem to Benarve | 1,700 km | Tessalorn | `Nershon` |
 | Secorshon | “Sette corde calsone”: road of seven ropes, the first bridges | Torlamp to Salpian and Benarve | 1,550 km | Belisond | `Lumshon` |
 | Pashon Shon | “Paga calsone”: pay road. The word is in it two times | Falsariva to Rocaud and Campouvre | 2,350 km | Luctarond | `Marshon` |
+| Ladrashon | “Ladra calsone”: thief road. People in Torlamp say that it steals their caravans | Leaves Secorshon after 710 km from Salpian, and goes up to Falsariva, which stands 770 m lower than Torlamp | 480 km | Luctarond | `Ladrashon` |
 | Sarshon | “Sarn calsone”: road of the river Sarn | Dobeve to Cambarca and Campouvre | 2,550 km | Galbrond | `Pelshon` |
 | Ducashon | “Due carri calsone”: road of two carts, side by side | Trepass and Nocant to Catrovie, two ways | 1,850 km | Severast | `Fonshon` |
 | Vasolson | “Va solo calsone”: go-alone road, because it is safe | Passavent to Catrovie | 1,750 km | Quintavorn | `Fershon` |
@@ -1392,14 +1425,14 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 The old word for road is calsone. It became calshon, then shon. The name stands before it. Old roads hide the old word in the name (-cal, -cass, -galz). Double roads lost it so completely that people added Shon again. So do not write "the road Secorshon".
 
-### The churches
+### The schools
 
-- Wizards founded several churches long ago as schools of magic. Today the priests do not know what their traditions are for.
+- Wizards founded them long ago. There are five branches, one for each element, and many schools of each branch all over the world, also in the west. Long ago, each branch taught only its own style of magic and sword. Today all teach every style. The priests do not know what their traditions are for.
 - They have little political power, but they control books and education. A cabal of priests uses this to try to shape the world. Most people cannot read, so they do not know the history.
-- A person who attends a church and follows its traditions builds magic affinity. Many young knights attend one before they join an order. The orders pay the churches with stones for the altars.
-- One church venerates the Cindeval. Its priests changed the names of the two heroes who were not Ondavan. Severast and Dolmarast each say that they are the true heir, and the church does not judge between them. This quarrel does not change politics.
-- The old books still explain how to cast magic. The cabal knows this and hides it.
-- The churches have no names yet (open).
+- A person who attends a school and follows its traditions builds affinity. The orders pay the schools with stones for the altars.
+- The priests of the schools changed the names of the two heroes who were not Ondavan. Severast and Dolmarast each say that they are the true heir, and the schools do not judge between them. This quarrel does not change politics.
+- The old books still explain how to cast magic. The cabal knows this and hides it. The same books hold the true names of the beasts, but the priests do not know what they mean.
+- The five branches are Borlesan (wood), Lesigna (fire), Dulsaran (earth), Losferd (metal) and Turlezon (water). The names come from the old word *lesoran*, a house where one person reads aloud and the others repeat, joined with the old name of the element. Nobody hears it in the names today.
 
 ## 10. Magic, stones and elements
 
@@ -1433,11 +1466,12 @@ This is why a sword has only one property, but its fighter can move through all 
 - **It wears out:** A stone that is ground to powder to make meat safe loses its magic. A dead Azarn (storm sail) that falls in the south keeps its magic for only some weeks.
 - **It changes the living:** In the oldest trees, the bark becomes white and the leaves shine turquoise. In the north, over a very long time, it changed the whole body of a few Urm (pale tunnelers). They became the huge beasts.
 - **Knights:** Except for Tassur and wizards, people use magic only through a sword with a stone, or they grind a stone and use it up. Anybody can fight with a great sword, but only high affinity wakes its property. Most knights can use only attack or only defense.
-- **Affinity:** A person who attends a church and follows its traditions builds affinity. The churches began as schools of wizards, and their traditions are the first exercises of those schools. The priests forgot this.
+- **Affinity:** The talent of a living person for magic. A person who attends a school and follows its traditions builds it up. These traditions are the first exercises of the wizards. The priests forgot this.
+- **Lenn:** The force inside a person that magic uses up. It refills over time. When a person or an animal dies, it goes into the ground. (Older notes say "mana". Do not use that word.)
 - **Wizards:** Almost none are left, and they hide. Long ago, the wizards stopped their magic on purpose, because it called the huge beasts. Only the most powerful wizards knew this reason, and they kept it jealously, so it was lost over time. A person who collects many old texts can still work it out, but no book truly says it. The wizards closed their schools, burned the books about the making of swords and locked away the books about casting. They still taught the knights enough to fight the roaming beasts, but not everything, so that the power of the knights stayed low and did not draw the huge beasts. A wizard does without a sword what the moon does on the road: takes magic that is near and makes it behave in one of the five ways.
-- **Tassur:** The Tassur, the druids of the Olmiri, need no stone. Their magic comes from a living Olmalbi, whose wood lets it move. They can only do what wood does: make things grow. Far from the tree, they have only their mana.
-- **The books:** The old books of the churches still explain how to cast magic. A cabal of priests knows this and hides it. A person who can read could learn it by accident.
-- **What it costs:** Magic uses up the magic around, and also the mana in the person. In a barren place, almost all of it comes from the mana, so a fight there costs a lot. The mana refills over time.
+- **Tassur:** The Tassur, the druids of the Olmiri, need no stone. Their magic comes from a living Olmalbi, whose wood lets it move. They can only do what wood does: make things grow. Far from the tree, they have only their Lenn.
+- **The books:** The old books of the schools still explain how to cast magic. A cabal of priests knows this and hides it. A person who can read could learn it by accident.
+- **What it costs:** Magic uses up the magic around, and also the Lenn in the person. In a barren place, almost all of it comes from the Lenn, so a fight there costs a lot.
 - **Artifacts:** Some magical artifacts still exist. Many people look for them, and they cause conflicts.
 - **The huge beasts:** A beast takes in magic and never lets it go. In the oldest, the magic has stopped, and it burns. Five ultimates, in the order of the circle, make it move again and pull it out of the beast. This is why the Cindeval, the five knights who killed a beast, needed all five elements.
 
@@ -1458,11 +1492,11 @@ A ground stone gives all its magic at once, and then it is empty. No sword is ne
 - **Tired soil:** Amber stone makes it good again.
 - **Dirty water:** Blue stone makes it clean.
 
-#### The orders, the churches and the danger
+#### The orders, the schools and the danger
 
 - **The orders:** They want to make new great swords, and they fail. They believe that they need a white core, so they keep every white stone from their roads. In truth, any color can become a sword. They miss the sacred wood and the knowledge of the Olmiri.
-- **The churches:** They use stones for their altars. The orders pay them with stones, because the churches teach the young knights.
-- **The danger of the stacks:** The orders and the churches keep more and more stones in one place. So much magic together can draw the huge beasts, but nobody knows this.
+- **The schools:** Their priests use stones for the altars. The orders pay them with stones, because the schools teach the children who become knights.
+- **The danger of the stacks:** The orders and the schools keep more and more stones in one place. So much magic together can draw the huge beasts, but nobody knows this.
 - **Amulets:** In the west, people wear a stone for luck, for example a green one for a good harvest. But a whole stone does nothing without a sword around it. Only the priests know this.
 
 ### What moves on the roads
@@ -1475,7 +1509,7 @@ No land has everything, so goods move all the time. Almost no trader goes the wh
 | Metal | Crater rims | Everywhere | Only the craters have hard metal |
 | Wood | Great forest, by raft | The Mere, then the farmlands | Borers eat the stilts, and the farmlands have only small trees |
 | Charcoal | Burned land west of the Mere | The smiths on the rims | Dead roots burn hotter than fresh wood |
-| Stones | Crevices | Knights, churches, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |
+| Stones | Crevices | Knights, schools, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |
 | Spices | Great forest and Mirova | The very rich | Meat needs a spice and a stone |
 | Sorenai slaves | Dry Sea | Crevices | They are the best at finding stones |
 
@@ -1696,7 +1730,7 @@ Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place
 | Ambarui | Olmiri | Metal | Ambra | Ambrast |
 | Galbren | Ondavan | Water | Galbren | Galbrond |
 
-The element of a hero says nothing about the people or the order. Which beast they killed is (open).
+The element of a hero says nothing about the people or the order. They killed the Weight (Orgomur).
 
 ### The five swords of the Cindeval
 
@@ -1708,17 +1742,17 @@ People have kept the swords of the heroes like holy things. Each one was first c
 - **Dardembra** (first Padon d’Ambra). “Spada ardente”, the burning sword. People think of fire, because amber glows. In truth it is metal, the sword of lightning. People believe that it is lost. A knight of Ambrast fights with it and does not know it. The list of swords was lost when Lirovast broke.
 - **Brangeldol** (first Padon di Dolmar). “Brando gelido”, the ice-cold sword. People think of water, because Dolmar sounds like the sea. In truth it is fire. It is lost. The Mirage ate it, and it could still be alive.
 
-**The secret of two leaders.** Severast and Luctarond hide that their swords are dead. When people must see the sword, they show a different one. In each of these two orders, the leader tells the secret only to the next leader. Many knights join them because of the swords, and this is one more reason why they are the two most powerful orders. Belisond is the third.
+**The secret of two leaders.** Severast and Luctarond hide that their swords are dead. When people must see the sword, they show a different one. In each of these two orders, only the archives hold the secret, and only a new leader may read them. Many knights join them because of the swords, and this is one more reason why they are the two most powerful orders. Belisond is the third.
 
 **Why nobody finds the two lost swords.** For Dardembra, people look for a sword of fire, but it makes lightning. For Brangeldol, they look for a sword of water, but it burns.
 
 ## 12. The seven huge beasts
 
-People know them only from stories for children, and call them by simple names. The words "Stilt walker" and so on are what people say. The other names are the true ones, and who knows them is (open).
+People know them only from stories for children, and call them by simple names. The words "Stilt walker" and so on are what people say. The other names are the true ones. Only the Tassur still know them.
 
-- **One animal.** All are born as the same animal: pale, eyeless, with six legs, from the tunnels under the ash. Over thousands of years, northern magic changed the whole body of each one. Their true names come from the ashes. All contain “ur”, an old sound for ash, older than all peoples.
+- **One animal.** All are born as the same animal: pale, eyeless, with six legs, from the tunnels under the ash. Over thousands of years, northern magic changed the whole body of each one. Their true names come from the ashes. All contain “ur”, an old sound for ash, older than all peoples. Today only the Tassur know these names. They also stand in the locked books of the schools, but the priests do not know what they mean.
 - **Always south.** They move south as they become older. A hunger for magic pulls them: first the ice, then the stones. In the oldest, the magic burns, and only the cold and the salt make the pain less. Long ago, the wizards used magic for thousands of years, and it built up around their schools. The beasts smelled it and walked to it, through the lands of people. So the wizards stopped their magic on purpose, and hid the reason.
-- **Still dangerous.** They have lived for more than ten thousand years, and they still kill. They are not very active now, except in the crevices. For centuries, no beast has walked through the lands where most people live. But the churches and the knight orders keep more and more magical stones in one place, and these stacks can draw the beasts there. Nobody knows this.
+- **Still dangerous.** They have lived for more than ten thousand years, and they still kill. They are not very active now, except in the crevices. For centuries, no beast has walked through the lands where most people live. But the schools and the knight orders keep more and more magical stones in one place, and these stacks can draw the beasts there. Nobody knows this.
 
 ### The seven
 
@@ -1794,12 +1828,16 @@ It is low and very wide, and its six legs hammer the ground in rhythm around the
 - **How it fails:** The rhythm owns it. Its legs and its heart follow the same beat. If it ever misses one, the pressure goes somewhere else.
 - **Its mark on people:** People think that the earth shakes and a volcano erupts, as volcanoes do. They do not think about it more.
 
+### The eighth: Orgomur, the Weight
+
+The only beast that people ever killed. The Cindeval killed it at Valmor. Near it, everything became heavy: arrows fell, and armor held knights to the ground. The town stands in the wide hollow that it pressed, and people think that the hollow is natural. The body sank and lies deep below the market. Severast and Dolmarast have halls on opposite sides of the town, and each says that the beast fell on its side. The motto of Quintavorn, "The weight is ours", and its feather come from this beast, and nobody knows it.
+
 ### What the beasts left behind
 
 - **The settlements:** Long ago, the beasts decided where people settled. Nobody keeps track of them now. In the Dry Sea, the settlements are still far from their hunting grounds, and people do not know why.
 - **The knight orders:** The first five orders were made 10,000 years ago, to stop a beast when it walks south through the lands of people. Most of the beasts were at the crevices, so the main strongholds still stand along their east edge. The knights forgot the reason. Their strange traditions are the old rules to survive a beast. Today no knights protect anyone from the beasts.
 - **The great swords:** The ultimates, the strongest powers of the swords, were made to kill the beasts. That art is lost, and nobody alive has seen one.
-- **The Cindeval:** Only one group ever killed a beast: five knights who happened to come from the same order, Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval. Their names were Severo, Belisa, Galbren, Ambra and Dolmar. Valmorast broke into Severast and Dolmarast 3,300 years ago, and each believes that it is the true heir. One church venerates the heroes.
+- **The Cindeval:** Only one group ever killed a beast: five knights who happened to come from the same order, Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval. Their names were Severo, Belisa, Galbren, Ambra and Dolmar. Valmorast broke into Severast and Dolmarast 3,300 years ago, and each believes that it is the true heir. Statues of the five stand all around the Mere, and people ask them for patronage.
 
 ## 13. What people believe, and what is true
 
@@ -1807,7 +1845,7 @@ Use this table when a character speaks. The middle column is what people say.
 
 | Subject | People believe | The truth |
 | --- | --- | --- |
-| Why the orders exist | They protect the trade roads | They were made to stop the huge beasts, and most of these were at the crevices. This is why the main strongholds stand there. No beast came for centuries, so the knights forgot. Today no order protects anyone from the beasts |
+| Why the orders exist | They serve the greater peace of the world and protect the roads | They were made to stop the huge beasts, and most of these were at the crevices. This is why the main strongholds stand there. No beast came for centuries, so the knights forgot. Today no order protects anyone from the beasts |
 | Torlamp, Trepass, Montrem, Falsariva, Passavent, Dobeve and Nocant | They are names of strongholds and settlements | Each name hides a huge beast. The knights forgot it |
 | The knights bury their swords before a storm | It is an old ceremony | It is a rule to survive the Storm carrier |
 | The knights practise hand signals | It is an old ceremony | It is a rule to survive the Silence, which eats every sound |
@@ -1815,7 +1853,7 @@ Use this table when a character speaks. The middle column is what people say.
 | The dances of the five schools | Tradition and ritual | They are the steps of the circle. They build momentum and lead to an ultimate, made to kill a beast |
 | The true heir of the Cindeval | Severast and Dolmarast each say that they are the one | Both came from Valmorast |
 | The Cindeval, the five heroes: Severo, Belisa, Galbren, Ambra and Dolmar | All were Ondavan | Ambra was the Olmiri Ambarui, and Dolmar was the Sorenai Doromaru. The priests changed their names and hid it |
-| The five swords of the Cindeval: Argorsev, Dongreval, Maforlis, Dardembra and Brangeldol | Severast (Argorsev) and Luctarond (Dongreval) have a living one, and Belisond (Maforlis) has a dead one. Each is kept like a holy thing and draws people to its order. The other two are lost | Brangeldol, the sword of Dolmar, was eaten by the Mirage in the Dry Sea, with the last Sorenai knight, about 1,200 years ago. The swords of the three orders are dead. Belisond told it to the world 300 years ago, and this started the rush for stones. Severast and Luctarond hide that theirs are dead too: they show a different sword when it is necessary, and each leader passes the secret to the next one. A knight of Ambrast still fights with Dardembra, the sword of Ambra, and does not know it. It looks like any living sword, and the list of the swords was lost when Lirovast broke in two |
+| The five swords of the Cindeval: Argorsev, Dongreval, Maforlis, Dardembra and Brangeldol | Severast (Argorsev) and Luctarond (Dongreval) have a living one, and Belisond (Maforlis) has a dead one. Each is kept like a holy thing and draws people to its order. The other two are lost | Brangeldol, the sword of Dolmar, was eaten by the Mirage in the Dry Sea, with the last Sorenai knight, about 1,200 years ago. The swords of the three orders are dead. Belisond told it to the world 300 years ago, and this started the rush for stones. Severast and Luctarond hide that theirs are dead too: they show a different sword when it is necessary, and each new leader learns it in the archives. A knight of Ambrast still fights with Dardembra, the sword of Ambra, and does not know it. It looks like any living sword, and the list of the swords was lost when Lirovast broke in two |
 | The elements of these swords | The names tell them: Dardembra burns, Brangeldol is cold as ice, Argorsev strikes like lightning, Maforlis flowers and Dongreval is heavy | All five are wrong. People guessed them from the names of the heroes |
 | Why the Cindeval won | Only the priests know that the group had all five elements, and they do not know why this was important | They could use the full circle of the five schools: Severo wood, Dolmar fire, Belisa earth, Ambra metal, Galbren water |
 | The ultimates | Songs and legends | They were real. They were made to kill the huge beasts |
@@ -1827,7 +1865,9 @@ Use this table when a character speaks. The middle column is what people say.
 | The traditions of the knights | Old customs without a known reason | Rules to survive a beast |
 | Other hunting groups, long ago | They believed that they could kill a beast too | They all failed, because they did not know about the five elements. Nobody hunts the beasts today |
 | The rush for stones | The old swords died because they were old | A sword dies when nobody uses it for 100 to 150 years |
-| The stacks of stones | They are safe in the churches and the strongholds | So much magic in one place can call the huge beasts |
+| The hollow of Valmor | The ground was always like this | The Weight pressed it, and its body lies below the market |
+| The three faiths | Each one knows what to give up for the giant | The wizards meant magic |
+| The stacks of stones | They are safe in the schools and the strongholds | So much magic in one place can call the huge beasts |
 | The Sorenai | They are few, weak and afraid | There are more than a hundred clans. They hide on purpose |
 | Why the Sorenai find good stones | The slave hunters know that they can, but not why | As children, they learn to look into a block of salt |
 | The empty land below the high range | The ground brings bad luck | The beasts came down there |
@@ -1992,7 +2032,7 @@ Mostly near face. Rain falls almost all the time, and the giant trees keep the g
 
 #### Velluri: shade flowers
 
-*Flowers and jungle · Size not decided.* `shade-flowers`. Crimson, copper and deep blue. On some plants, whole leaves have these colors. The flowers open at dusk and give nectar and pollen. Name: velluto, velvet.
+*Flowers and jungle · Knee high to 1 person.* `shade-flowers`. Crimson, copper and deep blue. On some plants, whole leaves have these colors. The flowers open at dusk and give nectar and pollen. Name: velluto, velvet.
 
 - **Eaten by:** Faleni (nectar), Filandri (pollen).
 - **People:** The Olmiri eat the safe ones, and know them by their smell. The blue-black seeds of some flowers are the shade spice.
@@ -2007,24 +2047,24 @@ Mostly near face. Rain falls almost all the time, and the giant trees keep the g
 
 #### Pepali: pool pepper
 
-*Water plant · Size not decided.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the Olmari, near the grove Pluvisem. Name: pepe, pepper.
+*Water plant · 1 hand.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the Olmari, near the grove Pluvisem. Name: pepe, pepper.
 
-- **Eaten by:** Not decided.
+- **Eaten by:** Tessuli.
 - **People:** The sharp seeds give taste to food. They do not make meat safe, so this is not one of the two spices.
 
 #### Febbrali: fever cap
 
-*Fungus · Size not decided.* `fever-cap`. Pale. It grows on dead wood near the grove Nebianova, and needs no light. Name: febbre, a fever.
+*Fungus · 1 hand.* `fever-cap`. Pale. It grows on dead wood near the grove Nebianova, and needs no light. Name: febbre, a fever.
 
-- **Eaten by:** Not decided.
+- **Eaten by:** Nothing, because of the poison.
 - **People:** The Olmiri of Nebianova use its poison.
 - **Defence:** The poison. It is slow, and brings a fever after a day.
 
 #### Rovali: edge bramble
 
-*Bramble · Size not decided.* `edge-bramble`. Green. It grows at the edge of the forest near the grove Tornasel, and is the first plant after a fire. Name: rovo, a bramble.
+*Bramble · Up to the waist.* `edge-bramble`. Green. It grows at the edge of the forest near the grove Tornasel, and is the first plant after a fire. Name: rovo, a bramble.
 
-- **Eaten by:** Not decided.
+- **Eaten by:** Saltin, only the young shoots.
 - **People:** The Olmiri of Tornasel use its poison against wood cutters.
 - **Defence:** The thorns. They make a hand swell, so it cannot hold a tool for some days.
 
@@ -2037,7 +2077,7 @@ Near face. This is not one grassland: there are rings of broken hills, burnt woo
 
 #### Radessa: deep-root grass
 
-*Grass · Size not decided.* `deep-root-grass`. Green, with very deep roots. After the seeds, it becomes dry and burns easily. The roots survive the fire. Name: radice, a root.
+*Grass · Up to the waist.* `deep-root-grass`. Green, with very deep roots. After the seeds, it becomes dry and burns easily. The roots survive the fire. Name: radice, a root.
 
 - **Eaten by:** Pascol, Saltin, Formigo. Dormel (seeds). Piovetta (sap).
 - **People:** In the dry season, travellers burn a circle around their camp before they sleep. The Fiamavel can bring a fire.
@@ -2180,7 +2220,7 @@ Near face. The water is fresh in the river Vell and salty in the small sea.
 
 #### Porporina: red water plants
 
-*Water plants · Size not decided.* `red-water-plants`. They grow in the salty water of the small sea. The salt grazer leaves red marks on the stones. Name: porpora, purple red.
+*Water plants · 1 hand.* `red-water-plants`. They grow in the salty water of the small sea. The salt grazer leaves red marks on the stones. Name: porpora, purple red.
 
 - **Eaten by:** Salvasco.
 - **Defence:** Salt.
@@ -2685,7 +2725,7 @@ Mostly near face, but the leaves keep the ground dark. Rain falls almost all the
 
 *Insect · 1 finger · Very many.* `T9`. It joins leaves into a closed roof. Its nests are the dry places. Name: tessere, to weave.
 
-- **Eats:** Sap, the eggs of Venessi.
+- **Eats:** Sap, Pepali, the eggs of Venessi.
 - **Eaten by:** Ranili, Vociri.
 - **Sign:** Leaves with straight edges.
 - **Danger:** It bites when the nest moves.
@@ -2805,7 +2845,7 @@ Near face. This is not one grassland: there are rings of broken hills, burnt woo
 
 *Three legs · Knee high · Common.* `G6`. Very long legs. It jumps many times its own height, and never twice in the same direction. Name: salto, a jump.
 
-- **Eats:** Grass, seeds.
+- **Eats:** Grass, seeds, the young shoots of the Rovali.
 - **Eaten by:** Levren, Sparvin, Fiamavel, Mascel.
 - **Danger:** None.
 - **Lives in:** Grassland, low range, farmlands
@@ -3653,6 +3693,7 @@ All of these are facts of the world today:
 | Sorenai | Longer words with Japanese, Korean and Chinese roots. Clans end in -shi (clan) |
 | Ash waste, and the true names of the beasts | One or two hard sounds. "Ur" means ash and is older than all peoples |
 | Sword schools | A word for the element that wore down |
+| Very old things (branches of the schools, faiths) | The old language of Arborun, Ferrudan and calsone. Not Latin, and not a translated Italian word |
 
 Two small rules help a player: an Ondavan name that ends in -vel is always a sail animal, and a Sorenai name that ends in -bine is always a shrimp.
 
@@ -3700,6 +3741,7 @@ Two small rules help a player: an Ondavan name that ends in -vel is always a sai
 | Mirage | Amuruma | The same from both sides, like a reflection |
 | Drifter | Eolur | A long breath of air |
 | Tremor | Domurdom | A drum: DOM, ur, DOM |
+| Weight (dead) | Orgomur | |
 
 ### The five swords
 
@@ -3717,42 +3759,25 @@ The names of places stand in chapter 8, of roads and orders in chapter 9, of pla
 
 ### Facts that do not agree
 
-Do not choose alone. Ask Nico, then change all pages.
-
-1. **Roads of the orders.** Nico decided that no order holds a single road. The atlas, the globe and some texts of the codex of the knights still say "its road" or "hold one way". This file uses "guards today".
-2. **The walk to the main tank.** Nico wrote "the trip to the south". But Sorenamai lies north of most clans on the globe. Nico did not answer yet.
-3. **Old notes in the animal file.** It lists as open how the Sorenai find good stones, and the looks of the plants. Nico decided both later. This file uses the later decisions.
+None is known. On 2026-12-26 the pages, the globe and this file were corrected together.
 
 ### Open points
 
-**History and beasts**
-- Which beast the Cindeval killed, and what is left of it at Valmor. The timeline does not say it.
-- Who knows the true names of the beasts.
+**Life**
+- Recipes.
 
-**Knights and churches**
-- How the decline shows, whom the orders serve, their leaders and ranks, and how a person joins.
-- The names of the churches.
-- The arms of the lost orders.
-
-**Peoples**
-- The order in which the groves host the gathering.
-- If the Sorenai wear the symbol of their clan also as a tattoo (Nico: "maybe").
-- The shapes of the swords on the pictures of the peoples.
-
-**Life and trade**
-- Recipes, and the price and the trade of spices, of safe meat, and of smuggled shells of the Ferluma.
-- What eats the Pepali, the Febbrali and the Rovali, and the sizes of the plants that say "Size not decided".
-- The look of the second moon.
-
-**Pictures to correct**
-- Olmiri (`olmiri-2.webp`): fur on the whole body, and four arms on the center figure.
-- Sorenai (`sorenai-2.webp`): the small earholes are missing.
-- Plants: the Solfiora picture shows a bee with four wings, the Olmari is too small, and the Jaemire has a sea behind it.
-- Arms: Selmarc, Tendelo, Durrive and Labrig (see chapter 7).
+**Pictures to correct or to make**
+- The list is in `handoff/pictures-to-correct.md`.
 
 **Pages and format**
-- All facts on the globe, in the codex of the peoples and in the herbary are accepted. Nico did not say yet that the parchment map can be made again.
-- The final form of the world: 3D in a browser, 2D, a game or a video.
+- The parchment map waits: Nico still reviews the full map (2026-12-26).
+- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. The first place will be Bostre, Valmor or Ferrun, not chosen yet. Do not build anything until Nico says so.
+
+### Decided on 2026-12-26, for old questions
+
+- No price lists. One safe meat meal costs as much as a village earns in a year. Shells of the Ferluma are sold in secret to the Olmiri and the Sorenai.
+- The lost orders need no arms. Only Valmorast has a sign, the full star.
+- The shape of a sword comes from its school, not from a people.
 
 ### Rejected by Nico: do not propose again
 
@@ -3772,7 +3797,9 @@ Do not choose alone. Ask Nico, then change all pages.
 
 **Animals and plants:** herds with horns; horses, camels or pack animals; only four or six legs; glow threads in the ash waste; a third spice for meat.
 
-**Names:** one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
+**Religion and schools:** splits of the faiths by the place of the giant in the sky, or into covered, bare and marked people; churches that differ in what they venerate; cults that worship the seven beasts.
+
+**Names:** Lascot, Golent, Ramstor, Dinter, Sedas, Scozzit, Goscola, Colderam, Dinescol, Pescol, Sillud, Guttal, Lusram, Ludust, Callud (schools); Nedia, Manvas, Vulnar (faiths); one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
 
 **How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas.
 
@@ -3816,4 +3843,5 @@ All paths start at `/mnt/project-files/`.
 
 - Pages that Nico saved: Meanwhile Islands (https://simonenuts.github.io/meanwhile-islands/), where peoples rise and leave ruins and you can replay the past, and Mossmere (https://emollick.github.io/mossmere/), a small living realm with residents.
 - Tools that Nico listed: Mossmere source (MIT), Magna Urbis, Watabou City Generator, Azgaar Fantasy Map Generator, Fieldwork, Procedural Terrains, realistic-terrain-js (good only up to about 15 km), Tiny Glade, Townscaper, Three.js, Blender and Godot.
+- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. Chapter 18 tells more.
 - An early recommendation was Three.js in a browser. Nico did not confirm it.

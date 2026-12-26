@@ -11,7 +11,7 @@ tags: [the-knight-orders-and-the-roads]
 | Order | State today | Main stronghold | Stronghold at the volcanoes | Settlement or outpost | Guards today | Color on maps |
 | --- | --- | --- | --- | --- | --- | --- |
 | [[Severast]] | Rich | [[Trepass]] | [[Colsass]] | [[Nocant]], [[Catrovie]] | Ducashon | #a11d22 |
-| [[Luctarond]] | Rich | [[Falsariva]] | [[Lacaten]] | [[Rocaud]] (outpost) | Orshon, Pashon Shon | #e0a526, edge #0b4a3d |
+| [[Luctarond]] | Rich | [[Falsariva]] | [[Lacaten]] | [[Rocaud]] (outpost) | Orshon, Pashon Shon, Ladrashon | #e0a526, edge #0b4a3d |
 | [[Belisond]] | Rich | [[Torlamp]] | None | [[Salpian]] | Secorshon | #f3e6c4, edge #7a2413 |
 | [[Tessalorn]] | Gets by | [[Montrem]] | [[Mondorm]] | None | Nova Shon, Zengalz | #4a5d6b |
 | [[Galbrond]] | Gets by | [[Dobeve]] | [[Picendre]] | [[Cambarca]] (outpost) | Sarshon, Brascalon | #00664f |

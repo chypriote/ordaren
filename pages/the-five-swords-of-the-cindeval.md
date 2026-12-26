@@ -16,6 +16,6 @@ People have kept the swords of the heroes like holy things. Each one was first c
 - **Dardembra** (first Padon d’Ambra). “Spada ardente”, the burning sword. People think of fire, because amber glows. In truth it is metal, the sword of lightning. People believe that it is lost. A knight of [[Ambrast]] fights with it and does not know it. The list of swords was lost when Lirovast broke.
 - **Brangeldol** (first Padon di Dolmar). “Brando gelido”, the ice-cold sword. People think of water, because Dolmar sounds like the sea. In truth it is fire. It is lost. The Mirage ate it, and it could still be alive.
 
-**The secret of two leaders.** Severast and Luctarond hide that their swords are dead. When people must see the sword, they show a different one. In each of these two orders, the leader tells the secret only to the next leader. Many knights join them because of the swords, and this is one more reason why they are the two most powerful orders. Belisond is the third.
+**The secret of two leaders.** Severast and Luctarond hide that their swords are dead. When people must see the sword, they show a different one. In each of these two orders, only the archives hold the secret, and only a new leader may read them. Many knights join them because of the swords, and this is one more reason why they are the two most powerful orders. Belisond is the third.
 
 **Why nobody finds the two lost swords.** For Dardembra, people look for a sword of fire, but it makes lightning. For Brangeldol, they look for a sword of water, but it burns.

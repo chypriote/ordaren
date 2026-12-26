@@ -15,4 +15,4 @@ The [[Ondavan]] are not united. Their world has four regions, each with its own 
 - **Fields.** In the farmlands, old lava became rich, dark soil under a clear sky. People work the fields by hand.
 - **Who leads.** There is no single government. In Tranelle, dukes and counts rule. Around [[Mirova]], companies of fighters choose their leaders without mercy. In Neresol, the villages share their land and the cities hold elections. In Varagne, old families keep the offices of the old kingdom, Estevarre. In Medrenne, small clans live alone.
 - **What they fight for.** They fight each other for Mirova, for the river that feeds it, and for the deep places in the Mere with safe fish. They fight in a way that uses both water and ground.
-- **Knights and churches.** Most young people dream of joining a knight order. The churches control books and education, so most people cannot read and do not know the history. Chapter 9 tells more.
+- **Knights and schools.** Most young people dream of joining a knight order. The schools control books and education, so most people cannot read and do not know the history. Chapter 9 tells more.

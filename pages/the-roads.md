@@ -14,6 +14,7 @@ tags: [the-knight-orders-and-the-roads]
 | Nova Shon | “Nova shon”: new road. The youngest one | [[Montrem]] to [[Benarve]] | 1,700 km | [[Tessalorn]] | `Nershon` |
 | Secorshon | “Sette corde calsone”: road of seven ropes, the first bridges | [[Torlamp]] to [[Salpian]] and Benarve | 1,550 km | [[Belisond]] | `Lumshon` |
 | Pashon Shon | “Paga calsone”: pay road. The word is in it two times | [[Falsariva]] to [[Rocaud]] and [[Campouvre]] | 2,350 km | [[Luctarond]] | `Marshon` |
+| Ladrashon | “Ladra calsone”: thief road. People in Torlamp say that it steals their caravans | Leaves Secorshon after 710 km from Salpian, and goes up to Falsariva, which stands 770 m lower than Torlamp | 480 km | Luctarond | `Ladrashon` |
 | Sarshon | “Sarn calsone”: road of the river Sarn | [[Dobeve]] to [[Cambarca]] and Campouvre | 2,550 km | [[Galbrond]] | `Pelshon` |
 | Ducashon | “Due carri calsone”: road of two carts, side by side | [[Trepass]] and [[Nocant]] to [[Catrovie]], two ways | 1,850 km | [[Severast]] | `Fonshon` |
 | Vasolson | “Va solo calsone”: go-alone road, because it is safe | [[Passavent]] to Catrovie | 1,750 km | [[Quintavorn]] | `Fershon` |
