@@ -1,0 +1,21 @@
+---
+title: "Azarn"
+slug: azarn
+subtitle: "storm sail"
+kind: animal
+chapter: animals
+parent: the-ash-waste-3
+order: 348
+status: decided
+tags: [animal, the-ash-waste]
+---
+
+*Sail · 6 persons wide · Only a few.* `A7`. Thin and almost clear, with lights inside. It feeds on the magic in the clouds and never lands. It carries its eggs on its back. When it is old, it falls and becomes a [[Zarn]]. This is a normal part of its life, as when a worm becomes a moth. Some fall far in the south, and people fight for them, because their magic is gone after some weeks. Name: thunder far above.
+
+- **Eats:** [[Lumm]], magic of the clouds.
+- **Eaten by:** [[Razur]].
+- **Sign:** Slow lights in a cloud.
+- **Danger:** A dead one is full of magic.
+- **Escape:** Do not touch it with metal.
+- **Meeting place:** The largest storm of the year. Two that hold each other fall more easily.
+- **Life:** 80 years, then up to 20 as a Zarn
