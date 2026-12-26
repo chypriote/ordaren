@@ -21,7 +21,7 @@ aliases: ["Medrenne: the clans"]
 | **Brandig** | In the east valley of Barlegne, 163.8° W, 39.5° N, 190 km from the town | There is wood along the river. The wide field lies between this valley and the one of the Solnar |
 | **Orsar** | In the hills near [Fincrev](fincrev.md), 147.6° W, 35.3° N, 200 km from the town | Most rain in these hills runs away into the crevices, but this stream does not dry out |
 | **Crizev** | In the south, 165.3° W, 17.6° N, north of the great lake | The last good soil north of the lake ends here |
-| **Sevin** | In the west, 162.0° E, 28.6° N, below the far range | The range stops the rain from the lake, so the valley has water, wood and game |
+| **Sevin** | In the west, 176.8° E, 31.5° N, 30 days on foot from Barlegne | Several rivers join in this valley, so it has water, wood and game. It lies between the towns of Medrenne and the old mines of [Nienfer](nienfer.md) |
 
 - **The leader.** The clan chooses its leader.
 - **Nobody is left behind.** In this land, a clan needs each person. When somebody does not come back, the others go out to search.
