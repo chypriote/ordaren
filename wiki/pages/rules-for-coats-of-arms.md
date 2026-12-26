@@ -17,11 +17,12 @@ Nico makes the pictures. This page tells how to write a prompt that works the fi
 
 - **Light:** white, silver grey, sand, lilac.
 - **Dark:** black, dark blue, sky blue, green, red, wine red, purple, orange, brown.
-- **Contrast:** a light sign goes on a dark field, or a dark sign on a light field.
+- **Contrast:** the sign must be clear from far away. A light and a dark color always work. Two dark colors also work when one is brighter, such as sky blue on dark blue, red on black or orange on wine red.
+- **White and sand:** use them only with a reason, such as snow, salt or dry grass. Most coats have two strong colors.
 
 There is no gold: no region mines it, so sand takes its place.
 
-Two coats can have the same colors or the same pattern, most of all when the owners live near each other or have a common past. People also take the colors of their land. At the [Mere](the-mere.md), these are the blue of the water and the brown of the mud.
+Two coats can have the same colors or the same pattern, most of all when the owners live near each other or have a common past. People also take the colors of their land. At the [Mere](the-mere.md), these are the blue of the water and the brown of the mud, and no town there has a white field. But this is never a fixed rule for a region: one or two neighbours always have other colors.
 
 ## Marks with a meaning
 
@@ -69,7 +70,7 @@ No animal of Earth and no huge beast. Only the animals in this table have a sign
 ## The design
 
 1. **Ask what the owner holds.** It can be a pass, a spring, a river or good soil. The page of the place gives the answer. The sign shows it as power over something.
-2. **One large sign on one field.** The field is plain or has one simple pattern. The upright cross is an ordinary pattern. Use one light and one dark color, and a third one only in a small part.
+2. **One large sign on one field.** The field is plain or has one simple pattern. The upright cross is an ordinary pattern. Use two colors, and a third one only in a small part.
 3. **Look at the outline alone.** Fill the sign with black in your mind and ask what else it can be. A round wall with battlements becomes a gear wheel.
 
 ## The prompt
