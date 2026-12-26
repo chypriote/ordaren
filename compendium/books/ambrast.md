@@ -41,7 +41,7 @@ About a thousand years ago, there was an order with the name Lirovast. It broke 
 
 The road goes through the land of the [Olmiri](olmiri.md). So the knights of Ambrast live near them and meet them more often than other knights do.
 
-But Ambrast sells them no metal, and neither does any other order. All the orders have this rule, and nobody explains it.
+But they sell them almost no metal. The Olmiri use no coins, and other buyers pay more.
 
 ## The road Rancasson
 
