@@ -28,7 +28,6 @@ There is no gold: no region mines it, so sand takes its place.
 | Broken bar | An old city of [Estevarre](ruins-of-estevarre.md), in [Varagne](varagne-the-cities.md) | `Along the whole top edge, a sand bar with a broken gap in the middle.` |
 | Corner square | A town of the coast. It has the color of its protector | `In the top left corner, one plain [color] square, a quarter of the width.` |
 | Border | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
-| Great sword | A settlement or outpost of a knight order | `In the middle, a wide blade goes from the top edge down and ends in a point.` |
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 
 A company of [Mirova](mirova.md) has a banner and no shield. All others have no mark.
@@ -37,7 +36,7 @@ A company of [Mirova](mirova.md) has a banner and no shield. All others have no 
 
 - **Simple.** A sign is one solid shape in one color, made of a few big parts. A person must be able to paint it with a wide brush.
 - **No daily objects for a lord.** The tools of a craft are for cities and companies.
-- **The giant** is allowed as an abstract sign: only a disc or only bands.
+- **The giant** is allowed as an abstract sign: a disc made of bands. It can stand low on the horizon, or have the small second moon in front.
 - **Do not use** a lily, a crown, a crescent moon, a star with six rays, a horseshoe, a gear wheel, an anchor, or parts of the human body.
 - **The name of a place** can give an idea for the sign, but it does not decide the sign.
 
