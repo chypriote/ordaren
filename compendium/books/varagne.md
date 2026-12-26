@@ -123,6 +123,8 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ### Cadorle
 
+![The arms of Cadorle](../pictures/06-the-places/cadorle.webp "right small")
+
 The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. The house of Orella rules the town, and it wants every caravan on its own pass.
 
 ### Attenport
