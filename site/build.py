@@ -57,7 +57,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for address, folder in COPIES.items():
         shutil.copytree(ROOT / folder, OUT / address)
-    for name in ("index.html", "wiki.css", "wiki.js"):
+    for name in ("index.html", "icon.svg", "wiki.css", "wiki.js"):
         shutil.copy(ROOT / "site" / name, OUT / name)
 
     files = {p.relative_to(WIKI).as_posix(): read(p) for p in sorted(WIKI.rglob("*.md"))}
@@ -114,6 +114,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <title>{title} · Ordaren wiki</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{root}icon.svg">
 <link rel="stylesheet" href="{root}compendium/fonts/fonts.css">
 <link rel="stylesheet" href="{root}wiki.css">
 </head>
