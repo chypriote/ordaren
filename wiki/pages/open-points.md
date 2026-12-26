@@ -12,12 +12,9 @@ aliases: ["Open points"]
 **Life**
 - Recipes.
 
-**The huge beasts**
-- How [Issurit](issurit.md) travels: it is fast, but a beast that comes back must be slow.
-
 **Pictures to correct or to make**
 - The list is on the page [Pictures to correct or to make](pictures-to-correct-or-to-make.md).
 
 **Pages and format**
 - The parchment map waits: Nico still reviews the full map (2026-12-26).
-- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. The first place will be [Bostre](bostre.md), [Valmor](valmor.md) or [Ferrun](ferrun.md), not chosen yet. Do not build anything until Nico says so.
+- The final form is decided (2026-12-26): a living, isometric 2D world in the browser. The first place is [Valmor](valmor.md), and the second is [Bostre](bostre.md). Do not build anything until Nico says so.
