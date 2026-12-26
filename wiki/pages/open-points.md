@@ -13,7 +13,7 @@ aliases: ["Open points"]
 - Recipes.
 
 **The huge beasts**
-- How strong a smell must be before a beast [starts to walk to it](how-magic-builds-up.md).
+- How [Issurit](issurit.md) travels: it is fast, but a beast that comes back must be slow.
 
 **Pictures to correct or to make**
 - The list is on the page [Pictures to correct or to make](pictures-to-correct-or-to-make.md).

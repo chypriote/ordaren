@@ -18,9 +18,15 @@ Each magical stone leaks a little of its magic, and only a huge beast can smell 
 
 The stones in the walls of the crevices do not call a beast out. They are far apart, and beasts are already there because of them. A beast goes to the strongest smell, and a stack is stronger than a wall.
 
-A beast that smells magic does not always walk to it. It starts to walk only when the smell is very strong.
+A beast that smells magic does not always walk to it. It starts to walk only when the smell is very strong, at half the distance at which it smells the stack. So 5,000 stones make a beast walk from 25 km.
 
-**Today:** A rich order has about 5,000 white stones, so a beast smells its stronghold from 50 km. Most beasts are farther away. If one rich order takes the stones of another, the distance doubles. [Issurit](issurit.md) lives about 90 km from [Torlamp](torlamp.md), so it would smell a double stack there.
+**Today:** A rich order has about 5,000 white stones, so a beast smells its stronghold from 50 km. Most beasts are farther away. If one rich order takes the stones of another, the distance doubles. [Issurit](issurit.md) lives about 90 km from [Torlamp](torlamp.md), so it would smell a double stack there. It would start to walk for about 18,000 stones.
+
+## What a beast does when it walks
+
+- **It is slow.** The news arrives before the beast, and people have time to leave.
+- **It destroys what is on its way, and eats the stack.** Then the smell is gone.
+- **Then it follows the next strong smell.** If there is none near, it walks to the crevices or to the south, because the smell of magic is there.
 
 ## What shows it
 
