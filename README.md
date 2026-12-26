@@ -20,8 +20,6 @@ The repo root is the content; all code and configuration lives in
 pages/            405 subject pages, one .md file each (the canon)
 chapters/         19 chapter files: title, order, and the chapter intro
 pictures/         picture files named from page front matter
-ordaren-handoff.md  the handoff the pages were split from, brought up to
-                  date with the pages on 26 December 2026 (not parsed)
 README.md         this file
 app/              the application and its configuration
   client/src/       the wiki UI (shared by the Space and the local site)
@@ -144,7 +142,7 @@ front-matter picture. To replace one with a plain image file, upload
 The same 9 pictures also sit in the Space's picture slots; the slot
 copy wins on screen, the front-matter copy is the repo's record.
 
-## Working rules (from the handoff)
+## Working rules
 
 Land first, no catalog. Mark new ideas `(proposal)` and undecided
 questions `(open)`; unmarked facts are decided. When a fact changes,

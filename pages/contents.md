@@ -9,7 +9,7 @@ tags: [how-to-use-this-file]
 aliases: ["Contents"]
 ---
 
-1. How to use this file
+1. How to use this wiki
 2. Ordaren in short
 3. The world
 4. The lands and the waters

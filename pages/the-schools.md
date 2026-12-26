@@ -1,6 +1,6 @@
 ---
 title: "The schools"
-slug: the-churches
+slug: the-schools
 kind: section
 chapter: the-knight-orders-and-the-roads
 order: 194
