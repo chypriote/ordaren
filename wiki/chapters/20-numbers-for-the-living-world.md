@@ -16,7 +16,7 @@ These lists hold what the rules of the living world count on [the first day](../
 | [Places](../numbers/places.csv) | People, fighters, fields, food and coins of each place |
 | [Roads](../numbers/roads.csv) | Carts, travellers, tolls and danger on each road |
 | [Orders](../numbers/orders.csv) | Knights, money and white stones |
-| [Companies and clans](../numbers/companies-and-clans.csv) | People, fighters and coins |
+| [Companies, clans and bandits](../numbers/companies-clans-and-bandits.csv) | People, fighters and coins |
 | [Quarrels](../numbers/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
 | [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
 | [Rates](../numbers/rates.csv) | Births, deaths, harvests, stones, slaves, wars, sickness and speed |

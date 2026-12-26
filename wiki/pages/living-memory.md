@@ -138,6 +138,8 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 **At Mirova.** The knights guard the trade roads and not this sea, so people fight here more often than elsewhere. Four companies of fighters are the best known: the Senzasa at the mouth of the Vell, the Scannari outside [Piassut](piassut.md), the Dolaqua at the wells near Timpoz, and the Malisti, outlaws with the best rafts, on the south-west shore. Nobody tries to rule [Ovarim](ovarim.md) and Piassut, because everybody needs a place to rest.
 
+**Bandits.** They roam in every region of the [Ondavan](ondavan.md), not only in the crevices. So each town has people who guard it every day, and no road is quite safe.
+
 **In the far south.** Families who fled from the slave hunters walked east and west along the old seabed until they found water. Their settlements are small. No slave hunter comes so far, but no trader comes either, so news needs years.
 
 **The farm cities.** There are fifteen, in four groups. They make leagues that do not last, because each group needs something else.
