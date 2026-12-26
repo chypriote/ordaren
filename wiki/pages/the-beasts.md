@@ -45,7 +45,7 @@ The roads of today began as lines of watch. From a high edge, a guard could see 
 
 Only one group ever killed a beast, the [Cindeval](the-cindeval.md). It was the eighth of the huge beasts, the Weight (true name [Orgomur](orgomur.md)). Near it, everything became heavy, arrows fell, and armor held the knights to the ground. The five were knights who happened to come from the order Valmorast. After they won, people called them “the five of Valmorast”, and over time this became one word, Cindeval.
 
-Three of them were [Ondavan](ondavan.md): Severo, Belisa and Galbren. Ambarui was an Olmiri, and Nagare was a [Sorenai](sorenai.md). They happened to have swords of all five elements, so they could use the full circle of the schools: Severo wood, Nagare fire, Belisa earth, Ambarui metal and Galbren water.
+Three of them were [Ondavan](ondavan.md): Severo, Belisa and Galbren. Ambarui was an Olmiri, and Nagare was a [Sorenai](sorenai.md). They happened to have swords of all five elements, so they had all five schools: Severo wood, Nagare fire, Belisa earth, Ambarui metal and Galbren water.
 
 They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [Valmor](valmor.md). It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies whole below the market, and nobody knows it. Later, five orders took the names of the heroes. They are [Severast](severast.md), Belisond, [Galbrond](galbrond.md), [Ambrast](ambrast.md) and [Nagarast](nagarast.md).
 

@@ -17,7 +17,7 @@ aliases: ["Issurit"]
 
 It runs on dozens of glass legs, thin as blades, that break at each step and grow again. It is the only fast one of the seven, a blur of broken glass and sunlight, and it leaves a road of blades behind it. If it stands still in the sun, its body burns everything around it.
 
-- **Where it lives:** Deep in the crevices, about 90 km from [Torlamp](torlamp.md), the stronghold of [Belisond](belisond.md). The order has a large stack of stones, and a double stack would reach the beast.
+- **Where it lives:** Deep in the crevices, about 90 km from [Torlamp](torlamp.md), the stronghold of [Belisond](belisond.md). The order has a large stack of stones, and the beast would smell a double stack.
 - **What magic did to it:** The six legs split, and split again, into glass blades. The body became crystal with many faces. It runs because it burns when it stops.
 - **How it fails:** The legs grow back slower and thinner, and the pauses become longer. In each pause, the ground around it smokes. One day it will stop in the sun and not start again.
 - **Its mark on people:** Sweepers with brooms walk behind the caravans. In the crevices, people think that its attacks are the work of a normal monster.
