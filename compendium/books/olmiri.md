@@ -3,11 +3,17 @@ title: "Olmiri"
 subtitle: "The people of the great forest"
 ---
 
-![The great forest, with a white tree and rope bridges](../pictures/02-the-lands-and-the-waters/the-great-forest.jpg "opener")
-
-![The face of an Olmiri](../pictures/drawings/olmiri-face.webp "right small")
+![An Olmiri walks along a branch](../pictures/drawings/olmiri-walking.webp "beside")
 
 The Olmiri live where the rain almost never stops. Their home is the [great forest](the-lands.md#the-great-forest), under trees so high that the ground is dark at noon. They lived in the north before all other peoples. Today only a few remain, in villages that they call groves, and each grove stands around a sacred tree.
+
+| At a glance | |
+| --- | --- |
+| Home | The great forest, north of the [Mere](the-lands.md#the-mere) |
+| Food | Fruit, and flowers that they know by their smell |
+| Money | None. They give goods for goods |
+| Weapons | Bows, bark blades and poisoned arrows |
+| Where you meet them | [Tagnova](towns-of-the-mere.md#tagnova), the wood harbour |
 
 > "They hold things with their feet. I still look each time."
 > — a cloth seller from Tagnova
@@ -18,19 +24,13 @@ The Olmiri live where the rain almost never stops. Their home is the [great fore
 
 An adult is about 1.4 m tall and reaches the shoulder of an [Ondavan](ondavan.md). The body is slim, with brown skin and short, curly hair. The eyes are large and dark, and the ears are large too. The long fingers and toes can grip a branch. Fine fur grows only along the spine and the tail. The tail is as long as the body and gives balance in the trees.
 
-Their clothes are short and light, with plates of bark on the chest and the arms.
+![The face of an Olmiri](../pictures/drawings/olmiri-face.webp "left small")
 
-| At a glance | |
-| --- | --- |
-| Home | The great forest, north of the [Mere](the-lands.md#the-mere) |
-| Food | Fruit, and flowers that they know by their smell |
-| Money | None. They give goods for goods |
-| Weapons | Bows, bark blades and poisoned arrows |
-| Where you meet them | [Tagnova](towns-of-the-mere.md#tagnova), the wood harbour |
+Their clothes are short and light, with plates of bark on the chest and the arms.
 
 ## Life in a grove
 
-![An Olmiri walks along a branch](../pictures/drawings/olmiri-walking.webp "left small")
+![The great forest, with a white tree and rope bridges](../pictures/02-the-lands-and-the-waters/the-great-forest.jpg "wide")
 
 All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
 

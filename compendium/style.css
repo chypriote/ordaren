@@ -81,7 +81,7 @@ th,td{text-align:left;vertical-align:top;padding:7px 16px 7px 0;border-bottom:1p
 
 /* contents, next page, search */
 .shelf{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:36px 28px;clear:both}.shelf li{margin:0}
-.shelves{clear:both}.shelves h2{margin:64px 0 0;font-size:40px}.shelf a{display:block;color:inherit;text-decoration:none}.shelf img{height:210px;width:100%;object-fit:contain;object-position:0 100%;margin-bottom:10px}
+.shelves{clear:both}.shelves h2{margin:64px 0 0;font-size:40px}.shelf a{display:block;color:inherit;text-decoration:none}.shelf img{height:210px;width:100%;object-fit:contain;object-position:0 100%;margin-bottom:10px}.shelf img:is([src*="/02-"],[src*="/05-"],[src*="postcard"]){object-fit:cover;object-position:50% 50%}
 .shelf b{display:block;font:600 30px/1 "Grenze Gotisch",serif;color:var(--blue)}.shelf a:hover b{text-decoration:underline;text-decoration-thickness:1px}.shelf span{color:var(--soft)}
 .next{display:flex;justify-content:space-between;gap:24px;margin-top:84px;clear:both;font:600 28px/1.05 "Grenze Gotisch",serif}
 .hit{padding:14px 0;border-top:1px solid var(--line)}.hit small{color:var(--soft);font:400 16px "Alegreya Sans",sans-serif}.hit p{margin:2px 0 0}
