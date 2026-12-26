@@ -40,18 +40,28 @@ A company of [Mirova](mirova.md) has a banner and no shield. All others have no 
 - **Do not use** a lily, a crown, a crescent moon, a star with six rays, a horseshoe, a gear wheel, an anchor, or parts of the human body.
 - **The name of a place** can give an idea for the sign, but it does not decide the sign.
 
+These signs are free for new coats of arms:
+
+| Kind | Signs |
+| --- | --- |
+| War | sword, two crossed swords, two crossed axes, lance, steel fist, helmet, horn |
+| Buildings and power | tower, gate with a bar, bridge, wall, key, chain, ring, two joined rings |
+| Land and water | mountain, volcano, cave, two rivers that meet, high wave, drop, flame, black glass, magical stone |
+| Sky | rising sun, dark noon, star with four rays, lightning |
+| Plants | [Orzina](orzina.md), ear of grain, tree, leaf, curled leaf, branch, ring of thorns, mushroom |
+| Work, only for cities and companies | hammer, anvil, hook, bell, book |
+
 ## Animals
 
-No animal of Earth and no huge beast. Everybody can wear an animal, but only near the land where it lives, because people must know it.
+No animal of Earth and no huge beast. Only the animals in this table have a sign. Everybody can wear an animal, but only near the land where it lives, because people must know it.
 
 | Land | Animals |
 | --- | --- |
 | [Mere](the-mere.md) | [Morvena](morvena.md), [Lontavel](lontavel.md) |
 | River Vell and small sea | [Morvalba](morvalba.md), Lontavel |
-| Grassland and old low range | [Levren](levren.md), [Sparvin](sparvin.md), [Fiamavel](fiamavel.md), skull of the [Rompasso](rompasso.md) |
-| High range | [Altavel](altavel.md), [Valangor](valangor.md), [Camozel](camozel.md) |
-| Volcanoes | [Caldorso](caldorso.md), feet of the [Pedrasso](pedrasso.md) |
-| Crevices | [Iwanoe](iwanoe.md) |
+| Grassland and old low range | [Sparvin](sparvin.md), [Fiamavel](fiamavel.md), skull of the [Rompasso](rompasso.md) |
+| High range | [Altavel](altavel.md), [Valangor](valangor.md) |
+| Volcanoes | head of the [Caldorso](caldorso.md), foot of the [Pedrasso](pedrasso.md) |
 
 ## The design
 
