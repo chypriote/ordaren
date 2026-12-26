@@ -26,6 +26,9 @@ def load():
     if D: return
     b=np.load('base4096.npz');F=b['F'];p=8;wrap=lambda a:np.concatenate([a[:,-p:],a,a[:,:p]],1)
     wt=(b['mere']|b['mir']|b['fl']).astype('f4');D=dict(h=nd.spline_filter(wrap(F[0]).astype('f8')).astype('f4'),F=[wrap(f) for f in F],wt=wrap(nd.gaussian_filter(wt,.8,mode=('nearest','wrap'))),rl=wrap(nd.gaussian_filter(b['rl'].astype('f4'),.8,mode=('nearest','wrap'))),riv=json.load(open('rivers.json')))
+    D['lk']=[[((x+180)*B/360,(90-y)*2048/180) for x,y in q] for q in json.load(open('lakes8.json'))];i=Image.new('L',(B,2048));dr=ImageDraw.Draw(i)  # version 8: the lakes of the lake country as fine lines
+    for q in D['lk']: dr.polygon(q,fill=1,outline=1)
+    D['rl']=wrap(nd.gaussian_filter((b['rl']&~nd.binary_dilation(np.asarray(i)>0)).astype('f4'),.8,mode=('nearest','wrap')))
     wild.prepare(b,D['riv'])
     m=b['mere'];r=nd.distance_transform_edt(m)*7.324;D['mud']=wrap(np.where(m,r,0).astype('f4'));v=np.ones(m.shape,bool)
     for a,o,t in json.load(open('places.json'))['vil']+[[p['x'],p['y'],0] for p in json.load(open('places.json'))['places'] if p['t'] not in('soren','ruin','enclave','fall')]:
@@ -58,6 +61,10 @@ def tile(tx,ty,T=2048):
     J=lambda a:nd.map_coordinates(a,g2,order=1,mode='nearest',output='f4')
     F=D['F'];h=I(D['h'],3);ash,rg,forest,dry,ice,lava,rift,farm,vol,wet=[J(F[k]) for k in(1,2,3,5,6,7,8,9,10,11)];oas=J(F[15]);burn,sand,tab,moor,badl,cult,low,gal,pan,shi,fold=[J(k) for k in(*F[16:21],D['cult'],D['lo'],D['gal'],*F[22:25])]
     wt=I(D['wt'])+d[0]*.16>.5;rl=I(D['rl'])+d[0]*.3+d[4]*.1>.45
+    im=Image.new('L',(len(xs)*2,len(ys)*2));dr=ImageDraw.Draw(im)
+    for q in D['lk']: dr.polygon([((x*W/B-xs[0])*2,(y*W/B-ys[0])*2) for x,y in q],fill=255)
+    m=np.asarray(im.resize((len(xs),len(ys)),Image.BOX),'f4')/255
+    if m.any(): rl=rl|(nd.gaussian_filter(m,3)+d[0]*.22+d[4]*.12>.5)&(nd.gaussian_filter(m,3)>.12)
     cl=np.maximum(np.cos(np.radians(lat)),.06)[:,None]
     gy0=np.gradient(h,axis=0);gx0=np.gradient(h,axis=1)/cl;rel=nd.uniform_filter(np.hypot(gx0,gy0),25)
     water=wt|rl
@@ -116,7 +123,7 @@ def tile(tx,ty,T=2048):
             for i in range(0,len(pts)-1,3): 
                 ww=wd[0]+(wd[1]-wd[0])*i/len(pts);dr.line(pts[i:i+4],fill=255,width=max(2,int(round(ww*S))),joint='curve')
     m=np.asarray(im.resize((len(xs),len(ys)),Image.BOX),'f4')/255*(~wt);c=mix(c,m*.95,(62,112,124))
-    return np.clip(np.dstack([c,chg*255])[pad:-pad,pad:-pad],0,255).astype('u1')
+    return np.clip(c[pad:-pad,pad:-pad],0,255).astype('u1')
 def rivers():
     b=np.load('base4096.npz');A=b['A'];rec=b['rec'];lab=b['lab'];F=b['F'];wt=(b['mere']|b['mir']|b['fl']|b['rl']).ravel();thr=16000
     on=(A>thr)&(lab>0)&(lab<6)&~wt;N=A.size;up=np.zeros(N,bool);i=np.where(on)[0];r=rec[i];up[r[r>=0]]=1;heads=i[~up[i]];heads=heads[np.argsort(-A[heads])]

@@ -14,7 +14,7 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet), and under the trees to the Mere | Dark and wet. A knight with a lantern |
+| Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet), and under the trees to [Bomola](towns-of-the-mere.md#bomola) at the Mere | Dark and wet. A knight with a lantern |
 | Nova Shon | [Montrem](tessalorn.md#montrem) to Benarve | The newest road |
 | Secorshon | [Torlamp](belisond.md#torlamp) to [Salpian](belisond.md#salpian) and Benarve | The shortest road. Ropes, bridges and bandits |
 | Ladrashon | From the middle of Secorshon up to [Falsariva](luctarond.md#falsariva) | Less to climb with a heavy load |
@@ -30,15 +30,23 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 | --- | --- | --- |
 | Zengalz | [Mondorm](tessalorn.md#mondorm) to Bandur | Earthquakes, ash and repairs |
 | Brascalon | [Picendre](galbrond.md#picendre) to [Lacaten](luctarond.md#lacaten) | Warm ground, good for your back |
-| Orshon | [Colsass](severast.md#colsass) to Lacaten | The way of the grain. Go at night, when the stones are cold |
+| Orshon | [Colsass](severast.md#colsass) to Lacaten | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 
 ## The other roads
 
-Lorcal Shon is the oldest road of all. It goes along the east edge of the crevices, from stronghold to stronghold.
+East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun).
 
-Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it, and nobody takes a toll.
+Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](quintavorn.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
+
+Lorcal Shon has the name of a road, but it is only small paths. They go along the east edge of the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
+
+Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it, and nobody takes a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport).
 
 On the Mere, wooden roads on stilts join the towns. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
+
+## Over the rivers
+
+A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur and [Bevvig](neresol.md#bevvig). In all other places, you look for a ford or wait for the ferry.
 
 ## The small paths
 
@@ -50,6 +58,6 @@ Footpaths join the villages with the nearest inn. No village stands on a large r
 
 - Carry your own food.
 - Sell heavy things before the stairs, not after them.
-- In the farm valleys, an inn comes every evening or two. On the way to [Porsenza](nagarast.md#porsenza), none comes for more than five long days.
+- In the farm valleys, an inn comes about once in each long day. On the way to [Porsenza](nagarast.md#porsenza), none comes for more than five long days.
 - Camp far above the wet line of a lake. [Something climbs](animals-of-the-crevices.md#noborai) at night.
 - Pay the toll.

@@ -65,7 +65,7 @@ A town between the forest and the volcanoes. Warm springs keep the ground free o
 
 ### Vannot
 
-The last wells before the gap between the lava and the [Dry Sea](the-lands.md#the-dry-sea). The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
+The last wells before the paved road over the black lava. The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
 
 ### Vorbort
 
@@ -83,7 +83,7 @@ The city lies between old volcanoes that are round, green and cold. Terraces go 
 
 ![The arms of Ruvalda](../pictures/06-the-places/ruvalda.webp "left small")
 
-A city on the high bank of a wide river. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. The harvest goes north on rafts.
+A city on a high bank, where a wide river ends in a lake. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. The harvest comes down the river on rafts, and all roads of this land meet here.
 
 ### Mezzau
 
@@ -95,7 +95,7 @@ Long lakes lie here in the middle of drier land. Families from Girest and famili
 
 ![The arms of Bevvig](../pictures/06-the-places/bevvig.webp "left small")
 
-Strong springs push out of the ground, and behind the last house the dry land starts. Caravans fill everything that they have.
+Strong springs push out of the ground, and behind the last house the dry land starts. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
 
 ### Gadolz
 

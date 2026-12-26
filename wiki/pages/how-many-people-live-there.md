@@ -39,7 +39,7 @@ One person who works in the fields can keep about one hectare, a square of 100 m
 | A house of 5 people, with 2 or 3 workers | 2.5 hectares |
 | A farm village of 500 people | 250 hectares: a strip along the river, 500 m wide and 5 km long |
 | A duke with 4,000 houses in 40 villages | 100 km² |
-| All 2,866 farm villages | About 7,200 km², of 7,600,000 km² of good soil |
+| All 2,878 farm villages | About 7,200 km², of 7,600,000 km² of good soil |
 
 The food of one village in a year:
 

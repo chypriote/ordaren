@@ -17,6 +17,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
   - [Caldrun](../pages/caldrun.md): Stilt town on the shore of the Mere
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
+  - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
@@ -28,6 +29,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Timpoz](../pages/timpoz.md): County at the red hills
   - [Lirost](../pages/lirost.md): County on the river Lorn
   - [Graddon](../pages/graddon.md): County on the lava steps
+  - [Boccalt](../pages/boccalt.md): County at the edge of the ring hills
   - [Vetroner](../pages/vetroner.md): Free town in the old lava
 - [Mirova](../pages/mirova-2.md)
   - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
@@ -42,13 +44,16 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Solvano](../pages/solvano.md): Farm city on the great lake
   - [Durrive](../pages/durrive.md): Farm city between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
+  - [Ridouce](../pages/ridouce.md): Town at the north lake
+  - [Quires](../pages/quires.md): Town at the south end of the lake
 - [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
   - [Permol](../pages/permol.md): Town on the old shield
   - [Centelay](../pages/centelay.md): Town in the fold hills
   - [Tabui](../pages/tabui.md): Town at the west forest
   - [Grassaut](../pages/grassaut.md): Town at the great falls
   - [Cantermon](../pages/cantermon.md): Town at the far range
-  - [Cadorle](../pages/cadorle.md): Town at the pass
+  - [Cadorle](../pages/cadorle.md): Town at the main pass
+  - [Attenport](../pages/attenport.md): Town at the low pass
 - [Neresol: volcano side](../pages/neresol-volcano-side.md)
   - [Bandur](../pages/bandur.md): Farm city
   - [Zommar](../pages/zommar.md): Farm city
@@ -93,7 +98,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Catrovie](../pages/catrovie.md): Settlement of Severast
   - [Salpian](../pages/salpian.md): Settlement of Belisond
   - [Bonripos](../pages/bonripos.md): Settlement of Quintavorn
-  - [Vosperse](../pages/vosperse.md): Settlement of Ambrast
+  - [Vosperse](../pages/vosperse.md): Small fortress of Ambrast
   - [Porsenza](../pages/porsenza.md): Settlement of Nagarast
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake

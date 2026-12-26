@@ -11,4 +11,4 @@ aliases: ["Colsass"]
 
 *East stronghold of Severast*
 
-East stronghold of [Severast](severast.md), 77° E, 28° S. *Wells and inns.* The lava and the Dry Sea leave only one small gap here. Severast bought the wells at the east end of the road. Severast holds the wells, and [Luctarond](luctarond.md) takes the toll. People keep inns and farm a little. Name: from “Collo di sasso”, then Colsasso: neck of stone, between the lava and the Dry Sea. Key: `Dorand`.
+East stronghold of [Severast](severast.md), 76.3° E, 28° S. *Wells and inns.* Young lava lies all around the wells. Severast bought them, because the paved part of Orshon ends here. Severast holds the wells, and [Luctarond](luctarond.md) takes the toll. People keep inns and farm a little. Name: from “Collo di sasso”, then Colsasso: neck of stone: the paved road over the lava. Key: `Dorand`.

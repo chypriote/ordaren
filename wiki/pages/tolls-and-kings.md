@@ -43,7 +43,7 @@ The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at
 
 *1,900 to 1,600 years ago · [Neresol](neresol-the-villages.md)*
 
-No army could carry its food over the pass at [Cadorle](cadorle.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
+No army could carry its food over the passes of the far range, at [Cadorle](cadorle.md) and [Murvec](murvec.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
 
 ## The kings move their power east
 
@@ -78,11 +78,11 @@ Most of the first names are forgotten. These are the names that farmers and cara
 | Ruin | Where | What happened |
 | --- | --- | --- |
 | Mirasol | Great lake, across from Solvano | First seat of the kings. The farm cities burned it at the end |
-| [Mespont](mespont.md) | West edge of the crevices, near Benarve | West gate of the crevices. A later king, not Estevar, started its great bridge, and it was never finished |
+| [Mespont](mespont.md) | West edge of the crevices, near Benarve | Gate of the crevices. A later king, not Estevar, started its great bridge, and it was never finished |
 | [Tarras](tarras.md) | West valleys, near Campouvre | It stayed with the king. The other cities burned it and put salt into its wells |
 | [Vensenc](vensenc.md) | Old shield, between Vauquet and Solvano | House for the soldiers of the king’s road, between the old seat and the new palace |
-| [Murvec](murvec.md) | Pass of the far range, near Cadorle | East gate. When the harvests became small, nobody sent food to its soldiers |
-| [Nienfer](nienfer.md) | Far range, west of the pass | The last king dug for metal here and found only a soft grey one, useless for weapons |
+| [Murvec](murvec.md) | Low pass of the far range, south of Cadorle | West gate. When the harvests became small, nobody sent food to its soldiers |
+| [Nienfer](nienfer.md) | Main pass of the far range, next to Cadorle | The last king dug for metal here and found only a soft grey one, useless for weapons |
 
 ## Luctarond opens Ladrashon
 

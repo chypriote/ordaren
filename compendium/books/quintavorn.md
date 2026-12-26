@@ -35,6 +35,8 @@ The motto says that the knights carry the weight, so that other people can live 
 
 The name means that you go alone. In old times this was praise, because nobody needed a guard. A few generations ago, [Severast](severast.md) opened a second way through the south, closer to the [Mere](the-lands.md#the-mere). In ten years, almost all the caravans were gone.
 
+To the east, the road goes on to [Valmor](tranelle.md#valmor) and [Ferrun](tranelle.md#ferrun), and nobody guards it.
+
 ## Two old orders
 
 About 2,100 years ago, two orders with the names Gorvadun and Rosmadur joined and became Quintavorn.

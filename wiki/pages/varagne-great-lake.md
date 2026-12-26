@@ -14,3 +14,5 @@ aliases: ["Varagne: great lake"]
 - [Solvano](solvano.md): Farm city on the great lake
 - [Durrive](durrive.md): Farm city between two rivers
 - [Labrig](labrig.md): Farm city on the south lake
+- [Ridouce](ridouce.md): Town at the north lake
+- [Quires](quires.md): Town at the south end of the lake

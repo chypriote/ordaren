@@ -15,4 +15,4 @@ aliases: ["Narmay"]
 
 *Coat of arms*
 
-Duchy at the river Vell, 19.9° E, 14.4° S. *Farming and trade.* The Vell is slow here, so people could always cross it. People who left the dying southern sea were among the first to stay. Farmers work the wet land on both banks. In the town, people build, forge and trade. The duke rules both banks. Name: from “Naruomai”, then Narumay: place of the ferry, in the language of the walkers from the dead sea. Key: `Dovala`.
+Duchy at the river Vell, 19.9° E, 14.4° S. *Farming and trade.* The Vell is slow here, so people could always cross it. People who left the dying southern sea were among the first to stay. Farmers work the wet land on both banks. In the town, people build, forge and trade. The duke rules both banks and pays for the stone bridge. Name: from “Naruomai”, then Narumay: place of the ferry, in the language of the walkers from the dead sea. Key: `Dovala`.

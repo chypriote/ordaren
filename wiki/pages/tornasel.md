@@ -15,4 +15,4 @@ aliases: ["Tornasel"]
 
 ![Tornasel](../pictures/08-all-places/tornasel.jpg)
 
-Enclave of the [Olmiri](olmiri.md), 50° E, 34° N. *Life of a grove.* The forest around it burned in the long war. The people refused to leave their tree, so it stands alone in the east. People hunt, gather, make what they need, and care for the tree. They plant trees to the west, to join the forest again one day. Name: from “Torna, selva”, then Tornaselva: come back, forest: the forest around it burned. Key: `Amari`.
+Enclave of the [Olmiri](olmiri.md), 50.1° E, 35.9° N. *Life of a grove.* The forest around it burned in the long war. The people refused to leave their tree, so it stands alone in the grass, one day from the edge of the forest. The nearest village is 125 km away. People hunt, gather, make what they need, and care for the tree. They plant trees to the west, to join the forest again one day. The line of young trees almost reaches it. But the grass burns in each dry season, so the last gap stays open (proposal). Name: from “Torna, selva”, then Tornaselva: come back, forest: the forest around it burned. Key: `Amari`.

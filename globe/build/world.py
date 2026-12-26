@@ -186,7 +186,7 @@ def shape(lon,lat,V,extra):
             g1=ss(-.35,.35,fbm(x,y,z,3.3,4,301)*1.5+.1);g2=ss(-.3,.4,fbm(x,y,z,2.9,4,303)*1.5)
             h+=land*(math.exp(-((dm2-29.)/1.9)**2)*g1*(200+1150*rr)+math.exp(-((dm2-38.5)/2.6)**2)*g2*(120+950*rr))
             # highland: the raised shoulder of the rift, open for the river Sarn
-            hl=math.exp(-abs((u+n1*3+n2*2-16.)/4.6)**4)*ss(-37,-27,la+n1*4)*(1-ss(30,42,la+n1*4))*(1-.95*math.exp(-((la+2+n2*3)/4.5)**2))*ss(1,6,dc)
+            hl=math.exp(-abs((u+n1*3+n2*2-16.)/4.6)**4)*ss(-37,-27,la+n1*4)*(1-ss(30,42,la+n1*4))*ss(1,6,dc)
             h+=land*hl*(650+1500*rr)
             E=n0*.45+n1*.8+n2*.55+n3*.3   # one rough edge noise
             # tableland of old lava floods, cut into steps

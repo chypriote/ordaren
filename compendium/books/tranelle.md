@@ -49,19 +49,19 @@ The duchy at the west cliffs. Good ore lies close to the surface here, and miner
 
 ![The arms of Foscar](../pictures/06-the-places/foscar.webp "right small")
 
-The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots.
+The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge.
 
 ### Coflens
 
 ![The arms of Coflens](../pictures/06-the-places/coflens.webp "left small")
 
-Three roads and the river Lorn meet here. The first people were ferry families. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was.
+Three roads and the river Lorn meet here. The first people were ferry families, and today a stone bridge crosses the river. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was.
 
 ### Narmay
 
 ![The arms of Narmay](../pictures/06-the-places/narmay.webp "right small")
 
-The duchy on the river Vell. The water is slow and brown here, so people could always cross it, and there has always been a ferry. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
+The duchy on the river Vell. The water is slow and brown here, so people could always cross it. First there was a ferry, and now there is a stone bridge. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
 
 ## The counties and a free town
 
@@ -91,6 +91,10 @@ An order of knights had its main fortress here, until it broke in two about a th
 ![The arms of Graddon](../pictures/06-the-places/graddon.webp "right small")
 
 The land falls here in giant black steps of old lava. No cart can go down, so people carry the loads on their backs and keep inns for those who wait. The count fights Lirost for the farms between them.
+
+### Boccalt
+
+It stands at the edge of the old ring hills in the north-east, where the water comes out of them. The people farm below the hills and cut stone. The count protects two towns at the Mere, [Tagnova](towns-of-the-mere.md#tagnova) and [Caldrun](towns-of-the-mere.md#caldrun). Each of them is more than six long days away.
 
 ### Timpoz
 

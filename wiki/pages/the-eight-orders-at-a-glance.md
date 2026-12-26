@@ -20,6 +20,6 @@ aliases: ["The eight orders at a glance"]
 | [Ambrast](ambrast.md) | Little used | [Donselva](donselva.md) | None | [Vosperse](vosperse.md) | Rancasson | #132c56 |
 | [Nagarast](nagarast.md) | Close to collapse | [Soffisal](soffisal.md) | None | [Porsenza](porsenza.md) | Salcassen | #2b2b2b |
 
-**Important rule from Nico: no order holds one road, and no order swears to a road.** Each order guards parts of several roads. It wins and loses them all the time, and two orders can stand on the same road. The table shows only who guards which part today. All orders except Nagarast also guard a part of Lorcal Shon, the road along the edge. Do not write "the road of an order". The orders also want the same crossroads in the west: [Benarve](benarve.md), [Campouvre](campouvre.md) and Catrovie.
+**Important rule from Nico: no order holds one road, and no order swears to a road.** Each order guards parts of several roads. It wins and loses them all the time, and two orders can stand on the same road. The table shows only who guards which part today. Lorcal Shon joins all the strongholds, but it is only small paths, and nobody guards it. Do not write "the road of an order". The orders also want the same crossroads in the west: [Benarve](benarve.md), [Campouvre](campouvre.md) and Catrovie.
 
 Other rules: an order is not linked to an element, and it has no type of character. Describe knights by their work, money and history.

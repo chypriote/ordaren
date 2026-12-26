@@ -37,13 +37,13 @@ They took the name of the hero Galbren. His sword belongs to [Luctarond](luctaro
 
 ## The road Sarshon
 
-Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. The road ends at [Campouvre](varagne.md#campouvre). No other road through the crevices is so long.
+Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. The road ends at [Campouvre](varagne.md#campouvre). On the other side of Dobeve, it follows the same river to [Foscar](tranelle.md#foscar). No other road through the crevices is so long.
 
 ## The places of the order
 
 ### Dobeve
 
-The main stronghold, on a hill where the river goes into the crevices. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
+The main stronghold, on a hill above a narrow valley. The land around it is high and cold, and only this valley makes an easy way through. The river goes into the crevices here. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
 
 ### Cambarca
 

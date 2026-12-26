@@ -16,10 +16,10 @@ A village needs five things: water in all seasons, food or work, safety, neighbo
 - **Good soil far from a village:** There are too few hands to work it. A new field needs ditches, a mill and years of work. The page [The wild land of the farm valleys](the-wild-land-of-the-farm-valleys.md) tells what grows there.
 - **Strip below the high range:** The ground is frozen for half of the year, and then the melting snow floods it. People also say that it brings bad luck.
 - **Great forest:** The [Olmiri](olmiri.md) hold it, and other people do not go in.
-- **Middle of the far forests:** No light reaches the ground, so no food grows.
+- **Far forests:** They grow only on steep, wet hills with little soil. The trees are low and crooked.
 - **Rift highland and tableland:** The rain runs away through the cracks in the rock.
 - **Crevices:** Hunters of the deep come up at night. Only miners stay.
 - **Old shield:** The soil is too thin for fields, and the small lakes freeze.
 - **Salt basin:** No sweet water, except the spring of [Gadolz](gadolz.md).
 - **Sand and badlands:** The sand covers the wells, and the soft ground slides away in the rain.
-- **Lava fields and volcanoes:** Young rock without soil, bad air and earthquakes.
+- **Lava fields and volcanoes:** Young rock without soil and without rivers, bad air and earthquakes.

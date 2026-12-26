@@ -15,4 +15,4 @@ aliases: ["Bandur"]
 
 *Coat of arms*
 
-Farm city, 83° E, 21° N. *Farming and trade.* The first settlers who crossed the volcano pass found good black soil here, at the edge of the old lava. Most people farm. The others bake, build, forge and trade. Caravans stop here before the pass. Name: from “Pan duro”, then Banduro: hard bread, for the caravans. Key: `Orzello`.
+Farm city, 81.9° E, 21° N. *Farming and trade.* The first settlers who crossed the volcano pass found good black soil here, at the edge of the old lava. Most people farm. The others bake, build, forge and trade. Caravans stop here before the pass. The city keeps a stone bridge over the river. Name: from “Pan duro”, then Banduro: hard bread, for the caravans. Key: `Orzello`.

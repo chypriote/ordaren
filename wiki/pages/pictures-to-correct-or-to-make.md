@@ -24,7 +24,17 @@ The nine corrected pictures are on the pages of their subjects, and so are all o
 - **[Durrive](durrive.md) and [Labrig](labrig.md):** both have the broken gold bar of [Varagne](varagne-the-villages.md).
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 
+## To correct
+
+### Coats of arms of three towns
+- **[Malfan](malfan.md):** the corner square must be red for [Foscar](foscar.md), which protects it now.
+- **[Caldrun](caldrun.md) and [Tagnova](tagnova.md):** the corner square must have the color of [Boccalt](boccalt.md). It does not have arms yet.
+
 ## To make
+
+### Coat of arms of Boccalt
+- **What it shows:** open. It is a county at the edge of the ring hills, in the north-east of [Tranelle](tranelle-the-towns-on-the-water.md).
+- **Style:** as the arms of the other counties, such as [Lirost](lirost.md).
 
 ### 1. The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
@@ -33,7 +43,7 @@ The nine corrected pictures are on the pages of their subjects, and so are all o
 
 ### 2. The three strange places of the farm valleys
 - **What they look like:** the sunk rows, the walking meadow and the king's ditches, on the page [The wild land of the farm valleys](the-wild-land-of-the-farm-valleys.md).
-- **Where:** the far face, so there is no giant in the sky.
+- **Where:** the far face, so there is no giant in the sky. Some of the sunk rows also lie on the near face, near its edge. There, the giant stands almost on the horizon.
 - **Style and size:** as the pictures of the lands in chapter 4.
 
 ## Optional
