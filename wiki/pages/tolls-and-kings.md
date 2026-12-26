@@ -108,7 +108,7 @@ Only hunters and wood cutters lived in this cold land. When Estevarre broke, the
 
 *1,300 years ago · [Sorenai](sorenai.md)*
 
-The cities of Varagne were free, but their soil was tired, and the orders held all roads. So the orders sold stones for grain, and each side needed the other. The [Ondavan](ondavan.md) did not like to work in the crevices. The [Sorenai](sorenai.md) found the best stones, and at first some came freely. About 1,300 years ago, that was not enough, and the first slave hunters went south. The clan [Sazaneshi](sazaneshi.md) fled from them 1,200 years ago. After this, no order wanted a knight from a people of slaves.
+The cities of Varagne were free, but their soil was tired, and the orders held all roads. So the orders sold stones for grain, and each side needed the other. The [Ondavan](ondavan.md) did not like to work in the crevices. Anybody can find a stone there, but the [Sorenai](sorenai.md) found the strongest ones, and at first some came freely. About 1,300 years ago, that was not enough, and the first slave hunters went south. The clan [Sazaneshi](sazaneshi.md) fled from them 1,200 years ago. After this, no order wanted a knight from a people of slaves.
 
 ## The last Sorenai knight walks home
 

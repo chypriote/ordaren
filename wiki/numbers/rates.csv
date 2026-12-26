@@ -9,21 +9,21 @@ Age at the first marriage,18,years of Ordaren,
 Food of one person,0.7,kg of grain in a day,280 kg in a year
 Food of a person who pulls a cart,0.8,kg of grain in a day,"130 days eat about 105 of 250 kg, and rain and beetles take the rest of the half"
 Good harvest,20,of 100 harvests in one region,20 of 100 more grain
-Bad harvest,12,of 100 harvests in one region,30 of 100 less grain
-Very bad harvest,2,of 100 harvests in one region,60 of 100 less grain
+Bad harvest,12,of 100 harvests in one region,"30 of 100 less grain. In the first 10 years, 15 of 100 less"
+Very bad harvest,0.5,of 100 harvests in one region,"60 of 100 less grain. Never in the first 10 years"
 Grain in Varagne with enough stones,750,kg from a hectare at each harvest,800 on soil that is not tired
 Grain in Varagne without stones,400,kg from a hectare at each harvest,A village then feeds only two thirds of its own people
 Stones that the fields of Varagne need,42000,in a year,40 for each farm village. The parents used 13
 Stones for all other uses,8000,in a year,"Water, amulets, altars, weapons, meat"
-Colored stones that one Sorenai slave finds,7,in a year,"5,000 slaves find 35,000"
+People who work in the crevices,8000,people,"5,000 Sorenai slaves, 2,300 free miners and 700 war prisoners. When fewer Sorenai come, others take their places"
+Colored stones that one worker finds,6.25,in a year,"50,000 in all. Anybody can find a stone"
+Strong and white stones that the Sorenai find,90,of 100,They have the best eye for them
 Free miners,2300,people,"In 120 camps, together with war prisoners"
-Colored stones that one free miner finds,5,in a year,"11,500 in all"
 Colored stones for one white stone,500,stones,So about 100 white stones in a year
 War prisoners in the mines,700,people,"Farmers of the losing side, from the wars around the Mere"
 War prisoners sold to slave caravans,70,in a normal year,"After a large battle, up to 200 at one time"
-"War prisoners sold, change",9,of 100 in a year,"Harder wars, and fewer Sorenai to buy"
+"War prisoners sold, change",9,of 100 in a year,"Harder wars, and they take the places of the Sorenai"
 War prisoners who die,1,of 10 in a year,They do not know the walls of the crevices
-Colored stones that one war prisoner finds,5,in a year,"3,500 in all"
 "Free miners, change",1,of 100 in a year,"The price of the stones rises, so more people come"
 Easy stones lost,0.5,of 100 in a year,The miners go deeper
 "Stones that leave at Luscet, Dobeve and Fincrev","60, 30 and 10",of 100,Most of them go to the west
