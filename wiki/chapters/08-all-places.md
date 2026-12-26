@@ -104,12 +104,12 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
-  - [Umbraprim](../pages/umbraprim.md): Enclave of the Olmiri
-  - [Pluvisem](../pages/pluvisem.md): Enclave of the Olmiri
-  - [Acolinoi](../pages/acolinoi.md): Enclave of the Olmiri
-  - [Tornasel](../pages/tornasel.md): Enclave of the Olmiri
-  - [Fermafoi](../pages/fermafoi.md): Enclave of the Olmiri
-  - [Nebianova](../pages/nebianova.md): Enclave of the Olmiri
+  - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri
+  - [Pluvisem](../pages/pluvisem.md): Grove of the Olmiri
+  - [Acolinoi](../pages/acolinoi.md): Grove of the Olmiri
+  - [Tornasel](../pages/tornasel.md): Grove of the Olmiri
+  - [Fermafoi](../pages/fermafoi.md): Grove of the Olmiri
+  - [Nebianova](../pages/nebianova.md): Grove of the Olmiri
 - [Places of the Sorenai](../pages/places-of-the-sorenai.md)
   - [Nemuriz](../pages/nemuriz.md): Main tank of the Sorenai
   - [Sorenamai](../pages/sorenamai.md): Ruined city
