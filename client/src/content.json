@@ -1,1 +1,0 @@
-{"moved": "The canon no longer lives in this file. Each subject is a markdown page in pages/<slug>.md (front matter + body); chapters are in chapters/. scripts/build-content.mjs compiles them into client/src/content.generated.json at build time. See README.md."}
