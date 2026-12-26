@@ -7,7 +7,7 @@ aliases: ["Boccalt"]
 
 # Boccalt
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties, and Vetroner, which is free](tranelle-counties-and-vetroner-which-is-free.md)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties](tranelle-counties.md)
 
 *County at the edge of the ring hills*
 

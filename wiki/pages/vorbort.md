@@ -11,4 +11,4 @@ aliases: ["Vorbort"]
 
 *Town before the gate*
 
-Town before the gate, 48.3° E, 15.4° S. *Trade.* Traders did not want to pay the toll of [Lacaten](lacaten.md) two times, so they built store houses outside of the gate. People store grain, load carts, keep inns and trade. Name: from “Fuori porta”, then Vorborta: outside the gate, where nobody pays the toll two times. Key: `Dogana`.
+Town before the gate, 48.3° E, 15.4° S. *Trade.* Traders did not want to pay the toll of [Lacaten](lacaten.md) two times, so they built store houses outside of the gate. People store grain, load carts, keep inns and trade. The families who own the store houses decide together. Name: from “Fuori porta”, then Vorborta: outside the gate, where nobody pays the toll two times. Key: `Dogana`.

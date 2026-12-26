@@ -63,7 +63,7 @@ Three roads and the river Lorn meet here. The first people were ferry families, 
 
 The duchy on the river Vell. The water is slow and brown here, so people could always cross it. First there was a ferry, and now there is a stone bridge. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
 
-## The counties and a free town
+## The counties
 
 ### Valmor
 
@@ -106,4 +106,4 @@ The last good wells before the red hills in the south-east. The people sell food
 
 ### Vetroner
 
-A free town between fields of old lava, with small pieces of good soil. It is so far from every lord that it stayed free. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
+A small county between fields of old lava. One family holds the few pieces of good soil and rules it. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.

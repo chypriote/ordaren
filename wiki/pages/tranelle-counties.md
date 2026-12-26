@@ -2,11 +2,11 @@
 kind: section
 status: decided
 tags: [all-places]
-aliases: ["Tranelle: counties, and Vetroner, which is free"]
-old: tranelle-counties-and-vednar-which-is-free
+aliases: ["Tranelle: counties"]
+old: tranelle-counties-and-vetroner-which-is-free
 ---
 
-# Tranelle: counties, and Vetroner, which is free
+# Tranelle: counties
 
 [Chapter 8: All places](../chapters/08-all-places.md)
 
@@ -18,4 +18,4 @@ old: tranelle-counties-and-vednar-which-is-free
 - [Lirost](lirost.md): County on the river Lorn
 - [Graddon](graddon.md): County on the lava steps
 - [Boccalt](boccalt.md): County at the edge of the ring hills
-- [Vetroner](vetroner.md): Free town in the old lava
+- [Vetroner](vetroner.md): County in the old lava

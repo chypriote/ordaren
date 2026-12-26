@@ -41,6 +41,7 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 | `chapters/` | One file for each chapter, with a short introduction and the list of its pages |
 | `pages/` | One file for each subject |
 | `pictures/` | One folder for each chapter |
+| `numbers/` | Lists for the living world, as plain CSV files |
 
 ## How to change a page
 

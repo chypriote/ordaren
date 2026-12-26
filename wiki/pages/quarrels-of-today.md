@@ -1,0 +1,111 @@
+---
+kind: section
+status: decided
+tags: [history]
+aliases: ["Quarrels of today"]
+---
+
+# Quarrels of today
+
+[Chapter 5: History](../chapters/05-history.md)
+
+*The year 1,041*
+
+These quarrels exist on [the first day](the-first-day.md). Each one has a cause in the land, the water or the [history](living-memory.md). No army is in the field on this day, but in many of these quarrels people die each year. New quarrels start, and old ones end.
+
+## Around the Mere
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal |
+| [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Three wars in twenty years |
+| [Lirost](lirost.md) | [Graddon](graddon.md) | The farms between them, only 270 km apart |
+| [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Then the duke of Foscar built a stone bridge over the same river, and they go there now |
+| Coflens | [Boccalt](boccalt.md) | The road from Coflens meets the water at [Caldrun](caldrun.md). This harbour is under the protection of Boccalt, 810 km away, and the duke wants it for himself |
+| Ferrun | Narmay | Metal for the south goes down the Vell, and each raft pays a toll at [Bostre](bostre.md) |
+| [Valmor](valmor.md) | [Severast](severast.md) | Farmers move to [Nocant](nocant.md), under the walls of the knights. There they owe no service, so the count loses fields and fighters |
+| [Malfan](malfan.md) | [Selmarc](selmarc.md) | Selmarc gave Malfan its name, "bad mud". Now the boats of Selmarc take moss from the stones of Malfan. Both stand under Foscar, so the duke must judge |
+| [Lumera](lumera.md) | [Madrel](madrel.md) | The deep fishing places between the two islands. The families of both islands say that their dead lie there |
+| Fishing families | Lords of the coast | The closed Mere, 170 years ago |
+| Coflens, Narmay | [Luctarond](luctarond.md) | In their last war, the knights of [Lacaten](lacaten.md) let no grain through to either side, and called this neutral |
+| Ferrun | Severast | The order took ore for two years and has not paid all of it. It says that the ore was bad |
+
+## The orders
+
+The orders do not fight in the open. They use money, bribes and small fights.
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| Severast | Luctarond | Each one wants all of Orshon |
+| [Belisond](belisond.md) | Luctarond | Ladrashon, the "thief road", takes its caravans |
+| Belisond | [Tessalorn](tessalorn.md) | Their roads end in the same city, [Benarve](benarve.md) |
+| [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren |
+| [Quintavorn](quintavorn.md) | Severast | The second way of Severast took all its caravans |
+| [Nagarast](nagarast.md), Quintavorn | Severast | Their roads end in [Catrovie](catrovie.md), which belongs to Severast. They pay there for water and beds |
+| [Picendre](picendre.md), [Mondorm](mondorm.md) | Their own main strongholds, [Dobeve](dobeve.md) and [Montrem](montrem.md) | All the money goes west |
+| Nagarast | [Timpoz](timpoz.md) | The slave hunters waited on its road, and the salt trade ended. The order never became rich again |
+| [Ambrast](ambrast.md) | Tessalorn | Tessalorn built Montrem only 370 km from [Donselva](donselva.md). Since then, both buy food from the same few villages |
+| Belisond | Galbrond | Knights of Galbrond carry letters for money. A letter of Belisond was read in [Falsariva](falsariva.md) before it arrived in [Torlamp](torlamp.md) |
+| Belisond, Tessalorn, Ambrast | [Fincrev](fincrev.md) | Miners sell white stones there and give none to the orders |
+| [Vorbort](vorbort.md) | Luctarond | The town lives from trade that does not pay the toll of Lacaten. The knights search its store houses, and call each full one a theft |
+
+## Varagne
+
+The valleys lie weeks apart, so no large army marches. Hired fighters, armed settlers and whole villages fight.
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| [Solvano](solvano.md) | [Ridouce](ridouce.md), 400 km away | Three roads meet at Ridouce, and Solvano wants the toll. After each harvest it sends hired fighters. Last year they burned two inns, and the people of Ridouce drowned eleven of them in the lake |
+| [Campouvre](campouvre.md) | [Maigel](maigel.md) | The fields around the ruin [Tarras](tarras.md) are good again, and its salted wells are almost sweet. Settlers of both cities went there with weapons. They burn the huts of the others in each dry season |
+| [Permol](permol.md) | [Vauquet](vauquet.md) and Solvano | The ruler of Permol put fighters into the ruin [Vensenc](vensenc.md), on Grancausse, the old road of the kings. They stop each caravan and take a toll. Two groups that came to throw them out did not come back |
+| Benarve | [Luscet](luscet.md) | Robbers live in the ruin [Mespont](mespont.md) and attack the caravans of Benarve, but never those of Luscet. Benarve says that Luscet pays them, and hanged two traders of Luscet for it |
+| [Grassaut](grassaut.md) | Bandits of the crevices | The people leave for the melt floods. Each time they come back, bandits sit in their houses, and they must take their own town again |
+| Villages near [Durrive](durrive.md) | Their mill families | The tired soil gives less each year, but the mill takes the same part. In three villages, people killed the family and broke the mill |
+| Mill families | The next mill on the same river | A mill that holds the water back stops all mills below it. In a dry season, villages break the dams of others at night, and guards wait for them |
+| Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Ambrast for stones |
+| Vauquet | Solvano | The first seat of the kings and the last one. Each city says that the empty seat in the council hall of Solvano is for its own families |
+| Durrive | Solvano | Durrive sells its grain to Solvano, and Solvano makes the price |
+| Solvano | Permol | Permol digs the red metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |
+
+## Neresol
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| Noble families of all seven cities | The villages next to their land | The villages share their fields and have no border stones. So the nobles set their own stones, a little farther each year. The villagers pull them out, and armed farm hands beat or kill those whom they catch |
+| [Ruvalda](ruvalda.md) | [Zommar](zommar.md) | It is one river, and Zommar digs new ditches for its fields, so less water and less mud come down to Ruvalda. People from the villages of Ruvalda filled two ditches at night, and Zommar hanged three of them |
+| Two noble families of Zommar | Each other | Five years ago, a man who wanted to be mayor was found dead in his grain store. His family names the killers aloud. The next election is this year |
+| [Mezzau](mezzau.md) | [Girest](girest.md), 490 km away | Girest keeps the rain in its old craters, so in dry years the long lakes shrink. They fought two small wars for the slopes between them |
+| Villages at the lava | Their partner villages | At the last eruption, some partner villages did not let them in, and people died in the ash. Their families still take revenge |
+| [Bangald](bangald.md) | Tessalorn | The ruler of Bangald and the knights both take a toll on Zengalz. Last winter, a knight and nine people of the town died at a bridge |
+| [Gadolz](gadolz.md) | [Attenport](attenport.md) | The low pass has no water before the spring of Gadolz, and its ruler sells it dear. A caravan of Attenport could not pay and died of thirst one day from the town. Now the people of Attenport attack the salt carts |
+| [Cadorle](cadorle.md) | Attenport | Two towns on two passes. The house of Orella wants all caravans on the high pass, so its people throw dead animals into the wells of the low one |
+| Bourgeois of Neresol | Nobles of Neresol | The nobles kept their grain after the great shaking |
+| East valleys of Neresol | Solvano | They want no king from the west |
+| [Bandur](bandur.md) | Tessalorn | After each earthquake, Zengalz is closed for months, and then the toll is higher |
+
+## Medrenne
+
+The page [Medrenne: the clans](medrenne-the-clans.md) says where each clan lives.
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| Solnar | Brandig | Both say that their first family took the wide field above [Barlegne](barlegne.md). The one who sows it must sleep there with weapons. Each generation buries people for it |
+| Petroz | Solnar | The Petroz send their logs down the river, and the Solnar catch them below. Four of the Petroz who came for their wood were killed on the ice |
+| Orsar | [Fierpel](fierpel.md) | The clan comes in hungry winters and takes the stores of the farms around Fierpel. The town pays bandits for protection now |
+| Orsar | Bandits and miners at Fincrev | Miners cut the wood of the clan and hunt its animals. The clan hangs the ones that it finds on the walls of the crevices |
+| Crizev | Farmers from Solvano | Farmers with tired soil come north around the lake and take the few good fields. The clan burns their houses before each winter |
+| Sevin | Cadorle | The grey metal of the money comes from the old mines of [Nienfer](nienfer.md). The clan dug there first, but Cadorle stands 60 km away and holds the way in. They fight in the tunnels |
+
+## Mirova, the south and the forest
+
+| Who | Against whom | Why, and what happens |
+| --- | --- | --- |
+| Senzasa | Narmay, Coflens | They fought for the dukes and got no pay |
+| Dolaqua | Timpoz | Their families left because of the slave hunters |
+| Scannari | Malisti | The Malisti have the best rafts. They come from the water and steal reed seeds in the harvest |
+| [Umiranshi](umiranshi.md) | Malisti | They live on the same south shore, where sweet water is rare. The Malisti attack the three wells of [Modorumi](modorumi.md) at night |
+| All [Sorenai](sorenai.md) | Timpoz and the slave hunters | About 300 people are taken each year |
+| [Angareshi](angareshi.md) | [Isulenshi](isulenshi.md) | The best mist places of [Anganato](anganato.md). Nobody knows who started |
+| [Tianoreshi](tianoreshi.md) | [Jinorashi](jinorashi.md) | The Jinorashi sold armor to both sides in the last skirmish for the bean fields |
+| [Tornasel](tornasel.md) | Lirost | The wood cutters come nearer each year |
+| [Pluvisem](pluvisem.md) | [Tagnova](tagnova.md) | Seeds of the shade spice were sold without permission. The grove thinks that a trader of Tagnova paid for them |

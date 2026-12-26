@@ -107,6 +107,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 ## What the past left
 
 - [Who holds the land today](living-memory.md#who-holds-the-land-today)
+- [The first day](the-first-day.md) of the year 1,041, and the [quarrels of today](quarrels-of-today.md)
 - [The ruins of Estevarre](tolls-and-kings.md#the-ruins-of-estevarre)
 - [The smaller lands](the-smaller-lands.md), and [where nobody lives, and why](where-nobody-lives-and-why.md)
 - [The roads](the-roads.md), and [what moves on them](what-moves-on-the-roads.md)

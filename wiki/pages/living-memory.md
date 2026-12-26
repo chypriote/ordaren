@@ -128,9 +128,13 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 ## Who holds the land today
 
-**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is free, because it is out of reach. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
+**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal. Coflens and Narmay fight for the fields between their two rivers.
 
 **Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
+
+**The small towns.** No city rules another town, because the valleys lie weeks apart. So each small town has its own way to rule. One noble family rules [Permol](permol.md), [Cadorle](cadorle.md), [Bangald](bangald.md) and [Gadolz](gadolz.md), like a small kingdom. A few families decide in [Centelay](centelay.md), [Cantermon](cantermon.md) and [Vorbort](vorbort.md). All houses decide together in [Tabui](tabui.md), [Attenport](attenport.md), [Ridouce](ridouce.md), [Quires](quires.md) and [Vannot](vannot.md). [Fierpel](fierpel.md) has no real leader, and [Grassaut](grassaut.md) stands alone.
+
+**Who fights whom.** The page [Quarrels of today](quarrels-of-today.md) lists all quarrels and open fights.
 
 **At Mirova.** The knights guard the trade roads and not this sea, so people fight here more often than elsewhere. Four companies of fighters are the best known: the Senzasa at the mouth of the Vell, the Scannari outside [Piassut](piassut.md), the Dolaqua at the wells near Timpoz, and the Malisti, outlaws with the best rafts, on the south-west shore. Nobody tries to rule [Ovarim](ovarim.md) and Piassut, because everybody needs a place to rest.
 
