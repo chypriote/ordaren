@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
-import { mix } from './names.mjs';
+import { borderNames, mix } from './names.mjs';
 import { nearestRegions, positionOf } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
@@ -45,6 +45,16 @@ test('a place has the position from its wiki page', () => {
   assert.deepEqual(positionOf('Campouvre'), { longitude: -83, latitude: -8 });
   assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
   assert.throws(() => positionOf('Severast'), /no place/);
+});
+
+test('names from across a border become more common over the years, and less common farther away', () => {
+  const share = (place, yearsAgo) => {
+    const regions = nearestRegions(positionOf(place));
+    return borderNames(regions[0], regions, yearsAgo).find(({ region }) => region === 'tranelle').share;
+  };
+  assert.ok(share('Benarve', 0) > share('Benarve', 1000));
+  assert.ok(share('Benarve', 0) > share('Vauquet', 0));
+  assert.equal(share('Benarve', 3600), 0);
 });
 
 test('the wiki page lists every name of today', () => {

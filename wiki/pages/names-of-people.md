@@ -13,17 +13,28 @@ Most parents give a big name, one that many people around them already have. So 
 
 ## How a child gets a name
 
-Of 100 people:
-
-- **75 have a big name of their region.** The first names in each list below are much more common than the last ones.
-- **15 have a mixed name.** The child gets the start of the name of one relative and the end of the name of another. From Belisa and Orella comes Belella.
-- **10 have a big name from the next region,** said in the accent of their own. The next region is the one with the second nearest town. The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) do not take names from others, so 85 of 100 have a big name.
+- **A big name.** Most people have a big name of their region. The first names in each list below are much more common than the last ones.
+- **A mixed name.** 15 of 100 people have the start of the name of one relative and the end of the name of another. From Belisa and Orella comes Belella.
+- **A name from across the border.** At a border, 25 of 100 people have a name from the other region. Farther away there are fewer, as the next part tells.
 
 An Ondavan name is for a woman or for a man. The names of the Olmiri and the Sorenai are for anyone.
 
 ## Where a person is born
 
-A position on the globe belongs to the region of its nearest town: [Tranelle](tranelle-the-towns-on-the-water.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md) or [Medrenne](medrenne.md). At a border, people speak both ways, so halfway between two towns of different regions, half of the names have each accent. A person of the Olmiri or the Sorenai gets a name of their own people, wherever they are born.
+A position on the globe belongs to the region of its nearest town: [Tranelle](tranelle-the-towns-on-the-water.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md) or [Medrenne](medrenne.md). At a border, people speak both ways, so halfway between two towns of different regions, half of the names have each accent. The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) do not take names from others. A person of the Olmiri or the Sorenai gets a name of their own people, wherever they are born.
+
+## How names cross a border
+
+Names began to cross the borders 3,600 years ago, when traders began to use the [lines of watch](tolls-and-kings.md#the-watch-becomes-a-toll) as roads. After the border, a name goes from one village to the next, about 1 km farther each year. So a name needs about 700 years from the border of Medrenne to [Solvano](solvano.md), and about 1,400 years from the border of Tranelle to [Campouvre](campouvre.md).
+
+| Names from other regions | 2,000 years ago | 1,000 years ago | Today |
+| --- | --- | --- | --- |
+| At a border | 5 of 100 | 13 of 100 | 25 of 100 |
+| Solvano | 2 of 100 | 8 of 100 | 23 of 100 |
+| Campouvre | None | 3 of 100 | 13 of 100 |
+
+- **A name keeps the form in which it crossed.** After that, it wears down in the accent of its new home. Aldovane is Audvan in Varagne. But the same name, when it comes later from Tranelle, can be Audvane.
+- **It mixes with the names that were there before.** A child can get the start of a name from Tranelle and the end of a name from Varagne. The new name then wears down like all others.
 
 ## How a name wears down
 

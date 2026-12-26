@@ -42,8 +42,9 @@ export const CHANGES = {
   sorenai: [[6000, (name) => name.replace(rx('(?<=V[^aeiouy])u(?=[^aeiouy]V+[^aeiou])'), '')]],
 };
 
-export function wear(name, where, yearsAgo) {
+// A name that came to the place later has only the changes since then.
+export function wear(name, where, yearsAgo, cameYearsAgo = Infinity) {
   let form = name.toLowerCase();
-  for (const [since, change] of CHANGES[where]) if (yearsAgo < since) form = change(form);
+  for (const [since, change] of CHANGES[where]) if (yearsAgo < since && since <= cameYearsAgo) form = change(form);
   return form[0].toUpperCase() + form.slice(1);
 }

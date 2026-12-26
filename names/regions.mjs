@@ -33,17 +33,17 @@ function readTowns() {
 }
 const TOWNS = readTowns();
 
-// The angle between two positions, seen from the center of the world.
-function distance(a, b) {
+const KM_AROUND_THE_WORLD = 20000;
+
+function kilometers(a, b) {
   const rad = Math.PI / 180, [p, q] = [a.latitude * rad, b.latitude * rad];
   const cos = Math.sin(p) * Math.sin(q) + Math.cos(p) * Math.cos(q) * Math.cos((a.longitude - b.longitude) * rad);
-  return Math.acos(Math.min(1, cos));
+  return Math.acos(Math.min(1, cos)) / (2 * Math.PI) * KM_AROUND_THE_WORLD;
 }
 
-// The two nearest regions, each with the distance to its nearest town.
+// The four regions, the nearest first, each with the distance to its nearest town.
 export function nearestRegions(position) {
   return REGIONS
-    .map((region) => ({ region, distance: Math.min(...TOWNS.filter((town) => town.region === region).map((town) => distance(position, town))) }))
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, 2);
+    .map((region) => ({ region, km: Math.min(...TOWNS.filter((town) => town.region === region).map((town) => kilometers(position, town))) }))
+    .sort((a, b) => a.km - b.km);
 }
