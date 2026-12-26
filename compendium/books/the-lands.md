@@ -103,12 +103,18 @@ South-east of the Mere lie red ridges of soft rock. Rain cuts them deeper each y
 
 ### The sunk rows
 
+![Two travellers look down on a row of trees that grows in a narrow, sunk trench](../pictures/02-the-lands-and-the-waters/the-sunk-rows.jpg "wide")
+
 Near the volcanoes, long black ditches cross the dry grass. They are full of water, a few steps wide and longer than anybody wants to walk. Trees grow only down there, so their tops stand at the height of your feet. The ground next to them sounds like an empty barrel. No cart can cross, and the paths go around.
 
 ### The walking meadow
 
+![A traveller stands where the path of a floating meadow ends at open water](../pictures/02-the-lands-and-the-waters/the-walking-meadow.jpg "wide")
+
 At the mouths of the rivers near [Solvano](varagne.md#solvano), the wind moves the floating grass. The path of last week can end in open water. People have tied a boat to a tree in the evening and found no tree in the morning.
 
 ### The king's ditches
+
+![Trees stand in straight lines in still water, with a broken mill stone in front](../pictures/02-the-lands-and-the-waters/the-kings-ditches.jpg "wide")
 
 In the west there is a wet wood where the trees stand in rows. A king dug ditches there for fields. When the kingdom fell, nobody cleaned them, and the water came back. Door steps and mill stones lie under it, and wild grain grows between the trees.
