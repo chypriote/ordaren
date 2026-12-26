@@ -11,7 +11,7 @@ aliases: ["Metal school"]
 
 *One of the five sword schools*
 
-![A knight of Ferrudan, the first order of metal](../pictures/11-great-swords-schools-and-duels/ferrudan-in-action.webp)
+![Under a dark storm, a knight in bright, pointed armor holds a narrow sword down. Lightning runs along the blade](../pictures/11-great-swords-schools-and-duels/ferrudan-painting.webp)
 
 *A knight of Ferrudan, the first order of metal*
 
@@ -31,6 +31,10 @@ The school is called Ird today. Its very old name was Ferrudan.
 - **What remains today:** Polishing rituals, ceremonies to draw the sword, and rules that nobody can explain, such as no metal jewellery.
 
 ## More pictures
+
+![Knight of Ferrudan in action](../pictures/11-great-swords-schools-and-duels/ferrudan-in-action.webp)
+
+*Knight of Ferrudan in action*
 
 ![Knight of Ferrudan](../pictures/11-great-swords-schools-and-duels/ferrudan-knight.webp)
 
