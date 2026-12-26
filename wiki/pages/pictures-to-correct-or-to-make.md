@@ -27,6 +27,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ## To make
 
+### The clothes of the regions
+- **What it shows:** six Ondavan side by side, each in the style of one region: the water towns, the dry ground around the [Mere](the-mere.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md), [Medrenne](medrenne.md) and [Mirova](mirova.md). The page [What the Ondavan wear](what-the-ondavan-wear.md) describes each one. A second picture can show rich people with patterns.
+- **Where:** on that page.
+
 ### The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.

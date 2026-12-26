@@ -16,4 +16,5 @@ aliases: ["Felferra"]
 *Fern · 1 to 2 persons.* `metal-ferns`. They grow in the cracks of the lava, where steam gives them water. They hold metal, so they shine like it. Name: felce, a fern, and ferro, iron.
 
 - **Eaten by:** [Pedrasso](pedrasso.md), [Forbizo](forbizo.md).
+- **People:** In [Neresol](neresol-the-cities.md), a shining thread from this fern makes the most expensive [patterns](what-the-ondavan-wear.md#rich-and-poor).
 - **Defence:** Very toxic.
