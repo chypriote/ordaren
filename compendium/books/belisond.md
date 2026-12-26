@@ -11,7 +11,7 @@ Belisond guards the shortest road through the [crevices](the-lands.md#the-crevic
 | --- | --- |
 | Stronghold | [Torlamp](#torlamp) |
 | Road today | Secorshon, from Torlamp to Benarve |
-| Arms | A stone bridge over a black crevice, under a red sky |
+| Arms | A white bridge over a black crevice, under a red sky |
 | Named after | Belisa, one of the [five heroes](history.md#the-five-heroes) |
 
 > "They go first, and I have seen what their shields look like after it."
@@ -33,7 +33,7 @@ People respect this, and many recruits still come because of the sword. Then the
 
 ![The arms of Belisond](../pictures/07-the-knights-and-the-roads/belisond-arms.webp "left small")
 
-The shield shows a stone bridge over a black crevice, under a red sky. Above the helmet, a red pennant flies from a broken tower.
+The shield shows a white bridge over a black crevice, under a red sky. Above the helmet, a red pennant flies from a broken tower.
 
 ## The road Secorshon
 

@@ -9,15 +9,15 @@ aliases: ["Arms, symbols and mottos"]
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-Each of the eight orders of today and each of the five first orders has a coat of arms, a one-color line symbol and a drawing of a knight. The pictures and this table show the older designs. The page [Coats of arms](coats-of-arms.md) gives the new ones.
+Each of the eight orders of today and each of the five first orders has a coat of arms, a one-color line symbol and a drawing of a knight. The page [Coats of arms](coats-of-arms.md) gives the colors and the sign of each coat.
 
 | First order | Element | Arms |
 | --- | --- | --- |
-| Arborun | Wood | A golden tree on green |
-| Ignarun | Fire | A flame on red |
-| Terradur | Earth | A mountain in layers, on ochre |
-| Ferrudan | Metal | A sword with lightning on its blade, on silver |
-| Waturun | Water | Silver waves on black |
+| Arborun | Wood | A sand tree on green |
+| Ignarun | Fire | An orange flame on wine red |
+| Terradur | Earth | A sand mountain in three layers, on brown |
+| Ferrudan | Metal | A black sword on silver grey |
+| Waturun | Water | A sky blue wave on black |
 
 A motto is an ideal from the past. It does not have to fit the order of today. When an old order broke in two, each half kept half of its motto.
 

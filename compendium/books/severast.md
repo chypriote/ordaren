@@ -11,7 +11,7 @@ Severast guards two ways through the south of the [crevices](the-lands.md#the-cr
 | --- | --- |
 | Stronghold | [Trepass](#trepass), and [Colsass](#colsass) in the east |
 | Roads today | Both ways of Ducashon, and the wells on Orshon |
-| Arms | The left half of a golden star, on red |
+| Arms | The left half of a sand star, on red |
 | Named after | Severo, one of the [five heroes](history.md#the-five-heroes) |
 
 > "They walked in front the whole way. At the end they counted us, and then they took the money."
@@ -31,7 +31,7 @@ The order keeps Argorsev, the sword of Severo. People say that it lives and that
 
 ![The arms of Severast](../pictures/07-the-knights-and-the-roads/severast-arms.webp "left small")
 
-The shield shows half of a golden star on red. Above the helmet stands a bright sword with the whole star.
+The shield shows half of a star, in the color of sand, on red. Above the helmet stands a bright sword with the whole star.
 
 ## The road Ducashon
 
@@ -45,7 +45,7 @@ In the east, Severast bought the wells of Colsass about 120 years ago. [Luctaron
 
 ### Trepass
 
-The main stronghold, on the high east edge. The gate is busy, with red cloth and half a golden star above it. Traders sit on their loads and wait until enough people want to start.
+The main stronghold, on the high east edge. The gate is busy, with red cloth and half a star above it. Traders sit on their loads and wait until enough people want to start.
 
 ### Nocant
 
