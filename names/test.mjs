@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
 import { borderNames, mix, placeName } from './names.mjs';
-import { placeForms } from './places.mjs';
+import { OLD_WORDS } from './old-words.mjs';
+import { placeForms, riverForms } from './places.mjs';
 import { nearestRegions, positionOf, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
@@ -57,6 +58,26 @@ test('old words wear down to the towns of today', () => {
 test('the name of a region gives its real towns too', () => {
   const names = Array.from({ length: 3000 }, () => placeName({ place: 'Tranelle' }).name);
   assert.ok(names.includes('Tagnova'));
+});
+
+test('a river of the Ondavan wears down to a short name', () => {
+  assert.ok(riverForms('velo', 'tranelle', 0).includes('Vell'));
+});
+
+test('every people has names for towns, rivers and mountains, and they follow the rules for names', () => {
+  for (const people of ['ondavan', 'olmiri', 'sorenai']) {
+    for (const kind of ['town', 'river', 'mountain']) {
+      for (let i = 0; i < 300; i++) {
+        const { name } = placeName({ kind, place: 'Solvano', people });
+        assert.doesNotMatch(name, people === 'sorenai' ? /k/i : /[kh]/i);
+      }
+    }
+  }
+});
+
+test('the wiki page lists every old word for rivers and mountains', () => {
+  const page = readFileSync(new URL('names-of-new-places.md', wiki), 'utf8');
+  for (const words of Object.values(OLD_WORDS).flatMap((kind) => Object.values(kind).flat())) assert.ok(page.includes(`${words} (`), words);
 });
 
 test('names from across a border become more common over the years, and less common farther away', () => {

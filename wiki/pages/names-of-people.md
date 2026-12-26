@@ -1,6 +1,6 @@
 ---
 kind: section
-status: proposal
+status: decided
 tags: [names-rules-and-meanings]
 aliases: ["Names of people"]
 ---

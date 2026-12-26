@@ -13,6 +13,8 @@ const secondVowelGoes = (name) => name.replace(rx('^(C*V+[lrns]?C)V(?=(C)\\2?V+C
 // The sounds that make the accent of a region. They change the names of people and of places.
 export const ACCENT = {
   tranelle: [],
+  olmiri: [],
+  sorenai: [[6000, (name) => name.replace(/k/g, 'g')]],
   varagne: [[600, (name) => name.replace(rx('(?<=[aeio])l(?=[^aeioul])'), 'u')]],
   neresol: [
     [2200, (name) => name.replace(rx('(?<!s)[ptc]+(?=[aeioulr])'), (hard) => [...hard].map((c) => SOFT[c]).join(''))],

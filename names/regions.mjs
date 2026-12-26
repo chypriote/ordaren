@@ -20,7 +20,7 @@ export function positionOf(place) {
 const REGIONS = ['tranelle', 'varagne', 'neresol', 'medrenne'];
 const MIROVA_IS_IN = 'tranelle';
 
-// The towns come from the list of all places in the wiki. Most pages tell the first words of the name.
+// The towns of the Ondavan, the groves of the Olmiri and the settlements of the Sorenai come from the list of all places in the wiki. Most pages tell the first words of the name.
 function readTowns() {
   const towns = [];
   let region;
@@ -28,11 +28,10 @@ function readTowns() {
     const [, indent, title, page] = line.match(/^( *)- \[(.+?)\]\(\.\.\/pages\/(.+?)\.md\)/) ?? [];
     if (!title) continue;
     if (!indent) {
-      const first = title.match(/\w+/)[0].toLowerCase();
-      region = first === 'mirova' ? MIROVA_IS_IN : REGIONS.find((name) => name === first);
+      region = title === 'Mirova' ? MIROVA_IS_IN : [...REGIONS, 'olmiri', 'sorenai'].find((name) => title.toLowerCase().includes(name));
     } else if (region) {
-      const [, words] = wiki(`pages/${page}.md`).match(/Name: from “(.+? .+?)”/) ?? [];
-      towns.push({ region, name: title, words: words?.toLowerCase(), ...positionOf(page) });
+      const [, words] = wiki(`pages/${page}.md`).match(/Name: from ["“](.+? .+?)[,"”]*["”]/) ?? [];
+      towns.push({ region, name: title, words: words?.toLowerCase().replace(',', ''), ...positionOf(page) });
     }
   }
   return towns;

@@ -1,16 +1,17 @@
-// Gives a name to a new person or a new town, from the old names and words of the region.
+// Gives a name to new people, towns, villages, rivers and mountains, from the old names and words of the region.
 //
-//   node names/names.mjs Campouvre ondavan          some people and towns of today
+//   node names/names.mjs Campouvre ondavan          names of today
 //   node names/names.mjs Tranelle ondavan today     the same, for a whole region
 //   node names/names.mjs -83 -8 ondavan             the same, with the longitude and the latitude
-//   node names/names.mjs Campouvre ondavan -900     some people who were born in the year 900 before the Book
+//   node names/names.mjs Campouvre ondavan -900     names of the year 900 before the Book
 //
 // Longitude and latitude are as on the globe. West and south are below zero.
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { BIG_NAMES } from './big-names.mjs';
-import { placeForms, SHORT } from './places.mjs';
+import { OLD_WORDS } from './old-words.mjs';
+import { placeForms, riverForms, SHORT } from './places.mjs';
 import { nearestRegions, positionOf, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
@@ -24,8 +25,10 @@ const REAL_TOWN = 0.25;
 // from one village to the next. At the border, a quarter of the people have such a name today.
 const TRADE_BEGAN = 3600, KM_EACH_YEAR = 1, AT_THE_BORDER = 0.25;
 
-// A place, an animal or an order already has these names.
-const TAKEN = new Set(readdirSync(new URL('../wiki/pages/', import.meta.url)).map((file) => file.replace('.md', '')));
+// A place, an animal or an order already has these names. The rivers have no page of their own.
+const pages = new URL('../wiki/pages/', import.meta.url);
+const rivers = readFileSync(new URL('rivers-lakes-and-seas.md', pages), 'utf8').matchAll(/^- \*\*(\w+)/gm);
+const TAKEN = new Set([...readdirSync(pages).map((file) => file.replace('.md', '')), ...[...rivers].map(([, name]) => name.toLowerCase())]);
 
 // The first names of a list come much more often than the last ones.
 const pickBig = (list) => list[Math.floor(Math.random() ** 2 * list.length)];
@@ -84,27 +87,40 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
   return TAKEN.has(name.toLowerCase()) ? personName({ place, longitude, latitude, people, who, born }) : name;
 }
 
-const NAMED = TOWNS.filter(({ words }) => words);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-// The name of a town of the Ondavan, and the old words that it comes from. Old words that people really said
-// in this region give the real town, such as Tagnova, and no other name.
-export function placeName({ place, longitude, latitude, year = TODAY }) {
-  const { region } = speechAt(nearestRegions(place ? positionOf(place) : { longitude, latitude }));
-  const here = NAMED.filter((town) => town.region === region);
-  let words;
-  if (Math.random() < REAL_TOWN) {
-    ({ words } = pick(here));
-  } else {
-    // The first words of the two towns end with the same letter, so that the words fit together.
-    const [first] = pick(NAMED).words.split(' ');
-    const other = pick(NAMED.filter(({ words: old }) => old.split(' ')[0].at(-1) === first.at(-1) && !old.endsWith(` ${first}`))).words;
-    words = first + other.slice(other.indexOf(' '));
-  }
+// The old words for one kind of thing, and the region or the people that said them. Real towns have their name of today too.
+const WORDS = {
+  town: TOWNS.filter(({ words }) => words),
+  river: old('rivers'),
+  mountain: old('mountains'),
+};
+function old(kind) {
+  return Object.entries(OLD_WORDS[kind]).flatMap(([region, all]) => all.map((words) => ({ region, words })));
+}
+
+// The first word of one and the last word of another. The first words of both end with the same letter, so that they fit together.
+function joinWords(all) {
+  const [first] = pick(all).words.split(' ');
+  const { words } = pick(all.filter((other) => other.words.split(' ')[0].at(-1) === first.at(-1) && !other.words.endsWith(` ${first}`)));
+  return first + words.slice(words.indexOf(' '));
+}
+
+// The name of a thing, and the old words that it comes from. kind: 'town' (also a village or a grove), 'river' or 'mountain'.
+// Old words that people really said in this region give the real town, such as Tagnova, and no other name.
+export function placeName({ kind = 'town', place, longitude, latitude, people = 'ondavan', year = TODAY }) {
+  const isOndavan = people === 'ondavan';
+  const region = isOndavan ? speechAt(nearestRegions(place ? positionOf(place) : { longitude, latitude })).region : people;
+  const all = WORDS[kind].filter((one) => (one.region === people || (isOndavan && !['olmiri', 'sorenai'].includes(one.region))));
+  const here = all.filter((town) => town.name && town.region === region);
+  const oneWord = kind === 'river' && isOndavan;
+  const words = oneWord ? pick(all).words : here.length && Math.random() < REAL_TOWN ? pick(here).words : joinWords(all);
+
   const town = here.find((known) => known.words === words);
-  const names = placeForms(words, region, TODAY - year)
-    .filter((name) => (town && TODAY - year < SHORT ? name === town.name : !TAKEN.has(name.toLowerCase())));
-  return names.length ? { name: pick(names), words } : placeName({ place, longitude, latitude, year });
+  const yearsAgo = TODAY - year;
+  const names = (oneWord ? riverForms : placeForms)(words, region, yearsAgo)
+    .filter((name) => (town && yearsAgo < SHORT ? name === town.name : !TAKEN.has(name.toLowerCase())));
+  return names.length ? { name: pick(names), words } : placeName({ kind, place, longitude, latitude, people, year });
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
@@ -118,12 +134,12 @@ if (argv[1] === fileURLToPath(import.meta.url)) {
     const person = { ...where, people, who, born };
     console.log(`${who}: ${Array.from({ length: 12 }, () => personName(person)).join(', ')}`);
   }
-  if (people === 'ondavan') {
-    const towns = new Map();
-    while (towns.size < 12) {
-      const { name, words } = placeName({ ...where, year: born });
-      towns.set(name, words);
+  for (const [kind, title] of [['town', 'towns and villages'], ['river', 'rivers'], ['mountain', 'mountains']]) {
+    const found = new Map();
+    while (found.size < 12) {
+      const { name, words } = placeName({ ...where, kind, people, year: born });
+      found.set(name, words);
     }
-    console.log(`towns: ${[...towns].map(([name, words]) => `${name} (${words})`).join(', ')}`);
+    console.log(`${title}: ${[...found].map(([name, words]) => `${name} (${words})`).join(', ')}`);
   }
 }

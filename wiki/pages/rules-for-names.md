@@ -19,5 +19,6 @@ aliases: ["Rules for names"]
 8. The name of a hero does not show the people or the element. The name of an order does not say what the order does.
 9. A name of money must not mean "useless".
 10. Give important places different first letters.
+11. Take a new name from the generator in the folder [`names/`](https://github.com/chypriote/ordaren/tree/main/names): people, towns, villages, rivers and mountains. Then check it against these rules.
 
-The page [Names of people](names-of-people.md) tells how a person gets a name, and [Names of new towns](names-of-new-towns.md) how old words become a town.
+The page [Names of people](names-of-people.md) tells how a person gets a name, and [Names of new places](names-of-new-places.md) how old words become a town, a river or a mountain.
