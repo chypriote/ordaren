@@ -15,4 +15,4 @@ aliases: ["Foscar"]
 
 *Coat of arms*
 
-Duchy in the burnt woodland, 29° W, 10° N. *Farming and charcoal.* The long war burned the forest here, and the open land was free for farmers. People farm between the groups of trees, burn charcoal from the old roots, and trade with the rim. Name: from “Fosse carbone”, then Foscarb: charcoal pits. Key: `Tizora`.
+Duchy in the burnt woodland, 29° W, 10° N. *Farming and charcoal.* The long war burned the forest here, and the open land was free for farmers. People farm between the groups of trees, burn charcoal from the old roots, and trade. The duke pays for the stone bridge over the Sarn, where the roads from the north strongholds come in. Name: from “Fosse carbone”, then Foscarb: charcoal pits. Key: `Tizora`.

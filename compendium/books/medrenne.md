@@ -45,8 +45,8 @@ The west end of the [crevices](the-lands.md#the-crevices). No order of knights g
 
 ### Murvec
 
-A wall across the pass in the snow, with an open gate. It was the east gate of the kingdom, and soldiers counted each caravan here. When nobody sent them food, they opened the gate and left it open.
+A wall across the low pass, in dry grass, with an open gate. It was the west gate of the far range for the kings, and soldiers counted each caravan here. When nobody sent them food, they opened the gate and left it open.
 
 ### Nienfer
 
-Hundreds of holes in a mountain. The last king sent thousands of people here to dig for hard metal. They found only a soft grey one. Many of them died here. Today people take this metal for their money.
+Hundreds of holes in a mountain, next to [Cadorle](varagne.md#cadorle). The last king sent thousands of people here to dig for hard metal. They found only a soft grey one. Many of them died here. Today people take this metal for their money.

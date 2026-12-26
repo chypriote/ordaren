@@ -10,7 +10,7 @@ Ambrast is one of the eight orders of knights. It guards the northernmost road t
 | At a glance | |
 | --- | --- |
 | Stronghold | [Donselva](#donselva) |
-| Road today | Rancasson, from the farm valleys to the [Mere](the-lands.md#the-mere) |
+| Road today | Rancasson, from the farm valleys to [Bomola](towns-of-the-mere.md#bomola) at the [Mere](the-lands.md#the-mere) |
 | Arms | A lit lantern over silver waves, on dark blue |
 | Named after | Ambra, one of the [five heroes](history.md#the-five-heroes) |
 
@@ -57,4 +57,4 @@ The main stronghold stands where the crevices meet the great forest. A small tow
 
 ### Vosperse
 
-This settlement stands on the shore of the Mere, at the end of the forest road. The knights sleep here between two patrols. The people fish and collect dead wood. The forest behind the houses repeats your words.
+A small fortress in a narrow gap between the hills, where the forest road comes out. Nobody can go around it. The knights sleep here between two patrols. The forest behind the walls repeats your words.

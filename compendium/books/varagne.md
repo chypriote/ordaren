@@ -46,7 +46,7 @@ The first good soil after the crevices, with springs. The first settlers who cro
 
 ![The arms of Campouvre](../pictures/06-the-places/campouvre.webp "right small")
 
-A farm city on soft, deep dust. The kings put their army here, because the roads from the southern crevices meet in this place. The army is gone, and the council meets in one of its halls. Broken statues stand along the main street, most of them without a head.
+A farm city on soft, deep dust. The kings put their army here, because the roads from the southern crevices meet in this place. The army is gone, and the council meets in one of its halls. The stone bridge of the kings still stands, and the city repairs it. Broken statues stand along the main street, most of them without a head.
 
 ### Vauquet
 
@@ -74,7 +74,7 @@ A town in the hills south of Vauquet. Fast streams come down from the ridges and
 
 ### Tabui
 
-A town at the largest forest of the west. The people cut trees in the cold half of the year and farm in the warm one.
+A town at the forest on the high hills. The trees are low and crooked, so they make poor beams and good fires. The people cut fuel and poles in the cold half of the year and farm in the warm one.
 
 ### Grassaut
 
@@ -98,7 +98,15 @@ Two rivers come close together here, and the city lies between them. The mud mak
 
 ![The arms of Labrig](../pictures/drawings/labrig-arms.webp "right small")
 
-A city on a smaller lake in the south. Its shore is quiet when the great lake has a storm, so all boats come here then, and the inns are full. The people farm, fish and carry grain.
+A city on a smaller lake in the south. Its shore is quiet when the great lake has a storm, so all boats come here then, and the inns are full. The people farm, fish and take the grain to Solvano on carts.
+
+### Ridouce
+
+A town at a small lake with sweet water, where three roads meet. The people keep inns, fish and farm the shore.
+
+### Quires
+
+A town at the south end of the long lake of [Labrig](#labrig). Goods from the south go onto boats here. The people load them, farm and fish.
 
 ### Permol
 
@@ -113,7 +121,11 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ### Cadorle
 
-The town at the lowest pass over the far range. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time.
+The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time.
+
+### Attenport
+
+A small town at the low pass. There is almost no snow here, but also little water and no guard, so few caravans come. Behind the last inn stands the open gate of [Murvec](medrenne.md#murvec).
 
 ## Ruins of the kingdom
 

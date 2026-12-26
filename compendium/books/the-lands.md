@@ -27,7 +27,7 @@ South of the Mere, each step has less rain. The grass reaches the belt, and its 
 
 ![Salt reeds at the shore of Mirova](../pictures/12-plants-and-food/salcanna.jpg "right medium")
 
-A small, salty sea in the south. The river Vell brings it fresh water, and no river leaves it. One narrow strip of its shore carries the reeds with the expensive seeds, so [companies of fighters](mirova.md) fight for it. The rest of the shore is dry and empty.
+A small, salty sea in the south. The rivers Vell and Lorn bring it fresh water, and no river leaves it. The sun takes as much water as they bring. One narrow strip of its shore carries the reeds with the expensive seeds, so [companies of fighters](mirova.md) fight for it. The rest of the shore is dry and empty.
 
 ## In the north
 
@@ -35,7 +35,7 @@ A small, salty sea in the south. The river Vell brings it fresh water, and no ri
 
 ![The great forest, with a white tree and rope bridges](../pictures/02-the-lands-and-the-waters/the-great-forest.jpg "wide")
 
-The high range stops the wet wind, so it rains almost all the time. The trees are so high that the ground is dark at noon. Their wood does not rot in the mud, and every stilt in the Mere comes from it. The [Olmiri](olmiri.md) live deep inside. Wood cutters work at the edge and do not go farther.
+The high range stops the wet wind, so it rains almost all the time. In the north-east, about 120 lakes lie below the mountains, two of them huge. The trees are so high that the ground is dark at noon. Their wood does not rot in the mud, and every stilt in the Mere comes from it. The [Olmiri](olmiri.md) live deep inside. Wood cutters work at the edge and do not go farther.
 
 ### The high range
 
@@ -77,7 +77,7 @@ All rivers of the western valleys end in one lake, and no river leaves it. When 
 
 ![Colored rings around a hot lake](../pictures/12-plants-and-food/iridella.jpg "right medium")
 
-A long line of volcanoes, with black fields of sharp lava and round lakes between them. Some lakes are hot or full of acid, with yellow, orange and green rings around them. The ground shakes often. Farther south the volcanoes become lower and older, until they stand cold in the Dry Sea.
+A long, bent line of volcanoes, with black fields of sharp lava and round lakes between them. Some lakes are hot or full of acid, with yellow, orange and green rings around them. The ground shakes often. No river crosses the young lava. The rain sinks into it and comes out at its edge in strong springs. Farther south the volcanoes become lower and older, until they stand cold in the Dry Sea.
 
 ### The farm valleys
 
@@ -85,7 +85,7 @@ Very old lava became deep, black soil, and the wind blows the ash away to the no
 
 ### The far range
 
-Mountains in the middle of the far side, with tall woods on the wet west slopes and a dry basin of salt behind them. One pass is low enough for loads, and the town [Cadorle](varagne.md#cadorle) keeps it open. North of it lies [Medrenne](medrenne.md), cold land with rivers, wood and few fields.
+Mountains in the middle of the far side, with wet woods on the east slopes and a dry basin of salt on the west side. Two passes cross them. The town [Cadorle](varagne.md#cadorle) keeps the high one open in the snow, and most loads go there. The low one is dry and quiet. North of them lies [Medrenne](medrenne.md), cold land with rivers, wood and few fields.
 
 ## In the south
 

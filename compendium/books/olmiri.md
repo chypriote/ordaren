@@ -94,4 +94,4 @@ Fermafoi stands on a slope above a wet valley, between copper flowers. It is the
 
 ![Tornasel by day](../pictures/06-the-places/tornasel.jpg "wide")
 
-Tornasel stands alone in the grass, far to the east. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.
+Tornasel stands alone in the grass in the east, one day of walking from the edge of the forest. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The line almost reaches it, but the grass burns in each dry season. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.

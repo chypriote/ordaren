@@ -11,4 +11,4 @@ aliases: ["Piassut"]
 
 *City on the shore of Mirova*
 
-City on the shore of [Mirova](mirova.md), 38.3° E, 22.3° S. *Reeds and trade.* It stands on the only dry part of this shore. The salt reeds grow next to it. People cut reeds, fish and trade. The town has no ruler, and every company can come here to rest. Name: from “Piedi asciutti”, then Piasciut: dry feet: the only dry shore of Mirova. Key: `Brinella`.
+City on the shore of [Mirova](mirova.md), 38.4° E, 21.3° S. *Reeds and trade.* It stands on the only dry part of this shore, at the mouth of the river Lorn. The sweet water of the river is open to everybody. The salt reeds grow next to the town. People cut reeds, fish and trade. The town has no ruler, and every company can come here to rest. All companies drink here, so nobody attacks it. Name: from “Piedi asciutti”, then Piasciut: dry feet: the only dry shore of Mirova. Key: `Brinella`.

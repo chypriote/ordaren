@@ -15,4 +15,4 @@ aliases: ["Timpoz"]
 
 *Coat of arms*
 
-County at the red hills, 47° E, 25° S. *Farming and trade.* It has the last good wells before the red badlands. People farm a few fields, and sell food and water to travellers. Slave hunters pass here on the way to the south. Name: from “Ultimi pozzi”, then Timpozzi: last wells. Key: `Rovena`.
+County at the red hills, 46.4° E, 25° S. *Farming and trade.* It has the last good wells before the red badlands. People farm a few fields, and sell food and water to travellers. Slave hunters pass here on the way to the south. Name: from “Ultimi pozzi”, then Timpozzi: last wells. Key: `Rovena`.

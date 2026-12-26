@@ -38,7 +38,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | No. | When | Who or what | Event | In short |
 | --- | --- | --- | --- | --- |
 | 7 | 14,000 to 10,000 years ago | Wizards and beasts | [The wizards call the beasts](the-beasts.md#the-wizards-call-the-beasts) | They found schools and make the great swords. Their magic builds up, and the huge beasts smell it. |
-| 8 | 10,000 years ago | Knight orders | [Five orders keep the watch](the-beasts.md#five-orders-keep-the-watch) | The first knights stand on the east edge of the crevices, where the beasts come out. |
+| 8 | 10,000 years ago | Knight orders | [Five orders keep the watch](the-beasts.md#five-orders-keep-the-watch) | The first knights stand on the east edge of the crevices, where the beasts come out. They build a paved road over the lava, to reach the volcanoes fast. |
 | 9 | 4,900 to 4,000 years ago | Knight orders | [The Cindeval kill a beast](the-beasts.md#the-cindeval-kill-a-beast) | Five knights who happen to come from Valmorast do it. Nobody did it before, and nobody did it again. |
 | 10 | 4,000 years ago | Knight orders | [Sulvarun breaks in two](the-beasts.md#sulvarun-breaks-in-two) | Its halves are [Luctarond](luctarond.md) and [Belisond](belisond.md), the oldest orders of today. |
 | 11 | 3,600 years ago | Wizards and beasts | [The wizards stop their magic](the-beasts.md#the-wizards-stop-their-magic) | They do it on purpose and hide the reason: their magic called the beasts. Today only priests lead the schools. |

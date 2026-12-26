@@ -19,30 +19,11 @@ def prepare(b,riv):
     # rivers that end in the great lake
     l,_=nd.label(b['fl']);y,x=cell(-160,1);k=l[y,x];d=nd.distance_transform_edt(l!=k)
     P['mouth']=[(-180+(p[0][-1][0]%B+.5)*360/B,90-(p[0][-1][1]+.5)*180/2048,p[1][1]) for p in riv if d[min(2047,int(p[0][-1][1])),int(p[0][-1][0])%B]<9 and p[1][1]>1.2];P['lake']=l==k
-    # sunk rows: old lava tubes run away from the lava, down the slope
-    dl=nd.distance_transform_edt(F[7]<.5);sl=nd.gaussian_filter(dl,14);gy,gx=np.gradient(sl);ys,xs=np.where((S>.55)&(dl>22)&(dl<170)&(nd.maximum_filter(F[10],15)<.05));L=[]
-    ok=(-180+(xs+.5)*360/B>70)&(-180+(xs+.5)*360/B<125);ys,xs=ys[ok],xs[ok]
-    T=0
-    while T<44:
-        i=rs.randint(len(ys));y,x=float(ys[i]),float(xs[i])
-        if far(-180+x*360/B,90-y*180/2048)<26: continue
-        a=math.atan2(gy[int(y),int(x)],gx[int(y),int(x)])+rs.randn()*.3;p=[(x,y)];n=rs.randint(22,60)
-        for _ in range(n):
-            a+=rs.randn()*.13;x+=math.cos(a)*.7;y+=math.sin(a)*.7
-            if S[min(2047,int(y)),int(x)%B]<.25 or P_riv[min(2047,int(y)),int(x)%B]>.4: break
-            p.append((x,y))
-        if len(p)<18: continue
-        T+=1
-        q=0  # the roof still stands between two holes
-        while q<len(p)-2: e=q+rs.randint(4,13);L.append(p[q:e]);q=e+rs.randint(0,3)
-    P['rows']=L;rs=np.random.RandomState(77)
-    # king's ditches: wet old fields of Estevarre, far from the villages of today
-    c=[(-155.8,.6),(-163,-9),(-127,10.6),(-90.5,-3.5),(-167,12.5),(-107,5),(-93.4,6.4)];ys,xs=np.where((S>.5)&(F[11]>.2)&(P_riv>.25)&(nd.distance_transform_edt(~P['lake'])>9));lo=-180+(xs+.5)*360/B;ok=(lo<-70)|(lo>178);ys,xs,lo=ys[ok],xs[ok],lo[ok];la=90-(ys+.5)*180/2048;K=[]
-    for _ in range(60000):
-        i=rs.randint(len(ys));q=(lo[i],la[i])
-        if min(math.hypot(q[0]-a,q[1]-o) for a,o in c)>10 or far(*q)<34 or any(math.hypot(q[0]-k[0],q[1]-k[1])<3.2+2*rs.rand() for k in K): continue
-        K.append((q[0],q[1],(.55+.5*rs.rand()),rs.rand()*3.14))
-        if len(K)>15: break
+    # version 8: the sunk rows and the king's ditches stay where version 7 put them (wild8.json); the rows follow the bend of the volcanoes
+    from v8lib import fwd
+    z=json.load(open('wild8.json'));K=[tuple(k) for k in z['ditch']];L=[]
+    for p in z['rows']: x=np.array([q[0] for q in p],float);y=np.array([q[1] for q in p],float);d=(fwd(-180+(x+.5)*360/B,90-(y+.5)*180/2048)+180)*B/360-.5;L.append(list(zip(d.tolist(),y.tolist())))
+    P['rows']=L
     P['ditch']=K;json.dump(dict(rows=[[round(-180+p[0][0]*360/B,1),round(90-p[0][1]*180/2048,1)] for p in L],ditch=[[round(float(a),1) for a in k[:2]] for k in K],mouth=[[round(float(a),1) for a in k[:2]] for k in P['mouth']]),open('wild.json','w'))
 def near(lon,lat):
     g=np.meshgrid(np.radians(lon),np.radians(lat));q=np.stack([np.cos(g[1])*np.cos(g[0]),np.cos(g[1])*np.sin(g[0]),np.sin(g[1])],-1).astype('f4').reshape(-1,3);sh=(len(lat),len(lon))

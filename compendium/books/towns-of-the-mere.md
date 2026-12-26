@@ -5,7 +5,7 @@ subtitle: "On stilts, between the mud and the water"
 
 ![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
 
-The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Six stand on the shore, where the rafts meet the roads.
+The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Seven stand on the shore, where the rafts meet the roads.
 
 > "When the water turns, I blow the horn, and everybody runs."
 > — a boy from Lumera, on tide watch
@@ -64,7 +64,7 @@ The landing place closest to the mines in the west. Ore goes down to the water, 
 
 ![The arms of Bostre](../pictures/06-the-places/bostre.webp "left small")
 
-The river Vell leaves the Mere here, through a narrow mouth. All rafts to the south must pass it, so the lord takes a toll. The current is strong. Most rafts take a guide from the town.
+The river Vell leaves the Mere here, through a narrow mouth. All rafts to the south must pass it, so the lord takes a toll. The road from [Narmay](tranelle.md#narmay) comes down along the river. The current is strong. Most rafts take a guide from the town.
 
 > "Pay the toll, and do not argue in the current."
 > — a raft loader from Bostre
@@ -74,3 +74,7 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 ![The arms of Caldrun](../pictures/06-the-places/caldrun.webp "right small")
 
 Two roads meet the water here. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food before you see the houses.
+
+### Bomola
+
+A river from the great forest ends here in soft mud, and the forest road ends here too. The town has no lord. The knights of [Ambrast](ambrast.md) guard it, and the people load rafts, fish and trade.

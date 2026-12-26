@@ -13,8 +13,10 @@ aliases: ["Rivers, lakes and seas"]
 - **The Mere:** about 2,000 km across, 2,300,000 km². Shallow, with huge tides and wide mud flats. Deep places are rare, and only they have fish that are safe to eat.
 - **Vell** (veil): the river from the Mere to [Mirova](mirova.md). It leaves the Mere at [Bostre](bostre.md) and passes [Narmay](narmay.md).
 - **Mirova** (mirror): a small salt sea in the second crater, about 111,000 km². It holds the last water of the dead southern sea.
-- **Sarn:** from the high range to the first rift lake, at [Cambarca](cambarca.md). [Vassarn](vassarn.md) stands at its ford.
-- **Lorn:** from the lake country past [Lirost](lirost.md) and [Coflens](coflens.md) to Mirova.
+- **Sarn:** from the high range to the first rift lake, at [Cambarca](cambarca.md). [Vassarn](vassarn.md) stands at its ford, and [Foscar](foscar.md) has a bridge. Then the river goes through the rift highland in a narrow valley below [Dobeve](dobeve.md).
+- **Lorn:** from the lake country past [Lirost](lirost.md) and [Coflens](coflens.md) to Mirova. It ends at [Piassut](piassut.md).
+- **The lake country:** about 120 lakes below the high range, where the Lorn starts. Two are huge, a few are big, and many are small. Old ice dug them, and short rivers join them.
+- **The young lava:** no river crosses it. Rain sinks into the cracks and comes out at the edge in strong springs. The farm rivers of [Neresol](neresol-the-villages.md) start there.
 - **The rift lakes:** many separate lakes, all over the land of the crevices. They are not a chain.
 - **The great lake:** the lowest ground of the far face, where the rivers of the west end. [Solvano](solvano.md) stands on it.
 - **Rivers from the south ice:** they run only in the melt season and end in the Dry Sea.

@@ -60,4 +60,4 @@ Four roads come up out of the crevices here, and it has the first good water aft
 
 ### Colsass
 
-A small stronghold with wells, in a narrow place between the lava and the [Dry Sea](the-lands.md#the-dry-sea). One order has the water and another one takes the toll.
+A small stronghold with wells, where the paved road comes out of the black lava. One order has the water and another one takes the toll.

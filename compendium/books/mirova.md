@@ -16,7 +16,7 @@ Mirova looks like a smaller [Mere](the-lands.md#the-mere), and its water is salt
 
 ![Salt reeds at the shore](../pictures/12-plants-and-food/salcanna.jpg "right medium")
 
-Two things are worth a fight here. One is the [Salcanna](plants-and-food.md#salcanna), a reed with a crust of salt. A handful of its seeds is worth as much as a house, and it grows only on one narrow strip. The other is sweet water. It comes only from the river Vell and from a few wells.
+Two things are worth a fight here. One is the [Salcanna](plants-and-food.md#salcanna), a reed with a crust of salt. A handful of its seeds is worth as much as a house, and it grows only on one narrow strip. The other is sweet water. It comes only from two rivers and from a few wells. The river Lorn ends at [Piassut](#piassut), and its water is open to everybody.
 
 At the harvest, half of the people cut reeds and the other half stand next to them with weapons. An attack goes for the wells first. But nobody burns the reeds, because all of them want the reeds.
 
@@ -28,7 +28,7 @@ A company is not a family. The leader is the one who won the last fight with the
 
 ![The arms of the Senzasa](../pictures/05-the-regions/arms-senzasa.webp "left small")
 
-They hold the mouth of the Vell. They were soldiers of two dukes who did not pay them. So they took their weapons and went down the river.
+They hold the mouth of the Vell and its water. They were soldiers of two dukes who did not pay them. So they took their weapons and went down the river.
 
 ### Scannari
 
@@ -56,7 +56,7 @@ A city around an old harbour, with a well of sweet water. The people fish, dry s
 
 ### Piassut
 
-A city on the only dry ground of this shore, with reeds up to the last house. It has no ruler either. The people cut reeds, fish and trade, and spears stand next to the reed knives.
+A city on the only dry ground of this shore, at the mouth of the river Lorn, with reeds up to the last house. It has no ruler either. All companies fill their water here, so nobody attacks it. The people cut reeds, fish and trade, and spears stand next to the reed knives.
 
 ### Modorumi
 

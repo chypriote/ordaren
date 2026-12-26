@@ -15,7 +15,7 @@ aliases: ["Settlements and outposts of the orders"]
 - [Catrovie](catrovie.md): Settlement of Severast
 - [Salpian](salpian.md): Settlement of Belisond
 - [Bonripos](bonripos.md): Settlement of Quintavorn
-- [Vosperse](vosperse.md): Settlement of Ambrast
+- [Vosperse](vosperse.md): Small fortress of Ambrast
 - [Porsenza](porsenza.md): Settlement of Nagarast
 - [Rocaud](rocaud.md): Outpost of Luctarond in the crevices
 - [Cambarca](cambarca.md): Outpost of Galbrond at the first rift lake

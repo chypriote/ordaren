@@ -17,4 +17,5 @@ old: tranelle-counties-and-vednar-which-is-free
 - [Timpoz](timpoz.md): County at the red hills
 - [Lirost](lirost.md): County on the river Lorn
 - [Graddon](graddon.md): County on the lava steps
+- [Boccalt](boccalt.md): County at the edge of the ring hills
 - [Vetroner](vetroner.md): Free town in the old lava

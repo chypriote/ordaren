@@ -15,4 +15,4 @@ aliases: ["Ruvalda"]
 
 *Coat of arms*
 
-Farm city, 112° E, 14° S. *Farming.* A wide river brings mud to its banks in each melt season. Raft families from [Zommar](zommar.md) stayed on the high ground. People farm the banks and send the harvest north on rafts. Name: from “Riva alta”, then Rivalta: high bank, above the floods. Key: `Mirello`.
+Farm city, 110.9° E, 17.9° S. *Farming.* The river from [Zommar](zommar.md) ends in a lake here, and it brings mud to its banks in each melt season. Raft families stayed on the high bank next to its mouth. People farm the banks. Rafts bring the harvest of the river down to the city, and all roads of this land meet here. Name: from “Riva alta”, then Rivalta: high bank, above the floods. Key: `Mirello`.

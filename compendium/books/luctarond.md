@@ -23,7 +23,7 @@ Luctarond has two gates, and both are busy. In the east, all the grain that come
 
 In old times, the knights closed the gate only when everybody was inside, and they came in last. The motto still says it.
 
-Today many of them work at the gates. They count the loads, write them in the toll book and keep order in the line. Others walk with the caravans past the volcanoes and through the crevices.
+Today many of them work at the gates. They count the loads, write them in the toll book and keep order in the line. Others walk with the caravans past the volcanoes and through the crevices. In the east, part of Orshon is a paved road over sharp lava, with bridges over deep cracks. No cart can cross the lava without it. The first knights built it, a very long time ago, and Luctarond took it over.
 
 ## The arms
 

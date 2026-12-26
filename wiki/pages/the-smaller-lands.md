@@ -14,17 +14,17 @@ aliases: ["The smaller lands"]
 | Ring hills | Two broken rings around the [Mere](the-mere.md), outside the rim | The great impact pushed them up | Old watch towers, small mines, people who gather herbs |
 | Burnt woodland | Between the rim and the hills | The long war. Groups of trees stand between open fields and dead roots | Charcoal burners, new farms, villages |
 | Steppe | Between the burnt woodland and the dry lands | Less rain with each step to the south | Families that move with the plants |
-| Lake country of the Lorn | North-east, below the high range | Old ice dug hundreds of holes, and meltwater fills them | Raft people, reed cutters |
+| Lake country of the Lorn | North-east, below the high range | Old ice dug the ground, and meltwater fills about 120 lakes: two huge, a few big and many small. Short rivers join them | Raft people, reed cutters |
 | Lava tableland | Between the Lorn and the volcanoes | Very old lava floods, cut into giant steps | Few towns, on the steps where springs come out |
 | Badlands | South-east, near the old coast | The soft floor of an older, higher sea. Rain cuts it into red ridges | Slave hunters use the hidden valleys |
 | Plain and marsh of the Sarn | West of the Mere | The river slows down before the highland | Villages on low hills, rafts |
-| Rift highland | East side of the crevices | The ground rises where the plates pull apart | Cold, windy and poor. The strongholds of the orders stand along its west edge |
-| Sand desert | South-west | Wind carries the old seabed over the low coast | Nobody stays. Ducashon goes around its north edge |
+| Rift highland | East side of the crevices, also between [Dobeve](dobeve.md) and [Trepass](trepass.md), 1,700 to 2,200 m high | The ground rises where the plates pull apart. Only the valley of the river Sarn makes an easy way through it | Cold, windy and poor. The strongholds of the orders stand along its west edge, and Dobeve guards the valley |
+| Sand desert | South-west | Wind carries the old seabed over the low coast | Nobody stays. Salcassen goes around its north edge |
 | Fold hills | South of the old shield | The crevices push the ground to the west and fold it | Villages in the long valleys, and fruit terraces at [Vauquet](vauquet.md) |
 | Old shield | Between the great lake and the west farm valleys | The oldest rock of the world, worn flat, with thin soil and a thousand small lakes | Few people. Stone cutters at [Permol](permol.md) |
 | Great lake | Middle of the western farmland | The lowest ground, where all rivers meet | [Solvano](solvano.md) and hundreds of villages |
-| Far range | Middle of the far face, from the high range to the south | Two plates met here and stopped | [Cadorle](cadorle.md) keeps the pass open. Boat builders use the woods on the wet west side |
-| Salt basin | East of the far range | The range stops the rain, and no river leaves the basin | Salt cutters at [Gadolz](gadolz.md) |
+| Far range | Middle of the far face, from the high range to the south | Two plates met here and stopped | [Cadorle](cadorle.md) keeps the main pass open, 2,300 m high. The ruin [Murvec](murvec.md) and the town [Attenport](attenport.md) stand at the low pass, 1,150 m high. Boat builders use the woods on the wet east side |
+| Salt basin | West of the far range | The range stops the rain, and no river leaves the basin | Salt cutters at [Gadolz](gadolz.md) |
 | Dead cones | North of the farmlands | An old line of volcanoes, cold for a very long time | The best soil. Terraces go up the sides |
 | Far low range | South of the farmlands | The same old plate edge as the low range near the Mere | It stops the last rain, so a second sand desert lies behind it |
 
@@ -41,9 +41,12 @@ More about some of them:
 - **Old low range.** Two plates collided here long ago. The mountains are old, low and round now.
 - **East farm valleys.** Old lava made the soil, and the rivers of the high range bring the water. The fields are narrow strips next to the villages. The rest [stays wild](the-wild-land-of-the-farm-valleys.md).
 - **West farm valleys.** Dust and springs of the crevices made a deep soil. The first settlers who crossed the crevices came here, and [Maigel](maigel.md), [Benarve](benarve.md) and [Campouvre](campouvre.md) grew from their villages.
+- **Volcanoes.** They stand in a long line that bends from the high range far into the Dry Sea. In the south, they are extinct and lower.
+- **Lava fields.** Black, young lava next to the volcanoes. No river crosses it. Rain sinks into its cracks and comes out at the edge in strong springs, where the farm rivers start.
+- **Woods of the far face.** They are small and grow only where enough rain falls: on the high hills near [Tabui](tabui.md) and on the wet side of the far range. The other hills have grass with small woods. The trees are low and crooked.
 - **Dead cones.** An old line of volcanoes, cold for a very long time. Terraces go up their sides.
-- **Far range.** Two plates met here and stopped. The mountains take the rain that comes from the great lake: woods on the west side, a dry basin on the other.
-- **Salt basin.** No river leaves this basin, so the water dries and the salt stays. It lies behind the far range, where little rain comes.
+- **Far range.** Two plates met here and stopped. The mountains take the rain that comes from the great lake: wet woods on the east side, a dry salt basin on the west side.
+- **Salt basin.** No river leaves this basin, so the water dries and the salt stays. It lies west of the far range, where little rain comes.
 - **Old shield.** The oldest rock of the world, worn flat. The west arm of the crevices broke its north side. Thin soil, bushes and a thousand small lakes. The rock lets no roots in, so only the stone cutters of Permol and a few camps live here.
 - **Fold hills.** The crevices push the ground to the west and fold it into long ridges. Woods stand on the ridges, and villages in the valleys between them.
 - **Empty strip.** Cold land below the high range, with floods in each melt season and no old town. People also say that the ground there brings bad luck. Nobody remembers that the huge beasts came down here.
