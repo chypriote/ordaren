@@ -1,0 +1,12 @@
+# Prototype: three looks for the close view
+
+Throwaway. It answers [What does the close view look like?](https://github.com/chypriote/ordaren/issues/33) and never goes to `main`.
+
+Run: `python3 -m http.server` in this folder, then open http://localhost:8000/#ink (or `#flat`, `#model`).
+
+- `scene.js` holds the street and moves the people. It knows nothing about the looks.
+- `flat.js`, `ink.js` and `model.js` each draw the same scene.
+- `iso.js` holds the one rule for all pictures: camera 30 degrees above the ground, ground turned by 45 degrees, light from the left.
+- `three.min.js` is Three.js 0.188.0 (MIT). `severast-knight.webp` is a drawing by Nico.
+
+The houses, the plan of the street and the number of people are placeholders. They are not facts of Ordaren.

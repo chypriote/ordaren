@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Three looks for the close view</title>
+<meta name="claude:search" content="A throwaway test for Ordaren: one street of a fantasy town, seen from above at a fixed angle, drawn in three looks that move. The viewer changes between flat, ink and watercolour, and a small 3D model, zooms, and switches day and night.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#241c16;font:16px/1.4 Georgia,'Times New Roman',serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:none}canvas.on{display:block}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100vw - 20px));background:#17110dee;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;box-shadow:0 8px 30px #0008}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#name{flex:1;min-width:0;text-align:center;font-size:19px;font-weight:700}#name small{display:block;font-weight:400;font-size:14px;color:#dccdb6}
+button{font:inherit;font-size:15px;color:#fff;background:#4a3a2c;border:0;border-radius:9px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#5f4b39}button:focus-visible{outline:3px solid #f0bd45}button[aria-pressed=true]{background:#f0bd45;color:#201710}
+#fps{font-size:14px;color:#dccdb6;min-width:64px;text-align:right}#wait{position:fixed;inset:0;display:grid;place-items:center;font-size:22px}
+@media(max-width:480px){button{padding:0 9px}.row{gap:5px}#fps{min-width:0}}
+</style></head><body>
+<canvas id="two"></canvas><canvas id="three"></canvas><p id="wait">Drawing the street…</p>
+<div id="bar"><div class="row"><button id="prev" aria-label="Look before">←</button><div id="name"></div><button id="next" aria-label="Next look">→</button></div>
+<div class="row"><button data-z="9">Street</button><button data-z="17">Houses</button><button data-z="42">People</button><button id="night" aria-pressed="false">Night</button><span id="fps"></span></div></div>
+<script type="module">
+// PROTOTYPE, throwaway, for "What does the close view look like?" https://github.com/chypriote/ordaren/issues/33
+// Three looks of the same street, on #flat, #ink and #model. scene.js moves the people and knows nothing about the looks.
+import*as S from'./scene.js';import*as flat from'./flat.js';import*as ink from'./ink.js';import*as model from'./model.js';import{pt,faces}from'./iso.js';
+const LOOKS=[['flat','1. Flat','Claude draws everything with code',flat],['ink','2. Ink and watercolour','Code, and pictures by Nico: the knight at the hall is yours',ink],['model','3. Small 3D model','Claude makes 3D models with code',model]];
+const $=i=>document.getElementById(i),two=$('two'),three=$('three'),c=two.getContext('2d');
+const view={x:0,y:0,p:15,night:0},ready={};let cur,want=0;
+const home=pt(43,31);view.x=home[0];view.y=home[1];
+async function go(){const k=Math.max(0,LOOKS.findIndex(l=>l[0]==location.hash.slice(1)));cur=null;const l=LOOKS[k];
+  $('name').innerHTML=`${l[1]}<small>${l[2]}</small>`;if(!ready[k]){$('wait').hidden=false;$('wait').style.display='grid';await new Promise(r=>setTimeout(r,60));await l[3].init(three);ready[k]=1}
+  $('wait').style.display='none';two.classList.toggle('on',k<2);three.classList.toggle('on',k==2);cur=k}
+const turn=d=>{const k=LOOKS.findIndex(l=>l[0]==location.hash.slice(1));location.hash=LOOKS[(Math.max(0,k)+d+3)%3][0]};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);addEventListener('hashchange',go);
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')turn(-1);if(e.key=='ArrowRight')turn(1)});
+$('night').onclick=e=>{want=want?0:1;e.target.setAttribute('aria-pressed',!!want)};
+let goal=null;document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{goal=+b.dataset.z*Math.max(.62,Math.min(1.3,innerWidth/1300))});
+const zoom=(f,X,Y)=>{const p=Math.max(5,Math.min(90,view.p*f)),dx=X-innerWidth/2,dy=Y-innerHeight/2;view.x+=dx/view.p-dx/p;view.y+=dy/view.p-dy/p;view.p=p};
+addEventListener('wheel',e=>{goal=null;zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:true});
+const fingers=new Map;for(const k of[two,three]){k.onpointerdown=e=>{fingers.set(e.pointerId,[e.clientX,e.clientY]);k.setPointerCapture(e.pointerId)};
+  k.onpointermove=e=>{const o=fingers.get(e.pointerId);if(!o)return;if(fingers.size==2){const q=[...fingers].find(([i])=>i!=e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(e.clientX-q[0],e.clientY-q[1]);zoom(b/a,q[0],q[1])}else{view.x-=(e.clientX-o[0])/view.p;view.y-=(e.clientY-o[1])/view.p}fingers.set(e.pointerId,[e.clientX,e.clientY])};
+  k.onpointerup=k.onpointercancel=e=>fingers.delete(e.pointerId)}
+// Light of windows and swords at night, for the two flat canvases.
+const mid=(f,u,v)=>{const m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];return m(m(f[0],f[1],u),m(f[3],f[2],u),v)};
+const lamps=S.buildings.flatMap(b=>{const f=faces(b);return b.kind=='house'?[[...mid(f.left,.19,.55),1],[...mid(f.left,.79,.55),1],[...mid(f.right,.5,.55),1]]:b.kind=='hall'?[0,1,2,3].map(i=>[...mid(f.left,.115+i*.225,.57),1.2]):b.kind=='tower'?[[...mid(f.left,.5,.77),1.2]]:[]});
+for(const s of S.stalls)lamps.push([...pt(s.x,s.y+1,1.7),1.7]);
+function lights(n){c.globalCompositeOperation='lighter';const g=(x,y,r,k,a)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${k},${a*n})`);q.addColorStop(.25,`rgba(${k},${a*.42*n})`);q.addColorStop(1,`rgba(${k},0)`);c.fillStyle=q;c.fillRect(x-r,y-r,2*r,2*r)};
+  for(const[x,y,r]of lamps){g(x,y,r*3.4,'255,150,60',.42);g(x,y,r*.55,'255,214,130',1)}for(const k of S.knights){const q=pt(k.x,k.y,1.7);g(q[0],q[1],3.4,'120,200,255',.6)}c.globalCompositeOperation='source-over'}
+let last=performance.now(),n=0,since=last;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;S.step(dt);view.night+=(want-view.night)*Math.min(1,dt*2.5);if(goal){view.p*=Math.pow(goal/view.p,Math.min(1,dt*5));if(Math.abs(goal/view.p-1)<.005)goal=null}
+  if(cur==null)return;const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
+  if(cur==2)model.draw(view,w,h,d);else{if(two.width!=(w*d|0)||two.height!=(h*d|0)){two.width=w*d;two.height=h*d}
+    const k=view.p*d,ox=w*d/2-view.x*k,oy=h*d/2-view.y*k;c.setTransform(k,0,0,k,ox,oy);LOOKS[cur][3].draw(c,view);c.setTransform(1,0,0,1,0,0);LOOKS[cur][3].after?.(c,w*d,h*d,ox,oy);
+    if(view.night>.01){c.globalCompositeOperation='multiply';c.globalAlpha=view.night;c.fillStyle=LOOKS[cur][3].night;c.fillRect(0,0,w*d,h*d);c.globalAlpha=1;c.setTransform(k,0,0,k,ox,oy);lights(view.night)}}
+  n++;if(now-since>1000){$('fps').textContent=Math.round(n*1000/(now-since))+' fps';n=0;since=now}}
+view.p=15*Math.max(.62,Math.min(1.3,innerWidth/1300));go();requestAnimationFrame(frame);window.view=view;
+</script></body></html>
