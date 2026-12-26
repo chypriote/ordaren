@@ -15,8 +15,9 @@ aliases: ["Domurdom"]
 
 *Volcano range. Its name sounds like a drum.*
 
-It is low and very wide, and its six legs hammer the ground in rhythm around the active volcanoes. Each step is a small earthquake. The ground cracks, slopes slide down, and a volcano that it passes may answer.
+It is low and very wide. Most of the time it sleeps at an active volcano. Once in a hundred years or a little more, it wakes and walks to a different one, and its six legs hammer the ground in rhythm. Each step is a small earthquake. The ground cracks, slopes slide down, and a volcano that it passes may answer.
 
-- **What magic did to it:** Its legs became hammers, and its body became a drum. It feels the volcanoes through its feet, and walks between them like a drummer between bells.
+- **Its last walk:** About 120 years ago, in the [great shaking](living-memory.md#the-great-shaking) of Neresol. So it can wake again soon.
+- **What magic did to it:** Its legs became hammers, and its body became a drum. It feels the volcanoes through its feet, and goes from one to the next like a drummer between bells.
 - **How it fails:** The rhythm owns it. Its legs and its heart follow the same beat. If it ever misses one, the pressure goes somewhere else.
 - **Its mark on people:** People think that the earth shakes and a volcano erupts, as volcanoes do. They do not think about it more.
