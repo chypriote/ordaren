@@ -9,7 +9,7 @@ aliases: ["Threads that a story can use"]
 
 [Chapter 16: The main story](../chapters/16-the-main-story.md)
 
-All of these are facts of the world today:
+All of these are facts of the world today. The page [People of the first day](people-of-the-first-day.md#private-secrets) has 15 more, the private secrets of single people.
 
 - Two leaders, of [Severast](severast.md) and of [Luctarond](luctarond.md), know that the famous swords of their orders are dead.
 - A knight of [Ambrast](ambrast.md) fights with Dardembra, a sword of the [Cindeval](the-cindeval.md), and does not know it.
@@ -17,7 +17,7 @@ All of these are facts of the world today:
 - [Galbrond](galbrond.md) wants the sword of Galbren back from Luctarond.
 - The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the west. This is how orders broke before.
 - Miners go down to places where the huge beasts are, and disappear.
-- The clan [Oruneshi](oruneshi.md) is perhaps not dead: one person could still live in the crevices. All clans wait.
+- The clan [Oruneshi](oruneshi.md) is not dead: one woman still works in the crevices. All clans wait, and none of them knows it.
 - A large branch of the tree of [Umbraprim](umbraprim.md) has no leaves this year, because the tree dies of old age. A tree that dies anyway can give one last great sword, and nobody has to kill a tree for it.
 - Smiths in the border towns, such as [Tagnova](tagnova.md), make swords in the way of the Olmiri. They do not know that this way makes living swords.
 - The wood cutters of [Lirost](lirost.md) come nearer to [Tornasel](tornasel.md) each year.

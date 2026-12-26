@@ -20,7 +20,7 @@ These quarrels exist on [the first day](the-first-day.md). Each one has a cause 
 | [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal, and the ore of [Rialta](rialta.md). Since Foscar sells ore too, Ferrun gets less for its own |
 | [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Coflens says that they were a wedding gift about 60 years ago, and Narmay says no. Three wars in twenty years |
 | [Lirost](lirost.md) | [Graddon](graddon.md) | The farms between them, only 270 km apart |
-| [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Then the duke of Foscar built a stone bridge over the same river, and they go there now |
+| [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Long ago, an earlier duke of Foscar built a stone bridge over the same river, and they go there now |
 | Coflens | [Boccalt](boccalt.md) | The road from Coflens meets the water at [Caldrun](caldrun.md). This harbour is under the protection of Boccalt, 810 km away, and the duke wants it for himself, with the mines up its river |
 | Ferrun | Narmay | Metal for the south goes down the Vell, and each raft pays a toll at [Bostre](bostre.md) |
 | [Valmor](valmor.md) | [Severast](severast.md) | Farmers move to [Nocant](nocant.md), under the walls of the knights. There they owe no service, so the count loses fields and fighters |
@@ -73,7 +73,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | --- | --- | --- |
 | Noble families of all seven cities | The villages next to their land | The villages share their fields and have no border stones. So the nobles set their own stones, a little farther each year. The villagers pull them out, and armed farm hands beat or kill those whom they catch |
 | [Ruvalda](ruvalda.md) | [Zommar](zommar.md) | It is one river, and Zommar digs new ditches for its fields, so less water and less mud come down to Ruvalda. People from the villages of Ruvalda filled two ditches at night, and Zommar hanged three of them |
-| Two noble families of Zommar | Each other | Five years ago, a man who wanted to be mayor was found dead in his grain store. His family names the killers aloud. The next election is this year |
+| The family Vengenba of Zommar | The family Venferrun of Zommar | Five years ago, a man of the Vengenba who wanted to be mayor was found dead in his grain store. His family names the Venferrun aloud, but [it was another family](people-of-the-first-day.md#private-secrets). The next election is this year |
 | [Mezzau](mezzau.md) | [Girest](girest.md), 490 km away | Girest keeps the rain in its old craters, so in dry years the long lakes shrink. They fought two small wars for the slopes between them |
 | Villages at the lava | Their partner villages | At the last eruption, some partner villages did not let them in, and people died in the ash. Their families still take revenge |
 | [Bangald](bangald.md) | Tessalorn | The ruler of Bangald and the knights both take a toll on Zengalz. Last winter, a knight and nine people of the town died at a bridge |
