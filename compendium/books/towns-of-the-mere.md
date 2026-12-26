@@ -5,7 +5,7 @@ subtitle: "On stilts, between the mud and the water"
 
 ![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
 
-The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide much of it is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Seven stand on the shore, where the rafts meet the roads.
+The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide a wide belt along the shore is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Seven stand on the shore, where the rafts meet the roads.
 
 > "When the water turns, I blow the horn, and everybody runs."
 > — a boy from Lumera, on tide watch
@@ -22,15 +22,15 @@ A small worm eats the stilts, so no house is old and every family helps with the
 
 ### Lumera
 
-Families that followed the tide built the first huts here. The island lies next to deep water, and only the deep water has fish that are safe to eat. Most families fish from rafts, also at night, with a lamp on each raft. You see the lights long before you see the town.
+Families that followed the tide built the first huts here. The island is small, so the town stands beside it on the mud. The deep water is near, and only the deep water has fish that are safe to eat. Most families fish from rafts, also at night, with a lamp on each raft. You see the lights long before you see the town.
 
 ### Madrel
 
-Black rocks on the north-west side break the waves, so rafts are safe here at high tide. The people fish and dry water moss on their roofs. They sell both on the shore and bring back grain.
+Black rocks to the north-west break the waves, so rafts are safe here at high tide. From here, the rafts go to Selmarc and Bomola. The people fish and dry water moss on their roofs. They sell both on the shore and bring back grain.
 
 ### Porzate
 
-Porzate lies between the deep water and the north shore. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore.
+Porzate lies between the deep water and the east shore, beside a small island. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore.
 
 ## On the shore
 

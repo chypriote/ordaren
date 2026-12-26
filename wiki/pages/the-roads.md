@@ -24,9 +24,9 @@ aliases: ["The roads"]
 | Rancasson | “Rami calsone”, then Ramcalson: road of the branches, along the great forest | [Donselva](donselva.md) to [Luscet](luscet.md). Also through the forest, from Donselva past [Vosperse](vosperse.md) to [Bomola](bomola.md) | 2,300 km to Luscet, 2,050 km to Bomola | [Ambrast](ambrast.md) | `Virshon` |
 | Nova Shon | “Nova shon”: new road. The youngest one | [Montrem](montrem.md) to [Benarve](benarve.md) | 1,700 km | [Tessalorn](tessalorn.md) | `Nershon` |
 | Secorshon | “Sette corde calsone”, then Secorcalson: road of seven ropes, the first bridges | [Torlamp](torlamp.md) to [Salpian](salpian.md) and Benarve | 1,550 km | [Belisond](belisond.md) | `Lumshon` |
-| Pashon Shon | “Paga calsone”, then Pagashon and Pashon: pay road. The word is in it two times | [Falsariva](falsariva.md) to [Rocaud](rocaud.md) and [Campouvre](campouvre.md) | 2,350 km | [Luctarond](luctarond.md) | `Marshon` |
+| Pashon Shon | “Paga calsone”, then Pagashon and Pashon: pay road. The word is in it two times | [Falsariva](falsariva.md) to [Rocaud](rocaud.md) and [Campouvre](campouvre.md) | 2,250 km | [Luctarond](luctarond.md) | `Marshon` |
 | Ladrashon | “Ladra calsone”, then Ladracalson: thief road. People in Torlamp say that it steals their caravans | Leaves Secorshon after 710 km from Salpian, and goes up to Falsariva, which stands 770 m lower than Torlamp | 480 km | Luctarond | `Ladrashon` |
-| Sarshon | “Sarn calsone”, then Sarncalson: road of the river Sarn | [Dobeve](dobeve.md) to [Cambarca](cambarca.md) and Campouvre | 2,550 km | [Galbrond](galbrond.md) | `Pelshon` |
+| Sarshon | “Sarn calsone”, then Sarncalson: road of the river Sarn | [Dobeve](dobeve.md) to [Cambarca](cambarca.md) and Campouvre | 2,450 km | [Galbrond](galbrond.md) | `Pelshon` |
 | Ducashon | “Due carri calsone”, then Ducarcalson and Ducarshon: road of two carts, side by side | [Trepass](trepass.md) and [Nocant](nocant.md) to [Catrovie](catrovie.md), two ways | 1,850 km | [Severast](severast.md) | `Fonshon` |
 | Vasolson | “Va solo calsone”, then Vasolshon: go-alone road, because it is safe | [Passavent](passavent.md) to Catrovie | 1,750 km | [Quintavorn](quintavorn.md) | `Fershon` |
 | Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie. Also the old road from Soffisal past [Porsenza](porsenza.md) to [Sorenamai](sorenamai.md) | 1,900 km to Catrovie | [Nagarast](nagarast.md) | `Salshon` |
@@ -41,18 +41,18 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The west ends.** The orders also have guard houses where the roads end, to protect the grain caravans and to take the toll. Ambrast has one at Luscet, Tessalorn and Belisond at Benarve, Luctarond and Galbrond at Campouvre, and Quintavorn and Nagarast at Catrovie. Belisond and Severast are rich, so they also built Salpian and Catrovie. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
 
-**The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Bandur and Zommar are about 170 days from it, past the volcanoes. In the farm valleys, the next inn is three to five days away. On the old Salcassen to Porsenza, travellers walk more than 20 days without one.
+**The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Bandur and Zommar are about 170 days from it, past the volcanoes. In the farm valleys, the next inn is three to five days away. On the old Salcassen to Porsenza, travellers walk more than 20 days without one. West of Soffisal, Salcassen also has no inn for 595 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
 
 **East of the strongholds.** The land between the crevices and the Mere is safer, so no order guards the roads there. Rancasson is the exception.
 
 - Secorshon and Pashon Shon each have two arms: one goes to [Vassarn](vassarn.md), and one to [Foscar](foscar.md).
-- Sarshon follows the south bank of the river Sarn from Dobeve to Foscar, 1,060 km. An arm goes to Valmor.
+- Sarshon follows the south bank of the river Sarn from Dobeve to Foscar, 1,100 km. An arm goes to Valmor.
 - Ducashon goes from Trepass and Nocant to Valmor and Ferrun, and to [Tendelo](tendelo.md) at the Mere.
 - Vasolson goes from Passavent to Valmor and Ferrun, then past Bonripos to [Narmay](narmay.md).
 
 **The paved road.** Between Colsass and [Vannot](vannot.md), Orshon is made of stone for 336 km, with bridges over the deep cracks of the young lava. The [first watch](the-beasts.md#five-orders-keep-the-watch) built it, to reach the volcanoes fast. No cart can cross the lava without it, so the toll is high.
 
-**The great road.** Grancausse follows the rivers where it can. Between Bandur and Galzot, it follows the river for about 1,100 km. At the far range, the main road goes over the high pass of Cadorle. A quiet road goes over the low pass, past [Attenport](attenport.md) and Murvec, to [Gadolz](gadolz.md). Nobody guards it, and it has little water.
+**The great road.** Grancausse follows the rivers where it can. Between Bandur and Galzot, it follows the river for about 1,100 km. A branch of 750 km follows another river from [Mezzau](mezzau.md) to Galzot, past many villages. At the far range, the main road goes over the high pass of Cadorle. A quiet road goes over the low pass, past [Attenport](attenport.md) and Murvec, to [Gadolz](gadolz.md). Nobody guards it, and it has little water.
 
 **Bridges.** A city builds and repairs a stone bridge only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. On all other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md) (proposal).
 
@@ -61,6 +61,7 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - Lorcal Shon is small paths along the edge of the crevices. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
 
 - Six more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them.
+- A small path of 800 km goes over the ridges between [Maigel](maigel.md) and [Vauquet](vauquet.md). Carts go around the ridges, 2,580 km.
 - One mountain path is left, from Mondorm to Picendre along the volcanoes.
 - Wooden roads stand on stilts above the mud and join the towns of the Mere.
 - The shore path of [Mirova](mirova.md) goes around the small sea at the water, about 1,300 km. Everybody needs it, and nobody owns it.

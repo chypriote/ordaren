@@ -17,4 +17,4 @@ aliases: ["Vauquet"]
 
 *Coat of arms*
 
-Farm city, last seat of the kings, 107° W, 5° N. *Farming and trade.* Long ridges hold the rain and stop the wind. When the war with the orders came near, the kings moved their palace here. People farm the valleys and trade. The rulers of today still use the palace, but only a few of its rooms. Name: from “Valle quieta”, then Valquet: quiet valley. Key: `Tamaro`.
+Farm city, last seat of the kings, 107° W, 5° N. *Farming and trade.* Long ridges hold the rain and stop the wind. When the war with the orders came near, the kings moved their palace here. People farm the valleys and trade. Only a small path goes east over the ridges, to [Maigel](maigel.md). The rulers of today still use the palace, but only a few of its rooms. Name: from “Valle quieta”, then Valquet: quiet valley. Key: `Tamaro`.

@@ -15,4 +15,4 @@ aliases: ["Varagne: great lake"]
 - [Durrive](durrive.md): Farm city between two rivers
 - [Labrig](labrig.md): Farm city on the south lake
 - [Ridouce](ridouce.md): Town at the north lake
-- [Quires](quires.md): Town at the south end of the lake
+- [Quires](quires.md): Town on the long lake, on the road to Durrive

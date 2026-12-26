@@ -39,7 +39,7 @@ Brangelnar, the sword of Nagaro, has been gone for more than a thousand years. T
 
 ## The road Salcassen
 
-The old salt road starts at Soffisal. One end goes through the crevices to [Catrovie](severast.md#catrovie). The other end goes to the south-east, past Porsenza, to the ruins of [Sorenamai](sorenai.md#the-dead-harbours). For more than five long days there is no inn. Travellers fill their water at every well.
+The old salt road starts at Soffisal. One end goes through the crevices to [Catrovie](severast.md#catrovie). Three long days from Soffisal, a watch house stands at a lake. It has a roof and good water. Nobody lives in it anymore, so bring your own food. The other end of the road goes to the south-east, past Porsenza, to the ruins of [Sorenamai](sorenai.md#the-dead-harbours). For more than five long days there is no inn. Travellers fill their water at every well.
 
 ## The places of the order
 

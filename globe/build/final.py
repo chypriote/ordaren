@@ -30,7 +30,7 @@ def load():
     for q in D['lk']: dr.polygon(q,fill=1,outline=1)
     D['rl']=wrap(nd.gaussian_filter((b['rl']&~nd.binary_dilation(np.asarray(i)>0)).astype('f4'),.8,mode=('nearest','wrap')))
     wild.prepare(b,D['riv'])
-    m=b['mere'];r=nd.distance_transform_edt(m)*7.324;D['mud']=wrap(np.where(m,r,0).astype('f4'));v=np.ones(m.shape,bool)
+    m=b['mere'];r=np.load('mud.npy');D['mud']=wrap(np.where(m,r,0).astype('f4'));v=np.ones(m.shape,bool)
     for a,o,t in json.load(open('places.json'))['vil']+[[p['x'],p['y'],0] for p in json.load(open('places.json'))['places'] if p['t'] not in('soren','ruin','enclave','fall')]:
         if t in(1,2,5): v[min(2047,int((90-o)*2048/180)),int((a+180)*4096/360)%4096]=0
     D['cult']=wrap(np.clip(1.25-nd.distance_transform_edt(v)/4.2,0,1).astype('f4')*(F[17]<.2)*(F[2]<.4)*(F[5]<.3)*(1-.6*F[8])*(1-.7*F[3])*(1-F[7]))
