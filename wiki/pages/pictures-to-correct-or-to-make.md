@@ -28,15 +28,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ## To make
 
-### 1. The second moon
+### The second moon
 - **What it looks like:** small, yellow like sulphur, in front of the giant planet. It crosses the giant once each long day.
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.
 - **Use:** no picture of its own is necessary. Add it when you make a new landscape of the near face.
-
-### 2. The three strange places of the farm valleys
-- **What they look like:** the sunk rows, the walking meadow and the king's ditches, on the page [The wild land of the farm valleys](the-wild-land-of-the-farm-valleys.md).
-- **Where:** the far face, so there is no giant in the sky. Some of the sunk rows also lie on the near face, near its edge. There, the giant stands almost on the horizon.
-- **Style and size:** as the pictures of the lands in chapter 4.
 
 ## Optional
 

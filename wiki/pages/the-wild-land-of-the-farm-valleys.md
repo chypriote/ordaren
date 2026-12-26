@@ -22,12 +22,18 @@ The water decides what grows there:
 
 ### The sunk rows
 
+![Two travellers look down on a row of trees that grows in a narrow, sunk trench](../pictures/04-the-lands-and-the-waters/the-sunk-rows.webp)
+
 East, near the volcanoes. The good soil lies on very old lava, and long, empty tubes run through that lava. Where a roof fell in, water filled the hole. So a black, narrow swamp crosses the dry grass, a few steps wide and many kilometers long. Trees grow only down there, and their tops stand at the height of your feet. The ground next to it sounds hollow. No cart can cross it, so the paths go around.
 
 ### The walking meadow
 
+![A traveller stands where the path of a floating meadow ends at open water](../pictures/04-the-lands-and-the-waters/the-walking-meadow.webp)
+
 At the river mouths of the great lake, near [Solvano](solvano.md). No river leaves this lake, so the water rises in each melt season. The grass there does not drown. It lets go of the ground and floats, thick enough to carry a person and small trees. The wind moves it, so the path of last week can end in open water.
 
 ### The king's ditches
+
+![Trees stand in straight lines in still water, with a broken mill stone in front](../pictures/04-the-lands-and-the-waters/the-kings-ditches.webp)
 
 West, in [Varagne](varagne-the-villages.md). Estevarre dug ditches for many more fields than people work today. When the kingdom broke, nobody cleaned them, and the water came back. Now a swamp forest stands there. Its trees still follow the ditches in broken lines, with wild grain between them. Mill stones and door steps lie under the water.
