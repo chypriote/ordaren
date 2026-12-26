@@ -12,6 +12,9 @@ aliases: ["Open points"]
 **Life**
 - Recipes.
 
+**Numbers**
+- Prices, tolls, births, losses in a war and other amounts. They get a last section of this wiki, as plain CSV files. Claude chooses them and asks Nico about the odd ones. A number that a page already gives can change too, when Nico agrees.
+
 **Pictures to correct or to make**
 - The list is on the page [Pictures to correct or to make](pictures-to-correct-or-to-make.md).
 
