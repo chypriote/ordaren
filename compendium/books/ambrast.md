@@ -11,7 +11,7 @@ Ambrast is one of the eight orders of knights. It guards the northernmost road t
 | --- | --- |
 | Stronghold | [Donselva](#donselva) |
 | Road today | Rancasson, from the farm valleys to [Bomola](towns-of-the-mere.md#bomola) at the [Mere](the-lands.md#the-mere) |
-| Arms | A lit lantern over silver waves, on dark blue |
+| Arms | A white star with four rays, on dark blue |
 | Named after | Ambra, one of the [five heroes](history.md#the-five-heroes) |
 
 > "I did not see my own hands. I saw the lantern, and I walked behind it."
@@ -29,9 +29,9 @@ In old times, the knights left lanterns along the road, so that the next travell
 
 ![The arms of Ambrast](../pictures/07-the-knights-and-the-roads/ambrast-arms.webp "left small")
 
-The shield shows a lit lantern over silver waves, on dark blue. The same lantern stands on the helmet, on a small crown. The cloth on both sides of it is dark blue and silver, and a little torn.
+The shield shows a white star with four rays, on dark blue. A lantern stands on the helmet. The cloth on both sides of it is dark blue and white, and a little torn.
 
-A knight wears the lantern on the chest plate too, under a cloak with a hood.
+A knight wears the lantern on the chest plate, under a cloak with a hood.
 
 ## One order that became two
 
@@ -41,7 +41,7 @@ About a thousand years ago, there was an order with the name Lirovast. It broke 
 
 The road goes through the land of the [Olmiri](olmiri.md). So the knights of Ambrast live near them and meet them more often than other knights do.
 
-But Ambrast sells them no metal, and neither does any other order. All the orders have this rule, and nobody explains it.
+But they sell them almost no metal. The Olmiri use no coins, and other buyers pay more.
 
 ## The road Rancasson
 

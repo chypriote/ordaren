@@ -9,7 +9,7 @@ aliases: ["The grassland and the old low range"]
 
 [Chapter 15: Animals](../chapters/15-animals.md)
 
-Near face. This is not one grassland: there are rings of broken hills, burnt woodland, an old, low range and dry steppe. The second night is cold, and most animals lie still. Deep grass roots stop all ground swimmers.
+Near face. This is not one grassland: there are rings of broken hills, burnt woodland, an old, low range and dry steppe. The deep night is cold, and most animals lie still. Deep grass roots stop all ground swimmers.
 
 - **The one clear sign:** The [Piovetta](piovetta.md) rises into the air just before the rain.
 - **Young and eggs:** The [Pascol](pascol.md) hides its young in empty mounds. The [Dormel](dormel.md) lays one egg on a high rock of the low range.

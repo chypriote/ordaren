@@ -36,6 +36,31 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 - **The trenches.** Severast and Nagarast dig for the bones of the beast in the wet ground, each near its own hall.
 - **Also there.** One school, smiths and bread ovens. The brick kilns stand in the east, near the clay.
 
+## A long day in Valmor
+
+- **Morning.** Caravans leave at dawn. People work in the fields and the workshops.
+- **Afternoon.** Work goes on until it is too hot. Then people sleep for a short time, and the streets become quiet.
+- **Evening.** The streets are full. The market has lamps, the bread is fresh, the inns are busy, and thieves work in the crowd.
+- **Deep night.** People sleep. Only guards, some thieves and late caravans are outside.
+
+**Who does what**
+
+- **The count** hears complaints in the morning and receives messengers and traders. He borrows money, and plans marriages and wars.
+- **Court knights** train and lead the guards. Each one has land from the count, so they walk to their village, take the grain and judge quarrels there.
+- **Noble children** train with wooden swords from about 7 years, daughters and sons, because the first child gets everything. In the afternoon, a priest teaches them to read and count. From about 14, they carry weapons for the adults in a war.
+- **In the evening** the noble families eat together. Many deals and plots begin there.
+- **Traders and craftsmen** in the star buy, sell, forge, bake and build.
+- **Poor people** carry water from the good wells, pull carts, cut rushes and burn bricks. Their children help in the fields from about 6 years: they pull weeds and chase animals from the grain.
+- **Prisoners and criminals** dig the clay and the trenches of the two orders, where wet walls can fall in. They also clean the ditch. Guards watch them.
+- **Guards of the count,** about 50, stand at the gates, in the market and at the grain store.
+- **Knights of the orders** live in the halls, about 8 of Severast and 3 of Nagarast. They train, and go with caravans that pay.
+
+**Harvest.** In the last five long days of each half of the year, most people of the town help in the fields. Carts from the twelve villages bring grain to the count.
+
+**The dark noon.** In the next five long days, the market is closed, no caravan leaves, and few people go out.
+
+**The dead.** People carry them up out of the hollow and bury them in the burnt woodland. The fields are needed, and the wet ground does not hold a grave. The counts lie below the castle.
+
 ## What the town shows
 
 [Orgomur](orgomur.md), the beast that the Cindeval killed, lies whole below the market. Nobody knows it, but a person who puts these signs together can find it.

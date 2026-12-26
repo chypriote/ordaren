@@ -22,6 +22,6 @@ aliases: ["The three peoples side by side"]
 | Clothes | Short, light, bark plates | Long robes, wide hats | Hooded cloaks with the symbol of the clan, rings with name and clan |
 | Where | Six groves in the great forest | Everywhere else | Dry Sea, and [Mirova](mirova.md) |
 | Food | Fruit of the [Olmari](olmari.md), safe [Velluri](velluri.md) | Grain, leaves, roots, petals, water moss, a little fish | [Mamerai](mamerai.md), [Marumizai](marumizai.md), [Benibine](benibine.md) |
-| Metal | None. Bark of the [Corazzi](corazzi.md) | Hard metal from the crater rims | Their own, lighter and softer |
+| Metal | Almost none. Bark of the [Corazzi](corazzi.md) | Hard metal from the crater rims | Their own, lighter and softer |
 
 One word serves for one person and for many. There are no plain humans and no fourth people. Use Nico's facts here where a picture shows something else.

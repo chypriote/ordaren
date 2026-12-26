@@ -11,7 +11,7 @@ Galbrond guards the longest road through the [crevices](the-lands.md#the-crevice
 | --- | --- |
 | Stronghold | [Dobeve](#dobeve), and [Picendre](#picendre) in the east |
 | Roads today | Sarshon and Brascalon |
-| Arms | Three joined rings of gold, silver and copper, on green |
+| Arms | Three joined white rings, on green |
 | Named after | Galbren, one of the [five heroes](history.md#the-five-heroes) |
 
 > "If you want to know what happens in the world, sit at the gate of Dobeve and listen."
@@ -27,7 +27,7 @@ Travellers from many roads meet at the gates of the order, and the knights hear 
 
 ![The arms of Galbrond](../pictures/07-the-knights-and-the-roads/galbrond-arms.webp "left small")
 
-The shield shows three joined rings, one of gold, one of silver and one of copper, on green. The same rings stand above the helmet, tied with ribbons.
+The shield shows three joined white rings on green. The same rings stand above the helmet, tied with ribbons.
 
 ## Two orders that became one
 

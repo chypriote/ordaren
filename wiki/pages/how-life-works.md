@@ -88,12 +88,14 @@ The very rich make meat safe with rare spices and a ground magical stone. This i
 
 ## The long day
 
-One day and night is four of our days, for all animals and plants.
+One day and night is four of our days, for all animals and plants. Each of the four parts lasts 24 of our hours.
 
-1. **First day (starts at dawn):** The ground becomes warm. Plants open. Most plant eaters eat
-2. **Second day:** Hot at the end. Large animals rest in the shade
-3. **First night (starts at dusk):** Cool, with warm air that rises from the ground. The most active time: sails start, hunters come out
-4. **Second night:** Cold. Plants close. Most animals sleep. Only a few hunt, for example the [Levren](levren.md)
+1. **Morning (starts at dawn):** The ground becomes warm. Plants open. Most plant eaters eat
+2. **Afternoon (starts at noon):** Hot at the end. Large animals rest in the shade
+3. **Evening (starts at dusk):** Cool, with warm air that rises from the ground. The most active time: sails start, hunters come out
+4. **Deep night:** Cold. Plants close. Most animals sleep. Only a few hunt, for example the [Levren](levren.md)
+
+People follow the same rhythm. They sleep two times in a long day: a short sleep in the heat at the end of the afternoon, and a long one in the deep night.
 
 ## The year
 
@@ -106,11 +108,11 @@ Ordaren leans a little, so the north and the south are warm at different times.
 
 ## The dark noon
 
-Noon is the moment when the first day becomes the second day. Twice a year, when one half ends and the other starts, the giant hides the sun at noon on the near face. It lasts for a few hours, on about five long days, one after the other. At the crevices it comes in the morning, and at the volcanoes in the afternoon.
+Noon is the moment when the morning becomes the afternoon. Twice a year, when one half ends and the other starts, the giant hides the sun at noon on the near face. It lasts for a few hours, on about five long days, one after the other. At the crevices it comes in the morning, and at the volcanoes in the afternoon.
 
 - It is the only time when the near face is fully dark, because the giant gives no light then.
 - It is too short to change the tides, to cool the ground much, or to close the plants.
-- Animals of the first night wake up too early. Sails start, and hunters come out.
+- Animals of the evening wake up too early. Sails start, and hunters come out.
 - Plant eaters stand still, because they cannot see.
 - People stay at home. On the far face, nobody knows the dark noon.
 

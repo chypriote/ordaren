@@ -32,10 +32,10 @@ They know that it is there. Many of them walk to see it once, near the end of th
 
 One long day is about four of our days: two of light and two of dark. People divide it into four parts.
 
-1. **The first day.** The sun comes up and the ground becomes warm. Plants open. People cut leaves and pick petals early, then they work in the fields.
-2. **The second day.** It becomes hot, most of all at the end. People and large animals look for shade.
-3. **The first night.** It is cool and pleasant. The markets open and the ovens are hot. The hunters come out too, so people stay near the lamps.
-4. **The second night.** It becomes really cold, with frost in many places. Everybody sleeps, and the streets are empty.
+1. **Morning.** The sun comes up and the ground becomes warm. Plants open. People cut leaves and pick petals early, then they work in the fields.
+2. **Afternoon.** It becomes hot, most of all at the end. People and large animals look for shade, and most people sleep for a short time.
+3. **Evening.** It is cool and pleasant. The markets open and the ovens are hot. The hunters come out too, so people stay near the lamps.
+4. **Deep night.** It becomes really cold, with frost in many places. Everybody sleeps, and the streets are empty.
 
 ## The year
 

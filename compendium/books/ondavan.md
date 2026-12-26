@@ -56,4 +56,4 @@ Money is metal, and it counts by weight. Nobody asks who made a coin. The farthe
 
 In the towns of the Ondavan, an [Olmiri](olmiri.md) is a visitor and a [Sorenai](sorenai.md) is a surprise. A few people have parents from two peoples, and most travellers never meet one of them.
 
-No order of knights sells metal to the Olmiri or to the Sorenai. This is the rule, and nobody explains it.
+Hard metal goes to the person who pays the most. The Olmiri use no coins, so they get almost none, and no trader brings any to the Sorenai.

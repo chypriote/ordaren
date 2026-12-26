@@ -17,5 +17,5 @@ aliases: ["Sparvin"]
 
 - **Eats:** Saltin, [Piovetta](piovetta.md), young [Spinarda](spinarda.md).
 - **Eaten by:** Nothing.
-- **What limits it:** The cold of the second night kills many young.
+- **What limits it:** The cold of the deep night kills many young.
 - **Danger:** None.

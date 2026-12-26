@@ -11,7 +11,7 @@ Tessalorn guards parts of two roads that are very far apart. One goes through th
 | --- | --- |
 | Stronghold | [Montrem](#montrem), and [Mondorm](#mondorm) in the east |
 | Roads today | Nova Shon and Zengalz |
-| Arms | A golden road between a volcano and a snow mountain |
+| Arms | A black hammer on silver grey |
 | Known for | They repair the road, and you pay for the repair |
 
 > "I paid for that wall three times. It is a good wall each time."
@@ -27,7 +27,7 @@ After each earthquake, the knights clear the rocks and build the road again. In 
 
 ![The arms of Tessalorn](../pictures/07-the-knights-and-the-roads/tessalorn-arms.webp "left small")
 
-The shield shows a golden road between a burning volcano and a mountain with snow. A stone hammer stands above the helmet.
+The shield shows a black hammer on silver grey. The same hammer stands above the helmet.
 
 ## The road Zengalz
 

@@ -19,6 +19,8 @@ aliases: ["Rejected by Nico: do not propose again"]
 
 **Swords:** swords that are alive or choose a knight; the five swords of the [Cindeval](the-cindeval.md) as one special set that the orders divided; names made of a hero and an element (Fiambra, Ondolmar, Fersever, Selvelis, Rocalbren).
 
+**Weapons:** crossbows, because they are too mechanical; machines that throw stones.
+
 **History:** the closed Mere as the cause of the rule of the first heir; a closed Mere of only half a year; the last Olmiri knights 200 years ago; Neresol as really rich; fewer people at [Nagarast](nagarast.md) since the loss of the sword; the stones that people bring out of the crevices as the cause of the old walks of the beasts (the magic of the wizards was the cause).
 
 **Money:** stones as money; coins of one order that are better than those of another; copper as a measure; the names Brasca, Bonnul and Pagnost; pieces like locked bricks; stamps of regions on goods.

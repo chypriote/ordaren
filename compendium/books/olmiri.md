@@ -68,7 +68,7 @@ Every ten years, all the Tassur leave their groves and meet. The apprentices the
 
 ![An Olmiri archer on a branch, with plates of bark](../pictures/drawings/olmiri-archer.webp "right large")
 
-Everyone in a grove learns to fight. The knight orders sell the Olmiri no metal, so they cut armor and blades from the bark of the [Corazzi](plants-and-food.md#corazzi), which is as hard and sharp as metal. Their arrows carry the poison of the [Ranili](animals-of-the-great-forest.md#ranili). They fight only against outsiders, and only for their trees.
+Everyone in a grove learns to fight. The Olmiri use no coins, so almost no metal comes to them. They cut armor and blades from the bark of the [Corazzi](plants-and-food.md#corazzi), which is as hard and sharp as metal. They bend a young branch for years before they cut it for a bow. An arrow does not go through steel, but it carries the poison of the [Ranili](animals-of-the-great-forest.md#ranili). They fight only against outsiders, and only for their trees.
 
 ![A Scorzi eats the bark of a young tree](../pictures/drawings/scorzi.webp "left small")
 

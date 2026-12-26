@@ -5,7 +5,7 @@ subtitle: "What grows, and what you can eat"
 
 ![A farm city with fields up to the hills](../pictures/06-the-places/girest-postcard.webp "opener")
 
-Most people live from plants, because [meat is poison](#meat). A plant opens in the first day, stands through the heat, and closes in the cold second night. Trees grow very high here, and many plants carry metal, salt or poison. So people know well what they put into the pot.
+Most people live from plants, because [meat is poison](#meat). A plant opens in the morning, stands through the heat, and closes in the cold deep night. Trees grow very high here, and many plants carry metal, salt or poison. So people know well what they put into the pot.
 
 > "Bread, leaves, roots, petals, a bit of fruit. What else do you want?"
 > — a cook from Zommar

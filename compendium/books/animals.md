@@ -32,7 +32,7 @@ The animals of Ordaren have three legs, or five arms, or a sail and a hook. Very
 
 ![A Filandri hangs from its threads](../pictures/drawings/filandri.webp "left small")
 
-Most plant eaters eat in the first day. In the hot second day, the large animals rest in the shade. The first night is the busiest time: sails start, and hunters come out. In the second night most animals sleep, and only a few still hunt.
+Most plant eaters eat in the morning. In the hot afternoon, the large animals rest in the shade. The evening is the busiest time: sails start, and hunters come out. In the deep night most animals sleep, and only a few still hunt.
 
 At the [dark noon](the-world.md#the-dark-noon), the hunters wake up at the wrong time. Stay inside.
 
