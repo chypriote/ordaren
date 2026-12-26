@@ -13,7 +13,6 @@ aliases: ["The three peoples side by side"]
 
 | | [Olmiri](olmiri.md) | [Ondavan](ondavan.md) | [Sorenai](sorenai.md) |
 | --- | --- | --- | --- |
-| Also called in old notes | Forest people | Tide people | Salt people (do not use) |
 | Name from | Olmo, the elm | Onda, a wave | [Sorenamai](sorenamai.md), their ruined city |
 | Height | 1.4 m | 1.5 to 1.9 m | 1.9 m |
 | Skin | Brown skin, fine fur only on the spine and the tail | Short brown, grey or russet fur on neck, shoulders, back and forearms, thick mane | Scales, sand to pale grey, large on the back and small on the face |

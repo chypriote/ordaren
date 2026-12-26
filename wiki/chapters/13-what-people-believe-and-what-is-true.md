@@ -7,7 +7,7 @@ Use this table when a character speaks. The middle column is what people say.
 | Subject | People believe | The truth |
 | --- | --- | --- |
 | Why the orders exist | They serve the greater peace of the world and protect the roads | They were made to stop the huge beasts, and most of these were at the crevices. This is why the main strongholds stand there. No beast came for centuries, so the knights forgot. Today no order protects anyone from the beasts |
-| [Torlamp](../pages/torlamp.md), [Trepass](../pages/trepass.md), [Montrem](../pages/montrem.md), [Falsariva](../pages/falsariva.md), [Passavent](../pages/passavent.md), [Dobeve](../pages/dobeve.md) and [Nocant](../pages/nocant.md) | They are names of strongholds and settlements | Each name hides a huge beast. The knights forgot it |
+| [Torlamp](../pages/torlamp.md), [Trepass](../pages/trepass.md), [Montrem](../pages/montrem.md), [Falsariva](../pages/falsariva.md), [Passavent](../pages/passavent.md), [Dobeve](../pages/dobeve.md) and [Nocant](../pages/nocant.md) | They are names of strongholds and settlements | Each name comes from the huge beasts. Six of them hide one beast. Dobeve tells only that beasts drank at the river, not which ones. The knights forgot it |
 | The knights bury their swords before a storm | It is an old ceremony | It is a rule to survive the Storm carrier |
 | The knights practise hand signals | It is an old ceremony | It is a rule to survive the Silence, which eats every sound |
 | How to make a new great sword | The orders think that they only need the white stones | What they miss is the wood of a sacred tree and the knowledge of the [Olmiri](../pages/olmiri.md) |
@@ -16,7 +16,7 @@ Use this table when a character speaks. The middle column is what people say.
 | The Cindeval, the five heroes: Severo, Belisa, Galbren, Ambra and Dolmar | All were [Ondavan](../pages/ondavan.md) | Ambra was the Olmiri Ambarui, and Dolmar was the [Sorenai](../pages/sorenai.md) Doromaru. The priests changed their names and hid it |
 | The five swords of the Cindeval: Argorsev, Dongreval, Maforlis, Dardembra and Brangeldol | Severast (Argorsev) and [Luctarond](../pages/luctarond.md) (Dongreval) have a living one, and [Belisond](../pages/belisond.md) (Maforlis) has a dead one. Each is kept like a holy thing and draws people to its order. The other two are lost | Brangeldol, the sword of Dolmar, was eaten by the Mirage in the Dry Sea, with the last Sorenai knight, about 1,200 years ago. The swords of the three orders are dead. Belisond told it to the world 300 years ago, and this started the rush for stones. Severast and Luctarond hide that theirs are dead too: they show a different sword when it is necessary, and each new leader learns it in the archives. A knight of [Ambrast](../pages/ambrast.md) still fights with Dardembra, the sword of Ambra, and does not know it. It looks like any living sword, and the list of the swords was lost when Lirovast broke in two |
 | The elements of these swords | The names tell them: Dardembra burns, Brangeldol is cold as ice, Argorsev strikes like lightning, Maforlis flowers and Dongreval is heavy | All five are wrong. People guessed them from the names of the heroes |
-| Why the Cindeval won | Only the priests know that the group had all five elements, and they do not know why this was important | They could use the full circle of the five schools: Severo wood, Dolmar fire, Belisa earth, Ambra metal, Galbren water |
+| Why the Cindeval won | The names of the five swords point to five elements, but nobody asks if this helped. Only the priests know from their books that the group really had all five, and they do not know why this was important | They could use the full circle of the five schools: Severo wood, Dolmar fire, Belisa earth, Ambra metal, Galbren water |
 | The ultimates | Songs and legends | They were real. They were made to kill the huge beasts |
 | The road of the magic | Some old traditions and rituals remain, but nobody knows the road | Some old books and artifacts still hold it, somewhere |
 | No metal jewellery in the school of metal | An old rule without a reason | Lightning would strike the metal on the fighter |
@@ -26,7 +26,7 @@ Use this table when a character speaks. The middle column is what people say.
 | The traditions of the knights | Old customs without a known reason | Rules to survive a beast |
 | Other hunting groups, long ago | They believed that they could kill a beast too | They all failed, because they did not know about the five elements. Nobody hunts the beasts today |
 | The rush for stones | The old swords died because they were old | A sword dies when nobody uses it for 100 to 150 years |
-| The end of the beasts | It brought peace | It first brought 300 years of larger wars between the orders. The peace came when they were too weak to fight |
+| The end of the beasts | It brought peace | It first brought 200 years of larger wars between the orders. The peace came when they were too weak to fight |
 | The hollow of [Valmor](../pages/valmor.md) | The ground was always like this | The Weight pressed it, and its body lies whole below the market |
 | The bad ground below the market of Valmor | A hard rock stops every well | It is the shell of the Weight |
 | The three faiths | Each one knows what to give up for the giant | The wizards meant magic |

@@ -10,7 +10,7 @@ aliases: ["Becoming a knight, ranks and aims"]
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
 - **Two ways in.** Priests of the schools travel and look for children with affinity. A child at a school leaves when it feels ready and walks to a stronghold, or waits until an order visits the school and picks a few.
-- **The selection.** It is at the stronghold, at the dark noon. First come duels and contests of skill with bare swords. The winners are the first who may try to hold a living sword. In the dark, people see even a weak glow. Who wakes the sword may stay.
+- **The selection.** It is at the stronghold, at the dark noon. First come duels and contests of skill with bare swords. The winners are the first who may try to hold a living sword. In the dark, people see even a weak glow. Who wakes the sword may stay. The sword goes back to the order: only a sword bearer carries one.
 - **Numbers.** By tradition, two new knights at each dark noon, so four a year. An order has about 100 knights, [Severast](severast.md) and [Luctarond](luctarond.md) about 200 each, [Dolmarast](dolmarast.md) about 40. In all, about 1,000. Children picked at a school skip the contests, must also wake a living sword, and do not count in the number.
 - **The west.** No knight visits the schools there. Nobody knows if a child who walks to the crevices arrives. Most die, or are rejected and join the army of a duke or a mercenary company.
 - **Ranks.** Recruit, knight, sword bearer (carries a living great sword, about one in seven).

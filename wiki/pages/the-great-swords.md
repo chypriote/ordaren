@@ -14,7 +14,7 @@ A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (s
 - **The stone:** It grows on the walls of the crevices. The [Sorenai](sorenai.md) are the best at finding it, and almost all who work there are slaves.
 - **A good stone:** The Sorenai look at the size, at the brightness, and at the shining core, which has a different color from the stone.
 - **The wood:** A sacred tree was cut for each sword. So the [Olmiri](olmiri.md) hate the swords, but only their Tassur (druids) still know how to make one. Each apprentice hears it one time, as a warning.
-- **The blade:** It is inert and not alive. Branches, fire, stone, lightning and ice are magic around it. It does not choose its knight.
+- **The blade:** It is inert and not alive. Branches, fire, stone, lightning and ice are magic around it. It does not choose its knight. People say "living" for a sword that still has its magic and "dead" for one that lost it. This is only a way of speaking.
 - **The element:** The core of the stone decides it. If the core has several colors, the largest one becomes the element, and the others make the sword more powerful. A white core holds all five and is the purest. It makes the most powerful swords, but chance decides the element, and nobody knows it before the sword is made.
 - **How many:** Before the long peace, about 600 years ago, the orders had about 400 living swords, several for each element. Today they have about 120. All come from the time of the wizards, and nobody makes them now.
 

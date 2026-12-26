@@ -13,7 +13,7 @@ aliases: ["The Mere", "Mere"]
 
 One huge, shallow lake in an old impact crater. A broken ring of cliffs, rich in metal ore, stands around it. Rivers from the high range feed it.
 
-- The tides are huge, so the same place is water, then ground. Towns and villages stand on stilts, on the water and on the shore.
+- The giant and the second moon make huge tides, so the same place is water, then ground. Towns and villages stand on stilts, on the water and on the shore.
 - Flat rafts carry people and goods faster than any road on land. Wooden roads join the towns and are neutral: if someone destroys one, the others join against them.
 - The water towns can close the lake, and the lords of the coast can stop the grain and the wood. A full war would destroy both, so they fight only small skirmishes.
 - Dukes and counts hold the land around the lake. They fight each other for it in huge wars.

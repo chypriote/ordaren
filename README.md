@@ -26,4 +26,4 @@ The wiki decides. The people in the compendium can be wrong, and often they are.
 - Somebody tells each part: a person with a trade and a home, such as a carrier or an innkeeper. Do not give the person a name.
 - They tell only what they see, hear, smell, pay for or were told. They do not know the reason.
 - They can believe something false. Do not correct it in the compendium.
-- Some things must never appear there: the true names, the pictures and the facts of the seven huge beasts, the hidden settlements and the clans of the Sorenai, the groves other than Fermafoi and Tornasel, how a great sword is made or dies, the dark cult among the priests, and what the stones really do.
+- Some things must never appear there: the true names, the pictures and the facts of the seven huge beasts, the hidden settlements and the clans of the Sorenai, the groves other than Fermafoi and Tornasel, how a great sword is made or dies, the cabal of priests in the schools, and what the stones really do.
