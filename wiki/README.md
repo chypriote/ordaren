@@ -48,6 +48,6 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 - **Link** to another page with `[Mere](the-mere.md)`. In a chapter file, write `[Mere](../pages/the-mere.md)`.
 - **Add a page:** make a file in `pages/`, then add it to the list of its chapter, or to "In this part" on the page above it.
 - **Add a picture:** put the file in the folder of the chapter, then write `![What it shows](../pictures/08-all-places/lumera.webp)` in the page.
-- **Do not rename a file** without changing the links to it.
+- **Do not rename a file** without changing the links to it. Then write the old file name in the lines at the top, such as `old: vednar`. The old web address then leads to the new page.
 
 The lines between `---` at the top are for search and for Obsidian: the kind of page, its status, its tags and its other names. The status is `decided`, `proposal` or `open`. In a text, a fact without a mark is decided. Mark a new idea with `(proposal)` and a question that nobody decided with `(open)`.

@@ -3,6 +3,7 @@ kind: place
 status: decided
 tags: [place, tranelle]
 aliases: ["Vetroner"]
+old: vednar
 ---
 
 # Vetroner

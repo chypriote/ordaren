@@ -3,6 +3,7 @@ kind: place
 status: decided
 tags: [place, tranelle]
 aliases: ["Malfan"]
+old: maufan
 ---
 
 # Malfan

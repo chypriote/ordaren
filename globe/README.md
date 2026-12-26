@@ -1,5 +1,5 @@
 # Globe of Ordaren
-To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `maps/places.js` and the list `places-names.json`, which is not in this repository. The scripts look for both below `/mnt/project-files/`.
+To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
 `page/` is the published page. `build/` makes it (Python 3 with numpy, numba, scipy, Pillow; Node for places.js).
 

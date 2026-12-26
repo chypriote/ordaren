@@ -3,6 +3,7 @@ kind: section
 status: decided
 tags: [all-places]
 aliases: ["Tranelle: counties, and Vetroner, which is free"]
+old: tranelle-counties-and-vednar-which-is-free
 ---
 
 # Tranelle: counties, and Vetroner, which is free
