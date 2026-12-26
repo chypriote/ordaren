@@ -82,7 +82,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Dobeve](../pages/dobeve.md): Main stronghold of Galbrond
   - [Trepass](../pages/trepass.md): Main stronghold of Severast
   - [Passavent](../pages/passavent.md): Main stronghold of Quintavorn
-  - [Soffisal](../pages/soffisal.md): Main stronghold of Dolmarast
+  - [Soffisal](../pages/soffisal.md): Main stronghold of Nagarast
 - [Strongholds at the volcanoes](../pages/strongholds-at-the-volcanoes.md)
   - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
   - [Picendre](../pages/picendre.md): East stronghold of Galbrond
@@ -94,7 +94,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Salpian](../pages/salpian.md): Settlement of Belisond
   - [Bonripos](../pages/bonripos.md): Settlement of Quintavorn
   - [Vosperse](../pages/vosperse.md): Settlement of Ambrast
-  - [Porsenza](../pages/porsenza.md): Settlement of Dolmarast
+  - [Porsenza](../pages/porsenza.md): Settlement of Nagarast
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)

@@ -15,4 +15,4 @@ aliases: ["Tagnova"]
 
 *Coat of arms*
 
-City on the shore of the [Mere](the-mere.md), 1.7° E, 18.2° N. *Loading rafts.* A river brings wood from the great forest to the shore here. People load wood and grain, fish and trade. The [Olmiri](olmiri.md) do not like the wood cutters. The lord is under the protection of the count of [Lirost](lirost.md). Name: from “Tagliata nova”: new cutting. A young town, so the name is almost whole. Key: `Lignara`.
+City on the shore of the [Mere](the-mere.md), 1.7° E, 18.2° N. *Loading rafts.* A river brings wood from the great forest to the shore here. People load wood and grain, fish and trade. The [Olmiri](olmiri.md) do not like the wood cutters. But some smiths here learned from Olmiri how to make a sword, and do not know that it is the way to make a [living one](the-great-swords.md). The lord is under the protection of the count of [Lirost](lirost.md). Name: from “Tagliata nova”: new cutting. A young town, so the name is almost whole. Key: `Lignara`.

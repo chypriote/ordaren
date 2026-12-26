@@ -18,7 +18,7 @@ Each magical stone leaks a little of its magic, and only a huge beast can smell 
 
 The stones in the walls of the crevices do not call a beast out. They are far apart, and beasts are already there because of them. A beast goes to the strongest smell, and a stack is stronger than a wall.
 
-**Today:** A rich order has about 5,000 white stones, so a beast smells its stronghold from 50 km. Most beasts are farther away. If one rich order takes the stones of another, the distance doubles.
+**Today:** A rich order has about 5,000 white stones, so a beast smells its stronghold from 50 km. Most beasts are farther away. If one rich order takes the stones of another, the distance doubles. [Issurit](issurit.md) lives about 90 km from [Torlamp](torlamp.md), so it would smell a double stack there.
 
 ## What shows it
 

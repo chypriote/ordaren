@@ -71,13 +71,13 @@ For one white stone, miners bring up hundreds of colored ones. The orders sold t
 
 The mines needed many more people who could find stones. Before this, slave hunters were small groups. Now there were camps, prices and buyers, and [Timpoz](timpoz.md) became their base.
 
-## Dolmarast loses its travellers
+## Nagarast loses its travellers
 
 *300 to 230 years ago · knight orders*
 
-Until then, some clans still came to [Porsenza](porsenza.md) to sell salt and their light metal, and [Dolmarast](dolmarast.md) guarded the road for them. The slave hunters waited on this road. Some knights fought them, and others took money to look away. The clans never came back. The trade that made three orders rich ruined this one.
+Until then, some clans still came to [Porsenza](porsenza.md) to sell salt and their light metal, and [Nagarast](nagarast.md) guarded the road for them. The slave hunters waited on this road. Some knights fought them, and others took money to look away. The clans never came back. The trade that made three orders rich ruined this one.
 
-**Still there today:** In the south, the old towers of Dolmarast look at an empty road.
+**Still there today:** In the south, the old towers of Nagarast look at an empty road.
 
 ## The clans decide to hide
 

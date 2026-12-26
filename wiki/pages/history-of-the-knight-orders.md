@@ -23,7 +23,7 @@ The orders acted together only one time. About 1,900 years ago, the farm valleys
 
 The last beast crossed the lands of people about 900 years ago. Some 80 years later, nobody was alive who had seen it. The watch brought no money, and the tolls did. So each order took more and more knights away from the watch, to fight for the roads, and for 200 years these wars became larger. In the last one, about 600 years ago, all the lines of watch were empty for the first time, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. This is how the long peace began.
 
-In the past, [Olmiri](olmiri.md) and [Sorenai](sorenai.md) could also become knights. This ended when the stones became a great business. The crevices needed workers, so people hunted the Sorenai as slaves, and no order wanted a knight from a people of slaves. The Olmiri left by themselves, because the wood cutters came for their forest. Today, people have forgotten that other peoples were ever knights.
+In the past, [Olmiri](olmiri.md) and [Sorenai](sorenai.md) lived together with the [Ondavan](ondavan.md), most of all around the [Mere](the-mere.md), and they became knights too. This ended when the stones became a great business. The crevices needed workers, so people hunted the Sorenai as slaves, and no order wanted a knight from a people of slaves. The Olmiri left by themselves, because the wood cutters came for their forest. Today, people have forgotten that other peoples were ever knights.
 
 The names of the orders sound old. Five of them carry the name of one of the [Cindeval](the-cindeval.md), the five knights who killed a huge beast. Cities and orders got their names thousands of years ago, from the same old language of the [Ondavan](ondavan.md). People say the names of the cities each day, so they wore down: [Benarve](benarve.md) was once Benarvat, “well arrived” after the crevices. The orders pass on their names by tradition, and about 1,000 years ago they stopped changing them. So the orders kept the old form. The page [Names of the orders](names-of-the-orders.md) gives each name.
 
@@ -46,7 +46,7 @@ The names of the orders sound old. Five of them carry the name of one of the [Ci
 | 5,400 | Arborun dies out | 7 |
 | 4,900 | Moravun breaks into Lirovast and Valmorast | 8 |
 | 4,000 | Sulvarun breaks into [Luctarond](luctarond.md) and [Belisond](belisond.md) | 9 |
-| 3,300 | Valmorast breaks into [Severast](severast.md) and [Dolmarast](dolmarast.md) | 10 |
+| 3,300 | Valmorast breaks into [Severast](severast.md) and [Nagarast](nagarast.md) | 10 |
 | 2,700 | Terradur, the last of the first five, dies out | 9 |
 | 2,100 | Gorvadun and Rosmadur merge into [Quintavorn](quintavorn.md) | 8 |
 | 1,600 | Tarvudan and Nerodan merge into [Galbrond](galbrond.md) | 7 |
@@ -76,7 +76,7 @@ Each event leads to its full story. The [timeline](timeline-of-ordaren.md) shows
 | 600 years ago | [The last war of the orders](the-long-peace.md#the-last-war-of-the-orders) |
 | 300 years ago | [The first dead sword](the-long-peace.md#the-first-dead-sword) |
 | 300 years ago | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) |
-| 300 to 230 years ago | [Dolmarast loses its travellers](the-long-peace.md#dolmarast-loses-its-travellers) |
+| 300 to 230 years ago | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) |
 | 120 years ago | [Severast buys the wells of Colsass](living-memory.md#severast-buys-the-wells-of-colsass) |
 | 100 to 30 years ago | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) |
 | The last 30 years | [The east asks questions](living-memory.md#the-east-asks-questions) |

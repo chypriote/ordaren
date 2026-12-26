@@ -9,9 +9,9 @@ The schools have the books, and most people cannot read. So what you find here i
 
 *Told by a guide who shows the market of [Valmor](06-the-places.md#valmor) to visitors.*
 
-Long ago, five knights killed a huge beast, here, where you stand. Severo, Belisa, Galbren, Ambra and Dolmar. We call them the Cindeval. Nobody did it before them, and nobody did it after.
+Long ago, five knights killed a huge beast, here, where you stand. Severo, Belisa, Galbren, Ambra and Nagaro. We call them the Cindeval. Nobody did it before them, and nobody did it after.
 
-[Severast](07-the-knights-and-the-roads.md#severast) has a hall on this side of the town and says that the beast fell on this side. [Dolmarast](07-the-knights-and-the-roads.md#dolmarast) has a hall on the other side. You can guess what they say. Statues of the five stand all around the [Mere](02-the-lands-and-the-waters.md#the-mere). People do not pray to them. They ask them for a bit of courage.
+[Severast](07-the-knights-and-the-roads.md#severast) has a hall on this side of the town and says that the beast fell on this side. [Nagarast](07-the-knights-and-the-roads.md#nagarast) has a hall on the other side. You can guess what they say. Statues of the five stand all around the [Mere](02-the-lands-and-the-waters.md#the-mere). People do not pray to them. They ask them for a bit of courage.
 
 What kind of beast? A big one. Ask a child, they know it better.
 

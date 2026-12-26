@@ -78,9 +78,9 @@ The orders win and lose pieces of road all the time, so what I say is true this 
 
 "Leave a light behind you." A lantern over silver waves. They bring you through the dark under the big trees, and through the water at high tide, with a lantern in front. Few travellers go that way. They know the Olmiri better than other knights do.
 
-### Dolmarast
+### Nagarast
 
-![A knight of Dolmarast](../pictures/07-the-knights-and-the-roads/dolmarast-knight.webp) ![The arms of Dolmarast](../pictures/07-the-knights-and-the-roads/dolmarast-arms.webp)
+![A knight of Nagarast](../pictures/07-the-knights-and-the-roads/nagarast-knight.webp) ![The arms of Nagarast](../pictures/07-the-knights-and-the-roads/nagarast-arms.webp)
 
 "Stand in their place." The other half of the star, silver on black. They also say that they are the true heirs of the heroes. Their armor is made from pieces of other armor. They guard the road to the salt, and nobody goes to the salt. I gave them bread. They wanted to pay.
 

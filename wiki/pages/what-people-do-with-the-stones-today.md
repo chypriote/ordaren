@@ -24,6 +24,10 @@ A ground stone gives all its magic at once, and then it is empty. No sword is ne
 - **Tired soil:** Amber stone makes it good again.
 - **Dirty water:** Blue stone makes it clean.
 
+## For the very rich: safe meat
+
+Meat is toxic. A ground stone and a rare spice together make it safe. Only the very rich do this, to show their wealth.
+
 ## The orders, the schools and the danger
 
 - **The orders:** They want to make new great swords, and they fail. They believe that they need a white core, so they keep every white stone from their roads. In truth, any color can become a sword. They miss the sacred wood and the knowledge of the [Olmiri](olmiri.md).

@@ -20,4 +20,4 @@ All stand on the east edge of the crevices. Most of the names hide a huge beast,
 - [Dobeve](dobeve.md): Main stronghold of Galbrond
 - [Trepass](trepass.md): Main stronghold of Severast
 - [Passavent](passavent.md): Main stronghold of Quintavorn
-- [Soffisal](soffisal.md): Main stronghold of Dolmarast
+- [Soffisal](soffisal.md): Main stronghold of Nagarast

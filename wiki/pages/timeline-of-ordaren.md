@@ -50,7 +50,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | No. | When | Who or what | Event | In short |
 | --- | --- | --- | --- | --- |
 | 12 | From 3,600 years ago | Knight orders | [The watch becomes a toll](tolls-and-kings.md#the-watch-becomes-a-toll) | The beasts come less and less. Traders use the lines of watch, and the knights ask for money. |
-| 13 | 3,300 years ago | Knight orders | [Valmorast breaks in two](tolls-and-kings.md#valmorast-breaks-in-two) | The halves of the order of the Cindeval are [Severast](severast.md) and [Dolmarast](dolmarast.md). Each says that it is the true heir. |
+| 13 | 3,300 years ago | Knight orders | [Valmorast breaks in two](tolls-and-kings.md#valmorast-breaks-in-two) | The halves of the order of the Cindeval are [Severast](severast.md) and [Nagarast](nagarast.md). Each says that it is the true heir. |
 | 14 | 1,900 years ago | Varagne | [Estevar becomes the first king](tolls-and-kings.md#estevar-becomes-the-first-king) | [Solvano](solvano.md) makes the price of bread, and uses it to unite the west. The kingdom is Estevarre. |
 | 15 | 1,900 to 1,600 years ago | Neresol | [Neresol becomes independent](tolls-and-kings.md#neresol-becomes-independent) | No army can carry its food over the pass, and traders buy their grain behind the volcanoes. |
 | 16 | 1,700 years ago | Varagne | [The kings move their power east](tolls-and-kings.md#the-kings-move-their-power-east) | [Vauquet](vauquet.md) gets the palace, and [Campouvre](campouvre.md) gets the army. |
@@ -60,7 +60,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 20 | After the fall | Varagne | [The families keep their keys](tolls-and-kings.md#the-families-keep-their-keys) | There is no king, but nobody takes the gates, the scales, the water and the grain from the families. |
 | 21 | After the fall | [Medrenne](medrenne.md) | [Medrenne gets its people](tolls-and-kings.md#medrenne-gets-its-people) | The soldiers and the diggers of the kingdom have no pay and no food for the way home. They stay. |
 | 22 | 1,300 years ago | Sorenai | [The first slave hunters go south](tolls-and-kings.md#the-first-slave-hunters-go-south) | The stones become a great business, and the crevices need workers. |
-| 23 | 1,200 years ago | Sorenai | [The last Sorenai knight walks home](tolls-and-kings.md#the-last-sorenai-knight-walks-home) | The Mirage eats the knight, together with the sword of Doromaru. |
+| 23 | 1,200 years ago | Sorenai | [The last Sorenai knight walks home](tolls-and-kings.md#the-last-sorenai-knight-walks-home) | The Mirage eats the knight, together with the sword of Nagare. |
 | 24 | 1,100 years ago | Olmiri | [The last Olmiri knights leave](tolls-and-kings.md#the-last-olmiri-knights-leave) | The wood cutters go into the great forest, and the orders do not stop them. |
 | 25 | 1,000 years ago | Knight orders | [The first book of the orders](tolls-and-kings.md#the-first-book-of-the-orders) | Lirovast breaks into [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md), the names stop changing, and the priests change two names. The book gives the rules of the knights, but not the reason. |
 
@@ -77,7 +77,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 30 | 300 years ago | Knight orders | [The first dead sword](the-long-peace.md#the-first-dead-sword) | Belisond finds that the sword of its hero is dead, and tells it to the whole world. |
 | 31 | 300 years ago | Varagne | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) | For each white stone, hundreds of colored ones go to the fields of Varagne. Three orders become rich. |
 | 32 | 300 to 230 years ago | Sorenai | [The slave hunt becomes a trade](the-long-peace.md#the-slave-hunt-becomes-a-trade) | The mines need many more people who can find stones. |
-| 33 | 300 to 230 years ago | Knight orders | [Dolmarast loses its travellers](the-long-peace.md#dolmarast-loses-its-travellers) | The clans stop coming to [Porsenza](porsenza.md), because the slave hunters wait on the road. |
+| 33 | 300 to 230 years ago | Knight orders | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) | The clans stop coming to [Porsenza](porsenza.md), because the slave hunters wait on the road. |
 | 34 | 200 years ago | Sorenai | [The clans decide to hide](the-long-peace.md#the-clans-decide-to-hide) | From now on, the north sees only a few poor and frightened people. |
 | 35 | 170 years ago | Tranelle | [The closed Mere](the-long-peace.md#the-closed-mere) | The water and the coast fight for several years. Hunger kills more people than the fights. |
 
