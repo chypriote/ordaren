@@ -35,6 +35,7 @@ Each script decides one thing. You need Node.js.
 | `harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
 | `mines.mjs` | How many stones the crevices give, and how many a field needs |
 | `food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger, for a hundred years |
+| `hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |
 | `roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `lists.mjs` | Nothing: it reads the lists of numbers |

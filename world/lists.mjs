@@ -8,6 +8,12 @@ function read(path) {
   return rows.map((row) => Object.fromEntries(head.map((name, i) => [name, row[i]])));
 }
 
+// The farm cities. Each one has many villages around it.
+export const CITIES = {
+  Varagne: ['Benarve', 'Campouvre', 'Vauquet', 'Luscet', 'Maigel', 'Solvano', 'Durrive', 'Labrig'],
+  Neresol: ['Bandur', 'Zommar', 'Galzot', 'Girest', 'Ruvalda', 'Mezzau', 'Bevvig'],
+};
+
 export const firstDay = (file) => read(`../wiki/numbers/${file}.csv`);
 
 const rates = read('rates.csv');

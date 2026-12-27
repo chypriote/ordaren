@@ -6,7 +6,7 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { army, arrives, defence, protectorOf, seatOf } from './army.mjs';
 import { compare } from './battle.mjs';
-import { firstDay } from './lists.mjs';
+import { CITIES, firstDay } from './lists.mjs';
 import { PLACE, way } from './roads.mjs';
 
 const quarrels = firstDay('quarrels');
@@ -14,7 +14,8 @@ const quarrels = firstDay('quarrels');
 const HIDDEN = [...Object.values(PLACE).filter(({ t }) => t === 'soren').map(({ n }) => n), 'Grassaut'];
 const towns = firstDay('places').map(({ place }) => place).filter((place) => !HIDDEN.includes(place));
 
-const LORDS = [...new Set(firstDay('villages-of-the-lords').map(({ lord }) => lord))];
+// They have villages between them, and can fight for these.
+const LORDS = [...new Set(firstDay('villages-of-the-lords').map(({ lord }) => lord)), ...Object.values(CITIES).flat()];
 
 const DAYS_THAT_HALVE_THE_WISH = 30;
 // A foreign town on the way can close its gate, or attack from behind.

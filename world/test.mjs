@@ -9,6 +9,7 @@ import { coalition } from './coalition.mjs';
 import { duel } from './duel.mjs';
 import { firstFood, harvest } from './food.mjs';
 import { grain, soil } from './harvest.mjs';
+import { attacked, help, rises } from './hunger.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
@@ -213,10 +214,48 @@ test('nobody appears or disappears without a cause in a hunger', () => {
     const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
     const before = all(food.lands);
     const end = harvest(food, luck);
-    const gone = end.events.filter(({ what }) => what === 'hunger').reduce((sum, { dead, bandits }) => sum + dead + bandits, 0);
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0) };
+    const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
     const born = all(end.food.lands) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
     assert.ok(end.food.lands.every(({ people, store }) => people > 0 && store >= 0));
     food = end.food;
   }
+});
+
+// A hungry town, and one change in it or in the others.
+const hungry = (name, change = {}, others = {}) => {
+  const food = firstFood();
+  const lands = food.lands.map((land) => (land.name === name ? { ...land, store: 0, hungry: 3, ...change } : land.ruler ? { ...land, ...others, ruler: { ...land.ruler, ...others.ruler } } : land));
+  return { food, lands, land: lands.find((land) => land.name === name) };
+};
+
+test('a loyal neighbor sends grain, an ambitious one keeps it, and nobody asks an enemy', () => {
+  const comes = (ruler) => many.slice(0, 200).reduce((sum, seed) => { const { food, land, lands } = hungry('Valmor', {}, { ruler }); return sum + help(food, land, lands, 300, chance(seed)).arrives; }, 0);
+  assert.ok(comes({ loyalty: 9, ambition: 3 }) > 2 * comes({ loyalty: 2, ambition: 9 }));
+  const { food, land, lands } = hungry('Graddon');
+  assert.ok(many.slice(0, 200).every((seed) => help(food, land, lands, 10, chance(seed)).events.every((one) => one.land !== 'Lirost')));
+});
+
+test('people rise more often when they do not love their ruler', () => {
+  const times = (obeys) => { const { land } = hungry('Durrive', { obeys }); return many.filter((seed) => rises(land, 0.3, chance(seed))).length; };
+  assert.ok(times(2) > 2 * times(4.5));
+  assert.equal(times(7), 0);
+});
+
+test('only an enemy attacks a hungry town', () => {
+  const who = (name) => new Set(many.slice(0, 150).map((seed) => { const { food, land, lands } = hungry(name); return attacked(food, land, lands, chance(seed))?.who; }).filter(Boolean));
+  assert.deepEqual([...who('Graddon')], ['Lirost']);
+  assert.deepEqual([...who('Vetroner')], []);
+});
+
+test('a clever ruler has more grain in the store', () => {
+  const store = (cleverness) => {
+    const luck = chance(5);
+    let food = firstFood();
+    food = { ...food, lands: food.lands.map((land) => (land.ruler ? { ...land, ruler: { ...land.ruler, cleverness } } : land)) };
+    for (let i = 0; i < 6; i++) food = harvest(food, luck).food;
+    return food.lands.reduce((sum, land) => sum + land.store, 0);
+  };
+  assert.ok(store(9) > store(4) * 1.1);
 });
