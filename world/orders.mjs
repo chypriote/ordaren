@@ -10,7 +10,9 @@ import { brigands } from './brigands.mjs';
 import { duel } from './duel.mjs';
 import { feel, quarrel } from './hunger.mjs';
 import { fights, side } from './knights.mjs';
+import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from './lists.mjs';
+import { passes } from './passes.mjs';
 import { change, isAlive, newPerson } from './people.mjs';
 import { way } from './roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
@@ -48,7 +50,7 @@ export function firstOrders(roads = firstRoads()) {
   all.Nagarast.asks = 'Severast';
   const plot = { who: ['413', '427'] };
   const secrets = [['Severast', 'Argorsev'], ['Luctarond', 'Dongreval']].map(([order, sword]) => ({ what: 'a dead sword', order, sword }));
-  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {} };
+  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {}, league: null };
 }
 
 function count(food, luck) {
@@ -108,7 +110,7 @@ const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.hou
 const BY_DUEL = 0.4, SMALL = 0.25, EMPTY = 0.1;
 function takeRoad(food, order, gives, luck) {
   const { roads } = food;
-  const aims = roads.filter((part) => (part.holds[order.name] ?? 0) < 0.7 && gives.get(part.id) * SLICE > 0.03 * order.cost && reach(order, part.from) < NEAR).map((part) => {
+  const aims = roads.filter((part) => !part.king && (part.holds[order.name] ?? 0) < 0.7 && gives.get(part.id) * SLICE > 0.03 * order.cost && reach(order, part.from) < NEAR).map((part) => {
     const worth = Math.sqrt(gives.get(part.id));
     const holds = emptyPart(part) > EMPTY ? null : holderOf(part, order.name);
     if (!holds) return { part, holds, wish: 1.5 * worth };
@@ -346,7 +348,7 @@ function closedRoads(food, luck, tell) {
   const { orders, lands, year } = food;
   const now = orders.closed;
   if (!now) {
-    if (year < NO_WAR_BEFORE) return;
+    if (year < NO_WAR_BEFORE || orders.league) return;
     const land = lands.find(({ ruler, buys, sells, name, holder }) => ruler?.id && !holder && (buys > 100 || sells) && luck.happens(WANTS_A_GATE * (CITIES.Neresol.includes(name) ? MAYOR : 1) * Math.max(0, ruler.ambition - 6) * (Object.values(orders.all).some(({ posts }) => posts.some((post) => km(post, name) < 1500)) ? 1 : 0)));
     if (!land) return;
     orders.closed = { land: land.name, who: land.ruler.id, since: year };
@@ -355,12 +357,14 @@ function closedRoads(food, luck, tell) {
   }
   const land = lands.find(({ name }) => name === now.land);
   // While the roads are closed, all orders together lose the toll of this town.
-  for (const order of Object.values(orders.all)) order.coins -= 0.05 * Math.max(0, order.income);
+  for (const order of Object.values(orders.all)) order.coins = Math.max(0, order.coins - 0.05 * order.income);
   const [greedy] = Object.values(orders.all).filter(({ name }) => isAlive(leaderOf(food, name))).sort((one, two) => leaderOf(food, one.name).loyalty - leaderOf(food, two.name).loyalty);
   const years = year - now.since;
   const how = land.ruler.id !== now.who ? 'a new ruler' : luck.happens(GIVES_IN + (land.hungry ? 0.3 : 0)) ? 'gives in' : greedy && luck.happens(OPENS_IN_SECRET * years) ? 'one opens' : null;
   if (!how) return;
   orders.closed = null;
+  // Who gives in, also gives the passes back.
+  if (how === 'gives in') for (const part of food.roads) if (part.king === now.who) Object.assign(part, { king: null, toll: 1 });
   if (how === 'one opens') for (const { name } of Object.values(orders.all)) if (name !== greedy.name) feel(food, name, greedy.name, 1);
   tell({ what: 'the roads open again', land: land.name, who: land.ruler.id, other: greedy?.name, how, years });
 }
@@ -378,6 +382,8 @@ export function ordersYear(food, luck, tell, events = []) {
   for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, luck, tell);
   endings(food, luck, tell);
   brigands(food, luck, tell);
+  league(food, luck, tell);
+  passes(food, luck, tell);
   falseKnights(food, luck, tell);
   watch(food, luck, tell);
   // Fewer knights on the roads, or a broken road and a detour, and more carts are lost.

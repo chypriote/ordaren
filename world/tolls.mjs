@@ -27,7 +27,8 @@ export function firstRoads() {
   return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Campouvre', 'Sarshon Dobeve Campouvre'], from: 'Rocaud', to: 'Campouvre', group: 'crevices', holds: { Luctarond: 1 } }];
 }
 
-export const emptyPart = ({ holds }) => Math.max(0, 1 - sum(Object.values(holds), (share) => share));
+// Where a ruler put soldiers, the road is not empty, but no order gets the toll.
+export const emptyPart = ({ holds, king }) => king ? 0 : Math.max(0, 1 - sum(Object.values(holds), (share) => share));
 export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * (1 + (NOBODY_GUARDS - 1) * emptyPart(part)) * (year < part.robbedUntil ? ROBBED : 1);
 // After a bridge or a ledge falls, all caravans take other roads until it is repaired.
 export const isBroken = (part, year) => year < part.brokenUntil;

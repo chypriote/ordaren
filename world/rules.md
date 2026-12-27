@@ -185,6 +185,9 @@ The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs]
 - **An order breaks** when a second stronghold does not obey the first one anymore, or when the duel for the seat has no clear end. The commander there, or the sword bearer who wants the most, starts it. An outpost is too small to live alone. The new order gets its name from its first leader.
 - **What the leaders hide comes out late, or never:** a famous sword that is dead, bandits whom the order pays, and a road that did not break by itself. Then knights leave. A few of them can begin the [watch](../wiki/pages/the-beasts.md#five-orders-keep-the-watch) again.
 - **All orders together** close their roads against a ruler who wants a part of the tolls.
+- **Some orders make a league** ([league.mjs](league.mjs)). An ambitious leader finds at least two others, and they raise all tolls on the same day, against a lord who makes trouble for them. Bread at the Mere gets dear. Then the lords unite and go to the stronghold of this leader, or they promise to leave the roads to the orders, or the league ends in a quarrel.
+- **A league can become the Knight Republic,** sooner when it won against the lords. It pays many soldiers, and attacks the easiest town again and again. Its towns are free again when the orders cannot agree who leads. After a league, the next one does not come for 40 years.
+- **A strong ruler drives the knights out of the passes** ([passes.mjs](passes.mjs)). This is a ruler of two towns or more, at the Mere or in Varagne. The soldiers take a smaller toll there, and the order gets nothing. The passes are free again when the ruler dies, gives in because all orders close their roads, or cannot pay the soldiers.
 - **Other secrets of the first day** about roads, wells, coins, slave hunts and grain are in [secrets.mjs](secrets.mjs).
 
 ## Faith

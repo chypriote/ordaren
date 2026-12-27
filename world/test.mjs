@@ -16,8 +16,10 @@ import { firstPeople, isAlive } from './people.mjs';
 import { court } from './court.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
 import { risk, year } from './hold.mjs';
+import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from './lists.mjs';
 import { firstOrders } from './orders.mjs';
+import { passes, realms } from './passes.mjs';
 import { way } from './roads.mjs';
 import { siege } from './siege.mjs';
 import { seconds } from './splits.mjs';
@@ -425,6 +427,33 @@ test('brigands live only where no order stands, and Valmor suffers most', () => 
   }
   const robbed = centuries.flatMap(({ events }) => events).filter(({ what }) => what === 'brigands rob villages');
   assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
+});
+
+test('a league makes bread dear, and ends with the lords, a quarrel, a promise or a republic', () => {
+  const ways = new Set();
+  for (const seed of many.slice(0, 200)) {
+    const food = { ...firstFood(), year: 20, passes: 1 }, events = [], luck = chance(seed);
+    const members = ['Severast', 'Tessalorn', 'Ambrast'];
+    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], republic: false };
+    league(food, luck, (event) => events.push(event));
+    assert.ok(food.passes < 1);
+    for (const { what, how } of events) ways.add(how ?? what);
+  }
+  for (const way of ['beaten', 'a quarrel', 'a promise', 'a knight republic', 'the lords unite']) assert.ok(ways.has(way), way);
+});
+
+test('a ruler with two towns can drive the knights out of a pass, and then no order gets its toll', () => {
+  const taken = many.slice(0, 400).map((seed) => {
+    const food = { ...firstFood(), year: 20 }, luck = chance(seed);
+    for (const land of food.lands) if (land.ruler) land.ruler = Object.values(food.folk.all).find(({ id }) => id === food.folk.seats.find((seat) => seat.land === land.name && (seat.rules || seat.office))?.holder) ?? land.ruler;
+    assert.equal(realms(food.lands).length, 0);
+    food.lands.find(({ name }) => name === 'Luscet').holder = 'Benarve';
+    Object.assign(food.lands.find(({ name }) => name === 'Benarve').ruler, { ambition: 10, courage: 10 });
+    passes(food, luck, () => {});
+    return food;
+  }).filter(({ roads }) => roads.some(({ king }) => king));
+  assert.ok(taken.length > 5);
+  for (const { roads } of taken) for (const part of roads) if (part.king) assert.ok(Object.keys(part.holds).length === 0 && emptyPart(part) === 0);
 });
 
 test('most orders live longer than a century', () => {
