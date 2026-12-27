@@ -98,6 +98,7 @@ The numbers in the tables are the whole change of momentum in the exchange.
 
 So against a quick blow, a normal parry is better: it does the same and gains 1. A surge for defense is worth it when a surge comes, or a strong blow that beats the stance.
 
+- **A surge never holds a fighter back.** It can wound and take momentum, as the tables say, and nothing more. It does not hold a limb, take a weapon, slow a fighter or make the ground slippery. In the next exchange, both can make every move as before.
 - **In the stance of the own sword,** a surge wounds more often. This does not change who wins the clash.
 - **What a surge takes:** The other one loses 1 when the surge goes through a parry, breaks a stance or meets a move that fails. The wound does not matter for this. Two blows that meet, and a step, lose nothing.
 - **It does not always wound.** Most surges that reach the enemy wound, because plate does not stop them. A trained fighter can still turn away from the worst of it. What each surge does is on the page of its [school](the-five-schools.md).

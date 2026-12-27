@@ -23,7 +23,7 @@ The school is called Ird today. Its very old name was Ferrudan.
 
 - **Stance:** Narrow, upright and still, with the tip at the throat of the enemy.
 - **Defense:** A mirror parry sends the force back along its own line. Metal that touches the blade gets a shock.
-- **Surge:** Attack: an arc of lightning that disarms. Defense: a ringing shield that turns blades away.
+- **Surge:** Attack: an arc of lightning. Defense: a ringing shield that turns blades away.
 - **Ultimate:** Lightning strikes the enemy, and more bolts fall all around. It blinds everybody near, but not the wielder. Metal nearby shatters.
 - **What must follow:** Water cools and discharges it. If not, the lightning goes through the heart of the wielder.
 - **The sword:** Straight and narrow, with a needle point, polished like a mirror.
