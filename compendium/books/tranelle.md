@@ -34,6 +34,8 @@ A war starts after a harvest and stops when the fields need the farmers. There a
 
 These court knights wear a breastplate and a helmet, with the arms of the lord painted on them, and they have no great sword. The farmers come in their own clothes, with the night wrap tied on the chest. In the battle, everybody looks for the banner. The [orders](the-knights.md) do not join their wars.
 
+Sometimes two people decide a whole war in a duel. A lord who fights in person wins more honor. Many send a knight of the court or pay a knight of an order. About half of these duels end with a death. The winner is famous after it, and the lord gives land for it.
+
 > "They wrote a letter about the count's nephew. Nobody wrote about my brother."
 > — a farmer from below Ferrun
 
