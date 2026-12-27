@@ -35,14 +35,15 @@ footer{border-top:1px solid var(--rule);padding-block:18px 40px;color:var(--soft
 @media(max-width:560px){.turns li,.ev{grid-template-columns:1fr;gap:0}body{font-size:17px}summary{grid-template-columns:18px minmax(0,1fr)}summary time{grid-column:2;grid-row:2}details .ev,details .ev.t3{padding-inline-start:28px}}
 </style></head><body>
 <header><h1>A hundred years of Ordaren</h1>
-<p>Seventh version of a throwaway test. New in this version: each event of a great story says who does what, and how it ends. The students of the open school who escape with a page of the lessons teach in secret, and it has consequences years later. Each century starts from the same first day and goes its own way. Read its great stories first, then the smaller ones. Then move the year on the map to see who holds what. I chose the twelve in the list so that you see each kind of great story. A new century is by chance. Nothing here is a fact of the wiki, and the names of all people are placeholders.</p>
+<p>Seventh version of a throwaway test. New in this version: each event of a great story says who does what, and how it ends. The students of the open school who escape with a page of the lessons teach in secret, and it has consequences years later. Each century starts from the same first day and goes its own way. Move the year on the map to see who holds what. Below it are the great stories of the century, then the smaller ones. I chose the twelve in the list so that you see each kind of great story. A new century is by chance. Nothing here is a fact of the wiki, and the names of all people are placeholders.</p>
 <div class="row ui"><select id="seeds" aria-label="Choose a century"></select><button id="more">New century</button></div>
 <div id="strip" role="img" aria-label="The century: small bars are the events of each year, tall marks are big turns"></div><div class="years ui"><span>1,041</span><span>1,065</span><span>1,090</span><span>1,115</span><span>1,140</span></div>
 </header>
-<main><section id="epics"></section>
+<main><h2>Who holds what</h2><div class="time ui"><output id="yr" for="when"></output><input type="range" id="when" min="1041" max="1140" step="1" value="1140" aria-label="Year of the map"></div>
+<div class="scroll"><svg id="map" viewBox="0 0 1180 392" role="img" aria-label="A simple map. Towns with the same ruler have the same colour and are joined. The list below says the same in words."></svg></div><ul id="powers"></ul>
+<section id="epics"></section>
 <h2>Smaller stories</h2><p class="ui" id="few"></p><div class="row ui"><button id="all" aria-pressed="false">Open all</button></div><section id="chains"></section>
-<h2>Who holds what</h2><div class="time ui"><output id="yr" for="when"></output><input type="range" id="when" min="1041" max="1140" step="1" value="1140" aria-label="Year of the map"></div>
-<div class="scroll"><svg id="map" viewBox="0 0 1180 392" role="img" aria-label="A simple map. Towns with the same ruler have the same colour and are joined. The list below says the same in words."></svg></div><ul id="powers"></ul><h2 id="sum"></h2><ol class="turns" id="turns"></ol>
+<h2 id="sum"></h2><ol class="turns" id="turns"></ol>
 <h2>The chronicle</h2>
 <div class="row ui" role="group" aria-label="Detail"><button data-l="2" aria-pressed="true">Important events</button><button data-l="1" aria-pressed="false">All events</button><input type="search" id="find" placeholder="Search: Foscar, hunger, Severast" aria-label="Search the chronicle"></div>
 <div id="out"></div>
