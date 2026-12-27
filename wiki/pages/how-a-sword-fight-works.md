@@ -89,7 +89,7 @@ The other sword can be dead or normal. The two fighters want different things, s
 
 - **The bearer of the living sword waits (proposal).** The bearer parries, answers and collects momentum. Two good moments are enough for a surge, and the other one has no surge for defense against it.
 - **The other one never gives them rest (proposal).** A parry does not help against a surge, so this fighter seldom parries. They stay close and strike with one quick blow after another, because a quick blow is the best way to stop a surge before it breaks out. But each quick blow that the bearer parries gives momentum.
-- **Each surge tires the bearer (proposal).** So the other one has two good chances: early, before the first surge, or late, when the magic has made the arms of the bearer heavy.
+- **Each surge tires the bearer a little.** So the other one has two good chances: early, before the first surge, or late, when the magic has made the arms of the bearer heavy.
 - **Who wins:** With the same training, the living sword wins about eight of ten duels.
 - **Training can be stronger than the sword (proposal).** A master without a living sword usually beats a beginner with one.
 - **A normal sword is worse than a dead one,** because it can break in the middle of the duel.
@@ -100,6 +100,10 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 
 ## Training
 
+- **It starts early.** Rich children train with [wooden swords](valmor.md) at home, and some go to a [school](the-schools.md). So they are usually better than the child of a farmer, who first holds a weapon in a war.
+- **It never ends.** Skill grows a little each year, without fixed steps. It grows fast at first and slowly later. Each duel teaches something too (proposal).
+- **A late start can be made up for (proposal).** Between a rich child and a farmer's child who come to an order at the same age, the difference is large at 18 and small at 40.
+- **Without training,** a fighter loses a part of the skill, but never all of it (proposal).
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
 - **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
 - **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap (proposal).
