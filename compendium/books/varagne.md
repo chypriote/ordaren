@@ -13,7 +13,7 @@ Varagne lies behind the [crevices](the-lands.md#the-crevices), on the side of th
 
 A village stands on a river, around its mill. A king once gave each mill to one family, and that family still leads the village and settles its quarrels. It keeps a part of all the flour.
 
-The houses have thick walls of pressed earth and stand around a yard. The trees here are small and give no beams, so the rooms are narrow.
+The houses have thick walls of pressed earth and stand around a yard. The trees here are small and give no beams, so the rooms are narrow. In the cities, some families live between the walls of an old hall that lost its roof.
 
 The borders of the fields are very old. Once a year, people walk along them with their children and show them each stone. It takes a whole day.
 

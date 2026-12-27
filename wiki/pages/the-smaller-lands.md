@@ -13,7 +13,7 @@ aliases: ["The smaller lands"]
 | --- | --- | --- | --- |
 | Ring hills | Two broken rings around the [Mere](the-mere.md), outside the rim | The great impact pushed them up | Old watch towers, small mines, people who gather herbs |
 | Burnt woodland | Between the rim and the hills | The long war. Groups of trees stand between open fields and dead roots | Charcoal burners, new farms, villages |
-| Steppe | Between the burnt woodland and the dry lands | Less rain with each step to the south | Families that move with the plants |
+| Steppe | Between the burnt woodland and the dry lands | Less rain with each step to the south | Families that move with the plants and live in [tents](the-houses-of-each-land.md#families-of-the-steppe) |
 | Lake country of the Lorn | North-east, below the high range | Old ice dug the ground, and meltwater fills about 120 lakes: two huge, a few big and many small. Short rivers join them | Raft people, reed cutters |
 | Lava tableland | Between the Lorn and the volcanoes | Very old lava floods, cut into giant steps | Few towns, on the steps where springs come out |
 | Badlands | South-east, near the old coast | The soft floor of an older, higher sea. Rain cuts it into red ridges | Slave hunters use the hidden valleys |
@@ -21,7 +21,7 @@ aliases: ["The smaller lands"]
 | Rift highland | East side of the crevices, also between [Dobeve](dobeve.md) and [Trepass](trepass.md), 1,700 to 2,200 m high | The ground rises where the plates pull apart. Only two valleys make an easy way through it: the one of the river Sarn, and a dry one west of [Valmor](valmor.md). An old river cut the dry one, before the ground rose and turned the water to the west | Cold, windy and poor. The strongholds of the orders stand along its west edge, and Dobeve guards the valley |
 | Sand desert | South-west | Wind carries the old seabed over the low coast | Nobody stays. Salcassen goes around its north edge |
 | Fold hills | South of the old shield | The crevices push the ground to the west and fold it | Villages in the long valleys, and fruit terraces at [Vauquet](vauquet.md) |
-| Old shield | Between the great lake and the west farm valleys | The oldest rock of the world, worn flat, with thin soil and a thousand small lakes | Few people. Stone cutters at [Permol](permol.md) |
+| Old shield | Between the great lake and the west farm valleys | The oldest rock of the world, worn flat, with thin soil and a thousand small lakes | Few people. Stone cutters at [Permol](permol.md), in [houses of stone slabs](the-houses-of-each-land.md#small-towns-on-thin-soil) |
 | Great lake | Middle of the western farmland | The lowest ground, where all rivers meet | [Solvano](solvano.md) and hundreds of villages |
 | Far range | Middle of the far face, from the high range to the south | Two plates met here and stopped | [Cadorle](cadorle.md) keeps the main pass open, 2,300 m high. The ruin [Murvec](murvec.md) and the town [Attenport](attenport.md) stand at the low pass, 1,150 m high. Boat builders use the woods on the wet east side |
 | Salt basin | West of the far range | The range stops the rain, and no river leaves the basin | Salt cutters at [Gadolz](gadolz.md) |
