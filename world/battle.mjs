@@ -20,6 +20,8 @@ const DIES = { farmers: 1, soldiers: 0.7, knights: 0.35, swords: 0.25 };
 const CROWD = 0.8;
 // The part of the enemy that an equal side kills in one hour.
 const DEAD_IN_AN_HOUR = 0.04;
+// The part of its carts that a beaten army can bring home when everybody lives. With fewer survivors, it is less.
+const BRINGS_HOME = { inOrder: 0.4, runs: 0.15 };
 const PRISONERS = rate('Prisoners in a battle') / 100;
 
 const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0);
@@ -68,6 +70,8 @@ export function battle(attacker, defender, luck) {
   const fate = loser.leader && ran ? (luck.happens(0.15) ? 'dies' : luck.happens(0.3) ? 'is caught' : 'gets away') : 'gets away';
   if (loser.leader) (fate === 'dies' ? loser.fallen : []).push(loser.leader.name);
 
+  const saved = Math.round((loser.carts ?? 0) * sum(loser.fighters) / loser.came * (ran ? BRINGS_HOME.runs : BRINGS_HOME.inOrder));
+
   return {
     winner: winner.name, loser: loser.name, hours, ran,
     why: why(winner, loser, start[sides.indexOf(winner)], start[sides.indexOf(loser)]),
@@ -75,8 +79,8 @@ export function battle(attacker, defender, luck) {
     sides: sides.map((side) => ({
       name: side.name, came: Math.round(side.came), dead: Math.round(side.came - sum(side.fighters)), fallen: side.fallen, caught: side === loser ? caught : 0,
     })),
-    // The caravan is slow, so the winner takes it, with the food and the weapons.
-    takes: loser.carts,
+    // The caravan is slow, so the winner takes most of it, with the food and the weapons.
+    takes: (loser.carts ?? 0) - saved, saved,
     leader: loser.leader && { name: loser.leader.name, fate },
   };
 }
@@ -134,13 +138,13 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const [one, two, ...rest] = argv.slice(2);
   const field = rest.includes('field');
   const seed = +(rest.find((word) => /^\d+$/.test(word)) ?? 1);
-  const { winner, loser, hours, ran, why: because, turns, sides, takes, leader } = battle(...meet(one, two, field), chance(seed));
+  const { winner, loser, hours, ran, why: because, turns, sides, takes, saved, leader } = battle(...meet(one, two, field), chance(seed));
   const [came, dead] = ['came', 'dead'].map((what) => sides.map((side) => `${side.name} ${side[what]}`).join(', '));
   console.log(`${winner} wins against ${loser} after ${hours} hours. ${loser} ${ran ? 'runs' : 'leaves in order'}.
 Why: ${because.join(', ')}
 Came: ${came}
 Dead: ${dead}
-${turns.map((turn) => `${turn}.\n`).join('')}${takes ? `${winner} takes ${takes} carts with food and weapons.\n` : ''}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
+${turns.map((turn) => `${turn}.\n`).join('')}${takes ? `${winner} takes ${takes} carts with food and weapons, and ${loser} brings ${saved} home.\n` : ''}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
   const won = Array.from({ length: 1000 }, (_, i) => battle(...meet(one, two, field), chance(i + 1))).filter((end) => end.winner === one).length;
   console.log(`Of 1,000 such battles, ${one} wins ${won}.`);
 }

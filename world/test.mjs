@@ -107,3 +107,15 @@ test('each war makes a coalition smaller, and the far lords leave first', () => 
 test('the same seed gives the same war', () => {
   for (const seed of [1, 2, 3]) assert.deepEqual(war('Lirost', [], chance(seed)), war('Lirost', [], chance(seed)));
 });
+
+test('a beaten army brings a small part of its carts home, and more when more people live', () => {
+  const [comes, waits] = [army('Ferrun', distance('Ferrun', 'Foscar')), defence('Foscar')];
+  const lost = many.map((seed) => battle(comes, waits, chance(seed))).filter(({ loser }) => loser === 'Ferrun');
+  const lives = ({ sides: [side] }) => 1 - side.dead / side.came;
+  for (const end of lost) {
+    assert.equal(end.takes + end.saved, comes.carts);
+    assert.ok(end.saved > 0 && end.saved < comes.carts * 0.4);
+  }
+  const [few, most] = lost.filter(({ ran }) => ran).sort((one, two) => lives(one) - lives(two)).filter((_, i, all) => i === 0 || i === all.length - 1);
+  assert.ok(few.saved < most.saved);
+});
