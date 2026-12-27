@@ -1,6 +1,6 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
 Rancasson,Donselva,Luscet,,Ambrast,200,600,300,2,3,20
-Rancasson,Donselva,Bomola,Vosperse,Ambrast,0,1000,600,1,2,10
+Rancasson,Donselva,Bomola,Vosperse,,0,1000,600,0,0,10
 Nova Shon,Montrem,Benarve,,Tessalorn,1200,1800,800,3,4,20
 Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
 Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
@@ -22,7 +22,8 @@ Lorcal Shon,Nocant,Passavent,,,0,0,80,0,0,30
 Lorcal Shon,Passavent,Soffisal,,,0,0,40,0,0,40
 Orshon,Colsass,Lacaten,Vannot,Luctarond,10000,15000,4000,5,6,10
 Zengalz,Bandur,Mondorm,Bangald,Tessalorn,2000,3000,1500,3,4,15
-Brascalon,Picendre,Lacaten,,Galbrond,2000,6000,4000,0.5,1,8
+Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
+Brascalon,Zommar,Picendre,,Galbrond,500,4500,3000,2,2,15
 Grancausse,Benarve,Vauquet,,,1500,4000,2000,0,0,10
 Grancausse,Vauquet,Solvano,,,500,2500,1000,0,0,15
 Grancausse,Solvano,Cadorle,Ridouce and Cantermon,,0,1500,800,0,0,10
@@ -54,7 +55,7 @@ Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
 Zengalz,Mondorm,Lirost,Graddon,,1500,2200,1200,0,0,10
 Zengalz,Lirost,Caldrun,,,1000,2500,1200,0,0,10
 Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
-Brascalon,Coflens,Picendre,,,500,2000,1500,0,0,10
+Brascalon,Coflens,Picendre,,,500,4500,3000,0,0,10
 Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Foscar,Valmor,,,0,1000,1200,0,0,10
 ,Foscar,Rialta,,,400,2000,1000,0,0,10
@@ -92,6 +93,7 @@ Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Porzate,Caldrun,,,0,0,800,0,0,5
 ,Caldrun,The mines and the wood landing on the Brunn,,,0,6000,4000,0,0,3
 ,Lirost,Coflens,The river Lorn,,1500,2500,2000,0,0,5
+,Coflens,Piassut,The river Lorn,,0,1000,1000,0,0,15
 ,Madrel,The island beside it,,,0,0,500,0,0,5
 ,Tendelo,The islands to the north-east,,,0,0,400,0,0,5
 ,Tendelo,The island to the north,,,0,0,300,0,0,5

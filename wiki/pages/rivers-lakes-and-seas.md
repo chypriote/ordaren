@@ -16,7 +16,7 @@ aliases: ["Rivers, lakes and seas"]
 - **Sarn:** from the high range to the first rift lake, at [Cambarca](cambarca.md). [Vassarn](vassarn.md) stands at its ford, and [Foscar](foscar.md) has a bridge. Then the river goes through the rift highland in a narrow valley below [Dobeve](dobeve.md).
 - **The river of Rialta:** from the hills west of the rim, through a break in the rim at [Rialta](rialta.md), to the Mere at [Malfan](malfan.md).
 - **Brunn** (brown): from the hills in the north-east, past the end of a part of the crater rim, to the Mere at [Caldrun](caldrun.md). For the last 300 km it is wider and deeper than it was, because people dug it for their boats.
-- **Lorn:** from the lake country past [Lirost](lirost.md) and [Coflens](coflens.md) to Mirova. It ends at [Piassut](piassut.md). It winds, because side rivers bring gravel and push it to the other bank, and because hills and hard lava turn it. Between Lirost and Coflens it is a water way for boats.
+- **Lorn:** from the lake country past [Lirost](lirost.md) and [Coflens](coflens.md) to Mirova. It ends at [Piassut](piassut.md). It winds, because side rivers bring gravel and push it to the other bank, and because hills and hard lava turn it. From Lirost to Piassut it is a water way for boats.
 - **The lake country:** about 120 lakes below the high range, where the Lorn starts. Two are huge, a few are big, and many are small. Old ice dug them, and short rivers join them.
 - **The young lava:** no river crosses it. Rain sinks into the cracks and comes out at the edge in strong springs. The farm rivers of [Neresol](neresol-the-villages.md) start there.
 - **The rift lakes:** many separate lakes, all over the land of the crevices. They are not a chain.

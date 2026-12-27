@@ -25,6 +25,8 @@ In [Tranelle](tranelle-the-towns-on-the-water.md), the first child of a lord get
 
 About 120 years ago, the ground of [Neresol](neresol-the-villages.md) moved for days, and lava covered many villages. The people fled to the cities. The noble families kept their grain and waited for a better price. The bourgeois opened their stores and their furnaces. When the crowd broke the gates of the nobles, the bourgeois made the peace: the people with a house in the city would choose the council and the mayor, every five years. The nobles kept their land. They have tried to buy the elections since the first one.
 
+The same shaking closed the road Zengalz for years. [Tessalorn](tessalorn.md) spent its money on stones and ropes, and it never became rich again. The caravans went south on Orshon, through the gate of [Luctarond](luctarond.md).
+
 ![Old drawing: the Tremor, a beast like a mountain with a shell, walks through a burning village](../pictures/12-the-seven-huge-beasts/domurdom.webp)
 
 *The Tremor ([Domurdom](domurdom.md)).*
@@ -32,12 +34,6 @@ About 120 years ago, the ground of [Neresol](neresol-the-villages.md) moved for 
 **What nobody knows:** It was not only an earthquake. The Tremor passed.
 
 **Still there today:** In Neresol, the election of the mayor is a great event, and each noble family tries to place its own people.
-
-## Severast buys the wells of Colsass
-
-*120 years ago · knight orders*
-
-The same shaking closed the road Zengalz for years. [Tessalorn](tessalorn.md) spent its money on stones and ropes, and it never became rich again. The caravans went south on Orshon, through the gate of [Luctarond](luctarond.md). [Severast](severast.md) saw this and bought the wells of [Colsass](colsass.md). So two rich orders now stand on one road, and each one wants all of it.
 
 ## The reed cutters take weapons
 
@@ -124,7 +120,7 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 - **More war.** The lords around the Mere buy this grain. When it is expensive, they fight harder for fields of their own.
 - **No new sword.** After 300 years of white stones, the orders have made nothing.
 - **The stacks of stones.** The schools and the knights keep more and more stones in one place.
-- **Orders that want land.** The richest orders think about soldiers without affinity. Severast and Luctarond both want all of Orshon.
+- **Orders that want land.** The richest orders think about soldiers without affinity. They are Severast and Luctarond.
 
 **What nobody knows:** The stacks can draw the huge beasts out of their lands. The wizards once made the same mistake.
 

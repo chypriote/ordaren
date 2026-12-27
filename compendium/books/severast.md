@@ -9,8 +9,8 @@ Severast guards two ways through the south of the [crevices](the-lands.md#the-cr
 
 | At a glance | |
 | --- | --- |
-| Stronghold | [Trepass](#trepass), and [Colsass](#colsass) in the east |
-| Roads today | Both ways of Ducashon, and the wells on Orshon |
+| Stronghold | [Trepass](#trepass) |
+| Road today | Both ways of Ducashon |
 | Arms | The left half of a sand star, on red |
 | Named after | Severo, one of the [five heroes](history.md#the-five-heroes) |
 
@@ -39,8 +39,6 @@ The shield shows half of a star, in the color of sand, on red. Above the helmet 
 
 Two loads fit side by side on Ducashon, and this gave the road its name. One way starts at Trepass and the other one at Nocant. They meet at Catrovie, on the west edge.
 
-In the east, Severast bought the wells of Colsass about 120 years ago. [Luctarond](luctarond.md) takes the toll there. So two rich orders stand on one road, and each one wants all of it.
-
 ## The places of the order
 
 ### Trepass
@@ -57,7 +55,3 @@ A settlement where the road goes down into the crevices. It has the last beds be
 ### Catrovie
 
 Four roads come up out of the crevices here, and it has the first good water after them. The order built a wall around the place. The people farm behind it and keep inns. People sit down on the ground behind the gate and just breathe.
-
-### Colsass
-
-A small stronghold with wells, where the paved road comes out of the black lava. One order has the water and another one takes the toll.
