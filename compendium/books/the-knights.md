@@ -22,7 +22,7 @@ The orders do not join the wars of the lords. They say that they are above this.
 
 ## Where they live
 
-All eight main strongholds stand in one long line on the east edge of the crevices. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Some orders have a second stronghold at the volcanoes.
+All eight main strongholds stand in one long line on the east edge of the crevices. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.
 
 The farm cities in the west allow no stronghold. The orders have only guard houses there, where the roads end.
 

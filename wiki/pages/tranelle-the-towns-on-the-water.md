@@ -12,6 +12,7 @@ aliases: ["Tranelle: the towns on the water", "Tranelle"]
 On the [Mere](the-mere.md), life follows the tide more than the day. The water is rather shallow, and at low tide a wide belt along the shore is mud.
 
 - **The tide watch.** At each low tide, one house watches the stilts and the mud. When the water turns, it blows a horn, and everybody leaves the mud, because the large fish come back with the water: the [Girel](girel.md) (circler) and the [Morvena](morvena.md) (serpent fish). Each house takes its turn.
+- **High floors.** Near the shore, the high water is 10 m deep, so the [houses](how-people-build-their-houses.md) stand about 12 m above the mud. At low tide, people climb down.
 - **No house is old.** The [Tarlin](tarlin.md) (stilt borer) eats the wood, so a town replaces its stilts all the time. Everybody works on the shared roads and stilts. A family that does not help loses its place.
 - **The red line.** The [Setara](setara.md) (water caller) is a worm that goes through wet skin. It must be cut out on the first day. So after work, people check each other’s skin for a red line. To ask a person to check yours for life is to ask for marriage.
 - **Bones in the deep water.** The dead lie on the mud until the [Lavossa](lavossa.md) (bone washer) leaves clean bones. The family sinks them at its fishing place. “Our dead lie here” is how a family claims that place.

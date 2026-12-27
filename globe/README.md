@@ -1,6 +1,18 @@
 # Globe of Ordaren
 To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
+## Check a road or a place
+
+`python check.py Colsass` says if the position of a place makes sense, and `python check.py Campouvre Maigel` does the same for the road between two places. It needs numpy and Pillow, and takes a few seconds. Run it before and after you move a road or a town.
+
+- `!` means that a better line exists, or that two facts of the globe do not agree. `?` means that the position is unusual and needs a reason. Read the pages of the wiki before you change something: some roads are long and empty on purpose.
+- A road gets a finding when it has 300 km or more without a village and another line has clearly more villages, when it climbs a ridge, or when it lies in open water.
+- A place gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
+- The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
+- It does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge small paths, wooden roads and water ways.
+
+## Build it again
+
 `page/` is the published page. `build/` makes it (Python 3 with numpy, numba, scipy, Pillow; Node for places.js).
 
 Run in a scratch folder `gw/` next to a folder `g3/` that holds a copy of `page/`:
@@ -50,5 +62,9 @@ Version 13 (2026-12-26): the families and the arms. Run `python3 v13.py` on the 
 Version 14 (2026-12-27): the temples and monasteries of the three faiths. Run `python3 v14.py` once on the files of version 13. It reads the places and their texts from faith.json, adds them as types 'temple' and 'abbey' with the faith in `g`, makes a footpath from the next road or footpath to those that stand away from it, and moves the inn on Salcassen to the crossing with Famashon. globe.js shows them as a diamond. Tarras stays a ruin and gets the diamond too.
 
 Version 15 (2026-12-27): the south of the Mere. Run `python3 v15.py` once on the files of version 14, then `python3 v13.py` and `lords.mjs`. It adds the coastal town Ulonda and its road over the old low range, moves Bonripos under the pass and Mescena onto it, lets Vasolson follow the rivers from Ferrun to Narmay, and bends Famashon and the wooden road to the two towns. The inns of the old line move to the new one, and villages that lose their road get a new footpath.
+
+Version 16 (2026-12-27): the roads follow the rivers. Run `python3 v16.py` once on the files of version 15. roads16.json holds the new line of each road, by its number in places.json. The lines stay 5 to 18 km from the rivers, pass near the villages and avoid steep ground, deep cracks and lakes. The script puts the lines in and measures them, moves the inns and outposts to them, and makes the footpaths beside them again: each village takes the easiest way to a road, and uses the paths that are there already. It adds the quiet road from Ruvalda to Zommar, the road from Foscar to Vosperse, and the water way on the Lorn as a road of kind "b".
+
+Version 17 (2026-12-27): the Lorn winds. Run `python3 v17.py` once on the files of version 16. BENDS in the script holds each wide bend and its cause. The script moves the ground on both sides with the river: the pictures in `page/t`, height.png, rivers.json, the villages, the roads and the footpaths. The towns stay.
 
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

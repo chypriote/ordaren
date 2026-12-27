@@ -35,6 +35,22 @@ You see from the clothes where a person comes from:
 
 A rich robe touches the ground and has a fine pattern. A poor one is short and has a line at the hem, or nothing. A person without a hat is a [prisoner](#crime-and-punishment).
 
+## Their houses
+
+Each land gives its own kind of house:
+
+| Region | Houses |
+| --- | --- |
+| [Water towns](towns-of-the-mere.md) | Planks and a roof of reeds, on stilts that are 12 m high |
+| Around the Mere | Clay bricks and a steep roof of rushes, with the grain below the roof |
+| [Varagne](varagne.md) | Thick walls of pressed earth around a yard |
+| [Neresol](neresol.md) | Low walls of black lava stone and a straw roof. In the cities, light plaster, more floors and tiles |
+| [Medrenne](medrenne.md) | Long houses of logs with grass on the roof, for 25 people |
+| [Mirova](mirova.md) | Pale stone and flat roofs in the towns, and huts of reed mats for the companies |
+| At the [strongholds](the-knights.md#where-they-live) | Grey stone, wall to wall against the wind, with a workshop below |
+
+A poor house has one room. A rich house is larger and has patterns, as on a rich robe. The richest build with cut stone.
+
 ## The four regions
 
 - [Tranelle](tranelle.md) lies around the Mere. Fishing families lead on the water, and dukes and counts rule on firm ground. The shore of [Mirova](mirova.md) in the south belongs to companies of fighters.

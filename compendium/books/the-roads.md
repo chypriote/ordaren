@@ -34,15 +34,21 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 
 ## The other roads
 
-East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, eleven days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
+East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Foscar to [Selmarc](towns-of-the-mere.md#selmarc) you have a choice. Go south past the mines of Rialta and take the wooden road along the shore, or go north beside a river, where the villages sell food. The river road also leads to [Vosperse](ambrast.md#vosperse), at the edge of the great forest. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, eleven days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
 
 Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](tranelle.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
 
 Lorcal Shon has the name of a road, but it is only small paths. They go along the east edge of the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 
-Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport).
+Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), and then down a river to a lake. Do not drink from the lake. The next sweet water is thirteen days away, at [Gadolz](neresol.md#gadolz).
+
+Grancausse goes from river to river. So the way is longer than a bird flies, but you find water, bread and a bed. From [Ruvalda](neresol.md#ruvalda) to Zommar there is a second road, along the north rivers. It is a little longer, and it has no inn. If you meet a cart there, do not ask what is in it.
 
 On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
+
+## On the Lorn
+
+You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. The way back takes twice as long, because people pull the boats from the bank.
 
 ## Over the rivers
 
