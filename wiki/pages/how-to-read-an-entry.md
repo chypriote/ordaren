@@ -26,6 +26,9 @@ In its own land, a traveller sees the animal this often.
 
 The number is the length, the height or the width. For a flyer, it is always the width.
 
+- **In meters** (such as "2.6 m long"): the real size. Nico decided it.
+- **In words** (such as "2 persons long"): only how people describe the animal. Use it as a guideline when you build the animal, not as an exact size. When Nico decides the real size, write it in meters on the page of the animal.
+
 | Size word | About |
 | --- | --- |
 | Person | 1.7 m |

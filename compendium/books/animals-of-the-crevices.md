@@ -27,7 +27,7 @@ A long body on twelve thin legs, covered with broken crystals. It runs along the
 
 ![A Narimei on the rock](../pictures/drawings/narimei.webp "left medium")
 
-*Hummer · 2 persons long · Rare*
+*Hummer · 1.5 persons long · Rare*
 
 A short body like a barrel, with a tight skin on its back. It makes a tone that people feel and do not hear. They become dizzy and fall, and it eats what falls.
 
