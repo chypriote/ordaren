@@ -20,7 +20,7 @@ From [Timpoz](timpoz.md), the last place with good wells, the first settlements 
 They decided this together at [Nemuriz](nemuriz.md), 200 years ago.
 
 - **Covered wells.** A slab of salt closes the well. In a few days, the wind makes it look like the ground around it. The path marks lead past it.
-- **Low houses.** The thick walls are blocks of salt, half in the ground. From 1 km away, a village looks like broken salt.
+- **Low houses.** A [house](how-people-build-their-houses.md) is a vault of salt blocks with thick walls, half in the ground. From 1 km away, a village looks like broken salt.
 - **Fields that look wild.** [Marumizai](marumizai.md) (salt globes) also grow wild, so a field of them tells nothing. The green fields of [Mamerai](mamerai.md) (lava beans) lie in craters and behind lava, where only a person on the edge can see them.
 - **Early news.** Hunters with carts are slow. The villages of a group are only 50 to 60 km apart, so the news reaches the next village long before the hunters.
 - **Empty places.** The good places that the clans left empty are not lost. Each one has a covered well. When hunters come near, the village takes its book and its [Dajimo](dajimo.md) egg, closes its well and goes to such a place.

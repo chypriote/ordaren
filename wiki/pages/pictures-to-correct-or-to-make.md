@@ -20,7 +20,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
-- **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm.
+- **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm. Still different: the floors stand about 4 m above the mud, and in truth 12 m. Nico keeps the picture.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 
@@ -32,6 +32,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ### The armor of the fighters
 - **What it shows:** a knight of an order, a court knight, a guard of a lord and a farmer at war side by side. A second picture can show the armor of the water towns, [Varagne](varagne-the-cities.md), [Neresol](neresol-the-cities.md), [Medrenne](medrenne-the-clans.md) and [Mirova](tranelle-the-companies-of-mirova.md). The page [What fighters wear](what-fighters-wear.md) describes each one.
+- **Where:** on that page.
+
+### The houses of each land
+- **What it shows:** one normal house of each land, with a person next to it for the size. The page [How people build their houses](how-people-build-their-houses.md) describes each one. A second picture can show a rich house with patterns.
 - **Where:** on that page.
 
 ### The coats of Bonripos and Ulonda
@@ -46,4 +50,4 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ## Optional
 
-- **Crevices and farmlands:** the full pictures show horses and pack animals, which this world does not have. People there walk and carry.
+- **Crevices and farmlands:** the full pictures show horses and pack animals, which this world does not have. People there walk and carry. The village in the picture of the farmlands also has houses with wooden frames, but the [houses of Neresol](how-people-build-their-houses.md) are of lava stone.

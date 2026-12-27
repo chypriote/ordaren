@@ -24,7 +24,7 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 *Plan of the town and of the land around it, 5 km wide*
 
 - **The hollow.** It is 2 km wide and about 20 m deep. The rain collects there, so fields cover its slopes, about 270 hectares. Around it lies burnt woodland: grass, groups of trees and dead roots for charcoal. The ground rises to the hills in the west.
-- **The wet ground.** It is a ring around the town. People cut rushes there for roofs, and dig clay for bricks and pots.
+- **The wet ground.** It is a ring around the town. People cut rushes there for roofs, and dig clay for bricks and pots. The [houses](how-people-build-their-houses.md) are made of both.
 - **The fortress.** Heavy stone sinks in the wet clay, so the big buildings stand on the firm ground at the west edge. A stone wall goes around the castle of the count, his grain store and the houses of the nobles. About 400 people live there, with the servants.
 - **The star.** About 2,100 people live in the town in the middle. Six main streets go out from the market. Smaller streets branch from them, and some of these connect two main streets. Rich traders and craftsmen live in the west, and poor people in the east, where the houses are smaller and there are more of them.
 - **No wall around the star.** Each main street has a gate at its end. In a war, people close the gates, and the wet ground protects them.

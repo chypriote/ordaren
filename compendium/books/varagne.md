@@ -13,6 +13,8 @@ Varagne lies behind the [crevices](the-lands.md#the-crevices), on the side of th
 
 A village stands on a river, around its mill. A king once gave each mill to one family, and that family still leads the village and settles its quarrels. It keeps a part of all the flour.
 
+The houses have thick walls of pressed earth and stand around a yard. The trees here are small and give no beams, so the rooms are narrow.
+
 The borders of the fields are very old. Once a year, people walk along them with their children and show them each stone. It takes a whole day.
 
 Each child gets a small [colored stone](stones-and-magic.md#for-luck) and wears it for life. After the death, the family grinds the stone and gives it to the field, and the grain there grows better. People say that the dead person helps.
