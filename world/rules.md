@@ -100,6 +100,7 @@ Marriages between two peoples stay very rare.
 ## War
 
 - **The map decides who fights.** Only neighbors go to war. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
+- **The closest town comes first.** This is true for lords, realms and orders. A far town costs more fighters, more food and more days on the road. Who has enough fighters takes far towns too.
 - **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
 - **Many people die,** so it is hard to keep a war going. The side that loses a battle loses about 40 of 100 fighters, and the winner about 20.
 - **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
@@ -109,16 +110,17 @@ Marriages between two peoples stay very rare.
 ## Realms
 
 - **A ruler who unites towns rules long,** and the heir goes further. The realm ends when the others unite against it, when it runs out of something, or when it breaks into two or three parts at a death.
-- **Distance.** The farther a town is from the capital, the harder it is to hold. Far towns stop to obey and are lost.
-- **Two coalitions.** The first one is there to defend: it frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, a second one forms. It is smaller, because most lords stay at home, with at most about 70 of 100 of the first fighters `(proposal)`. It goes to the capital and kills the ruler.
+- **Distance.** The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
+- **A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its [loyalty](#stats) and its neighbors decide.
+- **A coalition has a will to stay together.** It gets lower with time and with each war, won or lost. It also gets lower with distance: the farther the war is from their own towns, the fewer people want to fight in it. The will decides how many fighters come, and at the end each lord goes home.
+- **A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler.
 - **The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They attack the rafts and the grain of a large realm.
 - **Other regions.** A strong king of the Mere can force an order to obey, or go east to Neresol. A united Neresol can take Vannot, Lacaten and Vorbort, or go into Medrenne.
 
 ## Knight orders
 
 - **An order acts early when its money gets less.** It recruits, takes a road by force, opens a new road, or takes a town.
-- **An order takes a town only near one of its strongholds:** the main one, or the one at the volcanoes. A guard house at a well is not a stronghold. The limit is about 1,000 km `(proposal)`.
-- **It loses a town that is far from its main stronghold,** usually after 2 to 5 years `(proposal)`.
+- **An order takes and holds towns like a realm does:** the closest ones first, and far ones when it has enough fighters. See [distance](#realms).
 - **No order holds a road for always.** It guards parts of several roads, wins and loses them.
 
 ## Faith
