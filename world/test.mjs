@@ -32,6 +32,7 @@ import { seconds } from './splits.mjs';
 import { ground } from './streets.mjs';
 import { targets } from './target.mjs';
 import { emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
+import { trainingOf } from './training.mjs';
 import { war } from './war.mjs';
 
 const many = Array.from({ length: 1000 }, (_, i) => i + 1);
@@ -163,6 +164,66 @@ test('the better fighter wins more duels, and somebody always dies when it goes 
   assert.ok(won > 700 && won < 990, `${won} of 1,000`);
   assert.ok(ends.filter(({ end }) => end === 'dies').length < 500);
   assert.ok(many.every((seed) => duel(good, weak, chance(seed), true).end === 'dies'));
+});
+
+test('training counts more than the sword, and the sword more than the rest', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5, sword: '' };
+  const LIVING = { sword: 'water' }, DEAD = { deadSword: true };
+  const wins = (one, two) => many.filter((seed) => duel({ ...some, training: 40, name: 'one', ...one }, { ...some, training: 40, name: 'two', ...two }, chance(seed)).winner === 'one').length / 1000;
+  const about = (part, low, high) => assert.ok(part > low && part < high, `${part}`);
+  about(wins({ ...LIVING, training: 95 }, { ...LIVING, training: 8 }), 0.86, 0.96);
+  about(wins({ ...LIVING, training: 55 }, { ...LIVING, training: 40 }), 0.53, 0.67);
+  about(wins(LIVING, DEAD), 0.72, 0.86);
+  about(wins(LIVING, {}), 0.72, 0.88);
+  about(wins(DEAD, {}), 0.51, 0.65);
+  about(wins({ ...DEAD, training: 95 }, { ...LIVING, training: 8 }), 0.62, 0.86);
+  for (const stat of ['strength', 'courage', 'cleverness']) about(wins({ ...LIVING, [stat]: 8 }, { ...LIVING, [stat]: 3 }), 0.51, 0.75);
+});
+
+test('only a normal sword breaks, and masters fight the longest', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5, training: 40, sword: '' };
+  const fights = (more, other = more) => many.map((seed) => duel({ ...some, name: 'one', ...more }, { ...some, name: 'two', ...other }, chance(seed)));
+  const broken = (ends) => ends.filter(({ turns }) => turns.some((turn) => turn.endsWith('breaks'))).length;
+  const middle = (ends) => ends.map(({ blows }) => blows).sort((one, two) => one - two)[500];
+  assert.ok(broken(fights({ deadSword: true }, {})) > 50);
+  assert.equal(broken(fights({ sword: 'fire' }, { deadSword: true })) + broken(fights({})), 0);
+  const living = middle(fights({ sword: 'fire' }));
+  assert.ok(living > 50 && middle(fights({ sword: 'fire', training: 95 })) > 1.3 * living);
+  assert.ok(middle(fights({})) > 1.5 * living);
+});
+
+test('a school teaches more than money, a teacher makes it faster, and nobody is perfect', () => {
+  const some = { people: 'Ondavan', ambition: 5, cleverness: 5 };
+  const [rich, knight] = [some, { ...some, sword: 'fire' }];
+  assert.ok(trainingOf(knight, 18) > trainingOf(rich, 18) && trainingOf(rich, 18) > trainingOf({ ...some, is: 'brigand' }, 18));
+  assert.ok(trainingOf({ ...knight, teacher: { training: 90, cleverness: 9, loyalty: 9 } }, 26) > trainingOf(knight, 26) + 5);
+  assert.ok(trainingOf({ ...knight, cleverness: 10, ambition: 10, duels: 100, teacher: { training: 95, cleverness: 10, loyalty: 10 } }, 60) < 100);
+  assert.ok(trainingOf(rich, 50) < trainingOf(rich, 30) && trainingOf(rich, 70) >= 0.6 * trainingOf(rich, 30) - 1);
+  assert.ok(trainingOf({ ...rich, duels: 3 }, 30) > trainingOf(rich, 30) && trainingOf({ ...rich, cleverness: 9 }, 30) > trainingOf(rich, 30));
+  // A child learns faster, and who knows more learns less.
+  const [child, older, grown, later] = [[14, 16], [16, 18], [18, 20], [38, 40]].map(([from, to]) => trainingOf(knight, to) - trainingOf(knight, from));
+  assert.ok(child > 1.3 * older && grown > later);
+});
+
+test('each land has teachers, but one who knows living swords teaches more', () => {
+  const some = { people: 'Ondavan', ambition: 5, cleverness: 5 };
+  for (const one of [some, { ...some, is: 'court' }, { ...some, is: 'watch' }]) {
+    const [alone, taught, byKnight] = [{ teacher: null }, {}, { teacher: { training: 72, cleverness: 5, loyalty: 6 } }].map((more) => trainingOf({ ...one, ...more }, 26));
+    assert.ok(alone < taught && taught < byKnight, `${one.is}: ${alone}, ${taught}, ${byKnight}`);
+  }
+  // A knight of a court comes from a school, so a ruler of the same age knows less.
+  assert.ok(trainingOf({ ...some, is: 'court' }, 18) > trainingOf(some, 18) + 5);
+});
+
+test('in an order, the best older sword bearer teaches the young ones', () => {
+  const { all } = firstPeople();
+  const bearers = Object.values(all).filter(({ sword }) => sword);
+  const taught = bearers.filter(({ teacher }) => teacher);
+  assert.ok(taught.length > bearers.length / 2);
+  for (const one of taught) {
+    const older = bearers.filter(({ order, born }) => order === one.order && one.born - born >= 10);
+    assert.equal(one.teacher.training, Math.max(...older.map(({ training }) => training)));
+  }
 });
 
 test('two people decide some wars, most of all between equal armies', () => {
@@ -577,7 +638,7 @@ const rulers = (food, luck, tell) => {
   for (const event of aYear(food.folk, luck)) tell(event);
   for (const land of food.lands) if (land.ruler) land.ruler = decides(food.folk, land.name) ?? land.ruler;
 };
-const reigns = many.slice(0, 6).map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
+const reigns = many.slice(0, 15).map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
 const allOf = (kind) => reigns.flatMap(({ events }) => events.filter(({ what }) => what === kind));
 test('a crown needs a large part of a region, and no lord starts in the first five years', () => {
   assert.ok(allOf('a realm grows').every(({ year }) => year > 5));

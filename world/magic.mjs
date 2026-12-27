@@ -6,6 +6,7 @@ import { age, isAlive, newPerson } from './people.mjs';
 import { way } from './roads.mjs';
 import { dies, WEAK_YEARS } from './seats.mjs';
 import { bearersOf, leaderOf, seatOfOrder } from './splits.mjs';
+import { learn } from './training.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const all = ({ folk }, is) => Object.values(folk.all).filter((one) => isAlive(one) && one.is === is);
@@ -248,9 +249,10 @@ function famousSwords(food, luck, tell) {
     const others = Object.values(orders.all).filter(({ name }) => name !== owner.name && bearersOf(food, name).length > 1);
     if (!others.length) continue;
     const next = luck.pick(others, ({ name, coins }) => (20000 + coins) * leaderOf(food, name).ambition);
-    const best = bearersOf(food, next.name).sort((a, b) => b.strength + b.courage - a.strength - a.courage)[0];
+    const best = bearersOf(food, next.name).sort((a, b) => b.training - a.training)[0];
     const byDuel = luck.happens(0.5);
     const fight = byDuel && duel({ ...one, name: 'holds' }, { ...best, name: 'wants' }, luck);
+    if (byDuel) learn(one, best);
     const won = byDuel ? fight.winner === 'wants' : luck.happens(0.5);
     const { owners } = magic.known[sword];
     // The knight who loses gets the other sword.

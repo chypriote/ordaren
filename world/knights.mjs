@@ -16,8 +16,8 @@ export function side(food, name, { share = 1, km = 0, walls = 0, farmers = false
   const order = orders.all[name];
   const seat = folk.seats.find(({ title }) => title === `Leader of ${name}`);
   const all = Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === name);
-  const bearers = all.sort((one, two) => two.courage + two.strength - one.courage - one.strength).slice(0, Math.max(1, Math.round(all.length * share)))
-    .map(({ id, name: called, courage, cleverness, strength, loyalty, sword }) => ({ id, name: called, courage, cleverness, strength, loyalty, sword }));
+  const bearers = all.sort((one, two) => two.training - one.training).slice(0, Math.max(1, Math.round(all.length * share)))
+    .map(({ id, name: called, courage, cleverness, strength, loyalty, training, sword }) => ({ id, name: called, courage, cleverness, strength, loyalty, training, sword }));
   const days = km / MARCH;
   const pull = km ? pullers(days) : 0;
   const home = places.find(({ place }) => place === seat.place);

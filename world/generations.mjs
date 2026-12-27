@@ -11,6 +11,7 @@ import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAdult
 import { PLACE, way } from './roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
 import { grudge } from './target.mjs';
+import { trainingOf } from './training.mjs';
 
 // Half of the adults die before the usual age, and one of ten becomes older than 60. The danger grows with each year.
 const USUAL = rate('Usual age at death of an adult');
@@ -122,7 +123,9 @@ function lifeChanges(folk) {
   }
   for (const one of Object.values(folk.all)) {
     const years = age(folk, one);
-    if (!isAlive(one) || years < WEAK) continue;
+    if (!isAlive(one)) continue;
+    one.training = trainingOf(one, years);
+    if (years < WEAK) continue;
     if ((years - WEAK) % 6 === 0) change(folk, one, 'strength', -1, 'Old age');
     if (years > OLD && years % 8 === 0) change(folk, one, 'cleverness', -1, 'Forgets things');
   }

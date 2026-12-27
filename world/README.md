@@ -26,7 +26,8 @@ Each script decides one thing. You need Node.js.
 | `army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `battle.mjs` | Who wins a battle, who dies, who is caught, and why |
-| `duel.mjs` | Who wins a duel, blow by blow, with the [rules of the five schools](../wiki/pages/from-the-circle-to-the-fight.md) |
+| `duel.mjs` | Who wins a duel, move by move, with the [rules of an exchange](../wiki/pages/rules-of-an-exchange.md) |
+| `training.mjs` | How well a person fights, from 0 to 100: school, order, teacher and duels |
 | `challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
 | `duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `siege.mjs` | If hunger, a traitor or the next harvest ends a siege |

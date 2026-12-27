@@ -1,6 +1,7 @@
 // The people with a name: who they are on the first day, how a new one appears, and how life changes them.
 import { personName, withChance } from '../names/names.mjs';
 import { firstDay } from './lists.mjs';
+import { teacherOf, trainingOf } from './training.mjs';
 
 export const STATS = ['ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
 export const ADULT = 18;
@@ -66,6 +67,11 @@ export function firstPeople() {
   for (const one of Object.values(all)) {
     one.children = Object.values(all).filter(({ parents }) => parents.includes(one.id)).sort((first, second) => first.born - second.born).map(({ id }) => id);
   }
+  // The oldest one first, because the old knights teach the young ones.
+  for (const one of Object.values(all).filter(({ dead }) => !dead).sort((first, second) => first.born - second.born)) {
+    if (one.sword) one.teacher = teacherOf(one, Object.values(all).filter(({ sword, order, training }) => sword && order === one.order && training));
+    one.training = trainingOf(one, 1041 - one.born);
+  }
   for (const [one, two, why] of PROMISED) [all[one].promised, all[two].promised] = [{ to: two, why }, { to: one, why }];
   return { year: 1041, all, seats, next: 1000, claims: [], lost: [], secrets: SECRETS.map((secret) => ({ ...secret })) };
 }
@@ -103,7 +109,10 @@ export function newPerson(folk, luck, { home, years = 0, parents = [], people = 
   }));
   for (const parent of parents) parent.children.push(id);
   const neighbor = everybody.find((one) => one.home === home && one.faith);
-  return (folk.all[id] = { id, name, family, woman, born: folk.year - years, people, faith: faith ?? parents[0]?.faith ?? neighbor?.faith ?? 'None', home, group, parents: parents.map((one) => one.id), spouse: null, children: [], sword: '', life: [], ...stats, ...more });
+  const one = { id, name, family, woman, born: folk.year - years, people, faith: faith ?? parents[0]?.faith ?? neighbor?.faith ?? 'None', home, group, parents: parents.map((one) => one.id), spouse: null, children: [], sword: '', life: [], ...stats, ...more };
+  if (one.sword) one.teacher = teacherOf(one, everybody.filter((other) => isAlive(other) && other.sword && other.order === one.order));
+  one.training = trainingOf(one, years);
+  return (folk.all[id] = one);
 }
 
 export function marry(folk, one, two) {

@@ -2,6 +2,7 @@
 import { duel } from './duel.mjs';
 import { CITIES } from './lists.mjs';
 import { ADULT, age, change, childrenOf, household, isAdult, isAlive, newPerson, seatsOf } from './people.mjs';
+import { learn } from './training.mjs';
 
 const pickBest = (list, points) => list.map((one) => [one, points(one)]).sort((one, two) => two[1] - one[1])[0]?.[0];
 // After a hard change, the neighbors see a weak time for some years.
@@ -57,6 +58,7 @@ function fight(folk, seat, holds, wants, luck) {
   const byDuel = luck.happens(0.4);
   if (byDuel) {
     const fought = duel({ ...holds, name: 'holds' }, { ...wants, name: 'wants' }, luck);
+    learn(holds, wants);
     [winner, end] = [fought.winner === 'holds' ? holds : wants, fought.end === 'dies' ? 'dies' : 'flees'];
   } else {
     const strong = (one) => one.courage + one.cleverness + one.ambition;
@@ -129,6 +131,7 @@ function bearersDuel(folk, seat, luck, tell) {
   }
   const winner = want.reduce((best, one) => {
     const end = duel({ ...best, name: 'one' }, { ...one, name: 'two' }, luck);
+    learn(best, one);
     const [wins, loses] = end.winner === 'one' ? [best, one] : [one, best];
     // The others stop the duel most of the time, because the order needs both.
     if (end.end === 'dies' && luck.happens(0.4)) {
@@ -177,6 +180,7 @@ function bestFighter(folk, seat, luck, tell) {
   const old = folk.all[seat.holder];
   const [one, two] = [0, 1].map(() => newPerson(folk, luck, { home: seat.place, group: seat.land, years: Math.round(luck.near(24, 40)), strength: Math.round(luck.near(5, 9)), courage: Math.round(luck.near(5, 9)) }));
   const { winner, end } = duel({ ...one, name: 'one' }, { ...two, name: 'two' }, luck);
+  learn(one, two);
   const best = winner === 'one' ? one : two;
   if (end === 'dies') dies(folk, best === one ? two : one, 'a duel');
   sit(folk, seat, best);

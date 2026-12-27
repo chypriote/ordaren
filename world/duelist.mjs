@@ -8,42 +8,56 @@ import { personName, withChance } from '../names/names.mjs';
 import { chance } from './chance.mjs';
 import { duel } from './duel.mjs';
 import { firstDay } from './lists.mjs';
+import { firstPeople } from './people.mjs';
 import { way } from './roads.mjs';
 import { targets } from './target.mjs';
+import { learn, trainingOf } from './training.mjs';
 
 const places = firstDay('places');
-const bearers = firstDay('people').filter(({ sword }) => sword).map(({ name, group, lives_in, strength, courage, cleverness, sword }) => ({ name, order: group, lives: lives_in, strength: +strength, courage: +courage, cleverness: +cleverness, sword }));
+const bearers = Object.values(firstPeople().all).filter(({ sword }) => sword).map(({ name, group, home, strength, courage, cleverness, training, sword }) => ({ name, order: group, lives: home, strength, courage, cleverness, training, sword }));
 const price = (what) => +firstDay('prices').find((row) => row.what === what).in_grams_of_astrel;
 const KNIGHT_COSTS = price('Duel by a knight of an order'), SWORD_COSTS = price('Duel by a knight with a living sword and a second knight');
 // A lord does not pay more than this part of all coins for one duel.
 const PAYS = 0.05;
 
-const skill = ({ strength, courage, cleverness, sword }) => (4 * strength + 3 * courage + 3 * cleverness) * (sword ? 1.15 : 1);
-export const newName = (place, luck) => withChance(luck.next, () => personName({ place, people: 'ondavan', who: luck.pick(['women', 'men']) }));
+// Training counts most, then a living sword, then the rest.
+const skill = ({ strength, courage, cleverness, training, sword }) => training + (sword ? 50 : 0) + 2 * (strength + courage + cleverness);
+// A knight of an order without a living sword. About one of three has a dead one.
+const KNIGHT = { strength: 8, courage: 7, cleverness: 6, training: 60, sword: '' }, HAS_A_DEAD_SWORD = 0.3;
+// Nobody fights a duel against a person of the same name.
+export function newName(place, luck, taken = []) {
+  let name;
+  do name = withChance(luck.next, () => personName({ place, people: 'ondavan', who: luck.pick(['women', 'men']) }));
+  while (taken.includes(name));
+  return name;
+}
 
-export const courtKnight = (lord, luck, name = newName(lord, luck)) => ({
-  name, lord, is: 'court', age: Math.round(luck.near(19, 38)), fame: 0, sword: '',
-  strength: Math.round(luck.near(5, 9)), courage: Math.round(luck.near(4, 8)), cleverness: Math.round(luck.near(3, 7)),
-  ambition: Math.round(luck.near(1, 10)), loyalty: Math.round(luck.near(3, 9)),
-});
+export function courtKnight(lord, luck, name = newName(lord, luck)) {
+  const knight = {
+    name, lord, is: 'court', age: Math.round(luck.near(19, 38)), fame: 0, sword: '',
+    strength: Math.round(luck.near(5, 9)), courage: Math.round(luck.near(4, 8)), cleverness: Math.round(luck.near(3, 7)),
+    ambition: Math.round(luck.near(1, 10)), loyalty: Math.round(luck.near(3, 9)),
+  };
+  return { ...knight, training: trainingOf(knight, knight.age) };
+}
 
 // The nearer an order lives, the more often a lord asks there. No order sends two people against each other.
 function hired(lord, against, luck) {
   const coins = +(places.find(({ place }) => place === lord)?.coins_in_grams_of_astrel ?? 0) * PAYS;
   if (coins < KNIGHT_COSTS) return null;
-  const near = luck.pick(bearers.filter(({ order }) => order !== against.order), ({ lives }) => 1 / (way(lord, lives)?.km || Infinity) ** 2);
+  const near = luck.pick(bearers.filter(({ name, order }) => name !== against.name && order !== against.order), ({ lives }) => 1 / (way(lord, lives)?.km || Infinity) ** 2);
   // An order never sends a living sword with one knight only. The second one is called a squire, but is there to bring the sword home.
   if (coins >= SWORD_COSTS) return { ...near, is: 'hired', lord, costs: SWORD_COSTS, squire: newName(near.lives, luck) };
-  return { name: newName(near.lives, luck), order: near.order, is: 'hired', lord, costs: KNIGHT_COSTS, strength: 8, courage: 7, cleverness: 6, sword: '' };
+  return { name: newName(near.lives, luck, [against.name]), order: near.order, is: 'hired', lord, costs: KNIGHT_COSTS, ...KNIGHT, deadSword: luck.happens(HAS_A_DEAD_SWORD) };
 }
 
 // An order sends its best sword bearer. A lord fights in person, which brings more honor, or pays a knight of an order, or sends a knight of the court.
 export function champion(side, against, luck) {
   if (side.bearers.length) return { ...[...side.bearers, side.leader].reduce((best, one) => (skill(one) > skill(best) ? one : best)), is: 'order', order: side.name };
-  const court = side.champion ?? courtKnight(side.name, luck);
+  const court = side.champion ?? courtKnight(side.name, luck, newName(side.name, luck, [against.name]));
   const better = skill(side.leader) > skill(court);
   if (luck.happens(0.04 * side.leader.courage + (better ? 0.2 : 0))) return { ...side.leader, is: 'ruler' };
-  return (luck.happens(0.5) && hired(side.name, against, luck)) || (court.name === against.name ? courtKnight(side.name, luck, newName(side.name, luck)) : court);
+  return (luck.happens(0.5) && hired(side.name, against, luck)) || (court.name === against.name ? courtKnight(side.name, luck, newName(side.name, luck, [against.name])) : court);
 }
 
 export const called = ({ name, is, lord, order, costs, squire }, side) => {
@@ -77,6 +91,7 @@ export function life(knight, prize, luck) {
 
   const fights = (year, other, why, fame, toTheDeath) => {
     const { winner, end } = duel(me, other, luck, toTheDeath);
+    learn(me);
     if (winner === me.name) {
       me.fame += fame;
       return tell(year, `${why} and wins`);
@@ -88,6 +103,7 @@ export function life(knight, prize, luck) {
 
   for (let year = 1; me.is !== 'dead'; year++) {
     me.age++;
+    me.training = trainingOf({ ...me, is: 'court', sword: '' }, me.age);
     if (me.age > OLD && me.age % 4 === 0) me.strength = Math.max(1, me.strength - 1);
     if (luck.happens(0.01 + 0.012 * Math.max(0, me.age - OLD))) {
       me.is = 'dead';
