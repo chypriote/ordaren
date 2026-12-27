@@ -51,7 +51,7 @@ About 300 years ago, [Belisond](belisond.md) found that the sword of its hero wa
 
 Two other orders had the sword of a hero, [Severast](severast.md) and [Luctarond](luctarond.md). Their swords were also dead, and they hid it.
 
-Before the peace, the orders had about 400 living great swords. Today they have about 120, the ones that knights always carried. A dead blade does not break and stays sharp, so knights still use it. But a living sword brings prestige, and only the best knights have one. Each order hides its number.
+Before the peace, the orders had about 400 living great swords. Today they have about 120, the ones that knights always carried. A dead sword does not break, and it stays sharp and light, so knights still use it. But a living sword brings prestige, and only the best knights have one. Each order hides its number.
 
 ## The rush for white stones
 
