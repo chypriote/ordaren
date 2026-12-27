@@ -65,7 +65,7 @@ test('customs 15, customs 16: a great sickness kills about one of ten in a regio
 });
 
 // How many years a new way needs from its first town to most of the region.
-const spread = (custom, town, change = () => {}) => many.slice(0, 9).map((seed) => {
+const spread = (custom, town, change = () => {}) => many.slice(0, 45).map((seed) => {
   const food = structuredClone(day), luck = chance(seed);
   rulers(food, luck, () => {});
   change(food);
@@ -73,7 +73,7 @@ const spread = (custom, town, change = () => {}) => many.slice(0, 9).map((seed) 
   let years = 400;
   for (food.year = 21; food.year < 420 && years === 400; food.year++) customsYear(food, luck, (event) => { if (event.what === 'most towns have the new custom' && event.custom === custom) years = food.year - 20; });
   return years;
-}).sort((one, two) => one - two)[4];
+}).sort((one, two) => one - two)[22];
 test('customs 3: a law is faster than a weapon, and a custom of daily life is the slowest', () => {
   for (const [custom, town, least, most] of [['elections', 'Maigel', 20, 50], ['long spears in close rows', 'Ferrun', 30, 80], ['the village chooses its leader', 'Maigel', 100, 300], ['people learn to read', 'Ferrun', 100, 300]]) {
     const years = spread(custom, town);
