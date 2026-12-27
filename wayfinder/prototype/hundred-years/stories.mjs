@@ -13,11 +13,11 @@ export function stories(x) {
   // ==================== magic ====================
   W.flows = 0; W.masters = []; W.ground = {}; // ground: magic that stays at a stronghold, counted in stones
   const ULT = {
-    wood: ['Roots as thick as towers come out of the road and close around everybody who still stands.', 'A whole wood grows on the bridge in one breath, and it still stands there.'],
-    fire: ['One line of white fire goes over the field, and the stones behind it run like water.', 'The air itself burns, and the snow on both slopes is gone.'],
-    earth: ['The hill stands up like a wave and falls on the other side of the road.', 'Every rock in the valley goes up, waits, and comes down.'],
+    wood: ['Roots as thick as towers come out of the road and close around everybody who still stands.', 'A whole wood grows out of the ground in one breath, and it still stands there.'],
+    fire: ['One line of white fire goes over the field, and the stones behind it run like water.', 'The air itself burns, and all snow far around is gone.'],
+    earth: ['The ground stands up like a wave and falls on the enemy.', 'Every rock around them goes up, waits, and comes down.'],
     metal: ['Lightning comes from a clear sky, five times, and always to the same point.', 'All armor in the field sings one note and breaks.'],
-    water: ['The river stops, stands up and becomes ice, with the enemy inside.', 'A wall of cold goes through the camp, and nobody in it moves again.'],
+    water: ['All water around them stands up and becomes ice, with the enemy inside.', 'A wall of cold goes through the rows of the enemy, and nobody in them moves again.'],
   };
   const REASON = ['An insult at an inn, and both had a sword bearer with them.', 'Two orders wanted the same well.', 'The older one had killed the teacher of the younger one.', 'It was a duel for a bridge, and nobody else had to fight.', 'A caravan was in danger, and nobody else was near.', 'The place of a leader was empty.', 'It began as a dance at a festival.'];
   function flow(o, force) { // somebody goes through all five flows

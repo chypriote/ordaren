@@ -7,7 +7,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
 
   // ---------- chance ----------
   let s = (seed * 2654435761) >>> 0;
-  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; rnd.save = () => s; rnd.load = (v) => { s = v | 0; }; // for a side story that must not move the dice of the others
   const p = (x) => rnd() < x;
   const pick = (l) => l[Math.floor(rnd() * l.length)];
   const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
