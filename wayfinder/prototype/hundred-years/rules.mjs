@@ -61,7 +61,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   // ---------- orders ----------
   const O = {};
   const SEAT = { Severast: 'Trepass', Luctarond: 'Falsariva', Belisond: 'Torlamp', Tessalorn: 'Montrem', Galbrond: 'Dobeve', Quintavorn: 'Passavent', Ambrast: 'Donselva', Nagarast: 'Soffisal' };
-  const SWORDS = { Severast: 25, Luctarond: 25, Belisond: 16, Tessalorn: 14, Galbrond: 14, Quintavorn: 11, Ambrast: 11, Nagarast: 4 };
+  const SWORDS = { Severast: 26, Luctarond: 22, Belisond: 21, Tessalorn: 14, Galbrond: 14, Quintavorn: 10, Ambrast: 11, Nagarast: 4 };
   for (const o of D.orders) O[o.order] = { n: o.order, seat: SEAT[o.order], knights: o.knights, coins: o.coins_in_grams_of_astrel, inc0: o.income_in_a_year || (asWiki ? 0 : 900), inc: 1, cost: o.cost_in_a_year / o.knights, white: o.white_stones, neww: o.new_white_stones_in_a_year, swords: SWORDS[o.order], foot: 0, st: statOf(o.order), alive: true, towns: [] };
   const orders = () => Object.values(O).filter((o) => o.alive);
 
@@ -166,17 +166,17 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     for (const { v } of near.slice(0, 6)) v.pop *= 0.985;
     P[l].res -= people(l) * 0.28 * 0.02; P[w].fame = 1; move(w, 'fame', 0.7); move(l, 'fame', -0.7); move(l, 'hope', -0.8); move(l, 'loyalty to their ruler', -0.6); if (win) move(w, 'hope', 0.4);
     x.x = clamp(x.x + (took ? 0.6 : -0.2), 0, 10);
-    const place = `${cap(about(na))} and ${about(nd)} people meet`;
+    const place = X.deck('meet', [`${a} has ${about(na)} people, and ${d} has ${about(nd)}.`, `${cap(about(na))} people of ${a} stand against ${about(nd)} of ${d}.`, `${d} has ${about(nd)} people, and ${a} brings ${about(na)}.`]) + ' ' + X.deck('meetend', [`${l} loses ${about(lost)} people, and ${w} ${about(wlost)}.`, `${l} is beaten. It has ${about(lost)} dead, and ${w} has ${about(wlost)}.`, `The dead: ${about(lost)} from ${l}, which loses the day, and ${about(wlost)} from ${w}.`]);
     let end = took ? `${w} takes ${about(took)} ${took > 1 ? 'villages' : 'village'}.` : win ? `${w} wins, but no village changes its lord.` : `${w} holds.`;
     let tier = took > 0 || ally || pal || W.wars < 3 ? 2 : 1;
     const R = P[l].ruler; const roll = rnd();
-    if (age(R) >= 16 && roll < 0.04) { tier = 2; ev(tier, 'More war at the Mere', `${how}${extra} ${place}, and ${about(lost + wlost)} die. ${end}`, reasonWar(x, a, d)); dies(l, `falls in the battle against ${w}`, `The war for ${x.why}.`, 'More war at the Mere'); }
+    if (age(R) >= 16 && roll < 0.04) { tier = 2; ev(tier, 'More war at the Mere', `${how}${extra} ${place} ${end}`, reasonWar(x, a, d)); dies(l, `falls in the battle against ${w}`, `The war for ${x.why}.`, 'More war at the Mere'); }
     else if (age(R) >= 16 && roll < 0.14) { tier = 2;
       const ransom = DUKES.includes(l) ? 50000 : 10000; const paid = P[l].coins >= ransom * 0.7; P[w].coins += paid ? ransom : 0; P[l].coins = Math.max(0, P[l].coins - ransom);
-      ev(tier, 'More war at the Mere', `${how}${extra} ${place}, and ${about(lost + wlost)} die. ${end} ${T(l)} is a prisoner. ${paid ? `The family pays ${ransom.toLocaleString('en-US')} g of Astrel, and the prisoner comes home.` : `${l} cannot pay the ransom, and ${it(R)} stays in ${w}.`}`, reasonWar(x, a, d));
+      ev(tier, 'More war at the Mere', `${how}${extra} ${place} ${end} ${T(l)} is a prisoner. ${paid ? `The family pays ${ransom.toLocaleString('en-US')} g of Astrel, and the prisoner comes home.` : `${l} cannot pay the ransom, and ${it(R)} stays in ${w}.`}`, reasonWar(x, a, d));
       if (paid && P[l].coins < P[l].coins0 * 0.4 && p(0.4)) unpaid(l);
       if (!paid) { const old = P[l].ruler; dies(l, `gives up the seat from the prison of ${w}`, `Nobody can pay the ransom.`, 'More war at the Mere'); old.alive = true; anger(w, l, 1, `the prisoner of ${w}`); }
-    } else ev(tier, 'More war at the Mere', `${how}${extra} ${place}, and ${about(lost + wlost)} die. ${end}`, reasonWar(x, a, d));
+    } else ev(tier, 'More war at the Mere', `${how}${extra} ${place} ${end}`, reasonWar(x, a, d));
     // a siege: the loser is weak, and the winner is ambitious
     if (win && year > 1048 && P[l].lord && P[w].ruler.ambition >= 5 && fighters(w) > fighters(l) * 1.35 && km(P[w].pos, P[l].pos) < 1250 && p(0.15 + (P[l].weak > 0 ? 0.15 : 0) + (P[l].st['loyalty to their ruler'] < 3.5 ? 0.1 : 0))) takeSeat(w, l, x);
   }
@@ -332,9 +332,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     const angry = freeLords().filter((l) => km(P[l].pos, P[t].pos) < 1300 && REACH[l] >= 300).slice(0, 2); for (const l of angry) P[l].hatesOrder = o.n;
   }
   function attackLord(o) {
-    const l = X.closest(o, freeLords().filter((n) => P[n].hatesOrder === o.n || n === 'Valmor' && o.n === 'Severast' || n === 'Coflens' && o.n === 'Luctarond'), 1000).sort((a, b) => fighters(a) - fighters(b))[0]; if (!l) return; const f = fighters(l) * 0.8, n = o.foot * 1.6 + o.knights * 8; const win = n * (0.7 + rnd() * 0.6) > f * (0.7 + rnd() * 0.6); const dead = (f + n) * 0.06; W.dead.war += dead;
-    if (win && fighters(l) < 3000) { P[l].over = null; P[l].free = o.n; P[l].exiles = [...(P[l].exiles ?? []), { q: P[l].ruler, from: year, why: `${o.n} took the town` }]; o.towns.push(l); ev(3, 'Orders that want land', `${o.n} takes ${l}. Knights in full armor walk in front of ${about(o.foot)} foot soldiers, and ${about(dead)} people die in one night. For the first time since the kings, an order rules a town of the Mere.`, `${o.leader.name} wanted the place where the roads meet. The dukes were busy with their own wars.`); for (const d of freeLords()) P[d].hatesOrder = o.n; }
-    else { o.foot = Math.round(o.foot * 0.5); o.st.fame = clamp(o.st.fame - 2, 1, 10); ev(2, 'Orders that want land', `${o.n} marches on ${l} with ${about(n / 3)} people and loses. Farmers with long poles pull knights from the bridge into the mud.`, `${T(l)} had time to call every house.`); }
+    const l = X.closest(o, freeLords().filter((n) => P[n].hatesOrder === o.n || n === 'Valmor' && o.n === 'Severast' || n === 'Coflens' && o.n === 'Luctarond'), 1000).sort((a, b) => fighters(a) - fighters(b))[0]; if (!l) return; return X.orderTown();
   }
   function orderWar(a, b) { W.orderWar = year;
     const pw = (o) => (o.knights * 8 + o.foot * 1.5) * (0.7 + rnd() * 0.6); const [w, l] = pw(a) > pw(b) ? [a, b] : [b, a]; const n = int(20, 60), sw = int(2, 6); w.knights -= Math.round(n * 0.6); l.knights -= n; l.swords -= sw; w.swords += Math.round(sw / 2); W.dead.war += n * 4; const half2 = Math.round(l.white * (0.25 + rnd() * 0.5)); l.white -= half2; w.white += half2; l.inc *= 0.8; w.inc *= 1.12; l.foot = Math.round(l.foot * 0.4);
@@ -500,7 +498,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
       if (x.truce > 0) { x.truce--; if (x.truce === 0) x.x = clamp(x.x + 1, 0, 10); continue; } const live = freeLords(); if (!live.includes(x.a) || !live.includes(x.b) || !calm(x.a) || !calm(x.b)) continue; const [a, b] = [x.a, x.b];
       const want = (l, o) => { const q = P[l]; if (q.tired > 0 || q.weak > 6) return 0; const store = q.res / (people(l) * 0.28); if (store < 0.004) return 0; return (0.5 + q.ruler.ambition / 10) * (P[o].weak > 0 ? 1.6 : 1) * (fighters(l) > fighters(o) * 0.75 ? 1 : 0.35) * (0.6 + 0.4 * W.bread) * (q.hungry ? 1.3 : 1); };
       const [wa, wb] = [want(a, b), want(b, a)]; const at = wa * (0.6 + rnd()) > wb * (0.6 + rnd()) ? a : b; const far = km(P[a].pos, P[b].pos) > 1600 ? 0.3 : 1; const chance = Math.max(0, x.x - 3) ** 1.5 * 0.0085 * Math.max(wa, wb) * far;
-      if (n < 3 && PROTECT[a] !== b && PROTECT[b] !== a && p(chance)) { n++; war(at, at === a ? b : a, x); } else if (x.x > 0) x.x = clamp(x.x - 0.015, 0, 10);
+      const allied = P[a].league && (P[a].league === P[b].league || P[a].league.cap === b) || P[b].league?.cap === a; if (n < 3 && !allied && PROTECT[a] !== b && PROTECT[b] !== a && p(chance)) { n++; war(at, at === a ? b : a, x); } else if (x.x > 0) x.x = clamp(x.x - 0.015, 0, 10);
     }
     // the peace of Selmarc
     if (half === 1) { const c = Q.filter((x) => x.wars >= 2 && x.truce === 0 && x.x > 4); for (const x of c) { if (!freeLords().includes(x.a) || !freeLords().includes(x.b)) continue; const wise = P[x.a].ruler.cleverness + P[x.b].ruler.cleverness + P[x.a].ruler.loyalty; if (p(0.012 * wise / 5 + (P[x.a].hungry && P[x.b].hungry ? 0.05 : 0))) { const y = int(5, 16); x.truce = y * 2; x.x -= 2; x.wars = 0; ev(ready('selm', 18) ? 2 : 1, 'Old quarrels', `At the law court of Selmarc, ${T(x.a)} and ${T(x.b)} swear ${y} years of peace.`, `${cap(about(W.dead.war / 1000) === 'no' ? 'many' : 'Too many')} farmers are dead, and the fields between them are empty.`); } } }
@@ -515,7 +513,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
 
   // ==================== the years ====================
   const snaps = []; const snap = () => snaps.push({ year, bread: W.bread, stone: W.price, slaves: M.slaves, free: M.free, pris: M.pris, export: W.export, wars: W.wars, mere: Object.keys(P).filter((n) => P[n].tr).reduce((a, l) => a + people(l), 0), var: VAR.reduce((a, c) => a + P[c].land, 0), ner: NER.reduce((a, c) => a + P[c].land, 0), white: Math.max(...orders().map((o) => o.white)), orders: orders().length, lords: Object.fromEntries(LORDS.map((l) => [l, P[l].over ? `under ${holder(l)}` : P[l].free ? (P[l].free === 'houses' ? 'no lord' : `under ${P[l].free}`) : P[l].vill.length])), dead: { ...W.dead } });
-  const maps = {}; const chart = () => { maps[year] = { hold: { ...W.hold }, dead: Object.values(O).filter((o) => !o.alive).map((o) => o.n), mir: W.mirSor ? (W.mirSouth ? 'the south shore of Mirova' : 'Mirova') : null, beast: W.beast?.at ?? null, who: Object.fromEntries([...LORDS.map((l) => [l, P[l].over ? holder(l) : P[l].free === 'houses' ? 'the houses' : P[l].free ?? l]), ...[...NER, ...VAR].map((c) => [c, P[c].under ?? c]), ...Object.values(W.free).map((f) => [f.name, f.under ?? f.name])]) }; };
+  const maps = {}; const chart = () => { maps[year] = { vas: { ...W.vassal }, league: [...LORDS.filter((l) => P[l].league), ...new Set(LORDS.map((l) => P[l].league?.cap).filter(Boolean))], hold: { ...W.hold }, dead: Object.values(O).filter((o) => !o.alive).map((o) => o.n), mir: W.mirSor ? (W.mirSouth ? 'the south shore of Mirova' : 'Mirova') : null, beast: W.beast?.at ?? null, who: Object.fromEntries([...LORDS.map((l) => [l, P[l].over ? holder(l) : P[l].free === 'houses' ? 'the houses' : P[l].free ?? l]), ...[...NER, ...VAR].map((c) => [c, W.belief[c] ? 'the believers' : P[c].under ?? c]), ...Object.values(W.free).map((f) => [f.name, f.under ?? f.name])]) }; };
   snap(); chart();
   for (year = 1041; year < 1041 + YEARS; year++) for (half = 1; half <= 2; half++) {
     if (year === 1041 && half === 1) { elections(); lords(); continue; }
