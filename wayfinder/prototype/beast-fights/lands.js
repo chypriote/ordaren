@@ -1,0 +1,46 @@
+// PROTOTYPE, throwaway. A piece of ground for each beast, and one village for the size. The village is a placeholder.
+import*as T from'./three.min.js';import{rng,smooth}from'./small.js';import{noise,V}from'./sdf.js';import{std,U}from'./skin.js';import{Bake,poor,house,farTree,stump,cyl,ball,Q,X1,Y1,Z1}from'./models.js';
+const fb=(x,z)=>noise(x,3,z)*.55+noise(x*2.1,7,z*2.1)*.28+noise(x*4.3,9,z*4.3)*.17;
+// a, b: two colours of the ground, k: cracks 0..1 and their size, hot: glow in the cracks
+export const LANDS={
+  ash:{sky:['#8d979b','#c3bfae'],a:'#5b544b',b:'#8a8272',k:[0,1],st:1,relief:26,sun:[-.55,.62,.4],si:2.2,hi:1.5,sc:'#fff0d8',fog:[1500,9000],trees:'stump'},
+  crevice:{sky:['#a9b9c0','#dccfae'],a:'#85745a',b:'#aa9676',k:[.25,26],relief:22,sun:[.6,.5,.45],si:3.4,hi:1.2,sc:'#fff0d6',fog:[1800,9000],trees:'farTree',rock:['#93765a','#66564a']},
+  rift:{sky:['#9db4bf','#dfd6bd'],a:'#6f6e4a',b:'#9a9168',k:[0,1],relief:30,sun:[-.5,.55,.5],si:2.9,hi:1.3,sc:'#ffefd0',fog:[1800,10000],trees:'farTree',lake:1},
+  salt:{sky:['#a8c0cc','#f0dfc0'],a:'#c9b58f',b:'#dccba6',k:[.35,60],relief:9,sun:[.86,.27,.34],si:3.4,hi:1.2,sc:'#ffd9a0',fog:[2500,12000],trees:null},
+  white:{sky:['#a5bfcc','#e9e6da'],a:'#d8d2c4',b:'#efebe0',k:[.8,17],relief:5,sun:[-.5,.6,.5],si:2.7,hi:1.3,sc:'#fff4e0',fog:[2500,12000],trees:null},
+  lava:{sky:['#84888c','#c4b9a6'],a:'#45423f',b:'#6d6860',k:[.55,30],relief:28,sun:[-.45,.55,.5],si:3,hi:1.6,sc:'#fff0dc',fog:[1600,8000],trees:'stump',cone:1,hot:'#ff5a14'}};
+export function makeLand(k,path,free=()=>false){ // free: a place without trees and stones
+  const L=LANDS[k],q=rng('land'+k),g=new T.Group,cz=path+260,far=path*1.25+120;
+  const h=(x,z)=>{const d=Math.hypot(x,z),f=smooth(far*.8,far*2.4,d);let y=(fb(x/420,z/420)-.45)*L.relief*(f*3.2+.0)+(fb(x/90,z/90)-.45)*1.6*smooth(50,110,d);if(f>.3&&k!='salt'&&k!='white')y+=Math.pow(fb(x/1900+4,z/1900),2.2)*L.relief*22*smooth(1200,4200,d);
+    if(L.lake){const e=Math.hypot((x-far*1.1)/1.15,z+far*.2)/(far*.98)+fb(x/160,z/160)*.35;y-=9*(1-smooth(.8,1.15,e))}
+    if(L.cone){const c=Math.hypot(x+1500,z+1300),a=Math.atan2(z+1300,x+1500);y+=Math.max(0,1050-c*.92+60*Math.sin(a*9+fb(x/200,z/200)*5)*smooth(1300,300,c))*(c<1150?1:0)-Math.max(0,1050-c*.92-880)*2.1}
+    if(k=='crevice'){const w=(z+cz)+70*Math.sin(x/260)+60*(fb(x/90,5)-.5),e=Math.abs(w+130)-130,s=smooth(26,-46,e);y-=s*430+Math.floor(Math.min(3.99,Math.max(0,-e/26)))*0;if(e<30&&e>-46){const st=Math.round(s*5)/5;y+=(s-st)*230}}return y};
+  const N=360,P=[],I=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const w=t=>{const u=t/N*2-1;return Math.sign(u)*(Math.abs(u)*900*.9+Math.abs(u)**5*8200)};const x=w(i),z=w(j);P.push(x,h(x,z),z);if(i<N&&j<N){const a=j*(N+1)+i;I.push(a,a+N+1,a+1,a+1,a+N+1,a+N+2)}}
+  const geo=new T.BufferGeometry;geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();
+  const un={uA2:{value:new T.Color(L.a)},uB2:{value:new T.Color(L.b)},uK:{value:new T.Vector2(...L.k)},uHot:{value:new T.Color(L.hot||'#000')},uR1:{value:new T.Color(L.rock?.[0]||L.a).multiplyScalar(L.rock?1:.8)},uR2:{value:new T.Color(L.rock?.[1]||L.b).multiplyScalar(L.rock?1:.75)},uCone:{value:L.cone?1:0},uBurn:{value:new T.Vector4(0,0,0,0)}};
+  const mat=std({roughness:k=='white'?.75:.95},null,{uniforms:un,head:'uniform vec3 uA2,uB2,uHot,uR1,uR2;uniform vec2 uK;uniform float uCone;uniform vec4 uBurn;',color:`
+    vec3 ge=vec3(0.);vec3 gn=normalize(cross(dFdx(vWp),dFdy(vWp)));float st=smoothstep(.86,.6,abs(gn.y)),px=length(fwidth(vWp.xz)),fine=1.-smoothstep(.5,4.,px);
+    float g1=fb(vWp*.012),g2=fb(vWp*.11),g3=fb(vWp*1.3);diffuseColor.rgb=mix(uA2,uB2,smoothstep(.3,.68,g1*.6+g2*.4))*(.82+.36*mix(.5,g3,fine));float gh=(g2*1.2+g3*.12*fine);
+    if(uK.x>0.){vec2 q=vWp.xz/uK.y+vec2(fb(vWp*.05),fb(vWp*.05+9.))*.8;float c=cell(q),w=(.05+px/uK.y)*1.;float k=(1.-smoothstep(0.,w,c))*uK.x/(1.+px*.25);diffuseColor.rgb*=1.-.6*k;gh-=k*.5;
+      if(uCone>0.){float d=distance(vWp.xz,vec2(-1500.,-1300.)),a=atan(vWp.z+1300.,vWp.x+1500.);float s=1.-abs(2.*ns(vec3(a*7.+fb(vWp*.004)*3.,d*.0012,2.))-1.);s=smoothstep(.9,.985,s)*smoothstep(1500.,500.,d)*step(.0,900.-d+400.);ge+=uHot*(s*1.5+step(vWp.y,870.)*smoothstep(210.,120.,d)*2.)*(.7+.5*g2);}}
+    float ly=ns(vec3(0.,vWp.y*.11+g1*3.,0.));diffuseColor.rgb=mix(diffuseColor.rgb,mix(uR1,uR2,smoothstep(.3,.7,ly))*(.7+.6*g2),st);
+    if(vWp.y<-60.)diffuseColor.rgb*=mix(1.,.28,smoothstep(-60.,-400.,vWp.y));
+    if(uBurn.w>0.){float b=(1.-smoothstep(uBurn.z*.4,uBurn.z,distance(vWp.xz,uBurn.xy)+g2*18.))*uBurn.w;diffuseColor.rgb*=1.-.8*b;ge+=vec3(1.,.32,.05)*smoothstep(.55,.8,g3*.5+g2*.6)*b*1.4;}`});
+  const ground=new T.Mesh(geo,mat);ground.receiveShadow=true;g.add(ground);
+  if(L.lake){const w=new T.Mesh(new T.PlaneGeometry(far*3.4,far*3.4).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:'#5f8088',roughness:.12,metalness:.15,transparent:true,opacity:.86}));w.position.set(far*1.1,-2.6,-far*.2);w.receiveShadow=true;g.add(w)}
+  // stones
+  {const n=k=='white'?160:900,m=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),std({color:new T.Color(L.a).multiplyScalar(k=='white'?.8:.72),flatShading:true}),n),M=new T.Matrix4;for(let i=0;i<n;i++){const a=q()*6.28,d=70+q()**1.6*path*4,x=Math.cos(a)*d,z=Math.sin(a)*d,s=free(x,z)?.35:.5+q()**4*6;M.compose(V(x,h(x,z)+s*.05,z),new T.Quaternion().setFromEuler(new T.Euler(q()*.5,q()*6,q()*.5)),V(s,s*.55,s*.8));m.setMatrixAt(i,M)}m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m)}
+  const inst=(geo,at,o)=>{const m=new T.InstancedMesh(geo,std({vertexColors:true,...o}),at.length),M=new T.Matrix4;at.forEach(([x,z,a,s=1,y=0],i)=>m.setMatrixAt(i,M.compose(V(x,h(x,z)+y,z),Q(Y1,a),V(s,s,s))));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
+  if(L.trees)for(let v=0;v<3;v++){const at=[];while(at.length<(L.trees=='stump'?26:150)){const a=q()*6.28,d=80+q()**1.4*path*5,x=Math.cos(a)*d,z=Math.sin(a)*d;if(free(x,z))continue;if(noise(x/150+v*9,1,z/150)<.5&&L.trees!='stump')continue;if(h(x,z)<-2||k=='crevice'&&d<path*1.5&&d>path*.8)continue;at.push([x,z,q()*6,(L.trees=='stump'?1.6:1.3)+q()])}inst((L.trees=='stump'?stump():farTree(v)).geo,at)}
+  // the village: about 26 houses along two crooked lanes
+  const spots=[];for(let i=0;i<400&&spots.length<26;i++){const arm=i%3,t=8+q()*54,a=[.35,2.5,4.4][arm]+t*.006*(arm-1),sd=q()<.5?-1:1,x=Math.cos(a)*t-Math.sin(a)*sd*(8.5+q()*3),z=Math.sin(a)*t+Math.cos(a)*sd*(8.5+q()*3);if(spots.some(s=>Math.hypot(s[0]-x,s[1]-z)<11.5)||Math.hypot(x,z)<11)continue;spots.push([x,z,Math.atan2(sd*Math.sin(a),-sd*Math.cos(a))+Math.PI+(q()-.5)*.25])}
+  const salt=k=='salt'||k=='white',kinds=salt?[0,1,2].map(saltHouse):k=='lava'?[0,1,2].map(poorSlate):[0,1,2,3].map(i=>poor(i).geo);
+  kinds.forEach((G,v)=>inst(G,spots.filter((_,i)=>i%kinds.length==v)));
+  if(k=='rift'){const b=new Bake;b.box('#b3a68b',0,7,0,5,14,5);for(const x of[-1,1])for(const z of[-1,1])b.box('#c4b799',x*2,16,z*2,1,4.4,1);b.box('#c4b799',0,18.6,0,6,.9,6);b.add(new T.ConeGeometry(4,3,4).rotateY(Math.PI/4),'#7d6a52',0,20.4,0);inst(b.geo(),[[0,0,.3]]);const c=new Bake;c.add(new T.LatheGeometry([[0,0],[.5,-.05],[.7,-.7],[1.15,-1.7],[1.2,-1.8]].map(p=>new T.Vector2(...p)),14),'#8a6b34');const m=new T.Mesh(c.geo(),std({vertexColors:true,metalness:.5,roughness:.45,side:T.DoubleSide}));m.position.y=17.8+h(0,0);g.add(m);g.userData.bell=m}
+  // people: robes, manes and wide hats, 1.7 m
+  const pb=new Bake;pb.add(cyl(.17,.36,1.15,7),'#ffffff',0,.62,0);pb.add(cyl(.24,.2,.36,7),'#ffffff',0,1.26,0);pb.add(ball(.14,1),'#caa58c',.03,1.52,0);pb.add(ball(.2,1),'#6d4a30',-.07,1.47,0,undefined,1,1.25,1);pb.add(cyl(.1,.42,.12,10),'#c9b486',0,1.67,0);
+  const n=60,pm=new T.InstancedMesh(pb.geo(),std({vertexColors:true}),n),ppl=[],cs=['#6d7f8c','#a08a63','#7f5b45','#8d9a74','#b9ad95','#5f5a66'];for(let i=0;i<n;i++){const a=[.35,2.5,4.4][i%3]+(q()-.5)*.1;ppl.push({a,t:q()*60,v:(q()<.5?-1:1)*(.7+q()*.5),o:(q()-.5)*5,p:q()*6});pm.setColorAt(i,new T.Color(cs[i%6]).multiplyScalar(.8+q()*.4))}pm.castShadow=true;pm.frustumCulled=false;g.add(pm);
+  const M=new T.Matrix4;g.userData.people=(t,fear)=>{ppl.forEach((p,i)=>{let d=(p.t+t*p.v)%124;if(d<0)d+=124;const back=d>62;if(back)d=124-d;const x=Math.cos(p.a)*d-Math.sin(p.a)*p.o,z=Math.sin(p.a)*d+Math.cos(p.a)*p.o,b=(p.v>0)!=back;M.compose(V(x,h(x,z)+Math.abs(Math.sin(t*5+p.p))*.05,z),Q(Y1,-p.a+(b?0:Math.PI)),V(1,1,1));pm.setMatrixAt(i,M)});pm.instanceMatrix.needsUpdate=true};
+  Object.assign(g.userData,{h,un,L});return g}
+function saltHouse(i){const b=new Bake,w=[8,10,6.5][i],d=[6,5.5,6][i],h=[3.3,3.7,3][i];b.box('#e8e2d3',0,h/2-.3,0,w,h+.6,d);b.box('#f3eee2',0,h+.05,0,w+.4,.35,d+.4);b.box('#c9c1ae',0,h+.26,0,w-.5,.1,d-.5);for(let k=0;k<6;k++)b.box('#8a6a48',-w/2+.6+k*(w-1.2)/5,h-.35,d/2+.25,.18,.18,.9);b.box('#5b4030',w*.12,1.05,d/2+.03,1,2.1,.1);for(const x of[-.3,.36])b.box('#3e342b',w*x,1.9,d/2+.03,.6,.7,.1);if(i){b.box('#e2dccc',-w/2-1.3,1.1,.5,2.6,2.4,3.6);b.box('#98774f',-w/2-1.3,2.45,.7,3.1,.14,4.4,Q(Z1,.09))}return b.geo()}
+function poorSlate(i){const g=poor(i).geo,c=g.attributes.color;for(let k=0;k<c.count;k++){const y=g.attributes.position.getY(k);if(y>2.75){const v=.75+.5*c.getX(k);c.setXYZ(k,.13*v,.15*v,.19*v)}}return g}
