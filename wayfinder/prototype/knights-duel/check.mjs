@@ -1,4 +1,4 @@
-// node --import ./hook.mjs check.mjs : says where the duel is not possible for a body
+// node check.mjs : says where the duel is not possible for a body
 import * as T from './lib/three.module.js'; import { bake, FPS, BLADE, near } from './fight.js'; import { B, BONES } from './body.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), t0 = Date.now(), F = bake(), nb = F.nb; console.log('frames', F.N, 'baked in', Date.now() - t0, 'ms');
 const P = (w, i, n) => V().fromArray(F.out[w].p, (i * nb + B[n]) * 3), dir = (w, i, n, y = 1) => V(0, y, 0).applyQuaternion(new T.Quaternion().fromArray(F.out[w].q, (i * nb + B[n]) * 4));

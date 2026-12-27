@@ -22,7 +22,7 @@ const ik = (a, tgt, l1, l2, pole) => { // middle joint, bend direction, missing 
 export function solve(s, mem) {
   const pos = BONES.map(() => V()), rot = BONES.map(() => Q()), set = (n, p, q) => { pos[B[n]].copy(p); rot[B[n]].copy(q); };
   const at = (n, x, y, z) => V(x, y, z).applyQuaternion(rot[B[n]]).add(pos[B[n]]);
-  const st = { missR: 0, missL: 0, missFoot: 0, wrist: 0 };
+  const st = { missR: 0, missL: 0, missFoot: 0, wrist: 0, want: V() };
   const P = s.P.clone(), qp = ypr(s.yaw + s.tw * .15, s.ln * .45, s.sd * .4), qb = ypr(s.yaw + s.tw * .5, s.ln * .8, s.sd * .7), qc = ypr(s.yaw + s.tw, s.ln, s.sd);
   // legs first: they can pull the hips down
   const feet = {};
@@ -32,7 +32,7 @@ export function solve(s, mem) {
     let pitch = f.pitch || 0, ank;
     const place = () => { ank = V(0, LEN.ankle, -LEN.ball).applyQuaternion(ypr(f.yaw, pitch, 0)).add(ball0); ank.y += f.lift; };
     place(); for (let i = 0; i < 60 && ank.distanceTo(hip()) > max && pitch < 58; i++) { pitch += 1; place(); }
-    const over = ank.distanceTo(hip()) - max; if (over > 0) { const h = hip(), dx = Math.hypot(h.x - ank.x, h.z - ank.z), y = Math.sqrt(Math.max(0, max * max - dx * dx)); const down = h.y - (ank.y + y); P.y -= Math.min(.3, Math.max(0, down)); st.missFoot = Math.max(st.missFoot, ank.distanceTo(hip()) - max); }
+    const over = ank.distanceTo(hip()) - max; if (over > 0) { const h = hip(), dx = Math.hypot(h.x - ank.x, h.z - ank.z), y = Math.sqrt(Math.max(0, max * max - dx * dx)); const down = h.y - (ank.y + y); P.y -= Math.min(.3, Math.max(0, down)); st.pull = s.P.y - P.y; st.want.add(ank.clone().sub(h).setY(0).normalize().multiplyScalar(over)); st.missFoot = Math.max(st.missFoot, ank.distanceTo(hip()) - max); }
     feet[k] = { hip, ank: () => ank, pitch: () => pitch, sx, f };
   }
   set('pelvis', P, qp); set('belly', at('pelvis', 0, .1, 0), qb); set('chest', at('belly', 0, .17, 0), qc);
@@ -52,10 +52,10 @@ export function solve(s, mem) {
   // arms
   let kR; const arm = (k, hold, dir, free, w) => {
     const sx = k == 'R' ? -1 : 1, up = Y.clone().applyQuaternion(qc);
-    let sh = at('chest', sx * LEN.sho, LEN.shoY, 0);
+    let sh = at('chest', sx * LEN.sho, LEN.shoY, 0); if (w < 1) { const d = free.distanceTo(sh); free = free.clone().addScaledVector(V(sx, -.35, .25).applyQuaternion(qc), .3 * (1 - w) * Math.exp(-((d / .24) ** 2))); } // a free hand goes around its own shoulder
     const aim = w > .5 ? hold : free, rel = aim.clone().sub(sh).applyQuaternion(qc.clone().invert());
     const reach = Math.min(1, rel.length() / .6); sh = at('chest', sx * (LEN.sho - .035 * Math.max(0, Math.min(1, -sx * rel.x / .4))), LEN.shoY + .05 * Math.max(0, Math.min(1, rel.y / .5)), .05 * Math.max(-.6, Math.min(1, rel.z / .55)) * reach);
-    const high = Math.max(0, Math.min(1, (rel.y + .05) / .45)), pole = V(sx * (.75 + .3 * high), -1 + .55 * high, -.35 + .75 * high).applyQuaternion(qc); if (mem) { const m = (mem['p' + k] ??= pole.clone().normalize()); m.lerp(pole.normalize(), .3).normalize(); pole.copy(m); }
+    const high = Math.max(0, Math.min(1, (rel.y + .05) / .45)), low = (1 - w) * (1 - high), pole = V(sx * (.75 + .3 * high - .4 * low), -1 + .55 * high + .4 * low, -.35 + .75 * high - .65 * low).applyQuaternion(qc); if (mem) { const m = (mem['p' + k] ??= pole.clone().normalize()); m.lerp(pole.normalize(), .3).normalize(); pole.copy(m); }
     // hand on the grip: the axis of the grip in the hand is fixed, so only the turn around the blade is free
     const palm = V(-sx * .03, -.088, .012);
     // the grip lies more or less slanted in the palm, as in a cut or in a thrust
@@ -74,7 +74,7 @@ export function solve(s, mem) {
     const sw = Q().setFromUnitVectors(V(0, -1, 0), u.clone().applyQuaternion(qc.clone().invert())); set('shoulder' + k, sh, qc.clone().multiply(Q().slerp(sw, .52)));
     set('hand' + k, r.e, hq);
     { const fq = rot[B['farm' + k]], l = fq.clone().invert().multiply(hq); let a = 2 * Math.atan2(l.y, l.w); const m = mem?.['t' + k] ?? 0; a += Math.round((m - a) / (2 * Math.PI)) * 2 * Math.PI; if (mem) mem['t' + k] = a; set('wrist' + k, r.e, fq.clone().multiply(Q().setFromAxisAngle(Y, a * .8))); }
-    const wa = V(0, -1, 0).applyQuaternion(hq).angleTo(F) / D; st.wrist = Math.max(st.wrist, w > .5 ? wa : 0);
+    const wa = V(0, -1, 0).applyQuaternion(hq).angleTo(F) / D; if (k == 'R') st.bend = V().crossVectors(V(0, -1, 0).applyQuaternion(hq), F).normalize().multiplyScalar(Math.max(0, wa - 70)); st.wrist = Math.max(st.wrist, w > .5 ? wa : 0);
     const c = w > .5 ? 1 : 1 - s.oc, cu = (n, d) => Q().setFromAxisAngle(Z, -sx * d * D * (n));
     // fingers bend to the palm, around the front axis of the hand
     const g = hq.clone().multiply(Q().setFromAxisAngle(X, -.35 * c)); set('finger1' + k, V(0, -.092, .004).applyQuaternion(hq).add(r.e), g.clone().multiply(cu(.12 + .95 * c, 82)));
@@ -82,7 +82,7 @@ export function solve(s, mem) {
     set('thumb' + k, V(-sx * .014, -.03, .036).applyQuaternion(hq).add(r.e), hq.clone().multiply(cu(.25 + .5 * c, 60)).multiply(Q().setFromAxisAngle(X, -.75 + .55 * c)));
     return r.miss;
   };
-  st.missR = arm('R', s.H, s.Dr, s.H, s.held ?? 1); 
+  st.missR = arm('R', s.H, s.Dr, s.H, s.held ?? 1);
   st.missL = arm('L', s.H.clone().addScaledVector(s.Dr, -GRIP2), s.Dr, s.O, s.two);
   if (s.held !== 0) { // the sword sits in the right hand, so a short arm moves the sword and not the hand
     const c = V(.03, -.088, .012).applyQuaternion(rot[B.handR]).add(pos[B.handR]), d = s.Dr.clone(), e = flat(kR, d).normalize(); set('sword', c, basis(e, d, V().crossVectors(e, d)));

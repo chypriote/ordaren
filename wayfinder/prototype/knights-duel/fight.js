@@ -13,14 +13,14 @@ export const S = {
   metal: { p: [0, .955, 0], y: 36, tw: 6, ln: 0, R: [-.05, .2, 0], L: [.06, -.15, 64], h: [-.12, 1.27, .4], d: [.07, .16, .98], two: 0, o: [.27, .98, -.16], oc: .3 },
   water: { p: [0, .86, -.03], y: 62, tw: 10, ln: -2, R: [-.02, .34, 0], L: [.05, -.36, 78], h: [-.04, 1.46, .64], d: [.03, -.05, 1], two: 0, o: [.1, 1.5, -.56], oc: .8 },
 };
-const mix = (a, b, w = .5) => { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * w) : a[k] + (b[k] - a[k]) * w; return o; };
+export const mix = (a, b, w = .5) => { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * w) : a[k] + (b[k] - a[k]) * w; return o; };
 const side = { A: { f: [0, -1.4, 0] }, B: { f: [0, 1.4, 180] } };
 // a fighter writes keys: k(time, base stance, changes). f: the place on the ground [x,z,turn]; a foot moves only when a key names it.
 function writer(who) {
   const keys = []; let f = side[who].f;
   return { keys, k(t, base, o = {}) { if (o.f) f = o.f; const s = { ...base, ...o }; keys.push({ t, s, f, R: o.R === undefined ? null : o.R || base.R, L: o.L === undefined ? null : o.L || base.L, hit: o.hit, look: o.look }); } };
 }
-const ALL = { R: 0, L: 0 }; // put both feet where the stance has them
+export const ALL = { R: 0, L: 0 }; // put both feet where the stance has them
 export function script() {
   const a = writer('A'), b = writer('B'), A = (t, s, o) => a.k(t, s, o), Bk = (t, s, o) => b.k(t, s, o), c = [], marks = [];
   // c: contacts [time, kind]; blades meet at that moment
@@ -122,7 +122,7 @@ function curves(keys) {
     let m = a * b <= 0 ? 0 : (h0 + h1) * 3 / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b); tin[i][j] = tout[i][j] = m;
     if (keys[i].hit && j > 6) { tin[i][j] = a * 1.5; tout[i][j] = b * .35; } } }
   const feet = {};
-  for (const k of ['R', 'L']) { const ev = []; keys.forEach((K, i) => { if (!K[k]) return; const [x, z, y, l = 0, p = 0] = K[k], r = K.f[2] * D; const to = { x: K.f[0] + x * Math.cos(r) + z * Math.sin(r), z: K.f[1] - x * Math.sin(r) + z * Math.cos(r), yaw: K.f[2] + y, l, p }; ev.push({ t1: K.t, t0: i ? Math.max(keys[i - 1].t, K.t - .42) : K.t, to }); }); feet[k] = ev; }
+  for (const k of ['R', 'L']) { const ev = []; keys.forEach((K, i) => { if (!K[k]) return; const [x, z, y, l = 0, p = 0] = K[k], r = K.f[2] * D; const to = { x: K.f[0] + x * Math.cos(r) + z * Math.sin(r), z: K.f[1] - x * Math.sin(r) + z * Math.cos(r), yaw: K.f[2] + y, l, p }; ev.push({ t1: K.t, t0: i ? K.st ? Math.max(ev.at(-1)?.t1 ?? 0, K.t - K.st) : Math.max(keys[i - 1].t, K.t - .42) : K.t, to }); }); feet[k] = ev; }
   return (t) => {
     let i = 0; while (i < n - 2 && t > keys[i + 1].t) i++; const h = keys[i + 1].t - keys[i].t, u = Math.max(0, Math.min(1, (t - keys[i].t) / h)), u2 = u * u, u3 = u2 * u;
     const o = NUM.map((_, j) => (2 * u3 - 3 * u2 + 1) * w[i][j] + (u3 - 2 * u2 + u) * h * tout[i][j] + (3 * u2 - 2 * u3) * w[i + 1][j] + (u3 - u2) * h * tin[i + 1][j]);
@@ -137,20 +137,33 @@ export function near(p1, d1, a0, a1, p2, d2, b0, b1) {
   let s = cl(den > 1e-5 ? (b * e - d) / den : a0, a0, a1), u = cl(b * s + e, b0, b1); s = cl(b * u - d, a0, a1);
   const A = p1.clone().addScaledVector(d1, s), C = p2.clone().addScaledVector(d2, u); return { A, C, s, u, d: A.distanceTo(C) };
 }
+// a hit goes through the whole body: the chest first, the hand and the head follow
+function jolt(s, { t: t0, k, side = 1 }, t) { const u = t - t0; if (u < 0 || u > .9) return; const e = (u) => u < 0 ? 0 : Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) * 5.5) * Math.min(1, (.9 - u) / .2), a = e(u) * k, b = e(u - .04) * k, d = s.look.clone().sub(s.P).setY(0).normalize(); s.P.addScaledVector(d, -.035 * a); s.P.y -= .012 * a; s.ln -= 5.5 * a; s.tw += 7 * side * a; s.sd -= 2.5 * side * a; s.H.addScaledVector(d, -.045 * b); s.H.y -= .02 * b; s.O.addScaledVector(d, -.05 * b); s.tilt = (s.tilt || 0) + 7 * side * b; }
+// tired: the back bends, the hands sink, the breath is heavy
+function tired(s, k, t) { if (!k) return; const br = Math.sin(t * 5.2); s.ln += k * (7 + 1.8 * br); s.P.y -= k * .025; s.H.y -= k * (.05 - .014 * br); s.O.y -= k * (.12 - .016 * br); s.look.y -= k * .35; }
+function relax(states, N) {
+  const hip = Array.from({ length: N }, () => V()), turn = Array.from({ length: N }, () => V()), G = Array.from({ length: 19 }, (_, i) => Math.exp(-(((i - 9) / 4.5) ** 2)));
+  const give = (s, i) => { s.P.add(hip[i]); s.H.add(hip[i]); s.O.add(hip[i]); const a = turn[i].length(); if (a > .01) s.Dr.applyAxisAngle(turn[i].clone().divideScalar(a), a * D); };
+  for (let k = 0; k < 12; k++) { const mem = {}, a = [], b = []; for (let i = 0; i < N; i++) { const s = states(i / FPS)[0]; give(s, i); const { st } = solve(s, mem); a.push(st.want); b.push(st.bend); }
+    for (const [raw, to, g] of [[a, hip, .16], [b, turn, .11]]) { const hot = raw.map((v) => v.lengthSq() > 1e-8); for (let i = 0; i < N; i++) for (let j = -9; j <= 9; j++) if (hot[i + j]) to[i].addScaledVector(raw[i + j], G[j + 9] * g); } }
+  return give;
+}
 const bell = (x, w0, w1) => { const q = Math.max(0, 1 - Math.abs(x) / (x < 0 ? w0 : w1)); return q * q * (3 - 2 * q); };
 export function bake(S0 = script()) {
   const N = Math.ceil(S0.end * FPS) + 1, ca = curves(S0.A), cb = S0.B && curves(S0.B), fix = [], st = [];
   // both look at the other one's hand and helmet; the head follows a little late
   const breathe = (s, o, t) => { const br = Math.sin(t * 2.1 + o); s.P.y += .004 * br; s.H.y += .007 * br; s.ln += .5 * br; s.tilt = 2.5 * Math.sin(t * .9 + o * 2); return s; };
-  const states = (t) => { const a = ca(t); if (!cb) { a.look = V(0, 1.35, 3); return [breathe(a, 0, t)]; } const b = cb(t); a.look = b.P.clone().add(V(0, .42, 0)).lerp(b.H, .25); b.look = a.P.clone().add(V(0, .42, 0)).lerp(a.H, .25); breathe(a, 0, t); breathe(b, 1.7, t); for (const f of fix) { const w = bell(t - f.t, f.w0, f.w1); if (w > 0) { a.H.addScaledVector(f.d, w * f.a); b.H.addScaledVector(f.d, -w * f.b); } } return [a, b]; };
+  const states = (t) => { const a = ca(t); if (!cb) { a.look = S0.look?.(t) ?? V(0, 1.35, 3); breathe(a, 0, t); tired(a, S0.tired || 0, t); for (const j of S0.jolts || []) jolt(a, j, t); return [a]; } const b = cb(t); a.look = b.P.clone().add(V(0, .42, 0)).lerp(b.H, .25); b.look = a.P.clone().add(V(0, .42, 0)).lerp(a.H, .25); breathe(a, 0, t); breathe(b, 1.7, t); for (const f of fix) { const w = bell(t - f.t, f.w0, f.w1); if (w > 0) { a.H.addScaledVector(f.d, w * f.a); b.H.addScaledVector(f.d, -w * f.b); } } return [a, b]; };
   // blades that should meet do meet: both hands move by half of the gap
   for (const [t, kind] of S0.contacts) if (kind == 'clash' || kind == 'disarm') for (let i = 0; i < 6; i++) {
     const [a, b] = states(t).map((s) => solve(s)), g = (x) => [x.pos[B.sword], V(0, 1, 0).applyQuaternion(x.rot[B.sword])], n = near(...g(a), BLADE[0] + .06, BLADE[1] - .06, ...g(b), BLADE[0] + .06, BLADE[1] - .06), d = n.C.clone().sub(n.A), l = d.length(); if (Math.abs(l - .022) < .006) break; d.multiplyScalar((l - .02) / l); fix.push({ t, d, a: .5, b: .5, w0: .2, w1: .16 });
   }
   const nb = BONES.length, out = (cb ? [0, 1] : [0]).map(() => ({ p: new Float32Array(N * nb * 3), q: new Float32Array(N * nb * 4) })), hits = [];
+  // where a leg or a wrist would have to bend too far, the hips and the blade give way, softly and for a short time
+  const give = S0.relax ? relax(states, N) : null;
   let fly = null; const ground = .03, mem = [{}, {}];
   for (let i = 0; i < N; i++) {
-    const t = i / FPS, ss = states(t); if (t >= S0.loss) { ss[1].held = 0; ss[1].Dr = V(0, 1, 0); }
+    const t = i / FPS, ss = states(t); if (give) give(ss[0], i); if (t >= S0.loss) { ss[1].held = 0; ss[1].Dr = V(0, 1, 0); }
     ss.forEach((s, w) => { const r = solve(s, mem[w]), o = out[w]; if (w == 1 && t >= S0.loss) {
         if (!fly) { const l = (i - 1) * nb + B.sword, p = V().fromArray(o.p, l * 3), q = new T.Quaternion().fromArray(o.q, l * 4); fly = { p: p.add(V(0, .45, 0).applyQuaternion(q)), q, v: V(2.0, 4.3, 1.35), w: V(-5.2, 1.6, -3.4), rest: 0 }; }
         const dt = 1 / FPS, ax = V(0, 1, 0).applyQuaternion(fly.q), low = fly.p.y - .8 * Math.abs(ax.y); fly.v.y -= GRAVITY * dt; fly.p.addScaledVector(fly.v, dt);
