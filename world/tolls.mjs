@@ -22,13 +22,15 @@ export function firstRoads() {
     group: VOLCANOES.includes(row.road) ? 'volcanoes' : row.to === 'Bimagro' ? 'south' : 'crevices',
     grain: +row.grain_carts_toward_the_mere_in_a_year, other: +row.other_carts_both_ways_in_a_year,
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,
-    lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, closed: 0,
+    lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0,
   }));
   return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Campouvre', 'Sarshon Dobeve Campouvre'], from: 'Rocaud', to: 'Campouvre', group: 'crevices', holds: { Luctarond: 1 } }];
 }
 
 export const emptyPart = ({ holds }) => Math.max(0, 1 - sum(Object.values(holds), (share) => share));
 export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * (1 + (NOBODY_GUARDS - 1) * emptyPart(part)) * (year < part.robbedUntil ? ROBBED : 1);
+// After a bridge or a ledge falls, all caravans take other roads until it is repaired.
+export const isBroken = (part, year) => year < part.brokenUntil;
 const cost = (part, toll, lost) => WALK + toll * (part.grainToll + part.otherToll) / 2 + FEAR * lost;
 
 // The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell.
@@ -36,11 +38,11 @@ export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
   const carts = new Map();
   for (const parts of Object.values(Object.groupBy(roads.filter(({ house }) => !house), ({ group }) => group))) {
     const usual = (part) => part.grain + part.other;
-    const wish = new Map(parts.map((part) => [part, usual(part) * (cost(part, part.toll, danger(part, { bandits, year })) / cost(part, 1, part.lost)) ** -COMPARES]));
+    const wish = new Map(parts.map((part) => [part, isBroken(part, year) ? 0 : usual(part) * (cost(part, part.toll, danger(part, { bandits, year })) / cost(part, 1, part.lost)) ** -COMPARES]));
     const [all, wants] = [sum(parts, usual), sum(parts, (part) => wish.get(part))];
     const go = (wants / all) ** STAYS_AT_HOME;
     for (const part of parts) {
-      const share = usual(part) ? go * all * wish.get(part) / wants / usual(part) * (1 - part.closed) : 0;
+      const share = usual(part) && wants ? go * all * wish.get(part) / wants / usual(part) * (1 - part.closed) : 0;
       carts.set(part, { grain: part.grain * share * arrives, other: part.other * share * (0.6 + 0.4 * arrives) });
     }
   }

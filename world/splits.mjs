@@ -1,8 +1,9 @@
-// Decides how an order begins, breaks and ends: a plot in the east, two leaders, a richer order that takes a poor one in,
+// Decides how an order begins, breaks and ends: a plot in a second stronghold, two leaders, a richer order that takes a poor one in,
 // knights who leave because of a truth, false knights, and the few who begin the watch again.
 // The kinds come from the family "The knight orders" in events.md.
 import { duel } from './duel.mjs';
 import { feel, quarrel } from './hunger.mjs';
+import { firstDay } from './lists.mjs';
 import { change, isAlive, newPerson } from './people.mjs';
 import { way } from './roads.mjs';
 import { dies } from './seats.mjs';
@@ -76,14 +77,30 @@ export function end(food, order, luck, takes = null) {
 
 const PLAN_WORKS = 0.07, PLAN_COMES_OUT = 0.03, NEW_PLAN = 0.015, FIRST_CALM = 8;
 const STARTS_A_WAR = 0.08;
-// The commanders in the east ask why all coins go west. Some promise each other to break away.
+// An outpost in the crevices is too small to live alone.
+const STRONGHOLD = 500;
+const strongholds = firstDay('places').filter(({ people }) => people >= STRONGHOLD).map(({ place }) => place);
+// Who leads each second stronghold of an order: its commander, or else the sword bearer there who wants the most.
+export function seconds({ orders, folk }) {
+  return Object.values(orders.all).flatMap(({ name, posts }) => {
+    const home = folk.seats.find(({ title }) => title === `Leader of ${name}`)?.place;
+    const bearers = Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === name && !folk.seats.some(({ holder }) => holder === one.id));
+    return posts.filter((place) => place !== home && strongholds.includes(place)).map((place) => {
+      const seat = folk.seats.find((one) => one.order && one.land === name && one.place === place);
+      const [first] = bearers.filter((one) => one.home === place).sort((one, two) => two.ambition - one.ambition);
+      return { land: name, place, seat, holder: seat?.holder ?? first?.id };
+    }).filter(({ holder }) => isAlive(folk.all[holder]));
+  });
+}
+
+// The people of a second stronghold ask why all coins go to the first one. Some promise each other to break away.
 export function plots(food, luck, tell) {
   const { orders, folk, year } = food;
-  const commands = folk.seats.filter(({ order, title, land }) => order && title.startsWith('Commands') && orders.all[land]);
-  const wants = ({ holder }) => { const one = folk.all[holder]; return isAlive(one) && one.ambition >= 5 && one.loyalty <= 4; };
+  const commands = seconds(food);
+  const wants = ({ holder }) => folk.all[holder].ambition >= 5 && folk.all[holder].loyalty <= 4;
   if (!orders.plot && luck.happens(NEW_PLAN * commands.filter(wants).length)) orders.plot = { who: [luck.pick(commands.filter(wants)).holder] };
   if (!orders.plot) return;
-  orders.plot.who = orders.plot.who.filter((id) => commands.some(({ holder }) => holder === id) && isAlive(folk.all[id]));
+  orders.plot.who = orders.plot.who.filter((id) => commands.some(({ holder }) => holder === id));
   const seats = orders.plot.who.map((id) => commands.find(({ holder }) => holder === id));
   if (!seats.length) return void (orders.plot = null);
   if (year < FIRST_CALM) return;
@@ -93,7 +110,7 @@ export function plots(food, luck, tell) {
   const people = seats.map(({ holder }) => folk.all[holder]);
   const leader = people.reduce((best, one) => (one.ambition > best.ambition ? one : best));
   const from = seats.map(({ land, place }) => ({ order: orders.all[land], places: [place] }));
-  const about = { land: from[0].order.name, places: seats.map(({ place }) => place), from: from.map(({ order }) => order.name), who: leader.id, with: people.find((one) => one !== leader)?.id };
+  const about = { land: from[0].order.name, places: seats.map(({ place }) => place), from: from.map(({ order }) => order.name), homes: from.map(({ order }) => seatOfOrder(food, order.name)), who: leader.id, with: people.find((one) => one !== leader)?.id };
   // Somebody read a letter. The brave ones start on the same day, with less than half of their people.
   if (out && !luck.happens(0.05 * leader.courage + 0.05 * leader.ambition)) {
     for (const one of people) change(folk, one, 'courage', -1, 'The leader knows about the plan');
@@ -107,16 +124,17 @@ export function plots(food, luck, tell) {
   if (!angry) return;
   const far = Math.min(3000, km(seatOfOrder(food, angry.name), about.places[0]));
   const { won, dead } = fights(food, side(food, angry.name, { share: 0.6, km: far }), side(food, one.name, { walls: 5 }), luck);
-  tell({ what: 'a war between brothers', land: angry.name, other: one.name, won, dead });
+  tell({ what: 'a war between brothers', land: angry.name, other: one.name, place: about.places[0], far: far > 1000, won, dead });
   if (!won) return;
   // Everything goes back to the old order.
   const lost = leaderOf(food, one.name);
   end(food, one, luck, angry);
   if (lost && isAlive(lost)) dies(folk, lost, 'an execution');
-  for (const [i, { title, land, how, place }] of seats.entries()) {
+  for (const [i, { seat, land, place }] of seats.entries()) {
+    if (!seat) continue;
     const old = orders.all[land] ? land : angry.name;
     const holder = bearersOf(food, old).find(({ id }) => !folk.seats.some((seat) => seat.holder === id)) ?? newPerson(folk, luck, { home: place, group: old, years: 35 });
-    folk.seats.push({ id: `${place} again ${year} ${i}`, title: title.replace(land, old), land: old, place, how, order: true, holder: holder.id, since: folk.year, weak: 0 });
+    folk.seats.push({ id: `${place} again ${year} ${i}`, title: seat.title.replace(land, old), land: old, place, how: seat.how, order: true, holder: holder.id, since: folk.year, weak: 0 });
   }
 }
 
@@ -141,7 +159,7 @@ export function twoLeaders(food, luck, tell, events) {
     const { part, since } = order.two;
     order.two = null;
     const about = { land: order.name, years: folk.year - since };
-    const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && order.knights > 80);
+    const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && strongholds.includes(post) && order.knights > 80);
     if (place && luck.happens(MOST_BREAK)) {
       const one = newOrder(food, luck, second, [{ order, places: [place] }], part);
       feel(food, order.name, one.name, 5);
@@ -189,7 +207,7 @@ export function endings(food, luck, tell) {
 }
 
 const SWORDS_COME_OUT = 0.008, BRIBES_COME_OUT = 0.03;
-// What the leaders hide: famous swords that are dead, and bandits whom an order pays.
+// What the leaders hide: famous swords that are dead, bandits whom an order pays, and a road that did not break by itself.
 export function truths(food, luck, tell) {
   const { orders } = food;
   orders.secrets = orders.secrets.filter((secret) => {
@@ -200,7 +218,7 @@ export function truths(food, luck, tell) {
     order.knights -= leave;
     order.fame *= 0.6;
     if (secret.against) feel(food, order.name, secret.against, 2);
-    tell({ what: 'knights leave', land: order.name, who: leaderOf(food, order.name)?.id, why: secret.what, sword: secret.sword, other: secret.against, leave });
+    tell({ what: 'knights leave', land: order.name, who: leaderOf(food, order.name)?.id, why: secret.what, sword: secret.sword, other: secret.against, road: secret.road, leave });
     if (!orders.watch && luck.happens(0.35)) beginWatch(food, luck, tell, order.name, 'they do not want to serve a lie');
     return false;
   });

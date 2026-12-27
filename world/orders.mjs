@@ -14,7 +14,7 @@ import { change, isAlive, newPerson } from './people.mjs';
 import { way } from './roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from './target.mjs';
-import { emptyPart, firstRoads, money, tolls, tollsOf } from './tolls.mjs';
+import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf } from './tolls.mjs';
 import { rule } from './war.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
@@ -47,7 +47,7 @@ export function firstOrders(roads = firstRoads()) {
   all.Nagarast.asks = 'Severast';
   const plot = { who: ['413', '427'] };
   const secrets = [['Severast', 'Argorsev'], ['Luctarond', 'Dongreval']].map(([order, sword]) => ({ what: 'a dead sword', order, sword }));
-  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, newWay: 0 };
+  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot };
 }
 
 function count(food, luck) {
@@ -186,18 +186,21 @@ function takeTown(food, order, luck) {
   return event;
 }
 
-// A new way through the crevices to the same market. The old roads lose their caravans.
-const NEW_WAY_COSTS = 12000, YEARS_BETWEEN_WAYS = 35;
+// Each order wants a way of its own through the crevices to the same market. The old roads lose their caravans. Often the crevices are stronger than the diggers.
+const NEW_WAY_COSTS = 12000, WAY_FAILS = 0.35;
 function newWay(food, order, gives, luck) {
-  const { roads, orders, year } = food;
+  const { roads, year } = food;
   const seat = seatOfOrder(food, order.name);
-  const [rival] = roads.filter((part) => !part.house && !part.holds[order.name] && part.group === 'crevices' && km(seat, part.from) < NEAR).sort((one, two) => gives.get(two.id) - gives.get(one.id));
-  if (!rival || year < orders.newWay || !luck.happens(0.7)) return null;
-  orders.newWay = year + YEARS_BETWEEN_WAYS;
-  order.coins -= Math.min(order.coins, NEW_WAY_COSTS);
   const name = `the new way from ${seat}`;
-  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, closed: 0 };
+  if (roads.some((part) => part.name === name)) return null;
+  const [rival] = roads.filter((part) => !part.house && !part.holds[order.name] && part.group === 'crevices' && km(seat, part.from) < NEAR).sort((one, two) => gives.get(two.id) - gives.get(one.id));
+  if (!rival) return null;
+  order.coins -= Math.min(order.coins, NEW_WAY_COSTS);
+  if (luck.happens(WAY_FAILS)) return { what: 'a new way', land: order.name, from: seat, to: rival.to, fails: true };
+  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
   for (const what of ['grain', 'other']) rival[what] *= 0.6;
+  // Who has a way of its own, hopes again, and does not ask to be taken in.
+  order.asks = null;
   roads.push(part);
   const loses = holderOf(rival);
   if (loses) feel(food, order.name, loses, 2);
@@ -213,6 +216,25 @@ function payBandits(food, order, gives) {
   order.coins -= Math.min(order.coins, 1000);
   orders.secrets.push({ what: 'paid bandits', order: order.name, against: holderOf(rival) });
   return { what: 'an order pays bandits', land: order.name, other: holderOf(rival), road: rival.name ?? rival.road, secret: true };
+}
+
+// At night, a bridge or a ledge falls, and the caravans must take other roads. Everybody blames the ground, if nobody sees who did it.
+const SOMEBODY_SEES = 0.35;
+function breakRoad(food, order, gives, luck) {
+  const { roads, orders, year } = food;
+  const mine = new Set(roads.filter(({ holds }) => holds[order.name]).map(({ group }) => group));
+  const aims = roads.filter((part) => !part.house && !part.holds[order.name] && holderOf(part) && mine.has(part.group) && !isBroken(part, year) && reach(order, part.from) < NEAR);
+  if (!aims.length) return null;
+  const rival = luck.pick(aims, (part) => gives.get(part.id) * (1 + quarrel(food, order.name, holderOf(part))));
+  const other = holderOf(rival), road = rival.name ?? rival.road;
+  // An order without coins needs more years for the repair.
+  const years = orders.all[other].coins < REPAIR ? 5 : 2;
+  rival.brokenUntil = year + years;
+  for (const [name, share] of Object.entries(rival.holds)) orders.all[name].coins = Math.max(0, orders.all[name].coins - REPAIR * share);
+  const seen = luck.happens(SOMEBODY_SEES);
+  if (seen) feel(food, order.name, other, 3);
+  else orders.secrets.push({ what: 'a broken road', order: order.name, against: other, road });
+  return { what: 'an order breaks a road', land: order.name, other, road, years, seen };
 }
 
 // People without affinity get a spear and a helmet. For the other orders, this breaks what a knight is.
@@ -267,8 +289,9 @@ function acts(food, order, gives, luck, tell) {
     [order.poor && order.first <= order.knights * 1.5 ? 2 : 0, () => { const up = cleverness < 5; for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
     [calm ? 0 : courage / (order.poor ? 1.5 : 3), () => takeRoad(food, order, gives, luck)],
     [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7), () => takeTown(food, order, luck)],
-    [calm || !order.poor || order.coins < 3000 ? 0 : cleverness / 3, () => newWay(food, order, gives, luck)],
+    [calm || order.coins < (order.poor ? 3000 : NEW_WAY_COSTS) ? 0 : order.poor ? cleverness / 3 : (ambition + cleverness) / 8, () => newWay(food, order, gives, luck)],
     [order.poor ? Math.max(0, 6 - loyalty) / 2 : 0, () => payBandits(food, order, gives)],
+    [calm ? 0 : Math.max(0, 7 - loyalty) / 3, () => breakRoad(food, order, gives, luck)],
     [rich && !order.foot && !calm && (['Severast', 'Luctarond'].includes(order.name) || loyalty < 4) ? 3 : 0, () => footSoldiers(food, order)],
     [rich && !order.more && loyalty < 6 ? 1 : 0, () => { order.more = true; return { what: 'the tradition is broken', land: order.name, who: leader.id }; }],
     [rich && food.year > NO_WAR_BEFORE ? courage / 4 : 0, () => openWar(food, order, gives, luck, tell)],
@@ -344,9 +367,9 @@ export function ordersYear(food, luck, tell, events = []) {
   endings(food, luck, tell);
   falseKnights(food, luck, tell);
   watch(food, luck, tell);
-  // Fewer knights on the roads, and more carts are lost.
+  // Fewer knights on the roads, or a broken road and a detour, and more carts are lost.
   const grain = food.roads.filter(({ house, group }) => !house && group !== 'south');
-  const empty = sum(grain, (part) => part.grain * emptyPart(part)) / sum(grain, (part) => part.grain);
+  const empty = sum(grain, (part) => part.grain * (isBroken(part, food.year) ? 1 : emptyPart(part))) / sum(grain, (part) => part.grain);
   food.passes *= 1 - 0.15 * empty;
 }
 

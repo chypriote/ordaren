@@ -20,6 +20,7 @@ import { CITIES, firstDay, rate } from './lists.mjs';
 import { firstOrders } from './orders.mjs';
 import { way } from './roads.mjs';
 import { siege } from './siege.mjs';
+import { seconds } from './splits.mjs';
 import { targets } from './target.mjs';
 import { emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
 import { war } from './war.mjs';
@@ -357,7 +358,7 @@ test('caravans leave a dear or a dangerous road, and take another one', () => {
     return [one, other].map((part) => all.get(part).grain);
   };
   const usual = carts({});
-  for (const change of [{ toll: 2 }, { holds: {} }, { robbedUntil: 5 }]) {
+  for (const change of [{ toll: 2 }, { holds: {} }, { robbedUntil: 5 }, { brokenUntil: 5 }]) {
     const [less, more] = carts(change);
     assert.ok(less < usual[0] * 0.8 && more > usual[1], JSON.stringify(change));
   }
@@ -400,6 +401,18 @@ test('two orders can stand on one road, and no order takes a farm city', () => {
   assert.ok(centuries.some(({ states }) => states.some(({ roads }) => roads.some(({ holds }) => Object.keys(holds).length > 1))));
   const farmCities = Object.values(CITIES).flat();
   assert.ok(centuries.every(({ events }) => events.every(({ what, other }) => what !== 'an order takes a town' || !farmCities.includes(other))));
+});
+
+test('orders open ways of their own, and break roads that others guard', () => {
+  const all = centuries.flatMap(({ events }) => events);
+  const ways = all.filter(({ what, fails }) => what === 'a new way' && !fails);
+  assert.ok(new Set(ways.map(({ land }) => land)).size > 2);
+  for (const { land, other } of all.filter(({ what }) => what === 'an order breaks a road')) assert.ok(other && other !== land);
+});
+
+test('each second stronghold can break away, but no outpost', () => {
+  const places = seconds(firstFood()).map(({ place }) => place).sort();
+  assert.deepEqual(places, ['Catrovie', 'Colsass', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
 });
 
 test('most orders live longer than a century', () => {
