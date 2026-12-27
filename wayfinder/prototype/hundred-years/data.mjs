@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 const root = new URL('../../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 function csv(name) {
-  const rows = read(`wiki/numbers/${name}.csv`).trim().split('\n').map((l) => [...l.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].slice(0, -1).map((m) => m[2] ?? m[1]));
-  const lines = read(`wiki/numbers/${name}.csv`).trim().split('\n');
+  const rows = read(`${name === "rates" ? "world" : "wiki/numbers"}/${name}.csv`).trim().split('\n').map((l) => [...l.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].slice(0, -1).map((m) => m[2] ?? m[1]));
+  const lines = read(`${name === "rates" ? "world" : "wiki/numbers"}/${name}.csv`).trim().split('\n');
   const parse = (l) => { const out = []; let cur = '', q = false; for (const c of l) { if (c === '"') q = !q; else if (c === ',' && !q) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; };
   const head = parse(lines[0]);
   return lines.slice(1).map((l) => Object.fromEntries(parse(l).map((v, i) => [head[i], v !== '' && !Number.isNaN(+v) ? +v : v])));
@@ -18,6 +18,7 @@ for (const line of read('wiki/pages/names-of-people.md').split('## The big names
   if (m) names[region][m[1] === 'Women' ? 'w' : 'm'] = m[2].split(', ');
   else if (region && /^[A-Z][a-z]+, /.test(line)) names[region].w = names[region].m = line.replace('.', '').split(', ');
 }
+for (const r of Object.values(names)) for (const k of ['w', 'm']) r[k] = r[k].filter((n) => n !== 'Orella'); // the name of the house that rules Cadorle
 export const DATA = {
   places: csv('places').map((p) => ({ ...p, pos: pos[p.place] ?? null })),
   villages: csv('villages-of-the-lords'), quarrels: csv('quarrels'), orders: csv('orders'), stats: csv('stats-that-are-not-5'),
