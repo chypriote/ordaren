@@ -20,5 +20,6 @@ Its heat bends the light, so you see it far away when it is near. It looks small
 - **Size:** About 50 m long and 20 m high.
 - **Where it lives:** In the [Dry Sea](the-dry-sea.md), far south of [Porsenza](porsenza.md). No village stands there, and nobody knows why.
 - **What magic did to it:** Its body became a furnace of stored magic. The heat bends the light for a hundred paces.
+- **Its scream:** The heat bends the light, but not the sound. So the scream is right next to you, while the beast still looks far away.
 - **How it fails:** It cannot cool itself. The effect becomes stronger as the body fails: the nearer it is to death, the farther away it looks.
 - **Its mark on people:** Parents say to their children: “If you are not nice, the Mirage will come and get you.”
