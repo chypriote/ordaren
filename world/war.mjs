@@ -17,7 +17,7 @@ import { targets } from './target.mjs';
 const VILLAGES = rate('Villages that change their owner after a won war');
 // An army storms the walls when it thinks that it is stronger. A weaker one waits outside, if it can close the town.
 const STORMS = 1.05;
-const YEARS = 30;
+const YEARS = 100;
 const HUNGRY_DAYS = 40;
 
 // With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year.
@@ -63,7 +63,7 @@ const afterBrokenPromise = (duel, ...sides) => sides.map((side) => (duel?.loser 
 
 const towns = firstDay('places');
 
-// How long the taken town obeys, at most 30 years.
+// How long the taken town obeys. After 100 years, nobody remembers another ruler.
 export function rule(aim, km, luck) {
   const people = +towns.find(({ place }) => place === aim.town).people;
   let held = { km, people, guard: Math.round(people * 0.03), loyalty: Math.min(4, defence(aim.town).loyalty), years: 0, byForce: true, wanted: protectorOf(aim.town) ? 6 : 2 };

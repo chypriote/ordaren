@@ -284,12 +284,13 @@ function acts(food, order, gives, luck, tell) {
   const rich = !order.poor && order.coins > 1.5 * order.cost;
   // A leader acts early, before the cellar is empty.
   const empty = order.coins < order.cost ? 2.5 : 1;
-  if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.012 * Math.max(0, ambition - 3))) return;
+  // Soldiers cost coins every year, so the leader must use them soon.
+  if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.012 * Math.max(0, ambition - 3) * (order.foot ? 2 : 1))) return;
   const calm = food.year < FIRST_CALM;
   const wishes = [
     [order.poor && order.first <= order.knights * 1.5 ? 2 : 0, () => { const up = cleverness < 5; for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
     [calm ? 0 : courage / (order.poor ? 1.5 : 3), () => takeRoad(food, order, gives, luck)],
-    [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7), () => takeTown(food, order, luck)],
+    [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7) * (order.foot ? 3 : 1), () => takeTown(food, order, luck)],
     [calm || order.coins < (order.poor ? 3000 : NEW_WAY_COSTS) ? 0 : order.poor ? cleverness / 3 : (ambition + cleverness) / 8, () => newWay(food, order, gives, luck)],
     [order.poor ? Math.max(0, 6 - loyalty) / 2 : 0, () => payBandits(food, order, gives)],
     [calm ? 0 : Math.max(0, 7 - loyalty) / 3, () => breakRoad(food, order, gives, luck)],
