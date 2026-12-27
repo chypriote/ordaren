@@ -285,6 +285,25 @@ function sellStones(food, order, luck) {
 }
 const STONE_IN_A_HEAP = 150;
 
+// A leader wants the first new great sword in 3,600 years, and believes that only the number of white stones is missing.
+// The order pays each digger for them, until the leader dies or the cellar has no coins. When another order makes a sword, many leaders want one too.
+const WANTS_A_SWORD = 0.0025, IF_OTHERS_HAVE_ONE = 3, MOST_STONES = 300, RICH = 100000;
+function collects(food, luck, tell) {
+  for (const order of Object.values(food.orders.all)) {
+    const leader = leaderOf(food, order.name);
+    if (!isAlive(leader)) continue;
+    if (order.collects !== leader.id) {
+      const wants = WANTS_A_SWORD * Math.max(0, leader.ambition - 4) * (food.magic?.made ? IF_OTHERS_HAVE_ONE : 1);
+      if (!order.finds || food.year < FIRST_CALM || order.coins < RICH || !luck.happens(wants)) continue;
+      order.collects = leader.id;
+      tell({ what: 'an order collects white stones', land: order.name, who: leader.id });
+    }
+    const many = Math.min(MOST_STONES, Math.floor(Math.max(0, order.coins - order.cost) / STONE_IN_A_HEAP));
+    order.white += many;
+    order.coins -= many * STONE_IN_A_HEAP;
+  }
+}
+
 const FIRST_CALM = 7, NO_WAR_BEFORE = 12;
 // What a leader can do, with the wish for each thing. The first one that works is done.
 function acts(food, order, gives, luck, tell) {
@@ -380,6 +399,7 @@ export function ordersYear(food, luck, tell, events = []) {
   heldTowns(food, luck, tell);
   closedRoads(food, luck, tell);
   for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, luck, tell);
+  collects(food, luck, tell);
   endings(food, luck, tell);
   brigands(food, luck, tell);
   league(food, luck, tell);

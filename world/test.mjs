@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
+import { beastsYear, comes, reaches } from './beasts.mjs';
 import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
@@ -19,6 +20,7 @@ import { risk, year } from './hold.mjs';
 import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from './lists.mjs';
 import { firstOrders } from './orders.mjs';
+import { magicYear } from './magic.mjs';
 import { passes, realms } from './passes.mjs';
 import { PLACE, way } from './roads.mjs';
 import { siege } from './siege.mjs';
@@ -224,7 +226,7 @@ test('nobody appears or disappears without a cause in a hunger', () => {
     const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
     const before = all(food.lands);
     const end = harvest(food, luck);
-    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0) };
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead };
     const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
     const born = all(end.food.lands) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
@@ -381,12 +383,12 @@ const centuries = [1, 2, 3, 4].map((seed) => {
 });
 
 test('for a hundred years, no toll is taken two times, and each order has a leader and living swords', () => {
-  for (const { states } of centuries) for (const { roads, orders, folk } of states) {
+  for (const { states } of centuries) for (const { roads, orders, folk, magic } of states) {
     const names = Object.keys(orders.all);
     for (const { holds } of roads) assert.ok(Object.keys(holds).every((name) => names.includes(name)) && Object.values(holds).reduce((sum, share) => sum + share, 0) < 1.001);
     assert.ok(roads.every((part) => emptyPart(part) <= 1));
     const bearers = Object.values(folk.all).filter((one) => one.sword);
-    assert.ok(bearers.length <= 122 && bearers.every(({ order }) => names.includes(order)));
+    assert.ok(bearers.length <= 122 + magic.made && bearers.every(({ order }) => names.includes(order)));
     for (const [name, { knights, coins }] of Object.entries(orders.all)) {
       assert.equal(folk.seats.filter(({ title }) => title === `Leader of ${name}`).length, 1);
       assert.ok(knights > 0 && coins >= 0);
@@ -466,4 +468,90 @@ test('a ruler with two towns can drive the knights out of a pass, and then no or
 
 test('most orders live longer than a century', () => {
   for (const { states } of centuries) assert.ok(Object.keys(states.at(-1).orders.all).length >= 6);
+});
+
+// Some years of magic and beasts alone, from the first day.
+function alone(seed, years, change = () => {}, each = [magicYear, beastsYear]) {
+  const food = structuredClone(day), luck = chance(seed), events = [];
+  change(food);
+  for (let year = 1; year <= years; year++) {
+    food.year = food.folk.year = year;
+    for (const step of each) step(food, luck, (event) => events.push({ year, ...event }), []);
+  }
+  return { food, events };
+}
+
+test('a beast comes for a stack only when the stack is large enough for the distance', () => {
+  assert.equal(reaches(18000), 90);
+  const small = alone(1, 9, ({ orders }) => { orders.all.Belisond.white = 12000; }, [beastsYear]);
+  assert.ok(small.events.every(({ what }) => what !== 'a beast walks'));
+  const { food, events } = alone(1, 9, ({ orders }) => { orders.all.Belisond.white = 20000; }, [beastsYear]);
+  const walk = events.find(({ what }) => what === 'a beast walks');
+  assert.deepEqual([walk.beast, walk.land, walk.place], ['Issurit', 'Belisond', 'Torlamp']);
+  const { Belisond } = food.orders.all;
+  assert.ok(Belisond.white === 0 && !Belisond.posts.includes('Torlamp') && food.beasts.ruins.includes('Torlamp'));
+  assert.notEqual(food.folk.seats.find(({ title }) => title === 'Leader of Belisond').place, 'Torlamp');
+});
+
+test('the hidden town clears its ground with salt, so a beast nearly never comes there', () => {
+  const walks = many.slice(0, 200).flatMap((seed) => alone(seed, 100, ({ folk }) => { folk.all[537].dead = 1; }, [beastsYear]).events).filter(({ what }) => what === 'a beast walks');
+  assert.ok(walks.filter(({ place }) => place === 'Grassaut').length <= 3);
+});
+
+test('an ambitious and rich leader buys white stones, and the stack grows until this leader dies', () => {
+  const stacks = centuries.flatMap(({ events, states }) => events.filter(({ what }) => what === 'an order collects white stones').map(({ year, land, who }) => [states[year - 1].orders.all[land], states[year]?.orders.all[land], states[year]?.folk.all[who]]));
+  assert.ok(stacks.length);
+  for (const [before, after, leader] of stacks) if (after && isAlive(leader)) assert.ok(after.white > before.white || after.collects !== leader.id || after.coins < 100000, after.name);
+});
+
+test('an order with one stronghold ends when a beast comes', () => {
+  const food = structuredClone(day), events = [];
+  Object.assign(food, { year: 5 });
+  food.orders.all.Belisond.posts = ['Torlamp'];
+  comes(food, 'Issurit', 'Torlamp', chance(3), (event) => events.push(event));
+  assert.ok(!food.orders.all.Belisond && !events.at(-1).to);
+  assert.ok(Object.values(food.folk.all).every(({ order, sword }) => !sword || order !== 'Belisond'));
+});
+
+test('people can make a beast hide, but nobody kills it without all five elements', () => {
+  const fights = (art) => many.slice(0, 150).flatMap((seed) => alone(seed, 12, (food) => { food.orders.all.Belisond.white = 20000; food.magic.art = art; }, [beastsYear]).events).filter(({ what }) => what === 'people fight a beast');
+  const before = fights(null), after = fights({ order: 'Severast', since: 0, flows: 5 });
+  assert.ok(before.some(({ limb }) => limb) && before.some(({ limb }) => !limb) && !before.some(({ dies }) => dies));
+  assert.ok(after.some(({ dies }) => dies));
+});
+
+test('Domurdom walks about once in a hundred years, and its lava is good soil after fifty', () => {
+  const runs = many.slice(0, 100).map((seed) => alone(seed, 100, () => {}, [beastsYear]).events);
+  const walks = runs.map((events) => events.filter(({ what }) => what === 'the Tremor walks'));
+  assert.ok(walks.every((list) => list.length < 2));
+  const once = walks.filter((list) => list.length).length;
+  assert.ok(once > 50 && once < 90, `${once} of 100`);
+  for (const events of runs) for (const { year } of events.filter(({ what }) => what === 'the Tremor walks')) assert.ok(year >= 10 && (year > 50 || events.some((one) => one.what === 'new soil' && one.year === year + 50)));
+});
+
+const magic = many.slice(0, 150).map((seed) => alone(seed, 100, () => {}, [magicYear]));
+test('the orders burn most open schools, and some students come back', () => {
+  const all = magic.flatMap(({ events }) => events), count = (kind) => all.filter(({ what }) => what === kind).length;
+  assert.ok(count('an order burns a school') > count('an open school') / 2);
+  assert.ok(count('a student comes back') > 5 && count('a student comes back') <= count('an order burns a school'));
+  assert.ok(count('magic for everybody') < count('an open school') / 5);
+});
+
+test('each new great sword costs one white stone and gives one more bearer', () => {
+  const made = magic.filter(({ food }) => food.magic.made);
+  assert.ok(made.length > 5 && made.length < 100, `${made.length} of 150`);
+  const first = Object.values(day.folk.all).length;
+  for (const { food, events } of made) {
+    assert.ok(Object.values(food.folk.all).length > first);
+    assert.ok(events.find(({ what }) => what === 'a new great sword').year > events.find(({ what }) => what === 'an apprentice tells').year);
+  }
+});
+
+test('an order whose last bearer dies still gets a leader', () => {
+  const folk = structuredClone(day.folk);
+  for (const seat of folk.seats.filter(({ title }) => /^Leader of/.test(title))) {
+    for (const one of Object.values(folk.all)) if (one.sword && one.order === seat.land) one.dead = 1;
+    follow(folk, seat, chance(1), () => {});
+    assert.ok(isAlive(folk.all[seat.holder]), seat.title);
+  }
 });

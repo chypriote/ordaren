@@ -30,7 +30,7 @@ const SECRETS = {
     return { what: 'the poisoned wells', land: 'Gadolz', other: 'Cadorle', saved: luck.happens(0.5) };
   } },
   // The ruler of Permol keeps a part of the metal for the coins.
-  coins: { who: '160', chance: 0.05, comes(food, ruler, luck) {
+  coins: { who: '160', chance: 0.05, rules: true, comes(food, ruler, luck) {
     feel(food, 'Solvano', 'Permol', 2);
     const pays = luck.happens(0.08 * ruler.cleverness);
     if (!pays) flees(food.folk, ruler, holds(food.folk, ruler.id));
@@ -57,9 +57,9 @@ export const firstSecrets = () => Object.keys(SECRETS);
 export function secretsYear(food, luck, tell) {
   if (food.year < 3) return;
   food.secrets = food.secrets.filter((name) => {
-    const { who, chance, always, comes } = SECRETS[name];
+    const { who, chance, always, rules, comes } = SECRETS[name];
     const one = food.folk.all[who];
-    if (!isAlive(one) || one.fled) return false;
+    if (!isAlive(one) || one.fled || (rules && !holds(food.folk, who))) return false;
     if (!always?.(food) && !luck.happens(chance)) return true;
     tell({ who, ...comes(food, one, luck) });
     return false;

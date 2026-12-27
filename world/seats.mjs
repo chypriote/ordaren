@@ -121,6 +121,12 @@ function bearersDuel(folk, seat, luck, tell) {
   const bearers = Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === seat.land);
   const want = bearers.map((one) => [one, one.ambition + one.courage / 2 + luck.near(0, 5)]).sort((one, two) => two[1] - one[1]).slice(0, WANT_TO_LEAD).map(([one]) => one);
   const dead = [];
+  // The last bearer is dead, so another knight takes the sword and the seat.
+  if (!want.length) {
+    const old = folk.all[seat.holder];
+    want.push(newPerson(folk, luck, { home: seat.place, group: seat.land, order: seat.land, is: 'bearer', sword: old.sword, years: 35 }));
+    old.sword = '';
+  }
   const winner = want.reduce((best, one) => {
     const end = duel({ ...best, name: 'one' }, { ...one, name: 'two' }, luck);
     const [wins, loses] = end.winner === 'one' ? [best, one] : [one, best];
@@ -180,8 +186,8 @@ function bestFighter(folk, seat, luck, tell) {
 function leaderNames(folk, seat, luck, tell) {
   const before = seat.holder;
   const best = pickBest(Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === seat.land && !seatsOf(folk, one.id).length), (one) => one.loyalty + (one.home === seat.place ? 3 : 0) + luck.near(0, 3));
-  sit(folk, seat, best);
-  tell({ what: 'the leader names', land: seat.land, title: seat.title, before, who: best.id });
+  sit(folk, seat, best ?? newPerson(folk, luck, { home: seat.place, group: seat.land, years: 35 }));
+  tell({ what: 'the leader names', land: seat.land, title: seat.title, before, who: seat.holder });
 }
 
 // The one who sits on the seat is dead or has fled. The ways of each land decide who is next.

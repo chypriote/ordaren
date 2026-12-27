@@ -79,7 +79,7 @@ const PLAN_WORKS = 0.07, PLAN_COMES_OUT = 0.03, NEW_PLAN = 0.015, FIRST_CALM = 8
 const STARTS_A_WAR = 0.08;
 // An outpost in the crevices is too small to live alone.
 const STRONGHOLD = 500;
-const strongholds = firstDay('places').filter(({ people }) => people >= STRONGHOLD).map(({ place }) => place);
+export const strongholds = firstDay('places').filter(({ people }) => people >= STRONGHOLD).map(({ place }) => place);
 // Who leads each second stronghold of an order: its commander, or else the sword bearer there who wants the most.
 export function seconds({ orders, folk }) {
   return Object.values(orders.all).flatMap(({ name, posts }) => {

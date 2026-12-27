@@ -199,6 +199,21 @@ The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs]
 - **A strong ruler drives the knights out of the passes** ([passes.mjs](passes.mjs)). This is a ruler of two towns or more, at the Mere or in Varagne. The soldiers take a smaller toll there, and the order gets nothing. The passes are free again when the ruler dies, gives in because all orders close their roads, or cannot pay the soldiers.
 - **Other secrets of the first day** about roads, wells, coins, slave hunts and grain are in [secrets.mjs](secrets.mjs).
 
+## Magic and old things
+
+[magic.mjs](magic.mjs) decides all of this.
+
+- **Magic stays in the ground** where people cast it. It smells like a small stack of stones, and the ground loses half of it in about 300 years.
+- **A few wizards hide,** and each one looks for a pupil. Sometimes one of them helps in front of everybody. Then the people say that they saw nothing, or somebody sells the name to the priests.
+- **The cabal finds a wizard** from time to time. When both have the same wish, the wizard joins it. In all other cases, the wizard dies.
+- **An open school** makes the orders afraid, because nobody needs a knight when everybody can do magic. They burn most schools. A school that lives for about 20 years is too large to burn, and then many towns have wizards. After a burned school, nobody opens a new one for about 50 years.
+- **A student who escaped comes back** years later. The student kills the leader of the order, teaches the knights, or opens a second school.
+- **All five flows in one fight:** this can happen only in a real fight between knights. Who does it dies, stays silent, or teaches. Then one order learns the art again, one element after the other, over generations.
+- **Old books and rooms** open slowly, and what is inside is often not what people hope for.
+- **A leader learns why the orders began.** Most leaders laugh or hide it. One who believes it gives all white stones of the order away.
+- **A new great sword** needs an apprentice of the druids who tells how it is made. A leader who asks for the wood of the dying tree of [Umbraprim](../wiki/pages/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest. After that, all orders hunt the druids.
+- **A famous sword** goes from hand to hand, in a duel or at night.
+
 ## Faith
 
 - **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them.
@@ -209,12 +224,15 @@ The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs]
 
 ## Huge beasts
 
-How a beast smells magic and when it walks stands in the wiki, on the page [How magic builds up](../wiki/pages/how-magic-builds-up.md). What it does in a fight stands on [How the beasts fight](../wiki/pages/how-the-beasts-fight.md).
+How a beast smells magic and when it walks stands in the wiki, on the page [How magic builds up](../wiki/pages/how-magic-builds-up.md). What it does in a fight stands on [How the beasts fight](../wiki/pages/how-the-beasts-fight.md). [beasts.mjs](beasts.mjs) decides the rest.
 
-- **Only two are near enough** to come for a stack: [Issurit](../wiki/pages/issurit.md) and [Ur](../wiki/pages/ur.md). [Domurdom](../wiki/pages/domurdom.md) needs no stack. It walks to a different volcano about once in a hundred years.
+- **Only two are near enough** to come for a stack: [Issurit](../wiki/pages/issurit.md) and [Ur](../wiki/pages/ur.md). [Domurdom](../wiki/pages/domurdom.md) needs no stack. It walks to a different volcano about once in a hundred years. Lava covers fields and closes roads. After fifty years, this is the best soil of the land.
+- **A beast walks for a stack in 2 to 3 of 100 centuries,** nearly always to a stronghold. It takes a large stack and bad luck. An ambitious leader wants a new great sword and pays the diggers for each white stone, or an order wins an open war and carries the stones of the other home. Issurit comes to Torlamp for about 18,000 stones. Ur wanders, so it comes to a smaller stack when it is near.
+- **The hidden town [Grassaut](../wiki/pages/grassaut.md) clears its ground with salt,** so a beast comes there only in a very rare case: the person in Fincrev who buys the salt dies, nobody follows, and the two hidden paths bring too little for many years.
+- **The leader decides:** leave the stronghold, or fight behind the walls. The order moves to its nearest other stronghold. If it has none, it ends.
 - **It is a slow disaster.** The beast destroys one stronghold and eats the stack, and it does damage for years. Nobody kills it at once: the art of the five ultimates is lost, and it takes generations to learn it again.
 - **An army can make it leave.** When a beast loses one limb, it hides for 20 to 60 years. It comes back with a different limb or a new way to fight. Against Issurit, this costs a large part of a whole army.
-- **What stays:** an empty road, bandits in the ruin, less grain at the Mere, and people who turn from the orders to dukes and warlords.
+- **What stays:** an empty road, brigands in the ruin, less grain at the Mere, and people who turn from the orders to dukes and warlords.
 
 ## Crime
 
