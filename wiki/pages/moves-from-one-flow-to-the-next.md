@@ -19,7 +19,7 @@ The strong blow of each school makes the forward move by itself: see [How a swor
 
 **Other moves**
 
-- **Quench** (into the flow that restrains yours): a clean, abrupt brake. Momentum is spent or reset, stance collapses into its counter-shape. Fire to Water: the advance steps sideways into circling contact, breath slows. Wood to Metal: expansion is pruned to one still line. Earth to Wood: rootedness is forced up into a rising spiral. Metal to Fire: silence breaks into a burst. Water to Earth: flow is dammed by a stamp and settle.
+- **Quench** (into the flow that restrains yours): a clean, abrupt brake. It costs 2 momentum, stance collapses into its counter-shape. Fire to Water: the advance steps sideways into circling contact, breath slows. Wood to Metal: expansion is pruned to one still line. Earth to Wood: rootedness is forced up into a rising spiral. Metal to Fire: silence breaks into a burst. Water to Earth: flow is dammed by a stamp and settle.
 - **Forcing** (into the flow yours restrains): aggressive and unstable, no momentum built. Fire to Metal: burst narrows to a severing point. Wood to Earth: branches crash down and root, splitting ground. Earth to Water: mass releases into a dragging current. Metal to Wood: one line splits into branching lines. Water to Fire: cold stillness ignites into a burst of steam.
 - **Reverse** (backwards round the generating circle): clumsy, loses momentum, leaves an opening. The body fights its own mechanics; a desperate move or a master's trick disguised as a stumble.
 - **Staying:** deepens the flow without building momentum, risk grows in the element's manner: Wood overgrows, Fire overheats, Earth sinks, Metal turns brittle and detunes, Water freezes the wielder's own hands.
