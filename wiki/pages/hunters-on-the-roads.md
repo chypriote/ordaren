@@ -41,7 +41,7 @@ No animal looks for people. A hunter takes a person as it takes any other prey: 
 The large hunters there have no eyes. They follow noise and steps, so a caravan calls them, and a group does not stop them. They attack more often than hunters in other lands, and they are deadlier. This is why travellers pay for knights: plate stops what cuts, and a [great sword](the-great-swords.md) goes through a shell. There are only about 1,000 knights, so the hired fighters are needed too.
 
 - **How often:** animals attack almost every caravan on its way through, about nine in ten. Most of them are smaller hunters, such as the [Drogg](drogg.md) and the [Shuname](shuname.md). One of the largest animals comes to about one caravan in five.
-- **From where:** along the walls. The [Togerai](togerai.md) strikes down from above the path, or climbs over its edge from below.
+- **From where:** along the walls. The [Togerai](togerai.md) strikes down from above the path, or climbs over its edge from below. The [Narimei](narimei.md) waits on the cliff under the path until somebody falls. The [Noborai](noborai.md) climbs from the lake to people who sleep. In a tunnel, the Drogg comes over the ceiling from behind.
 - **How many die:** with knights, most attacks kill nobody, and some kill one person. Without knights, many die.
 - **The quiet road:** few caravans use Vasolson, so there is little noise, and few hunters come. This is why people can [go alone](the-roads.md) through the crevices there.
 

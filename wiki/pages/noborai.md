@@ -13,7 +13,7 @@ aliases: ["Noborai"]
 
 ![Noborai](../pictures/15-animals/noborai.jpg)
 
-*Shelled, eight legs · 2.5 persons long · Rare.* `C3`. A long, flat body with two hooks in front and a tail like a paddle. It lives in the rift lakes and climbs the cliffs at night. Name: nobori, to climb (Japanese).
+*Shelled, eight legs · 4.2 m long, 5.1 m with its hooks · Rare.* `C3`. A long, flat body with two hooks in front and a tail like a paddle. It lives in the rift lakes and climbs the cliffs at night. Its hooks pull a sleeping person down to the water. Name: nobori, to climb (Japanese).
 
 - **Eats:** [Sarane](sarane.md), [Baimorei](baimorei.md).
 - **Eaten by:** [Togerai](togerai.md).
