@@ -52,7 +52,8 @@ for (const place of noRoad) {
     .slice(0, 2).forEach(([other, km]) => link(place.n, other, km));
 }
 
-const ENDS = new Set(noRoad.map(({ n }) => n));
+// The world thinks that Grassaut is dead, and only its own people know the paths to it.
+const ENDS = new Set([...noRoad.map(({ n }) => n), 'Grassaut']);
 const known = {};
 // All shortest ways that start at one place. Nobody travels through a place without a road.
 function waysFrom(start) {

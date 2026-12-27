@@ -17,4 +17,8 @@ aliases: ["Vauquet"]
 
 *Coat of arms*
 
-Farm city, last seat of the kings, 107° W, 5° N. *Farming and trade.* Long ridges hold the rain and stop the wind. [Estevar](tolls-and-kings.md#estevar-moves-his-power-east) married the heir of the old family here and ruled from this place, so the palace stands here. People farm the valleys and trade. Only a small path goes east over the ridges, to [Maigel](maigel.md). The rulers of today still use the palace, but only a few of its rooms. Name: from “Valle quieta”, then Valquet: quiet valley. Key: `Tamaro`.
+Farm city, last seat of the kings, 107° W, 5° N. *Farming and trade.* Long ridges hold the rain and stop the wind. [Estevar](tolls-and-kings.md#estevar-moves-his-power-east) married the heir of the old family here and ruled from this place, so the palace stands here. People farm the valleys and trade. Only a small path goes east over the ridges, to [Maigel](maigel.md). Name: from “Valle quieta”, then Valquet: quiet valley. Key: `Tamaro`.
+
+- **The palace.** It is a huge block of grey stone, 120 × 70 m, with more than a hundred rooms around three yards. The family of Vauquet had a house of pressed earth here. Estevar married its heir, and built his palace around this house. So the house still stands inside the block.
+- **The great hall.** It is 60 m long, 25 m wide and 25 m high, with tall windows. The statue of the king stands at one end without its head, and the head lies on the floor. The council meets here at a small table.
+- **The rulers of today.** They live and work in the old house of the family and the few rooms beside it, because only these are easy to heat. So at night, light burns in only one corner of the palace.

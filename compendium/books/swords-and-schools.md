@@ -5,7 +5,7 @@ subtitle: "A blade that glows, and five ways to dance"
 
 ![A knight with a sword of water, in an old drawing](../pictures/drawings/dance-vad.webp "beside")
 
-A great sword is so large that nobody believes that a person can lift it. Then the knight moves, and the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
+A great sword is so large that nobody believes that a person can lift it. But it is light, and a knight can swing it with one hand. Then the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
 
 > "They put the rope very far back, and I complained. Then it started, and I took five more steps back."
 > — a trader who saw a duel at Trepass
@@ -18,7 +18,7 @@ Nobody knows how many are left. Each order says "enough".
 
 ## Dead swords
 
-A dead sword does not glow for anybody. It never breaks and it never becomes dull, so it is still the best steel that a knight can carry.
+A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry.
 
 People say that the swords die because they are old. The orders want to make new ones, and they buy every [white stone](stones-and-magic.md#the-core) for it. They have the stones and good smiths, and nothing comes out of it.
 
