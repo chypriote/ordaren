@@ -13,7 +13,7 @@ aliases: ["Togerai"]
 
 ![Togerai](../pictures/15-animals/togerai.jpg)
 
-*Shelled, twelve thin legs · 3 persons long · Rare.* `C1`. A long body covered with broken crystals. It runs along the walls for a short distance only. From far away it looks like the Shatterer ([Issurit](issurit.md)), but it is much smaller. After an attack of the Shatterer, people think that it was this animal. Name: toge, a thorn (Japanese).
+*Shelled, twelve thin legs · 3 persons long · Rare.* `C1`. A long body covered with broken crystals. It runs along the walls for a short distance only. It attacks a path from above or from below: it hangs on the wall and strikes down, or it climbs over the edge. It never drops on its prey, because its legs break easily. From far away it looks like the Shatterer ([Issurit](issurit.md)), but it is much smaller. After an attack of the Shatterer, people think that it was this animal. Name: toge, a thorn (Japanese).
 
 - **Eats:** [Noborai](noborai.md), [Sarane](sarane.md), [Baimorei](baimorei.md).
 - **Eaten by:** Nothing.

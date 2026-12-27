@@ -18,7 +18,7 @@ Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in
 
 *Splinter back · 3 persons long · Rare*
 
-A long body on twelve thin legs, covered with broken crystals. It runs along the walls for a short way and cuts what it touches. It follows noise. It eats once in about a month.
+A long body on twelve thin legs, covered with broken crystals. It runs along the walls for a short way and cuts what it touches. It follows noise. It hangs on the wall above the path and strikes down, or it climbs over the edge from below. It eats once in about a month.
 
 - **Sign:** Fresh splinters on the path.
 - **What to do:** Stand still, and throw a stone far away.
