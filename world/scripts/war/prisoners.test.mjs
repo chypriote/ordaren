@@ -46,6 +46,12 @@ test('war 23: the winner sets the ransom: hate, a long war and a full chest make
   assert.ok(costs(() => {}, { title: 'count of Narmay' }) < 0.3 * usual);
 });
 
+test('war 23: each year of war makes the ransom dearer, and the first years count more than the later ones', () => {
+  const [first, five, twenty, forty] = [0, 5, 20, 40].map((years) => { const food = structuredClone(day); food.year = 60; food.fought['Coflens and Narmay'] = { since: 60 - years, last: 60 }; return ransomOf(food, { winner: 'Coflens', loser: 'Narmay', title: 'duke of Narmay' }); });
+  assert.ok(first < five && five < twenty && twenty < forty);
+  assert.ok((five - first) / 5 > 1.5 * (twenty - five) / 15 && (twenty - five) / 15 > (forty - twenty) / 20);
+});
+
 test('war 23: after ten years of peace, the next war is a new one', () => {
   const lasts = (...years) => { const food = { year: 0, fought: {} }; for (food.year of years) fought(food, 'Narmay', 'Coflens'); return food.fought['Coflens and Narmay'].since; };
   assert.equal(lasts(3, 12, 20), 3);
