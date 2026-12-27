@@ -25,9 +25,9 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const cool = {}; const ready = (key, years) => { if (cool[key] !== undefined && step() - cool[key] < years * 2) return false; cool[key] = step(); return true; };
 
   // ---------- places ----------
-  const REACH = { Ferrun: 600, Foscar: 600, Coflens: 600, Narmay: 600, Valmor: 300, Vassarn: 300, Timpoz: 300, Lirost: 300, Graddon: 300, Boccalt: 300, Vetroner: 300, Selmarc: 150, Malfan: 150, Tendelo: 150, Bostre: 150, Caldrun: 150, Tagnova: 150 };
+  const REACH = { Ferrun: 600, Foscar: 600, Coflens: 600, Narmay: 600, Valmor: 300, Vassarn: 300, Timpoz: 300, Lirost: 300, Graddon: 300, Boccalt: 300, Vetroner: 300, Bonripos: 300, Firiv: 150, Selmarc: 150, Malfan: 150, Tendelo: 150, Bostre: 150, Caldrun: 150, Tagnova: 150 };
   const DUKES = ['Ferrun', 'Foscar', 'Coflens', 'Narmay'];
-  const PROTECT = { Selmarc: 'Foscar', Malfan: 'Foscar', Tendelo: 'Ferrun', Bostre: 'Narmay', Caldrun: 'Boccalt', Tagnova: 'Boccalt' };
+  const PROTECT = { Selmarc: 'Foscar', Malfan: 'Foscar', Tendelo: 'Ferrun', Bostre: 'Narmay', Caldrun: 'Boccalt', Tagnova: 'Boccalt', Firiv: 'Bonripos' };
   const ISLANDS = ['Lumera', 'Madrel', 'Porzate'];
   const VAR = ['Benarve', 'Campouvre', 'Vauquet', 'Luscet', 'Maigel', 'Solvano', 'Durrive', 'Labrig'];
   const NER = ['Bandur', 'Zommar', 'Galzot', 'Girest', 'Ruvalda', 'Mezzau', 'Bevvig'];
@@ -77,7 +77,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const inUse = new Set();
   function person(place, age, parents = [], sex) {
     const w = sex ?? (p(0.5) ? 'w' : 'm'); const list = D.names[LAND(place)][w]; let name;
-    for (let i = 0; i < 40; i++) { name = list[Math.floor(rnd() ** 1.1 * list.length)]; if (!inUse.has(name + place) && !Object.values(P).some((q) => q.ruler?.name === name)) break; } inUse.add(name + place);
+    for (let i = 0; i < 40; i++) { name = list[Math.floor(rnd() ** 1.1 * list.length)]; if (!inUse.has(name + place) && !Object.values(P).some((q) => q.ruler?.name === name || q.regent?.name === name) && !Object.values(O).some((q) => q.leader?.name === name)) break; } inUse.add(name + place);
     const st = {}; for (const k of ['ambition', 'courage', 'loyalty', 'cleverness', 'strength']) { const own = 1 + (rnd() + rnd() + rnd()) * 3; st[k] = Math.round(clamp(parents.length ? own * 0.75 + parents.reduce((a, q) => a + q[k], 0) / parents.length * 0.25 : own, 1, 10)); }
     return { name, place, w: w === 'w', born: year - age, ...st, kids: [], spouse: null, alive: true, sibs: [] };
   }
@@ -90,7 +90,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     if (a > 20) { r.spouse = person(place, clamp(a + int(-6, 5), 18, 55), [], mate(r)); const n = r.spouse.w === r.w ? 0 : clamp(int(0, Math.floor((a - 18) / 3)), 0, 5); for (let i = 0; i < n; i++) r.kids.push(person(place, clamp(a - 19 - i * int(2, 4), 0, 40), [r, r.spouse])); r.kids.sort((x, y) => x.born - y.born); }
     return r;
   }
-  const title = (l) => { const r = P[l].ruler; return DUKES.includes(l) ? (r.w ? 'Duchess' : 'Duke') : ['Valmor', 'Vassarn', 'Timpoz', 'Lirost', 'Graddon', 'Boccalt', 'Vetroner'].includes(l) ? (r.w ? 'Countess' : 'Count') : (r.w ? 'Lady' : 'Lord'); };
+  const title = (l) => { const r = P[l].ruler; return DUKES.includes(l) ? (r.w ? 'Duchess' : 'Duke') : ['Valmor', 'Vassarn', 'Timpoz', 'Lirost', 'Graddon', 'Boccalt', 'Vetroner', 'Bonripos'].includes(l) ? (r.w ? 'Countess' : 'Count') : (r.w ? 'Lady' : 'Lord'); };
   const T = (l) => { const q = P[l]; if (q.regent && age(q.ruler) < 18) return `${q.regent.name}, who rules ${l} for ${q.ruler.name},`; return !q.ruler ? `the houses of ${l}` : `${q.kind === 'mayor' ? 'Mayor' : q.kind === 'council' ? '' : q.kind === 'family' ? '' : q.crowned ? (q.ruler.w ? 'Queen' : 'King') : title(l)} ${q.ruler.name} of ${l}`.trim(); };
   const isTitled = (l) => P[l].lord && !P[l].kind;
   for (const l of LORDS) P[l].ruler = family(l, int(22, 52));
@@ -106,7 +106,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   // ---------- quarrels between lords ----------
   const Q = [];
   const quarrel = (a, b) => Q.find((q) => (q.a === a && q.b === b) || (q.a === b && q.b === a));
-  function anger(a, b, d, why) { if (a === b || !P[a]?.lord || !P[b]?.lord) return; let q = quarrel(a, b); if (!q) { if (d < 0) return; q = { a, b, x: 2, why, truce: 0, wars: 0 }; Q.push(q); } q.x = clamp(q.x + d, 0, 10); if (why && d > 0) q.why = why; }
+  function anger(a, b, d, why) { if (a === b || !P[a]?.lord || !P[b]?.lord) return; let q = quarrel(a, b); if (!q) { if (d < 0) return; q = { a, b, x: 2, why: why ?? 'the help for the wrong side in the last war', truce: 0, wars: 0 }; Q.push(q); } q.x = clamp(q.x + d, 0, 10); if (why && d > 0) q.why = why; }
   anger('Ferrun', 'Foscar', 6, 'the last roots that make charcoal'); anger('Coflens', 'Narmay', 6, 'the fields between the Vell and the Lorn'); anger('Lirost', 'Graddon', 5, 'the farms between them');
   anger('Vassarn', 'Foscar', 2, 'the bridge that took the travellers'); anger('Coflens', 'Boccalt', 4, 'the harbour of Caldrun'); anger('Ferrun', 'Narmay', 3, 'the toll on metal at Bostre'); anger('Malfan', 'Selmarc', 1, 'the moss on the stones of Malfan');
   const F = D.quarrels.map((q) => ({ who: q.who, against: q.against, x: q.strength_1_to_10, dead: q.dead_in_a_normal_year, on: true }));
