@@ -13,7 +13,7 @@ Five places: Olmiri, Sorenai, Olmari, Olmalbi, and Olmiri who move through the b
 - Cut and colors of the clothes, shape of the Sorenai blade, basket, bow and quiver.
 - Ground, stumps in the salt, places of the houses and bridges.
 - Olmari 86 m and Olmalbi 138 m: one height inside the range of the wiki.
-- Leaves of the Olmari up to 7 m and fruit of about 1 m: measured on the picture, the wiki gives no size.
+
 
 ## Files
 

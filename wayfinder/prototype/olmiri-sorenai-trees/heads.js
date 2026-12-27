@@ -2,7 +2,7 @@
 import*as T from'./three.min.js';import{clamp,smooth}from'./small.js';import{V,smin,smax,ell,cap,noise}from'./sdf.js';
 const mix=(a,b,t)=>a+(b-a)*t,C=s=>new T.Color(s),bell=(x,w)=>Math.exp(-(x*x)/(w*w));
 // EYE: centre, radius, half width of the opening, height above and below, slope, direction of the look (x)
-export const EYE={olm:{c:[.152,-.035,.238],r:.09,w:.074,up:.036,lo:.026,sl:.13,mid:.155,g:.05,iris:.53,pup:.23},sor:{c:[.19,.0,.25],r:.09,w:.082,up:.017,lo:.017,sl:.27,mid:.19,g:.2,iris:.66,pup:.3}};
+export const EYE={olm:{c:[.155,-.035,.228],r:.1,w:.086,up:.044,lo:.037,sl:.13,mid:.158,g:.05,iris:.56,pup:.25},sor:{c:[.19,.0,.25],r:.09,w:.082,up:.017,lo:.017,sl:.27,mid:.19,g:.2,iris:.66,pup:.3}};
 const open=(e,x,y)=>{const u=(x-e.mid)/e.w,v=y-e.c[1]-(x-e.mid)*e.sl,k=1-u*u;return Math.max(v-e.up*k*(1-.18*u),-v-e.lo*k*(1+.18*u))};
 const slit=(d,v,u,z)=>smax(d,-Math.max(Math.abs(v)-.0045*(1-clamp((u+.05)/.05)*.7),u,-(d+.014),.2-z),.01);
 // an ear like a shell: u goes out and back, v goes up, w is the way it looks
@@ -35,11 +35,11 @@ export const headS=(x,y,z)=>{const e=EYE.sor;
   d=smin(d,ell(x,y,z,0,-.25,.24,.19,.16,.215),.12);
   d=smin(d,ell(x,y,z,0,-.415,.325,.1,.07,.095),.09);
   d=smin(d,cap(x,y,z,[0,.12,.34],[0,-.14,.43],.055,.05),.1);                               // flat nose
-  d=smin(d,cap(x,y,z,[.075,.035,.385],[.27,.1,.255],.03,.022),.12);                       // brow
-  d=smax(d,-ell(x,y-(x-.19)*.27,z,.19,.012,.445,.11,.034,.09),.08);
+  d=smin(d,Math.min(cap(x,y,z,[.05,.0,.405],[.185,.078,.35],.04,.043),cap(x,y,z,[.185,.078,.35],[.315,.16,.14],.043,.02)),.05);d=smin(d,cap(x,y,z,[.19,-.115,.31],[.315,-.06,.08],.045,.04),.09);                       // brow
+  d=smax(d,-ell(x,y-(x-.19)*.27,z,.19,.012,.45,.11,.034,.1),.05);
   d=smin(d,Math.hypot(x-e.c[0],y-e.c[1],z-e.c[2])-e.r-.006,.06);
   d=smax(d,-cap(x,y,z,[.03,-.152,.482],[.05,-.13,.464],.004,.004),.01);
-  d=smin(d,ell(x,y,z,0,-.3,.4,.12,.036,.065),.05);d=slit(d,y+.3+.25*x*x,x-.15,z);
+  d=smin(d,ell(x,y,z,0,-.283,.405,.115,.024,.06),.035);d=smin(d,ell(x,y,z,0,-.325,.4,.1,.026,.06),.035);d-=.0045*smooth(.1,.2,y)*smooth(-.1,.1,z)*(1-smooth(.2,.33,x))*Math.max(0,Math.sin((y+.9*x*x)*62))**.6;d=slit(d,y+.3+.25*x*x,x-.15,z);
   d=smax(d,-Math.max(open(e,x,y),.2-z,x-.34),.007);
   d=smin(d,Math.hypot(Math.hypot(y+.02,z+.09)-.034,x-.338)-.015,.03);return smax(d,-ell(x,y,z,.36,-.02,-.09,.05,.024,.022),.014)};
 export const HEAD={olm:headO,sor:headS};
