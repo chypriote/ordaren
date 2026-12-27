@@ -32,7 +32,8 @@ function stacks(food) {
   return all;
 }
 
-// The hidden town sells its stones and buys salt through one person. Without the salt, the old magic in its ground smells again.
+// The hidden town clears its ground with salt. Most of it comes through one person. In a very rare case, nobody follows this person,
+// the two hidden paths bring too little, and the old magic in the ground smells again.
 const NOBODY_FOLLOWS = 0.004, NEW_SALT = 0.04, OLD_MAGIC = 4000, EACH_YEAR = 800;
 function salt(food, luck) {
   const { beasts, folk, magic } = food;

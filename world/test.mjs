@@ -226,7 +226,7 @@ test('nobody appears or disappears without a cause in a hunger', () => {
     const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
     const before = all(food.lands);
     const end = harvest(food, luck);
-    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead };
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead };
     const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
     const born = all(end.food.lands) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
