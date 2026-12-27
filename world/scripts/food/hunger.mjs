@@ -5,6 +5,7 @@ import { fullName } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { grudge, targets } from '../war/target.mjs';
 import { rule, war } from '../war/war.mjs';
+import { caughtIn } from '../war/prisoners.mjs';
 
 const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
 // Farther away, the people who pull the carts eat too much, and the help comes too late.
@@ -76,7 +77,7 @@ export function attacked(food, land, lands, luck, hungry = true) {
     || [end.duel, end.then?.duel].some((duel) => duel?.fight.end === 'dies' && duel.fight.loser === leaders[name].name)));
   const town = aim.villages ? Boolean(end.then?.won) : end.won;
   feel(food, who.name, land.name, 1);
-  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', fallen, leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
+  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', fallen, caught: fights.map(caughtIn), leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

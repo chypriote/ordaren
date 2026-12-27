@@ -19,7 +19,7 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 10. A dead bearer's sword goes to another knight of the order.** Also an order without a bearer gets a leader this way.
 - **people 11. A child gets a regent,** the other parent or the nearest adult relative. Neighbors see a weak time. When the child is grown up, an ambitious regent does not always leave.
 - **people 12. An ambitious relative with little loyalty can fight the heir** for the seat, in a duel or at night.
-- **people 13. Who loses a seat and lives flees to [Mirova](../../../wiki/pages/mirova.md).** Some come back years later with foreign fighters, or their children do.
+- **people 13. Who loses a seat and lives flees to [Mirova](../../../wiki/pages/mirova.md).** Some come back years later with foreign fighters, or their children do. The enemy who caught a ruler can send these fighters.
 - **people 14. One person can inherit two towns.** When this ruler dies, the second town often does not want the same heir, most of all when it is far away.
 - **people 15. If no family is left,** the strongest court knight takes the seat. Some towns choose a speaker and live without a lord. Later, some of them ask for a lord again.
 - **people 16. When the people take the seat,** they accept a loyal heir, or the one who led them rules.

@@ -4,7 +4,6 @@
 
 ## People and places
 
-- **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops. Today, a battle counts its prisoners, and the mines get the same number each year.
 - **Others take what stands empty** while the neighbors fight, or take a side because of an old quarrel. Today, only who promised to protect a town comes.
 - **A judgement** starts from [an example](../wiki/pages/crime-and-punishment.md), because no land has a written law. Then three things change it: what the judge needs that day, how rich or known the person is, and chance. When a rich person goes free or a poor one hangs, loyalty to the ruler falls. A death in public makes people afraid, or it starts the next revolt. A person who escapes or is banished becomes a bandit or a hired fighter, or starts a new life far away.
 - **The state of a place.** Seven stats from 1 to 10 show the state of the people today, and events move them. They are never a fixed habit, because no town and no order has a type of character. Today, only the loyalty changes. The others stay as on the first day.
@@ -33,9 +32,6 @@
 
 ## Land, animals and trade
 
-- **Hunters on the roads.** How they choose their prey stands on [Hunters on the roads](../wiki/pages/hunters-on-the-roads.md), and the [rates](rates.csv) say how many people they kill. Few people die, so they change no number of people in a land. They change how people travel: danger on a road makes groups larger and fighters more expensive.
-- **Too little prey.** After a bad harvest, farmers kill the [Pascol](../wiki/pages/pascol.md) near their fields. Then a hungry [Levren](../wiki/pages/levren.md) comes to the road, and about three times as many people die there. A town has two answers. It leaves the Pascol alone, loses some grain, and the road is safe again after a few years. Or it pays fighters to kill the Levren. Then the road is safe at once, but some years later the Pascol eats much more grain.
-- **In the crevices, noise counts.** More caravans on a road bring more attacks. An order that loses its knights loses more caravans.
 - **Water in the Dry Sea.** Clans fight for wells, or walk to Mirova and meet the companies there. A strong melt season or clans that share a place make it better.
 - **Medrenne, the Olmiri, the Sorenai and the free villages** do not eat, move or fight in the scripts yet. When they do, a united Neresol can go into Medrenne.
 - **Wood.** Olmiri take arms against cutters, dukes fight for the last roots, and stilts fall. It gets better when the cutters go to a different edge of the forest.

@@ -40,3 +40,8 @@ Training is a number from 0 to 100. It says how well a person fights, and it cha
 
 - **war 21. A siege.** An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
 - **war 22. The islands of the [Mere](../../../wiki/pages/the-mere.md) are hard to take,** because the rafts belong to the sea people. An army that pays finds more places. The sea people take no money from a ruler who already holds several towns.
+
+## Prisoners
+
+- **war 23. A ruler who is caught goes home for a ransom.** The winner pays the next war with it and rests less, and the loser has no money for a war for some years. But when an heir likes the empty seat, nobody pays. This heir rules, and the prisoner can [come back](../people/rules.md) years later with the fighters of the enemy.
+- **war 24. Farmers have no fixed ransom.** A loyal ruler buys them back, and the people like it. If the ruler does not pay, or if a slave caravan passes first, they go to the mines in the crevices. When the winner takes the town, they go home. This never stops.

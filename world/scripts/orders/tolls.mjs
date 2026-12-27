@@ -7,6 +7,8 @@ const WALK = 12, FEAR = 0.5, COMPARES = 4;
 const STAYS_AT_HOME = 0.3;
 // Without knights, bandits take more carts.
 const NOBODY_GUARDS = 3, ROBBED = 2;
+// An order that lost its knights still has guard houses, but nobody walks with the caravans.
+const NO_KNIGHTS = 0.6;
 // The toll of the guard house where two roads become one, as a part of the toll of both.
 export const HOUSE_TAKES = 0.2;
 const FOOT_COSTS = 120;
@@ -29,8 +31,11 @@ export function firstRoads() {
 
 // Where a ruler put soldiers, the road is not empty, but no order gets the toll.
 export const emptyPart = ({ holds, king }) => king ? 0 : Math.max(0, 1 - sum(Object.values(holds), (share) => share));
-// Rule: orders 2.
-export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * (1 + (NOBODY_GUARDS - 1) * emptyPart(part)) * (year < part.robbedUntil ? ROBBED : 1);
+// In the crevices, animals come to noise. "loud" are the carts of the year before, and "knights" the ones who still guard, both as a part of the first day.
+const noise = ({ group, loud = 1 }) => (group === 'volcanoes' ? 1 : Math.sqrt(loud));
+const alone = (part) => emptyPart(part) + (1 - emptyPart(part)) * NO_KNIGHTS * (1 - Math.min(1, part.knights ?? 1));
+// Rules: orders 2, animals 4.
+export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * noise(part) * (1 + (NOBODY_GUARDS - 1) * alone(part)) * (year < part.robbedUntil ? ROBBED : 1);
 // After a bridge or a ledge falls, all caravans take other roads until it is repaired.
 export const isBroken = (part, year) => year < part.brokenUntil;
 const cost = (part, toll, lost) => WALK + toll * (part.grainToll + part.otherToll) / 2 + FEAR * lost;

@@ -51,7 +51,7 @@ const PEOPLE = {
   'the regent does not leave': (one) => isGreat(one) && `${one.names.child} is grown up, but ${one.names.regent}, who decided in ${one.land} for the child, does not leave. ${one.byDuel ? 'They fight a duel' : 'They fight in the house'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
   'the family ends': (one) => isLord(one) && `${one.names.before}, ${seatName(one.title)}, is dead, and nobody of the family is left. ${one.names.who}, the strongest knight of the court, takes the seat.`,
   'one ruler for two': (one) => `${one.names.who} rules ${one.other}, and now also inherits ${one.land}.`,
-  'somebody comes back': (one) => isGreat(one) && (one.won || one.end === 'dies') && `${one.names.who}, whose family lost ${one.land} ${one.years > 1 ? `${one.years} years` : 'a year'} ago, comes back with foreign fighters. ${one.won ? `${one.names.who} takes the seat. ${loses(one.end, one.names.holds)}` : `Nobody opens the gate, and ${one.names.who} dies.`}`,
+  'somebody comes back': (one) => isGreat(one) && (one.won || one.end === 'dies') && `${one.names.who}, whose family lost ${one.land} ${one.years > 1 ? `${one.years} years` : 'a year'} ago, comes back with ${one.helper ? `the fighters of ${one.helper}` : 'foreign fighters'}. ${one.won ? `${one.names.who} takes the seat. ${loses(one.end, one.names.holds)}` : `Nobody opens the gate, and ${one.names.who} dies.`}`,
   'a marriage': (one) => one.promised === 'love' ? `${one.names.who} of ${one.land} and ${one.names.with} of ${one.other} marry, after years of secret love. The old quarrel becomes smaller.` : one.promised ? `${one.names.who} of ${one.land} marries ${one.names.with} of ${one.other}, as they agreed before.` : one.peace > 1 && one.hate >= 4 && `${one.names.who} of ${one.land} marries ${one.names.with} of ${one.other}, to end the old quarrel.`,
   'a birth comes out': (one) => ({
     'wants the seat': `${one.names.who} learns who the real father is: ${one.names.real} of ${one.other}. Now ${one.names.who} wants the seat there.`,
@@ -226,12 +226,22 @@ const CHANGES = {
   'somebody makes one thing': (one) => `After a great loss, ${one.names.who} of ${one.land} makes ${one.thing}. ${MADE[one.thing]}. ${one.breaks ? 'The person breaks on it' : `${one.names.who} never makes anything again`}.`,
 };
 // Rule: century 2.
-export const TELLS = { ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
+const PRISONERS = {
+  'a ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.city ? 'The city' : 'The family'} pays ${round(one.grams)} grams of Astrel. ${one.other} can pay its next war with it, and ${one.land} has no money for one.`,
+  'nobody pays the ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.names.heir} likes the empty seat and does not pay the ransom. ${one.names.heir} rules now, and ${one.names.who} waits in ${one.other} for a day to come back.`,
+  'prisoners go to the mines': (one) => one.sold >= 100 && `After the battle, ${one.land} sells ${one.sold === 200 ? 'two hundred' : `about ${round(one.sold)}`} farmers of ${one.other}. ${one.first ? `A slave caravan comes before the ransom of ${one.other} does` : `The ruler of ${one.other} pays nothing for them`}, so they walk to the mines in the crevices.`,
+};
+const ANIMALS = {
+  'hunters come to the road': (one) => `After the bad harvest, the farmers of ${one.land} kill the Pascol near their fields. Now the Levren finds no prey, comes to the road, and kills people who walk alone. ${one.kills ? `${one.land} pays fighters to kill the Levren, and the road is safe again.` : `${one.land} leaves the last Pascol alone and loses some grain. After a few years, the Levren goes back to its prey.`}`,
+  'too many Pascol': (one) => `Nothing hunts the Pascol near ${one.land} anymore, because the town paid fighters to kill the Levren. Now large herds eat the grain in the fields.`,
+};
+export const TELLS = { ...PRISONERS, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 25, 'too many Pascol': 25 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
-const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
+// A ruler whom nobody buys back can return years later, so the reader must know it.
+const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');
 
 export const TOLD = {
   rising: ({ land, ruler, how, dead, next }) => `The hungry people of ${land} rise against ${ruler || 'the council'}. ${{ 'gives in': 'The stores open, and they go home.', 'beats them': `The guards kill ${round(dead)} of them, and the leaders hang in public.`, falls: `${round(dead)} people die${next ? `. ${ruler} ${next.end}. ${newRuler(next)}` : ', and somebody else decides now.'}` }[how]}`,

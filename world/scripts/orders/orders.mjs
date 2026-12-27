@@ -17,7 +17,7 @@ import { change, isAlive, newPerson } from '../people/people.mjs';
 import { way } from '../shared/roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
-import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf } from './tolls.mjs';
+import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
 import { rule } from '../war/war.mjs';
 
@@ -33,6 +33,8 @@ const TRADITION = 4;
 const usualRecruits = ({ first }) => Math.max(first * LEAVE_OR_DIE, Math.min(TRADITION, first * LEAVE_OR_DIE));
 const QUAKE = rate('Earthquake that closes Zengalz') / 100;
 const DAYS = 400, REPAIR = 6000;
+// Also an empty road makes some noise: the smallest part of the usual carts that the animals hear.
+const QUIET = 0.3;
 // The pay of a knight of Nagarast, in grams of Astrel.
 const POOREST = 20;
 
@@ -63,6 +65,12 @@ function count(food, luck) {
     if (part.closed) for (const [name, share] of Object.entries(part.holds)) orders.all[name].coins -= REPAIR * share;
   }
   const gives = tolls(roads, { arrives: food.arrives, bandits, year });
+  // What the animals of the crevices hear and meet in the next year.
+  const carts = traffic(roads, { arrives: food.arrives, bandits, year });
+  for (const [part, { grain, other }] of carts) {
+    part.loud = Math.max(QUIET, (grain + other) / (part.grain + part.other || 1));
+    part.knights = part.king ? 1 : sum(Object.entries(part.holds), ([name, share]) => share * Math.min(1, orders.all[name].knights / orders.all[name].first)) / (1 - emptyPart(part) || 1);
+  }
   for (const order of Object.values(orders.all)) {
     Object.assign(order, money(order, roads, gives));
     // Two halls do not collect the same toll two times.

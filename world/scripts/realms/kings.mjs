@@ -13,6 +13,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { rate as rateAim, towns } from '../war/target.mjs';
 import { attack, rule } from '../war/war.mjs';
+import { caughtIn, prisoners } from '../war/prisoners.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -115,6 +116,7 @@ function goes(food, realm, luck, tell) {
   feel(food, lord, aim.town, 1);
   for (const { name, region } of lands) if (end.won && region === home.region && name !== lord) feel(food, lord, name, 0.3);
   tell({ what: 'a realm grows', land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: lost[0] + lost[1], from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
+  if (end.fight) prisoners(food, caughtIn(end.fight), end.won, luck, tell);
 }
 
 // Behind the walls stand the people of the town, its protector, and the ruler who holds it.

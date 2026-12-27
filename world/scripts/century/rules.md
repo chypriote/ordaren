@@ -19,6 +19,8 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Orders that want land | Foot soldiers, a taken town, an order that splits | The other orders and the lords stand together | orders 8, orders 9, orders 15 |
 | Death of a ruler | Heirs who fight, duels, a realm that breaks | A clear heir whom people fear or love | people 11, people 12, people 14, realms 8 |
 | Danger on a road | Caravans change their road, one order becomes poor and another one rich | More guards | orders 1, orders 2 |
+| People killed the prey near their fields | Hungry hunters on the road, fewer carts, later herds that eat the grain | The town leaves the prey alone | animals 1, animals 2 |
+| A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
 | Old quarrels | Revenge, broken alliances | Time, a marriage | people 5, war 2, war 3 |
 | Secrets | A new sword, a wizard who dies, a hunt for the druids | The person dies or stays silent | magic 3, magic 10, magic 11, people 17 |
 | Magic | Somebody goes through all five flows, an open school, an old room or book. The magic that stays in the ground helps a stack to call a beast | The orders and the cabal of priests, who want to keep it secret | magic 1, magic 4, magic 6, magic 8 |
