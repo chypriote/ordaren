@@ -42,6 +42,8 @@ Four things stay: the big shapes of the land, how magic works, the past, and the
 - **6 to 8 big turns,** and about 25 smaller stories. Most events are small and stay in one place, so that the large ones stand out.
 - **A huge beast walks** in 2 or 3 of 100 centuries.
 - **Somebody wears a crown at the Mere** in about 40 of 100 centuries.
+- **A great sickness** comes about once in a century. Some centuries have none, and some have two or three.
+- **The walk to the giant** is very rare: tens of thousands of people walk in about 4 of 100 centuries.
 - **A calm start.** The stores are full on the first day, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
 
 ## Stats
@@ -159,6 +161,15 @@ How the hunters choose their prey stands in the wiki, on the page [Hunters on th
 - **A town has two answers.** It leaves the Pascol alone, loses some grain, and the road is safe again after a few years. Or it pays fighters to kill the Levren. Then the road is safe at once, but some years later the Pascol eats much more grain.
 - **In the crevices, noise counts.** More caravans on a road bring more attacks. An order that loses its knights loses more caravans.
 
+## Streets
+
+The wiki says what the [streets](../wiki/pages/how-people-build-their-houses.md#streets) look like on the first day. The same rule counts for each street that comes later, and [streets.mjs](streets.mjs) decides it.
+
+- **A new street is beaten earth,** also in a rich town.
+- **Stone comes only with a harbour, a bridge or a castle.** It lies on the loading place on firm ground, at the ends of the bridge and in the yard, because heavy loads break the ground there.
+- **Planks** lie where the ground is always wet, as near the [Mere](../wiki/pages/the-mere.md).
+- **Small lava stones** lie on steep streets in Neresol. They cost nothing, and they stop the rain from washing the street away.
+
 ## War
 
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
@@ -230,13 +241,19 @@ The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs]
 - **A new great sword** needs an apprentice of the druids who tells how it is made. A leader who asks for the wood of the dying tree of [Umbraprim](../wiki/pages/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest. After that, all orders hunt the druids.
 - **A famous sword** goes from hand to hand, in a duel or at night.
 
-## Faith
+## Faith and sickness
 
-- **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them.
-- **The walk to the giant.** After hunger, war or sickness, people of the far face walk to the front face to pray to the giant.
+The script [faith.mjs](faith.mjs) counts who believes what in each town, and decides what monks and believers do. The script [sickness.mjs](sickness.mjs) decides when a sickness comes.
+
+- **A faith needs generations.** It goes to the nearest towns with the caravans. Hunger, a monk who shares bread or a monk who dies for others makes it faster.
+- **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them. The ruler gives in, the ruler hangs the monk and the faith grows, or the ruler falls. After such a fall, the believers can rule the town. It works for about one generation, and then they ask too much.
+- **The peace of a temple.** A ruler who takes a person out of it by force loses the believers of that faith, in all own towns.
+- **A disaster is a judgement.** After an earthquake, a loyal ruler repairs the houses and is loved. Another one hides, and more people walk over hot stones.
+- **The walk to the giant.** After a very hard hunger or a great sickness, people of the far face can walk to the front face to pray to the giant. This is a big turn, so it is very rare.
 - **They can bring a sickness.** Then Varagne and Tranelle hate each other for years: the trade from west to east stops, or metal becomes much more expensive.
 - **Two new faiths can begin.** One comes only after a beast has eaten a stack of stones: people give up magic and throw their stones away. They are right, and do not know it. The other comes only after [Ur](../wiki/pages/ur.md) has lost a leg: people go to the place where the leg lies, because there is no sound at all. They venerate the silence, not the beast.
-- **Dark cults** grow after hunger or a beast.
+- **Dark cults** grow after hunger or a beast, in a town that does not love its ruler. They are secret for about 20 years. When people find one, they sometimes also hang innocent people.
+- **A sickness walks from inn to inn.** It comes from chance alone. A clever ruler closes the gate in time. About 8 to 25 years later, there are more fields than hands, and the farmers ask for more.
 
 ## Huge beasts
 
