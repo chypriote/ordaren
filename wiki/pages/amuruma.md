@@ -17,6 +17,7 @@ aliases: ["Amuruma"]
 
 Its heat bends the light, so you see it far away when it is near. It looks small on the horizon, doubled and upside down in the hot air, while its shadow and its footprints are already around you.
 
+- **Size:** About 50 m long and 20 m high.
 - **Where it lives:** In the [Dry Sea](the-dry-sea.md), far south of [Porsenza](porsenza.md). No village stands there, and nobody knows why.
 - **What magic did to it:** Its body became a furnace of stored magic. The heat bends the light for a hundred paces.
 - **How it fails:** It cannot cool itself. The effect becomes stronger as the body fails: the nearer it is to death, the farther away it looks.
