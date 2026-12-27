@@ -125,3 +125,13 @@ export function ladder(x, z0, z1, F, c = '#5b4630') {
   for (const s of [-.4, .4]) rod([x + s, 0, z0], [x + s, F + .5, z1], .07, C(c));
   for (let y = .5; y < F; y += .55) { const z = z0 + (z1 - z0) * y / (F + .5); rod([x - .4, y, z], [x + .4, y, z], .045, C(c)) }
 }
+// makes another model of the same house: other proportions, mirrored, moved so that its ground is in the middle again
+export function vary(G, [sx, sy, sz], mirror, dx, dz) {
+  if (mirror) sx = -sx;
+  for (const m of G.children) {
+    const g = m.geometry, p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3();
+    for (let i = 0; i < p.count; i++) { p.setXYZ(i, p.getX(i) * sx + dx, p.getY(i) * sy, p.getZ(i) * sz + dz); v.set(n.getX(i) / sx, n.getY(i) / sy, n.getZ(i) / sz).normalize(); n.setXYZ(i, v.x, v.y, v.z) }
+    if (mirror) for (const a of [p, n, g.attributes.uv]) for (let i = 0; i < a.count; i += 3) for (let c = 0; c < a.itemSize; c++) { const j = (i + 1) * a.itemSize + c, k = (i + 2) * a.itemSize + c, t = a.array[j]; a.array[j] = a.array[k]; a.array[k] = t }
+  }
+  return G;
+}

@@ -1,47 +1,47 @@
-// PROTOTYPE, never on main. Every variation is a proposal.
+// PROTOTYPE, never on main. The first model of each class of house; models.js makes the other three.
 // Each house: n (name), s (size), y (cause), w and d (ground it needs: along the street, away from it), often (how many of 20), f (the model; its front looks to +z)
 import { P, M, C, on, box, quad, gable, shed, cyl, ball, rod, vault, mound, hip, parts2, dome, disc, arch, door, win, person, stilts, ladder, rnd } from './kit.js';
 
 export const F = 12; // floor on the water, metres above the mud
-const rail = (x0, z0, x1, z1, y, c = '#7a5f40') => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(L / 1.8); for (let i = 0; i <= n; i++) { const t = i / n; rod([x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, y + .9, z0 + (z1 - z0) * t], .045, C(c)) } rod([x0, y + .9, z0], [x1, y + .9, z1], .05, C(c)) };
-const stack = (x, z, m, n = 7) => { for (let i = 0; i < n; i++) rod([x, .25 + (i > 3 ? .42 : 0), z + (i % 4) * .52], [x + 2.6, .25 + (i > 3 ? .42 : 0), z + (i % 4) * .52], .23, m) };
+export const rail = (x0, z0, x1, z1, y, c = '#7a5f40') => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(L / 1.8); for (let i = 0; i <= n; i++) { const t = i / n; rod([x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, y + .9, z0 + (z1 - z0) * t], .045, C(c)) } rod([x0, y + .9, z0], [x1, y + .9, z1], .05, C(c)) };
+export const stack = (x, z, m, n = 7) => { for (let i = 0; i < n; i++) rod([x, .25 + (i > 3 ? .42 : 0), z + (i % 4) * .52], [x + 2.6, .25 + (i > 3 ? .42 : 0), z + (i % 4) * .52], .23, m) };
 
 // ---------- materials
-const pile = M('bark', '#6b523a'), deck = M('plank', '#8a6a48'), plank = M('plank', '#6f5337'), fresh = M('plank', '#b08a5a'), reed = M('thatch', '#a9a78c'), reedNew = M('thatch', '#b9b487'), leafW = M('leaf', '#a9c0a8');
-const brick = M('brick', '#a2583c'), mud = M('earth', '#a98561'), rush = M('thatch', '#a08a58'), leafD = M('leaf', '#d98a55');
-const earth = M('earth', '#c79f63'), straw = M('thatch', '#b89a55'), leafV = M('leaf', '#8fae62'), well = M('stone', '#a59a88');
-const lava = M('stone', '#4a4644'), gold = M('thatch', '#d0ac58'), beam = C('#7a5a38'), tile = M('tile', '#c8683a'), plaster = M('plaster', '#e3d3b4'), leafN = M('leaf', '#e39a4a');
-const log = M('log', '#74583c'), turf = M('turf', '#76803f'), logEnd = C('#8a6a48'), smoke = M('plank', '#5e4933');
-const pale = M('block', '#dcc9a4'), cloth = C('#8f3a4a'), mat = M('mat', '#a7a878'), hoop = C('#8d9468'), leafM = M('leaf', '#c8707c');
-const grey = M('stone', '#8d8f90'), slab = M('slab', '#6c7076'), leafS = M('leaf', '#b9c2c9');
-const bark = M('bark', '#7b5f41'), oldBark = M('bark', '#94795a'), white = M('bark', '#e4e2d8'), moss = M('thatch', '#5f6f4a'), floorO = M('plank', '#8d6e4b'), rope = C('#c9b48a'), glow = new (C('#fff').constructor)({ color: '#ffcf7a', emissive: '#b87a20' }), fire = new glow.constructor({ color: '#f08a3c', emissive: '#a8420c' });
-const salt = M('block', '#efe9e2'), blown = M('plaster', '#e3dbd0'), dark = C('#4a3b30');
+export const pile = M('bark', '#6b523a'), deck = M('plank', '#8a6a48'), plank = M('plank', '#6f5337'), fresh = M('plank', '#b08a5a'), reed = M('thatch', '#a9a78c'), reedNew = M('thatch', '#b9b487'), leafW = M('leaf', '#a9c0a8');
+export const brick = M('brick', '#a2583c'), mud = M('earth', '#a98561'), rush = M('thatch', '#a08a58'), leafD = M('leaf', '#d98a55');
+export const earth = M('earth', '#c79f63'), straw = M('thatch', '#b89a55'), leafV = M('leaf', '#8fae62'), well = M('stone', '#a59a88');
+export const lava = M('stone', '#4a4644'), gold = M('thatch', '#d0ac58'), beam = C('#7a5a38'), tile = M('tile', '#c8683a'), plaster = M('plaster', '#e3d3b4'), leafN = M('leaf', '#e39a4a');
+export const log = M('log', '#74583c'), turf = M('turf', '#76803f'), logEnd = C('#8a6a48'), smoke = M('plank', '#5e4933');
+export const pale = M('block', '#dcc9a4'), cloth = C('#8f3a4a'), mat = M('mat', '#a7a878'), hoop = C('#8d9468'), leafM = M('leaf', '#c8707c');
+export const grey = M('stone', '#8d8f90'), slab = M('slab', '#6c7076'), leafS = M('leaf', '#b9c2c9');
+export const bark = M('bark', '#7b5f41'), oldBark = M('bark', '#94795a'), white = M('bark', '#e4e2d8'), moss = M('thatch', '#5f6f4a'), floorO = M('plank', '#8d6e4b'), rope = C('#c9b48a'), glow = new (C('#fff').constructor)({ color: '#ffcf7a', emissive: '#b87a20' }), fire = new glow.constructor({ color: '#f08a3c', emissive: '#a8420c' });
+export const salt = M('block', '#efe9e2'), blown = M('plaster', '#e3dbd0'), dark = C('#4a3b30');
 
 // ---------- shared shapes
 // low reed roof, with poles on it against the wind
-const lowRoof = (w, d, x, y, z, ry = 0, m = reed, wall = plank) => on(x, 0, z, ry, () => { const k = .4, o = .8, h = k * w / 2; gable(w, d, h, m, wall, 0, y, 0, o, .28); for (const s of [-1, 1]) for (const q of [.35, .85]) rod([s * w / 2 * q * 1.15, y + h - k * w / 2 * q * 1.15 + .34, -d / 2 - o - .2], [s * w / 2 * q * 1.15, y + h - k * w / 2 * q * 1.15 + .34, d / 2 + o + .2], .06, beam) });
+export const lowRoof = (w, d, x, y, z, ry = 0, m = reed, wall = plank) => on(x, 0, z, ry, () => { const k = .4, o = .8, h = k * w / 2; gable(w, d, h, m, wall, 0, y, 0, o, .28); for (const s of [-1, 1]) for (const q of [.35, .85]) rod([s * w / 2 * q * 1.15, y + h - k * w / 2 * q * 1.15 + .34, -d / 2 - o - .2], [s * w / 2 * q * 1.15, y + h - k * w / 2 * q * 1.15 + .34, d / 2 + o + .2], .06, beam) });
 // lava walls with a flat roof: loose beams, straw on them, and poles that hold the straw
-const flatHut = (w, d, h, dy = 0, st = gold) => { box(w, h, d, lava); const n = Math.round(d / 1.1), y = h + .1 + dy; for (let i = 0; i <= n; i++) { const z = -d / 2 + .25 + i * (d - .5) / n; rod([-w / 2 - .9, y, z], [w / 2 + .9, y, z], .1, beam) } box(w + .9, .12, d + .7, earth, 0, y + .06); box(w + 1, .22, d + .8, st, 0, y + .17); for (const x of [-w / 2 + .3, 0, w / 2 - .3]) rod([x, y + .42, -d / 2 - .6], [x, y + .42, d / 2 + .6], .06, beam) };
-const stone2 = (w, h, d, roofH, m, r, o = .5) => { box(w, h, d, m); gable(w, d, roofH, r, m, 0, h, 0, o, .22) };
-const wing = (L, x, z, ry, h = 2.8, r = straw) => on(x, 0, z, ry, () => { box(4, h, L, earth); gable(4, L, 1.9, r, earth, 0, h, 0, .5) });
-const posts = (w, d, h) => { const n = Math.round(d / 5); for (let i = 1; i < n; i++) for (const s of [-1, 1]) box(.42, h, .42, logEnd, s * (w / 2 + .1), 0, -d / 2 + i * d / n) };
-const logHall = (w, d, h, rh, holes) => { posts(w, d, h); box(w, h, d, log); gable(w, d, rh, turf, log, 0, h, 0, .7, .4); for (const z of holes) box(1, .7, 1, smoke, 0, h + rh + .1, z); for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) for (let i = 0; i < Math.floor(h / .45); i++) rod([x, .25 + i * .45, z - .5], [x, .25 + i * .45, z + .5], .2, logEnd) };
-const flat = (w, h, d, x, y, z, m = pale) => { box(w, h, d, m, x, y, z); for (const s of [-1, 1]) { box(w, .7, .35, m, x, y + h, z + s * (d / 2 - .18)); box(.35, .7, d, m, x + s * (w / 2 - .18), y + h, z) } };
-const awning = (x, y, z, w, d, h = 2.2) => { for (const a of [-1, 1]) for (const b of [-1, 1]) rod([x + a * w / 2, y, z + b * d / 2], [x + a * w / 2, y + h, z + b * d / 2], .06, beam); quad([[x - w / 2 - .2, y + h, z + d / 2 + .2], [x + w / 2 + .2, y + h, z + d / 2 + .2], [x + w / 2 + .2, y + h, z - d / 2 - .2], [x - w / 2 - .2, y + h, z - d / 2 - .2]], cloth) };
-const steps = (n, x, z, m, w = 1.1, rise = .4) => { for (let i = 0; i < n; i++) box(w, rise * (i + 1), .5, m, x, 0, z - i * .5) };
-const reedHut = (r, L, z = 0, ends = [1, 0]) => { vault(r, L, mat, 0, z, 0, ends); const n = Math.max(2, Math.round(L / 2)); for (let i = 0; i <= n; i++) arch(r + .03, .06, hoop, 0, 0, z - L / 2 + i * L / n) };
-const tower = (w, h, d, rh, o = {}) => { box(w, h, d, grey); gable(w, d, rh, slab, grey, 0, h, 0, .22, .25); box(.9, h + rh + 1, .9, grey, w / 2 - .8, 0, -d / 4) };
-const roundHouse = (r, y, x = 0, z = 0, h = 2.1, m = bark, roof = moss, e = 1.45) => { cyl(r, r * .96, h, m, x, y, z, 26); cyl(.3, r * e, r * .75, roof, x, y + h - .15, z, 26, true); cyl(.4, .6, .5, m, x, y + h + r * .75 - .35, z, 12); disc(r * .3, glow, x, y + h * .5, z + r + .02); disc(r * .17, glow, x + r * .82, y + h * .6, z + r * .62, .93) };
-const disk = (r, y, x = 0, z = 0) => { cyl(r, r - .15, .3, floorO, x, y - .3, z, 30); for (let i = 0; i < 24; i++) { const a = -P * .55 + i / 23 * Math.PI * 1.55; rod([x + (r - .15) * Math.cos(a), y, z + (r - .15) * Math.sin(a)], [x + (r - .15) * Math.cos(a), y + .75, z + (r - .15) * Math.sin(a)], .035, rope) } };
-const tie = (x, y, z, up = 8) => rod([x, y, z], [x * .35, y + up, -4.2], .05, rope);
-const brace = (x, y, z, dy = 4) => rod([x * .5, y - dy, -4.6], [x, y - .3, z], .24, white);
-const saltDoor = (x, z) => { box(2.4, .05, 2.4, C('#8f857a'), x, 0, z + 1.2); for (const q of [-1.35, 1.35]) box(.45, .5, 2.5, salt, x + q, 0, z + 1.25); door(x, z + .02, 0, 0, 1.05, 1.15, '#4a3b30') };
+export const flatHut = (w, d, h, dy = 0, st = gold) => { box(w, h, d, lava); const n = Math.round(d / 1.1), y = h + .1 + dy; for (let i = 0; i <= n; i++) { const z = -d / 2 + .25 + i * (d - .5) / n; rod([-w / 2 - .9, y, z], [w / 2 + .9, y, z], .1, beam) } box(w + .9, .12, d + .7, earth, 0, y + .06); box(w + 1, .22, d + .8, st, 0, y + .17); for (const x of [-w / 2 + .3, 0, w / 2 - .3]) rod([x, y + .42, -d / 2 - .6], [x, y + .42, d / 2 + .6], .06, beam) };
+export const stone2 = (w, h, d, roofH, m, r, o = .5) => { box(w, h, d, m); gable(w, d, roofH, r, m, 0, h, 0, o, .22) };
+export const wing = (L, x, z, ry, h = 2.8, r = straw) => on(x, 0, z, ry, () => { box(4, h, L, earth); gable(4, L, 1.9, r, earth, 0, h, 0, .5) });
+export const posts = (w, d, h) => { const n = Math.round(d / 5); for (let i = 1; i < n; i++) for (const s of [-1, 1]) box(.42, h, .42, logEnd, s * (w / 2 + .1), 0, -d / 2 + i * d / n) };
+export const logHall = (w, d, h, rh, holes) => { posts(w, d, h); box(w, h, d, log); gable(w, d, rh, turf, log, 0, h, 0, .7, .4); for (const z of holes) box(1, .7, 1, smoke, 0, h + rh + .1, z); for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) for (let i = 0; i < Math.floor(h / .45); i++) rod([x, .25 + i * .45, z - .5], [x, .25 + i * .45, z + .5], .2, logEnd) };
+export const flat = (w, h, d, x, y, z, m = pale) => { box(w, h, d, m, x, y, z); for (const s of [-1, 1]) { box(w, .7, .35, m, x, y + h, z + s * (d / 2 - .18)); box(.35, .7, d, m, x + s * (w / 2 - .18), y + h, z) } };
+export const awning = (x, y, z, w, d, h = 2.2) => { for (const a of [-1, 1]) for (const b of [-1, 1]) rod([x + a * w / 2, y, z + b * d / 2], [x + a * w / 2, y + h, z + b * d / 2], .06, beam); quad([[x - w / 2 - .2, y + h, z + d / 2 + .2], [x + w / 2 + .2, y + h, z + d / 2 + .2], [x + w / 2 + .2, y + h, z - d / 2 - .2], [x - w / 2 - .2, y + h, z - d / 2 - .2]], cloth) };
+export const steps = (n, x, z, m, w = 1.1, rise = .4) => { for (let i = 0; i < n; i++) box(w, rise * (i + 1), .5, m, x, 0, z - i * .5) };
+export const reedHut = (r, L, z = 0, ends = [1, 0]) => { vault(r, L, mat, 0, z, 0, ends); const n = Math.max(2, Math.round(L / 2)); for (let i = 0; i <= n; i++) arch(r + .03, .06, hoop, 0, 0, z - L / 2 + i * L / n) };
+export const tower = (w, h, d, rh, o = {}) => { box(w, h, d, grey); gable(w, d, rh, slab, grey, 0, h, 0, .22, .25); box(.9, h + rh + 1, .9, grey, w / 2 - .8, 0, -d / 4) };
+export const roundHouse = (r, y, x = 0, z = 0, h = 2.1, m = bark, roof = moss, e = 1.45) => { cyl(r, r * .96, h, m, x, y, z, 26); cyl(.3, r * e, r * .75, roof, x, y + h - .15, z, 26, true); cyl(.4, .6, .5, m, x, y + h + r * .75 - .35, z, 12); disc(r * .3, glow, x, y + h * .5, z + r + .02); disc(r * .17, glow, x + r * .82, y + h * .6, z + r * .62, .93) };
+export const disk = (r, y, x = 0, z = 0) => { cyl(r, r - .15, .3, floorO, x, y - .3, z, 30); for (let i = 0; i < 24; i++) { const a = -P * .55 + i / 23 * Math.PI * 1.55; rod([x + (r - .15) * Math.cos(a), y, z + (r - .15) * Math.sin(a)], [x + (r - .15) * Math.cos(a), y + .75, z + (r - .15) * Math.sin(a)], .035, rope) } };
+export const tie = (x, y, z, up = 8) => rod([x, y, z], [x * .35, y + up, -4.2], .05, rope);
+export const brace = (x, y, z, dy = 4) => rod([x * .5, y - dy, -4.6], [x, y - .3, z], .24, white);
+export const saltDoor = (x, z) => { box(2.4, .05, 2.4, C('#8f857a'), x, 0, z + 1.2); for (const q of [-1.35, 1.35]) box(.45, .5, 2.5, salt, x + q, 0, z + 1.25); door(x, z + .02, 0, 0, 1.05, 1.15, '#4a3b30') };
 
-const rim = M('stone', '#93776a'), rimCut = M('block', '#a58a7a'), rock = M('stone', '#a08a78'), rockSlab = M('slab', '#8b8078'), cliff = M('plaster', '#8f7f70'), linen = C('#e9e2cc');
-const skin = M('plaster', '#94714f'), skin2 = M('plaster', '#a98a68'), grassMat = M('mat', '#b3a566'), thorn = C('#8f8b80'), moundM = M('earth', '#9a6a48');
-const cart = (x, z, ry = .2) => on(x, 0, z, ry, () => { box(1.3, .4, 2.2, deck, 0, .6, 0); for (const x of [-.75, .75]) on(x, .62, 0, 0, () => { for (let i = 0; i < 8; i++) { const a = i / 4 * Math.PI, b = (i + 1) / 4 * Math.PI; rod([0, .6 * Math.cos(a), .6 * Math.sin(a)], [0, .6 * Math.cos(b), .6 * Math.sin(b)], .06, beam) } }); for (const x of [-.45, .45]) rod([x, .7, 1], [x, .3, 2.8], .05, beam) });
-const tent = (w, d, h = 2.3, m = skin) => { const e = .7; for (const s of [-1, 1]) quad([[s * w / 2, 0, -d / 2], [s * w / 2, 0, d / 2], [s * (w / 2 - .15), e, d / 2], [s * (w / 2 - .15), e, -d / 2]], m); gable(w - .3, d, h - e, m, m, 0, e, 0, .12, .05); for (const s of [-1, 1]) { quad([[-w / 2, 0, s * (d / 2 - .02)], [w / 2, 0, s * (d / 2 - .02)], [w / 2 - .15, e, s * (d / 2 - .02)], [-w / 2 + .15, e, s * (d / 2 - .02)]], m); for (const q of [-1, 1]) rod([q * (w / 2 - .1), .5, s * d / 2], [-q * .35, h + .5, s * d / 2], .06, thorn) } for (const s of [-1, 1]) for (const z of [-d / 3, d / 3]) { rod([s * (w / 2 - .15), e, z], [s * (w / 2 + 1), .1, z], .03, rope); ball(.2, C('#8a8478'), s * (w / 2 + 1.05), .1, z) } };
-const flap = z => { quad([[-.5, 0, z], [.5, 0, z], [.35, 1.55, z], [-.35, 1.55, z]], C('#33261b')) };
+export const rim = M('stone', '#93776a'), rimCut = M('block', '#a58a7a'), rock = M('stone', '#a08a78'), rockSlab = M('slab', '#8b8078'), cliff = M('plaster', '#8f7f70'), linen = C('#e9e2cc');
+export const skin = M('plaster', '#94714f'), skin2 = M('plaster', '#a98a68'), grassMat = M('mat', '#b3a566'), thorn = C('#8f8b80'), moundM = M('earth', '#9a6a48');
+export const cart = (x, z, ry = .2) => on(x, 0, z, ry, () => { box(1.3, .4, 2.2, deck, 0, .6, 0); for (const x of [-.75, .75]) on(x, .62, 0, 0, () => { for (let i = 0; i < 8; i++) { const a = i / 4 * Math.PI, b = (i + 1) / 4 * Math.PI; rod([0, .6 * Math.cos(a), .6 * Math.sin(a)], [0, .6 * Math.cos(b), .6 * Math.sin(b)], .06, beam) } }); for (const x of [-.45, .45]) rod([x, .7, 1], [x, .3, 2.8], .05, beam) });
+export const tent = (w, d, h = 2.3, m = skin) => { const e = .7; for (const s of [-1, 1]) quad([[s * w / 2, 0, -d / 2], [s * w / 2, 0, d / 2], [s * (w / 2 - .15), e, d / 2], [s * (w / 2 - .15), e, -d / 2]], m); gable(w - .3, d, h - e, m, m, 0, e, 0, .12, .05); for (const s of [-1, 1]) { quad([[-w / 2, 0, s * (d / 2 - .02)], [w / 2, 0, s * (d / 2 - .02)], [w / 2 - .15, e, s * (d / 2 - .02)], [-w / 2 + .15, e, s * (d / 2 - .02)]], m); for (const q of [-1, 1]) rod([q * (w / 2 - .1), .5, s * d / 2], [-q * .35, h + .5, s * d / 2], .06, thorn) } for (const s of [-1, 1]) for (const z of [-d / 3, d / 3]) { rod([s * (w / 2 - .15), e, z], [s * (w / 2 + 1), .1, z], .03, rope); ball(.2, C('#8a8478'), s * (w / 2 + 1.05), .1, z) } };
+export const flap = z => { quad([[-.5, 0, z], [.5, 0, z], [.35, 1.55, z], [-.35, 1.55, z]], C('#33261b')) };
 
 export const lands = [
 { k: 'water', t: 'Tranelle, on the water', m: 'Planks and a low reed roof, on stilts', g: '#8a7a63', gk: 'earth', hood: 'water', c: '#8d9a83', v: [

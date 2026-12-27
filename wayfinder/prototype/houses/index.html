@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Houses of Ordaren, test</title>
-<meta name="claude:search" content="A 3D test page with five variations of the house of each land of Ordaren, a fantasy world: square, rectangular, L-shaped, T-shaped and round, with some rich houses in different heights. Choose a land, see its houses side by side with size and reason, or mixed in one village, and look at them from above.">
+<meta name="claude:search" content="A 3D test page with five variations of the house of each land of Ordaren, a fantasy world: square, rectangular, L-shaped, T-shaped and round, with some rich houses in different heights. Each house has four models. Choose a land, see its houses side by side with size and reason, see the four models of one house, or all mixed in one village.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14201f);--ink:light-dark(#152322,#e8efec);--soft:light-dark(#4c5f5d,#a9bcb8);--line:light-dark(#d3dedc,#2c3d3b);--on:light-dark(#14504f,#8fd3c8);--onink:light-dark(#fff,#0c1a19)}
@@ -20,16 +20,16 @@ nav{display:flex;gap:6px;overflow-x:auto;padding:8px 20px 12px}nav button{flex:n
 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 li button{width:100%;height:100%;border:0;border-radius:0;border-left:1px solid var(--line);text-align:left;padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
 li:first-child button{border-left:0}li button:hover{background:color-mix(in srgb,var(--on) 10%,transparent)}
-li b{font-size:18px;line-height:1.2}li i{font-style:normal;color:var(--soft)}
+li button[aria-pressed=true]{background:var(--on);color:var(--onink)}li button[aria-pressed=true] i{color:inherit}li b{font-size:18px;line-height:1.2}li i{font-style:normal;color:var(--soft)}
 footer{padding:0 20px 10px;color:var(--soft)}
 @media(max-width:900px){body{height:auto;grid-template-rows:auto auto 56vh auto}ol{grid-template-columns:1fr}li button{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
-<header><div><h1 id="land">Houses of Ordaren</h1><p id="mat">Five variations of each house (proposal)</p></div>
+<header><div><h1 id="land">Houses of Ordaren</h1><p id="mat">Five houses of each land, four models of each</p></div>
 <div id="mode"><button id="m5" aria-pressed="true">Five houses</button><button id="mv" aria-pressed="false">A village</button><button id="top">From above</button></div></header>
 <nav id="lands" aria-label="Lands"></nav>
 <div id="view"><div id="wait">The models load</div></div>
-<div><ol id="list"></ol><footer>Rough test models. All variations are proposals. Drag to turn, scroll to zoom, choose a house to go near it. Some rich houses stand there in two or three heights: a, b and c.</footer></div>
+<div><ol id="list"></ol><footer>Rough test models. Choose a house to see its four models, A to D. A village draws from all of them. Drag to turn, scroll to zoom. Some rich houses have two or three heights: a, b and c.</footer></div>
 <script type="module" src="view.js"></script>
 </body></html>
