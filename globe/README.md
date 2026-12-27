@@ -1,15 +1,28 @@
 # Globe of Ordaren
 To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
-## Check a road or a place
+## Check roads, places, villages and paths
 
-`python check.py Colsass` says if the position of a place makes sense, and `python check.py Campouvre Maigel` does the same for the road between two places. It needs numpy and Pillow, and takes a few seconds. Run it before and after you move a road or a town.
+`check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, scipy and Pillow. Run it before and after you move a road, a town or a village.
+
+| Command | What it checks | Time |
+|---|---|---|
+| `python check.py Colsass` | One place | seconds |
+| `python check.py Campouvre Maigel` | The road between two places | seconds |
+| `python check.py towns` | All towns and strongholds | seconds |
+| `python check.py missing` | Each town with each other town: is a road missing? | 1 minute |
+| `python check.py roads` | All cart roads, and roads that lie on top of each other | 1 minute |
+| `python check.py villages` | All villages and camps | seconds |
+| `python check.py paths` | All footpaths | seconds |
 
 - `!` means that a better line exists, or that two facts of the globe do not agree. `?` means that the position is unusual and needs a reason. Read the pages of the wiki before you change something: some roads are long and empty on purpose.
-- A road gets a finding when it has 300 km or more without a village and another line has clearly more villages, when it climbs a ridge, or when it lies in open water.
-- A place gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
+- **A place** gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
+- **A road** gets a finding when it has 300 km or more without a village and another line has clearly more villages, when it climbs a ridge, or when it lies in open water.
+- **A road is missing** when two towns are at most 1,900 km from each other, a good line exists between them, and the way of today is 1.4 times as long or longer. A line is not good when it crosses water, a ridge or the crevices, or when it has 300 km without a village.
+- **A village** gets a finding when it stands less than 8 km from a cart road, when no path comes to it, when it is more than 400 km from a road, or when it has no water or no food. Food is good soil or river mud for a farm village, the shore for a shore village, trees for a wood village, and hills for a hill village. The script does not judge the wells and the paths of the Sorenai, because they hide them.
+- **A path** gets a finding when it copies a road or another path, when it ends in the wild, when it goes over open water, or when it goes around too much.
 - The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
-- It does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge small paths, wooden roads and water ways.
+- The script does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge the lines of small paths, wooden roads and water ways.
 
 ## Build it again
 

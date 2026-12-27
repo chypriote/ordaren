@@ -1,14 +1,24 @@
 """Says if the position of a place, or of a road between two places, makes sense.
 
-    python globe/check.py Colsass
-    python globe/check.py Campouvre Maigel
+    python globe/check.py Colsass               one place
+    python globe/check.py Campouvre Maigel      the road between two places
+    python globe/check.py towns                 all towns and strongholds
+    python globe/check.py missing               each town with each other town: is a road missing?
+    python globe/check.py roads                 all roads, and roads that lie on top of each other
+    python globe/check.py villages              all villages and camps: road, path, water, food
+    python globe/check.py paths                 all footpaths
 
-It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy and Pillow.
+It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, scipy and Pillow.
 A finding is a reason to look at the map and the wiki, not a decision: Nico decides what is true."""
 import heapq, json, math, re, sys
+from collections import Counter
+from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import cKDTree
 
 HERE = Path(__file__).parent
 R = 20000 / 2 / math.pi                       # radius of the world in km
@@ -21,6 +31,17 @@ HARD = np.array([1, 2.2, 1.35, 1.6, 40, 40, 40, 2, 3, 6, 1.7, 1, 1.5, 6, 1, 1.1,
 WATER = [LAND[n] for n in ('the Mere', 'Mirova', 'a lake')]
 DANGER = [LAND[n] for n in ('lava', 'crevices', 'volcanoes')]
 HOMES = [1, 2, 4, 5, 6, 8, 9, 10, 14, 15, 16]   # kinds in VILLAGES, see VK in globe.js. No inns and no outposts: they stand where the road is
+VILLAGE = 'Inn,Farm village,Shore village,Dead harbour,Wood village,Hill village,Hunter camp,Miner camp,Stilt village,Village of the Sorenai,Shore village of the Sorenai,Outpost,Stone bridge,Empty watch house,Mining village,Melting place,Wood landing'.split(',')
+DRY = [LAND[n] for n in ('steppe', 'badlands', 'old shield', 'salt basin', 'lava tableland', 'rift highland', 'volcanoes', 'sand desert', 'ash waste')]
+BARE = [LAND[n] for n in ('lava', 'ice', 'ash waste', 'sand desert')]
+# what feeds each kind of village: the ground, the water, and how to say it
+FEEDS = {1: (['good soil'], True, 'no good soil and no river mud for fields'),
+         2: (['the Mere', 'Mirova', 'a lake', 'mud flats'], False, 'no shore'),
+         4: (['great forest', 'burnt woodland'], False, 'no forest'),
+         5: (['fold hills', 'old shield', 'rift highland', 'high range', 'volcanoes', 'badlands', 'lava tableland'], False, 'no hills'),
+         7: (['crevices'], False, 'no crevices'),
+         8: (['mud flats', 'the Mere'], False, 'no mud'),
+         10: (['Mirova'], False, 'no shore')}
 TOWNS = ('farm', 'town', 'fort', 'knight', 'shore', 'stilt', 'mine')
 KINDS = dict(w='a wooden road', o='a floating path', b='a water way', m='a small path', c='a path through the crevices',
              f='a path', p='a shore path', s='a path of the Sorenai')
@@ -37,6 +58,14 @@ CITY_WATER = 50    # km from a city to water
 FIELDS = 100       # km around a farm city where its villages stand
 SAFE = 400         # km from the crevices, the lava and the volcanoes
 AROUND = 1.8       # a way that is this much longer than the straight line goes around something
+REACH = 1900       # km in a straight line between two towns that can have a road of their own
+GAIN, SAVE = 1.4, 150      # a road is missing when the way of today is this many times longer than a new line, and this many km
+SAME, TWICE = 6, 30        # km between two roads that look like one on the map, and km of road where they do
+BESIDE = 8         # km from a village to a cart road. "Villages do not stand on the road, because bandits use the road too"
+REMOTE = 400       # km from a village to a road, 13 days on foot
+JOINED = 3         # km from the end of a path to the thing that it goes to
+BROOK, STREAM = 15, 65     # km from a village to a river or a lake: on dry ground, and on ground where small brooks are not on the map
+FOOD = 15          # km from a village to the ground that feeds it
 
 
 def xyz(q):
@@ -54,15 +83,9 @@ def km(a, b):
 
 
 def nearest(a, b, far=400.):
-    """km from each point of a to the nearest point of b, or far"""
-    out = np.full(len(a), far)
-    for i in range(0, len(a), 40):
-        u = a[i:i + 40]
-        m = u.mean(0)
-        c = b[np.linalg.norm(b - m, axis=1) < np.linalg.norm(u - m, axis=1).max() + far]
-        if len(c):
-            out[i:i + 40] = np.minimum(far, np.linalg.norm(u[:, None] - c[None], axis=2).min(1))
-    return out
+    """km from each point of a to the nearest point of b, or far. b can be a tree"""
+    tree = b if isinstance(b, cKDTree) else cKDTree(b)
+    return np.minimum(tree.query(a, distance_upper_bound=far)[0], far)
 
 
 def dense(line, step=5.):
@@ -109,9 +132,11 @@ class Globe:
         text = (Path(root) / 'page/data.js').read_text(encoding='utf-8')
         part = lambda k: json.loads(re.search(rf'const {k}=(.*?);\n', text, re.S)[1])
         self.places = {p['n']: p for p in part('PLACES')}
-        self.roads = part('ROADS')
+        self.roads, self.nets = part('ROADS'), {}
         v = np.array(part('VILLAGES'), float)
-        self.homes = xyz(v[np.isin(v[:, 2], HOMES)][:, :2] / 20)
+        self.villages, self.kinds = v[:, :2] / 20, v[:, 2].astype(int)
+        self.homes = xyz(self.villages[np.isin(self.kinds, HOMES)])
+        self.paths = [[tuple(q) for q in (np.array(p).reshape(-1, 2).cumsum(0) / 100).tolist()] for p in part('PATHS')]
         self.fed = np.concatenate([self.homes, xyz([self.at(n) for n in self.places])])   # where a traveller can buy food
         im = np.asarray(Image.open(Path(root) / 'page/height.png')).astype(int)
         self.h, self.land = im[..., 0] * 256. + im[..., 1] - 4000, im[..., 2] >> 3
@@ -154,56 +179,62 @@ class Globe:
                     villages=int((nearest(self.homes, u, NEAR) < NEAR).sum()), ridge=up, steep=steep, crest=crest, where=t[i], summit=h[i], up=np.diff(h).clip(0).sum(), top=h.max(),
                     crevices=np.mean(land == LAND['crevices']), wet=np.isin(land[3:-3], WATER).sum() * 5)
 
-    def best(self, a, b, margin=20):
-        """the easiest way from a to b on the cells of height.png (10 km). Villages, water and low ground make it easy"""
+    def region(self, a, far, use_roads=False):
+        """the cells of height.png (10 km) around a as a net, and how hard each step is. Villages, water and low ground make it easy.
+        Returns the net, a function from a point to its cell, and one from cells to their points"""
         W, H = self.W, self.H
-        cell = lambda q: (int((90 - q[1]) * H / 180), int((q[0] + 180) * W / 360))
-        (sy, sx), (ey, ex) = cell(a), cell(b)
-        ex = sx + (ex - sx + W // 2) % W - W // 2
-        y0, y1 = max(0, min(sy, ey) - margin), min(H - 1, max(sy, ey) + margin)
-        wide = int(margin / max(.2, math.cos(math.radians(90 - (y0 + y1) * 90 / H))))
-        x0 = min(sx, ex) - wide
-        Y, X = np.mgrid[y0:y1 + 1, x0:max(sx, ex) + wide + 1]
+        row, col = lambda q: int((90 - q[1]) * H / 180), lambda q: int(((q[0] - a[0] + 540) % 360 + a[0]) * W / 360)
+        m = int(far / DEG * H / 180)
+        y0, y1 = max(0, row(a) - m), min(H - 1, row(a) + m)
+        flat = math.cos(math.radians(min(75, max(abs(90 - y0 * 180 / H), abs(90 - y1 * 180 / H)))))
+        w = min(W // 2 - 1, int(m / flat))
+        Y, X = np.mgrid[y0:y1 + 1, col(a) - w:col(a) + w + 1]
         NY, NX = Y.shape
-        u = xyz(np.stack([(X.ravel() + .5) * 360 / W - 180, 90 - (Y.ravel() + .5) * 180 / H], 1))
-        cost = HARD[self.land[Y, X % W]] * np.interp(nearest(u, self.fed, 60.), [15, 45], [.55, 1]).reshape(Y.shape)
-        cost = (cost * np.interp(nearest(u, self.rivers, 60.), [12, 40], [.7, 1]).reshape(Y.shape)).tolist()
-        h = self.h[Y, X % W].tolist()
-        moves = [(i, j) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]
-        step = [[DEG * math.hypot(i * 180 / H, j * 360 / W * math.cos(math.radians(90 - (y0 + y + .5) * 180 / H))) for i, j in moves] for y in range(NY)]
-        start, end = (sy - y0, sx - x0), (ey - y0, ex - x0)
-        cheap, back, todo, done = {start: 0}, {}, [(0, start)], set()
-        while todo:
-            d, k = heapq.heappop(todo)
-            if k in done:
-                continue
-            done.add(k)
-            if k == end:
-                break
-            y, x = k
-            for l, (i, j) in zip(step[y], moves):
-                n = y + i, x + j
-                if 0 <= n[0] < NY and 0 <= n[1] < NX and n not in done:
-                    c = d + l * (cost[n[0]][n[1]] + cost[y][x]) / 2 + abs(h[n[0]][n[1]] - h[y][x]) / 12
-                    if c < cheap.get(n, 1e18):
-                        cheap[n], back[n] = c, k
-                        heapq.heappush(todo, (c, n))
-        way = [end]
-        while way[-1] != start:
-            way.append(back[way[-1]])
-        way = np.array(way[::-1], float)
-        p = np.stack([(way[:, 1] + x0 + .5) * 360 / W, 90 - (way[:, 0] + y0 + .5) * 180 / H], 1)
-        for _ in range(2):
-            p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4
-        p[:, 0] = p[:, 0] % 360 - 180
-        return [tuple(a), *map(tuple, p[1:-1].round(2).tolist()), tuple(b)]
+        points = lambda k: np.stack([(X.ravel()[k] + .5) * 360 / W - 180, 90 - (Y.ravel()[k] + .5) * 180 / H], 1)
+        u = xyz(points(slice(None)))
+        cost = HARD[self.land[Y, X % W]].ravel() * np.interp(nearest(u, self.fed, 60.), [15, 45], [.55, 1]) * np.interp(nearest(u, self.rivers, 60.), [12, 40], [.7, 1])
+        if use_roads:
+            cost = cost * np.where(nearest(u, self.network()[0], 8.) < 8, .6, 1)
+        h, I, wide = self.h[Y, X % W].ravel(), np.arange(NY * NX).reshape(NY, NX), np.cos(np.radians(90 - (Y[:, 0] + .5) * 180 / H))
+        src, dst, val = [], [], []
+        for i, j in [(i, j) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]:
+            s = I[max(0, -i):NY - max(0, i), max(0, -j):NX - max(0, j)]
+            l = DEG * np.hypot(i * 180 / H, j * 360 / W * np.repeat(wide[max(0, -i):NY - max(0, i)], s.shape[1]))
+            s = s.ravel()
+            d = s + i * NX + j
+            src.append(s), dst.append(d), val.append(l * (cost[s] + cost[d]) / 2 + np.abs(h[s] - h[d]) / 12)
+        net = csr_matrix((np.concatenate(val), (np.concatenate(src), np.concatenate(dst))), shape=(NY * NX,) * 2)
+        cell = lambda q: I[row(q) - y0, col(q) - col(a) + w] if 0 <= row(q) - y0 < NY and 0 <= col(q) - col(a) + w < NX else -1
+        return net, cell, points
 
-    def network(self):
-        """the points of all roads that carry goods, and which points a traveller can go to next. Roads join where they are within 8 km"""
-        if not hasattr(self, 'net'):
+    def ways(self, a, ends, far, use_roads=False):
+        """the easiest way from a to each of the ends, or None"""
+        net, cell, points = self.region(a, far, use_roads)
+        _, back = dijkstra(net, indices=cell(a), return_predecessors=True)
+        out = []
+        for b in ends:
+            way = [cell(b)]
+            if way[0] < 0 or back[way[0]] < 0:
+                out.append(None)
+                continue
+            while back[way[-1]] >= 0:
+                way.append(back[way[-1]])
+            p = points(np.array(way[::-1]))
+            for _ in range(2):
+                p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4
+            p[:, 0] = (p[:, 0] + 180) % 360 - 180
+            out.append([tuple(a), *map(tuple, p[1:-1].round(2).tolist()), tuple(b)])
+        return out
+
+    def best(self, a, b):
+        return self.ways(a, [b], km_straight(a, b) + 400)[0]
+
+    def network(self, kinds='rwo'):
+        """the points of all roads of these kinds, and which points a traveller can go to next. Roads join where they are within 8 km"""
+        if kinds not in self.nets:
             pts, road, link = [], [], {}
             for i, r in enumerate(self.roads):
-                if r['k'] in 'rwo':
+                if r['k'] in kinds:
                     q, _ = dense(r['p'], 6.)
                     for k in range(1, len(q)):
                         n, d = len(pts) + k, km(q[k - 1], q[k])
@@ -220,12 +251,12 @@ class Globe:
                     for m in near:
                         if road[m] != road[k] and np.linalg.norm(X[m] - X[k]) < 8:
                             link.setdefault(k, []).append((m, float(np.linalg.norm(X[m] - X[k]))))
-            self.net = X, np.array(road), link
-        return self.net
+            self.nets[kinds] = X, np.array(road), link
+        return self.nets[kinds]
 
-    def travel(self, name):
+    def travel(self, name, kinds='rwo'):
         """km on the roads from a place to each other place"""
-        X, _, link = self.network()
+        X, _, link = self.network(kinds)
         far = {k: d for k, d in enumerate(np.linalg.norm(X - xyz([self.at(name)]), axis=1).tolist()) if d < 15}
         todo = [(d, k) for k, d in far.items()]
         heapq.heapify(todo)
@@ -268,17 +299,17 @@ def judge_road(g, line):
         say.append('It goes through the crevices. The map cells are too large (10 km) to look for a better line there')
         return say, out or None
     up, (empty, a, b) = m['ridge'], m['hungry']
-    climbs = up >= RIDGE and (m['steep'] >= STEEP or m['crest'])
-    if empty < LONG and not climbs:
+    steep = climbs(m)
+    if empty < LONG and not steep:
         return say, out
     line = g.best(line[0], line[-1])
     n = g.measure(line)
     near = n['km'] <= DETOUR * m['km']
     food = near and empty >= LONG and n['hungry'][0] <= BETTER * empty and n['villages'] >= m['villages'] + MORE and n['ridge'] < max(up, 300) + 200
-    easy = near and climbs and n['ridge'] <= up - 250
+    easy = near and steep and n['ridge'] <= up - 250
     if food:
         out.append((True, f"No village for {empty:.0f} km, from km {a:.0f} to km {b:.0f}. Another line has {n['hungry'][0]:.0f} km at most"))
-    if climbs:
+    if steep:
         out.append((easy, f"It climbs a ridge at km {m['where']:.0f}{' and runs along the crest' if m['crest'] else ''}: {m['summit']:.0f} m high, " +
                     f"{up:.0f} m above the ground on both sides. " +
                     (f"Another line climbs {n['ridge']:.0f} m" if easy else 'No easier way is near, so it needs a pass or a valley with a cause')))
@@ -329,6 +360,130 @@ def judge_place(g, name):
     return say, out
 
 
+def climbs(m):
+    return m['ridge'] >= RIDGE and (m['steep'] >= STEEP or m['crest'])
+
+
+def judge_missing(g):
+    """each town with each other town. Gives (why there is no road, number of pairs) and the pairs that miss a road: (text, line).
+    The new lines may use the roads of today. A way of any kind counts, also a small path or a river, but not the hidden paths of the Sorenai"""
+    towns = [n for n, p in g.places.items() if p['t'] in TOWNS + ('post',)]
+    g.network(), g.network('rwombcfp')    # once, before the work is divided
+    with Pool() as pool:
+        far = {n: d for n, d in zip(towns, pool.starmap(g.travel, [(n, 'rwombcfp') for n in towns]))}
+        jobs = [(n, [m for m in towns[i + 1:] if km_straight(g.at(n), g.at(m)) <= REACH]) for i, n in enumerate(towns)]
+        lines = pool.starmap(g.ways, [(g.at(n), [g.at(m) for m in ms], REACH + 300, True) for n, ms in jobs], chunksize=1)
+    why, new = Counter({'too far from each other': len(towns) * (len(towns) - 1) // 2 - sum(len(ms) for _, ms in jobs)}), []
+    for (n, ms), ps in zip(jobs, lines):
+        for m, p in zip(ms, ps):
+            t = g.measure(p) if p else None
+            if not p or t['wet'] > 40:
+                why['water between them'] += 1
+            elif far[n][m] < GAIN * t['km'] or far[n][m] < t['km'] + SAVE:
+                why['the way of today is good'] += 1
+            elif t['crevices'] * t['km'] > 60 or climbs(t):
+                why['crevices or a ridge between them'] += 1
+            elif t['hungry'][0] >= LONG:
+                why['land without villages between them'] += 1
+            else:
+                new.append((t['km'], n, m, t, p))
+    # the shortest first. Each new road also makes other ways shorter, so that fewer pairs stay
+    ix, out = {n: i for i, n in enumerate(towns)}, []
+    M = np.array([[far[a][b] for b in towns] for a in towns])
+    for l, n, m, t, p in sorted(new, key=lambda x: x[0]):
+        i, j = ix[n], ix[m]
+        now = min(M[i, j], M[j, i])
+        if now < GAIN * l or now < l + SAVE:
+            why['another new road is enough'] += 1
+            continue
+        q, at = dense(p)
+        fresh = np.diff(at)[nearest(xyz(q[1:]), g.network()[0], 8.) >= 8].sum()
+        out.append((f"{n} to {m}: {now:.0f} km today, {l:.0f} km on a new line. {fresh:.0f} km of it are new. Villages beside it: {t['villages']}. "
+                    f"Longest part without a village: {t['hungry'][0]:.0f} km", p))
+        M = np.minimum(M, np.minimum(M[:, [i]] + l + M[[j], :], M[:, [j]] + l + M[[i], :]))
+    return why, out
+
+
+def road_name(r):
+    return f"{r['n'] or 'Road without a name'}, {' to '.join([r['a'], *r['v'], r['b']])}"
+
+
+def judge_doubles(g):
+    """roads that lie on top of each other or side by side: (km, text, number of the road, number of the other road)"""
+    lines = [dense(r['p'], 3.) for r in g.roads]
+    trees, out = [cKDTree(xyz(q)) for q, _ in lines], []
+    for i in range(len(lines)):
+        for j in range(i):
+            if 's' in g.roads[i]['k'] + g.roads[j]['k']:
+                continue
+            l, a, b = max(longest(nearest(trees[y].data, trees[x], 60.) < SAME, lines[y][1]) for x, y in ((i, j), (j, i)))
+            if l >= TWICE:
+                out.append((l, f"{l:.0f} km: {road_name(g.roads[j])} | {road_name(g.roads[i])}", j, i))
+    return sorted(out, reverse=True)
+
+
+def judge_villages(g):
+    """the findings about all villages and camps: (bad, kind of finding, number of the village, text)"""
+    u, out = xyz(g.villages), []
+    line = lambda kinds: cKDTree(np.concatenate([xyz(dense(r['p'], 2.)[0]) for r in g.roads if r['k'] in kinds]))
+    carts, ways = nearest(u, line('r'), 5000.), nearest(u, line('rwombcfps'), 5000.)
+    path = nearest(u, cKDTree(np.concatenate([xyz(dense(p, 2.)[0]) for p in g.paths])), 5000.)
+    town = nearest(u, xyz([g.at(n) for n in g.places]), 5000.)
+    water, river, ground = nearest(u, np.concatenate([g.water, g.cells([LAND['the Mere']])])), nearest(u, g.rivers), g.ground(g.villages)
+    feeds = {k: np.minimum(nearest(u, g.cells([LAND[n] for n in names])), river if mud else 400.) for k, (names, mud, _) in FEEDS.items()}
+    for i, k in enumerate(g.kinds):
+        say = lambda bad, kind, text='': out.append((bad, kind, i, f"{VILLAGE[k]}, {coord(g.villages[i])}{': ' * bool(text)}{text}"))
+        if k in (0, 11, 12):
+            if ways[i] > SAME:
+                say(True, 'An inn, an outpost or a bridge without a road', f'{ways[i]:.0f} km away')
+            continue
+        if k in (3, 13):    # nobody lives there
+            continue
+        if ground[i] in WATER and k != 8 or ground[i] in BARE:
+            say(True, 'It stands on ground where nobody can live', list(LAND)[ground[i]])
+        if k in (9, 10):    # the Sorenai hide their wells and their paths
+            continue
+        if carts[i] < BESIDE and k not in (7, 15, 16) and town[i] > BESIDE:
+            say(True, 'It stands on a road', f'{carts[i]:.0f} km')
+        if min(path[i], ways[i], town[i]) > JOINED and k not in (6, 7, 8):    # hunters move, miners use ropes, and stilt villages use rafts
+            say(True, 'No path comes here', f'the next one is {min(path[i], ways[i]):.0f} km away')
+        if carts[i] > REMOTE and k in (1, 2, 4, 5):
+            say(False, 'Very far from a road', f'{carts[i]:.0f} km')
+        if k in (1, 2, 4, 5, 6, 14) and water[i] > (BROOK if ground[i] in DRY else STREAM):
+            say(ground[i] in DRY, 'No water' if ground[i] in DRY else 'No river near, so it needs a brook or a spring', f"{water[i]:.0f} km to a river or a lake, on {list(LAND)[ground[i]]}")
+        if k in FEEDS and feeds[k][i] > (2 * FOOD if k in (2, 10) else FOOD):
+            say(True, 'No food', FEEDS[k][2])
+    return out
+
+
+def judge_paths(g):
+    """the findings about the footpaths: (kind of finding, number of the path, text)"""
+    ends = xyz([p[e] for p in g.paths for e in (0, -1)])
+    roads = cKDTree(np.concatenate([xyz(dense(r['p'], 2.)[0]) for r in g.roads]))
+    lines = [dense(p, 2.) for p in g.paths]
+    pts, owner = np.concatenate([xyz(q) for q, _ in lines]), np.repeat(np.arange(len(lines)), [len(q) for q, _ in lines])
+    tree, out = cKDTree(pts), []
+    homes = nearest(ends, np.concatenate([xyz(g.villages), xyz([g.at(n) for n in g.places])]), 50.)
+    goal = np.minimum(homes, nearest(ends, roads, 50.))
+    for i, (q, t) in enumerate(lines):
+        u, text = xyz(q), f'{coord(q[0])} to {coord(q[-1])}, {t[-1]:.0f} km'
+        near = nearest(u, roads, 50.)
+        if longest(near < SAME, t)[0] >= max(20, .6 * t[-1]):
+            out.append(('It copies a road', i, text))
+        # points of other paths beside this one
+        others = np.array([any(owner[k] < i for k in ks) for ks in tree.query_ball_point(u, 2.5)])
+        if longest(others, t)[0] >= max(20, .6 * t[-1]):
+            out.append(('It copies another path', i, text))
+        for e in (0, 1):
+            if goal[2 * i + e] > JOINED and not any(owner[k] != i for k in tree.query_ball_point(ends[2 * i + e], JOINED)):
+                out.append(('It ends in the wild', i, text))
+        if np.isin(g.ground(q[2:-2]), WATER).sum() * 2 > 10:
+            out.append(('It goes over open water', i, text))
+        if t[-1] > 40 and t[-1] > AROUND * km_straight(q[0], q[-1]):
+            out.append(('It goes around too much', i, text))
+    return out
+
+
 def km_straight(a, b):
     return float(arc(np.linalg.norm(xyz([a]) - xyz([b]))))
 
@@ -348,9 +503,67 @@ def show(title, say, out):
         print(f'    {text}.')
 
 
+def show_groups(found):
+    """found: (kind of finding, text)"""
+    for kind, n in Counter(k for k, _ in found).most_common():
+        print(f'{kind}: {n}')
+        for k, text in found:
+            if k == kind:
+                print(f'    {text}')
+
+
+def legs(g):
+    """each cart road from stop to stop: (title, line)"""
+    for r in g.roads:
+        if r['k'] == 'r':
+            ks = [0]
+            for n in r['v']:
+                if n in g.places:
+                    k = min(range(len(r['p'])), key=lambda i: km(r['p'][i], g.at(n)))
+                    if km(r['p'][k], g.at(n)) < 40 and k > ks[-1] + 1:
+                        ks.append(k)
+            names = [r['a'], *[n for n in r['v'] if n in g.places], r['b']]
+            ks.append(len(r['p']) - 1)
+            for i, (a, b) in enumerate(zip(ks, ks[1:])):
+                if b - a > 1:
+                    yield f"{r['n'] or 'Road without a name'}, {names[i]} to {names[i + 1]}" if len(ks) == len(names) else f'{road_name(r)}, part {i + 1}', r['p'][a:b + 1]
+
+
+def check_all(what):
+    g = Globe()
+    if what == 'towns':
+        for n, p in g.places.items():
+            if p['t'] in TOWNS:
+                say, out = judge_place(g, n)
+                if out:
+                    show(n, say, out)
+    if what == 'missing':
+        why, new = judge_missing(g)
+        for k, n in why.most_common():
+            print(f'No road: {k}: {n}')
+        print(f'Is a road missing? {len(new)}')
+        for text, p in new:
+            print(f'  ? {text}.')
+    if what == 'roads':
+        for title, line in legs(g):
+            say, out = judge_road(g, line)
+            if out:
+                show(title, say, out)
+        found = judge_doubles(g)
+        print(f'Roads on top of each other: {len(found)}')
+        for _, text, _, _ in found:
+            print(f'  ! {text}')
+    if what == 'villages':
+        show_groups([(f"{'!' if bad else '?'} {kind}", text) for bad, kind, _, text in judge_villages(g)])
+    if what == 'paths':
+        show_groups([(f'! {kind}', text) for kind, _, text in judge_paths(g)])
+
+
 def main(names):
     if len(names) not in (1, 2) or len(set(names)) < len(names):
         sys.exit(__doc__)
+    if names[0] in ('towns', 'missing', 'roads', 'villages', 'paths'):
+        return check_all(names[0])
     g = Globe()
     for n in names:
         if n not in g.places:
