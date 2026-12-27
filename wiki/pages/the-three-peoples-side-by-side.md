@@ -20,6 +20,7 @@ aliases: ["The three peoples side by side"]
 | Hands and feet | Long fingers and toes that grip | Broad feet | Rough palms, short thick claws |
 | Tail | As long as the body | Some people have a short one | None |
 | Clothes | Short, light, bark plates | Linen robes, wide hats, [a style for each region](what-the-ondavan-wear.md) | Hooded cloaks with the symbol of the clan, rings with name and clan |
+| [Houses](how-people-build-their-houses.md) | Round, of bark and fallen wood, tied to the tree | A different kind in each region | Vaults of salt blocks, half in the ground |
 | Where | Six groves in the great forest | Everywhere else | Dry Sea, and [Mirova](mirova.md) |
 | Food | Fruit of the [Olmari](olmari.md), safe [Velluri](velluri.md) | Grain, leaves, roots, petals, water moss, a little fish | [Mamerai](mamerai.md), [Marumizai](marumizai.md), [Benibine](benibine.md) |
 | Metal | Almost none. Bark of the [Corazzi](corazzi.md) | Hard metal from the crater rims | Their own, lighter and softer |

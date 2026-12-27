@@ -16,6 +16,8 @@ The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so 
 
 The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
 
+Near the shore, the high water is 10 m deep, so the floors stand 12 m above the mud. The houses are light: planks, and a steep roof of reeds. At high tide the raft is at the door, and at low tide you climb.
+
 A small worm eats the stilts, so no house is old and every family helps with the repairs. Wooden roads on stilts join the towns, and floating paths join some of the islands. Nobody owns them. If somebody breaks one, all the towns join against them.
 
 ## On the islands
