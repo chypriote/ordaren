@@ -49,7 +49,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Durrive](../pages/durrive.md): Farm city between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
   - [Ridouce](../pages/ridouce.md): Town at the north lake
-  - [Quires](../pages/quires.md): Town at the south end of the lake
+  - [Quires](../pages/quires.md): Town on the long lake, on the road to Durrive
 - [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
   - [Permol](../pages/permol.md): Town on the old shield
   - [Centelay](../pages/centelay.md): Town in the fold hills
