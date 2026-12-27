@@ -19,6 +19,8 @@ These lists hold what the rules of the living world count on [the first day](../
 | [Companies, clans and bandits](../numbers/companies-clans-and-bandits.csv) | People, fighters and coins |
 | [Quarrels](../numbers/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
 | [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
+| [People](../numbers/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |
+| [Family names](../numbers/family-names.csv) | Where each family came from, and when |
 | [Rates](../numbers/rates.csv) | Births, deaths, harvests, stones, slaves, wars, sickness and speed |
 
 **A range of people:** where a list says "300 to 500", chance gives each clan its number on the first day.

@@ -62,7 +62,7 @@ Five clans have died since the sea did, and nobody knows if a sixth still lives.
 - **Garaneshi** (River. Died 40,800 years ago). Nobody attacked it. But no clan traded, spoke or married with it again, and after 200 years it was gone. The other clans kept the silent year for it too. Name: Korean garam, river. Symbol: two rivers that become one, broken.
 - **Yunoranshi** (Cloud. Died 12,000 years ago). It was gone after one night, with all its houses broken. The Sorenai say that a storm did it. In truth, the Drifter passed, one of the huge beasts. Name: Chinese yun, cloud. Symbol: a torn cloud with three drops.
 - **The clan without a name** (Died 700 years ago). It showed the slave hunters the way to other clans. All clans stopped saying its name, so today nobody knows it. It is the only dead clan without a silent year. Symbol: a picture that is scratched out.
-- **Oruneshi** (Small volcano. Perhaps alive). A warlord took its lava field 140 years ago, and the slave hunters took the people who were left. Perhaps one of them still lives in the crevices. So the silent year has not started, and the clans wait. Name: Korean oreum, small volcano. Symbol: a small volcano with smoke.
+- **Oruneshi** (Small volcano. Alive, but the clans do not know it). A warlord took its lava field 140 years ago, and the slave hunters took the people who were left. The clans think that perhaps one of them still lives in the crevices. So the silent year has not started, and they wait. [One woman](people-of-the-first-day.md#people-who-hide) does. Name: Korean oreum, small volcano. Symbol: a small volcano with smoke.
 
 ## In this part
 
