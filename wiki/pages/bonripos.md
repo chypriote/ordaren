@@ -1,14 +1,14 @@
 ---
 kind: place
 status: decided
-tags: [place, knight-orders]
+tags: [place, tranelle]
 aliases: ["Bonripos"]
 ---
 
 # Bonripos
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Settlements and outposts of the orders](settlements-and-outposts-of-the-orders.md)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties](tranelle-counties.md)
 
-*Settlement of Quintavorn*
+*County under the pass of the old low range*
 
-Settlement of [Quintavorn](quintavorn.md), 1.6° W, 19.4° S. *Farming.* The old low range gives clean water, and nothing dangerous comes here. The order sent its wounded knights here to rest. People grow food for the order, and young knights train here. The monastery [Mescena](temples-and-monasteries.md#molpane) stands one day to the south-east. Name: from “Buon riposo”, then Bonriposo: good rest, for the wounded. Key: `Calmand`.
+County under the pass of the old low range, 2.3° W, 17.9° S. *Farming and trade.* This is the last flat ground before the only low pass, so carts rest here before they climb. The range gives clean water, and nothing dangerous comes here. [Quintavorn](quintavorn.md) sent its wounded knights here to rest, and the place grew around their house. When the [caravans left the order](living-memory.md#the-caravans-leave-quintavorn), it had no more money for the place, and the family that kept its grain took the rule. People farm, build and trade. The farm villages of the count lie in the valley to the south, and their grain goes over the pass to [Firiv](firiv.md), which the count protects. Old knights of Quintavorn still live in the house of the order, and young ones train there. The monastery [Mescena](temples-and-monasteries.md#molpane) stands on the pass, two days to the north. About 2,500 people live here. Name: from “Buon riposo”, then Bonriposo: good rest, for the wounded. Key: `Calmand`.

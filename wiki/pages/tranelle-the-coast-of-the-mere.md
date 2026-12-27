@@ -17,4 +17,5 @@ aliases: ["Tranelle: the coast of the Mere"]
 - [Bostre](bostre.md): Stilt town on the shore of the Mere
 - [Caldrun](caldrun.md): City at a river mouth on the Mere
 - [Tagnova](tagnova.md): City on the shore of the Mere
+- [Firiv](firiv.md): Town at the south end of the Mere
 - [Bomola](bomola.md): Town at a river mouth on the Mere

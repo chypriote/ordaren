@@ -81,6 +81,8 @@ Grain from far away became expensive at the [Mere](the-mere.md). Before, the lor
 
 Severast opened its second way through the south of the crevices. It goes to the same town as Vasolson and is closer to the Mere. In ten years, almost no caravan paid [Quintavorn](quintavorn.md) anymore. Now its knights appear at festivals for money.
 
+The order also stopped paying for [Bonripos](bonripos.md), its place for wounded knights. The family that kept the grain there fed the people and took the rule. The villages in the valley followed it, because no other lord reached them. The order has only one house left in the town.
+
 ## The Dolaqua leave Timpoz
 
 *100 to 30 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
@@ -128,9 +130,9 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 ## Who holds the land today
 
-**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md) and [Boccalt](boccalt.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal, and both sell ore. [Caldrun](caldrun.md) sells ore too. Coflens and Narmay fight for the fields between their two rivers.
+**Around the Mere.** [Ferrun](ferrun.md), [Foscar](foscar.md), Coflens and Narmay are duchies. [Valmor](valmor.md), [Vassarn](vassarn.md), Timpoz, [Lirost](lirost.md), [Graddon](graddon.md), [Boccalt](boccalt.md) and [Bonripos](bonripos.md) are counties. [Vetroner](vetroner.md) is a small county of its own, out of reach for the others. Steel is near, so each lord can arm knights. But a war starts after a harvest and stops when the fields need the farmers, so no lord has the time to win. Ferrun and Foscar fight for the last roots that make charcoal, and both sell ore. [Caldrun](caldrun.md) sells ore too. Coflens and Narmay fight for the fields between their two rivers.
 
-**Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
+**Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), Bonripos protects [Firiv](firiv.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
 
 **The small towns.** No city rules another town, because the valleys lie weeks apart. So each small town has its own way to rule. One noble family rules [Permol](permol.md), [Cadorle](cadorle.md), [Bangald](bangald.md) and [Gadolz](gadolz.md), like a small kingdom. A few families decide in [Centelay](centelay.md), [Cantermon](cantermon.md) and [Vorbort](vorbort.md). All houses decide together in [Tabui](tabui.md), [Attenport](attenport.md), [Ridouce](ridouce.md), [Quires](quires.md) and [Vannot](vannot.md). [Fierpel](fierpel.md) has no real leader, and [Grassaut](grassaut.md) stands alone.
 
