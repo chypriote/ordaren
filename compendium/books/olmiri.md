@@ -38,13 +38,13 @@ A house is round, of bark and fallen wood, and tied to the tree with ropes. Nobo
 
 The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
 
-The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch, and hold on with their hands, feet and tail. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
+The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch. They run on top of a wide branch, swing below a thin one, and climb a steep one on hands and feet. Then they jump far to the next branch, and the tail keeps the balance. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
 
 ## The sacred tree
 
 ![An Olmalbi, with houses between its roots](../pictures/12-plants-and-food/olmalbi.jpg "right medium")
 
-An [Olmalbi](plants-and-food.md#olmalbi) is a giant tree that has become very old. Its bark is white, and its turquoise leaves shine at night. It can be 150 m high, and a whole grove lives between its roots and on its branches. The tree gives no fruit. In the evening, large white [Faleni](animals-of-the-great-forest.md#faleni) fly around its light.
+An [Olmalbi](plants-and-food.md#olmalbi) is a giant tree that has become very old. Its bark is white, and its turquoise leaves shine faintly at night. It can be 150 m high, and a whole grove lives between its roots and on its branches. The tree gives no fruit. In the evening, large white [Faleni](animals-of-the-great-forest.md#faleni) fly around its light.
 
 These trees are sacred to the Olmiri, and they fight for them.
 

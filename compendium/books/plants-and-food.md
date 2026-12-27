@@ -51,7 +51,7 @@ A green layer on stones. People scrape it off, dry it and press it into cakes. T
 
 *Giant tree · 40 to 60 persons high*
 
-Dark green, with pools of rain in its leaves. The fruit has a hard shell and falls all year. It is the main food of the Olmiri. The wood is full of resin and does not rot in the mud. So stilts, roads and rafts are made of it.
+Dark green, with branches and leaves in layers from low to high. A leaf can be 7 m long and holds a pool of rain. The fruit is about 30 cm wide, has a hard shell and falls all year. It is the main food of the Olmiri. The wood is full of resin and does not rot in the mud. So stilts, roads and rafts are made of it.
 
 > "Listen for the fruit, and step to the side."
 > — a young Olmiri in Tagnova
@@ -62,7 +62,7 @@ Dark green, with pools of rain in its leaves. The fruit has a hard shell and fal
 
 *Sacred tree · 70 to 90 persons high*
 
-An Olmari that has become very old. The bark is white, and the turquoise leaves shine at night. It gives no more fruit. The Olmiri build their villages around these trees and fight for them.
+An Olmari that has become very old. The bark is white, and the turquoise leaves shine faintly at night. It gives no more fruit. The Olmiri build their villages around these trees and fight for them.
 
 ### Corazzi
 
