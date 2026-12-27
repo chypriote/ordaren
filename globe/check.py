@@ -409,16 +409,35 @@ def road_name(r):
 
 
 def judge_doubles(g):
-    """roads that lie on top of each other or side by side: (km, text, number of the road, number of the other road)"""
-    lines = [dense(r['p'], 3.) for r in g.roads]
-    trees, out = [cKDTree(xyz(q)) for q, _ in lines], []
+    """roads that lie side by side or on top of each other: (km, text, number of the road, number of the other road).
+    Two roads can use the same line for a part. Then its points are the same, and the globe draws that part once"""
+    lines, trees, parts = [], [], []
+    for r in g.roads:
+        keys = [frozenset((tuple(a), tuple(b))) for a, b in zip(r['p'], r['p'][1:])]
+        q, t, own = [], [0.], []
+        for key, a, b in zip(keys, r['p'], r['p'][1:]):
+            d, _ = dense([a, b], 3.)
+            q += d[:-1].tolist()
+            own += [key] * (len(d) - 1)
+        q.append(tuple(r['p'][-1]))
+        own.append(keys[-1])
+        lines.append((np.array(q), np.r_[0, np.cumsum([km(a, b) for a, b in zip(q, q[1:])])], own))
+        trees.append(cKDTree(xyz(q)))
+        parts.append(set(keys))
+    out = []
     for i in range(len(lines)):
         for j in range(i):
-            if 's' in g.roads[i]['k'] + g.roads[j]['k']:
+            if set(g.roads[i]['k'] + g.roads[j]['k']) & {'s', 'b'}:
                 continue
-            l, a, b = max(longest(nearest(trees[y].data, trees[x], 60.) < SAME, lines[y][1]) for x, y in ((i, j), (j, i)))
+            l = max(longest((nearest(trees[y].data, trees[x], 60.) < SAME) & ~np.array([k in parts[x] for k in lines[y][2]]), lines[y][1])[0] for x, y in ((i, j), (j, i)))
             if l >= TWICE:
                 out.append((l, f"{l:.0f} km: {road_name(g.roads[j])} | {road_name(g.roads[i])}", j, i))
+        q, t, own = lines[i]
+        seen = Counter(frozenset((tuple(a), tuple(b))) for a, b in zip(g.roads[i]['p'], g.roads[i]['p'][1:]))
+        back = np.array([seen[k] == 1 and any(abs(t[m] - t[n]) > 6 * SAME for m in ms) for n, (k, ms) in enumerate(zip(own, trees[i].query_ball_point(trees[i].data, SAME)))])
+        l = longest(back, t)[0]
+        if l >= TWICE:
+            out.append((l, f"{l:.0f} km: {road_name(g.roads[i])} lies beside itself", i, i))
     return sorted(out, reverse=True)
 
 
@@ -430,6 +449,7 @@ def judge_villages(g):
     path = nearest(u, cKDTree(np.concatenate([xyz(dense(p, 2.)[0]) for p in g.paths])), 5000.)
     town = nearest(u, xyz([g.at(n) for n in g.places]), 5000.)
     water, river, ground = nearest(u, np.concatenate([g.water, g.cells([LAND['the Mere']])])), nearest(u, g.rivers), g.ground(g.villages)
+    wells = nearest(u, g.cells([LAND['Mirova']]))    # the villages at Mirova drink from small wells and from the two rivers
     feeds = {k: np.minimum(nearest(u, g.cells([LAND[n] for n in names])), river if mud else 400.) for k, (names, mud, _) in FEEDS.items()}
     for i, k in enumerate(g.kinds):
         say = lambda bad, kind, text='': out.append((bad, kind, i, f"{VILLAGE[k]}, {coord(g.villages[i])}{': ' * bool(text)}{text}"))
@@ -449,7 +469,7 @@ def judge_villages(g):
             say(True, 'No path comes here', f'the next one is {min(path[i], ways[i]):.0f} km away')
         if carts[i] > REMOTE and k in (1, 2, 4, 5):
             say(False, 'Very far from a road', f'{carts[i]:.0f} km')
-        if k in (1, 2, 4, 5, 6, 14) and water[i] > (BROOK if ground[i] in DRY else STREAM):
+        if k in (1, 2, 4, 5, 6) and not (k == 2 and wells[i] < 60) and water[i] > (BROOK if ground[i] in DRY else STREAM):
             say(ground[i] in DRY, 'No water' if ground[i] in DRY else 'No river near, so it needs a brook or a spring', f"{water[i]:.0f} km to a river or a lake, on {list(LAND)[ground[i]]}")
         if k in FEEDS and feeds[k][i] > (2 * FOOD if k in (2, 10) else FOOD):
             say(True, 'No food', FEEDS[k][2])

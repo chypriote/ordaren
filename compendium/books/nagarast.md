@@ -5,12 +5,12 @@ subtitle: "“Stand in their place”"
 
 ![A knight of Nagarast in old, repaired armor](../pictures/drawings/nagarast-knight.webp "beside")
 
-Nagarast guards the southernmost road through the [crevices](the-lands.md#the-crevices) and the old road to the [Dry Sea](the-lands.md#the-dry-sea). It is dangerous there, and almost nobody comes to pay. The order has about forty knights and very little money.
+Nagarast guards the southernmost road through the [crevices](the-lands.md#the-crevices) and the start of the old salt road. It is dangerous there, and almost nobody comes to pay. The order has about forty knights and very little money.
 
 | At a glance | |
 | --- | --- |
 | Stronghold | [Soffisal](#soffisal) |
-| Road today | Salcassen, to Catrovie and to the salt |
+| Road today | Salcassen, to Catrovie |
 | Arms | The right half of a silver grey star, on black |
 | Named after | Nagaro, one of the [five heroes](history.md#the-five-heroes) |
 
@@ -39,7 +39,7 @@ Brangelnar, the sword of Nagaro, has been gone for more than a thousand years. T
 
 ## The road Salcassen
 
-The old salt road starts at Soffisal. One end goes through the crevices to [Catrovie](severast.md#catrovie). Three long days from Soffisal, a watch house stands at a lake. It has a roof and good water. Nobody lives in it anymore, so bring your own food. The other end of the road goes to the south-east, past Porsenza, to the ruins of [Sorenamai](sorenai.md#the-dead-harbours). For more than five long days there is no inn. Travellers fill their water at every well.
+The old salt road starts at Soffisal. One end goes through the crevices to [Catrovie](severast.md#catrovie). Three long days from Soffisal, a watch house stands at a lake. It has a roof and good water. Nobody lives in it anymore, so bring your own food. The other end goes to the east, to a lonely inn. The road went on to the [Dry Sea](the-lands.md#the-dry-sea) once, but nobody comes with salt anymore. Now it is a small path to [Porsenza](sorenai.md#porsenza), without an inn. Fill your water at every well.
 
 ## The places of the order
 
@@ -49,7 +49,3 @@ The main stronghold, the last one before the salt wind. Grass grows between the 
 
 > "A guard on the tower waved at me. I think that they do not wave often."
 > — a carrier who took the south road once
-
-### Porsenza
-
-A settlement where the grass ends and the Dry Sea starts. It was a harbour once, and the wall still has a ring for boats. A few knights walk their round out on the salt and come back. The people dig old metal out of the seabed.

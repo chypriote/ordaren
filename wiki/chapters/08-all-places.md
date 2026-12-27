@@ -54,7 +54,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Permol](../pages/permol.md): Town on the old shield
   - [Centelay](../pages/centelay.md): Town in the fold hills
   - [Tabui](../pages/tabui.md): Town at the west forest
-  - [Grassaut](../pages/grassaut.md): Town at the great falls
+  - [Grassaut](../pages/grassaut.md): Hidden town at the great falls
   - [Cantermon](../pages/cantermon.md): Town at the far range
   - [Cadorle](../pages/cadorle.md): Town at the main pass
   - [Attenport](../pages/attenport.md): Town at the low pass
@@ -101,9 +101,9 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Nocant](../pages/nocant.md): Settlement of Severast
   - [Catrovie](../pages/catrovie.md): Settlement of Severast
   - [Salpian](../pages/salpian.md): Settlement of Belisond
-  - [Porsenza](../pages/porsenza.md): Settlement of Nagarast
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
+- [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri
   - [Pluvisem](../pages/pluvisem.md): Grove of the Olmiri

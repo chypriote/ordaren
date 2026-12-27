@@ -67,14 +67,14 @@ The wizards needed a very long time to understand what called the beasts. When t
 
 They kept only the exercises and called them traditions, because the world still needed knights who were strong enough to fight the beasts that roamed. But they did not teach the knights everything. So the power of the knights stayed low, and it did not draw the great beasts.
 
-Only the most powerful wizards knew the reason, and they kept it jealously. Over time, it was lost. This one decision explains much of today:
+Only the most powerful wizards knew the reason, and they kept it jealously. Over time, the world lost it, and only [Grassaut](grassaut.md) still knows it. This one decision explains much of today:
 
 - The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
 - The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.
 - No Ondavan can make a great sword.
-- The wizards who did not obey had to hide, and the last ones still do.
+- The wizards who did not obey had to hide, and the last ones still do. Those of Grassaut still practise magic, a whole town.
 - The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.
 
-**What nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
+**What almost nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
 
 **The danger:** A person who learns to cast magic from a forgotten book can start it all again. Many new great swords can do the same.

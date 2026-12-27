@@ -81,7 +81,7 @@ Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders di
 
 ![The arms of Girest](../pictures/06-the-places/girest.webp "right small")
 
-The city lies between old volcanoes that are round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. The slopes are safe from floods, and the soil is the best that there is.
+Two large rivers meet below the walls, and three great roads meet at the bridge. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. The soil is the best that there is.
 
 ### Ruvalda
 
