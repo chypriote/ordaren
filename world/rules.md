@@ -75,13 +75,33 @@ The world follows about 500 people: rulers and heads, their close family, the be
 
 **What the world keeps:** name, people, birth, parents, marriage, children, seat, where they are, faith, stats, whom they hate, what they promised, and which secrets they know. No looks.
 
+The script [generations.mjs](generations.mjs) lets these people live, year by year, and [seats.mjs](seats.mjs) decides who follows on a seat.
+
 **When a ruler dies,** the ways of each land decide:
 
 - In Tranelle and in the offices of Varagne, the first child follows. An order holds a duel, a city of Neresol an election, and a clan of Medrenne chooses.
-- If the heir is a child, the other parent or the nearest adult relative rules for it. Neighbors see a weak time.
+- The bearers of an order duel until all others give up, and sometimes one dies. A dead bearer's sword goes to another knight of the order. On the islands, the first daughter follows.
+- If the heir is a child, the other parent or the nearest adult relative rules for it. Neighbors see a weak time, and an old enemy often attacks. When the child is grown up, an ambitious regent does not always leave.
+- An ambitious relative with little loyalty can fight the heir for the seat, in a duel or at night.
+- Who loses a seat and lives flees to [Mirova](../wiki/pages/mirova.md). Some come back years later with foreign fighters, or their children do.
+- One person can inherit two towns, most often after a marriage between two heirs.
 - If there is no child, a brother or sister follows, then their children.
 - If no family is left, the strongest court knight takes the seat, or a neighbor claims it. This often means war.
+- When hungry people take the seat, they accept a loyal heir, or the one who led them rules.
 - Nobody is protected. A duke can die of a fever in the first year.
+
+**Marriage and children.** Most people marry soon after 18. Nearly half of the ruling families' children marry into another family with a seat, most often a near one. An old enemy is seldom chosen, but such a marriage makes the quarrel smaller. A child gets a small part of its stats from the parents.
+
+**What changes the stats of a person:**
+
+| What happens | What it changes |
+| --- | --- |
+| 10 and 20 years in a seat | Cleverness up |
+| Old age, from 42 on | Strength down, and after 60 also cleverness |
+| A won or lost war, a won fight for a seat | Courage up or down |
+| The ruler opens the stores for hungry people | Loyalty up |
+| The guards kill hungry people | Loyalty down |
+| A lost seat | Loyalty down, ambition up |
 
 **What a person can do.** Each act needs a cause and fitting stats.
 
