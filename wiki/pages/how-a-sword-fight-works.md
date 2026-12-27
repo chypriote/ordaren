@@ -66,12 +66,22 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 
 ## Without a living sword
 
-Most fighters have a dead sword or a normal one, and they cannot make surges. So momentum has no use for them, and they put less weight on parries.
+Most fighters have a dead sword or a normal one, and they cannot make surges. So momentum has no use for them, and they put less weight on parries. A duel between two living swords is a spectacle. This one is hard work.
 
-- **They attack more (proposal).** A parry only holds the enemy for a moment. Who parries one strong blow after another is pushed back and gets tired arms.
-- **The plate does a part of the work (proposal).** A light blow slides off it, so a fighter in full plate can let it land and strike at the same time. They still parry strong blows, because these can throw them down.
-- **The stances count as much as before (proposal).** A strong blow that breaks the stance of the enemy is their best chance to wound.
-- **The end is not so beautiful (proposal).** Both become tired. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
+- **They attack more.** A parry only holds the enemy for a moment. Who parries one strong blow after another is pushed back and gets tired arms.
+- **The plate does a part of the work.** A light blow slides off it, so a fighter in full plate can let it land and strike at the same time. They still parry strong blows, because these can throw them down.
+- **The stances count as much as before.** A strong blow that breaks the stance of the enemy is their best chance to wound.
+- **The end is not so beautiful.** Both become tired. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
+
+## A living sword against a normal one
+
+The two fighters want different things, so the roles are clear from the start. This whole part is a proposal.
+
+- **The bearer of the living sword waits.** The bearer parries, answers and collects momentum. Two good moments are enough for a surge, and the other one has nothing that stops it like a surge for defense.
+- **The other one never gives them rest.** A parry does not help against a surge, so this fighter seldom parries. They stay close and strike with one quick blow after another, because a quick blow is the best way to stop a surge before it breaks out. But each quick blow that the bearer parries gives momentum.
+- **The best chance is early,** before the first surge, or when a surge is stopped and its momentum is lost.
+- **Who wins:** With the same training, nearly always the living sword. But training counts more than the sword when the difference is large: a master with a normal sword usually beats a beginner with a living one.
+- **The steel:** A surge can break a sword of normal steel. A dead great sword never breaks, so knights still want one.
 
 ## What fighters know today
 
