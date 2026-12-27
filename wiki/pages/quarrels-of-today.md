@@ -61,7 +61,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | Villages near [Durrive](durrive.md) | Their mill families | The tired soil gives less each year, but the mill takes the same part. In three villages, people killed the family and broke the mill |
 | Mill families | The next mill on the same river | A mill that holds the water back stops all mills below it. In a dry season, villages break the dams of others at night, and guards wait for them |
 | Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Ambrast for stones |
-| Vauquet | Solvano | The first seat of the kings and the last one. A king married into the old family of Vauquet. Each city says that the empty seat in the council hall of Solvano is for its own families |
+| Vauquet | Solvano | The first seat of the kings and the last one. Estevar married into the old family of Vauquet. Each city says that the empty seat in the council hall of Solvano is for its own families |
 | Durrive | Solvano | Durrive sells its grain to Solvano, and Solvano makes the price |
 | Solvano | Permol | Permol digs Venross, the metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |
 

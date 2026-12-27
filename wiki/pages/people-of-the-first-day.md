@@ -45,7 +45,7 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 - [Cantermon](cantermon.md): Catrise, 57, a boat builder
 - [Lumera](lumera.md): Landolfo, 63, a maker of lamps for the night fishers
 - [Piassut](piassut.md): Lazzora, 41, a reed cutter
-- [Campouvre](campouvre.md): Adise, 72, a cleaner of the empty halls of the kings
+- [Campouvre](campouvre.md): Adise, 72, a cleaner of the great halls
 
 **The cabal.** Eleven priests of the [schools](the-schools.md) are in it: four in [Campouvre](campouvre.md), three in [Valmor](valmor.md), two in [Ferrun](ferrun.md) and two in [Foscar](foscar.md). So all of them live west and south-west of the [Mere](the-mere.md) or on the road to it, and they can send each other people and letters. All of them have a high ambition. One of them, Tommasso, teaches the children of the count of Valmor, so the cabal hears what the court plans.
 
