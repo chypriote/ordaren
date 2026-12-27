@@ -96,7 +96,9 @@ function goes(food, realm, luck, tell) {
   const lost = end.fight ? end.fight.sides.map(({ dead }) => dead) : [end.camp?.dead.attacker ?? 0, 0];
   buries(food, lord, lost[0]);
   const land = landOf(food, aim.town), before = land?.holder;
-  if (land) land.people -= lost[1];
+  // The army of the ruler who held the town dies with it.
+  if (food.kings[before]) buries(food, before, lost[1]);
+  else if (land) land.people -= lost[1];
   realm.rest = year + Math.round(luck.near(...(lost[0] > MANY_DEAD * size(aim.comes) ? REST_AFTER_MANY_DEAD : REST)) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);

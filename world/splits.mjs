@@ -161,7 +161,7 @@ export function twoLeaders(food, luck, tell, events) {
     order.two = null;
     const about = { land: order.name, years: folk.year - since };
     const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && strongholds.includes(post) && order.knights > 80);
-    if (place && luck.happens(MOST_BREAK)) {
+    if (place && food.year >= FIRST_CALM && luck.happens(MOST_BREAK)) {
       const one = newOrder(food, luck, second, [{ order, places: [place] }], part);
       feel(food, order.name, one.name, 5);
       tell({ what: 'an order breaks', ...about, places: [place], from: [order.name], who: second.id, name: one.name, leaders: true });

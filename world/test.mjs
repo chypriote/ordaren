@@ -7,7 +7,7 @@ import { beastsYear, comes, reaches } from './beasts.mjs';
 import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
-import { duel, meets } from './duel.mjs';
+import { counted, duel, hides, meets } from './duel.mjs';
 import { firstFood, harvest } from './food.mjs';
 import { grain, soil } from './harvest.mjs';
 import { attacked, help, rises } from './hunger.mjs';
@@ -180,14 +180,101 @@ test('training counts more than the sword, and the sword more than the rest', ()
   for (const stat of ['strength', 'courage', 'cleverness']) about(wins({ ...LIVING, [stat]: 8 }, { ...LIVING, [stat]: 3 }), 0.51, 0.75);
 });
 
-test('a surge for defense stops every normal blow, and only a surge that beats it goes through', () => {
-  // Metal beats wood.
-  const [metal, wood] = [{ stance: 3 }, { stance: 0 }];
-  const goes = (blow, parry) => [meets(metal, blow, wood, parry).reaches, meets(wood, parry, metal, blow).hurt > 0];
-  const [blow, parry] = [{ kind: 'strong' }, { kind: 'parry' }];
-  assert.deepEqual(goes(blow, { ...parry, surge: true }), [undefined, false]);
-  assert.deepEqual(goes({ ...blow, surge: true }, { ...parry, surge: true }), [true, true]);
-  assert.deepEqual(goes(blow, parry), [true, true]);
+// Each line: my move, the move of the enemy, how the stances stand, if I move on, if I answer (both gain 1), and if the enemy can hurt me.
+// "beats" is my stance against the one of the enemy, "feeds" too, and "same" stands for every pair where nobody has a better stance.
+test('each pair of moves follows the rules of an exchange', () => {
+  const pairs = { same: [0, 0], beats: [0, 2], loses: [2, 0], feeds: [0, 1], fed: [1, 0] };
+  const move = (name) => ({ kind: name.replace('surge ', ''), ...(name.startsWith('surge') && { surge: true }), ...(name === 'step' && { caught: { quick: 0.1, strong: 0.1, surge: 0.1 } }) });
+  const lines = `
+    quick / quick / all / - - hurt
+    quick / strong / same beats feeds fed / - - -
+    quick / strong / loses / - - hurt
+    quick / surge strong / all / - - hurt
+    quick / parry / all / - - hurt
+    quick / surge parry / all / - - hurt
+    strong / quick / beats / moves - hurt
+    strong / quick / same loses feeds fed / - - hurt
+    surge strong / quick / beats / moves - hurt
+    surge strong / quick / same loses feeds fed / - - hurt
+    strong / strong / same beats feeds fed / moves - hurt
+    strong / strong / loses / - - hurt
+    surge strong / surge strong / same beats feeds fed / moves - hurt
+    surge strong / surge strong / loses / - - hurt
+    strong / parry / same beats loses fed / moves - -
+    strong / parry / feeds / - - hurt
+    surge strong / parry / all / moves - -
+    strong / surge parry / same beats loses feeds fed / - - -
+    surge strong / surge parry / beats / moves - -
+    surge strong / surge parry / same loses feeds fed / - - hurt
+    parry / quick / all / - answers -
+    surge parry / quick / all / - answers -
+    parry / strong / same beats feeds / - - -
+    parry / strong / fed / - answers -
+    parry / strong / loses / - - hurt
+    parry / surge strong / all / - - hurt
+    surge parry / strong / same beats loses feeds / - - -
+    surge parry / strong / fed / - answers -
+    surge parry / surge strong / same beats feeds / - - -
+    surge parry / surge strong / fed / - answers -
+    surge parry / surge strong / loses / - - hurt
+    parry / parry / all / - - -
+    strong / step / all / moves - -
+    step / strong / all / - - hurt
+    step / quick / all / - - hurt
+    step / parry / all / - - -
+    strong / nothing / all / moves - -
+    parry / nothing / all / - - -
+    nothing / strong / all / - - hurt
+    nothing / quick / all / - - hurt`.trim().split('\n').map((line) => line.trim().split(' / '));
+  for (const [mine, comes, stances, ends] of lines) for (const name of stances === 'all' ? Object.keys(pairs) : stances.split(' ')) {
+    // The hurt of a strong blow against a surge for defense that stops it without an answer is 0.
+    const { reaches, answers, hurt } = meets({ stance: pairs[name][0] }, move(mine), { stance: pairs[name][1] }, move(comes));
+    assert.equal([reaches ? 'moves' : '-', answers ? 'answers' : '-', hurt ? 'hurt' : '-'].join(' '), ends, `${mine} against ${comes}, ${name}`);
+  }
+});
+
+test('a surge takes 1 momentum from the enemy that it reaches, and is stronger in the stance of its sword', () => {
+  const [blow, parry, quick] = [{ kind: 'strong', surge: true }, { kind: 'parry' }, { kind: 'quick' }];
+  const [fire, water] = [{ stance: 1 }, { stance: 4 }];
+  assert.ok(meets(water, parry, fire, blow).struck && !meets(water, { ...parry, surge: true }, fire, blow).struck && !meets(water, quick, fire, blow).struck);
+  assert.ok(meets(water, parry, { ...fire, own: 1 }, blow).hurt > meets(water, parry, { ...fire, own: 3 }, blow).hurt);
+});
+
+test('momentum pays for the surges, and stays between 0 and 10', () => {
+  const [strong, parry, attack, defense, clean] = [{ kind: 'strong' }, { kind: 'parry' }, { kind: 'strong', surge: true }, { kind: 'parry', surge: true }, { kind: 'step', costs: 2 }];
+  assert.deepEqual([counted(2, attack, {}, 10), counted(2, attack, { reaches: true }, 10), counted(1, defense, { answers: true }, 10), counted(1, defense, {}, 10)], [0, 1, 1, 0]);
+  assert.deepEqual([counted(1, clean, {}, 10), counted(0, parry, { struck: true }, 10), counted(3, parry, { struck: true }, 10), counted(10, strong, { reaches: true }, 10)], [0, 0, 2, 10]);
+});
+
+test('metal gives no sign of its quick blow and its parry', () => {
+  const hidden = [0, 1, 2, 3, 4].flatMap((stance) => ['quick', 'strong', 'parry', 'step'].filter((kind) => hides({ stance }, { kind })).map((kind) => `${stance} ${kind}`));
+  assert.deepEqual(hidden, ['3 quick', '3 parry']);
+});
+
+test('no habit wins against a fighter who chooses well', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5 };
+  const ready = ({ momentum }) => momentum >= 2;
+  const habits = { 'always strong': () => 'strong', 'surge at each chance': (me) => (ready(me) ? 'surge strong' : 'strong'), 'only quick': () => 'quick', 'only parry': () => 'parry', 'waits for a surge': (me) => (ready(me) ? 'surge strong' : 'parry') };
+  for (const training of [40, 95]) for (const [name, habit] of Object.entries(habits)) {
+    const won = many.slice(0, 500).filter((seed) => duel({ ...some, training, sword: 'fire', name: 'one', habit }, { ...some, training, sword: 'water', name: 'two' }, chance(seed)).winner === 'one').length / 500;
+    assert.ok(won < 0.52, `${name}, training ${training}: ${won}`);
+  }
+});
+
+test('a living sword wins about eight of ten duels, for beginners and for masters', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5 };
+  for (const training of [8, 40, 95]) {
+    const won = many.filter((seed) => duel({ ...some, training, sword: 'fire', name: 'one' }, { ...some, training, sword: '', deadSword: true, name: 'two' }, chance(seed)).winner === 'one').length / 1000;
+    assert.ok(won > 0.7 && won < 0.86, `${training}: ${won}`);
+  }
+});
+
+test('court knights fight shorter, and a living sword turns on who stays in one style', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5, training: 40, sword: '' };
+  const middle = (more) => many.map((seed) => duel({ ...some, ...more, name: 'one' }, { ...some, ...more, name: 'two' }, chance(seed)).blows).sort((one, two) => one - two)[500];
+  assert.ok(middle({ is: 'court' }) < 0.8 * middle({}));
+  // Two bearers who only parry do not hurt each other, but the swords end it.
+  assert.ok(middle({ sword: 'earth', habit: () => 'parry' }) < 400);
 });
 
 test('only a normal sword breaks, and masters fight the longest', () => {

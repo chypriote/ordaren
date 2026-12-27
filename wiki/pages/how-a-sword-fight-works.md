@@ -28,9 +28,9 @@ Both fighters choose at the same time, so each one must guess from the stance an
 
 | You do | Against a quick blow | Against a strong blow | Against a parry |
 |---|---|---|---|
-| Quick blow | The faster one hits, or the blades meet | You hit first and stop it | It fails, and you get the answer |
-| Strong blow | You are hit before it lands | Both are in danger | It is stopped, but it pushes the enemy and carries you on |
-| Parry | You stop it and answer | You stop it | Nothing happens |
+| Quick blow | The faster one hits, or the blades meet | You hit first and stop it | The enemy stops it and answers |
+| Strong blow | You are hit before it lands | Both are in danger | It does not hit, but it pushes the enemy back and carries you on |
+| Parry | You stop it and answer | You hold it, but it pushes you back | Nothing happens |
 
 The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in each case.
 
@@ -60,7 +60,7 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 ## Surges decide a duel
 
 - **Everybody parries well.** Good fighters stop almost all normal blows, and [full plate](what-fighters-wear.md) stops most of the others. A blow wounds only when it finds a gap.
-- **So people need surges.** A surge goes through a normal parry and through plate. Only a surge for defense stops it. The normal blows build up the [momentum](momentum-economy.md) for it.
+- **So people need surges.** A surge goes through a normal parry and through plate. A surge for defense holds it, a quick blow at the right moment stops it, and a clean step often gets out of its way. The normal blows build up the [momentum](momentum-economy.md) for it.
 - **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one.
 - **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter.
 
@@ -107,7 +107,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 - **Every land has teachers.** Lands without an order have fighters and [schools](the-schools.md) too, and their old fighters teach the young ones. They teach less well than a sword bearer of an order, because they are not used to fighting with a living sword or against one.
 - **Without training,** a fighter loses a part of the skill, but never all of it.
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
-- **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
+- **Masters:** Their duels are the longest. This compares duels with the same kind of swords. Two masters with living swords fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
 - **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap.
 - **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness.
 
