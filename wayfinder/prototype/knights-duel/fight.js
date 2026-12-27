@@ -1,6 +1,6 @@
 // PROTOTYPE, throwaway. One duel, move by move: key poses in the stance of each school -> smooth curves -> one pose for each 1/60 second.
 // The ten exchanges are the example "Two good fighters" from the proposal of the moves. x left, z to the enemy, metres; blade directions need no unit length.
-import * as T from 'three';
+import * as T from './lib/three.module.js';
 import { solve, BONES, B } from './body.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D = Math.PI / 180;
 export const FPS = 60, BLADE = [.16, 1.2], GRAVITY = 5.9;

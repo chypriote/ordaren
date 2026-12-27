@@ -1,5 +1,5 @@
 // node --import ./hook.mjs check.mjs : says where the duel is not possible for a body
-import * as T from 'three'; import { bake, FPS, BLADE, near } from './fight.js'; import { B, BONES } from './body.js';
+import * as T from './lib/three.module.js'; import { bake, FPS, BLADE, near } from './fight.js'; import { B, BONES } from './body.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), t0 = Date.now(), F = bake(), nb = F.nb; console.log('frames', F.N, 'baked in', Date.now() - t0, 'ms');
 const P = (w, i, n) => V().fromArray(F.out[w].p, (i * nb + B[n]) * 3), dir = (w, i, n, y = 1) => V(0, y, 0).applyQuaternion(new T.Quaternion().fromArray(F.out[w].q, (i * nb + B[n]) * 4));
 const spans = (name, f) => { let s = -1, worst = 0, at = 0, out = []; for (let i = 0; i <= F.N; i++) { const v = i < F.N ? f(i) : 0; if (v > 0) { if (s < 0) { s = i; worst = 0; } if (v > worst) { worst = v; at = i; } } else if (s >= 0) { out.push(`${(s / FPS).toFixed(2)}-${(i / FPS).toFixed(2)} (${worst.toFixed(3)} at ${(at / FPS).toFixed(2)})`); s = -1; } } console.log(name.padEnd(34), out.join('  ') || 'ok'); };

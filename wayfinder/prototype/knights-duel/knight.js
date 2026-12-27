@@ -1,5 +1,5 @@
 // PROTOTYPE, throwaway. Puts the parts on the bones of one knight. The look of each order follows Nico's drawings and arms.
-import { SYMBOLS } from './symbols.js'; import * as T from 'three'; import { BONES, B } from './body.js'; import { parts, body, BIND, sword, breast, Geo } from './armor.js'; import { W, H, FEATHER } from './cloth.js'; import * as M from './look.js';
+import { SYMBOLS } from './symbols.js'; import * as T from './lib/three.module.js'; import { BONES, B } from './body.js'; import { parts, body, BIND, sword, breast, Geo } from './armor.js'; import { W, H, FEATHER } from './cloth.js'; import * as M from './look.js';
 // cloak and plume colors come from the arms; how old the metal is comes from the drawings
 export const ORDERS = {
   severast: { name: 'Severast', cloak: 0x7a1216, plume: 0xb5262a, steel: 0x9a9ea6, wear: .08, tear: 0, sign: 0xb3222a },

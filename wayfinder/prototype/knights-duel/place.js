@@ -1,5 +1,5 @@
 // PROTOTYPE, throwaway. Two places for a duel: the road in the crevices, after Nico's painting, and a round stone arena (a proposal, not in the wiki).
-import * as T from 'three'; import * as M from './look.js';
+import * as T from './lib/three.module.js'; import * as M from './look.js';
 const V = (x, y, z) => new T.Vector3(x, y, z); export const SUN = V(5, 4.2, 7).normalize(), GIANT = V(.80, .15, -.60).normalize(), CENTER = V(.45, 0, .6);
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }, sm = (t) => t * t * (3 - 2 * t), n2 = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = sm(x - i), v = sm(y - j); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; }, fbm = (x, y) => n2(x, y) * .5 + n2(x * 2.1 + 5, y * 2.1) * .27 + n2(x * 4.4, y * 4.4 + 9) * .15 + n2(x * 9, y * 9) * .08;
 let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));

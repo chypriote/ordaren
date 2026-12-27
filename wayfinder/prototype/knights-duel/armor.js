@@ -1,5 +1,5 @@
 // PROTOTYPE, throwaway. The parts of a knight. Each part is its own model and belongs to one bone, in the space of that bone.
-import * as T from 'three';
+import * as T from './lib/three.module.js';
 const D = Math.PI / 180, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, gs = (x) => Math.exp(-x * x);
 // geometry of one bent sheet of metal: f(u,v) for u and v from 0 to 1, with a thickness and a rolled edge
 class Geo {

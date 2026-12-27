@@ -1,5 +1,5 @@
 // PROTOTYPE, throwaway. Question: do knights made of separate parts move well enough, and is this how you want to watch a duel?
-import { SYMBOLS } from './symbols.js'; import * as T from 'three'; import { OrbitControls } from './lib/controls/OrbitControls.js';
+import { SYMBOLS } from './symbols.js'; import * as T from './lib/three.module.js'; import { OrbitControls } from './lib/controls/OrbitControls.js';
 import { bake, dance, FPS, BLADE, GRAVITY } from './fight.js'; import { drape } from './cloth.js'; import { makeKnight, ORDERS } from './knight.js'; import { sky, road, arena, SUN, CENTER } from './place.js'; import { B } from './body.js';
 const $ = (s) => document.querySelector(s), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (t) => t * t * (3 - 2 * t), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = (x, s) => { $('#bar').style.width = Math.round(x * 100) + '%'; if (s) $('#what').textContent = s; return new Promise((r) => setTimeout(r)); };

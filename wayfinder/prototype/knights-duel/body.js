@@ -1,6 +1,6 @@
 // PROTOTYPE, throwaway. One skeleton for every knight. A pose says where the hips, the feet, the sword and the look go;
 // this file turns it into the place and the turn of each bone. Metres; the rest pose stands with hanging arms, facing +z, left is +x.
-import * as T from 'three';
+import * as T from './lib/three.module.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Q = () => new T.Quaternion(), Y = V(0, 1, 0), X = V(1, 0, 0), Z = V(0, 0, 1), D = Math.PI / 180;
 export const LEN = { thigh: .445, shin: .43, ankle: .095, ball: .15, uarm: .31, farm: .275, hip: .105, sho: .205, shoY: .2 };
 export const BONES = ['pelvis', 'belly', 'chest', 'neck', 'head', ...['R', 'L'].flatMap((s) => ['shoulder', 'uarm', 'elbow', 'farm', 'wrist', 'hand', 'finger1', 'finger2', 'finger3', 'thumb', 'thigh', 'knee', 'shin', 'foot', 'toe', 'tasset'].map((n) => n + s)), 'sword'];

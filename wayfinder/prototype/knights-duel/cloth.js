@@ -1,5 +1,5 @@
 // PROTOTYPE, throwaway. The cloak and the plume follow the baked movement. They are calculated once, so the replay can go to any moment.
-import * as T from 'three'; import { B } from './body.js'; import { FPS, GRAVITY } from './fight.js'; import { PLUME } from './armor.js';
+import * as T from './lib/three.module.js'; import { B } from './body.js'; import { FPS, GRAVITY } from './fight.js'; import { PLUME } from './armor.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 export const W = 15, H = 15, FEATHER = 6;
 export function* drape(F, w, long = 1.16) {
