@@ -68,17 +68,17 @@ A clean step makes the stance new again, so a fighter who [stayed too long in on
 ## Surges
 
 - **Cost of a surge for attack:** 2 momentum. It comes out of a strong blow.
-- **Cost of a surge for defense:** 1 momentum (proposal). It comes out of a parry.
+- **Cost of a surge for defense:** 1 momentum. It comes out of a parry.
 - **Before the exchange starts,** the fighter needs this momentum.
 - **After it:** The rules for the stance and for the gain of 1 are the same as for the normal blow or parry. The table shows the differences.
 
 | Surge for attack against | What happens | Stances | Momentum |
 |---|---|---|---|
 | A normal parry | It goes through, also when it feeds the parry | The surge moves on | The surge gains 1 |
-| A quick blow | The quick blow hits and stops it. But about 4 of 10 surges still break out and can wound (proposal) | Both stay | Nobody gains |
+| A quick blow | The quick blow hits and stops it. But about 4 of 10 surges still break out and can wound | Both stay | Nobody gains |
 | A quick blow, and the surge beats its stance | It breaks the stance | The surge moves on | The surge gains 1 |
 | A normal strong blow, or a surge for attack | As for two strong blows. When both reach, both can be hit | As for two strong blows | As for two strong blows |
-| A surge for defense, and no stance beats or feeds the other | It is stopped, and the defense answers with a hit (proposal) | Both stay | Nobody gains |
+| A surge for defense, and no stance beats or feeds the other | It is stopped, and the defense answers with a hit | Both stay | Nobody gains |
 | A surge for defense that it feeds | The same | Both stay | The defender gains 1 |
 | A surge for defense that it beats | It goes through and breaks the stance | The surge moves on | The surge gains 1 (proposal) |
 | A step | A clean step gets out of its way in three of four cases, and a forced one less often | The surge moves on | The surge gains 1 |
@@ -100,6 +100,6 @@ Each move has a small sign before it, and the page of each [school](the-five-sch
 
 ## Too long in one style
 
-After ten exchanges in the same stance, a living sword turns on its bearer. Each further exchange there tires the bearer a little, until a strong blow moves on or a clean step makes the stance new (proposal). A dead sword or a normal one does not do this.
+After ten exchanges in the same stance, a living sword turns on its bearer. Each further exchange there tires the bearer a little, until a strong blow moves on or a clean step makes the stance new. A dead sword or a normal one does not do this.
 
 All gains and costs of momentum together are on the page [Momentum economy](momentum-economy.md).

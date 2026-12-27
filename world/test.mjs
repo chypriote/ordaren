@@ -774,8 +774,17 @@ test('a town has one ruler, and each ruler of towns has a realm', () => {
 test('an elected mayor with a crown ends the elections, and they come back when the crown is gone', () => {
   const elects = (food, town) => food.folk.seats.some(({ land, how }) => land === town && how === 'election');
   for (const { food } of reigns) for (const { lord, crown, votes } of Object.values(food.kings)) if (crown && votes) assert.ok(!elects(food, lord), lord);
-  const ended = allOf('the crown is gone').filter(({ votes }) => votes);
-  assert.ok(ended.length > 0);
+  // The mayor of Bandur holds the whole region, and loses all of it a year later.
+  const food = structuredClone(day), luck = chance(1), events = [], next = (year) => { food.year = food.folk.year = year; kings(food, luck, (event) => events.push(event)); };
+  const others = food.lands.filter(({ name, region }) => region === 'Neresol' && name !== 'Bandur');
+  rulers(food, luck, () => {});
+  assert.ok(elects(food, 'Bandur'));
+  for (const land of others) Object.assign(land, { holder: 'Bandur', until: 60 });
+  next(4);
+  assert.ok(food.kings.Bandur.crown && food.kings.Bandur.votes && !elects(food, 'Bandur'));
+  for (const land of others) land.holder = null;
+  next(5);
+  assert.ok(events.some(({ what, land, votes }) => what === 'the crown is gone' && land === 'Bandur' && votes) && elects(food, 'Bandur'));
 });
 
 // The rulers of the first day, one year, and what happened in the year before.
