@@ -17,4 +17,4 @@ Five places: Olmiri, Sorenai, Olmari, Olmalbi, and Olmiri who move through the b
 
 ## Files
 
-`person.js` both peoples, `poses.js` movement, `course.js` the way through the branches, `trees.js` both trees, `scenes.js` the five places, `sky.js` sky and glow, `sdf.js` and `skin.js` surfaces, `main.js` camera and buttons. `small.js` holds helpers from Mossmere (MIT, see `MOSSMERE-LICENSE.txt`). `sign.png` comes from the wiki picture of the clan symbol.
+`person.js` both peoples, `heads.js` their heads, `poses.js` movement, `course.js` the way through the branches, `trees.js` both trees, `scenes.js` the five places, `sky.js` sky and glow, `sdf.js` and `skin.js` surfaces, `main.js` camera and buttons. `small.js` holds helpers from Mossmere (MIT, see `MOSSMERE-LICENSE.txt`). `sign.png` comes from the wiki picture of the clan symbol.
