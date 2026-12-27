@@ -2,14 +2,14 @@
 kind: section
 status: decided
 tags: [the-three-peoples]
-aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings"]
+aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings", "Harbours of the Mere", "House of the public scale", "Horn of the tide watch"]
 ---
 
 # Special buildings
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-Castles, strongholds, halls, inns, gates, kilns and schools. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
+Castles, strongholds, halls, inns, gates, kilns, schools, and the harbours, scale houses and horns of the Mere. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
 
 ## Castle of a lord
 
@@ -116,3 +116,44 @@ A [school](the-schools.md) has a round yard, 15 m wide and open to the sky. In t
 The children walk and dance the old traditions around the altar, and nobody knows why anymore. The dances wore a ring into the ground. In the cloister, the children sit in the shade or out of the rain and repeat what a priest reads aloud.
 
 The plan is the same in all lands, and the material is that of the land. On the Mere, the yard is a floor of planks on stilts, with few stones on the altar, because everything must be light. In Medrenne the logs are short, so the ring has twelve straight sides.
+
+## Harbour of the Mere
+
+A harbour is a floor of planks on stilts, about 12 m above the mud, as high as the [houses of the water](how-people-build-their-houses.md). It touches the firm ground of the [upper town](tranelle-the-coast.md). The high water is 10 m deep, so a raft floats just below the floor. At low water, the same raft lies on the mud.
+
+- **The stores** stand on the firm ground behind the floor, because stilts carry no heavy walls.
+- **The cranes** are posts with an arm. People walk inside a wheel to turn them.
+- **The log road** goes down the slope to the mud. People pull carts down it to the market at low water. A small harbour has only a ladder.
+
+| Plan | Size | Why |
+| --- | --- | --- |
+| One long floor | 60 × 21 m, three cranes | Rafts load only while the water is high. So the floor is long, and six rafts load at the same time |
+| Two arms | Arms 43 m long, with 40 m of water between them | On a shore with much wind, waves throw a raft against the posts. Between the arms the water is calm |
+| Three floors | 48 m long, at 12, 8 and 4 m, with stairs | The water needs many hours to come and to go. The lower floors load before and after the high water. At low water they are the stair to the market |
+| Small landing place | 20 × 20 m, one crane | Few rafts come. The wooden road of the shore goes across the floor |
+
+[Caldrun](caldrun.md) also has stone quays along its river, and [Tendelo](tendelo.md) has a slide for the ore. They are on the page [Buildings and walls of the towns](buildings-and-walls-of-the-towns.md#work-and-water).
+
+## House of the public scale
+
+Each harbour has one, for its [one scale with two keepers](tranelle-the-coast.md). It stands where the firm ground ends and the stilts start. One side belongs to the town and the other one to the people of the water. People can look in from the sides, because each side wants to see the other one weigh. The scale is of bronze and hangs in the middle.
+
+Each keeper has half of the weights, in a chest, so nobody can weigh alone.
+
+| Plan | Size | Why |
+| --- | --- | --- |
+| Half stone, half planks | 8 × 8 m, with a door to the town and a door to the water | The stone half belongs to the town and the half of planks to the people of the water. Wind moves the plates, so shutters close the open sides |
+| Two houses, one roof | 6 × 13 m | Each keeper lives in one of the two houses, so nobody touches the scale at night. It hangs between them |
+| Scale for heavy loads | Roof of 10 × 9 m on four posts, beam of 5.6 m | Where people trade ore and metal. The plates are of wood and carry the load of a cart. The weights are stones with rings. One half of them lies on each side. They are too heavy to steal, so there are no walls and no chests |
+| Beside the store | 5.5 × 5 m | A small harbour weighs little. The wall of the store keeps the wind away |
+
+## Horn of the tide watch
+
+The horn is of wood and 4 m long, because a long horn has a deep sound that goes far. It lies on a stand and turns. People on the mud must hear it 2 km away, so it stands at the edge of the town, and in most towns higher than the roofs. It has a small roof of its own or a hut beside it. The house that has the [watch](tranelle-the-towns-on-the-water.md) sends somebody up at each low tide. The coastal towns have a horn too, for the people at the mud market.
+
+| Place | Height above the mud | Why |
+| --- | --- | --- |
+| On four posts, at the end of the last road | 17 m | From here the watch sees over all roofs, and nothing stops the sound |
+| On one trunk with three ropes | 17 m | The [Tarlin](tarlin.md) eats each post. One thick trunk is quicker to replace than four posts |
+| On a rock | 14 m | For a town near a small island. No Tarlin eats stone, so this is the oldest place of the town |
+| On the roof of a store | 19 m | For the coast. The shore is high already, so a few short posts are enough |
