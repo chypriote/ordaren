@@ -8,8 +8,9 @@
 // and chance count too. The side that loses its courage first has lost, also when it is larger.
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { army, distance } from './army.mjs';
+import { army, distance, part } from './army.mjs';
 import { chance } from './chance.mjs';
+import { duel } from './duel.mjs';
 import { rate } from './lists.mjs';
 
 // How much one fighter counts in a fight. A farmer has a spear and a wooden shield.
@@ -20,10 +21,12 @@ const DIES = { farmers: 1, soldiers: 0.7, knights: 0.35, swords: 0.25 };
 const CROWD = 0.8;
 // The part of the enemy that an equal side kills in one hour.
 const DEAD_IN_AN_HOUR = 0.04;
+// The part of its carts that a beaten army can bring home when everybody lives. With fewer survivors, it is less.
+const BRINGS_HOME = { inOrder: 0.4, runs: 0.15 };
 const PRISONERS = rate('Prisoners in a battle') / 100;
 
 const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0);
-const times = (fighters, part) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * part(kind)]));
+const times = (fighters, lives) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * lives(kind)]));
 
 // Each reason why a side is strong, as a factor. 1 is normal.
 function strength(side) {
@@ -39,13 +42,15 @@ function strength(side) {
   };
 }
 const product = (factors) => Object.values(factors).reduce((all, factor) => all * factor, 1);
+// How much stronger one side is. 1 is equal, 2 is two times as strong.
+export const compare = (one, two) => product(strength(one)) / product(strength(two));
 
 // How much a side can bear before it runs. 1 is normal.
 const courage = (side) => 0.4 + 0.04 * (side.leader?.courage ?? 2) + 0.04 * side.loyalty + 0.04 * side.hope;
 
 export function battle(attacker, defender, luck) {
   const sides = [attacker, defender].map((side) => ({
-    ...side, came: sum(side.fighters), fighters: { ...side.fighters }, bears: courage(side), day: luck.near(0.6, 1.5), fallen: [], turns: [],
+    ...side, came: sum(side.fighters), fighters: { ...side.fighters }, bears: courage(side), day: luck.near(0.6, 1.5), fallen: [], turns: [], swords: [],
   }));
   const [a, d] = sides;
   const start = sides.map(strength);
@@ -56,7 +61,7 @@ export function battle(attacker, defender, luck) {
     const [ofA, ofD] = sides.map((side) => product(strength(side)) * side.day * luck.near(0.6, 1.4));
     hit(a, ofD / ofA);
     hit(d, ofA / ofD);
-    duel(a, d, luck);
+    meetInTheMiddle(a, d, luck);
     for (const [side, enemy] of [[a, d], [d, a]]) leaderInDanger(side, enemy, luck);
   }
 
@@ -68,47 +73,53 @@ export function battle(attacker, defender, luck) {
   const fate = loser.leader && ran ? (luck.happens(0.15) ? 'dies' : luck.happens(0.3) ? 'is caught' : 'gets away') : 'gets away';
   if (loser.leader) (fate === 'dies' ? loser.fallen : []).push(loser.leader.name);
 
+  const saved = Math.round((loser.carts ?? 0) * sum(loser.fighters) / loser.came * (ran ? BRINGS_HOME.runs : BRINGS_HOME.inOrder));
+
   return {
     winner: winner.name, loser: loser.name, hours, ran,
     why: why(winner, loser, start[sides.indexOf(winner)], start[sides.indexOf(loser)]),
     turns: [...a.turns, ...d.turns],
     sides: sides.map((side) => ({
-      name: side.name, came: Math.round(side.came), dead: Math.round(side.came - sum(side.fighters)), fallen: side.fallen, caught: side === loser ? caught : 0,
+      name: side.name, came: Math.round(side.came), dead: Math.round(side.came - sum(side.fighters)), fallen: side.fallen, caught: side === loser ? caught : 0, swords: side.swords,
+      // Who can go on from here.
+      left: { ...side, fighters: part(side.fighters, 1), leader: side === loser && fate !== 'gets away' ? null : side.leader, hope: Math.max(1, side.hope - (side === loser ? 2 : 0)) },
     })),
-    // The caravan is slow, so the winner takes it, with the food and the weapons.
-    takes: loser.carts,
+    // The caravan is slow, so the winner takes most of it, with the food and the weapons.
+    takes: (loser.carts ?? 0) - saved, saved,
     leader: loser.leader && { name: loser.leader.name, fate },
   };
 }
 
 function hit(side, power) {
   const before = sum(side.fighters);
-  const part = Math.min(0.3, DEAD_IN_AN_HOUR * power);
-  side.fighters = times(side.fighters, (kind) => 1 - part * DIES[kind]);
+  const dead = Math.min(0.3, DEAD_IN_AN_HOUR * power);
+  side.fighters = times(side.fighters, (kind) => 1 - dead * DIES[kind]);
   side.bears -= 3 * (before - sum(side.fighters)) / side.came;
 }
 
-// Two people with a living sword look for each other. Everybody else steps back and watches.
-function duel(a, d, luck) {
+// Two people with a living sword look for each other. Everybody else steps back and watches. The winner takes the sword.
+function meetInTheMiddle(a, d, luck) {
   if (!a.bearers.length || !d.bearers.length || !luck.happens(0.15)) return;
-  const pair = [a, d].map((side) => ({ side, who: side.bearers[Math.floor(luck.near(0, 0.999) * side.bearers.length)] }));
-  const skill = ({ who }) => (who.strength + who.courage + who.cleverness) * luck.near(0.5, 1.5);
-  const [best, other] = skill(pair[0]) >= skill(pair[1]) ? pair : [pair[1], pair[0]];
-  other.side.fighters.swords = Math.max(0, other.side.fighters.swords - 1);
-  other.side.bears -= 0.12;
-  falls(other.side, other.who);
-  best.side.turns.push(`${best.who.name} of ${best.side.name} wins a duel against ${other.who.name} of ${other.side.name}`);
+  const pair = [a, d].map((side) => luck.pick(side.bearers));
+  const { winner, end, turns } = duel(...pair, luck);
+  const [best, other] = winner === pair[0].name ? [a, d] : [d, a];
+  const [won, lost] = best === a ? pair : [pair[1], pair[0]];
+  other.fighters.swords = Math.max(0, other.fighters.swords - 1);
+  other.bears -= 0.12;
+  leaves(other, lost, end === 'dies');
+  best.turns.push(...turns, `${won.name} of ${best.name} wins a duel against ${lost.name} of ${other.name}, who ${end}, and takes the sword of ${lost.sword.split(' ')[0]}`);
+  best.swords.push(lost.sword);
 }
 
 // A brave leader stands in the first row.
 function leaderInDanger(side, enemy, luck) {
   if (!side.leader || !luck.happens(0.002 * side.leader.courage)) return;
   enemy.turns.push(`${side.leader.name}, who leads ${side.name}, falls`);
-  falls(side, side.leader);
+  leaves(side, side.leader, true);
 }
 
-function falls(side, who) {
-  side.fallen.push(who.name);
+function leaves(side, who, dies) {
+  if (dies) side.fallen.push(who.name);
   side.bearers = side.bearers.filter(({ name }) => name !== who.name);
   if (side.leader?.name !== who.name) return;
   side.bears -= 0.3;
@@ -134,13 +145,13 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const [one, two, ...rest] = argv.slice(2);
   const field = rest.includes('field');
   const seed = +(rest.find((word) => /^\d+$/.test(word)) ?? 1);
-  const { winner, loser, hours, ran, why: because, turns, sides, takes, leader } = battle(...meet(one, two, field), chance(seed));
+  const { winner, loser, hours, ran, why: because, turns, sides, takes, saved, leader } = battle(...meet(one, two, field), chance(seed));
   const [came, dead] = ['came', 'dead'].map((what) => sides.map((side) => `${side.name} ${side[what]}`).join(', '));
   console.log(`${winner} wins against ${loser} after ${hours} hours. ${loser} ${ran ? 'runs' : 'leaves in order'}.
 Why: ${because.join(', ')}
 Came: ${came}
 Dead: ${dead}
-${turns.map((turn) => `${turn}.\n`).join('')}${takes ? `${winner} takes ${takes} carts with food and weapons.\n` : ''}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
+${turns.map((turn) => `${turn}.\n`).join('')}${takes ? `${winner} takes ${takes} carts with food and weapons, and ${loser} brings ${saved} home.\n` : ''}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
   const won = Array.from({ length: 1000 }, (_, i) => battle(...meet(one, two, field), chance(i + 1))).filter((end) => end.winner === one).length;
   console.log(`Of 1,000 such battles, ${one} wins ${won}.`);
 }

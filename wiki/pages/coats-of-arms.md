@@ -18,7 +18,8 @@ The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to desi
 | When | Who | What changed |
 | --- | --- | --- |
 | 1,900 years ago | The kings of Estevarre | Lord Estevar had the rays of [Solvano](solvano.md). As king, he put a whole sand bar over them. Each city that obeyed had to add the same bar. Dark blue was the color of the kings |
-| 1,700 years ago | [Vauquet](vauquet.md) | A king married the heir of the old family. The city has worn half of the coat of the kings since then |
+| 1,880 years ago | [Vauquet](vauquet.md) | Estevar married the heir of the old family. The city has worn half of his coat since then |
+| 1,880 years ago | [Campouvre](campouvre.md) | Estevar built the city larger for his army. It has worn half of his coat since then, too |
 | 1,600 years ago | The cities of [Varagne](varagne-the-cities.md) | The kingdom broke, so the cities broke the bar. They kept it |
 | 170 years ago | The lords of the [coast](tranelle-the-coast.md) | After the [closed Mere](the-long-peace.md#the-closed-mere), each lord added the square of the protector |
 | About 150 years ago | [Vetroner](vetroner.md) | A younger child of [Graddon](graddon.md) took the land. The border is the sign of a younger branch |
@@ -78,9 +79,9 @@ All have the broken sand bar of the kings on top.
 | --- | --- | --- |
 | [Solvano](solvano.md) | Dark blue and white rays | Many rivers run into one lake |
 | [Durrive](durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
-| [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | The kings married into the old family of the valley |
+| [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | Estevar married into the old family of the valley |
 | [Labrig](labrig.md) | Black lightning on sky blue | The storms of the great lake |
-| [Campouvre](campouvre.md) | Two crossed black swords on red | The army of the kings |
+| [Campouvre](campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
 | [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
 | [Maigel](maigel.md) | White band like a V, on green | The deep valley |
 | [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The way out of the crevices |

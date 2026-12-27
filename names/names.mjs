@@ -25,13 +25,24 @@ const REAL_TOWN = 0.25;
 // from one village to the next. At the border, a quarter of the people have such a name today.
 const TRADE_BEGAN = 3600, KM_EACH_YEAR = 1, AT_THE_BORDER = 0.25;
 
+let random = Math.random;
+// Makes a name with another source of chance, a function that gives numbers from 0 to 1. The same numbers give the same name.
+export function withChance(next, make) {
+  random = next;
+  try {
+    return make();
+  } finally {
+    random = Math.random;
+  }
+}
+
 // A place, an animal or an order already has these names. The rivers have no page of their own.
 const pages = new URL('../wiki/pages/', import.meta.url);
 const rivers = readFileSync(new URL('rivers-lakes-and-seas.md', pages), 'utf8').matchAll(/^- \*\*(\w+)/gm);
 const TAKEN = new Set([...readdirSync(pages).map((file) => file.replace('.md', '')), ...[...rivers].map(([, name]) => name.toLowerCase())]);
 
 // The first names of a list come much more often than the last ones.
-const pickBig = (list) => list[Math.floor(Math.random() ** 2 * list.length)];
+const pickBig = (list) => list[Math.floor(random() ** 2 * list.length)];
 
 // A child gets the start of the name of one relative and the end of the name of another.
 export function mix(first, second) {
@@ -42,7 +53,7 @@ export function mix(first, second) {
 
 // A town speaks the accent of its region. Halfway between two regions, half of the people speak each way.
 function speechAt([near, next]) {
-  return Math.random() < near.km ** 4 / (near.km ** 4 + next.km ** 4) ? next : near;
+  return random() < near.km ** 4 / (near.km ** 4 + next.km ** 4) ? next : near;
 }
 
 // The names that came over each border: how many people have one, and how long a name needs to get here.
@@ -65,10 +76,10 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
 
   // A name that people here give, and since when it is here. It came in the form that it had on the other side of the border.
   const known = (whose) => {
-    let roll = Math.random();
+    let roll = random();
     for (const { region, way, share } of fromAbroad) {
       if (roll < share) {
-        const crossed = bornYearsAgo + way + Math.random() * (TRADE_BEGAN - bornYearsAgo - way);
+        const crossed = bornYearsAgo + way + random() * (TRADE_BEGAN - bornYearsAgo - way);
         return { form: wear(big(region, whose), region, crossed), came: crossed - way };
       }
       roll -= share;
@@ -77,7 +88,7 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
   };
 
   let { form, came } = known(who);
-  if (Math.random() < MIXED) {
+  if (random() < MIXED) {
     const relative = known();
     const mixed = Math.min(came, relative.came);
     form = mix(wear(relative.form, home.region, mixed, relative.came), wear(form, home.region, mixed, came));
@@ -87,7 +98,7 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
   return TAKEN.has(name.toLowerCase()) ? personName({ place, longitude, latitude, people, who, born }) : name;
 }
 
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const pick = (list) => list[Math.floor(random() * list.length)];
 
 // The old words for one kind of thing, and the region or the people that said them. Real towns have their name of today too.
 const WORDS = {
@@ -114,7 +125,7 @@ export function placeName({ kind = 'town', place, longitude, latitude, people = 
   const all = WORDS[kind].filter((one) => (one.region === people || (isOndavan && !['olmiri', 'sorenai'].includes(one.region))));
   const here = all.filter((town) => town.name && town.region === region);
   const oneWord = kind === 'river' && isOndavan;
-  const words = oneWord ? pick(all).words : here.length && Math.random() < REAL_TOWN ? pick(here).words : joinWords(all);
+  const words = oneWord ? pick(all).words : here.length && random() < REAL_TOWN ? pick(here).words : joinWords(all);
 
   const town = here.find((known) => known.words === words);
   const yearsAgo = TODAY - year;

@@ -27,7 +27,7 @@ These are examples, not rules. A place mostly punishes with what it can spare: a
 | [Lords around the Mere](tranelle-the-duchies-and-counties.md) | The lord in the town, a court knight in the village | A fine, or some weeks in prison | Dangerous work, sold as a slave, or death in public |
 | [Towns on the water](tranelle-the-towns-on-the-water.md) | The oldest women | Work on the stilts | The family loses its fishing place and must leave |
 | [Villages of Varagne](varagne-the-villages.md) | The mill family | Pay in grain | Banished |
-| [Cities of Varagne](varagne-the-cities.md) | The council of the office families | Locked up in the empty halls of the kings | Repair dams in the floods, or hang |
+| [Cities of Varagne](varagne-the-cities.md) | The council of the office families | Locked up in an old hall of the kings | Repair dams in the floods, or hang |
 | [Villages of Neresol](neresol-the-villages.md) | All houses, at the oven | The worst field at the next division | Banished, and the partner village hears of it |
 | [Cities of Neresol](neresol-the-cities.md) | The council | Prison | Clear ash and fallen rock from the volcano roads, or hang |
 | [Clans of Medrenne](medrenne-the-clans.md) | The whole clan | The hardest work of the winter | Sent out alone before the winter, or killed |

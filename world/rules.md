@@ -100,9 +100,14 @@ Marriages between two peoples stay very rare.
 ## War
 
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
-- **The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
+- **The easiest town comes first** ([target.mjs](target.mjs)). This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
 - **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
-- **A script decides each battle:** [battle.mjs](battle.mjs). The number of fighters is only one part of it. Many people die, so it is hard to keep a war going.
+- **A battle** ([battle.mjs](battle.mjs)). The number of fighters is only one part of it. Many people die, so it is hard to keep a war going.
+- **A duel instead of a battle** ([challenge.mjs](challenge.mjs)). Two leaders can let two people decide, most often when the armies are equal. Nobody else dies. A lord who fights in person wins more honor, and the loser breaks the promise less often. The others send a knight of the court or pay a knight of an order. The winner takes a living sword of the loser. A knight with a living sword costs more and brings a squire, who is in truth a second knight and tries to bring the sword home. A leader with little loyalty can break the promise, and then the own people fight with less hope.
+- **After the duel** ([duelist.mjs](duelist.mjs)). The winner is famous, and the world follows this person until death. The lord gives land. An ambitious winner asks to rule a town, and a lord who says no makes an enemy. A young one can walk to a stronghold and try to wake a sword. Others come to fight for the same fame.
+- **After a won battle for villages,** the winner often goes on to the town at once.
+- **A siege** ([siege.mjs](siege.mjs)). An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
+- **The islands of the [Mere](../wiki/pages/the-mere.md)** are hard to take, because the rafts belong to the sea people. An army that pays finds more places. The sea people take no money from a ruler who already holds several towns.
 - **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
 - **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters.
 - **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops.
@@ -110,9 +115,9 @@ Marriages between two peoples stay very rare.
 ## Realms
 
 - **A ruler who unites towns rules long,** and the heir goes further. The realm ends when the others unite against it, when it runs out of something, or when it breaks into two or three parts at a death.
-- **Distance.** The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
+- **Distance** ([hold.mjs](hold.mjs)). The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
 - **A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its [loyalty](#stats) and its neighbors decide.
-- **A coalition has a will to stay together.** It gets lower with time and with each war, won or lost. It also gets lower with distance: the farther the war is from their own towns, the fewer people want to fight in it. The will decides how many fighters come, and at the end each lord goes home.
+- **A coalition has a will to stay together** ([coalition.mjs](coalition.mjs)). It gets lower with time and with each war, won or lost. It also gets lower with distance: the farther the war is from their own towns, the fewer people want to fight in it. The will decides how many fighters come, and at the end each lord goes home.
 - **A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler.
 - **The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They attack the rafts and the grain of a large realm.
 - **Other regions.** A strong king of the Mere can force an order to obey, or go east to Neresol. A united Neresol can take Vannot, Lacaten and Vorbort, or go into Medrenne.

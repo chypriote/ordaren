@@ -31,7 +31,7 @@ On one long day in each year, the gates stay closed. Nobody trades, and people e
 The soil is tired. For generations the farmers have used [stones](stones-and-magic.md#in-the-fields) for each harvest, and without them the fields give only straw. The stones cost more each year. So the yellow coins become thinner.
 
 > "When one farmer walks through this gate, you hear each step."
-> — a guard from Campouvre
+> — a guard from Vauquet
 
 ## The valleys near the crevices
 
@@ -48,7 +48,9 @@ The first good soil after the crevices, with springs. The first settlers who cro
 
 ![The arms of Campouvre](../pictures/06-the-places/campouvre.webp "right small")
 
-A farm city on soft, deep dust. The kings put their army here, because the roads from the southern crevices meet in this place. The army is gone, and the council meets in one of its halls. The stone bridge of the kings still stands, and the city repairs it. Broken statues stand along the main street, most of them without a head.
+A busy trade town on soft, deep dust. The roads from the southern crevices meet here. It was only a small market town, until King Estevar built it larger for his army. His great stone halls stand in a row along the main street, between broken statues, most of them without a head.
+
+The army is gone, and trade has moved in. You can buy grain in one hall, change your coins in the next one and sleep in a third. The people of the city built their houses around the halls. The bridge is huge, because the king wanted to walk his armies on it, and because he wanted everybody to see his money.
 
 ### Vauquet
 
@@ -56,7 +58,7 @@ A farm city on soft, deep dust. The kings put their army here, because the roads
 
 ![The arms of Vauquet](../pictures/06-the-places/vauquet.webp "left small")
 
-The last palace of the kings stands here, in a valley between two long ridges that stop the wind. A king married into the family of the valley, and the city still talks about it. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
+The palace of Estevar and of all the kings after him stands here, in a valley between two long ridges that stop the wind. Estevar married into the family of the valley, and the city still talks about it. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
 
 ### Luscet
 
@@ -143,7 +145,7 @@ A king started a bridge over the crevices, to march to the east without the help
 
 ### Mirasol
 
-The first palace of the kings, across the lake from Solvano. The farm cities burned it when the kingdom fell. Farmers have taken its stones for their walls ever since. So walls all around the lake have a piece with a carved flower in them.
+The first palace of King Estevar, across the lake from Solvano. He left it after some years. The farm cities burned it when the kingdom fell. Farmers have taken its stones for their walls ever since. So walls all around the lake have a piece with a carved flower in them.
 
 ### Tarras
 
