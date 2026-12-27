@@ -1,0 +1,28 @@
+# Rules: realms
+
+How a ruler unites towns, takes a crown and loses it, and how the others answer.
+
+## How a realm begins and grows
+
+- **realms 1. A brave and very ambitious ruler begins,** not older than about 40. A mayor does it seldom, because the noble families must agree. Nobody does it in the first five years.
+- **realms 2. Four ways to win a town.** The army fights, two people fight a [duel](../war/rules.md), a town without hope opens its gate, or a hungry town obeys for bread. The last one is the old way of Estevar: a ruler with full stores sends grain, and the town bends the knee.
+- **realms 3. A crown.** The ruler takes it when more than a third of the people of the region obey. In Neresol, nearly two thirds are necessary, because the noble families of nearly all cities must say yes. If the ruler was elected, there are no more elections until the crown is gone. The crown is gone when only a quarter of the people still obey.
+- **realms 4. The [name generator](../../../names/README.md) makes the name of the realm** on the day of the crown.
+- **realms 5. A ruler with a crown looks farther,** past the border of the own region, and can force an order to pay a part of its tolls.
+- **realms 6. The cities of Neresol trust nobody for long.** But after a great shaking, in a hunger, or when another region has a king, they can choose one leader for all. This leader gives the power back after two years, or keeps it.
+- **realms 7. Somebody wears a crown at the Mere** in about 40 of 100 centuries.
+
+## How it ends
+
+- **realms 8. When the ruler dies,** the heir goes on, or the realm breaks. It breaks more easily when it is large and when nobody fears the heir. The strongest other town then takes the towns near it.
+- **realms 9. Hunger and distance take towns away,** one after the other.
+- **realms 10. Distance.** The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](../../rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
+- **realms 11. A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its loyalty and its neighbors decide.
+- **realms 12. The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They burn the rafts and the grain of a large realm.
+- **realms 13. Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
+- **realms 14. A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters, and after each war against the others.
+
+## A coalition
+
+- **realms 15. A coalition has a will to stay together.** It gets lower with time and with each war, won or lost. It also gets lower with distance: the farther the war is from their own towns, the fewer people want to fight in it. The will decides how many fighters come, and at the end each lord goes home.
+- **realms 16. A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler, while the army of the ruler is away. The others wait and see what an heir does, and the count starts again.

@@ -1,6 +1,6 @@
 # Kinds of events
 
-What *can* happen in the living world: 118 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](rules.md) say what makes an event likely, and chance decides when it comes.
+What *can* happen in the living world: 118 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](README.md#rules) say what makes an event likely, and chance decides when it comes.
 
 The themes come from many fantasy books and games, and nothing is copied. [The research](https://github.com/chypriote/ordaren/blob/feature/project-thread-u09g72/wayfinder/research/events-of-the-world.md) names them.
 
