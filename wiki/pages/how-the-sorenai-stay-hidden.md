@@ -24,7 +24,7 @@ They decided this together at [Nemuriz](nemuriz.md), 200 years ago.
 - **Fields that look wild.** [Marumizai](marumizai.md) (salt globes) also grow wild, so a field of them tells nothing. The green fields of [Mamerai](mamerai.md) (lava beans) lie in craters and behind lava, where only a person on the edge can see them.
 - **Early news.** Hunters with carts are slow. The villages of a group are only 50 to 60 km apart, so the news reaches the next village long before the hunters.
 - **Empty places.** The good places that the clans left empty are not lost. Each one has a covered well. When hunters come near, the village takes its book and its [Dajimo](dajimo.md) egg, closes its well and goes to such a place.
-- **The poor villages.** The few villages that the north knows look poor on purpose. Hunters see old people, small tanks and little food, and they believe that this is all.
+- **The poor villages.** The few villages that the north knows look poor on purpose. Hunters see old people, [small tanks](special-buildings.md#tank-of-the-sorenai) and little food, and they believe that this is all.
 
 ## The weak point
 

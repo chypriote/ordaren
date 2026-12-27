@@ -32,7 +32,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 ## To make
 
 ### The special buildings
-- **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land, a school with its round yard, and a harbour of the [Mere](the-mere.md) at low and at high water, with the house of the scale and the horn. Also a mill of Varagne with its pond, and a bridge of a city. The page [Special buildings](special-buildings.md) describes each one.
+- **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land, a school with its round yard, and a harbour of the [Mere](the-mere.md) at low and at high water, with the house of the scale and the horn. Also a mill of Varagne with its pond, a bridge of a city, a village oven with its ring of seats, a council house of Neresol, a trading post of Medrenne at market time, and a tank of the Sorenai, cut open. The page [Special buildings](special-buildings.md) describes each one.
 - **Where:** on that page.
 
 ### The bridge of the kings
