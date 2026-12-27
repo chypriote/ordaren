@@ -1,6 +1,6 @@
 // PROTOTYPE, throwaway. One material for all things, with three extras: wrinkles, glowing cracks, and the grey air near Ur.
 import*as T from'./three.min.js';
-export const U={uT:{value:0},uGrey:{value:new T.Vector4(0,0,0,0)},uDim:{value:new T.Vector4(0,0,1,0)}}; // x, z, radius, strength
+export const U={uT:{value:0},uGrey:{value:new T.Vector4(0,0,0,0)},uDim:{value:new T.Vector4(0,0,1,0)},uG2:{value:new T.Vector4(0,0,1,0)}}; // x, z, radius, strength
 export const NOISE=`
 float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -18,7 +18,7 @@ export function std(o={},skin,ground){const m=new T.MeshStandardMaterial({roughn
       w_=instanceMatrix*w_;
       #endif
       vWp=(modelMatrix*w_).xyz;${skin?'vRs=rest;':''}`);
-    let f='varying vec3 vWp;uniform float uT;uniform vec4 uGrey,uDim;'+(skin?'varying vec3 vRs;uniform vec3 uF,uGl;uniform float uA,uDk,uCr;':'')+(ground?ground.head:'')+NOISE+'\n'+s.fragmentShader;
+    let f='varying vec3 vWp;uniform float uT;uniform vec4 uGrey,uDim,uG2;'+(skin?'varying vec3 vRs;uniform vec3 uF,uGl;uniform float uA,uDk,uCr;':'')+(ground?ground.head:'')+NOISE+'\n'+s.fragmentShader;
     if(skin)f=f.replace('#include <color_fragment>',`#include <color_fragment>
       float px_=max(length(dFdx(vRs*uF)),length(dFdy(vRs*uF))),fd=1.-smoothstep(.07,.45,px_);float w1=mix(.47,fb(vRs*uF),1.-smoothstep(.5,2.,px_)),w2=1.-abs(2.*fb(vRs*uF*2.7+w1*2.)-1.),hh=0.,hu=0.,hv=0.;if(fd>0.){vec3 q=vRs*uF;hh=wrk(q);hu=(wrk(q+dFdx(q))-hh)*fd;hv=(wrk(q+dFdy(q))-hh)*fd;}diffuseColor.rgb*=mix(1.,.45+.9*w1,uDk)*mix(1.,1.15-.75*pow(w2,5.),uDk*fd);`)
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=bump2(-vViewPosition,normal,-hu*uA,-hv*uA);')
@@ -27,5 +27,6 @@ export function std(o={},skin,ground){const m=new T.MeshStandardMaterial({roughn
     if(ground)f=f.replace('#include <color_fragment>','#include <color_fragment>\n'+ground.color).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=bump(-vViewPosition,normal,gh);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=ge;');
     f=f.replace('#include <fog_fragment>',`#include <fog_fragment>
       if(uDim.w>0.)gl_FragColor.rgb*=1.-uDim.w*(1.-smoothstep(.35,1.1,distance(vWp.xz,uDim.xy)/uDim.z+.12*sin(vWp.x*.013)*cos(vWp.z*.011)));
+      if(uG2.w>0.){float g=(1.-smoothstep(uG2.z*.7,uG2.z,distance(vWp.xz,uG2.xy)))*uG2.w;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(.3,.59,.11)))*.85+.03,g);}
       if(uGrey.w>0.){float g=(1.-smoothstep(uGrey.z*.55,uGrey.z,distance(vWp.xz,uGrey.xy)+30.*sin(atan(vWp.z-uGrey.y,vWp.x-uGrey.x)*5.)*.4))*uGrey.w;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(.3,.59,.11)))*.92+.05,g);}`);
     s.fragmentShader=f};m.customProgramCacheKey=()=>(skin?'s':'')+(ground?'g':'')+(m.transparent?'t':'');return m}

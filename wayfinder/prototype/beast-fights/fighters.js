@@ -9,7 +9,7 @@ const sword=()=>{const b=new Bake,s=new T.Shape;s.moveTo(0,-.11);s.lineTo(1.55,-
 const spear=()=>{const b=new Bake;b.add(cyl(.022,.022,2.6,5),'#7a5a3c',.5,-.62,0,Q(Z1,PI/2));b.add(new T.ConeGeometry(.06,.34,4),'#e3e8ec',1.95,-.62,0,Q(Z1,-PI/2));return b.geo()};
 const horn=()=>new Bake().add(cyl(.03,.17,.95,8),'#d9b25c',.42,-.55,0,Q(Z1,PI/2+.15)).geo();
 const stick=()=>new Bake().add(cyl(.02,.03,.5,5),'#c8b48a',.25,-.62,0,Q(Z1,PI/2)).geo();
-const KIND={soldier:[soldier,spear,'#5d564e'],knight:[knight,sword,'#aeb5bc'],horn:[player,horn,'#6d5a44'],drum:[player,stick,'#6d5a44']};
+const KIND={soldier:[soldier,spear,'#5d564e'],knight:[knight,sword,'#aeb5bc'],horn:[player,horn,'#6d5a44'],drum:[player,stick,'#6d5a44'],pilgrim:[player,stick,'#6d5a44']};
 export class Crowd{constructor(k,n){const[body,arm,leg]=KIND[k];this.k=k;this.n=n;this.o=new T.Group;const mk=(g,m,c)=>{const o=new T.InstancedMesh(g,m,c);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;this.o.add(o);return o},v=k=='knight'?std({vertexColors:true,metalness:.65,roughness:.32}):std({vertexColors:true});
     this.body=mk(body(),v,n);this.legs=mk(limb(leg,.86,.09,.075),v,n*2);this.arms=mk(limb(k=='soldier'?'#8b9298':leg,.64,.065,.055),v,n*2);this.w=mk(arm(),k=='knight'?std({vertexColors:true,metalness:.85,roughness:.16,emissive:'#9fd0ff',emissiveIntensity:.22}):std({vertexColors:true,metalness:k=='horn'?.6:0,roughness:.5}),n)}
   // ps: the people of this kind
