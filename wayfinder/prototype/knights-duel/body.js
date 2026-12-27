@@ -22,7 +22,7 @@ const ik = (a, tgt, l1, l2, pole) => { // middle joint, bend direction, missing 
 export function solve(s, mem) {
   const pos = BONES.map(() => V()), rot = BONES.map(() => Q()), set = (n, p, q) => { pos[B[n]].copy(p); rot[B[n]].copy(q); };
   const at = (n, x, y, z) => V(x, y, z).applyQuaternion(rot[B[n]]).add(pos[B[n]]);
-  const st = { missR: 0, missL: 0, missFoot: 0, wrist: 0, want: V() };
+  const st = { two: s.two, missR: 0, missL: 0, missFoot: 0, wrist: 0, want: V() };
   const P = s.P.clone(), qp = ypr(s.yaw + s.tw * .15, s.ln * .45, s.sd * .4), qb = ypr(s.yaw + s.tw * .5, s.ln * .8, s.sd * .7), qc = ypr(s.yaw + s.tw, s.ln, s.sd);
   // legs first: they can pull the hips down
   const feet = {};
@@ -55,7 +55,7 @@ export function solve(s, mem) {
     let sh = at('chest', sx * LEN.sho, LEN.shoY, 0); if (w < 1) { const d = free.distanceTo(sh); free = free.clone().addScaledVector(V(sx, -.35, .25).applyQuaternion(qc), .3 * (1 - w) * Math.exp(-((d / .24) ** 2))); } // a free hand goes around its own shoulder
     const aim = w > .5 ? hold : free, rel = aim.clone().sub(sh).applyQuaternion(qc.clone().invert());
     const reach = Math.min(1, rel.length() / .6); sh = at('chest', sx * (LEN.sho - .035 * Math.max(0, Math.min(1, -sx * rel.x / .4))), LEN.shoY + .05 * Math.max(0, Math.min(1, rel.y / .5)), .05 * Math.max(-.6, Math.min(1, rel.z / .55)) * reach);
-    const high = Math.max(0, Math.min(1, (rel.y + .05) / .45)), low = (1 - w) * (1 - high), pole = V(sx * (.75 + .3 * high - .4 * low), -1 + .55 * high + .4 * low, -.35 + .75 * high - .65 * low).applyQuaternion(qc); if (mem) { const m = (mem['p' + k] ??= pole.clone().normalize()); m.lerp(pole.normalize(), .3).normalize(); pole.copy(m); }
+    const high = Math.max(0, Math.min(1, (rel.y + .05) / .45)), low = (1 - w) * (1 - high), pole = V(sx * (.75 + .3 * high - .4 * low), -1 + .55 * high + .4 * low, -.35 + .75 * high - .65 * low).applyQuaternion(qc); if (mem) { const m = (mem['p' + k] ??= pole.clone().normalize()); m.lerp(pole.normalize(), .3).normalize(); pole.copy(m); } if (k == 'R' && s.elb) { const n = aim.clone().sub(sh).normalize(), e = flat(s.elb, n); pole.copy(flat(pole, n)).normalize(); e.addScaledVector(pole, -Math.min(0, e.dot(pole))); pole.addScaledVector(e, 5); } // the elbow makes room for the sword, but never jumps to the other side of the arm
     // hand on the grip: the axis of the grip in the hand is fixed, so only the turn around the blade is free
     const palm = V(-sx * .03, -.088, .012);
     // the grip lies more or less slanted in the palm, as in a cut or in a thrust

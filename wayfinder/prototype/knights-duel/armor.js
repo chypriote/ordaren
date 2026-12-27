@@ -129,7 +129,7 @@ export function sword(kind) {
   const blade = new T.BufferGeometry(); blade.setAttribute('position', new T.Float32BufferAttribute(p, 3)); blade.setAttribute('normal', new T.Float32BufferAttribute(nn, 3)); blade.setAttribute('ed', new T.Float32BufferAttribute(ed, 1));
   const g = new Geo(), Q = s.quillon; g.tube(Array.from({ length: 17 }, (_, i) => { const x = i / 8 - 1; return V(x * Q, .122 + s.up * x * x, 0); }), .0125, 8, false, .6, (t) => 1.25 - .5 * Math.abs(t * 2 - 1)); for (const x of [-1, 1]) g.ball(V(x * Q, .122 + s.up, 0), .017, 1, 1, .85, 1.1, 10, 7); g.ball(V(0, .118, 0), .036, 1.05, .95, .62, .5, 14, 9);
   if (s.rings) for (const z of [-1, 1]) g.tube(Array.from({ length: 25 }, (_, i) => { const a = i / 24 * 2 * Math.PI; return V(Math.cos(a) * .07, .15 + Math.sin(a) * .045, z * .03 * (1 + Math.sin(a) * .3)); }), .0045, 6, true, 1);
-  if (kind == 'earth') g.ball(V(0, -.325, 0), s.pommel, 1, .85, .7, .7, 6, 4); else g.ball(V(0, -.32, 0), s.pommel, 1, 1, .72, .9, 14, 9); g.tube([V(0, -.285, 0), V(0, -.3, 0)], .021, 10, false, 1); g.tube([V(0, .088, 0), V(0, .1, 0)], .0205, 10, false, 1);
-  const grip = new Geo().tube(Array.from({ length: 60 }, (_, i) => V(0, .09 - i / 59 * .38, 0)), .0165, 10, false, 0, (t) => 1 + .07 * Math.sin(t * 150) - .12 * Math.abs(t - .45));
+  if (kind == 'earth') g.ball(V(0, -.29, 0), s.pommel, 1, .85, .7, .7, 6, 4); else g.ball(V(0, -.285, 0), s.pommel, 1, 1, .72, .9, 14, 9); g.tube([V(0, -.25, 0), V(0, -.265, 0)], .021, 10, false, 1); g.tube([V(0, .088, 0), V(0, .1, 0)], .0205, 10, false, 1);
+  const grip = new Geo().tube(Array.from({ length: 60 }, (_, i) => V(0, .09 - i / 59 * .345, 0)), .0165, 10, false, 0, (t) => 1 + .07 * Math.sin(t * 150) - .12 * Math.abs(t - .45));
   return { blade, guard: g.build(), grip: grip.build(), spec: s };
 }

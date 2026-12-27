@@ -1,7 +1,7 @@
 // PROTOTYPE, throwaway. One duel, move by move: key poses in the stance of each school -> smooth curves -> one pose for each 1/60 second.
 // The ten exchanges are the example "Two good fighters" from the proposal of the moves. x left, z to the enemy, metres; blade directions need no unit length.
 import * as T from './lib/three.module.js';
-import { solve, BONES, B } from './body.js';
+import { solve, BONES, B } from './body.js'; import { settle } from './settle.js'; import { depths } from './hull.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D = Math.PI / 180;
 export const FPS = 60, BLADE = [.16, 1.2], GRAVITY = 5.9;
 // stances: p hips, y turn of the hips, tw turn of the chest, ln lean, L/R feet [x,z,turn], h hand, d blade, o free hand, oc open hand
@@ -9,8 +9,8 @@ export const S = {
   salute: { p: [0, .985, 0], y: 0, tw: 0, ln: -1, L: [.11, .0, 14], R: [-.11, 0, -14], h: [-.1, 1.27, .3], d: [.02, 1, .04], two: 0, o: [.3, .92, .06], oc: .5 },
   wood: { p: [0, .955, -.06], y: -34, tw: -8, ln: -2, L: [.09, .27, 0], R: [-.13, -.28, -58], h: [-.33, 1.68, -.06], d: [.3, .8, -.52], two: 0, o: [.2, 1.32, .44], oc: .9 },
   fire: { p: [0, .83, .1], y: -30, tw: -6, ln: 15, L: [.1, .42, -2], R: [-.13, -.44, -52], h: [-.27, 1.0, .14], d: [.2, .42, .9], two: 0, o: [.2, 1.14, .46], oc: .7 },
-  earth: { p: [0, .8, -.02], y: 0, tw: 0, ln: 11, L: [.34, .03, 26], R: [-.34, -.03, -26], h: [-.05, .99, .37], d: [.02, -.74, .67], two: 1, o: [.1, .9, .3], oc: 0 },
-  metal: { p: [0, .955, 0], y: 36, tw: 6, ln: 0, R: [-.05, .2, 0], L: [.06, -.15, 64], h: [-.12, 1.27, .4], d: [.07, .16, .98], two: 0, o: [.27, .98, -.16], oc: .3 },
+  earth: { p: [0, .8, -.02], y: 0, tw: 0, ln: 11, L: [.34, .03, 26], R: [-.34, -.03, -26], h: [-.05, 1.0, .412], d: [.02, -.785, .62], two: 1, o: [.1, .9, .3], oc: 0 },
+  metal: { p: [0, .955, 0], y: 36, tw: 6, ln: 0, R: [-.05, .2, 0], L: [.06, -.15, 64], h: [-.15, 1.27, .41], d: [.13, .16, .98], two: 0, o: [.27, .98, -.16], oc: .3 },
   water: { p: [0, .86, -.03], y: 62, tw: 10, ln: -2, R: [-.02, .34, 0], L: [.05, -.36, 78], h: [-.04, 1.46, .64], d: [.03, -.05, 1], two: 0, o: [.1, 1.5, -.56], oc: .8 },
 };
 export const mix = (a, b, w = .5) => { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * w) : a[k] + (b[k] - a[k]) * w; return o; };
@@ -18,7 +18,7 @@ const side = { A: { f: [0, -1.4, 0] }, B: { f: [0, 1.4, 180] } };
 // a fighter writes keys: k(time, base stance, changes). f: the place on the ground [x,z,turn]; a foot moves only when a key names it.
 function writer(who) {
   const keys = []; let f = side[who].f;
-  return { keys, k(t, base, o = {}) { if (o.f) f = o.f; const s = { ...base, ...o }; keys.push({ t, s, f, R: o.R === undefined ? null : o.R || base.R, L: o.L === undefined ? null : o.L || base.L, hit: o.hit, look: o.look }); } };
+  return { keys, k(t, base, o = {}) { if (o.f) f = o.f; const s = { ...base, ...o }; keys.push({ t, s, f, R: o.R === undefined ? null : o.R || base.R, L: o.L === undefined ? null : o.L || base.L, hit: o.hit, look: o.look, st: o.st }); } };
 }
 export const ALL = { R: 0, L: 0 }; // put both feet where the stance has them
 export function script() {
@@ -39,14 +39,14 @@ export function script() {
   t = 5; marks.push([t - .1, 'Settling block', 'Chained advance', 'The next cut dies in the block. The pommel hits the arm.']);
   Bk(t - .3, S.fire, { h: [.12, 1.38, .4], d: [.45, .85, .25], y: 4, tw: 12 }); Bk(t + .02, S.fire, { h: [.2, 1.62, .16], d: [.62, .74, -.25], y: 8, tw: 16, ln: 8, p: [0, .84, .1] });
   Bk(t + .3, S.fire, { f: [.0, .82, 180], L: 0, h: [-.05, 1.36, .6], d: [.32, .26, .9], y: -10, tw: 2, ln: 15, hit: 1 }); c.push([t + .3, 'clash']);
-  A(t + .06, S.earth, { h: [-.16, 1.4, .4], d: [.12, -.55, .8], p: [0, .8, -.02], two: 0, o: [.02, 1.1, .5], oc: .4 }); A(t + .3, S.earth, { h: [-.2, 1.47, .4], d: [.2, -.96, .16], p: [0, .74, -.04], ln: 7, y: 4, two: 0, o: [.0, 1.12, .4], oc: .3 }); A(t + .52, S.earth, { h: [-.18, 1.4, .36], d: [.22, -.95, .1], p: [0, .7, -.05], ln: 9, y: 2, two: 0, o: [.02, 1.04, .36], oc: .3 });
-  A(t + .76, S.earth, { h: [-.36, 1.3, .24], d: [-.5, -.75, -.25], p: [0, .77, .04], y: -20, tw: -10, ln: 6, two: 0, o: [.2, 1.15, .42], oc: .8 }); A(t + .98, S.earth, { h: [-.12, 1.3, .64], d: [-.72, -.12, -.6], p: [0, .8, .18], y: 20, tw: 12, ln: 15, two: 0, o: [.34, 1.1, .1], oc: .5, hit: 1 }); c.push([t + .98, 'arm']);
-  Bk(t + .55, S.fire, { h: [-.06, 1.22, .56], d: [.4, .05, .9], y: -10, ln: 17 }); Bk(t + .86, S.fire, { h: [-.12, 1.2, .46], d: [.3, .35, .9], y: -12, ln: 14 }); Bk(t + 1.12, S.fire, { h: [-.4, 1.06, .2], d: [-.35, .35, .8], y: -34, tw: -18, ln: 5, p: [0, .86, 0], sd: 5 });
+  A(t + .06, S.earth, { h: [-.16, 1.4, .4], d: [.12, -.55, .8], p: [0, .8, -.02], two: 0, o: [.02, 1.1, .5], oc: .4 }); A(t + .3, S.earth, { h: [-.2, 1.47, .4], d: [.2, -.96, .16], p: [0, .74, -.04], ln: 7, y: 4, two: 0, o: [.0, 1.12, .4], oc: .3 }); A(t + .52, S.earth, { f: [-.01, -1.2, 0], L: [.18, .3, 12], h: [-.18, 1.4, .36], d: [.22, -.95, .1], p: [0, .72, -.05], ln: 9, y: 2, two: 0, o: [.02, 1.04, .36], oc: .3 });
+  A(t + .76, S.earth, { f: [-.03, -.82, 0], h: [-.36, 1.3, .24], d: [-.5, -.75, -.25], p: [0, .77, .04], y: -20, tw: -10, ln: 6, two: 0, o: [.2, 1.15, .42], oc: .8 }); A(t + .98, S.earth, { f: [.06, -.42, 0], R: [-.2, .32, -8], st: .42, h: [.02, 1.14, .74], d: [-.5, .08, -.85], p: [0, .8, .18], y: 20, tw: 12, ln: 15, two: 0, o: [.34, 1.1, .1], oc: .5, hit: 1 }); c.push([t + .98, 'arm']); A(t + 1.24, S.earth, { f: [-.02, -.92, 0], R: 0, st: .24, h: [-.3, 1.16, .34], d: [-.8, -.3, -.3], y: -6, two: 0, o: [.3, 1.1, .2], oc: .4 });
+  Bk(t + .55, S.fire, { h: [-.06, 1.22, .56], d: [.4, .05, .9], y: -10, ln: 17 }); Bk(t + .86, S.fire, { h: [-.3, 1.2, .5], d: [-.75, .35, .6], y: -12, ln: 14 }); Bk(t + 1.12, S.fire, { h: [-.42, 1.1, .28], d: [-.7, .35, .5], y: -34, tw: -18, ln: 5, p: [0, .86, 0], sd: 5, o: [.56, 1.12, .24], oc: .8 });
   // --- 3. the pivot meets only air: fire steps aside into water
   t = 6.25; marks.push([t, 'Mountain pivot', 'Steps aside', 'The pivot hits only air. The other one stands in water now.']);
-  A(t + .22, S.earth, { h: [-.36, 1.08, .24], d: [-.8, -.4, .0], y: -26, tw: -14, two: .5 }); A(t + .5, S.earth, { h: [-.46, 1.02, .2], d: [-.9, -.25, .1], y: -36, tw: -16, ln: 9, two: 1 });
+  A(t + .22, S.earth, { f: [0, -1.4, 0], L: 0, h: [-.36, 1.08, .24], d: [-.8, -.4, .0], y: -26, tw: -14, two: .5 }); A(t + .5, S.earth, { R: 0, h: [-.46, 1.02, .2], d: [-.9, -.25, .1], y: -36, tw: -16, ln: 9, two: 1 });
   A(t + .74, S.earth, { h: [-.02, 1.0, .64], d: [0, -.16, 1], y: 14, tw: 8 }); A(t + .9, S.earth, { h: [.3, 1.02, .5], d: [.85, -.12, .5], y: 38, tw: 16, ln: 12 }); A(t + 1.1, S.earth, { h: [.34, 1.02, .32], d: [.95, -.2, .05], y: 40, tw: 14, ln: 12 }); A(t + 1.6, S.earth, { f: [-.02, -1.36, 8], ...ALL });
-  Bk(t + .3, S.water, { f: [.3, 1.2, 188], L: [.05, -.36, 78], h: [-.2, 1.2, .4], d: [.1, .5, .85], y: 10, tw: 0, ln: -2, p: [0, .87, -.06] }); Bk(t + .62, S.water, { f: [.42, 1.46, 193], R: 0, h: [-.14, 1.42, .46], d: [.0, .5, .85], ln: -5, y: 48 });
+  Bk(t + .08, mix(S.fire, S.water), { h: [-.36, 1.14, .32], d: [-.45, .45, .75], y: -14, tw: -8, o: [.66, 1.3, -.02], oc: .8 }); Bk(t + .3, S.water, { f: [.3, 1.2, 188], L: [.05, -.36, 78], h: [-.2, 1.2, .4], d: [.1, .5, .85], y: 10, tw: 0, ln: -2, p: [0, .87, -.06] }); Bk(t + .62, S.water, { f: [.42, 1.46, 193], R: 0, h: [-.14, 1.42, .46], d: [.0, .5, .85], ln: -5, y: 48 });
   Bk(t + .95, S.water, { f: [.5, 1.5, 196], L: 0 }); Bk(t + 1.3, S.water, { h: [-.04, 1.47, .63], d: [.1, .03, 1] }); Bk(t + 1.6, S.water, { f: [.62, 1.38, 201], R: 0, h: [-.05, 1.44, .64], d: [-.04, -.09, 1] });
   // --- 4. the stillness, then the grounding stamp throws the long blade up
   t = 7.95; marks.push([t, 'Grounding stamp', 'Touching circle', 'One breath of stillness. Then the heavy blade throws the long one up.']);
@@ -82,8 +82,8 @@ export function script() {
   Bk(t + 1.0, S.metal, { h: [-.22, 1.2, .42], d: [-.16, -.12, .97], y: 30, tw: 4, p: [.06, .74, .06], ln: 20, sd: -8, o: [.42, 1.0, .1], oc: .9 }); Bk(t + 1.3, S.metal, { f: [1.16, 2.46, 205], R: [-.06, .1, -4], h: [-.2, 1.2, .36], d: [-.08, .1, .98], ln: 9, p: [.03, .86, -.02] }); Bk(t + 1.6, S.metal, { L: 0 });
   // --- 9. the second thrust slides over the block
   t = 17.0; marks.push([t, 'Settling block', 'Seam thrust', 'The thrust slides over the block and misses the body.']);
-  Bk(t + .33, S.metal, { h: [-.25, 1.16, .27], d: [.06, .14, 1], p: [0, .94, -.08], ln: -2 }); Bk(t + .64, S.metal, { f: [1.06, 1.98, 205], R: [-.05, .56, 0], h: [-.08, 1.42, .68], d: [.04, -.04, 1], y: 56, tw: 14, p: [0, .82, .24], ln: 10, hit: 1 }); c.push([t + .64, 'clash']);
-  Bk(t + .86, S.metal, { h: [-.12, 1.5, .7], d: [-.36, .12, .93], y: 60, tw: 16, p: [0, .8, .28], ln: 12, L: [.06, -.2, 70] }); Bk(t + 1.12, S.water, { h: [-.16, 1.52, .5], d: [-.3, .5, .82], f: [1.08, 2.14, 205] }); Bk(t + 1.4, S.water, { f: [1.14, 2.36, 205], ...ALL }); Bk(t + 1.75, S.water, { d: [.08, .04, 1] });
+  Bk(t + .33, S.metal, { h: [-.25, 1.16, .27], d: [.06, .14, 1], p: [0, .94, -.08], ln: -2 }); Bk(t + .64, S.metal, { f: [1.06, 1.98, 205], R: [-.05, .56, 0], h: [-.08, 1.35, .68], d: [.04, .04, 1], y: 56, tw: 14, p: [0, .82, .24], ln: 10, hit: 1 }); c.push([t + .64, 'clash']);
+  Bk(t + .86, S.metal, { h: [-.12, 1.42, .7], d: [-.34, .2, .93], y: 60, tw: 16, p: [0, .8, .28], ln: 12, L: [.06, -.2, 70] }); Bk(t + 1.12, S.water, { h: [-.16, 1.52, .5], d: [-.3, .5, .82], f: [1.08, 2.14, 205] }); Bk(t + 1.4, S.water, { f: [1.14, 2.36, 205], ...ALL }); Bk(t + 1.75, S.water, { d: [.08, .04, 1] });
   A(t + .4, S.earth, { h: [-.12, 1.3, .4], d: [.12, -.6, .75], y: 2 }); A(t + .64, S.earth, { h: [-.16, 1.44, .42], d: [.1, -.93, .3], p: [.04, .75, -.05], ln: 6 }); A(t + .88, S.earth, { h: [-.02, 1.46, .4], d: [.24, -.94, .2], p: [.1, .74, -.06], ln: 5, y: 12, sd: 8 }); A(t + 1.4, S.earth, {});
   // --- 10. the stamp comes one moment before the change into earth is done
   t = 18.75; marks.push([t, 'Grounding stamp', 'Changes into earth', 'The danger is seen one moment too late. The blow from the ground ends the fight.']);
@@ -141,12 +141,12 @@ export function near(p1, d1, a0, a1, p2, d2, b0, b1) {
 export function jolt(s, { t: t0, k, side = 1 }, t) { const u = t - t0; if (u < 0 || u > .9) return; const e = (u) => u < 0 ? 0 : Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) * 5.5) * Math.min(1, (.9 - u) / .2), a = e(u) * k, b = e(u - .04) * k, d = s.look.clone().sub(s.P).setY(0).normalize(); s.P.addScaledVector(d, -.035 * a); s.P.y -= .012 * a; s.ln -= 5.5 * a; s.tw += 7 * side * a; s.sd -= 2.5 * side * a; s.H.addScaledVector(d, -.045 * b); s.H.y -= .02 * b; s.O.addScaledVector(d, -.05 * b); s.tilt = (s.tilt || 0) + 7 * side * b; }
 // tired: the back bends, the hands sink, the breath is heavy
 function tired(s, k, t) { if (!k) return; const br = Math.sin(t * 5.2); s.ln += k * (7 + 1.8 * br); s.P.y -= k * .025; s.H.y -= k * (.05 - .014 * br); s.O.y -= k * (.12 - .016 * br); s.look.y -= k * .35; }
-function relax(states, N) {
-  const hip = Array.from({ length: N }, () => V()), turn = Array.from({ length: N }, () => V()), G = Array.from({ length: 19 }, (_, i) => Math.exp(-(((i - 9) / 4.5) ** 2)));
-  const give = (s, i) => { s.P.add(hip[i]); s.H.add(hip[i]); s.O.add(hip[i]); const a = turn[i].length(); if (a > .01) s.Dr.applyAxisAngle(turn[i].clone().divideScalar(a), a * D); };
-  for (let k = 0; k < 12; k++) { const mem = {}, a = [], b = []; for (let i = 0; i < N; i++) { const s = states(i / FPS)[0]; give(s, i); const { st } = solve(s, mem); a.push(st.want); b.push(st.bend); }
-    for (const [raw, to, g] of [[a, hip, .16], [b, turn, .11]]) { const hot = raw.map((v) => v.lengthSq() > 1e-8); for (let i = 0; i < N; i++) for (let j = -9; j <= 9; j++) if (hot[i + j]) to[i].addScaledVector(raw[i + j], G[j + 9] * g); } }
-  return give;
+// what keeps the swords out of the bodies; "from" holds the finished changes, so the page does not calculate a long duel
+export const DUEL_KINDS = ['earth', 'fire'];
+function settled(S0, states, N) {
+  const two = !!S0.B, contacts = two ? S0.contacts.map(([t, kind]) => kind == 'arm' || kind == 'leg' ? { t, type: 'hit', by: 0, hold: .15, pommel: kind == 'arm' } : { t, type: 'blades', hold: .5 }) : [], targets = two ? S0.contacts.map(([, kind]) => kind == 'arm' ? 'farmR' : 'shinR') : [];
+  const { off, report } = settle({ states: (t) => { const ss = states(t); if (t >= S0.loss) ss[1].held = 0; return ss; }, N, kinds: two ? DUEL_KINDS : [S0.kind], contacts, targets, rounds: S0.from ? 0 : S0.rounds ?? 120, from: S0.from, until: S0.loss });
+  return { off, report, give: (s, i, w = 0) => { s.P.add(off.hip[w][i]); s.O.add(off.hip[w][i]).add(off.free[w][i]); s.H.add(off.hip[w][i]).add(off.hand[w][i]); s.elb = off.elb[w][i]; const a = off.turn[w][i].length(); if (a > 1e-4) s.Dr.applyAxisAngle(off.turn[w][i].clone().divideScalar(a), a); } };
 }
 const bell = (x, w0, w1) => { const q = Math.max(0, 1 - Math.abs(x) / (x < 0 ? w0 : w1)); return q * q * (3 - 2 * q); };
 export function bake(S0 = script()) {
@@ -160,16 +160,18 @@ export function bake(S0 = script()) {
   }
   const nb = BONES.length, out = (cb ? [0, 1] : [0]).map(() => ({ p: new Float32Array(N * nb * 3), q: new Float32Array(N * nb * 4) })), hits = [];
   // where a leg or a wrist would have to bend too far, the hips and the blade give way, softly and for a short time
-  const give = S0.relax ? relax(states, N) : null;
-  let fly = null; const ground = .03, mem = [{}, {}];
+  const S1 = settled(S0, states, N);
+  let fly = null, first; const ground = .03, mem = [{}, {}];
   for (let i = 0; i < N; i++) {
-    const t = i / FPS, ss = states(t); if (give) give(ss[0], i); if (t >= S0.loss) { ss[1].held = 0; ss[1].Dr = V(0, 1, 0); }
-    ss.forEach((s, w) => { const r = solve(s, mem[w]), o = out[w]; if (w == 1 && t >= S0.loss) {
-        if (!fly) { const l = (i - 1) * nb + B.sword, p = V().fromArray(o.p, l * 3), q = new T.Quaternion().fromArray(o.q, l * 4); fly = { p: p.add(V(0, .45, 0).applyQuaternion(q)), q, v: V(2.0, 4.3, 1.35), w: V(-5.2, 1.6, -3.4), rest: 0 }; }
+    const t = i / FPS, ss = states(t); ss.forEach((s, w) => S1.give(s, i, w)); if (t >= S0.loss) { ss[1].held = 0; ss[1].Dr = V(0, 1, 0); }
+    ss.forEach((s, w) => { const r = solve(s, mem[w]), o = out[w]; if (!w) first = r; if (w == 1 && t >= S0.loss) {
+        if (!fly) { const l = (i - 1) * nb + B.sword, p = V().fromArray(o.p, l * 3), q = new T.Quaternion().fromArray(o.q, l * 4); fly = { p: p.add(V(0, .45, 0).applyQuaternion(q)), q, v: V(2.0, 4.8, 1.6), w: V(-5.2, 1.6, -3.4), rest: 0 }; }
         const dt = 1 / FPS, ax = V(0, 1, 0).applyQuaternion(fly.q), low = fly.p.y - .8 * Math.abs(ax.y); fly.v.y -= GRAVITY * dt; fly.p.addScaledVector(fly.v, dt);
         const wl = fly.w.length(); if (wl > 1e-4) fly.q.premultiply(new T.Quaternion().setFromAxisAngle(fly.w.clone().divideScalar(wl), wl * dt));
         if (low < ground && fly.v.y < 0) { fly.p.y += ground - low; fly.v.y *= -.28; fly.v.x *= .6; fly.v.z *= .6; fly.w.multiplyScalar(.45); if (!fly.rest || fly.v.y > .3) hits.push([t, fly.p.clone(), 'ground']); fly.rest = 1; }
         if (fly.rest) { const a2 = V(0, 1, 0).applyQuaternion(fly.q), fl = V(a2.x, 0, a2.z).normalize(), q2 = new T.Quaternion().setFromUnitVectors(a2, fl), z = V(0, 0, 1).applyQuaternion(fly.q), q3 = q2.clone().multiply(fly.q), z2 = V(0, 0, 1).applyQuaternion(q3), up = V(0, z2.y < 0 ? -1 : 1, 0), q4 = new T.Quaternion().setFromUnitVectors(z2, up).multiply(q3); fly.q.slerp(q4, 1 - Math.exp(-9 * dt)); fly.v.x *= .93; fly.v.z *= .93; fly.w.multiplyScalar(.88); const ay = Math.abs(V(0, 1, 0).applyQuaternion(fly.q).y); if (ay < .05) { fly.p.y = Math.min(fly.p.y, ground + .8 * ay); } }
+        // the flying sword slides along the armor, it does not go through
+        if (!fly.rest) for (let k = 0; k < 6; k++) { const at = fly.p.clone().sub(V(0, .45, 0).applyQuaternion(fly.q)), d = [first, r].flatMap((x) => depths(DUEL_KINDS[1], at, fly.q, (j) => x.pos[j], (j) => x.rot[j], null)).filter((d) => d.dep > 0).sort((a, b) => b.dep - a.dep)[0]; if (!d) break; fly.p.addScaledVector(d.n, d.dep + .012); }
         r.pos[B.sword].copy(fly.p).sub(V(0, .45, 0).applyQuaternion(fly.q)); r.rot[B.sword].copy(fly.q);
       }
       for (let j = 0; j < nb; j++) { r.pos[j].toArray(o.p, (i * nb + j) * 3); const q = r.rot[j], k = (i * nb + j) * 4; if (i) { const p = k - nb * 4; if (o.q[p] * q.x + o.q[p + 1] * q.y + o.q[p + 2] * q.z + o.q[p + 3] * q.w < 0) q.set(-q.x, -q.y, -q.z, -q.w); } q.toArray(o.q, k); }
@@ -179,7 +181,7 @@ export function bake(S0 = script()) {
   const get = (w, t, n) => { const i = Math.round(t * FPS) * nb + B[n]; return { p: V().fromArray(out[w].p, i * 3), q: new T.Quaternion().fromArray(out[w].q, i * 4) }; };
   for (const [t, kind] of S0.contacts) { const a = get(0, t, 'sword'), b = get(1, t, 'sword'), g = (x) => [x.p, V(0, 1, 0).applyQuaternion(x.q), ...BLADE], n = near(...g(a), ...g(b)); hits.push([t, kind == 'arm' ? get(1, t, 'farmR').p : kind == 'leg' ? get(1, t, 'shinR').p : n.A.clone().lerp(n.C, .5), kind, n.d]); }
   hits.sort((x, y) => x[0] - y[0]);
-  return { N, nb, out, st, marks: S0.marks, contacts: S0.contacts, loss: S0.loss, end: S0.end, hits };
+  return { N, nb, out, st, marks: S0.marks, contacts: S0.contacts, loss: S0.loss, end: S0.end, hits, off: S1.off, report: S1.report };
 }
 // the head follows late, and no hand turns faster than a hand can
 export function smooth(out, N, nb, S0) {
