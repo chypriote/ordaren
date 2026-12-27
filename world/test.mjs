@@ -163,3 +163,13 @@ test('a knight who won a duel lives a life that ends, and only some rule a town 
   assert.ok(ends.every(({ ends: { is } }) => is === 'dead'));
   for (const what of ['says yes', 'knight of the order', 'the enemy']) assert.ok(share(what) > 0.01 && share(what) < 0.4, `${what}: ${share(what)}`);
 });
+
+test('a paid knight with a living sword brings a squire, who most often saves the sword', () => {
+  const [one, two] = halfway('Ferrun', 'Foscar');
+  const duels = Array.from({ length: 6000 }, (_, i) => challenge(one, two, chance(i + 1))).filter(Boolean);
+  const paid = duels.flatMap(({ champions, fight, sword }) => champions.filter(({ squire, name }) => squire && name === fight.loser).map(() => ({ end: fight.end, sword })));
+  assert.ok(duels.flatMap(({ champions }) => champions).filter(({ is, sword }) => is === 'hired' && sword).every(({ squire }) => squire));
+  assert.ok(paid.filter(({ end }) => end !== 'dies').every(({ sword }) => !sword));
+  const dead = paid.filter(({ end }) => end === 'dies');
+  assert.ok(dead.some(({ sword }) => sword) && dead.filter(({ sword }) => sword).length < dead.length / 2, `${dead.length}`);
+});

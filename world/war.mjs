@@ -72,7 +72,7 @@ export function rule(aim, km, luck) {
 }
 
 const told = ({ duel, fight, camp }) => [
-  ...(duel ? [`The leaders let two people decide: ${duel.called.join(' against ').replace(/,$/, '')}. After ${duel.fight.blows} ${duel.fight.blows > 1 ? 'blows' : 'blow'}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
+  ...(duel ? [`The leaders let two people decide: ${duel.called.join(' against ').replace(/,$/, '')}. After ${duel.fight.blows} ${duel.fight.blows > 1 ? 'blows' : 'blow'}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}${duel.squire ? ` The squire ${duel.squire} takes the sword from the ground and walks home with it.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
   ...(fight ? [`${fight.winner} wins after ${fight.hours} hours. Why: ${fight.why.join(', ')}.`, ...fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}.`), `${fight.loser} ${fight.ran ? 'runs' : 'leaves in order'}. Dead: ${fight.sides.map((side) => `${side.name} ${side.dead} of ${side.came}`).join(', ')}.`] : []),
   ...(camp ? [{ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]] : []),
 ];
