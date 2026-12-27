@@ -5,6 +5,7 @@
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from './chance.mjs';
+import { anotherFather, court } from './court.mjs';
 import { rate } from './lists.mjs';
 import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAdult, isAlive, marry, newPerson } from './people.mjs';
 import { PLACE, way } from './roads.mjs';
@@ -59,6 +60,13 @@ export function fillSeats(folk, luck, tell, mood = () => 5) {
 // Who belongs to a family with a seat, and may marry.
 const single = (folk, one) => isAlive(one) && !one.spouse && !one.sword && !one.is && !one.fled && age(folk, one) >= FIRST_MARRIAGE;
 
+// Also when only a mother knows it: she does not let two children of one father marry.
+const kin = (folk, one, two) => {
+  const parents = ({ id, parents }) => [...parents, ...folk.secrets.filter(({ what, who, real }) => what === 'birth' && who === id && real).map(({ real }) => real)];
+  const [first, second] = [parents(one), parents(two)];
+  return first.some((id) => second.includes(id)) || second.includes(one.id) || first.includes(two.id);
+};
+
 function marriages(folk, luck, tell, quarrel) {
   const free = Object.values(folk.all).filter((one) => single(folk, one));
   const first = new Set(folk.seats.filter(({ how }) => how.startsWith('first')).flatMap((seat) => [seat.holder, heirs(folk, seat)[0]?.id]));
@@ -80,7 +88,7 @@ function marriages(folk, luck, tell, quarrel) {
     if (age(folk, one) > 45 || !luck.happens(one.widowed ? MARRIES_AGAIN : MARRIES)) continue;
     // A family with an old enemy sometimes gives a child for a peace.
     const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && Math.abs(two.born - one.born) <= 10 && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
-      && !two.parents.some((id) => one.parents.includes(id)) && !two.parents.includes(one.id) && !one.parents.includes(two.id) && km(one, two) < FARTHEST_WEDDING);
+      && !kin(folk, one, two) && km(one, two) < FARTHEST_WEDDING);
     const two = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => (quarrel(one.group, two.group) >= 4 ? 0.08 : 1) / (100 + km(one, two))) : null;
     if (!two) {
       marry(folk, one, newPerson(folk, luck, { home: one.home, group: one.group, people: one.people, woman: !one.woman, years: Math.max(FIRST_MARRIAGE, Math.round(age(folk, one) + luck.near(-6, 6))) }));
@@ -99,7 +107,7 @@ function births(folk, luck) {
     if (!mother.woman || !isAlive(mother) || !mother.spouse || years > LAST_CHILD || !luck.happens(BIRTH * (1 - (years - FIRST_MARRIAGE) / 40))) continue;
     const father = folk.all[mother.spouse];
     if (mother.fled || father.fled) continue;
-    newPerson(folk, luck, { home: mother.home, group: mother.group, parents: [mother, father] });
+    anotherFather(folk, newPerson(folk, luck, { home: mother.home, group: mother.group, parents: [mother, father] }), luck);
     if (luck.happens(DIES_AT_BIRTH)) {
       dies(folk, mother, 'the birth of a child');
       father.widowed = true;
@@ -146,8 +154,9 @@ function forget(folk) {
       if (deep) down(child.id, deep - 1);
     }
   };
-  for (const { holder, regent } of folk.seats) {
-    [holder, regent, folk.all[holder].spouse, ...folk.all[holder].parents].forEach(add);
+  for (const { who, real, with: other } of folk.secrets) [who, real, other].forEach(add);
+  for (const { holder, regent, behind } of folk.seats) {
+    [holder, regent, behind, folk.all[holder].spouse, ...folk.all[holder].parents].forEach(add);
     down(holder, 2);
     folk.all[holder].parents.forEach((id) => down(id, 2));
   }
@@ -158,7 +167,7 @@ function forget(folk) {
 }
 
 // The chronicle needs the names later, when the world has forgotten some of these people.
-const WHO = ['who', 'before', 'loser', 'regent', 'child', 'with', 'holds', 'heir'];
+const WHO = ['who', 'before', 'loser', 'regent', 'child', 'with', 'holds', 'heir', 'real', 'behind', 'next'];
 export const withNames = (folk, event) => ({ ...event, names: Object.fromEntries(WHO.filter((what) => event[what]).map((what) => [what, fullName(folk.all[event[what]])])) });
 
 // A marriage between two ruling families makes a quarrel smaller. In Varagne, four families rule a city, so one of them counts less.
@@ -174,6 +183,7 @@ export function aYear(folk, luck, { mood = () => 5, quarrel = grudge } = {}) {
   deaths(folk, luck);
   fillSeats(folk, luck, tell, mood);
   comesBack(folk, luck, tell);
+  court(folk, luck, tell, { mood, quarrel });
   yearlyChoices(folk, luck, tell, mood);
   marriages(folk, luck, tell, quarrel);
   births(folk, luck);

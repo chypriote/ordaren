@@ -117,6 +117,9 @@ export function harvest(before, luck, wars = before.wars) {
     for (const event of aYear(folk, luck, { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
       tell(event);
       if (event.what === 'a marriage' && event.peace) feel(food, event.land, event.other, -event.peace);
+      if (event.quarrel) feel(food, ...event.quarrel);
+      const land = event.mood && lands.find(({ name }) => name === event.mood[0]);
+      if (land) land.obeys = Math.max(1, land.obeys + event.mood[1]);
     }
   }
   const findRulers = () => lands.forEach((land) => { if (land.ruler) land.ruler = decides(folk, land.name) ?? COUNCIL; });

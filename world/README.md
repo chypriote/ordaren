@@ -38,6 +38,7 @@ Each script decides one thing. You need Node.js.
 | `hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
 | `generations.mjs` | Who of the people with a name dies, marries and has children, and how life changes them |
 | `seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
+| `court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people.mjs` | Who the people with a name are on the first day, and who a new person is |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |

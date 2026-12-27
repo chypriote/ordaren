@@ -5,7 +5,7 @@ import { ADULT, age, change, childrenOf, household, isAdult, isAlive, newPerson,
 
 const pickBest = (list, points) => list.map((one) => [one, points(one)]).sort((one, two) => two[1] - one[1])[0]?.[0];
 // After a hard change, the neighbors see a weak time for some years.
-const WEAK_YEARS = 3;
+export const WEAK_YEARS = 3;
 const FLEES_TO = 'Mirova';
 
 // All who can follow, the first one first: the children with their own children, then brothers and sisters with theirs.
@@ -23,9 +23,9 @@ export function heirs(folk, seat) {
   return [...found];
 }
 
-function sit(folk, seat, one) {
+export function sit(folk, seat, one) {
   const others = seatsOf(folk, one.id).filter(({ rules, how, land }) => rules && how === 'first child' && land !== seat.land);
-  Object.assign(seat, { holder: one.id, regent: null, since: folk.year });
+  Object.assign(seat, { holder: one.id, regent: null, behind: null, since: folk.year });
   // Who already rules another town stays there, and rules both. It is news only when the two seats come together.
   if (seat.rules && seat.how === 'first child' && others.length) {
     const together = seat.with === others[0].id;
@@ -98,9 +98,16 @@ function heirTakes(folk, seat, [heir, ...others], luck, tell) {
 }
 
 // Nobody of the family is left.
+// Without a family, some towns live without a lord. Vetroner is far from all others, and the rich duchies always find somebody who wants them.
+const WITHOUT_A_LORD = 0.15, OUT_OF_REACH = { Vetroner: 0.6, Ferrun: 0.05, Foscar: 0.05, Coflens: 0.05, Narmay: 0.05 };
 function newFamily(folk, seat, luck, tell) {
   const old = folk.all[seat.holder];
   const isLord = /^(duke|count|lord)\b/.test(seat.title);
+  if (isLord && luck.happens(OUT_OF_REACH[seat.land] ?? WITHOUT_A_LORD)) {
+    Object.assign(seat, { wasLord: seat.title, title: `speaker of ${seat.land}`, how: 'the town chooses', free: folk.year });
+    choose(folk, seat, luck, () => {});
+    return tell({ what: 'a town without a lord', land: seat.land, title: seat.wasLord, before: old.id, who: seat.holder });
+  }
   const one = newPerson(folk, luck, { home: seat.place, group: seat.land, years: Math.round(luck.near(25, 45)), people: old.people, woman: seat.how === 'first daughter' ? true : undefined, family: old.family ? `of ${seat.place}` : '' });
   household(folk, one, luck);
   sit(folk, seat, one);
@@ -183,7 +190,7 @@ export function follow(folk, seat, luck, tell, mood) {
     const list = heirs(folk, seat);
     return list.length ? heirTakes(folk, seat, list, luck, tell) : newFamily(folk, seat, luck, tell);
   }
-  return { election, 'the clan chooses': choose, 'each year': choose, 'the Tassur choose': choose, 'the best fighter': bestFighter, 'the bearers duel': bearersDuel, 'the leader names': leaderNames }[seat.how](folk, seat, luck, tell, mood);
+  return { election, 'the clan chooses': choose, 'the town chooses': choose, 'each year': choose, 'the Tassur choose': choose, 'the best fighter': bestFighter, 'the bearers duel': bearersDuel, 'the leader names': leaderNames }[seat.how](folk, seat, luck, tell, mood);
 }
 
 // Who decides in a town: the regent of a child, the mayor, the keeper of the grain in Varagne, or the oldest woman of an island.
@@ -193,7 +200,7 @@ export function seatOfTown(folk, town) {
 }
 export const decides = (folk, town) => {
   const seat = seatOfTown(folk, town);
-  return seat && folk.all[seat.regent ?? seat.holder];
+  return seat && folk.all[seat.regent ?? seat.behind ?? seat.holder];
 };
 
 // Who leads the fighters: the leader of an order, the keeper of the gate in Varagne, and everywhere else the one who decides.
@@ -235,7 +242,7 @@ const OWN_CHILD = 0.3;
 export function endOfRegent(folk, seat, luck, tell) {
   const [child, regent] = [folk.all[seat.holder], folk.all[seat.regent]];
   if (!isAlive(regent) || regent.fled) {
-    const next = heirs(folk, seat).find((one) => isAdult(folk, one)) ?? newPerson(folk, luck, { home: seat.land, years: 40, people: child.people });
+    const next = heirs(folk, seat).find((one) => isAdult(folk, one)) ?? newPerson(folk, luck, { home: seat.place, group: seat.land, years: 40, people: child.people });
     seat.regent = age(folk, child) >= ADULT ? null : next.id;
     return;
   }
@@ -257,7 +264,11 @@ export function comesBack(folk, luck, tell) {
     if (!seat || folk.year - claim.since > CLAIM_YEARS || seat.holder === one.id || seat.how === 'election') return false;
     if (!isAlive(one)) {
       const years = Math.min(25, age(folk, one) - 20);
-      if (one.dead !== folk.year || years < 0 || !luck.happens(0.5)) return false;
+      if (one.dead !== folk.year || years < 0 || !luck.happens(0.5)) {
+        // Nobody at home sees the body.
+        if (seat.how === 'first child') folk.lost.push({ land: seat.land, name: one.name, family: one.family, woman: one.woman, born: one.born, since: folk.year });
+        return false;
+      }
       claim.who = newPerson(folk, luck, { home: FLEES_TO, parents: [one], years, fled: folk.year, group: FLEES_TO, woman: seat.how === 'first daughter' ? true : undefined }).id;
       return true;
     }

@@ -25,6 +25,14 @@ const SEATS = [
 // The lists tell this only in words: two who love each other in secret, and two whose marriage is a part of a deal.
 const PROMISED = [['473', '476', 'love'], ['35', '55', 'deal']];
 
+// The secrets of the first day that are about a family. The list of people tells them in words.
+const SECRETS = [
+  { what: 'birth', who: '31', real: '25' },
+  { what: 'birth', who: '465', real: '4' },
+  { what: 'letters', who: '34', with: '38' },
+  { what: 'murder', who: '136', land: 'Zommar', since: 1036, blamed: 'the Venferrun', truth: 'the Nolzolo' },
+];
+
 // The page of a clan or a sea is not the page of a place, so a name comes from the nearest town.
 const NAMES_OF = { Mirova: 'Piassut' };
 const isOndavanClan = new Set(firstDay('people').filter(({ role }) => role.startsWith('Leader of the clan')).map(({ group }) => group));
@@ -59,7 +67,7 @@ export function firstPeople() {
     one.children = Object.values(all).filter(({ parents }) => parents.includes(one.id)).sort((first, second) => first.born - second.born).map(({ id }) => id);
   }
   for (const [one, two, why] of PROMISED) [all[one].promised, all[two].promised] = [{ to: two, why }, { to: one, why }];
-  return { year: 1041, all, seats, next: 1000, claims: [] };
+  return { year: 1041, all, seats, next: 1000, claims: [], lost: [], secrets: SECRETS.map((secret) => ({ ...secret })) };
 }
 
 export const isAlive = (one) => Boolean(one) && !one.dead;
@@ -84,8 +92,8 @@ export function change(folk, one, stat, by, why) {
 const FROM_THE_PARENTS = 0.3;
 export function newPerson(folk, luck, { home, years = 0, parents = [], people = parents[0]?.people ?? 'Ondavan', woman = luck.happens(0.5), group = home, family = parents[0]?.family ?? '', faith, ...more }) {
   const everybody = Object.values(folk.all);
-  let name;
-  do name = withChance(luck.next, () => personName({ place: namePlace(home), people: people.toLowerCase(), who: woman ? 'women' : 'men' }));
+  let { name } = more;
+  if (!name) do name = withChance(luck.next, () => personName({ place: namePlace(home), people: people.toLowerCase(), who: woman ? 'women' : 'men' }));
   while (everybody.some((one) => one.name === name && one.group === group && isAlive(one)) && luck.happens(0.95));
   const id = String(folk.next++);
   const stats = Object.fromEntries(STATS.map((stat) => {

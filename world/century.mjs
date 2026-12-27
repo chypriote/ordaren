@@ -52,6 +52,26 @@ const PEOPLE = {
   'one ruler for two': (one) => `${one.names.who} rules ${one.other}, and now also inherits ${one.land}.`,
   'somebody comes back': (one) => isGreat(one) && (one.won || one.end === 'dies') && `${one.names.who}, whose family lost ${one.land} ${one.years > 1 ? `${one.years} years` : 'a year'} ago, comes back with foreign fighters. ${one.won ? `${one.names.who} takes the seat. ${loses(one.end, one.names.holds)}` : `Nobody opens the gate, and ${one.names.who} dies.`}`,
   'a marriage': (one) => one.promised === 'love' ? `${one.names.who} of ${one.land} and ${one.names.with} of ${one.other} marry, after years of secret love. The old quarrel becomes smaller.` : one.promised ? `${one.names.who} of ${one.land} marries ${one.names.with} of ${one.other}, as they agreed before.` : one.peace > 1 && one.hate >= 4 && `${one.names.who} of ${one.land} marries ${one.names.with} of ${one.other}, to end the old quarrel.`,
+  'a birth comes out': (one) => ({
+    'wants the seat': `${one.names.who} learns who the real father is: ${one.names.real} of ${one.other}. Now ${one.names.who} wants the seat there.`,
+    'rules on': `Everybody in ${one.land} hears that ${one.names.who} is not the child of the ruler before. ${one.names.who} rules on, but many people do not believe in this ruler anymore.`,
+    accepted: `Everybody in ${one.land} hears that ${one.names.who} has another father${one.other ? `, ${one.names.real} of ${one.other}` : ''}. ${one.names.holds} accepts it.`,
+    'thrown out': `Everybody in ${one.land} hears that ${one.names.who} has another father${one.other ? `, ${one.names.real} of ${one.other}` : ''}. ${one.names.holds} drives ${one.names.who} out.`,
+    silence: `A servant in ${one.land} says that ${one.names.who} has another father. ${one.names.holds} has the servant killed, and nobody says it again.`,
+  })[one.end],
+  'a murder': (one) => `${one.names.before}, ${seatName(one.title)}, is dead. In truth, ${one.names.who} did it for the seat. ${one.blamed ? `But everybody says that it was ${one.blamed}, the old enemy.` : 'But everybody says that it was a sickness.'}`,
+  'a murder comes out': (one) => (one.truth
+    ? `${one.land} learns that ${one.truth} ordered the murder ${one.years} years ago, not ${one.blamed}.${one.falls ? ` The mayor loses the seat, and the city elects ${one.names.next}.` : ''}`
+    : `${one.land} learns that ${one.names.who} killed ${one.victim} ${one.years > 1 ? `${one.years} years` : 'a year'} ago${one.blamed ? `, and not somebody from ${one.blamed}` : ''}. ${one.falls ? `${one.names.who} loses the seat and flees.` : 'Nobody dares to do anything.'}`),
+  'a lost heir': (one) => `Somebody comes to ${one.land} and says: I am ${one.names.who}, the lost heir. ${one.isReal ? 'It is true' : 'It is a lie'}, and only a few people know it. ${{ wins: `The people open the gate, and ${one.names.holds} flees.`, hangs: `${one.names.holds} lets the person hang.`, neighbor: `${one.other} takes the person in, because such a guest is useful.` }[one.end]}`,
+  'an old ruler': (one) => `${one.names.holds}, ${seatName(one.title)}, is old and cannot think clearly anymore. In truth, ${one.job} decides, and nobody says it aloud.`,
+  'the court finds out': (one) => `The court of ${one.land} says aloud that ${one.job} has ruled for ${one.names.before}, ${one.well ? 'and not badly' : 'and badly'}. ${one.names.who} takes the seat.`,
+  'a seat is given away': (one) => `${one.names.before}, ${seatName(one.title)}, has no child and gives the seat to the town. The people choose ${one.names.who} to speak for them.`,
+  'a town without a lord': (one) => `${one.names.before}, ${seatName(one.title)}, is dead, and nobody of the family is left. ${one.land} wants to live without a lord, and chooses ${one.names.who} to speak for it.`,
+  'a lord again': (one) => `After ${one.years > 1 ? `${one.years} years` : 'a year'} without a lord, ${one.land} asks ${one.names.who} to be one.`,
+  'younger children take land': (one) => `${one.many} younger children of lords, who get no land at home, go south together with ${one.names.who} of ${one.land}. ${one.won ? `They burn a village, take its land, and call it ${one.other}.` : 'Nobody lets them stay, and most of them die.'}`,
+  'a realm breaks': (one) => `${one.names.holds} inherits ${one.land}, but ${one.other} does not want the same ruler again. ${one.names.who} takes the seat there.`,
+  'letters become a peace': (one) => `${one.names.who} rules ${one.land} now. For years, ${one.names.who} and ${one.names.with} of ${one.other} wrote letters about a peace in secret. Now it comes.`,
   'the bearers duel': (one) => one.dead.length > 0 && `${one.names.before}, who led ${one.land}, is dead. The best knights duel for the seat, and one of them dies. ${one.names.who} leads the order now.`,
   'an election': (one) => one.close && one.again === false && `${one.names.who} becomes the mayor of ${one.land}, with only a few more votes.`,
 };

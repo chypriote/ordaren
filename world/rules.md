@@ -88,7 +88,18 @@ The script [generations.mjs](generations.mjs) lets these people live, year by ye
 - If there is no child, a brother or sister follows, then their children.
 - If no family is left, the strongest court knight takes the seat, or a neighbor claims it. This often means war.
 - When hungry people take the seat, they accept a loyal heir, or the one who led them rules.
+- Some towns without a family choose a speaker and live without a lord. Later, some of them ask for a lord again.
+- When one ruler had two towns, the second one often does not want the same heir.
 - Nobody is protected. A duke can die of a fever in the first year.
+
+**At court** ([court.mjs](court.mjs)). The script uses the [events about rulers and heirs](events.md#a-rulers-and-heirs) and the [private secrets](../wiki/pages/people-of-the-first-day.md#private-secrets) about families.
+
+- **Secrets come out late,** or never: a child with another father, letters about a peace, or who ordered a murder.
+- **A murder for a seat.** The world blames an old enemy, or believes in a sickness. The chronicle tells the DM the truth.
+- **A lost heir.** When nobody saw the body of an heir who fled, somebody can come with this name. Most of them lie. People believe them more easily when they do not love their ruler.
+- **An old ruler** who cannot think clearly anymore. A cook or a clerk decides, until the court says it aloud.
+- **A gift.** A loyal ruler without a child can give the seat to the town.
+- **Younger children without land** can go south together and take some. This is rare.
 
 **Marriage and children.** Most people marry soon after 18. Nearly half of the ruling families' children marry into another family with a seat, most often a near one. An old enemy is seldom chosen, but such a marriage makes the quarrel smaller. A child gets a small part of its stats from the parents.
 
