@@ -21,7 +21,7 @@ The school is called Terr today. Its very old name was Terradur.
 2. **In the sword:** Weight collects while the fighter stands still. Then all of it hits at once.
 3. **In the body:** So the fighter stands low and wide, takes short steps, turns on one point, and waits.
 
-- **Stance and forms:** Low, wide and square, with the tip of the blade down. The feet move only in short steps. The three forms are the settling block, the mountain pivot and the grounding stamp.
+- **Stance:** Low, wide and square, with the tip of the blade down. The feet move only in short steps.
 - **Defense:** Nothing moves the fighter, and the blow dies in the blade. The feet feel steps through the ground.
 - **Surge:** Attack: the ground heaves and sends out a shock. Defense: a wall of stone.
 - **Ultimate:** An earthquake opens the ground and lifts a mountain, and the enemy turns to stone. A mountain pass can close.
@@ -29,6 +29,21 @@ The school is called Terr today. Its very old name was Terradur.
 - **The sword:** The widest blade, with a square tip and a heavy pommel.
 - **Weakness:** Being forced to move.
 - **What remains today:** Tests of posture, stamping, and meditation.
+
+## The stance and the three moves
+
+The feet are wide, the hips low and the body square to the enemy. Both hands are in front of the belly, and the tip almost touches the ground. The head looks open, which invites the enemy to come.
+
+| Move | What the body does | What the enemy can see | It ends |
+|---|---|---|---|
+| Quick: mountain pivot | No step. The hips turn, and the wide tip swings at the knee or the hip. When the enemy is too close for the blade, the shoulder or the pommel hits. | The hips turn away first | Low again |
+| Strong: grounding stamp | One breath of complete stillness. Then a stamp, the legs push up, and the blade comes from the ground through the enemy’s blade and arms. The longer the stillness, the harder the blow. | The stillness, then the heel lifts | Upright, with the point at the throat: metal |
+| Parry: settling block | The hilt goes up and the tip stays down, so the blade stands like a post. The knees sink. The blow dies near the hilt and slides to the ground, and the wide blade holds it there. | The knees sink | Low again |
+
+- **When the blades stay together:** The fighter does not push, but becomes heavy and presses down.
+- **With magic:** The weight of the stillness is real, and the block does not move at all.
+
+[How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 
 ## More pictures
 
