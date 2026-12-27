@@ -103,13 +103,13 @@ function believersRule(food, luck, tell) {
 }
 
 // After hunger, war or sickness, people of the far face walk to the place where the giant stands straight above.
-const MANY_DEAD = 12000, WALKS = { 'the hunger': 0.03, 'the sickness': 0.3 }, GO = [0.015, 0.05], DIE = [0.08, 0.25], STAY = [0.05, 0.2], BRING_A_SICKNESS = 0.25, ANGRY = [4, 12];
+const MANY_DEAD = 12000, WALKS = 0.015, GO = [0.015, 0.05], DIE = [0.08, 0.25], STAY = [0.05, 0.2], BRING_A_SICKNESS = 0.25, ANGRY = [4, 12];
 const GOAL = 'Trevoz', ROOM = ['Valmor', 'Vassarn', 'Foscar', 'Bonripos', 'Tendelo'];
 function walk(food, luck, tell) {
   const { faith, lands, news, sick, year } = food;
   for (const region of ['Varagne', 'Neresol']) {
     const why = sick.last[region] === year - 1 || sick.last[region] === year ? 'the sickness' : sum(news.filter((one) => one.what === 'hunger' && one.region === region), ({ dead }) => dead) > MANY_DEAD ? 'the hunger' : null;
-    if (!why || calm(food, 'the walk') || !luck.happens(WALKS[why])) continue;
+    if (!why || calm(food, 'the walk') || !luck.happens(WALKS)) continue;
     rests(food, 'the walk', 60);
     const own = lands.filter((land) => land.region === region);
     const part = luck.near(...GO);

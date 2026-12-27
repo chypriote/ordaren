@@ -646,9 +646,18 @@ test('the believers in a town are never more than all people, and new faiths nee
   assert.ok(begins([{ what: 'people fight a beast', beast: 'Ur', place: 'Trepass', limb: true }]).length > 5);
 });
 
-test('most centuries have no great sickness', () => {
-  const sick = many.slice(0, 200).filter((seed) => alone(seed, 100, () => {}, [(food, luck, tell) => { food.passes = 1; sicknessYear(food, luck, tell); }]).events.some(({ what }) => what === 'a great sickness')).length;
-  assert.ok(sick > 40 && sick < 100, `${sick} of 200`);
+test('people walk to the giant only after a hard hunger or a great sickness, and very rarely', () => {
+  const walks = (news) => many.filter((seed) => yearWith(seed, news, faithYear).events.some(({ what }) => what === 'the walk to the giant')).length;
+  assert.equal(walks([]), 0);
+  const after = walks([{ what: 'hunger', region: 'Varagne', dead: 20000 }]);
+  assert.ok(after > 3 && after < 30, `${after} of 1000`);
+});
+
+test('a great sickness comes about once in a century, and sometimes twice', () => {
+  const times = many.slice(0, 200).map((seed) => alone(seed, 100, () => {}, [(food, luck, tell) => { food.passes = 1; sicknessYear(food, luck, tell); }]).events.filter(({ what }) => what === 'a great sickness').length);
+  const share = (least) => times.filter((n) => n >= least).length / 200;
+  assert.ok(share(1) > 0.55 && share(1) < 0.85, `${share(1)} with one or more`);
+  assert.ok(share(2) > 0.2 && share(2) < 0.5, `${share(2)} with two or more`);
 });
 
 test('a great sickness kills about one of ten in a region, and fewer behind a closed gate', () => {

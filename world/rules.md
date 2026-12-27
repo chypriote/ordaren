@@ -42,7 +42,8 @@ Four things stay: the big shapes of the land, how magic works, the past, and the
 - **6 to 8 big turns,** and about 25 smaller stories. Most events are small and stay in one place, so that the large ones stand out.
 - **A huge beast walks** in 2 or 3 of 100 centuries.
 - **Somebody wears a crown at the Mere** in about 40 of 100 centuries.
-- **A great sickness** comes in about one of three centuries, and tens of thousands of people walk to the giant in about one of eight. Most centuries have neither.
+- **A great sickness** comes about once in a century. Some centuries have none, and some have two or three.
+- **The walk to the giant** is very rare: tens of thousands of people walk in about 4 of 100 centuries.
 - **A calm start.** The stores are full on the first day, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
 
 ## Stats
@@ -231,7 +232,7 @@ The script [faith.mjs](faith.mjs) counts who believes what in each town, and dec
 - **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them. The ruler gives in, the ruler hangs the monk and the faith grows, or the ruler falls. After such a fall, the believers can rule the town. It works for about one generation, and then they ask too much.
 - **The peace of a temple.** A ruler who takes a person out of it by force loses the believers of that faith, in all own towns.
 - **A disaster is a judgement.** After an earthquake, a loyal ruler repairs the houses and is loved. Another one hides, and more people walk over hot stones.
-- **The walk to the giant.** After a very hard hunger or a great sickness, people of the far face sometimes walk to the front face to pray to the giant. This is a big turn, so it is rare.
+- **The walk to the giant.** After a very hard hunger or a great sickness, people of the far face can walk to the front face to pray to the giant. This is a big turn, so it is very rare.
 - **They can bring a sickness.** Then Varagne and Tranelle hate each other for years: the trade from west to east stops, or metal becomes much more expensive.
 - **Two new faiths can begin.** One comes only after a beast has eaten a stack of stones: people give up magic and throw their stones away. They are right, and do not know it. The other comes only after [Ur](../wiki/pages/ur.md) has lost a leg: people go to the place where the leg lies, because there is no sound at all. They venerate the silence, not the beast.
 - **Dark cults** grow after hunger or a beast, in a town that does not love its ruler. They are secret for about 20 years. When people find one, they sometimes also hang innocent people.
