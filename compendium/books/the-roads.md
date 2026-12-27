@@ -48,7 +48,7 @@ On the Mere, wooden roads on stilts join the towns along the shore. At high tide
 
 ## On the Lorn
 
-You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for eight long days. The way back takes twice as long, because people pull the boats from the bank.
+You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. The way back takes twice as long, because people pull the boats from the bank.
 
 ## Over the rivers
 

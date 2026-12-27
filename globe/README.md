@@ -53,4 +53,6 @@ Version 15 (2026-12-27): the south of the Mere. Run `python3 v15.py` once on the
 
 Version 16 (2026-12-27): the roads follow the rivers. Run `python3 v16.py` once on the files of version 15. roads16.json holds the new line of each road, by its number in places.json. The lines stay 5 to 18 km from the rivers, pass near the villages and avoid steep ground, deep cracks and lakes. The script puts the lines in and measures them, moves the inns and outposts to them, and makes the footpaths beside them again: each village takes the easiest way to a road, and uses the paths that are there already. It adds the quiet road from Ruvalda to Zommar, and the water way on the Lorn as a road of kind "b".
 
+Version 17 (2026-12-27): the Lorn winds. Run `python3 v17.py` once on the files of version 16. BENDS in the script holds each wide bend and its cause. The script moves the ground on both sides with the river: the pictures in `page/t`, height.png, rivers.json, the villages, the roads and the footpaths. The towns stay.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
