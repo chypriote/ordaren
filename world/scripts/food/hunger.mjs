@@ -77,7 +77,8 @@ export function attacked(food, land, lands, luck, hungry = true) {
     || [end.duel, end.then?.duel].some((duel) => duel?.fight.end === 'dies' && duel.fight.loser === leaders[name].name)));
   const town = aim.villages ? Boolean(end.then?.won) : end.won;
   feel(food, who.name, land.name, 1);
-  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', fallen, caught: fights.map(caughtIn), leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
+  // PROTOTYPE for ticket 174: the days need the way, the hours and the siege. The real rules must give them too.
+  return { km: aim.km, fights: end, what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', fallen, caught: fights.map(caughtIn), leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.
