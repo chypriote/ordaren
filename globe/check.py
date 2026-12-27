@@ -31,7 +31,7 @@ HARD = np.array([1, 2.2, 1.35, 1.6, 40, 40, 40, 2, 3, 6, 1.7, 1, 1.5, 6, 1, 1.1,
 WATER = [LAND[n] for n in ('the Mere', 'Mirova', 'a lake')]
 DANGER = [LAND[n] for n in ('lava', 'crevices', 'volcanoes')]
 HOMES = [1, 2, 4, 5, 6, 8, 9, 10, 14, 15, 16]   # kinds in VILLAGES, see VK in globe.js. No inns and no outposts: they stand where the road is
-VILLAGE = 'Inn,Farm village,Shore village,Dead harbour,Wood village,Hill village,Hunter camp,Miner camp,Stilt village,Village of the Sorenai,Shore village of the Sorenai,Outpost,Stone bridge,Empty watch house,Mining village,Melting place,Wood landing'.split(',')
+VILLAGE = 'Inn,Farm village,Shore village,Dead harbour,Wood village,Hill village,Hunter camp,Miner camp,Stilt village,Village of the Sorenai,Shore village of the Sorenai,Outpost,Stone bridge,Empty watch house,Mining village,Melting place,Wood landing,Wooden bridge'.split(',')
 DRY = [LAND[n] for n in ('steppe', 'badlands', 'old shield', 'salt basin', 'lava tableland', 'rift highland', 'volcanoes', 'sand desert', 'ash waste')]
 BARE = [LAND[n] for n in ('lava', 'ice', 'ash waste', 'sand desert')]
 # what feeds each kind of village: the ground, the water, and how to say it
@@ -498,7 +498,7 @@ def judge_villages(g):
     feeds = {k: np.minimum(nearest(u, g.cells([LAND[n] for n in names])), river if mud else 400.) for k, (names, mud, _) in FEEDS.items()}
     for i, k in enumerate(g.kinds):
         say = lambda bad, kind, text='': out.append((bad, kind, i, f"{VILLAGE[k]}, {coord(g.villages[i])}{': ' * bool(text)}{text}"))
-        if k in (0, 11, 12):
+        if k in (0, 11, 12, 17):
             if ways[i] > SAME:
                 say(True, 'An inn, an outpost or a bridge without a road', f'{ways[i]:.0f} km away')
             continue

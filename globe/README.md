@@ -98,4 +98,6 @@ Version 20 (2026-12-27): the bed of the Sarn, the new Vassarn, and all footpaths
 - It puts the inns, the villages and the fields in order with the steps 3 to 5 of `v19.py`.
 - It makes all footpaths again, and no old one stays. The Sorenai have a net of their own. The village nearest to a road comes first, and each path ends where it meets a road or another path.
 
+Version 21 (2026-12-27): a bridge below Foscar. Run `python3 v21.py` once on the files of version 20. Pashon Shon crosses the Sarn at the last bend before Foscar, on a wooden bridge (kind 17 in VILLAGES). From there, it is one road with Sarshon and the road from Valmor. Two inns on the west bank go away.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
