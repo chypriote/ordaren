@@ -39,7 +39,7 @@ aliases: ["The roads"]
 
 A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
-**The contested guard house.** Sarshon and Pashon Shon meet at the west edge of the crevices, 61.9° W, 4.4° S. From there they are one road to Campouvre, 1,330 km. A guard house stands at the meeting, and its guards take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today `(proposal)`.
+**The contested guard house.** Sarshon and Pashon Shon meet at the west edge of the crevices, 61.9° W, 4.4° S. From there they are one road to Campouvre, 1,330 km. A guard house stands at the meeting, and its guards take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today.
 
 **The west ends.** The orders also have guard houses where the roads end, to protect the grain caravans and to take the toll. Ambrast has one at Luscet, Tessalorn and Belisond at Benarve, Luctarond and Galbrond at Campouvre, and Quintavorn and Nagarast at Catrovie. Belisond and Severast are rich, so they also built Salpian and Catrovie. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
 
