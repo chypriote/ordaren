@@ -7,6 +7,8 @@ import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
 import { duel } from './duel.mjs';
+import { firstFood, harvest } from './food.mjs';
+import { grain, soil } from './harvest.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
@@ -172,4 +174,49 @@ test('a paid knight with a living sword brings a squire, who most often saves th
   assert.ok(paid.filter(({ end }) => end !== 'dies').every(({ sword }) => !sword));
   const dead = paid.filter(({ end }) => end === 'dies');
   assert.ok(dead.some(({ sword }) => sword) && dead.filter(({ sword }) => sword).length < dead.length / 2, `${dead.length}`);
+});
+
+const years = (seed, count, wars) => {
+  const luck = chance(seed);
+  let food = firstFood();
+  const events = [];
+  for (let i = 0; i < 2 * count; i++) { const end = harvest(food, luck, wars); food = end.food; events.push(...end.events); }
+  return { food, events };
+};
+
+test('on the first day, each land has enough food for a normal year', () => {
+  for (const { name, people, fields, other, buys, sells } of firstFood().lands) {
+    const [has, eats] = [fields + other + buys - sells, people * 0.28];
+    assert.ok(has >= eats * 0.99, `${name}: ${has} of ${eats}`);
+  }
+});
+
+test('soil without stones, bad weather and war take a part of the harvest', () => {
+  assert.equal(soil(1), 1);
+  assert.ok(Math.abs(soil(0) - 400 / 750) < 1e-9);
+  assert.ok(grain({ fields: 100, war: true }, 1) < 100 && grain({ fields: 100 }, 0.7) < 100);
+});
+
+test('ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty', () => {
+  const seeds = many.slice(0, 40);
+  const hard = (events) => events.filter(({ what, region, miss }) => what === 'hunger' && region === 'Tranelle' && miss > 0.05).length;
+  assert.ok(seeds.filter((seed) => hard(years(seed, 8).events)).length < 8);
+  assert.ok(seeds.filter((seed) => hard(years(seed, 25).events)).length > 28);
+  const low = seeds.filter((seed) => years(seed, 12).food.lands.filter(({ pays, store, full }) => pays && store < 0.6 * full).length >= 3);
+  assert.ok(low.length > 20, `${low.length}`);
+});
+
+test('nobody appears or disappears without a cause in a hunger', () => {
+  const luck = chance(3);
+  let food = firstFood();
+  for (let i = 0; i < 200; i++) {
+    const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
+    const before = all(food.lands);
+    const end = harvest(food, luck);
+    const gone = end.events.filter(({ what }) => what === 'hunger').reduce((sum, { dead, bandits }) => sum + dead + bandits, 0);
+    const born = all(end.food.lands) - before + gone;
+    assert.ok(born >= 0 && born < before * 0.001, `${born}`);
+    assert.ok(end.food.lands.every(({ people, store }) => people > 0 && store >= 0));
+    food = end.food;
+  }
 });
