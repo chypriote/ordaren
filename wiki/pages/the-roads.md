@@ -47,7 +47,9 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Past the volcanoes, it is about 165 days to Zommar and about 180 days to Bandur. In the farm valleys, the next inn is three to five days away. On the small path to [Porsenza](porsenza.md) there is none, for 55 days. West of Soffisal, Salcassen also has no inn for 640 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
 
-**East of the strongholds.** The land between the crevices and the Mere is safer, so no order guards the roads there.
+**Nobody walks alone.** [Hunters on the roads](hunters-on-the-roads.md) take the person who is alone. So travellers wait at the gate of a town until enough people go the same way, and caravans pay hired fighters. Of the roads through the crevices, only Vasolson is quiet enough to go alone.
+
+**East of the strongholds.** The land between the crevices and the Mere is safer than the crevices, so no order guards the roads there. Caravans hire fighters.
 
 - Rancasson goes from Donselva around the high mountain in the south-east and down to a river. After 890 km, it meets Nova Shon and Secorshon at one crossroad, and all three go on together to the bridge of [Foscar](foscar.md), 710 km. They stay west of the Sarn and cross it only there. No road goes straight to the east, because a mountain and the great forest are in the way.
 - Two roads without a name go to [Vassarn](vassarn.md), up the river Sarn. One leaves the common road of the three 200 km after the crossroad and follows small rivers to the ford of Vassarn, 570 km. The other one leaves the road to Vosperse 240 km from Foscar and follows a small river past about 20 villages, 630 km. It is not the shortest way to the Mere, but it has water and food.
