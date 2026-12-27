@@ -64,6 +64,15 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 - **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one.
 - **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter (proposal).
 
+## Without a living sword
+
+Most fighters have a dead sword or a normal one, and they cannot make surges. So momentum has no use for them, and they put less weight on parries.
+
+- **They attack more (proposal).** A parry only holds the enemy for a moment. Who parries one strong blow after another is pushed back and gets tired arms.
+- **The plate does a part of the work (proposal).** A light blow slides off it, so a fighter in full plate can let it land and strike at the same time. They still parry strong blows, because these can throw them down.
+- **The stances count as much as before (proposal).** A strong blow that breaks the stance of the enemy is their best chance to wound.
+- **The end is not so beautiful (proposal).** Both become tired. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
+
 ## What fighters know today
 
 The dances keep the steps, and the priests forgot what the steps are for. Knights who often duel found many of the answers again, by experience: this blow beats that stance, this parry waits for that blow. They do not know that the answers form a circle.
@@ -71,7 +80,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 ## Training
 
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
-- **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds (proposal). A master loses only about one duel in ten against a beginner.
+- **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
 - **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap (proposal).
 - **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness (proposal).
 
