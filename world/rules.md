@@ -1,6 +1,6 @@
 # Rules of the living world
 
-These rules decide what happens after the first day. The [rates](rates.csv) give the numbers, and the [kinds of events](events.md) say what can happen.
+These rules decide what happens after the first day. The [rates](rates.csv) give the numbers, and the [kinds of events](events.md) say what can happen. Where a [script](README.md#scripts) decides, the rule here says only why.
 
 ## What can change
 
@@ -102,7 +102,7 @@ Marriages between two peoples stay very rare.
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
 - **The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
 - **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
-- **Many people die,** so it is hard to keep a war going. The side that loses a battle loses about 40 of 100 fighters, and the winner about 20.
+- **A script decides each battle:** [battle.mjs](battle.mjs). The number of fighters is only one part of it. Many people die, so it is hard to keep a war going.
 - **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
 - **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters.
 - **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops.

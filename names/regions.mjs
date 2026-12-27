@@ -40,7 +40,7 @@ export const TOWNS = readTowns();
 
 const KM_AROUND_THE_WORLD = 20000;
 
-function kilometers(a, b) {
+export function kilometers(a, b) {
   const rad = Math.PI / 180, [p, q] = [a.latitude * rad, b.latitude * rad];
   const cos = Math.sin(p) * Math.sin(q) + Math.cos(p) * Math.cos(q) * Math.cos((a.longitude - b.longitude) * rad);
   return Math.acos(Math.min(1, cos)) / (2 * Math.PI) * KM_AROUND_THE_WORLD;
