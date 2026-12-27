@@ -1,0 +1,80 @@
+// The way between two places on the roads of the globe: how long it is, and which places stand on it.
+import { readFileSync } from 'node:fs';
+import { kilometers } from '../../../names/regions.mjs';
+
+const { PLACES, ROADS } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { PLACES, ROADS };`)();
+export const PLACE = Object.fromEntries(PLACES.map((place) => [place.n, place]));
+
+// A boat or a small path is never straight.
+const NO_ROAD = 1.3;
+// Two roads meet where a fork of one lies so near to the other one, in km.
+const FORK_IS_NEAR = 25;
+
+const links = {};
+const link = (one, two, km) => { (links[one] ??= []).push([two, km]); (links[two] ??= []).push([one, km]); };
+const at = ({ x, y }) => ({ longitude: x, latitude: y });
+const point = ([x, y]) => ({ longitude: x, latitude: y });
+
+// Each road as its stops, with the km from its start. A fork has no name, so its position is its name.
+// Only the Sorenai know their own paths.
+const roads = ROADS.filter(({ k }) => k !== 's').map(({ a, v, b, s, p }) => {
+  const line = [{ km: 0, ...point(p[0]) }];
+  p.slice(1).forEach((next, i) => line.push({ km: line[i].km + kilometers(point(p[i]), point(next)), ...point(next) }));
+  const whole = s.reduce((sum, km) => sum + km, 0), scale = whole / line.at(-1).km;
+  for (const spot of line) spot.km *= scale;
+  let km = 0;
+  const stops = [a, ...v, b].map((name, i) => { km += i ? s[i - 1] : 0; return { name, km }; });
+  return { line, stops };
+});
+const forks = roads.flatMap(({ line, stops }) => stops.filter(({ name }) => !PLACE[name]).map((stop) => {
+  const spot = nearest(line, ({ km }) => Math.abs(km - stop.km));
+  stop.name = `${spot.longitude} ${spot.latitude}`;
+  return { ...stop, ...spot };
+}));
+for (const { line, stops } of roads) {
+  for (const fork of forks.filter(({ name }) => !stops.some((stop) => stop.name === name))) {
+    const spot = nearest(line, (one) => kilometers(one, fork));
+    if (kilometers(spot, fork) < FORK_IS_NEAR) stops.push({ name: fork.name, km: spot.km });
+  }
+  stops.sort((one, two) => one.km - two.km).slice(1).forEach(({ name, km }, i) => link(stops[i].name, name, km - stops[i].km));
+}
+function nearest(spots, far) {
+  return spots.reduce((best, spot) => (far(spot) < far(best) ? spot : best));
+}
+
+// Islands, groves and the Sorenai have no road to the others. They reach the two nearest places that have one.
+const joined = new Set(['Valmor']);
+for (const place of joined) for (const [next] of links[place]) joined.add(next);
+const onRoad = PLACES.filter(({ n }) => joined.has(n));
+const noRoad = PLACES.filter(({ n }) => !joined.has(n));
+for (const place of noRoad) {
+  onRoad.map((other) => [other.n, kilometers(at(place), at(other)) * NO_ROAD]).sort((one, two) => one[1] - two[1])
+    .slice(0, 2).forEach(([other, km]) => link(place.n, other, km));
+}
+
+// The world thinks that Grassaut is dead, and only its own people know the paths to it.
+const ENDS = new Set([...noRoad.map(({ n }) => n), 'Grassaut']);
+const known = {};
+// All shortest ways that start at one place. Nobody travels through a place without a road.
+function waysFrom(start) {
+  if (known[start]) return known[start];
+  const ways = { [start]: { km: 0, through: [] } };
+  const open = new Set([start]);
+  while (open.size) {
+    const here = [...open].reduce((best, place) => (ways[place].km < ways[best].km ? place : best));
+    open.delete(here);
+    if (here !== start && ENDS.has(here)) continue;
+    for (const [next, km] of links[here]) {
+      if (ways[next]?.km <= ways[here].km + km) continue;
+      ways[next] = { km: ways[here].km + km, through: here === start ? [] : [...ways[here].through, here] };
+      open.add(next);
+    }
+  }
+  return (known[start] = ways);
+}
+
+export function way(from, to) {
+  const found = waysFrom(from)[to];
+  if (!found) throw new Error(`No way goes from ${from} to ${to}`);
+  return { km: Math.round(found.km), through: found.through.filter((place) => PLACE[place]) };
+}

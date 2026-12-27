@@ -1,0 +1,131 @@
+// node --test world/scripts/food/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chance } from '../shared/chance.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { way } from '../shared/roads.mjs';
+import { firstFood, harvest } from './food.mjs';
+import { dig, firstMines, need, stones } from './mines.mjs';
+import { grain, soil } from './harvest.mjs';
+import { attacked, help, raid, rises } from './hunger.mjs';
+import { centuries, many, years } from '../shared/runs.mjs';
+
+// A hungry town, and one change in it or in the others.
+const hungry = (name, change = {}, others = {}) => {
+  const food = firstFood();
+  const lands = food.lands.map((land) => (land.name === name ? { ...land, store: 0, hungry: 3, ...change } : land.ruler ? { ...land, ...others, ruler: { ...land.ruler, ...others.ruler } } : land));
+  return { food, lands, land: lands.find((land) => land.name === name) };
+};
+
+test('food 1: on the first day, each land has enough food for a normal year', () => {
+  for (const { name, people, fields, other, buys, sells } of firstFood().lands) {
+    const [has, eats] = [fields + other + buys - sells, people * 0.28];
+    assert.ok(has >= eats * 0.99, `${name}: ${has} of ${eats}`);
+  }
+});
+
+test('food 2: soil without stones, bad weather and war take a part of the harvest', () => {
+  assert.equal(soil(1), 1);
+  assert.ok(Math.abs(soil(0) - 400 / 750) < 1e-9);
+  assert.ok(grain({ fields: 100, war: true }, 1) < 100 && grain({ fields: 100 }, 0.7) < 100);
+});
+
+test('food 1: ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty', () => {
+  const seeds = many.slice(0, 40);
+  const hard = (events) => events.filter(({ what, region, miss }) => what === 'hunger' && region === 'Tranelle' && miss > 0.05).length;
+  assert.ok(seeds.filter((seed) => hard(years(seed, 8).events)).length < 8);
+  assert.ok(seeds.filter((seed) => hard(years(seed, 25).events)).length > 28);
+  const low = seeds.filter((seed) => years(seed, 12).food.lands.filter(({ pays, store, full }) => pays && store < 0.6 * full).length >= 3);
+  assert.ok(low.length > 20, `${low.length}`);
+});
+
+test('food 14: nobody appears or disappears without a cause in a hunger', () => {
+  const luck = chance(3);
+  let food = firstFood();
+  for (let i = 0; i < 200; i++) {
+    const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
+    const before = all(food.lands);
+    const end = harvest(food, luck);
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead, 'a great sickness': ({ dead }) => dead, 'a sickness in a town': ({ dead }) => dead, 'the walk to the giant': ({ dead }) => dead };
+    const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
+    const born = all(end.food.lands) - before + gone;
+    assert.ok(born >= 0 && born < before * 0.001, `${born}`);
+    assert.ok(end.food.lands.every(({ people, store }) => people > 0 && store >= 0));
+    food = end.food;
+  }
+});
+
+test('food 8: a loyal neighbor sends grain, an ambitious one keeps it, and nobody asks an enemy', () => {
+  const comes = (ruler) => many.slice(0, 200).reduce((sum, seed) => { const { food, land, lands } = hungry('Valmor', {}, { ruler }); return sum + help(food, land, lands, 300, chance(seed)).arrives; }, 0);
+  assert.ok(comes({ loyalty: 9, ambition: 3 }) > 2 * comes({ loyalty: 2, ambition: 9 }));
+  const { food, land, lands } = hungry('Graddon');
+  assert.ok(many.slice(0, 200).every((seed) => help(food, land, lands, 10, chance(seed)).events.every((one) => one.land !== 'Lirost')));
+});
+
+test('food 10: people rise more often when they do not love their ruler', () => {
+  const times = (obeys) => { const { land } = hungry('Durrive', { obeys }); return many.filter((seed) => rises(land, 0.3, chance(seed))).length; };
+  assert.ok(times(2) > 2 * times(4.5));
+  assert.equal(times(7), 0);
+});
+
+test('food 9: only an enemy attacks a hungry town', () => {
+  const who = (name) => new Set(many.slice(0, 150).map((seed) => { const { food, land, lands } = hungry(name); return attacked(food, land, lands, chance(seed))?.who; }).filter(Boolean));
+  assert.deepEqual([...who('Graddon')], ['Lirost']);
+  assert.deepEqual([...who('Vetroner')], []);
+});
+
+test('food 7: a clever ruler has more grain in the store', () => {
+  const store = (cleverness) => {
+    const luck = chance(5);
+    let food = firstFood();
+    for (const one of Object.values(food.folk.all)) one.cleverness = cleverness;
+    for (let i = 0; i < 6; i++) food = harvest(food, luck).food;
+    return food.lands.reduce((sum, land) => sum + land.store, 0);
+  };
+  assert.ok(store(9) > store(4) * 1.1);
+});
+
+test('food 3: with fewer Sorenai, the crevices give fewer stones, and a field needs more of them', () => {
+  let mines = firstMines();
+  const before = [stones(mines), need(mines), mines.caught];
+  for (let year = 0; year < 50; year++) mines = dig(mines);
+  assert.ok(stones(mines) < before[0] && need(mines) > before[1] && mines.caught < before[2] / 2);
+});
+
+test('food 4: a rich city of Varagne buys more stones', () => {
+  const coins = Object.fromEntries(firstDay('places').map((row) => [row.place, row.coins_in_grams_of_astrel / row.people]));
+  const west = firstFood().lands.filter(({ pays }) => pays).sort((one, two) => coins[one.name] - coins[two.name]);
+  assert.equal(west.length, 8);
+  assert.ok(west.every(({ pays }, i) => !i || pays >= west[i - 1].pays) && west.at(-1).pays > west[0].pays);
+});
+
+// The carts that arrive after the first harvest, as a part of the usual ones.
+const carts = (region, change, more = {}) => {
+  const food = firstFood();
+  return harvest({ ...food, ...more, lands: food.lands.map((land) => (land.region === region ? { ...land, ...change(land) } : land)) }, chance(1)).arrives;
+};
+test('food 5: a city with a low store sells less grain, and a hungry one sells nothing', () => {
+  const usual = carts('Varagne', () => ({}));
+  const low = carts('Varagne', () => ({ store: 0 })), closed = carts('Varagne', () => ({ hungry: 3 }));
+  assert.ok(low < usual && closed < low, `${usual}, ${low}, ${closed}`);
+});
+
+test('food 6: more carts come from Neresol when bread is expensive', () => {
+  assert.ok(carts('Neresol', () => ({}), { bread: 2 }) > carts('Neresol', () => ({})));
+});
+
+test('food 11: bandits rob a hungry town more often', () => {
+  const { food, land } = hungry('Valmor');
+  const times = (one) => many.filter((seed) => raid(food, one, chance(seed))).length;
+  assert.ok(times(land) > 2 * times({ ...land, hungry: 0 }));
+});
+
+test('food 12, food 13: hungry people go to a land that is near, or stay and die, and they work more land', () => {
+  const hunger = centuries().flatMap(({ events }) => events).filter(({ what }) => what === 'hunger');
+  assert.ok(hunger.some(({ to }) => to === 'Nocant') && hunger.some(({ to }) => !to));
+  for (const { land, to, leave, bandits } of hunger) {
+    if (to && land !== 'the crevices') assert.ok(way(land, to).km <= 2500, `${land} to ${to}`);
+    else if (!to) assert.equal(leave + bandits, 0);
+  }
+  for (const { events, states } of centuries()) for (const { name, work } of states.at(-1).lands) assert.ok(work === 1 ? true : work <= 1.27 && events.some(({ what, land }) => what === 'hunger' && land === name), name);
+});

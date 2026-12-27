@@ -1,0 +1,42 @@
+# Rules: war
+
+Who attacks whom, who wins a battle, a duel or a siege, and how well people fight. How long a taken town obeys stands in the [rules of the realms](../realms/rules.md).
+
+## Who attacks whom
+
+- **war 1. The map decides who fights.** Most wars are between neighbors. A foreign town on the way can close its gate or attack from behind. So whoever wants to unite the west has to deal with Ridouce and Quires first.
+- **war 2. The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
+- **war 3. Two lords with an old quarrel** also meet halfway, and fight for the villages between them.
+- **war 4. Who promised to protect a town comes to help it.** Nobody attacks a town that already obeys.
+
+## An army and a battle
+
+- **war 5. A caravan with food and weapons walks with the army.** On a long way, more people must pull carts, and they do not fight.
+- **war 6. The number of fighters is only one part of a battle.** Weapons, training, the leader, walls, hope, tired legs and chance count too, so the smaller side can win.
+- **war 7. Many people die,** as the [rates](../../rates.csv) say, so it is hard to keep a war going.
+- **war 8. A leader can fall,** and then the others lose courage.
+- **war 9. The winner takes most of the caravan.** A beaten army brings a small part home, and more when more people live.
+- **war 10. After a won battle for villages,** the winner often goes on to the town at once.
+
+## A duel instead of a battle
+
+- **war 11. Two leaders can let two people decide,** most often when the armies are equal. Nobody else dies. About half of these duels end with a death.
+- **war 12. A lord fights in person,** sends a knight of the court or pays a knight of an order. Who fights in person wins more honor, and the loser breaks the promise less often.
+- **war 13. The winner takes a living sword of the loser.** A knight with a living sword costs more and brings a squire, who is in truth a second knight and tries to bring the sword home.
+- **war 14. A leader with little loyalty can break the promise,** and then the own people fight with less hope.
+- **war 15. Who wins a duel** follows the [rules of an exchange](../../../wiki/pages/rules-of-an-exchange.md), move by move. Training counts most, then the sword, then the stats. With the same training, a living sword wins about eight of ten duels against one without magic. Strength pushes a parry back and tires later. Cleverness sees what the enemy will do. Courage dares more strong blows, and goes on after a wound.
+- **war 16. After the duel,** the winner is famous, and the world follows this person until death. The lord gives land. An ambitious winner asks to rule a town, and a lord who says no makes an enemy. A young one can walk to a stronghold and try to wake a sword. Others come to fight for the same fame.
+
+## Training
+
+Training is a number from 0 to 100. It says how well a person fights, and it changes each year. A master is above 90.
+
+- **war 17. Where a person trains decides how fast it grows.** The [rates](../../rates.csv) give the points for each place. An order and a [school](../../../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
+- **war 18. Children learn faster,** and who knows more learns less each year, so nobody reaches 100. A clever person learns faster.
+- **war 19. A teacher makes a pupil up to twice as fast.** It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones. Every other land has its own teachers, for courts, guards and rich children. With the same skill they help less, because they never fight with a living sword or against one.
+- **war 20. Each duel teaches something.** Without training, the number falls slowly to 60 of 100 of its best.
+
+## Walls and water
+
+- **war 21. A siege.** An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
+- **war 22. The islands of the [Mere](../../../wiki/pages/the-mere.md) are hard to take,** because the rafts belong to the sea people. An army that pays finds more places. The sea people take no money from a ruler who already holds several towns.
