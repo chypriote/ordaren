@@ -7,6 +7,17 @@ export const WORDS = {
   metal: { quick: ['Sheathing draw', 'Almost no sign. A cut from the wrist, and the blade is back in the same place.'], strong: ['Seam thrust', 'The tip and the breath stop. One long step and one straight line, and the body ends side-on, in water.'], parry: ['Listening parry', 'No sign. The wrist turns by the width of a hand at the last moment, and the point goes on into the enemy.'], stance: 'Upright, narrow and still. The point stays at the throat.' },
   water: { quick: ['Touching circle', 'One circle is larger than the others. The tip goes around the blade of the enemy and touches.'], strong: ['Cold point thrust', 'The circles stop and the hand rises. A step past the side, and the point comes down over the arm. It ends high, in wood.'], parry: ['Yielding redirect', 'The blade goes soft and lies on the coming one. Both turn together, and one step leads out of the line.'], stance: 'Side-on, long arm. The tip draws circles and the feet walk around the enemy.' },
 };
+export const KIND = { quick: 'Quick', strong: 'Strong', parry: 'Parry' };
+const low = (s) => s[0].toLowerCase() + s.slice(1);
+// what happens between two knights (wiki: rules-of-an-exchange); x and y: { school, kind, move }
+export function result(x, y, beats) {
+  const n = (k) => `the ${low(WORDS[k.school][k.kind][0])}`, N = (k) => { const s = n(k); return s[0].toUpperCase() + s.slice(1); }, [q, r] = x.kind == 'parry' || x.kind == 'strong' && y.kind == 'quick' ? [y, x] : [x, y];
+  if (q.kind == 'quick' && r.kind == 'quick') return 'The swords meet. Nobody gains.';
+  if (q.kind == 'quick' && r.kind == 'strong') return beats(r.school, q.school) ? `${N(q)} touches first, but ${n(r)} beats this stance and goes through.` : `${N(q)} arrives first and stops ${n(r)}.`;
+  if (r.kind == 'parry') return r.move == 'broken' ? `${N(q)} beats this stance and goes through the parry.` : r.move == 'parryPushed' ? `${N(r)} holds, but the blow pushes the knight back.` : `${N(r)} stops the blow and answers.`;
+  if (q.kind == 'strong' && r.kind == 'strong') return beats(q.school, r.school) ? `${N(q)} beats ${SCHOOLS[r.school].toLowerCase()} and goes through.` : beats(r.school, q.school) ? `${N(r)} beats ${SCHOOLS[q.school].toLowerCase()} and goes through.` : 'The swords meet and slide past each other. Both knights move on.';
+  return 'Both wait. Nothing happens.';
+}
 export const LIST = [
   ['The school', [['stance', 'Stance'], ['quick', 'Quick blow'], ['strong', 'Strong blow'], ['parry', 'Parry, then the answer']]],
   ['When the enemy is better', [['strongStopped', 'Strong blow, stopped by a quick one'], ['strongAnswered', 'Strong blow, answered by a parry'], ['strongBroken', 'Strong blow, a better one breaks the stance'], ['quickBroken', 'Quick blow, a strong one breaks the stance'], ['parryPushed', 'Parry, pushed back'], ['broken', 'Parry, broken'], ['parryNothing', 'Parry, and nothing comes'], ['fails', 'Move that fails']]],

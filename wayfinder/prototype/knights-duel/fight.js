@@ -112,7 +112,7 @@ export function dance() {
 }
 const NUM = ['px', 'py', 'pz', 'yaw', 'tw', 'ln', 'sd', 'hx', 'hy', 'hz', 'dx', 'dy', 'dz', 'two', 'ox', 'oy', 'oz', 'oc'];
 // smooth curves through the keys; a hit arrives at full speed and stops there
-function curves(keys) {
+export function curves(keys) {
   const w = keys.map(({ s, f }) => { const r = f[2] * D, W = ([x, y, z]) => [f[0] + x * Math.cos(r) + z * Math.sin(r), y, f[1] - x * Math.sin(r) + z * Math.cos(r)], R = ([x, y, z]) => { const l = Math.hypot(x, y, z); return [(x * Math.cos(r) + z * Math.sin(r)) / l, y / l, (-x * Math.sin(r) + z * Math.cos(r)) / l]; };
     const p = W(s.p), rel = (q) => W(q).map((x, i) => x - p[i]); return [...p, f[2] + s.y, s.tw, s.ln, s.sd || 0, ...rel(s.h), ...R(s.d), s.two, ...rel(s.o), s.oc]; });
   const n = keys.length, tin = [], tout = [];
@@ -138,7 +138,7 @@ export function near(p1, d1, a0, a1, p2, d2, b0, b1) {
   const A = p1.clone().addScaledVector(d1, s), C = p2.clone().addScaledVector(d2, u); return { A, C, s, u, d: A.distanceTo(C) };
 }
 // a hit goes through the whole body: the chest first, the hand and the head follow
-function jolt(s, { t: t0, k, side = 1 }, t) { const u = t - t0; if (u < 0 || u > .9) return; const e = (u) => u < 0 ? 0 : Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) * 5.5) * Math.min(1, (.9 - u) / .2), a = e(u) * k, b = e(u - .04) * k, d = s.look.clone().sub(s.P).setY(0).normalize(); s.P.addScaledVector(d, -.035 * a); s.P.y -= .012 * a; s.ln -= 5.5 * a; s.tw += 7 * side * a; s.sd -= 2.5 * side * a; s.H.addScaledVector(d, -.045 * b); s.H.y -= .02 * b; s.O.addScaledVector(d, -.05 * b); s.tilt = (s.tilt || 0) + 7 * side * b; }
+export function jolt(s, { t: t0, k, side = 1 }, t) { const u = t - t0; if (u < 0 || u > .9) return; const e = (u) => u < 0 ? 0 : Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) * 5.5) * Math.min(1, (.9 - u) / .2), a = e(u) * k, b = e(u - .04) * k, d = s.look.clone().sub(s.P).setY(0).normalize(); s.P.addScaledVector(d, -.035 * a); s.P.y -= .012 * a; s.ln -= 5.5 * a; s.tw += 7 * side * a; s.sd -= 2.5 * side * a; s.H.addScaledVector(d, -.045 * b); s.H.y -= .02 * b; s.O.addScaledVector(d, -.05 * b); s.tilt = (s.tilt || 0) + 7 * side * b; }
 // tired: the back bends, the hands sink, the breath is heavy
 function tired(s, k, t) { if (!k) return; const br = Math.sin(t * 5.2); s.ln += k * (7 + 1.8 * br); s.P.y -= k * .025; s.H.y -= k * (.05 - .014 * br); s.O.y -= k * (.12 - .016 * br); s.look.y -= k * .35; }
 function relax(states, N) {
@@ -182,6 +182,6 @@ export function bake(S0 = script()) {
   return { N, nb, out, st, marks: S0.marks, contacts: S0.contacts, loss: S0.loss, end: S0.end, hits };
 }
 // the head follows late, and no hand turns faster than a hand can
-function smooth(out, N, nb, S0) {
+export function smooth(out, N, nb, S0) {
   for (const [w, { q }] of out.entries()) for (const [n, k] of [['head', .16], ['neck', .2]]) { const j = B[n], c = new T.Quaternion().fromArray(q, j * 4), x = new T.Quaternion(); for (let i = 1; i < N; i++) { x.fromArray(q, (i * nb + j) * 4); c.slerp(x, k); c.toArray(q, (i * nb + j) * 4); } }
 }

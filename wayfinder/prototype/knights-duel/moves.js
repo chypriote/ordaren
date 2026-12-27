@@ -18,7 +18,7 @@ const stance = {
 // ---------- quick blows
 const quick = {
   wood(A) { A(.2, S.wood, { h: [-.36, 1.55, .04], d: [.2, .88, -.35], y: -28, p: [.03, .94, 0] }); A(.36, S.wood, { f: at(.12, .16), L: 0, h: [-.26, 1.55, .38], d: [.02, .8, .5], y: -14, p: [0, .92, .02] }); A(QUICK, S.wood, { h: [-.16, 1.34, .6], d: [.08, .06, 1], y: -4, tw: 4, ln: 7, p: [0, .9, .06], hit: 1 }); A(.6, S.wood, { h: [-.16, 1.29, .58], d: [.1, -.06, 1], y: -3, tw: 4, ln: 7, p: [0, .9, .06] }); A(.86, S.wood, { h: [-.28, 1.6, .28], d: [.12, .9, .2], y: -20, R: 0 }); A(1.2, S.wood, { h: [-.34, 1.7, -.08] }); A(1.45, S.wood, { f: at(0, 0), L: 0 }); },
-  fire(A) { A(.16, S.fire, { p: [0, .85, .02], h: [-.38, .95, .02], d: [-.4, -.15, .9], y: -38, tw: -12 }); A(.36, S.fire, { f: at(.22), L: 0, h: [-.4, .94, .1], d: [-.55, -.35, .75], y: -30, tw: -10 }); A(QUICK, S.fire, { h: [-.13, 1.12, .6], d: [-.06, .1, 1], y: -4, tw: 6, p: [0, .8, .15], hit: 1 });
+  fire(A, m = {}) { A(.16, S.fire, { p: [0, .85, .02], h: [-.38, .95, .02], d: [-.4, -.15, .9], y: -38, tw: -12 }); A(.36, S.fire, { f: at(.22), L: 0, h: [-.4, .94, .1], d: [-.55, -.35, .75], y: -30, tw: -10 }); A(QUICK, S.fire, { h: [-.13, 1.12, .6], d: [-.06, .1, 1], y: -4, tw: 6, p: [0, .8, .15], hit: 1 }); if (m.once) { A(.64, S.fire, { h: [-.12, 1.14, .54], d: [-.1, .14, 1], y: -10 }); A(.98, S.fire, { h: [-.24, 1.06, .3], R: 0 }); A(1.4, S.fire, { f: at(0), L: 0 }); return; } // nothing throws the blade on: the chain is over
     A(.68, S.fire, { h: [.1, 1.4, .42], d: [.5, .8, .3], y: 6, tw: 12, R: 0 }); A(.86, S.fire, { h: [.1, 1.52, .3], d: [.6, .78, -.1], y: 6, tw: 14, ln: 10 }); A(1.02, S.fire, { h: [-.03, 1.26, .6], d: [.12, .1, 1], y: -8, tw: 2, ln: 17, hit: 1 }); A(1.16, S.fire, { h: [-.16, 1.08, .52], d: [-.25, -.05, .95], y: -16 }); A(1.5, S.fire, { f: at(0), L: 0 }); },
   earth(A) { A(.24, S.earth, { y: -30, tw: -14, h: [-.4, 1.04, .18], d: [-.72, -.42, .15], ln: 9 }); A(.34, S.earth, { y: -30, tw: -14, h: [-.43, 1.04, .2], d: [-.88, -.32, .15], ln: 10 }); A(QUICK, S.earth, { y: 12, tw: 8, h: [-.1, .98, .62], d: [-.08, -.2, 1], ln: 15, p: [.02, .77, .06], hit: 1 }); A(.64, S.earth, { y: 26, tw: 12, h: [.12, 1.0, .54], d: [.55, -.2, .8], ln: 14, p: [.02, .78, .03] }); A(.86, S.earth, { y: 26, tw: 10, h: [.16, 1.02, .46], d: [.6, -.3, .7] }); A(1.35, S.earth, { y: 4, h: [-.03, .99, .38] }); },
   metal(A) { A(.34, S.metal, {}); A(.42, S.metal, { h: [-.12, 1.3, .44], d: [.16, .42, .9] }); A(QUICK, S.metal, { h: [-.1, 1.27, .56], d: [-.02, .0, 1], tw: 9, ln: 2, p: [0, .95, .03], hit: 1 }); A(.6, S.metal, { h: [-.11, 1.25, .54], d: [-.06, -.02, 1], tw: 8, ln: 2, p: [0, .95, .02] }); A(.9, S.metal, {}); A(1.3, S.metal, {}); },
@@ -73,7 +73,7 @@ const stumble = (A, s, k, z = -.42) => { const low = s == 'earth' || s == 'fire'
 
 export const MOVES = {
   stance: { name: 'Stance', run: (A, s, o) => { stance[s](A, o); A(LEN, S[s], { ...ALL }); } },
-  quick: { name: 'Quick blow', sign: (s) => ({ wood: .2, fire: .16, earth: .24, metal: .42, water: .2 })[s], hit: QUICK, run: (A, s) => { quick[s](A); A(LEN, S[s], { ...ALL }); } },
+  quick: { name: 'Quick blow', sign: (s) => ({ wood: .2, fire: .16, earth: .24, metal: .42, water: .2 })[s], hit: QUICK, run: (A, s, k, m) => { quick[s](A, m); A(LEN, S[s], { ...ALL }); } },
   strong: { name: 'Strong blow', sign: (s) => W[s][0], hit: STRONG, to: 1, run: (A, s) => { wind(A, s); blow[s](A); carry[s](A); } },
   strongStopped: { name: 'Strong blow, a quick blow stops it', hit: QUICK, hurt: 1, run: (A, s) => { const [t, b, o] = W[s]; wind(A, s, Math.min(t, .46)); A(.6, mix({ ...b, ...o }, { ...S.wood, ...KNOCKED }, .45), { two: 0 }); A(.95, S[s], { ...hand(s), two: 0, f: at(-.14), R: 0 }); A(1.35, S[s], { f: at(0), L: 0 }); A(LEN, S[s], { ...ALL }); } },
   strongAnswered: { name: 'Strong blow, the parry answers', hit: STRONG, hurt: .4, run: (A, s) => { wind(A, s); blow[s](A); A(c + .16, S.fire, { h: [-.32, 1.14, .46], d: [-.62, -.2, .75], y: -2, tw: -4, ln: 11, p: [0, .86, .08] }); A(c + .44, S.wood, { f: at(0), R: S[s].R, p: [0, .88, .13], h: [-.36, 1.3, .3], d: [-.25, .75, .6], ln: -5, y: 0, tw: -6, o: [.4, 1.2, .2], oc: .8, two: 0 }); A(LEN, S[s], { ...ALL }); } },
@@ -98,13 +98,13 @@ export const EXTRA = {
   wins: { name: 'Wins', len: 4.2, run: (A) => { A(.6, S.metal, { f: at(.2), ...ALL }); A(1.0, S.metal, { h: [-.12, 1.3, .44], d: [.04, -.16, .98] }); A(2.0, S.metal, { h: [-.12, 1.29, .44], d: [.04, -.17, .98] }); A(2.6, S.salute, { h: [-.08, 1.42, .24], ...ALL }); A(3.2, S.salute, { h: [-.08, 1.42, .24], ln: 5 }); A(4.2, S.salute, { h: [-.26, .98, .14], d: [-.2, -.74, .62] }); } },
 };
 // puts a row of moves together. row: { move, school, k (time of the contact, for a parry), hit (0, 1 light, 2 heavy) }
-export function chain(row, { tired = 0, home } = {}) {
-  const keys = [], marks = [], jolts = [], roots = []; let t0 = 0, root = [0, 0, 0], school = row[0].school; const D = Math.PI / 180;
+export function chain(row, { tired = 0, home, start = [0, 0, 0] } = {}) {
+  const keys = [], marks = [], jolts = [], roots = []; let t0 = 0, root = start, school = row[0].school; const D = Math.PI / 180;
   const put = ([x, z, r]) => { const a = root[2] * D; return [root[0] + x * Math.cos(a) + z * Math.sin(a), root[1] - x * Math.sin(a) + z * Math.cos(a), root[2] + r]; };
   row.forEach((m, i) => {
     const M = MOVES[m.move] ?? EXTRA[m.move], len = M.len ?? LEN; let f = [0, 0, 0], last = 0, b0 = m.move == 'greet' ? S.salute : S[school];
     const A = (t, base, o = {}) => { if (o.f) f = o.f; last = t; const s = { ...base, ...o }, g = put(f); keys.push({ t: t0 + t, s, f: g, R: o.R === undefined ? null : o.R || base.R, L: o.L === undefined ? null : o.L || base.L, hit: o.hit, st: o.st }); }; A.t = () => last;
-    if (!i) A(0, b0, { ...ALL }); M.run(A, school, m.k ?? (M.timed ? STRONG : undefined));
+    if (!i) A(0, b0, { ...ALL }); M.run(A, school, m.k ?? (M.timed ? STRONG : undefined), m);
     const hit = typeof M.hit == 'function' ? M.hit(m.k ?? STRONG) : M.hit, w = M.hurt ? hit + (M.hurt == 1 ? 0 : M.hurt) : hit === undefined ? QUICK : hit + .12;
     const k = m.hit ?? (M.hurt ? 1 : 0); if (k) jolts.push({ t: t0 + w, k, side: i % 2 ? 1 : -1 });
     roots.push([t0, root]); marks.push({ t: t0, len, move: m.move, school, name: M.name, hit: hit === undefined ? null : t0 + hit, to: next(school, M.to ?? 0), surge: m.surge, sign: M.sign ? t0 + M.sign(school, m.k ?? STRONG) : null });
