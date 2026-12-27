@@ -1,0 +1,88 @@
+---
+kind: section
+status: decided
+tags: [the-three-peoples]
+aliases: ["Buildings of the towns", "Walls of the towns", "Wonders", "Skin hall", "Last branches", "Standing wood", "Kings at the road", "Dry harbour", "Boat hall"]
+---
+
+# Buildings and walls of the towns
+
+[Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
+
+You know many towns by one building. The land or the history of the town made it, and the people use it for their ordinary work. It gives the town no custom and no special skill. The [special buildings](special-buildings.md), such as castles and inns, stand in many towns. The buildings on this page stand in only one.
+
+A town without a cause has no such building. You know it by its [houses](how-people-build-their-houses.md) and its [coat of arms](coats-of-arms.md): Durrive, Labrig, Mezzau, Malfan, Ulonda, Madrel, Porzate, Bomola, Vosperse, Rialta, Vetroner, Piassut, Bangald, Tabui, Cantermon, Quires, Ridouce and Vannot.
+
+## Wonders
+
+These five are large and strange. Only the palace is almost empty.
+
+| Town | Building | How you see it from far | Why |
+| --- | --- | --- | --- |
+| [Vauquet](vauquet.md) | Palace of Estevar | A huge, grey block between two ridges, with light in one corner | [Estevar](tolls-and-kings.md#estevar-moves-his-power-east) ruled from here. The rulers of today use a few rooms |
+| [Campouvre](campouvre.md) | The army halls and the bridge | A straight line of long stone roofs, with small houses against them. The bridge climbs above the roofs | Estevar built them for his army. Today the halls are markets, banks and places to sleep |
+| [Lirost](lirost.md) | The fortress of Lirovast | High, grey walls that are full to the edge. House roofs fill each yard and lean on each tower | It was the seat of an order that broke 1,000 years ago. The knights left, and the people moved in, because the walls stood there already. The count has the middle part |
+| [Ovarim](ovarim.md) | The dry harbour | Two long stone quays far above the water. The houses stand on them in two rows, and stairs go down to dry salt mud | The coast people built the harbour before the southern sea died. The quays are the only firm ground, so the town stands on them |
+| [Selmarc](selmarc.md) | The law court of the Mere | A round hall of old stone at the top of the town, with a ring of doors | All lords of the Mere meet here at the [dark noon](the-dark-noon.md), also those who are at war. Nobody wants to walk in behind an enemy, so each lord has a door |
+
+## Where two kinds of people meet
+
+| Town | Building | How it looks | Why |
+| --- | --- | --- | --- |
+| [Fierpel](fierpel.md) | The skin hall | One long roof, 13 × 65 m. The north half is of logs with grass on the roof, and the south half is of pressed earth with straw. The road goes through the middle, below the roof | The hunters of the clans came down to sell, and the buyers came up from the farm valleys. Each side built half of the hall in its own way. Nobody leads the town, so each side still repairs its own half |
+| [Tagnova](tagnova.md) | The last branches | A row of six giant trees, 230 m long, from the great forest to the harbour. It stands between fields of stumps, higher than all roofs. In the last tree is a platform with a lamp | The [Olmiri](olmiri.md) do not walk on the ground. The wood cutters left this row, so that the shade spice and the young visitors still come. At night, the rafts steer by the lamp |
+| [Vassarn](vassarn.md) | The standing wood | A round garden, 92 m wide, with a low wall. In the middle stands one giant tree of 62 m. The last branches of the great forest touch it, and a basket hangs from it | The Olmiri of [Pluvisem](pluvisem.md) come ten days through the branches with pepper. They sleep in this tree for some nights, until the salt and the tools are ready. The pepper goes down in the basket, and the salt and the tools go up. They plant young trees and flowers of their forest below it. So the town never cut the tree |
+| [Attenport](attenport.md) | The kings at the road | Two statues of 25 m on stone blocks of 6 m. One has no head, and the other one is broken at the knees. The head, with its crown of rays, lies beside the road, and an inn leans on it | This is the first water on the road from the gate of [Murvec](murvec.md) to the west. Each caravan stopped here, so here the kings wanted to be seen. When nobody sent food to the soldiers of Murvec, they broke the statues. The town came later, and pieces of the kings are in its walls |
+
+No Olmiri live in a town of the Ondavan. Young ones visit Tagnova to see the world, and a few of them do not go home.
+
+## Work and water
+
+| Town | Building | How it looks | Why |
+| --- | --- | --- | --- |
+| [Solvano](solvano.md) | The boat hall | A long row of high stone arches in the lake. Boats go in below the roof | All rivers end here, and the grain comes on the water. Wet grain is lost, so the kings let the boats unload under a roof |
+| [Zommar](zommar.md) | The grain stores | A group of round towers with tiled roofs, around an open yard | All roads of the east valleys meet here before the lava. A round wall holds best when the ground shakes |
+| [Bandur](bandur.md) | The great bakehouse | One long roof with a row of chimneys. It smokes through the night | Each caravan needs bread for the pass. Wood is expensive, and an oven that stays hot needs less of it. So the bakers share one house |
+| [Bevvig](bevvig.md) | The spring house | Low arches at the foot of a slope. Open channels run from it through all streets | These are the last strong springs before the dry land. The town grew along the channels |
+| [Girest](girest.md) | The stair to the crater | A straight stair up the small cone near the city, with a water channel beside it | The city stores its water in the lake of the crater |
+| [Ruvalda](ruvalda.md) | The river stair | A stair as wide as a market, from the high bank down to the water | The city stands above the floods, and the rafts bring the harvest to its foot |
+| [Galzot](galzot.md) | The house of the moulds | A thick, round house with one door and one chimney | [Moltren](money.md) for the money lies in the ground here. People melt it where nobody can carry it away |
+| [Maigel](maigel.md) | The stores in the cliff | Rows of small doors high in the wall of the valley, with ladders | The floor of the valley is wet, and it is the best ground for fields. The rock is dry, and takes no field away |
+| [Benarve](benarve.md) | The caravan yard | A huge square with a wall and arches on all sides | Nobody goes into the crevices alone. People wait here until a caravan is large enough |
+| [Luscet](luscet.md) | The gate in the rock | A wall between two cliffs, with one gate and a heavy bar | Rancasson comes out of the crevices through this gap. The coat of arms shows the gate |
+| [Tendelo](tendelo.md) | The ore slide | A long, red ramp from the upper town down to the stilts | The ore of Ferrun is heavy, and nobody wants to carry it down the ladders |
+| [Bostre](bostre.md) | The chain | Two fat towers left and right of the Vell, with a chain between them | All rafts to the south must pass, and the lord takes the toll. The coat of arms shows the chain |
+| [Caldrun](caldrun.md) | The quays of the Brunn | Banks of stone on both sides of the river, with cranes and smoke | The people dug the river deeper for their boats, and the city grew along it |
+| [Vorbort](vorbort.md) | The store houses | A closed row of high walls without windows, along the road to the gate of Lacaten | Traders built them, so that they pay the toll only once |
+| [Centelay](centelay.md) | The row of wheels | Fifteen wheels below each other on one steep stream | One stream turns them all, and the looms stand beside them |
+| [Lumera](lumera.md) | The lamp mast | A mast of three tree trunks above the roofs, with lamps | The fishers work in the night, and the way home goes over the mud |
+| [Cadorle](cadorle.md) | The kitchen of Orella | One broad house with a huge chimney. Its smoke shows the way in the snow | Orella opened a kitchen here for people who waited at the pass. The family still lives above it |
+| [Permol](permol.md) | The town in the quarry | The houses stand on the steps of the oldest quarry, out of the wind | The stone cutters built with what lay there |
+
+## Castles that the land shaped
+
+They are castles as on the page [Special buildings](special-buildings.md#castle-of-a-lord). Only the place is different.
+
+| Town | Where the castle stands | Why |
+| --- | --- | --- |
+| [Ferrun](ferrun.md) | On the edge of the great open mine. Half of the wall looks down into the red hole | The duke rules the ore, so he sits above it |
+| [Foscar](foscar.md) | Beside the stone bridge. The road goes through its yard | The toll of the bridge and of the boats |
+| [Narmay](narmay.md) | Two small castles, one on each bank, with the bridge between them | The duke rules both banks, and an enemy could take one of them |
+| [Coflens](coflens.md) | On the point of land where the waters meet | The water protects two sides, so only one side needs a high wall |
+| [Boccalt](boccalt.md) | Above the cave where the water comes out of the hills | Who holds the water holds the farms below |
+| [Graddon](graddon.md) | On the highest of the lava steps. The town lies on the steps below, one row of roofs above the other | No cart can go up, so an army cannot bring its food up |
+| [Timpoz](timpoz.md) | A plain wall around the wells. The home of the count is a part of it | It is the last good water, so the wall protects the wells and not the family |
+| [Bonripos](bonripos.md) | A small castle beside the larger house of the old knights | The family of the count only kept the grain, until the order had no more money |
+| [Gadolz](gadolz.md) | A small castle around one green garden with the spring, in white salt | It is the only sweet water of the basin, and one family holds it |
+
+## Walls
+
+A wall is expensive. So it shows who pays for it, and what people fear.
+
+| Defence | Towns | Why |
+| --- | --- | --- |
+| High wall with towers | Ferrun, Foscar, Coflens, Narmay, Lirost, Boccalt, Graddon, Bonripos | The seats of the dukes and counts who make war around the [Mere](the-mere.md). At Bonripos, the order built the wall |
+| Wall | All 15 cities of [Varagne](varagne-the-cities.md) and [Neresol](neresol-the-cities.md). On the coast Selmarc, Caldrun, Bostre, Tendelo and Malfan, around the upper town only. Timpoz, Permol, Cadorle, Gadolz, [Catrovie](catrovie.md), [Barlegne](barlegne.md) and [Fincrev](fincrev.md) | A city has grain, water or a pass that others want. In Varagne, one family [keeps the gate](varagne-the-cities.md). At Caldrun, the wall protects the landing place, because nobody can put a wall around 12 km of river |
+| Bank of earth with a fence | Tagnova, Vassarn, Ulonda, Rialta, Bangald, Vetroner | They are young, small or far from the wars, and wood is near or somebody else protects them |
+| Open | [Valmor](valmor.md), Vorbort, Attenport, Tabui, Centelay, Cantermon, Quires, Ridouce, Vannot, Vosperse, Bomola, Fierpel, Ovarim, Piassut, [Grassaut](grassaut.md) | Nobody pays for a wall. Valmor has wet ground, Fierpel pays bandits, and everybody needs Ovarim and Piassut. The traders of Vorbort trust the thick walls of their stores |
+| The water | Lumera, Madrel, Porzate | Nobody crosses the mud without the rafts of the people who live there |
