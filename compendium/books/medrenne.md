@@ -35,11 +35,11 @@ The town on the first ground that does not freeze. Hunters come down to sell the
 
 ### Barlegne
 
-A wall, a gate and empty houses, at the place where two rivers meet. Several times in each year, the clans of both valleys come down with the water to trade, and then there is no free corner. Between the markets almost nobody is there.
+A wall of logs, two gates and long, empty houses, at the place where two rivers meet. Several times in each year, the clans of both valleys come down with the water to trade, and then there is no free corner. Between the markets almost nobody is there.
 
 ### Fincrev
 
-The west end of the [crevices](the-lands.md#the-crevices). No order of knights guards it, so miners sell here what they did not show at the other end. The walls are strong, and nobody asks long questions. Like Barlegne, the town is full only at the markets.
+The west end of the [crevices](the-lands.md#the-crevices). No order of knights guards it, so miners sell here what they did not show at the other end. The wall has a foot of stone and a tower on each corner, and nobody asks long questions. Like Barlegne, the town is full only at the markets.
 
 ## Ruins of the kings
 

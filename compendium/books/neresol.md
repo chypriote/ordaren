@@ -11,9 +11,9 @@ Neresol lies east of the [volcanoes](the-lands.md#the-volcanoes), on old lava th
 
 ![Broad green leaves in rows](../pictures/12-plants-and-food/albela.jpg "right medium")
 
-There is little wood, so a village has one oven. Everybody bakes in the evening of each long day, and when the bread is done, everybody knows the news.
+There is little wood, so a village has one oven, with a ring of stone seats around it. Everybody bakes in the evening of each long day, and when the bread is done, everybody knows the news.
 
-The fields belong to all. Each family gets some for a few years, and then the village divides them again. The ground moves here, and a fence does not last. There is no lord. Each house has one voice at the oven.
+The fields belong to all. Each family gets some for a few years, and then the village divides them again. The ground moves here, and a fence does not last. There is no lord. Each house has one seat at the oven, and one voice.
 
 Before the harvest, the village empties its store and eats the old grain, with the neighbours and with everybody who walks past. The dead go to the field without a stone, and the field rests for one harvest.
 
@@ -34,7 +34,7 @@ Around the cities the ground is quiet, so the first families kept their fields a
 
 The houses have two or three floors, and those of the proudest noble families have four. They have light plaster on the black stone, and roofs of tiles.
 
-Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
+Every five years, each city elects a council and a mayor. Each person who owns a house has one vote and says it aloud. They do this in the open, because after the [great shaking](history.md#the-great-shaking) nobody wanted a high roof over so many people. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 
 In the evening, the market is open, with oil lamps in cages. In the deep night there is frost, and the streets are empty.
 

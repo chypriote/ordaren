@@ -29,5 +29,5 @@ aliases: ["Medrenne: the clans"]
 - **Equal parts.** All food of the clan is divided equally.
 - **The long house.** About 25 people share one long [house of logs](how-people-build-their-houses.md). They build it together, and share the bread in it. Some houses hold only 12 people, and a house that took in strangers can hold 45.
 - **Open to strangers.** A clan is open to new people. A stranger who works with it through one winter belongs to it.
-- **Towns that wait.** [Barlegne](barlegne.md) and [Fincrev](fincrev.md) are trading posts with walls. They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
+- **Towns that wait.** [Barlegne](barlegne.md) and [Fincrev](fincrev.md) are [trading posts with walls](special-buildings.md#trading-post). They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
 - **Fierpel.** [Fierpel](fierpel.md) is closer to a normal town, where hunters sell their skins. The clans see it as a place for the weak.

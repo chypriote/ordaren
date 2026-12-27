@@ -2,14 +2,14 @@
 kind: section
 status: decided
 tags: [the-three-peoples]
-aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings", "Harbours of the Mere", "House of the public scale", "Horn of the tide watch", "Water mill", "Bridge of a city"]
+aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings", "Harbours of the Mere", "House of the public scale", "Horn of the tide watch", "Water mill", "Bridge of a city", "Village oven", "Council house", "Trading post", "Tank of the Sorenai"]
 ---
 
 # Special buildings
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-Castles, strongholds, halls, inns, gates, kilns, schools, the harbours, scale houses and horns of the Mere, and the mills and bridges. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
+Castles, strongholds, halls, inns, gates, kilns, schools, the harbours, scale houses and horns of the Mere, the mills and bridges, the ovens and council houses of Neresol, the trading posts of Medrenne, and the tanks of the Sorenai. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
 
 ## Castle of a lord
 
@@ -181,3 +181,45 @@ A stone bridge is 6.4 m wide, so two carts can pass. Its feet are pointed agains
 | High in the middle | 132 m, five arches | For a river with boats, such as the Lorn at [Coflens](coflens.md). A boat with a sail goes below the middle arch |
 | With a toll house | 148 m, eight low arches | At [Foscar](foscar.md). The arches are too low for boats, so each boat unloads here and the duke takes a toll. The gate at the end leads into the yard of his castle |
 | Mended with wood | 140 m, six arches | For a wild river in [Neresol](neresol-the-cities.md). A flood broke one arch. The city lays beams over the gap until it can pay for stone |
+
+## Village oven
+
+The oven is the middle of a [village of Neresol](neresol-the-villages.md). All bread is baked here in the evening of each long day, and here the village decides. So stone seats stand around the oven, one for each house, because each house has one voice. A village of about 100 houses needs two or three rows. The oven is of lava stone.
+
+| Oven | Size | Why |
+| --- | --- | --- |
+| Ring of seats | Oven 5 m wide, ring 18 m wide | All houses sit around the oven, so everybody sees and hears everybody |
+| In the old lava | Oven 7 × 5 m, half a ring | For a village at the edge of an old lava flow. The rock behind the oven stays warm for a long time, so it needs less wood |
+| With a roof for the seats | 18 × 16 m | Near the volcanoes, ash falls. Mats on loose beams cover the seats. When the village leaves, each family takes its beam away |
+| Two mouths | Oven 5 × 10 m, seats on both sides | An eruption took one village, and its partner village took in the people. So twice as many people eat here |
+
+## Council house
+
+Each [city of Neresol](neresol-the-cities.md) has one. People vote aloud, so everybody must hear and see. After the [great shaking](living-memory.md#the-great-shaking), nobody wanted a high roof over so many people. So the people meet in the open, and the rooms of the council have only one floor. The walls are lava stone with light plaster, and the roofs have tiles.
+
+| Council house | Size | Why |
+| --- | --- | --- |
+| Yard with steps | Yard of 30 × 30 m, steps on three sides | On flat ground. The rooms close the fourth side |
+| On a slope | Half circle of 32 m, seven steps | At [Girest](girest.md), which stands above its rivers. The slope carries the steps, so they cost little |
+| At the market | Front of 36 m, stage 1.8 m high | The evening market is full of people already. Each family that wants the mayor speaks from the stage, and the crowd shows its strength |
+| Around the water | Yard of 28 × 28 m, with a pool | At [Bevvig](bevvig.md), where the land is dry. A channel of the spring house goes through the yard. People wait in the shade of the arches on all sides |
+
+## Trading post
+
+There are two, [Barlegne](barlegne.md) and [Fincrev](fincrev.md). Each one has a wall around 34 long houses of short logs, with grass on the roofs. One wide place in the middle is the market, with a gate at each end. The houses are full only at the [markets of the clans](medrenne-the-clans.md). After a market, people close most of them with boards.
+
+| Trading post | Size | Why |
+| --- | --- | --- |
+| Barlegne | 110 × 120 m, wall of logs, 5 m high | The rivers bring the wood. The town stands between them, and a bar of beams in the river below it stops the logs of the clans |
+| Fincrev | 116 × 116 m, wall with a foot of stone and logs above it, a tower on each corner | Miners and bandits come out of the crevices. So the wall is stronger than at Barlegne |
+
+## Tank of the Sorenai
+
+A tank keeps the water of a [clan](sorenai.md#life-in-a-clan). It lies in the ground below a vault of salt blocks, because the sun drinks open water. Wind blows salt over it, so from outside only a small door shows. The water keeper stands inside on a slab and measures the water with a rod.
+
+| Tank | Size | Why |
+| --- | --- | --- |
+| One long vault | 25 × 5 m, 4.4 m deep | For one village. A vault of salt is never wider than 5 m, so the tank is long |
+| Three vaults beside each other | 20 × 12 m, 4 m deep | For a small city, where several clans share one water. Pillars of salt carry the vaults |
+| In a lava tube | 25 m long, 8 m wide | At an old volcano, such as [Nunosemi](nunosemi.md). A wall of salt closes the tube, and the water comes down from the crater |
+| Small tank of a poor village | 4.6 m wide, 2.2 m deep | The clan [shows it to strangers](how-the-sorenai-stay-hidden.md), so slave hunters believe that this is all. The large tank is hidden somewhere else |
