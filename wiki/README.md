@@ -1,12 +1,12 @@
 # The wiki of Ordaren, for the DM
 
-This folder is the source of truth. It holds every decided fact about the world, with all its secrets, so it is not for players. State: 26 December 2026.
+This folder is the source of truth. It holds every decided fact about the world, with all its secrets, so it is not for players. State: 27 December 2026.
 
 It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordaren/wiki/, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
 
 ## Start here
 
-- **[Timeline of Ordaren](pages/timeline-of-ordaren.md):** all ages in one chart, and 51 dated events. Each one leads to its full story.
+- **[Timeline of Ordaren](pages/timeline-of-ordaren.md):** all ages in one chart, and 50 dated events. Each one leads to its full story.
 - **[History of the knight orders](pages/history-of-the-knight-orders.md):** ten thousand years of orders, with the family tree from the first five to the eight of today.
 - **[Ordaren in short](chapters/02-ordaren-in-short.md):** the whole world in one page.
 - **[Map of the whole world](pages/size-of-the-lands-on-the-globe.md)**, and [all roads with their names](pages/the-roads.md).
