@@ -5,7 +5,7 @@ subtitle: "What waits on the walls"
 
 ![A Narimei on the rock](../pictures/drawings/narimei.webp "beside")
 
-Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in the steam. Most animals have no eyes. They have shells and many legs, and they feel your steps through the rock. A loud caravan calls them, and a large group does not stop them. So people pay for [knights](the-knights.md). Carriers who cross for the first time look for monsters. Carriers who cross often listen for silence.
+Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in the steam. Most animals have no eyes. They have shells and many legs, and they feel your steps through the rock. A loud caravan calls them, and a large group does not stop them. Almost every caravan is attacked on its way through. So people pay for [knights](the-knights.md). Carriers who cross for the first time look for monsters. Carriers who cross often listen for silence.
 
 > "Click, click, click, all the time. If it stops, you stop."
 > — a carrier who has crossed eleven times
