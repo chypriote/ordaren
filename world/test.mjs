@@ -205,6 +205,16 @@ test('a school teaches more than money, a teacher makes it faster, and nobody is
   assert.ok(child > 1.3 * older && grown > later);
 });
 
+test('each land has teachers, but one who knows living swords teaches more', () => {
+  const some = { people: 'Ondavan', ambition: 5, cleverness: 5 };
+  for (const one of [some, { ...some, is: 'court' }, { ...some, is: 'watch' }]) {
+    const [alone, taught, byKnight] = [{ teacher: null }, {}, { teacher: { training: 72, cleverness: 5, loyalty: 6 } }].map((more) => trainingOf({ ...one, ...more }, 26));
+    assert.ok(alone < taught && taught < byKnight, `${one.is}: ${alone}, ${taught}, ${byKnight}`);
+  }
+  // A knight of a court comes from a school, so a ruler of the same age knows less.
+  assert.ok(trainingOf({ ...some, is: 'court' }, 18) > trainingOf(some, 18) + 5);
+});
+
 test('in an order, the best older sword bearer teaches the young ones', () => {
   const { all } = firstPeople();
   const bearers = Object.values(all).filter(({ sword }) => sword);

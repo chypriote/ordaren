@@ -54,9 +54,9 @@ Each stat goes from 1 to 10, and most start near 5. Stats never decide alone: an
 
 **Training** ([training.mjs](training.mjs)) is a number from 0 to 100. It says how well a person fights, and it changes each year. A master is above 90, and nobody reaches 100.
 
-- **Where a person trains** decides how fast it grows. The [rates](rates.csv) give the points for each place. An order and a [school](../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. A guard or a brigand learns the least.
+- **Where a person trains** decides how fast it grows. The [rates](rates.csv) give the points for each place. An order and a [school](../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
 - **Children learn faster,** and who knows more learns less each year. A clever person learns faster.
-- **A teacher** makes a pupil up to twice as fast. It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones.
+- **A teacher** makes a pupil up to twice as fast. It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones. Every other land has its own teachers, for courts, guards and rich children. With the same skill they help less, because they never fight with a living sword or against one.
 - **Each duel teaches something.** Without training, the number falls slowly to 60 of 100 of its best.
 
 **A place or a group** has seven stats. They show the state of the people today, and events move them. They are never a fixed habit, because no town and no order has a type of character.

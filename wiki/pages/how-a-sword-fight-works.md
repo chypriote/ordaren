@@ -104,6 +104,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 - **It never ends.** Skill grows a little each year, without fixed steps. It grows fast at first and slowly later. Each duel teaches something too.
 - **School and orders teach best.** Pupils and knights are young, and they practice each day with one aim. So a farmer's child whom the priests find is better at 18 than a rich child who only trained at home. The school matters more than money.
 - **A good teacher makes it faster.** It depends on how well the teacher fights, how clever both are, and how much the pupil wants it or how loyal the teacher is. A teacher helps less when the pupil is nearly as good.
+- **Every land has teachers.** Lands without an order have fighters and [schools](the-schools.md) too, and their old fighters teach the young ones. They teach less well than a sword bearer of an order, because they are not used to fighting with a living sword or against one.
 - **Without training,** a fighter loses a part of the skill, but never all of it.
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
 - **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
