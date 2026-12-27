@@ -14,7 +14,7 @@ The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so 
 
 ![The Mere at low tide](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
 
-The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
+The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a wooden horn, longer than two people, and everybody leaves the mud. You hear it from far away.
 
 Near the shore, the high water is 10 m deep, so the floors stand 12 m above the mud. The houses are light: planks, and a low roof of reeds. At high tide the raft is at the door, and at low tide you climb.
 
