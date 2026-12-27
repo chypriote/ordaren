@@ -130,7 +130,7 @@ function lifeChanges(folk) {
 
 function yearlyChoices(folk, luck, tell, mood) {
   for (const seat of folk.seats) {
-    if (seat.how === 'election' && folk.year % 5 === VOTES[seat.land]) election(folk, seat, luck, tell, mood(seat.land));
+    if (seat.how === 'election' && folk.year % 5 === (VOTES[seat.land] ?? seat.votes)) election(folk, seat, luck, tell, mood(seat.land));
     // Nobody wants the task, so most often the same person does it again.
     if (seat.how === 'each year' && luck.happens(0.25)) follow(folk, seat, luck, tell);
     if (seat.how === 'the best fighter' && luck.happens(0.04)) {

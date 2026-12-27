@@ -50,6 +50,9 @@ Each script decides one thing. You need Node.js.
 | `kings.mjs` | When a lord wants more than one town and takes a crown, and how the others, hunger, distance or a death end the realm |
 | `magic.mjs` | What happens with wizards, schools of magic, old books and rooms, famous swords, and the first new great sword |
 | `beasts.mjs` | When a huge beast walks, what it destroys, who fights it, and when Domurdom goes to a different volcano |
+| `faith.mjs` | How many people of a town believe what, what monks and believers do, and when a dark cult or a new faith begins |
+| `sickness.mjs` | When a sickness comes, how it goes from town to town, and how life is after it |
+| `customs.mjs` | Where a new custom, law or weapon begins, which town takes it next, and when the slave hunts end |
 | `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
 | `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
