@@ -4,6 +4,8 @@
 
 These lists hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
 
+How the world changes after this day stands outside the wiki, in the folder [`world/`](https://github.com/chypriote/ordaren/tree/main/world): the rules, the kinds of events, and the rates of births, deaths, harvests and losses in war.
+
 ## Lists
 
 | List | What it holds |
@@ -21,7 +23,6 @@ These lists hold what the rules of the living world count on [the first day](../
 | [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
 | [People](../numbers/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |
 | [Family names](../numbers/family-names.csv) | Where each family came from, and when |
-| [Rates](../numbers/rates.csv) | Births, deaths, harvests, stones, slaves, wars, sickness and speed |
 
 **A range of people:** where a list says "300 to 500", chance gives each clan its number on the first day.
 
