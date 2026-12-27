@@ -1,6 +1,6 @@
 # Slow changes
 
-A custom changes only when an event makes the old way fail in one place. People copy those who win or become rich. Then the new way goes from town to town along the roads. Trade and marriages make it faster. War and hunger can stop it, and it can also go back. Two neighbors can live in different ways for centuries.
+A custom changes only when an event makes the old way fail in one place. People copy those who win or become rich. Then the new way goes from town to town along the roads. Trade and marriages make it faster. War and hunger can stop it, and it can also go back. Two neighbors can live in different ways for centuries. The script [customs.mjs](customs.mjs) decides where a new way begins and which town takes it next.
 
 | Kind | Years from the first place to most of one region | Why |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Only what stands in this list can change. The list can grow.
 | A war stops when the fields need the farmers | Paid armies fight all year | A rich duke hires the companies of Mirova |
 | A new knight must wake a living sword | Knights without affinity, and foot soldiers | Rich orders fight for one road |
 | Orders take only Ondavan | Sorenai or Olmiri are knights again | An order with too few knights |
-| Most people cannot read | Reading spreads in the towns | A priest or a trader teaches it, and the cabal fights it |
+| Most people cannot read | Reading spreads in the towns. Two towns that can read copy each other faster | A priest or a trader teaches it, and the cabal fights it |
 | Few families have a family name | Rich traders have one after about 100 years, most people in towns after about 200, farmers after 300 or more | Trade, marriages and debts |
 
 ## Slavery
@@ -41,7 +41,7 @@ Only what stands in this list can change. The list can grow.
 
 ## Faith
 
-Each place has a share of the three faiths and of people without a religion. Disasters, rulers and travellers move it. [Where each faith is at home](../wiki/pages/temples-and-monasteries.md) stands in the wiki.
+Each place has a share of the three faiths and of people without a religion. Disasters, rulers and travellers move it ([faith.mjs](faith.mjs)). [Where each faith is at home](../wiki/pages/temples-and-monasteries.md) stands in the wiki.
 
 ## What never comes
 

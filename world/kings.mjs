@@ -3,6 +3,7 @@
 import { army, defence, join, part, size } from './army.mjs';
 import { battle, compare } from './battle.mjs';
 import { coalition } from './coalition.mjs';
+import { has } from './customs.mjs';
 import { feel, quarrel } from './hunger.mjs';
 import { fights, side } from './knights.mjs';
 import { nameOfRealm } from './league.mjs';
@@ -28,6 +29,9 @@ const heldBy = (food, lord) => [...food.lands.filter(({ holder }) => holder === 
 const LAST_PART = 1.3;
 // A held town keeps a guard at home, and sends the others only when it obeys. A land that lost many people has a smaller army.
 const SENDS = 0.7;
+// New weapons and customs: slow-changes.md . Farmers with long spears stop knights in armor.
+const LONG_SPEARS = 1.15, TOWERS = 0.7, ALL_YEAR = 0.5, DIVIDED = 0.35;
+const spears = (food, town) => (has(food, 'long spears in close rows', town) ? LONG_SPEARS : 1);
 function armyOf(food, lord, place, share = 0.9, sends = SENDS) {
   const homes = [lord, ...heldBy(food, lord)];
   const last = LAST_PART * Math.min(...homes.map((town) => km(town, place)));
@@ -35,7 +39,7 @@ function armyOf(food, lord, place, share = 0.9, sends = SENDS) {
     const land = landOf(food, town);
     const lives = land ? Math.min(1, land.people / land.atFirst) : 1;
     const comes = army(town, Math.min(3000, last, km(town, place)));
-    return { ...comes, fighters: part(comes.fighters, lives * (town === lord ? share : sends * share)) };
+    return { ...comes, fighters: part(comes.fighters, lives * spears(food, town) * (town === lord ? share : sends * share)) };
   });
   return { ...join(lord, armies), leader: leads(food.folk, lord) ?? null };
 }
@@ -78,7 +82,7 @@ function goes(food, realm, luck, tell) {
     if (near.far > FARTHEST) return null;
     const comes = armyOf(food, lord, town);
     if (isIsland(town)) comes.fighters = part(comes.fighters, holds.length < 3 ? 0.5 : 0.3);
-    const ratio = compare(comes, waitsAt(food, town));
+    const ratio = compare(comes, waitsAt(food, town, lord));
     const onTheWay = near.through.filter((place) => aims.includes(place) && !homes.includes(place));
     const aim = rateAim({ town, km: near.far, ratio, hate: quarrel(food, lord, land?.holder ?? town), onTheWay });
     const bread = Boolean(land?.hungry && !land.holder && near.far < FARTHEST_BREAD && home.store > FULL * home.full && luck.happens(FOR_BREAD));
@@ -86,14 +90,14 @@ function goes(food, realm, luck, tell) {
   }).filter((aim) => aim && (aim.ratio > WINS || aim.bread));
   if (!list.length) return;
   const aim = luck.pick(list.sort((one, two) => two.wish - one.wish).slice(0, 4), ({ wish }) => wish ** 2);
-  const waits = waitsAt(food, aim.town);
+  const waits = waitsAt(food, aim.town, lord);
   const end = aim.bread ? { how: 'bread', won: true } : holds.length && aim.ratio > NO_HOPE && luck.happens(OPENS) ? { how: 'opens', won: true } : attack(aim.comes, waits, aim.town, aim.km, luck);
   if (end.how === 'stays at home') return;
   const lost = end.fight ? end.fight.sides.map(({ dead }) => dead) : [end.camp?.dead.attacker ?? 0, 0];
   buries(food, lord, lost[0]);
   const land = landOf(food, aim.town), before = land?.holder;
   if (land) land.people -= lost[1];
-  realm.rest = year + Math.round(luck.near(...(lost[0] > MANY_DEAD * size(aim.comes) ? REST_AFTER_MANY_DEAD : REST)));
+  realm.rest = year + Math.round(luck.near(...(lost[0] > MANY_DEAD * size(aim.comes) ? REST_AFTER_MANY_DEAD : REST)) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);
     if (land) Object.assign(land, { holder: lord, until, obeys: Math.max(3, land.obeys - 1) });
@@ -109,10 +113,11 @@ function goes(food, realm, luck, tell) {
 }
 
 // Behind the walls stand the people of the town, its protector, and the ruler who holds it.
-function waitsAt(food, town) {
+function waitsAt(food, town, who) {
   const land = landOf(food, town), own = defence(town);
   const lives = land ? Math.min(1, land.people / land.atFirst) : 1;
-  const side = { ...own, fighters: part(own.fighters, lives), leader: leads(food.folk, town) ?? own.leader };
+  const walls = own.walls * (has(food, 'siege towers', who) ? TOWERS : 1);
+  const side = { ...own, walls, fighters: part(own.fighters, lives * spears(food, town)), leader: leads(food.folk, town) ?? own.leader };
   return land?.holder && food.kings[land.holder] ? { ...join(town, [side, { ...armyOf(food, land.holder, town, 0.5), walls: 0 }]), leader: side.leader } : side;
 }
 
@@ -228,7 +233,7 @@ function afterADeath(food, realm, luck, tell) {
   const holds = heldBy(food, lord);
   if (holds.length < 2) return;
   const fear = (next.ambition + next.courage + next.cleverness - 15) * 0.03 + (realm.crown ? 0.1 : 0);
-  if (!luck.happens(Math.min(0.9, Math.max(0.05, BREAKS + 0.02 * holds.length + (seat.regent ? 0.25 : 0) - fear)))) {
+  if (!luck.happens(Math.min(0.9, Math.max(0.05, BREAKS + 0.02 * holds.length + (seat.regent ? 0.25 : 0) + (has(food, 'the children divide the land', lord) ? DIVIDED : 0) - fear)))) {
     if (realm.crown) tell({ what: 'the crown goes on', land: lord, who: next.id, old, realm: realm.name, further: next.ambition >= 6 });
     return;
   }

@@ -181,10 +181,52 @@ const KINGS = {
 };
 const NAMES = { Issurit: 'The huge beast on legs of glass', Ur: 'The huge beast that eats sound' };
 
-const TELLS = { ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS };
+const GIVE_UP = { Molpane: 'food', Rommola: 'goods', Pelmora: 'comfort' };
+const NEW_FAITH = { 'the faith without magic': 'People should give up all magic, and throw their stones away', 'the faith of the silence': 'People should pray without a word, near the thing in the ground where no sound is' };
+const FAITH = {
+  'a great sickness': (one) => `${one.brought ? 'The pilgrims bring a sickness to the Mere' : `A sickness walks from inn to inn ${WHERE[one.region]}`}. It starts in ${one.land}, but everybody calls it the fever of ${one.other}. ${round(one.dead)} people die.${one.closed.length ? ` ${list(one.closed)} closed the gate in time.` : ''}${one.brought ? ` The towns at the Mere do not forgive ${one.brought}, and fewer carts come from there.` : ''}`,
+  'a sickness in a town': (one) => one.dead >= 100 && `A sickness goes through ${one.land}, and ${round(one.dead)} people die.`,
+  'life after the sickness': (one) => `Since the sickness, there are more fields than hands ${WHERE[one.region]}. ${one.gets ? `The farmers of ${one.land} ask ${one.names.who} for more, and get it. Life is good, and nobody likes to say why.` : `The farmers of ${one.land} ask for more, but ${one.names.who} ties them to the land by force.`}`,
+  'a monk speaks against a ruler': (one) => `${one.names.who}, a monk of ${one.faith}, stands before the hungry people of ${one.land} and asks what ${one.names.before} gives up. ${{ gives: 'The ruler opens the last stores and eats what the others eat.', martyr: `The ruler hangs the monk, and more people than ever give up ${GIVE_UP[one.faith] ?? 'magic'}.`, falls: `The people take weapons, and ${one.names.before} ${one.end}. ${one.rules ? `Now the believers of ${one.faith} rule the town.` : 'The monks get a voice in the council.'}` }[one.how]}`,
+  'the believers rule no longer': (one) => `The monks have asked for a little more each year. After ${one.years} years, the people of ${one.land} do not listen anymore. Some customs stay.`,
+  'the walk to the giant': (one) => `After ${one.why}, ${round(one.many)} people ${WHERE[one.region]} start to walk to the place where the giant stands straight above. ${round(one.dead)} die on the way, and ${round(one.stay)} stay in new villages near ${one.new}.`,
+  'the anger is over': () => 'As many carts go from west to east as before the sickness of the pilgrims.',
+  'a ruler breaks the peace of a temple': (one) => `${ruler({ ...one, realm: null }, ',')} takes ${one.taken} out of ${one.place} by force. No one did this before. The believers of ${one.faith} stop to obey${one.towns.length ? `, also in ${list(one.towns)}` : ''}, and the ruler may not come to their festival anymore.`,
+  'a disaster is a judgement': (one) => `${one.tremor ? 'After the great shaking' : 'The earth shakes in Neresol, and'} the people of ${one.land} ask what they did wrong. ${one.repairs ? `${one.names.who} repairs their houses first and the own house last. They have a new festival on that day.` : `${one.names.who} hides behind the guards, and more people walk barefoot over hot stones.`}`.replace('shaking the', 'shaking, the'),
+  'a faith arrives': (one) => `${one.names.who}, a monk of ${one.faith}, shares bread in ${one.land}, where most people trust only their dead. ${one.forbids ? 'The council forbids it, and some people do it at night.' : 'After the hunger, a large part of the town belongs to the faith.'}`,
+  'a ruler names the abbot': (one) => `${ruler({ ...one, realm: null }, ',')} names the new abbot of ${one.place}. ${one.accept ? 'The monks accept, and people ask which kind of abbot this one is.' : 'The monks open the gate and leave, and the empty house is worth nothing.'}`,
+  'a new faith': (one) => `${one.names.who} of ${one.land} comes back from ${one.place} and starts to speak. ${NEW_FAITH[one.faith]}. Some people laugh, and some stay.`,
+  'the end of a new faith': (one) => `${one.spreads ? `In ${one.land}, parents now teach ${one.faith} to their children.` : `Nobody speaks about ${one.faith} anymore.`}`,
+  'a dark cult is found': (one) => `In ${one.land}, somebody finds bones below a tower. A dark cult killed ${one.dead > 9 ? `about ${round(one.dead)}` : 'some'} people there in ${one.years} years.${one.innocent ? ` The hunt goes too far, and ${round(one.innocent)} innocent people hang.` : ''}`,
+};
+const MADE = { 'a bridge': 'People cross the water on it for nothing', 'a song': 'Everybody knows it, and nobody can sing it without tears', 'a bell': 'People hear it a day away', 'a painted wall': 'People walk for weeks to see it', 'a lamp for the harbour': 'No raft is lost there anymore' };
+const NEW_WAY = {
+  'the children divide the land': (one) => `The children of ${one.names.who} of ${one.land} do not fight. Each one gets one town.`,
+  'the village chooses its leader': (one) => `The mill families near ${one.land} took their full part in the hunger. Now the villages choose their own leaders.`,
+  elections: (one) => `The families with the offices are gone from ${one.land}. The city elects who keeps the gate, the scales, the water and the grain.`,
+  'one family keeps the seat': (one) => `${one.names.who} of ${one.land} pays for the votes and for fighters. There is no election anymore, and the seat stays in the family.`,
+  'the nobles own the fields': (one) => `For years, somebody moved the border stones at night. Now the nobles of ${one.land} own the fields that the villages shared.`,
+  'armies that fight all year': (one) => `${one.names.who} of ${one.land} pays an army that does not go home for the harvest.`,
+  'long spears in close rows': (one) => `The farmers of ${one.land} stand in close rows with very long spears. A knight in armor cannot come near.`,
+  'siege towers': (one) => `${one.names.who} of ${one.land} builds a tower on rollers, as high as a city wall.`,
+  'people learn to read': (one) => `A trader in ${one.land} teaches everybody to read who brings a lamp.`,
+  'rich traders have a family name': (one) => `The rich traders of ${one.land} give themselves family names, as if they were nobles.`,
+};
+const EVERYWHERE = { 'the children divide the land': 'most lords divide their land among their children', 'the village chooses its leader': 'most villages choose their leader', elections: 'most cities elect their offices', 'one family keeps the seat': 'the seat of most cities stays in one family', 'the nobles own the fields': 'most fields belong to nobles', 'armies that fight all year': 'most rulers pay an army all year', 'long spears in close rows': 'most farmers fight with long spears', 'siege towers': 'most armies bring siege towers', 'people learn to read': 'many people in the towns can read', 'rich traders have a family name': 'all rich traders have a family name' };
+const CHANGES = {
+  'a new custom': (one) => NEW_WAY[one.custom]({ ...one, names: { who: one.names.who.replace(` of ${one.land}`, '') } }),
+  'a school of letters burns': (one) => `A trader in ${one.land} teaches people to read. One night the house burns. A priest is seen in the street, and nobody asks why.`,
+  'most towns have the new custom': (one) => `What began in ${one.land} is normal now: ${WHERE[one.region]}, ${EVERYWHERE[one.custom]}.`,
+  'the old custom comes back': (one) => `${one.land} was the last town where ${EVERYWHERE[one.custom].replace(/^(most|all|many) /, '')}. The old way is back.`,
+  'a revolt in the crevices': (one) => `The Sorenai slaves in the crevices rise. ${round(one.dead)} die. ${one.falls ? 'The guards win, and the hunt for new slaves goes on.' : 'The others walk south, and nobody hunts Sorenai anymore. Soon the fields of Varagne miss the strong stones that only they find.'}`,
+  'an order closes its road to slave caravans': (one) => `${one.names.who} of ${one.land} lets no slave caravan pass anymore. The hunters find no other way, and the hunt for the Sorenai ends.`,
+  'the slave hunts come back': (one) => `The fields of Varagne are hungry. After ${one.years} years, hunters go south again to catch Sorenai.`,
+  'somebody makes one thing': (one) => `After a great loss, ${one.names.who} of ${one.land} makes ${one.thing}. ${MADE[one.thing]}. ${one.breaks ? 'The person breaks on it' : `${one.names.who} never makes anything again`}.`,
+};
+const TELLS = { ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
 

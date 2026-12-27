@@ -222,13 +222,19 @@ The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs]
 - **A new great sword** needs an apprentice of the druids who tells how it is made. A leader who asks for the wood of the dying tree of [Umbraprim](../wiki/pages/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest. After that, all orders hunt the druids.
 - **A famous sword** goes from hand to hand, in a duel or at night.
 
-## Faith
+## Faith and sickness
 
-- **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them.
+The script [faith.mjs](faith.mjs) counts who believes what in each town, and decides what monks and believers do. The script [sickness.mjs](sickness.mjs) decides when a sickness comes.
+
+- **A faith needs generations.** It goes to the nearest towns with the caravans. Hunger, a monk who shares bread or a monk who dies for others makes it faster.
+- **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them. The ruler gives in, the ruler hangs the monk and the faith grows, or the ruler falls. After such a fall, the believers can rule the town. It works for about one generation, and then they ask too much.
+- **The peace of a temple.** A ruler who takes a person out of it by force loses the believers of that faith, in all own towns.
+- **A disaster is a judgement.** After an earthquake, a loyal ruler repairs the houses and is loved. Another one hides, and more people walk over hot stones.
 - **The walk to the giant.** After hunger, war or sickness, people of the far face walk to the front face to pray to the giant.
 - **They can bring a sickness.** Then Varagne and Tranelle hate each other for years: the trade from west to east stops, or metal becomes much more expensive.
 - **Two new faiths can begin.** One comes only after a beast has eaten a stack of stones: people give up magic and throw their stones away. They are right, and do not know it. The other comes only after [Ur](../wiki/pages/ur.md) has lost a leg: people go to the place where the leg lies, because there is no sound at all. They venerate the silence, not the beast.
-- **Dark cults** grow after hunger or a beast.
+- **Dark cults** grow after hunger or a beast, in a town that does not love its ruler. They are secret for about 20 years. When people find one, they sometimes also hang innocent people.
+- **A sickness walks from inn to inn.** It comes from chance alone. A clever ruler closes the gate in time. About 8 to 25 years later, there are more fields than hands, and the farmers ask for more.
 
 ## Huge beasts
 
