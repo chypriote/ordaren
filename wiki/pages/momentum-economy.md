@@ -17,18 +17,25 @@ aliases: ["Momentum economy"]
 | Your quick blow, your parry that only holds, or your move that fails | 0 |
 | You step forward, or into the style that yours beats, without a blow | 0 |
 | You step backward, or into the style that beats yours, without a blow | -2 |
-| You make a surge | -2 |
-| A surge hits you | -1 |
+| You make a surge for attack | -2 |
+| You make a surge for defense | -1 |
+| A surge goes through your parry, breaks your stance or meets your move that fails | -1 |
 
 The [rules of an exchange](rules-of-an-exchange.md) tell when each of these happens.
 
-- Momentum runs 0 to 10. Only two things gain 1: a strong blow that reaches the enemy or the parry of the enemy, and a [parry that answers](how-a-sword-fight-works.md). A step into the next stance without a blow gains nothing, so nobody can collect momentum with a dance alone. Five strong blows in the order of the circle are one full cycle.
-- A surge costs 2, offensive or defensive, so nobody can surge before two such blows or parries. A surge comes out of a strong blow or a parry, so it can also gain 1 in the same exchange. Own-flow surge is strongest at no extra cost.
-- The ultimate unlocks at 10 momentum, two full circles, in any flow, not only in the flow of the sword, and consumes all of it. The release puts the fighter back to neutral, and the next move must go into the flow after the element of the sword. Holding at 10 without releasing causes overload: the property leaks and backlash builds, so release or quench.
-- Fed attack: if an offensive surge feeds the defender's element, the defender's defensive surge effectively costs 1 instead of 2 (spend 2, gain 1). Net swing: attacker falls 1 behind.
-- Taking a surge hit instead of defending: injury plus lose 1 momentum to disruption. Preserving momentum is possible, never free.
-- Controlling clash: strong element breaks the defence and the effect lands; the 2 momentum are not given back. The blow only gains its usual 1 (proposal), and the landed effect is the reward. Neutral defence blocks; same element cancels. Both fighters spend either way.
-- Quench transition: no gain, lose 2 momentum, and the stance starts clean again. Forcing transition: no gain, momentum kept, instability. Reverse transition: lose 2 and leave an opening. Staying: no gain, property deepens, elemental risk grows.
-- Timelines: a fighter who only saves needs at least ten exchanges for an ultimate, and each surge costs two more. A fed attack puts the defender a full exchange ahead. Simultaneous ultimates are possible if both reach 10 together; order of release is by initiative, and mutual death is a real outcome.
-- Without a living sword, momentum has no use, so these fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
-- Today, people surge often, because a surge is the way to hit. So they seldom collect much momentum. Who gets to 10 by chance still makes no ultimate, because it also needs a movement that nobody knows anymore. The momentum goes into a surge, or it is lost.
+- **From 0 to 10:** Who loses more than is there has 0. At 10, nothing more is gained, until the fighter spends some on a surge.
+- **Only two things gain 1:** a strong blow that reaches the enemy or the parry of the enemy, and a [parry that answers](how-a-sword-fight-works.md). A step into the next stance without a blow gains nothing, so nobody can collect momentum with a dance alone. Five strong blows in the order of the circle are one full cycle.
+- **Surges:** Nobody can make a surge for attack before two such blows or parries. A surge comes out of a strong blow or a parry, so it can also gain 1 in the same exchange. In the stance of the own sword, it costs the same. The [surge tables](rules-of-an-exchange.md#surges) give both totals for each case.
+- **A surge that feeds the defense:** The defender gets back the 1 that the surge for defense cost. The attacker loses 2.
+- **A surge that beats the defense:** It breaks the defense and hits. The 2 momentum are not given back, and the blow only gains its usual 1 (proposal).
+- **Without a living sword,** momentum has no use, so these fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
+- **Today, people surge often,** because a surge is the way to hit. So they seldom collect much momentum. Who gets to 10 by chance still makes no ultimate, because it also needs a movement that nobody knows anymore.
+
+## The ultimate, in the old time
+
+Nobody alive can do this, so these lines change nothing in a duel of today.
+
+- The ultimate unlocks at 10 momentum, two full circles, in any stance, and takes all of it. A fighter who only saves needs at least ten exchanges, and each surge for attack costs two more.
+- The release puts the fighter back to neutral, and the next move must go into the style after the element of the sword.
+- Who held 10 momentum and did not release it was in danger. The magic turned on the wielder, so the fighter had to release it or make a clean step, which takes 2.
+- When both fighters had 10 momentum, both could release it, and both could die.

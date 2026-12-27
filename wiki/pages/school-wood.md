@@ -23,7 +23,7 @@ The school is called Arv today. Its very old name was Arborun.
 
 - **Stance:** Tall and open, with the blade high. The tip never comes to rest.
 - **Defense:** A net of branches catches blades. A parry can take root and become a support.
-- **Surge:** Attack: branches burst out and hold a weapon or an arm. Defense: a living wall that catches strikes.
+- **Surge:** Attack: branches burst out of the blade. Defense: a living wall that catches strikes.
 - **Ultimate:** A forest grows in moments and closes around the enemy. The trees stay there.
 - **What must follow:** Fire burns the growth away. If not, the roots grow through the wielder.
 - **The sword:** Shaped like a leaf, with a light curve.
@@ -41,7 +41,7 @@ The fighter stands tall with the left foot in front. The sword is above the righ
 | Parry: rooting parry | The blade catches the other one high and stays on it. The hand rises, the tip turns over the enemy’s blade and thrusts at the face or the shoulder. | The hilt goes above the head | High again |
 
 - **When the blades stay together:** The fighter turns around the point of contact and looks for a new line.
-- **With magic:** Branches threaten the lines that the blade does not take, and they hold the blade in the rooting parry.
+- **With magic:** Branches threaten the lines that the blade does not take, and they hold the blade in the rooting parry. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 
