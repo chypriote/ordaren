@@ -5,23 +5,23 @@ subtitle: "“Leave a light behind you”"
 
 ![A knight of Ambrast holds up a lantern](../pictures/drawings/ambrast-knight.webp "beside")
 
-Ambrast is one of the eight orders of knights. It guards the northernmost road through the [crevices](the-lands.md#the-crevices), and the quiet road under the trees of the [great forest](the-lands.md#the-great-forest). Shorter roads lead to the farm valleys, so few travellers come this way.
+Ambrast is one of the eight orders of knights. It guards the northernmost road through the [crevices](the-lands.md#the-crevices), and its stronghold stands at the edge of the [great forest](the-lands.md#the-great-forest). Shorter roads lead to the farm valleys, so few travellers come this way.
 
 | At a glance | |
 | --- | --- |
 | Stronghold | [Donselva](#donselva) |
-| Road today | Rancasson, from the farm valleys to [Bomola](towns-of-the-mere.md#bomola) at the [Mere](the-lands.md#the-mere) |
+| Road today | Rancasson, from the farm valleys to Donselva |
 | Arms | A white star with four rays, on dark blue |
 | Named after | Ambra, one of the [five heroes](history.md#the-five-heroes) |
 
 > "I did not see my own hands. I saw the lantern, and I walked behind it."
-> — a trader who took the forest road once
+> — a trader who took Rancasson once
 
 ## The lantern
 
 ![A knight of Ambrast walks through the water](../pictures/drawings/ambrast-walking.webp "right medium")
 
-Under the giant trees it is dark at noon, and on the shore the high tide covers parts of the road. So a knight of Ambrast walks in front with a lantern, sometimes through the water, and the travellers follow the light.
+At the bottom of the crevices it is dark at noon, and after rain the streams cover parts of the road. So a knight of Ambrast walks in front with a lantern, sometimes through the water, and the travellers follow the light.
 
 In old times, the knights left lanterns along the road, so that the next traveller could find the way. Today the lantern leaves with the knight. Only the motto still says what they did.
 
@@ -39,13 +39,13 @@ About a thousand years ago, there was an order with the name Lirovast. It broke 
 
 ## Neighbours in the forest
 
-The road goes through the land of the [Olmiri](olmiri.md). So the knights of Ambrast live near them and meet them more often than other knights do.
+The land of the [Olmiri](olmiri.md) begins behind Donselva. So the knights of Ambrast live near them and meet them more often than other knights do.
 
 But they sell them almost no metal. The Olmiri use no coins, and other buyers pay more.
 
 ## The road Rancasson
 
-Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva and continues under the trees to the shore of the Mere.
+Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva. Then it goes on under the trees to [Bomola](towns-of-the-mere.md#bomola) at the [Mere](the-lands.md#the-mere), and no knight guards that part.
 
 ### Luscet
 
@@ -57,4 +57,4 @@ The main stronghold stands where the crevices meet the great forest. A small tow
 
 ### Vosperse
 
-A small fortress in a narrow gap between the hills, where the forest road comes out. Nobody can go around it. The knights sleep here between two patrols. The forest behind the walls repeats your words.
+A small town in a narrow gap between the hills, where the forest road comes out. Nobody can go around it, so everybody stops here. The people keep inns and collect dead wood. The forest behind the houses repeats your words.

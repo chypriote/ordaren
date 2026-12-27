@@ -1,6 +1,6 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
 Rancasson,Donselva,Luscet,,Ambrast,200,600,300,2,3,20
-Rancasson,Donselva,Bomola,Vosperse,Ambrast,0,1000,600,1,2,10
+Rancasson,Donselva,Bomola,Vosperse,,0,1000,600,0,0,10
 Nova Shon,Montrem,Benarve,,Tessalorn,1200,1800,800,3,4,20
 Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
 Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
@@ -23,6 +23,7 @@ Lorcal Shon,Passavent,Soffisal,,,0,0,40,0,0,40
 Orshon,Colsass,Lacaten,Vannot,Luctarond,10000,15000,4000,5,6,10
 Zengalz,Bandur,Mondorm,Bangald,Tessalorn,2000,3000,1500,3,4,15
 Brascalon,Picendre,Lacaten,,Galbrond,2000,6000,4000,0.5,1,8
+Brascalon,Zommar,Picendre,,Galbrond,300,2000,1500,2,2,15
 Grancausse,Benarve,Vauquet,,,1500,4000,2000,0,0,10
 Grancausse,Vauquet,Solvano,,,500,2500,1000,0,0,15
 Grancausse,Solvano,Cadorle,Ridouce and Cantermon,,0,1500,800,0,0,10

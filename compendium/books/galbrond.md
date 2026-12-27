@@ -5,7 +5,7 @@ subtitle: "“Joined, we hold”"
 
 ![A knight of Galbrond holds one hand to the helmet](../pictures/drawings/galbrond-knight.webp "beside")
 
-Galbrond guards the longest road through the [crevices](the-lands.md#the-crevices) and a short one along the volcanoes. Many people cross the short one, but nobody stays on it for long, so the tolls are low. The order carries letters too.
+Galbrond guards the longest road through the [crevices](the-lands.md#the-crevices) and two roads at the volcanoes. Many people use the short one, along the mountains, but nobody stays on it for long, so the tolls are low. The order carries letters too.
 
 | At a glance | |
 | --- | --- |
@@ -43,7 +43,7 @@ Sarshon follows the river Sarn down into the dark. At the first lake, travellers
 
 ### Dobeve
 
-The main stronghold, on a hill above a narrow valley. The land around it is high and cold, and only this valley makes an easy way through. The river goes into the crevices here. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
+The main stronghold, on a hill above a narrow valley. The land around it is high and cold, and this valley makes an easy way through. The river goes into the crevices here. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
 
 ### Cambarca
 
@@ -51,4 +51,4 @@ An outpost at the first lake, deep in the crevices. A few raft people and guards
 
 ### Picendre
 
-A stronghold at the feet of the volcanoes. Everything is a bit grey, also the washing. The people farm and make green glass with small bubbles in it.
+A stronghold at the feet of the volcanoes. A road goes from here over a high pass and over the black lava to [Zommar](neresol.md#zommar). Everything is a bit grey, also the washing. The people farm and make green glass with small bubbles in it.

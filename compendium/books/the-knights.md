@@ -109,7 +109,7 @@ Most new knights went to a school first. Its strange rules seem to help.
 
 *"Leave a light behind you"*
 
-[Ambrast](ambrast.md) guards the road in the north and the dark road under the trees.
+[Ambrast](ambrast.md) guards the dark road in the north.
 
 ### Nagarast
 
