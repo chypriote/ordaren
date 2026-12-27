@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import dijkstra
+from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).parent
@@ -63,6 +63,10 @@ GAIN, SAVE = 1.4, 150      # a road is missing when the way of today is this man
 SAME, TWICE = 6, 30        # km between two roads that look like one on the map, and km of road where they do
 BESIDE = 8         # km from a village to a cart road. "Villages do not stand on the road, because bandits use the road too"
 REMOTE = 400       # km from a village to a road, 13 days on foot
+WIDE = 1.6         # width in rivers.json of a river that people cross only where they must
+CLOSE, ALONG = 45, 170     # km between two roads that run side by side, and km of road where they do
+TOGETHER = 300     # km between two towns that need the same reason to exist
+PARALLEL = 12      # km from a path to a road that goes the same way
 JOINED = 3         # km from the end of a path to the thing that it goes to
 BROOK, STREAM = 15, 65     # km from a village to a river or a lake: on dry ground, and on ground where small brooks are not on the map
 FOOD = 15          # km from a village to the ground that feeds it
@@ -142,8 +146,10 @@ class Globe:
         self.h, self.land = im[..., 0] * 256. + im[..., 1] - 4000, im[..., 2] >> 3
         self.H, self.W = self.h.shape
         lines = [np.array(r[0], float) for r in json.loads((Path(root) / 'build/rivers.json').read_text())]
-        q = np.concatenate(lines)
-        self.rivers = xyz(np.stack([(q[:, 0] + .5) * 360 / 4096 - 180, 90 - (q[:, 1] + .5) * 180 / 2048], 1))
+        point = lambda q: np.stack([(q[:, 0] + .5) * 360 / 4096 - 180, 90 - (q[:, 1] + .5) * 180 / 2048], 1)
+        self.wide = [(n, point(q)) for n, (q, w) in enumerate(zip(lines, json.loads((Path(root) / 'build/rivers.json').read_text())))
+                     for q in [q[np.linspace(*w[1], len(q)) > WIDE]] if len(q) > 1]
+        self.rivers = xyz(point(np.concatenate(lines)))
         self.water = np.concatenate([self.rivers, self.cells([LAND['a lake']])])
         self.shore = np.concatenate([self.water, self.cells(WATER + [LAND['mud flats']])])
 
@@ -441,6 +447,45 @@ def judge_doubles(g):
     return sorted(out, reverse=True)
 
 
+def cross(p, q):
+    """the points where the line p crosses the line q: (number of the point of p before it, point)"""
+    out, Q = [], np.asarray(q, float)
+    for i, (a, b) in enumerate(zip(p, p[1:])):
+        x = (Q[:, 0] - a[0] + 540) % 360 - 180
+        A, d = np.stack([x, Q[:, 1] - a[1]], 1), np.array([(b[0] - a[0] + 540) % 360 - 180, b[1] - a[1]])
+        A, E = A[:-1], np.diff(A, axis=0)
+        with np.errstate(all='ignore'):
+            den = d[0] * E[:, 1] - d[1] * E[:, 0]
+            t, s = (A[:, 0] * E[:, 1] - A[:, 1] * E[:, 0]) / den, (A[:, 0] * d[1] - A[:, 1] * d[0]) / den
+        out += [(i, (a[0] + d[0] * t[k], a[1] + d[1] * t[k])) for k in np.where((den != 0) & (t >= 0) & (t < 1) & (s >= 0) & (s < 1) & (np.abs(E[:, 0]) < 20))[0]]
+    return out
+
+
+def judge_crossings(g):
+    """cart roads that cross the same wide river two times between two stops, so one bank was enough"""
+    out = {}
+    for title, line in legs(g):
+        for n, q in g.wide:
+            c = cross(line, q) if q[:, 1].min() < max(p[1] for p in line) and q[:, 1].max() > min(p[1] for p in line) else []
+            if len(c) > 1:
+                out.setdefault(tuple(coord(x) for _, x in c), f"{title}: {', '.join(coord(x) for _, x in c)}")
+    return list(out.values())
+
+
+def judge_neighbours(g):
+    """cart roads that run side by side for a long way: (km, text)"""
+    lines = [(road_name(r), *dense(r['p'])) for r in g.roads if r['k'] == 'r']
+    trees, out = [cKDTree(xyz(q)) for _, q, _ in lines], []
+    for i, (n, q, t) in enumerate(lines):
+        for j in range(i):
+            d = nearest(xyz(q), trees[j], 90.)
+            l, a, b = longest((d > 4) & (d < CLOSE), t)
+            if l > ALONG:
+                k = (t >= a) & (t <= b)
+                out.append((l, f'{l:.0f} km, about {d[k].mean():.0f} km from each other, near {coord(q[k][k.sum() // 2])}: {lines[j][0]} | {n}'))
+    return sorted(out, reverse=True)
+
+
 def judge_villages(g):
     """the findings about all villages and camps: (bad, kind of finding, number of the village, text)"""
     u, out = xyz(g.villages), []
@@ -480,16 +525,29 @@ def judge_paths(g):
     """the findings about the footpaths: (kind of finding, number of the path, text)"""
     ends = xyz([p[e] for p in g.paths for e in (0, -1)])
     roads = cKDTree(np.concatenate([xyz(dense(r['p'], 2.)[0]) for r in g.roads]))
+    land = cKDTree(np.concatenate([xyz(dense(r['p'], 2.)[0]) for r in g.roads if r['k'] != 'b']))    # a path can follow a river with boats
     lines = [dense(p, 2.) for p in g.paths]
     pts, owner = np.concatenate([xyz(q) for q, _ in lines]), np.repeat(np.arange(len(lines)), [len(q) for q, _ in lines])
     tree, out = cKDTree(pts), []
     homes = nearest(ends, np.concatenate([xyz(g.villages), xyz([g.at(n) for n in g.places])]), 50.)
     goal = np.minimum(homes, nearest(ends, roads, 50.))
+    # which paths join, also through a road
+    join = [(k // 2, owner[m]) for k, ms in enumerate(tree.query_ball_point(ends, JOINED)) for m in ms] + [(k // 2, len(lines)) for k in np.where(nearest(ends, roads, 50.) < JOINED + 1)[0]]
+    _, group = connected_components(csr_matrix((np.ones(len(join)), np.array(join).T), shape=(len(lines) + 1,) * 2), directed=False)
+    open_roads = [(np.array(r['p']), r) for r in g.roads if r['k'] in 'rwomcfp']
+    hidden = nearest(ends, np.concatenate([xyz(g.villages[np.isin(g.kinds, (9, 10))]), xyz([g.at(n) for n, p in g.places.items() if p['t'] in ('clan', 'soren')])]), 50.) < JOINED
     for i, (q, t) in enumerate(lines):
         u, text = xyz(q), f'{coord(q[0])} to {coord(q[-1])}, {t[-1]:.0f} km'
-        near = nearest(u, roads, 50.)
+        near = nearest(u, land, 50.)
         if longest(near < SAME, t)[0] >= max(20, .6 * t[-1]):
             out.append(('It copies a road', i, text))
+        elif longest(near < PARALLEL, t)[0] >= max(30, .6 * t[-1]):
+            out.append(('It runs beside a road', i, text))
+        for l, r in open_roads if near.min() < JOINED and not hidden[2 * i:2 * i + 2].any() else ():   # the Sorenai cross a cart road where nobody sees them
+            if l[:, 1].min() - .1 < q[:, 1].max() and l[:, 1].max() + .1 > q[:, 1].min() and any(min(km(x, q[0]), km(x, q[-1])) > JOINED + 1 for _, x in cross(g.paths[i], l)):
+                out.append(('It crosses a road', i, f'{text}: {road_name(r)}'))
+        if group[i] != group[-1]:
+            out.append(('It has no link to a road', i, text))
         # points of other paths beside this one
         others = np.array([any(owner[k] < i for k in ks) for ks in tree.query_ball_point(u, 2.5)])
         if longest(others, t)[0] >= max(20, .6 * t[-1]):
@@ -557,6 +615,10 @@ def check_all(what):
                 say, out = judge_place(g, n)
                 if out:
                     show(n, say, out)
+        near = sorted((km_straight(g.at(a), g.at(b)), a, b) for a in g.places for b in g.places if a < b and {g.places[a]['t'], g.places[b]['t']} <= set(TOWNS))
+        for d, a, b in near:
+            if d < TOGETHER:
+                print(f'  ? {a} and {b} are only {d:.0f} km from each other.')
     if what == 'missing':
         why, new = judge_missing(g)
         for k, n in why.most_common():
@@ -573,6 +635,14 @@ def check_all(what):
         print(f'Roads on top of each other: {len(found)}')
         for _, text, _, _ in found:
             print(f'  ! {text}')
+        found = judge_crossings(g)
+        print(f'Roads that cross the same wide river two times: {len(found)}')
+        for text in found:
+            print(f'  ? {text}')
+        found = judge_neighbours(g)
+        print(f'Roads side by side: {len(found)}')
+        for _, text in found:
+            print(f'  ? {text}')
     if what == 'villages':
         show_groups([(f"{'!' if bad else '?'} {kind}", text) for bad, kind, _, text in judge_villages(g)])
     if what == 'paths':

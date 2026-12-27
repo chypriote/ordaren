@@ -47,16 +47,18 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **East of the strongholds.** The land between the crevices and the Mere is safer, so no order guards the roads there.
 
-- Rancasson goes from Donselva around the high mountain in the south-east and down to a river. After 890 km, it meets Nova Shon and Secorshon at one crossroad, and all three go on to [Vassarn](vassarn.md), 540 km. No road goes straight to the east, because a mountain and the great forest are in the way.
-- Secorshon and Pashon Shon each have two arms: one goes to Vassarn, and one to [Foscar](foscar.md).
-- Sarshon follows the south bank of the river Sarn from Dobeve to Foscar, 1,250 km. An arm goes to Valmor.
+- Rancasson goes from Donselva around the high mountain in the south-east and down to a river. After 890 km, it meets Nova Shon and Secorshon at one crossroad, and all three go on together to the bridge of [Foscar](foscar.md), 710 km. They stay west of the Sarn and cross it only there. No road goes straight to the east, because a mountain and the great forest are in the way.
+- Two roads without a name go to [Vassarn](vassarn.md), up the river Sarn. One leaves the common road of the three 200 km after the crossroad and follows small rivers to the ford of Vassarn, 570 km. The other one leaves the road to Vosperse 240 km from Foscar and follows a small river past about 20 villages, 630 km. It is not the shortest way to the Mere, but it has water and food.
+- The river Sarn is a water way from Vassarn to Foscar, 1,020 km. Boats go down in about 17 days. People pull them back up from the bank, and this takes twice as long.
+- Pashon Shon goes from Falsariva to Foscar on the north bank of the river Sarn, 1,380 km.
+- Sarshon follows the south bank from Dobeve to Foscar, 1,330 km. An arm goes to Valmor.
 - Ducashon goes from Trepass, 780 km, and from Nocant, 470 km, to Valmor. Then it goes on to Ferrun, and over the crater rim to [Tendelo](tendelo.md) at the Mere, 710 km from Ferrun. On the last part it stays near the shore, because the villages are there. Two long ridges stand west of Valmor. An old river cut a valley through both of them, and then the ground rose and the river turned away. The floor of the valley is dry and flat, so all three roads from the west go through it.
 - The river Brunn works like a road for [Caldrun](caldrun.md). People dug it wider and deeper for 300 km, and boats go up and down every day. From Caldrun, Brascalon follows its south bank for 300 km, and then turns east to [Coflens](coflens.md). From there it goes on to Picendre, 940 km.
 - The river Lorn is a water way from [Lirost](lirost.md) past Coflens to its mouth at [Piassut](piassut.md). The lakes at its start fill it all year, and it falls slowly. From Lirost to Coflens it is 2,180 km: boats and rafts go down in about 36 days. From there to Piassut it is 840 km, about 14 days. People pull the empty boats back up from the bank, and this takes twice as long.
 - A road without a name goes from Foscar to the mines of [Rialta](rialta.md), 540 km. Charcoal and grain go there, and ore comes back. From Rialta, it follows the river for 210 km to [Malfan](malfan.md).
 - From Foscar to [Selmarc](selmarc.md), most travellers take one of two ways. The south way goes past Rialta and Malfan, and then on the wooden road of the shore, 1,100 km. The north way is Secorshon. It follows a river from village to village for 740 km, and then crosses the low hills to Selmarc, 1,130 km in all.
 - Where Secorshon leaves the river, a road without a name stays beside it to the gap of [Vosperse](vosperse.md), 1,010 km from Foscar. Then it goes down to [Bomola](bomola.md) at the Mere, 190 km, and the wooden road goes on to Selmarc, 1,400 km in all. It is longer, but it has more villages.
-- Vasolson goes from Passavent along a stream to the same dry valley, and to Valmor, 670 km, and Ferrun. From there it follows a river south of the old low range, because carriers need water and the villages sell food. It climbs to [Bonripos](bonripos.md), comes down again, passes the north shore of a lake and follows a second river. Then it crosses to [Narmay](narmay.md). From Ferrun to Bonripos it is 980 km, and from there to Narmay 1,410 km.
+- Vasolson goes from Passavent along a stream to the same dry valley, and to Valmor, 680 km, and Ferrun. From there it follows a river south of the old low range, because carriers need water and the villages sell food. It climbs to [Bonripos](bonripos.md), comes down again, passes the north shore of a lake and follows a second river. Then it crosses to [Narmay](narmay.md). From Ferrun to Bonripos it is 980 km, and from there to Narmay 1,490 km.
 - A road without a name goes from Bonripos over the old low range to [Ulonda](ulonda.md) at the Mere, 330 km. It crosses the only low pass, 1,110 m high, at the monastery of [Mescena](temples-and-monasteries.md#molpane). Grain goes down to the rafts, and fish and metal come back.
 
 **The two paved roads.** Between Colsass and [Vannot](vannot.md), Orshon is made of stone for 336 km, with bridges over the deep cracks of the young lava. The [first watch](the-beasts.md#five-orders-keep-the-watch) built it, to reach the volcanoes fast. All heavy carts of grain use it, so the toll is high.
@@ -70,10 +72,10 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 - [Maigel](maigel.md) to Luscet, 1,080 km. The grain of the deep valley goes to the miners.
 - Bandur to Mezzau, 1,500 km. The caravans from the long lakes do not go through Girest anymore.
 - [Galzot](galzot.md) to Ruvalda, 1,690 km.
-- Vauquet to [Centelay](centelay.md), 1,490 km. It goes over a ridge between two valleys and brings linen to the city.
+- Vauquet to [Centelay](centelay.md), 1,390 km. It goes over a ridge between two valleys and brings linen to the city.
 - [Piassut](piassut.md) to [Vorbort](vorbort.md), 780 km. Dried fish goes up, and grain from the store houses comes down.
 
-**The quiet road.** Between [Ruvalda](ruvalda.md) and Zommar, Grancausse follows the south river. A second road goes along the north rivers and past a small lake, 1,700 km. It is 60 km longer and has no inn, so most caravans stay on the great road. Nobody watches the second one, so smugglers use it, and bandits wait there.
+**The quiet road.** Between [Ruvalda](ruvalda.md) and Zommar, Grancausse follows the south river. A second road goes along the north rivers and past a small lake, 1,720 km. It is 80 km longer and has no inn, so most caravans stay on the great road. Nobody watches the second one, so smugglers use it, and bandits wait there.
 
 **Bridges.** A city builds and repairs a stone bridge only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur, Girest and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. On all other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md). The [monks of Barcom](temples-and-monasteries.md#rommola) row that ferry.
 

@@ -18,9 +18,10 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 - `!` means that a better line exists, or that two facts of the globe do not agree. `?` means that the position is unusual and needs a reason. Read the pages of the wiki before you change something: some roads are long and empty on purpose.
 - **A place** gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
 - **A road** gets a finding when it has 300 km or more without a village and another line has clearly more villages, when it climbs a ridge, or when it lies in open water.
+- **Too many roads.** `roads` also lists the roads that cross the same wide river two times between two stops, and the roads that run side by side for more than 170 km, at most 45 km from each other. `towns` lists the towns that stand less than 300 km from each other. Each one needs a cause: a ridge, a lake, or a river with a road on each bank.
 - **A road is missing** when two towns are at most 1,900 km from each other, a good line exists between them, and the way of today is 1.4 times as long or longer. A line is not good when it crosses water, a ridge or the crevices, or when it has 300 km without a village.
 - **A village** gets a finding when it stands less than 8 km from a cart road, when no path comes to it, when it is more than 400 km from a road, or when it has no water or no food. Food is good soil or river mud for a farm village, the shore for a shore village, trees for a wood village, and hills for a hill village. The script does not judge the wells and the paths of the Sorenai, because they hide them.
-- **A path** gets a finding when it copies a road or another path, when it ends in the wild, when it goes over open water, or when it goes around too much.
+- **A path** gets a finding when it copies a road or another path, when it runs beside a road or crosses it, when it has no link to a road, when it ends in the wild, when it goes over open water, or when it goes around too much. The Sorenai cross a cart road where nobody sees them, so the script permits it.
 - The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
 - The script does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge the lines of small paths, wooden roads and water ways.
 
@@ -89,5 +90,12 @@ Version 19 (2026-12-27): towns, roads, villages and paths together. Run `python3
 - It puts the inns and outposts on the new lines.
 - It moves about 650 villages and camps that stood on a road, or had no water, no food or no road near them. Their fields move with them, in the pictures in `page/t`.
 - It makes all footpaths again. Each village takes the easiest way over the land to a road or to a path of its neighbours.
+
+Version 20 (2026-12-27): the bed of the Sarn, the new Vassarn, and all footpaths. Run `python3 v20.py` and then `python3 v20b.py` once on the files of version 19 (two minutes).
+
+- `v20.py` gives the Sarn wide bends, each with a cause (BENDS in the script). The ground on both sides moves with it, as at the Lorn in version 17. Then it corrects the heights, so that the river falls all the way. Two side rivers that ended on dry ground now reach it.
+- `v20b.py` moves Vassarn to the end of the rapids and gives it two roads and a water way to Foscar. All roads from the north-west cross the Sarn only at the bridge of Foscar. roads20.json holds these lines, and the new lines of other roads that crossed a large river two times.
+- It puts the inns, the villages and the fields in order with the steps 3 to 5 of `v19.py`.
+- It makes all footpaths again, and no old one stays. The Sorenai have a net of their own. The village nearest to a road comes first, and each path ends where it meets a road or another path.
 
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

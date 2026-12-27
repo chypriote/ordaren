@@ -13,7 +13,7 @@ old: tranelle-counties-and-vetroner-which-is-free
 ## In this part
 
 - [Valmor](valmor.md): County
-- [Vassarn](vassarn.md): County at the ford of the river Sarn
+- [Vassarn](vassarn.md): County below the rapids of the river Sarn
 - [Timpoz](timpoz.md): County at the red hills
 - [Lirost](lirost.md): County on the river Lorn
 - [Graddon](graddon.md): County on the lava steps
