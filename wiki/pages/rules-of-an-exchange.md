@@ -74,6 +74,7 @@ A clean step makes the stance new again, so a fighter who stayed too long in one
 - **It does not always wound.** Most surges that reach the enemy wound, because plate does not stop them. A trained fighter can still turn away from the worst of it. What each surge does is on the page of its [school](the-five-schools.md).
 - **Who is hit by a surge** loses 1 momentum.
 - **A surge for defense** stops every normal blow too.
+- **Each surge tires the bearer a little.** This counts most in a long duel.
 - **So normal blows stay important.** They build up the momentum, a quick blow at the right moment stops a surge, and a stance that is wrong for the enemy makes each surge better.
 
 All gains and costs of momentum together are on the page [Momentum economy](momentum-economy.md).

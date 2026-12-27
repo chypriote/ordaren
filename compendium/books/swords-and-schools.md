@@ -18,7 +18,7 @@ Nobody knows how many are left. Each order says "enough".
 
 ## Dead swords
 
-A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry. But nothing breaks out of it in a duel. Two knights with dead swords parry less.
+A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry. A normal sword can break on it. But nothing breaks out of it in a duel. Two knights with dead swords parry less.
 
 People say that the swords die because they are old. The orders want to make new ones, and they buy every [white stone](stones-and-magic.md#the-core) for it. They have the stones and good smiths, and nothing comes out of it.
 
