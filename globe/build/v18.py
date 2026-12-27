@@ -1,4 +1,4 @@
-# Version 18: a dry valley west of Valmor, new lines for four roads, and Brascalon from Picendre to Zommar (2026-12-27).
+# Version 18: a dry valley west of Valmor, new lines for seven roads, and Brascalon from Picendre to Zommar (2026-12-27).
 # Run it once in globe/build, on the files of version 17: python3 v18.py
 # An old river cut a valley through the two ridges west of Valmor. The script lowers the ground there, in the pictures and in height.png.
 # roads18.json holds the new line of each road, by its number in places.json. The inns move with the lines, and the villages beside them get new footpaths.
