@@ -7,7 +7,7 @@ import { beastsYear, comes, reaches } from './beasts.mjs';
 import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
-import { duel } from './duel.mjs';
+import { duel, meets } from './duel.mjs';
 import { firstFood, harvest } from './food.mjs';
 import { grain, soil } from './harvest.mjs';
 import { attacked, help, rises } from './hunger.mjs';
@@ -178,6 +178,16 @@ test('training counts more than the sword, and the sword more than the rest', ()
   about(wins(DEAD, {}), 0.51, 0.65);
   about(wins({ ...DEAD, training: 95 }, { ...LIVING, training: 8 }), 0.62, 0.86);
   for (const stat of ['strength', 'courage', 'cleverness']) about(wins({ ...LIVING, [stat]: 8 }, { ...LIVING, [stat]: 3 }), 0.51, 0.75);
+});
+
+test('a surge for defense stops every normal blow, and only a surge that beats it goes through', () => {
+  // Metal beats wood.
+  const [metal, wood] = [{ stance: 3 }, { stance: 0 }];
+  const goes = (blow, parry) => [meets(metal, blow, wood, parry).reaches, meets(wood, parry, metal, blow).hurt > 0];
+  const [blow, parry] = [{ kind: 'strong' }, { kind: 'parry' }];
+  assert.deepEqual(goes(blow, { ...parry, surge: true }), [undefined, false]);
+  assert.deepEqual(goes({ ...blow, surge: true }, { ...parry, surge: true }), [true, true]);
+  assert.deepEqual(goes(blow, parry), [true, true]);
 });
 
 test('only a normal sword breaks, and masters fight the longest', () => {

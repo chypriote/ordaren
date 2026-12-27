@@ -61,7 +61,7 @@ function answers(me, enemy, comes) {
 }
 
 // What one move does against another one: if it reaches the enemy, if it answers, how often the blow of the enemy hurts, and how much.
-function meets(me, mine, enemy, comes) {
+export function meets(me, mine, enemy, comes) {
   const [wins, loses] = [beats(me.stance, enemy.stance), beats(enemy.stance, me.stance)];
   const against = `${mine.kind} ${comes.kind}`;
   const holds = !comes.surge || mine.surge;
@@ -72,9 +72,10 @@ function meets(me, mine, enemy, comes) {
     'quick parry': { hurt: FINDS.answer },
     'strong quick': wins ? { reaches: true, hurt: FINDS.bothQuick } : { hurt: FINDS.answer },
     'strong strong': loses ? broken : { reaches: true, hurt: (comes.surge ? SURGE_FINDS.strong : FINDS.bothStrong) * (wins ? 0.5 : 1), heavy: true },
-    'strong parry': comes.surge && !wins ? {} : feeds(me.stance, enemy.stance) && !mine.surge ? { hurt: FINDS.answer } : { reaches: true },
+    'strong parry': comes.surge && !(mine.surge && wins) ? {} : feeds(me.stance, enemy.stance) && !mine.surge ? { hurt: FINDS.answer } : { reaches: true },
     'parry quick': { answers: true },
-    'parry strong': loses ? broken : !holds ? { hurt: SURGE_FINDS.parry, heavy: true } : feeds(enemy.stance, me.stance) ? { answers: true } : mine.surge ? {} : { pushed: true },
+    // A surge for defense stops every normal blow, also one that beats its stance.
+    'parry strong': loses && (comes.surge || !mine.surge) ? broken : !holds ? { hurt: SURGE_FINDS.parry, heavy: true } : feeds(enemy.stance, me.stance) ? { answers: true } : mine.surge ? {} : { pushed: true },
     'nothing quick': { hurt: FINDS.failed },
     'nothing strong': { hurt: comes.surge ? SURGE_FINDS.parry : FINDS.failed, heavy: true },
     'strong nothing': { reaches: true },
