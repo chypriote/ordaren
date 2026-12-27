@@ -70,6 +70,8 @@ for i,l in job.items():
             if gap<4: z=[near(p,v)]
         k=min(z,key=lambda k:abs(k-t)*4+w[k]);gone.append(tuple(v[:2]));took.append(p[k]);v[:2]=[round(p[k][0],2),round(p[k][1],2)]
 print('inns and outposts moved',len(gone))
+# the quiet road from Ruvalda to Zommar goes along the north rivers. Villages have paths to it, but it has no inn
+n=r10(L(QUIET));R.append(dict(n='',o='',k='r',km=n,a='Mirello',b='Palumo',v=[],s=[n],p=QUIET,d='Few travellers take this road along the north rivers. It is longer than the great road, and it has no inn. Smugglers use it, because nobody watches it, and bandits wait there.'));NEW[103]=QUIET
 # 3. footpaths, on a grid of 8192 cells around the world
 W,H=8192,4096;cell=lambda q:(min(H-1,int((90-q[1])*H/180)),int((q[0]+180)%360*W/360));ll=lambda c:(-180+(c%W+.5)*360/W,90-(c//W+.5)*180/H)
 im=np.asarray(Image.open('../page/height.png')).astype(int);hh=(im[...,0]*256+im[...,1]-4000).astype('f4');wet=np.isin(im[...,2]>>3,(4,5,6)).repeat(4,0).repeat(4,1)
@@ -142,8 +144,6 @@ for _,v in todo:
     for c in w: net[c//W,c%W]=1;good[c//W,c%W]=1
     flood(good,net,np.array(w))
 print('footpaths new',n,'all',len(fp),'cut off',sum(not at(good,v) for v in had));Z['fp']=fp
-# 4. the quiet road from Ruvalda to Zommar goes through the woods. No village has a path to it, and it has no inn
-n=r10(L(QUIET));R.append(dict(n='',o='',k='r',km=n,a='Mirello',b='Palumo',v=[],s=[n],p=QUIET,d='Smugglers and bandits use this road. The woods hide a cart, and no village is within 15 km. There is no inn, so honest travellers take the great road along the river.'))
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
 def steps(p):
     q=[(round(x*100),round(y*100)) for x,y in p];o=list(q[0])
