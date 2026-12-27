@@ -13,12 +13,12 @@ aliases: ["Galbrond"]
 
 *“Joined, we hold”*
 
-Galbrond guards Sarshon, the longest road through the crevices, and Brascalon, a short road at the volcanoes. Many people cross Brascalon, but they do not stay on it for long, so the tolls are low.
+Galbrond guards Sarshon, the longest road through the crevices, and Brascalon at the volcanoes. Brascalon is the shortest way from the east valleys to [Coflens](coflens.md). But it is steep, and heavy grain goes by Orshon, so Galbrond keeps the tolls low.
 
 - **The motto:** Two orders became one and promised to help every other order. Today they help the order that pays for the letter.
 - **The knights:** Travellers from the other roads meet here, and the knights hear their news at the gates. They also carry letters between the strongholds for money, because the tolls alone are not enough.
 - **The arms:** Three joined white rings on green. The same rings stand above the helmet, tied with ribbons.
-- **The roads that it guards today:** Sarshon goes from [Dobeve](dobeve.md) down to the outpost [Cambarca](cambarca.md), at the first rift lake, and ends at [Campouvre](campouvre.md). Pashon Shon also ends there. To the east, Sarshon follows the south bank of the Sarn to [Foscar](foscar.md), and an arm goes to [Valmor](valmor.md). No order guards that part. Brascalon goes along the feet of the volcanoes, from [Picendre](picendre.md) to [Lacaten](lacaten.md).
+- **The roads that it guards today:** Sarshon goes from [Dobeve](dobeve.md) down to the outpost [Cambarca](cambarca.md), at the first rift lake, and ends at [Campouvre](campouvre.md). Pashon Shon also ends there. To the east, Sarshon follows the south bank of the Sarn to [Foscar](foscar.md), and an arm goes to [Valmor](valmor.md). No order guards that part. Brascalon goes from [Picendre](picendre.md) over the volcanoes and the lava to [Zommar](zommar.md).
 - **Where it comes from:** Nerodan in the west and Tarvudan in the east were both weak. They merged 1,600 years ago, when all orders closed their roads to the kingdom of Estevarre. The new order took the name of Galbren, one of the [Cindeval](the-cindeval.md).
 
 ## More pictures

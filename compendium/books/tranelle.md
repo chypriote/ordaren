@@ -51,6 +51,10 @@ The duchy at the west cliffs. Good ore lies close to the surface here, and miner
 
 The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge.
 
+### Vosperse
+
+A small town in a narrow gap between the hills, on the way from Foscar to [Bomola](towns-of-the-mere.md#bomola). Nobody can go around it, so everybody stops here. The people keep inns and collect dead wood. The forest behind the houses repeats your words.
+
 ### Rialta
 
 A mining town where a river breaks through the cliffs. The water washed the ore free, so people dig on both banks. The mines belong to the duke of Foscar, and his charcoal burns in the furnaces. Rafts with metal go down to [Malfan](towns-of-the-mere.md#malfan). The duke of Ferrun does not like to hear the name of this town.

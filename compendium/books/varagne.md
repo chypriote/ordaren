@@ -3,7 +3,7 @@ title: "Varagne"
 subtitle: "The western farm valleys, with halls that are too large"
 ---
 
-![The falls of Grassaut at night](../pictures/06-the-places/grassaut-postcard.webp "opener")
+![The falls of Grassaut, before the flood](../pictures/06-the-places/grassaut-postcard.webp "opener")
 
 Varagne lies behind the [crevices](the-lands.md#the-crevices), on the side of the world that never sees the giant. It has deep soil, springs and the great lake. For three hundred years this was a kingdom with the name Estevarre. The [kings](history.md#the-kings-of-the-west) are gone. Their halls, their offices and their borders are still here.
 
@@ -80,7 +80,7 @@ A town at the forest on the high hills. The trees are low and crooked, so they m
 
 ### Grassaut
 
-A town at the edge of the crevices, in the north. A whole river falls there from the cold land, and you feel it in your chest. The water opened the rock, so the stones are easy to reach. When the snow melts, everybody packs and leaves the town to the flood. Then they come back, throw the bandits out and count the houses.
+A lost town at the edge of the crevices, in the north. A whole river falls there from the cold land. The water opened the rock, so people came to look for stones. Travellers say that a flood took the town in one night, with everybody in it. Nobody goes there anymore, because there is nothing to buy and no road.
 
 ## At the great lake and beyond
 

@@ -37,11 +37,11 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 
 ## People who hide
 
-**Wizards.** Seven are left, one of them a pupil. They learned magic in secret, and they do not know why the wizards stopped.
+**Wizards.** Seven hide among other people, one of them a pupil. The rest of the old knowledge is in [Grassaut](grassaut.md), and only Bertlan knows it. They learned magic in secret, and they do not know why the wizards stopped.
 
 - [Tagnova](tagnova.md): Nerisse, 69, a wood cutter at the edge of the forest
 - [Tagnova](tagnova.md): Ambra, 21, pupil of Nerisse
-- [Fincrev](fincrev.md): Bertlan, 48, a weigher of stones
+- [Fincrev](fincrev.md): Bertlan, 48, a weigher of stones. He sells the stones of Grassaut
 - [Cantermon](cantermon.md): Catrise, 57, a boat builder
 - [Lumera](lumera.md): Landolfo, 63, a maker of lamps for the night fishers
 - [Piassut](piassut.md): Lazzora, 41, a reed cutter
@@ -49,7 +49,7 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 
 **The cabal.** Eleven priests of the [schools](the-schools.md) are in it: four in [Campouvre](campouvre.md), three in [Valmor](valmor.md), two in [Ferrun](ferrun.md) and two in [Foscar](foscar.md). So all of them live west and south-west of the [Mere](the-mere.md) or on the road to it, and they can send each other people and letters. All of them have a high ambition. One of them, Tommasso, teaches the children of the count of Valmor, so the cabal hears what the court plans.
 
-**The knight with Dardembra** is Alreta, 30, from [Valmor](valmor.md). She serves [Ambrast](ambrast.md) at [Vosperse](vosperse.md) and does not know what she carries.
+**The knight with Dardembra** is Alreta, 30, from [Valmor](valmor.md). She serves [Ambrast](ambrast.md) at [Donselva](donselva.md) and does not know what she carries.
 
 **The last of the [Oruneshi](oruneshi.md)** is Shinobue, 52. She was born in the mines of the crevices and still works there. She has the ring of her clan. The clans do not know that she lives.
 

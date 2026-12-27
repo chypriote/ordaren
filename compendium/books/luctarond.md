@@ -9,7 +9,7 @@ Luctarond has two gates, and both are busy. In the east, all the grain that come
 
 | At a glance | |
 | --- | --- |
-| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) in the east |
+| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) and [Colsass](#colsass) in the east |
 | Roads today | Orshon, Pashon Shon and Ladrashon |
 | Arms | A green key on sand |
 | Known for | The toll book |
@@ -23,7 +23,7 @@ Luctarond has two gates, and both are busy. In the east, all the grain that come
 
 In old times, the knights closed the gate only when everybody was inside, and they came in last. The motto still says it.
 
-Today many of them work at the gates. They count the loads, write them in the toll book and keep order in the line. Others walk with the caravans past the volcanoes and through the crevices. In the east, part of Orshon is a paved road over sharp lava, with bridges over deep cracks. No cart can cross the lava without it. The first knights built it, a very long time ago, and Luctarond took it over.
+Today many of them work at the gates. They count the loads, write them in the toll book and keep order in the line. Others walk with the caravans past the volcanoes and through the crevices. In the east, part of Orshon is a paved road over sharp lava, with bridges over deep cracks. No heavy cart can cross the lava without it. The first knights built it, a very long time ago, and Luctarond took it over.
 
 ## The arms
 
@@ -50,6 +50,10 @@ The main stronghold in the west. From far away you think that there is water bel
 ### Lacaten
 
 The richest gate of the world: a chain, a table, a book, and a line of loads down to the next hill. First there was only the chain over the road. Then a town grew around it. The people store goods, keep inns and trade.
+
+### Colsass
+
+A small stronghold with wells, where the paved road comes out of the black lava. The knights guard the water, and the people keep inns.
 
 ### Rocaud
 

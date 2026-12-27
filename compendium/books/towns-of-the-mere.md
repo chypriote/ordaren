@@ -85,4 +85,4 @@ The most southern point of the Mere. A small river brings fresh water, and a roa
 
 ### Bomola
 
-A river from the great forest ends here in soft mud, and the forest road ends here too. The town has no lord. The knights of [Ambrast](ambrast.md) guard it, and the people load rafts, fish and trade.
+A river from the great forest ends here in soft mud, and the forest road ends here too. The town has no lord and no knights. The people load rafts, fish and trade.

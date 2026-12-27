@@ -13,4 +13,4 @@ aliases: ["Nunareshi"]
 
 ![Nunareshi](../pictures/06-the-three-peoples/nunareshi.webp)
 
-(Snow. 97,000 years). The oldest clan. It lives from the snow water in the dead volcano of [Nunosemi](nunosemi.md) and has never moved. Nobody can read the names in its first books anymore. It hides the way to the crater, even from guests. Name: Korean nun, snow. Symbol: a round disc with six curved arms and six dots.
+(Snow. 97,000 years). The oldest clan. It lives from the snow water in the dead volcano of [Nunosemi](nunosemi.md) and has never moved. Nobody can read the names in its first books anymore. It hides the way to the crater, a [lava tube](nunosemi.md#the-volcano-and-the-village), even from guests. Name: Korean nun, snow. Symbol: a round disc with six curved arms and six dots.

@@ -1,6 +1,6 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
 Rancasson,Donselva,Luscet,,Ambrast,200,600,300,2,3,20
-Rancasson,Donselva,Bomola,Vosperse,Ambrast,0,1000,600,1,2,10
+Rancasson,Donselva,Vassarn,,,0,1000,500,0,0,10
 Nova Shon,Montrem,Benarve,,Tessalorn,1200,1800,800,3,4,20
 Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
 Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
@@ -10,8 +10,7 @@ Ducashon,Trepass,Catrovie,,Severast,3400,5100,2500,4,5,20
 Ducashon,Nocant,Catrovie,,Severast,2200,3300,1500,4,5,20
 Vasolson,Passavent,Catrovie,,Quintavorn,200,300,400,1,2,8
 Salcassen,Soffisal,Catrovie,,Nagarast,0,40,60,1,1,60
-Salcassen,Soffisal,Porsenza,,Nagarast,0,20,30,1,1,40
-Salcassen,Porsenza,Sorenamai,,Nagarast,0,5,10,0,0,60
+Salcassen,Soffisal,Bimagro,,Nagarast,0,70,150,1,1,30
 Lorcal Shon,Donselva,Montrem,,,0,0,60,0,0,40
 Lorcal Shon,Montrem,Torlamp,,,0,0,60,0,0,40
 Lorcal Shon,Torlamp,Falsariva,,,0,0,60,0,0,40
@@ -22,25 +21,27 @@ Lorcal Shon,Nocant,Passavent,,,0,0,80,0,0,30
 Lorcal Shon,Passavent,Soffisal,,,0,0,40,0,0,40
 Orshon,Colsass,Lacaten,Vannot,Luctarond,10000,15000,4000,5,6,10
 Zengalz,Bandur,Mondorm,Bangald,Tessalorn,2000,3000,1500,3,4,15
-Brascalon,Picendre,Lacaten,,Galbrond,2000,6000,4000,0.5,1,8
+Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
+Brascalon,Zommar,Picendre,,Galbrond,500,4500,3000,2,2,15
 Grancausse,Benarve,Vauquet,,,1500,4000,2000,0,0,10
 Grancausse,Vauquet,Solvano,,,500,2500,1000,0,0,15
 Grancausse,Solvano,Cadorle,Ridouce and Cantermon,,0,1500,800,0,0,10
 Grancausse,Cadorle,Girest,Bevvig,,0,1200,900,0,0,5
-Grancausse,Girest,Bandur,,,2500,5000,2500,0,0,5
+Grancausse,Girest,Bandur,,,1700,3500,2000,0,0,5
 Grancausse,Benarve,Campouvre,,,1500,3000,2000,0,0,10
 Grancausse,Campouvre,Catrovie,,,3500,4500,2000,0,0,8
 ,Cantermon,Gadolz,Attenport,,0,300,150,0,0,25
 Grancausse,Gadolz,Ruvalda,,,0,500,300,0,0,10
-Grancausse,Ruvalda,Zommar,,,3000,4500,2500,0,0,5
+Grancausse,Ruvalda,Zommar,,,2600,4000,2300,0,0,5
 Grancausse,Zommar,Colsass,,,10000,14000,3500,0,0,5
-Grancausse,Bandur,Zommar,Galzot,,2000,4000,3000,0,0,5
-Grancausse,Girest,Ruvalda,Mezzau,,1000,3000,2500,0,0,5
+Grancausse,Bandur,Zommar,Galzot,,2400,4500,3200,0,0,5
+Grancausse,Girest,Ruvalda,Mezzau,,200,1500,1600,0,0,5
 Grancausse,Benarve,Campouvre,Maigel,,500,1500,900,0,0,12
 Grancausse,Solvano,Labrig,Ridouce,,800,2000,1500,0,0,5
 Secorshon,Torlamp,Vassarn,,,2000,3500,1500,0,0,8
-Secorshon,Vassarn,Selmarc,Foscar,,1300,3000,1900,0,0,8
-,Foscar,Vosperse,,,300,500,300,0,0,8
+Secorshon,Vassarn,Selmarc,Foscar,,1300,3700,2200,0,0,8
+,Foscar,Vosperse,,,300,800,500,0,0,8
+,Vosperse,Bomola,,,300,800,500,0,0,8
 Nova Shon,Montrem,Vassarn,,,1000,1500,700,0,0,8
 Pashon Shon,Falsariva,Foscar,,,1500,2200,900,0,0,8
 Sarshon,Dobeve,Foscar,,,500,1200,1200,0,0,8
@@ -54,8 +55,8 @@ Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
 Zengalz,Mondorm,Lirost,Graddon,,1500,2200,1200,0,0,10
 Zengalz,Lirost,Caldrun,,,1000,2500,1200,0,0,10
 Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
-Brascalon,Coflens,Picendre,,,500,2000,1500,0,0,10
-Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
+Brascalon,Coflens,Picendre,,,500,4500,3000,0,0,10
+Brascalon,Lacaten,Piassut,Timpoz,,300,700,700,0,0,30
 ,Foscar,Valmor,,,0,1000,1200,0,0,10
 ,Foscar,Rialta,,,400,2000,1000,0,0,10
 ,Rialta,Malfan,,,200,1700,1100,0,0,8
@@ -74,9 +75,7 @@ Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Bandur,Zommar,,,1500,2500,1800,0,0,5
 ,Rocaud,Cambarca,,,0,0,100,0,0,80
 ,Rocaud,Salpian,,,0,0,150,0,0,80
-,Permol,Grassaut,,,0,0,50,0,0,60
-,Fincrev,Grassaut,,,0,0,80,0,0,60
-,Grassaut,Luscet,,,0,0,60,0,0,80
+,Fincrev,Grassaut,,,0,0,20,0,0,60
 ,Barlegne,Fincrev,,,0,50,300,0,0,30
 ,Cambarca,Catrovie,,,0,0,80,0,0,80
 ,Mondorm,Picendre,Vetroner,,0,50,150,0,0,40
@@ -92,6 +91,7 @@ Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Porzate,Caldrun,,,0,0,800,0,0,5
 ,Caldrun,The mines and the wood landing on the Brunn,,,0,6000,4000,0,0,3
 ,Lirost,Coflens,The river Lorn,,1500,2500,2000,0,0,5
+,Coflens,Piassut,The river Lorn,,0,1000,1000,0,0,15
 ,Madrel,The island beside it,,,0,0,500,0,0,5
 ,Tendelo,The islands to the north-east,,,0,0,400,0,0,5
 ,Tendelo,The island to the north,,,0,0,300,0,0,5
@@ -106,3 +106,11 @@ Famashon,Soffisal,Bonripos,,,0,10,40,0,0,30
 Grancausse,Mezzau,Galzot,,,1000,2500,1800,0,0,5
 ,Maigel,Vauquet,,,0,0,300,0,0,20
 ,Ruvalda,Zommar,The north rivers,,100,400,400,0,0,40
+,Donselva,The crossroad of Rancasson and Nova Shon,The river in the forest,,0,0,100,0,0,20
+,Bimagro,Porsenza,,,0,0,20,0,0,40
+,Porsenza,Sorenamai,,,0,0,10,0,0,60
+,Maigel,Luscet,,,100,500,400,0,0,10
+,Bandur,Mezzau,,,800,1500,900,0,0,5
+,Galzot,Ruvalda,,,400,1000,600,0,0,5
+,Vauquet,Centelay,,,100,500,400,0,0,8
+,Piassut,Vorbort,,,300,800,600,0,0,15

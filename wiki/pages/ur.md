@@ -17,6 +17,7 @@ aliases: ["Ur"]
 
 It eats sound. Near it, nobody can shout a warning. Bells hang useless, birds fall silent from the sky, and orders die in open mouths. A valley stays quiet for days after it passes.
 
+- **Size:** About 140 m long and 45 m high.
 - **Where it lives:** Somewhere in the land of the [rift lakes and the crevices](the-crevices-and-the-rift-lakes.md).
 - **What magic did to it:** Its body became an ear and a mouth. It looks for sound to eat, and follows bells, battles and markets.
 - **How it fails:** It is deaf and has no voice. It cannot hear its own approach.

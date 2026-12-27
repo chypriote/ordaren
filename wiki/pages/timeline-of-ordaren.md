@@ -89,20 +89,19 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | --- | --- | --- | --- | --- |
 | 36 | 140 years ago | Sorenai | [A warlord takes the land of the Oruneshi](living-memory.md#a-warlord-takes-the-land-of-the-oruneshi) | A child of a lord, who gets no land at home, takes the lava field of the clan. |
 | 37 | 120 years ago | Neresol | [The great shaking](living-memory.md#the-great-shaking) | Lava covers the villages of Neresol. The cities get their elections. |
-| 38 | 120 years ago | Knight orders | [Severast buys the wells of Colsass](living-memory.md#severast-buys-the-wells-of-colsass) | Two rich orders now stand on Orshon, and each wants all of it. |
-| 39 | 170 to 100 years ago | Tranelle | [The reed cutters take weapons](living-memory.md#the-reed-cutters-take-weapons) | They guard the spice of [Mirova](mirova.md), and become the Scannari. |
-| 40 | 170 to 100 years ago | Medrenne | [Walls at the end of the crevices](living-memory.md#walls-at-the-end-of-the-crevices) | Traders in white stones build [Fincrev](fincrev.md), and later [Barlegne](barlegne.md). |
-| 41 | 100 to 30 years ago | Varagne | [The soil of Varagne is tired](living-memory.md#the-soil-of-varagne-is-tired) | The fields give almost nothing without stones. |
-| 42 | 100 to 30 years ago | Varagne | [The coins become thin](living-memory.md#the-coins-become-thin) | Stones cost more, so people cut their Venross coins thinner. |
-| 43 | 100 to 30 years ago | Varagne | [The leagues break](living-memory.md#the-leagues-break) | Each time, one city makes its own deal with an order. |
-| 44 | 100 to 30 years ago | Tranelle | [The small wars become huge](living-memory.md#the-small-wars-become-huge) | Grain is expensive at the [Mere](the-mere.md), so the lords fight for fields. |
-| 45 | 100 to 30 years ago | Knight orders | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) | [Severast](severast.md) opens a shorter way to the same town. |
-| 46 | 100 to 30 years ago | Tranelle | [The Dolaqua leave Timpoz](living-memory.md#the-dolaqua-leave-timpoz) | Old families do not want to live with the slave hunters. |
-| 47 | The last 30 years | Tranelle | [The wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers) | [Narmay](narmay.md) and [Coflens](coflens.md) fight three wars, and soldiers without pay become the Senzasa. |
-| 48 | The last 30 years | Sorenai | [The hunters go too far](living-memory.md#the-hunters-go-too-far) | They go deeper into the Dry Sea, and some do not come back. |
-| 49 | The last 30 years | Wizards and beasts | [The mines go too deep](living-memory.md#the-mines-go-too-deep) | More miners disappear, because the huge beasts are down there. |
-| 50 | The last 30 years | Knight orders | [The east asks questions](living-memory.md#the-east-asks-questions) | The knights at the volcanoes ask why their money goes to the west. |
-| 51 | Today | The whole world | [Six things press on this world](living-memory.md#six-things-press-on-this-world) | Fewer strong stones, less grain, more war, no new sword, stacks of stones that can call the beasts, and orders that want land. |
+| 38 | 170 to 100 years ago | Tranelle | [The reed cutters take weapons](living-memory.md#the-reed-cutters-take-weapons) | They guard the spice of [Mirova](mirova.md), and become the Scannari. |
+| 39 | 170 to 100 years ago | Medrenne | [Walls at the end of the crevices](living-memory.md#walls-at-the-end-of-the-crevices) | Traders in white stones build [Fincrev](fincrev.md), and later [Barlegne](barlegne.md). |
+| 40 | 100 to 30 years ago | Varagne | [The soil of Varagne is tired](living-memory.md#the-soil-of-varagne-is-tired) | The fields give almost nothing without stones. |
+| 41 | 100 to 30 years ago | Varagne | [The coins become thin](living-memory.md#the-coins-become-thin) | Stones cost more, so people cut their Venross coins thinner. |
+| 42 | 100 to 30 years ago | Varagne | [The leagues break](living-memory.md#the-leagues-break) | Each time, one city makes its own deal with an order. |
+| 43 | 100 to 30 years ago | Tranelle | [The small wars become huge](living-memory.md#the-small-wars-become-huge) | Grain is expensive at the [Mere](the-mere.md), so the lords fight for fields. |
+| 44 | 100 to 30 years ago | Knight orders | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) | [Severast](severast.md) opens a shorter way to the same town. |
+| 45 | 100 to 30 years ago | Tranelle | [The Dolaqua leave Timpoz](living-memory.md#the-dolaqua-leave-timpoz) | Old families do not want to live with the slave hunters. |
+| 46 | The last 30 years | Tranelle | [The wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers) | [Narmay](narmay.md) and [Coflens](coflens.md) fight three wars, and soldiers without pay become the Senzasa. |
+| 47 | The last 30 years | Sorenai | [The hunters go too far](living-memory.md#the-hunters-go-too-far) | They go deeper into the Dry Sea, and some do not come back. |
+| 48 | The last 30 years | Wizards and beasts | [The mines go too deep](living-memory.md#the-mines-go-too-deep) | More miners disappear, because the huge beasts are down there. |
+| 49 | The last 30 years | Knight orders | [The east asks questions](living-memory.md#the-east-asks-questions) | The knights at the volcanoes ask why their money goes to the west. |
+| 50 | Today | The whole world | [Six things press on this world](living-memory.md#six-things-press-on-this-world) | Fewer strong stones, less grain, more war, no new sword, stacks of stones that can call the beasts, and orders that want land. |
 
 ## What the past left
 

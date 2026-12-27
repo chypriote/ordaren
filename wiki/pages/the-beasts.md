@@ -33,7 +33,7 @@ For a long time, the beasts decided where people could live.
 
 Five orders of knights were made to stop the beasts: Arborun, Ignarun, Terradur, Ferrudan and Waturun. Most of the beasts were in the crevices, and they came out on the east side, because the schools stood in the east. The west had only farmers. So the first knights stood on the east edge of the crevices, and the strongholds of the orders still stand there.
 
-The roads of today began as lines of watch. From a high edge, a guard could see a beast days before it came. Along each line stood shelters with a fire, to pass the warning on. Narrow mountain paths joined the fortresses, so that messengers never needed the open land. The strongest orders also built strongholds at the volcanoes, on the other side of the [Mere](the-mere.md). To reach them fast, they built a paved road over the young lava, with stone bridges over the deep cracks. It is 336 km long, and today it is a part of [Orshon](the-roads.md).
+The roads of today began as lines of watch. From a high edge, a guard could see a beast days before it came. Along each line stood shelters with a fire, to pass the warning on. Narrow mountain paths joined the fortresses, so that messengers never needed the open land. The strongest orders also built strongholds at the volcanoes, on the other side of the [Mere](the-mere.md). To reach them fast, they built two paved roads over the young lava, with stone bridges over the deep cracks. One is 336 km long, and today it is a part of [Orshon](the-roads.md). The other one is 330 km long and leads to [Picendre](picendre.md). Today it is a part of Brascalon.
 
 **Still there today:** The old shelters with good water are inns now. The others are ruins, so on empty land the next inn can be ten days away.
 
@@ -67,14 +67,14 @@ The wizards needed a very long time to understand what called the beasts. When t
 
 They kept only the exercises and called them traditions, because the world still needed knights who were strong enough to fight the beasts that roamed. But they did not teach the knights everything. So the power of the knights stayed low, and it did not draw the great beasts.
 
-Only the most powerful wizards knew the reason, and they kept it jealously. Over time, it was lost. This one decision explains much of today:
+Only the most powerful wizards knew the reason, and they kept it jealously. Over time, the world lost it, and only [Grassaut](grassaut.md) still knows it. This one decision explains much of today:
 
 - The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
 - The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.
 - No Ondavan can make a great sword.
-- The wizards who did not obey had to hide, and the last ones still do.
+- The wizards who did not obey had to hide, and the last ones still do. Those of Grassaut still practise magic, a whole town.
 - The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.
 
-**What nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
+**What almost nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
 
 **The danger:** A person who learns to cast magic from a forgotten book can start it all again. Many new great swords can do the same.

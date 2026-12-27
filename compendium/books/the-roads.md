@@ -14,7 +14,7 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet), and under the trees to [Bomola](towns-of-the-mere.md#bomola) at the Mere | Dark and wet. A knight with a lantern |
+| Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern |
 | Nova Shon | [Montrem](tessalorn.md#montrem) to Benarve | The newest road |
 | Secorshon | [Torlamp](belisond.md#torlamp) to [Salpian](belisond.md#salpian) and Benarve | The shortest road. Ropes, bridges and bandits |
 | Ladrashon | From the middle of Secorshon up to [Falsariva](luctarond.md#falsariva) | Less to climb with a heavy load |
@@ -22,19 +22,19 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 | Sarshon | [Dobeve](galbrond.md#dobeve) to [Cambarca](galbrond.md#cambarca) and Campouvre | The longest road, partly on a raft |
 | Ducashon | [Trepass](severast.md#trepass) or [Nocant](severast.md#nocant) to [Catrovie](severast.md#catrovie) | Busy. Two loads fit side by side |
 | Vasolson | [Passavent](quintavorn.md#passavent) to Catrovie | Safe and empty |
-| Salcassen | [Soffisal](nagarast.md#soffisal) to Catrovie, and to the Dry Sea | Dangerous. Few wells and no inns |
+| Salcassen | [Soffisal](nagarast.md#soffisal) to Catrovie | Dangerous. Few wells and no inns |
 
 ## At the volcanoes
 
 | Road | Way | What to expect |
 | --- | --- | --- |
 | Zengalz | [Mondorm](tessalorn.md#mondorm) to Bandur | Earthquakes, ash and repairs |
-| Brascalon | [Picendre](galbrond.md#picendre) to [Lacaten](luctarond.md#lacaten) | Warm ground, good for your back |
-| Orshon | [Colsass](severast.md#colsass) to Lacaten | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
+| Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. The toll is low, but there is no inn on the pass |
+| Orshon | [Colsass](luctarond.md#colsass) to [Lacaten](luctarond.md#lacaten) | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 
 ## The other roads
 
-East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Foscar to [Selmarc](towns-of-the-mere.md#selmarc) you have a choice. Go south past the mines of Rialta and take the wooden road along the shore, or go north beside a river, where the villages sell food. The river road also leads to [Vosperse](ambrast.md#vosperse), at the edge of the great forest. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, eleven days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
+East of the strongholds, the land is safer and nobody asks for a toll. From Donselva, Montrem and Torlamp, three roads come down to one crossroad and go on together to [Vassarn](tranelle.md#vassarn). From Torlamp and Falsariva, you can also go to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Foscar to [Selmarc](towns-of-the-mere.md#selmarc) you have a choice. Go south past the mines of Rialta and take the wooden road along the shore, or go north beside a river, where the villages sell food. The river road also leads to [Vosperse](tranelle.md#vosperse), at the edge of the great forest, and to [Bomola](towns-of-the-mere.md#bomola). From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, eleven days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
 
 Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](tranelle.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
 
@@ -44,15 +44,17 @@ Grancausse is the great road of the farm valleys. It goes from Benarve past Vauq
 
 Grancausse goes from river to river. So the way is longer than a bird flies, but you find water, bread and a bed. From [Ruvalda](neresol.md#ruvalda) to Zommar there is a second road, along the north rivers. It is a little longer, and it has no inn. If you meet a cart there, do not ask what is in it.
 
+You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort).
+
 On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 
 ## On the Lorn
 
-You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. The way back takes twice as long, because people pull the boats from the bank.
+You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. After three or four more, you are at [Piassut](mirova.md#piassut), where the river ends. The way back takes twice as long, because people pull the boats from the bank.
 
 ## Over the rivers
 
-A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur and [Bevvig](neresol.md#bevvig). In all other places, you look for a ford or wait for the ferry.
+A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur, Girest and [Bevvig](neresol.md#bevvig). In all other places, you look for a ford or wait for the ferry.
 
 ## The small paths
 
@@ -66,6 +68,6 @@ Footpaths join the villages with the nearest inn. No village stands on a large r
 
 - Carry your own food.
 - Sell heavy things before the stairs, not after them.
-- In the farm valleys, an inn comes about once in each long day. On the way to [Porsenza](nagarast.md#porsenza), none comes for more than five long days.
+- In the farm valleys, an inn comes about once in each long day. On the path to [Porsenza](sorenai.md#porsenza), none comes at all.
 - Camp far above the wet line of a lake. [Something climbs](animals-of-the-crevices.md#noborai) at night.
 - Pay the toll.

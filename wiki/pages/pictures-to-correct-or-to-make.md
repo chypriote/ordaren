@@ -23,6 +23,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm. Still different: the floors stand about 4 m above the mud, and in truth 12 m. Nico keeps the picture.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
+- **[Eolur](eolur.md):** the picture is there. Still different: the legs have only one bend each, the crooked legs, tubes and stalks are missing, and the organs do not show in the clear sac.
 
 ## To make
 

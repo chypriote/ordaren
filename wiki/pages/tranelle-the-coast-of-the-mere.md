@@ -19,3 +19,4 @@ aliases: ["Tranelle: the coast of the Mere"]
 - [Tagnova](tagnova.md): City on the shore of the Mere
 - [Ulonda](ulonda.md): Town at the south end of the Mere
 - [Bomola](bomola.md): Town at a river mouth on the Mere
+- [Vosperse](vosperse.md): Small town in a gap of the hills
