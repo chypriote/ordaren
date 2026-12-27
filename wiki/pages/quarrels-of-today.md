@@ -45,6 +45,7 @@ The orders do not fight in the open. They use money, bribes and small fights.
 | [Picendre](picendre.md), [Mondorm](mondorm.md) | Their own main strongholds, [Dobeve](dobeve.md) and [Montrem](montrem.md) | All the money goes west |
 | Nagarast | [Timpoz](timpoz.md) | The slave hunters waited on its road, and the salt trade ended. The order never became rich again |
 | [Ambrast](ambrast.md) | Tessalorn | Tessalorn built Montrem only 370 km from [Donselva](donselva.md). Since then, both buy food from the same few villages |
+| Belisond | Galbrond | Knights of Galbrond carry letters for money. A letter of Belisond was read in [Falsariva](falsariva.md) before it arrived in [Torlamp](torlamp.md) |
 | Belisond, Tessalorn, Ambrast | [Fincrev](fincrev.md) | Miners sell white stones there and give none to the orders |
 | [Vorbort](vorbort.md) | Luctarond | The town lives from trade that does not pay the toll of Lacaten. The knights search its store houses, and call each full one a theft |
 
