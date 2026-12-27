@@ -17,7 +17,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
   - [Caldrun](../pages/caldrun.md): City at a river mouth on the Mere
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
-  - [Firiv](../pages/firiv.md): Town at the south end of the Mere
+  - [Ulonda](../pages/ulonda.md): Town at the south end of the Mere
   - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim

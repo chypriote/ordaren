@@ -118,4 +118,4 @@ A small county between fields of old lava. One family holds the few pieces of go
 
 ### Bonripos
 
-The last town before the pass over the old hills in the south. The water is clean and the vegetables are good. The knights of [Quintavorn](quintavorn.md) sent their wounded here to rest, and a few old ones still live here. When the order had no more money, the family that kept the grain began to rule. Carts with grain rest here before they climb. On the pass, two days up, the monks of Mescena give travellers a roof and something to eat. The count protects [Firiv](towns-of-the-mere.md#firiv) on the shore.
+The last town before the pass over the old hills in the south. The water is clean and the vegetables are good. The knights of [Quintavorn](quintavorn.md) sent their wounded here to rest, and a few old ones still live here. When the order had no more money, the family that kept the grain began to rule. Carts with grain rest here before they climb. On the pass, two days up, the monks of Mescena give travellers a roof and something to eat. The count protects [Ulonda](towns-of-the-mere.md#ulonda) on the shore.

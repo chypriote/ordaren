@@ -67,7 +67,7 @@ Name: from "sasso bagnato", then Sasbagnat: wet stone.
 | Timlume | 100.1° W, 7.7° N, on the small path over the ridges between [Maigel](maigel.md) and [Vauquet](vauquet.md) | It is the last house of the faith toward the west. Behind it, the giant is only a story of travellers | "ultimo lume", last light |
 | Sempers | 92.7° W, 11.5° N, in [the king's ditches](the-wild-land-of-the-farm-valleys.md#the-kings-ditches) | The monks eat the wild grain that grows between the trees | "semi persi", lost seeds |
 | Monost | 79.5° W, 12.5° S, south of [Campouvre](campouvre.md) | It is a mill. In a hungry year, the mill family gave it away. The monks keep a much smaller part of the flour than a mill family does | "mola nostra", our mill |
-| Mescena | 2.4° W, 16.8° S, on the pass between [Bonripos](bonripos.md) and [Firiv](firiv.md), two days from Bonripos | Nobody else lives near the pass, so travellers need a roof and food. The monks eat half of their grain and store the rest. They feed travellers, and in a hungry year the villages of the valley go there | "mezza cena", half a supper |
+| Mescena | 2.4° W, 16.8° S, on the pass between [Bonripos](bonripos.md) and [Ulonda](ulonda.md), two days from Bonripos | Nobody else lives near the pass, so travellers need a roof and food. The monks eat half of their grain and store the rest. They feed travellers, and in a hungry year the villages of the valley go there | "mezza cena", half a supper |
 
 ### Rommola
 

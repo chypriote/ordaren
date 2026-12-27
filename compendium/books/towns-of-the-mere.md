@@ -77,9 +77,9 @@ The gate to the north and the east. Three roads and the river Brunn meet the wat
 
 The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
 
-### Firiv
+### Ulonda
 
-The most southern point of the Mere. A small river brings fresh water, and a road comes down from the old hills. Carts with grain arrive from [Bonripos](tranelle.md#bonripos), and rafts with fish and metal wait for them. After Firiv there is no more shore to the south, only grass.
+The most southern point of the Mere. A small river brings fresh water, and a road comes down from the old hills. Carts with grain arrive from [Bonripos](tranelle.md#bonripos), and rafts with fish and metal wait for them. After Ulonda there is no more shore to the south, only grass.
 
 ### Bomola
 

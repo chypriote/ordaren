@@ -77,7 +77,7 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 | Lord of [Bostre](bostre.md) | Vespalto, man, 45 | Alvane, 15 |
 | Lord of [Caldrun](caldrun.md) | Barlano, man, 38 | No child |
 | Lord of [Tagnova](tagnova.md) | Tavena, woman, 53 | Leandrio, 31 |
-| Lord of [Firiv](firiv.md) | Margero, man, 40 | Gemisa, 11 |
+| Lord of [Ulonda](ulonda.md) | Margero, man, 40 | Gemisa, 11 |
 
 **Small towns with one ruler, and mayors of [Neresol](neresol-the-cities.md).** The mayors of Zommar, Girest and Mezzau come from noble families, and the others are rich traders.
 
