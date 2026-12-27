@@ -37,7 +37,7 @@ They took the name of the hero Galbren. His sword belongs to [Luctarond](luctaro
 
 ## The road Sarshon
 
-Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. The road ends at [Campouvre](varagne.md#campouvre). On the other side of Dobeve, it follows the same river to [Foscar](tranelle.md#foscar). No other road through the crevices is so long.
+Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. At the west edge of the crevices, the road joins Pashon Shon, the road of [Luctarond](luctarond.md), and goes on to [Campouvre](varagne.md#campouvre). A guard house stands where they meet. The knights of Luctarond are in it today, and the knights of Galbrond say that it is theirs. On the other side of Dobeve, it follows the same river to [Foscar](tranelle.md#foscar). No other road through the crevices is so long.
 
 ## The places of the order
 

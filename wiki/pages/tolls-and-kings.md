@@ -45,17 +45,19 @@ The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at
 
 No army could carry its food over the passes of the far range, at [Cadorle](cadorle.md) and [Murvec](murvec.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
 
-## The kings move their power east
+## Estevar moves his power east
 
-*1,700 years ago · [Varagne](varagne-the-villages.md)*
+*1,880 years ago · [Varagne](varagne-the-villages.md)*
 
-The first seat of the kings was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out and where the quarrel with the orders began. The heirs of Estevar wanted to march on to the east. About 1,700 years ago, they moved there. A king married the heir of [Vauquet](vauquet.md), and the new palace stood there, in a safe valley between the ridges. The army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. Only the treasure and the old servants stayed in Mirasol.
+The first palace of Estevar was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out. About 1,880 years ago, Estevar moved there. He married the heir of [Vauquet](vauquet.md), and ruled from a new palace there, in a safe valley between the ridges. Only the treasure and the old servants stayed in Mirasol.
+
+His army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. It was a small market town. Estevar had it built much larger, with many big halls in a row and a huge bridge, so that his armies could walk on it. After him, his heirs wanted to march on to the east, and the quarrel with the orders began.
 
 | Solvano, the start | Vauquet, the palace | Campouvre, the army |
 | --- | --- | --- |
 | ![The arms of Solvano](../pictures/08-all-places/solvano.webp) | ![The arms of Vauquet](../pictures/08-all-places/vauquet.webp) | ![The arms of Campouvre](../pictures/08-all-places/campouvre.webp) |
 
-**Empty halls:** Vauquet and Campouvre have huge halls. The rulers of today have too few people and too little need for them, so they are dusty. Most of the statues are broken.
+**The halls today:** The palace in Vauquet is dusty, because the rulers of today have too few people and too little need for it. In Campouvre, trade fills the halls: they are markets, banks and places where travellers sleep. Most of the statues are broken in both cities.
 
 ## Tranelle gets its dukes
 

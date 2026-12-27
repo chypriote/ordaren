@@ -100,4 +100,6 @@ Version 20 (2026-12-27): the bed of the Sarn, the new Vassarn, and all footpaths
 
 Version 21 (2026-12-27): a bridge over the Sarn on Pashon Shon. Run `python3 v21.py` once on the files of version 20. Pashon Shon crosses the Sarn where the side river meets it, on a wooden bridge (kind 17 in VILLAGES). From there to Foscar, it is one road with Sarshon. Four inns of the old line go away, one new inn stands at the bridge, and three footpaths get a new end.
 
+Version 22 (2026-12-27): no road beside another one. Run `python3 v22.py` once on the files of version 21. Brascalon joins Grancausse 260 km before Zommar. A guard house (kind 18 in VILLAGES) stands where Sarshon meets Pashon Shon. Where two roads use one line, `globe.js` writes only the name of the road that comes first in ROADS.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
