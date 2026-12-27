@@ -36,8 +36,10 @@ All groves share one culture. A person from one grove feels at home in every oth
 - **The gathering.** Every ten years, all living Tassur meet at one of the groves. They share what they know and decide what to do next. The next gathering is in the middle of the year 1,047. The place changes each time, so that the long walk does not always fall on the same people. The sky tells the place: at the dark noon, the Tassur look for the wandering star that stands closest to the giant.
 - **One dark noon to the next.** The Tassur leave at one dark noon and meet at the next, half a year later. All groves see it on the same day, so nobody has to send a message. The gathering lasts about five long days, or 20 of our days.
 - **Who stays.** The apprentices guard the groves alone until the Tassur return. For many, this is the first real test.
+- **Where they live.** The [houses](how-people-build-their-houses.md) are round, of bark and fallen wood, and tied to the tree. They stand on the roots and on the trunk, up to about 50 m high, and in the trees around it. The stores are up there too. Nobody lives in the crown. The workshops, the cooking fires and the place where the Tassur teach are on the ground, between the roots.
+- **The way up.** People climb rope ladders and nets with hands, feet and tail, and cross from tree to tree on rope bridges. A basket on a rope lifts loads and old people. Nobody cuts the living tree, for a house or for a step.
 
-The [houses](how-people-build-their-houses.md) are round, of bark and fallen wood, and tied to the tree. The Olmiri do not cut the living tree for them.
+[Tornasel](tornasel.md#the-tree-and-the-ground) has a plan of one grove.
 
 ## The six groves
 

@@ -24,7 +24,7 @@ The ground, the rain and the wood that people can get decide what a house is. Ea
 | [Mirova](mirova.md), in [Ovarim](ovarim.md) and [Piassut](piassut.md) | Pale stone with a flat roof | 7 × 7.5 m | It rains little, and there is almost no wood |
 | Mirova, the [companies](tranelle-the-companies-of-mirova.md) | Huts of reed mats on bent poles | 4 × 6 m | The companies move around the sea and take the huts along on their rafts |
 | Towns at the [strongholds](main-strongholds-of-the-orders-from-north-to-south.md) | Grey stone, two floors, wall to wall, with the workshop below | 5 × 9 m | A cold wind blows on the high edge of the crevices |
-| [Olmiri](olmiri.md) | A round house of bark and fallen wood, tied to the tree | 5 m wide | They do not cut the living tree |
+| [Olmiri](olmiri.md) | A round house of bark and fallen wood, tied to the tree. At [Tornasel](tornasel.md#the-tree-and-the-ground), some stand on the ground until the new trees are large | 5 m wide | They do not cut the living tree |
 | [Sorenai](sorenai.md) | A vault of salt blocks, half in the ground | 5 × 10 m | They have no wood, so the roof is of salt too. A low house is also [hard to see](how-the-sorenai-stay-hidden.md) |
 
 The sizes are those of a normal house. On the coast of the Mere, a town has both kinds: [stone above and stilts below](tranelle-the-coast.md).

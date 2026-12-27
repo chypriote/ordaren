@@ -34,7 +34,7 @@ Their clothes are short and light, with plates of bark on the chest and the arms
 
 All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
 
-A house is round, of bark and fallen wood, and tied to the tree with ropes. Nobody cuts the living tree for it.
+A house is round, of bark and fallen wood, and tied to the tree with ropes. Nobody cuts the living tree for it. The houses and the stores stand on the roots and the trunk, and in the trees around. Nobody lives in the shining crown. People climb up on rope ladders and nets, and a basket on a rope lifts loads and old people. The workshops and the cooking fires are on the ground, between the roots.
 
 The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
 
@@ -96,4 +96,4 @@ Fermafoi stands on a slope above a wet valley, between copper flowers. It is the
 
 ![Tornasel by day](../pictures/06-the-places/tornasel.jpg "wide")
 
-Tornasel stands alone in the grass in the east, one day of walking from the edge of the forest. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The line almost reaches it, but the grass burns in each dry season. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.
+Tornasel stands alone in the grass in the east, one day of walking from the edge of the forest. The forest around it burned long ago, and its people refused to leave their tree. They plant young trees toward the west, to join the forest again one day. The line almost reaches it, but the grass burns in each dry season. A hedge of [Rovali](plants-and-food.md#rovali) and a strip of burnt ground protect the grove. Groups of gatherers walk along the young trees to the forest each day, because the small wood does not give enough fruit. The wood cutters of [Lirost](tranelle.md#lirost) come nearer each year.
