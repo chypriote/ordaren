@@ -5,7 +5,7 @@ subtitle: "A blade that glows, and five ways to dance"
 
 ![A knight with a sword of water, in an old drawing](../pictures/drawings/dance-vad.webp "beside")
 
-A great sword is so large that nobody believes that a person can lift it. Then the knight moves, and the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
+A great sword is so large that nobody believes that a person can lift it. But it is light, and a knight can swing it with one hand. Then the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
 
 > "They put the rope very far back, and I complained. Then it started, and I took five more steps back."
 > — a trader who saw a duel at Trepass
