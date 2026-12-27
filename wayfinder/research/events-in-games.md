@@ -2,8 +2,8 @@
 
 ## 0. How far you can trust this
 
-- **I could not open any page.** The network settings of this session block the wikis, the forums and the press sites (`WebFetch` failed on five hosts, `curl` on six more).
-- I used web search. It returned extracts and short summaries of the pages, not the full pages. So each link below means "I read a search extract of this page". Open the page before you quote a number.
+- **Sections 1 to 6 come from search extracts.** At first, the network blocked the wikis, the forums and the press sites. So each numbered link below means "I read a search extract of this page". Open the page before you quote a number.
+- **Section 7 comes from full pages,** read in a browser on the same day: the event lists of 16 games.
 - Grade of a source: **O** = official text of the maker (diary, blog, log, interview). **P** = wiki on the publisher's own site. **C** = community wiki or guide. **F** = players on a forum.
 - Numbers show the scale only. They change with patches, and some sources disagree.
 - "(not checked)" = general knowledge, no source seen. "Idea" = my own proposal, not something a game does.
@@ -240,9 +240,35 @@ Seen in parts in the games, joined by me:
 - Idea: a monster that everybody fears also holds something back. Its death starts the worse crisis.
 - Idea: two chronicles tell the same battle in different ways, and both sides act on their own version.
 
-## 7. Not checked
+## 7. What the full pages add
 
-- Full pages of all games. All tables above need a second look before you use a number.
+General kinds only. The last column is the number in [events of the world](events-of-the-world.md).
+
+| Kind in the games | Page | New kind |
+|---|---|---|
+| No heir at all, and a town or a realm must find a new form of rule | [EU4 disasters](https://eu4.paradoxwikis.com/Disasters) | A9 |
+| A claimant brings foreign fighters into the land | [CK3 situations](https://ck3.paradoxwikis.com/Situation), [EU4 rebellion](https://eu4.paradoxwikis.com/Rebellion) | A11 |
+| A protector for one danger keeps the power, and becomes a ruler for life | [Stellaris community](https://stellaris.paradoxwikis.com/Galactic_community) | A12 |
+| A ruler with foreign friends or customs loses the people | [EU5 disasters](https://eu5.paradoxwikis.com/Disasters) | A13 |
+| Large neighbors wait to divide a weak land between them | [EU5 disasters](https://eu5.paradoxwikis.com/Disasters) | B19 |
+| A crowd gathers. The answer decides if it becomes a revolt | [Frostpunk 2 events](https://frostpunk.fandom.com/wiki/Events_(Frostpunk_2)), [Vic3 revolution events](https://vic3.paradoxwikis.com/Revolution_events) | C10 |
+| A few families close the council to all others | [EU5 disasters](https://eu5.paradoxwikis.com/Disasters) | C12 |
+| A quarrel between families, with a price for each dead person | [King of Dragon Pass events](https://kingofdragonpass.fandom.com/wiki/Category:Events) | C14 |
+| A plot is found before it is ready | [CK3 schemes](https://ck3.paradoxwikis.com/Scheme), [Dwarf Fortress villains](https://dwarffortresswiki.org/index.php/Villain) | D11 |
+| Ruler and faith quarrel about who may name its leaders | [CK3 situations](https://ck3.paradoxwikis.com/Situation) | E10 |
+| Rebels of a faith win, and the faith rules the land | [EU4 rebellion](https://eu4.paradoxwikis.com/Rebellion) | E11 |
+| A group asks to stay for a while | [King of Dragon Pass events](https://kingofdragonpass.fandom.com/wiki/Category:Events), [RimWorld quests](https://rimworldwiki.com/wiki/Quests) | G11 |
+| Fire in a city, and who helps to put it out | [Anno 1800 incidents](https://anno1800.fandom.com/wiki/City_incidents), [Anno 1404 disasters](https://anno1404.fandom.com/wiki/Disasters) | G15 |
+
+The list of King of Dragon Pass has 495 events. Most are small, and most of the large ones are variants of the first 82 kinds.
+
+**One lesson for the rules.** [The maker of King of Dragon Pass](https://kingofdragonpass.blogspot.com/2011/09/repeatability.html) lets no scene return for at least five years of the game. The same scene also has several people, causes and answers. So a kind of event may return, if the situation around it is different.
+
+## 7b. Not checked
+
+- The numbers in sections 1 to 6. Look at the page before you use one.
+- The forum of Paradox. It checks each browser before it shows a page, so I did not read it.
+- Total War, Old World, Bannerlord, Humankind, Endless Legend, Anno 117 and Civilization 7 are read only as extracts.
 - No useful extract for: natural wonders and explorers in Civilization, treasure fleets and bankruptcy in EU4, wonders in Imperator, corsairs and envoys in Anno 1404, revolt in Anno 117, the comet and the plain random events of EU4, intrigue in Attila, minor peoples in Endless Legend, the "immortal" stories of CK2 in detail.
 - What AI-only runs of Crusader Kings look like after centuries. I found only single forum posts.
 

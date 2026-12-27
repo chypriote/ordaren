@@ -4,9 +4,10 @@ General patterns only. The tables give no names of people or places, no plot in 
 
 ## How far to trust this
 
-- **No page was opened in full.** The network of this session blocks Wikipedia and the author and publisher sites. I read what WebSearch gave back from those pages: extracts and machine summaries. They can hold errors. I left out points that looked doubtful.
+- **Sections 1 to 7 come from search extracts.** At first, the network blocked Wikipedia and the author and publisher sites, so I read what WebSearch gave back from those pages. Extracts can hold errors. I left out points that looked doubtful. The counts stay as they were, so they are smallest numbers.
+- **Section 8 comes from the full plot sections on Wikipedia,** read in a browser on the same day. The author and publisher pages, the articles on Reactor, and the plots of DC, of Under Heaven (GK), of Dragon Keeper and Dragon Haven (RE) and of Tales from Earthsea (EA) are still read only as extracts.
 - The sources are mostly **plot summaries on Wikipedia (W)**. Some are **author or publisher pages (P)** or **articles on Reactor, the magazine of Tor (R)**.
-- **(not checked)** marks general knowledge that no extract confirmed.
+- **(not checked)** marks general knowledge that neither an extract nor a full page confirmed.
 - The cause and the speed are partly my reading. A "?" means that the source does not say it.
 - The set has 18 series: 13 from the task and 5 more for rare kinds (BE BC CO DC GK, with only 3 events each). Kay counts as one, but it is three separate books.
 
@@ -25,9 +26,9 @@ General patterns only. The tables give no names of people or places, no plot in 
 | A hired killer murders a king | A foreign people paid for it | A war of revenge that lasts for years | One night, then years | SA1 |
 | A tyrant of a thousand years falls | A leader dies in public, and the poor rise | Three armies besiege the free city, because they think it is rich | Days, then a siege | MB1, MB2 |
 | The capital and the outer cities move toward war | The capital holds the power; a secret group stirs both sides | A war that is near, but not open | Years | MB5 |
-| Several people claim one crown, and two regions leave | The king dies and his heir is in doubt (not checked) | A war with five sides | Years | IF1 |
+| Several people claim one crown, and two regions leave | The king dies and his heir is in doubt | A war with five sides | Years | IF1 |
 | A dying king makes all his natural children lawful | One last decision | Claimants and revolts, again and again | Two or three generations | IF4 |
-| The chief of the spies kills the ruler and takes the throne | Ambition | Old loyal troops are not trusted (not checked) | One night, then years | MA1 |
+| The chief of the spies kills the ruler and takes the throne | Ambition | Old loyal troops are not trusted | One night, then years | MA1 |
 | A house gets the richest land as a gift, and the gift is a trap | The ruler works with its rival in secret | The house falls; its heir comes back with the desert people | Months, then years | DU1 |
 | A mage "finds" a lost son of the king, and he is chosen | The nobles fight over the crown | A king who is a puppet | Weeks? | FL1 |
 | A prince takes the throne, empties the capital and moves inland | He wants the crown, not the duty | The coast stands alone against raiders | Months | RE1, RE2 |
@@ -61,7 +62,7 @@ General patterns only. The tables give no names of people or places, no plot in 
 
 | Event | Cause | Led to | Speed | Source |
 |---|---|---|---|---|
-| The ruling god is a servant who killed the hero and took the hero's place | Fear and envy (not checked) | A thousand years of false history | Centuries | MB1 |
+| The ruling god is a servant who killed the hero and took the hero's place | A warning that the hero would bring the danger, given to a servant | A thousand years of false history | Centuries | MB1 |
 | Knights give up their oaths | They learn a truth about their people and their power | The orders end; only their weapons stay | Days, then centuries | SA3, SA4 |
 | A crown lets a faith carry weapons again | It cannot pay a debt to the faith | The faith puts the ruler in prison | Months | IF3 |
 | A street preacher leads a crowd that kills the royal dragons | Hunger, tax and fear | The ruling house loses its strength for good | One night | IF6 |
@@ -79,7 +80,7 @@ General patterns only. The tables give no names of people or places, no plot in 
 | A heroine frees a destroyer, because she thinks it is right | Somebody changed an old text | Ash and earthquakes; crops die | One choice, then a year | MB2, MB3 |
 | A student calls the dead to win a duel | Pride | A shadow hunts him until he accepts it | One evening, then years | EA1 |
 | The living pull down the wall around the land of the dead | Early mages stole that land from the dragons | The dead are free; people and dragons make peace | Centuries, then weeks | EA3, EA5 |
-| Magic grows weak everywhere | One mage opens a way back from death (not checked) | The first king in centuries returns | Years | EA2 |
+| Magic grows weak everywhere | One mage opens a way back from death | The first king in centuries returns | Years | EA2 |
 | Magic drains away, and magical creatures die | A power was let loose | The hero stops it, but loses the country to the enemy | Weeks | ST4 |
 | The oldest mage breaks the first law to save a city | He is losing | He wins, and destroys much of the city | One day | FL1 |
 | One mage breaks the continent | Centuries of cruelty to his kind | An empire falls; years of winter | One day, then generations | BE1 |
@@ -115,7 +116,7 @@ General patterns only. The tables give no names of people or places, no plot in 
 | Raiders send prisoners back without feelings | War by fear | Families fear their own people | Years | RE1 |
 | Dragons return, but weak and sick | People had used their cocoons as wood (not checked) | A town sends them away; they find an old city | A year | RE3, RE5 |
 | A desert becomes green | A dream of the desert people | The rare good ends, and so do the ways of the desert | Generations | DU3 |
-| A tyrant rules so hard that people scatter when he dies | He wants no single power to rule again (not checked) | People live too far apart to die out together | 3,500 years | DU3 |
+| A tyrant rules so hard that people scatter when he dies | He wants no single power to rule again | People live too far apart to die out together | 3,500 years | DU3 |
 | An enemy makes a plague and lets it loose | He wants to win the war | Thousands die; the price of the cure is a betrayal | Weeks | ST5 |
 
 ## 2. How often each kind comes back
@@ -206,9 +207,38 @@ Each is in general form, so it can become something new.
 - **Money** stands behind nine series, but your rule says that money is not a cause. Its epic forms still work: a rare good, a gift, a tax in a hunger year, a debt of honor.
 - Your world also refuses living swords, orders with an element and cults of the great beasts. I took no pattern from those.
 
+## 8. What the full pages add
+
+General kinds only. The last column is the number in [events of the world](events-of-the-world.md).
+
+| Kind in the plots | Page | New kind |
+|---|---|---|
+| A council removes its ruler, with a law that this ruler wrote | [MB](https://en.wikipedia.org/wiki/Mistborn:_The_Well_of_Ascension) | A10 |
+| A dead ruler or bishop is hidden, and somebody speaks for the body | [MB](https://en.wikipedia.org/wiki/Mistborn:_Shadows_of_Self), [Follett](https://en.wikipedia.org/wiki/The_Pillars_of_the_Earth) | A14 |
+| An heir or a king gives the seat away, or wants to | [RE](https://en.wikipedia.org/wiki/Assassin's_Apprentice), [SA](https://en.wikipedia.org/wiki/Oathbringer) | A15 |
+| Guests are killed at a wedding that should seal an alliance | [IF](https://en.wikipedia.org/wiki/A_Storm_of_Swords) | B15 |
+| Defenders burn a city with the enemy inside | [MA](https://en.wikipedia.org/wiki/The_Bonehunters) | B16 |
+| A small besieged side makes two larger armies fight each other | [MB](https://en.wikipedia.org/wiki/Mistborn:_The_Well_of_Ascension) | B17 |
+| A contest of two champions shall end the war | [SA](https://en.wikipedia.org/wiki/Rhythm_of_War), [MA](https://en.wikipedia.org/wiki/Memories_of_Ice) | B18 |
+| Riots in a capital while the ruler is away or cruel | [SA](https://en.wikipedia.org/wiki/Oathbringer), [IF](https://en.wikipedia.org/wiki/A_Clash_of_Kings) | C10 |
+| The leader of a revolt works for the empire | [BC](https://en.wikipedia.org/wiki/The_Traitor_Baru_Cormorant) | C11 |
+| A people votes about joining a realm, and the vote is false | [ST](https://en.wikipedia.org/wiki/Soul_of_the_Fire) | C13 |
+| False members ruin the name of a group | [KK](https://en.wikipedia.org/wiki/The_Wise_Man's_Fear) | D10 |
+| A list of secret members is found, and the order cleans itself | [WT](https://en.wikipedia.org/wiki/The_Gathering_Storm_(novel)) | D11 |
+| A meeting of mages becomes a coup, and their neutrality ends | [WI](https://en.wikipedia.org/wiki/Time_of_Contempt) | F11 |
+| Soldiers lead 50,000 refugees through a hostile land | [MA](https://en.wikipedia.org/wiki/Deadhouse_Gates) | G6, G11 |
+| A bridge falls with people on it, and somebody had warned | [Follett](https://en.wikipedia.org/wiki/World_Without_End_(Follett_novel)) | G12 |
+| A cure for one ill sets another one free | [ST](https://en.wikipedia.org/wiki/Soul_of_the_Fire), [MB](https://en.wikipedia.org/wiki/Mistborn:_The_Well_of_Ascension) | G14 |
+| A peaceful people learns that it must fight, or asks a stranger | [WT](https://en.wikipedia.org/wiki/The_Shadow_Rising), [ST](https://en.wikipedia.org/wiki/The_Sword_of_Truth) | I8 |
+| A person stands trial for an old betrayal by a whole people | [SA](https://en.wikipedia.org/wiki/Rhythm_of_War) | I9 |
+
+Most other events of these pages are variants of the first 82 kinds. So the list is close to full for plots of this type.
+
+I also read three series that were not in the first set: The Goblin Emperor, The Curse of Chalion and The Poppy War, and two novels of Follett about a town in the middle ages. They are not in the counts of section 2.
+
 ## Sources
 
-I read all of them only as extracts from a search, on 2026-12-27.
+The links below are the ones of the first reading (search extracts, 2026-12-27).
 
 **LR** 1 [Gondor](https://en.wikipedia.org/wiki/Gondor) W; 2 [History of Arda](https://en.wikipedia.org/wiki/History_of_Arda) W; 3 [Rohan](https://en.wikipedia.org/wiki/Rohan,_Middle-earth) W; 4 [The Silmarillion](https://en.wikipedia.org/wiki/The_Silmarillion) W; 5 [Scouring of the Shire](https://en.wikipedia.org/wiki/The_Scouring_of_the_Shire) W
 **SA** 1 [Words of Radiance](https://en.wikipedia.org/wiki/Words_of_Radiance) W; 2 [author's series page](https://www.brandonsanderson.com/pages/the-stormlight-archive-series) P; 3 [Oathbringer reread, a union breaks](https://reactormag.com/oathbringer-reread-chapter-one-hundred-and-twelve-one-hundred-and-thirteen-and-venli-interlude/) and [review, the oaths](https://reactormag.com/the-full-spoiler-review-of-brandon-sandersons-oathbringer-stormlight-archive-3/) R; 4 [Wind and Truth](https://en.wikipedia.org/wiki/Wind_and_Truth) W
