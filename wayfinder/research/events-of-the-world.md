@@ -2,16 +2,16 @@
 
 Research for [issue 29](https://github.com/chypriote/ordaren/issues/29), asked by Nico on 27 December 2026. It looks for common themes in 18 series of fantasy books and 25 games, and turns them into events for Ordaren.
 
-**Nico accepted the list on 27 December 2026.** Only what has the mark (proposal) still waits. The list says what *can* happen in the living world. It adds no fact to the wiki.
+**Nico accepted the whole list on 27 December 2026.** The list says what *can* happen in the living world. It adds no fact to the wiki.
 
 ## Short answer
 
-- **The list has 115 kinds of events in nine families,** and a tenth group of small everyday events. Nico accepted 112 of them. E12, H8 and H9 are new and still proposals. A first list had 82. The full pages of the books and games gave 28 more, and a quarrel of the wiki gave one (G13). The last four came after the answer of Nico.
+- **The list has 115 kinds of events in nine families,** and a tenth group of small everyday events. A first list had 82. The full pages of the books and games gave 28 more, and a quarrel of the wiki gave one (G13). The last four (E12, H7, H8, H9) came after the first answer of Nico.
 - **The test of the hundred years has 38 of the 115,** has a part of 31, and misses 46.
 - **More reading will give little.** The last pages gave almost only variants of kinds that are already here.
 - **The books and the games agree on one form.** A pressure grows for years, one small spark sets it off, somebody makes a choice, and something stays forever.
 - **What the test misses most:** betrayal by a trusted person, a peace that prepares the next war, rebels who become as hard as the old lords, faith, people who look for someone to blame, and news that arrives too late.
-- **Next step:** the next version of the test may use all accepted kinds at once. The 17 under [Take these first](#take-these-first) matter most, because they are new or only half done in the test.
+- **Next step:** the next version of the test may use all kinds at once. The 17 under [Take these first](#take-these-first) matter most, because they are new or only half done in the test.
 
 ## How sure this is
 
@@ -173,7 +173,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | E9 · | Two faiths fight over one place | A festival on the same evening, or one good rock | A wall, a fight, or a shared meal | A second name for the same place | no | [Trevoz](../../wiki/pages/temples-and-monasteries.md#all-three-faiths), where three faiths share one court |
 | E10 ● | A ruler names the abbot | A monastery with something that the ruler needs | The monks accept, or they open the gate and leave, and the building is worth nothing | Two kinds of abbots, and people who ask which kind this one is | no | [Mescena](../../wiki/pages/temples-and-monasteries.md#the-monasteries) with its full store, or the ferry of Barcom |
 | E11 ★ | The believers rule a town | A monk who was right once, in a hungry year | It works for one generation, or it asks a little more each year | A custom that stays when the faith is gone | yes | A county that lost its lord |
-| E12 ★ | A dark cult grows, and the ground answers (proposal) | A hungry or frightened time, and people who believe that dark deeds bring beasts that clean the world | A town finds them in time. Or so many die in one place that a real beast turns its way | The cult says that it was right, and it never learns that it was | no | A village where travellers disappear. The [dark cults](../../wiki/pages/faith-and-dark-cults.md#not-a-faith) exist today, but they are few |
+| E12 ★ | A dark cult grows, and the ground answers | A hungry or frightened time, and people who believe that dark deeds bring beasts that clean the world | A town finds them in time. Or so many die in one place that a real beast turns its way | The cult says that it was right, and it never learns that it was | no | A village where travellers disappear. The [dark cults](../../wiki/pages/faith-and-dark-cults.md#not-a-faith) exist today, but they are few |
 
 ### F. Magic, secrets and old things
 
@@ -222,8 +222,8 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | H5 ● | A great bridge or road needs three generations | A ruler who wants to be remembered | It stands, it falls, or it stops in the middle | The best stone cutters of the land, or a debt of work | part | The bridge of [Mespont](../../wiki/pages/mespont.md) was never finished |
 | H6 · | A traveller comes back after many years | A bet, a love, a crime | The story is true, and nobody believes the true part | A wrong map that everybody uses | part | From the far south |
 | H7 ★ | A change of prices starts a war | One city or one lord makes the price of bread, wood or stones, and the others cannot live with it | The price falls, the city falls, or somebody else makes the price now | A price that nobody dares to touch for a generation | part | [Solvano](../../wiki/pages/solvano.md), which makes the price for the grain of [Durrive](../../wiki/pages/durrive.md) |
-| H8 ● | People stop trusting a coin (proposal) | The coins become thinner, and somebody says aloud who keeps the metal | People pay with grain, a ruler loses the seat, or a town takes the mine | Two prices for each thing, one for each metal | no | The Venross of [Permol](../../wiki/pages/permol.md), whose ruler [keeps a part](../../wiki/pages/people-of-the-first-day.md#private-secrets) |
-| H9 ● | Two trading houses ruin each other (proposal) | One road, one kind of goods, and two proud families | Both have empty store houses, and a third house buys them. Or their children marry | A street of large houses with few lamps | no | The bourgeois of the [Neresol cities](../../wiki/pages/neresol-the-cities.md) |
+| H8 ● | People stop trusting a coin | The coins become thinner, and somebody says aloud who keeps the metal | People pay with grain, a ruler loses the seat, or a town takes the mine | Two prices for each thing, one for each metal | no | The Venross of [Permol](../../wiki/pages/permol.md), whose ruler [keeps a part](../../wiki/pages/people-of-the-first-day.md#private-secrets) |
+| H9 ● | Two trading houses ruin each other | One road, one kind of goods, and two proud families | Both have empty store houses, and a third house buys them. Or their children marry | A street of large houses with few lamps | no | The bourgeois of the [Neresol cities](../../wiki/pages/neresol-the-cities.md) |
 
 ### I. Clans, Sorenai and Olmiri
 
