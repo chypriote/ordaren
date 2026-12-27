@@ -17,7 +17,7 @@ import { firstPeople, isAlive } from './people.mjs';
 import { court } from './court.mjs';
 import { customsYear, has } from './customs.mjs';
 import { faithYear } from './faith.mjs';
-import { sickness } from './sickness.mjs';
+import { sickness, sicknessYear } from './sickness.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
 import { risk, year } from './hold.mjs';
 import { kings, shareOf } from './kings.mjs';
@@ -644,6 +644,11 @@ test('the believers in a town are never more than all people, and new faiths nee
   assert.equal(begins([]).length, 0);
   assert.ok(begins([{ what: 'a beast walks', beast: 'Issurit', place: 'Torlamp', stones: 18000 }]).every(({ faith }) => faith === 'the faith without magic'));
   assert.ok(begins([{ what: 'people fight a beast', beast: 'Ur', place: 'Trepass', limb: true }]).length > 5);
+});
+
+test('most centuries have no great sickness', () => {
+  const sick = many.slice(0, 200).filter((seed) => alone(seed, 100, () => {}, [(food, luck, tell) => { food.passes = 1; sicknessYear(food, luck, tell); }]).events.some(({ what }) => what === 'a great sickness')).length;
+  assert.ok(sick > 40 && sick < 100, `${sick} of 200`);
 });
 
 test('a great sickness kills about one of ten in a region, and fewer behind a closed gate', () => {

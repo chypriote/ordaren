@@ -53,6 +53,7 @@ function better(food, luck, tell) {
   const { lands, sick, year } = food;
   for (const { region } of sick.after.filter((one) => one.year === year)) {
     const land = luck.pick(lands.filter((one) => one.region === region && one.ruler?.id));
+    if (!land) continue;
     const { ambition, loyalty } = land.ruler;
     const gets = luck.happens((loyalty + 5) / (loyalty + ambition + 8));
     for (const one of lands) if (one.region === region && one.ruler) one.obeys = Math.min(9, Math.max(1, one.obeys + (gets ? 0.7 : -0.5) + (one === land ? (gets ? 1 : -1.5) : 0)));

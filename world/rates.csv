@@ -52,7 +52,7 @@ Dead when food is missing,1,of 100 people for each 10 of 100 food that is missin
 People who leave when food is missing,3,of 100 people for each 10 of 100 food that is missing in a year,"To a city, to Nocant, to Mirova"
 "People who leave because of hunger, and become bandits",5,of 100,"Half of them are dead or work again after about 10 years"
 Small sickness in a town,4,of 100 in a year,2 of 100 people die
-Great sickness in a region,1,of 100 in a year,10 of 100 people die
+Great sickness in a region,0.15,of 100 in a year,10 of 100 people die
 Eruption that covers a village,10,of 100 in a year,In all Neresol
 Earthquake that closes Zengalz,15,of 100 in a year,For 3 to 9 months
 Domurdom walks,0,"of 100 in a year, for the first 10 years","Then 10 of 100. It walks once, then sleeps for about 100 years"
