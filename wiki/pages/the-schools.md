@@ -11,7 +11,7 @@ aliases: ["The schools", "Borlesan", "Lesigna", "Dulsaran", "Losferd", "Turlezon
 
 - Wizards founded them long ago. There are five branches, one for each element, and many schools of each branch all over the world, also in the west. Long ago, each branch taught only its own style of magic and sword. Today all teach every style. The priests do not know what their traditions are for.
 - They have little political power, but they control books and education. A cabal of priests uses this to try to shape the world. Most people cannot read, so they do not know the history.
-- A person who attends a school and follows its traditions builds affinity. The orders pay the schools with stones for the altars.
+- Children start at a school at about 10 years. A person who attends a school and follows its traditions builds affinity. The orders pay the schools with stones for the altars.
 - The priests of the schools changed the names of the two heroes who were not [Ondavan](ondavan.md). [Severast](severast.md) and [Nagarast](nagarast.md) each say that they are the true heir, and the schools do not judge between them. This quarrel does not change politics.
 - The old books still explain how to cast magic. The cabal knows this and hides it. It has eleven priests, in [four towns](people-of-the-first-day.md#people-who-hide). It wants to be the only group with magic again. It does not know why the wizards stopped, so it can start it all again. The same books hold the true names of the beasts, but the priests do not know what they mean.
 - The priests wear the same plain, long robe in every land. It is very old, and it does not change, because their books describe it.
