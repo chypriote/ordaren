@@ -85,6 +85,40 @@ test('food 7: a clever ruler has more grain in the store', () => {
   assert.ok(store(9) > store(4) * 1.1);
 });
 
+test('food 7: a town with a normal ruler also grows a reserve, but not without hands', () => {
+  const store = (change) => {
+    const luck = chance(5);
+    let food = firstFood();
+    for (const one of Object.values(food.folk.all)) one.cleverness = 5;
+    for (const land of food.lands) { land.store *= 0.5; change(land); }
+    for (let i = 0; i < 10; i++) food = harvest(food, luck).food;
+    return food.lands.filter(({ region }) => region === 'Neresol').reduce((sum, land) => sum + land.store / land.full, 0);
+  };
+  // With one more person on the first day for each ten, the same fields have too few hands.
+  assert.ok(store(() => {}) > 1.1 * store((land) => { land.atFirst *= 1.06; land.fields *= 1.06; }));
+});
+
+test('food 15: who can sell grows more grain when bread is dear, slowly, and Neresol waits for a higher price', () => {
+  const after = (bread, change = () => {}, count = 6) => {
+    const luck = chance(2);
+    let food = firstFood();
+    food.lands.forEach(change);
+    for (let i = 0; i < count; i++) food = harvest({ ...food, bread }, luck).food;
+    const most = (region) => Math.max(...food.lands.filter((land) => land.region === region).map(({ forSale }) => forSale));
+    return [most('Varagne'), most('Neresol')];
+  };
+  assert.deepEqual(after(1), [0, 0]);
+  const [varagne, neresol] = after(1.15);
+  assert.ok(varagne > 0 && neresol === 0);
+  assert.ok(after(2).every((part) => part > 0.02 && part < 0.031));
+  assert.deepEqual(after(2, (land) => { land.atFirst *= 1.2; }), [0, 0]);
+});
+
+test('food 15: the grain of the new fields goes on the road', () => {
+  const sold = (forSale) => harvest({ ...firstFood(), lands: firstFood().lands.map((land) => (land.sells ? { ...land, forSale } : land)) }, chance(1)).arrives;
+  assert.ok(sold(0.1) > 1.2 * sold(0));
+});
+
 test('food 3: with fewer Sorenai, the crevices give fewer stones, and a field needs more of them', () => {
   let mines = firstMines();
   const before = [stones(mines), need(mines), mines.caught];

@@ -12,7 +12,7 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Cause | What it leads to | What works against it | Rules |
 | --- | --- | --- | --- |
 | Fewer slaves | Fewer strong stones, then less grain | New slave hunts | food 3, customs 6 |
-| Less grain. Slow: too few stones for the tired soil. Fast: a bad harvest | Fights for food, expensive bread, people who leave | Full stores, a good harvest, more fields, grain from neighbors | food 2, food 7, food 8, food 9, food 12 |
+| Less grain. Slow: too few stones for the tired soil. Fast: a bad harvest | Fights for food, expensive bread, people who leave | Full stores, a good harvest, more fields, a good price for the farmers, grain from neighbors | food 2, food 7, food 8, food 9, food 12, food 15 |
 | More war | Villages change their owner, people die, harvests shrink | A tired army, the next harvest | food 2, war 7, war 21, realms 14 |
 | No new sword | Orders collect more white stones | A person finds the secret | magic 10, magic 15 |
 | Stacks of stones | A huge beast walks | Stones are sold or packed in salt | magic 13, magic 14, magic 16 |
