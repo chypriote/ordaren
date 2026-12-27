@@ -32,11 +32,11 @@ id,name,family_name,woman_or_man,born,people,lives_in,comes_from,group,role,fait
 31,Estevar,,man,1029,Ondavan,Foscar,Foscar,Foscar,Younger child of the duke of Foscar,Rommola,2 18,,4,7,4,8,4,,,,,"Estevar, the youngest child of the duke of Foscar, is the child of Marvino, the husband of the duke of Ferrun. The two dukes fight each other, and neither the duke of Ferrun nor the husband in Foscar knows it.",
 32,Madoro,,man,991,Ondavan,Foscar,Foscar,Foscar,Younger brother or sister of the duke of Foscar,None,,,6,3,6,5,4,,,,,,
 33,Marvino,,man,988,Ondavan,Coflens,Coflens,Coflens,Married to the duke of Coflens,Pelmora,,3,6,4,3,5,4,,,,,,
-34,Cosande,,woman,1014,Ondavan,Coflens,Coflens,Coflens,First child of the duke of Coflens,None,3 33,,5,7,5,4,6,,,,,"Cosande, the heir of Coflens, and Pegora, a younger child of Narmay, write letters to each other about a peace. Knights of Galbrond carry the letters, and read them.",
+34,Cosande,,woman,1014,Ondavan,Coflens,Coflens,Coflens,First child of the duke of Coflens,None,3 33,,5,7,5,4,6,,,,,"Cosande, the heir of Coflens, and Pegora, a younger child of Narmay, write letters to each other about a peace. Knights of Galbrond carry the letters.",
 35,Salvandra,,woman,1019,Ondavan,Coflens,Coflens,Coflens,Younger child of the duke of Coflens,None,3 33,,3,5,4,5,4,,,,,"Madoro, the heir of Boccalt, promised the harbour of Caldrun to Coflens, for a marriage with Salvandra.",
 36,Mivella,,woman,1005,Ondavan,Narmay,Narmay,Narmay,First child of the duke of Narmay,None,4 21,,4,5,2,5,4,,,,,,
 37,Rosmina,,woman,1006,Ondavan,Narmay,Narmay,Narmay,Younger child of the duke of Narmay,None,4 21,,4,6,4,5,4,,,,,,
-38,Pegora,,woman,1016,Ondavan,Narmay,Narmay,Narmay,Younger child of the duke of Narmay,None,4 21,,4,7,5,4,4,,,,,"Cosande, the heir of Coflens, and Pegora, a younger child of Narmay, write letters to each other about a peace. Knights of Galbrond carry the letters, and read them.",
+38,Pegora,,woman,1016,Ondavan,Narmay,Narmay,Narmay,Younger child of the duke of Narmay,None,4 21,,4,7,5,4,4,,,,,"Cosande, the heir of Coflens, and Pegora, a younger child of Narmay, write letters to each other about a peace. Knights of Galbrond carry the letters.",
 39,Verina,,woman,1026,Ondavan,Narmay,Narmay,Narmay,Younger child of the duke of Narmay,None,4 21,,5,6,6,5,4,,,,,,
 40,Orsante,,man,983,Ondavan,Narmay,Narmay,Narmay,Younger brother or sister of the duke of Narmay,None,,,6,5,6,7,7,,,,,,
 41,Ambra,,woman,1001,Ondavan,Valmor,Valmor,Valmor,Married to the count of Valmor,None,,5,6,5,5,4,5,,,,,,
@@ -424,7 +424,7 @@ id,name,family_name,woman_or_man,born,people,lives_in,comes_from,group,role,fait
 423,Sadore,,woman,1015,Ondavan,Montrem,Graddon,Tessalorn,Sword bearer of Tessalorn,Molpane,,,7,6,4,5,7,water,,,,,
 424,Degla,,woman,1018,Ondavan,Montrem,Bandur,Tessalorn,Sword bearer of Tessalorn,None,,,6,5,4,4,6,water,,,,,
 425,Zandina,,woman,990,Ondavan,Montrem,Zommar,Tessalorn,Sword bearer of Tessalorn,Rommola,,,6,5,5,7,7,water,,,,,
-426,Meralda,,woman,987,Ondavan,Dobeve,Tendelo,Galbrond,Leader of Galbrond,Rommola,,,6,5,5,7,6,earth,369,,,,loyalty -1: Opens the letters of others
+426,Meralda,,woman,987,Ondavan,Dobeve,Tendelo,Galbrond,Leader of Galbrond,Rommola,,,6,5,6,7,6,earth,369,,,,
 427,Evaro,,man,989,Ondavan,Picendre,Ferrun,Galbrond,"Commands Picendre for Galbrond, sword bearer",None,,,4,4,3,4,5,earth,426,,,The commanders of Mondorm and Picendre have promised each other to break away in the same year.,loyalty -1: Asks where the money goes; ambition +1: Wants to keep the money in the east
 428,Benisio,,man,1001,Ondavan,Dobeve,Foscar,Galbrond,Sword bearer of Galbrond,Rommola,,,4,6,4,3,7,wood,,,,,
 429,Carisa,,woman,1000,Ondavan,Dobeve,Tendelo,Galbrond,Sword bearer of Galbrond,Rommola,,,7,4,5,5,7,fire,,,,,

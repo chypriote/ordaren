@@ -23,7 +23,7 @@ The [living world](the-first-day.md) follows 554 people by name from its first d
 2. Estevar, the youngest child of the duke of [Foscar](foscar.md), is the child of Marvino, the husband of the duke of [Ferrun](ferrun.md). The two dukes fight each other, and neither the duke of Ferrun nor the husband in Foscar knows it.
 3. The count of [Vassarn](vassarn.md) pays a mason to make the stone bridge of Foscar weak.
 4. Nidoro, the heir of [Timpoz](timpoz.md), warns the [Sorenai](sorenai.md) of [Modorumi](modorumi.md) before each slave hunt.
-5. Cosande, the heir of [Coflens](coflens.md), and Pegora, a younger child of [Narmay](narmay.md), write letters to each other about a peace. Knights of [Galbrond](galbrond.md) carry the letters, and read them.
+5. Cosande, the heir of [Coflens](coflens.md), and Pegora, a younger child of [Narmay](narmay.md), write letters to each other about a peace. Knights of [Galbrond](galbrond.md) carry the letters.
 6. The Nolzolo family ordered the murder in [Zommar](zommar.md) five years ago, not the Venferrun. Then Emberto Nolzolo became mayor.
 7. Ouveran Vembevig, who comes from the house of Orella in [Cadorle](cadorle.md) and is married to the ruler of [Gadolz](gadolz.md), tells traders of [Attenport](attenport.md) which wells the people of Cadorle have poisoned.
 8. The ruler of [Permol](permol.md) really keeps a part of the Venross, as [Solvano](solvano.md) says.
