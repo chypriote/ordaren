@@ -429,17 +429,17 @@ test('brigands live only where no order stands, and Valmor suffers most', () => 
   assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
 });
 
-test('a league makes bread dear, and ends with the lords, a quarrel, a promise or a republic', () => {
+test('a league makes bread dear, and ends with the lords, a quarrel, a promise or a land of the knights', () => {
   const ways = new Set();
   for (const seed of many.slice(0, 200)) {
     const food = { ...firstFood(), year: 20, passes: 1 }, events = [], luck = chance(seed);
     const members = ['Severast', 'Tessalorn', 'Ambrast'];
-    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], republic: false };
+    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], realm: false };
     league(food, luck, (event) => events.push(event));
     assert.ok(food.passes < 1);
     for (const { what, how } of events) ways.add(how ?? what);
   }
-  for (const way of ['beaten', 'a quarrel', 'a promise', 'a knight republic', 'the lords unite']) assert.ok(ways.has(way), way);
+  for (const way of ['beaten', 'a quarrel', 'a promise', 'the knights found a land', 'the lords unite']) assert.ok(ways.has(way), way);
 });
 
 test('a ruler with two towns can drive the knights out of a pass, and then no order gets its toll', () => {

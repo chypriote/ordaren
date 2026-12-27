@@ -44,7 +44,7 @@ Each script decides one thing. You need Node.js.
 | `orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, broken roads, soldiers and wars |
 | `splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
 | `brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
-| `league.mjs` | When several orders raise their tolls together, how the lords unite against them, and what the Knight Republic attacks |
+| `league.mjs` | When several orders raise their tolls together, how the lords unite against them, and what Fralanza, the land of the knights, attacks |
 | `passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |
 | `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
 | `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |

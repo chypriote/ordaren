@@ -1,5 +1,5 @@
 // Decides when several orders stand together: they raise the tolls on the same day, the lords unite against them,
-// and sometimes the orders become one republic of knights that wants land.
+// and sometimes the orders found a land of their own.
 import { defence, join, protectorOf } from './army.mjs';
 import { battle, compare } from './battle.mjs';
 import { coalition } from './coalition.mjs';
@@ -23,9 +23,9 @@ const HIGH_TOLL = 2.5, USUAL_TOLL = 1;
 // Some traders do not pay so much, and stay at home.
 const STAYS_AT_HOME = 0.3;
 const UNITE = 0.12, FARTHEST_LORD = 3500, DARE = 0.8;
-const AGREE = 0.08, FALLS_OUT = 0.03, REPUBLIC = 0.2, AFTER_A_WON_WAR = 0.6;
+const AGREE = 0.08, FALLS_OUT = 0.03, FOUNDS = 0.2, AFTER_A_WON_WAR = 0.6;
 const INVADES = 0.35, FARTHEST_TOWN = 2500, STRONG_ENOUGH = 0.75;
-// A republic can pay more soldiers than one order.
+// This land can pay more soldiers than one order.
 const SOLDIERS = 2;
 
 // All knights of the members who come to one place. The others stay at home and guard the roads.
@@ -57,7 +57,7 @@ function begins(food, luck, tell) {
   const members = joins.map(({ name }) => name);
   // They choose the town whose ruler makes most trouble for them.
   const against = luck.pick(lands.filter(({ ruler, buys, name }) => ruler?.id && buys && inReach(name) && members.some((order) => km(seatOfOrder(food, order), name) < FARTHEST_LORD)), ({ ruler, name }) => ruler.ambition + 2 * Math.max(...members.map((order) => quarrel(food, order, name))));
-  orders.league = { name: 'the league of the orders', members, since: year, first: first.name, who: leader.id, against: against.name, wars: 0, towns: [], republic: false };
+  orders.league = { name: 'the league of the orders', members, since: year, first: first.name, who: leader.id, against: against.name, wars: 0, towns: [], realm: false };
   tell({ what: 'the orders make a league', land: first.name, members, who: leader.id, other: against.name });
 }
 
@@ -70,16 +70,16 @@ function ends(food, how, tell) {
   }
   for (const one of food.roads) if (league.members.some((name) => one.holds[name])) one.toll = how === 'beaten' ? 0.8 : USUAL_TOLL;
   if (how === 'a quarrel') league.members.forEach((name, i) => feel(food, name, league.members[(i + 1) % league.members.length], 2));
-  tell({ what: 'the league ends', land: league.first, how, years: year - league.since, republic: league.republic, towns: league.towns.map(({ town }) => town) });
+  tell({ what: 'the league ends', land: league.first, how, years: year - league.since, realm: league.realm, towns: league.towns.map(({ town }) => town) });
   orders.league = null;
   orders.leagueRest = year + NOT_AGAIN;
 }
 
 function founds(food, tell) {
   const { league } = food.orders;
-  Object.assign(league, { republic: true, name: 'the Knight Republic' });
+  Object.assign(league, { realm: true, name: 'Fralanza' });
   for (const order of league.members.map((name) => food.orders.all[name])) order.foot = Math.max(order.foot, Math.round(order.knights * SOLDIERS));
-  tell({ what: 'a knight republic', land: league.first, members: league.members, who: league.who, wars: league.wars, many: league.members.reduce((all, name) => all + food.orders.all[name].foot, 0) });
+  tell({ what: 'the knights found a land', land: league.first, members: league.members, who: league.who, wars: league.wars, many: league.members.reduce((all, name) => all + food.orders.all[name].foot, 0) });
 }
 
 // The lords go together to the stronghold of the order that leads. Each war makes their will weaker.
@@ -100,11 +100,11 @@ function lordsUnite(food, luck, tell) {
   const lords = members.filter((one) => one.comes).map(({ lord }) => lord);
   for (const lord of lords) lands.find(({ name }) => name === lord).people -= Math.round(fight.sides[0].dead / lords.length);
   const won = fight.winner === 'the lords';
-  tell({ what: 'the lords unite', land: league.first, lords, place, won, republic: league.republic, dead: fight.sides[0].dead + fight.sides[1].dead });
+  tell({ what: 'the lords unite', land: league.first, lords, place, won, realm: league.realm, dead: fight.sides[0].dead + fight.sides[1].dead });
   return won;
 }
 
-// The republic wants bread and land of its own. It takes the easiest town first.
+// Fralanza wants bread and more land. It takes the easiest town first.
 function invades(food, luck, tell) {
   const { orders, lands, year } = food;
   const { league } = orders;
@@ -131,7 +131,7 @@ function invades(food, luck, tell) {
     league.towns.push({ town: aim.town, until });
     if (land) Object.assign(land, { holder: league.name, until, obeys: 3 });
   }
-  tell({ what: 'the republic attacks', land: league.name, other: aim.town, won, dead: fight.sides[0].dead + fight.sides[1].dead, first: !league.attacked, who: league.who });
+  tell({ what: 'the land of the knights attacks', land: league.name, other: aim.town, won, dead: fight.sides[0].dead + fight.sides[1].dead, first: !league.attacked, who: league.who });
   league.attacked = true;
 }
 
@@ -158,18 +158,18 @@ export function league(food, luck, tell) {
   const free = now.towns.filter(({ until }) => year >= until);
   now.towns = now.towns.filter((one) => !free.includes(one));
   for (const { town } of free) { const land = food.lands.find(({ name }) => name === town); if (land?.holder === now.name) land.holder = null; }
-  if (free.length) tell({ what: 'towns are free again', land: now.name, towns: free.map(({ town }) => town), republic: true });
+  if (free.length) tell({ what: 'towns are free again', land: now.name, towns: free.map(({ town }) => town), realm: true });
   if (year - now.since < 2) return;
 
   const hungry = food.lands.filter((land) => land.region === 'Tranelle' && land.hungry).length;
   if (year >= (now.rest ?? 0) && luck.happens(UNITE + 0.04 * hungry + 0.1 * now.towns.length)) {
     const won = lordsUnite(food, luck, tell);
     if (won) return ends(food, 'beaten', tell);
-    if (won === false && !now.republic && luck.happens(AFTER_A_WON_WAR)) return founds(food, tell);
+    if (won === false && !now.realm && luck.happens(AFTER_A_WON_WAR)) return founds(food, tell);
   }
-  if (luck.happens(FALLS_OUT * (now.republic ? 0.5 : 1) * now.members.length / 3)) return ends(food, 'a quarrel', tell);
-  if (!now.republic) {
+  if (luck.happens(FALLS_OUT * (now.realm ? 0.5 : 1) * now.members.length / 3)) return ends(food, 'a quarrel', tell);
+  if (!now.realm) {
     if (luck.happens(AGREE)) return ends(food, 'a promise', tell);
-    if (luck.happens(REPUBLIC)) founds(food, tell);
+    if (luck.happens(FOUNDS)) founds(food, tell);
   } else if (luck.happens(INVADES)) invades(food, luck, tell);
 }
