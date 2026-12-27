@@ -8,6 +8,7 @@ export function chance(seed) {
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };
   return {
+    next,
     // True in this part of the cases, from 0 to 1.
     happens: (part) => next() < part,
     // One of the list. The ones with more weight come more often.

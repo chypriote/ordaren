@@ -7,6 +7,7 @@ import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
 import { duel } from './duel.mjs';
+import { courtKnight, life } from './duelist.mjs';
 import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
 import { way } from './roads.mjs';
@@ -124,12 +125,13 @@ test('a beaten army brings a small part of its carts home, and more when more pe
   assert.ok(few.saved < most.saved);
 });
 
-test('the better fighter wins more duels, and few of them end with a death', () => {
+test('the better fighter wins more duels, and somebody always dies when it goes to the death', () => {
   const good = { name: 'one', strength: 8, courage: 7, cleverness: 6, sword: 'water' }, weak = { name: 'two', strength: 5, courage: 5, cleverness: 5, sword: '' };
   const ends = many.map((seed) => duel(good, weak, chance(seed)));
   const won = ends.filter(({ winner }) => winner === 'one').length;
   assert.ok(won > 700 && won < 990, `${won} of 1,000`);
   assert.ok(ends.filter(({ end }) => end === 'dies').length < 500);
+  assert.ok(many.every((seed) => duel(good, weak, chance(seed), true).end === 'dies'));
 });
 
 test('two people decide some wars, most of all between equal armies', () => {
@@ -143,4 +145,21 @@ test('after a won fight for villages, the winner goes on to the town', () => {
   const wars = many.slice(0, 200).map((seed) => war('Lirost', [], chance(seed))).filter(({ villages, fight, won }) => villages && fight && won);
   const goesOn = wars.filter(({ then }) => then).length / wars.length;
   assert.ok(goesOn > 0.5 && goesOn < 0.95, `${goesOn}`);
+});
+
+test('about half of the duels end with a death, and lords fight, pay a knight of an order or send a knight of the court', () => {
+  const [one, two] = halfway('Coflens', 'Narmay');
+  const duels = [...many, ...many.map((seed) => seed + 1000)].map((seed) => challenge(one, two, chance(seed))).filter(Boolean);
+  const deaths = duels.filter(({ fight }) => fight.end === 'dies').length / duels.length;
+  assert.ok(deaths > 0.4 && deaths < 0.7, `${deaths}`);
+  const kinds = new Set(duels.flatMap(({ champions }) => champions.map(({ is }) => is)));
+  assert.deepEqual([...kinds].sort(), ['court', 'hired', 'ruler']);
+  assert.ok(duels.every(({ champions: [a, b] }) => a.name !== b.name && (!a.order || a.order !== b.order)));
+});
+
+test('a knight who won a duel lives a life that ends, and only some rule a town or join an order', () => {
+  const ends = many.map((seed) => { const luck = chance(seed); return life(courtKnight('Lirost', luck), seed % 3 ? 'villages' : 'Graddon', luck); });
+  const share = (what) => ends.filter(({ story }) => story.some((step) => step.what.includes(what))).length / 1000;
+  assert.ok(ends.every(({ ends: { is } }) => is === 'dead'));
+  for (const what of ['says yes', 'knight of the order', 'the enemy']) assert.ok(share(what) > 0.01 && share(what) < 0.4, `${what}: ${share(what)}`);
 });

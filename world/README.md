@@ -27,6 +27,7 @@ Each script decides one thing. You need Node.js.
 | `battle.mjs` | Who wins a battle, who dies, who is caught, and why |
 | `duel.mjs` | Who wins a duel, blow by blow, with the [rules of the five schools](../wiki/pages/from-the-circle-to-the-fight.md) |
 | `challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
+| `duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `hold.mjs` | If a town that was taken still obeys, year by year |
 | `coalition.mjs` | Which lords stand together against a ruler, and with how many people |
@@ -42,6 +43,7 @@ node world/battle.mjs Ferrun Foscar field    they meet halfway, on open land
 node world/battle.mjs Ferrun Foscar field 7  the same, with another seed
 node world/target.mjs Coflens                the six best aims of Coflens
 node world/duel.mjs Orora Carisa             a duel of two people of the first day
+node world/duelist.mjs Lirost                five knights who won a duel for Lirost, and their lives after it
 node world/siege.mjs Lirost Graddon          how 1,000 sieges end
 node world/coalition.mjs Coflens Narmay Lirost Boccalt    who comes against Coflens, war after war
 node world/war.mjs Lirost                    five wars that Lirost could start on the first day

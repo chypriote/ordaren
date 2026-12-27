@@ -9,6 +9,7 @@ import { battle, compare } from './battle.mjs';
 import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { year } from './hold.mjs';
+import { life, lifeAsText } from './duelist.mjs';
 import { firstDay, rate } from './lists.mjs';
 import { siege, supply } from './siege.mjs';
 import { targets } from './target.mjs';
@@ -44,7 +45,7 @@ function attack(comes, waits, town, km, luck) {
   // An army that is too weak for the walls and too small to close the town does not go there.
   const how = compare(comes, waits) >= STORMS ? 'storm' : size(comes) * (1 - supply(km)) > size(waits) ? 'siege' : 'stays at home';
   if (how === 'stays at home') return { how, won: false };
-  const duel = challenge(comes, waits, luck);
+  const duel = challenge(comes, waits, luck, true);
   if (duel?.kept) return { how: 'duel', duel, won: duel.winner === comes.name };
   if (how === 'siege') {
     const camp = siege(comes, waits, town, km, luck);
@@ -71,7 +72,7 @@ export function rule(aim, km, luck) {
 }
 
 const told = ({ duel, fight, camp }) => [
-  ...(duel ? [`The leaders let two people decide: ${duel.champions.join(' against ')}. After ${duel.fight.blows} ${duel.fight.blows > 1 ? 'blows' : 'blow'}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
+  ...(duel ? [`The leaders let two people decide: ${duel.called.join(' against ').replace(/,$/, '')}. After ${duel.fight.blows} ${duel.fight.blows > 1 ? 'blows' : 'blow'}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
   ...(fight ? [`${fight.winner} wins after ${fight.hours} hours. Why: ${fight.why.join(', ')}.`, ...fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}.`), `${fight.loser} ${fight.ran ? 'runs' : 'leaves in order'}. Dead: ${fight.sides.map((side) => `${side.name} ${side.dead} of ${side.came}`).join(', ')}.`] : []),
   ...(camp ? [{ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]] : []),
 ];
@@ -93,6 +94,9 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
       const { event, years, helpAfterDays } = rule(aim, villages ? 2 * aim.km : aim.km, luck);
       lines.push(event === 'obeys' ? `${aim.town} still obeys after ${YEARS} years.` : `In year ${years}, ${aim.town} ${event}. An army of ${who} can be there after ${helpAfterDays} days.`);
     }
+    // A knight of the court who won the duel is famous now.
+    const last = then?.duel ?? start.duel;
+    if (last?.best.is === 'court' && last.kept) lines.push(`${last.best.name} after the duel: ${lifeAsText(life(last.best, last.winner === who && (then?.how === 'duel' || !villages ? aim.town : 'villages'), luck))}`);
     console.log(`${seed}. ${lines.join(' ')}\n`);
   }
 }

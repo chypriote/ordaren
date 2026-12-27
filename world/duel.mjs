@@ -21,8 +21,9 @@ const MOMENTUM_FOR_A_SURGE = 2, MOST_MOMENTUM = 5;
 const WOUNDS = 1.8;
 const DEADLY = 3;
 
+// When it goes to the death, nobody may give up.
 // one, two: { name, strength, courage, cleverness, sword }. "sword" is the element of a living sword, or empty.
-export function duel(one, two, luck) {
+export function duel(one, two, luck, toTheDeath = false) {
   const sides = [one, two].map((who) => {
     const element = CIRCLE.findIndex((name) => who.sword?.startsWith(name));
     return { who, living: element >= 0, flow: element >= 0 ? element : CIRCLE.indexOf(luck.pick(CIRCLE)), momentum: 0, wounds: 0, surges: element >= 0 && luck.happens(CAN_SURGE) };
@@ -47,7 +48,7 @@ export function duel(one, two, luck) {
       worse.wounds++;
       worse.momentum = Math.max(0, worse.momentum - 1);
       const dies = worse.wounds >= DEADLY;
-      if (dies || luck.happens(0.05 * worse.wounds * (11 - worse.who.courage))) {
+      if (dies || (!toTheDeath && luck.happens(0.05 * worse.wounds * (11 - worse.who.courage)))) {
         return { winner: better.who.name, loser: worse.who.name, end: dies ? 'dies' : 'gives up', blows, wounds: better.wounds, turns };
       }
     }
