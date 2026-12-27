@@ -13,7 +13,7 @@ aliases: ["Belisond"]
 
 *“First across the bridge”*
 
-Belisond guards the shortest road through the crevices, so it is busy. But bandits hide there and big monsters hunt there, so almost everybody pays for knights.
+Belisond guards the shortest road through the crevices, so it is busy. But bandits hide there and [large animals](hunters-on-the-roads.md#in-the-crevices-a-group-is-loud) hunt there, so almost everybody pays for knights.
 
 - **The motto:** A knight tested the way before anybody else had to walk it. They still go first today, but only for people who pay. [Luctarond](luctarond.md) has the other half: both come from Sulvarun.
 - **The knights:** They go through the crevices with every group, and they really have to fight. Their armor gets new damage before the smiths can repair the old. The order is rich, but it always needs new knights.

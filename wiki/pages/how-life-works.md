@@ -80,9 +80,11 @@ Volcanic metals collect in the meat. It is worst near the volcanoes and in the a
 | --- | --- |
 | Grain, plants and flowers | Yes |
 | [Lamin](lamin.md) and the red shrimp ([Gambrosa](gambrosa.md), [Benibine](benibine.md)) | Yes. They live for a short time |
-| Plant eaters | No. A person becomes sick |
+| Plant eaters | No. A person becomes sick. A small piece of a young [Pascol](pascol.md) or a [Saltin](saltin.md) only gives stomach pain |
 | Hunters | No. A person dies |
 | Anything from the volcanoes, the ash waste and the crevices | No |
+
+In a hunger, farmers eat small pieces of plant eaters. A person who lives mostly from meat dies after some months.
 
 The very rich make meat safe with rare spices and a ground magical stone. This is only to show their wealth.
 
@@ -134,7 +136,7 @@ To have young, once a year, each kind goes to one meeting place for a few days. 
 
 ## Large hunters are rare
 
-This is the rule for hunters longer than two persons. They eat a lot at one time, then do not move much for many days. So they are rare, and many people never see one. The rare ones live long and have few young. Their number stays the same if each female has two young that become adults.
+This is the rule for hunters longer than two persons. They eat a lot at one time, then do not move much for many days. So they are rare, and many people never see one. But they [take people on the roads](hunters-on-the-roads.md). The rare ones live long and have few young. Their number stays the same if each female has two young that become adults.
 
 ## Light gravity
 

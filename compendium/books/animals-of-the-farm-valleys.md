@@ -10,6 +10,19 @@ The fields in the [farm valleys](the-lands.md#the-farm-valleys) are the largest 
 > "It eats the beetles, so it is a friend. It closes my throat, so it is not a friend."
 > — a farmer from near Ruvalda, about the Polvin
 
+## In the wild grass
+
+### Levren
+
+![A Levren runs at night](../pictures/13-animals/levren.jpg "right medium")
+
+*Long chaser · 1.5 persons high · Rare*
+
+It lives in the grass between the rivers, far from the villages. In the deep night it follows a person who walks alone. When the farmers kill too many [Pascol](animals-of-the-grass.md#pascol), it is hungry and comes to the road.
+
+- **Sign:** Steps behind you that never stop.
+- **What to do:** Walk in a group. If you are alone, keep warm and keep walking until dawn.
+
 ## Below the field
 
 ### Aratol

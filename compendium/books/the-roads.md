@@ -44,7 +44,7 @@ Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun
 
 Lorcal Shon has the name of a road, but it is only small paths. They go through the high land along the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 
-Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), and then down a river to a lake. Do not drink from the lake. The next sweet water is thirteen days away, at [Gadolz](neresol.md#gadolz).
+Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it, so caravans pay fighters in the towns. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), and then down a river to a lake. Do not drink from the lake. The next sweet water is thirteen days away, at [Gadolz](neresol.md#gadolz).
 
 Grancausse goes from river to river. So the way is longer than a bird flies, but you find water, bread and a bed. From [Ruvalda](neresol.md#ruvalda) to Zommar there is a second road, along the north rivers. It is a little longer, and it has no inn. If you meet a cart there, do not ask what is in it.
 
@@ -70,6 +70,8 @@ Footpaths join the villages with the nearest inn. No village stands on a large r
 
 ## Good advice
 
+- Do not walk alone. Wait at the gate until enough people go your way. [Something follows](animals-of-the-farm-valleys.md#levren) the last one.
+- Look well at the fighters whom you hire. Bandits wear the same armor.
 - Carry your own food.
 - Sell heavy things before the stairs, not after them.
 - In the farm valleys, an inn comes about once in each long day. On the path to [Porsenza](sorenai.md#porsenza), none comes at all.

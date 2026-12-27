@@ -1,6 +1,6 @@
 # Kinds of events
 
-What *can* happen in the living world: 115 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](rules.md) say what makes an event likely, and chance decides when it comes.
+What *can* happen in the living world: 117 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](rules.md) say what makes an event likely, and chance decides when it comes.
 
 The themes come from many fantasy books and games, and nothing is copied. [The research](https://github.com/chypriote/ordaren/blob/feature/project-thread-u09g72/wayfinder/research/events-of-the-world.md) names them.
 
@@ -151,6 +151,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | G13 ★ | A war kills the water | In a dry land, a well is the shortest way to win | Both sides leave. Nobody can live there | A white place on the map, and a road that must go around it | [Cadorle](../wiki/pages/cadorle.md) and [Gadolz](../wiki/pages/gadolz.md), or the dams of the mills in Varagne |
 | G14 ★ | People kill a dangerous animal, and lose the one that warned them | After a bad summer, they hunt the last heat hunters ([Caldorso](../wiki/pages/caldorso.md)). These ate the steam jumpers ([Vaporin](../wiki/pages/vaporin.md)), so there are too many now, and they leave the slopes in years without an eruption | After three false alarms, nobody leaves the house. The fourth one is true | A village under lava, and an old hunter who understands it | The [villages at the lava](../wiki/pages/neresol-the-villages.md) |
 | G15 ● | A fire eats a town of wood | One lamp, dry wind, low tide and no water near | They build it again in the same place, or somebody offers land for an oath | Wide lanes between the rows, and a guilty person who may be the wrong one | [Bostre](../wiki/pages/bostre.md) or another stilt town |
+| G16 ● | The hunters come to the road | After a bad harvest, farmers kill the [Pascol](../wiki/pages/pascol.md), so the [Levren](../wiki/pages/levren.md) has no prey and takes people | The town leaves the Pascol alone, or pays fighters to kill the Levren | Some years after a killed Levren, too many Pascol eat the harvest | The wild grass of the [farm valleys](../wiki/pages/the-wild-land-of-the-farm-valleys.md) |
 
 ### H. Roads, news and places in between
 
@@ -165,6 +166,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | H7 ★ | A change of prices starts a war | One city or one lord makes the price of bread, wood or stones, and the others cannot live with it | The price falls, the city falls, or somebody else makes the price now | A price that nobody dares to touch for a generation | [Solvano](../wiki/pages/solvano.md), which makes the price for the grain of [Durrive](../wiki/pages/durrive.md) |
 | H8 ● | People stop trusting a coin | The coins become thinner, and somebody says aloud who keeps the metal | People pay with grain, a ruler loses the seat, or a town takes the mine | Two prices for each thing, one for each metal | The Venross of [Permol](../wiki/pages/permol.md), whose ruler [keeps a part](../wiki/pages/people-of-the-first-day.md#private-secrets) |
 | H9 ● | Two trading houses ruin each other | One road, one kind of goods, and two proud families | Both have empty store houses, and a third house buys them. Or their children marry | A street of large houses with few lamps | The bourgeois of the [Neresol cities](../wiki/pages/neresol-the-cities.md) |
+| H10 ● | The guards of a caravan are the bandits | A [hired fighter](../wiki/pages/hunters-on-the-roads.md#hired-fighters) and a bandit look the same, and nobody asks at the gate | The caravan is lost, or one of the fighters warns it | A town where strangers find no work anymore, also the honest ones | A long road without a guard, such as [Grancausse](../wiki/pages/the-roads.md) |
 
 ### I. Clans, Sorenai and Olmiri
 
@@ -182,7 +184,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 
 ### J. Small events that make the others real
 
-They need no large cause. They stay in one place, and most are forgotten after a year. Examples: a wedding that both villages want to pay for, a judge who was wrong and says so, a champion who loses to a cook, twins who take turns as one guard, a well that is sweet again, a very old person whom three villages call their own, a bandit who brings the cart back. Most events should be of this kind, so that the large ones stand out.
+They need no large cause. They stay in one place, and most are forgotten after a year. Examples: a wedding that both villages want to pay for, a judge who was wrong and says so, a champion who loses to a cook, twins who take turns as one guard, a well that is sweet again, a very old person whom three villages call their own, a bandit who brings the cart back, a Levren that stays near a road until the inns are full of people who wait for a larger group. Most events should be of this kind, so that the large ones stand out.
 
 ## Once in many centuries
 
