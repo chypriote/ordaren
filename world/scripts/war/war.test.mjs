@@ -177,10 +177,12 @@ test('war 15: each pair of moves follows the rules of an exchange', () => {
   }
 });
 
-test('war 15: a surge takes 1 momentum from the enemy that it reaches, and is stronger in the stance of its sword', () => {
+test('war 15: a surge takes 1 momentum when it goes through, breaks a stance or meets a failed move, and is stronger in the stance of its sword', () => {
   const [blow, parry, quick] = [{ kind: 'strong', surge: true }, { kind: 'parry' }, { kind: 'quick' }];
   const [fire, water] = [{ stance: 1 }, { stance: 4 }];
   assert.ok(meets(water, parry, fire, blow).struck && !meets(water, { ...parry, surge: true }, fire, blow).struck && !meets(water, quick, fire, blow).struck);
+  // Two blows that meet, and a step, lose nothing. A move that fails does.
+  assert.ok(!meets(water, { kind: 'strong' }, water, blow).struck && !meets(water, { kind: 'step', caught: { surge: 0.1 } }, fire, blow).struck && meets(water, { kind: 'nothing' }, fire, blow).struck);
   assert.ok(meets(water, parry, { ...fire, own: 1 }, blow).hurt > meets(water, parry, { ...fire, own: 3 }, blow).hurt);
 });
 

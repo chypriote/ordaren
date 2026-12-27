@@ -19,7 +19,7 @@ aliases: ["Momentum economy"]
 | You step backward, or into the style that beats yours, without a blow | -2 |
 | You make a surge for attack | -2 |
 | You make a surge for defense | -1 |
-| A surge reaches you | -1 |
+| A surge goes through your parry, breaks your stance or meets your move that fails | -1 |
 
 The [rules of an exchange](rules-of-an-exchange.md) tell when each of these happens.
 

@@ -14,7 +14,7 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 ## Words
 
 - **Hit:** The blow lands on the body or the armor. On full plate, most hits only push, tire and dent. A hit **wounds** when it finds a gap.
-- **Touch:** A light hit. It never breaks a stance, but it can wound.
+- **Touch:** The beaten blow still arrives, with little force. It seldom wounds.
 - **Stopped:** The blow does not land. The fighter stays in the stance.
 - **Reach:** A strong blow reaches the enemy when nobody stops it. It hits, it meets another strong blow, it pushes a parry back, or it makes the enemy step away.
 
@@ -40,8 +40,9 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 A move fails when it comes too late or at the wrong moment. Beginners fail often, and a master fails about once in 100 moves.
 
 - The fighter does nothing in this exchange, stays in the stance and gains nothing. This is also true for a step.
-- The move of the enemy works as if nobody stood against it. A strong blow reaches: it moves on and gains 1. A quick blow hits, but it gains nothing. A parry has nothing to answer, so it gains nothing.
-- A surge that fails does not break out, so its momentum is not lost.
+- The move of the enemy works as if nobody stood against it. A strong blow reaches: it moves on and gains 1. A quick blow hits, but it gains nothing. A parry has nothing to answer, so it gains nothing. A step arrives.
+- A surge that fails does not break out, so its momentum is not lost. A clean step that fails costs nothing too.
+- When both moves fail, nothing happens.
 
 This is different from a strong blow that a quick blow stops. That one was at the right time, but the enemy was faster: the hit comes between the sign, such as the rising blade, and the moment when the weight falls forward.
 
@@ -58,39 +59,48 @@ A step takes the whole exchange. The enemy cannot stop it, so the fighter arrive
 
 | Move of the enemy against a step | What happens to the enemy |
 |---|---|
-| Strong blow or surge for attack | It reaches, also when it misses the body: it moves on and gains 1 |
+| Strong blow or surge for attack | It reaches, also when it misses the body: it moves on and gains 1. The fighter who steps loses nothing more than the cost of the step |
 | Quick blow | It hits or misses, stays and gains nothing |
 | Parry or surge for defense | It has nothing to stop. It stays and gains nothing, and the momentum of the surge is lost |
-| Another step | Both arrive |
+| Another step | Both arrive, and each one pays the own step |
 
 A clean step makes the stance new again, so a fighter who [stayed too long in one style](#too-long-in-one-style) is safe from the property of the sword. The other steps do not: that danger stays.
 
 ## Surges
 
-- **Cost of a surge for attack:** 2 momentum. It comes out of a strong blow.
-- **Cost of a surge for defense:** 1 momentum. It comes out of a parry.
-- **Before the exchange starts,** the fighter needs this momentum.
-- **After it:** The rules for the stance and for the gain of 1 are the same as for the normal blow or parry. The table shows the differences.
+- **Cost:** A surge for attack costs 2 momentum and comes out of a strong blow. A surge for defense costs 1 and comes out of a parry. The fighter needs this momentum before the exchange starts.
+- **Order:** First the fighter pays. Then the fighter gains 1, if the table says so, up to 10. At last, a surge of the enemy takes 1, down to 0.
 
-| Surge for attack against | What happens | Stances | Momentum |
+The numbers in the tables are the whole change of momentum in the exchange.
+
+| Surge for attack against | What happens | Attacker | The other one |
 |---|---|---|---|
-| A normal parry | It goes through, also when it feeds the parry | The surge moves on | The surge gains 1 |
-| A quick blow | The quick blow hits and stops it. But about 4 of 10 surges still break out and can wound | Both stay | Nobody gains |
-| A quick blow, and the surge beats its stance | It breaks the stance | The surge moves on | The surge gains 1 |
-| A normal strong blow, or a surge for attack | As for two strong blows. When both reach, both can be hit | As for two strong blows | As for two strong blows |
-| A surge for defense, and no stance beats or feeds the other | It is stopped, and the defense answers with a hit | Both stay | Nobody gains |
-| A surge for defense that it feeds | The same | Both stay | The defender gains 1 |
-| A surge for defense that it beats | It goes through and breaks the stance | The surge moves on | The surge gains 1 (proposal) |
-| A step | A clean step gets out of its way in three of four cases, and a forced one less often | The surge moves on | The surge gains 1 |
+| A normal parry of any school | It goes through | Moves on, -1 | Stays, -1 |
+| A quick blow | The quick blow hits and stops it. But about 4 of 10 surges still break out and can wound | Stays, -2 | Stays, 0 |
+| A quick blow whose stance it beats | It breaks the stance. The quick blow can still touch | Moves on, -1 | Stays, -1 |
+| A normal strong blow, and no stance beats the other | Both can be hit | Moves on, -1 | Moves on, +1 |
+| A normal strong blow whose stance it beats | It breaks the stance. The other blow can still touch | Moves on, -1 | Stays, -1 |
+| A normal strong blow that beats its stance | The surge is beaten, but it can still touch | Stays, -2 | Moves on, +1 |
+| A surge for attack, and no stance beats the other | Both can be hit | Moves on, -1 | Moves on, -1 |
+| A surge for attack whose stance it beats | It breaks the stance. The other surge can still touch | Moves on, -1 | Stays, -3 |
+| A surge for defense | It is stopped, and the defense answers with a hit | Stays, -2 | Stays, -1 |
+| A surge for defense that it feeds | The same | Stays, -2 | Stays, 0 |
+| A surge for defense whose stance it beats | It goes through and breaks the stance | Moves on, -1 (proposal) | Stays, -2 |
+| A step | A clean step gets out of its way in three of four cases, and another step less often | Moves on, -1 | Arrives, and pays only the step |
+| A move that fails | It hits | Moves on, -1 | Stays, -1 |
 
-| Surge for defense against | What happens | Stances | Momentum |
+| Surge for defense against | What happens | Defender | The other one |
 |---|---|---|---|
-| A quick blow | It stops the blow and answers with a hit | Both stay | The defender gains 1 |
-| A normal strong blow | It stops the blow, also when the blow beats the stance | Both stay | The defender gains 1 only when the blow feeds the defense |
-| A parry, a step or a move that fails | It has nothing to stop | The defender stays | Nobody gains |
+| A quick blow | The same as a normal parry: it stops the blow and answers with a light hit | Stays, 0 | Stays, 0 |
+| A normal strong blow | It stops the blow, also when the blow beats the stance. It does not hit back | Stays, -1 | Stays, 0 |
+| A normal strong blow that feeds it | The same | Stays, 0 | Stays, 0 |
+| A parry, a step, a surge for defense or a move that fails | It has nothing to stop | Stays, -1 | As if nobody stood there |
 
+So against a quick blow, a normal parry is better: it does the same and gains 1. A surge for defense is worth it when a surge comes, or a strong blow that beats the stance.
+
+- **In the stance of the own sword,** a surge wounds more often. This does not change who wins the clash.
+- **What a surge takes:** The other one loses 1 when the surge goes through a parry, breaks a stance or meets a move that fails. The wound does not matter for this. Two blows that meet, and a step, lose nothing.
 - **It does not always wound.** Most surges that reach the enemy wound, because plate does not stop them. A trained fighter can still turn away from the worst of it. What each surge does is on the page of its [school](the-five-schools.md).
-- **Who is reached by a surge** loses 1 momentum, but never goes below 0. A surge that a quick blow or a surge for defense stops takes nothing.
 - **Each surge tires the bearer a little.** This counts most in a long duel.
 - **So normal blows stay important.** They build up the momentum, a quick blow at the right moment stops a surge, and a stance that is wrong for the enemy makes each surge better.
 
@@ -98,8 +108,15 @@ A clean step makes the stance new again, so a fighter who [stayed too long in on
 
 Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The quick blow and the parry of metal give no sign, so nobody can see them come.
 
+1. Both fighters choose a move.
+2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange.
+3. Who sees the sign of the enemy can change the own move one time. It can be any move that the fighter can pay, also a step or a surge.
+4. When both see the sign of the other one, both answer the first choice, and nobody changes again.
+
 ## Too long in one style
 
-After ten exchanges in the same stance, a living sword turns on its bearer. Each further exchange there tires the bearer a little, until a strong blow moves on or a clean step makes the stance new. A dead sword or a normal one does not do this.
+A living sword turns on a bearer who stays too long. After ten exchanges without a strong blow that moves on or a clean step, each further exchange tires the bearer a little. Everything else counts as staying: quick blows, parries, blows that are stopped, moves that fail, and the other steps. The count begins at the start of the duel.
+
+A dead sword or a normal one does not do this. So two fighters without magic who only parry can stand there for a long time, and nobody wins until one of them attacks.
 
 All gains and costs of momentum together are on the page [Momentum economy](momentum-economy.md).
