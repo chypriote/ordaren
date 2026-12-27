@@ -204,7 +204,7 @@ Each is in general form, so it can become something new.
 - Let about three of four great victories leave **a scar**: a lost region, a hated treaty or a dead line.
 - Keep betrayal **personal**: a named person, a reason and a chance to refuse.
 - Use the "once" ideas once in many centuries. They lose their force when they repeat.
-- **Money** stands behind nine series, but your rule says that money is not a cause. Its epic forms still work: a rare good, a gift, a tax in a hunger year, a debt of honor.
+- **Money** stands behind nine series. It can be a cause in Ordaren too: Nico said on 27 December 2026 that a change of prices can start a war.
 - Your world also refuses living swords, orders with an element and cults of the great beasts. I took no pattern from those.
 
 ## 8. What the full pages add
