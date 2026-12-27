@@ -46,6 +46,8 @@ Each script decides one thing. You need Node.js.
 | `brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |
+| `magic.mjs` | What happens with wizards, schools of magic, old books and rooms, famous swords, and the first new great sword |
+| `beasts.mjs` | When a huge beast walks, what it destroys, who fights it, and when Domurdom goes to a different volcano |
 | `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
 | `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |

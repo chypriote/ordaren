@@ -112,7 +112,7 @@ function hunted(food, nest, luck, tell) {
 export function brigands(food, luck, tell) {
   const { orders, year, folk } = food;
   const held = Object.values(orders.all).flatMap(({ posts }) => posts);
-  const empty = [...new Set(orders.dead.map(({ place }) => place))].filter((place) => !held.includes(place) && !orders.nests.some((nest) => nest.place === place) && orders.watch?.place !== place && !(orders.burned[place] > year));
+  const empty = [...new Set([...orders.dead.map(({ place }) => place), ...food.beasts.ruins])].filter((place) => !held.includes(place) && !orders.nests.some((nest) => nest.place === place) && orders.watch?.place !== place && food.beasts.walks?.place !== place && !(orders.burned[place] > year));
   for (const place of empty) if (luck.happens(MOVE_IN)) {
     const nest = { place, name: `the brigands of ${place}`, since: year, raids: 0, many: Math.round(luck.near(80, 160)), who: newChief(food, luck, place) };
     orders.nests.push(nest);
