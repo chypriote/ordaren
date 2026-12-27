@@ -274,7 +274,9 @@ function stranger(food, order, luck) {
   return { what: 'a stranger joins', land: order.name, who: one.id, people, stays };
 }
 
+// A leader who collects white stones does not sell them.
 function sellStones(food, order, luck) {
+  if (order.collects && order.collects === leaderOf(food, order.name)?.id) return null;
   const rich = Object.values(food.orders.all).filter((one) => one !== order && one.coins > 100000);
   const many = Math.min(100, order.white);
   if (!rich.length || many < 50) return null;
