@@ -75,7 +75,7 @@ The numbers in the tables are the whole change of momentum in the exchange.
 
 | Surge for attack against | What happens | Attacker | The other one |
 |---|---|---|---|
-| A normal parry of any school | It goes through | Moves on, -1 | Stays, -1 |
+| A normal parry of any school | It goes through, and wounds equally often against each stance | Moves on, -1 | Stays, -1 |
 | A quick blow | The quick blow hits and stops it. But about 4 of 10 surges still break out and can wound | Stays, -2 | Stays, 0 |
 | A quick blow whose stance it beats | It breaks the stance. The quick blow can still touch | Moves on, -1 | Stays, -1 |
 | A normal strong blow, and no stance beats the other | Both can be hit | Moves on, -1 | Moves on, +1 |

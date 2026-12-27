@@ -61,7 +61,7 @@ export function meets(me, mine, enemy, comes) {
     'strong parry': comes.surge && !(mine.surge && wins) ? { hurt: mine.surge ? SURGE_FINDS.answer : 0, heavy: true } : feeds(me.stance, enemy.stance) && !mine.surge ? { hurt: FINDS.answer } : { reaches: true },
     'parry quick': { answers: true },
     'parry strong': mine.surge ? (loses && comes.surge ? broken : { answers: feeds(enemy.stance, me.stance) })
-      : loses ? broken : comes.surge ? { struck, hurt: SURGE_FINDS.parry, heavy: true } : feeds(enemy.stance, me.stance) ? { answers: true } : { pushed: true },
+      : comes.surge ? { struck, hurt: SURGE_FINDS.parry, heavy: true } : loses ? broken : feeds(enemy.stance, me.stance) ? { answers: true } : { pushed: true },
     'nothing quick': { hurt: FINDS.failed },
     'nothing strong': { struck, hurt: comes.surge ? SURGE_FINDS.parry : FINDS.failed, heavy: true },
     'strong nothing': { reaches: true },

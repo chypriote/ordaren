@@ -183,6 +183,8 @@ test('war 15: a surge takes 1 momentum when it goes through, breaks a stance or 
   assert.ok(meets(water, parry, fire, blow).struck && !meets(water, { ...parry, surge: true }, fire, blow).struck && !meets(water, quick, fire, blow).struck);
   // Two blows that meet, and a step, lose nothing. A move that fails does.
   assert.ok(!meets(water, { kind: 'strong' }, water, blow).struck && !meets(water, { kind: 'step', caught: { surge: 0.1 } }, fire, blow).struck && meets(water, { kind: 'nothing' }, fire, blow).struck);
+  // Water beats fire, and wood does not. The surge of water finds the gap behind the parry of fire as often as the surge of wood.
+  assert.equal(meets(fire, parry, water, blow).hurt, meets(fire, parry, { stance: 0 }, blow).hurt);
   assert.ok(meets(water, parry, { ...fire, own: 1 }, blow).hurt > meets(water, parry, { ...fire, own: 3 }, blow).hurt);
 });
 
