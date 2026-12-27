@@ -62,7 +62,7 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 - **Everybody parries well.** Good fighters stop almost all normal blows, and [full plate](what-fighters-wear.md) stops most of the others. A blow wounds only when it finds a gap.
 - **So people need surges.** A surge goes through a normal parry and through plate. Only a surge for defense stops it. The normal blows build up the [momentum](momentum-economy.md) for it.
 - **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one.
-- **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter (proposal).
+- **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter.
 
 ## Three kinds of sword
 
@@ -108,8 +108,8 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 - **Without training,** a fighter loses a part of the skill, but never all of it.
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
 - **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
-- **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap (proposal).
-- **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness (proposal).
+- **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap.
+- **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness.
 
 ## How a duelist breaks the dance
 
