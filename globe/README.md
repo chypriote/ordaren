@@ -106,4 +106,6 @@ Version 23 (2026-12-27): the arms of the owner above each place. No data changes
 
 Version 24 (2026-12-27): less crowded. The shields have no poles, and show only from about 3.5 times closer than the start, which is two presses of the plus button. The names of places show by the number of people, larger and brighter for large cities: from the start for cities from 7,000 people, after one press for places from 2,000 people, and after two presses for all others. TIER in globe.js holds the steps. `v13.py` now also gives each place its people `m` from `wiki/numbers/places.csv`, so run it again when these numbers change.
 
+Version 25 (2026-12-27): the shields one zoom step earlier. No data changes. They show from about 2 times closer than the start, which is one press of the plus button, and are 20 pixels high there. When there is no room beside a place, its name stands above its shield.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
