@@ -54,6 +54,8 @@ Each land gives its own kind of house:
 
 No two houses are the same. People add a side room, a yard wall or a new piece of roof over the years. A poor house has one room. A rich house is larger and has patterns, as on a rich robe. On the water it grows wide, because the stilts carry no second floor. The richest build with cut stone.
 
+The streets are beaten earth, also in a rich town. Stone lies only where heavy loads arrive: at a harbour on firm ground, at the ends of a bridge and in the yard of a castle. Near the Mere, you walk on planks where the ground is always wet. On the steep streets of Neresol, small lava stones keep the rain from washing the ground away.
+
 ## The four regions
 
 - [Tranelle](tranelle.md) lies around the Mere. Fishing families lead on the water, and dukes and counts rule on firm ground. The shore of [Mirova](mirova.md) in the south belongs to companies of fighters.

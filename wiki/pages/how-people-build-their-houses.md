@@ -2,7 +2,7 @@
 kind: section
 status: decided
 tags: [the-three-peoples]
-aliases: ["How people build their houses", "Houses"]
+aliases: ["How people build their houses", "Houses", "Streets"]
 ---
 
 # How people build their houses
@@ -40,3 +40,13 @@ The sizes are those of a normal house. On the coast of the Mere, a town has both
 - **Where the land sets a limit.** On the water, a rich house goes wide and not high. On thin soil and at the strongholds, it is only a little larger than the others.
 - **Where nobody has a rich house:** the villages of Neresol, Medrenne, Mirova, the steppe, the Olmiri and the Sorenai. There, people share, move or fight for everything they have.
 - **Cut stone** is for [castles](special-buildings.md#castle-of-a-lord), halls and the houses of the richest.
+
+## Streets
+
+The streets of the towns of the [Ondavan](ondavan.md) are beaten earth with cart tracks, in rich and in poor towns, because earth costs nothing. Only some places have something better:
+
+| Where | What lies on the ground | Why |
+| --- | --- | --- |
+| The loading place of a harbour on firm ground, the ends of a [bridge](special-buildings.md#bridge-of-a-city) and the yard of a [castle](special-buildings.md#castle-of-a-lord) | Stone | Heavy loads would break the ground |
+| Where the ground is always wet, as near the [Mere](the-mere.md) | Planks | Carts and feet would sink. A [harbour of the Mere](special-buildings.md#harbour-of-the-mere) is also a floor of planks |
+| Steep streets in [Neresol](neresol-the-cities.md) | Small lava stones | They lie around for free, and they stop the rain from washing the street away |

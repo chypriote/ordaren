@@ -10,6 +10,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | [Kinds of events](events.md) | The 118 kinds of events that can happen |
 | [Slow changes](slow-changes.md) | Which customs, laws and weapons can change, how fast, and what never comes |
 | [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
+| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, each with a page that shows it |
 
 The living world also reads two other places:
 
