@@ -4,45 +4,65 @@
 //   node world/war.mjs Lirost 40   the same, from another seed on
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { army, arrives, defence, protectorOf } from './army.mjs';
-import { battle } from './battle.mjs';
+import { army, arrives, defence, part, protectorOf, pullers, size } from './army.mjs';
+import { battle, compare } from './battle.mjs';
+import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { year } from './hold.mjs';
 import { firstDay, rate } from './lists.mjs';
 import { siege, supply } from './siege.mjs';
-import { compare, targets } from './target.mjs';
+import { targets } from './target.mjs';
 
 const VILLAGES = rate('Villages that change their owner after a won war');
 // An army storms the walls when it thinks that it is stronger. A weaker one waits outside, if it can close the town.
 const STORMS = 1.05;
 const YEARS = 30;
 
-const size = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
-
 export function war(who, holds, luck) {
   const aim = luck.pick(targets(who, holds).slice(0, 5), ({ wish }) => wish ** 2);
-  if (aim.villages) {
-    const fight = battle(army(who, aim.km), army(aim.town, aim.km), luck);
-    return { aim, how: 'field', fight, villages: VILLAGES, won: fight.winner === who };
-  }
-  const [comes, waits] = [arrives(who, aim.town, aim.km), defence(aim.town)];
-  if (compare(comes, waits) >= STORMS) {
-    const fight = battle(comes, waits, luck);
-    return { aim, how: 'storm', fight, won: fight.winner === who };
-  }
-  if (size(comes) * (1 - supply(aim.km)) > size(waits)) {
-    const camp = siege(comes, waits, aim.town, aim.km, luck);
-    return { aim, how: 'siege', camp, won: camp.falls };
-  }
-  return { aim, how: 'stays at home', won: false };
+  if (!aim.villages) return { aim, ...attack(arrives(who, aim.town, aim.km, holds), defence(aim.town), aim.town, aim.km, luck) };
+
+  const [comes, waits] = [army(who, aim.km), army(aim.town, aim.km)];
+  const duel = challenge(comes, waits, luck);
+  if (duel?.kept) return { aim, how: 'duel', duel, villages: VILLAGES, won: duel.winner === who };
+  const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
+  const won = fight.winner === who;
+  const first = { aim, how: 'field', duel, fight, villages: VILLAGES, won };
+  // A brave leader goes on to the town at once.
+  if (!won || !luck.happens(0.5 + 0.05 * (fight.sides[0].left.leader?.courage ?? 0))) return first;
+
+  // On the longer way, more people must pull carts. The guards wait there, with everybody who ran home.
+  const [winner, loser] = [who, aim.town].map((name) => fight.sides.find((side) => side.name === name).left);
+  const guards = army(aim.town, 0);
+  const share = (1 - pullers(2 * comes.days)) / (1 - pullers(comes.days));
+  const goesOn = { ...winner, days: 2 * comes.days, fighters: part(winner.fighters, share) };
+  const behindWalls = { ...loser, days: 0, carts: 0, walls: guards.walls, fighters: { ...loser.fighters, soldiers: guards.fighters.soldiers } };
+  return { ...first, then: attack(goesOn, behindWalls, aim.town, 2 * aim.km, luck) };
 }
+
+function attack(comes, waits, town, km, luck) {
+  // An army that is too weak for the walls and too small to close the town does not go there.
+  const how = compare(comes, waits) >= STORMS ? 'storm' : size(comes) * (1 - supply(km)) > size(waits) ? 'siege' : 'stays at home';
+  if (how === 'stays at home') return { how, won: false };
+  const duel = challenge(comes, waits, luck);
+  if (duel?.kept) return { how: 'duel', duel, won: duel.winner === comes.name };
+  if (how === 'siege') {
+    const camp = siege(comes, waits, town, km, luck);
+    return { how, duel, camp, won: camp.falls };
+  }
+  const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
+  return { how, duel, fight, won: fight.winner === comes.name };
+}
+
+// People fight with less hope for a leader who broke a promise.
+const afterBrokenPromise = (duel, ...sides) => sides.map((side) => (duel?.loser === side.name ? { ...side, hope: Math.max(1, side.hope - 3) } : side));
 
 const towns = firstDay('places');
 
 // How long the taken town obeys, at most 30 years.
-export function rule(aim, luck) {
+export function rule(aim, km, luck) {
   const people = +towns.find(({ place }) => place === aim.town).people;
-  let held = { km: aim.km, people, guard: Math.round(people * 0.03), loyalty: Math.min(4, defence(aim.town).loyalty), years: 0, byForce: true, wanted: protectorOf(aim.town) ? 6 : 2 };
+  let held = { km, people, guard: Math.round(people * 0.03), loyalty: Math.min(4, defence(aim.town).loyalty), years: 0, byForce: true, wanted: protectorOf(aim.town) ? 6 : 2 };
   while (held.years < YEARS) {
     held = year(held, luck);
     if (held.event !== 'obeys') return held;
@@ -50,18 +70,27 @@ export function rule(aim, luck) {
   return held;
 }
 
+const told = ({ duel, fight, camp }) => [
+  ...(duel ? [`The leaders let two people decide: ${duel.champions.join(' against ')}. After ${duel.fight.blows} ${duel.fight.blows > 1 ? 'blows' : 'blow'}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
+  ...(fight ? [`${fight.winner} wins after ${fight.hours} hours. Why: ${fight.why.join(', ')}.`, ...fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}.`), `${fight.loser} ${fight.ran ? 'runs' : 'leaves in order'}. Dead: ${fight.sides.map((side) => `${side.name} ${side.dead} of ${side.came}`).join(', ')}.`] : []),
+  ...(camp ? [{ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]] : []),
+];
+
 if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const [who, first = 1] = argv.slice(2);
   for (let seed = +first; seed < +first + 5; seed++) {
     const luck = chance(seed);
-    const { aim, how, fight, camp, villages, won } = war(who, [], luck);
-    const goes = villages ? `fights ${aim.town} for the villages between them` : `goes to ${aim.town}, ${aim.km} km away`;
-    const lines = [how === 'stays at home' ? `${who} wants ${aim.town}, but counts its fighters and stays at home.` : `${who} ${goes}${aim.hate >= 5 ? ', because of an old quarrel' : ''}.`];
-    if (fight) lines.push(`${fight.winner} wins after ${fight.hours} hours. Why: ${fight.why.join(', ')}.`, ...fight.turns.map((turn) => `${turn}.`), `${fight.loser} ${fight.ran ? 'runs' : 'leaves in order'}. Dead: ${fight.sides.map((side) => `${side.name} ${side.dead} of ${side.came}`).join(', ')}.`);
-    if (camp) lines.push({ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]);
-    if (won && villages) lines.push(`${villages} villages change their owner.`);
-    if (won && !villages) {
-      const { event, years, helpAfterDays } = rule(aim, luck);
+    const { aim, villages, then, ...start } = war(who, [], luck);
+    const quarrel = aim.hate >= 5 ? ', because of an old quarrel' : '';
+    const lines = [
+      start.how === 'stays at home' ? `${who} wants ${aim.town}, but counts its fighters and stays at home.`
+        : villages ? `${who} fights ${aim.town} for the villages between them${quarrel}.` : `${who} goes to ${aim.town}, ${aim.km} km away${quarrel}.`,
+      ...told(start),
+    ];
+    if (villages && start.won) lines.push(`${who} takes ${villages} villages.`);
+    if (then) lines.push(...(then.how === 'stays at home' ? [`The walls of ${aim.town} are too strong, so ${who} goes home.`] : [`${who} goes on to ${aim.town}.`, ...told(then)]));
+    if (villages ? then?.won : start.won) {
+      const { event, years, helpAfterDays } = rule(aim, villages ? 2 * aim.km : aim.km, luck);
       lines.push(event === 'obeys' ? `${aim.town} still obeys after ${YEARS} years.` : `In year ${years}, ${aim.town} ${event}. An army of ${who} can be there after ${helpAfterDays} days.`);
     }
     console.log(`${seed}. ${lines.join(' ')}\n`);

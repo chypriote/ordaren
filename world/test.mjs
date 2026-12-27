@@ -1,10 +1,12 @@
 // node --test world/test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { army, arrives, defence, distance, protectorOf } from './army.mjs';
+import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
+import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
 import { coalition } from './coalition.mjs';
+import { duel } from './duel.mjs';
 import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
 import { way } from './roads.mjs';
@@ -76,8 +78,10 @@ test('nobody attacks what already obeys', () => {
   assert.ok(targets('Foscar').every(({ town }) => protectorOf(town) !== 'Foscar'));
 });
 
-test('few people can land on an island', () => {
-  assert.ok(arrives('Ferrun', 'Lumera', 900).fighters.farmers < army('Ferrun', 900).fighters.farmers / 3);
+test('half of an army lands on an island when it pays, and less when the ruler is already strong', () => {
+  const lands = (holds) => size(arrives('Ferrun', 'Lumera', 900, holds)) / size(army('Ferrun', 900));
+  assert.ok(Math.abs(lands([]) - 0.5) < 0.01);
+  assert.ok(Math.abs(lands(['Tendelo', 'Malfan', 'Valmor']) - 0.3) < 0.01);
 });
 
 test('a siege ends with hunger, a traitor, the harvest or too few people', () => {
@@ -118,4 +122,25 @@ test('a beaten army brings a small part of its carts home, and more when more pe
   }
   const [few, most] = lost.filter(({ ran }) => ran).sort((one, two) => lives(one) - lives(two)).filter((_, i, all) => i === 0 || i === all.length - 1);
   assert.ok(few.saved < most.saved);
+});
+
+test('the better fighter wins more duels, and few of them end with a death', () => {
+  const good = { name: 'one', strength: 8, courage: 7, cleverness: 6, sword: 'water' }, weak = { name: 'two', strength: 5, courage: 5, cleverness: 5, sword: '' };
+  const ends = many.map((seed) => duel(good, weak, chance(seed)));
+  const won = ends.filter(({ winner }) => winner === 'one').length;
+  assert.ok(won > 700 && won < 990, `${won} of 1,000`);
+  assert.ok(ends.filter(({ end }) => end === 'dies').length < 500);
+});
+
+test('two people decide some wars, most of all between equal armies', () => {
+  const asks = (one, two) => many.filter((seed) => challenge(one, two, chance(seed))).length;
+  const [near, other] = halfway('Coflens', 'Narmay');
+  assert.ok(asks(near, other) > 50);
+  assert.ok(asks(near, other) > 3 * asks(army('Solvano', 570), defence('Ridouce')));
+});
+
+test('after a won fight for villages, the winner goes on to the town', () => {
+  const wars = many.slice(0, 200).map((seed) => war('Lirost', [], chance(seed))).filter(({ villages, fight, won }) => villages && fight && won);
+  const goesOn = wars.filter(({ then }) => then).length / wars.length;
+  assert.ok(goesOn > 0.5 && goesOn < 0.95, `${goesOn}`);
 });

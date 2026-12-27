@@ -3,7 +3,7 @@
 //   node world/siege.mjs Lirost Graddon
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { arrives, defence } from './army.mjs';
+import { arrives, defence, size } from './army.mjs';
 import { chance } from './chance.mjs';
 import { firstDay, rate } from './lists.mjs';
 import { PLACE, way } from './roads.mjs';
@@ -16,8 +16,6 @@ const UNTIL_HARVEST = 180;
 // Of 100 people in a full town, about 20 can fight. The other fighters came from the villages, and they eat too.
 const OWN_FIGHTERS = 0.2;
 
-const people = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
-
 // Carts must bring food to the camp all the time. This is the part of the army that pulls them.
 export function supply(km) {
   const days = 2 * km / CART_KM;
@@ -27,14 +25,15 @@ export function supply(km) {
 
 export function siege(attacker, defender, place, km, luck) {
   const town = places.find((row) => row.place === place);
-  const inside = people(defender);
-  let outside = people(attacker) * (1 - supply(km));
+  const inside = size(defender);
+  const camp = size(attacker) * (1 - supply(km));
+  let outside = camp;
   const guests = Math.max(0, inside - town.people * OWN_FIGHTERS);
   const store = town.food_store_in_days * town.people / (+town.people + guests);
   // Boats bring fish to a town on stilts, also when an army stands at the shore.
   const closed = PLACE[place].t !== 'stilt';
   const obey = defender.loyalty + defender.hope;
-  const end = (how, days) => ({ place, falls: how === 'hunger' || how === 'traitor', how, days, store: Math.round(store), dead: { attacker: Math.round(people(attacker) * (1 - supply(km)) - outside) } });
+  const end = (how, days) => ({ place, falls: how === 'hunger' || how === 'traitor', how, days, store: Math.round(store), dead: { attacker: Math.round(camp - outside) } });
 
   for (let days = STEP; ; days += STEP) {
     if (days > UNTIL_HARVEST) return end('harvest', days);

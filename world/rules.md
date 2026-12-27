@@ -103,8 +103,10 @@ Marriages between two peoples stay very rare.
 - **The easiest town comes first** ([target.mjs](target.mjs)). This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
 - **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
 - **A battle** ([battle.mjs](battle.mjs)). The number of fighters is only one part of it. Many people die, so it is hard to keep a war going.
+- **A duel instead of a battle** ([challenge.mjs](challenge.mjs)). Two leaders can let two people decide, most often when the armies are equal. Nobody else dies. The winner takes a living sword of the loser. A leader with little loyalty can break the promise, and then the own people fight with less hope.
+- **After a won battle for villages,** the winner often goes on to the town at once.
 - **A siege** ([siege.mjs](siege.mjs)). An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
-- **The islands of the [Mere](../wiki/pages/the-mere.md)** are hard to take, because the rafts belong to the sea people. Only few fighters can land.
+- **The islands of the [Mere](../wiki/pages/the-mere.md)** are hard to take, because the rafts belong to the sea people. An army that pays finds more places. The sea people take no money from a ruler who already holds several towns.
 - **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
 - **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters.
 - **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops.

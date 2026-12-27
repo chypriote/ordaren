@@ -3,7 +3,7 @@
 //   node world/coalition.mjs Coflens Narmay Lirost Boccalt Bonripos
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { arrives, distance, join } from './army.mjs';
+import { arrives, distance, join, part, size } from './army.mjs';
 import { grudge } from './target.mjs';
 
 const STAYS_AT_HOME = 0.25;
@@ -22,9 +22,9 @@ export function coalition(lords, ruler, where, { wars = 0, years = 0 } = {}) {
     const wants = will({ wars, years, km, hate: grudge(lord, ruler), danger: distance(lord, ruler) < 1500 });
     return { lord, km, will: +wants.toFixed(3), comes: wants >= STAYS_AT_HOME };
   });
-  const armies = members.filter(({ comes }) => comes).map(({ lord, km, will: part }) => {
+  const armies = members.filter(({ comes }) => comes).map(({ lord, km, will: share }) => {
     const whole = arrives(lord, where, km);
-    return { ...whole, fighters: Object.fromEntries(Object.entries(whole.fighters).map(([kind, n]) => [kind, Math.round(n * part)])) };
+    return { ...whole, fighters: part(whole.fighters, share) };
   });
   return { members, army: armies.length ? join('the coalition', armies) : null };
 }
@@ -33,7 +33,7 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const [ruler, ...lords] = argv.slice(2);
   for (const wars of [0, 1, 2, 3, 4]) {
     const { members, army: all } = coalition(lords, ruler, ruler, { wars, years: wars * 4 });
-    const comes = all ? Object.values(all.fighters).reduce((sum, n) => sum + n, 0) : 0;
-    console.log(`After ${wars} wars: ${comes} fighters. ${members.map(({ lord, will: part, comes: yes }) => `${lord} ${yes ? part : 'stays at home'}`).join(', ')}`);
+    const comes = all ? size(all) : 0;
+    console.log(`After ${wars} wars: ${comes} fighters. ${members.map(({ lord, will: share, comes: yes }) => `${lord} ${yes ? share : 'stays at home'}`).join(', ')}`);
   }
 }

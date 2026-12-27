@@ -25,6 +25,8 @@ Each script decides one thing. You need Node.js.
 | `army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `battle.mjs` | Who wins a battle, who dies, who is caught, and why |
+| `duel.mjs` | Who wins a duel, blow by blow, with the [rules of the five schools](../wiki/pages/from-the-circle-to-the-fight.md) |
+| `challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
 | `siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `hold.mjs` | If a town that was taken still obeys, year by year |
 | `coalition.mjs` | Which lords stand together against a ruler, and with how many people |
@@ -39,6 +41,7 @@ node world/battle.mjs Ferrun Foscar          Ferrun attacks Foscar, which stands
 node world/battle.mjs Ferrun Foscar field    they meet halfway, on open land
 node world/battle.mjs Ferrun Foscar field 7  the same, with another seed
 node world/target.mjs Coflens                the six best aims of Coflens
+node world/duel.mjs Orora Carisa             a duel of two people of the first day
 node world/siege.mjs Lirost Graddon          how 1,000 sieges end
 node world/coalition.mjs Coflens Narmay Lirost Boccalt    who comes against Coflens, war after war
 node world/war.mjs Lirost                    five wars that Lirost could start on the first day

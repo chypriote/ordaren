@@ -5,7 +5,7 @@
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { army, arrives, defence, protectorOf, seatOf } from './army.mjs';
-import { product, strength } from './battle.mjs';
+import { compare } from './battle.mjs';
 import { firstDay } from './lists.mjs';
 import { PLACE, way } from './roads.mjs';
 
@@ -30,9 +30,6 @@ export function grudge(one, two) {
 // Two lords with an old quarrel also meet halfway, and fight for the villages between them. No town changes its ruler then.
 const OLD_QUARREL = 5;
 
-// How much stronger one side is. 1 is equal, 2 is two times as strong.
-export const compare = (one, two) => product(strength(one)) / product(strength(two));
-
 function rate(aim) {
   const odds = aim.ratio ** 3 / (1 + aim.ratio ** 3);
   const wish = odds * (1 + 4 * (aim.hate / 10) ** 3) * 0.5 ** (aim.km / 20 / DAYS_THAT_HALVE_THE_WISH) * A_TOWN_ON_THE_WAY ** aim.onTheWay.length;
@@ -46,7 +43,7 @@ export function targets(who, holds = []) {
   const homes = [seat, ...holds, ...towns.filter((town) => protectorOf(town) === who)];
   const forTowns = towns.filter((town) => !homes.includes(town)).map((town) => {
     const { km, through } = homes.map((home) => way(home, town)).reduce((best, one) => (one.km < best.km ? one : best));
-    const comes = arrives(who, town, km);
+    const comes = arrives(who, town, km, holds);
     const ratio = compare(comes, defence(town));
     const hate = Math.max(grudge(who, town), grudge(who, protectorOf(town)));
     const onTheWay = through.filter((place) => towns.includes(place) && !homes.includes(place));
