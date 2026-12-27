@@ -9,7 +9,7 @@ aliases: ["How people build their houses", "Houses"]
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-The ground, the rain and the wood that people can get decide what a house is. Each land has one kind of house. A town does not get its own. The page [The houses of each land](the-houses-of-each-land.md) has the five common plans of each kind. Castles, strongholds, inns and schools are on the page [Special buildings](special-buildings.md).
+The ground, the rain and the wood that people can get decide what a house is. Each land has one kind of house. A town does not get its own. The page [The houses of each land](the-houses-of-each-land.md) has the five common plans of each kind. Castles, strongholds, inns, schools and harbours are on the page [Special buildings](special-buildings.md).
 
 ## Land by land
 
