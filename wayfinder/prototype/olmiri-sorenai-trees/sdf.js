@@ -1,0 +1,34 @@
+// PROTOTYPE, throwaway. Soft bodies: a distance function becomes a mesh, with bones if it has some. From the test of the beasts.
+import*as T from'./three.min.js';
+export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+export const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
+export const smax=(a,b,k)=>-smin(-a,-b,k);
+export const ell=(x,y,z,cx,cy,cz,a,b,c)=>{x-=cx;y-=cy;z-=cz;const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return k*(k-1)/(g||1e-6)};
+export const cap=(x,y,z,A,B,r,s,f)=>{const bx=B[0]-A[0],by=B[1]-A[1],bz=B[2]-A[2],px=x-A[0],py=y-A[1],pz=z-A[2];let t=(px*bx+py*by+pz*bz)/(bx*bx+by*by+bz*bz||1);t=t<0?0:t>1?1:t;return Math.hypot(px-bx*t,py-by*t,pz-bz*t)-(r+(s-r)*t+(f?f(t):0))};
+const h3=(x,y,z)=>{let n=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,2147483647-61);n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967295};
+export const noise=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);x-=i;y-=j;z-=k;x=x*x*(3-2*x);y=y*y*(3-2*y);z=z*z*(3-2*z);const l=(a,b,t)=>a+(b-a)*t;return l(l(l(h3(i,j,k),h3(i+1,j,k),x),l(h3(i,j+1,k),h3(i+1,j+1,k),x),y),l(l(h3(i,j,k+1),h3(i+1,j,k+1),x),l(h3(i,j+1,k+1),h3(i+1,j+1,k+1),x),y),z)};
+// Many capsules, fast: a grid of boxes tells which ones are near. caps: [A, B, radius at A, radius at B]
+export function field(caps,k,G,pad){const m=new Map,key=(a,b,c)=>(a+512)+(b+512)*1024+(c+512)*1048576;for(const c of caps){const r=Math.max(c[2],c[3])+pad,lo=[0,1,2].map(i=>Math.floor((Math.min(c[0][i],c[1][i])-r)/G)),hi=[0,1,2].map(i=>Math.floor((Math.max(c[0][i],c[1][i])+r)/G));for(let a=lo[0];a<=hi[0];a++)for(let b=lo[1];b<=hi[1];b++)for(let e=lo[2];e<=hi[2];e++){const q=key(a,b,e);let l=m.get(q);if(!l)m.set(q,l=[]);l.push(c)}}
+  return(x,y,z)=>{const l=m.get(key(Math.floor(x/G),Math.floor(y/G),Math.floor(z/G)));if(!l)return pad;let d=pad;for(const c of l)d=smin(d,cap(x,y,z,c[0],c[1],c[2],c[3]),k);return d}}
+// w(x,y,z) gives [[bone, weight] up to 4]
+export function meshOf({sdf,box:[x0,y0,z0,x1,y1,z1],cell,w,color,ao=1}){
+  const c=cell,B=4,nx=Math.ceil((x1-x0)/c/B)*B,ny=Math.ceil((y1-y0)/c/B)*B,nz=Math.ceil((z1-z0)/c/B)*B,X=nx+1,Y=ny+1,D=new Float32Array(X*Y*(nz+1)).fill(1e9),id=(i,j,k)=>i+X*(j+Y*k),live=[];
+  for(let k=0;k<nz;k+=B)for(let j=0;j<ny;j+=B)for(let i=0;i<nx;i+=B){if(Math.abs(sdf(x0+(i+2)*c,y0+(j+2)*c,z0+(k+2)*c))>c*5.5)continue;live.push(i,j,k);for(let n=0;n<=B;n++)for(let m=0;m<=B;m++)for(let l=0;l<=B;l++){const q=id(i+l,j+m,k+n);if(D[q]>1e8)D[q]=sdf(x0+(i+l)*c,y0+(j+m)*c,z0+(k+n)*c)}}
+  const at=new Map,P=[],F=[],E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],d=new Float64Array(8);
+  for(let b=0;b<live.length;b+=3)for(let n=0;n<B;n++)for(let m=0;m<B;m++)for(let l=0;l<B;l++){const i=live[b]+l,j=live[b+1]+m,k=live[b+2]+n;let s=0;for(let q=0;q<8;q++){d[q]=D[id(i+(q&1),j+(q>>1&1),k+(q>>2))];if(d[q]<0)s++}if(!s||s==8)continue;let x=0,y=0,z=0,v=0;for(const[a,e]of E)if(d[a]<0!=d[e]<0){const t=d[a]/(d[a]-d[e]);x+=(a&1)+((e&1)-(a&1))*t;y+=(a>>1&1)+((e>>1&1)-(a>>1&1))*t;z+=(a>>2)+((e>>2)-(a>>2))*t;v++}at.set(id(i,j,k),P.length/3);P.push(x0+(i+x/v)*c,y0+(j+y/v)*c,z0+(k+z/v)*c)}
+  const quad=(a,b,e,f,s)=>{a=at.get(a);b=at.get(b);e=at.get(e);f=at.get(f);if(a===undefined||b===undefined||e===undefined||f===undefined)return;s?F.push(a,b,e,a,e,f):F.push(a,e,b,a,f,e)};
+  for(const q of at.keys()){const a=D[q];for(const[e,u,v]of[[1,X,X*Y],[X,X*Y,1],[X*Y,1,X]]){const b=D[q+e];if(a<0!=b<0&&b<1e8)quad(q,q-u,q-u-v,q-v,a<0)}}
+  const N=P.length/3,no=new Float32Array(N*3),co=new Float32Array(N*3),e=c*.6,C=new T.Color,si=w&&new Uint16Array(N*4),sw=w&&new Float32Array(N*4);
+  for(let i=0;i<N;i++){const x=P[i*3],y=P[i*3+1],z=P[i*3+2];let a=sdf(x+e,y,z)-sdf(x-e,y,z),b=sdf(x,y+e,z)-sdf(x,y-e,z),g=sdf(x,y,z+e)-sdf(x,y,z-e),L=Math.hypot(a,b,g)||1;a/=L;b/=L;g/=L;no[i*3]=a;no[i*3+1]=b;no[i*3+2]=g;
+    let o=0;for(let q=1;q<5;q++){const h=q*q*c*1.6;o+=(h-Math.max(0,sdf(x+a*h,y+b*h,z+g*h)))/h/q}o=Math.max(.12,1-o*.42*ao);
+    C.set(color(x,y,z,a,b,g));co[i*3]=C.r*o;co[i*3+1]=C.g*o;co[i*3+2]=C.b*o;if(w)w(x,y,z).forEach((q,n)=>{si[i*4+n]=q[0];sw[i*4+n]=q[1]})}
+  const Q=new T.BufferGeometry;Q.setAttribute('position',new T.Float32BufferAttribute(P,3));Q.setAttribute('rest',new T.Float32BufferAttribute(P,3));Q.setAttribute('normal',new T.BufferAttribute(no,3));Q.setAttribute('color',new T.BufferAttribute(co,3));if(w){Q.setAttribute('skinIndex',new T.BufferAttribute(si,4));Q.setAttribute('skinWeight',new T.BufferAttribute(sw,4))}Q.setIndex(F);return Q}
+// Small parts in one mesh. w: a bone number, a function, or nothing.
+export class Soup{constructor(){this.p=[];this.n=[];this.c=[];this.r=[];this.i=[];this.w=[]}
+  add(g,col,M,w){g=g.clone();if(M)g.applyMatrix4(M);if(g.index)g=g.toNonIndexed();const a=g.attributes.position,b=g.attributes.normal,k=g.attributes.shade,c=new T.Color;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),e=k?k.getX(i):1;this.p.push(x,y,z);this.n.push(b.getX(i),b.getY(i),b.getZ(i));c.set(typeof col=='function'?col(x,y,z):col);this.c.push(c.r*e,c.g*e,c.b*e);if(w!==undefined){const l=typeof w=='function'?w(x,y,z):[[w,1]];for(let q=0;q<4;q++){this.i.push(l[q]?l[q][0]:0);this.w.push(l[q]?l[q][1]:0)}}}return this}
+  geo(){const g=new T.BufferGeometry;for(const[k,v,n]of[['position',this.p,3],['rest',this.p,3],['normal',this.n,3],['color',this.c,3],['skinWeight',this.w,4]])if(v.length)g.setAttribute(k,new T.Float32BufferAttribute(v,n));if(this.i.length)g.setAttribute('skinIndex',new T.Uint16BufferAttribute(this.i,4));return g}}
+export const Yx=V(0,1,0);
+// Y goes from a to b, Z looks to h.
+const _x=V(),_y=V(),_z=V();export function frame(a,b,h,M=new T.Matrix4,sy=1){_y.subVectors(b,a).normalize();_x.crossVectors(_y,h);if(_x.lengthSq()<1e-8)_x.set(1,0,0);_x.normalize();_z.crossVectors(_x,_y);M.makeBasis(_x,_y,_z);const e=M.elements;e[4]*=sy;e[5]*=sy;e[6]*=sy;return M.setPosition(a)}
+export const look=(p,n,down,s=1)=>{const y=down.clone().addScaledVector(n,-down.dot(n)).normalize().negate(),x=V().crossVectors(y,n);return new T.Matrix4().makeBasis(x,y,n.clone()).scale(typeof s=='number'?V(s,s,s):s).setPosition(p)};
+export function tube(pts,rad,seg=8,shadeF){const c=pts.length<3?new T.LineCurve3(pts[0],pts[1]):new T.CatmullRomCurve3(pts),n=Math.max(2,(pts.length-1)*(pts.length<3?1:3)),f=c.computeFrenetFrames(n,false),p=[],q=[],ix=[];for(let j=0;j<=n;j++){const t=j/n,o=c.getPoint(t),r=rad(t);for(let i=0;i<=seg;i++){const a=i/seg*6.2832,u=f.normals[j].clone().multiplyScalar(Math.cos(a)).addScaledVector(f.binormals[j],Math.sin(a));q.push(u.x,u.y,u.z);p.push(o.x+u.x*r,o.y+u.y*r,o.z+u.z*r)}}for(let j=0;j<n;j++)for(let i=0;i<seg;i++){const a=j*(seg+1)+i,b=a+seg+1;ix.push(a,a+1,b,a+1,b+1,b)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(q,3));g.setIndex(ix);return g}
