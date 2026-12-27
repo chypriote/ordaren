@@ -1,10 +1,16 @@
 // node --test world/test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { army, distance } from './army.mjs';
+import { army, arrives, defence, distance, protectorOf } from './army.mjs';
 import { battle } from './battle.mjs';
 import { chance } from './chance.mjs';
+import { coalition } from './coalition.mjs';
+import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
+import { way } from './roads.mjs';
+import { siege } from './siege.mjs';
+import { targets } from './target.mjs';
+import { war } from './war.mjs';
 
 const many = Array.from({ length: 1000 }, (_, i) => i + 1);
 const halfway = (one, two) => [one, two].map((name) => army(name, distance(one, two) / 2));
@@ -51,4 +57,53 @@ test('nobody who has fallen leads or fights on', () => {
     }
     if (leader && leader.fate !== 'dies') assert.ok(!sides.some(({ fallen }) => fallen.includes(leader.name)));
   }
+});
+
+test('roads meet at a fork, and nobody walks through a grove', () => {
+  assert.equal(way('Donselva', 'Montrem').km, 410);
+  assert.ok(way('Valmor', 'Attenport').km > 10000);
+  assert.deepEqual(way('Solvano', 'Quires').through, ['Ridouce']);
+  assert.ok(way('Donselva', 'Vassarn').through.every((place) => place !== 'Pluvisem'));
+});
+
+test('the great quarrels of the first day come first', () => {
+  for (const [who, other] of [['Ferrun', 'Foscar'], ['Coflens', 'Narmay'], ['Lirost', 'Graddon'], ['Solvano', 'Ridouce'], ['Severast', 'Passavent']]) assert.equal(targets(who)[0].town, other);
+});
+
+test('nobody attacks what already obeys', () => {
+  const first = targets('Solvano', ['Ridouce', 'Quires']);
+  assert.ok(first.every(({ town }) => !['Solvano', 'Ridouce', 'Quires'].includes(town)));
+  assert.ok(targets('Foscar').every(({ town }) => protectorOf(town) !== 'Foscar'));
+});
+
+test('few people can land on an island', () => {
+  assert.ok(arrives('Ferrun', 'Lumera', 900).fighters.farmers < army('Ferrun', 900).fighters.farmers / 3);
+});
+
+test('a siege ends with hunger, a traitor, the harvest or too few people', () => {
+  const ends = (who, place) => many.map((seed) => siege(arrives(who, place, way(who, place).km), defence(place), place, way(who, place).km, chance(seed)));
+  const near = ends('Lirost', 'Graddon');
+  assert.ok(near.every(({ how }) => ['hunger', 'traitor', 'too few'].includes(how)));
+  assert.ok(ends('Solvano', 'Ridouce').filter(({ how }) => how === 'harvest').length > 800);
+});
+
+test('a far town is harder to rule, but not always lost', () => {
+  const held = { km: 300, people: 3000, guard: 90, loyalty: 5, years: 0, byForce: true, wanted: 0 };
+  assert.ok(risk({ ...held, km: 3000 }) > 2 * risk(held));
+  assert.ok(risk({ ...held, byForce: false }) < risk(held));
+  assert.ok(risk({ ...held, wanted: 9 }) > risk(held));
+  const obeys = many.filter((seed) => { const luck = chance(seed); let town = { ...held, km: 3000 }; do town = year(town, luck); while (town.event === 'obeys' && town.years < 10); return town.event === 'obeys'; });
+  assert.ok(obeys.length > 100 && obeys.length < 700, `${obeys.length} of 1,000`);
+});
+
+test('each war makes a coalition smaller, and the far lords leave first', () => {
+  const lords = ['Narmay', 'Lirost', 'Boccalt'];
+  const size = (wars) => Object.values(coalition(lords, 'Coflens', 'Coflens', { wars }).army?.fighters ?? {}).reduce((all, n) => all + n, 0);
+  assert.ok(size(0) > size(1) && size(1) > size(2));
+  const { members } = coalition(lords, 'Coflens', 'Coflens', { wars: 2 });
+  assert.equal(members.find(({ comes }) => comes).lord, 'Narmay');
+});
+
+test('the same seed gives the same war', () => {
+  for (const seed of [1, 2, 3]) assert.deepEqual(war('Lirost', [], chance(seed)), war('Lirost', [], chance(seed)));
 });

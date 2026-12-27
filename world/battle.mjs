@@ -26,7 +26,7 @@ const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0)
 const times = (fighters, part) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * part(kind)]));
 
 // Each reason why a side is strong, as a factor. 1 is normal.
-function strength(side) {
+export function strength(side) {
   const worth = Object.entries(side.fighters).reduce((all, [kind, n]) => all + n * WORTH[kind], 0);
   const people = Math.max(1, sum(side.fighters));
   return {
@@ -38,7 +38,7 @@ function strength(side) {
     'fresh legs': 1 - 0.25 * Math.min(1, side.days / 60),
   };
 }
-const product = (factors) => Object.values(factors).reduce((all, factor) => all * factor, 1);
+export const product = (factors) => Object.values(factors).reduce((all, factor) => all * factor, 1);
 
 // How much a side can bear before it runs. 1 is normal.
 const courage = (side) => 0.4 + 0.04 * (side.leader?.courage ?? 2) + 0.04 * side.loyalty + 0.04 * side.hope;
@@ -91,7 +91,7 @@ function hit(side, power) {
 // Two people with a living sword look for each other. Everybody else steps back and watches.
 function duel(a, d, luck) {
   if (!a.bearers.length || !d.bearers.length || !luck.happens(0.15)) return;
-  const pair = [a, d].map((side) => ({ side, who: side.bearers[Math.floor(luck.near(0, 0.999) * side.bearers.length)] }));
+  const pair = [a, d].map((side) => ({ side, who: luck.pick(side.bearers) }));
   const skill = ({ who }) => (who.strength + who.courage + who.cleverness) * luck.near(0.5, 1.5);
   const [best, other] = skill(pair[0]) >= skill(pair[1]) ? pair : [pair[1], pair[0]];
   other.side.fighters.swords = Math.max(0, other.side.fighters.swords - 1);

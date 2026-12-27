@@ -1,6 +1,6 @@
 // Says who comes to a battle: the fighters, leader and stats of a place or an order on the first day, from the lists of the wiki.
-import { kilometers, positionOf } from '../names/regions.mjs';
 import { firstDay, rate } from './lists.mjs';
+import { PLACE, way } from './roads.mjs';
 
 const places = firstDay('places');
 const orders = firstDay('orders');
@@ -13,8 +13,8 @@ const CARRIES = EATS * rate('Food that a fighter carries');
 const FIGHTERS_FOR_A_CART = 50 / rate('Carts with weapons, tents and tools');
 
 const SEATS = Object.fromEntries(people.filter(({ role }) => role.startsWith('Leader of ')).map(({ group, lives_in }) => [group, lives_in]));
-const seatOf = (name) => (orders.some(({ order }) => order === name) ? SEATS[name] : name);
-export const distance = (one, two) => kilometers(positionOf(seatOf(one)), positionOf(seatOf(two)));
+export const seatOf = (name) => (orders.some(({ order }) => order === name) ? SEATS[name] : name);
+export const distance = (one, two) => way(seatOf(one), seatOf(two)).km;
 
 // km is the way that the army walks. At 0, it fights at home, behind its walls.
 // The part of an army that pulls the carts, when it walks so many days and comes back. After about 160 days it is everybody:
@@ -52,3 +52,45 @@ export function army(name, km) {
   };
 }
 const person = ({ name, courage, cleverness, strength }) => ({ name, courage: +courage, cleverness: +cleverness, strength: +strength });
+
+// The rafts belong to the people of the islands. An army that wants to land there finds place for so many of its people.
+const ON_RAFTS = 0.3;
+
+// The army that arrives at a place. It fights for its own home behind the walls.
+export function arrives(name, place, km) {
+  const whole = army(name, km);
+  if (!PLACE[place].k.includes('on an island') || seatOf(name) === place) return whole;
+  return { ...whole, carts: 0, fighters: Object.fromEntries(Object.entries(whole.fighters).map(([kind, n]) => [kind, Math.round(n * ON_RAFTS)])) };
+}
+
+// Several armies under one banner. The leader of the largest one leads all.
+export function join(name, armies) {
+  const size = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
+  const all = armies.reduce((sum, one) => sum + size(one), 0);
+  const middle = (what) => armies.reduce((sum, one) => sum + one[what] * size(one), 0) / all;
+  const total = (what) => armies.reduce((sum, one) => sum + (one.fighters[what] ?? 0), 0);
+  return {
+    name,
+    fighters: Object.fromEntries(['farmers', 'soldiers', 'knights', 'swords'].map((kind) => [kind, total(kind)])),
+    days: middle('days'), training: middle('training'), loyalty: middle('loyalty'), hope: middle('hope'),
+    carts: armies.reduce((sum, { carts }) => sum + carts, 0),
+    bearers: armies.flatMap(({ bearers }) => bearers),
+    leader: armies.toSorted((one, two) => size(two) - size(one)).find(({ leader }) => leader)?.leader,
+    walls: Math.max(...armies.map(({ walls }) => walls)),
+  };
+}
+
+// The order that holds a place or an outpost, or the lord who promised to protect it.
+export function protectorOf(place) {
+  const lord = people.find(({ promised }) => promised.split('; ').some((promise) => promise.startsWith('To protect ') && promise.includes(place)));
+  const post = PLACE[place]?.t === 'post' && people.find(({ lives_in, sword }) => lives_in === place && sword);
+  return PLACE[place]?.o || post?.group || lord?.group;
+}
+
+// Everybody who stands behind the walls of a place: its own people, and the ones who come to help.
+export function defence(place) {
+  const protector = protectorOf(place);
+  if (!protector) return army(place, 0);
+  if (seatOf(protector) === place) return army(protector, 0);
+  return join(place, [army(place, 0), army(protector, distance(protector, place))]);
+}
