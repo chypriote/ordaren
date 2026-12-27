@@ -32,4 +32,5 @@
 - [How people build their houses](../pages/how-people-build-their-houses.md)
 - [The houses of each land](../pages/the-houses-of-each-land.md)
 - [Special buildings](../pages/special-buildings.md)
+- [Buildings and walls of the towns](../pages/buildings-and-walls-of-the-towns.md)
 - [Crime and punishment](../pages/crime-and-punishment.md)

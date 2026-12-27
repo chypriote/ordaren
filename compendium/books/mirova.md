@@ -52,7 +52,7 @@ Outlaws with the best rafts, on the south-west shore. No other company wanted th
 
 ### Ovarim
 
-A city around an old harbour, with a well of sweet water. The people fish, dry salt and trade. Fighters who tried to kill each other last month sit at the same fire here. Nobody rules the town, and nobody tries to take it, because everybody must sleep somewhere.
+A city on two long stone quays, with a well of sweet water. They were a harbour before the sea went away. The stairs still go down, but only to dry salt. The people fish, dry salt and trade. Fighters who tried to kill each other last month sit at the same fire here. Nobody rules the town, and nobody tries to take it, because everybody must sleep somewhere.
 
 ### Piassut
 

@@ -47,19 +47,19 @@ In the evening, the market is open, with oil lamps in cages. In the deep night t
 
 ![The arms of Bandur](../pictures/06-the-places/bandur.webp "left small")
 
-The first settlers who crossed the volcano pass found good soil here, at the edge of the old lava. Most people farm. The bakers make two kinds of bread. One is for the caravans, and it is so hard that you can sit on it.
+The first settlers who crossed the volcano pass found good soil here, at the edge of the old lava. Most people farm. The bakers share one long house, and its chimneys smoke through the night. They make two kinds of bread. One is for the caravans, and it is so hard that you can sit on it.
 
 ### Zommar
 
 ![The arms of Zommar](../pictures/06-the-places/zommar.webp "right small")
 
-All roads from the eastern valleys meet here, and all loads change backs. The store houses are as long as streets. Most people farm or work for the caravans.
+All roads from the eastern valleys meet here, and all loads change backs. The grain stores are round towers with roofs of tiles, because a round wall holds best when the ground shakes. Most people farm or work for the caravans.
 
 ### Galzot
 
 ![The arms of Galzot](../pictures/06-the-places/galzot.webp "left small")
 
-A farm city on lava that has been cold for a very long time. The black ground holds small drops of Moltren, the blue metal of the money. The water comes warm out of the wells.
+A farm city on lava that has been cold for a very long time. The black ground holds small drops of Moltren, the blue metal of the money. People melt it in a round house with one door, and you do not go in. The water comes warm out of the wells.
 
 ### Bangald
 
@@ -73,7 +73,7 @@ The last wells before the paved road over the black lava. The people sell water,
 
 ### Vorbort
 
-Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders did not want to pay the toll two times, so they built their stores outside. A town grew around them.
+Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders did not want to pay the toll two times, so they built their stores outside, with high walls and no windows. A town grew around them.
 
 ## In the eastern valleys
 
@@ -81,13 +81,13 @@ Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders di
 
 ![The arms of Girest](../pictures/06-the-places/girest.webp "right small")
 
-Two large rivers meet below the walls, and three great roads meet at the bridge. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. The soil is the best that there is.
+Two large rivers meet below the walls, and three great roads meet at the bridge. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. A real stair goes up the nearest one, with water running down beside it. The soil is the best that there is.
 
 ### Ruvalda
 
 ![The arms of Ruvalda](../pictures/06-the-places/ruvalda.webp "left small")
 
-A city on a high bank, where a wide river ends in a lake. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. The harvest comes down the river on rafts, and all roads of this land meet here.
+A city on a high bank, where a wide river ends in a lake. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. A stair as wide as a market goes down to the water. The harvest comes down the river on rafts, and all roads of this land meet here.
 
 ### Mezzau
 
@@ -99,10 +99,10 @@ Long lakes lie here in the middle of drier land. Families from Girest and famili
 
 ![The arms of Bevvig](../pictures/06-the-places/bevvig.webp "left small")
 
-Strong springs push out of the ground, and behind the last house the dry land starts. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
+Strong springs push out of the ground, and behind the last house the dry land starts. The water runs through all streets in open channels. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
 
 ### Gadolz
 
 ![The arms of Gadolz](../pictures/06-the-places/gadolz.webp "right small")
 
-A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water with a wall around it. One family owns the spring, rules the town and sells the water dear. It is related to the house of Orella in [Cadorle](varagne.md#cadorle). The people cut salt and trade it for grain.
+A town in a white basin that no river leaves. The water dries, and the salt stays. In the middle is one spring of sweet water in a green garden, with a small castle around it. One family owns the spring, rules the town and sells the water dear. It is related to the house of Orella in [Cadorle](varagne.md#cadorle). The people cut salt and trade it for grain.

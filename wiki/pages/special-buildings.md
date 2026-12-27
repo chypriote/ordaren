@@ -9,11 +9,11 @@ aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-Castles, strongholds, halls, inns, gates, kilns and schools. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. A town does not get its own kind, and no two buildings with the same plan are the same.
+Castles, strongholds, halls, inns, gates, kilns and schools. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
 
 ## Castle of a lord
 
-A castle is of cut stone. It is about 60 × 50 m, with one gate and one plain watch tower. The grain store is the largest building. Its walls are 2 m thick, and it has no low windows. The home of the lord leans on it. The wars of the lords are about grain and villages, so the wall protects the store first and the lord second. In [Valmor](valmor.md#the-town-and-the-hollow), the wall also goes around the houses of the nobles.
+A castle is of cut stone. It is about 60 × 50 m, with one gate and one plain watch tower. The grain store is the largest building. Its walls are 2 m thick, and it has no low windows. The home of the lord leans on it. The wars of the lords are about grain and villages, so the wall protects the store first and the lord second. In [Valmor](valmor.md#the-town-and-the-hollow), the wall also goes around the houses of the nobles. In some towns, [the land decides where the castle stands](buildings-and-walls-of-the-towns.md#castles-that-the-land-shaped).
 
 | Castle | Size | Why |
 | --- | --- | --- |
