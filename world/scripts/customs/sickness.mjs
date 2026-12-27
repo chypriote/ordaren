@@ -1,0 +1,69 @@
+// Decides when a sickness comes, how it walks along the roads, and how life is after it. It comes from chance alone, or with people who travel.
+import { firstDay, rate } from '../shared/lists.mjs';
+import { way } from '../shared/roads.mjs';
+
+const km = (one, two) => way(one, two)?.km ?? Infinity;
+const inTown = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
+export const firstSickness = () => ({ last: {}, after: [] });
+
+const SMALL = rate('Small sickness in a town') / 100, GREAT = rate('Great sickness in a region') / 100;
+// The lists give the dead of both in their notes.
+const DIE_IN_A_TOWN = 0.02, DIE_IN_A_REGION = 0.1;
+const NOT_BEFORE = 8;
+
+function small(food, luck, tell) {
+  for (const land of food.lands) {
+    if (!land.ruler) continue;
+    const dead = (inTown[land.name] ?? 0) * DIE_IN_A_TOWN;
+    // The normal rate of deaths already holds these dead, so in all other years fewer people die.
+    land.people += SMALL * dead;
+    if (!luck.happens(SMALL)) continue;
+    land.people -= dead;
+    tell({ what: 'a sickness in a town', land: land.name, dead: Math.round(dead) });
+  }
+}
+
+// It walks from inn to inn. A clever ruler closes the gate in time, but then no cart comes in either.
+const CLOSES = 0.04, BEHIND_THE_GATE = 0.15, FARTHEST = 6000;
+export function sickness(food, region, luck, tell, brought = null) {
+  const { lands, sick, year } = food;
+  const all = lands.filter((land) => land.region === region && land.ruler);
+  const first = luck.pick(all, (land) => land.people);
+  let dead = 0;
+  const closed = [];
+  for (const land of all) {
+    const far = km(first.name, land.name);
+    if (far > FARTHEST) continue;
+    const gate = land !== first && luck.happens(CLOSES * land.ruler.cleverness * Math.min(1, far / 500));
+    if (gate) closed.push(land.name);
+    const dies = land.people * DIE_IN_A_REGION * luck.near(0.4, 1.6) * (gate ? BEHIND_THE_GATE : 1);
+    land.people -= dies;
+    dead += dies;
+  }
+  food.passes *= 0.85;
+  sick.last[region] = year;
+  sick.after.push({ region, year: year + Math.round(luck.near(8, 25)) });
+  // Everybody gives it the name of the town that they do not trust.
+  const other = luck.pick(all.filter((land) => land !== first)).name;
+  tell({ what: 'a great sickness', land: first.name, other, region, dead: Math.round(dead), closed, brought });
+}
+
+// There are fewer people, and all of the fields are still there.
+function better(food, luck, tell) {
+  const { lands, sick, year } = food;
+  for (const { region } of sick.after.filter((one) => one.year === year)) {
+    const land = luck.pick(lands.filter((one) => one.region === region && one.ruler?.id));
+    if (!land) continue;
+    const { ambition, loyalty } = land.ruler;
+    const gets = luck.happens((loyalty + 5) / (loyalty + ambition + 8));
+    for (const one of lands) if (one.region === region && one.ruler) one.obeys = Math.min(9, Math.max(1, one.obeys + (gets ? 0.7 : -0.5) + (one === land ? (gets ? 1 : -1.5) : 0)));
+    tell({ what: 'life after the sickness', land: land.name, who: land.ruler.id, region, gets });
+  }
+  sick.after = sick.after.filter((one) => one.year > year);
+}
+
+export function sicknessYear(food, luck, tell) {
+  small(food, luck, tell);
+  if (food.year >= NOT_BEFORE) for (const region of ['Tranelle', 'Varagne', 'Neresol']) if (luck.happens(GREAT)) sickness(food, region, luck, tell);
+  better(food, luck, tell);
+}
