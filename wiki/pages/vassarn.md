@@ -21,4 +21,4 @@ People farm along the river, build boats, and send wood, hides and pepper down t
 
 The [Olmiri](olmiri.md) of [Pluvisem](pluvisem.md), 290 km to the north, bring pool pepper ([Pepali](pepali.md)). They take salt and metal tools for it, because they use no coins.
 
-The bridge of Foscar is too low for the boats, so they must unload there, and the duke takes a toll (proposal). The monks of [Levot](temples-and-monasteries.md#rommola) give poor people a bed in an inn that is empty at low water. Name: from “Vado Sarn”, then Vadsarn: ford of the Sarn. Key: `Veltra`.
+The bridge of Foscar is too low for the boats, so they must unload there, and the duke takes a toll. The monks of [Levot](temples-and-monasteries.md#rommola) give poor people a bed in an inn that is empty at low water. Name: from “Vado Sarn”, then Vadsarn: ford of the Sarn. Key: `Veltra`.
