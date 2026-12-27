@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special buildings of Ordaren, test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14201f);--ink:light-dark(#152322,#e8efec);--soft:light-dark(#4c5f5d,#a9bcb8);--line:light-dark(#d3dedc,#2c3d3b);--on:light-dark(#14504f,#8fd3c8);--onink:light-dark(#fff,#0c1a19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",Calibri,sans-serif;display:flex;flex-direction:column;height:100dvh;min-height:720px}
+header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:12px 20px 4px}
+h1{font:600 34px/1.05 Grenze,Georgia,serif;margin:0}header p{margin:2px 0 0;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 20px}#versions{border-top:1px solid var(--line)}nav button{flex:none}@media(min-width:901px){nav{flex-wrap:wrap}nav button{padding:4px 11px}}
+#mode{display:flex;gap:6px}
+#view{flex:1;min-height:340px;position:relative;overflow:hidden;background:#bcd9e2}[hidden]{display:none}canvas{display:block;touch-action:none}
+.tag{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#152322;color:#fff;font-weight:700;display:grid;place-items:center;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#152322}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+li button{width:100%;height:100%;border:0;border-radius:0;border-left:1px solid var(--line);text-align:left;padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
+li:first-child button{border-left:0}li button:hover{background:color-mix(in srgb,var(--on) 10%,transparent)}
+li button[aria-pressed=true]{background:var(--on);color:var(--onink)}li button[aria-pressed=true] i{color:inherit}li b{font-size:18px;line-height:1.2}li i{font-style:normal;color:var(--soft)}
+footer{padding:0 20px 10px;color:var(--soft)}
+@media(max-width:900px){body{height:auto}#view{flex:none;height:56vh}ol{grid-template-columns:1fr}li button{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<header><div><h1 id="name">Special buildings</h1><p id="size"></p></div>
+<div id="mode"><button id="tide" hidden>Show low water</button><button id="front">Front</button><button id="back">Back</button><button id="top">From above</button></div></header>
+<nav id="list" aria-label="Buildings"></nav>
+<nav id="versions" aria-label="Versions"></nav>
+<div id="view"><div id="wait">The models load</div></div>
+<footer style="padding-top:10px"><span id="why"></span> Rough test model. Drag to turn, scroll to zoom.</footer>
+<script type="module" src="view.js"></script>
+</body></html>
