@@ -9,8 +9,19 @@ aliases: ["Grassaut"]
 
 [Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md)
 
-*Town at the great falls*
+*Hidden town at the great falls*
 
 ![A waterfall at dusk between cliffs with glowing stones, next to a mining town with lit windows](../pictures/08-all-places/grassaut-postcard.webp)
 
-Town at the great falls, 124.2° W, 43.4° N. *Mining.* A large river falls from the cold land into the crevices. The water opened the rock, so the stones are easy to reach. People look for stones, fish and hunt. They leave for the melt floods and come back after them. The town stands alone and belongs to no region. Each time the people come back, bandits sit in their houses, and they must take their own town again. Name: from “Gran salto”, then Gransalt: great leap: the river falls into the crevices. Key: `Gorlana`.
+Hidden town at the great falls, 124.2° W, 43.4° N. *Magic.* The world thinks that this town is dead. Travellers say that a flood took it, and nobody goes there to look. About 300 people live there. They keep the old knowledge of magic, and they still practise it.
+
+- **The place:** A large river falls from the cold land into the crevices. The water opened the rock, so the stones are easy to reach. The town stands alone and belongs to no region.
+- **How it lives:** The people farm about 60 hectares above the falls, fish and hunt. This is enough, so they do not need a market.
+- **The one path:** Once, paths went to [Permol](permol.md) and [Luscet](luscet.md) too. They are gone. One path goes to [Fincrev](fincrev.md), 1,290 km. There [Bertlan](people-of-the-first-day.md#people-who-hide), a hidden wizard, weighs and sells their stones and buys salt for them. He does not know what the salt is for.
+- **Why the magic is here:** The river brings magic from the old ice in the north, and the stones lie in the walls of the valley. So magic costs little Lenn here.
+- **Where the people come from:** When [the wizards stopped their magic](the-beasts.md#the-wizards-stop-their-magic), some of them did not obey. They took their books to the falls. The people of today are their children, and people who found the way later.
+- **The dark side:** A person who is dying is carried to the falls and dies there, because the Lenn goes into the ground and makes the place stronger. The people call it a gift.
+- **What they know:** Magic calls the beasts. The first families brought this knowledge with them, and the rest of the world lost it. [Ur](ur.md) lives in the same crevices. But they do not stop their magic.
+- **The salt:** Salt [clears the magic](how-magic-builds-up.md#what-stops-it) from the ground, so that no beast smells it. So they sell their stones and try to buy salt. Everything comes on the back of a person over 1,290 km, so they never have enough.
+
+Name: from “Gran salto”, then Gransalt: great leap: the river falls into the crevices. Key: `Gorlana`.

@@ -17,4 +17,4 @@ aliases: ["Girest"]
 
 *Coat of arms*
 
-Farm city, 109° E, 19° N. *Farming.* The soil around the dead cones is good, and the slopes are safe from floods. Settlers from the west side of the valleys stayed here. People farm on terraces, store water in the old craters, and trade. Name: from “Qui resto”, then Ghirest: here I stay. The settlers never moved again. Key: `Ardeno`.
+Farm city, 103.7° E, 27.1° N. *Farming.* Two large rivers meet here, and the city stands on dry ground above them. The roads from [Bevvig](bevvig.md), [Bandur](bandur.md) and [Mezzau](mezzau.md) meet at its stone bridge. The soil around the dead cones to the south and the east is good. A small cone stands near the city, with a round lake in its crater. Settlers from the west side of the valleys stayed here. People farm the river banks and the terraces of the cones, store water in the old craters, and trade. Name: from “Qui resto”, then Ghirest: here I stay. The settlers never moved again. Key: `Ardeno`.

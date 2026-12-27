@@ -45,7 +45,9 @@ But they sell them almost no metal. The Olmiri use no coins, and other buyers pa
 
 ## The road Rancasson
 
-Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva. Then it goes on under the trees to [Bomola](towns-of-the-mere.md#bomola) at the [Mere](the-lands.md#the-mere), and no knight guards that part.
+Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva. Then it goes around the mountain and down to a crossroad, where two other roads come in, and on to [Vassarn](tranelle.md#vassarn). No knight guards that part.
+
+If you walk and carry little, you can climb over the mountain. The path comes down beside a river, under the trees, and leads to the same crossroad.
 
 ### Luscet
 
@@ -54,7 +56,3 @@ A farm city in the west, next to the last good soil before the crevices. The peo
 ### Donselva
 
 The main stronghold stands where the crevices meet the great forest. A small town lies around it. The people farm, cut dead wood and trade.
-
-### Vosperse
-
-A small town in a narrow gap between the hills, where the forest road comes out. Nobody can go around it, so everybody stops here. The people keep inns and collect dead wood. The forest behind the houses repeats your words.

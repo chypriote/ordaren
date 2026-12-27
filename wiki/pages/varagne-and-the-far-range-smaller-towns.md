@@ -16,7 +16,7 @@ aliases: ["Varagne and the far range: smaller towns"]
 - [Permol](permol.md): Town on the old shield
 - [Centelay](centelay.md): Town in the fold hills
 - [Tabui](tabui.md): Town at the west forest
-- [Grassaut](grassaut.md): Town at the great falls
+- [Grassaut](grassaut.md): Hidden town at the great falls
 - [Cantermon](cantermon.md): Town at the far range
 - [Cadorle](cadorle.md): Town at the main pass
 - [Attenport](attenport.md): Town at the low pass

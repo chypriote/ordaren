@@ -24,7 +24,7 @@ They are the coast people who stayed in the Dry Sea. The coarse salt and the dry
 A clan is all the people who live from one water: a crater lake, a river from the ice, or a row of mist nets. A village is one clan. A small city is several clans that share a larger water. The Sorenai use no coins among themselves: they give goods for goods.
 
 - **The water keeper.** The water belongs to the whole clan, never to one person. A keeper measures it and divides it. The clan chooses a keeper each year, before the meltwater comes. The keeper gets the smallest share, so nobody wants the task for the water.
-- **The house.** A [vault of salt blocks](how-people-build-their-houses.md), half in the ground. There is no wood, so the roof is of salt too.
+- **The house.** A [vault of salt blocks](how-people-build-their-houses.md), half in the ground. There is no wood, so the roof is of salt too. [Nunosemi](nunosemi.md#the-volcano-and-the-village) has a plan of one village.
 - **When they work.** The morning and the evening are good. The afternoon is too hot, and the deep night freezes. They spend these behind thick walls, where they sleep, repair, cook and teach the children.
 - **The Dajimo.** The [Dajimo](dajimo.md) (work digger) is a tame animal that digs for them. Its egg is a treasure. A child stands at the egg, because the animal follows only the first person it sees, for about forty years.
 - **Fights between clans.** Clans fight for a place for mist nets, a field, or the egg of a Dajimo. These are skirmishes, and only rarely a full war. Nobody may break a tank or a well, or help the slave hunters. When slave hunters or a warlord come, the fight stops.
