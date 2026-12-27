@@ -23,6 +23,6 @@ It walks on dozens of glass legs, thin as blades, that break at each step and gr
 - **Its scream:** High, like glass. It screams when it stops in the sun and burns.
 - **How it travels:** It walks, but not in a straight line, and it pauses often. So it comes only about 10 km nearer in 24 hours, like the other beasts.
 - **How it fights:** It jumps about 50 m each time, straight through the people. The glass legs cut and break, and the broken blades stay in the ground. When it stops in the sun, it screams, and beams of light from its body burn everything that they touch. Most people near it die in a few seconds. Only a whole army can fight it, and it kills a large part of that army.
-- **What makes it weak:** Time. The longer the fight, the shorter its jumps and the longer its stops, and fewer legs grow back. [How the beasts fight](how-the-beasts-fight.md) has the rules for all seven.
+- **What makes it weak:** Time. The longer the fight, the shorter its jumps and the longer its stops, and fewer legs grow back. A fallen leg still burns in the sun, and some people could try to use its blades as weapons. [How the beasts fight](how-the-beasts-fight.md) has the rules for all seven.
 - **How it fails:** The legs grow back slower and thinner, and the pauses become longer. In each pause, the ground around it smokes. One day it will stop in the sun and not start again.
 - **Its mark on people:** Sweepers with brooms walk behind the caravans. In the crevices, people think that its attacks are the work of a normal monster.

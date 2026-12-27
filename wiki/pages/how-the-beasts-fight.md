@@ -23,7 +23,7 @@ A huge beast does not fight like a monster. It goes for magic, and what it alway
 
 - **It loses a limb.** One is enough: the beast leaves at once and hides for 20 to 60 years. The limb grows back in a different shape, or the beast finds a new way to fight. It moves slowly, so people who want to kill it can follow it.
 - **It dies from five ultimates,** one of each element and in any order. At each hit, its power breaks out wider than before, and then a part of the beast is gone. The five do not have to come one right after the other, but months between them are too long. When the knights stop, the beast eats new magic, and all five must come again.
-- **The fallen limb** keeps a strange property. Near a leg of Ur, there is no sound at all.
+- **The fallen limb** keeps a strange property. The next part tells it for each beast.
 
 ## What each one does
 
@@ -36,3 +36,15 @@ A huge beast does not fight like a monster. It goes for magic, and what it alway
 | [Domurdom](domurdom.md) | It fights nobody. Its beat becomes faster, and the land breaks | Only surges and ultimates |
 | [Amuruma](amuruma.md) | It is not where you see it | Water and cold show where it is |
 | [Eolur](eolur.md) | Its many limbs tear the place apart, and its gas is poisonous | A hole in the sac, until the sac grows again |
+
+## What a fallen limb does
+
+| Beast | The limb |
+| --- | --- |
+| [Issurit](issurit.md) | The glass still burns in the sun. Some people could try to use the blades as weapons |
+| [Ur](ur.md) | Near it, there is no sound at all. A new faith can begin there |
+| [Undamur](undamur.md) | The hollow leg still drinks the air. Near it, light things rise up and do not come down |
+| [Zurragan](zurragan.md) | It draws the lightning. In a storm, the lightning always strikes there |
+| [Domurdom](domurdom.md) | It still beats. The ground around it shakes in the same rhythm, so no house can stand there |
+| [Amuruma](amuruma.md) | You always see it far away, so people walk into it |
+| [Eolur](eolur.md) | It keeps moving on the ground |
