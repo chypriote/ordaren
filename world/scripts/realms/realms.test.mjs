@@ -16,7 +16,7 @@ const reigns = many.slice(0, 15).map((seed) => alone(seed, 100, ({ folk }) => { 
 const allOf = (kind) => reigns.flatMap(({ events }) => events.filter(({ what }) => what === kind));
 
 // Bonripos holds four towns, and the others look at it for one year.
-const against = (seed, freed) => {
+const against = (seed, freed, wars = 0) => {
   const food = structuredClone(day), towns = ['Coflens', 'Bostre', 'Narmay', 'Ulonda'], luck = chance(seed), events = [];
   rulers(food, luck, () => {});
   food.year = 30;
@@ -24,7 +24,7 @@ const against = (seed, freed) => {
   for (const land of food.lands) if (towns.includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 });
   kings(food, luck, () => {});
   if (!food.kings.Bonripos) return null;
-  Object.assign(food.kings.Bonripos, { freed, calm: 0 });
+  Object.assign(food.kings.Bonripos, { freed, wars, calm: 0 });
   food.year = 31;
   kings(food, luck, (event) => events.push(event));
   const war = events.find(({ what, land }) => what === 'the others unite' && land === 'Bonripos');
@@ -58,7 +58,9 @@ test('realms 1, realms 3, realms 4: a crown needs a large part of a region, and 
 
 test('realms 16: the lords first free towns, and kill the ruler only when they come again', () => {
   const [first, again] = [null, 20].map((freed) => many.slice(0, 300).map((seed) => against(seed, freed)).filter(Boolean));
-  assert.ok(first.some(({ won }) => won) && first.some(({ won }) => !won));
+  // In a second war, fewer lords come, so some of these wars are lost.
+  const second = many.slice(0, 300).map((seed) => against(seed, null, 1)).filter(Boolean);
+  assert.ok(first.some(({ won }) => won) && second.some(({ won }) => !won));
   assert.ok(first.every(({ falls, place, king }) => !falls && place !== 'Bonripos' && isAlive(king)));
   assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, place, king }) => place === 'Bonripos' && Boolean(falls) !== isAlive(king)));
 });

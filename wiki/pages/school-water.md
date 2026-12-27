@@ -23,7 +23,7 @@ The school is called Vad today. Its very old name was Waturun.
 
 - **Stance:** Side-on, always in motion, with a long blade that draws circles and looks for contact.
 - **Defense:** Frost makes the blade slick. Each parry numbs the hand of the attacker.
-- **Surge:** Attack: frost locks a joint or a weapon, or makes the ground slick. Defense: a shield of ice and frozen mist.
+- **Surge:** Attack: frost bursts out of the blade. Defense: a shield of ice and frozen mist.
 - **Ultimate:** Deep winter. Everything around freezes, also a river in summer, and a spike of ice goes through the enemy.
 - **What must follow:** Wood thaws it. If not, the wielder freezes into a statue.
 - **The sword:** The longest and narrowest, almost like a rapier.
@@ -41,7 +41,7 @@ The fighter stands side-on with a long arm and the hilt at the height of the sho
 | Parry: yielding redirect | The blade lies down on the coming one and turns with it. The body turns too, one step out of the line, and the blow goes past. The blade stays on the enemy’s blade. | The blade goes soft and the shoulder turns | Long again |
 
 - **When the blades stay together:** The fighter stays on the blade, gives way when the enemy pushes, and follows when the enemy pulls back.
-- **With magic:** Each touch makes the enemy slower.
+- **With magic:** Each touch makes the enemy slower. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 

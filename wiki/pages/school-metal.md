@@ -23,7 +23,7 @@ The school is called Ird today. Its very old name was Ferrudan.
 
 - **Stance:** Narrow, upright and still, with the tip at the throat of the enemy.
 - **Defense:** A mirror parry sends the force back along its own line. Metal that touches the blade gets a shock.
-- **Surge:** Attack: an arc of lightning that disarms. Defense: a ringing shield that turns blades away.
+- **Surge:** Attack: an arc of lightning. Defense: a ringing shield that turns blades away.
 - **Ultimate:** Lightning strikes the enemy, and more bolts fall all around. It blinds everybody near, but not the wielder. Metal nearby shatters.
 - **What must follow:** Water cools and discharges it. If not, the lightning goes through the heart of the wielder.
 - **The sword:** Straight and narrow, with a needle point, polished like a mirror.
@@ -41,7 +41,7 @@ The fighter is upright and narrow, with the feet close together. The sword arm i
 | Parry: listening parry | The wrist turns by the width of one hand, at the last moment. The blow goes past the body. The point never leaves the line, so the enemy runs into it. | Nothing, until it is too late | Straight again |
 
 - **When the blades stay together:** The fighter leaves at once. Metal wants one clear touch, not a long one.
-- **With magic:** The sheathing draw builds up the charge, and the seam thrust releases it.
+- **With magic:** The sheathing draw builds up the charge, and the seam thrust releases it. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 
