@@ -227,18 +227,18 @@ const CHANGES = {
 };
 // Rule: century 2.
 const PRISONERS = {
-  'a ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.city ? 'The city' : 'The family'} pays ${round(one.grams)} grams of Astrel. ${one.other} can pay its next war with it, and ${one.land} has no money for one.`,
+  'a ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.city ? 'The city' : 'The family'} pays ${round(one.grams)} grams of Astrel${one.why ? `, because ${one.why}` : ''}. ${one.other} can pay its next war with it, and ${one.land} has no money for one.`,
   'nobody pays the ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.names.heir} likes the empty seat and does not pay the ransom. ${one.names.heir} rules now, and ${one.names.who} waits in ${one.other} for a day to come back.`,
   'prisoners go to the mines': (one) => one.sold >= 100 && `After the battle, ${one.land} sells ${one.sold === 200 ? 'two hundred' : `about ${round(one.sold)}`} farmers of ${one.other}. ${one.first ? `A slave caravan comes before the ransom of ${one.other} does` : `The ruler of ${one.other} pays nothing for them`}, so they walk to the mines in the crevices.`,
 };
 const ANIMALS = {
-  'hunters come to the road': (one) => `After the bad harvest, the farmers of ${one.land} kill the Pascol near their fields. Now the Levren finds no prey, comes to the road, and kills people who walk alone. ${one.kills ? `${one.land} pays fighters to kill the Levren, and the road is safe again.` : `${one.land} leaves the last Pascol alone and loses some grain. After a few years, the Levren goes back to its prey.`}`,
+  'hunters come to the road': (one) => `After the bad harvest, the farmers of ${one.land} kill the Pascol near their fields. The Levren finds no prey and comes to the road, where it kills ${one.dead < 10 ? 'some people' : `about ${round(one.dead)} people`} who walk alone. ${one.kills ? `${one.land} pays fighters to kill the Levren, and the road is safe again.` : `${one.land} leaves the last Pascol alone and loses some grain. After a few years, the Levren goes back to its prey.`}`,
   'too many Pascol': (one) => `Nothing hunts the Pascol near ${one.land} anymore, because the town paid fighters to kill the Levren. Now large herds eat the grain in the fields.`,
 };
 export const TELLS = { ...PRISONERS, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 25, 'too many Pascol': 25 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 // A ruler whom nobody buys back can return years later, so the reader must know it.
 const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');

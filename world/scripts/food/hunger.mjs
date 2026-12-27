@@ -5,7 +5,7 @@ import { fullName } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { grudge, targets } from '../war/target.mjs';
 import { rule, war } from '../war/war.mjs';
-import { caughtIn } from '../war/prisoners.mjs';
+import { caughtIn } from '../war/battle.mjs';
 
 const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
 // Farther away, the people who pull the carts eat too much, and the help comes too late.

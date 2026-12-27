@@ -1,18 +1,40 @@
 // Decides what happens with the people whom the winner of a battle catches: a ransom, a walk home, or the mines in the crevices.
 import { firstDay } from '../shared/lists.mjs';
+import { quarrel } from '../food/hunger.mjs';
 import { isAdult } from '../people/people.mjs';
 import { flees, heirs, leads, sit, WEAK_YEARS } from '../people/seats.mjs';
 
-const price = (what) => +firstDay('prices').find((row) => row.what === what).in_grams_of_astrel;
-const DUKE = price('Ransom of a duke'), COUNT = price('Ransom of a count or an heir');
-// The money of a ransom pays the next war of the winner, and is missing in the war of the loser.
-const SOON = 2, LATER = 6;
+const COINS = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.coins_in_grams_of_astrel]));
+// In a short war between two towns without a quarrel, the ransom is this part of the coins of the loser. Nobody can pay more than MOST.
+const SHARE = 0.12, MOST = 0.8;
+const HUNGRY = 0.6;
+// After so many years without a fight, the next war is a new one.
+const PEACE = 10;
+// The reasons that the chronicle gives for a dear ransom.
+const LONG = 5, HATES = 8, RICHER = 2;
 // Who has as much ambition as loyalty is already in danger.
 const LIKES_THE_SEAT = 0.2;
 const BUYS = 0.09, CARAVAN_IS_FIRST = 0.3, MOST_AT_ONE_TIME = 200;
 
-// What a battle leaves for this script.
-export const caughtIn = ({ winner, loser, leader, sides }) => ({ winner, loser, leader, farmers: sides.find(({ name }) => name === loser).caught });
+const pair = (one, two) => [one, two].sort().join(' and ');
+// Two towns fight. This keeps the year when their war began.
+export function fought(food, one, two) {
+  const war = food.fought[pair(one, two)];
+  food.fought[pair(one, two)] = { since: war && food.year - war.last <= PEACE ? war.since : food.year, last: food.year };
+}
+
+// The coins of a town and of all towns that obey it. Fewer people pay less, and hungry people pay for bread first.
+const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === town || holder === town)
+  .reduce((all, { name, people, atFirst, hungry }) => all + (COINS[name] ?? 0) * people / atFirst * (hungry ? HUNGRY : 1), 0);
+
+// Hate and a long war make a ransom dear. A rich winner can wait for more, and a poor one takes what it gets now.
+// Rule: war 23.
+export function ransomOf(food, winner, loser) {
+  const [has, pays] = [winner, loser].map((town) => wealth(food, town));
+  const years = food.year - (food.fought[pair(winner, loser)]?.since ?? food.year);
+  const share = SHARE * (0.5 + 0.15 * quarrel(food, winner, loser)) * Math.min(2, 1 + 0.05 * years) * Math.min(1.5, Math.max(0.7, Math.sqrt((has || pays) / pays)));
+  return { grams: Math.round(pays * Math.min(MOST, share) / 1000) * 1000, years, weight: Math.min(MOST, share), gain: has ? pays * Math.min(MOST, share) / has : 0, richer: has / pays };
+}
 
 // The leader of the losing side. The family pays, or the heir likes the empty seat.
 // Rule: war 23.
@@ -35,11 +57,15 @@ function ransom(food, { winner, loser }, luck, tell) {
     return both && tell(both);
   }
   const [wins, loses] = [winner, loser].map((town) => lands.find(({ name }) => name === town));
-  if (wins) wins.tired = Math.min(wins.tired, year + SOON);
-  loses.tired = Math.max(loses.tired, year + LATER);
-  if (kings[winner]) kings[winner].rest = Math.min(kings[winner].rest, year + SOON);
-  if (kings[loser]) kings[loser].rest = Math.max(kings[loser].rest, year + LATER);
-  tell({ what: 'a ransom', ...about, grams: seat.title.startsWith('duke') ? DUKE : COUNT, city: seat.how === 'election' });
+  // The coins pay the next war of the winner, and are missing in the war of the loser.
+  const { grams, years, weight, gain, richer } = ransomOf(food, winner, loser);
+  const [soon, later] = [Math.max(1, Math.round(4 - 10 * gain)), Math.round(2 + 12 * weight)].map((rest) => year + rest);
+  if (wins) wins.tired = Math.min(wins.tired, soon);
+  loses.tired = Math.max(loses.tired, later);
+  if (kings[winner]) kings[winner].rest = Math.min(kings[winner].rest, soon);
+  if (kings[loser]) kings[loser].rest = Math.max(kings[loser].rest, later);
+  const why = years >= LONG ? 'the war is long' : quarrel(food, winner, loser) >= HATES ? 'the hate is old' : richer >= RICHER ? `${winner} is rich and can wait` : null;
+  tell({ what: 'a ransom', ...about, grams, years, weight, why, city: seat.how === 'election' });
 }
 
 // Farmers have no fixed price. Their own lord buys them back, or they go to the mines.

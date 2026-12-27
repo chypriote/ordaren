@@ -5,7 +5,7 @@ import { rate } from '../shared/lists.mjs';
 // So many of all people walk 1,000 km alone in a year. Then about 250 die in the farm valleys, as the wiki says.
 const ALONE = 0.0083;
 const KILLED = rate('People who walk alone and are killed by an animal') / 1000, HUNGRY = rate('More dead where people killed too much of the prey');
-const COMES = 0.03;
+const COMES = 0.09;
 const SOME_GRAIN = 0.04, MUCH_GRAIN = 0.12;
 // Groups get larger, and hired fighters cost more, so fewer carts go.
 const FEWER_CARTS = 0.9;

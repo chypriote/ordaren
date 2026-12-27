@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { heirs, leads } from '../people/seats.mjs';
 import { chance } from '../shared/chance.mjs';
 import { day, many } from '../shared/runs.mjs';
-import { prisoners } from './prisoners.mjs';
+import { fought, prisoners, ransomOf } from './prisoners.mjs';
 
 // Narmay loses a battle against Coflens.
 const LOST = { winner: 'Coflens', loser: 'Narmay', leader: null, farmers: 0 };
@@ -15,7 +15,7 @@ const after = (seed, caught, change = () => {}, taken = false) => {
   loses.ruler = leads(food.folk, 'Narmay');
   const seat = food.folk.seats.find(({ land }) => land === 'Narmay');
   const family = heirs(food.folk, seat), [heir] = family;
-  change({ heir, family, ruler: loses.ruler });
+  change({ food, heir, family, ruler: loses.ruler });
   const before = { people: loses.people, obeys: loses.obeys, prisoners: food.mines.prisoners, holder: seat.holder };
   prisoners(food, { ...LOST, ...caught }, taken, chance(seed), (event) => events.push(event));
   return { food, wins, loses, seat, heir, before, events };
@@ -30,9 +30,29 @@ const heirIs = (ambition, loyalty) => ({ heir, family }) => {
 test('war 23: the winner spends the ransom on the next war, and the loser waits longer', () => {
   const { wins, loses, seat, before, events: [event] } = after(1, LEADER, heirIs(3, 8));
   assert.equal(event.what, 'a ransom');
-  assert.equal(event.grams, 50000);
+  assert.ok(event.grams > 0);
   assert.equal(seat.holder, before.holder);
   assert.ok(wins.tired < 24 && loses.tired > wins.tired);
+});
+
+test('war 23: hate, a long war and rich towns make the ransom dear', () => {
+  const costs = (change = () => {}) => { const food = structuredClone(day); food.year = 20; change(food); return ransomOf(food, 'Coflens', 'Narmay').grams; };
+  const people = (town, times) => (food) => { food.lands.find(({ name }) => name === town).people *= times; };
+  const usual = costs();
+  assert.ok(costs((food) => { food.feelings['Coflens and Narmay'] = -5; }) < 0.8 * usual);
+  assert.ok(costs((food) => { for (const year of [8, 14, 20]) { food.year = year; fought(food, 'Narmay', 'Coflens'); } }) > 1.4 * usual);
+  assert.ok(costs(people('Narmay', 0.5)) < 0.8 * usual && costs(people('Coflens', 0.5)) < 0.9 * usual);
+});
+
+test('war 23: after ten years of peace, the next war is a new one', () => {
+  const lasts = (...years) => { const food = { year: 0, fought: {} }; for (food.year of years) fought(food, 'Narmay', 'Coflens'); return food.fought['Coflens and Narmay'].since; };
+  assert.equal(lasts(3, 12, 20), 3);
+  assert.equal(lasts(3, 12, 30), 30);
+});
+
+test('war 23: after a dear ransom, the loser rests longer', () => {
+  const rests = (hate) => after(1, LEADER, (all) => { heirIs(3, 8)(all); all.food.feelings['Coflens and Narmay'] = hate; }).loses.tired;
+  assert.ok(rests(5) > rests(-5));
 });
 
 test('war 23: an heir who likes the empty seat pays nothing, and the prisoner can come back with the fighters of the enemy', () => {
