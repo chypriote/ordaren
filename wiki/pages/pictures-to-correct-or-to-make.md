@@ -26,7 +26,17 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Orgomur](orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 - **[Eolur](eolur.md):** the picture is there. Still different: the legs have only one bend each, the crooked legs, tubes and stalks are missing, and the organs do not show in the clear sac.
 
+- **[Valmor](valmor.md):** the plan of the town is there. Still different: it shows two halls of the orders. The third one, of [Quintavorn](quintavorn.md), stands at the end of the north-east street.
+
 ## To make
+
+### The special buildings
+- **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land and a school with its round yard. The page [Special buildings](special-buildings.md) describes each one.
+- **Where:** on that page.
+
+### The buildings of the towns
+- **What it shows:** a town with the building that no other town has. The first ones are the skin hall of [Fierpel](fierpel.md), the last branches of [Tagnova](tagnova.md), the standing wood of [Vassarn](vassarn.md) and the broken kings of [Attenport](attenport.md). The page [Buildings and walls of the towns](buildings-and-walls-of-the-towns.md) describes each one.
+- **Where:** on the page of the town.
 
 ### The clothes of the regions
 - **What it shows:** six Ondavan side by side, each in the style of one region: the water towns, the dry ground around the [Mere](the-mere.md), [Varagne](varagne-the-villages.md), [Neresol](neresol-the-villages.md), [Medrenne](medrenne.md) and [Mirova](mirova.md). The page [What the Ondavan wear](what-the-ondavan-wear.md) describes each one. A second picture can show rich people with patterns.

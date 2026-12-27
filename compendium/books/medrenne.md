@@ -31,7 +31,7 @@ They pay with [Polsier](ondavan.md#money), a soft grey wire. They wear it around
 
 ![The arms of Fierpel](../pictures/06-the-places/fierpel.webp "left small")
 
-The town on the first ground that does not freeze. Hunters come down to sell their skins, so the whole town smells of them. The people clean skins, hunt and farm a little. Nobody really leads the town. The clans say that only weak people live here. Then they sleep in a warm bed.
+The town on the first ground that does not freeze. Hunters come down to sell their skins, so the whole town smells of them. They sell in one long hall. The clans built one half of it with logs and grass, and the buyers built the other half with earth and straw. The road goes through the middle. The people clean skins, hunt and farm a little. Nobody really leads the town. The clans say that only weak people live here. Then they sleep in a warm bed.
 
 ### Barlegne
 

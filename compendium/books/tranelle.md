@@ -45,13 +45,13 @@ Sometimes two people decide a whole war in a duel. A lord who fights in person w
 
 ![The arms of Ferrun](../pictures/06-the-places/ferrun.webp "left small")
 
-The duchy at the west cliffs. Good ore lies close to the surface here, and miners came long before the duke. The dust is red, and the hammers do not stop at night. The duke sells the ore to all the orders. No other mines are so large. If you own a good knife, it probably started here.
+The duchy at the west cliffs. Good ore lies close to the surface here, and miners came long before the duke. The castle stands on the edge of the great open mine. The dust is red, and the hammers do not stop at night. The duke sells the ore to all the orders. No other mines are so large. If you own a good knife, it probably started here.
 
 ### Foscar
 
 ![The arms of Foscar](../pictures/06-the-places/foscar.webp "right small")
 
-The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge.
+The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge, and then go through the yard of the castle. Four orders have a [hall](the-knights.md#where-they-live) in the city. In one of them, a wall goes through the middle of the room, because the order that built it broke in two. Each half has its own small door.
 
 ### Vosperse
 
@@ -65,13 +65,13 @@ A mining town where a river breaks through the cliffs. The water washed the ore 
 
 ![The arms of Coflens](../pictures/06-the-places/coflens.webp "left small")
 
-Three roads and the river Lorn meet here. The first people were ferry families, and today a stone bridge crosses the river. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was. In Coflens, people say that the fields were a wedding gift. In Narmay, people laugh about it.
+Three roads and the river Lorn meet here. The first people were ferry families, and today a stone bridge crosses the river. The castle stands on the point of land where the waters meet. The town has large grain stores, with guards in front of them. The duke has fought Narmay three times in twenty years for the fields between their two rivers, and the border is where it was. In Coflens, people say that the fields were a wedding gift. In Narmay, people laugh about it.
 
 ### Narmay
 
 ![The arms of Narmay](../pictures/06-the-places/narmay.webp "right small")
 
-The duchy on the river Vell. The water is slow and brown here, so people could always cross it. First there was a ferry, and now there is a stone bridge. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
+The duchy on the river Vell. The water is slow and brown here, so people could always cross it. First there was a ferry, and now there is a stone bridge, with a small castle at each end. Farmers work the wet land on both banks. Once a year the river is so full of [fish](animals-of-the-rivers.md#fiumel) that nothing can cross for five days.
 
 ## The counties
 
@@ -81,7 +81,7 @@ The duchy on the river Vell. The water is slow and brown here, so people could a
 
 The [five heroes](history.md#the-five-heroes) killed their beast here. The town lies in a wide, round hollow like a bowl, and from the edge it looks like a star. The ground around it is wet, so six streets are the only ways in. Every caravan goes down there, and thieves like the crowd. The count and the nobles live apart, behind a stone wall on the west edge. The streets are fullest in the evening, when the market has its lamps.
 
-In the market, statues of the heroes stand around an empty place. Next to them, stairs go down into the dry well, where traders keep their goods cool. Severast has a hall in the west and Nagarast in the south-east. Each one says that the beast fell on its side, and digs for the bones.
+In the market, statues of the heroes stand around an empty place. Next to them, stairs go down into the dry well, where traders keep their goods cool. Severast has a hall in the west and Nagarast in the south-east. Each one says that the beast fell on its side, and digs for the bones. Quintavorn has a hall in the north-east, and digs for nothing.
 
 > "I am Belisa. My brother must be the beast, because he is small."
 > — a child from Valmor
@@ -92,29 +92,31 @@ In the market, statues of the heroes stand around an empty place. Next to them, 
 
 The rapids of the river Sarn end here, at the edge of the [great forest](the-lands.md#the-great-forest). Boats start below them and carry wood, hides and pepper down to [Foscar](#foscar). At high water the harbour is full, and the ford below it is under water. At low water the carts cross the ford, the boats lie on the gravel, and the inns are half empty. Sometimes people come out of the forest with pepper. They want salt and tools for it, and they never take coins.
 
+They do not walk on the ground. The last branches of the forest touch one giant tree at the edge of the town, and they sleep in it for some nights. The pepper comes down in a basket, and the salt goes up. Below the tree, they plant a garden from their forest. So nobody in Vassarn has ever cut it.
+
 ### Lirost
 
 ![The arms of Lirost](../pictures/06-the-places/lirost.webp "left small")
 
-An order of knights had its main fortress here, until it broke in two about a thousand years ago. The knights left, and the people stayed. The count lives in the old fortress, which is much too large. Cut wood lies around it in long piles, and the edge of the [forest](the-lands.md#the-great-forest) is farther away each year.
+An order of knights had its main fortress here, until it broke in two about a thousand years ago. The knights left, and the people stayed. The whole town lives inside the old fortress. There are houses in every yard and against every tower, and the count has the middle part. Cut wood lies around it in long piles, and the edge of the [forest](the-lands.md#the-great-forest) is farther away each year.
 
 ### Graddon
 
 ![The arms of Graddon](../pictures/06-the-places/graddon.webp "right small")
 
-The land falls here in giant black steps of old lava. No cart can go down, so people carry the loads on their backs and keep inns for those who wait. The count fights Lirost for the farms between them.
+The land falls here in giant black steps of old lava. No cart can go down, so people carry the loads on their backs and keep inns for those who wait. The castle stands on the highest step, and the roofs of the town follow below it, row after row. The count fights Lirost for the farms between them.
 
 ### Boccalt
 
 ![The arms of Boccalt](../pictures/06-the-places/boccalt.webp "left small")
 
-It stands at the edge of the old ring hills in the north-east, where the water comes out of them. The people farm below the hills and cut stone. The count protects two towns at the Mere, [Tagnova](towns-of-the-mere.md#tagnova) and [Caldrun](towns-of-the-mere.md#caldrun). Each of them is more than six long days away.
+It stands at the edge of the old ring hills in the north-east, where the water comes out of them. The castle stands above the cave of the spring. The people farm below the hills and cut stone. The count protects two towns at the Mere, [Tagnova](towns-of-the-mere.md#tagnova) and [Caldrun](towns-of-the-mere.md#caldrun). Each of them is more than six long days away.
 
 ### Timpoz
 
 ![The arms of Timpoz](../pictures/06-the-places/timpoz.webp "right small")
 
-The last good wells before the red hills in the south-east. The people sell food and water to everybody who passes. Slave hunters pass too. Their money buys what other money buys, and nobody at the table talks to them.
+The last good wells before the red hills in the south-east. A plain wall goes around them, and the count lives in a part of it. The people sell food and water to everybody who passes. Slave hunters pass too. Their money buys what other money buys, and nobody at the table talks to them.
 
 ### Vetroner
 
@@ -124,4 +126,4 @@ A small county between fields of old lava. One family holds the few pieces of go
 
 ### Bonripos
 
-The last town before the pass over the old hills in the south. The water is clean and the vegetables are good. The knights of [Quintavorn](quintavorn.md) sent their wounded here to rest, and a few old ones still live here. When the order had no more money, the family that kept the grain began to rule. Carts with grain rest here before they climb. On the pass, two days up, the monks of Mescena give travellers a roof and something to eat. The count protects [Ulonda](towns-of-the-mere.md#ulonda) on the shore.
+The last town before the pass over the old hills in the south. The water is clean and the vegetables are good. The knights of [Quintavorn](quintavorn.md) sent their wounded here to rest, and a few old ones still live here. When the order had no more money, the family that kept the grain began to rule. Its castle is still smaller than the house of the knights. Carts with grain rest here before they climb. On the pass, two days up, the monks of Mescena give travellers a roof and something to eat. The count protects [Ulonda](towns-of-the-mere.md#ulonda) on the shore.

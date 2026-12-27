@@ -32,7 +32,7 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 11. The leader of the Senzasa is a child of the duke of Narmay, from outside the marriage. The duke knows it, and the leader does not.
 12. Madoro, the heir of [Boccalt](boccalt.md), promised the harbour of [Caldrun](caldrun.md) to Coflens, for a marriage with Salvandra.
 13. Vidrine Vemmouvez, the heir of the grain office of [Durrive](durrive.md), gives grain from the stores to hungry villages at night.
-14. Liorame, an apprentice of [Fermafoi](fermafoi.md), meets the child of a smith in [Tagnova](tagnova.md), and has already heard how a great sword is made.
+14. Liorame, an apprentice of [Fermafoi](fermafoi.md), meets the child of a smith on the platform in the [last tree](buildings-and-walls-of-the-towns.md#where-two-kinds-of-people-meet) of [Tagnova](tagnova.md), and has already heard how a great sword is made.
 15. The commanders of [Mondorm](mondorm.md) and [Picendre](picendre.md) have promised each other to break away in the same year.
 
 ## People who hide

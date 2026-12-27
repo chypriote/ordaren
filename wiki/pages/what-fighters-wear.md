@@ -20,7 +20,7 @@ Hard metal comes only from the crater rims, and it is expensive. So the best arm
 | Guard of a lord or a city | An iron hat with a wide brim, and a coat of many layers of linen. A spear | The arms, painted on the shield |
 | Farmer at war | The own clothes. The thick night wrap is folded and tied on the chest, because it stops a thrown stone. A spear and a plain wooden shield | Only the banner |
 | [Company of Mirova](tranelle-the-companies-of-mirova.md) | Stiff [Salcanna](salcanna.md) reeds, and pieces of metal that they took from others | The banner, and often an armband |
-| Mercenary, hired fighter, guard of a caravan | The armor of the home land, and pieces that they took from others | Nothing |
+| [Hired fighter](hunters-on-the-roads.md#hired-fighters) | The armor of the home land, and pieces that they took from others | Nothing |
 | Bandit | The same | Nothing, so nobody knows who sent them |
 
 ## Why only the orders have full plate

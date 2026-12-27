@@ -14,7 +14,7 @@ People work only the good soil next to their villages, about one part in a thous
 The water decides what grows there:
 
 - **Woods of small trees** in the wet valleys and along the rivers. They give fuel and poles, but no beams, so large wood still comes from the [great forest](the-great-forest.md). Near a village, people cut the wood long ago.
-- **Grass** between the rivers, with deep roots.
+- **Grass** between the rivers, with deep roots. The [Levren](levren.md) hunts there in the deep night, so [people walk in groups](hunters-on-the-roads.md).
 - **Steppe** where little rain falls.
 - **Reed marsh and wet meadows** where a river is slow.
 

@@ -8,6 +8,7 @@
 
 - [How to read an entry](../pages/how-to-read-an-entry.md)
 - [How life works](../pages/how-life-works.md)
+- [Hunters on the roads](../pages/hunters-on-the-roads.md): whom they take, and what people do against it
 - [The Mere](../pages/the-mere-3.md)
   - [Morvena](../pages/morvena.md): serpent fish
   - [Ardel](../pages/ardel.md): tide-line fisher

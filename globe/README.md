@@ -102,4 +102,8 @@ Version 21 (2026-12-27): a bridge over the Sarn on Pashon Shon. Run `python3 v21
 
 Version 22 (2026-12-27): no road beside another one. Run `python3 v22.py` once on the files of version 21. Brascalon joins Grancausse 260 km before Zommar. A guard house (kind 18 in VILLAGES) stands where Sarshon meets Pashon Shon. Where two roads use one line, `globe.js` writes only the name of the road that comes first in ROADS.
 
+Version 23 (2026-12-27): the arms of the owner above each place. No data changes. globe.js takes the picture `i` of each place from the map of the wiki and draws it as a small shield. The shields grow when you zoom in. An order shows its shield with the crest. Rialta shows the arms of Foscar, its owner. Fierpel has arms but no owner, so its shield is small. A place without arms has no shield. Bonripos and Ulonda get one when their pictures exist and `v13.py` runs again.
+
+Version 24 (2026-12-27): less crowded. The shields have no poles, and show only from about 3.5 times closer than the start, which is two presses of the plus button. The names of places show by the number of people, larger and brighter for large cities: from the start for cities from 7,000 people, after one press for places from 2,000 people, and after two presses for all others. TIER in globe.js holds the steps. `v13.py` now also gives each place its people `m` from `wiki/numbers/places.csv`, so run it again when these numbers change.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

@@ -143,6 +143,15 @@ The script [food.mjs](food.mjs) counts the grain of each town with its villages,
 - **Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../wiki/pages/nocant.md), where the knights take everybody. Some become bandits. When no near land has food, they stay, and more of them die.
 - **Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
 
+## Animals
+
+How the hunters choose their prey stands in the wiki, on the page [Hunters on the roads](../wiki/pages/hunters-on-the-roads.md). The [rates](rates.csv) say how many people they kill.
+
+- **Few people die,** so the hunters change no number of people in a land. They change how people travel: danger on a road makes groups larger and fighters more expensive.
+- **Too little prey.** After a bad harvest, farmers kill the [Pascol](../wiki/pages/pascol.md) near their fields. Then a hungry [Levren](../wiki/pages/levren.md) comes to the road, and about three times as many people die there.
+- **A town has two answers.** It leaves the Pascol alone, loses some grain, and the road is safe again after a few years. Or it pays fighters to kill the Levren. Then the road is safe at once, but some years later the Pascol eats much more grain.
+- **In the crevices, noise counts.** More caravans on a road bring more attacks. An order that loses its knights loses more caravans.
+
 ## War
 
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
@@ -212,7 +221,7 @@ No land has a written law, so [the examples in the wiki](../wiki/pages/crime-and
 
 - When a rich person goes free or a poor one hangs, loyalty to the ruler falls.
 - A death in public makes people afraid, or it starts the next revolt.
-- A person who escapes or is banished becomes a bandit or a mercenary, or starts a new life far away.
+- A person who escapes or is banished becomes a bandit or a hired fighter, or starts a new life far away.
 
 ## The chronicle
 
