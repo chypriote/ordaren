@@ -9,7 +9,7 @@ from scipy.ndimage import label
 from scipy.spatial import cKDTree
 import patois
 Z=json.load(open('places.json'));R=Z['roads'];P={p['n']:[p['x'],p['y']] for p in Z['places']}
-NEW={int(k):v for k,v in json.load(open('roads16.json')).items()};QUIET=NEW.pop(103);OLD={i:R[i]['p'] for i in NEW}
+NEW={int(k):v for k,v in json.load(open('roads16.json')).items()};QUIET,LORN=NEW.pop(103),NEW.pop(104);OLD={i:R[i]['p'] for i in NEW}
 dx=lambda a,b:(a[0]-b[0]+540)%360-180
 km=lambda a,b:20000/360*math.hypot(dx(a,b)*math.cos(math.radians((a[1]+b[1])/2)),a[1]-b[1])
 L=lambda p:sum(km(a,b) for a,b in zip(p,p[1:]));r10=lambda x:round(x/10)*10.
@@ -144,6 +144,8 @@ for _,v in todo:
     for c in w: net[c//W,c%W]=1;good[c//W,c%W]=1
     flood(good,net,np.array(w))
 print('footpaths new',n,'all',len(fp),'cut off',sum(not at(good,v) for v in had));Z['fp']=fp
+# 4. the water way on the Lorn, a road of kind "b". It lies on the river
+n=r10(L(LORN));R.append(dict(n='',o='',k='b',km=n,a='Lirova',b='Corenna',v=[],s=[n],p=LORN))
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
 def steps(p):
     q=[(round(x*100),round(y*100)) for x,y in p];o=list(q[0])

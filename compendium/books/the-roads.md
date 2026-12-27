@@ -46,6 +46,10 @@ Grancausse goes from river to river. So the way is longer than a bird flies, but
 
 On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 
+## On the Lorn
+
+You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for eight long days. The way back takes twice as long, because people pull the boats from the bank.
+
 ## Over the rivers
 
 A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur and [Bevvig](neresol.md#bevvig). In all other places, you look for a ford or wait for the ferry.
