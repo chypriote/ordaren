@@ -21,7 +21,7 @@ The school is called Ird today. Its very old name was Ferrudan.
 2. **In the sword:** The first hit finds the pitch of the target and builds up charge. The second cuts where the target is weak and releases lightning.
 3. **In the body:** So the fighter is still and silent, listens, and waits for one clean line.
 
-- **Stance and forms:** Narrow, upright and still, with the blade vertical and the tip at the throat of the enemy. The three forms are the listening parry, the seam thrust and the sheathing draw.
+- **Stance:** Narrow, upright and still, with the tip at the throat of the enemy.
 - **Defense:** A mirror parry sends the force back along its own line. Metal that touches the blade gets a shock.
 - **Surge:** Attack: an arc of lightning that disarms. Defense: a ringing shield that turns blades away.
 - **Ultimate:** Lightning strikes the enemy, and more bolts fall all around. It blinds everybody near, but not the wielder. Metal nearby shatters.
@@ -29,6 +29,21 @@ The school is called Ird today. Its very old name was Ferrudan.
 - **The sword:** Straight and narrow, with a needle point, polished like a mirror.
 - **Weakness:** Chaos. Many quick contacts disturb the pitch.
 - **What remains today:** Polishing rituals, ceremonies to draw the sword, and rules that nobody can explain, such as no metal jewellery.
+
+## The stance and the three moves
+
+The fighter is upright and narrow, with the feet close together. The sword arm is bent, the hilt is in front of the chest, and the point is at the throat of the enemy. The distance is exactly one step.
+
+| Move | What the body does | What the enemy can see | It ends |
+|---|---|---|---|
+| Quick: sheathing draw | A cut from the wrist on the hand or the blade of the enemy. The sword returns to exactly the same place, as into its sheath. It tells the fighter how hard the enemy holds the sword. | Almost nothing | Straight again |
+| Strong: seam thrust | One long step and one straight line into a gap of the armor: the armpit, the elbow, the eyes. | The tip stops completely, and the breath too | Side-on, with a long arm: water |
+| Parry: listening parry | The wrist turns by the width of one hand, at the last moment. The blow goes past the body. The point never leaves the line, so the enemy runs into it. | Nothing, until it is too late | Straight again |
+
+- **When the blades stay together:** The fighter leaves at once. Metal wants one clear touch, not a long one.
+- **With magic:** The sheathing draw builds up the charge, and the seam thrust releases it.
+
+[How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 
 ## More pictures
 

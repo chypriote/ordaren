@@ -12,13 +12,13 @@ A great sword is so large that nobody believes that a person can lift it. But it
 
 ## Living swords
 
-A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. Most knights can use only a small part of this. A knight who can do more is famous.
+A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. In a duel, the gift breaks out again and again, and this is what people come to see.
 
 Nobody knows how many are left. Each order says "enough".
 
 ## Dead swords
 
-A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry.
+A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry. A normal sword can break on it. But nothing breaks out of it in a duel. Two knights with dead swords parry less.
 
 People say that the swords die because they are old. The orders want to make new ones, and they buy every [white stone](stones-and-magic.md#the-core) for it. They have the stones and good smiths, and nothing comes out of it.
 

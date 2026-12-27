@@ -21,7 +21,7 @@ The school is called Arv today. Its very old name was Arborun.
 2. **In the sword:** Magical branches grow from the moving blade. They root into what they hit, and then pry it open.
 3. **In the body:** So the fighter stands tall, cuts in wide arcs, and threatens many lines at the same time.
 
-- **Stance and forms:** Tall and open, with the blade high. The tip never comes to rest. The three forms are the branching feint, the rooting thrust and the pruning cut.
+- **Stance:** Tall and open, with the blade high. The tip never comes to rest.
 - **Defense:** A net of branches catches blades. A parry can take root and become a support.
 - **Surge:** Attack: branches burst out and hold a weapon or an arm. Defense: a living wall that catches strikes.
 - **Ultimate:** A forest grows in moments and closes around the enemy. The trees stay there.
@@ -29,6 +29,21 @@ The school is called Arv today. Its very old name was Arborun.
 - **The sword:** Shaped like a leaf, with a light curve.
 - **Weakness:** It needs time and space.
 - **What remains today:** A dance with branching movements, judged on its beauty, and words from the garden.
+
+## The stance and the three moves
+
+The fighter stands tall with the left foot in front. The sword is above the right shoulder, with the tip up and back, and it always moves a little. The free hand is in front and measures the distance. The feet cross and change the angle. This stance needs much space.
+
+| Move | What the body does | What the enemy can see | It ends |
+|---|---|---|---|
+| Quick: pruning cut | A short cut down on the hand or forearm that comes forward, with a step to the side. The blade goes back up on the same way. | The elbow drops | High again |
+| Strong: branching cut | A wide arc with a full step. It starts to one side, and the wrist can still turn it to the head, the neck or the other arm until it is halfway. Then the whole weight falls forward. | The tip goes far back behind the shoulder | Low and forward: fire |
+| Parry: rooting parry | The blade catches the other one high and stays on it. The hand rises, the tip turns over the enemy’s blade and thrusts at the face or the shoulder. | The hilt goes above the head | High again |
+
+- **When the blades stay together:** The fighter turns around the point of contact and looks for a new line.
+- **With magic:** Branches threaten the lines that the blade does not take, and they hold the blade in the rooting parry.
+
+[How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 
 ## More pictures
 
