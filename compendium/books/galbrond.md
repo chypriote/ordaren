@@ -5,7 +5,7 @@ subtitle: "“Joined, we hold”"
 
 ![A knight of Galbrond holds one hand to the helmet](../pictures/drawings/galbrond-knight.webp "beside")
 
-Galbrond guards the longest road through the [crevices](the-lands.md#the-crevices) and two roads at the volcanoes. Many people use the short one, along the mountains, but nobody stays on it for long, so the tolls are low. The order carries letters too.
+Galbrond guards the longest road through the [crevices](the-lands.md#the-crevices) and one over the [volcanoes](the-lands.md#the-volcanoes). That one is short but steep, and heavy grain goes another way, so the tolls are low. The order carries letters too.
 
 | At a glance | |
 | --- | --- |

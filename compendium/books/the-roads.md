@@ -29,9 +29,8 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 | Road | Way | What to expect |
 | --- | --- | --- |
 | Zengalz | [Mondorm](tessalorn.md#mondorm) to Bandur | Earthquakes, ash and repairs |
-| Brascalon | [Picendre](galbrond.md#picendre) to [Lacaten](luctarond.md#lacaten) | Warm ground, good for your back |
-| Brascalon, the other way | Picendre to [Zommar](neresol.md#zommar) | A high, cold pass, then an old paved road over the lava. The toll is low, but there is no inn on the pass |
-| Orshon | [Colsass](luctarond.md#colsass) to Lacaten | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
+| Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. The toll is low, but there is no inn on the pass |
+| Orshon | [Colsass](luctarond.md#colsass) to [Lacaten](luctarond.md#lacaten) | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 
 ## The other roads
 
@@ -49,7 +48,7 @@ On the Mere, wooden roads on stilts join the towns along the shore. At high tide
 
 ## On the Lorn
 
-You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. The way back takes twice as long, because people pull the boats from the bank.
+You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) in a boat. The river carries you for nine long days. After three or four more, you are at [Piassut](mirova.md#piassut), where the river ends. The way back takes twice as long, because people pull the boats from the bank.
 
 ## Over the rivers
 

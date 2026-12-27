@@ -2,7 +2,7 @@
 # Run it once in globe/build, on the files of version 17: python3 v18.py
 # An old river cut a valley through the two ridges west of Valmor. The script lowers the ground there, in the pictures and in height.png.
 # roads18.json holds the new line of each road, by its number in places.json. The inns move with the lines, and the villages beside them get new footpaths.
-# Colsass belongs to Luctarond. No order guards Vosperse, Bomola and the road between Donselva and Bomola.
+# Brascalon between Picendre and Lacaten becomes a small path, and the water way on the Lorn goes on to Piassut. Colsass belongs to Luctarond. No order guards Vosperse, Bomola and the road between Donselva and Bomola.
 import heapq,json,math,re
 import numba as nb,numpy as np
 from PIL import Image
@@ -71,6 +71,11 @@ for p in Z['places']:
     if p['n']=='Bomola': p['l'][-1]='People load rafts, fish and trade. The families that own the landing places pay a few guards.'
     if p['n']=='Cendrand': p['l'][1]+=' From here, a road goes over the volcanoes to the east valleys.'
 R[1]['o']=''
+# between Picendre and Lacaten, Brascalon is only a small path, so it has no inns
+R[23].update(k='m',o='');far=Near([q for i,r in enumerate(R) if i!=23 and r['k']=='r' for q in thick(r['p'])]);on=Near(thick(R[23]['p']));Z['vil']=[v for v in Z['vil'] if v[2]!=0 or on(v)>8 or far(v)<20]
+# the water way on the Lorn goes on from Coflens to the mouth of the river at Piassut
+r=next(r for r in R if r['k']=='b');q=[((x+.5)*360/4096-180,90-(y+.5)*180/2048) for x,y in json.load(open('rivers.json'))[1][0]];q=q[near(q,r['p'][-1])+1:near(q,P['Brinella'])+1];q=[[round(a,3),round(b,3)] for a,b in [*q[3::4],q[-1]]]
+r['v'],r['b']=['Corenna'],'Brinella';r['s'].append(r10(L(q)));r['km']=sum(r['s']);r['p']+=q;print('water way',r['s'])
 # 3. inns and outposts stood on the old lines. They keep their share of the way, and stand where a stream or a village is near
 VIL=Z['vil'];places=Near(list(P.values()));homes=Near([v[:2] for v in VIL if v[2] not in(0,3,11,12,13)]);brook=Near([(x*360/4096-180,90-y*180/2048) for r in json.load(open('rivers.json')) for x,y in r[0]])
 oldn={i:Near(thick(p)) for i,p in OLD.items()};newn={i:Near(thick(p)) for i,p in NEW.items()};fix=Near([q for i,r in enumerate(R) if i not in NEW and r['k'] in 'rmcf' for q in thick(r['p'])])
