@@ -13,7 +13,7 @@ aliases: ["Drogg"]
 
 ![Drogg](../pictures/15-animals/drogg.jpg)
 
-*Shelled wall-walkers, six legs · 1.6 m long at most · Regular.* `A1`. Pale and without eyes. All huge beasts were born as this animal. The [Dorv](dorv.md) eats most of them. The magic needs many years to change one, so this happened only a few times in more than 10,000 years. Seven huge beasts live today; the eighth, [Orgomur](orgomur.md), was killed by the [Cindeval](the-cindeval.md). The tunnels go below the high range to the crevices, so it lives there too. Name: a heavy body that pulls itself through a tunnel.
+*Shelled wall-walkers, six legs · 1.6 m long at most · Regular.* `A1`. Pale and without eyes. It runs over the ceiling of its tunnel and bites from behind. All huge beasts were born as this animal. The [Dorv](dorv.md) eats most of them. The magic needs many years to change one, so this happened only a few times in more than 10,000 years. Seven huge beasts live today; the eighth, [Orgomur](orgomur.md), was killed by the [Cindeval](the-cindeval.md). The tunnels go below the high range to the crevices, so it lives there too. Name: a heavy body that pulls itself through a tunnel.
 
 - **Eats:** [Issen](issen.md), [Nizz](nizz.md).
 - **Eaten by:** Dorv.

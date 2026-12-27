@@ -29,7 +29,7 @@ A long body on twelve thin legs, covered with broken crystals. It runs along the
 
 *Hummer · 1.5 persons long · Rare*
 
-A short body like a barrel, with a tight skin on its back. It makes a tone that people feel and do not hear. They become dizzy and fall, and it eats what falls.
+A short body like a barrel, with a tight skin on its back. It waits on the wall under the path and makes a tone that people feel and do not hear. They become dizzy and fall, and it eats what falls.
 
 - **Sign:** Small stones shake.
 - **What to do:** Sit down and tie yourself to the wall.
@@ -40,7 +40,7 @@ A short body like a barrel, with a tight skin on its back. It makes a tone that 
 
 *Lake climber · 2.5 persons long · Rare*
 
-A long, flat body with two hooks in front. It lives in the lakes and climbs the walls at night. It takes people who sleep.
+A long, flat body with two hooks in front. It lives in the lakes and climbs the walls at night. It takes people who sleep: the hooks pull them down to the water.
 
 - **Sign:** Wet rock above the lake.
 - **What to do:** Camp far above the wet line.

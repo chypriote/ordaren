@@ -13,7 +13,7 @@ aliases: ["Narimei"]
 
 ![Narimei](../pictures/15-animals/narimei.jpg)
 
-*Shelled, eight legs · 2.6 m long · Rare.* `C2`. A short body like a barrel, with a tight skin on its back. It makes a tone that people feel but do not hear. They become dizzy and fall. Near it, other sounds seem weak. So people who meet the Silence (Ur) think that it was a Narimei. Name: nari, a sound that rings (Japanese).
+*Shelled, eight legs · 2.6 m long · Rare.* `C2`. A short body like a barrel, with a tight skin on its back. The pointed end is its head. It waits on the cliff under a path and makes a tone that people feel but do not hear. They become dizzy and fall. Near it, other sounds seem weak. So people who meet the Silence (Ur) think that it was a Narimei. Name: nari, a sound that rings (Japanese).
 
 - **Eats:** [Sarane](sarane.md), [Chirine](chirine.md), what falls from the paths.
 - **Eaten by:** Nothing.
