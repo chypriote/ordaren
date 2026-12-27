@@ -19,5 +19,6 @@ Its legs are as tall as towers, and its body is lost in the clouds, where it fee
 
 - **Size:** About 150 m high.
 - **What magic did to it:** Its legs became hollow towers. Its body shrank around a throat that drinks storms. It lives in the weather, not on the land.
+- **Its scream:** A deep howl from that throat, high up in the clouds.
 - **How it fails:** It cannot bend its legs or lower its body, so it never drinks and never rests. One leg is shorter. Its limp is a slow earthquake that people can time.
 - **Its mark on people:** The roads in its country zigzag, and nobody remembers why.
