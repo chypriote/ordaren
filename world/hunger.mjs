@@ -1,6 +1,8 @@
 // Decides what people do when a town and its villages have too little grain: who helps, who attacks, who rises, and what bandits take.
 import { rate } from './lists.mjs';
 import { way } from './roads.mjs';
+import { fullName } from './people.mjs';
+import { leads } from './seats.mjs';
 import { grudge, targets } from './target.mjs';
 import { rule, war } from './war.mjs';
 
@@ -12,7 +14,7 @@ const HATES = 5;
 const pair = (one, two) => [one, two].sort().join(' and ');
 // The quarrel between two towns, from 0 to 10: the one of the first day, with what happened since then.
 export const quarrel = (food, one, two) => Math.min(10, Math.max(0, grudge(one, two) + (food.feelings[pair(one, two)] ?? 0)));
-const feel = (food, one, two, change) => { food.feelings[pair(one, two)] = (food.feelings[pair(one, two)] ?? 0) + change; };
+export const feel = (food, one, two, change) => { food.feelings[pair(one, two)] = (food.feelings[pair(one, two)] ?? 0) + change; };
 const near = (one, two) => way(one.name, two.name)?.km ?? Infinity;
 
 // Neighbors with full stores give grain to a hungry town. "missing" is in tons. A loyal ruler gives more, and an ambitious one keeps it.
@@ -28,7 +30,7 @@ export function help(food, land, lands, missing, luck) {
     if (hate >= 4) continue;
     const { loyalty, ambition } = one.ruler;
     if (!luck.happens(Math.max(0.05, 0.08 * loyalty + 0.04 * (one.trust - 5) - 0.04 * (ambition - 5) - 0.1 * hate))) {
-      events.push({ what: 'keeps', land: one.name, region: one.region, to: land.name, ruler: one.ruler.name });
+      events.push({ what: 'keeps', land: one.name, region: one.region, to: land.name, ruler: fullName(one.ruler) });
       feel(food, one.name, land.name, 0.5);
       continue;
     }
@@ -37,7 +39,7 @@ export function help(food, land, lands, missing, luck) {
     one.store -= gives;
     left -= gives * (1 - eaten);
     feel(food, one.name, land.name, -1);
-    events.push({ what: 'shares', land: one.name, region: one.region, to: land.name, ruler: one.ruler.name, tons: gives });
+    events.push({ what: 'shares', land: one.name, region: one.region, to: land.name, ruler: fullName(one.ruler), tons: gives });
   }
   return { arrives: missing - Math.max(0, left), events };
 }
@@ -48,24 +50,30 @@ export function rises(land, miss, luck) {
   if (!luck.happens(Math.max(0, 0.025 * (6 - land.obeys)) * Math.min(1, miss * 5) * (11 - loyalty) / 6)) return null;
   const how = luck.pick(['gives in', 'beats them', 'falls'], (end) => ({ 'gives in': loyalty, 'beats them': courage + land.obeys / 2, falls: 7 - land.obeys })[end]);
   const dead = how === 'gives in' ? 0 : Math.round(land.people * luck.near(0.001, 0.006));
-  return { what: 'rising', land: land.name, region: land.region, ruler: land.ruler.name, how, dead };
+  return { what: 'rising', land: land.name, region: land.region, ruler: land.ruler.id ? fullName(land.ruler) : '', how, dead };
 }
 
+// Of the times when an enemy would attack a hungry town, so many also come when a child rules or a family has just ended.
+const WEAK_SEAT = 0.4;
 // An old enemy sees that the town is weak. The fight goes as in war.mjs, but hungry fighters have less hope, and the stores are nearly empty.
-export function attacked(food, land, lands, luck) {
-  const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && quarrel(food, one.name, land.name) >= HATES);
-  const who = enemies.find((one) => luck.happens(0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
+export function attacked(food, land, lands, luck, hungry = true) {
+  const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) >= HATES);
+  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * 0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
   if (!who) return null;
   const aims = targets(who.name).filter(({ town }) => town === land.name);
   const aim = aims.find(({ villages }) => villages) ?? aims[0];
   if (!aim) return null;
-  const end = war(who.name, [], luck, { aim, hungry: true });
+  const leaders = food.folk ? Object.fromEntries([who.name, land.name].map((name) => [name, leads(food.folk, name)])) : {};
+  const end = war(who.name, [], luck, { aim, hungry, leaders });
   if (end.how === 'stays at home') return null;
   const fights = [end.fight, end.then?.fight].filter(Boolean);
   const dead = (name) => fights.reduce((all, { sides }) => all + (sides.find((side) => side.name === name)?.dead ?? 0), 0);
+  // The leader can fall in the battle or in the duel.
+  const fallen = [who.name, land.name].filter((name) => leaders[name] && (fights.some(({ sides }) => sides.find((side) => side.name === name)?.fallen.includes(leaders[name].name))
+    || [end.duel, end.then?.duel].some((duel) => duel?.fight.end === 'dies' && duel.fight.loser === leaders[name].name)));
   const town = aim.villages ? Boolean(end.then?.won) : end.won;
   feel(food, who.name, land.name, 1);
-  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
+  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', fallen, leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

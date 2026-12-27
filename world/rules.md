@@ -75,13 +75,44 @@ The world follows about 500 people: rulers and heads, their close family, the be
 
 **What the world keeps:** name, people, birth, parents, marriage, children, seat, where they are, faith, stats, whom they hate, what they promised, and which secrets they know. No looks.
 
+The script [generations.mjs](generations.mjs) lets these people live, year by year, and [seats.mjs](seats.mjs) decides who follows on a seat.
+
 **When a ruler dies,** the ways of each land decide:
 
 - In Tranelle and in the offices of Varagne, the first child follows. An order holds a duel, a city of Neresol an election, and a clan of Medrenne chooses.
-- If the heir is a child, the other parent or the nearest adult relative rules for it. Neighbors see a weak time.
+- The bearers of an order duel until all others give up, and sometimes one dies. A dead bearer's sword goes to another knight of the order. On the islands, the first daughter follows.
+- If the heir is a child, the other parent or the nearest adult relative rules for it. Neighbors see a weak time, and an old enemy often attacks. When the child is grown up, an ambitious regent does not always leave.
+- An ambitious relative with little loyalty can fight the heir for the seat, in a duel or at night.
+- Who loses a seat and lives flees to [Mirova](../wiki/pages/mirova.md). Some come back years later with foreign fighters, or their children do.
+- One person can inherit two towns, most often after a marriage between two heirs.
 - If there is no child, a brother or sister follows, then their children.
 - If no family is left, the strongest court knight takes the seat, or a neighbor claims it. This often means war.
+- When hungry people take the seat, they accept a loyal heir, or the one who led them rules.
+- Some towns without a family choose a speaker and live without a lord. Later, some of them ask for a lord again.
+- When one ruler had two towns, the second one often does not want the same heir.
 - Nobody is protected. A duke can die of a fever in the first year.
+
+**At court** ([court.mjs](court.mjs)). The script uses the [events about rulers and heirs](events.md#a-rulers-and-heirs) and the [private secrets](../wiki/pages/people-of-the-first-day.md#private-secrets) about families.
+
+- **Secrets come out late,** or never: a child with another father, letters about a peace, or who ordered a murder.
+- **A murder for a seat.** The world blames an old enemy, or believes in a sickness. The chronicle tells the DM the truth.
+- **A lost heir.** When nobody saw the body of an heir who fled, somebody can come with this name. Most of them lie. People believe them more easily when they do not love their ruler.
+- **An old ruler** who cannot think clearly anymore. A cook or a clerk decides, until the court says it aloud.
+- **A gift.** A loyal ruler without a child can give the seat to the town.
+- **Younger children without land** can go south together and take some. This is rare.
+
+**Marriage and children.** Most people marry soon after 18. Nearly half of the ruling families' children marry into another family with a seat, most often a near one. An old enemy is seldom chosen, but such a marriage makes the quarrel smaller. A child gets a small part of its stats from the parents.
+
+**What changes the stats of a person:**
+
+| What happens | What it changes |
+| --- | --- |
+| 10 and 20 years in a seat | Cleverness up |
+| Old age, from 42 on | Strength down, and after 60 also cleverness |
+| A won or lost war, a won fight for a seat | Courage up or down |
+| The ruler opens the stores for hungry people | Loyalty up |
+| The guards kill hungry people | Loyalty down |
+| A lost seat | Loyalty down, ambition up |
 
 **What a person can do.** Each act needs a cause and fitting stats.
 

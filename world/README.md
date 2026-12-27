@@ -34,8 +34,13 @@ Each script decides one thing. You need Node.js.
 | `war.mjs` | One war from the start to the end, with the scripts above |
 | `harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
 | `mines.mjs` | How many stones the crevices give, and how many a field needs |
-| `food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger, for a hundred years |
+| `food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger |
 | `hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
+| `generations.mjs` | Who of the people with a name dies, marries and has children, and how life changes them |
+| `seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
+| `court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
+| `people.mjs` | Who the people with a name are on the first day, and who a new person is |
+| `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |
 | `roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `lists.mjs` | Nothing: it reads the lists of numbers |
@@ -51,7 +56,8 @@ node world/duelist.mjs Lirost                five knights who won a duel for Lir
 node world/siege.mjs Lirost Graddon          how 1,000 sieges end
 node world/coalition.mjs Coflens Narmay Lirost Boccalt    who comes against Coflens, war after war
 node world/war.mjs Lirost                    five wars that Lirost could start on the first day
-node world/food.mjs                          a hundred years of harvests and hunger
+node world/generations.mjs Ferrun            who rules Ferrun in a hundred years, and how life changes each of them
+node world/century.mjs                       a hundred years of harvests, hunger, rulers and their wars
 ```
 
 A battle goes on hour by hour, until one side loses its courage and runs. Seven things count: the number of fighters, their weapons, their training, the leader, the walls, the way that they walked, and how the day goes. Two people with a living sword can meet in a duel, and a brave leader can fall.
