@@ -55,6 +55,10 @@ The richest gate of the world: a chain, a table, a book, and a line of loads dow
 
 A small stronghold with wells, where the paved road comes out of the black lava. The knights guard the water, and the people keep inns.
 
+### The guard house at the edge
+
+Pashon Shon and Sarshon become one road at the west edge of the crevices. A guard house stands there, and its guards take the toll of both. So [Galbrond](galbrond.md) wants it too.
+
 ### Rocaud
 
 A high rock in the middle of the crevices, between two lakes. Hot springs keep it warm. It has ten houses, a wall and a few guards. Travellers sleep better here than anywhere else on the way.
