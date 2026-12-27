@@ -26,6 +26,7 @@ import { passes, realms } from './passes.mjs';
 import { PLACE, way } from './roads.mjs';
 import { siege } from './siege.mjs';
 import { seconds } from './splits.mjs';
+import { ground } from './streets.mjs';
 import { targets } from './target.mjs';
 import { emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
 import { war } from './war.mjs';
@@ -34,6 +35,17 @@ const many = Array.from({ length: 1000 }, (_, i) => i + 1);
 const halfway = (one, two) => [one, two].map((name) => army(name, distance(one, two) / 2));
 const wins = (attacker, defender) => many.filter((seed) => battle(attacker, defender, chance(seed)).winner === attacker.name).length;
 const EVEN = [['Ferrun', 'Foscar'], ['Coflens', 'Narmay'], ['Lirost', 'Graddon']];
+
+test('streets are earth, and stone lies only where heavy loads arrive', () => {
+  for (const region of ['Tranelle', 'Varagne', 'Neresol', 'Medrenne']) {
+    assert.equal(ground({ region }), 'earth');
+    assert.equal(ground({ region, wet: true }), 'planks');
+    assert.equal(ground({ region, steep: true }), region === 'Neresol' ? 'lava stones' : 'earth');
+    for (const place of ['harbour', 'bridge end', 'castle yard']) assert.equal(ground({ region, place }), 'stone');
+    assert.equal(ground({ region, place: 'harbour', wet: true }), 'planks');
+  }
+  assert.throws(() => ground({ place: 'market' }));
+});
 
 test('the same seed gives the same battle', () => {
   const [one, two] = halfway('Ferrun', 'Foscar');

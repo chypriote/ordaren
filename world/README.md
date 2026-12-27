@@ -54,6 +54,7 @@ Each script decides one thing. You need Node.js.
 | `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |
+| `streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `lists.mjs` | Nothing: it reads the lists of numbers |
 | `test.mjs` | Checks the scripts: `node --test world/test.mjs` |

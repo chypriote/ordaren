@@ -154,7 +154,7 @@ How the hunters choose their prey stands in the wiki, on the page [Hunters on th
 
 ## Streets
 
-The wiki says what the [streets](../wiki/pages/how-people-build-their-houses.md#streets) look like on the first day. The same rule counts for each street that comes later.
+The wiki says what the [streets](../wiki/pages/how-people-build-their-houses.md#streets) look like on the first day. The same rule counts for each street that comes later, and [streets.mjs](streets.mjs) decides it.
 
 - **A new street is beaten earth,** also in a rich town.
 - **Stone comes only with a harbour, a bridge or a castle.** It lies on the loading place on firm ground, at the ends of the bridge and in the yard, because heavy loads break the ground there.
