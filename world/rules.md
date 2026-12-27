@@ -99,12 +99,12 @@ Marriages between two peoples stay very rare.
 
 ## War
 
-- **The map decides who fights.** Only neighbors go to war. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
-- **The closest town comes first.** This is true for lords, realms and orders. A far town costs more fighters, more food and more days on the road. Who has enough fighters takes far towns too.
+- **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
+- **The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
 - **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
 - **Many people die,** so it is hard to keep a war going. The side that loses a battle loses about 40 of 100 fighters, and the winner about 20.
 - **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
-- **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters `(proposal)`.
+- **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters.
 - **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops.
 
 ## Realms
@@ -120,7 +120,7 @@ Marriages between two peoples stay very rare.
 ## Knight orders
 
 - **An order acts early when its money gets less.** It recruits, takes a road by force, opens a new road, or takes a town.
-- **An order takes and holds towns like a realm does:** the closest ones first, and far ones when it has enough fighters. See [distance](#realms).
+- **An order takes and holds towns like a realm does:** the [easiest ones](#war) first, and far ones are [harder to rule](#realms).
 - **No order holds a road for always.** It guards parts of several roads, wins and loses them.
 
 ## Faith
