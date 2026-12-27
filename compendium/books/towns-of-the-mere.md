@@ -5,7 +5,7 @@ subtitle: "On stilts, between the mud and the water"
 
 ![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
 
-The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide a wide belt along the shore is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Seven stand on the shore, where the rafts meet the roads.
+The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide a wide belt along the shore is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Eight stand on the shore, where the rafts meet the roads.
 
 > "When the water turns, I blow the horn, and everybody runs."
 > — a boy from Lumera, on tide watch
@@ -76,6 +76,10 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 The gate to the north and the east. Three roads and the river Brunn meet the water here, and the city follows both banks for half a day on foot. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food first, and then the smoke of the forges.
 
 The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
+
+### Ulonda
+
+The most southern point of the Mere. A small river brings fresh water, and a road comes down from the old hills. Carts with grain arrive from [Bonripos](tranelle.md#bonripos), and rafts with fish and metal wait for them. After Ulonda there is no more shore to the south, only grass.
 
 ### Bomola
 

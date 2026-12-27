@@ -14,7 +14,6 @@ aliases: ["Settlements and outposts of the orders"]
 - [Nocant](nocant.md): Settlement of Severast
 - [Catrovie](catrovie.md): Settlement of Severast
 - [Salpian](salpian.md): Settlement of Belisond
-- [Bonripos](bonripos.md): Settlement of Quintavorn
 - [Vosperse](vosperse.md): Small fortress of Ambrast
 - [Porsenza](porsenza.md): Settlement of Nagarast
 - [Rocaud](rocaud.md): Outpost of Luctarond in the crevices

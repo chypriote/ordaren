@@ -34,9 +34,9 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 
 ## The other roads
 
-East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun).
+East of the strongholds, the land is safer and nobody asks for a toll. From Torlamp and Falsariva, you can go to [Vassarn](tranelle.md#vassarn) or to [Foscar](tranelle.md#foscar). From Dobeve, the road follows the river Sarn to Foscar. From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, eleven days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
 
-Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](quintavorn.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
+Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](tranelle.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
 
 Lorcal Shon has the name of a road, but it is only small paths. They go along the east edge of the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 

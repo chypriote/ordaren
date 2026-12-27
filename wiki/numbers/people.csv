@@ -553,3 +553,10 @@ id,name,family_name,woman_or_man,born,people,lives_in,comes_from,group,role,fait
 552,Serafina,,woman,987,Ondavan,Foscar,Foscar,Cabal,"Priest of a school in Foscar, in the cabal",None,,,8,7,6,6,3,,,,The old books explain how to cast magic,,cleverness +1: Reads the old books; ambition +2: Wants to be one of the few with magic
 553,Gadina,,woman,1001,Ondavan,Trepass,Zommar,Severast,Sword bearer of Severast,Rommola,,,5,5,3,4,8,wood,,,,,
 554,Beligo,,man,1008,Ondavan,Catrovie,Selmarc,Severast,Sword bearer of Severast,None,,,4,5,5,6,6,metal,,,,,
+555,Baldovina,,woman,996,Ondavan,Bonripos,Bonripos,Bonripos,count of Bonripos,Molpane,,556,4,5,7,5,5,,,To protect Ulonda,,,
+556,Santare,,man,993,Ondavan,Bonripos,Narmay,Bonripos,"Married to the count of Bonripos, from the house of Narmay",None,,555,6,7,4,2,5,,,,,,
+557,Rogastro,,man,1019,Ondavan,Bonripos,Bonripos,Bonripos,First child of the count of Bonripos,Molpane,555 556,,4,5,3,5,8,,,,,,
+558,Virina,,woman,1027,Ondavan,Bonripos,Bonripos,Bonripos,Younger child of the count of Bonripos,Molpane,555 556,,7,4,2,3,4,,,,,,
+559,Margero,,man,1001,Ondavan,Ulonda,Ulonda,Ulonda,lord of Ulonda,Rommola,,560,5,5,5,4,3,,,,,,
+560,Fiordesa,,woman,1004,Ondavan,Ulonda,Bonripos,Ulonda,"Married to the lord of Ulonda, from the house of Bonripos",Molpane,,559,5,4,5,6,5,,,,,,
+561,Gemisa,,woman,1030,Ondavan,Ulonda,Ulonda,Ulonda,First child of the lord of Ulonda,Rommola,559 560,,3,5,6,5,3,,,,,,

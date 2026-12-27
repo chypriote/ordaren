@@ -115,3 +115,7 @@ The last good wells before the red hills in the south-east. The people sell food
 ![The arms of Vetroner](../pictures/06-the-places/vetroner.webp "left small")
 
 A small county between fields of old lava. One family holds the few pieces of good soil and rules it. A younger child of Graddon started it, with a few knights and no land. The other lords are so far away that nobody comes to fight. Black glass lies in the hills. The people make knives from it, very sharp and easy to break.
+
+### Bonripos
+
+The last town before the pass over the old hills in the south. The water is clean and the vegetables are good. The knights of [Quintavorn](quintavorn.md) sent their wounded here to rest, and a few old ones still live here. When the order had no more money, the family that kept the grain began to rule. Carts with grain rest here before they climb. On the pass, two days up, the monks of Mescena give travellers a roof and something to eat. The count protects [Ulonda](towns-of-the-mere.md#ulonda) on the shore.

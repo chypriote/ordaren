@@ -6,8 +6,8 @@ import { nearestRegions } from '../../names/regions.mjs';
 
 const REACH = {
   600: ['Ferrun', 'Foscar', 'Coflens', 'Narmay'],
-  300: ['Valmor', 'Vassarn', 'Timpoz', 'Lirost', 'Graddon', 'Boccalt', 'Vetroner'],
-  150: ['Selmarc', 'Malfan', 'Tendelo', 'Bostre', 'Caldrun', 'Tagnova'],
+  300: ['Valmor', 'Vassarn', 'Timpoz', 'Lirost', 'Graddon', 'Boccalt', 'Vetroner', 'Bonripos'],
+  150: ['Selmarc', 'Malfan', 'Tendelo', 'Bostre', 'Caldrun', 'Tagnova', 'Ulonda'],
 };
 // No lord rules here. The villages near these towns stay free.
 const FREE = { 150: ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'] };

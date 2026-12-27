@@ -35,7 +35,7 @@ aliases: ["The roads"]
 | Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to [Mondorm](mondorm.md), with earthquakes and eruptions | 1,850 km | Tessalorn | `Cinshon` |
 | Brascalon | “Brace calsone”, then Brascalson: road of embers, on hot ground | [Picendre](picendre.md) to Lacaten, at the feet of the volcanoes | 950 km | Galbrond | `Brashon` |
 | Grancausse | “Gran calsone”, then Grancauson: great road, in the accent of the west | Nobody guards it. The great road of the farm valleys: Benarve, [Vauquet](vauquet.md), [Solvano](solvano.md), [Cadorle](cadorle.md), [Girest](girest.md), Bandur, [Zommar](zommar.md) | not measured as one road | No order | `Granshon` |
-| Famashon | “Fame calsone”, then Famcalson: hunger road, because it has few inns and few villages | Nobody guards it. [Soffisal](soffisal.md) to [Valmor](valmor.md), [Ferrun](ferrun.md) and [Bonripos](bonripos.md). It leaves Salcassen after 395 km, at the inn and the monastery of [Bimagro](temples-and-monasteries.md#molpane) | 1,250 km to Valmor, 1,650 km to Ferrun, 2,100 km to Bonripos | No order | `Famashon` |
+| Famashon | “Fame calsone”, then Famcalson: hunger road, because it has few inns and few villages | Nobody guards it. [Soffisal](soffisal.md) to [Valmor](valmor.md), [Ferrun](ferrun.md) and [Bonripos](bonripos.md). It leaves Salcassen after 395 km, at the inn and the monastery of [Bimagro](temples-and-monasteries.md#molpane) | 1,250 km to Valmor, 1,650 km to Ferrun, 2,010 km to Bonripos | No order | `Famashon` |
 
 A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
@@ -50,7 +50,8 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - Ducashon goes from Trepass and Nocant to Valmor and Ferrun, and to [Tendelo](tendelo.md) at the Mere.
 - The river Brunn works like a road for [Caldrun](caldrun.md). People dug it wider and deeper for 300 km, and boats go up and down every day. From Caldrun, Brascalon follows its south bank for 300 km, and then turns east to [Coflens](coflens.md).
 - A road without a name goes from Foscar to the mines of [Rialta](rialta.md), 540 km. Charcoal and grain go there, and ore comes back. From Rialta, it follows the river for 210 km to [Malfan](malfan.md).
-- Vasolson goes from Passavent to Valmor and Ferrun, then past Bonripos to [Narmay](narmay.md).
+- Vasolson goes from Passavent to Valmor and Ferrun. From there it follows a river south of the old low range, because carriers need water and the villages sell food. It climbs to [Bonripos](bonripos.md), comes down again, passes the north shore of a lake and follows a second river. Then it crosses to [Narmay](narmay.md). From Ferrun to Bonripos it is 980 km, and from there to Narmay 1,410 km.
+- A road without a name goes from Bonripos over the old low range to [Ulonda](ulonda.md) at the Mere, 330 km. It crosses the only low pass, 1,110 m high, at the monastery of [Mescena](temples-and-monasteries.md#molpane). Grain goes down to the rafts, and fish and metal come back.
 
 **The paved road.** Between Colsass and [Vannot](vannot.md), Orshon is made of stone for 336 km, with bridges over the deep cracks of the young lava. The [first watch](the-beasts.md#five-orders-keep-the-watch) built it, to reach the volcanoes fast. No cart can cross the lava without it, so the toll is high.
 
