@@ -74,11 +74,12 @@ test('war 23: an heir who likes the empty seat pays nothing, and the prisoner ca
   assert.ok(many.slice(0, 100).every((seed) => after(seed, LEADER, heirIs(3, 8)).events[0].what === 'a ransom'));
 });
 
-test('war 24: the winner sells farmers more often when it hates the town, needs money, or comes from a different province', () => {
+test('war 24: the winner sells farmers more often when it hates the town, needs money, is in a long war, or comes from a different province', () => {
   const chance = (winner, loser, change = () => {}) => { const food = structuredClone(day); food.year = 20; change(food); return sells(food, winner, loser); };
   const usual = chance('Coflens', 'Narmay');
   assert.ok(chance('Coflens', 'Narmay', (food) => { food.feelings['Coflens and Narmay'] = -6; }) < usual - 0.2);
   assert.ok(chance('Coflens', 'Narmay', (food) => { food.lands.find(({ name }) => name === 'Coflens').hungry = 2; }) > usual + 0.1);
+  assert.ok(chance('Coflens', 'Narmay', (food) => { food.fought['Coflens and Narmay'] = { since: 5, last: 20 }; }) > usual + 0.1);
   assert.ok(chance('Coflens', 'Narmay', (food) => { food.lands.find(({ name }) => name === 'Narmay').region = 'Varagne'; }) > usual + 0.2);
 });
 

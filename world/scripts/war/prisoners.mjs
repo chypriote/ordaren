@@ -14,6 +14,8 @@ const HUNGRY = 0.6;
 const PEACE = 10;
 // Each year of war makes a ransom dearer, but the first years count more than the later ones: a quarter more after 5 years, half after 20.
 const EACH_YEAR = 0.112;
+// Farmers who fight are paid and fed, so each year of war also takes money from the chest.
+const WAR_COSTS = 0.06;
 // The reasons that the chronicle gives.
 const LONG = 5, HATES = 8, NEEDS = 0.5;
 // Who has as much ambition as loyalty is already in danger.
@@ -32,20 +34,22 @@ const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === 
   .reduce((all, { name, people, atFirst, hungry }) => all + (towns[name]?.coins ?? 0) * people / atFirst * (hungry ? HUNGRY : 1), 0);
 
 // How long the two towns are at war, how much the winner hates the loser, and how much it needs money, from 0 to 1. Few coins for many
-// fighters and hunger make it need money.
+// fighters, hunger and a long war make it need money. "poor" is the same without the war.
 function stateOf(food, winner, loser) {
   const years = food.year - (food.fought[pair(winner, loser)]?.since ?? food.year);
   const { coins = 0, fighters = 1 } = towns[winner] ?? {};
   const hungry = food.lands.find(({ name }) => name === winner)?.hungry;
-  return { years, hate: quarrel(food, winner, loser), needs: Math.min(0.9, 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0)) };
+  const poor = 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0);
+  return { years, hate: quarrel(food, winner, loser), poor, needs: Math.min(0.9, poor + WAR_COSTS * Math.sqrt(years)) };
 }
 
-// The winner sets the price. Hate, a long war and a high seat make it dear. Who needs money soon asks for less, and gets it at once.
+// The winner sets the price. Hate, a long war and a high seat make it dear. A poor winner asks for less, and gets it at once.
+// The cost of the war makes nobody ask for less, because the winner wants it back.
 // Rule: war 23.
 export function ransomOf(food, { winner, loser, title }) {
-  const { years, hate, needs } = stateOf(food, winner, loser);
+  const { years, hate, poor } = stateOf(food, winner, loser);
   const usual = title.startsWith('duke') || food.kings[loser]?.crown ? DUKE : COUNT;
-  return Math.round(usual * (0.4 + 0.12 * hate) * (1 + EACH_YEAR * Math.sqrt(years)) * (1.3 - 0.8 * needs) / 1000) * 1000;
+  return Math.round(usual * (0.4 + 0.12 * hate) * (1 + EACH_YEAR * Math.sqrt(years)) * (1.3 - 0.8 * poor) / 1000) * 1000;
 }
 
 // How probable it is that the winner sells the farmers to a slave caravan.
@@ -86,8 +90,8 @@ function ransom(food, { winner, loser }, luck, tell) {
   loses.tired = Math.max(loses.tired, later);
   if (kings[winner]) kings[winner].rest = Math.min(kings[winner].rest, soon);
   if (kings[loser]) kings[loser].rest = Math.max(kings[loser].rest, later);
-  const { years, hate, needs } = stateOf(food, winner, loser);
-  const why = years >= LONG ? 'the war is long' : hate >= HATES ? 'the hate is old' : needs < NEEDS / 2 ? `${winner} is rich and can wait` : null;
+  const { years, hate, poor } = stateOf(food, winner, loser);
+  const why = years >= LONG ? 'the war is long' : hate >= HATES ? 'the hate is old' : poor < NEEDS / 2 ? `${winner} is rich and can wait` : null;
   tell({ what: 'a ransom', ...about, grams, weight, why, city: seat.how === 'election' });
 }
 

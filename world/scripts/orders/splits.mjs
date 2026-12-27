@@ -60,7 +60,8 @@ export function newOrder(food, luck, leader, from, share) {
 export function end(food, order, luck, takes = null) {
   const { orders, folk, roads } = food;
   const others = Object.values(orders.all).filter((one) => one !== order);
-  for (const one of bearersOf(food, order.name)) {
+  // Also the swords of the ones who just fell, because nobody has taken them yet.
+  for (const one of Object.values(folk.all).filter(({ sword, order: name }) => sword && name === order.name)) {
     const next = takes ?? luck.pick(others, ({ coins }) => Math.max(1000, coins));
     Object.assign(one, { order: next.name, group: next.name });
   }
