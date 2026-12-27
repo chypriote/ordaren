@@ -92,7 +92,7 @@ function invades(food, nest, luck, tell) {
   land.people += Math.round(nest.many);
   land.obeys = 3;
   land.holder = null;
-  tell({ ...about, end: before.dead ? 'dies' : 'flees' });
+  tell({ ...about, joins: Math.round(nest.many) - theirs, end: before.dead ? 'dies' : 'flees' });
   return true;
 }
 

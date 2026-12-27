@@ -1,7 +1,7 @@
 // Decides when a lord wants more than one town, wins a crown, and loses all of it again. A ruler who unites land rules long. The heir
 // goes further, until the others come together, something runs out, or the realm breaks at a death.
 import { army, defence, join, part, size } from '../war/army.mjs';
-import { battle, compare } from '../war/battle.mjs';
+import { battle, caughtIn, compare } from '../war/battle.mjs';
 import { coalition } from './coalition.mjs';
 import { has } from '../customs/customs.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
@@ -13,6 +13,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { rate as rateAim, towns } from '../war/target.mjs';
 import { attack, rule } from '../war/war.mjs';
+import { fought, prisoners } from '../war/prisoners.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -115,6 +116,8 @@ function goes(food, realm, luck, tell) {
   feel(food, lord, aim.town, 1);
   for (const { name, region } of lands) if (end.won && region === home.region && name !== lord) feel(food, lord, name, 0.3);
   tell({ what: 'a realm grows', land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: lost[0] + lost[1], from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
+  fought(food, lord, aim.town);
+  if (end.fight) prisoners(food, caughtIn(end.fight), end.won, luck, tell);
 }
 
 // Behind the walls stand the people of the town, its protector, and the ruler who holds it.
@@ -294,7 +297,7 @@ function ends(food, realm, tell) {
   for (const one of Object.values(food.orders.all)) if (one.king === lord) one.king = null;
   const seat = seatOfTown(food.folk, lord);
   if (realm.votes && seat.how === 'first child') seat.how = 'election';
-  if (realm.crown) tell({ what: 'the crown is gone', land: lord, who: realm.who, realm: realm.name, years: food.year - realm.crown, votes: realm.votes });
+  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, votes: realm.votes });
   delete food.kings[lord];
 }
 

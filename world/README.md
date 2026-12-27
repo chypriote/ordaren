@@ -30,6 +30,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Orders](scripts/orders/rules.md) | Tolls, roads, brigands, and how an order begins, breaks and ends |
 | [Magic](scripts/magic/rules.md) | Wizards, schools, great swords and huge beasts |
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
+| [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
 | [Towns](scripts/towns/rules.md) | What a town looks like when it changes |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
@@ -66,6 +67,7 @@ Each script decides one thing.
 | `war/challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `war/siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
+| `war/prisoners.mjs` | What happens with the people whom the winner catches: a ransom, the way home, or the mines |
 | `war/war.mjs` | One war from the start to the end, with the scripts above |
 | `realms/hold.mjs` | If a town that was taken still obeys, year by year |
 | `realms/coalition.mjs` | Which lords stand together against a ruler, and with how many people |
@@ -83,6 +85,7 @@ Each script decides one thing.
 | `customs/faith.mjs` | How many people of a town believe what, what monks and believers do, and when a dark cult or a new faith begins |
 | `customs/sickness.mjs` | When a sickness comes, how it goes from town to town, and how life is after it |
 | `customs/customs.mjs` | Where a new custom, law or weapon begins, which town takes it next, and when the slave hunts end |
+| `animals/hunters.mjs` | When people kill the prey of the Levren, how many carts stay away, and how much grain the Pascol eats |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | Chance from a seed. The same seed always gives the same history |

@@ -92,6 +92,9 @@ export function battle(attacker, defender, luck) {
   };
 }
 
+// The people whom the winner catches: prisoners.mjs decides what happens with them.
+export const caughtIn = ({ winner, loser, leader, sides }) => ({ winner, loser, leader, farmers: sides.find(({ name }) => name === loser).caught });
+
 // Rule: war 7.
 function hit(side, power) {
   const before = sum(side.fighters);

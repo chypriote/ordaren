@@ -69,7 +69,7 @@ The cities of Varagne tried to buy stones together. Each time, one city made its
 
 *100 to 30 years ago · [Tranelle](tranelle-the-towns-on-the-water.md)*
 
-Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners to pay for the next war: the nobles back to their families, and most farmers to slave caravans that go west to the crevices.
+Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners to pay for the next war: the nobles back to their families, and many farmers to slave caravans that go west to the crevices.
 
 ## The caravans leave Quintavorn
 

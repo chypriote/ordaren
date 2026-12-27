@@ -300,7 +300,7 @@ export function comesBack(folk, luck, tell) {
       seat.weak = folk.year + WEAK_YEARS;
       tell(both);
     }
-    tell({ what: 'somebody comes back', land: seat.land, title: seat.title, who: one.id, holds: holds.id, won: winner === one, end, years: folk.year - claim.since, loser: loser.id });
+    tell({ what: 'somebody comes back', land: seat.land, title: seat.title, who: one.id, holds: holds.id, won: winner === one, end, helper: claim.helper, years: folk.year - claim.since, loser: loser.id });
     return winner !== one && end !== 'dies';
   });
 }
