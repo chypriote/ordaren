@@ -50,7 +50,9 @@ The first good soil after the crevices, with springs. The first settlers who cro
 
 A busy trade town on soft, deep dust. The roads from the southern crevices meet here. It was only a small market town, until King Estevar built it larger for his army. His great stone halls stand in a row along the main street, between broken statues, most of them without a head.
 
-The army is gone, and trade has moved in. You can buy grain in one hall, change your coins in the next one and sleep in a third. The people of the city built their houses around the halls. The bridge is huge, because the king wanted to walk his armies on it, and because he wanted everybody to see his money.
+The army is gone, and trade has moved in. You can buy grain in one hall, change your coins in the next one and sleep in a third. The people of the city built their houses around the halls. The bridge is huge, because the king wanted to walk his armies on it, and because he wanted everybody to see his money. It has two floors: the king went above, and the soldiers walked below. Today you walk below too, past shops in the arches and knights of stone with great swords.
+
+In the middle, you go between the feet of Estevar. His statue was as high as a hill. When the kingdom broke, people pulled it down with ropes. Only the legs still stand, and the head lies in the river with its crown on.
 
 ### Vauquet
 
