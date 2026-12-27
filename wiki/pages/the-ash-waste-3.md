@@ -12,11 +12,11 @@ aliases: ["The ash waste"]
 Both faces. The clouds of ash make day and night almost the same. Magic is strongest here, and only here do ordinary animals feed on it.
 
 - **The one clear sign:** The [Lumm](lumm.md) becomes dark: acid rain comes.
-- **Young and eggs:** The [Zarn](zarn.md) is the old age of the [Azarn](azarn.md). The [Urm](urm.md) is the young form of all huge beasts.
+- **Young and eggs:** The [Zarn](zarn.md) is the old age of the [Azarn](azarn.md). The [Drogg](drogg.md) is the young form of all huge beasts.
 
 ## In this part
 
-- [Urm](urm.md): pale tunneler
+- [Drogg](drogg.md): pale tunneler
 - [Sivur](sivur.md): ash sifter
 - [Zarn](zarn.md): lightning caller
 - [Dorv](dorv.md): tunnel closer

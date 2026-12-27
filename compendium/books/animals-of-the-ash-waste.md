@@ -79,9 +79,9 @@ Broad and flat, with a mouth as wide as its body. It swims through the ash and n
 - **Sign:** A wide, smooth line, like a road.
 - **What to do:** Do not walk on it.
 
-### Urm
+### Drogg
 
-![An Urm in its tunnel, next to a person](../pictures/13-animals/urm.jpg "right medium")
+![A Drogg in its tunnel, next to a person](../pictures/13-animals/drogg.jpg "right medium")
 
 *Pale tunneler · As long as a person at most · Regular*
 

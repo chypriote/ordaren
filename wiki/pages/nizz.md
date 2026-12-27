@@ -16,5 +16,5 @@ aliases: ["Nizz"]
 *Insect · 1 finger · Very many.* `A9`. White, with long jaws. It is the food of all the tunnels. Name: the sound of small jaws.
 
 - **Eats:** White web.
-- **Eaten by:** [Urm](urm.md), [Dorv](dorv.md).
+- **Eaten by:** [Drogg](drogg.md), [Dorv](dorv.md).
 - **Danger:** None.

@@ -11,7 +11,7 @@ aliases: ["What magic does, and to whom"]
 
 - **Strong in the north:** Magic is strongest in the ash waste and becomes weaker to the south. In most lands, no plant and no ordinary animal uses it.
 - **It wears out:** A stone that is ground to powder to make meat safe loses its magic. A dead [Azarn](azarn.md) (storm sail) that falls in the south keeps its magic for only some weeks.
-- **It changes the living:** In the oldest trees, the bark becomes white and the leaves shine turquoise. In the north, over a very long time, it changed the whole body of a few [Urm](urm.md) (pale tunnelers). They became the huge beasts.
+- **It changes the living:** In the oldest trees, the bark becomes white and the leaves shine turquoise. In the north, over a very long time, it changed the whole body of a few [Drogg](drogg.md) (pale tunnelers). They became the huge beasts.
 - **Knights:** Except for Tassur and wizards, people use magic only through a sword with a stone, or they grind a stone and use it up. Anybody can fight with a great sword, but only high affinity wakes its property. Most knights can use only attack or only defense.
 - **Affinity:** The talent of a living person for magic. A person who attends a school and follows its traditions builds it up. These traditions are the first exercises of the wizards. The priests forgot this.
 - **Lenn:** The force inside a person that magic uses up. It refills over time. When a person or an animal dies, it goes into the ground.

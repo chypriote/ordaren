@@ -84,7 +84,7 @@
   - [Forbizo](../pages/forbizo.md): fern cutter
   - [Zolfin](../pages/zolfin.md): vent fly
 - [The ash waste](../pages/the-ash-waste-3.md)
-  - [Urm](../pages/urm.md): pale tunneler
+  - [Drogg](../pages/drogg.md): pale tunneler
   - [Sivur](../pages/sivur.md): ash sifter
   - [Zarn](../pages/zarn.md): lightning caller
   - [Dorv](../pages/dorv.md): tunnel closer
