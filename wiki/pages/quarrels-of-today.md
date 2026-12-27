@@ -77,7 +77,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | [Mezzau](mezzau.md) | [Girest](girest.md), 490 km away | Girest keeps the rain in its old craters, so in dry years the long lakes shrink. They fought two small wars for the slopes between them |
 | Villages at the lava | Their partner villages | At the last eruption, some partner villages did not let them in, and people died in the ash. Their families still take revenge |
 | [Bangald](bangald.md) | Tessalorn | The ruler of Bangald and the knights both take a toll on Zengalz. Last winter, a knight and nine people of the town died at a bridge |
-| [Gadolz](gadolz.md) | [Attenport](attenport.md) | The low pass has no water before the spring of Gadolz, and its ruler sells it dear. A caravan of Attenport could not pay and died of thirst one day from the town. Now the people of Attenport attack the salt carts |
+| [Gadolz](gadolz.md) | [Attenport](attenport.md) | West of the low pass, all water in the salt basin is salty, except the spring of Gadolz. Its ruler sells it dear. A caravan of Attenport could not pay and died of thirst one day from the town. Now the people of Attenport attack the salt carts |
 | [Cadorle](cadorle.md) | Attenport | Two towns on two passes. The house of Orella wants all caravans on the high pass, so its people throw dead animals into the wells of the low one |
 | Bourgeois of Neresol | Nobles of Neresol | The nobles kept their grain after the great shaking |
 | East valleys of Neresol | Solvano | They want no king from the west |
