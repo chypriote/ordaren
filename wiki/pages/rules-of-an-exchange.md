@@ -1,6 +1,6 @@
 ---
 kind: section
-status: proposal
+status: decided
 tags: [great-swords-schools-and-duels]
 aliases: ["Rules of an exchange"]
 ---
@@ -9,7 +9,7 @@ aliases: ["Rules of an exchange"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md) › [How a sword fight works](how-a-sword-fight-works.md)
 
-A fight is a row of exchanges. In each one, both fighters choose one move at the same time. The two circles decide the rest: which school [beats and feeds](the-circle-of-five.md) which one. The details on this page fill the gaps between the decided rules (proposal).
+A fight is a row of exchanges. In each one, both fighters choose one move at the same time. The two circles decide the rest: which school [beats and feeds](the-circle-of-five.md) which one. This page tells what happens in each case.
 
 ## Words
 
