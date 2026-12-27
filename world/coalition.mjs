@@ -16,10 +16,10 @@ export function will({ wars, years, km, hate, danger }) {
 }
 
 // "where" is the place of the battle: a town that they free, or later the capital.
-export function coalition(lords, ruler, where, { wars = 0, years = 0 } = {}) {
+export function coalition(lords, ruler, where, { wars = 0, years = 0, hates = (lord) => grudge(lord, ruler) } = {}) {
   const members = lords.map((lord) => {
     const km = distance(lord, where);
-    const wants = will({ wars, years, km, hate: grudge(lord, ruler), danger: distance(lord, ruler) < 1500 });
+    const wants = will({ wars, years, km, hate: hates(lord), danger: distance(lord, ruler) < 1500 });
     return { lord, km, will: +wants.toFixed(3), comes: wants >= STAYS_AT_HOME };
   });
   const armies = members.filter(({ comes }) => comes).map(({ lord, km, will: share }) => {

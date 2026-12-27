@@ -17,6 +17,7 @@ import { firstPeople, isAlive } from './people.mjs';
 import { court } from './court.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
 import { risk, year } from './hold.mjs';
+import { kings, shareOf } from './kings.mjs';
 import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from './lists.mjs';
 import { firstOrders } from './orders.mjs';
@@ -226,7 +227,7 @@ test('nobody appears or disappears without a cause in a hunger', () => {
     const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
     const before = all(food.lands);
     const end = harvest(food, luck);
-    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead };
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead };
     const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
     const born = all(end.food.lands) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
@@ -554,4 +555,52 @@ test('an order whose last bearer dies still gets a leader', () => {
     follow(folk, seat, chance(1), () => {});
     assert.ok(isAlive(folk.all[seat.holder]), seat.title);
   }
+});
+
+// The rulers live and die, and no harvest fails.
+const rulers = (food, luck, tell) => {
+  for (const event of aYear(food.folk, luck)) tell(event);
+  for (const land of food.lands) if (land.ruler) land.ruler = decides(food.folk, land.name) ?? land.ruler;
+};
+const reigns = many.slice(0, 6).map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
+const allOf = (kind) => reigns.flatMap(({ events }) => events.filter(({ what }) => what === kind));
+test('a crown needs a large part of a region, and no lord starts in the first five years', () => {
+  assert.ok(allOf('a realm grows').every(({ year }) => year > 5));
+  const crowns = allOf('a crown');
+  assert.ok(crowns.length > 3, `${crowns.length} crowns`);
+  for (const { realm, towns } of crowns) assert.ok(!PLACE[realm] && towns.length > 1);
+  for (const { food } of reigns) for (const { lord, crown } of Object.values(food.kings)) if (crown) assert.ok(shareOf(food, lord) > 0.2);
+});
+
+// Bonripos holds four towns, and the others look at it for one year.
+const against = (seed, freed) => {
+  const food = structuredClone(day), towns = ['Coflens', 'Bostre', 'Narmay', 'Ulonda'], luck = chance(seed), events = [];
+  rulers(food, luck, () => {});
+  food.year = 30;
+  for (const { name, ruler } of food.lands) if (name === 'Bonripos') Object.assign(ruler, { ambition: 2 });
+  for (const land of food.lands) if (towns.includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 });
+  kings(food, luck, () => {});
+  if (!food.kings.Bonripos) return null;
+  Object.assign(food.kings.Bonripos, { freed, calm: 0 });
+  food.year = 31;
+  kings(food, luck, (event) => events.push(event));
+  const war = events.find(({ what, land }) => what === 'the others unite' && land === 'Bonripos');
+  return war && { ...war, king: food.folk.all[war.who] };
+};
+test('the lords first free towns, and kill the ruler only when they come again', () => {
+  const [first, again] = [null, 20].map((freed) => many.slice(0, 300).map((seed) => against(seed, freed)).filter(Boolean));
+  assert.ok(first.some(({ won }) => won) && first.some(({ won }) => !won));
+  assert.ok(first.every(({ falls, place, king }) => !falls && place !== 'Bonripos' && isAlive(king)));
+  assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, place, king }) => place === 'Bonripos' && Boolean(falls) !== isAlive(king)));
+});
+
+test('a town has one ruler, and each ruler of towns has a realm', () => {
+  for (const { food } of reigns) for (const { name, holder } of food.lands) if (holder) assert.ok(food.kings[holder] && holder !== name, `${name} and ${holder}`);
+});
+
+test('an elected mayor with a crown ends the elections, and they come back when the crown is gone', () => {
+  const elects = (food, town) => food.folk.seats.some(({ land, how }) => land === town && how === 'election');
+  for (const { food } of reigns) for (const { lord, crown, votes } of Object.values(food.kings)) if (crown && votes) assert.ok(!elects(food, lord), lord);
+  const ended = allOf('the crown is gone').filter(({ votes }) => votes);
+  assert.ok(ended.length > 0);
 });

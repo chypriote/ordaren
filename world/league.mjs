@@ -76,13 +76,18 @@ function ends(food, how, tell) {
   orders.leagueRest = year + NOT_AGAIN;
 }
 
-// The realm gets a new name, with the old words and the accent of the place where it begins.
-function founds(food, luck, tell) {
-  const { league, realms } = food.orders;
-  const place = seatOfOrder(food, league.first);
+// A realm gets a new name, with the old words and the accent of the place where it begins.
+export function nameOfRealm({ orders: { realms } }, place, luck) {
   let name;
   do ({ name } = withChance(luck.next, () => placeName({ place, people: 'ondavan' }))); while (PLACE[name] || realms.includes(name));
   realms.push(name);
+  return name;
+}
+
+function founds(food, luck, tell) {
+  const { league } = food.orders;
+  const place = seatOfOrder(food, league.first);
+  const name = nameOfRealm(food, place, luck);
   Object.assign(league, { realm: name, name, founded: food.year });
   for (const order of league.members.map((name) => food.orders.all[name])) order.foot = Math.max(order.foot, Math.round(order.knights * SOLDIERS));
   tell({ what: 'the knights found a realm', land: league.first, realm: name, place, members: league.members, who: league.who, wars: league.wars, many: league.members.reduce((all, name) => all + food.orders.all[name].foot, 0) });

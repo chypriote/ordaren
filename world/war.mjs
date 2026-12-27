@@ -44,7 +44,7 @@ export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slic
   return { ...first, then: attack(goesOn, behindWalls, aim.town, 2 * aim.km, luck) };
 }
 
-function attack(comes, waits, town, km, luck) {
+export function attack(comes, waits, town, km, luck) {
   // An army that is too weak for the walls and too small to close the town does not go there.
   const how = compare(comes, waits) >= STORMS ? 'storm' : size(comes) * (1 - supply(km)) > size(waits) ? 'siege' : 'stays at home';
   if (how === 'stays at home') return { how, won: false };
