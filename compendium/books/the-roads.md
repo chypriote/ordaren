@@ -10,6 +10,10 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 > "Ask how far it is to the next water. Do not ask how far it is to the next inn."
 > — a carrier from Vannot
 
+## The inns
+
+An inn is one long house. Below is a large room with a fire and long tables, and everybody asks everybody about the road. The beds are above it, in one long room. If you pay more, you get a small room with a door. On the water, the beds are behind the main room. In the villages of [Neresol](neresol.md), you sleep on the flat roof below a cloth. The owner lives in a small house that leans on the inn, and hears who comes and goes.
+
 ## Through the crevices
 
 | Road | Way | What to expect |
@@ -38,7 +42,7 @@ East of the strongholds, the land is safer and nobody asks for a toll. From Dons
 
 Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](tranelle.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
 
-Lorcal Shon has the name of a road, but it is only small paths. They go along the east edge of the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
+Lorcal Shon has the name of a road, but it is only small paths. They go through the high land along the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 
 Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), and then down a river to a lake. Do not drink from the lake. The next sweet water is thirteen days away, at [Gadolz](neresol.md#gadolz).
 

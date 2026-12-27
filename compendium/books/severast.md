@@ -43,7 +43,7 @@ Two loads fit side by side on Ducashon, and this gave the road its name. One way
 
 ### Trepass
 
-The main stronghold, on the high east edge. The gate is busy, with red cloth and half a star above it. Traders sit on their loads and wait until enough people want to start.
+The main stronghold, in the high land east of the crevices. The two gates are busy, with red cloth and half a star above them. Traders sit on their loads and wait until enough people want to start.
 
 ### Nocant
 

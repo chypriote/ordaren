@@ -58,7 +58,7 @@ Behind the high range, the sky is black and full of lightning. The wind carries 
 
 The ground pulls apart here and breaks. Ravines go down until they are only dark, and steam comes up. The largest are as deep as a mountain is high. Separate lakes lie between them, one here and one there. The [magical stones](stones-and-magic.md) grow on the warm walls.
 
-This land lies between the Mere and the western farm valleys, so all trade must cross it. The [roads](the-roads.md) go down on stairs, over bridges that move, and up again. Bandits live near some of them, and large animals without eyes hunt on the walls. Along the east edge stand the strongholds of the [knights](the-knights.md).
+This land lies between the Mere and the western farm valleys, so all trade must cross it. The [roads](the-roads.md) go down on stairs, over bridges that move, and up again. Bandits live near some of them, and large animals without eyes hunt on the walls. In the high land to the east stand the strongholds of the [knights](the-knights.md).
 
 > "The first day you look down. After that you look at your feet."
 > — a carrier who has crossed eleven times

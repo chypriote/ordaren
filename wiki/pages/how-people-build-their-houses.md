@@ -9,7 +9,7 @@ aliases: ["How people build their houses", "Houses"]
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-The ground, the rain and the wood that people can get decide what a house is. Each land has one kind of house. A town does not get its own. The page [The houses of each land](the-houses-of-each-land.md) has the five common plans of each kind.
+The ground, the rain and the wood that people can get decide what a house is. Each land has one kind of house. A town does not get its own. The page [The houses of each land](the-houses-of-each-land.md) has the five common plans of each kind. Castles, strongholds, inns and schools are on the page [Special buildings](special-buildings.md).
 
 ## Land by land
 
@@ -27,7 +27,7 @@ The ground, the rain and the wood that people can get decide what a house is. Ea
 | Mirova, the [companies](tranelle-the-companies-of-mirova.md) | Huts of reed mats on bent poles. A pole is a bundle of stiff salt reeds | 4 × 6 m | The companies move around the sea and take the huts along on their rafts |
 | Small towns on thin soil, such as [Permol](permol.md), [Cadorle](cadorle.md) and [Gadolz](gadolz.md) | Stone from the place itself, below a roof of stone slabs | 11 × 10 m with the yard | There is no deep soil for earth walls, and too little grain for a roof of straw |
 | Families of the [steppe](the-smaller-lands.md) | Tents of skins on thin poles | 4 × 6 m | The families move with the plants and pull their carts themselves, so the house must be light |
-| Towns at the [strongholds](main-strongholds-of-the-orders-from-north-to-south.md) | Grey stone, two floors, wall to wall, with the workshop below | 5 × 9 m | A cold wind blows on the high edge of the crevices |
+| Towns at the [strongholds](main-strongholds-of-the-orders-from-north-to-south.md) | Grey stone, two floors, wall to wall, with the workshop below | 5 × 9 m | A cold wind blows on the highland east of the crevices |
 | [Olmiri](olmiri.md) | A round house of bark and fallen wood, tied to the tree. At [Tornasel](tornasel.md#the-tree-and-the-ground), some stand on the ground until the new trees are large | 5 m wide | They do not cut the living tree |
 | [Sorenai](sorenai.md) | A vault of salt blocks, half in the ground | 5 × 10 m | They have no wood, so the roof is of salt too. A low house is also [hard to see](how-the-sorenai-stay-hidden.md) |
 
@@ -39,4 +39,4 @@ The sizes are those of a normal house. On the coast of the Mere, a town has both
 - **A rich house** is of the same kind as the others, but larger, and often with more floors. Two rich houses in one town can have a different height. Three floors are much in most lands. Only the store tower of a [mill family](varagne-the-villages.md) and the highest noble houses in the cities of Neresol have four. A rich house also has more patterns, as the [clothes](what-the-ondavan-wear.md#rich-and-poor) of rich people do. A pattern has no other meaning.
 - **Where the land sets a limit.** On the water, a rich house goes wide and not high. On thin soil and at the strongholds, it is only a little larger than the others.
 - **Where nobody has a rich house:** the villages of Neresol, Medrenne, Mirova, the steppe, the Olmiri and the Sorenai. There, people share, move or fight for everything they have.
-- **Cut stone** is for castles, halls and the houses of the richest.
+- **Cut stone** is for [castles](special-buildings.md#castle-of-a-lord), halls and the houses of the richest.
