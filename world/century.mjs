@@ -150,6 +150,7 @@ const MAGIC = {
     : `Knights of ${one.land} cut the sacred tree of ${one.other}. ${one.works ? `A druid closes the wood around a white stone, with a knife at the throat. ${one.names.who} carries the first new great sword in 3,600 years.` : 'The druid does not help them and dies, and the tree gave its life for nothing.'} The Olmiri close the forest, and the Mere gets no beams.`),
   'the hunt for the druids': (one) => (one.makes ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, and gets a new great sword.` : one.caught ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, who dies and says nothing.` : `Knights of ${one.land} go into the forest to catch a druid of ${one.other}. Few of them come out.`),
   'the schools break': (one) => `${one.names.who}, a priest from ${one.land}, says aloud what the secret circle hid from the other schools, and dies for it. The five branches meet in five towns, each one keeps a part of the books, and each order takes a side.`,
+  'an order collects white stones': (one) => `${one.names.who} of ${one.land} wants a new great sword, and believes that only the number of white stones is missing. The order pays each digger for them, and the cellar gets full.`,
   'a beast walks': (one) => (one.land === 'Grassaut'
     ? `Nobody brings salt to the hidden town of Grassaut anymore, so its ground smells of old magic. ${one.beast}, the huge beast that eats sound, comes and eats all of it. The last people of the wizards flee to the towns with their books.`
     : `${one.land} has so much magic in the cellars of ${one.place} that ${one.beast} smells it. ${NAMES[one.beast]} ${one.back ? 'comes back in a new shape' : 'comes out of the crevices'}. ${one.fights ? `${one.names.who ?? 'The leader'} does not leave the walls, and ${round(one.dead)} people die in one day.${one.limb ? ' But the beast loses a limb and hides.' : ''}` : 'The knights bury their swords and leave, as an old rule says.'} The beast eats the white stones, and ${one.place} is a ruin.`),
@@ -162,7 +163,7 @@ const MAGIC = {
 const NAMES = { Issurit: 'The huge beast on legs of glass', Ur: 'The huge beast that eats sound' };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
 

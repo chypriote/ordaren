@@ -492,6 +492,17 @@ test('a beast comes for a stack only when the stack is large enough for the dist
   assert.notEqual(food.folk.seats.find(({ title }) => title === 'Leader of Belisond').place, 'Torlamp');
 });
 
+test('the hidden town clears its ground with salt, so a beast nearly never comes there', () => {
+  const walks = many.slice(0, 200).flatMap((seed) => alone(seed, 100, ({ folk }) => { folk.all[537].dead = 1; }, [beastsYear]).events).filter(({ what }) => what === 'a beast walks');
+  assert.ok(walks.filter(({ place }) => place === 'Grassaut').length <= 3);
+});
+
+test('an ambitious and rich leader buys white stones, and the stack grows until this leader dies', () => {
+  const stacks = centuries.flatMap(({ events, states }) => events.filter(({ what }) => what === 'an order collects white stones').map(({ year, land, who }) => [states[year - 1].orders.all[land], states[year]?.orders.all[land], states[year]?.folk.all[who]]));
+  assert.ok(stacks.length);
+  for (const [before, after, leader] of stacks) if (after && isAlive(leader)) assert.ok(after.white > before.white || after.collects !== leader.id || after.coins < 100000, after.name);
+});
+
 test('an order with one stronghold ends when a beast comes', () => {
   const food = structuredClone(day), events = [];
   Object.assign(food, { year: 5 });

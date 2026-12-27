@@ -7,7 +7,7 @@ import { CITIES } from './lists.mjs';
 import { isAlive, newPerson } from './people.mjs';
 import { PLACE, way } from './roads.mjs';
 import { dies } from './seats.mjs';
-import { bearersOf, end, leaderOf, seatOfOrder } from './splits.mjs';
+import { bearersOf, end, leaderOf, seatOfOrder, strongholds } from './splits.mjs';
 
 const at = (place) => PLACE[place] ? { longitude: PLACE[place].x, latitude: PLACE[place].y } : positionOf(place);
 const far = (one, two) => kilometers(at(one), at(two));
@@ -33,7 +33,7 @@ function stacks(food) {
 }
 
 // The hidden town sells its stones and buys salt through one person. Without the salt, the old magic in its ground smells again.
-const NOBODY_FOLLOWS = 0.035, NEW_SALT = 0.04, OLD_MAGIC = 4000, EACH_YEAR = 800;
+const NOBODY_FOLLOWS = 0.004, NEW_SALT = 0.04, OLD_MAGIC = 4000, EACH_YEAR = 800;
 function salt(food, luck) {
   const { beasts, folk, magic } = food;
   if (beasts.salt === true && !isAlive(folk.all[SELLS_THE_STONES])) beasts.salt = luck.happens(NOBODY_FOLLOWS) ? 'none' : 'another';
@@ -42,7 +42,7 @@ function salt(food, luck) {
   if (luck.happens(NEW_SALT)) { beasts.salt = 'another'; delete magic.ground[GRASSAUT]; }
 }
 
-const WANDERS = 0.01;
+const WANDERS = 0.02;
 // Ur follows bells, battles and markets, so nobody can say where it is next.
 function wanders(food, luck) {
   const { Ur } = food.beasts.live;
@@ -50,7 +50,7 @@ function wanders(food, luck) {
   Ur.km ??= luck.near(60, 260);
   if (!luck.happens(WANDERS)) return;
   const edge = Object.keys(food.orders.all).map((name) => seatOfOrder(food, name)).filter((place) => PLACE[place].x < 0);
-  Object.assign(Ur, { near: luck.pick([...edge, GRASSAUT]), km: luck.near(25, 220) });
+  Object.assign(Ur, { near: luck.pick([...edge, GRASSAUT]), km: luck.near(20, 160) });
 }
 
 const LONG = [3, 9], HIDES = [20, 60];
@@ -86,7 +86,8 @@ function leaves(food, order, place, luck, tell) {
   const { orders, folk, beasts } = food;
   order.posts = order.posts.filter((post) => post !== place);
   beasts.ruins.push(place);
-  const [next] = order.posts.sort((one, two) => far(place, one) - far(place, two));
+  // An outpost in the crevices is too small, so it is only the last choice.
+  const [next] = order.posts.toSorted((one, two) => strongholds.includes(two) - strongholds.includes(one) || far(place, one) - far(place, two));
   const about = { land: order.name, place, who: leaderOf(food, order.name)?.id };
   if (!next) {
     end(food, order, luck);
