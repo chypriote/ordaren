@@ -97,6 +97,21 @@ The world follows about 500 people: rulers and heads, their close family, the be
 
 Marriages between two peoples stay very rare.
 
+## Food
+
+The script [food.mjs](food.mjs) counts the grain of each town with its villages, at each harvest. The script [hunger.mjs](hunger.mjs) decides what people do when it is not enough.
+
+- **The west sells first.** A city of Varagne with a low store sells only a small part of its grain, and a hungry one closes its gate for grain that leaves. Bread costs four times as much at the Mere, so traders would carry the last grain away. Grain can still come in. Then fewer carts reach the crevices and the Mere.
+- **Tired soil.** Each year, fewer Sorenai are caught, so fewer people find the strong stones and a field needs more of the others. A rich city buys more stones than a poor one.
+- **A clever ruler thinks of the next bad harvest.** When there are enough hands and no war, the people work more fields than they need, and the ruler builds more room for the grain.
+- **Neighbors help, or not.** A hungry town asks the towns near it that have full stores and no quarrel with it. A loyal ruler sends more, and an ambitious one keeps the grain. People remember both.
+- **An old enemy attacks** a hungry town, because its fighters have little hope and its stores are empty.
+- **Hungry people rise** against a ruler whom they do not love. The ruler opens the stores, beats them, or falls.
+- **Bandits rob a hungry town more often.**
+- **Neresol has enough grain,** but the walk to the Mere is long. More carts go there only when bread is expensive.
+- **Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../wiki/pages/nocant.md), where the knights take everybody. Some become bandits. When no near land has food, they stay, and more of them die.
+- **Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
+
 ## War
 
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.

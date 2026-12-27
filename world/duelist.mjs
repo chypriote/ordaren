@@ -19,7 +19,7 @@ const KNIGHT_COSTS = price('Duel by a knight of an order'), SWORD_COSTS = price(
 const PAYS = 0.05;
 
 const skill = ({ strength, courage, cleverness, sword }) => (4 * strength + 3 * courage + 3 * cleverness) * (sword ? 1.15 : 1);
-const newName = (place, luck) => withChance(luck.next, () => personName({ place, people: 'ondavan', who: luck.pick(['women', 'men']) }));
+export const newName = (place, luck) => withChance(luck.next, () => personName({ place, people: 'ondavan', who: luck.pick(['women', 'men']) }));
 
 export const courtKnight = (lord, luck, name = newName(lord, luck)) => ({
   name, lord, is: 'court', age: Math.round(luck.near(19, 38)), fame: 0, sword: '',

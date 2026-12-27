@@ -29,7 +29,7 @@ export function siege(attacker, defender, place, km, luck) {
   const camp = size(attacker) * (1 - supply(km));
   let outside = camp;
   const guests = Math.max(0, inside - town.people * OWN_FIGHTERS);
-  const store = town.food_store_in_days * town.people / (+town.people + guests);
+  const store = (defender.foodDays ?? town.food_store_in_days) * town.people / (+town.people + guests);
   // Boats bring fish to a town on stilts, also when an army stands at the shore.
   const closed = PLACE[place].t !== 'stilt';
   const obey = defender.loyalty + defender.hope;
