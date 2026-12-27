@@ -2,14 +2,14 @@
 kind: section
 status: decided
 tags: [the-three-peoples]
-aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings", "Harbours of the Mere", "House of the public scale", "Horn of the tide watch"]
+aliases: ["Special buildings", "Castles", "Castle", "Inns", "Halls of the orders", "Stronghold buildings", "Harbours of the Mere", "House of the public scale", "Horn of the tide watch", "Water mill", "Bridge of a city"]
 ---
 
 # Special buildings
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-Castles, strongholds, halls, inns, gates, kilns, schools, and the harbours, scale houses and horns of the Mere. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
+Castles, strongholds, halls, inns, gates, kilns, schools, the harbours, scale houses and horns of the Mere, and the mills and bridges. Each one uses the material of its land, as the [houses](how-people-build-their-houses.md) do. No two buildings with the same plan are the same. Some towns also have [a building that no other town has](buildings-and-walls-of-the-towns.md).
 
 ## Castle of a lord
 
@@ -159,3 +159,25 @@ The horn is of wood and 4 m long, because a long horn has a deep sound that goes
 | On one trunk with three ropes | 17 m | The [Tarlin](tarlin.md) eats each post. One thick trunk is quicker to replace than four posts |
 | On a rock | 14 m | For a town near a small island. No Tarlin eats stone, so this is the oldest place of the town |
 | On the roof of a store | 19 m | For the coast. The shore is high already, so a few short posts are enough |
+
+## Water mill
+
+The mill is the heart of a [village of Varagne](varagne-the-villages.md). It has a foot of stone and walls of pressed earth, because earth melts in water. The [house of the mill family](the-houses-of-each-land.md) stands beside it, around a closed yard.
+
+| Mill | Size | Why |
+| --- | --- | --- |
+| In the stream | 10 × 8 m, wheel 5.4 m high | The river is strong enough, so the wheel stands in it |
+| Below a pond | 10 × 8 m, dam 5 m high | The river is small in the dry season. A dam keeps the water back, and it falls on the wheel from above. The mills below stop, so [other villages break the dam](quarrels-of-today.md) at night |
+| Two wheels | 18 × 9 m, two floors | Three villages bring their grain here. A crane lifts the sacks to the upper floor |
+| Broken | Only the foot and some walls | Near [Durrive](durrive.md), where the people killed the mill family. They grind by hand now |
+
+## Bridge of a city
+
+A stone bridge is 6.4 m wide, so two carts can pass. Its feet are pointed against the water, because the melt brings high water and whole trees. A city pays only for what the carts need, so it has no statues. [The roads](the-roads.md) tells which cities have one. The [bridge of Campouvre](campouvre.md) is of another kind, because a king built it.
+
+| Bridge | Size | Why |
+| --- | --- | --- |
+| Low and long | 164 m, nine arches | For a slow and wide river, such as the Vell at [Narmay](narmay.md). The high water spreads over the land |
+| High in the middle | 132 m, five arches | For a river with boats, such as the Lorn at [Coflens](coflens.md). A boat with a sail goes below the middle arch |
+| With a toll house | 148 m, eight low arches | At [Foscar](foscar.md). The arches are too low for boats, so each boat unloads here and the duke takes a toll. The gate at the end leads into the yard of his castle |
+| Mended with wood | 140 m, six arches | For a wild river in [Neresol](neresol-the-cities.md). A flood broke one arch. The city lays beams over the gap until it can pay for stone |
