@@ -1,6 +1,18 @@
 # Globe of Ordaren
 To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
+## Check a road or a place
+
+`python check.py Colsass` says if the position of a place makes sense, and `python check.py Campouvre Maigel` does the same for the road between two places. It needs numpy and Pillow, and takes a few seconds. Run it before and after you move a road or a town.
+
+- `!` means that a better line exists, or that two facts of the globe do not agree. `?` means that the position is unusual and needs a reason. Read the pages of the wiki before you change something: some roads are long and empty on purpose.
+- A road gets a finding when it has 300 km or more without a village and another line has clearly more villages, when it climbs a ridge, or when it lies in open water.
+- A place gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
+- The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
+- It does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge small paths, wooden roads and water ways.
+
+## Build it again
+
 `page/` is the published page. `build/` makes it (Python 3 with numpy, numba, scipy, Pillow; Node for places.js).
 
 Run in a scratch folder `gw/` next to a folder `g3/` that holds a copy of `page/`:
