@@ -50,7 +50,7 @@ export function firstOrders(roads = firstRoads()) {
   all.Nagarast.asks = 'Severast';
   const plot = { who: ['413', '427'] };
   const secrets = [['Severast', 'Argorsev'], ['Luctarond', 'Dongreval']].map(([order, sword]) => ({ what: 'a dead sword', order, sword }));
-  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {}, league: null };
+  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {}, league: null, realms: [] };
 }
 
 function count(food, luck) {

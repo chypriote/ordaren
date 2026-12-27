@@ -20,7 +20,7 @@ import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from './lists.mjs';
 import { firstOrders } from './orders.mjs';
 import { passes, realms } from './passes.mjs';
-import { way } from './roads.mjs';
+import { PLACE, way } from './roads.mjs';
 import { siege } from './siege.mjs';
 import { seconds } from './splits.mjs';
 import { targets } from './target.mjs';
@@ -429,22 +429,29 @@ test('brigands live only where no order stands, and Valmor suffers most', () => 
   assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
 });
 
-test('a league makes bread dear, and ends with the lords, a quarrel, a promise or a land of the knights', () => {
-  const ways = new Set();
+const day = firstFood();
+test('a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights', () => {
+  const ways = new Set(), names = new Set();
   for (const seed of many.slice(0, 200)) {
-    const food = { ...firstFood(), year: 20, passes: 1 }, events = [], luck = chance(seed);
+    const food = { ...structuredClone(day), year: 20, passes: 1 }, events = [], luck = chance(seed);
     const members = ['Severast', 'Tessalorn', 'Ambrast'];
-    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], realm: false };
+    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], realm: null };
     league(food, luck, (event) => events.push(event));
     assert.ok(food.passes < 1);
-    for (const { what, how } of events) ways.add(how ?? what);
+    for (const { what, how, realm } of events) {
+      ways.add(how ?? what);
+      if (what !== 'the knights found a realm') continue;
+      assert.ok(!PLACE[realm]);
+      names.add(realm);
+    }
   }
-  for (const way of ['beaten', 'a quarrel', 'a promise', 'the knights found a land', 'the lords unite']) assert.ok(ways.has(way), way);
+  for (const way of ['beaten', 'a quarrel', 'a promise', 'the knights found a realm', 'the lords unite']) assert.ok(ways.has(way), way);
+  assert.ok(names.size > 5);
 });
 
 test('a ruler with two towns can drive the knights out of a pass, and then no order gets its toll', () => {
   const taken = many.slice(0, 400).map((seed) => {
-    const food = { ...firstFood(), year: 20 }, luck = chance(seed);
+    const food = { ...structuredClone(day), year: 20 }, luck = chance(seed);
     for (const land of food.lands) if (land.ruler) land.ruler = Object.values(food.folk.all).find(({ id }) => id === food.folk.seats.find((seat) => seat.land === land.name && (seat.rules || seat.office))?.holder) ?? land.ruler;
     assert.equal(realms(food.lands).length, 0);
     food.lands.find(({ name }) => name === 'Luscet').holder = 'Benarve';
