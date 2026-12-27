@@ -9,18 +9,17 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
 | [`names/`](names/README.md) | The name generator for people, towns, villages, rivers and mountains | The DM |
-
-The living 3D world gets its own folder, `world/`, when the work on it starts.
+| [`world/`](world/README.md) | The living world: the rules, events and rates that change Ordaren after the first day. It is not built yet | The DM only |
 
 ## The website
 
-Each change on `main` goes online at https://chypriote.github.io/ordaren/, with every folder at its own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/) and [`/maps/`](https://chypriote.github.io/ordaren/maps/). Everybody can open all of it, so give players the address of the compendium.
+Each change on `main` goes online at https://chypriote.github.io/ordaren/, with these folders at their own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/) and [`/maps/`](https://chypriote.github.io/ordaren/maps/). Everybody can open all of it, so give players the address of the compendium.
 
 `site/build.py` makes the website, and tells how to try it on your own computer.
 
 ## Which text wins
 
-The wiki decides. When a fact in the wiki changes, change it in the compendium too if players can read it there, and check the globe and the map.
+The wiki decides what is true today, and `world/` decides how the world changes after that. When a fact in the wiki changes, change it in the compendium too if players can read it there, and check the globe and the map.
 
 ## How to write for the compendium
 

@@ -1,0 +1,163 @@
+# Rules of the living world
+
+These rules decide what happens after the first day. The [rates](rates.csv) give the numbers, and the [kinds of events](events.md) say what can happen.
+
+## What can change
+
+Almost everything: each ruler, border, order, company, clan, town, custom and secret. Nothing is protected, also not the town that you see from near. A grove can disappear, and even a whole people, but this is very improbable.
+
+Four things stay: the big shapes of the land, how magic works, the past, and the number of peoples, because nobody knows a way for a fourth one to appear. Some new ideas [never come](slow-changes.md#what-never-comes).
+
+## Causes
+
+| Cause | What it leads to | What works against it |
+| --- | --- | --- |
+| Fewer slaves | Fewer strong stones. Then wars and raids to catch people for the mines, and hunters who go farther or become bandits | Free miners come for high pay |
+| Less grain. Slow: stones are too expensive for the tired soil. Fast: a bad harvest | Fights for food, expensive bread, new leagues, people who leave | Full stores, a good harvest, fields that rest, grain from other lands |
+| More war at the Mere | Villages change their owner, farmers die or are taken, harvests shrink | Empty stores, the next harvest, a peace at Selmarc |
+| No new sword | Orders lose fame and collect more white stones | A person finds the secret |
+| Stacks of stones | A huge beast walks | Stones are ground, spread, stolen or packed in salt |
+| Orders that want land | Foot soldiers, a taken town, an order that splits | The other orders and the dukes stand together |
+| Death of a ruler | Heirs who fight, duels, an attack on the weak side | A clear heir, high loyalty |
+| Danger on a road | Caravans change their road, one order becomes poor and another one rich | More guards, a high price that brings brave traders |
+| Wood | Olmiri take arms against cutters, dukes fight for the last roots, stilts fall | Cutters go to a different edge of the forest |
+| Water in the Dry Sea | Clans fight for wells, or walk to Mirova and meet the companies there | A strong melt season, clans that share a place |
+| Old quarrels | Revenge, broken alliances | Time, a marriage, a common enemy |
+| Secrets | A new sword, a new wizard, a hunt for the druids | The person dies or stays silent |
+| Magic | Somebody goes through all five flows, an open school, an accident of a student, an old room or book. The magic that stays in the ground helps a stack to call a beast | The orders and the cabal of priests, who want to keep it secret |
+| A change of prices | A war against the one who makes the price, a coin that nobody trusts, a trading house that falls | The price falls, or somebody else makes it |
+
+## How an event happens
+
+- **A cause makes it likely, and chance decides** when it comes and how it ends. Only weather, sickness, accidents and the movements of the ground come from chance alone. Every war, revolt or betrayal has a reason that the DM can read.
+- **People answer each trouble,** and each answer costs something. The world can become worse or better, but it does not go back to what it was in 1,041.
+- **An event leaves something behind,** such as an heir without land or a hated name. After 20 to 60 years, a new event looks for such a scar first, and only then for a new cause.
+- **One person can say no.** When a betrayal is ready, the loyalty of this person decides. If the person refuses, the chronicle tells it, too.
+- **Each pressure has a way to go down,** such as a good harvest, a marriage, a tired army or a wise ruler.
+- **No repeats.** The rules choose what has not happened for a long time, and two great stories of one century are never the same.
+
+## How much happens in a century
+
+- **At least one great story,** not always in the same place or of the same kind. It has many steps, and it changes the world for good.
+- **6 to 8 big turns,** and about 25 smaller stories. Most events are small and stay in one place, so that the large ones stand out.
+- **A huge beast walks** in 2 or 3 of 100 centuries.
+- **Somebody wears a crown at the Mere** in about 40 of 100 centuries.
+- **A calm start.** The stores are full on the first day, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
+
+## Stats
+
+Each stat goes from 1 to 10, and most start near 5. Stats never decide alone: an ambitious duke with an empty store waits.
+
+**A person** has ambition, courage, loyalty, cleverness and strength. Chance gives them, with a small part from the parents. Life changes them slowly, and each change has a reason: a lost battle can take courage, a wound or old age takes strength, a betrayal takes loyalty, and years in a seat give cleverness.
+
+**A place or a group** has seven stats. They show the state of the people today, and events move them. They are never a fixed habit, because no town and no order has a type of character.
+
+| Stat | Goes up | Goes down | What it changes |
+| --- | --- | --- | --- |
+| Trust in neighbors | Help, trade, a shared enemy | A stolen field, a betrayal | Alliances, or the next quarrel |
+| Welcome to strangers | Good trade, long peace | Bandits, slave hunters, too many people who flee | If caravans, refugees and clans can stay |
+| Defense | They build | A siege, years without repair | How hard the place is to take |
+| War training | Each war | A long peace | How well they fight |
+| Fame | A victory, a great sword | A lost war, a broken promise | Who joins them, who dares to attack |
+| Loyalty to their ruler | Full stores, a fair peace | Hunger, dead farmers, a bad heir | Revolts, or a place that changes sides |
+| Hope | Good harvests, peace | Hunger, war, a beast | If people stay, leave or become bandits |
+
+**What the rules count**
+
+- A village or town: people, grain, coins, fields, owner and stats.
+- A lord, city, order, company or clan: fighters, coins, debts, quarrels, promises and stats. An order also has knights, living swords and white stones.
+- A road: carts, toll and danger.
+- Not each person. Only people with a name have stats.
+
+## People with a name
+
+The world follows about 500 people: rulers and heads, their close family, the bearers of living swords, people with a secret, and everybody who does something that history remembers. A farmer who starts a revolt gets a name on that day. Nico can add any person whom you see from near.
+
+**What the world keeps:** name, people, birth, parents, marriage, children, seat, where they are, faith, stats, whom they hate, what they promised, and which secrets they know. No looks.
+
+**When a ruler dies,** the ways of each land decide:
+
+- In Tranelle and in the offices of Varagne, the first child follows. An order holds a duel, a city of Neresol an election, and a clan of Medrenne chooses.
+- If the heir is a child, the other parent or the nearest adult relative rules for it. Neighbors see a weak time.
+- If there is no child, a brother or sister follows, then their children.
+- If no family is left, the strongest court knight takes the seat, or a neighbor claims it. This often means war.
+- Nobody is protected. A duke can die of a fever in the first year.
+
+**What a person can do.** Each act needs a cause and fitting stats.
+
+| Part of life | Acts |
+| --- | --- |
+| Family and heart | Marry, also a child to an enemy to end a quarrel. Have children, also outside marriage. Love in secret or against the family. Leave a marriage. Become friends. Take in a child of the dead. Throw a child out. Forgive an enemy |
+| Promises and hate | Make or break a promise. Betray. Take revenge. Murder. Duel |
+| Power | Try to take a seat, or give one up. Push an heir aside. Lead a raid or a siege. Call a peace at Selmarc. Swear to a new lord. Buy votes or bribe an order. Refuse to pay a ransom. Leave with fighters and start a company. Split an order |
+| Crime | Poison. Rob caravans. Hide a white stone and sell it at Fincrev. Threaten someone with a secret. Say that an heir is not the real child. Burn a mill or break a dam. Pay someone to kill |
+| Work and fame | Build a bridge, a mill, a wall or a ditch. Start a village. Open a road. Become rich, or lose everything. Put up a statue. Teach a pupil |
+| Faith and knowledge | Change faith. Walk to see the giant. Give everything away. Become a priest. Join a dark cult. Learn to read. Find or sell a secret. Find the old books on magic. Become the apprentice of a Tassur, for an Olmiri |
+| Danger | Travel or flee. Walk to a stronghold to become a knight. Go down into the crevices for a white stone. Search for a lost sword. Go into the Dry Sea. Free slaves, or hunt them. Escape from the mines. Hunt a huge beast |
+
+Marriages between two peoples stay very rare.
+
+## War
+
+- **The map decides who fights.** Only neighbors go to war. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
+- **Others take a side** because of an old quarrel, or take what stands empty while the neighbors fight.
+- **Many people die,** so it is hard to keep a war going. The side that loses a battle loses about 40 of 100 fighters, and the winner about 20.
+- **Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
+- **A realm rests** for 3 to 6 years when it has lost more than 3 of 10 fighters `(proposal)`.
+- **Prisoners** come from every people. Nobles go home for a ransom. Farmers and criminals can end in the mines, and this never stops.
+
+## Realms
+
+- **A ruler who unites towns rules long,** and the heir goes further. The realm ends when the others unite against it, when it runs out of something, or when it breaks into two or three parts at a death.
+- **Distance.** The farther a town is from the capital, the harder it is to hold. Far towns stop to obey and are lost.
+- **Two coalitions.** The first one is there to defend: it frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, a second one forms. It is smaller, because most lords stay at home, with at most about 70 of 100 of the first fighters `(proposal)`. It goes to the capital and kills the ruler.
+- **The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They attack the rafts and the grain of a large realm.
+- **Other regions.** A strong king of the Mere can force an order to obey, or go east to Neresol. A united Neresol can take Vannot, Lacaten and Vorbort, or go into Medrenne.
+
+## Knight orders
+
+- **An order acts early when its money gets less.** It recruits, takes a road by force, opens a new road, or takes a town.
+- **An order takes a town only near one of its strongholds:** the main one, or the one at the volcanoes. A guard house at a well is not a stronghold. The limit is about 1,000 km `(proposal)`.
+- **It loses a town that is far from its main stronghold,** usually after 2 to 5 years `(proposal)`.
+- **No order holds a road for always.** It guards parts of several roads, wins and loses them.
+
+## Faith
+
+- **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them.
+- **The walk to the giant.** After hunger, war or sickness, people of the far face walk to the front face to pray to the giant.
+- **They can bring a sickness.** Then Varagne and Tranelle hate each other for years: the trade from west to east stops, or metal becomes much more expensive.
+- **One new faith can begin,** only after a beast has eaten a stack of stones: people who give up magic and throw their stones away. They are right, and do not know it.
+- **Dark cults** grow after hunger or a beast.
+
+## Huge beasts
+
+How a beast smells magic and when it walks stands in the wiki, on the page [How magic builds up](../wiki/pages/how-magic-builds-up.md).
+
+- **Only two are near enough** to come for a stack: [Issurit](../wiki/pages/issurit.md) and [Ur](../wiki/pages/ur.md). [Domurdom](../wiki/pages/domurdom.md) needs no stack. It walks to a different volcano about once in a hundred years.
+- **It is a slow disaster.** The beast destroys one stronghold and eats the stack, and it does damage for years. Nobody kills it at once: the art of the five ultimates is lost, and it takes generations to learn it again.
+- **What stays:** an empty road, bandits in the ruin, less grain at the Mere, and people who turn from the orders to dukes and warlords.
+
+## Crime
+
+No land has a written law, so [the examples in the wiki](../wiki/pages/crime-and-punishment.md) are not rules. Each judgement starts from an example. Then three things change it: what the judge needs that day, how rich or known the person is, and chance.
+
+- When a rich person goes free or a poor one hangs, loyalty to the ruler falls.
+- A death in public makes people afraid, or it starts the next revolt.
+- A person who escapes or is banished becomes a bandit or a mercenary, or starts a new life far away.
+
+## The chronicle
+
+- **Each line says who does what, why, and how it ends,** in plain words. A reader who knows only this line understands it.
+- **No numbers of fighters.** The rules count them, and the text gives one round number at most.
+- **The line says the true cause,** also when nobody in the world knows it.
+- It tells when a slow change starts, when it reaches half of a region, and when it goes back.
+- The saved event holds more than the text: the exact numbers, the place, the time, the road, who takes part, and which events led to it.
+- An event that changes a name, such as a town with a new lord, takes the new name from the name generator.
+
+## Time and new rules
+
+- One year takes 8.4 hours of our time, and a century about 5 weeks. The world goes on when nobody watches.
+- **A trial comes first,** to see what is boring and what comes too often. Its events are thrown away. The real history begins when Nico says so, and Nico chooses the seed, the start number that all chance comes from.
+- **When the wiki changes:** what no event can change follows the wiki from then on. Everything else in the wiki counts only for the first day, at the next new start.
+- **When a rule or a rate changes,** it counts from the next day on. The past stays as it happened.
+- **The same seed must always give the same history.** So round each power, root and distance before you compare it. Programs calculate the last digit differently, and one digit changes a whole century.
