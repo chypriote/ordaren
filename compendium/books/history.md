@@ -26,13 +26,13 @@ Around the Mere, farmers hit roots as thick as a house. There are no such trees 
 
 ## The kings of the west
 
-For three hundred years, the western farm valleys had kings. The first one was Estevar of [Solvano](varagne.md#solvano), and the kingdom took his name: Estevarre. His heirs moved closer to the crevices, to a new palace in [Vauquet](varagne.md#vauquet). They wanted their own gate through the crevices and their own metal.
+For three hundred years, the western farm valleys had kings. The first one was Estevar of [Solvano](varagne.md#solvano), and the kingdom took his name: Estevarre. He soon moved closer to the crevices, to a new palace in [Vauquet](varagne.md#vauquet), and built [Campouvre](varagne.md#campouvre) larger for his army. The kings after him wanted their own gate through the crevices and their own metal.
 
 Then all the orders of knights closed their roads, all of them together. No metal and no stones came through. The harvests became small, the cities made their own peace, and about 1,600 years ago the kingdom broke.
 
 ![Broken bridge of the kings at the edge of the crevices](../pictures/06-the-places/mespont-postcard.webp "right medium")
 
-Much of it is still there. The halls are too large for the people of today. Broken statues lie in the yards. The cities of the west close their gates for one long day in each year and eat only what they stored. Many of them no longer know why.
+Much of it is still there. Most of the halls are too large for the people of today. Broken statues lie in the yards. The cities of the west close their gates for one long day in each year and eat only what they stored. Many of them no longer know why.
 
 ## The closed Mere
 
