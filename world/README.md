@@ -43,6 +43,7 @@ Each script decides one thing. You need Node.js.
 | `tolls.mjs` | Which road the caravans take, and what each order gets and pays in a year |
 | `orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, broken roads, soldiers and wars |
 | `splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
+| `brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
 | `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |

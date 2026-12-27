@@ -179,7 +179,7 @@ export function twoLeaders(food, luck, tell, events) {
 
 const SAYS_YES = 0.06, FEW_KNIGHTS = 25, LAST_KNIGHTS = 8;
 // Who is this ambitious does not give up the own order.
-const NEVER_ASKS = 7;
+const NEVER_ASKS = 7, FAR = 1000;
 // The leader of a poor order asks a richer one to take in the last knights. Nagarast already writes such letters on the first day.
 export function endings(food, luck, tell) {
   const { orders, folk } = food;
@@ -195,6 +195,8 @@ export function endings(food, luck, tell) {
     if (takes && poor && leader.ambition < NEVER_ASKS && food.year > 3 && luck.happens(SAYS_YES)) {
       const { knights } = order;
       end(food, order, luck, takes);
+      // Nobody wants to feed a stronghold that is too far away.
+      takes.posts = takes.posts.filter((place) => !order.posts.includes(place) || km(place, seatOfOrder(food, takes.name)) < FAR);
       tell({ what: 'an order is taken in', land: takes.name, other: order.name, who: leader.id, with: leaderOf(food, takes.name)?.id, knights, secret: true });
       continue;
     }
@@ -227,8 +229,9 @@ export function truths(food, luck, tell) {
 const READS_WHY = 0.0015, GOES_HOME = 0.09, LAUGH_LESS = 0.5, NINTH = 40;
 const TOWER = 'Soffisal';
 function beginWatch(food, luck, tell, from, why) {
+  if (food.orders.nests.some(({ place }) => place === TOWER)) return;
   const leader = newPerson(food.folk, luck, { home: TOWER, group: 'the watch', is: 'watch', years: Math.round(luck.near(25, 50)), courage: Math.round(luck.near(6, 10)), loyalty: Math.round(luck.near(6, 10)) });
-  food.orders.watch = { knights: Math.round(luck.near(5, 12)), since: food.year, who: leader.id };
+  food.orders.watch = { knights: Math.round(luck.near(5, 12)), since: food.year, who: leader.id, place: TOWER };
   tell({ what: 'the watch begins again', land: from, who: leader.id, many: food.orders.watch.knights, why });
 }
 // A few knights stand in the empty towers in the south. No caravan goes there, and they take no toll.

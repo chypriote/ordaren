@@ -44,7 +44,9 @@ export function fights(food, comes, waits, luck) {
     for (const { id, name } of [...side.bearers, ...(side.leader ? [side.leader] : [])]) {
       const one = food.folk.all[id];
       if (!end.fallen.includes(name) || !isAlive(one)) continue;
-      if (food.orders.all[fight.winner] && luck.happens(0.5)) one.order = fight.winner;
+      // The last sword of an order stays in it.
+      const last = !Object.values(food.folk.all).some((other) => other !== one && isAlive(other) && other.sword && other.order === side.name);
+      if (food.orders.all[fight.winner] && !last && luck.happens(0.5)) one.order = fight.winner;
       dies(food.folk, one, 'a battle');
     }
   }

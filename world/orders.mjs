@@ -6,6 +6,7 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { defence, protectorOf } from './army.mjs';
 import { compare } from './battle.mjs';
+import { brigands } from './brigands.mjs';
 import { duel } from './duel.mjs';
 import { feel, quarrel } from './hunger.mjs';
 import { fights, side } from './knights.mjs';
@@ -47,7 +48,7 @@ export function firstOrders(roads = firstRoads()) {
   all.Nagarast.asks = 'Severast';
   const plot = { who: ['413', '427'] };
   const secrets = [['Severast', 'Argorsev'], ['Luctarond', 'Dongreval']].map(([order, sword]) => ({ what: 'a dead sword', order, sword }));
-  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot };
+  return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {} };
 }
 
 function count(food, luck) {
@@ -365,6 +366,7 @@ export function ordersYear(food, luck, tell, events = []) {
   closedRoads(food, luck, tell);
   for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, luck, tell);
   endings(food, luck, tell);
+  brigands(food, luck, tell);
   falseKnights(food, luck, tell);
   watch(food, luck, tell);
   // Fewer knights on the roads, or a broken road and a detour, and more carts are lost.

@@ -415,6 +415,15 @@ test('each second stronghold can break away, but no outpost', () => {
   assert.deepEqual(places, ['Catrovie', 'Colsass', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
 });
 
+test('brigands live only where no order stands, and Valmor suffers most', () => {
+  for (const { states } of centuries) for (const { orders } of states) {
+    const held = Object.values(orders.all).flatMap(({ posts }) => posts);
+    for (const { place, many } of orders.nests) assert.ok(!held.includes(place) && many >= 30 && many <= 1200, place);
+  }
+  const robbed = centuries.flatMap(({ events }) => events).filter(({ what }) => what === 'brigands rob villages');
+  assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
+});
+
 test('most orders live longer than a century', () => {
   for (const { states } of centuries) assert.ok(Object.keys(states.at(-1).orders.all).length >= 6);
 });

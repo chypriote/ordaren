@@ -97,6 +97,10 @@ const ORDERS = {
   'one leader again': (one) => `After ${one.years > 1 ? `${one.years} years` : 'a year'} with two leaders, ${one.names.who} beats ${one.names.loser} and leads all of ${one.land}. ${one.leave >= 5 ? 'Knights who chose the other side leave.' : ''}`,
   'an order is taken in': (one) => `${one.names.who} of ${one.other} asked ${one.land} in secret letters to take in the last ${round(one.knights)} knights. Now ${one.land} does it, and ${one.other} is gone.`,
   'an order dies': (one) => `The last knights of ${one.land} close the gate of ${one.place}. ${{ teach: 'They go to the schools and teach children.', sell: 'They sell their swords, also the living ones.', leave: 'Each of them goes another way.' }[one.how]} The stronghold stands empty.`,
+  'brigands move in': (one) => `The gate of ${one.land} is open, and nobody lives there. ${one.names.who} moves in with ${round(one.many)} brigands.`,
+  'brigands rob villages': (one) => one.won && `The brigands of ${one.place} rob the villages of ${one.land}${one.raids > 1 ? ' again' : ''}, and ${one.tons < 10 ? 'find little' : `carry ${round(one.tons)} tons of grain away`}.`,
+  'an order hunts brigands': (one) => (one.won ? `Knights of ${one.land} drive the brigands out of ${one.place}, after ${one.years} years. ${one.keeps ? `Some of them stay there, so ${one.land} has one more stronghold.` : 'Then they go home, and the stronghold is empty again.'}` : `Knights of ${one.land} go to ${one.place} to drive the brigands out. The walls are too good, and they come home with fewer people.`),
+  'brigands attack a town': (one) => (one.won ? `${one.names.who} leads the brigands of ${one.place} to ${one.land}. ${one.opens ? 'Somebody opens the gate for them at night.' : `${round(one.dead)} people die at the wall.`} ${one.names.before} ${one.end}, and a brigand rules ${one.land}. The children of this family will not like questions about it.` : `${one.names.who} wants to be a lord, and leads the brigands of ${one.place} against ${one.land}. The town holds, and ${round(one.dead)} people die.${one.falls ? ` ${one.names.who} is one of them.` : ''}`),
   'the watch begins again': (one) => `${one.many} knights leave ${one.land}, because ${one.why}. With ${one.names.who}, they go to the empty towers in the south and begin the watch again. No caravan goes there, and they take no toll. People laugh.`,
   'the watch grows': (one) => `${one.names.who} has ${one.many} knights in the towers in the south now. After ${one.years} years, nobody laughs anymore, and people call them an order.`,
   'the watch ends': (one) => one.years > 8 && `After ${one.years} years, the last knight of the watch leaves the towers in the south.`,
@@ -112,7 +116,7 @@ const ORDERS = {
   'grain at night': (one) => `The villages around Durrive say who brought them grain at night for years: ${one.names.who}, from the family that keeps the grain. ${one.hungry ? 'In this hungry time, nobody dares to punish it.' : 'The mill families are angry, and the farmers are not.'}`,
 };
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
 
