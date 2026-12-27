@@ -41,7 +41,7 @@ The feet are wide, the hips low and the body square to the enemy. Both hands are
 | Parry: settling block | The hilt goes up and the tip stays down, so the blade stands like a post. The knees sink. The blow dies near the hilt and slides to the ground, and the wide blade holds it there. | The knees sink | Low again |
 
 - **When the blades stay together:** The fighter does not push, but becomes heavy and presses down.
-- **With magic:** The weight of the stillness is real, and the block does not move at all.
+- **With magic:** The weight of the stillness is real, and the block does not move at all. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 

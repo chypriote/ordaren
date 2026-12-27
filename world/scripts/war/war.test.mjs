@@ -8,7 +8,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
-import { counted, duel, hides, meets } from './duel.mjs';
+import { breaksIn, counted, duel, hides, meets, weaker } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
@@ -186,6 +186,32 @@ test('war 15: a surge takes 1 momentum when it goes through, breaks a stance or 
   // Water beats fire, and wood does not. The surge of water finds the gap behind the parry of fire as often as the surge of wood.
   assert.equal(meets(fire, parry, water, blow).hurt, meets(fire, parry, { stance: 0 }, blow).hurt);
   assert.ok(meets(water, parry, { ...fire, own: 1 }, blow).hurt > meets(water, parry, { ...fire, own: 3 }, blow).hurt);
+});
+
+test('war 15: in each clash, the wound is light or heavy, a parry is pushed and a surge takes momentum as the rules say', () => {
+  const caught = { quick: 0.1, strong: 0.1, surge: 0.5 }, all = [0, 1, 2, 3, 4];
+  const moves = [{ kind: 'quick' }, { kind: 'strong' }, { kind: 'parry' }, { kind: 'step', caught }, { kind: 'nothing' }, { kind: 'strong', surge: true }, { kind: 'parry', surge: true }];
+  for (const me of all) for (const enemy of all) for (const mine of moves) for (const comes of moves) {
+    const { hurt = 0, heavy = false, pushed = false, struck = false } = meets({ stance: me }, mine, { stance: enemy }, comes);
+    const [beaten, fed] = [(enemy + 2) % 5 === me, (enemy + 1) % 5 === me], surges = Boolean(comes.surge && comes.kind === 'strong');
+    const about = JSON.stringify({ me, enemy, mine, comes });
+    // A strong blow, a surge and the answer of a surge for defense wound heavily, and everything else lightly.
+    if (hurt) assert.equal(heavy, comes.kind === 'strong' || Boolean(comes.surge && mine.surge), about);
+    assert.equal(pushed, mine.kind === 'parry' && !mine.surge && comes.kind === 'strong' && !surges && !beaten && !fed, about);
+    assert.equal(struck, surges && ((mine.kind === 'parry' && !mine.surge) || mine.kind === 'nothing' || (beaten && mine.kind !== 'step')), about);
+    // A surge finds a gap more often than the same blow without magic.
+    if (surges && hurt) assert.ok(hurt > (meets({ stance: me }, mine, { stance: enemy }, { kind: 'strong' }).hurt ?? 0), about);
+  }
+});
+
+test('war 15: a sword breaks only on a strong blow, and the one with less force loses when both reach the end', () => {
+  const [quick, strong, parry, attack, defense] = [{ kind: 'quick' }, { kind: 'strong' }, { kind: 'parry' }, { kind: 'strong', surge: true }, { kind: 'parry', surge: true }];
+  for (const [mine, comes] of [[strong, strong], [strong, attack], [strong, defense], [parry, strong], [parry, attack]]) assert.ok(breaksIn(mine, comes));
+  for (const [mine, comes] of [[parry, defense], [parry, parry], [parry, quick], [quick, strong], [strong, quick], [strong, parry]]) assert.ok(!breaksIn(mine, comes));
+  const [less, more] = [{ force: 1 }, { force: 3 }];
+  for (const seed of many.slice(0, 50)) assert.ok(weaker([less, more], chance(seed)) === less && weaker([more, less], chance(seed)) === less);
+  const first = { force: 2 }, same = [first, { force: 2 }], lost = many.filter((seed) => weaker(same, chance(seed)) === first).length;
+  assert.ok(lost > 400 && lost < 600);
 });
 
 test('war 15: momentum pays for the surges, and stays between 0 and 10', () => {

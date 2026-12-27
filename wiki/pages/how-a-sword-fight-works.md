@@ -18,9 +18,11 @@ Each of the [five schools](the-five-schools.md) has one stance and three moves: 
 
 The sword is light, so every move works with one hand. The second hand is a choice:
 
-- **Fire and earth** put it on the grip for the strong blow, because this blow must go through the blade of the enemy. With one hand, the blow still works, but the enemy can push it aside.
+- **Fire and earth** put it on the grip for the strong blow, because this blow must go through the blade of the enemy. With one hand, the blow works too.
 - **Wood, metal and water** can use it when the blades stay together and the enemy pushes. In their other moves, it would make the reach shorter.
 - **Every stance works with every sword.** The shape of a sword helps the moves of its own school: a wide blade blocks well, and a narrow one thrusts well.
+
+The second hand and the shape of the sword show how a fighter likes to fight. They change no rule.
 
 ## One exchange
 
@@ -28,9 +30,9 @@ Both fighters choose at the same time, so each one must guess from the stance an
 
 | You do | Against a quick blow | Against a strong blow | Against a parry |
 |---|---|---|---|
-| Quick blow | The faster one hits, or the blades meet | You hit first and stop it | The enemy stops it and answers |
-| Strong blow | You are hit before it lands | Both are in danger | It does not hit, but it pushes the enemy back and carries you on |
-| Parry | You stop it and answer | You hold it, but it pushes you back | Nothing happens |
+| Quick blow | The faster one hits, or the blades meet | You hit first and stop it. If it beats your stance, it hits you | The enemy stops it and answers |
+| Strong blow | You are hit before it lands. If you beat the stance, it goes through | Both are in danger. If one stance beats the other, only this blow goes through | It pushes the enemy back and carries you on. If you beat the stance, it hits. If you feed it, the enemy stops it and answers |
+| Parry | You stop it and answer | You hold it, but it pushes you back. If it beats your stance, it hits you. If it feeds your stance, you stop it and answer | Nothing happens |
 
 The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in each case.
 
@@ -72,7 +74,7 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 | Dead great sword | No | Never | Light |
 | Normal sword | No | Yes, on a living sword and on a dead one | As its steel |
 
-A normal sword breaks when it meets a strong blow or a surge. This does not happen in each duel. After it, most fighters give up.
+A normal sword can break when its strong blow or its parry meets a strong blow or a surge for attack of a great sword, or when its strong blow meets a surge for defense. This does not happen in each duel. After it, most fighters give up.
 
 ## Without a living sword
 

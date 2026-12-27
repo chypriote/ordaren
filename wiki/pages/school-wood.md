@@ -41,7 +41,7 @@ The fighter stands tall with the left foot in front. The sword is above the righ
 | Parry: rooting parry | The blade catches the other one high and stays on it. The hand rises, the tip turns over the enemy’s blade and thrusts at the face or the shoulder. | The hilt goes above the head | High again |
 
 - **When the blades stay together:** The fighter turns around the point of contact and looks for a new line.
-- **With magic:** Branches threaten the lines that the blade does not take, and they hold the blade in the rooting parry.
+- **With magic:** Branches threaten the lines that the blade does not take, and they hold the blade in the rooting parry. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 

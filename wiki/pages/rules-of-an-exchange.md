@@ -55,7 +55,7 @@ A step takes the whole exchange. The enemy cannot stop it, so the fighter arrive
 | Clean: into the style that beats yours | Small. Three of four strong blows miss | Lose 2, or what is left |
 | Forced: into the style that yours beats | Large. More than half of the strong blows hit | Keep it |
 | Forward: into the next style | As for a forced step | Keep it, gain nothing |
-| Backward: into the style before | Large, and the next move of the fighter cannot be a strong blow | Lose 2, or what is left |
+| Backward: into the style before | Large, and in the next exchange the fighter cannot make a strong blow or a surge for attack | Lose 2, or what is left |
 
 | Move of the enemy against a step | What happens to the enemy |
 |---|---|
@@ -64,6 +64,10 @@ A step takes the whole exchange. The enemy cannot stop it, so the fighter arrive
 | Parry or surge for defense | It has nothing to stop. It stays and gains nothing, and the momentum of the surge is lost |
 | Another step | Both arrive, and each one pays the own step |
 
+After a backward step, the fighter cannot change into a strong blow either, when a sign shows what the enemy does. A backward step that fails has no such effect.
+
+Two fighters who only step do not hurt each other. Nobody wins until one of them strikes.
+
 A clean step makes the stance new again, so a fighter who [stayed too long in one style](#too-long-in-one-style) is safe from the property of the sword. The other steps do not: that danger stays.
 
 ## Surges
@@ -71,7 +75,7 @@ A clean step makes the stance new again, so a fighter who [stayed too long in on
 - **Cost:** A surge for attack costs 2 momentum and comes out of a strong blow. A surge for defense costs 1 and comes out of a parry. The fighter needs this momentum before the exchange starts.
 - **Order:** First the fighter pays. Then the fighter gains 1, if the table says so, up to 10. At last, a surge of the enemy takes 1, down to 0.
 
-The numbers in the tables are the whole change of momentum in the exchange.
+The numbers in the tables are the whole change of momentum in the exchange. It stops at 0 and at 10.
 
 | Surge for attack against | What happens | Attacker | The other one |
 |---|---|---|---|
@@ -107,11 +111,11 @@ So against a quick blow, a normal parry is better: it does the same and gains 1.
 
 ## Signs
 
-Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The quick blow and the parry of metal give no sign, so nobody can see them come.
+Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The sign comes before the blow, so a fighter who sees it in time has not begun the own move yet. The quick blow and the parry of metal give no sign, so nobody can see them come.
 
 1. Both fighters choose a move.
-2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange.
-3. Who sees the sign of the enemy can change the own move one time. It can be any move that the fighter can pay, also a step or a surge.
+2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange, but the enemy can still see the sign of the move that fails.
+3. Who sees the sign of the enemy can change the own move one time. It can be any move that the fighter can pay, also a step or a surge. The new move does not fail.
 4. When both see the sign of the other one, both answer the first choice, and nobody changes again.
 
 ## Too long in one style
@@ -119,5 +123,15 @@ Each move has a small sign before it, and the page of each [school](the-five-sch
 A living sword turns on a bearer who stays too long. After ten exchanges without a strong blow that moves on or a clean step, each further exchange tires the bearer a little. Everything else counts as staying: quick blows, parries, blows that are stopped, moves that fail, and the other steps. The count begins at the start of the duel.
 
 A dead sword or a normal one does not do this. So two fighters without magic who only parry can stand there for a long time, and nobody wins until one of them attacks.
+
+## The end of an exchange
+
+Look at these points in this order:
+
+1. **Nobody can fight on without force.** Tired arms and wounds take it. If both are at the end in the same exchange, the one with less force loses. If it is the same, chance decides.
+2. **A normal sword can break.** The exchange still counts. After it, most fighters give up, and the others go on with half of their force.
+3. **A fighter who was wounded in this exchange can give up.** If both want to, the one with less force does, and chance decides when it is the same.
+
+A fighter dies when a heavy wound of this exchange takes the last force, in most cases. Who ends with tired arms or a light wound gives up.
 
 All gains and costs of momentum together are on the page [Momentum economy](momentum-economy.md).

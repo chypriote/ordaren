@@ -75,6 +75,11 @@ export function meets(me, mine, enemy, comes) {
 // The quick blow and the parry of metal give no sign.
 export const hides = ({ stance }, { kind }) => CIRCLE[stance] === 'metal' && ['quick', 'parry'].includes(kind);
 
+// A normal sword can break when the blades meet with force: my strong blow or my parry against a strong blow, or my strong blow against a surge for defense.
+export const breaksIn = (mine, comes) => ['strong', 'parry'].includes(mine.kind) && (comes.kind === 'strong' || Boolean(comes.surge && mine.kind === 'strong'));
+// Who loses when both are at the end: the one with less force, and chance decides when it is the same.
+export const weaker = ([one, two], luck) => (one.force === two.force ? luck.pick([one, two]) : one.force < two.force ? one : two);
+
 // Good fighters choose as well as the rules allow. So the script works out from the rules how often a fighter should take each move, for each pair of stances and each momentum.
 // Two fighters play against each other in thought, and each one gives more weight to the moves that it regrets. In the end, no habit of the enemy wins against the result.
 // A step backward is not here, because it is worse than every other move.
@@ -174,16 +179,15 @@ export function duel(one, two, world, toTheDeath = false) {
       if (comes.surge && comes.kind === 'strong') told.splice(0, 1, `the sword of ${enemy.who.name} breaks out in a surge, in the style of ${CIRCLE[enemy.stance]}, and wounds ${side.who.name}`);
       return heavy ? 'heavy' : 'light';
     });
-    const broke = sides.find((side, i) => !side.great && !side.broken && sides[1 - i].great && ['strong', 'parry'].includes(moves[i].kind) && (moves[1 - i].kind === 'strong' || moves[1 - i].surge) && luck.happens(BREAKS));
+    const broke = sides.find((side, i) => !side.great && !side.broken && sides[1 - i].great && breaksIn(moves[i], moves[1 - i]) && luck.happens(BREAKS));
     sides.forEach((side, i) => {
       const steps = results[i].reaches ? 1 : moves[i].to ?? 0;
       side.stays = results[i].reaches || moves[i].to === CLEAN.to ? 0 : side.stays + 1;
       side.stance = (side.stance + steps) % 5;
       if (side.living && side.stays > TOO_LONG && luck.happens(TIRED_BY_STAYING)) side.force--;
     });
-    const [weak, strong] = [...sides].sort((first, second) => first.force - second.force);
-    if (weak.force <= 0) {
-      const loser = strong.force === weak.force ? luck.pick(sides) : weak;
+    if (sides.some(({ force }) => force <= 0)) {
+      const loser = weaker(sides, luck);
       return ends(loser, hits[sides.indexOf(loser)] === 'heavy' && luck.happens(DIES) ? 'dies' : 'gives up');
     }
     if (broke) {
@@ -192,8 +196,8 @@ export function duel(one, two, world, toTheDeath = false) {
       broke.broken = true;
       broke.force = Math.ceil(broke.force / 2);
     }
-    const stops = sides.find((side, i) => hits[i] && luck.happens(0.01 * (FORCE - side.force) * (16 - side.who.courage) / 4));
-    if (stops && !toTheDeath) return ends(stops, 'gives up');
+    const stop = sides.filter((side, i) => hits[i] && luck.happens(0.01 * (FORCE - side.force) * (16 - side.who.courage) / 4));
+    if (stop.length && !toTheDeath) return ends(stop.length === 2 ? weaker(sides, luck) : stop[0], 'gives up');
   }
 }
 
