@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Valmor as a small 3D world</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d1a17;font:16px/1.4 Georgia,'Times New Roman',serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;background:#17110de6;border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;box-shadow:0 8px 30px #0008}
+#bar{max-width:min(720px,calc(100vw - 16px))}#tip{flex-basis:100%;text-align:center;font-size:14px;color:#dccdb6}
+
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex-basis:100%}.row b{font-weight:400;color:#dccdb6;min-width:54px;font-size:15px}button{font:inherit;font-size:15px;color:#fff;background:#4a3a2c;border:0;border-radius:9px;min-height:36px;min-width:44px;padding:0 12px;cursor:pointer}button:hover{background:#5f4b39}button:focus-visible{outline:3px solid #f0bd45}button[aria-pressed=true]{background:#f0bd45;color:#201710}
+#fps{font-size:14px;color:#dccdb6;min-width:56px;text-align:right}#wait{position:fixed;inset:0;display:grid;place-items:center;font-size:22px;margin:0}
+</style></head><body><canvas id="c"></canvas><p id="wait">Building Valmor…</p>
+<div id="bar"><span id="tip">Drag to turn. Shift and drag, or right button, to move. Scroll to zoom.</span>
+<div class="row" role="group" aria-label="Style of the picture"><b>Picture</b><button data-mood="clear" aria-pressed="true">Clear air</button><button data-mood="grand" aria-pressed="false">Low sun</button></div>
+<div class="row" role="group" aria-label="Place"><b>Go to</b>
+<button data-go="town">Town</button><button data-go="market">Market</button><button data-go="folk">Group</button><button data-go="people">Crowd</button><button data-go="hall">Knights</button><button data-go="fort">Fortress</button><button id="night" aria-pressed="false">Night</button><button id="lens" aria-pressed="true">Blur</button><span id="fps"></span></div></div>
+<script type="module">
+import*as town from'./town.js';
+const $=i=>document.getElementById(i),c=$('c'),view=window.view={x:-9.1,z:22,half:2.5,yaw:.5,pitch:.36,night:0,lens:true},goal={...view};
+const PLACES={town:{x:10,z:28,half:205,yaw:.35,pitch:.78},folk:{x:-9.1,z:22,half:2.5,yaw:.5,pitch:.36},market:{x:-3,z:2,half:42,yaw:.55,pitch:.68},people:{x:-14,z:10,half:11,yaw:.6,pitch:.56},hall:{x:0,z:0,half:6.5,yaw:.3,pitch:.5},fort:{x:-1010,z:-140,half:210,yaw:.5,pitch:.6}};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>Object.assign(goal,PLACES[b.dataset.go]));
+{const l=[...document.querySelectorAll('[data-mood]')];l.forEach(b=>b.onclick=()=>{view.mood=b.dataset.mood;l.forEach(q=>q.setAttribute('aria-pressed',q==b))})}
+$('night').onclick=e=>{goal.night=goal.night?0:1;e.target.setAttribute('aria-pressed',!!goal.night)};$('lens').onclick=e=>{view.lens=!view.lens;e.target.setAttribute('aria-pressed',view.lens)};
+const move=(dx,dy)=>{const f=goal.half*2/innerHeight,a=dx*f,b=dy*f/Math.sin(goal.pitch),q=goal.yaw;goal.x-=Math.cos(q)*a+Math.sin(q)*b;goal.z-=-Math.sin(q)*a+Math.cos(q)*b},turn=(dx,dy)=>{goal.yaw-=dx*.006;goal.pitch=Math.max(.36,Math.min(1.25,goal.pitch+dy*.004))},zoom=f=>{goal.half=Math.max(1.4,Math.min(900,goal.half*f))};
+const F=new Map;c.onpointerdown=e=>{F.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId)};c.oncontextmenu=e=>e.preventDefault();c.onpointerup=c.onpointercancel=e=>F.delete(e.pointerId);
+c.onpointermove=e=>{const o=F.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];if(F.size==2){const q=[...F].find(([i])=>i!=e.pointerId)[1];zoom(Math.hypot(o[0]-q[0],o[1]-q[1])/Math.max(1,Math.hypot(e.clientX-q[0],e.clientY-q[1])));move(dx/2,dy/2)}else e.shiftKey||e.buttons&2?move(dx,dy):turn(dx,dy);F.set(e.pointerId,[e.clientX,e.clientY])};
+addEventListener('wheel',e=>zoom(Math.exp(e.deltaY*.0012)),{passive:true});
+await new Promise(r=>setTimeout(r,60));await town.init(c);Object.assign(PLACES.hall,town.duel);window.info=()=>town.ren.info.render;$('wait').remove();window.ready=true;
+let sharp=1.8,slow=0;let last=performance.now(),n=0,since=last;requestAnimationFrame(function f(now){requestAnimationFrame(f);const dt=Math.min(.05,(now-last)/1000);last=now;town.step(dt);const k=window.jump?1:1-Math.exp(-dt*5);for(const i of['x','z','yaw','pitch','night'])view[i]+=(goal[i]-view[i])*k;view.half*=Math.pow(goal.half/view.half,k);town.draw(view,innerWidth,innerHeight,Math.min(sharp,devicePixelRatio||1));
+  n++;if(now-since>1000){$('fps').textContent=Math.round(n*1000/(now-since))+' fps';slow=n<40&&!document.hidden?slow+1:0;if(slow>3&&sharp>1){sharp=1;slow=0}n=0;since=now}});
+</script></body></html>
