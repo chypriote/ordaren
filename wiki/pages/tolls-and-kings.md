@@ -94,7 +94,7 @@ When Estevarre was gone, the orders opened their roads again. The cities of the 
 
 *After the fall · [Varagne](varagne-the-villages.md)*
 
-There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and carries its own food. And the cities have different needs, so they do not want the same laws.
+There was no king, but the families with the gate, the scales, the water and the grain still had their keys. Nobody took them away. No new kingdom came. The orders sold tools to the farm cities, but only a few weapons. The valleys lie weeks apart, and an army walks and takes all its food with it. And the cities have different needs, so they do not want the same laws.
 
 ## Medrenne gets its people
 

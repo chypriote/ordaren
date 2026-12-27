@@ -37,7 +37,9 @@ test('the smaller side can win, and a far army is small', () => {
   const [one, two] = halfway('Lirost', 'Graddon');
   assert.ok(wins(two, one) > 50);
   const total = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
-  assert.ok(total(army('Ferrun', 3000)) < total(army('Ferrun', 600)) / 3);
+  assert.ok(total(army('Ferrun', 1500)) > total(army('Ferrun', 600)) / 2);
+  assert.ok(total(army('Ferrun', 3000)) < total(army('Ferrun', 600)) / 10);
+  assert.ok(army('Ferrun', 1500).carts > 1000);
 });
 
 test('nobody who has fallen leads or fights on', () => {

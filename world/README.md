@@ -22,7 +22,7 @@ Each script decides one thing. You need Node.js.
 
 | Script | What it decides |
 | --- | --- |
-| `army.mjs` | Who comes to a battle, from the lists of the first day. On a long way, a part of the people only carries food |
+| `army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `battle.mjs` | Who wins a battle, who dies, who is caught, and why |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |
 | `lists.mjs` | Nothing: it reads the lists of numbers |

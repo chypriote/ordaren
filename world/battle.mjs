@@ -75,6 +75,8 @@ export function battle(attacker, defender, luck) {
     sides: sides.map((side) => ({
       name: side.name, came: Math.round(side.came), dead: Math.round(side.came - sum(side.fighters)), fallen: side.fallen, caught: side === loser ? caught : 0,
     })),
+    // The caravan is slow, so the winner takes it, with the food and the weapons.
+    takes: loser.carts,
     leader: loser.leader && { name: loser.leader.name, fate },
   };
 }
@@ -132,13 +134,13 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const [one, two, ...rest] = argv.slice(2);
   const field = rest.includes('field');
   const seed = +(rest.find((word) => /^\d+$/.test(word)) ?? 1);
-  const { winner, loser, hours, ran, why: because, turns, sides, leader } = battle(...meet(one, two, field), chance(seed));
+  const { winner, loser, hours, ran, why: because, turns, sides, takes, leader } = battle(...meet(one, two, field), chance(seed));
   const [came, dead] = ['came', 'dead'].map((what) => sides.map((side) => `${side.name} ${side[what]}`).join(', '));
   console.log(`${winner} wins against ${loser} after ${hours} hours. ${loser} ${ran ? 'runs' : 'leaves in order'}.
 Why: ${because.join(', ')}
 Came: ${came}
 Dead: ${dead}
-${turns.map((turn) => `${turn}.\n`).join('')}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
+${turns.map((turn) => `${turn}.\n`).join('')}${takes ? `${winner} takes ${takes} carts with food and weapons.\n` : ''}${leader ? `${leader.name}, who leads ${loser}, ${leader.fate}.` : ''}`);
   const won = Array.from({ length: 1000 }, (_, i) => battle(...meet(one, two, field), chance(i + 1))).filter((end) => end.winner === one).length;
   console.log(`Of 1,000 such battles, ${one} wins ${won}.`);
 }
