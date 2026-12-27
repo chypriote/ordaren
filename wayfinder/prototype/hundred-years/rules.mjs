@@ -14,14 +14,14 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const about = (n) => { n = Math.round(n); if (n < 12) return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'][n]; const m = n < 100 ? 10 : n < 1000 ? 50 : n < 10000 ? 100 : 1000; return `about ${(Math.round(n / m) * m).toLocaleString('en-US')}`; };
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
-  const km = (a, b) => { const r = Math.PI / 180; const c = Math.sin(a[1] * r) * Math.sin(b[1] * r) + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.cos((a[0] - b[0]) * r); return Math.acos(Math.min(1, c)) / (2 * Math.PI) * 20000; };
+  const km = (a, b) => { const r = Math.PI / 180; const c = Math.sin(a[1] * r) * Math.sin(b[1] * r) + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.cos((a[0] - b[0]) * r); return Math.round(Math.acos(Math.min(1, c)) / (2 * Math.PI) * 2e8) / 1e4; };
 
   // ---------- events ----------
   const events = []; let year = 1041, half = 1, day = 1;
   const step = () => (year - 1041) * 2 + half - 1;
   // tier 1: small, 2: important, 3: a big turn
   let row = null; // events of one story stand on days that follow each other
-  const tidy = (t) => t.replace(/ {2,}/g, ' ').replace(/,([.,;?!:])/g, '$1').replace(/([a-z,;:] )(An (?:old uncle|aunt)|A cousin)\b/g, (m, a, b) => a + b.toLowerCase()).replace(/(^|[.!?] )the (council|houses) /g, (m, a, b) => `${a}The ${b} `); const ev = (tier, cause, text, why) => { if (tier === 3 && !W.arcing && events.filter((e) => e.tier === 3).length > 1 + (year - 1040) * 0.06) tier = 2; text = tidy(text); why = tidy(why ?? ''); const e = { year, half, day: row === null ? int(2, 50) : row++, tier, cause, text, why }; events.push(e); return e; };
+  const tidy = (t) => t.trim().replace(/ {2,}/g, ' ').replace(/,([.,;?!:])/g, '$1').replace(/([a-z,;:] )(An (?:old uncle|aunt)|A cousin)\b/g, (m, a, b) => a + b.toLowerCase()).replace(/(^|[.!?] )the (council|houses) /g, (m, a, b) => `${a}The ${b} `); const ev = (tier, cause, text, why) => { if (tier === 3 && !W.arcing && events.filter((e) => e.tier === 3).length > 1 + (year - 1040) * 0.06) tier = 2; text = tidy(text); why = tidy(why ?? ''); const e = { year, half, day: row === null ? int(2, 50) : row++, tier, cause, text, why }; events.push(e); return e; };
   const cool = {}; const ready = (key, years) => { if (cool[key] !== undefined && step() - cool[key] < years * 2) return false; cool[key] = step(); return true; };
 
   // ---------- places ----------
@@ -79,7 +79,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const inUse = new Set();
   function person(place, age, parents = [], sex) {
     const w = sex ?? (p(0.5) ? 'w' : 'm'); const list = D.names[LAND(place)][w]; let name;
-    for (let i = 0; i < 40; i++) { name = list[Math.floor(rnd() ** 1.1 * list.length)]; if (!inUse.has(name + place) && !W.storied?.has(name) && !(i < 25 && W.lately?.get(name) > year - 45) && !Object.values(P).some((q) => q.ruler?.name === name || q.regent?.name === name) && !Object.values(O).some((q) => q.leader?.name === name)) break; } inUse.add(name + place);
+    for (let i = 0; i < 40; i++) { name = list[Math.floor(Math.round(1e9 * rnd() ** 1.1) / 1e9 * list.length)]; if (!inUse.has(name + place) && !W.storied?.has(name) && !(i < 25 && W.lately?.get(name) > year - 45) && !Object.values(P).some((q) => q.ruler?.name === name || q.regent?.name === name) && !Object.values(O).some((q) => q.leader?.name === name)) break; } inUse.add(name + place);
     const st = {}; for (const k of ['ambition', 'courage', 'loyalty', 'cleverness', 'strength']) { const own = 1 + (rnd() + rnd() + rnd()) * 3; st[k] = Math.round(clamp(parents.length ? own * 0.75 + parents.reduce((a, q) => a + q[k], 0) / parents.length * 0.25 : own, 1, 10)); }
     return { name, place, w: w === 'w', born: year - age, ...st, kids: [], spouse: null, alive: true, sibs: [] };
   }
@@ -103,7 +103,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   const lordless = {}; // seats that are held by another lord
   const holder = (l) => (P[l].over ? holder(P[l].over) : l);
   const calm = (l) => !P[l].realm; const freeLords = () => LORDS.filter((l) => !P[l].over && P[l].alive && !P[l].free);
-  const mortal = (a) => (a < 5 ? 0.06 : a < 18 ? 0.01 : 0.011 * Math.exp(0.062 * (a - 18)));
+  const mortal = (a) => (a < 5 ? 0.06 : a < 18 ? 0.01 : 0.011 * (Math.round(1e9 * Math.exp(0.062 * (a - 18))) / 1e9));
 
   // ---------- quarrels between lords ----------
   const Q = [];
@@ -159,7 +159,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     let extra = ''; const how = X.deck('how', HOW)(ra, d, a);
     if (ally) { if (P[ally].ruler.loyalty <= 3 && p(0.5)) { extra = ` ${T(ally)} promised to help ${d}, but the fighters never came.`; move(ally, 'trust in neighbors', -2); anger(ally, d, 3, 'a broken promise in a war'); } else { pd += power(ally) * 0.4; nd += fighters(ally) * 0.4; extra = ` ${T(ally)} sends fighters to ${d}.`; anger(ally, a, 1); } }
     if (pal) { pa += power(pal) * 0.4; na += fighters(pal) * 0.4; extra = ` ${T(pal)} joins the attack.`; anger(pal, d, 1); }
-    const r = pa / pd, win = rnd() < r ** 3 / (1 + r ** 3); const [w, l] = win ? [a, d] : [d, a]; const [nw, nl] = win ? [na, nd] : [nd, na];
+    const r = pa / pd, win = rnd() < r * r * r / (1 + r * r * r); const [w, l] = win ? [a, d] : [d, a]; const [nw, nl] = win ? [na, nd] : [nd, na];
     const lost = nl * (0.32 + rnd() * 0.18), wlost = Math.min(nw * (0.13 + rnd() * 0.1), lost * 0.75), caught = nl * 0.05 * (0.6 + rnd()); W.dead.war += lost + wlost;
     for (const [q, n] of [[l, lost + caught], [w, wlost]]) { const t = people(q), cutBy = 1 - Math.min(0.4, n / t); for (const v of P[q].vill) v.pop *= cutBy; P[q].pop *= cutBy; P[q].tired = q === l ? 6 : 4; thin(P[q], n / Math.max(fighters(q), n)); move(q, 'war training', 0.6); }
     M.sold += caught * 0.6; const near = P[l].vill.map((v) => ({ v, k: km(v.pos, P[w].pos) })).sort((m, n) => m.k - n.k);
@@ -168,7 +168,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
     for (const { v } of near.slice(0, 6)) v.pop *= 0.985;
     P[l].res -= people(l) * 0.28 * 0.02; P[w].fame = 1; move(w, 'fame', 0.7); move(l, 'fame', -0.7); move(l, 'hope', -0.8); move(l, 'loyalty to their ruler', -0.6); if (win) move(w, 'hope', 0.4);
     x.x = clamp(x.x + (took ? 0.6 : -0.2), 0, 10);
-    const place = X.deck('meet', [`${a} has ${about(na)} people, and ${d} has ${about(nd)}.`, `${cap(about(na))} people of ${a} stand against ${about(nd)} of ${d}.`, `${d} has ${about(nd)} people, and ${a} brings ${about(na)}.`]) + ' ' + X.deck('meetend', [`${l} loses ${about(lost)} people, and ${w} ${about(wlost)}.`, `${l} is beaten. It has ${about(lost)} dead, and ${w} has ${about(wlost)}.`, `The dead: ${about(lost)} from ${l}, which loses the day, and ${about(wlost)} from ${w}.`]);
+    const place = X.deck('meetend', ['', `${cap(about(lost + wlost))} people die.`, `${l} is beaten.`, `${l} loses ${lost / nl < 0.38 ? 'every third fighter' : 'almost half of its fighters'}.`, '', `Both sides bury their dead for a week.`]);
     let end = took ? `${w} takes ${about(took)} ${took > 1 ? 'villages' : 'village'}.` : win ? `${w} wins, but no village changes its lord.` : `${w} holds.`;
     let tier = took > 0 || ally || pal || W.wars < 3 ? 2 : 1;
     const R = P[l].ruler; const roll = rnd();
@@ -205,12 +205,12 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
 
   function mines() {
     M.ease *= 0.9975;
-    if (half === 1) { M.caught *= 0.97; M.sold = M.sold * 0.55 + 70 * Math.min(4, 1.09 ** Math.min(30, year - 1041)) * 0.45; }
+    if (half === 1) { M.caught *= 0.97; M.sold = M.sold * 0.55 + 70 * Math.min(4, Math.round(1e9 * 1.09 ** Math.min(30, year - 1041)) / 1e9) * 0.45; }
     const c = M.caught / 2; M.slaves += c - M.slaves / 30; W.sorenai += W.sorenai * 0.0025 - c;
     const so = M.sold / 2; M.pris += so - M.pris * 0.05; const pay = clamp(W.price, 0.8, 4);
     M.free += (8000 * (0.92 + 0.08 * pay) - M.slaves - M.free - M.pris) * 0.25; M.free = Math.max(M.free, 1500); // others take the empty places
     W.strong = clamp(M.slaves / 5000, 0, 1); W.weakness = asWiki ? 1 : 1 + 0.7 * (1 - W.strong); // a strong stone does the work of several weak ones
-    W.stones = (M.slaves + M.free + M.pris) * 6.25 * M.ease * (W.stopStones ?? 1); W.price = (50000 * W.weakness / W.stones) ** 1.5;
+    W.stones = (M.slaves + M.free + M.pris) * 6.25 * M.ease * (W.stopStones ?? 1); W.price = Math.round(1e9 * (50000 * W.weakness / W.stones) ** 1.5) / 1e9;
   }
   function stonesFor() { // how much of its need each city of Varagne gets
     const need = VAR.reduce((a, c) => a + 42000 * P[c].land0 / 700000 * (1 - P[c].rest * 0.6) * (P[c].rest ? 0.8 : 1), 0) * W.weakness; const left = W.stones - 8000 * Math.min(1, W.stones / 45000); return left / need;
@@ -232,7 +232,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
       q.harv = h; hunger(c, need, 'Varagne', empty);
     }
     if (VAR.filter((c) => P[c].open).length >= 3) W.firstOpen ??= year; if (opened.length && ready('open', 8)) ev(2, 'Less grain', `${list(opened)} ${opened.length > 1 ? 'open their' : 'opens its'} grain stores for the first time in years.`, `The fields give less, because weak stones do less, so the soil needs more of them, and ${supply < 0.97 ? `only ${Math.round(supply * 100)} of 100 come` : 'the last harvests were weak'}.`);
-    W.export = W.export * 0.5 + 0.5 * ex / 5100 * (W.closed ?? 1);
+    W.export = W.export * 0.5 + 0.5 * ex / 5100 * (W.closed ?? 1) * (W.grudge ?? 1);
     // --- Neresol
     for (const c of NER) { const q = P[c]; const h = wet('Neresol'); const f = q.land / 800000 / 2; const need = q.land * 0.14; const hands = Math.min(1, q.land / (800000 * q.f) + 0.1); const left = (232200 * h * (q.burnt ?? 1) * hands + 10000 - 4000 * W.neresol) * q.f / 2 - need; q.harv = h; q.res = Math.min(q.res * 0.985 + left, q.resMax); hunger(c, need, 'Neresol', empty); if (q.burnt) q.burnt = Math.min(1, q.burnt + 0.03); }
     // --- the Mere
@@ -242,7 +242,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
       const left = w + (q.fields || 0) * 0.37 * h * (q.newF ?? 1) + q.other0 / 2 * (0.93 + h * 0.07) * (q.pop / q.pop0) + q.import0 / 2 * arrive - need;
       q.harv = h; q.res = Math.min(q.res * 0.98 + left, q.resMax); all += need; if (q.res < 0) short -= q.res; const miss = hunger(l, need, 'the Mere', hungry); if (miss > 0.04 && q.lord) q.st.hope = clamp(q.st.hope - miss * 4, 1, 10);
     }
-    W.bread = W.bread * 0.55 + 0.45 * clamp((1 / Math.max(0.12, arrive)) ** 0.6 * (1 + 5 * short / all) * (weather.Tranelle < 1 ? 1.25 : weather.Tranelle > 1 ? 0.88 : 1), 0.7, 6);
+    W.bread = W.bread * 0.55 + 0.45 * clamp(Math.round(1e9 * (1 / Math.max(0.12, arrive)) ** 0.6) / 1e9 * (1 + 5 * short / all) * (weather.Tranelle < 1 ? 1.25 : weather.Tranelle > 1 ? 0.88 : 1), 0.7, 6);
     // --- what people see
     const lean = []; for (const r of ['Tranelle', 'Varagne', 'Neresol', 'Medrenne']) if (weather[r] <= 0.4) ev(2, 'Less grain', `The ${ha} harvest in ${r} is lost. Most fields give less than half.`, badWhy()); else if (weather[r] < 0.8) lean.push(r);
     if (lean.length) ev(1, 'Less grain', `${list(lean)} ${lean.length > 1 ? 'have' : 'has'} a bad harvest.`, badWhy());
@@ -413,7 +413,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
       'Fishing families|Lords of the coast': [['Fishing families cut the ropes of the toll barrier at Bostre in the fog.', 1]],
     };
     const ending = {
-      'Solvano|Ridouce': [`Solvano takes Ridouce after a winter without grain. The toll of three roads goes to Solvano now.`, 2, 'Ridouce was hungry, and Solvano had the bigger store.', () => { P.Solvano.coins += 50000; P.Solvano.big = (P.Solvano.big ?? 0) + 1; }],
+      'Solvano|Ridouce': [`Solvano takes Ridouce after a winter without grain. The toll of three roads goes to Solvano now.`, 2, 'Ridouce was hungry, and Solvano had the bigger store.', () => { P.Ridouce.under = 'Solvano'; P.Solvano.coins += 50000; P.Solvano.big = (P.Solvano.big ?? 0) + 1; }],
       'Campouvre|Maigel': [`The settlers at Tarras stop waiting for their cities. They elect their own speaker, and Tarras is a town again, after 1,600 years.`, 2, 'People who had fought each other had married each other by then.'],
       'Permol|Vauquet': [`Vauquet and Solvano attack Vensenc together and hang the captain of Permol from the gate of the old kings.`, 2, 'The toll had stopped half of all caravans.'],
       'Benarve|Luscet': [`Benarve sends 600 fighters to Mespont. In the ruin they find letters from Luscet, with the price for each cart.`, 2, 'Benarve had lost more than a hundred carts there.', () => { move('Luscet', 'trust in neighbors', -2); }],
@@ -427,7 +427,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
       'Orsar|Fierpel': [`Fierpel opens a store for the hungry winter, and the Orsar guard the town for it. The paid bandits leave.`, 2, 'The bandits had cost more than the raids.'],
     };
     for (const q of F) {
-      if (!q.on) continue; const key = `${q.who}|${q.against}`; const push = W.bread > 1.6 || weather.Varagne < 1 ? 1.3 : 1; if (!p(q.x / 10 * 0.04 * push)) continue; W.dead.war += q.dead;
+      if (!q.on || (q.against === 'Ridouce' && (P.Ridouce.under || P.Solvano.realm))) continue; const key = `${q.who}|${q.against}`; const push = W.bread > 1.6 || weather.Varagne < 1 ? 1.3 : 1; if (!p(q.x / 10 * 0.04 * push)) continue; W.dead.war += q.dead;
       if (flare[key]) { const [t, tier] = pick(flare[key]); ev(ready('f' + key, 40) ? tier : 1, 'Old quarrels', t.replace('ZCITY', pick(NER)), causeOf(q)); }
       q.x = clamp(q.x + (rnd() - 0.47) * 1.4, 1, 10);
       if (ending[key] && year > 1050 && p(0.09)) { const [t, tier, why, then] = ending[key]; ev(tier, 'Old quarrels', t, why); then?.(); q.on = false; }
@@ -489,7 +489,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   }
   function revolts() {
     for (const l of freeLords().filter(calm)) { const q = P[l]; const low = 6.6 - q.st.hope - q.st['loyalty to their ruler'] + (q.hungry ? 0.4 : 0); if (low < 0 || (!q.hungry && !q.tired) || !p(0.03 + low * 0.02) || !ready('rev' + l, 12)) continue; const f = person(l, int(20, 42)); const job = pick(['a farmer', 'a raft puller', 'a smith', 'a digger of wells', 'a former soldier', 'a miller']); const win = p(0.17 + (q.weak > 0 ? 0.15 : 0));
-      if (!win) { const n = fighters(l) * 0.05; W.dead.war += n; q.st['loyalty to their ruler'] = 4; ev(DUKES.includes(l) && ready('revD', 12) ? 2 : 1, 'Less grain', `${f.name}, ${job}, leads ${about(n * 8)} people against ${T(l)}. ${p(0.5) ? `The court knights kill ${about(n)} of them on a wet field.` : `${T(l)} opens the store, waits until they go home, and then takes ${f.name}.`}`, pick(['They were hungry, and the lord still took ten tons from each village.', 'Two sons of each house were dead after the last war.', 'The lord sold their neighbors to a slave caravan.', 'The store was half full, and the gate stayed closed.'])); }
+      if (!win) { const n = fighters(l) * 0.05; W.dead.war += n; q.st['loyalty to their ruler'] = 4; ev(DUKES.includes(l) && ready('revD', 12) ? 2 : 1, 'Less grain', `${f.name}, ${job}, leads ${about(n * 8)} people against ${T(l)}. ${p(0.5) ? X.deck('wet', ['The court knights meet them on a wet field, and it is over before the rain.', 'The court knights break them at the first mill. The dead lie there until somebody dares to fetch them.', 'They have sticks and a drum. The court knights have neither, and win.', 'The court knights wait at the ford. In the evening, the houses count who is missing.']) : `${T(l)} opens the store, waits until they go home, and then takes ${f.name}.`}`, pick(['They were hungry, and the lord still took ten tons from each village.', 'Two sons of each house were dead after the last war.', 'The lord sold their neighbors to a slave caravan.', 'The store was half full, and the gate stayed closed.'])); }
       else if (p(0.15) && REACH[l] <= 300) { q.free = 'houses'; const was = T(l); q.exiles = [...(q.exiles ?? []), { q: q.ruler, from: year, why: `the houses of ${l} threw the family out` }]; ev(2, 'Less grain', `${l} has no lord anymore. ${f.name}, ${job}, and ${about(fighters(l) * 0.6)} people walk into the castle. ${was} leaves through the kitchen. All houses decide together now, and they call no new lord.`, 'Hunger, dead farmers, and nobody left who would fight for the family.'); q.st.hope = 7; for (const o of freeLords()) if (km(P[o].pos, q.pos) < 1000) P[o].st['loyalty to their ruler'] = clamp(P[o].st['loyalty to their ruler'] - 0.7, 1, 10); }
       else { ev(ready('rev2', 10) ? 2 : 1, 'Less grain', `${f.name}, ${job}, and ${about(fighters(l) * 0.5)} people stand in the castle yard of ${l}. ${T(l)} gives up half of the grain that the villages owe.`, 'The court knights did not want to fight against their own fields.'); q.st['loyalty to their ruler'] = 6; q.st.hope = 5.5; q.coins *= 0.7; }
     }
@@ -499,8 +499,8 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
   function wars() {
     let n = 0; for (const x of [...Q].map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1])) {
       if (x.truce > 0) { x.truce--; if (x.truce === 0) x.x = clamp(x.x + 1, 0, 10); continue; } const live = freeLords(); if (!live.includes(x.a) || !live.includes(x.b) || !calm(x.a) || !calm(x.b)) continue; const [a, b] = [x.a, x.b];
-      const want = (l, o) => { const q = P[l]; if (q.tired > 0 || q.weak > 6) return 0; const store = q.res / (people(l) * 0.28); if (store < 0.004) return 0; return (1 - (q.gap ?? 0)) ** 2 * (0.5 + q.ruler.ambition / 10) * (P[o].weak > 0 ? 1.6 : 1) * (fighters(l) > fighters(o) * 0.75 ? 1 : 0.35) * (0.6 + 0.4 * W.bread) * (q.hungry ? 1.3 : 1); };
-      const [wa, wb] = [want(a, b), want(b, a)]; const at = wa * (0.6 + rnd()) > wb * (0.6 + rnd()) ? a : b; const far = km(P[a].pos, P[b].pos) > 1600 ? 0.3 : 1; const chance = Math.max(0, x.x - 3) ** 1.5 * 0.0085 * Math.max(wa, wb) * far;
+      const want = (l, o) => { const q = P[l]; if (q.tired > 0 || q.weak > 6) return 0; const store = q.res / (people(l) * 0.28); if (store < 0.004) return 0; return (1 - (q.gap ?? 0)) * (1 - (q.gap ?? 0)) * (0.5 + q.ruler.ambition / 10) * (P[o].weak > 0 ? 1.6 : 1) * (fighters(l) > fighters(o) * 0.75 ? 1 : 0.35) * (0.6 + 0.4 * W.bread) * (q.hungry ? 1.3 : 1); };
+      const [wa, wb] = [want(a, b), want(b, a)]; const at = wa * (0.6 + rnd()) > wb * (0.6 + rnd()) ? a : b; const far = km(P[a].pos, P[b].pos) > 1600 ? 0.3 : 1; const chance = Math.round(1e9 * Math.max(0, x.x - 3) ** 1.5) / 1e9 * 0.0085 * Math.max(wa, wb) * far;
       const allied = P[a].league && (P[a].league === P[b].league || P[a].league.cap === b) || P[b].league?.cap === a; if (n < 3 && !allied && PROTECT[a] !== b && PROTECT[b] !== a && p(chance)) { n++; war(at, at === a ? b : a, x); } else if (x.x > 0) x.x = clamp(x.x - 0.015, 0, 10);
     }
     // the peace of Selmarc
@@ -516,7 +516,7 @@ export function simulate(D, seed, { years: YEARS = 100, asWiki = false } = {}) {
 
   // ==================== the years ====================
   const snaps = []; const snap = () => snaps.push({ year, bread: W.bread, stone: W.price, slaves: M.slaves, free: M.free, pris: M.pris, export: W.export, wars: W.wars, mere: Object.keys(P).filter((n) => P[n].tr).reduce((a, l) => a + people(l), 0), var: VAR.reduce((a, c) => a + P[c].land, 0), ner: NER.reduce((a, c) => a + P[c].land, 0), white: Math.max(...orders().map((o) => o.white)), orders: orders().length, lords: Object.fromEntries(LORDS.map((l) => [l, P[l].over ? `under ${holder(l)}` : P[l].free ? (P[l].free === 'houses' ? 'no lord' : `under ${P[l].free}`) : P[l].vill.length])), dead: { ...W.dead } });
-  const maps = {}; const chart = () => { maps[year] = { vas: { ...W.vassal }, league: [...LORDS.filter((l) => P[l].league), ...new Set(LORDS.map((l) => P[l].league?.cap).filter(Boolean))], hold: { ...W.hold }, dead: Object.values(O).filter((o) => !o.alive).map((o) => o.n), mir: W.mirSor ? (W.mirSouth ? 'the south shore of Mirova' : 'Mirova') : null, beast: W.beast?.at ?? null, who: Object.fromEntries([...LORDS.map((l) => [l, P[l].over ? holder(l) : P[l].free === 'houses' ? 'the houses' : P[l].free ?? l]), ...[...NER, ...VAR].map((c) => [c, W.belief[c] ? 'the believers' : P[c].under ?? c]), ...Object.values(W.free).map((f) => [f.name, f.under ?? f.name])]) }; };
+  const maps = {}; const chart = () => { maps[year] = { vas: { ...W.vassal }, league: [...LORDS.filter((l) => P[l].league), ...new Set(LORDS.map((l) => P[l].league?.cap).filter(Boolean))], hold: { ...W.hold }, dead: Object.values(O).filter((o) => !o.alive).map((o) => o.n), mir: W.mirSor ? (W.mirSouth ? 'the south shore of Mirova' : 'Mirova') : null, beast: W.beast?.at ?? null, who: Object.fromEntries([...LORDS.map((l) => [l, P[l].over ? holder(l) : P[l].free === 'houses' ? 'the houses' : P[l].free ?? l]), ...[...NER, ...VAR, 'Ridouce', 'Quires'].map((c) => [c, W.belief[c] ? 'the believers' : P[c].under ?? c]), ...Object.values(W.free).map((f) => [f.name, f.under ?? f.name])]) }; };
   snap(); chart();
   for (year = 1041; year < 1041 + YEARS; year++) for (half = 1; half <= 2; half++) {
     if (year === 1041 && half === 1) { elections(); lords(); continue; }
