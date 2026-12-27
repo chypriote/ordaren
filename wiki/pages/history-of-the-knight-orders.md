@@ -77,6 +77,5 @@ Each event leads to its full story. The [timeline](timeline-of-ordaren.md) shows
 | 300 years ago | [The first dead sword](the-long-peace.md#the-first-dead-sword) |
 | 300 years ago | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) |
 | 300 to 230 years ago | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) |
-| 120 years ago | [Severast buys the wells of Colsass](living-memory.md#severast-buys-the-wells-of-colsass) |
 | 100 to 30 years ago | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) |
 | The last 30 years | [The east asks questions](living-memory.md#the-east-asks-questions) |

@@ -15,4 +15,4 @@ aliases: ["Zommar"]
 
 *Coat of arms*
 
-Farm city, 83.8° E, 14° S. *Farming and trade.* It lies between the farm rivers and the paved road over the lava, so all roads from the east valleys meet here. Most people farm or work for the caravans. There are large grain stores. Name: from “Someria”, then Sommar: the place of loads. Key: `Palumo`.
+Farm city, 83.8° E, 14° S. *Farming and trade.* It lies between the farm rivers and the two paved roads over the lava, so all roads from the east valleys meet here. Most people farm or work for the caravans. There are large grain stores. Name: from “Someria”, then Sommar: the place of loads. Key: `Palumo`.

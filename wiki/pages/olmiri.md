@@ -37,6 +37,8 @@ All groves share one culture. A person from one grove feels at home in every oth
 - **One dark noon to the next.** The Tassur leave at one dark noon and meet at the next, half a year later. All groves see it on the same day, so nobody has to send a message. The gathering lasts about five long days, or 20 of our days.
 - **Who stays.** The apprentices guard the groves alone until the Tassur return. For many, this is the first real test.
 
+The [houses](how-people-build-their-houses.md) are round, of bark and fallen wood, and tied to the tree. The Olmiri do not cut the living tree for them.
+
 ## The six groves
 
 The groves differ in their place, their history and the plants around them. The next grove is 600 to 900 km away, a journey of about a month. The Olmiri do not walk on the ground: they go through the trees, from branch to branch. Gravity is low, and their hands, feet and tail hold them. So they go 25 to 30 km in a day through a forest without roads. From [Pluvisem](pluvisem.md) to [Tornasel](tornasel.md), the walk takes about four months. The shade spice always comes from blue-black seeds, but its taste and the poison of the flowers change with the color of the flowers. The groves exchange both.

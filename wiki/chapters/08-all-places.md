@@ -19,6 +19,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
   - [Ulonda](../pages/ulonda.md): Town at the south end of the Mere
   - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
+  - [Vosperse](../pages/vosperse.md): Small town in a gap of the hills
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
@@ -95,12 +96,11 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
   - [Picendre](../pages/picendre.md): East stronghold of Galbrond
   - [Lacaten](../pages/lacaten.md): East stronghold of Luctarond
-  - [Colsass](../pages/colsass.md): East stronghold of Severast
+  - [Colsass](../pages/colsass.md): Second east stronghold of Luctarond
 - [Settlements and outposts of the orders](../pages/settlements-and-outposts-of-the-orders.md)
   - [Nocant](../pages/nocant.md): Settlement of Severast
   - [Catrovie](../pages/catrovie.md): Settlement of Severast
   - [Salpian](../pages/salpian.md): Settlement of Belisond
-  - [Vosperse](../pages/vosperse.md): Small fortress of Ambrast
   - [Porsenza](../pages/porsenza.md): Settlement of Nagarast
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake

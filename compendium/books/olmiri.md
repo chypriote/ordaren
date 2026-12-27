@@ -34,6 +34,8 @@ Their clothes are short and light, with plates of bark on the chest and the arms
 
 All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
 
+A house is round, of bark and fallen wood, and tied to the tree with ropes. Nobody cuts the living tree for it.
+
 The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.
 
 The Olmiri do not walk on the ground of the forest. They travel through the trees, from branch to branch, and hold on with their hands, feet and tail. The next grove is about a month away. The groves visit each other and never fight each other. They do not tell strangers how many groves there are.
