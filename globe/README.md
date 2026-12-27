@@ -47,4 +47,6 @@ Version 12 (2026-12-26): the groves and the clans. Run `python3 v12.py` once on 
 
 Version 13 (2026-12-26): the families and the arms. Run `python3 v13.py` on the files of version 12. It gives each town the list `f` of its families from `wiki/numbers/family-names.csv`, and each place its picture `i` and its region `r` from the wiki. The search, the list of places and the cards show the picture beside the name. The page takes the pictures from `../wiki/pictures/`, so you see them only on the website that `site/build.py` makes. Run it again when the families change, or when a place gets new arms.
 
+Version 14 (2026-12-27): the temples and monasteries of the three faiths. Run `python3 v14.py` once on the files of version 13. It reads the places and their texts from faith.json, adds them as types 'temple' and 'abbey' with the faith in `g`, makes a footpath from the next road or footpath to those that stand away from it, and moves the inn on Salcassen to the crossing with Famashon. globe.js shows them as a diamond. Tarras stays a ruin and gets the diamond too.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

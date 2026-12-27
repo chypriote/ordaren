@@ -36,4 +36,4 @@ At the river mouths of the great lake, near [Solvano](solvano.md). No river leav
 
 ![Trees stand in straight lines in still water, with a broken mill stone in front](../pictures/04-the-lands-and-the-waters/the-kings-ditches.webp)
 
-West, in [Varagne](varagne-the-villages.md). Estevarre dug ditches for many more fields than people work today. When the kingdom broke, nobody cleaned them, and the water came back. Now a swamp forest stands there. Its trees still follow the ditches in broken lines, with wild grain between them. Mill stones and door steps lie under the water.
+West, in [Varagne](varagne-the-villages.md). Estevarre dug ditches for many more fields than people work today. When the kingdom broke, nobody cleaned them, and the water came back. Now a swamp forest stands there. Its trees still follow the ditches in broken lines, with wild grain between them. The monks of [Sempers](temples-and-monasteries.md#molpane) eat that grain. Mill stones and door steps lie under the water.

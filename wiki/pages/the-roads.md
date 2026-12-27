@@ -35,7 +35,7 @@ aliases: ["The roads"]
 | Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to [Mondorm](mondorm.md), with earthquakes and eruptions | 1,850 km | Tessalorn | `Cinshon` |
 | Brascalon | “Brace calsone”, then Brascalson: road of embers, on hot ground | [Picendre](picendre.md) to Lacaten, at the feet of the volcanoes | 950 km | Galbrond | `Brashon` |
 | Grancausse | “Gran calsone”, then Grancauson: great road, in the accent of the west | Nobody guards it. The great road of the farm valleys: Benarve, [Vauquet](vauquet.md), [Solvano](solvano.md), [Cadorle](cadorle.md), [Girest](girest.md), Bandur, [Zommar](zommar.md) | not measured as one road | No order | `Granshon` |
-| Famashon | “Fame calsone”, then Famcalson: hunger road, because it has few inns and few villages | Nobody guards it. [Soffisal](soffisal.md) to [Valmor](valmor.md), [Ferrun](ferrun.md) and [Bonripos](bonripos.md). It leaves Salcassen after 395 km | 1,250 km to Valmor, 1,650 km to Ferrun, 2,100 km to Bonripos | No order | `Famashon` |
+| Famashon | “Fame calsone”, then Famcalson: hunger road, because it has few inns and few villages | Nobody guards it. [Soffisal](soffisal.md) to [Valmor](valmor.md), [Ferrun](ferrun.md) and [Bonripos](bonripos.md). It leaves Salcassen after 395 km, at the inn and the monastery of [Bimagro](temples-and-monasteries.md#molpane) | 1,250 km to Valmor, 1,650 km to Ferrun, 2,100 km to Bonripos | No order | `Famashon` |
 
 A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
@@ -56,13 +56,13 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The great road.** Grancausse follows the rivers where it can. Between Bandur and Galzot, it follows the river for about 1,100 km. A branch of 750 km follows another river from [Mezzau](mezzau.md) to Galzot, past many villages. At the far range, the main road goes over the high pass of Cadorle. No order guards Grancausse, but fighters of [Permol](permol.md) hold the ruin [Vensenc](vensenc.md) and take a toll there. A quiet road goes over the low pass, past [Attenport](attenport.md) and Murvec, to [Gadolz](gadolz.md). Nobody guards it, and it has little water.
 
-**Bridges.** A city builds and repairs a stone bridge only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. On all other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md) (proposal).
+**Bridges.** A city builds and repairs a stone bridge only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. On all other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md). The [monks of Barcom](temples-and-monasteries.md#rommola) row that ferry.
 
 **The small ways.**
 
 - Lorcal Shon is small paths along the edge of the crevices. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
 
-- Six more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them.
+- Six more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them. The monks of [Tifort](temples-and-monasteries.md#rommola) repair the ropes of the path between [Rocaud](rocaud.md) and [Salpian](salpian.md).
 - A small path of 800 km goes over the ridges between [Maigel](maigel.md) and [Vauquet](vauquet.md). Carts go around the ridges, 2,580 km.
 - One mountain path is left, from Mondorm to Picendre along the volcanoes.
 - Wooden roads stand on stilts above the mud and join the towns of the Mere. They follow the shore, and they never cross deep water. At high tide, people walk on them and pull rafts of goods with ropes.

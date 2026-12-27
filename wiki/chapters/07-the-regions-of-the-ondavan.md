@@ -19,5 +19,6 @@
 - [Varagne: the cities](../pages/varagne-the-cities.md)
 - [Medrenne: the clans](../pages/medrenne-the-clans.md)
 - [Faith and dark cults](../pages/faith-and-dark-cults.md)
+- [Temples and monasteries](../pages/temples-and-monasteries.md)
 - [Money](../pages/money.md)
 - [The accents](../pages/the-accents.md)
