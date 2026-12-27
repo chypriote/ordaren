@@ -20,6 +20,7 @@ import { grudge, rate as rateAim, towns } from '../war/target.mjs';
 import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
 import { rule } from '../war/war.mjs';
+import { today } from '../towns/state.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -186,13 +187,13 @@ function takeTown(food, order, luck, city = false) {
   const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && (city ? farmCities.includes(town) : !farmCities.includes(town) && peopleOf(town) < 4000)).map((town) => {
     const [near] = order.posts.map((post) => ({ post, km: km(post, town) })).sort((one, two) => one.km - two.km);
     if (!near || near.km > FARTHEST_TOWN || near.km === 0) return null;
-    const ratio = compare(side(food, order.name, { share, km: near.km, farmers: true }), defence(town));
+    const ratio = compare(side(food, order.name, { share, km: near.km, farmers: true }), defence(town, today(food)));
     return rateAim({ town, km: near.km, ratio, hate: grudge(order.name, town), onTheWay: [] });
   }).filter((aim) => aim?.ratio > (city ? DARES : 0.9));
   if (!aims.length) return null;
   const aim = luck.pick(aims, ({ wish }) => wish ** 2);
   const opens = luck.happens(city ? ONE_FAMILY_OPENS : OPENS_THE_GATE);
-  const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share, km: aim.km, farmers: true }), defence(aim.town), luck);
+  const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share, km: aim.km, farmers: true }), defence(aim.town, today(food)), luck);
   const event = { what: 'an order takes a town', land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead, city };
   if (city) {
     // The farm cities and all other orders remember it, also when it fails.

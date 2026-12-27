@@ -86,14 +86,15 @@ test('food 7: a clever ruler has more grain in the store', () => {
 });
 
 test('food 7: a town with a normal ruler also grows a reserve, but not without hands', () => {
-  const store = (change) => {
-    const luck = chance(5);
+  // After three years, before the stores are full. One start alone says little, because one good harvest fills a store too.
+  const store = (change) => many.slice(0, 8).reduce((all, seed) => {
+    const luck = chance(seed);
     let food = firstFood();
     for (const one of Object.values(food.folk.all)) one.cleverness = 5;
     for (const land of food.lands) { land.store *= 0.5; change(land); }
-    for (let i = 0; i < 10; i++) food = harvest(food, luck).food;
-    return food.lands.filter(({ region }) => region === 'Neresol').reduce((sum, land) => sum + land.store / land.full, 0);
-  };
+    for (let i = 0; i < 6; i++) food = harvest(food, luck).food;
+    return all + food.lands.filter(({ region }) => region === 'Neresol').reduce((sum, land) => sum + land.store / land.full, 0);
+  }, 0);
   // With one more person on the first day for each ten, the same fields have too few hands.
   assert.ok(store(() => {}) > 1.1 * store((land) => { land.atFirst *= 1.06; land.fields *= 1.06; }));
 });

@@ -30,11 +30,12 @@ export function pullers(days) {
   return Math.min(1, food + (1 - food) / FIGHTERS_FOR_A_CART);
 }
 
-export function army(name, km) {
+// "now" gives the state of the towns in a later year, from towns/state.mjs. Without it, it is the first day.
+export function army(name, km, now = {}) {
   const order = orders.find((row) => row.order === name);
   const place = places.find((row) => row.place === seatOf(name));
   if (!place) throw new Error(`No list has fighters for ${name}`);
-  const stat = (which) => +(stats.find((row) => row.who === name && row.stat === which)?.value ?? 5);
+  const stat = (which, key, who = name) => now[who]?.[key] ?? +(stats.find((row) => row.who === who && row.stat === which)?.value ?? 5);
 
   const bearers = people.filter(({ group, sword }) => order && group === name && sword).map(person);
   // Who walks away leaves the guards at home.
@@ -52,8 +53,8 @@ export function army(name, km) {
   return {
     name, fighters, days, carts, bearers,
     leader: leads && person(leads),
-    training: stat('war training'), loyalty: stat('loyalty to their ruler'), hope: stat('hope'),
-    walls: km ? 0 : +(stats.find((row) => row.who === seatOf(name) && row.stat === 'defense')?.value ?? 5),
+    training: stat('war training', 'training'), loyalty: stat('loyalty to their ruler', 'obeys'), hope: stat('hope', 'hope'),
+    walls: km ? 0 : stat('defense', 'defense', seatOf(name)),
   };
 }
 const { all } = firstPeople();
@@ -67,8 +68,8 @@ const TOO_LARGE = 3;
 
 // The army that arrives at a place. It fights for its own home behind the walls.
 // Rule: war 22.
-export function arrives(name, place, km, holds = []) {
-  const whole = army(name, km);
+export function arrives(name, place, km, holds = [], now = {}) {
+  const whole = army(name, km, now);
   if (!PLACE[place].k.includes('on an island') || seatOf(name) === place) return whole;
   const { coins_in_grams_of_astrel: coins } = orders.find(({ order }) => order === name) ?? places.find((row) => row.place === name);
   const price = Math.round(size(whole) * ON_RAFTS.paid * COINS_FOR_A_PLACE);
@@ -101,9 +102,9 @@ export function protectorOf(place) {
 
 // Everybody who stands behind the walls of a place: its own people, and the ones who come to help.
 // Rule: war 4.
-export function defence(place) {
+export function defence(place, now = {}) {
   const protector = protectorOf(place);
-  if (!protector) return army(place, 0);
-  if (seatOf(protector) === place) return army(protector, 0);
-  return join(place, [army(place, 0), army(protector, distance(protector, place))]);
+  if (!protector) return army(place, 0, now);
+  if (seatOf(protector) === place) return army(protector, 0, now);
+  return join(place, [army(place, 0, now), army(protector, distance(protector, place), now)]);
 }

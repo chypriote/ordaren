@@ -41,20 +41,20 @@ export function rate(aim) {
 
 // The towns that somebody can attack, the best one first. "holds" are the places that already obey.
 // Rules: war 3, war 4.
-export function targets(who, holds = []) {
+export function targets(who, holds = [], now = {}) {
   const seat = seatOf(who);
   const homes = [seat, ...holds, ...towns.filter((town) => protectorOf(town) === who)];
   const forTowns = towns.filter((town) => !homes.includes(town)).map((town) => {
     const { km, through } = homes.map((home) => way(home, town)).reduce((best, one) => (one.km < best.km ? one : best));
-    const comes = arrives(who, town, km, holds);
-    const ratio = compare(comes, defence(town));
+    const comes = arrives(who, town, km, holds, now);
+    const ratio = compare(comes, defence(town, now));
     const hate = Math.max(grudge(who, town), grudge(who, protectorOf(town)));
     const onTheWay = through.filter((place) => towns.includes(place) && !homes.includes(place));
     return rate({ town, km, ratio, hate, onTheWay });
   });
   const forVillages = LORDS.filter((lord) => lord !== who && LORDS.includes(who) && grudge(who, lord) >= OLD_QUARREL).map((lord) => {
     const km = Math.round(way(seat, lord).km / 2);
-    return rate({ town: lord, villages: true, km, ratio: compare(army(who, km), army(lord, km)), hate: grudge(who, lord), onTheWay: [] });
+    return rate({ town: lord, villages: true, km, ratio: compare(army(who, km, now), army(lord, km, now)), hate: grudge(who, lord), onTheWay: [] });
   });
   return [...forTowns, ...forVillages].sort((one, two) => two.wish - one.wish || one.km - two.km);
 }

@@ -13,6 +13,7 @@ import { dies } from '../people/seats.mjs';
 import { leaderOf, seatOfOrder } from './splits.mjs';
 import { rate as rateAim, towns } from '../war/target.mjs';
 import { rule } from '../war/war.mjs';
+import { today } from '../towns/state.mjs';
 
 const places = firstDay('places');
 const peopleOf = (town) => +places.find(({ place }) => place === town).people;
@@ -129,7 +130,7 @@ function invades(food, luck, tell) {
   const aims = lands.map(({ name }) => name).filter((town) => towns.includes(town) && inReach(town) && !held.includes(town) && !protectorOf(town)).map((town) => {
     const far = Math.min(...seats.map((seat) => km(seat, town)));
     if (far > FARTHEST_TOWN) return null;
-    const ratio = compare(together(food, league, town, 0.7), defence(town));
+    const ratio = compare(together(food, league, town, 0.7), defence(town, today(food)));
     // A large town feeds more knights.
     const aim = rateAim({ town, km: far, ratio, hate: town === league.against ? 8 : 0, onTheWay: [] });
     return { ...aim, wish: aim.wish * Math.sqrt(peopleOf(town)) };
@@ -137,7 +138,7 @@ function invades(food, luck, tell) {
   if (!aims.length) return;
   const aim = luck.pick(aims, ({ wish }) => wish ** 2);
   const comes = together(food, league, aim.town, 0.7);
-  const fight = battle(comes, defence(aim.town), luck);
+  const fight = battle(comes, defence(aim.town, today(food)), luck);
   losses(food, league, comes, fight.sides[0]);
   const won = fight.winner === league.name;
   const land = lands.find(({ name }) => name === aim.town);
