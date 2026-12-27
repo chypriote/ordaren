@@ -20,7 +20,7 @@ export function meshOf({sdf:raw,box:[x0,y0,z0,x1,y1,z1],cell,bones,color,ao=1}){
   for(let i=0;i<N;i++){const x=P[i*3],y=P[i*3+1],z=P[i*3+2];let a=sdf(x+e,y,z)-sdf(x-e,y,z),b=sdf(x,y+e,z)-sdf(x,y-e,z),g=sdf(x,y,z+e)-sdf(x,y,z-e),L=Math.hypot(a,b,g)||1;a/=L;b/=L;g/=L;no.set([a,b,g],i*3);
     let o=0;for(let q=1;q<5;q++){const h=q*q*c*1.6;o+=(h-Math.max(0,sdf(x+a*h,y+b*h,z+g*h)))/h/q}o=Math.max(.12,1-o*.42*ao);
     C.set(color(x,y,z,a,b,g));co.set([C.r*o,C.g*o,C.b*o],i*3);
-    const w=bones.map((q,n)=>[n,1/Math.max(.02,(cap(x,y,z,q.a,q.b,0,0))/(q.r||1))**5]).sort((p,q)=>q[1]-p[1]).slice(0,4),W=w.reduce((s,q)=>s+q[1],0);w.forEach((q,n)=>{si[i*4+n]=q[0];sw[i*4+n]=q[1]/W})}
+    const w=bones.map((q,n)=>[n,1/Math.max(.02,q.d?q.d(x,y,z):cap(x,y,z,q.a,q.b,0,0)/(q.r||1))**5]).sort((p,q)=>q[1]-p[1]).slice(0,4),W=w.reduce((s,q)=>s+q[1],0);w.forEach((q,n)=>{si[i*4+n]=q[0];sw[i*4+n]=q[1]/W})}
   const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('rest',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.BufferAttribute(no,3));G.setAttribute('color',new T.BufferAttribute(co,3));G.setAttribute('skinIndex',new T.BufferAttribute(si,4));G.setAttribute('skinWeight',new T.BufferAttribute(sw,4));G.setIndex(F);return G}
 // All bones stand side by side in one group. Each one is a line from a to b that a pose moves.
 const Yx=V(0,1,0),q0=new T.Quaternion,d0=V(),m0=new T.Matrix4,ONE=V(1,1,1);
