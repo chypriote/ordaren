@@ -10,7 +10,7 @@ R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.setPixelRat
 const cam = new T.PerspectiveCamera(28, 1, 1, 1500), ctl = new OrbitControls(cam, R.domElement);
 ctl.enableDamping = true; ctl.maxPolarAngle = P * .97; ctl.minDistance = 12; ctl.maxDistance = 600;
 let S, land = lands[0], mode = 'five', tags = [], dirty = true;
-const models = {}, model = (l, i) => models[l.k + i] ??= (reseed(11 + i), build(l.v[i].f));
+const models = {}, model = (l, i, t = 0) => models[l.k + i + t] ??= (reseed(11 + i), build(() => l.v[i].f(t)));
 
 // the same house in a slightly older or newer color
 const tints = new Map();
@@ -18,15 +18,18 @@ function tinted(g, n) { const o = g.clone(); o.traverse(m => { if (m.isMesh && m
 
 const trunk = (x, z) => { const g = build(() => cyl(3.2, 6, 125, M('bark', '#e4e2d8'), x, -1, z, 40)); g.userData.trunk = true; return g };
 function five() {
-  const G = new T.Group(), gap = land.k == 'strong' ? 5 : 4, W = land.v.reduce((s, v) => s + v.w, 0) + gap * 4; let x = -W / 2, D = 0;
-  land.v.forEach((v, i) => { x += v.w / 2; const h = model(land, i).clone(), front = land.hood == 'tree' ? 0 : -v.d / 2; h.position.set(x, 0, front); G.add(h); if (land.hood == 'tree') G.add(trunk(x, -10)); tags.push({ i, o: h, at: new T.Vector3(x, 0, front + v.d / 2 + 2) }); x += v.w / 2 + gap; D = Math.max(D, v.d) });
+  const G = new T.Group(), gap = 4, all = land.v.flatMap((v, i) => Array.from({ length: v.tall ?? 1 }, (_, t) => ({ v, i, t }))), W = all.reduce((s, a) => s + a.v.w + gap, -gap); let x = -W / 2, D = 0;
+  for (const { v, i, t } of all) {
+    x += v.w / 2; const h = model(land, i, t).clone(), front = land.hood == 'tree' ? 0 : -v.d / 2, g = t ? tags.at(-1).o : new T.Group(); h.position.set(x, 0, front); g.add(h); G.add(g); if (land.hood == 'tree') G.add(trunk(x, -10));
+    tags.push({ i, n: v.tall ? i + 1 + 'abc'[t] : i + 1, o: g, at: new T.Vector3(x, 0, front + v.d / 2 + 2) }); x += v.w / 2 + gap; D = Math.max(D, v.d);
+  }
   return { G, W, D, cy: land.hood == 'water' ? 8 : land.hood == 'tree' ? 9 : 2, cz: -D / 2.4 };
 }
 function bag(n) { // the shares of the list, mixed
   const b = land.v.flatMap((v, i) => Array(Math.max(1, Math.round(v.often * n / 20))).fill(i)); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b;
 }
 function village() {
-  reseed(4242); const G = new T.Group(), ppl = [], put = (i, x, z, ry, y = 0) => { const h = tinted(model(land, i), Math.floor(rnd() * 4)); h.position.set(x, y, z); h.rotation.y = ry; G.add(h) };
+  reseed(4242); const G = new T.Group(), ppl = [], put = (i, x, z, ry, y = 0, t = 0) => { const h = tinted(model(land, i, t), Math.floor(rnd() * 4)); h.position.set(x, y, z); h.rotation.y = ry; G.add(h) };
   let W = 130, D = 80, cy = 2;
   if (land.hood == 'tree') {
     const b = bag(14), trees = [[-22, 4, 5], [12, -14, 5], [27, 20, 4]]; let n = 0;
@@ -39,11 +42,11 @@ function village() {
     for (let i = 0; i < 14; i++) ppl.push([(rnd() - .5) * 18, (rnd() - .5) * 12]); W = ext * 2.05; D = W * .62;
   } else {
     const rows = land.hood == 'row', water = land.hood == 'water', b = bag(rows ? 40 : 34), road = rows ? 7 : water ? 4 : 6; let n = 0; 
-    const streets = rows ? [[-52, -13, 104, 0], [-52, 21, 104, 0]] : [[-66, -20, 132, .16], [-60, 26, 124, .13]];
+    const streets = rows ? [[-52, -17, 104, 0], [-52, 21, 104, 0]] : [[-66, -20, 132, .16], [-60, 26, 124, .13]];
     const bend = (st, s) => { const t = s / st[2]; return { x: st[0] + s, z: st[1] + Math.sin(t * Math.PI * 1.4) * st[2] * st[3] * .5, a: rows ? 0 : -Math.atan(Math.cos(t * Math.PI * 1.4) * Math.PI * 1.4 * st[3] * .5) } };
     for (const st of streets) for (const side of [-1, 1]) {
-      let s = rows ? 0 : 2 + rnd() * 4;
-      while (s < st[2]) { let i = b[n++ % b.length]; if (rows && s == 0) i = 3; if (rows && i == 3 && s > 0) i = 1; let v = land.v[i]; if (s + v.w > st[2]) break; if (!rows && (side > 0) == (st == streets[0]) && v.d > 13) { i = 1; v = land.v[1] } const at = s + v.w / 2, m = bend(st, side > 0 ? st[2] - at : at), off = road / 2 + v.d / 2 + (rows ? 0 : water ? .1 : rnd() * 1.6), nx = Math.sin(m.a), nz = Math.cos(m.a); put(i, m.x + nx * off * side, m.z + nz * off * side, m.a + (side < 0 ? 0 : Math.PI) + (rows || water ? 0 : (rnd() - .5) * .08)); s += v.w + (rows ? 0 : water ? .8 + rnd() * 2 : 1 + rnd() * 3.4) }
+      let s = rows ? 0 : 2 + rnd() * 4, c = 0; const rich = land.v.findIndex(q => q.tall), at0 = { '0-1': [4, 2], '1-1': [6, 1], '11': [3, 0] }[streets.indexOf(st) + '' + side]; // one rich house of each height
+      while (s < st[2]) { let i = b[n++ % b.length]; if (rows && s == 0) i = 3; if (rows && i == 3 && s > 0) i = 1; let t = 0; if (rich >= 0) { if (i == rich) i = 1; if (at0 && c++ == at0[0]) { i = rich; t = at0[1] } } const v = land.v[i]; if (s + v.w > st[2]) break; const at = s + v.w / 2, m = bend(st, side > 0 ? st[2] - at : at), off = road / 2 + v.d / 2 + (rows ? 0 : water ? .1 : rnd() * 1.6), nx = Math.sin(m.a), nz = Math.cos(m.a); put(i, m.x + nx * off * side, m.z + nz * off * side, m.a + (side < 0 ? 0 : Math.PI) + (rows || water ? 0 : (rnd() - .5) * .08), 0, t); s += v.w + (rows ? 0 : water ? .8 + rnd() * 2 : 1 + rnd() * 3.4) }
       for (let i = 0; i < 9; i++) { const m = bend(st, rnd() * st[2]); ppl.push([m.x, m.z + (rnd() - .5) * 3]) }
     }
     G.add(build(() => { for (const st of streets) for (let s = 0; s < st[2]; s += 4) { const m = bend(st, s + 2); if (water) { box(4.5, .3, road, M('plank', '#9b7b55'), m.x, F, m.z, m.a); for (const q of [-1.6, 1.6]) cyl(.17, .22, F, M('bark', '#6b523a'), m.x + Math.sin(m.a) * q, 0, m.z + Math.cos(m.a) * q, 8) } else box(4.8, .05, road, M('earth', land.k == 'strong' ? '#8b8878' : land.k == 'dry' ? '#a08c62' : '#b5a07a'), m.x, 0, m.z, m.a) }
@@ -81,7 +84,7 @@ function words() {
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.k == land.k);
   $('m5').setAttribute('aria-pressed', mode == 'five'); $('mv').setAttribute('aria-pressed', mode == 'village');
   $('list').innerHTML = land.v.map((v, i) => `<li><button data-i="${i}"><b>${i + 1}. ${v.n}</b><i>${v.s}. ${v.often} of 20 houses.</i><span>${v.y}</span></button></li>`).join('');
-  view.querySelectorAll('.tag').forEach(e => e.remove()); tags.forEach(t => { t.el = Object.assign(document.createElement('div'), { className: 'tag', textContent: t.i + 1 }); view.append(t.el) });
+  view.querySelectorAll('.tag').forEach(e => e.remove()); tags.forEach(t => { t.el = Object.assign(document.createElement('div'), { className: 'tag', textContent: t.n }); view.append(t.el) });
 }
 const v = new T.Vector3();
 function loop() {
@@ -90,11 +93,11 @@ function loop() {
   requestAnimationFrame(loop);
 }
 $('lands').innerHTML = lands.map(l => `<button data-k="${l.k}">${l.t}</button>`).join('');
-const go = (k, m = mode) => { land = lands.find(l => l.k == k) ?? lands[0]; mode = m; draw() };
+const go = (k, m = mode) => { $('top').hidden = lands.find(l => l.k == k)?.hood == 'tree'; land = lands.find(l => l.k == k) ?? lands[0]; mode = m; draw() };
 $('lands').onclick = e => { const b = e.target.closest('button'); if (b) { history.replaceState(null, '', '#' + b.dataset.k); go(b.dataset.k) } };
-$('m5').onclick = () => go(land.k, 'five'); $('mv').onclick = () => go(land.k, 'village');
-$('list').onclick = e => { const b = e.target.closest('button'); if (b) { if (mode != 'five') go(land.k, 'five'); frame(tags[b.dataset.i]); if (innerWidth <= 900) view.scrollIntoView({ block: 'start' }) } };
+$('m5').onclick = () => go(land.k, 'five'); $('top').onclick = () => { frame(); test.top() }; $('mv').onclick = () => go(land.k, 'village');
+$('list').onclick = e => { const b = e.target.closest('button'); if (b) { if (mode != 'five') go(land.k, 'five'); frame(tags.find(t => t.i == b.dataset.i)); if (innerWidth <= 900) view.scrollIntoView({ block: 'start' }) } };
 new ResizeObserver(() => { size(); dirty = true }).observe(view);
 addEventListener('hashchange', () => go(location.hash.slice(1)));
+const test = window.test = { lands, go, keys: lands.map(l => l.k), one: i => frame(tags.find(t => t.i == i)), top: () => { const o = ctl.target, d = cam.position.distanceTo(o); cam.position.set(o.x, o.y + d, o.z + d * .01); ctl.update(); dirty = true }, info: () => R.info.render };
 go(location.hash.slice(1)); $('wait').remove(); loop();
-window.test = { lands, go, keys: lands.map(l => l.k), one: i => frame(tags[i]), info: () => R.info.render };

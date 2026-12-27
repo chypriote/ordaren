@@ -75,6 +75,17 @@ export function gable(w, d, h, m, wall, x, y, z, o = .5, th = .3) {
   }
   if (wall) for (const e of [-1, 1]) { const Z = z + e * (d / 2 - .02); tri([[x - w / 2, y, Z], [x + w / 2, y, Z], [x, y + h, Z]], wall) }
 }
+// roof with four slopes: a pyramid on a square house
+export function hip(w, d, h, m, x, y, z, o = .5, th = .25) {
+  const k = h / (Math.min(w, d) / 2), X = w / 2 + o, Z = d / 2 + o, e = y - o * k + th, t = y + h + th, r = Math.max(0, (d - w) / 2), q = Math.max(0, (w - d) / 2);
+  const c = [[x - X, e, z + Z], [x + X, e, z + Z], [x + X, e, z - Z], [x - X, e, z - Z]], a = [x - q, t, z + r], b = [x + q, t, z + r], f = [x + q, t, z - r], g = [x - q, t, z - r];
+  if (q) quad([c[0], c[1], b, a], m), quad([c[2], c[3], g, f], m); else tri([c[0], c[1], a], m), tri([c[2], c[3], f], m);
+  if (r) quad([c[1], c[2], f, b], m), quad([c[3], c[0], a, g], m); else tri([c[1], c[2], b], m), tri([c[3], c[0], g], m);
+  for (let i = 0; i < 4; i++) { const p = c[i], n = c[(i + 1) % 4]; quad([[p[0], p[1] - th, p[2]], [n[0], n[1] - th, n[2]], n, p], m) }
+}
+// house of several parts, for plans like an L or a T. part: [w, d, x, z, ry]; the roof ridge of each part runs along its d
+export function parts2(list, h, k, wall, roof, o = .5, th = .3, y = 0) { for (const [w, d, x, z, ry = 0] of list) on(x, 0, z, ry, () => { box(w, h, d, wall, 0, y); gable(w, d, k * w / 2, roof, wall, 0, y + h, 0, o, th) }) }
+export const dome = (r, m, x, z, sink = 0, h = r) => { const g = new T.SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, P), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * Math.PI * 2 * r / TS, u.getY(i) * r * 1.6 / TS); g.scale(1, h / r, 1); put(g, m, mv(x, -sink, z)) };
 // roof with one slope: high edge at x0, low edge at x1
 export function shed(x0, y0, x1, y1, z0, z1, m, th = .25) {
   const a = t => [x0, y0 + t, z0], b = t => [x0, y0 + t, z1], c = t => [x1, y1 + t, z1], d = t => [x1, y1 + t, z0];
