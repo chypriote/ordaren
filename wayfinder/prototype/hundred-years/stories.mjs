@@ -157,6 +157,6 @@ export function stories(x) {
     if (p(0.03)) { const [a, b] = [pick(NER), pick(NER)]; if (a !== b && km(P[a].pos, P[b].pos) < 1500) { const w = P[a].pop * rnd() > P[b].pop * rnd() ? a : b, l = w === a ? b : a; const n = P[l].land * (0.02 + rnd() * 0.05); P[l].land -= n; P[w].land += n * 0.95; kill(n * 0.08); ev(n > 4500 ? 2 : 1, 'Old quarrels', `${deck('nw', [`${w} moves its border stones by night, and its fighters stand behind them in the morning.`, `${w} and ${l} fight on a slope of ash, up to the knees.`, `${w} buys the guards of ${l}, all of them, for one year.`, `The nobles of ${w} call every farm hand and march into the valley of ${l}.`, `${w} closes the ditch of ${l} until its villages change the side.`])} ${n0(n / 535)} villages of ${l} pay to ${w} now.`, 'The good soil near the volcanoes is full of people.'); } }
   }
 
-  const { epic, beastStory, touch, closest, orderTown } = epics({ ...x, get year() { return x.year; }, get half() { return x.half; }, deck, flow, ULT });
-  return { touch, closest, deck, magic, sickness, answer, survive, orderRoads, newVillages, life, fronts, epic, beastStory, orderTown };
+  const { epic, beastStory, touch, closest, closeTown, orderTown } = epics({ ...x, get year() { return x.year; }, get half() { return x.half; }, deck, flow, ULT });
+  return { touch, closest, closeTown, deck, magic, sickness, answer, survive, orderRoads, newVillages, life, fronts, epic, beastStory, orderTown };
 }

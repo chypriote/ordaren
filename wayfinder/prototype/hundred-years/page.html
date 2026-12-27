@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 40px;color:var(--soft
 @media(max-width:560px){.turns li,.ev{grid-template-columns:1fr;gap:0}body{font-size:17px}summary{grid-template-columns:18px minmax(0,1fr)}summary time{grid-column:2;grid-row:2}details .ev,details .ev.t3{padding-inline-start:28px}}
 </style></head><body>
 <header><h1>A hundred years of Ordaren</h1>
-<p>Seventh version of a throwaway test. New in this version: each event of a great story says who does what, and how it ends. The students of the open school who escape with a page of the lessons teach in secret, and it has consequences years later. Each century starts from the same first day and goes its own way. Move the year on the map to see who holds what. Below it are the great stories of the century, then the smaller ones. I chose the twelve in the list so that you see each kind of great story. A new century is by chance. Nothing here is a fact of the wiki, and the names of all people are placeholders.</p>
+<p>Last version of a throwaway test. New in this version: an order can take a town only near one of its strongholds, and it loses a town that is far from its main stronghold after a few years. Each century starts from the same first day and goes its own way. Move the year on the map to see who holds what. Below it are the great stories of the century, then the smaller ones. I chose the twelve in the list so that you see each kind of great story. A new century is by chance. Nothing here is a fact of the wiki, and the names of all people are placeholders.</p>
 <div class="row ui"><select id="seeds" aria-label="Choose a century"></select><button id="more">New century</button></div>
 <div id="strip" role="img" aria-label="The century: small bars are the events of each year, tall marks are big turns"></div><div class="years ui"><span>1,041</span><span>1,065</span><span>1,090</span><span>1,115</span><span>1,140</span></div>
 </header>
@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 40px;color:var(--soft
 <script>
 {/*RULES*/
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),n=y=>Math.round(y).toLocaleString('en-US'),esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-let seed=138,level=2,R,extra=[];const base=[138,134,171,207,54,146,145,211,165,125,21,91],names={},name=(s,r)=>names[s]??=(r??simulate(D,s,{})).epics.map(e=>e.title).join('; ');
+let seed=138,level=2,R,extra=[];const base=[138,134,171,207,200,146,145,211,165,125,21,91],names={},name=(s,r)=>names[s]??=(r??simulate(D,s,{})).epics.map(e=>e.title).join('; ');
 const real=y=>{const d=(y-1041)*8.4/24;return d<1?'the first day':`day ${Math.round(d)}`};
 function seeds(){$('seeds').innerHTML=[...base,...extra].map((s,i)=>`<option value="${s}"${s===seed?' selected':''}>${i+1}. ${esc(name(s))}</option>`).join('')}
 function row(e){return `<article class="ev t${e.tier}"><time>${n(e.year)}<br>${e.half===1?'first':'second'} half</time><div><p>${esc(e.text)}</p><p class="why"><b>${esc(e.cause)}.</b> ${esc(e.why)}</p></div></article>`}
