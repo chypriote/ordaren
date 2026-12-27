@@ -42,6 +42,7 @@ export function courtKnight(lord, luck, name = newName(lord, luck)) {
 }
 
 // The nearer an order lives, the more often a lord asks there. No order sends two people against each other.
+// Rule: war 13.
 function hired(lord, against, luck) {
   const coins = +(places.find(({ place }) => place === lord)?.coins_in_grams_of_astrel ?? 0) * PAYS;
   if (coins < KNIGHT_COSTS) return null;
@@ -52,6 +53,7 @@ function hired(lord, against, luck) {
 }
 
 // An order sends its best sword bearer. A lord fights in person, which brings more honor, or pays a knight of an order, or sends a knight of the court.
+// Rule: war 12.
 export function champion(side, against, luck) {
   if (side.bearers.length) return { ...[...side.bearers, side.leader].reduce((best, one) => (skill(one) > skill(best) ? one : best)), is: 'order', order: side.name };
   const court = side.champion ?? courtKnight(side.name, luck, newName(side.name, luck, [against.name]));
@@ -69,6 +71,7 @@ export const called = ({ name, is, lord, order, costs, squire }, side) => {
 const YOUNG = 30, OLD = 40;
 
 // The rest of the life of a knight of the court who won a duel. "prize" is what the duel won for the lord: a town, "villages" or nothing.
+// Rule: war 16.
 export function life(knight, prize, luck) {
   const me = { ...knight, fame: knight.fame + 2 };
   const story = [];

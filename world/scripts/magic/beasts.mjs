@@ -22,6 +22,7 @@ export const firstBeasts = () => ({
 
 // One stone smells 10 m far, and a beast starts to walk at half of the distance.
 const SMELLS = 0.01, WALKS = 0.5;
+// Rule: magic 13.
 export const reaches = (stones) => stones * SMELLS * WALKS;
 
 // The stones of each stack, and the magic that stays in the ground.
@@ -35,6 +36,7 @@ function stacks(food) {
 // The hidden town clears its ground with salt. Most of it comes through one person. In a very rare case, nobody follows this person,
 // the two hidden paths bring too little, and the old magic in the ground smells again.
 const NOBODY_FOLLOWS = 0.004, NEW_SALT = 0.04, OLD_MAGIC = 4000, EACH_YEAR = 800;
+// Rule: magic 16.
 function salt(food, luck) {
   const { beasts, folk, magic } = food;
   if (beasts.salt === true && !isAlive(folk.all[SELLS_THE_STONES])) beasts.salt = luck.happens(NOBODY_FOLLOWS) ? 'none' : 'another';
@@ -55,6 +57,7 @@ function wanders(food, luck) {
 }
 
 const LONG = [3, 9], HIDES = [20, 60];
+// Rule: magic 17.
 export function comes(food, name, place, luck, tell) {
   const { orders, folk, beasts, magic, year } = food;
   const beast = beasts.live[name];
@@ -84,7 +87,7 @@ export function comes(food, name, place, luck, tell) {
 
 // The order needs a new home. If it has none, it ends.
 function leaves(food, order, place, luck, tell) {
-  const { orders, folk, beasts } = food;
+  const { folk, beasts } = food;
   order.posts = order.posts.filter((post) => post !== place);
   beasts.ruins.push(place);
   // An outpost in the crevices is too small, so it is only the last choice.
@@ -102,6 +105,7 @@ function leaves(food, order, place, luck, tell) {
 
 // Most people near a beast die in a few seconds. It loses a limb only when very many come, and when some of them can make it weak.
 const EVERYBODY = 9000, KILLS = [0.25, 0.7], FEWEST = 3;
+// Rule: magic 19.
 function fight(food, name, sides, luck) {
   const { folk, orders } = food;
   const many = sum(sides, ({ fighters }) => sum(Object.values(fighters), (n) => n));
@@ -137,8 +141,9 @@ function goes(food, name, place, luck) {
 
 // After three times, nobody comes anymore.
 const HUNTS = 0.3, TRIES = 3, ONLY_ONE = 0.15, NEAR = 3000;
+// Rule: magic 18.
 function damage(food, luck, tell) {
-  const { beasts, orders, lands, magic, year, roads } = food;
+  const { beasts, orders, lands, magic, year } = food;
   const { walks } = beasts;
   const { beast, place, since } = walks;
   if (since === year) return hurts(food, place);
@@ -175,6 +180,7 @@ function hurts(food, place) {
 }
 
 // Each year, a beast that is awake smells how much magic is near.
+// Rule: magic 14.
 function smells(food, luck, tell) {
   const { beasts, year } = food;
   const all = stacks(food);
@@ -188,6 +194,7 @@ function smells(food, luck, tell) {
 // Domurdom wakes about once in a hundred years and walks to a different volcano.
 const NOT_BEFORE = 10, WAKES = 0.012, RESTS = 100, NEW_SOIL = 50;
 const NEXT_TO_LAVA = CITIES.Neresol;
+// Rule: magic 20.
 export function drum(food, luck, tell) {
   const { beasts, lands, roads, year } = food;
   if (year === beasts.drum + NEW_SOIL && beasts.soil.length) {

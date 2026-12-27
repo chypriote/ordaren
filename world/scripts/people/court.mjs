@@ -65,6 +65,7 @@ const reveal = {
   },
 };
 
+// Rule: people 17.
 function secrets(folk, luck, tell) {
   folk.secrets = folk.secrets.filter((secret) => {
     const one = folk.all[secret.who];
@@ -85,6 +86,7 @@ function secrets(folk, luck, tell) {
 
 // Somebody who wants the seat and cannot wait. The world blames an old enemy, and only the DM knows the truth.
 const MURDER = 0.0025, BELIEVES_FROM = 3;
+// Rule: people 18.
 function murders(folk, luck, tell, quarrel) {
   for (const seat of lands(folk)) {
     const holder = folk.all[seat.holder];
@@ -104,6 +106,7 @@ function murders(folk, luck, tell, quarrel) {
 
 // Nobody saw the body of an heir who fled. Years later, somebody comes and has the name.
 const APPEARS = 0.012, LOST_YEARS = 40, IS_TRUE = 0.25;
+// Rule: people 19.
 function lostHeirs(folk, luck, tell, mood, quarrel) {
   folk.lost = folk.lost.filter((lost) => {
     const seat = byTown(folk, lost.land);
@@ -135,6 +138,7 @@ function lostHeirs(folk, luck, tell, mood, quarrel) {
 // An old ruler who cannot think clearly. Somebody of the court decides, and nobody says it aloud.
 const OLD = 60, CANNOT_THINK = 0.08, FOUND_OUT = 0.15;
 const COURT = ['the cook', 'the clerk', 'the healer', 'the keeper of the keys'];
+// Rule: people 20.
 function oldRulers(folk, luck, tell) {
   for (const seat of lands(folk)) {
     const holder = folk.all[seat.holder];
@@ -154,6 +158,7 @@ function oldRulers(folk, luck, tell) {
 
 // A good ruler without a child gives the seat to the town. Some towns that live without a lord want one again.
 const GIVES_AWAY = 0.03, WANTS_A_LORD = 0.03;
+// Rule: people 21.
 function giftsOfASeat(folk, luck, tell) {
   for (const seat of folk.seats) {
     const holder = folk.all[seat.holder];
@@ -175,6 +180,7 @@ export function withoutALord(folk, seat, luck) {
 // Younger children get no land. When there are enough of them, they go together and take some, far from home.
 const TOGETHER = 4, GO = 0.0012, NEAR_THE_NEW_LAND = 'Timpoz';
 const FIGHTS_WELL = 6;
+// Rule: people 22.
 function youngerChildren(folk, luck, tell) {
   const first = new Set(lands(folk).map((seat) => heirs(folk, seat)[0]?.id));
   const none = lands(folk).filter(isLord).flatMap(({ holder, land }) => [holder, ...folk.all[holder].parents].flatMap((id) => childrenOf(folk, id)).filter((one) => one.id !== holder && one.group === land))
@@ -197,6 +203,7 @@ function youngerChildren(folk, luck, tell) {
 const FARTHEST_NEWS = 1500;
 // Two towns under one ruler do not always stay together when the ruler dies.
 const BREAKS = 0.4;
+// Rule: people 14.
 export function realmsBreak(folk, luck, tell) {
   for (const seat of lands(folk)) {
     const other = folk.seats.find(({ id }) => id === seat.with);

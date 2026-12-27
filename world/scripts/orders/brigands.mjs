@@ -34,6 +34,7 @@ function band(food, nest, { share = 1, far = 0, walls = 0 } = {}) {
   return { name: nest.name, fighters: { farmers: each, soldiers: each }, days: far / MARCH, carts: 0, bearers: [], leader: food.folk.all[nest.who], training: 5, loyalty: 4, hope: 6, walls };
 }
 
+// Rule: orders 12.
 function robs(food, nest, luck, tell) {
   const near = food.lands.filter(({ ruler, name }) => ruler && km(nest.place, name) < FARTHEST_RAID);
   if (!near.length || !luck.happens(RAIDS)) return;
@@ -55,6 +56,7 @@ function robs(food, nest, luck, tell) {
 }
 
 // The chief wants to be a lord. Who wins, takes the seat, and the stronghold is empty again.
+// Rule: orders 13.
 function invades(food, nest, luck, tell) {
   const { folk } = food;
   const chief = folk.all[nest.who];
@@ -95,6 +97,7 @@ function invades(food, nest, luck, tell) {
 }
 
 // The more they rob, the sooner somebody pays an order to go there.
+// Rule: orders 14.
 function hunted(food, nest, luck, tell) {
   if (!luck.happens(Math.min(MOST_HUNTED, HUNTED * nest.raids))) return false;
   const far = ({ posts }) => Math.min(...posts.map((post) => km(post, nest.place)));

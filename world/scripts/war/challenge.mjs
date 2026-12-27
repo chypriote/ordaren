@@ -4,14 +4,17 @@ import { duel } from './duel.mjs';
 import { called, champion } from './duelist.mjs';
 
 // The stronger army has less reason to say yes, and a brave leader says it more often.
+// Rule: war 11.
 const accepts = (side, enemy) => Math.min(1, 0.09 * side.leader.courage * Math.min(1, 1 / compare(side, enemy)) ** 2);
 
 // About half of the duels end with a death. When less depends on the duel, or on the people in it, nobody stops them.
+// Rule: war 11.
 const toTheDeath = (champions, forTown) => (forTown ? 0 : 0.15) + 0.15 * champions.filter(({ is }) => is === 'court').length;
 
 // The false squire stands near with a sword too. Only few winners are faster.
 const SQUIRE_IS_FASTER = 0.8;
 
+// Rules: war 12, war 13.
 export function challenge(attacker, defender, luck, forTown = false) {
   if (!attacker.leader || !defender.leader) return null;
   if (!luck.happens(accepts(attacker, defender) * accepts(defender, attacker))) return null;

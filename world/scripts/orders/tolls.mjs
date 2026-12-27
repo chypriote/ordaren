@@ -29,12 +29,14 @@ export function firstRoads() {
 
 // Where a ruler put soldiers, the road is not empty, but no order gets the toll.
 export const emptyPart = ({ holds, king }) => king ? 0 : Math.max(0, 1 - sum(Object.values(holds), (share) => share));
+// Rule: orders 2.
 export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * (1 + (NOBODY_GUARDS - 1) * emptyPart(part)) * (year < part.robbedUntil ? ROBBED : 1);
 // After a bridge or a ledge falls, all caravans take other roads until it is repaired.
 export const isBroken = (part, year) => year < part.brokenUntil;
 const cost = (part, toll, lost) => WALK + toll * (part.grainToll + part.otherToll) / 2 + FEAR * lost;
 
 // The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell.
+// Rule: orders 1.
 export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
   const carts = new Map();
   for (const parts of Object.values(Object.groupBy(roads.filter(({ house }) => !house), ({ group }) => group))) {

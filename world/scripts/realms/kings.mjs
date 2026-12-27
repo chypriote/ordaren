@@ -29,10 +29,11 @@ const heldBy = (food, lord) => [...food.lands.filter(({ holder }) => holder === 
 const LAST_PART = 1.3;
 // A held town keeps a guard at home, and sends the others only when it obeys. A land that lost many people has a smaller army.
 const SENDS = 0.7;
-// New weapons and customs: slow-changes.md . Farmers with long spears stop knights in armor.
+// New weapons and customs: customs/rules.md . Farmers with long spears stop knights in armor.
 const LONG_SPEARS = 1.15, TOWERS = 0.7, ALL_YEAR = 0.5, DIVIDED = 0.35;
 const spears = (food, town) => (has(food, 'long spears in close rows', town) ? LONG_SPEARS : 1);
-function armyOf(food, lord, place, share = 0.9, sends = SENDS) {
+// Rule: realms 13.
+export function armyOf(food, lord, place, share = 0.9, sends = SENDS) {
   const homes = [lord, ...heldBy(food, lord)];
   const last = LAST_PART * Math.min(...homes.map((town) => km(town, place)));
   const armies = homes.map((town) => {
@@ -66,8 +67,10 @@ const FULL = 0.45, FOR_BREAD = 0.5, FARTHEST_BREAD = 1700;
 // The chronicle tells only of the larger towns.
 const BIG = 20000;
 const BEND_TOO = 0.7;
+// Rule: realms 14.
 const REST = [1, 3], REST_AFTER_MANY_DEAD = [3, 6], MANY_DEAD = 0.3;
 // Who already has the crown also looks past the border of the own region.
+// Rules: realms 2, realms 5.
 function goes(food, realm, luck, tell) {
   const { lord } = realm;
   const { lands, year } = food;
@@ -96,7 +99,9 @@ function goes(food, realm, luck, tell) {
   const lost = end.fight ? end.fight.sides.map(({ dead }) => dead) : [end.camp?.dead.attacker ?? 0, 0];
   buries(food, lord, lost[0]);
   const land = landOf(food, aim.town), before = land?.holder;
-  if (land) land.people -= lost[1];
+  // Behind the walls also stand people of the realm that holds the town, or of its protector.
+  if (land && food.kings[before]) buries(food, before, lost[1]);
+  else if (land) land.people -= lost[1] = Math.min(lost[1], land.people / 2);
   realm.rest = year + Math.round(luck.near(...(lost[0] > MANY_DEAD * size(aim.comes) ? REST_AFTER_MANY_DEAD : REST)) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);
@@ -128,6 +133,7 @@ export const shareOf = (food, lord) => {
   const region = food.lands.filter((land) => land.region === landOf(food, lord).region);
   return sum(region.filter(({ name, holder }) => name === lord || holder === lord), (land) => land.people) / sum(region, (land) => land.people);
 };
+// Rules: realms 3, realms 4.
 function crown(food, realm, luck, tell) {
   if (realm.crown || shareOf(food, realm.lord) < (landOf(food, realm.lord).region === 'Neresol' ? CROWN_IN_NERESOL : CROWN)) return;
   const { folk, year } = food;
@@ -142,6 +148,7 @@ function crown(food, realm, luck, tell) {
 // The others see the danger, and come together. The first time they free towns and go home. When the ruler tries again, fewer of them
 // come, but they go to the capital while the army of the ruler is away.
 const TOGETHER = 0.32, COME_BACK = 0.4, SMALL_REALM = 0.13, NEAR_THE_BORDER = 1500, DARE = 0.8, DARE_AGAIN = 0.7, ARMY_IS_AWAY = 0.5, CHANGES_SIDE = 0.09, AGAINST_FRIENDS = 0.2, FEWEST = 2;
+// Rule: realms 16.
 function othersUnite(food, realm, luck, tell) {
   const { lord } = realm;
   const { lands, folk, year } = food;
@@ -180,6 +187,7 @@ function othersUnite(food, realm, luck, tell) {
 
 // Three things end a realm slowly: hunger, distance, and the rafts of the sea people.
 const HUNGRY_TOWN = 0.12, BURN = 0.025, KEEPS = 0.13, QUIET = 6;
+// Rules: realms 9, realms 12.
 function loses(food, realm, luck, tell) {
   const { lord } = realm;
   const { folk, lands, year } = food;
@@ -199,6 +207,7 @@ function loses(food, realm, luck, tell) {
 
 // A king with an army and no enemy at home goes to a stronghold. The order bends the knee and pays, or the army dies far from its bread.
 const BENDS = 0.05, PAYS = 0.3, NEAR_ENOUGH = 3000;
+// Rule: realms 5.
 function order(food, realm, luck, tell) {
   const { orders, year } = food;
   const { lord } = realm;
@@ -222,6 +231,7 @@ function order(food, realm, luck, tell) {
 
 // The ruler is dead. All towns fear the heir, or the realm breaks: the strongest other town takes the ones near it, or each one goes alone.
 const BREAKS = 0.12;
+// Rule: realms 8.
 function afterADeath(food, realm, luck, tell) {
   const { folk, year } = food;
   const { lord } = realm;
@@ -255,6 +265,7 @@ function afterADeath(food, realm, luck, tell) {
 
 // The cities of Neresol trust nobody for long. But after a great danger, they choose one leader for all, who does not give the power back.
 const A_DANGER = 0.05, JOINS = 0.45, REMEMBERS = 6;
+// Rule: realms 6.
 function oneLeader(food, luck, tell) {
   const { lands, year, beasts, kings: realms } = food;
   const cities = lands.filter(({ name, region, holder, ruler }) => region === 'Neresol' && !holder && ruler?.id && !realms[name]?.crown);
@@ -289,6 +300,7 @@ function ends(food, realm, tell) {
 
 // A crown means nothing anymore when too few people obey it.
 const LOST = 0.26, GIVES_BACK = 0.7;
+// Rules: realms 1, realms 7.
 export function kings(food, luck, tell) {
   const { folk, lands, year } = food;
   // A lord who took a town in an old quarrel also has a realm now.

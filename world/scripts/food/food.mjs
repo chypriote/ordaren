@@ -84,6 +84,7 @@ function firstLands() {
         name, region, people, fields: all.grain_after_seed_and_losses_in_tons * share(name), other: all.other_food_as_tons_of_grain * share(name),
         buys: 0, sells: all.sold_in_tons * share(name), store: reserve(place(name).food_store_in_days, town) + reserve(farmVillage(region).food_store_in_days, people - town),
         // A rich city buys more stones.
+        // Rule: food 4.
         pays: region === 'Varagne' ? Math.sqrt(Math.sqrt(Math.sqrt(rich(name) / middle))) : 0,
       };
     });
@@ -104,6 +105,7 @@ export const firstFood = () => { const lands = firstLands(); return { year: 1, h
 // Where the hungry go: to a near and large land that has enough food, or to Nocant, where the knights take everybody.
 // Nobody walks farther than this without food. The food that people carry is for 60 days.
 const NOCANT = 20000, FARTHEST = 2500;
+// Rule: food 12.
 function goal(from, lands, luck) {
   const start = from.name === 'the crevices' ? 'Nocant' : from.name;
   const open = [...lands.filter((land) => !land.hungry && land !== from && land.region !== 'the crevices'), { name: 'Nocant', people: NOCANT }]
@@ -113,6 +115,7 @@ function goal(from, lands, luck) {
 }
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
+// Rule: food 14.
 export function harvest(before, luck, wars = before.wars) {
   const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).map(([who, much]) => [who, much * FORGETS])), wars: [], ...structuredClone({ folk: before.folk, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, faith: before.faith, sick: before.sick, customs: before.customs }) };
   const { year, half, folk } = food;
@@ -152,6 +155,7 @@ export function harvest(before, luck, wars = before.wars) {
     // People forget slowly.
     if (!land.hungry && land.obeys < 5) land.obeys += 0.1;
   }
+  // Rule: food 7.
   const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5));
   // More fields need more hands, so a land that lost people or fights a war cannot do it.
   const more = (land) => (land.ruler && !wars.includes(land.name) && land.people > 0.95 * land.atFirst && land.store < room(land) ? MORE_LAND * Math.max(0, land.ruler.cleverness - 5) : 0);
@@ -162,12 +166,14 @@ export function harvest(before, luck, wars = before.wars) {
 
   // First the lands that sell, because the others wait for their carts.
   // From Neresol, the walk to the Mere pays only when bread is expensive there.
+  // Rule: food 6.
   const longWalk = Math.min(2.5, Math.max(1, food.bread));
   let sold = 0;
   const left = new Map(lands.map((land) => {
     const weather = sky.of(land.region);
     const eats = land.people * EATS / 2;
     let rest = (grain({ fields: land.fields, stones: land.pays ? supply * land.pays : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) }, weather) + land.other) * (land.work + more(land)) / 2 - eats;
+    // Rule: food 5.
     if (land.sells) {
       // A city with a low store sells only a part of what is left. A hungry one closes its gate for grain.
       const wants = land.sells / 2 * (land.region === 'Neresol' ? longWalk : 1);
@@ -247,6 +253,7 @@ export function harvest(before, luck, wars = before.wars) {
     land.people -= dead + leave;
     if (to) lands.find(({ name }) => name === (to === 'Nocant' ? 'the crevices' : to)).people += leave - bandits;
     // Hungry people break new ground, and fish farther out.
+    // Rule: food 13.
     if (luck.happens(ANSWER)) land.work = Math.min(MOST_WORK, land.work + 0.02);
     food.bandits[land.region] += bandits;
     tell({ what: 'hunger', land: land.name, region: land.region, miss, dead, leave, to, bandits, why });

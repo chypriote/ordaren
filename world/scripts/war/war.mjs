@@ -21,6 +21,7 @@ const YEARS = 100;
 const HUNGRY_DAYS = 40;
 
 // With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year.
+// Rule: war 10.
 export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, leaders = {} } = {}) {
   const led = (side) => (leaders[side.name] ? { ...side, leader: leaders[side.name] } : side);
   const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
@@ -59,6 +60,7 @@ export function attack(comes, waits, town, km, luck) {
 }
 
 // People fight with less hope for a leader who broke a promise.
+// Rule: war 14.
 const afterBrokenPromise = (duel, ...sides) => sides.map((side) => (duel?.loser === side.name ? { ...side, hope: Math.max(1, side.hope - 3) } : side));
 
 const towns = firstDay('places');

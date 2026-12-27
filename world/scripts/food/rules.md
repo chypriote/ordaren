@@ -1,0 +1,18 @@
+# Rules: food
+
+How much grain each town has with its villages, who buys and sells it, and what people do when it is not enough. The scripts count it at each harvest, twice in a year.
+
+- **food 1. A calm start.** On the first day, each land has enough food for a normal year, the stores are full, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
+- **food 2. Three things make a harvest smaller:** bad weather, a war near the fields, and tired soil without stones.
+- **food 3. The strong stones become fewer.** Each year, fewer Sorenai are caught, so fewer people find the strong stones, and a field needs more of the others.
+- **food 4. A rich city buys more stones** than a poor one.
+- **food 5. The west sells first.** A city of Varagne with a low store sells only a small part of its grain, and a hungry one closes its gate for grain that leaves. Bread costs four times as much at the Mere, so traders would carry the last grain away. Grain can still come in. Then fewer carts reach the crevices and the Mere.
+- **food 6. Neresol has enough grain,** but the walk to the Mere is long. More carts go there only when bread is expensive.
+- **food 7. A clever ruler thinks of the next bad harvest.** When there are enough hands and no war, the people work more fields than they need, and the ruler builds more room for the grain.
+- **food 8. Neighbors help, or not.** A hungry town asks the towns near it that have full stores and no quarrel with it. A loyal ruler sends more, and an ambitious one keeps the grain. People remember both.
+- **food 9. An old enemy attacks a hungry town,** because its fighters have little hope and its stores are empty.
+- **food 10. Hungry people rise** against a ruler whom they do not love. The ruler opens the stores, beats them, or falls.
+- **food 11. Bandits rob a hungry town more often.**
+- **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/pages/nocant.md), where the knights take everybody. Some become bandits. When no near land has food, they stay, and more of them die.
+- **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
+- **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.

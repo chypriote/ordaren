@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { anotherFather, court } from './court.mjs';
 import { rate } from '../shared/lists.mjs';
-import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAdult, isAlive, marry, newPerson } from './people.mjs';
+import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive, marry, newPerson } from './people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
 import { grudge } from '../war/target.mjs';
@@ -19,6 +19,7 @@ const GROWS = 0.072;
 const AT_20 = GROWS * Math.LN2 / (Math.exp(GROWS * (USUAL - 20)) - 1);
 const [YOUNG, CHILD] = [rate('Children who die before the age of 5') / 100, rate('Children who die between 5 and 20') / 100];
 const FIRST_YEAR = YOUNG / 2;
+// Rule: people 2.
 export const danger = (years) => (years < 1 ? FIRST_YEAR : years < 5 ? 1 - ((1 - YOUNG) / (1 - FIRST_YEAR)) ** (1 / 4) : years < 20 ? 1 - (1 - CHILD) ** (1 / 15) : Math.min(1, AT_20 * Math.exp(GROWS * (years - 20))));
 
 const FIRST_MARRIAGE = rate('Age at the first marriage'), LAST_CHILD = 42;
@@ -42,6 +43,7 @@ function deaths(folk, luck) {
 }
 
 // The sword of a dead bearer goes to another knight of the order, who gets a name on this day.
+// Rule: people 10.
 function passSwords(folk, luck) {
   for (const one of Object.values(folk.all).filter(({ dead, sword }) => dead && sword)) {
     newPerson(folk, luck, { home: one.home, group: one.order, order: one.order, is: 'bearer', sword: one.sword, years: Math.round(luck.near(22, 38)), strength: Math.round(luck.near(4, 9)) });
@@ -68,6 +70,7 @@ const kin = (folk, one, two) => {
   return first.some((id) => second.includes(id)) || second.includes(one.id) || first.includes(two.id);
 };
 
+// Rule: people 5.
 function marriages(folk, luck, tell, quarrel) {
   const free = Object.values(folk.all).filter((one) => single(folk, one));
   const first = new Set(folk.seats.filter(({ how }) => how.startsWith('first')).flatMap((seat) => [seat.holder, heirs(folk, seat)[0]?.id]));
@@ -116,6 +119,7 @@ function births(folk, luck) {
   }
 }
 
+// Rule: people 4.
 function lifeChanges(folk) {
   for (const { holder, since } of folk.seats) {
     const [one, why] = [folk.all[holder], `${folk.year - since} years in the seat`];
@@ -147,6 +151,7 @@ function yearlyChoices(folk, luck, tell, mood) {
 }
 
 // The world follows only the close family of a seat, and people with a sword or a secret. The others live on without a name.
+// Rule: people 1.
 function forget(folk) {
   const stays = new Set(folk.claims.map(({ who }) => who));
   const add = (id) => id && folk.all[id] && stays.add(id);

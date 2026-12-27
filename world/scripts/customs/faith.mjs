@@ -42,6 +42,7 @@ const strongest = (food, town) => Object.entries(food.faith.shares[town] ?? {}).
 
 // Parents teach it to their children, so a faith needs generations. It goes with the caravans to the nearest towns.
 const MOVES = 0.005, NEAR = 1500, neighbors = {};
+// Rule: customs 8.
 function moves(food) {
   const { shares } = food.faith, before = structuredClone(shares), towns = Object.keys(shares);
   for (const town of towns) {
@@ -63,6 +64,7 @@ const obey = (land, by) => { land.obeys = Math.min(9, Math.max(1, land.obeys + b
 
 // Monks have no fighters. They have people who believe them.
 const SPEAKS = 0.005, BELIEVERS_RULE = 0.5;
+// Rule: customs 9.
 function speaks(food, luck, tell) {
   const { faith, folk, lands } = food;
   for (const land of lands) {
@@ -89,6 +91,7 @@ function speaks(food, luck, tell) {
 
 // It works for one generation. Then the monks ask a little more each year.
 const ENOUGH = 20, TOO_MUCH = 0.07;
+// Rule: customs 9.
 function believersRule(food, luck, tell) {
   const { faith, lands, year } = food;
   for (const [town, rule] of Object.entries(faith.rules)) {
@@ -105,6 +108,7 @@ function believersRule(food, luck, tell) {
 // After hunger, war or sickness, people of the far face walk to the place where the giant stands straight above.
 const MANY_DEAD = 12000, WALKS = 0.015, GO = [0.015, 0.05], DIE = [0.08, 0.25], STAY = [0.05, 0.2], BRING_A_SICKNESS = 0.25, ANGRY = [4, 12];
 const GOAL = 'Trevoz', ROOM = ['Valmor', 'Vassarn', 'Foscar', 'Bonripos', 'Tendelo'];
+// Rule: customs 12.
 function walk(food, luck, tell) {
   const { faith, lands, news, sick, year } = food;
   for (const region of ['Varagne', 'Neresol']) {
@@ -133,6 +137,7 @@ function walk(food, luck, tell) {
 
 // By custom, nobody is taken out of a temple or a monastery by force.
 const BY_FORCE = 0.0022;
+// Rule: customs 10.
 function byForce(food, luck, tell) {
   for (const land of food.lands) {
     const { ruler } = land;
@@ -147,6 +152,7 @@ function byForce(food, luck, tell) {
 
 // People read a disaster as a judgement.
 const SHAKES = 0.012, READ = 0.6;
+// Rule: customs 11.
 function judgement(food, luck, tell) {
   const { lands, news } = food;
   const walks = news.find(({ what }) => what === 'the Tremor walks');
@@ -188,6 +194,7 @@ function namesAnAbbot(food, luck, tell) {
 
 // Two new faiths can begin, each one only near the thing that a huge beast did.
 const BEGINS = 0.5, LAUGH = 0.03, FAR_ENOUGH = 2500;
+// Rule: customs 13.
 function newFaith(food, luck, tell) {
   const { faith, lands, news } = food;
   const eaten = news.find((one) => one.what === 'a beast walks' && one.stones > 0);
@@ -213,6 +220,7 @@ export const givesUp = ({ faith, lands }) => sum(lands.filter(({ name }) => fait
 
 // A few people believe that dark deeds bring beasts from hell, and that these clean the world. The magic of the dying stays in the ground.
 const CULT = 0.004, IN_THE_GROUND = 20, FOUND = 0.05, TOO_FAR = 0.4;
+// Rule: customs 14.
 function cults(food, luck, tell) {
   const { faith, lands, magic, year } = food;
   for (const land of lands) {

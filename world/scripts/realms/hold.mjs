@@ -7,6 +7,7 @@ const NEWS = rate('News'), MARCH = rate('Army on the march');
 const GUARDS = 0.03;
 
 // held: { km, people, guard, loyalty, years, byForce, wanted }. "years" is how long it obeys, "wanted" the quarrel of a neighbor about it, 0 to 10.
+// Rules: realms 10, realms 11.
 export function risk({ km, people, guard, loyalty, years, byForce, wanted }) {
   const far = 1 + km / NEWS / 10;
   const angry = (11 - loyalty) / 6 * (byForce ? 1 + 1.5 * 0.5 ** (years / 15) : 1) * (1 + wanted / 10);

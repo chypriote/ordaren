@@ -1,4 +1,5 @@
 // Chance for the living world. The same seed always gives the same numbers, so the same seed gives the same history.
+// Rule: century 1.
 export function chance(seed) {
   let state = seed >>> 0;
   const next = () => {

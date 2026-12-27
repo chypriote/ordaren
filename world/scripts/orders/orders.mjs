@@ -54,6 +54,7 @@ export function firstOrders(roads = firstRoads()) {
   return { all, names: Object.keys(all), dead: [], secrets, watch: null, closed: null, rulesATown: false, plot, nests: [], burned: {}, league: null, realms: [] };
 }
 
+// Rule: orders 11.
 function count(food, luck) {
   const { orders, roads, year } = food;
   const bandits = food.bandits['the crevices'] / food.firstBandits['the crevices'];
@@ -109,6 +110,7 @@ const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.hou
 
 // A small fight at a guard house, or two knights decide. The orders do not call it a war.
 const BY_DUEL = 0.4, SMALL = 0.25, EMPTY = 0.1;
+// Rule: orders 3.
 function takeRoad(food, order, gives, luck) {
   const { roads } = food;
   const aims = roads.filter((part) => !part.king && (part.holds[order.name] ?? 0) < 0.7 && gives.get(part.id) * SLICE > 0.03 * order.cost && reach(order, part.from) < NEAR).map((part) => {
@@ -140,6 +142,7 @@ function takeRoad(food, order, gives, luck) {
 
 // Two rich orders fight in the open. The winner takes most of the best road that it can reach, and all white stones of the main stronghold.
 const HATE_FOR_A_WAR = 5, REST = 8;
+// Rule: orders 8.
 function openWar(food, order, gives, luck, tell) {
   const { roads, orders } = food;
   const enemy = Object.values(orders.all).filter((one) => one !== order && quarrel(food, order.name, one.name) >= HATE_FOR_A_WAR && one.first > 60 && one.tired <= food.year)
@@ -168,6 +171,7 @@ const FARTHEST_TOWN = 1600, OPENS_THE_GATE = 0.35, DUES = 4;
 const INFANTRY = 300, DARES = 0.5, ONE_FAMILY_OPENS = 0.1;
 const farmCities = Object.values(CITIES).flat();
 const isOrders = (food, town) => Object.values(food.orders.all).some(({ posts, towns: held }) => posts.includes(town) || held.some((one) => one.town === town));
+// Rules: orders 9, orders 10.
 function takeTown(food, order, luck, city = false) {
   const share = city ? 0.9 : 0.6;
   const seat = seatOfOrder(food, order.name);
@@ -201,6 +205,7 @@ function takeTown(food, order, luck, city = false) {
 
 // Each order wants a way of its own through the crevices to the same market. The old roads lose their caravans. Often the crevices are stronger than the diggers.
 const NEW_WAY_COSTS = 12000, WAY_FAILS = 0.35;
+// Rule: orders 5.
 function newWay(food, order, gives, luck) {
   const { roads, year } = food;
   const seat = seatOfOrder(food, order.name);
@@ -233,6 +238,7 @@ function payBandits(food, order, gives) {
 
 // At night, a bridge or a ledge falls, and the caravans must take other roads. Everybody blames the ground, if nobody sees who did it.
 const SOMEBODY_SEES = 0.35;
+// Rule: orders 6.
 function breakRoad(food, order, gives, luck) {
   const { roads, orders, year } = food;
   const mine = new Set(roads.filter(({ holds }) => holds[order.name]).map(({ group }) => group));
@@ -251,6 +257,7 @@ function breakRoad(food, order, gives, luck) {
 }
 
 // People without affinity get a spear and a helmet. For the other orders, this breaks what a knight is.
+// Rule: orders 8.
 function footSoldiers(food, order) {
   order.foot = Math.round(order.knights * 0.8);
   const against = Object.values(food.orders.all).filter((one) => one !== order && !one.foot);
@@ -292,6 +299,7 @@ const STONE_IN_A_HEAP = 150;
 // A leader wants the first new great sword in 3,600 years, and believes that only the number of white stones is missing.
 // The order pays each digger for them, until the leader dies or the cellar has no coins. When another order makes a sword, many leaders want one too.
 const WANTS_A_SWORD = 0.0025, IF_OTHERS_HAVE_ONE = 3, MOST_STONES = 300, RICH = 100000;
+// Rule: magic 15.
 function collects(food, luck, tell) {
   for (const order of Object.values(food.orders.all)) {
     const leader = leaderOf(food, order.name);
@@ -310,6 +318,7 @@ function collects(food, luck, tell) {
 
 const FIRST_CALM = 7, NO_WAR_BEFORE = 12;
 // What a leader can do, with the wish for each thing. The first one that works is done.
+// Rules: orders 4, orders 7.
 function acts(food, order, gives, luck, tell) {
   const leader = leaderOf(food, order.name);
   if (!isAlive(leader) || food.year < order.tired || order.two) return;
@@ -349,6 +358,7 @@ function acts(food, order, gives, luck, tell) {
 
 // A town rises, or is only too far away. When one order holds several towns or a farm city, the lords and the other orders stand together.
 const TOGETHER = 0.12, FOR_A_CITY = 0.15;
+// Rules: orders 9, orders 10.
 function heldTowns(food, luck, tell) {
   for (const order of Object.values(food.orders.all)) {
     const city = order.towns.find((one) => one.city)?.town;
@@ -367,6 +377,7 @@ function heldTowns(food, luck, tell) {
 
 const WANTS_A_GATE = 0.004, MAYOR = 0.25, CLOSED = 0.25, GIVES_IN = 0.3, OPENS_IN_SECRET = 0.1;
 // A ruler wants a part of the tolls. A mayor, who is only elected for five years, dares it less often. All orders close their roads against this ruler, as they did against the kings.
+// Rule: orders 19.
 function closedRoads(food, luck, tell) {
   const { orders, lands, year } = food;
   const now = orders.closed;

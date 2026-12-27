@@ -46,6 +46,7 @@ function losses(food, { members }, came, end) {
   for (const { id, name } of came.bearers) if (end.fallen.includes(name) && isAlive(food.folk.all[id])) dies(food.folk, food.folk.all[id], 'a battle');
 }
 
+// Rule: orders 20.
 function begins(food, luck, tell) {
   const { orders, lands, year } = food;
   if (year < (orders.leagueRest ?? 0)) return;
@@ -58,6 +59,7 @@ function begins(food, luck, tell) {
   const members = joins.map(({ name }) => name);
   // They choose the town whose ruler makes most trouble for them.
   const against = luck.pick(lands.filter(({ ruler, buys, name }) => ruler?.id && buys && inReach(name) && members.some((order) => km(seatOfOrder(food, order), name) < FARTHEST_LORD)), ({ ruler, name }) => ruler.ambition + 2 * Math.max(...members.map((order) => quarrel(food, order, name))));
+  if (!against) return;
   orders.league = { name: 'the league of the orders', members, since: year, first: first.name, who: leader.id, against: against.name, wars: 0, towns: [], realm: null };
   tell({ what: 'the orders make a league', land: first.name, members, who: leader.id, other: against.name });
 }
@@ -84,6 +86,7 @@ export function nameOfRealm({ orders: { realms } }, place, luck) {
   return name;
 }
 
+// Rule: orders 21.
 function founds(food, luck, tell) {
   const { league } = food.orders;
   const place = seatOfOrder(food, league.first);
@@ -94,6 +97,7 @@ function founds(food, luck, tell) {
 }
 
 // The lords go together to the stronghold of the order that leads. Each war makes their will weaker.
+// Rule: orders 20.
 function lordsUnite(food, luck, tell) {
   const { orders, lands, year } = food;
   const { league } = orders;
@@ -116,6 +120,7 @@ function lordsUnite(food, luck, tell) {
 }
 
 // The realm wants bread and more land. It takes the easiest town first.
+// Rule: orders 21.
 function invades(food, luck, tell) {
   const { orders, lands, year } = food;
   const { league } = orders;

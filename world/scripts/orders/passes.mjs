@@ -22,6 +22,7 @@ export function realms(lands) {
   return [...all].map(([who, towns]) => ({ who, towns })).filter(({ towns }) => towns.length > 1);
 }
 
+// Rule: orders 22.
 function takesPass(food, { who, towns }, luck, tell) {
   const { roads, orders, folk } = food;
   const far = (part) => Math.min(...towns.flatMap((town) => [km(town, part.from), km(town, part.to)]));

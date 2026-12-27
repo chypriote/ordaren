@@ -17,12 +17,14 @@ export const firstMagic = () => ({ ground: {}, school: null, book: null, room: n
 
 // The ground loses half of the magic in about 300 years. The number counts like the stones of a stack.
 const FADES = 0.5 ** (1 / 300);
+// Rule: magic 1.
 const stays = ({ magic }, place, much) => { magic.ground[place] = (magic.ground[place] ?? 0) + much; };
 
 const wizard = (food, luck, home, more = {}) => newPerson(food.folk, luck, { home, group: 'Wizards', is: 'wizard', years: Math.round(luck.near(17, 30)), cleverness: Math.round(luck.near(5, 10)), ...more });
 
 // Seven wizards hide on the first day. After the age of 30, each one looks for a pupil, but death is often faster.
 const TAKES_A_PUPIL = 0.08, HELPS = 0.004, FOUND = 0.0025, OPENS = 0.0006, RARE = 12;
+// Rules: magic 2, magic 3.
 function wizards(food, luck, tell) {
   const { folk, magic } = food;
   for (const one of all(food, 'wizard')) {
@@ -59,6 +61,7 @@ function openSchool(food, one, tell, again = false) {
 }
 
 const CAST_IN_A_SCHOOL = 150, ACCIDENT = 0.05, BURNS = 0.05, EACH_YEAR = 0.012, TOO_LATE = 20, AFRAID = 50;
+// Rule: magic 4.
 function school(food, luck, tell) {
   const { folk, magic, year } = food;
   const now = magic.school;
@@ -100,6 +103,7 @@ const luckyTowns = (food, luck, many) => { const list = towns(food); return Arra
 
 // Years later, a student of a burned school comes back.
 const COMES_BACK = 0.07;
+// Rule: magic 5.
 function students(food, luck, tell) {
   const { folk, magic, orders, year } = food;
   for (const one of all(food, 'wizard')) {
@@ -125,6 +129,7 @@ function students(food, luck, tell) {
 
 // The whole road of the magic, in one body, in one fight. Nobody alive has seen it. A knight finds it when nothing else is left.
 const FULL_CIRCLE = 0.008, FIGHTS = ['two orders fight', 'an order takes a road', 'an order takes a town', 'a war between brothers', 'a ruler takes a pass', 'the lords unite', 'the realm of the knights attacks'];
+// Rule: magic 6.
 function fullCircle(food, events, luck, tell) {
   const { folk, orders, magic } = food;
   for (const event of events) {
@@ -147,6 +152,7 @@ function fullCircle(food, events, luck, tell) {
 
 // It takes generations until an order can do it with all five elements again. Many who try it die.
 const NEXT_FLOW = 0.03, FORGETS = 0.03;
+// Rule: magic 7.
 function art(food, luck, tell) {
   const { magic, orders, year } = food;
   const now = magic.art;
@@ -164,6 +170,7 @@ function art(food, luck, tell) {
 
 // A book of the priests travels as a book about pears.
 const COPIED = 0.005, READ = 0.12, BURNED = 0.08;
+// Rule: magic 8.
 function book(food, luck, tell) {
   const { magic, year } = food;
   if (!magic.book) {
@@ -184,6 +191,7 @@ function book(food, luck, tell) {
 
 // An old room of the wizards opens in steps. Each door needs a different person.
 const DOOR = 0.004, NEXT_DOOR = 0.12, DOORS = 4;
+// Rule: magic 8.
 function room(food, luck, tell) {
   const { magic, year, orders } = food;
   if (!magic.room) {
@@ -208,6 +216,7 @@ function room(food, luck, tell) {
 
 // Somebody can read why the orders exist, or why the wizards stopped.
 const READS = 0.003;
+// Rule: magic 9.
 function reads(food, luck, tell, from = null) {
   const order = luck.pick(Object.values(food.orders.all), ({ white }) => 100 + white);
   const leader = leaderOf(food, order.name);
@@ -231,6 +240,7 @@ function heroes(food, luck, tell) {
 
 // A sword with a name goes from hand to hand. Dardembra does so without its name, until somebody looks closely.
 const RECOGNIZED = 0.02, WANTED = 0.03, STOLEN = 0.004;
+// Rule: magic 12.
 function famousSwords(food, luck, tell) {
   const { folk, orders, magic } = food;
   for (const one of Object.values(folk.all)) {
@@ -278,6 +288,7 @@ function famousSwords(food, luck, tell) {
 
 // How a new sword is made is a secret of the Olmiri. The weak place is an apprentice who loves somebody from a town.
 const LIORAME = '498', HER_LOVE = 0.008, TALKS = 0.0004, GOES = 0.35;
+// Rule: magic 10.
 function newSword(food, luck, tell) {
   const { folk, orders, magic, year } = food;
   if (magic.oldTree && year > 10 && luck.happens(0.008)) {
@@ -323,6 +334,7 @@ function makesSword(food, order, luck) {
 
 // All orders want one too. They hunt the druids, as others hunt the Sorenai.
 const HUNTS = 0.12, FOR_YEARS = 40;
+// Rule: magic 11.
 function hunt(food, luck, tell) {
   const { folk, orders, magic, year } = food;
   if (year - magic.wood.since > FOR_YEARS || !luck.happens(HUNTS)) return;

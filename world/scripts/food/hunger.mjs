@@ -18,6 +18,7 @@ export const feel = (food, one, two, change) => { food.feelings[pair(one, two)] 
 const near = (one, two) => way(one.name, two.name)?.km ?? Infinity;
 
 // Neighbors with full stores give grain to a hungry town. "missing" is in tons. A loyal ruler gives more, and an ambitious one keeps it.
+// Rule: food 8.
 export function help(food, land, lands, missing, luck) {
   const events = [];
   let left = missing;
@@ -45,6 +46,7 @@ export function help(food, land, lands, missing, luck) {
 }
 
 // Hungry people rise against a ruler whom they do not love.
+// Rule: food 10.
 export function rises(land, miss, luck) {
   const { loyalty, courage } = land.ruler;
   if (!luck.happens(Math.max(0, 0.025 * (6 - land.obeys)) * Math.min(1, miss * 5) * (11 - loyalty) / 6)) return null;
@@ -56,6 +58,7 @@ export function rises(land, miss, luck) {
 // Of the times when an enemy would attack a hungry town, so many also come when a child rules or a family has just ended.
 const WEAK_SEAT = 0.4;
 // An old enemy sees that the town is weak. The fight goes as in war.mjs, but hungry fighters have less hope, and the stores are nearly empty.
+// Rule: food 9.
 export function attacked(food, land, lands, luck, hungry = true) {
   const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) >= HATES);
   const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * 0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
@@ -78,6 +81,7 @@ export function attacked(food, land, lands, luck, hungry = true) {
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.
 const RAIDS = 0.02;
+// Rule: food 11.
 export function raid(food, land, luck) {
   const more = food.bandits[land.region] / food.firstBandits[land.region];
   if (!luck.happens(Math.min(0.5, RAIDS * more * (land.hungry ? 4 : 1)))) return null;

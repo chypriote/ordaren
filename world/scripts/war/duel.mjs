@@ -87,6 +87,7 @@ function meets(me, mine, enemy, comes) {
 // When it goes to the death, nobody may give up.
 // one, two: { name, strength, courage, cleverness, training, sword, deadSword }. "sword" is the element of a living sword, or empty.
 // "deadSword" says that it is a dead great sword. Every other sword is a normal one.
+// Rule: war 15.
 export function duel(one, two, world, toTheDeath = false) {
   // A duel has its own chance, so a longer one does not change what happens in the rest of the world.
   const luck = chance(Math.floor(world.next() * 2 ** 32));

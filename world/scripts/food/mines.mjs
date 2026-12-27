@@ -13,6 +13,7 @@ const MOST_SOLD = 4 * SOLD;
 export const firstMines = () => ({ sorenai: SORENAI, prisoners: rate('War prisoners and criminals in the mines'), caught: CAUGHT, sold: SOLD, easy: 1 });
 
 // One year later. Free miners take the empty places, so the number of workers stays the same.
+// Rule: food 3.
 export function dig(mines) {
   return {
     sorenai: mines.sorenai * (1 - 1 / 15) + mines.caught,

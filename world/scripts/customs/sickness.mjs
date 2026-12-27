@@ -25,6 +25,7 @@ function small(food, luck, tell) {
 
 // It walks from inn to inn. A clever ruler closes the gate in time, but then no cart comes in either.
 const CLOSES = 0.04, BEHIND_THE_GATE = 0.15, FARTHEST = 6000;
+// Rules: customs 15, customs 16.
 export function sickness(food, region, luck, tell, brought = null) {
   const { lands, sick, year } = food;
   const all = lands.filter((land) => land.region === region && land.ruler);
@@ -49,6 +50,7 @@ export function sickness(food, region, luck, tell, brought = null) {
 }
 
 // There are fewer people, and all of the fields are still there.
+// Rule: customs 17.
 function better(food, luck, tell) {
   const { lands, sick, year } = food;
   for (const { region } of sick.after.filter((one) => one.year === year)) {
@@ -62,6 +64,7 @@ function better(food, luck, tell) {
   sick.after = sick.after.filter((one) => one.year > year);
 }
 
+// Rule: customs 15.
 export function sicknessYear(food, luck, tell) {
   small(food, luck, tell);
   if (food.year >= NOT_BEFORE) for (const region of ['Tranelle', 'Varagne', 'Neresol']) if (luck.happens(GREAT)) sickness(food, region, luck, tell);

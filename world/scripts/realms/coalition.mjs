@@ -10,6 +10,7 @@ const STAYS_AT_HOME = 0.25;
 
 // The will of one lord to fight with the others, from 0 to 1. It gets lower with each war, won or lost, with the years, and with
 // the way from home. A lord who hates the ruler comes more willingly. "danger" means that the ruler stands at the own border.
+// Rule: realms 15.
 export function will({ wars, years, km, hate, danger }) {
   const first = Math.min(1, 0.6 + hate * 0.04 + (danger ? 0.2 : 0));
   return first * 0.75 ** wars * 0.97 ** years / (1 + km / 6000);

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ground } from './streets.mjs';
 
-test('streets are earth, and stone lies only where heavy loads arrive', () => {
+test('towns 1, towns 2, towns 3, towns 4: streets are earth, and stone lies only where heavy loads arrive', () => {
   for (const region of ['Tranelle', 'Varagne', 'Neresol', 'Medrenne']) {
     assert.equal(ground({ region }), 'earth');
     assert.equal(ground({ region, wet: true }), 'planks');

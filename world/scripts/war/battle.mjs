@@ -22,6 +22,7 @@ const CROWD = 0.8;
 // The part of the enemy that an equal side kills in one hour.
 const DEAD_IN_AN_HOUR = 0.04;
 // The part of its carts that a beaten army can bring home when everybody lives. With fewer survivors, it is less.
+// Rule: war 9.
 const BRINGS_HOME = { inOrder: 0.4, runs: 0.15 };
 const PRISONERS = rate('Prisoners in a battle') / 100;
 
@@ -29,6 +30,7 @@ const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0)
 const times = (fighters, lives) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * lives(kind)]));
 
 // Each reason why a side is strong, as a factor. 1 is normal.
+// Rule: war 6.
 function strength(side) {
   const worth = Object.entries(side.fighters).reduce((all, [kind, n]) => all + n * WORTH[kind], 0);
   const people = Math.max(1, sum(side.fighters));
@@ -90,6 +92,7 @@ export function battle(attacker, defender, luck) {
   };
 }
 
+// Rule: war 7.
 function hit(side, power) {
   const before = sum(side.fighters);
   const dead = Math.min(0.3, DEAD_IN_AN_HOUR * power);
@@ -118,6 +121,7 @@ function leaderInDanger(side, enemy, luck) {
   leaves(side, side.leader, true);
 }
 
+// Rule: war 8.
 function leaves(side, who, dies) {
   if (dies) side.fallen.push(who.name);
   side.bearers = side.bearers.filter(({ name }) => name !== who.name);

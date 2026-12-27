@@ -10,6 +10,7 @@ export const WEAK_YEARS = 3;
 const FLEES_TO = 'Mirova';
 
 // All who can follow, the first one first: the children with their own children, then brothers and sisters with theirs.
+// Rules: people 6, people 7.
 export function heirs(folk, seat) {
   const found = new Set();
   const can = (one) => isAlive(one) && !one.fled && !one.sword && one.id !== seat.holder && (seat.how !== 'first daughter' || one.woman);
@@ -75,6 +76,7 @@ function fight(folk, seat, holds, wants, luck) {
 const wantsIt = (one) => 0.04 * Math.max(0, one.ambition - 4) * Math.max(0, 6 - one.loyalty);
 
 // An heir takes the seat. A child gets a regent, and an ambitious relative can fight for the seat.
+// Rule: people 12.
 function heirTakes(folk, seat, [heir, ...others], luck, tell) {
   const before = folk.all[seat.holder];
   const about = { land: seat.land, title: seat.title, before: before.id };
@@ -102,6 +104,7 @@ function heirTakes(folk, seat, [heir, ...others], luck, tell) {
 // Nobody of the family is left.
 // Without a family, some towns live without a lord. Vetroner is far from all others, and the rich duchies always find somebody who wants them.
 const WITHOUT_A_LORD = 0.15, OUT_OF_REACH = { Vetroner: 0.6, Ferrun: 0.05, Foscar: 0.05, Coflens: 0.05, Narmay: 0.05 };
+// Rule: people 15.
 function newFamily(folk, seat, luck, tell) {
   const old = folk.all[seat.holder];
   const isLord = /^(duke|count|lord)\b/.test(seat.title);
@@ -119,6 +122,7 @@ function newFamily(folk, seat, luck, tell) {
 
 // The best sword bearers of an order duel until all others give up. Sometimes one dies.
 const WANT_TO_LEAD = 3;
+// Rule: people 9.
 function bearersDuel(folk, seat, luck, tell) {
   const bearers = Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === seat.land);
   const want = bearers.map((one) => [one, one.ambition + one.courage / 2 + luck.near(0, 5)]).sort((one, two) => two[1] - one[1]).slice(0, WANT_TO_LEAD).map(([one]) => one);
@@ -148,6 +152,7 @@ function bearersDuel(folk, seat, luck, tell) {
 const isNoble = (folk, one, city) => folk.seats.some(({ noble, land, holder }) => noble && land === city && folk.all[holder].family === one.family);
 const CLOSE = 2.5;
 // The families bid for the votes. "mood" is how much the people love the mayor of today, from 1 to 10.
+// Rule: people 8.
 export function election(folk, seat, luck, tell, mood = 5) {
   const nobles = folk.seats.filter(({ noble, land }) => noble && land === seat.land).flatMap(({ holder }) => [folk.all[holder], ...childrenOf(folk, holder)]);
   const now = folk.all[seat.holder];
@@ -162,6 +167,7 @@ export function election(folk, seat, luck, tell, mood = 5) {
   tell({ what: 'an election', land: seat.land, title: seat.title, before, who: winner.id, again, noble: isNoble(folk, winner, seat.land), close: points.get(first) - points.get(second) < CLOSE });
 }
 
+// Rule: people 8.
 function choose(folk, seat, luck, tell) {
   const old = folk.all[seat.holder];
   const people = heirs(folk, seat).filter((one) => isAdult(folk, one));
@@ -220,6 +226,7 @@ export const leads = (folk, name) => {
 };
 
 // Hungry or angry people take the seat from the ruler.
+// Rule: people 16.
 export function overthrow(folk, town, luck, tell) {
   const seat = seatOfTown(folk, town);
   const old = folk.all[seat.holder];
@@ -249,6 +256,7 @@ export function overthrow(folk, town, luck, tell) {
 // A mother or a father pushes the own child aside less often than another relative.
 const OWN_CHILD = 0.3;
 // The regent of a child must give the seat back when the child is grown up.
+// Rule: people 11.
 export function endOfRegent(folk, seat, luck, tell) {
   const [child, regent] = [folk.all[seat.holder], folk.all[seat.regent]];
   if (!isAlive(regent) || regent.fled) {
@@ -267,6 +275,7 @@ export function endOfRegent(folk, seat, luck, tell) {
 
 // Who was driven out comes back with foreign fighters. A child can grow up with the same wish.
 const CLAIM_YEARS = 60;
+// Rule: people 13.
 export function comesBack(folk, luck, tell) {
   folk.claims = folk.claims.filter((claim) => {
     const one = folk.all[claim.who];

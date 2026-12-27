@@ -1,5 +1,5 @@
 // Decides how customs, laws and weapons change. A new way begins where an event made the old one fail, and goes from town to town along
-// the roads: slow-changes.md . Only what stands in this list can change.
+// the roads: rules.md . Only what stands in this list can change.
 import { change, isAlive, newPerson } from '../people/people.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfTown } from '../people/seats.mjs';
@@ -10,10 +10,12 @@ const obey = (land, by) => { land.obeys = Math.min(9, Math.max(1, land.obeys + b
 const holds = ({ lands }, town) => lands.filter(({ holder }) => holder === town).length;
 
 // The part of the towns next to one with the new way that take it in a year.
-const SPEED = { law: 0.09, weapon: 0.06, custom: 0.018 };
+// Rule: customs 3.
+const SPEED = { law: 0.045, weapon: 0.028, custom: 0.014 };
 // "starts" gives the towns where the old way failed since last year, and "takes" says who can copy it.
 const failed = ({ news }, what, more = () => true) => news.filter((one) => one.what === what && more(one)).map(({ land }) => land);
-const CUSTOMS = {
+// Rules: customs 1, customs 4, customs 5.
+export const CUSTOMS = {
   'the children divide the land': {
     kind: 'law', region: 'Tranelle', chance: 0.6,
     starts: (food) => failed(food, 'a realm breaks at a death'),
@@ -75,6 +77,7 @@ export const firstCustoms = () => ({ has: {}, most: {}, hunts: { end: null, rest
 export const has = ({ customs }, what, town) => Boolean(customs.has[what]?.[town]);
 
 const NOT_BEFORE = 5, READS = 1.5, BUSY = 0.4, GOES_BACK = 0.004, MOST = 0.5;
+// Rule: customs 2.
 function spreads(food, luck, tell) {
   const { customs, lands, wars, year } = food;
   for (const [what, custom] of Object.entries(CUSTOMS)) {
@@ -118,6 +121,7 @@ function spreads(food, luck, tell) {
 
 // War prisoners always do the hard work. Only the hunt for the Sorenai can end, and hungry cities bring it back.
 const REVOLT = 0.004, CLOSED = 0.003, KILLS_IT = 0.35, BACK = 0.05;
+// Rule: customs 6.
 function hunts(food, luck, tell) {
   const { customs, mines, orders, news, year } = food;
   const { hunts: state } = customs;
@@ -151,6 +155,7 @@ function hunts(food, luck, tell) {
 // After a great loss, somebody with a talent makes one thing, and never again.
 const MAKES = 0.012;
 const THINGS = ['a bridge', 'a song', 'a bell', 'a painted wall', 'a lamp for the harbour'];
+// Rule: customs 7.
 function oneThing(food, luck, tell) {
   if (!luck.happens(MAKES)) return;
   const lost = food.news.filter(({ what }) => ['hunger', 'a great sickness', 'the Tremor walks'].includes(what)).map(({ land }) => land);

@@ -23,6 +23,7 @@ export const part = (fighters, share) => Object.fromEntries(Object.entries(fight
 
 // The part of an army that pulls the carts, when it walks so many days and comes back. After about 160 days it is everybody:
 // then a cart holds only the food of the person who pulls it.
+// Rule: war 5.
 export function pullers(days) {
   const [missing, over] = [EATS * 2 * days - CARRIES, LOAD - PULLER_EATS * 2 * days];
   const food = missing <= 0 ? 0 : over <= 0 ? 1 : missing / (missing + over);
@@ -65,6 +66,7 @@ const COINS_FOR_A_PLACE = 2;
 const TOO_LARGE = 3;
 
 // The army that arrives at a place. It fights for its own home behind the walls.
+// Rule: war 22.
 export function arrives(name, place, km, holds = []) {
   const whole = army(name, km);
   if (!PLACE[place].k.includes('on an island') || seatOf(name) === place) return whole;
@@ -98,6 +100,7 @@ export function protectorOf(place) {
 }
 
 // Everybody who stands behind the walls of a place: its own people, and the ones who come to help.
+// Rule: war 4.
 export function defence(place) {
   const protector = protectorOf(place);
   if (!protector) return army(place, 0);

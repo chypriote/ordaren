@@ -96,6 +96,7 @@ export function change(folk, one, stat, by, why) {
 
 // A child gets a small part from the parents, and chance gives the rest.
 const FROM_THE_PARENTS = 0.3;
+// Rule: people 3.
 export function newPerson(folk, luck, { home, years = 0, parents = [], people = parents[0]?.people ?? 'Ondavan', woman = luck.happens(0.5), group = home, family = parents[0]?.family ?? '', faith, ...more }) {
   const everybody = Object.values(folk.all);
   let { name } = more;

@@ -23,6 +23,7 @@ export function supply(km) {
   return left <= 0 ? 1 : EATS * days / (EATS * days + left);
 }
 
+// Rule: war 21.
 export function siege(attacker, defender, place, km, luck) {
   const town = places.find((row) => row.place === place);
   const inside = size(defender);

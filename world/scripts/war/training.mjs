@@ -11,6 +11,7 @@ const FIRST_SWORD = 7, SCHOOL_AGE = 10, ADULT = 18, PUPIL = 26;
 const RULES = 30;
 
 // Where a person trains at an age, in points of a year.
+// Rule: war 17.
 function practice(one, years) {
   if (one.people && one.people !== 'Ondavan' && !one.sword) return 0;
   if (['wizard', 'cabal', 'apprentice', 'slave'].includes(one.is)) return 0;
@@ -22,8 +23,10 @@ function practice(one, years) {
 }
 
 // A teacher helps when both are clever, and when the pupil wants it or the teacher is loyal. Who is nearly as good learns little from the teacher.
+// Rule: war 19.
 const help = (one, teacher, now) => Math.min(1, Math.max(0, (teacher.training - now) / 40)) * (one.cleverness + teacher.cleverness) / 20 * Math.max(one.ambition, teacher.loyalty) / 10;
 
+// Rules: war 18, war 20.
 export function trainingOf(one, age) {
   const { cleverness } = one;
   // Each land has teachers, but only the orders fight with living swords and against them. A school has its teachers in its points.
@@ -47,6 +50,7 @@ const OLD_KNIGHT = { cleverness: 5, ambition: 5, loyalty: 6, is: 'court', teache
 OLD_KNIGHT.training = trainingOf(OLD_KNIGHT, 50);
 
 // In an order, the best older knight with a living sword teaches the young ones.
+// Rule: war 19.
 export function teacherOf(one, bearers) {
   const older = bearers.filter((other) => other !== one && one.born - other.born >= 10).map((other) => ({ training: other.training, cleverness: other.cleverness, loyalty: other.loyalty }));
   return older.sort((first, second) => second.training - first.training)[0];

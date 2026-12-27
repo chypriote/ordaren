@@ -9,6 +9,7 @@ const WAR = rate('Harvest lost near a war') / 100;
 const CALM_YEARS = 10;
 
 // 1 is a normal harvest. The first 10 years are mild.
+// Rule: food 1.
 export function weather(year, luck) {
   const calm = year <= CALM_YEARS;
   if (!calm && luck.happens(VERY_BAD)) return 0.4;
@@ -26,4 +27,5 @@ export function weathers(year, luck) {
 export const soil = (stones) => (WITHOUT + (WITH - WITHOUT) * Math.min(1, stones)) / WITH;
 
 // hands: the people of today for each person of the first day. More people break new ground, but slowly.
+// Rule: food 2.
 export const grain = ({ fields, stones = 1, hands = 1, war = false }, sky) => fields * soil(stones) * sky * Math.min(1.12, hands) * (war ? 1 - WAR : 1);

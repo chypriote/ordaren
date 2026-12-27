@@ -95,6 +95,7 @@ export function seconds({ orders, folk }) {
 }
 
 // The people of a second stronghold ask why all coins go to the first one. Some promise each other to break away.
+// Rule: orders 15.
 export function plots(food, luck, tell) {
   const { orders, folk, year } = food;
   const commands = seconds(food);
@@ -141,6 +142,7 @@ export function plots(food, luck, tell) {
 
 const NO_CLEAR_END = 0.02, ENDS = 0.35, MOST_BREAK = 0.35;
 // Sometimes the duel for the seat has no clear end. Then there are two halls and two seals.
+// Rule: orders 15.
 export function twoLeaders(food, luck, tell, events) {
   const { orders, folk } = food;
   for (const { land } of events.filter(({ what }) => what === 'the bearers duel')) {
@@ -183,8 +185,9 @@ const SAYS_YES = 0.06, FEW_KNIGHTS = 25, LAST_KNIGHTS = 8;
 // Who is this ambitious does not give up the own order.
 const NEVER_ASKS = 7, FAR = 1000;
 // The leader of a poor order asks a richer one to take in the last knights. Nagarast already writes such letters on the first day.
+// Rule: orders 11.
 export function endings(food, luck, tell) {
-  const { orders, folk } = food;
+  const { orders } = food;
   for (const order of Object.values(orders.all)) {
     const leader = leaderOf(food, order.name);
     if ((order.knights >= FEW_KNIGHTS && !order.asks) || !isAlive(leader) || Object.keys(orders.all).length < 3) continue;
@@ -212,6 +215,7 @@ export function endings(food, luck, tell) {
 
 const SWORDS_COME_OUT = 0.008, BRIBES_COME_OUT = 0.03;
 // What the leaders hide: famous swords that are dead, bandits whom an order pays, and a road that did not break by itself.
+// Rule: orders 16.
 export function truths(food, luck, tell) {
   const { orders } = food;
   orders.secrets = orders.secrets.filter((secret) => {
@@ -237,6 +241,7 @@ function beginWatch(food, luck, tell, from, why) {
   tell({ what: 'the watch begins again', land: from, who: leader.id, many: food.orders.watch.knights, why });
 }
 // A few knights stand in the empty towers in the south. No caravan goes there, and they take no toll.
+// Rule: orders 17.
 export function watch(food, luck, tell) {
   const { orders, folk, year } = food;
   if (!orders.watch) {

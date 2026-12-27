@@ -31,6 +31,7 @@ export function grudge(one, two) {
 // Two lords with an old quarrel also meet halfway, and fight for the villages between them. No town changes its ruler then.
 const OLD_QUARREL = 5;
 
+// Rules: war 1, war 2.
 export function rate(aim) {
   const odds = aim.ratio ** 3 / (1 + aim.ratio ** 3);
   const wish = odds * (1 + 4 * (aim.hate / 10) ** 3) * 0.5 ** (aim.km / 20 / DAYS_THAT_HALVE_THE_WISH) * A_TOWN_ON_THE_WAY ** aim.onTheWay.length;
@@ -39,6 +40,7 @@ export function rate(aim) {
 }
 
 // The towns that somebody can attack, the best one first. "holds" are the places that already obey.
+// Rules: war 3, war 4.
 export function targets(who, holds = []) {
   const seat = seatOf(who);
   const homes = [seat, ...holds, ...towns.filter((town) => protectorOf(town) === who)];

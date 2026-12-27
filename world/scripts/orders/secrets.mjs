@@ -54,6 +54,7 @@ const SECRETS = {
 
 export const firstSecrets = () => Object.keys(SECRETS);
 
+// Rule: orders 18.
 export function secretsYear(food, luck, tell) {
   if (food.year < 3) return;
   food.secrets = food.secrets.filter((name) => {
