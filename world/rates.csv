@@ -37,7 +37,9 @@ Sorenai slaves who die,1,of 15 in a year,15 years in the crevices
 Stones in one school,1000,stones,The orders pay for 300 years. There are about 60 schools
 Village that sends all its houses to war,300,km from its lord,100 fighters from a village of 500
 Village that sends half of its houses to war,600,km from its lord,They walk up to 20 days
-Length of a war,60,days at most,People carry their own food
+Food that a fighter carries,60,days,For the way there and back
+Load of a cart,250,kg,One person pulls it
+"Carts with weapons, tents and tools",1,for 50 fighters,Each army has a caravan
 "Dead in a battle, losers",40,of 100 fighters,
 "Dead in a battle, winners",20,of 100 fighters,
 Prisoners in a battle,5,of 100 of the losers,
