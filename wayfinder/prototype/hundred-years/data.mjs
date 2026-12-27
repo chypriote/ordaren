@@ -18,6 +18,7 @@ for (const line of read('wiki/pages/names-of-people.md').split('## The big names
   if (m) names[region][m[1] === 'Women' ? 'w' : 'm'] = m[2].split(', ');
   else if (region && /^[A-Z][a-z]+, /.test(line)) names[region].w = names[region].m = line.replace('.', '').split(', ');
 }
+for (const r of Object.values(names)) for (const k of ['w', 'm']) r[k] = r[k].filter((n) => n !== 'Orella'); // the name of the house that rules Cadorle
 export const DATA = {
   places: csv('places').map((p) => ({ ...p, pos: pos[p.place] ?? null })),
   villages: csv('villages-of-the-lords'), quarrels: csv('quarrels'), orders: csv('orders'), stats: csv('stats-that-are-not-5'),

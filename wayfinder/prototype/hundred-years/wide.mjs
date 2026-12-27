@@ -23,12 +23,13 @@ export function wide(x) {
   function toMere(r) { const own = [r.cap, ...r.seats]; if (!own.includes('Zommar')) return null; const n = freeLords(); return { to: 'mere', i: 0, duke: n.includes('Coflens') ? 'Coflens' : n.includes('Timpoz') ? 'Timpoz' : null }; }
   function toMedrenne(r) { const e = r.key === 'neresol'; if (e ? ![r.cap, ...r.seats].some((t) => ['Bevvig', 'Girest', 'Mezzau'].includes(t)) : ![r.cap, ...r.seats].includes('Solvano')) return null; return { to: 'medrenne', e, i: 0 }; }
   function abroad(r) {
+    if (Y() < (r.rest ?? 0) || (P[r.cap].gap ?? 0) > 0.33) return false; // the towns are still empty
     const done = (r.gone1 ??= []); const c = [['order', () => vsOrder(r), r.key === 'neresol' ? 0 : 1.2], ['neresol', () => toNeresol(r), r.key === 'mere' ? 1.4 : 0], ['mere', () => toMere(r), r.key === 'neresol' ? 1.5 : 0], ['medrenne', () => toMedrenne(r), r.way === 'clans' || r.key === 'mere' ? 0 : r.key === 'neresol' ? 1 : 0.8]].filter(([k, , w]) => w && !done.includes(k)); if (!c.length) return false;
     let s = rnd() * c.reduce((a, b) => a + b[2], 0); const z = c.find((b) => (s -= b[2]) <= 0) ?? c[0]; done.push(z[0]); const t = z[1](); if (!t) return false; r.trips = (r.trips ?? 0) + 1; r.tripAt = Y(); r.trip = t; t.start = Y(); tripStep(r); return true;
   }
   const over = (r, tier, text, why, cause) => { r.a.say(tier, cause ?? r.reg.cause, text, why); r.trip = null; r.tripAt = Y(); r.next = Math.max(r.next ?? 0, Y() + int(1, 4)); };
   function tripStep(r) {
-    const t = r.trip, { a, q } = r; if (t.i && !due(t, 0.6, 3)) return; t.i++; const K = King(r), n = q.name;
+    const t = r.trip, { a, q } = r; if (t.i && (Y() < (r.rest ?? 0) || !due(t, 0.6, 3))) return; t.i++; const K = King(r), n = q.name;
     if (t.to === 'order') {
       const o = t.o; if (!o.alive) { r.trip = null; return; } const place = t.path[0]; const seat = place === o.seat; const nb = men(o) * (seat ? 0.95 : 0.45); const f = fight(force(r) * 0.6, nb, (seat ? 0.44 : 0.55) + q.courage / 80, true, `the realm of ${r.cap}`, o.n);
       const h = Math.min(0.4, (f.win ? f.dl : f.dw) / men(o)); o.knights = Math.max(12, Math.round(o.knights * (1 - h))); o.foot = Math.round(o.foot * (1 - h)); bleed(r.cap, f.win ? f.dw : f.dl); W.wars++; r.last = Y();
