@@ -102,7 +102,8 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 
 - **It starts early.** Rich children train with [wooden swords](valmor.md) at home, and some go to a [school](the-schools.md). So they are usually better than the child of a farmer, who first holds a weapon in a war.
 - **It never ends.** Skill grows a little each year, without fixed steps. It grows fast at first and slowly later. Each duel teaches something too (proposal).
-- **A late start can be made up for (proposal).** Between a rich child and a farmer's child who come to an order at the same age, the difference is large at 18 and small at 40.
+- **School and orders teach best.** Pupils and knights are young, and they practice each day with one aim. So a farmer's child whom the priests find is better at 18 than a rich child who only trained at home (proposal).
+- **A good teacher makes it faster.** It depends on how well the teacher fights, how clever both are, and how much the pupil wants it or how loyal the teacher is. A teacher helps less when the pupil is nearly as good (proposal).
 - **Without training,** a fighter loses a part of the skill, but never all of it (proposal).
 - **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
 - **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
