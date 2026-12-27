@@ -160,10 +160,31 @@ const MAGIC = {
   'the Tremor walks': (one) => `The ground of Neresol shakes for days, and lava covers villages around ${list([one.land, ...one.between, one.other])}. ${round(one.dead)} people die, and ${list(one.roads)} ${one.roads.length > 1 ? 'are' : 'is'} closed for years. People say that the earth does this. In truth, Domurdom walks from one volcano to another.`,
   'new soil': (one) => `Fifty years ago, lava covered the fields around ${list(one.towns)}. Now it is the best soil of the land, and people come back.`,
 };
+// Some people already carry the name of their town.
+const alone = (name, land) => name.replace(` of ${land}`, '');
+const from = (name, place) => (name.includes(' of ') ? name : `${name} of ${place}`);
+const ruler = ({ realm, land, names }, after = '') => (realm ? `${alone(names.who, land)} of ${realm}` : names.who.endsWith(` of ${land}`) ? names.who : `${names.who}, who rules ${land}${after}`);
+// A lost attack is worth a line when this many people died.
+const MANY = 3000;
+const KINGS = {
+  'a realm grows': (one) => (one.won ? one.big || one.abroad : one.dead > MANY) && `${ruler(one, ',')} ${one.first ? 'wants more than one town, and goes' : 'goes'} to ${one.other}. ${!one.won ? `${round(one.dead)} people die, and ${one.other} stands.` : { bread: `The town is hungry, and the ruler has full stores. ${one.other} obeys for bread.`, opens: `Nobody there wants to die for nothing, and ${one.other} opens the gate.`, duel: `Two people decide it, and ${one.other} obeys.`, siege: `After a long siege, ${one.other} obeys.` }[one.how] ?? `${round(one.dead)} people die, and ${one.other} obeys.`}`,
+  'a crown': (one) => `${from(one.names.who, one.land)} rules ${list(one.towns)}, and takes a crown. The new realm is called ${one.realm}.${one.votes ? ` There are no elections in ${one.land} anymore.` : ''}`,
+  'the crown goes on': (one) => `${one.old}, who ruled ${one.realm}, is dead. ${one.names.who} takes the crown${one.further ? ', and wants to go further' : ''}.`,
+  'the crown is gone': (one) => `${one.realm} is gone after ${one.years > 1 ? `${one.years} years` : 'a year'}, and each town rules itself.${one.votes ? ` ${one.land} elects a mayor again.` : ''}`,
+  'the others unite': (one) => `${list(one.lords)} come together against ${ruler(one)}. ${round(one.dead)} people die at ${one.place}. ${one.won ? `${one.towns.length ? `${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free. ` : ''}${one.falls ? `This time they do not stop at the border, and ${one.names.who} is dead.` : 'Then they all go home.'}` : `${one.names.who} wins, and the others go home.`}`,
+  'towns leave a realm': (one) => one.why === 'hunger' ? `${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} hungry, and ${ruler(one, ',')} sends no bread. ${one.towns.length > 1 ? 'They do' : 'The town does'} not obey anymore.` : one.realm && `First no fighters come to ${one.names.who} of ${one.realm}, then no grain, then no letter. ${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free, and nobody decided it.`,
+  'the sea people burn the rafts': (one) => `The fishing families of ${list(one.lords)} do not want one ruler in every harbour. They burn the rafts and the grain of ${one.realm ? `${one.names.who} of ${one.realm}` : one.names.who}, and row away before the army comes.`,
+  'an order bends the knee': (one) => `${ruler(one, ',')} goes to ${one.place}, against ${one.land}. ${round(one.dead)} people die. ${one.won ? `${one.land} bends the knee, and pays a part of its tolls to the crown.` : 'The army dies far from its bread.'}`,
+  'a realm breaks at a death': (one) => `${one.old}, who ruled ${one.realm ?? `${one.land} and the towns around it`}, is dead, and nobody fears ${one.names.who}, who comes next. ${one.other ? `${from(one.names.holds, one.other)} takes ${list(one.towns)}, so there are two realms now.` : `${list(one.towns)} ${one.towns.length > 1 ? 'go their own way' : 'goes its own way'}.`}`,
+  'the cities choose one leader': (one) => `${{ 'the shaking': 'After the great shaking', 'the hunger': 'Because of the hunger', 'a king': `Because ${one.king} has a crown now` }[one.danger]}, ${list([one.land, ...one.towns])} choose one leader for a time: ${from(one.names.who, one.land)}. ${one.keeps ? `The danger goes, but ${one.names.who} does not give the power back.` : `After two years, ${one.names.who} gives the power back, and people write a law about how long such a time can last.`}`,
+  'a mayor gives towns back': (one) => `${one.land} elects ${one.names.who}, who does not want the wars of ${one.old}. ${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free.`,
+};
 const NAMES = { Issurit: 'The huge beast on legs of glass', Ur: 'The huge beast that eats sound' };
 
+const TELLS = { ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS };
+
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
 
@@ -185,8 +206,8 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
     const hungry = new Set(events.filter(({ what }) => what === 'hunger').map(({ land }) => land));
     const lines = Object.keys(WHERE).map((region) => [region, hungerAsText(region, events)]).filter(([region, text]) => text && isNew(region, year, 5)).map(([, text]) => text);
     for (const { ruler, land, to, tons, region } of events.filter((one) => one.what === 'shares' && one.tons >= 200 && !hungry.has(one.to))) if (isNew(`help ${region}`, year, 15)) lines.push(`${ruled({ ruler, land })} sends ${round(tons)} tons of grain to ${to}, and nobody dies of hunger there.`);
-    for (const event of events) if (PEOPLE[event.what] ?? ORDERS[event.what] ?? MAGIC[event.what]) {
-      const line = (PEOPLE[event.what] ?? ORDERS[event.what] ?? MAGIC[event.what])(event);
+    for (const event of events) if (TELLS[event.what]) {
+      const line = TELLS[event.what](event);
       const years = isSmall(event) ? 15 : SELDOM[event.what];
       if (line && (!years || isNew(isSmall(event) ? 'small seats' : event.what, year, years))) lines.push(line);
     } else if (TOLD[event.what] && (event.what !== 'raid' || (hungry.has(event.land) && event.tons >= 100 && isNew(`raid ${event.region}`, year, 20)))) lines.push(TOLD[event.what](event));

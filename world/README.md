@@ -46,6 +46,7 @@ Each script decides one thing. You need Node.js.
 | `brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |
+| `kings.mjs` | When a lord wants more than one town and takes a crown, and how the others, hunger, distance or a death end the realm |
 | `magic.mjs` | What happens with wizards, schools of magic, old books and rooms, famous swords, and the first new great sword |
 | `beasts.mjs` | When a huge beast walks, what it destroys, who fights it, and when Domurdom goes to a different volcano |
 | `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |

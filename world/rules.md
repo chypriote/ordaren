@@ -169,12 +169,20 @@ How the hunters choose their prey stands in the wiki, on the page [Hunters on th
 
 ## Realms
 
+A realm begins, grows and ends in [kings.mjs](kings.mjs).
+
+- **Who begins.** A brave and very ambitious ruler, not older than about 40, attacks the easiest town. A mayor does it seldom, because the noble families must agree. Nobody does it in the first five years.
+- **Four ways to win a town.** The army fights, two people fight a [duel](#war), a town without hope opens its gate, or a hungry town obeys for bread. The last one is the old way of Estevar: a ruler with full stores sends grain, and the town bends the knee.
+- **A crown.** The ruler takes it when more than a third of the people of the region obey. In Neresol, nearly two thirds are necessary, because the noble families of nearly all cities must say yes. The [name generator](../names/README.md) makes the name of the realm on that day. If the ruler was elected, there are no more elections until the crown is gone. The crown is gone when only a quarter of the people still obey.
+- **A ruler with a crown looks farther,** past the border of the own region, and can force an order to pay a part of its tolls.
+- **When the ruler dies,** the heir goes on, or the realm breaks. It breaks more easily when it is large and when nobody fears the heir. The strongest other town then takes the towns near it.
+- **The cities of Neresol trust nobody for long.** But after a great shaking, in a hunger, or when another region has a king, they can choose one leader for all. This leader gives the power back after two years, or keeps it.
 - **A ruler who unites towns rules long,** and the heir goes further. The realm ends when the others unite against it, when it runs out of something, or when it breaks into two or three parts at a death.
 - **Distance** ([hold.mjs](hold.mjs)). The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
 - **A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its [loyalty](#stats) and its neighbors decide.
 - **A coalition has a will to stay together** ([coalition.mjs](coalition.mjs)). It gets lower with time and with each war, won or lost. It also gets lower with distance: the farther the war is from their own towns, the fewer people want to fight in it. The will decides how many fighters come, and at the end each lord goes home.
-- **A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler.
-- **The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They attack the rafts and the grain of a large realm.
+- **A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler, while the army of the ruler is away. The others wait and see what an heir does, and the count starts again.
+- **The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They burn the rafts and the grain of a large realm.
 - **Other regions.** A strong king of the Mere can force an order to obey, or go east to Neresol. A united Neresol can take Vannot, Lacaten and Vorbort, or go into Medrenne.
 
 ## Knight orders
