@@ -9,6 +9,9 @@ const accepts = (side, enemy) => Math.min(1, 0.09 * side.leader.courage * Math.m
 // About half of the duels end with a death. When less depends on the duel, or on the people in it, nobody stops them.
 const toTheDeath = (champions, forTown) => (forTown ? 0 : 0.15) + 0.15 * champions.filter(({ is }) => is === 'court').length;
 
+// The false squire stands near with a sword too. Only few winners are faster.
+const SQUIRE_IS_FASTER = 0.8;
+
 export function challenge(attacker, defender, luck, forTown = false) {
   if (!attacker.leader || !defender.leader) return null;
   if (!luck.happens(accepts(attacker, defender) * accepts(defender, attacker))) return null;
@@ -20,7 +23,9 @@ export function challenge(attacker, defender, luck, forTown = false) {
   const lost = sides[1 - won];
   // A leader with little loyalty sends the army anyway. It is harder to do this to a leader who fought in person.
   const kept = !luck.happens(0.05 * (10 - lost.leader.loyalty) * (champions[won].is === 'ruler' ? 0.5 : 1));
-  // The winner takes a living sword of the loser.
-  const sword = champions[1 - won].sword.split(' ')[0];
-  return { champions, called: champions.map((one, i) => called(one, sides[i].name)), fight, sword, best: champions[won], winner: sides[won].name, loser: lost.name, kept };
+  // The winner takes a living sword of the loser. A paid knight who gives up keeps it, and after a death, the squire tries to bring it home.
+  const beaten = champions[1 - won];
+  const saved = beaten.squire && (fight.end !== 'dies' || luck.happens(SQUIRE_IS_FASTER));
+  const sword = saved ? '' : beaten.sword.split(' ')[0];
+  return { champions, called: champions.map((one, i) => called(one, sides[i].name)), fight, sword, squire: fight.end === 'dies' && saved ? beaten.squire : '', best: champions[won], winner: sides[won].name, loser: lost.name, kept };
 }

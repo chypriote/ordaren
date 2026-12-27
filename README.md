@@ -27,4 +27,4 @@ The wiki decides what is true today, and `world/` decides how the world changes 
 - Tell only what people can see, visit, pay for or ask about. If nobody in the world knows the reason, leave the reason out.
 - What the text says is true. A wrong belief stands only in a quote, or after "people say".
 - Put a quote on a page that deserves one, not on every page. A person with a trade and a home says it, such as an innkeeper from Mondorm. Do not give the person a name.
-- Some things must never appear there: the true names, the pictures and the facts of the seven huge beasts, the hidden settlements and the clans of the Sorenai, the groves other than Fermafoi and Tornasel, how a great sword is made or dies, the cabal of priests in the schools, and what the stones really do.
+- Some things must never appear there: the true names, the pictures and the facts of the seven huge beasts, the hidden settlements and the clans of the Sorenai, the groves other than Fermafoi and Tornasel, how a great sword is made or dies, the cabal of priests in the schools, who the squire of a paid knight really is, and what the stones really do.

@@ -14,7 +14,7 @@ import { targets } from './target.mjs';
 const places = firstDay('places');
 const bearers = firstDay('people').filter(({ sword }) => sword).map(({ name, group, lives_in, strength, courage, cleverness, sword }) => ({ name, order: group, lives: lives_in, strength: +strength, courage: +courage, cleverness: +cleverness, sword }));
 const price = (what) => +firstDay('prices').find((row) => row.what === what).in_grams_of_astrel;
-const KNIGHT_COSTS = price('Duel by a knight of an order'), SWORD_COSTS = price('Duel by a knight with a living sword');
+const KNIGHT_COSTS = price('Duel by a knight of an order'), SWORD_COSTS = price('Duel by a knight with a living sword and a second knight');
 // A lord does not pay more than this part of all coins for one duel.
 const PAYS = 0.05;
 
@@ -32,7 +32,8 @@ function hired(lord, against, luck) {
   const coins = +(places.find(({ place }) => place === lord)?.coins_in_grams_of_astrel ?? 0) * PAYS;
   if (coins < KNIGHT_COSTS) return null;
   const near = luck.pick(bearers.filter(({ order }) => order !== against.order), ({ lives }) => 1 / (way(lord, lives)?.km || Infinity) ** 2);
-  if (coins >= SWORD_COSTS) return { ...near, is: 'hired', lord, costs: SWORD_COSTS };
+  // An order never sends a living sword with one knight only. The second one is called a squire, but is there to bring the sword home.
+  if (coins >= SWORD_COSTS) return { ...near, is: 'hired', lord, costs: SWORD_COSTS, squire: newName(near.lives, luck) };
   return { name: newName(near.lives, luck), order: near.order, is: 'hired', lord, costs: KNIGHT_COSTS, strength: 8, courage: 7, cleverness: 6, sword: '' };
 }
 
@@ -45,9 +46,9 @@ export function champion(side, against, luck) {
   return (luck.happens(0.5) && hired(side.name, against, luck)) || (court.name === against.name ? courtKnight(side.name, luck, newName(side.name, luck)) : court);
 }
 
-export const called = ({ name, is, lord, order, costs }, side) => {
+export const called = ({ name, is, lord, order, costs, squire }, side) => {
   if (is === 'ruler') return `${name}, who rules ${side},`;
-  if (is === 'hired') return `${name}, a knight of ${order} whom ${lord} pays ${costs.toLocaleString('en')} g of Astrel,`;
+  if (is === 'hired') return `${name}, a knight of ${order} ${squire ? `with the squire ${squire}, ` : ''}whom ${lord} pays ${costs.toLocaleString('en')} g of Astrel,`;
   return is === 'order' ? `${name} of ${order}` : `${name}, a knight of the court of ${side},`;
 };
 
