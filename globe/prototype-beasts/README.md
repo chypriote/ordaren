@@ -5,7 +5,7 @@ A test for the ticket [How do the seven huge beasts look and move?](https://gith
 Run it: `python3 -m http.server 8137` in the folder `globe/`, then open <http://localhost:8137/prototype-beasts/>.
 
 - **The seven:** made with code from Nico's pictures (`beasts.js`). `sdf.js` turns each shape into a mesh with bones. A foot stands still on the ground until its next step.
-- **Chosen by Nico after version 1** (commit e64034c shows all the ways): near, Zurragan shows its shape only in a flash, the land goes grey near Ur, and Amuruma is hot air. From the moon, Zurragan is only flashes, rings run inwards to Ur, and the land bends around Amuruma. After version 2, Nico also chose the sizes: Undamur 150 m high, Zurragan, Issurit, Ur and Domurdom as in version 2, Amuruma half of it. Eolur is a try at 1.5 times.
+- **Chosen by Nico after version 1** (commit e64034c shows all the ways): near, Zurragan shows its shape only in a flash, the land goes grey near Ur, and Amuruma is hot air. From the moon, Zurragan is only flashes, rings run inwards to Ur, and the land bends around Amuruma. After version 2, Nico also chose the sizes: Undamur 150 m high, Zurragan, Issurit, Ur and Domurdom as in version 2, Amuruma half of it. All but Eolur are right in version 3 (commit e226f5f). Eolur has four models to choose from.
 - **The wiki does not give these sizes yet.**
 - **Placeholders, not facts:** the villages, the ground, the clothes, and the places on the globe.
 
