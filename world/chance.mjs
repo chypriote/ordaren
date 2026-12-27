@@ -8,8 +8,14 @@ export function chance(seed) {
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };
   return {
+    next,
     // True in this part of the cases, from 0 to 1.
     happens: (part) => next() < part,
+    // One of the list. The ones with more weight come more often.
+    pick: (list, weight = () => 1) => {
+      let left = next() * list.reduce((all, one) => all + weight(one), 0);
+      return list.find((one) => (left -= weight(one)) < 0) ?? list.at(-1);
+    },
     // A number between the two. Numbers near the middle come more often.
     near: (low, high) => low + (high - low) * (next() + next() + next()) / 3,
   };

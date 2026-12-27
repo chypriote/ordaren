@@ -38,7 +38,7 @@ The orders do not fight in the open. They use money, bribes and small fights.
 | --- | --- | --- |
 | [Belisond](belisond.md) | Luctarond | Ladrashon, the "thief road", takes its caravans |
 | Belisond | [Tessalorn](tessalorn.md) | Their roads end in the same city, [Benarve](benarve.md) |
-| [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren. Its outpost [Rocaud](rocaud.md) has warm beds, so travellers leave Sarshon for Pashon Shon there. At the volcanoes, Luctarond takes the rich toll of Orshon, and Galbrond has only the steep road past [Picendre](picendre.md) |
+| [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren. Its outpost [Rocaud](rocaud.md) has warm beds, so travellers leave Sarshon for Pashon Shon there. Where the two roads become one, both orders want the [guard house](the-roads.md), because it takes the toll of both. Luctarond holds it today. At the volcanoes, Luctarond takes the rich toll of Orshon, and Galbrond has only the steep road past [Picendre](picendre.md) |
 | [Quintavorn](quintavorn.md) | Severast | The second way of Severast took all its caravans |
 | [Nagarast](nagarast.md), Quintavorn | Severast | Their roads end in [Catrovie](catrovie.md), which belongs to Severast. They pay there for water and beds |
 | [Picendre](picendre.md), [Mondorm](mondorm.md) | Their own main strongholds, [Dobeve](dobeve.md) and [Montrem](montrem.md) | All the money goes west |

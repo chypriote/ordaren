@@ -1,10 +1,19 @@
 // node --test world/test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { army, distance } from './army.mjs';
+import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
+import { challenge } from './challenge.mjs';
 import { chance } from './chance.mjs';
+import { coalition } from './coalition.mjs';
+import { duel } from './duel.mjs';
+import { courtKnight, life } from './duelist.mjs';
+import { risk, year } from './hold.mjs';
 import { rate } from './lists.mjs';
+import { way } from './roads.mjs';
+import { siege } from './siege.mjs';
+import { targets } from './target.mjs';
+import { war } from './war.mjs';
 
 const many = Array.from({ length: 1000 }, (_, i) => i + 1);
 const halfway = (one, two) => [one, two].map((name) => army(name, distance(one, two) / 2));
@@ -51,4 +60,106 @@ test('nobody who has fallen leads or fights on', () => {
     }
     if (leader && leader.fate !== 'dies') assert.ok(!sides.some(({ fallen }) => fallen.includes(leader.name)));
   }
+});
+
+test('roads meet at a fork, and nobody walks through a grove', () => {
+  assert.equal(way('Donselva', 'Montrem').km, 410);
+  assert.ok(way('Valmor', 'Attenport').km > 10000);
+  assert.deepEqual(way('Solvano', 'Quires').through, ['Ridouce']);
+  assert.ok(way('Donselva', 'Vassarn').through.every((place) => place !== 'Pluvisem'));
+});
+
+test('the great quarrels of the first day come first', () => {
+  for (const [who, other] of [['Ferrun', 'Foscar'], ['Coflens', 'Narmay'], ['Lirost', 'Graddon'], ['Solvano', 'Ridouce'], ['Severast', 'Passavent']]) assert.equal(targets(who)[0].town, other);
+});
+
+test('nobody attacks what already obeys', () => {
+  const first = targets('Solvano', ['Ridouce', 'Quires']);
+  assert.ok(first.every(({ town }) => !['Solvano', 'Ridouce', 'Quires'].includes(town)));
+  assert.ok(targets('Foscar').every(({ town }) => protectorOf(town) !== 'Foscar'));
+});
+
+test('half of an army lands on an island when it pays, and less when the ruler is already strong', () => {
+  const lands = (holds) => size(arrives('Ferrun', 'Lumera', 900, holds)) / size(army('Ferrun', 900));
+  assert.ok(Math.abs(lands([]) - 0.5) < 0.01);
+  assert.ok(Math.abs(lands(['Tendelo', 'Malfan', 'Valmor']) - 0.3) < 0.01);
+});
+
+test('a siege ends with hunger, a traitor, the harvest or too few people', () => {
+  const ends = (who, place) => many.map((seed) => siege(arrives(who, place, way(who, place).km), defence(place), place, way(who, place).km, chance(seed)));
+  const near = ends('Lirost', 'Graddon');
+  assert.ok(near.every(({ how }) => ['hunger', 'traitor', 'too few'].includes(how)));
+  assert.ok(ends('Solvano', 'Ridouce').filter(({ how }) => how === 'harvest').length > 800);
+});
+
+test('a far town is harder to rule, but not always lost', () => {
+  const held = { km: 300, people: 3000, guard: 90, loyalty: 5, years: 0, byForce: true, wanted: 0 };
+  assert.ok(risk({ ...held, km: 3000 }) > 2 * risk(held));
+  assert.ok(risk({ ...held, byForce: false }) < risk(held));
+  assert.ok(risk({ ...held, wanted: 9 }) > risk(held));
+  const obeys = many.filter((seed) => { const luck = chance(seed); let town = { ...held, km: 3000 }; do town = year(town, luck); while (town.event === 'obeys' && town.years < 10); return town.event === 'obeys'; });
+  assert.ok(obeys.length > 100 && obeys.length < 700, `${obeys.length} of 1,000`);
+});
+
+test('each war makes a coalition smaller, and the far lords leave first', () => {
+  const lords = ['Narmay', 'Lirost', 'Boccalt'];
+  const size = (wars) => Object.values(coalition(lords, 'Coflens', 'Coflens', { wars }).army?.fighters ?? {}).reduce((all, n) => all + n, 0);
+  assert.ok(size(0) > size(1) && size(1) > size(2));
+  const { members } = coalition(lords, 'Coflens', 'Coflens', { wars: 2 });
+  assert.equal(members.find(({ comes }) => comes).lord, 'Narmay');
+});
+
+test('the same seed gives the same war', () => {
+  for (const seed of [1, 2, 3]) assert.deepEqual(war('Lirost', [], chance(seed)), war('Lirost', [], chance(seed)));
+});
+
+test('a beaten army brings a small part of its carts home, and more when more people live', () => {
+  const [comes, waits] = [army('Ferrun', distance('Ferrun', 'Foscar')), defence('Foscar')];
+  const lost = many.map((seed) => battle(comes, waits, chance(seed))).filter(({ loser }) => loser === 'Ferrun');
+  const lives = ({ sides: [side] }) => 1 - side.dead / side.came;
+  for (const end of lost) {
+    assert.equal(end.takes + end.saved, comes.carts);
+    assert.ok(end.saved > 0 && end.saved < comes.carts * 0.4);
+  }
+  const [few, most] = lost.filter(({ ran }) => ran).sort((one, two) => lives(one) - lives(two)).filter((_, i, all) => i === 0 || i === all.length - 1);
+  assert.ok(few.saved < most.saved);
+});
+
+test('the better fighter wins more duels, and somebody always dies when it goes to the death', () => {
+  const good = { name: 'one', strength: 8, courage: 7, cleverness: 6, sword: 'water' }, weak = { name: 'two', strength: 5, courage: 5, cleverness: 5, sword: '' };
+  const ends = many.map((seed) => duel(good, weak, chance(seed)));
+  const won = ends.filter(({ winner }) => winner === 'one').length;
+  assert.ok(won > 700 && won < 990, `${won} of 1,000`);
+  assert.ok(ends.filter(({ end }) => end === 'dies').length < 500);
+  assert.ok(many.every((seed) => duel(good, weak, chance(seed), true).end === 'dies'));
+});
+
+test('two people decide some wars, most of all between equal armies', () => {
+  const asks = (one, two) => many.filter((seed) => challenge(one, two, chance(seed))).length;
+  const [near, other] = halfway('Coflens', 'Narmay');
+  assert.ok(asks(near, other) > 50);
+  assert.ok(asks(near, other) > 3 * asks(army('Solvano', 570), defence('Ridouce')));
+});
+
+test('after a won fight for villages, the winner goes on to the town', () => {
+  const wars = many.slice(0, 200).map((seed) => war('Lirost', [], chance(seed))).filter(({ villages, fight, won }) => villages && fight && won);
+  const goesOn = wars.filter(({ then }) => then).length / wars.length;
+  assert.ok(goesOn > 0.5 && goesOn < 0.95, `${goesOn}`);
+});
+
+test('about half of the duels end with a death, and lords fight, pay a knight of an order or send a knight of the court', () => {
+  const [one, two] = halfway('Coflens', 'Narmay');
+  const duels = [...many, ...many.map((seed) => seed + 1000)].map((seed) => challenge(one, two, chance(seed))).filter(Boolean);
+  const deaths = duels.filter(({ fight }) => fight.end === 'dies').length / duels.length;
+  assert.ok(deaths > 0.4 && deaths < 0.7, `${deaths}`);
+  const kinds = new Set(duels.flatMap(({ champions }) => champions.map(({ is }) => is)));
+  assert.deepEqual([...kinds].sort(), ['court', 'hired', 'ruler']);
+  assert.ok(duels.every(({ champions: [a, b] }) => a.name !== b.name && (!a.order || a.order !== b.order)));
+});
+
+test('a knight who won a duel lives a life that ends, and only some rule a town or join an order', () => {
+  const ends = many.map((seed) => { const luck = chance(seed); return life(courtKnight('Lirost', luck), seed % 3 ? 'villages' : 'Graddon', luck); });
+  const share = (what) => ends.filter(({ story }) => story.some((step) => step.what.includes(what))).length / 1000;
+  assert.ok(ends.every(({ ends: { is } }) => is === 'dead'));
+  for (const what of ['says yes', 'knight of the order', 'the enemy']) assert.ok(share(what) > 0.01 && share(what) < 0.4, `${what}: ${share(what)}`);
 });
