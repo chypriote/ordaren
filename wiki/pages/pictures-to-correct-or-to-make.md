@@ -32,8 +32,16 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 ## To make
 
 ### The special buildings
-- **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land, a school with its round yard, and a harbour of the [Mere](the-mere.md) at low and at high water, with the house of the scale and the horn. The page [Special buildings](special-buildings.md) describes each one.
+- **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land, a school with its round yard, and a harbour of the [Mere](the-mere.md) at low and at high water, with the house of the scale and the horn. Also a mill of Varagne with its pond, and a bridge of a city. The page [Special buildings](special-buildings.md) describes each one.
 - **Where:** on that page.
+
+### The bridge of the kings
+- **What it shows:** the bridge of [Campouvre](campouvre.md): two floors with shops in the arches, knights of stone along the way, the broken legs of a giant king over it, and his head in the river.
+- **Where:** on the page of Campouvre.
+
+### The school of Grassaut
+- **What it shows:** the round shaft in the cliff beside the falls of [Grassaut](grassaut.md), with five galleries of wood, lit windows in the rock, and an altar in white salt at the bottom.
+- **Where:** on the page of Grassaut. It is a secret, so it does not go into the compendium.
 
 ### The buildings of the towns
 - **What it shows:** a town with the building that no other town has. The first ones are the skin hall of [Fierpel](fierpel.md), the last branches of [Tagnova](tagnova.md), the standing wood of [Vassarn](vassarn.md) and the broken kings of [Attenport](attenport.md). The page [Buildings and walls of the towns](buildings-and-walls-of-the-towns.md) describes each one.

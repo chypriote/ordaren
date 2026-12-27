@@ -58,7 +58,7 @@ You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) i
 
 ## Over the rivers
 
-A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur, Girest and [Bevvig](neresol.md#bevvig). The bridge on the road from Falsariva is only wood, and the people of the inn near it repair it. In other places, you look for a ford or wait for the ferry.
+A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur, Girest and [Bevvig](neresol.md#bevvig). The bridge on the road from Falsariva is only wood, and the people of the inn near it repair it. In other places, you look for a ford or wait for the ferry. The bridge of Foscar is so low that no boat goes below it. Each boat must unload there, and the duke takes a toll.
 
 ## The small paths
 
