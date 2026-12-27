@@ -90,6 +90,7 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 
 - Four more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them. The monks of [Tifort](temples-and-monasteries.md#rommola) repair the ropes of the path between [Rocaud](rocaud.md) and [Salpian](salpian.md).
 - One of them goes from [Fincrev](fincrev.md) to [Grassaut](grassaut.md), 1,290 km. Only a few people who carry stones and salt take it.
+- Two hidden paths go from Grassaut through the crevices, one to Permol, 1,680 km, and one to Luscet, 2,340 km. Only the people of Grassaut know them.
 - A small path goes from Donselva over the mountain, at 2,500 m, and then along a river out of the great forest. After 730 km, it meets Rancasson again, and both go down to the crossroad, 200 km farther. The path is a little longer than the road and too steep for carts. But it has a river beside it on most of the way, and two villages in the forest sell food.
 - Two small paths are left of the old salt road. One goes from Bimagro to Porsenza, 1,650 km. The other one goes from there to the ruins of [Sorenamai](sorenamai.md), 1,710 km. Almost nobody takes them.
 - A small path of 800 km goes over the ridges between Maigel and [Vauquet](vauquet.md). Carts go around the ridges, 2,280 km.

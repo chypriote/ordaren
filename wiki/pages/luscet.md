@@ -15,4 +15,4 @@ aliases: ["Luscet"]
 
 *Coat of arms*
 
-Farm city at the north door of the crevices, 86° W, 22.5° N. *Farming and trade.* The road Rancasson comes out of the crevices here, next to the last good soil of the farm valleys. The road leaves the rock through one [gate](buildings-and-walls-of-the-towns.md#work-and-water) with a heavy bar. People farm, keep inns and trade grain for the stones of the miners. Name: from “L’uscita”, then Luscit: the way out of the crevices. Key: `Corvaro`.
+Farm city at the north door of the crevices, 86° W, 22.5° N. *Farming and trade.* The road Rancasson comes out of the crevices here, next to the last good soil of the farm valleys. The road leaves the rock through one [gate](buildings-and-walls-of-the-towns.md#work-and-water) with a heavy bar. People farm, keep inns and trade grain for the stones of the miners. A hidden path goes north-west through the crevices to [Grassaut](grassaut.md), and nobody in the city knows it. Name: from “L’uscita”, then Luscit: the way out of the crevices. Key: `Corvaro`.

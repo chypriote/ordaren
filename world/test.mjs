@@ -79,6 +79,7 @@ test('roads meet at a fork, and nobody walks through a grove', () => {
   assert.ok(way('Valmor', 'Attenport').km > 10000);
   assert.deepEqual(way('Solvano', 'Quires').through, ['Ridouce']);
   assert.ok(way('Donselva', 'Vassarn').through.every((place) => place !== 'Pluvisem'));
+  assert.ok(!way('Fincrev', 'Luscet').through.includes('Grassaut'));
 });
 
 test('the great quarrels of the first day come first', () => {
