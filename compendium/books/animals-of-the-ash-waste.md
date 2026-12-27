@@ -85,7 +85,7 @@ Broad and flat, with a mouth as wide as its body. It swims through the ash and n
 
 *Pale tunneler · As long as a person at most · Regular*
 
-Pale, without eyes, on six legs. It digs round tunnels below the ash.
+Pale, without eyes, on six legs. It digs round tunnels below the ash. There it runs over the ceiling and bites from behind.
 
 - **Sign:** Round tunnels.
 - **What to do:** Leave the tunnel. It bites in the dark.
