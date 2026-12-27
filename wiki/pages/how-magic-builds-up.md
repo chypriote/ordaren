@@ -25,7 +25,7 @@ A beast that smells magic does not always walk to it. It starts to walk only whe
 ## What a beast does when it walks
 
 - **Its way is slow.** It does not walk in a straight line, so it comes only about 10 km nearer in 24 hours. The news arrives before the beast, and people have time to leave.
-- **It becomes fast when something triggers it.** Then it goes straight to its target, and in a fight it moves much faster. An attack triggers it, and so does strong magic very near, such as a living sword that a knight uses. This is one reason for the old rule to bury the swords and let a beast pass.
+- **It becomes fast when something triggers it.** Then it goes straight to its target, and in a fight it moves much faster. An attack triggers it, and so does strong magic very near, such as a living sword that a knight uses. This is one reason for the old rule to bury the swords and let a beast pass. [How the beasts fight](how-the-beasts-fight.md) tells what comes then.
 - **It destroys what is on its way, and eats the stack.** Then the smell is gone.
 - **Then it follows the next strong smell.** If there is none near, it walks to the crevices or to the south, because the smell of magic is there.
 

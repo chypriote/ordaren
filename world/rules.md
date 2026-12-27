@@ -188,15 +188,16 @@ How the hunters choose their prey stands in the wiki, on the page [Hunters on th
 - **Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them.
 - **The walk to the giant.** After hunger, war or sickness, people of the far face walk to the front face to pray to the giant.
 - **They can bring a sickness.** Then Varagne and Tranelle hate each other for years: the trade from west to east stops, or metal becomes much more expensive.
-- **One new faith can begin,** only after a beast has eaten a stack of stones: people who give up magic and throw their stones away. They are right, and do not know it.
+- **Two new faiths can begin.** One comes only after a beast has eaten a stack of stones: people give up magic and throw their stones away. They are right, and do not know it. The other comes only after [Ur](../wiki/pages/ur.md) has lost a leg: people go to the place where the leg lies, because there is no sound at all. They venerate the silence, not the beast.
 - **Dark cults** grow after hunger or a beast.
 
 ## Huge beasts
 
-How a beast smells magic and when it walks stands in the wiki, on the page [How magic builds up](../wiki/pages/how-magic-builds-up.md).
+How a beast smells magic and when it walks stands in the wiki, on the page [How magic builds up](../wiki/pages/how-magic-builds-up.md). What it does in a fight stands on [How the beasts fight](../wiki/pages/how-the-beasts-fight.md).
 
 - **Only two are near enough** to come for a stack: [Issurit](../wiki/pages/issurit.md) and [Ur](../wiki/pages/ur.md). [Domurdom](../wiki/pages/domurdom.md) needs no stack. It walks to a different volcano about once in a hundred years.
 - **It is a slow disaster.** The beast destroys one stronghold and eats the stack, and it does damage for years. Nobody kills it at once: the art of the five ultimates is lost, and it takes generations to learn it again.
+- **An army can make it leave.** When a beast loses one limb, it hides for 20 to 60 years. It comes back with a different limb or a new way to fight. Against Issurit, this costs a large part of a whole army.
 - **What stays:** an empty road, bandits in the ruin, less grain at the Mere, and people who turn from the orders to dukes and warlords.
 
 ## Crime

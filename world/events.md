@@ -1,6 +1,6 @@
 # Kinds of events
 
-What *can* happen in the living world: 117 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](rules.md) say what makes an event likely, and chance decides when it comes.
+What *can* happen in the living world: 118 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](rules.md) say what makes an event likely, and chance decides when it comes.
 
 The themes come from many fantasy books and games, and nothing is copied. [The research](https://github.com/chypriote/ordaren/blob/feature/project-thread-u09g72/wayfinder/research/events-of-the-world.md) names them.
 
@@ -115,6 +115,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | E10 ● | A ruler names the abbot | A monastery with something that the ruler needs | The monks accept, or they open the gate and leave, and the building is worth nothing | Two kinds of abbots, and people who ask which kind this one is | [Mescena](../wiki/pages/temples-and-monasteries.md#the-monasteries) with its full store, or the ferry of Barcom |
 | E11 ★ | The believers rule a town | A monk who was right once, in a hungry year | It works for one generation, or it asks a little more each year | A custom that stays when the faith is gone | A county that lost its lord |
 | E12 ★ | A dark cult grows, and the ground answers | A hungry or frightened time, and people who believe that dark deeds bring beasts that clean the world | A town finds them in time. Or so many die in one place that a real beast turns its way | The cult says that it was right, and it never learns that it was | A village where travellers disappear. The [dark cults](../wiki/pages/faith-and-dark-cults.md#not-a-faith) exist today, but they are few |
+| E13 ★ | A faith of the silence begins | The [Silence](../wiki/pages/ur.md) lost a leg in a fight. Near the leg there is no sound at all, and people come to stand there | It spreads, or the place frightens people and they close the way to it | People who pray without a word, and do not know what the thing in the ground is | Where the leg fell |
 
 ### F. Magic, secrets and old things
 
@@ -139,7 +140,7 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | G1 ★ | Hunger at the Mere | Less grain comes from the west | A good harvest, a war, or people who leave | Stores with double walls | Around the Mere |
 | G2 ● | A sickness walks along the road | Busy inns, a large army, many pilgrims | It burns out, or a town closes its gate in time | It has the name of the town where it did *not* start | The inns of [Orshon](../wiki/pages/the-roads.md) |
 | G3 ★ | The Tremor walks to a different volcano | Chance | Villages under lava | New soil after two generations | [Neresol](../wiki/pages/neresol-the-villages.md) |
-| G4 ★ | A huge beast comes for a stack of stones | One cellar with too many stones | It leaves, somebody leads it away, or a generation learns to kill it | An empty road, a ruin, a warlord | [Torlamp](../wiki/pages/torlamp.md) |
+| G4 ★ | A huge beast comes for a stack of stones | One cellar with too many stones | It leaves, somebody leads it away, it loses a limb and hides for 20 to 60 years, or a generation learns to kill it | An empty road, a ruin, a warlord | [Torlamp](../wiki/pages/torlamp.md) |
 | G5 ● | Life after the disaster is better | Half of the people are dead, and all of the fields are there | Farmers ask for more, and get it. Or a lord ties them to the land by force | A loved time, about which nobody likes to say why it was good | 10 to 30 years after G1, G2 or G3 |
 | G6 ★ | A whole people walks | Lava, hunger, or a stronger people behind it | It takes a land, serves a lord, or dies on the road | One town with two ways to speak | From Neresol, from [Medrenne](../wiki/pages/medrenne-the-clans.md) |
 | G7 ● | A small river moves in the melt season | More water than ever | A village wakes up on the land of the enemy | Two people who both have the right papers for one field | Between the villages of Coflens and Narmay |
