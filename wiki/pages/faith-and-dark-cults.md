@@ -9,18 +9,19 @@ aliases: ["Faith and dark cults", "Molpane", "Rommola", "Pelmora"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-A "school" teaches. A "faith" is religion. Do not mix them, and do not use the word "church". The priests lead the schools, not a faith.
+A "school" teaches. A "faith" is religion. Do not mix them, and do not use the word "church". The priests lead the schools. A faith has [monks and abbots](temples-and-monasteries.md#who-lives-there).
 
 ## The three faiths
 
-Believers say that the giant rules the world and decides the fate of each person. They pray outside, under the sky, and have no buildings. They differ in what a person gives up:
+Believers say that the giant rules the world and decides the fate of each person. They pray outside, under the sky. Only the [temples and monasteries](temples-and-monasteries.md) have buildings, and nobody prays under their roofs. The faiths differ in what a person gives up:
 
 - **Molpane (food).** Twice a year, people eat nothing from the first [dark noon](the-dark-noon.md) to the second one. That is one long day, about four of our days, with only water. Children and ill people eat. The fast is on the day when one half of the year ends and the other starts. On the far face, people never see the dark noon, so for them the day of the fast is a date in the calendar, and few people fast. Everybody knows that the day is special, but nobody knows why.
 - **Rommola (goods).** When something good happens, such as a birth or a rich harvest, a person gives away a thing that they will miss. When somebody dies, the family keeps the house and the tools and gives away the rest. So the very rich seldom choose this faith.
-- **Pelmora (their own body).** People pay before they ask. Before a journey, or when a child is ill, they kneel on sharp stones or walk barefoot for a long day. The pain must not leave a mark, because it is only for the giant.
+- **Pelmora (their own body).** People pay before they ask. Before a journey, or when a child is ill, they kneel on sharp stones or walk barefoot for a long day. In Neresol, they walk over hot stone. The pain must not leave a mark, because it is only for the giant.
 - **The names.** All three hold the old word *molara*, "let it go", the last words of the wizards: molara pan (bread), then Molarpan; roba molara (goods), then Robmolar; pel molara (skin), then Pelmolar. Nobody notices it.
 - **The lost "what".** All three come from the last words of the wizards, "give it up". They meant magic. Nobody in the world knows it.
-- **Pilgrims.** People walk to see the giant, usually near the end of their life, to become clean.
+- **Pilgrims.** People walk to see the giant, usually near the end of their life, to become clean. Some stay in a [monastery](temples-and-monasteries.md) until they die.
+- **Missionaries.** They come from the temples, walk the roads and bring a faith to new villages.
 
 ## Where each faith is at home
 
@@ -29,11 +30,21 @@ The faiths cross borders with the caravans, so they overlap. All three meet arou
 | Faith | Home | Why there |
 | --- | --- | --- |
 | Molpane | The farm land west of the crevices, where the giant stands low | They have grain to give up |
-| Rommola | [Neresol](neresol-the-villages.md), most of all near the volcanoes | Lava takes the houses, so people do not hold on to things |
-| Pelmora | Along the crevices and at the strongholds | The rock is sharp, and people pay before a dangerous journey |
+| Rommola | [Tranelle](tranelle-the-towns-on-the-water.md) | No house is old there. The tide, the worms and the wars take everything, so people do not hold on to things |
+| Pelmora | [Neresol](neresol-the-villages.md), most of all near the volcanoes | People pay the giant first, so that the lava does not come |
 
+- **At the crevices,** Molpane and Rommola mix, because miners, knights and caravans come from both sides.
+- **In Tranelle,** there are also believers of Pelmora in the west, and of Molpane in the south.
 - **The east valleys of Neresol.** The giant never rises there. But each young person sees it on the [first walk](neresol-the-villages.md) to the volcanoes, so the faith lives there too.
 - **The rest of the far face.** Around the great lake, in [Medrenne](medrenne.md) and at the far range, most people have no religion. The giant is a story of travellers. In [Varagne](varagne-the-villages.md), they trust their dead, who help the harvest.
+
+## The three festivals
+
+Each faith has a festival two times a year, around the harvest and the [dark noon](the-dark-noon.md). They are outside, and people without a faith come too. In a town where all three faiths live, such as [Valmor](valmor.md), you see all of them within about a week of long days.
+
+1. **Rommola: the last evening of the harvest.** Everybody who had a good harvest puts a thing in front of the door. Anybody may take it.
+2. **Molpane: after the last dark noon.** The fast is over and the market opens again. In the evening, everybody eats the first bread of the new grain together in the street, with lamps.
+3. **Pelmora: the next morning.** The first caravans leave. People walk with them barefoot for the first part of the way, to pay for a safe journey. In Neresol, people walk over hot stones on that morning.
 
 ## Not a faith
 

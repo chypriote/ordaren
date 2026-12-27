@@ -40,7 +40,7 @@ These are examples, not rules. A place mostly punishes with what it can spare: a
 
 - **The work.** They do what nobody else wants to do. They carry wood out of the forest, or dig clay and mud where the animals of the [Mere](the-mere.md) hunt. They wear [no hat](what-the-ondavan-wear.md#whom-you-see-in-valmor), so everybody sees who is not free.
 - **How long.** People count it in harvests, and there are two in a year.
-- **Escape.** Some try. A person who is caught is often killed. The others become bandits or mercenaries, or start a new life far away. So do many of the banished.
+- **Escape.** Some try. A person who is caught is often killed. The others become bandits or mercenaries, or start a new life far away. So do many of the banished. In a [temple or a monastery](temples-and-monasteries.md#what-power-they-have) they are safe, but only while they stay there.
 - **War prisoners.** A noble goes home for a [ransom](tranelle-the-duchies-and-counties.md). For farmers, it depends on the day. The other lord buys them back, or gives something for them. If not, or if a slave caravan passes first, they go to the mines in the crevices.
 - **Criminals as slaves.** A lord also sells criminals to a slave caravan when the money is worth more than the hands. Bandits whom the knights catch in the crevices go to the mines too.
 

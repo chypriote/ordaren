@@ -57,9 +57,9 @@ County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), fi
 
 **Clothes.** The page [What the Ondavan wear](what-the-ondavan-wear.md#whom-you-see-in-valmor) tells how you recognize rich people, strangers, priests and prisoners.
 
-**Harvest.** In the last five long days of each half of the year, most people of the town help in the fields. Carts from the twelve villages bring grain to the count.
+**Harvest.** In the last five long days of each half of the year, most people of the town help in the fields. Carts from the twelve villages bring grain to the count. On the last evening, everybody who had a good harvest puts a thing in front of the door, and anybody may take it. The whole town does this, although it is a custom of [Rommola](faith-and-dark-cults.md#the-three-festivals).
 
-**The dark noon.** In the next five long days, the market is closed, no caravan leaves, and few people go out.
+**The dark noon.** In the next five long days, the market is closed, no caravan leaves, and few people go out. On the evening after the last dark noon, the market opens again, and everybody eats the first bread of the new grain together in the street, with lamps. The next morning the first caravans leave, and the believers of [Pelmora](faith-and-dark-cults.md#the-three-festivals) walk barefoot with them to the edge of the hollow.
 
 **The dead.** People carry them up out of the hollow and bury them in the burnt woodland. The fields are needed, and the wet ground does not hold a grave. The counts lie below the castle.
 

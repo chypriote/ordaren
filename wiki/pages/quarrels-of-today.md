@@ -56,7 +56,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | Who | Against whom | Why, and what happens |
 | --- | --- | --- |
 | [Solvano](solvano.md) | [Ridouce](ridouce.md), 400 km away | Three roads meet at Ridouce, and Solvano wants the toll. After each harvest it sends hired fighters. Last year they burned two inns, and the people of Ridouce drowned eleven of them in the lake |
-| [Campouvre](campouvre.md) | [Maigel](maigel.md) | The fields around the ruin [Tarras](tarras.md) are good again, and its salted wells are almost sweet. Settlers of both cities went there with weapons. They burn the huts of the others in each dry season |
+| [Campouvre](campouvre.md) | [Maigel](maigel.md) | The fields around the ruin [Tarras](tarras.md) are good again, and its salted wells are almost sweet. Settlers of both cities went there with weapons. They burn the huts of the others in each dry season. The [temple of Molpane](temples-and-monasteries.md#tarras) stands between them |
 | [Permol](permol.md) | [Vauquet](vauquet.md) and Solvano | The ruler of Permol put fighters into the ruin [Vensenc](vensenc.md), on Grancausse, the old road of the kings. They stop each caravan and take a toll. Two groups that came to throw them out did not come back |
 | Benarve | [Luscet](luscet.md) | Robbers live in the ruin [Mespont](mespont.md) and attack the caravans of Benarve, but never those of Luscet. Benarve says that Luscet pays them, and hanged two traders of Luscet for it |
 | [Grassaut](grassaut.md) | Bandits of the crevices | The people leave for the melt floods. Each time they come back, bandits sit in their houses, and they must take their own town again |
