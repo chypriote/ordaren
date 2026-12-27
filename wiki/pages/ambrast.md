@@ -19,6 +19,7 @@ Ambrast guards the northernmost road through the crevices. Its stronghold stands
 - **The knights:** It is dark at the bottom of the crevices, and after rain the streams cover parts of the road. So they lead the few travellers with a lantern, sometimes through the water. They live next to the [Olmiri](olmiri.md), the forest people, and meet them more often than other knights do.
 - **The arms:** A white star with four rays on dark blue. A lantern stands above the helmet, and the cloth is a little torn.
 - **The roads that it guards today:** Rancasson goes from [Donselva](donselva.md) through the north of the crevices to the market town [Luscet](luscet.md). On the other side, it goes around the mountain and down to a crossroad with Nova Shon and Secorshon, and then to the bridge of [Foscar](foscar.md). A small path crosses the mountain and follows a river to the same crossroad. Nobody guards that side.
+- **The half hall:** At Foscar, a wall divides the old [hall of Lirovast](special-buildings.md#hall-of-an-order-in-a-town). Ambrast has one half, and Tessalorn has the other.
 - **Where it comes from:** It was the west part of the order Lirovast. When the order broke 1,000 years ago, Ambrast lost the east part, which is now Tessalorn. Its name comes from Ambra, one of the [Cindeval](the-cindeval.md).
 
 ## More pictures

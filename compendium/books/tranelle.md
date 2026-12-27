@@ -51,7 +51,7 @@ The duchy at the west cliffs. Good ore lies close to the surface here, and miner
 
 ![The arms of Foscar](../pictures/06-the-places/foscar.webp "right small")
 
-The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge.
+The duchy in the burnt land. An old war burned the forest, and the open ground was free for farmers. They work between groups of young trees and burn the old black roots to charcoal. Ferrun needs charcoal too, so the two dukes fight for the last roots. The roads from the strongholds in the north come in over a stone bridge. Four orders have a [hall](the-knights.md#where-they-live) in the city. In one of them, a wall goes through the middle of the room, because the order that built it broke in two. Each half has its own small door.
 
 ### Vosperse
 
@@ -81,7 +81,7 @@ The duchy on the river Vell. The water is slow and brown here, so people could a
 
 The [five heroes](history.md#the-five-heroes) killed their beast here. The town lies in a wide, round hollow like a bowl, and from the edge it looks like a star. The ground around it is wet, so six streets are the only ways in. Every caravan goes down there, and thieves like the crowd. The count and the nobles live apart, behind a stone wall on the west edge. The streets are fullest in the evening, when the market has its lamps.
 
-In the market, statues of the heroes stand around an empty place. Next to them, stairs go down into the dry well, where traders keep their goods cool. Severast has a hall in the west and Nagarast in the south-east. Each one says that the beast fell on its side, and digs for the bones.
+In the market, statues of the heroes stand around an empty place. Next to them, stairs go down into the dry well, where traders keep their goods cool. Severast has a hall in the west and Nagarast in the south-east. Each one says that the beast fell on its side, and digs for the bones. Quintavorn has a hall in the north-east, and digs for nothing.
 
 > "I am Belisa. My brother must be the beast, because he is small."
 > — a child from Valmor
