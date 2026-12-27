@@ -21,7 +21,7 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 
 1. Valdmar of the Solnar and Aldvan of the Brandig love each other. They meet on the wide field that their clans fight for.
 2. Estevar, the youngest child of the duke of [Foscar](foscar.md), is the child of Marvino, the husband of the duke of [Ferrun](ferrun.md). The two dukes fight each other, and neither the duke of Ferrun nor the husband in Foscar knows it.
-3. The count of [Vassarn](vassarn.md) pays a mason to make the stone bridge of Foscar weak.
+3. The count of [Vassarn](vassarn.md) pays a mason to make the stone bridge of Foscar weak. When it falls, his boats can go on (proposal).
 4. Nidoro, the heir of [Timpoz](timpoz.md), warns the [Sorenai](sorenai.md) of [Modorumi](modorumi.md) before each slave hunt.
 5. Cosande, the heir of [Coflens](coflens.md), and Pegora, a younger child of [Narmay](narmay.md), write letters to each other about a peace. Knights of [Galbrond](galbrond.md) carry the letters.
 6. The Nolzolo family ordered the murder in [Zommar](zommar.md) five years ago, not the Venferrun. Then Emberto Nolzolo became mayor.

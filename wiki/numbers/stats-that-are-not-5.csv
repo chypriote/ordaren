@@ -14,7 +14,7 @@ Ferrun,defense,7,It stands on the rim and has the metal
 Ferrun,fame,7,All the world buys its ore
 Foscar,trust in neighbors,3,Quarrels with Ferrun and Vassarn
 Foscar,war training,7,Small wars with Ferrun
-Foscar,welcome to strangers,7,Four trade roads and the bridge
+Foscar,welcome to strangers,7,All roads from the north strongholds come to its bridge
 Foscar,fame,6,It built the stone bridge
 Rialta,trust in neighbors,4,Ferrun does not want a second seller of ore
 Lirost,trust in neighbors,3,Graddon is 270 km away and wants the same farms
@@ -22,8 +22,8 @@ Lirost,war training,6,Small wars with Graddon
 Graddon,trust in neighbors,3,Lirost is 270 km away and wants the same farms
 Graddon,war training,6,Small wars with Lirost
 Graddon,defense,6,It stands high on the lava steps
-Vassarn,welcome to strangers,7,It lives from travellers
-Vassarn,hope,4,The bridge of Foscar took its travellers
+Vassarn,welcome to strangers,7,Two roads and the boats meet here
+Vassarn,hope,4,The duke of Foscar takes a toll from each boat
 Valmor,welcome to strangers,8,All caravans go through the town
 Valmor,fame,7,The heroes killed the beast here
 Valmor,defense,4,"The town has no wall, only wet ground"

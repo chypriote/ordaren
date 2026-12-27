@@ -20,7 +20,7 @@ These quarrels exist on [the first day](the-first-day.md). Each one has a cause 
 | [Ferrun](ferrun.md) | [Foscar](foscar.md) | The last roots that make charcoal, and the ore of [Rialta](rialta.md). Since Foscar sells ore too, Ferrun gets less for its own |
 | [Coflens](coflens.md) | [Narmay](narmay.md) | The fields between the Vell and the Lorn. Coflens says that they were a wedding gift about 60 years ago, and Narmay says no. Three wars in twenty years |
 | [Lirost](lirost.md) | [Graddon](graddon.md) | The farms between them, only 270 km apart |
-| [Vassarn](vassarn.md) | Foscar | Travellers had to wait at the ford of Vassarn and pay for inns. Long ago, an earlier duke of Foscar built a stone bridge over the same river, and they go there now |
+| [Vassarn](vassarn.md) | Foscar | The boats from Vassarn cannot pass under the stone bridge of Foscar. They must unload there, and the duke takes a toll from each boat (proposal) |
 | Coflens | [Boccalt](boccalt.md) | The road from Coflens meets the water at [Caldrun](caldrun.md). This harbour is under the protection of Boccalt, 810 km away, and the duke wants it for himself, with the mines up its river |
 | Ferrun | Narmay | Metal for the south goes down the Vell, and each raft pays a toll at [Bostre](bostre.md) |
 | [Valmor](valmor.md) | [Severast](severast.md) | Farmers move to [Nocant](nocant.md), under the walls of the knights. There they owe no service, so the count loses fields and fighters |

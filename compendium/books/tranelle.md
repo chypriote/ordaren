@@ -88,7 +88,7 @@ In the market, statues of the heroes stand around an empty place. Next to them, 
 
 ![The arms of Vassarn](../pictures/06-the-places/vassarn.webp "right small")
 
-A good ford crosses the river Sarn here, but only at low water. Travellers to the crevices wait for it, so the town is mostly inns. Some of the people who waited never left.
+The rapids of the river Sarn end here, at the edge of the [great forest](the-lands.md#the-great-forest). Boats start below them and carry wood, hides and pepper down to [Foscar](#foscar). At high water the harbour is full, and the ford below it is under water. At low water the carts cross the ford, the boats lie on the gravel, and the inns are half empty. Sometimes people come out of the forest with pepper. They want salt and tools for it, and they never take coins.
 
 ### Lirost
 

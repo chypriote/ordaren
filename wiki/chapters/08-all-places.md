@@ -28,7 +28,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Narmay](../pages/narmay.md): Duchy at the river Vell
 - [Tranelle: counties](../pages/tranelle-counties.md)
   - [Valmor](../pages/valmor.md): County
-  - [Vassarn](../pages/vassarn.md): County at the ford of the river Sarn
+  - [Vassarn](../pages/vassarn.md): County below the rapids of the river Sarn
   - [Timpoz](../pages/timpoz.md): County at the red hills
   - [Lirost](../pages/lirost.md): County on the river Lorn
   - [Graddon](../pages/graddon.md): County on the lava steps
