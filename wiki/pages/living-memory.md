@@ -130,7 +130,7 @@ Eight orders guard the dangerous roads, and three of them are rich. Dukes and co
 
 **Protection on the coast.** The nearest lord protects each town. Foscar protects [Selmarc](selmarc.md) and [Malfan](malfan.md), Ferrun protects [Tendelo](tendelo.md), Narmay protects [Bostre](bostre.md), Bonripos protects [Ulonda](ulonda.md), and Boccalt protects [Caldrun](caldrun.md) and [Tagnova](tagnova.md).
 
-**The small towns.** No city rules another town, because the valleys lie weeks apart. So each small town has its own way to rule. One noble family rules [Permol](permol.md), [Cadorle](cadorle.md), [Bangald](bangald.md) and [Gadolz](gadolz.md), like a small kingdom. A few families decide in [Centelay](centelay.md), [Cantermon](cantermon.md) and [Vorbort](vorbort.md). All houses decide together in [Tabui](tabui.md), [Attenport](attenport.md), [Ridouce](ridouce.md), [Quires](quires.md) and [Vannot](vannot.md). [Fierpel](fierpel.md) has no real leader, and [Grassaut](grassaut.md) stands alone.
+**The small towns.** No city rules another town, because the valleys lie weeks apart. So each small town has its own way to rule. One noble family rules [Permol](permol.md), [Cadorle](cadorle.md), [Bangald](bangald.md) and [Gadolz](gadolz.md), like a small kingdom. A few families decide in [Centelay](centelay.md), [Cantermon](cantermon.md) and [Vorbort](vorbort.md). All houses decide together in [Tabui](tabui.md), [Attenport](attenport.md), [Ridouce](ridouce.md), [Quires](quires.md) and [Vannot](vannot.md). [Fierpel](fierpel.md) has no real leader, and [Grassaut](grassaut.md) is a dead town for all of them.
 
 **Who fights whom.** The page [Quarrels of today](quarrels-of-today.md) lists all quarrels and open fights.
 

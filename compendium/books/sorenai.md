@@ -56,7 +56,9 @@ Anybody can find a [stone](stones-and-magic.md). But a Sorenai looks into it and
 
 Before the sea dried, people lived all along its coast. Their harbours still stand in the salt, much older than any other wall in the world. The largest one is Sorenamai, a whole city with stairs that go down to a sea that is gone. Nobody lives there. The Sorenai say that the people who built it were their ancestors, and that the sea will come back.
 
-The knights of [Nagarast](nagarast.md) walk there on their longest patrol.
-
 > "We walked in the middle of the street, and nobody talked."
-> — a guard from Porsenza, about Sorenamai
+> — a woman from Porsenza, about Sorenamai
+
+### Porsenza
+
+A few houses where the grass ends and the Dry Sea starts. It was a harbour once, and the wall still has a ring for boats. Knights of [Nagarast](nagarast.md) lived here, but they left. About fifty people stayed. They farm a little and dig old metal out of the seabed. They have no quarrel with the Sorenai, and people say that the two still meet in Sorenamai to trade.

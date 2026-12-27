@@ -82,4 +82,12 @@ Version 17 (2026-12-27): the Lorn winds. Run `python3 v17.py` once on the files 
 
 Version 18 (2026-12-27): a dry valley west of Valmor, and seven new lines. Run `python3 v18.py` once on the files of version 17. AX in the script holds the line and the height of the valley floor. The script lowers the ground there, in the pictures in `page/t` and in height.png. roads18.json holds the new lines: Ducashon and Vasolson go through the valley, Grancausse follows a stream between Maigel and Campouvre and passes more villages between Zommar and Colsass and between Ridouce and Cantermon, Ducashon goes near the shore between Ferrun and Tendelo, and Brascalon goes on from Picendre to Zommar (number 106). Between Picendre and Lacaten it is only a small path (kind "m"), without inns. The water way on the Lorn goes on from Coflens to Piassut. Colsass gets the color of Luctarond, and Vosperse and the road from Donselva to Bomola lose the color of Ambrast.
 
+Version 19 (2026-12-27): towns, roads, villages and paths together. Run `python3 v19.py` once on the files of version 18 (about 90 seconds). roads19.json holds the new lines: five roads between markets, Rancasson from Donselva to the crossroad with Nova Shon, a small path beside it along the river, the road from Tabui to Durrive, and the three roads of Girest. The script does this, in this order:
+
+- It moves Girest to the place where two large rivers meet, with a bridge. Porsenza and Grassaut lose their roads. Salcassen ends at Bimagro.
+- Where two roads go side by side, both get the same points. `globe.js` then draws each piece only once.
+- It puts the inns and outposts on the new lines.
+- It moves about 650 villages and camps that stood on a road, or had no water, no food or no road near them. Their fields move with them, in the pictures in `page/t`.
+- It makes all footpaths again. Each village takes the easiest way over the land to a road or to a path of its neighbours.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

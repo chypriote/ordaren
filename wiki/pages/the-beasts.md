@@ -72,7 +72,7 @@ Only the most powerful wizards knew the reason, and they kept it jealously. Over
 - The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
 - The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.
 - No Ondavan can make a great sword.
-- The wizards who did not obey had to hide, and the last ones still do.
+- The wizards who did not obey had to hide, and the last ones still do. A whole town still practises magic: [Grassaut](grassaut.md).
 - The magic around the schools faded slowly, so fewer and fewer beasts came, and then none.
 
 **What nobody knows:** A person who collects many old texts can still work out the reason, but no book truly says it.
