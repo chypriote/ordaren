@@ -8,6 +8,7 @@ import { change, isAlive, newPerson } from './people.mjs';
 import { way } from './roads.mjs';
 import { dies } from './seats.mjs';
 import { fights, side } from './knights.mjs';
+import { learn } from './training.mjs';
 
 export const leaderOf = (food, name) => food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.holder];
 export const seatOfOrder = (food, name) => food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.place;
@@ -167,6 +168,7 @@ export function twoLeaders(food, luck, tell, events) {
       continue;
     }
     const fight = duel({ ...first, name: 'first' }, { ...second, name: 'second' }, luck);
+    learn(first, second);
     const [winner, loser] = fight.winner === 'first' ? [first, second] : [second, first];
     const seat = folk.seats.find(({ title }) => title === `Leader of ${order.name}`);
     Object.assign(seat, { holder: winner.id, since: folk.year });

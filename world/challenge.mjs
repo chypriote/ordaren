@@ -16,7 +16,7 @@ export function challenge(attacker, defender, luck, forTown = false) {
   if (!attacker.leader || !defender.leader) return null;
   if (!luck.happens(accepts(attacker, defender) * accepts(defender, attacker))) return null;
   const sides = [attacker, defender];
-  const first = champion(attacker, {}, luck);
+  const first = champion(attacker, { name: defender.leader.name }, luck);
   const champions = [first, champion(defender, first, luck)];
   const fight = duel(...champions, luck, luck.happens(toTheDeath(champions, forTown)));
   const won = champions.findIndex(({ name }) => name === fight.winner);

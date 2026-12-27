@@ -71,3 +71,11 @@ Hired fighters in a caravan,3,for 12 carts,They walk last and keep the fire
 Caravans that a very large animal attacks,20,of 100 on the way through the crevices,"Togerai, Noborai or Narimei. They come to noise"
 Caravans that any animal attacks,90,of 100 on the way through the crevices,"Mostly smaller hunters, such as the Drogg and the Shuname. Fewer on the quiet road Vasolson"
 Attacks on a caravan with knights that kill one person,30,of 100 attacks in the crevices,"The others kill nobody. Without knights, many die"
+Training at home with a wooden sword,1.5,points in a year,"For a beginner, from 0 to 100. Who knows more learns less. Rich children, from about 7"
+Training at a school,3.5,points in a year,"From about 10. Pupils practice each day with one aim"
+Training in an order of knights,4,points in a year,
+Training as a court knight,2.5,points in a year,
+Training as a guard or a brigand,1,points in a year,
+Training by one duel,1,points,
+More training for children under 16,50,of 100,
+Skill that stays without training,60,of 100,"Of the best years. It fades slowly, by 1 point in a year"

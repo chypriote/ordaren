@@ -18,6 +18,7 @@ import { way } from './roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from './target.mjs';
 import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf } from './tolls.mjs';
+import { learn } from './training.mjs';
 import { rule } from './war.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
@@ -128,6 +129,7 @@ function takeRoad(food, order, gives, luck) {
   if (luck.happens(BY_DUEL)) {
     const [one, two] = [order.name, holds].map((name) => luck.pick(bearersOf(food, name)));
     const won = duel({ ...one, name: 'one' }, { ...two, name: 'two' }, luck).winner === 'one';
+    learn(one, two);
     if (won) move(part, holds, order.name);
     return { ...event, won, duel: true, who: one.id, with: two.id };
   }

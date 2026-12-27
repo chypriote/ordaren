@@ -1,5 +1,6 @@
 // Says who comes to a battle: the fighters, leader and stats of a place or an order on the first day, from the lists of the wiki.
 import { firstDay, rate } from './lists.mjs';
+import { firstPeople } from './people.mjs';
 import { PLACE, way } from './roads.mjs';
 
 const places = firstDay('places');
@@ -54,7 +55,8 @@ export function army(name, km) {
     walls: km ? 0 : +(stats.find((row) => row.who === seatOf(name) && row.stat === 'defense')?.value ?? 5),
   };
 }
-const person = ({ name, courage, cleverness, strength, loyalty, sword }) => ({ name, courage: +courage, cleverness: +cleverness, strength: +strength, loyalty: +loyalty, sword });
+const { all } = firstPeople();
+const person = ({ id }) => (({ name, courage, cleverness, strength, loyalty, training, sword }) => ({ name, courage, cleverness, strength, loyalty, training, sword }))(all[id]);
 
 // The rafts belong to the people of the islands. An army that wants to land there finds place for so many of its people.
 const ON_RAFTS = { taken: 0.3, paid: 0.5 };
