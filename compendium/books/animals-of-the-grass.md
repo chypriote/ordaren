@@ -18,7 +18,7 @@ South of the [Mere](the-lands.md#the-dry-grass), the grass reaches your belt and
 
 *Long chaser · 1.5 persons high · Rare*
 
-A narrow body on three long legs. It hunts in the cold deep night, when everything else becomes slow. The run keeps it warm. At dawn it becomes too hot and must stop.
+A narrow body on three long legs, with amber eyes that glow in the dark. It hunts in the cold deep night, when everything else becomes slow. The run keeps it warm. At dawn it becomes too hot and must stop.
 
 - **Sign:** Steps behind you that never stop.
 - **What to do:** Keep warm and keep walking until dawn.
