@@ -5,7 +5,7 @@ subtitle: "The giant decides"
 
 ![A tree alone in the grass at night, below the giant](../pictures/06-the-places/tornasel-postcard.webp "opener")
 
-Most [Ondavan](ondavan.md) believe that the [giant](the-world.md#under-the-giant) rules the world and decides what happens to each person. They pray outside, under the sky, where it can see them. It has no house and no priests. Three ways of faith exist, and one family can follow all three. Each one has a home, but around the [Mere](the-lands.md#the-mere) you meet them all.
+Most [Ondavan](ondavan.md) believe that the [giant](the-world.md#under-the-giant) rules the world and decides what happens to each person. They pray outside, under the sky, where it can see them. No village or town has a house for it. Three ways of faith exist, and one family can follow all three. Each one has a home, but around the [Mere](the-lands.md#the-mere) you meet them all.
 
 > "A house for the giant? How would it look in?"
 > — a ferry woman from Narmay
@@ -22,7 +22,7 @@ Two times in each year, people eat nothing for one long day, from noon to noon. 
 
 *The way of goods*
 
-When something good happens, a person gives away a thing that they will miss. When somebody dies, the family keeps the house and the tools and gives away the rest. Very rich people seldom choose this way. It is strong in [Neresol](neresol.md), where lava can take a house in one night.
+When something good happens, a person gives away a thing that they will miss. When somebody dies, the family keeps the house and the tools and gives away the rest. Very rich people seldom choose this way. It is strong in [Tranelle](tranelle.md), where the tide and the wars take everything, and no house is old.
 
 > "I have his hat. I did not know him well. It is a good hat."
 > — a trader from Coflens
@@ -31,7 +31,48 @@ When something good happens, a person gives away a thing that they will miss. Wh
 
 *The way of the body*
 
-People pay before they ask. Before a journey, or when a child is ill, they walk barefoot for a long day or kneel on sharp stones. The pain must not leave a mark. It is only for the giant, so nobody else should see it. This is the way of the people along the crevices, where the rock is sharp and each journey is dangerous.
+People pay before they ask. Before a journey, or when a child is ill, they walk barefoot for a long day or kneel on sharp stones. The pain must not leave a mark. It is only for the giant, so nobody else should see it. This is the way of [Neresol](neresol.md), most of all near the volcanoes. People there walk over hot stone and pay first, so that the lava does not come.
+
+## Temples and monasteries
+
+Each faith has one large temple and a few monasteries. People pray there in a stone court without a roof, so that the giant sees them. Women and men live there as monks: old pilgrims, people who lost their home, and people who gave up their old life. An abbot leads them, and the temple of the faith sends each new one.
+
+By custom, nobody is taken out of a temple by force. A murderer or a runaway slave is safe there, but only as long as they stay.
+
+### Tarras
+
+*Temple of Molpane, in the west*
+
+It stands in a burned city between [Campouvre](varagne.md#campouvre) and [Maigel](varagne.md#maigel). For long years its wells were full of salt, so only people who came to fast could use the place. A pilgrim from the west sees the giant here for the first time, half of it above the edge of the land.
+
+### Basveldo
+
+*Temple of Pelmora, at the lava*
+
+Its walls are the last houses of a village that the lava reached. Pilgrims walk out on the hot, black ground barefoot, toward the giant, and back again. A person with burnt feet must wait until they are healed, and walk again.
+
+### Sasban
+
+*Temple of Rommola, in the Mere*
+
+A wide, flat rock with the giant almost straight above it. Two times in each long day, the water covers it. Pilgrims leave a thing there that they will miss. The tide takes a part, and anybody may pick up the rest.
+
+> "A lord left his ring there. The next morning, a child sold it to me for a fish."
+> — a rope maker from Selmarc
+
+### Monasteries
+
+They are small, and most stand beside a road. On the island next to [Lumera](towns-of-the-mere.md#lumera), monks of all three faiths share one court and quarrel about who is right. At the ferry between [Lirost](tranelle.md#lirost) and [Graddon](tranelle.md#graddon), monks row everybody, because the two counts do not trust each other. At the lava near [Zommar](neresol.md#zommar), monks watch the slopes all night and warn the villages.
+
+## Three festivals
+
+All three come two times in each year, around the harvest, and everybody may join.
+
+| When | What people do | Faith |
+| --- | --- | --- |
+| The last evening of the harvest | Whoever had a good harvest puts a thing in front of the door. Anybody may take it | Rommola |
+| The evening after the last dark noon | The market opens again. Everybody eats the first new bread together in the street, with lamps | Molpane |
+| The next morning | The first caravans leave, and people walk barefoot with them for a part of the way | Pelmora |
 
 ## On the far side
 
