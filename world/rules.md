@@ -152,6 +152,15 @@ How the hunters choose their prey stands in the wiki, on the page [Hunters on th
 - **A town has two answers.** It leaves the Pascol alone, loses some grain, and the road is safe again after a few years. Or it pays fighters to kill the Levren. Then the road is safe at once, but some years later the Pascol eats much more grain.
 - **In the crevices, noise counts.** More caravans on a road bring more attacks. An order that loses its knights loses more caravans.
 
+## Streets
+
+The wiki says what the [streets](../wiki/pages/how-people-build-their-houses.md#streets) look like on the first day. The same rule counts for each street that comes later.
+
+- **A new street is beaten earth,** also in a rich town.
+- **Stone comes only with a harbour, a bridge or a castle.** It lies on the loading place on firm ground, at the ends of the bridge and in the yard, because heavy loads break the ground there.
+- **Planks** lie where the ground is always wet, as near the [Mere](../wiki/pages/the-mere.md).
+- **Small lava stones** lie on steep streets in Neresol. They cost nothing, and they stop the rain from washing the street away.
+
 ## War
 
 - **The map decides who fights.** Most wars are between neighbors. Nobody passes a town on the way: whoever wants to unite the west has to deal with Ridouce and Quires first.
