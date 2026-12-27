@@ -16,7 +16,7 @@ aliases: ["The eight orders at a glance"]
 | [Belisond](belisond.md) | Rich | [Torlamp](torlamp.md) | None | [Salpian](salpian.md) | Secorshon | #f3e6c4, edge #7a2413 |
 | [Tessalorn](tessalorn.md) | Gets by | [Montrem](montrem.md) | [Mondorm](mondorm.md) | None | Nova Shon, Zengalz | #4a5d6b |
 | [Galbrond](galbrond.md) | Gets by | [Dobeve](dobeve.md) | [Picendre](picendre.md) | [Cambarca](cambarca.md) (outpost) | Sarshon, Brascalon | #00664f |
-| [Quintavorn](quintavorn.md) | Little used | [Passavent](passavent.md) | None | [Bonripos](bonripos.md) | Vasolson | #2450c4 |
+| [Quintavorn](quintavorn.md) | Little used | [Passavent](passavent.md) | None | None | Vasolson | #2450c4 |
 | [Ambrast](ambrast.md) | Little used | [Donselva](donselva.md) | None | [Vosperse](vosperse.md) | Rancasson | #132c56 |
 | [Nagarast](nagarast.md) | Close to collapse | [Soffisal](soffisal.md) | None | [Porsenza](porsenza.md) | Salcassen | #2b2b2b |
 

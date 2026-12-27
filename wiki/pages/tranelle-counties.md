@@ -19,3 +19,4 @@ old: tranelle-counties-and-vetroner-which-is-free
 - [Graddon](graddon.md): County on the lava steps
 - [Boccalt](boccalt.md): County at the edge of the ring hills
 - [Vetroner](vetroner.md): County in the old lava
+- [Bonripos](bonripos.md): County under the pass of the old low range

@@ -17,6 +17,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
   - [Caldrun](../pages/caldrun.md): City at a river mouth on the Mere
   - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
+  - [Firiv](../pages/firiv.md): Town at the south end of the Mere
   - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
@@ -32,6 +33,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Graddon](../pages/graddon.md): County on the lava steps
   - [Boccalt](../pages/boccalt.md): County at the edge of the ring hills
   - [Vetroner](../pages/vetroner.md): County in the old lava
+  - [Bonripos](../pages/bonripos.md): County under the pass of the old low range
 - [Mirova](../pages/mirova-2.md)
   - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
   - [Piassut](../pages/piassut.md): City on the shore of Mirova
@@ -98,7 +100,6 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Nocant](../pages/nocant.md): Settlement of Severast
   - [Catrovie](../pages/catrovie.md): Settlement of Severast
   - [Salpian](../pages/salpian.md): Settlement of Belisond
-  - [Bonripos](../pages/bonripos.md): Settlement of Quintavorn
   - [Vosperse](../pages/vosperse.md): Small fortress of Ambrast
   - [Porsenza](../pages/porsenza.md): Settlement of Nagarast
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices

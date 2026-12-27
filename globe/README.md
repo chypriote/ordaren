@@ -49,4 +49,6 @@ Version 13 (2026-12-26): the families and the arms. Run `python3 v13.py` on the 
 
 Version 14 (2026-12-27): the temples and monasteries of the three faiths. Run `python3 v14.py` once on the files of version 13. It reads the places and their texts from faith.json, adds them as types 'temple' and 'abbey' with the faith in `g`, makes a footpath from the next road or footpath to those that stand away from it, and moves the inn on Salcassen to the crossing with Famashon. globe.js shows them as a diamond. Tarras stays a ruin and gets the diamond too.
 
+Version 15 (2026-12-27): the south of the Mere. Run `python3 v15.py` once on the files of version 14, then `python3 v13.py` and `lords.mjs`. It adds the coastal town Firiv and its road over the old low range, moves Bonripos under the pass and Mescena onto it, and bends Vasolson, Famashon and the wooden road to the two towns. The old line of Vasolson in the valley stays as a footpath.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
