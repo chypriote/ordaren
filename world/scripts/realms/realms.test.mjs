@@ -153,7 +153,7 @@ test('realms 14: after a war against the others, a realm rests for at least thre
 
 // Centuries without hunger have fewer crowns, so this counts them together with the four whole centuries.
 test('realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does', () => {
-  const calm = many.slice(0, 8).map((seed) => alone(seed, 100, (food) => { food.news = []; }, [rulers, kings]));
+  const calm = many.slice(0, 16).map((seed) => alone(seed, 100, (food) => { food.news = []; }, [rulers, kings]));
   const all = [...calm, ...centuries()], crowns = all.filter(({ events }) => events.some(({ what, region }) => what === 'a crown' && region === 'Tranelle')).length;
   assert.ok(crowns > 0 && crowns < all.length / 2, `${crowns} of ${all.length}`);
 });
