@@ -9,7 +9,7 @@ from scipy.ndimage import label
 from scipy.spatial import cKDTree
 import patois
 Z=json.load(open('places.json'));R=Z['roads'];P={p['n']:[p['x'],p['y']] for p in Z['places']}
-NEW={int(k):v for k,v in json.load(open('roads16.json')).items()};QUIET,LORN=NEW.pop(103),NEW.pop(104);OLD={i:R[i]['p'] for i in NEW}
+NEW={int(k):v for k,v in json.load(open('roads16.json')).items()};QUIET,LORN,NORTH=NEW.pop(103),NEW.pop(104),NEW.pop(105);OLD={i:R[i]['p'] for i in NEW}
 dx=lambda a,b:(a[0]-b[0]+540)%360-180
 km=lambda a,b:20000/360*math.hypot(dx(a,b)*math.cos(math.radians((a[1]+b[1])/2)),a[1]-b[1])
 L=lambda p:sum(km(a,b) for a,b in zip(p,p[1:]));r10=lambda x:round(x/10)*10.
@@ -72,6 +72,7 @@ for i,l in job.items():
 print('inns and outposts moved',len(gone))
 # the quiet road from Ruvalda to Zommar goes along the north rivers. Villages have paths to it, but it has no inn
 n=r10(L(QUIET));R.append(dict(n='',o='',k='r',km=n,a='Mirello',b='Palumo',v=[],s=[n],p=QUIET,d='Few travellers take this road along the north rivers. It is longer than the great road, and it has no inn. Smugglers use it, because nobody watches it, and bandits wait there.'));NEW[103]=QUIET
+f=[r10(part(40,P['Tizora'],NORTH[0])),r10(L(NORTH))];VOSP=dict(n='',o='',k='r',km=sum(f),a='Tizora',b='Sombrand',v=['the fork'],s=f,p=NORTH);NEW[105]=NORTH
 # 3. footpaths, on a grid of 8192 cells around the world
 W,H=8192,4096;cell=lambda q:(min(H-1,int((90-q[1])*H/180)),int((q[0]+180)%360*W/360));ll=lambda c:(-180+(c%W+.5)*360/W,90-(c//W+.5)*180/H)
 im=np.asarray(Image.open('../page/height.png')).astype(int);hh=(im[...,0]*256+im[...,1]-4000).astype('f4');wet=np.isin(im[...,2]>>3,(4,5,6)).repeat(4,0).repeat(4,1)
@@ -121,13 +122,13 @@ def start(roads,fp):
     big=dots(r for r in roads);net=big|dots(fp);l,_=label(net,np.ones((3,3)));l=l.astype('i4');k=np.zeros(l.max()+1,bool);k[np.unique(l[big])]=1;k[0]=0;return big,net,k[l]
 at=lambda g,v:(lambda c:bool(g[max(0,c[0]-1):c[0]+2,np.arange(c[1]-1,c[1]+2)%W].any()))(cell(v))
 _,_,g0=start([OLD.get(i,r['p']) for i,r in enumerate(R) if r['k'] in 'rmcf'],Z['fp']);had=[v for v in live if at(g0,v)];del g0
-FARM=[v for v in VIL if v[2]!=0];nf=Near([v[:2] for v in FARM]);moved=Near([q for i,p in OLD.items() for q in thick(p) if newn[i](q)>3]);way=Near([q for r in R for q in thick(r['p'],3)]);G=Near(gone);newall=Near([q for p in NEW.values() for q in thick(p,3)])
+FARM=[v for v in VIL if v[2]!=0];nf=Near([v[:2] for v in FARM]);moved=Near([q for i,p in OLD.items() for q in thick(p) if newn[i](q)>3]);way=Near([q for r in [*R,VOSP] for q in thick(r['p'],3)]);G=Near(gone);newall=Near([q for p in NEW.values() for q in thick(p,3)])
 def drop(p):
     a,b=p[0],p[-1]
     if newall(a)<32 and newall(b)<32: return True
     return any((moved(e)<4 or G(e)<4) and nf(e)>1.5 and places(e)>1.5 and way(e)>3 for e in(a,b))
 fp=[p for p in Z['fp'] if not drop(p)];print('footpaths gone',len(Z['fp'])-len(fp))
-big,net,good=start([r['p'] for r in R if r['k'] in 'rmcf'],fp)
+big,net,good=start([r['p'] for r in [*R,VOSP] if r['k'] in 'rmcf'],fp)
 todo=sorted((way(v),v) for v in had);n=0
 for _,v in todo:
     if at(good,v): continue
@@ -146,6 +147,8 @@ for _,v in todo:
 print('footpaths new',n,'all',len(fp),'cut off',sum(not at(good,v) for v in had));Z['fp']=fp
 # 4. the water way on the Lorn, a road of kind "b". It lies on the river
 n=r10(L(LORN));R.append(dict(n='',o='',k='b',km=n,a='Lirova',b='Corenna',v=[],s=[n],p=LORN))
+# the road to Vosperse leaves the way from Foscar to Selmarc at the last village before the hills
+R.append(VOSP)
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
 def steps(p):
     q=[(round(x*100),round(y*100)) for x,y in p];o=list(q[0])

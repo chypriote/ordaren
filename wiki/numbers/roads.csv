@@ -39,7 +39,8 @@ Grancausse,Girest,Ruvalda,Mezzau,,1000,3000,2500,0,0,5
 Grancausse,Benarve,Campouvre,Maigel,,500,1500,900,0,0,12
 Grancausse,Solvano,Labrig,Ridouce,,800,2000,1500,0,0,5
 Secorshon,Torlamp,Vassarn,,,2000,3500,1500,0,0,8
-Secorshon,Vassarn,Selmarc,Foscar,,1800,4000,2500,0,0,8
+Secorshon,Vassarn,Selmarc,Foscar,,1300,3000,1900,0,0,8
+,Foscar,Vosperse,,,300,500,300,0,0,8
 Nova Shon,Montrem,Vassarn,,,1000,1500,700,0,0,8
 Pashon Shon,Falsariva,Foscar,,,1500,2200,900,0,0,8
 Sarshon,Dobeve,Foscar,,,500,1200,1200,0,0,8
@@ -56,8 +57,8 @@ Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
 Brascalon,Coflens,Picendre,,,500,2000,1500,0,0,10
 Brascalon,Lacaten,Piassut,Timpoz,,600,1200,1000,0,0,30
 ,Foscar,Valmor,,,0,1000,1200,0,0,10
-,Foscar,Rialta,,,200,1500,700,0,0,10
-,Rialta,Malfan,,,0,1200,800,0,0,8
+,Foscar,Rialta,,,400,2000,1000,0,0,10
+,Rialta,Malfan,,,200,1700,1100,0,0,8
 ,Benarve,Solvano,Luscet and Permol,,300,1500,900,0,0,15
 ,Tagnova,Caldrun,,,200,1500,1500,0,0,8
 ,Narmay,Bostre,,,1000,3500,2500,0,0,8
