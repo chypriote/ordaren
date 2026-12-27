@@ -40,6 +40,11 @@ Each script decides one thing. You need Node.js.
 | `seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
 | `court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people.mjs` | Who the people with a name are on the first day, and who a new person is |
+| `tolls.mjs` | Which road the caravans take, and what each order gets and pays in a year |
+| `orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, soldiers and wars |
+| `splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
+| `knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
+| `secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `chance.mjs` | Chance from a seed. The same seed always gives the same history |
 | `roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
@@ -57,7 +62,8 @@ node world/siege.mjs Lirost Graddon          how 1,000 sieges end
 node world/coalition.mjs Coflens Narmay Lirost Boccalt    who comes against Coflens, war after war
 node world/war.mjs Lirost                    five wars that Lirost could start on the first day
 node world/generations.mjs Ferrun            who rules Ferrun in a hundred years, and how life changes each of them
-node world/century.mjs                       a hundred years of harvests, hunger, rulers and their wars
+node world/orders.mjs                        what each order gets and pays, now and with half of the grain
+node world/century.mjs                       a hundred years of harvests, hunger, rulers, orders and their wars
 ```
 
 A battle goes on hour by hour, until one side loses its courage and runs. Seven things count: the number of fighters, their weapons, their training, the leader, the walls, the way that they walked, and how the day goes. Two people with a living sword can meet in a duel, and a brave leader can fall.

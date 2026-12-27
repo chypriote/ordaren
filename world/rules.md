@@ -170,9 +170,18 @@ The script [food.mjs](food.mjs) counts the grain of each town with its villages,
 
 ## Knight orders
 
-- **An order acts early when its money gets less.** It recruits, takes a road by force, opens a new road, or takes a town.
-- **An order takes and holds towns like a realm does:** the [easiest ones](#war) first, and far ones are [harder to rule](#realms).
-- **No order holds a road for always.** It guards parts of several roads, wins and loses them.
+The orders act in [orders.mjs](orders.mjs), begin, break and end in [splits.mjs](splits.mjs), and fight in [knights.mjs](knights.mjs).
+
+- **Money comes from the roads** ([tolls.mjs](tolls.mjs)). Caravans compare the toll, the danger and the walk, and change their road. Less grain from Varagne means less toll. When nobody guards a road, bandits take three times as many carts.
+- **No order holds a road for always.** It guards parts of several roads, wins and loses them. An order takes one guard house at a time, in a small fight or with a duel of two knights, so two orders can stand on one road and share its toll.
+- **An order acts early when its money gets less.** It changes the toll, takes a guard house by force, opens a new way, takes a town, pays bandits to attack the caravans of another order, or sells white stones. The stats of the leader decide which one.
+- **A rich order wants more.** It takes more new knights than the tradition allows, pays soldiers without affinity, or fights another rich order in the open. The winner carries the white stones of the other home, so its stack is much larger.
+- **An order takes and holds towns like a realm does:** the [easiest ones](#war) first, and far ones are [harder to rule](#realms). No order goes for a farm city, because all of them buy their grain there. When an order holds several towns, the lords and the other orders stand together against it.
+- **Poor knights live like farmers,** so a poor order can live for a long time. An order ends when only a few knights are left, or when a richer one takes them in.
+- **An order breaks** when the commanders in the east keep the toll, or when the duel for the seat has no clear end. The new order gets its name from its first leader.
+- **What the leaders hide comes out late, or never:** a famous sword that is dead, and bandits whom the order pays. Then knights leave. A few of them can begin the [watch](../wiki/pages/the-beasts.md#five-orders-keep-the-watch) again.
+- **All orders together** close their roads against a ruler who wants a part of the tolls.
+- **Other secrets of the first day** about roads, wells, coins, slave hunts and grain are in [secrets.mjs](secrets.mjs).
 
 ## Faith
 

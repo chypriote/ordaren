@@ -12,7 +12,7 @@ import { PLACE, way } from './roads.mjs';
 const quarrels = firstDay('quarrels');
 // Nobody knows where the Sorenai live, and the world thinks that Grassaut is dead.
 const HIDDEN = [...Object.values(PLACE).filter(({ t }) => t === 'soren').map(({ n }) => n), 'Grassaut'];
-const towns = firstDay('places').map(({ place }) => place).filter((place) => !HIDDEN.includes(place));
+export const towns = firstDay('places').map(({ place }) => place).filter((place) => !HIDDEN.includes(place));
 
 // They have villages between them, and can fight for these.
 const LORDS = [...new Set(firstDay('villages-of-the-lords').map(({ lord }) => lord)), ...Object.values(CITIES).flat()];
@@ -31,7 +31,7 @@ export function grudge(one, two) {
 // Two lords with an old quarrel also meet halfway, and fight for the villages between them. No town changes its ruler then.
 const OLD_QUARREL = 5;
 
-function rate(aim) {
+export function rate(aim) {
   const odds = aim.ratio ** 3 / (1 + aim.ratio ** 3);
   const wish = odds * (1 + 4 * (aim.hate / 10) ** 3) * 0.5 ** (aim.km / 20 / DAYS_THAT_HALVE_THE_WISH) * A_TOWN_ON_THE_WAY ** aim.onTheWay.length;
   // The last digits differ between computers, and one digit can change a whole century.

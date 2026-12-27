@@ -16,10 +16,12 @@ import { firstPeople, isAlive } from './people.mjs';
 import { court } from './court.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
 import { risk, year } from './hold.mjs';
-import { rate } from './lists.mjs';
+import { CITIES, firstDay, rate } from './lists.mjs';
+import { firstOrders } from './orders.mjs';
 import { way } from './roads.mjs';
 import { siege } from './siege.mjs';
 import { targets } from './target.mjs';
+import { emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
 import { war } from './war.mjs';
 
 const many = Array.from({ length: 1000 }, (_, i) => i + 1);
@@ -334,4 +336,72 @@ test('the world blames an old enemy for a murder', () => {
     return events.filter(({ what, land }) => what === 'a murder' && land === 'Coflens').map((event) => ({ ...event, holder: seatOfTown(folk, 'Coflens').holder }));
   });
   assert.ok(told.length > 5 && told.every(({ blamed, who }) => blamed === 'Narmay' && who === '34'));
+});
+
+test('in the first year, each order gets and pays what the list says', () => {
+  const roads = firstRoads();
+  const gives = tolls(roads);
+  const { all } = firstOrders(roads);
+  for (const row of firstDay('orders')) {
+    const { income, cost } = money(all[row.order], roads, gives);
+    assert.ok(Math.abs(income - row.income_in_a_year) < 1 && Math.abs(cost - row.cost_in_a_year) < 1, row.order);
+  }
+});
+
+test('caravans leave a dear or a dangerous road, and take another one', () => {
+  const carts = (change) => {
+    const roads = firstRoads();
+    const [one, other] = ['Secorshon', 'Nova Shon'].map((name) => roads.find(({ road }) => road === name));
+    Object.assign(one, change);
+    const all = traffic(roads);
+    return [one, other].map((part) => all.get(part).grain);
+  };
+  const usual = carts({});
+  for (const change of [{ toll: 2 }, { holds: {} }, { robbedUntil: 5 }]) {
+    const [less, more] = carts(change);
+    assert.ok(less < usual[0] * 0.8 && more > usual[1], JSON.stringify(change));
+  }
+});
+
+// A century of the orders for each seed, with the events and the state after each year.
+const centuries = [1, 2, 3, 4].map((seed) => {
+  const luck = chance(seed), events = [], states = [];
+  let food = firstFood();
+  for (let i = 0; i < 200; i++) {
+    const end = harvest(food, luck);
+    food = end.food;
+    events.push(...end.events);
+    if (i % 2) states.push(food);
+  }
+  return { events, states };
+});
+
+test('for a hundred years, no toll is taken two times, and each order has a leader and living swords', () => {
+  for (const { states } of centuries) for (const { roads, orders, folk } of states) {
+    const names = Object.keys(orders.all);
+    for (const { holds } of roads) assert.ok(Object.keys(holds).every((name) => names.includes(name)) && Object.values(holds).reduce((sum, share) => sum + share, 0) < 1.001);
+    assert.ok(roads.every((part) => emptyPart(part) <= 1));
+    const bearers = Object.values(folk.all).filter((one) => one.sword);
+    assert.ok(bearers.length <= 122 && bearers.every(({ order }) => names.includes(order)));
+    for (const [name, { knights, coins }] of Object.entries(orders.all)) {
+      assert.equal(folk.seats.filter(({ title }) => title === `Leader of ${name}`).length, 1);
+      assert.ok(knights > 0 && coins >= 0);
+    }
+  }
+});
+
+test('the first years are calm: no order breaks, and no two orders fight in the open', () => {
+  for (const { events } of centuries) {
+    assert.ok(!events.some(({ what, year }) => (what === 'an order breaks' && year < 8) || (what === 'two orders fight' && year <= 12)));
+  }
+});
+
+test('two orders can stand on one road, and no order takes a farm city', () => {
+  assert.ok(centuries.some(({ states }) => states.some(({ roads }) => roads.some(({ holds }) => Object.keys(holds).length > 1))));
+  const farmCities = Object.values(CITIES).flat();
+  assert.ok(centuries.every(({ events }) => events.every(({ what, other }) => what !== 'an order takes a town' || !farmCities.includes(other))));
+});
+
+test('most orders live longer than a century', () => {
+  for (const { states } of centuries) assert.ok(Object.keys(states.at(-1).orders.all).length >= 6);
 });

@@ -1,4 +1,4 @@
-// Tells what happens in a hundred years, year by year: hunger, wars for grain, and the people who rule.
+// Tells what happens in a hundred years, year by year: hunger, wars for grain, the people who rule, and the orders of knights.
 //
 //   node world/century.mjs       a hundred years
 //   node world/century.mjs 40    the same, from another seed
@@ -75,8 +75,43 @@ const PEOPLE = {
   'the bearers duel': (one) => one.dead.length > 0 && `${one.names.before}, who led ${one.land}, is dead. The best knights duel for the seat, and one of them dies. ${one.names.who} leads the order now.`,
   'an election': (one) => one.close && one.again === false && `${one.names.who} becomes the mayor of ${one.land}, with only a few more votes.`,
 };
+// "Luctarond takes a guard house on Ducashon"
+const onRoad = ({ road, house }) => (house ? 'the guard house where Sarshon and Pashon Shon meet' : road);
+// Small fights at the guard houses happen all the time. The chronicle tells only of the busy roads.
+const BUSY = 15000;
+const ORDERS = {
+  'an order takes a road': (one) => one.won && (one.house || one.brings > BUSY) && `${one.empty ? `Nobody guards a part of ${one.road} anymore, so ${one.land} puts knights there and takes the toll.` : `${one.land} takes ${one.house ? onRoad(one) : `a guard house on ${one.road}`} from ${one.other}, and its part of the toll. ${one.duel ? `Two knights decide it: ${one.names.who} beats ${one.names.with}.` : 'It is a small fight, and both orders say that there was none.'}`}`,
+  'two orders fight': (one) => `${one.land} and ${one.other} fight in the open. ${round(one.dead[one.land] + one.dead[one.other])} knights and soldiers die. ${one.winner} wins${one.road ? `, takes ${one.house ? onRoad(one) : `guard houses on ${one.road}`},` : ''} and carries home the white stones of ${one.beaten}. Few caravans go through the crevices in this year.`,
+  'an order takes a town': (one) => one.won && `The knights of ${one.land} take ${one.other}, ${round(one.km)} km from their nearest house. ${one.opens ? 'The town opens the gate, because it is tired of bandits.' : `${round(one.dead[one.land] + one.dead[one.other])} people die.`}${one.first ? ' For the first time, an order rules a town of others.' : ''}`,
+  'towns are free again': (one) => (one.together ? `The lords and the other orders stand together against ${one.land}, because it holds too many towns. ${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free again.` : `${list(one.towns)} ${one.towns.length > 1 ? 'throw' : 'throws'} the knights of ${one.land} out.`),
+  'a new way': (one) => `${one.land} opens a new way from ${one.from} through the crevices to ${one.to}. It is safe, and the toll is low, so caravans leave ${one.road}${one.other ? `, and ${one.other} gets less` : ''}.`,
+  'foot soldiers': (one) => `${one.land} gives spears to ${round(one.many)} people without affinity, and calls them soldiers of the order.${one.against ? ` ${one.against} says that this is the end of what a knight is.` : ''}`,
+  'the tradition is broken': (one) => `${one.names.who}, who leads ${one.land}, takes more than two new knights at each dark noon.`,
+  'a stranger joins': (one) => `${one.names.who}, ${one.people === 'Olmiri' ? 'an Olmiri' : 'a Sorenai'}, wakes a sword at the dark noon, and ${one.land} has too few knights to say no. ${one.stays ? 'The order holds together, and others come after this one.' : 'Many knights leave the order on the next day.'}`,
+  'knights leave': (one) => `${one.why === 'a dead sword' ? `The knights of ${one.land} learn that ${one.sword} has been dead for a long time, and that their leaders knew it.` : `The knights of ${one.land} learn that their order pays bandits to attack the caravans of ${one.other}.`} ${round(one.leave)} of them put their swords on the stairs and go.`,
+  'an order breaks': (one) => (one.leaders ? `The two halls of ${one.land} do not come together again. ${one.names.who} goes to ${list(one.places)} with the own knights, and starts a new order, ${one.name}.` : `${list(one.places)} ${one.places.length > 1 ? 'do' : 'does'} not send the toll to the west anymore. ${one.names.who} starts a new order there, ${one.name}, with knights of ${list(one.from)}.${one.early ? ' A letter was found, so they had to start too early, with few people.' : ''}`),
+  'a war between brothers': (one) => `${one.land} sends its knights to the volcanoes, against ${one.other}. ${one.won ? `${one.other} loses, and is gone.` : `The way is long, and ${one.land} loses. ${one.other} stays.`}`,
+  'a plot is found': (one) => `${one.names.holds}, who leads ${one.land}, reads a letter from ${list(one.places)}: ${one.names.who} wants to start an own order. ${one.names.holds} does nothing, and lets ${one.names.who} know it. For years, the friends ask who talked.`,
+  'two leaders': (one) => `The duel for the seat of ${one.land} has no clear end. ${one.names.who} and ${one.names.with} both say that they lead the order. Now there are two halls and two seals, and each knight must choose.`,
+  'one leader again': (one) => `After ${one.years > 1 ? `${one.years} years` : 'a year'} with two leaders, ${one.names.who} beats ${one.names.loser} and leads all of ${one.land}. ${one.leave >= 5 ? 'Knights who chose the other side leave.' : ''}`,
+  'an order is taken in': (one) => `${one.names.who} of ${one.other} asked ${one.land} in secret letters to take in the last ${round(one.knights)} knights. Now ${one.land} does it, and ${one.other} is gone.`,
+  'an order dies': (one) => `The last knights of ${one.land} close the gate of ${one.place}. ${{ teach: 'They go to the schools and teach children.', sell: 'They sell their swords, also the living ones.', leave: 'Each of them goes another way.' }[one.how]} The stronghold stands empty.`,
+  'the watch begins again': (one) => `${one.many} knights leave ${one.land}, because ${one.why}. With ${one.names.who}, they go to the empty towers in the south and begin the watch again. No caravan goes there, and they take no toll. People laugh.`,
+  'the watch grows': (one) => `${one.names.who} has ${one.many} knights in the towers in the south now. After ${one.years} years, nobody laughs anymore, and people call them an order.`,
+  'the watch ends': (one) => one.years > 8 && `After ${one.years} years, the last knight of the watch leaves the towers in the south.`,
+  'false knights': (one) => `People in old armor take the toll in the name of ${one.land}. ${{ hunted: 'The true knights hunt them.', 'taken in': `${one.land} finds out that they guard the road better than its own knights, and takes them in.`, rob: 'They rob the villages, and nobody there opens the door to a knight anymore.' }[one.end]}`,
+  'the council takes the seat': (one) => `After the lost war, the oldest knights of ${one.land} close the hall for ${one.names.before}. ${one.names.who} leads the order now.`,
+  'all roads close': (one) => `${one.names.who} of ${one.land} wants a part of all tolls. All orders close their roads against ${one.land}. They did this last time against the kings of Estevarre.`,
+  'the roads open again': (one) => `The roads to ${one.land} open again after ${one.years > 1 ? `${one.years} years` : 'a year'}. ${{ 'gives in': `${one.names.who} gives in, and gets nothing.`, 'one opens': `${one.other} let caravans through at night for money, so the others could not go on.`, 'a new ruler': 'The new ruler does not want the toll.' }[one.how]}`,
+  'the bridge of Foscar': (one) => (one.falls ? `The stone bridge of Foscar falls into the Sarn. The count of Vassarn paid a mason to make it weak, and soon everybody says it. Now his boats can go on, and the caravans must wait.` : `A mason in Foscar says that ${one.names.who}, the count of Vassarn, paid for weak stones in the bridge. It still stands.`),
+  'the slave hunts': (one) => (one.rules ? `${one.names.who}, who warned the Sorenai before each slave hunt for years, rules Timpoz now. ${one.leave ? 'The hunters must leave the town.' : 'But the hunters have more fighters than the town, and they stay.'}` : `The slave hunters find out who warned the Sorenai before each hunt: ${one.names.who}, the heir of Timpoz, who flees.`),
+  'the poisoned wells': (one) => `Cadorle learns who told the traders of Attenport which wells are poisoned: ${one.names.who}, who was born there and lives in Gadolz.`,
+  'the thin coins': (one) => `Solvano can prove it now: ${one.names.who}, who rules Permol, kept a part of the Venross, and so the coins became thin. ${one.pays ? 'Permol gives some of it back.' : `The people of Permol are afraid of a war, and ${one.names.who} flees.`}`,
+  'the robbers of Mespont': (one) => `The council of Luscet finds out that ${one.names.who} paid the robbers of Mespont.${one.falls ? ` ${one.names.who} loses the gate and flees.` : ''} Benarve wants money for each lost cart.`,
+  'grain at night': (one) => `The villages around Durrive say who brought them grain at night for years: ${one.names.who}, from the family that keeps the grain. ${one.hungry ? 'In this hungry time, nobody dares to punish it.' : 'The mill families are angry, and the farmers are not.'}`,
+};
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'the bearers duel': 15, 'an election': 25, 'a child follows': 10 };
+const SELDOM = { 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 const isSmall = ({ title }) => /^(Keeps|Head)/.test(title ?? '');
 
@@ -98,12 +133,16 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
     const hungry = new Set(events.filter(({ what }) => what === 'hunger').map(({ land }) => land));
     const lines = Object.keys(WHERE).map((region) => [region, hungerAsText(region, events)]).filter(([region, text]) => text && isNew(region, year, 5)).map(([, text]) => text);
     for (const { ruler, land, to, tons, region } of events.filter((one) => one.what === 'shares' && one.tons >= 200 && !hungry.has(one.to))) if (isNew(`help ${region}`, year, 15)) lines.push(`${ruled({ ruler, land })} sends ${round(tons)} tons of grain to ${to}, and nobody dies of hunger there.`);
-    for (const event of events) if (PEOPLE[event.what]) {
-      const line = PEOPLE[event.what](event);
+    for (const event of events) if (PEOPLE[event.what] ?? ORDERS[event.what]) {
+      const line = (PEOPLE[event.what] ?? ORDERS[event.what])(event);
       const years = isSmall(event) ? 15 : SELDOM[event.what];
       if (line && (!years || isNew(isSmall(event) ? 'small seats' : event.what, year, years))) lines.push(line);
     } else if (TOLD[event.what] && (event.what !== 'raid' || (hungry.has(event.land) && event.tons >= 100 && isNew(`raid ${event.region}`, year, 20)))) lines.push(TOLD[event.what](event));
     for (const line of lines) console.log(`${(FIRST_YEAR + year - 1).toLocaleString('en')}: ${line}`);
+    if (year % 20 === 0) {
+      const orders = Object.values(food.orders.all).map(({ name, knights, foot }) => `${name} ${Math.round(knights)}${foot ? ` and ${round(foot)} soldiers` : ''}`);
+      console.log(`  Knights after ${year} years: ${list(orders)}.`);
+    }
     if (year % 10 === 0) {
       const people = Object.keys(WHERE).map((region) => `${round(sum(food.lands.filter((land) => land.region === region), (land) => land.people))} ${WHERE[region]}`);
       console.log(`  After ${year} years: bread at the Mere costs ${food.bread.toFixed(1)} times as much as in 1,041. The fields of Varagne get ${Math.round(Math.min(1, second.supply) * 100)} of 100 stones that they need. People: ${list(people)}.\n`);
