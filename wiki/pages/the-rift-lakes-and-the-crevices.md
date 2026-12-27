@@ -16,4 +16,4 @@ The plates pull apart here, and the ground breaks. Separate lakes lie all over t
 - Hot water rises through the cracks and leaves rare materials on the walls.
 - The magical stones grow here. The orders keep the stones with a white core. The colored stones go west to the fields, and grain comes back.
 - The roads from the [Mere](the-mere.md) to [Varagne](varagne-the-villages.md) cross this land. The knight orders guard them, with strongholds in the highland to the east and small outposts inside.
-- Bandits live along some roads, and big monsters hunt there.
+- Bandits live along some roads, and [large animals](hunters-on-the-roads.md#in-the-crevices-a-group-is-loud) hunt there.

@@ -13,7 +13,7 @@ The animals of Ordaren have three legs, or five arms, or a sail and a hook. Very
 ## Three rules
 
 1. **Do not eat them.** The meat of a plant eater makes you sick, and the meat of a hunter [kills](plants-and-food.md#meat).
-2. **The large ones live alone.** If you see one, it is probably the only one for a day around. Animals of one kind fight each other and meet only once in a year.
+2. **The large ones live alone.** If you see one, it is probably the only one for a day around. Animals of one kind fight each other and meet only once in a year. Their prey is alone too, so in the open land a hunter takes the person who walks alone, and not a group.
 3. **No animal obeys you.** Nobody rides one, and nobody makes one pull a cart. People carry everything themselves.
 
 ## Bodies

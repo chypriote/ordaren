@@ -6,8 +6,8 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 
 | File | What it holds |
 | --- | --- |
-| [Rules](rules.md) | What causes an event, who acts, how wars, realms, orders and faiths grow and end |
-| [Kinds of events](events.md) | The 115 kinds of events that can happen |
+| [Rules](rules.md) | What causes an event, who acts, how wars, realms, orders and faiths grow and end, when animals attack |
+| [Kinds of events](events.md) | The 117 kinds of events that can happen |
 | [Slow changes](slow-changes.md) | Which customs, laws and weapons can change, how fast, and what never comes |
 | [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
 
