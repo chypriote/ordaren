@@ -9,7 +9,7 @@ aliases: ["The five schools"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-Each school is one element, one property of a sword, and one way to fight. They are five branches of one system, not rivals. The houses where priests teach are something else: see [The schools](the-schools.md). Today they survive only as dances and rituals. Old names wore down: Arborun became Arv, Ignarun became Egn, Terradur became Terr, Ferrudan became Ird, and Waturun became Vad.
+Each school is one element, one property of a sword, and one way to fight. They are five branches of one system, not rivals. The houses where priests teach are something else: see [The schools](the-schools.md). Today they survive as dances and rituals. Knights who often duel know [many of the answers](how-a-sword-fight-works.md#what-fighters-know-today) again, but not the circle behind them. Old names wore down: Arborun became Arv, Ignarun became Egn, Terradur became Terr, Ferrudan became Ird, and Waturun became Vad.
 
 ## In this part
 

@@ -9,11 +9,13 @@ aliases: ["Moves from one flow to the next"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
+The strong blow of each school makes the forward move by itself: see [How a sword fight works](how-a-sword-fight-works.md).
+
 - **Wood to Fire:** branching arcs gather and collapse into one committed advance; feints become fuel.
 - **Fire to Earth:** the advance stamps down, exhale settles, blade plants or drags; momentum goes into the ground.
 - **Earth to Metal:** the rooted pivot rises, accumulated mass releases into a single line; weight becomes precision.
 - **Metal to Water:** the still point begins to circle, contact is maintained, the rigid line softens into a curve.
-- **Water to Wood:** circling touches rise and expand, stillness sprouts into branching feints.
+- **Water to Wood:** circling touches rise and expand, stillness sprouts into the branching cut.
 
 **Other moves**
 

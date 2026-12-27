@@ -12,7 +12,7 @@ A great sword is so large that nobody believes that a person can lift it. But it
 
 ## Living swords
 
-A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. Most knights can use only a small part of this. A knight who can do more is famous.
+A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. In a duel, the gift breaks out again and again, and this is what people come to see.
 
 Nobody knows how many are left. Each order says "enough".
 

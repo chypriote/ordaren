@@ -1,0 +1,88 @@
+---
+kind: section
+status: decided
+tags: [great-swords-schools-and-duels]
+aliases: ["How a sword fight works", "Moves of the five schools"]
+---
+
+# How a sword fight works
+
+[Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
+
+Each of the [five schools](the-five-schools.md) has one stance and three moves: a quick blow, a strong blow and a parry. The page of each school describes them.
+
+- **The circle is in the body:** Each strong blow ends in the stance of the next school. The arc of wood falls forward into the low stance of fire. The cut of fire stamps down into the wide stance of earth.
+- **Each strong blow breaks one stance:** the stance of the school that it beats. The reason is in the body, so it also works without magic.
+- **Each parry answers one kind of blow:** the blows of the school that feeds it.
+- **A success never repeats:** After a strong blow that breaks a stance, the fighter stands in the one stance that feeds the enemy. So the fighter must look at the enemy again.
+
+The sword is light, so every move works with one hand. The second hand is a choice (proposal):
+
+- **Fire and earth** put it on the grip for the strong blow, because this blow must go through the blade of the enemy. With one hand, the blow still works, but the enemy can push it aside.
+- **Wood, metal and water** can use it when the blades stay together and the enemy pushes. In their other moves, it would make the reach shorter.
+- **Every stance works with every sword.** The shape of a sword helps the moves of its own school: a wide blade blocks well, and a narrow one thrusts well.
+
+## One exchange
+
+Both fighters choose at the same time, so each one must guess from the stance and the first movement of the other.
+
+| You do | Against a quick blow | Against a strong blow | Against a parry |
+|---|---|---|---|
+| Quick blow | The faster one hits, or the blades meet | You hit first and stop it | It fails, and you get the answer |
+| Strong blow | You are hit before it lands | Both are in danger | It is stopped, but it pushes the enemy and carries you on |
+| Parry | You stop it and answer | You stop it | Nothing happens |
+
+The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in each case.
+
+- **You beat the stance of the enemy:** neither a quick blow nor a parry stops your strong blow.
+- **You feed the stance of the enemy:** the parry of the enemy also answers your strong blow, and you do not move on.
+
+## The strong blow that breaks a stance
+
+| Blow | Breaks | Why the body of the enemy loses |
+|---|---|---|
+| Branching cut (wood) | Earth | The low stance keeps the tip on the ground and the head open. A blow from above has the longer reach, and the heavy blade is too slow to rise. |
+| Grounding stamp (earth) | Water | A long arm is weak at its end. The heavy blade throws the thin one up, and the fighter of water has nothing in front of the body. |
+| Cold point thrust (water) | Fire | Fire runs straight and holds the blade low. One step to the side, and its head and neck are open from above. |
+| Furnace breath (fire) | Metal | Metal owns exactly one line and one distance. The cut takes the line, and the stamp destroys the distance. |
+| Seam thrust (metal) | Wood | The wide arcs of wood leave the armpit of the fighter open. The thrust is a straight line, and a line is shorter than an arc, so it arrives first. |
+
+## The parry that answers one kind of blow
+
+| Blows of | Feed the parry of | Why |
+|---|---|---|
+| Wood | Fire (consuming parry) | A wide arc has much force and arrives late. Fire steps inside and turns that force around. |
+| Fire | Earth (settling block) | Fire needs an enemy who pushes back. The block gives nothing back and holds the blade on the ground. |
+| Earth | Metal (listening parry) | A heavy blow cannot change its way anymore. A small turn of the wrist is enough, and its own weight carries the enemy into the point. |
+| Metal | Water (yielding redirect) | A straight line is easy to lead away for somebody who is already walking around it. |
+| Water | Wood (rooting parry) | Light touches have no force, and they come again and again. Wood only needs one of them to hold on. |
+
+## Surges decide a duel
+
+- **Everybody parries well.** Good fighters stop almost all normal blows, and [full plate](what-fighters-wear.md) stops most of the others. A blow wounds only when it finds a gap.
+- **So people need surges.** A surge goes through a normal parry and through plate. Only a surge for defense stops it. The normal blows build up the [momentum](momentum-economy.md) for it.
+- **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one.
+- **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter (proposal).
+
+## What fighters know today
+
+The dances keep the steps, and the priests forgot what the steps are for. Knights who often duel found many of the answers again, by experience: this blow beats that stance, this parry waits for that blow. They do not know that the answers form a circle.
+
+## Training
+
+- **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
+- **Masters:** Their duels are the longest. Two masters fight for several minutes, with a surge about every ten seconds (proposal). A master loses only about one duel in ten against a beginner.
+- **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap (proposal).
+- **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness (proposal).
+
+## How a duelist breaks the dance
+
+The dancer goes through the circle, blow after blow, as in the school. The duelist parries until the dancer stands in the stance that the school of the duelist beats, and then strikes. The duelist starts in wood. Nobody uses magic.
+
+1. The dancer begins with the branching cut and then the furnace breath. The duelist stands high and parries both. They push the duelist back, but they do not wound.
+2. The furnace breath leaves the dancer in the low stance of earth, with the head open. Wood beats this stance. The branching cut comes down before the heavy blade can rise.
+3. The duelist now stands in fire. The dancer goes on with the grounding stamp, because it is the next step. The duelist parries it.
+4. The dancer now stands in metal, and fire beats metal. The furnace breath takes the line of the point and goes through.
+5. The duelist stands in earth. The dancer goes on with the seam thrust, the duelist parries it, and the dancer comes into water. Earth beats water. The grounding stamp throws the long arm up, and the dancer gives up.
+
+This works in every place of the circle. After each blow that breaks a stance, the duelist already stands in the school that beats the next stance of the dance.
