@@ -1,6 +1,6 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
 Rancasson,Donselva,Luscet,,Ambrast,200,600,300,2,3,20
-Rancasson,Donselva,Vassarn,,,0,1000,500,0,0,10
+Rancasson,Donselva,Foscar,,,0,1000,500,0,0,10
 Nova Shon,Montrem,Benarve,,Tessalorn,1200,1800,800,3,4,20
 Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
 Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
@@ -38,12 +38,12 @@ Grancausse,Bandur,Zommar,Galzot,,2400,4500,3200,0,0,5
 Grancausse,Girest,Ruvalda,Mezzau,,200,1500,1600,0,0,5
 Grancausse,Benarve,Campouvre,Maigel,,500,1500,900,0,0,12
 Grancausse,Solvano,Labrig,Ridouce,,800,2000,1500,0,0,5
-Secorshon,Torlamp,Vassarn,,,2000,3500,1500,0,0,8
-Secorshon,Vassarn,Selmarc,Foscar,,1300,3700,2200,0,0,8
+Secorshon,Torlamp,Foscar,,,3000,5500,2500,0,0,8
+Secorshon,Foscar,Selmarc,,,1300,3700,2200,0,0,8
 ,Foscar,Vosperse,,,300,800,500,0,0,8
 ,Vosperse,Bomola,,,300,800,500,0,0,8
-Nova Shon,Montrem,Vassarn,,,1000,1500,700,0,0,8
-Pashon Shon,Falsariva,Foscar,,,1500,2200,900,0,0,8
+Nova Shon,Montrem,Foscar,,,1000,1500,700,0,0,8
+Pashon Shon,Falsariva,Foscar,,,2500,3800,1600,0,0,8
 Sarshon,Dobeve,Foscar,,,500,1200,1200,0,0,8
 Ducashon,Trepass,Valmor,,,3000,4500,2000,0,0,8
 Ducashon,Nocant,Valmor,,,1800,2800,1500,0,0,8
@@ -97,8 +97,6 @@ Brascalon,Lacaten,Piassut,Timpoz,,300,700,700,0,0,30
 ,Tendelo,The island to the north,,,0,0,300,0,0,5
 ,Bonripos,Ulonda,,,1200,1500,1000,0,0,8
 ,Tagnova,Boccalt,,,300,1200,1200,0,0,8
-Pashon Shon,Falsariva,Vassarn,,,1000,1600,700,0,0,8
-Secorshon,Torlamp,Foscar,,,1000,2000,1000,0,0,8
 Sarshon,Dobeve,Valmor,,,200,500,600,0,0,10
 Famashon,Soffisal,Valmor,,,0,40,100,0,0,30
 Famashon,Soffisal,Ferrun,,,0,40,80,0,0,30
@@ -114,3 +112,6 @@ Grancausse,Mezzau,Galzot,,,1000,2500,1800,0,0,5
 ,Galzot,Ruvalda,,,400,1000,600,0,0,5
 ,Vauquet,Centelay,,,100,500,400,0,0,8
 ,Piassut,Vorbort,,,300,800,600,0,0,15
+,Donselva,Vassarn,The fork of Rancasson,,100,600,400,0,0,10
+,Foscar,Vassarn,The small river in the east,,200,700,500,0,0,8
+,Vassarn,Foscar,The river Sarn,,300,1500,900,0,0,5

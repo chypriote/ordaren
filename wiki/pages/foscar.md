@@ -15,4 +15,4 @@ aliases: ["Foscar"]
 
 *Coat of arms*
 
-Duchy in the burnt woodland, 29.8° W, 11° N. *Farming and charcoal.* The long war burned the forest here, and the open land was free for farmers. People farm between the groups of trees, burn charcoal from the old roots, and trade. The duke pays for the stone bridge over the Sarn, where the roads from the north strongholds come in. He also owns the mines of [Rialta](rialta.md), 540 km to the east. Name: from “Fosse carbone”, then Foscarb: charcoal pits. Key: `Tizora`.
+Duchy in the burnt woodland, 29.8° W, 11° N. *Farming and charcoal.* The long war burned the forest here, and the open land was free for farmers. People farm between the groups of trees, burn charcoal from the old roots, and trade. The duke pays for the stone bridge over the Sarn. All roads from the strongholds between [Donselva](donselva.md) and [Dobeve](dobeve.md) come to this bridge. The boats from [Vassarn](vassarn.md) unload there, because it is too low for them, and pay a toll. He also owns the mines of [Rialta](rialta.md), 540 km to the east. Name: from “Fosse carbone”, then Foscarb: charcoal pits. Key: `Tizora`.

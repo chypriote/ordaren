@@ -9,10 +9,16 @@ aliases: ["Vassarn"]
 
 [Chapter 8: All places](../chapters/08-all-places.md) › [Tranelle: counties](tranelle-counties.md)
 
-*County at the ford of the river Sarn*
+*County below the rapids of the river Sarn*
 
 ![Coat of arms](../pictures/08-all-places/vassarn.webp)
 
 *Coat of arms*
 
-County at the ford of the river Sarn, 31.3° W, 16° N. *Farming and trade.* There is a good ford of the river Sarn here. Travellers had to wait for low water, and some of them stayed. People farm along the river, keep inns and trade with travellers to the crevices. Fewer travellers wait here since [Foscar](foscar.md) has its bridge, and monks give poor people a bed in the empty inn [Levot](temples-and-monasteries.md#rommola). Name: from “Vado Sarn”, then Vadsarn: ford of the Sarn. Key: `Veltra`.
+County below the rapids of the river Sarn, 28.2° W, 24° N, at the edge of the great forest. *Farming and trade.* The rapids of the Sarn end here, so boats can start. Below the rapids is a ford, where the carts from the west cross. A small river to the [Mere](the-mere.md) starts only 20 km to the east. So the roads from three sides and the boats meet here.
+
+People farm along the river, build boats, and send wood, hides and pepper down to [Foscar](foscar.md), 1,020 km. A boat needs about 17 days, and people pull it back up in twice that time. At low water, no boat goes.
+
+The [Olmiri](olmiri.md) of [Pluvisem](pluvisem.md), 290 km to the north, bring pool pepper ([Pepali](pepali.md)). They take salt and metal tools for it, because they use no coins.
+
+The bridge of Foscar is too low for the boats, so they must unload there, and the duke takes a toll. The monks of [Levot](temples-and-monasteries.md#rommola) give poor people a bed in an inn that is empty at low water. Name: from “Vado Sarn”, then Vadsarn: ford of the Sarn. Key: `Veltra`.
