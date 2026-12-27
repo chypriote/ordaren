@@ -397,10 +397,13 @@ test('the first years are calm: no order breaks, and no two orders fight in the 
   }
 });
 
-test('two orders can stand on one road, and no order takes a farm city', () => {
+test('two orders can stand on one road, and only soldiers can take a farm city', () => {
   assert.ok(centuries.some(({ states }) => states.some(({ roads }) => roads.some(({ holds }) => Object.keys(holds).length > 1))));
   const farmCities = Object.values(CITIES).flat();
-  assert.ok(centuries.every(({ events }) => events.every(({ what, other }) => what !== 'an order takes a town' || !farmCities.includes(other))));
+  for (const { events, states } of centuries) for (const { year, land, other, city } of events.filter(({ what }) => what === 'an order takes a town')) {
+    assert.equal(farmCities.includes(other), city);
+    if (city) assert.ok(states[year - 2].orders.all[land].foot >= 200);
+  }
 });
 
 test('orders open ways of their own, and break roads that others guard', () => {

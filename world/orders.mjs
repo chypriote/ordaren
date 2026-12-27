@@ -159,27 +159,35 @@ function openWar(food, order, gives, luck, tell) {
   return true;
 }
 
-// The orders want land and soldiers. When one of them rules a town, the others want the same. No order goes for a farm city, because all of them must buy their grain there.
+// The orders want land and soldiers. When one of them rules a town, the others want the same. All of them must buy their grain in the farm cities, so only a rich order with much infantry dares to attack one. It goes there with nearly everybody.
 const FARTHEST_TOWN = 1600, OPENS_THE_GATE = 0.35, DUES = 4;
+const INFANTRY = 300, DARES = 0.5, ONE_FAMILY_OPENS = 0.1;
+const farmCities = Object.values(CITIES).flat();
 const isOrders = (food, town) => Object.values(food.orders.all).some(({ posts, towns: held }) => posts.includes(town) || held.some((one) => one.town === town));
-function takeTown(food, order, luck) {
-  const farmCities = Object.values(CITIES).flat();
+function takeTown(food, order, luck, city = false) {
+  const share = city ? 0.9 : 0.6;
   const seat = seatOfOrder(food, order.name);
-  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && !farmCities.includes(town) && peopleOf(town) < 4000).map((town) => {
+  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && (city ? farmCities.includes(town) : !farmCities.includes(town) && peopleOf(town) < 4000)).map((town) => {
     const [near] = order.posts.map((post) => ({ post, km: km(post, town) })).sort((one, two) => one.km - two.km);
     if (!near || near.km > FARTHEST_TOWN || near.km === 0) return null;
-    const ratio = compare(side(food, order.name, { share: 0.6, km: near.km, farmers: true }), defence(town));
+    const ratio = compare(side(food, order.name, { share, km: near.km, farmers: true }), defence(town));
     return rateAim({ town, km: near.km, ratio, hate: grudge(order.name, town), onTheWay: [] });
-  }).filter((aim) => aim?.ratio > 0.9);
+  }).filter((aim) => aim?.ratio > (city ? DARES : 0.9));
   if (!aims.length) return null;
   const aim = luck.pick(aims, ({ wish }) => wish ** 2);
-  const opens = luck.happens(OPENS_THE_GATE);
-  const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share: 0.6, km: aim.km, farmers: true }), defence(aim.town), luck);
-  const event = { what: 'an order takes a town', land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead };
+  const opens = luck.happens(city ? ONE_FAMILY_OPENS : OPENS_THE_GATE);
+  const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share, km: aim.km, farmers: true }), defence(aim.town), luck);
+  const event = { what: 'an order takes a town', land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead, city };
+  if (city) {
+    // The farm cities and all other orders remember it, also when it fails.
+    const region = Object.values(CITIES).find((cities) => cities.includes(aim.town));
+    for (const one of [...region.filter((name) => name !== aim.town), ...Object.keys(food.orders.all).filter((name) => name !== order.name)]) feel(food, order.name, one, won ? 3 : 1);
+    feel(food, order.name, aim.town, 5);
+  }
   if (!won) return event;
   event.first = !food.orders.rulesATown;
   food.orders.rulesATown = true;
-  const held = { town: aim.town, dues: peopleOf(aim.town) * DUES, until: food.year + rule(aim, aim.km, luck).years + (opens ? 5 : 0) };
+  const held = { town: aim.town, dues: peopleOf(aim.town) * DUES, until: food.year + rule(aim, aim.km, luck).years + (opens ? 5 : 0), city };
   order.towns.push(held);
   for (const { ruler, name } of food.lands) if (ruler && name !== aim.town && km(name, aim.town) < NEAR) feel(food, order.name, name, 1.5);
   const land = food.lands.find(({ name }) => name === aim.town);
@@ -291,6 +299,7 @@ function acts(food, order, gives, luck, tell) {
     [order.poor && order.first <= order.knights * 1.5 ? 2 : 0, () => { const up = cleverness < 5; for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
     [calm ? 0 : courage / (order.poor ? 1.5 : 3), () => takeRoad(food, order, gives, luck)],
     [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7) * (order.foot ? 3 : 1), () => takeTown(food, order, luck)],
+    [!order.poor && order.coins > order.cost && !calm && order.foot >= INFANTRY ? ambition : 0, () => takeTown(food, order, luck, true)],
     [calm || order.coins < (order.poor ? 3000 : NEW_WAY_COSTS) ? 0 : order.poor ? cleverness / 3 : (ambition + cleverness) / 8, () => newWay(food, order, gives, luck)],
     [order.poor ? Math.max(0, 6 - loyalty) / 2 : 0, () => payBandits(food, order, gives)],
     [calm ? 0 : Math.max(0, 7 - loyalty) / 3, () => breakRoad(food, order, gives, luck)],
@@ -313,11 +322,12 @@ function acts(food, order, gives, luck, tell) {
   }
 }
 
-// A town rises, or is only too far away. When one order holds several towns, the lords and the other orders stand together.
-const TOGETHER = 0.12;
+// A town rises, or is only too far away. When one order holds several towns or a farm city, the lords and the other orders stand together.
+const TOGETHER = 0.12, FOR_A_CITY = 0.15;
 function heldTowns(food, luck, tell) {
   for (const order of Object.values(food.orders.all)) {
-    const all = order.towns.length >= 2 && luck.happens(TOGETHER * (order.towns.length - 1));
+    const city = order.towns.find((one) => one.city)?.town;
+    const all = (city || order.towns.length >= 2) && luck.happens(TOGETHER * (order.towns.length - 1) + (city ? FOR_A_CITY : 0));
     const lost = order.towns.filter(({ until }) => all || food.year >= until);
     if (!lost.length) continue;
     order.towns = order.towns.filter((one) => !lost.includes(one));
@@ -326,7 +336,7 @@ function heldTowns(food, luck, tell) {
       if (land?.holder === order.name) land.holder = null;
     }
     if (all) order.knights *= 0.85;
-    tell({ what: 'towns are free again', land: order.name, towns: lost.map(({ town }) => town), together: all });
+    tell({ what: 'towns are free again', land: order.name, towns: lost.map(({ town }) => town), together: all, city });
   }
 }
 
