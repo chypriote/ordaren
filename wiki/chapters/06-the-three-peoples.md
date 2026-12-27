@@ -30,4 +30,5 @@
 - [How many people live there](../pages/how-many-people-live-there.md)
 - [How the peoples live together](../pages/how-the-peoples-live-together.md)
 - [How people build their houses](../pages/how-people-build-their-houses.md)
+- [The houses of each land](../pages/the-houses-of-each-land.md)
 - [Crime and punishment](../pages/crime-and-punishment.md)

@@ -11,7 +11,7 @@ aliases: ["Tranelle: the coast"]
 
 The coastal towns stand between two worlds. The lords have walls and harbours, and the people of the water have the rafts.
 
-- **Two towns in one.** The upper town stands on firm ground, in stone, with the lord and the store houses. The lower town stands on stilts, [about 12 m high](how-people-build-their-houses.md), with the people who load the rafts.
+- **Two towns in one.** The upper town stands on firm ground, in [stone of the crater rim](the-houses-of-each-land.md#tranelle-the-upper-towns-on-the-coast), with the lord and the store houses. Most of its houses have one or two low floors. The lower town stands on stilts, [about 12 m high](how-people-build-their-houses.md), with the people who load the rafts.
 - **Work at high tide.** Rafts can load only then, by day or by night. So the lower town wakes and sleeps with the tide, and the upper town with the sun.
 - **The mud market.** At low tide, water people and ground people meet on the open mud and trade. When the horn blows, everybody packs and leaves.
 - **One scale, two keepers.** All moneys meet here, and money counts by weight. So each harbour has one public scale, with one keeper from the town and one from the people of the water.

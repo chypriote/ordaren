@@ -9,7 +9,7 @@ aliases: ["Neresol: the cities"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-The cities do not work like the villages. They stand on stable ground, farther from the volcanoes, so people build to stay: lava stone with light plaster, two or three floors and [roofs of tiles](how-people-build-their-houses.md).
+The cities do not work like the villages. They stand on stable ground, farther from the volcanoes, so people build to stay: lava stone with light plaster, two or three floors and [roofs of tiles](how-people-build-their-houses.md). Noble families that want the mayor build higher than each other, up to four floors.
 
 - **Nobles own land.** Around the cities the ground does not change, so the first families kept their fields and became the nobles. Farmers work there and give them a part of the grain. They own no village. But the shared fields of the villages have no border stones, so the nobles set their own stones a little farther each year. The villagers pull them out, and people die for it.
 - **Bourgeois own the trade.** They have the bakeries with their many furnaces, the oil presses, carts, glass and store houses. The nobles have land and old names, and the bourgeois have the money. They need each other and marry each other.

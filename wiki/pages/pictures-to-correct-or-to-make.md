@@ -36,7 +36,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **Where:** on that page.
 
 ### The houses of each land
-- **What it shows:** one normal house of each land, with a person next to it for the size. The page [How people build their houses](how-people-build-their-houses.md) describes each one. A second picture can show a rich house with patterns.
+- **What it shows:** one normal house of each land, with a person next to it for the size. The page [How people build their houses](how-people-build-their-houses.md) describes each one, and [The houses of each land](the-houses-of-each-land.md) has more plans. A second picture can show a rich house with patterns.
 - **Where:** on that page.
 
 ### The coats of Bonripos and Ulonda

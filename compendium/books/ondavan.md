@@ -41,15 +41,18 @@ Each land gives its own kind of house:
 
 | Region | Houses |
 | --- | --- |
-| [Water towns](towns-of-the-mere.md) | Planks and a roof of reeds, on stilts that are 12 m high |
+| [Water towns](towns-of-the-mere.md) | Planks and a low roof of reeds, on stilts that are 12 m high. Always one floor |
 | Around the Mere | Clay bricks and a steep roof of rushes, with the grain below the roof |
-| [Varagne](varagne.md) | Thick walls of pressed earth around a yard |
-| [Neresol](neresol.md) | Low walls of black lava stone and a straw roof. In the cities, light plaster, more floors and tiles |
+| The upper towns of the coast | Brown stone of the crater rim and a roof of rushes, wall to wall |
+| [Varagne](varagne.md) | Thick walls of pressed earth around a yard. In the cities, the yard is behind the house |
+| [Neresol](neresol.md) | Low walls of black lava stone and a flat straw roof. In the cities, light plaster, more floors and tiles |
 | [Medrenne](medrenne.md) | Long houses of logs with grass on the roof, for 25 people |
 | [Mirova](mirova.md) | Pale stone and flat roofs in the towns, and huts of reed mats for the companies |
 | At the [strongholds](the-knights.md#where-they-live) | Grey stone, wall to wall against the wind, with a workshop below |
+| The small towns on thin soil | Stone walls and a roof of stone slabs |
+| The steppe | Tents of skins, which the families pull along on carts |
 
-A poor house has one room. A rich house is larger and has patterns, as on a rich robe. The richest build with cut stone.
+No two houses are the same. People add a side room, a yard wall or a new piece of roof over the years. A poor house has one room. A rich house is larger and has patterns, as on a rich robe. On the water it grows wide, because the stilts carry no second floor. The richest build with cut stone.
 
 ## The four regions
 
