@@ -65,7 +65,9 @@ function marriages(folk, luck, tell, quarrel) {
   for (const one of free) {
     if (one.spouse || !isAlive(one)) continue;
     const other = folk.all[one.promised?.to];
-    if (other && single(folk, other) && luck.happens(KEEPS_A_PROMISE)) {
+    if (other && single(folk, other)) {
+      // Both wait for each other.
+      if (!luck.happens(KEEPS_A_PROMISE)) continue;
       const { why } = one.promised;
       delete one.promised;
       delete other.promised;
@@ -77,7 +79,7 @@ function marriages(folk, luck, tell, quarrel) {
     }
     if (age(folk, one) > 45 || !luck.happens(one.widowed ? MARRIES_AGAIN : MARRIES)) continue;
     // A family with an old enemy sometimes gives a child for a peace.
-    const fits = free.filter((two) => single(folk, two) && two.woman !== one.woman && two.people === one.people && Math.abs(two.born - one.born) <= 10 && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
+    const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && Math.abs(two.born - one.born) <= 10 && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
       && !two.parents.some((id) => one.parents.includes(id)) && !two.parents.includes(one.id) && !one.parents.includes(two.id) && km(one, two) < FARTHEST_WEDDING);
     const two = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => (quarrel(one.group, two.group) >= 4 ? 0.08 : 1) / (100 + km(one, two))) : null;
     if (!two) {
