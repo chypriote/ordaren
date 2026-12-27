@@ -13,7 +13,7 @@ Mostly near face. The giant stands in the east of the sky, but little light reac
 
 - **The one clear sign:** The [Chirine](chirine.md) stops its clicks: something large is near.
 - **Young and eggs:** The [Noborai](noborai.md) lays its eggs in warm pools above the water. The young eat only [Yubine](yubine.md).
-- **Also here:** [Urm](urm.md), [Volcavel](volcavel.md)
+- **Also here:** [Drogg](drogg.md), [Volcavel](volcavel.md)
 
 ## In this part
 
