@@ -94,13 +94,14 @@ function skirmish(food, luck, tell) {
     const own = luck.at('mist', one.name, two.name), far = km(one.place, two.place);
     if (year < Math.max(one.tired, two.tired) || !own.happens(FIGHTS * more(quarrel(food, one.name, two.name), OLD) * less(far, FAR_TO_FIGHT) * (1 + THIRSTY * Math.max(one.dry, two.dry)))) continue;
     const [comes, waits] = one.dry >= two.dry ? [one, two] : [two, one];
+    const armies = [{ who: comes.name, from: comes.place, to: waits.place }];
     const { won, dead } = meet(food, [bandOf(food, comes, far), bandOf(food, waits, 0)], clans, own.at('fight'), SKIRMISH);
     const [winner, loser] = won ? [comes, waits] : [waits, comes], takes = loser.gets * TAKES;
     loser.gets -= takes;
     winner.gets += takes;
     one.tired = two.tired = year + REST;
     feel(food, one.name, two.name, 0.5);
-    tell({ what: 'two clans fight for water', land: comes.name, other: waits.name, won, thirsty: comes.dry > 0.2, dead: sum(Object.values(dead), (n) => n), who: leaderOf(food, winner.name)?.id });
+    tell({ what: 'two clans fight for water', armies, land: comes.name, other: waits.name, won, thirsty: comes.dry > 0.2, dead: sum(Object.values(dead), (n) => n), who: leaderOf(food, winner.name)?.id });
   }
 }
 
@@ -126,6 +127,7 @@ function toMirova(food, luck, tell) {
     const side = bandOf(food, goes, far, { fighters: { farmers: Math.round((goes.people + (there?.people ?? 0) * HELPS) * ALL_FIGHT) }, loyalty: 9, hope: 8 });
     const { won, dead } = meet(food, [side, company(other, own.near(...AT_THE_WELL))], [], own.at('fight'));
     const all = walk + dead[clan.name];
+    const armies = [{ who: clan === others ? 'A clan' : clan.name, from: clan.place, to: MIROVA }];
     clan.people -= all;
     if (won) {
       if (clan === others) { others.people -= goes.people - dead[clan.name]; if (there) { there.people += (goes.people - dead[clan.name]) / 2; there.gets += goes.people / 2 * A_SHORE; } }
@@ -133,7 +135,7 @@ function toMirova(food, luck, tell) {
     }
     clan.dry *= 0.5;
     drySea.known *= 1.05;
-    tell({ what: 'a clan walks to Mirova', land: clan === others ? 'A clan' : clan.name, other: other.name, won, dead: Math.round(all), who: leaderOf(food, clan.name)?.id });
+    tell({ what: 'a clan walks to Mirova', armies, land: clan === others ? 'A clan' : clan.name, other: other.name, won, dead: Math.round(all), who: leaderOf(food, clan.name)?.id });
   }
 }
 
@@ -154,7 +156,8 @@ function allTogether(food, luck, tell) {
   land.people -= dead.Mirova * 0.3;
   // The north knows now how many they are. After a won battle, few hunters dare to go south. After a lost one, all of them know the way.
   if (won) { drySea.shore = food.year; others.gets += people * A_SHORE; food.mines.caught *= FEARED; } else { food.mines.caught *= SECRET; drySea.known *= SECRET; }
-  tell({ what: 'all clans come out', land: 'Modorumi', who: lead?.id, won, came: Math.round(people * FIGHTERS), dead: dead[OTHERS] + dead.Mirova });
+  const armies = [{ who: OTHERS, from: others.place, to: MIROVA }, { who: 'Timpoz', from: 'Timpoz', to: MIROVA }];
+  tell({ what: 'all clans come out', armies, land: 'Modorumi', who: lead?.id, won, came: Math.round(people * FIGHTERS), dead: dead[OTHERS] + dead.Mirova });
 }
 
 // The more hunters go south, the sooner one of them sees salt that is too clean. After each hunt, the Doloneshi move the marks.
@@ -180,7 +183,7 @@ function found(food, luck, tell) {
     mines.sorenai += taken;
     clan.lost = taken > 20 ? year : clan.lost;
     if (!won) clan.gets *= 0.9;
-    tell({ what: 'hunters find a hidden place', land: clan.name, fights, won, dead: Math.round(dead), taken: Math.round(taken), who: leader?.id });
+    tell({ what: 'hunters find a hidden place', armies: [{ who: 'the slave hunters', from: 'Timpoz', to: clan.place }], land: clan.name, fights, won, dead: Math.round(dead), taken: Math.round(taken), who: leader?.id });
   }
 }
 

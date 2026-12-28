@@ -16,7 +16,7 @@ import { passes } from './passes.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
-import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
+import { bearersOf, councilActs, endings, falseKnights, leaderOf, marchOf, plots, startOf, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
 import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
@@ -151,9 +151,10 @@ function takeRoad(food, order, gives, luck) {
     if (won) move(part, holds, order.name);
     return { ...event, won, duel: true, who: one.id, with: two.id };
   }
+  const armies = marchOf(food, part.from, order.name, holds);
   const { won, dead } = fights(food, side(food, order.name, { share: SMALL }), side(food, holds, { share: SMALL }), luck);
   if (won) move(part, holds, order.name);
-  return { ...event, won, dead };
+  return { ...event, armies, won, dead };
 }
 
 // Two rich orders fight in the open. The winner takes most of the best road that it can reach, and all white stones of the main stronghold.
@@ -167,6 +168,8 @@ function openWar(food, order, gives, luck, tell) {
   const far = Math.min(2000, reach(order, seatOfOrder(food, enemy.name)));
   const [comes, waits] = [side(food, order.name, { share: 0.7, km: far / 2 }), side(food, enemy.name, { share: 0.7, km: far / 2 })];
   if (!luck.happens(more(compare(comes, waits), DARES_A_WAR, 10))) return null;
+  // The two armies meet halfway.
+  const armies = [...marchOf(food, seatOfOrder(food, enemy.name), order.name), ...marchOf(food, startOf(food, order.name, seatOfOrder(food, enemy.name)), enemy.name)];
   const { won, dead } = fights(food, comes, waits, luck);
   const [winner, loser] = won ? [order, enemy] : [enemy, order];
   const worth = (part) => gives.get(part.id) * part.holds[loser.name] * less(reach(winner, part.from), NEAR, 8);
@@ -177,7 +180,7 @@ function openWar(food, order, gives, luck, tell) {
   for (const one of [order, enemy]) one.tired = food.year + REST;
   feel(food, order.name, enemy.name, 1);
   food.passes *= 0.75;
-  tell({ what: 'two orders fight', land: order.name, other: enemy.name, winner: winner.name, beaten: loser.name, ...(best && about(best)), dead, white: winner.white, who: leaderOf(food, winner.name)?.id });
+  tell({ what: 'two orders fight', armies, meets: true, land: order.name, other: enemy.name, winner: winner.name, beaten: loser.name, ...(best && about(best)), dead, white: winner.white, who: leaderOf(food, winner.name)?.id });
   councilActs(food, loser, luck, tell);
   return true;
 }
@@ -204,8 +207,9 @@ function takeTown(food, order, luck, city = false) {
   const aim = luck.pick(aims, ({ wish, goes }) => goes * wish ** 2);
   if (!luck.happens(aim.goes)) return null;
   const opens = luck.happens(city ? ONE_FAMILY_OPENS : OPENS_THE_GATE);
+  const armies = marchOf(food, aim.town, order.name);
   const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share, km: aim.km, farmers: true }), defence(aim.town, today(food)), luck);
-  const event = { what: 'an order takes a town', land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead, city };
+  const event = { what: 'an order takes a town', armies, land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead, city };
   if (city) {
     // The farm cities and all other orders remember it, also when it fails.
     const region = Object.values(CITIES).find((cities) => cities.includes(aim.town));
