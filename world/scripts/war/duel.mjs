@@ -16,7 +16,7 @@ const SURGE_COSTS = 2, DEFENSE_COSTS = 1, MOST_MOMENTUM = 10;
 export const FORCE = 10, LIGHT = 1, HEAVY = 2;
 // How often a blow that lands finds a gap in the armor of an untrained body.
 const FINDS = { bothQuick: 0.012, answer: 0.048, bothStrong: 0.036, breaks: 0.24, failed: 0.12 };
-// A surge goes through plate, so most of them wound: through a parry, or together with a strong blow, or when it breaks a stance. The answer of a surge for defense can wound too.
+// A surge goes through metal, so most of them wound: through a parry, or together with a strong blow, or when it breaks a stance. The answer of a surge for defense can wound too.
 const SURGE_FINDS = { parry: 0.65, strong: 0.2, breaks: 0.45, answer: 0.2 };
 // So often a surge still breaks out when a quick blow hits first.
 export const BREAKS_OUT = 0.4;
@@ -42,7 +42,7 @@ const fails = (training) => 0.4 * (1 / 40) ** (training / 100);
 // A slower fighter is too late more often. Training makes a body used to the weight of a normal sword. A tired body becomes slower with each force that it loses below half.
 const HEAVY_SWORD = 0.5, TIRED_BODY = 0.02;
 export const late = ({ who, great, force }) => fails(who.training) * (great ? 1 : 1 + HEAVY_SWORD * (1 - who.training / 100)) + TIRED_BODY * Math.max(0, FORCE / 2 - force);
-// A trained body turns, so that the blow meets the plate.
+// A trained body turns, so that the blow meets the metal.
 export const turns = (training) => 0.85 * 0.4 ** (training / 100);
 
 const QUICK = { kind: 'quick' }, STRONG = { kind: 'strong' }, PARRY = { kind: 'parry' }, NOTHING = { kind: 'nothing' };

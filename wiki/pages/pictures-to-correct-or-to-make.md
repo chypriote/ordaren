@@ -52,7 +52,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **Where:** on that page.
 
 ### The armor of the fighters
-- **What it shows:** a knight of an order, a court knight, a guard of a lord and a farmer at war side by side. A second picture can show the armor of the water towns, [Varagne](varagne-the-cities.md), [Neresol](neresol-the-cities.md), [Medrenne](medrenne-the-clans.md) and [Mirova](tranelle-the-companies-of-mirova.md). The page [What fighters wear](what-fighters-wear.md) describes each one.
+- **What it shows:** a recruit, a knight, a sword bearer and the leader of an order. A second picture: a knight of an order, a court knight, a guard of a lord and a farmer at war side by side. A third picture can show the armor of the water towns, [Varagne](varagne-the-cities.md), [Neresol](neresol-the-cities.md), [Medrenne](medrenne-the-clans.md) and [Mirova](tranelle-the-companies-of-mirova.md). The page [What fighters wear](what-fighters-wear.md) describes each one.
 - **Where:** on that page.
 
 ### The houses of each land
@@ -71,4 +71,5 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ## Optional
 
+- **Knights of the orders:** the drawings show full plate and a cloak. This fits the leader of an order at a parade, but a normal knight has [metal bands on rushes](what-fighters-wear.md#the-armor-of-an-order) and no cape.
 - **Crevices and farmlands:** the full pictures show horses and pack animals, which this world does not have. People there walk and carry. The village in the picture of the farmlands also has houses with wooden frames, but the [houses of Neresol](how-people-build-their-houses.md) are of lava stone.

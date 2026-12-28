@@ -21,7 +21,7 @@ This page has all rules of a duel, with their exact numbers, and it is the only 
 - **First stance:** The bearer of a living sword starts in the stance of that sword. For everybody else, chance decides.
 - **Stats:** Strength, cleverness and courage go from 1 to 10. Most people are near 5.
 - **Training:** A number from 0 to 100.
-- **Armor:** All chances to wound are for full plate. A court knight has only a breastplate and a helmet, and gets a [factor](#tired-arms-and-wounds).
+- **Armor:** All chances to wound are for the [armor of an order](what-fighters-wear.md#the-armor-of-an-order), the same for each rank. A court knight has only a breastplate and a helmet, and gets a [factor](#tired-arms-and-wounds).
 
 ## One exchange
 
