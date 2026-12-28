@@ -13,6 +13,7 @@ const LOSES = {
   'heirs fight': (one) => [one.loser], 'the regent does not leave': (one) => [one.loser], 'somebody comes back': (one) => [one.loser],
   'nobody pays the ransom': (one) => [one.who], 'a lost heir': (one) => [one.holds], 'brigands attack a town': (one) => [one.before, one.who],
   'a monk speaks against a ruler': (one) => [one.before], rising: (one) => [one.next?.before], 'a wedding with knives': (one) => [one.before],
+  'strangers stay one winter': (one) => (one.end === 'hanged' ? [one.who] : []), 'a mayor against the council': (one) => (one.closes ? [] : [one.before]),
   'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
   revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
   'a paid murder': (one) => (one.killed ? [one.before] : []),
@@ -202,7 +203,13 @@ const CAUSES = {
 
   'a sickness in a town': () => 'chance',
   'a great sickness': (one, { last }) => (one.brought ? last('the walk to the giant', '', 0) : 'chance'),
-  'life after the sickness': (one, { last }) => last('a great sickness', one.region),
+  'life after the disaster': (one, { last }) => (one.why === 'the lava' ? last('the Tremor walks', '') : last(one.why === 'the hunger' ? 'hunger' : 'a great sickness', one.region)),
+  'a town walks away': (one, { last }) => (one.why === 'the lava' ? last('the Tremor walks', '') : last('hunger', one.other, 0)),
+  'strangers stay one winter': (one, { last }) => last('hunger', one.other, 0),
+  'a village under lava': (one, { last }) => last('the heat hunters are killed', one.land, Infinity),
+  'the heat hunters are killed': (one, { last }) => last(HARVEST, one.region, 1),
+  'a camp becomes a town': (one, { last }) => last('brigands move in', one.land, Infinity),
+  'a war kills the water': (one, { last }) => last('attack', one.land, 0),
 
   'hunters come to the road': (one, { last }) => last(HARVEST, one.region, 1),
   'too many Pascol': (one, { last }) => last('hunters come to the road', one.land, Infinity),

@@ -187,6 +187,16 @@ function found(food, luck, tell) {
   }
 }
 
+const FAR_SOUTH = 0.004;
+// The more the hunters catch, the farther they walk, until they find a small settlement of the far south that never fought.
+// Rule: clans 17.
+function farSouth(food, luck, tell) {
+  const own = luck.at('far south');
+  if (!own.happens(FAR_SOUTH * food.mines.caught / NORMAL)) return;
+  const how = own.pick(['win', 'stranger', 'leave']);
+  tell({ what: 'a far settlement learns to fight', land: 'the far south', how, dead: how === 'leave' ? 0 : Math.round(own.near(5, 40)) });
+}
+
 // Somebody whose own people are in the cages can buy them back with the way to another clan. It happened 700 years ago.
 const SELLS = 0.18, PRICE = 0.35, KEEP_WORD = 0.4, ALONE = 0.93, FORGOTTEN = 40;
 // Rule: clans 14.
@@ -256,6 +266,7 @@ export function drySeaYear(food, luck, tell) {
   toMirova(food, luck, tell);
   allTogether(food, luck, tell);
   found(food, luck, tell);
+  farSouth(food, luck, tell);
   sells(food, luck, tell);
   ends(food, luck, tell);
 }
