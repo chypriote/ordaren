@@ -2,11 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { firstFood, harvest } from '../food/food.mjs';
 import { chance } from '../shared/chance.mjs';
-import { rate } from '../shared/lists.mjs';
+import { many } from '../shared/runs.mjs';
 import { PLACE } from '../shared/roads.mjs';
-import { arrival, days, HALF_YEAR, HIGH_WATER, LAVA, LONG_DAY, WALK } from './days.mjs';
+import { arrival, days, ARMY, FOOT, HALF_YEAR, HIGH_WATER, kindOf, LAVA, LONG_DAY, NEWS, RAFT, WALK } from './days.mjs';
 
-const [FOOT, ARMY, NEWS, RAFT] = ['Travel on foot, with or without a cart', 'Army on the march', 'News', 'Travel on a raft'].map(rate);
 const within = (t, hours) => hours.some(([from, to]) => t % LONG_DAY >= from && t % LONG_DAY < to);
 
 // Some half years with their days.
@@ -66,6 +65,8 @@ test('days 2: people walk at their hours, and news at all hours', () => {
   assert.equal(arrival(0, 'Mamenoga', 'Baitegan', NEWS), km / NEWS * 24);
   // Between Colsass and Vannot, 336 km lie on lava, and people walk them in the dark.
   assert.ok(within(arrival(0, 'Colsass', 'Vannot', FOOT) - 1, LAVA));
+  // The clans walk anywhere in the Dry Sea, more slowly than on their paths.
+  assert.ok(arrival(0, 'Mamenoga', 'Baitegan', FOOT, 1, false) > walked);
 });
 
 test('days 3: a raft leaves at high water and does not stop', () => {
@@ -81,7 +82,6 @@ test('days 4: an army gathers, camps and fights at dawn, or meets the enemy by s
   let surprises = 0;
   for (const { event, time, on } of fights) {
     const out = on.filter(({ home }) => !home);
-    for (const { leave } of out) assert.ok(leave >= time.at + 5 * 24, event.what);
     // An army that has a short way leaves later, and does not stay on the road.
     for (const { from, to, meets, leave, arrive } of out) assert.ok(arrive - arrival(leave, from, to, ARMY, meets ? 0.5 : 1) < 2 * LONG_DAY, `${event.what}: ${from} to ${to}`);
     const surprise = out.every(({ arrive }) => arrive === time.battle);
@@ -94,6 +94,21 @@ test('days 4: an army gathers, camps and fights at dawn, or meets the enemy by s
     assert.equal(time.end - time.battle, (event.course ?? []).reduce((all, { days = 0 }) => all + days * 24, 0));
   }
   assert.ok(surprises > 0.1 * fights.length && surprises < 0.35 * fights.length, `${surprises} of ${fights.length}`);
+});
+
+test('days 4: knights and clans are ready before villages, and brigands before all others', () => {
+  const [{ before, end }] = halves;
+  // Many attacks of one army on Foscar, and the mean time until it leaves.
+  const ready = (who, from) => {
+    const events = many.slice(0, 200).map((id) => ({ id, what: 'attack', armies: [{ who, from, to: 'Foscar' }], land: 'Foscar', won: true }));
+    const made = days(before, { food: end.food, events }, chance(3));
+    const at = new Map(made.events.map((time) => [time.id, time.at]));
+    const out = made.journeys.filter(({ what, home }) => what === 'army' && !home);
+    return out.reduce((all, one) => all + one.leave - at.get(one.event), 0) / out.length;
+  };
+  assert.equal(kindOf({ who: 'Ambrast', from: 'Luscet' }, before.orders.all), 'knights and clans');
+  const [villages, knights, brigands] = [ready('Graddon', 'Graddon'), ready('Ambrast', 'Luscet'), ready('the brigands of Nocant', 'Nocant')];
+  assert.ok(villages > knights && knights > brigands, `${villages}, ${knights}, ${brigands}`);
 });
 
 test('days 5: the beaten army goes home at once, and the winner leaves the next morning', () => {
@@ -125,6 +140,12 @@ test('days 6: no caravan leaves at the dark noon on the near face, and none ente
   const robbed = caravans.filter((one) => one.robbed !== undefined);
   assert.ok(robbed.length > 0.05 * caravans.length && robbed.length < 0.5 * caravans.length, `${robbed.length} of ${caravans.length}`);
   assert.ok(robbed.every(({ robbed, leave, arrive }) => robbed >= leave && robbed < arrive));
+});
+
+test('days 6: most grain goes toward the Mere, and not all of it', () => {
+  const grain = caravans.filter(({ goods }) => goods === 'grain');
+  const toTheMere = grain.filter(({ from, to }) => Math.abs(PLACE[to].x) < Math.abs(PLACE[from].x)).length / grain.length;
+  assert.ok(toTheMere > 0.65 && toTheMere < 0.95, toTheMere);
 });
 
 test('days 7: a messenger asks for grain, and then the grain comes by cart', () => {

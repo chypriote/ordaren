@@ -1,18 +1,20 @@
 // Gives the events of one half year their days and hours, and puts people on the roads. It reads the state and changes nothing.
 // A time is the number of hours from the start of the half year.
+import { kilometers } from '../../../names/regions.mjs';
 import { danger, traffic } from '../orders/tolls.mjs';
-import { rate } from '../shared/lists.mjs';
 import { PLACE, path, way } from '../shared/roads.mjs';
 
 export const LONG_DAY = 96, HALF_YEAR = 50 * LONG_DAY;
 const DARK_NOON = 5 * LONG_DAY;
-const [FOOT, ARMY, NEWS, RAFT] = ['Travel on foot, with or without a cart', 'Army on the march', 'News', 'Travel on a raft'].map(rate);
-const [CARTS, LOAD] = [rate('Caravan'), rate('Load of a cart') / 1000];
+// How far a walker, an army, news and a raft come in 24 hours, with the rest and the sleep, in km.
+export const FOOT = 30, ARMY = 20, NEWS = 50, RAFT = 60;
+// The carts of one caravan, and the tons on one cart.
+const CARTS = 12, LOAD = 0.25;
 
 // The hours of a long day in which somebody moves.
 export const WALK = [[0, 40], [48, 84]], LAVA = [[48, 96]], ALWAYS = [[0, 96]], HIGH_WATER = [[0, 24], [48, 72]];
 // The parts of the two paved roads that lie on lava, in km.
-const PAVED = { 'Coflens|Picendre': 330, 'Colsass|Vannot': 336 };
+const PAVED = { 'Colsass|Vannot': 336, 'Picendre|Zommar': 330 };
 
 const hour = (t) => t % LONG_DAY;
 const within = (t, hours) => hours.some(([from, to]) => hour(t) >= from && hour(t) < to);
@@ -30,16 +32,25 @@ function after(t, moving, hours) {
 
 const island = (name) => PLACE[name].k.includes('on an island');
 
-// When somebody arrives who leaves at "t". "kmADay" is the usual way in 24 hours, with the rest and the sleep.
+// The clans walk anywhere in the Dry Sea, and slower than on a path. Who is in a hurry takes the path when it is faster.
+const OFF_PATHS = 2 / 3;
+const inDrySea = (name) => PLACE[name].t === 'soren' || name === 'Sorenamai' || name === 'Modorumi';
+const spot = (name) => ({ longitude: PLACE[name].x, latitude: PLACE[name].y });
+function across(from, to, hurry) {
+  if (!inDrySea(from) || !inDrySea(to)) return null;
+  const anywhere = kilometers(spot(from), spot(to)) / OFF_PATHS;
+  return Math.round(hurry ? Math.min(anywhere, path(from, to)) : anywhere);
+}
+
+// When somebody arrives who leaves at "t". "kmADay" is the usual way in 24 hours.
 // Rules: days 2, days 3.
-export function arrival(t, from, to, kmADay, part = 1) {
-  // The clans of the Dry Sea walk on their own paths.
-  const own = path(from, to);
-  const stops = own < Infinity ? [from, to] : [from, ...way(from, to).through, to];
+export function arrival(t, from, to, kmADay, part = 1, hurry = true) {
+  const dry = across(from, to, hurry);
+  const stops = dry === null ? [from, ...way(from, to).through, to] : [from, to];
   let at = t;
   for (let i = 1; i < stops.length; i++) {
     const [one, two] = [stops[i - 1], stops[i]];
-    const km = (own < Infinity ? own : way(one, two).km) * part;
+    const km = (dry ?? way(one, two).km) * part;
     if (island(one) || island(two)) {
       at = nextIn(at, HIGH_WATER) + Math.ceil(km / RAFT * 24);
       continue;
@@ -57,16 +68,22 @@ const setsOut = (t, from) => nextIn(t, island(from) ? HIGH_WATER : WALK);
 
 // Here nobody comes back.
 const ONE_WAY = ['a whole people walks', 'a clan walks to Mirova', 'all clans come out', 'younger children take land', 'somebody comes back'];
-const GATHERS = [5, 20], BY_SURPRISE = 0.2;
+const BY_SURPRISE = 0.2;
+// The days until the fighters are together. Knights and clans live with their weapons, and brigands are always ready.
+const GATHERS = { villages: [5, 20], 'knights and clans': [1, 5], brigands: [0, 1] };
+export function kindOf({ who, from }, orders) {
+  if (who.startsWith('the brigands')) return 'brigands';
+  return orders[who] || who === 'the slave hunters' || who.includes('clans') || ['clan', 'soren'].includes(PLACE[from].t) ? 'knights and clans' : 'villages';
+}
 
 // An army from its home to the fight and back. Gives the time of the fight and of its end.
 // Rules: days 4, days 5.
-function march(event, at, luck, journeys) {
+function march(event, at, luck, journeys, orders) {
   const armies = event.armies.filter(({ from, to }) => from !== to);
   const part = event.meets ? 0.5 : 1;
   const ready = armies.map((army) => {
-    const leave = setsOut(at + Math.round(24 * luck.near(...GATHERS)), army.from);
-    return { ...army, leave, there: arrival(leave, army.from, army.to, ARMY, part) };
+    const leave = setsOut(at + Math.round(24 * luck.near(...GATHERS[kindOf(army, orders)])), army.from);
+    return { ...army, leave, there: arrival(leave, army.from, army.to, ARMY, part, event.won !== undefined) };
   });
   const last = Math.max(at, ...ready.map(({ there }) => there));
   const surprise = luck.happens(BY_SURPRISE);
@@ -90,7 +107,7 @@ function march(event, at, luck, journeys) {
     if (ONE_WAY.includes(event.what)) continue;
     const beaten = event.won !== undefined && theirs.includes(army.who) === event.won;
     const leave = setsOut(beaten ? end : dawn(end + 1), army.to);
-    journeys.push({ ...march, from: army.to, to: army.from, home: true, leave, arrive: arrival(leave, army.to, army.from, ARMY, part) });
+    journeys.push({ ...march, from: army.to, to: army.from, home: true, leave, arrive: arrival(leave, army.to, army.from, ARMY, part, false) });
   }
   return walks ? { end: last } : { battle, end };
 }
@@ -106,17 +123,21 @@ function grain(event, at, journeys) {
   return arrive;
 }
 
+// Grain goes where somebody buys it: most of it toward the Mere, and more of it to a place where people are hungry.
+const TO_THE_MERE = 4, HUNGRY = 4;
 // Rule: days 6.
-function caravans(food, { year, half }, seed, closed, journeys) {
+function caravans(food, { year, half }, seed, closed, journeys, hungry) {
   const bandits = food.bandits['the crevices'] / food.firstBandits['the crevices'];
   for (const [road, carts] of traffic(food.roads, { arrives: food.arrives, bandits, year })) {
     const luck = seed.at(year, half, 'caravans', road.id);
-    // The grain goes toward the Mere, which lies at 0° of longitude. The other carts go both ways.
+    // The Mere lies at 0° of longitude. The carts without grain go both ways.
     const [near, far] = [road.from, road.to].sort((one, two) => Math.abs(PLACE[one].x) - Math.abs(PLACE[two].x));
     const lost = 1 - (1 - danger(road, { bandits, year }) / 1000) ** CARTS;
+    const [here, there] = [near, far].map((end) => (hungry.has(end) ? HUNGRY : 1));
+    const toTheMere = TO_THE_MERE * here / (TO_THE_MERE * here + there);
     for (const [kind, ofThem] of [['grain', carts.grain], ['other', carts.other]]) {
       for (let i = 0; i < Math.round(ofThem / 2 / CARTS); i++) {
-        const [from, to] = kind === 'grain' || i % 2 ? [far, near] : [near, far];
+        const [from, to] = (kind === 'grain' ? luck.happens(toTheMere) : i % 2) ? [far, near] : [near, far];
         // On the near face, the days of the dark noon stand at the start of the half year.
         const first = Math.abs(PLACE[from].x) < 90 ? DARK_NOON : 0;
         let leave = setsOut(first + Math.floor(luck.next() * (HALF_YEAR - first)), from);
@@ -136,8 +157,10 @@ const FOLLOWS = ['a child follows', 'the heir follows'];
 
 // The days of one half year. "before" is the state at its start, "end" is what harvest() gives for it, and "seed" is the chance of the world.
 // Rules: days 1, days 8, days 9.
-export function days({ year, half }, { food, events }, seed) {
+export function days(before, { food, events }, seed) {
+  const { year, half } = before;
   const journeys = [], closed = [], ends = new Map();
+  const orders = { ...before.orders.all, ...food.orders.all };
   const timed = events.map((event) => {
     const luck = seed.at(year, half, 'days', event.id);
     const after = ends.get(event.cause) ?? 0;
@@ -145,7 +168,7 @@ export function days({ year, half }, { food, events }, seed) {
     const at = event.what.endsWith('harvest') ? 0 : nextIn(after + 1 + Math.floor(luck.next() * Math.max(LONG_DAY, HALF_YEAR - after)), WALK);
     let time = { id: event.id, at };
     if (event.armies) {
-      const fight = march(event, at, luck, journeys);
+      const fight = march(event, at, luck, journeys, orders);
       time = { ...time, ...fight };
       if (event.won !== undefined) for (const { to } of event.armies) closed.push({ place: to, from: fight.battle - 56, until: fight.end });
     }
@@ -154,6 +177,7 @@ export function days({ year, half }, { food, events }, seed) {
     ends.set(event.id, time.end ?? time.seated ?? at);
     return time;
   });
-  caravans(food, { year, half }, seed, closed, journeys);
+  const hungry = new Set(events.filter(({ what }) => what === 'hunger').map(({ land }) => land));
+  caravans(food, { year, half }, seed, closed, journeys, hungry);
   return { events: timed, journeys };
 }
