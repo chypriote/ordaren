@@ -215,6 +215,12 @@ const CAUSES = {
   'a lie comes out': (one, { last }) => last('a lie sets two towns against each other', one.land, Infinity),
   'a gate opens from inside': (one, { fought }) => fought(one.land, one.other),
 
+  'a crowd without weapons': (one, { last }) => last('hunger', one.land, 0),
+  'the villages follow': (one, { last }) => last('rising', one.land, 0),
+  'a dead leader': (one, { last }) => last(['rising', 'a crowd without weapons'], one.land, Infinity),
+  'the new rulers become hard': (one, { last }) => last(['rising', 'a crowd without weapons'], one.land, Infinity),
+  'somebody is blamed': (one, { last }) => (one.why === 'the sickness' ? last('a great sickness', one.region, 1) : one.why === 'the hunger' ? last('hunger', one.land, 0) : last('attack', one.land, 0)),
+
   'a lord again': (one, { last }) => last(['a town without a lord', 'a seat is given away'], one.land, Infinity),
   'a realm breaks': (one, { seat }) => seat(one.land, 1),
   'somebody comes back': (one, { person }) => person(one.who, Infinity),
