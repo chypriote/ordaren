@@ -18,6 +18,7 @@ export function bladeMesh() {
 
 // ---------- materials ----------
 const astrel = new T.MeshStandardMaterial({ color: 0xe6e8e3, metalness: 0.85, roughness: 0.26, side: T.DoubleSide });
+const sanc = new T.MeshStandardMaterial({ color: 0xa8432f, metalness: 0.85, roughness: 0.2, side: T.DoubleSide });
 const steel = new T.MeshStandardMaterial({ metalness: 0.9, roughness: 0.28, side: T.DoubleSide, vertexColors: true });
 const hide = (color) => new T.MeshStandardMaterial({ color, roughness: 0.7 });
 const leather = hide(0x1d3644), cord = hide(0x34586a);
@@ -83,6 +84,10 @@ export function hilt() {
     setStone(0, -374 * MM, side * 32 * MM, 0.6);
     add('astrel', astrel, hoop(14, 17, 2.5).translate(0, -374 * MM, side * 31 * MM));
   }
+
+  // red Venross at the bottom of the pommel, in a ring of Astrel
+  add('venross', sanc, new T.SphereGeometry(19 * MM, 32, 20).scale(1, 0.9, 1).translate(0, -416 * MM, 0));
+  add('astrel', astrel, hoop(17, 17, 3.5).rotateX(Math.PI / 2).translate(0, -406 * MM, 0));
 
   // two thin Astrel rings on the grip
   for (const y of [-52, -284]) add('astrel', astrel, hoop(20, 20 * 0.86, 3).rotateX(Math.PI / 2).translate(0, y * MM, 0));
