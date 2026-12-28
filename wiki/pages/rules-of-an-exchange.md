@@ -146,7 +146,7 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 | What tires the arms | How often, of 100 |
 |---|---|
 | Your parry is pushed back by a strong blow | 50 × strength of the enemy ÷ own strength |
-| You make a surge | 33 ÷ own strength |
+| You make a surge | (15 − own strength) ÷ 1.5 |
 | Your living sword is too long in one style | 10 |
 
 **Too long in one style:** Count the exchanges, with this one, since the last strong blow or surge for attack that moved on, or the last clean step. The count begins at the start of the duel. When it is above 10, roll in each exchange. Every other move counts as staying, also the other steps and a move that fails. This happens only with a living sword.

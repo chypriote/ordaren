@@ -24,7 +24,9 @@ export const BREAKS_OUT = 0.4;
 export const OWN_STANCE = 1.25, LESS_ARMOR = 1.5;
 // Some heavy hits end the duel at once.
 export const DEEP = 0.05;
-export const TIRED_BY_A_PARRY = 0.5, TIRED_BY_A_SURGE = 0.33;
+export const TIRED_BY_A_PARRY = 0.5;
+// How often an own surge tires the arms.
+export const tiredByASurge = (strength) => (15 - strength) / 150;
 // The strength that the fighters expect when they plan.
 const STRENGTH = 5.5;
 // Who stays longer than this in one style becomes tired, because the living sword turns on its bearer. Only a strong blow that moves on or a clean step ends this.
@@ -109,7 +111,7 @@ function share(all, can) {
 }
 // What an exchange costs a fighter, in force. A wound weighs a little more, because the fighter can give up after it.
 const WORSE = 0.3;
-const loses = ({ hurt = 0, heavy, pushed }, move, training) => hurt * turns(training) * ((heavy ? HEAVY + DEEP * (FORCE - HEAVY) : LIGHT) + WORSE) + (pushed ? TIRED_BY_A_PARRY : 0) + (move.surge ? TIRED_BY_A_SURGE / STRENGTH : 0);
+const loses = ({ hurt = 0, heavy, pushed }, move, training) => hurt * turns(training) * ((heavy ? HEAVY + DEEP * (FORCE - HEAVY) : LIGHT) + WORSE) + (pushed ? TIRED_BY_A_PARRY : 0) + (move.surge ? tiredByASurge(STRENGTH) : 0);
 // The momentum after one exchange. A move is paid first, then the fighter gains 1, and a surge of the enemy takes 1.
 export const counted = (momentum, move, { reaches, answers, struck }, most) => Math.max(0, Math.min(most, Math.max(0, momentum - price(move)) + (reaches || answers ? 1 : 0)) - (struck ? 1 : 0));
 const movesOn = ({ reaches }, move) => (reaches ? 1 : move.to ?? 0);
@@ -225,7 +227,7 @@ export function duel(one, two, world, toTheDeath = false) {
     const results = sides.map((side, i) => meets(side, moves[i], sides[1 - i], moves[1 - i]));
     const hits = sides.map((side, i) => {
       const [enemy, comes, { hurt = 0, heavy, pushed }] = [sides[1 - i], moves[1 - i], results[i]];
-      if (moves[i].surge && luck.happens(TIRED_BY_A_SURGE / side.who.strength)) side.force--;
+      if (moves[i].surge && luck.happens(tiredByASurge(side.who.strength))) side.force--;
       if (side.living) side.momentum = counted(side.momentum, moves[i], results[i], MOST_MOMENTUM);
       if (pushed && luck.happens(TIRED_BY_A_PARRY * enemy.who.strength / side.who.strength)) side.force--;
       if (!luck.happens(hurt * (side.who.is === 'court' ? LESS_ARMOR : 1) * turns(side.who.training))) return false;
