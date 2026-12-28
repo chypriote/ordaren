@@ -10,3 +10,4 @@
 
 `draw.py` and `parts.py` are the drawing helpers of the school swords (commit e5eef32), unchanged.
 Not for main.
+- `argorsev.py`, `argorsev.html`: Argorsev, the real dead sword, with three wood hilts.
