@@ -27,6 +27,9 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Few carts on the roads | Two trading houses ruin each other | A marriage | trade 8, trade 9 |
 | A cold summer in Medrenne | Clans that fight for a field, rob a town or leave their land, and very seldom a whole people that walks | A full store, a marriage, a ruler who gives them land | clans 1, clans 2, clans 3, clans 5, clans 6 |
 | Little melted ice in the Dry Sea | Clans that fight for water, or walk to Mirova | A warm summer, a neighbor who shares | clans 8, clans 9, clans 10, clans 11, clans 12 |
+| Wood cutters who come nearer to a grove | Fights, and seldom a closed forest. Then beams are dear, and a town on stilts goes ashore | Another edge, a promise, dead cutters | forest 3, forest 4, forest 6, forest 9 |
+| The last roots for charcoal | Ferrun and Foscar hate each other more, and the cutters go faster | One of the two wins | forest 3, forest 10 |
+| Villages without a lord | Lords who take them, oaths for bread, bandits | The villages stand together | villages 2, villages 3, villages 4, villages 6 |
 | A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
 | An unfair judgement | People who rise, an outlaw who leads brigands years later | A judge who punishes the rich too | towns 10, towns 11, towns 12 |
 | Old quarrels | Revenge, alliances against the same enemy, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25, war 28 |
@@ -45,3 +48,4 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Medrenne is hungry for years, and a whole people walks south | In about 6 of 100 centuries | clans 6 |
 | All clans of the Sorenai come out together | In about 3 of 100 centuries | clans 12 |
 | One clan of the Sorenai sells another | In about 4 of 100 centuries | clans 14 |
+| The Olmiri close the forest | In about 40 of 100 centuries | forest 6 |
