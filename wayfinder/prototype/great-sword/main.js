@@ -161,7 +161,7 @@ scene.add(holder, person);
 // the address holds the choice: #school-blade-hilt
 function fromHash() {
   const [school, b, h] = location.hash.slice(1).split('-'), num = (n, max) => (n >= 1 && n <= max ? n - 1 : 0);
-  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 4), hilt: num(h, 4) };
+  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 4), hilt: num(h, 7) };
 }
 const state = { ...fromHash(), view: 'sword', light: 'fight' };
 

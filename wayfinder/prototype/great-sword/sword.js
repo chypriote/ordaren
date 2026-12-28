@@ -393,6 +393,55 @@ function fins() {
   return metalHilt([block([[0, 50], [36, 2], [0, -50], [-36, 2]], 30), prism([[0, -440], [18, -376], [40, -330], [14, -340], [0, -334]])], arms);
 }
 
+// a spike or a bar of the four hilts below: [x, y, half width, half depth] points, mirrored for s = -1
+const spike = (s, points, fat = 1.45) => bar(points.map(([x, y, w, d]) => [x * s, y, w * fat, d * fat]));
+const POINT = 0.5; // the width and depth of a sharp end
+const gemBlock = (r) => block([[0, r * 1.2], [r, 0], [0, -r * 1.2], [-r, 0]], 30);
+
+function windowArrow() {
+  const arms = [];
+  for (const s of [-1, 1]) {
+    const add = (points) => arms.push([spike(s, points), s * 0.18]);
+    add([[10, -30, 12, 18], [84, 32, 15, 19], [126, 70, 14, 17], [150, 106, 10, 13], [174, 162, POINT, POINT]]); // the outer arm
+    add([[12, 34, 9, 14], [64, 80, 9, 14], [128, 110, 9, 13]]); // the inner arm, and a rib: they close the windows
+    add([[54, 8, 7, 11], [50, 68, 7, 11]]);
+    add([[108, 56, 11, 13], [158, 56, POINT, POINT]]); // two barbs
+    add([[140, 92, 10, 12], [186, 102, POINT, POINT]]);
+  }
+  // the pommel is a diamond with a hole
+  arms.push([bar([[0, -342], [32, -390], [0, -450], [-32, -390], [0, -342]].map(([x, y]) => [x, y, 9.5, 18]))]);
+  return metalHilt([gemBlock(36)], arms);
+}
+
+function twinNeedles() {
+  const arms = [];
+  for (const s of [-1, 1]) {
+    // the long needle goes to the front, the short one to the back
+    arms.push([spike(s, [[10, 16, 8, 14], [66, 27, 10, 16], [202, 26, 8, 12], [272, 23, POINT, POINT]]), s * 0.14]);
+    arms.push([spike(s, [[10, -16, 8, 14], [66, -27, 10, 16], [152, -26, 8, 12], [218, -23, POINT, POINT]]), -s * 0.14]);
+    arms.push([spike(s, [[100, -34, 8, 20], [100, 34, 8, 20]])]);
+    arms.push([spike(s, [[13, -348, 8, 12], [20, -468, POINT, POINT]])]);
+  }
+  return metalHilt([gemBlock(40), block([[-20, -340], [20, -340], [20, -362], [-20, -362]], 18, 0.7)], arms);
+}
+
+function stormStar() {
+  const ray = (x, y, w, d, cy = 0) => [bar([[0, cy, w, d], [x, y, POINT, POINT]])];
+  const arms = [ray(250, 0, 32, 36), ray(-250, 0, 32, 36), ray(0, 150, 24, 34), ray(0, -80, 22, 30),
+    ...[[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([x, y]) => ray(x * 76, y * 76, 23, 32)),
+    ray(0, -344, 14, 18, -386), ray(0, -444, 14, 18, -386), ray(44, -386, 12, 16, -386), ray(-44, -386, 12, 16, -386)];
+  return metalHilt([gemBlock(38)], arms);
+}
+
+function boltBow() {
+  const arms = [
+    [spike(1, [[-222, 0, POINT, POINT], [-174, 0, 14, 16], [-154, 0, 11, 14], [150, 0, 11, 14]])],
+    [spike(1, [[132, 0, 16, 17], [150, -96, 15, 16], [104, -130, 14, 15], [138, -236, 13, 14], [80, -336, 11, 13], [6, -364, 8, 10]], 1.3)],
+    [spike(1, [[140, 0, 15, 17], [204, 50, POINT, POINT]])],
+  ];
+  return metalHilt([gemBlock(40), prism([[0, -428], [30, -372], [0, -342]])], arms);
+}
+
 // ---------- water ----------
 // the drop at the end of the grip, the grip and the stone, for the two hand-built hilts
 function waterHilt(main) {
@@ -564,7 +613,7 @@ function drawn(school, ops) {
 }
 
 // ---------- the five schools ----------
-const METAL_HILTS = [['Strike', strike], ['Mirror cross', mirrorCross], ['Fins', fins]].map(([name, build]) => ({ name, build }));
+const METAL_HILTS = [['Strike', strike], ['Mirror cross', mirrorCross], ['Fins', fins], ['Window arrow', windowArrow], ['Twin needles', twinNeedles], ['Storm star', stormStar], ['Bolt bow', boltBow]].map(([name, build]) => ({ name, build }));
 const WOOD_HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leaves]].map(([name, make]) => ({ name, build: () => ({ parts: { ...make(), ...grip() }, stone: { x: 0, y: 0, z: 0.033 } }) }));
 
 const HAND_BUILT = { wood: WOOD_HILTS, metal: METAL_HILTS };
