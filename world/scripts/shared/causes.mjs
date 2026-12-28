@@ -102,7 +102,8 @@ const CAUSES = {
   'the knights found a realm': (one, { last }) => first(last('the lords unite', '', 0), last('the orders make a league', '', Infinity)),
   'the realm of the knights attacks': (one, { last }) => last('the knights found a realm', '', Infinity),
 
-  'a realm grows': (one, { last, against }) => (one.how === 'bread' ? last('hunger', one.other, 0) : against(one.land, one.other)),
+  'a war is planned': (one, { against }) => against(one.land, one.other),
+  'a realm grows': (one, { last, against }) => (one.planned ? last('a war is planned', one.land, Infinity) : one.how === 'bread' ? last('hunger', one.other, 0) : against(one.land, one.other)),
   'a crown': (one, { last }) => last('a realm grows', one.land),
   'the others unite': (one, { last }) => last(['a realm grows', 'a crown'], one.land),
   'a lord leaves the coalition': (one, { last }) => last(['a realm grows', 'a crown'], one.land),
