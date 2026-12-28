@@ -83,6 +83,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 ## Training
 
 - **It starts early.** Rich children train with [wooden swords](valmor.md) at home, and some go to a [school](the-schools.md). So they are usually better than the child of a farmer, who first holds a weapon in a war.
+- **Children practice with wooden swords,** young knights and older pupils with normal long swords. A great sword is too rare and too sharp for practice.
 - **It never ends.** Skill grows a little each year, without fixed steps. It grows fast at first and slowly later. Each duel teaches something too.
 - **School and orders teach best.** Pupils and knights are young, and they practice each day with one aim. So a farmer's child whom the priests find is better at 18 than a rich child who only trained at home. The school matters more than money.
 - **A good teacher makes it faster.** It depends on how well the teacher fights, how clever both are, and how much the pupil wants it or how loyal the teacher is. A teacher helps less when the pupil is nearly as good.

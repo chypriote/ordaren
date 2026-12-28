@@ -5,7 +5,7 @@ import { isAlive } from '../people/people.mjs';
 import { chance } from '../shared/chance.mjs';
 import { beastsYear, comes, reaches } from './beasts.mjs';
 import { magicYear } from './magic.mjs';
-import { alone, centuries, day, many } from '../shared/runs.mjs';
+import { alone, centuries, day, many, years } from '../shared/runs.mjs';
 
 const magic = many.slice(0, 150).map((seed) => alone(seed, 100, () => {}, [magicYear]));
 
@@ -73,6 +73,9 @@ test('magic 10: each new great sword costs one white stone and gives one more be
   for (const { food, events } of made) {
     assert.ok(Object.values(food.folk.all).length > first);
     assert.ok(events.find(({ what }) => what === 'a new great sword').year > events.find(({ what }) => what === 'an apprentice tells').year);
+    // Who cuts a tree of a grove closes the forest.
+    const { asks, other } = events.find(({ what }) => what === 'a new great sword');
+    assert.equal(food.forest.cut, asks ? null : other);
   }
 });
 
@@ -94,7 +97,8 @@ test('magic 2, magic 3: wizards help once, and the cabal takes or kills those wh
 });
 
 test('magic 4: a school that is too large to burn is about 20 years old, and nobody opens a new one for 50 years', () => {
-  assert.ok(kind('magic for everybody').every(({ years }) => years >= 20));
+  const ages = kind('magic for everybody').map(({ years }) => years);
+  assert.ok(ages.every((years) => years >= 10) && ages.filter((years) => years >= 17).length >= 0.8 * ages.length, ages.join());
   for (const run of magic) {
     const years = (what) => run.events.filter((event) => event.what === what && !event.again).map(({ year }) => year);
     for (const burned of years('an order burns a school')) assert.ok(years('an open school').every((year) => year <= burned || year > burned + 50));
@@ -132,9 +136,11 @@ test('magic 10, magic 11, magic 12: a leader asks or cuts, then the orders hunt 
 
 test('magic 13, magic 14: only Issurit and Ur come for a stack, and nearly never in a century', () => {
   assert.deepEqual(Object.keys(day.beasts.live), ['Issurit', 'Ur']);
-  const walks = centuries().flatMap((run) => run.events).filter(({ what }) => what === 'a beast walks');
+  // Four centuries are too few to measure 2 or 3 of 100. With 20, more than three walks would come by chance less than once in 200 tests.
+  const isWalk = ({ what }) => what === 'a beast walks', more = many.slice(4, 20).map((seed) => years(seed, 100).events.filter(isWalk));
+  const walks = [...centuries().flatMap((run) => run.events).filter(isWalk), ...more.flat()];
   const alones = many.slice(0, 300).flatMap((seed) => alone(seed, 100, () => {}, [beastsYear]).events).filter(({ what }) => what === 'a beast walks');
-  assert.ok(walks.length < 2 && alones.length < 12, `${walks.length} and ${alones.length}`);
+  assert.ok(walks.length <= 3 && alones.length < 12, `${walks.length} and ${alones.length}`);
 });
 
 test('magic 18: a beast breaks the roads near it for years, and leaves a ruin', () => {

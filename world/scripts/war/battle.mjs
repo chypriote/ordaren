@@ -65,6 +65,8 @@ export function battle(attacker, defender, luck) {
     hit(d, ofA / ofD);
     meetInTheMiddle(a, d, luck);
     for (const [side, enemy] of [[a, d], [d, a]]) leaderInDanger(side, enemy, luck);
+    // A side without fighters has lost. A few people can all fall in duels before they lose their courage.
+    for (const side of sides) if (!sum(side.fighters)) side.bears = 0;
   }
 
   const [winner, loser] = a.bears > d.bears ? [a, d] : [d, a];

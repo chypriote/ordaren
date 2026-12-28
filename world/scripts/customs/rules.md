@@ -36,8 +36,8 @@ How a custom, a law, a weapon or a faith goes from town to town, what never come
 ## Faith
 
 - **customs 8. A faith needs generations.** Each town has a share of the [three faiths](../../../wiki/pages/temples-and-monasteries.md) and of people without a religion. A faith goes to the nearest towns with the caravans. A monk who shares bread in a hunger, or a monk who dies for others, makes it faster.
-- **customs 9. Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them. The ruler gives in, the ruler hangs the monk and the faith grows, or the ruler falls. After such a fall, the believers can rule the town. It works for about one generation, and then they ask too much.
-- **customs 10. The peace of a temple.** A ruler who takes a person out of it by force loses the believers of that faith, in all own towns.
+- **customs 9. Monks can start a revolt** in each region that has a faith. They have no fighters. They have people who believe them. The ruler gives in, the ruler hangs the monk and the faith grows, or the ruler falls. After such a fall, the believers can rule the town. It works for about one generation, and then they ask more and more.
+- **customs 10. The peace of a temple.** A ruler who takes a person out of it by force loses the believers of that faith, in all own towns. The nearer the temple is and the more people believe, the angrier they are.
 - **customs 11. A disaster is a judgement.** After an earthquake, a loyal ruler repairs the houses and is loved. Another one hides, and more people walk over hot stones.
 - **customs 12. The walk to the giant is very rare.** After a very hard hunger or a great sickness, tens of thousands of people of the far face can walk to the front face to pray to the giant. This happens in about 4 of 100 centuries. They can bring a sickness. Then Varagne and Tranelle hate each other for years, and fewer carts go from west to east.
 - **customs 13. Two new faiths can begin.** One comes only after a beast has eaten a stack of stones: people give up magic and throw their stones away. They are right, and do not know it. The other comes only after [Ur](../../../wiki/pages/ur.md) has lost a leg: people go to the place where the leg lies, because there is no sound at all. They venerate the silence, not the beast.
@@ -46,5 +46,5 @@ How a custom, a law, a weapon or a faith goes from town to town, what never come
 ## Sickness
 
 - **customs 15. A great sickness** comes about once in a century. Some centuries have none, and some have two or three. It comes from chance alone, and about one of ten people of the region die.
-- **customs 16. It walks from inn to inn.** A clever ruler closes the gate in time.
+- **customs 16. It walks from inn to inn.** A clever ruler closes the gate in time. On a very long way, it gets weaker.
 - **customs 17. Life after it is better.** About 8 to 25 years later, there are more fields than hands, and the farmers ask for more. The ruler gives it, or the people are angry.

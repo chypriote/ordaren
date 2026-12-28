@@ -1,12 +1,15 @@
 // All chance of the living world comes from here. The same seed always gives the same numbers, so the same seed gives the same history.
 
-// Makes a new seed from a seed and some names.
-const seedOf = (seed, names) => {
-  let mixed = seed ^ 0x811c9dc5;
-  for (const letter of names.join('/')) mixed = Math.imul(mixed ^ letter.codePointAt(0), 0x01000193);
-  mixed = Math.imul(mixed ^ (mixed >>> 16), 0x85ebca6b);
+const mix = (number) => {
+  let mixed = Math.imul(number ^ (number >>> 16), 0x85ebca6b);
   mixed = Math.imul(mixed ^ (mixed >>> 13), 0xc2b2ae35);
   return (mixed ^ (mixed >>> 16)) >>> 0;
+};
+// Makes a new seed from a seed and some names. The seed is mixed first. Without this, one world gets in the year 22 the rolls that another world had in the year 12.
+const seedOf = (seed, names) => {
+  let mixed = mix(seed ^ 0x811c9dc5);
+  for (const letter of names.join('/')) mixed = Math.imul(mixed ^ letter.codePointAt(0), 0x01000193);
+  return mix(mixed);
 };
 
 // Rule: century 1.

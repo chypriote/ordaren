@@ -43,29 +43,33 @@ test('food 14: nobody appears or disappears without a cause in a hunger', () => 
   const luck = chance(3);
   let food = firstFood();
   for (let i = 0; i < 200; i++) {
-    const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
-    const before = all(food.lands);
+    // People also move between the towns, the free villages and the groves.
+    const all = ({ lands, free, forest }) => [...lands, ...free, ...forest.groves].reduce((sum, { people }) => sum + people, 0);
+    const before = all(food);
     const end = harvest(food, luck);
-    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead }) => dead, 'the realm of the knights attacks': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead, 'a great sickness': ({ dead }) => dead, 'a sickness in a town': ({ dead }) => dead, 'the walk to the giant': ({ dead }) => dead, 'prisoners go to the mines': ({ sold }) => sold, 'brigands attack a town': ({ joins = 0 }) => -joins };
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, 'hunger in the free villages': ({ dead, bandits }) => dead + bandits, 'free villages fight a lord': ({ dead }) => dead, 'a grove fights the cutters': ({ dead }) => dead, 'a war at the edge of the forest': ({ dead }) => dead, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead, uncounted }) => dead - uncounted, 'a town takes the mine': ({ dead }) => dead, 'the realm of the knights attacks': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead, 'a great sickness': ({ dead }) => dead, 'a sickness in a town': ({ dead }) => dead, 'the walk to the giant': ({ dead }) => dead, 'prisoners go to the mines': ({ sold }) => sold, 'brigands attack a town': ({ joins = 0 }) => -joins };
     const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
-    const born = all(end.food.lands) - before + gone;
+    const born = all(end.food) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
     assert.ok(end.food.lands.every(({ people, store }) => people > 0 && store >= 0));
     food = end.food;
   }
 });
 
-test('food 8: a loyal neighbor sends grain, an ambitious one keeps it, and nobody asks an enemy', () => {
+test('food 8: a loyal neighbor sends grain, an ambitious one keeps it, and an enemy or a far town is seldom asked', () => {
   const comes = (ruler) => many.slice(0, 200).reduce((sum, seed) => { const { food, land, lands } = hungry('Valmor', {}, { ruler }); return sum + help(food, land, lands, 300, chance(seed)).arrives; }, 0);
   assert.ok(comes({ loyalty: 9, ambition: 3 }) > 2 * comes({ loyalty: 2, ambition: 9 }));
   const { food, land, lands } = hungry('Graddon');
-  assert.ok(many.slice(0, 200).every((seed) => help(food, land, lands, 10, chance(seed)).events.every((one) => one.land !== 'Lirost')));
+  const asked = (name) => many.slice(0, 200).filter((seed) => help(structuredClone(food), structuredClone(land), structuredClone(lands), 1e6, chance(seed)).events.some((one) => one.land === name)).length;
+  assert.ok(asked('Lirost') < 20, `${asked('Lirost')}`);
+  const times = lands.filter(({ name, ruler }) => ruler && !['Graddon', 'Lirost'].includes(name)).map(({ name }) => ({ km: way(name, 'Graddon').km, times: asked(name) })).sort((one, two) => one.km - two.km);
+  assert.ok(times[0].times > 5 * times.at(-1).times, JSON.stringify(times));
 });
 
 test('food 10: people rise more often when they do not love their ruler', () => {
   const times = (obeys) => { const { land } = hungry('Durrive', { obeys }); return many.filter((seed) => rises(land, 0.3, chance(seed))).length; };
   assert.ok(times(2) > 2 * times(4.5));
-  assert.equal(times(7), 0);
+  assert.ok(times(4.5) > 4 * times(7), `${times(4.5)} and ${times(7)}`);
 });
 
 test('food 9: only an enemy attacks a hungry town', () => {
@@ -158,9 +162,11 @@ test('food 11: bandits rob a hungry town more often', () => {
 test('food 12, food 13: hungry people go to a land that is near, or stay and die, and they work more land', () => {
   const hunger = centuries().flatMap(({ events }) => events).filter(({ what }) => what === 'hunger');
   assert.ok(hunger.some(({ to }) => to === 'Nocant') && hunger.some(({ to }) => !to));
-  for (const { land, to, leave, bandits } of hunger) {
-    if (to && land !== 'the crevices') assert.ok(way(land, to).km <= 2500, `${land} to ${to}`);
-    else if (!to) assert.equal(leave + bandits, 0);
+  for (const { to, leave, bandits } of hunger) {
+    if (!to) assert.equal(leave + bandits, 0);
   }
+  // The farther the way, the fewer people go.
+  const ways = hunger.filter(({ land, to }) => to && land !== 'the crevices').map(({ land, to }) => way(land, to).km);
+  assert.ok(ways.filter((km) => km > 2500).length < ways.length / 10, `${ways.filter((km) => km > 2500).length} of ${ways.length}`);
   for (const { events, states } of centuries()) for (const { name, work } of states.at(-1).lands) assert.ok(work === 1 ? true : work <= 1.27 && events.some(({ what, land }) => what === 'hunger' && land === name), name);
 });

@@ -1,0 +1,14 @@
+# Rules: forest
+
+How the six groves of the [Olmiri](../../../wiki/pages/olmiri.md) live, and what happens to the wood of the [great forest](../../../wiki/pages/the-great-forest.md).
+
+- **forest 1. A grove has as many people as its trees can feed.** The fruit falls all year, so no weather brings hunger. When cutters come near, or when the oldest tree dies, there is room for fewer people.
+- **forest 2. The young leave a grove for Tagnova.** The nearer the grove is, the more of them go. When many houses are empty, the main Tassur decides. A loyal and clever one teaches a child from outside, and then most of the young stay. If not, the grove becomes smaller each year.
+- **forest 3. The cutters come nearer to a grove each year.** They go faster when a beam is dear, when their lord is ambitious, and when the old roots for charcoal become few. They go slower after they lost people, and after a promise. The nearer they are, the more the grove hates their town.
+- **forest 4. A grove takes its bows when the cutters are near.** A brave Tassur does it sooner. The cutters have guards of their lord with them. The Olmiri are strong between the trees, but Tornasel stands in the grass and has only a hedge. If the grove wins, the cutters go back. If it loses, they come nearer.
+- **forest 5. The cutters can go to another edge.** They do it because they are afraid, or because their lord is loyal and clever. They choose a near edge where nobody hates them yet. The old quarrel becomes smaller.
+- **forest 6. The Olmiri can close the forest.** The Tassur decide it at their gathering, every ten years from 1,047. The more groves have cutters near them, and the more people the groves lost, the sooner they do it. When somebody cuts a sacred tree, all groves close the forest at once.
+- **forest 7. A closed forest opens again after a war or a promise.** An ambitious lord leads an army to the edge, sooner when beams are dear. There, the bows of all groves wait. A loyal lord goes to the Tassur without guards and swears where nobody will cut. The longer the forest is closed, the sooner this happens.
+- **forest 8. A beam becomes dear when fewer cutters bring wood.** In a closed forest, the price rises step by step, to more than five times the usual one.
+- **forest 9. A town on stilts needs new wood.** A stilt stands for about 40 years. When a beam costs too much, the floors sink. Then a part of the people goes ashore, sooner from a small town. A loyal lord gives them land and takes an oath. If not, they take the land, and the lord hates the town.
+- **forest 10. The old roots for charcoal come to an end.** [Ferrun](../../../wiki/pages/ferrun.md) and [Foscar](../../../wiki/pages/foscar.md) burn more of them in a war, and when wood is dear. The fewer are left, the more the two hate each other. Who wins a war between them holds the last ones.

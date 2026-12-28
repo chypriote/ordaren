@@ -27,7 +27,7 @@ const leaves = (side) => ({ ...side, fighters: { ...part(side.fighters, STAY), s
 // With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year,
 // and "helps" the armies of others who stand with a side.
 // Rule: war 10.
-export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, empty = false, leaders = {}, helps = {} } = {}) {
+export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now), ({ wish }) => wish ** 2), hungry = false, empty = false, leaders = {}, helps = {} } = {}) {
   const led = (side) => {
     const all = helps[side.name] ? { ...join(side.name, [side, ...helps[side.name]]), leader: side.leader } : side;
     return leaders[side.name] ? { ...all, leader: leaders[side.name] } : all;

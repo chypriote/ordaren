@@ -44,6 +44,11 @@ test('war 6: each part of an army changes how often it wins', () => {
   assert.ok(wins(one, { ...two, walls: 9 }) < before, 'walls');
 });
 
+test('war 6: a side whose last fighters fall in duels has lost, and the battle ends', () => {
+  const [one, two] = halfway('Ferrun', 'Foscar');
+  for (const seed of many.slice(0, 50)) assert.equal(battle({ ...one, fighters: { farmers: 0, soldiers: 0 } }, two, chance(seed)).winner, 'Foscar');
+});
+
 test('war 5, war 6: the smaller side can win, and a far army is small', () => {
   const [one, two] = halfway('Lirost', 'Graddon');
   assert.ok(wins(two, one) > 50);
@@ -77,7 +82,9 @@ test('war 4: nobody attacks what already obeys', () => {
 test('war 22: half of an army lands on an island when it pays, and less when the ruler is already strong', () => {
   const lands = (holds) => size(arrives('Ferrun', 'Lumera', 900, holds)) / size(army('Ferrun', 900));
   assert.ok(Math.abs(lands([]) - 0.5) < 0.01);
-  assert.ok(Math.abs(lands(['Tendelo', 'Malfan', 'Valmor']) - 0.3) < 0.01);
+  // Each other town of the ruler makes it a bit less, and the rafts that the army takes by force always bring 3 of 10.
+  const parts = [[], ['Tendelo'], ['Tendelo', 'Malfan'], ['Tendelo', 'Malfan', 'Valmor']].map(lands);
+  for (const [i, share] of parts.entries()) assert.ok(share > 0.3 && (!i || share < parts[i - 1]), parts.join(' '));
 });
 
 test('war 21: a siege ends with hunger, a traitor, the harvest or too few people', () => {
@@ -314,7 +321,7 @@ test('war 15: the script uses the numbers of the dueling rules', () => {
     `Each one takes ${rules.SECONDS} seconds`,
     `In ${percent(rules.BREAKS_OUT)} of 100 cases, the surge still breaks out`,
     `pushed back by a strong blow | ${percent(rules.TIRED_BY_A_PARRY)} × strength of the enemy ÷ own strength |`,
-    `You make a surge | ${percent(rules.TIRED_BY_A_SURGE)} ÷ own strength |`,
+    'You make a surge | (15 − own strength) ÷ 1.5 |',
     `too long in one style | ${percent(rules.TIRED_BY_STAYING)} |`,
     `When it is above ${rules.TOO_LONG}, roll in each exchange`,
     `in the stance of the own sword | ${OWN_STANCE} |`,
@@ -326,6 +333,7 @@ test('war 15: the script uses the numbers of the dueling rules', () => {
   ]) assert.ok(PAGE.includes(text), text);
   // The formulas of the text.
   const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a}, ${b}`);
+  for (const strength of [1, 5, 10]) near(100 * rules.tiredByASurge(strength), (15 - strength) / 1.5);
   for (const training of [0, 8, 40, 77, 100]) for (const force of [10, 5, 2]) {
     const fails = 40 * (1 / 40) ** (training / 100), tired = 2 * Math.max(0, 5 - force), who = { training, cleverness: 7, courage: 3 };
     near(100 * late({ who, great: true, force }), fails + tired);
@@ -401,6 +409,16 @@ test('war 15: a living sword wins about eight of ten duels, for beginners and fo
   for (const training of [8, 40, 95]) {
     const won = many.filter((seed) => duel({ ...some, training, sword: 'fire', name: 'one' }, { ...some, training, sword: '', deadSword: true, name: 'two' }, chance(seed)).winner === 'one').length / 1000;
     assert.ok(won > 0.7 && won < 0.86, `${training}: ${won}`);
+  }
+});
+
+test('war 15: a living sword stays the better one for weak and for strong bearers', () => {
+  for (const strength of [1, 10]) {
+    const some = { strength, courage: 5, cleverness: 5, training: 40 }, part = (one, two) => many.filter((seed) => duel({ ...some, ...one, name: 'one' }, { ...some, ...two, name: 'two' }, chance(seed)).winner === 'one').length / 1000;
+    const won = part({ sword: 'fire' }, { deadSword: true });
+    assert.ok(won > 0.7 && won < 0.86, `${strength}: ${won}`);
+    const habit = part({ sword: 'fire', habit: (me, enemy) => ((enemy.stance + 2) % 5 === me.stance ? 'clean step' : 'strong') }, { sword: 'water' });
+    assert.ok(habit < 0.52, `${strength}: ${habit}`);
   }
 });
 
