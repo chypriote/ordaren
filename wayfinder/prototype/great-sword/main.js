@@ -5,9 +5,17 @@ import { EffectComposer } from './lib/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from './lib/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './lib/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './lib/addons/postprocessing/OutputPass.js';
-import { CORE, BLADES, HILTS, blade, veins, stone, xAt } from './sword.js';
+import { SCHOOLS, blade, engraving, stone, xAt } from './sword.js';
 
-const LIGHTS = { fight: null, wood: 0x3dff6a, fire: 0xff5a14 };
+// for each school: the color of the core, of the stone around it and of a surge
+const LOOK = {
+  wood: { core: 0x46d46a, gem: 0x1d5a34, surge: 0x3dff6a },
+  fire: { core: 0xff4a1e, gem: 0x7a1e10, surge: 0xff5a14 },
+  earth: { core: 0xffab24, gem: 0x7a5210, surge: 0xffa018 },
+  metal: { core: 0x9a5cff, gem: 0x3b1f70, surge: 0xa066ff },
+  water: { core: 0x2f93ff, gem: 0x123c72, surge: 0x2aa0ff },
+};
+const NAMES = Object.keys(LOOK);
 const $ = (s) => document.querySelector(s);
 
 // ---------- scene ----------
@@ -41,7 +49,7 @@ orbit.maxDistance = 9;
   scene.environment = new T.PMREMGenerator(renderer).fromScene(room, 0.02).texture;
 }
 // No direct lamps: their reflection on polished steel is so bright that the blade seems to glow.
-const coreLight = new T.PointLight(CORE, 0.035, 0.5, 2);
+const coreLight = new T.PointLight(0xffffff, 0.035, 0.5, 2);
 // three small lamps along the ridge light the hilt and the dark with the color of a surge
 const bladeLights = [250, 600, 950].map((y) => Object.assign(new T.PointLight(0xffffff, 0, 1.4, 2), { userData: { y } }));
 
@@ -90,25 +98,44 @@ const steel = patch(
 
 // ---------- a sword from one blade and one hilt ----------
 const gem = stone();
-// old bronze with green in the hollows; the leaves are greener
-const mats = { metal: fitting(0xb4a47c, 0.36, 0x2c3322), leaves: fitting(0x929c6c, 0.42, 0x6f7b4d), leather: hide(0x3c4230), cord: hide(0x67704c) };
-const blades = BLADES.map((spec, i) => {
-  const material = steel.clone();
-  material.onBeforeCompile = steel.onBeforeCompile; material.customProgramCacheKey = () => 'steel' + i;
-  material.map = veins(spec, '#777'); material.bumpMap = veins(spec, '#000'); material.bumpScale = 2.2;
-  return new T.Mesh(blade(spec), material);
-});
-function build(h) {
-  const hilt = new T.Group();
-  for (const [part, list] of Object.entries(HILTS[h].parts())) for (const g of list) hilt.add(new T.Mesh(g, mats[part]));
-  for (const z of [-1, 1]) {
-    const shell = new T.Mesh(gem.shell, new T.MeshPhysicalMaterial({ color: 0x1d5a34, emissive: 0x07301a, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false }));
-    const core = new T.Mesh(gem.core, new T.MeshBasicMaterial({ color: new T.Color(CORE).multiplyScalar(4.2) }));
-    core.position.set(0, 0, z * 0.033);
-    shell.position.copy(core.position); shell.scale.set(1.2, 1.2, 0.65); core.scale.set(1.15, 1.15, 0.6); shell.renderOrder = 1;
-    hilt.add(core, shell);
-  }
-  return hilt;
+const rock = (color) => patch(new T.MeshStandardMaterial({ color, roughness: 0.82, flatShading: true }), 'rock', '',
+  { color_fragment: 'diffuseColor.rgb*=.6+.8*fb(vO*55.);',
+    roughnessmap_fragment: 'roughnessFactor*=.8+.4*fb(vO*90.);' });
+const gold = fitting(0xd99a45, 0.3, 0x8a3c12), silver = new T.MeshStandardMaterial({ color: 0xe6e9f0, metalness: 1, roughness: 0.33, envMapIntensity: 1.7, side: T.DoubleSide }), sea = fitting(0xc3ccd0, 0.26, 0x4f7078);
+const carve = new T.MeshStandardMaterial({ color: 0x17130f, roughness: 0.9 });
+const grips = (leather, cord) => ({ leather: hide(leather), cord: hide(cord) });
+// the materials of the hilts of each school, by the fills of the drawings
+const MATS = {
+  // old bronze with green in the hollows; the leaves are greener
+  wood: { metal: fitting(0xb4a47c, 0.36, 0x2c3322), leaves: fitting(0x929c6c, 0.42, 0x6f7b4d), ...grips(0x3c4230, 0x67704c) },
+  fire: { main: gold, gold, glow: new T.MeshStandardMaterial({ color: 0xf4cf74, emissive: 0xc8701a, emissiveIntensity: 0.55, roughness: 0.35, metalness: 0.4 }),
+    ember: new T.MeshPhysicalMaterial({ color: 0x9a2412, roughness: 0.25, clearcoat: 1 }), ...grips(0x551f14, 0x8a3c26) },
+  earth: { main: rock(0xa4957a), dark: rock(0x6b5a44), carve, ...grips(0x4a3626, 0x6e5640) },
+  metal: { bright: silver, main: silver, carve, ...grips(0x221f2a, 0x46414f) },
+  water: { main: sea, carve, shell: new T.MeshPhysicalMaterial({ color: 0xc9dde0, roughness: 0.28, metalness: 0.55, clearcoat: 1, side: T.DoubleSide }),
+    pearl: new T.MeshPhysicalMaterial({ color: 0xeef1ee, roughness: 0.18, clearcoat: 1, iridescence: 1 }), ...grips(0x1d3644, 0x34586a) },
+};
+const made = {};
+function sword(school, b, h) {
+  made[`${school}-b${b}`] ??= (() => {
+    const spec = SCHOOLS[school].blades[b], material = steel.clone();
+    material.onBeforeCompile = steel.onBeforeCompile; material.customProgramCacheKey = () => 'steel' + school + b;
+    material.map = engraving(spec, '#777'); material.bumpMap = engraving(spec, '#000'); material.bumpScale = 2.2;
+    return new T.Mesh(blade(spec), material);
+  })();
+  made[`${school}-h${h}`] ??= (() => {
+    const hilt = new T.Group(), { parts, stone: at } = SCHOOLS[school].hilts[h].build(), look = LOOK[school];
+    for (const [part, list] of Object.entries(parts)) for (const g of list) hilt.add(new T.Mesh(g, MATS[school][part]));
+    for (const z of [-1, 1]) {
+      const shell = new T.Mesh(gem.shell, new T.MeshPhysicalMaterial({ color: look.gem, emissive: look.gem, emissiveIntensity: 0.3, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false }));
+      const core = new T.Mesh(gem.core, new T.MeshBasicMaterial({ color: new T.Color(look.core).multiplyScalar(4.2) }));
+      core.position.set(at.x, at.y, z * at.z);
+      shell.position.copy(core.position); shell.scale.set(1.2, 1.2, 0.65); core.scale.set(1.15, 1.15, 0.6); shell.renderOrder = 1;
+      hilt.add(core, shell);
+    }
+    return hilt;
+  })();
+  return [made[`${school}-b${b}`], made[`${school}-h${h}`]];
 }
 
 // ---------- a person for scale, 1.75 m ----------
@@ -129,20 +156,21 @@ const person = new T.Group();
 
 const holder = new T.Group();
 scene.add(holder, person);
-const hilts = [];
-// the address holds the choice: #blade-hilt
-const fromHash = () => location.hash.slice(1).split('-').map((n) => (n >= 1 && n <= 3 ? n - 1 : 0));
-const [b0 = 0, h0 = 0] = fromHash();
-const state = { blade: b0, hilt: h0, view: 'sword', light: 'fight' };
+// the address holds the choice: #school-blade-hilt
+function fromHash() {
+  const [school, b, h] = location.hash.slice(1).split('-'), num = (n) => (n >= 1 && n <= 3 ? n - 1 : 0);
+  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b), hilt: num(h) };
+}
+const state = { ...fromHash(), view: 'sword', light: 'fight' };
 
 // ---------- views ----------
-const BOTTOM = -0.42;
+const BOTTOM = -0.47;
 function frame() {
-  const TIP = BLADES[state.blade].top / 1000, LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
+  const TIP = SCHOOLS[state.school].blades[state.blade].top / 1000, LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
   const a = camera.aspect, k = Math.tan((camera.fov * Math.PI) / 360);
   // keep the picture between the title and the buttons
   const top = $('header').getBoundingClientRect().bottom, bottom = innerHeight - $('nav').getBoundingClientRect().top;
-  const free = state.view === 'hilt' && a >= 1 ? 1 : Math.max(0.5, (innerHeight - bottom - (a < 1 ? top : 0)) / innerHeight);
+  const free = Math.max(0.5, (innerHeight - bottom - (a < 1 ? top : 0)) / innerHeight);
   camera.setViewOffset(innerWidth, innerHeight, 0, (bottom - (a < 1 ? top : 0)) / 2, innerWidth, innerHeight);
   const fit = (w, h) => Math.max(h / (2 * k * free), w / (2 * k * a)) * 1.1;
   const tilt = state.view === 'sword' ? Math.atan(Math.min(2.2, Math.max(0.42, 1 / a))) - Math.PI / 2 : 0;
@@ -167,29 +195,34 @@ function frame() {
 }
 
 function show() {
-  hilts[state.hilt] ??= build(state.hilt);
+  const { school } = state, look = LOOK[school], spec = SCHOOLS[school].blades[state.blade];
   holder.clear();
-  holder.add(blades[state.blade], hilts[state.hilt], coreLight, ...bladeLights);
+  holder.add(...sword(school, state.blade, state.hilt), coreLight, ...bladeLights);
+  coreLight.color.set(look.core);
+  coreLight.intensity = school === 'metal' ? 0.005 : school === 'water' ? 0.02 : 0.035;
   coreLight.position.set(0, 0, 0.09);
-  for (const l of bladeLights) l.position.set(xAt(BLADES[state.blade].mid, l.userData.y) / 1000, l.userData.y / 1000, 0.26);
-  const color = LIGHTS[state.light];
-  surge.uSurge.value = color ? 1 : 0;
-  if (color) surge.uColor.value.set(color);
-  for (const l of bladeLights) { if (color) l.color.set(color); l.intensity = color ? 0.09 : 0; }
-  $('#text').textContent = `Blade ${state.blade + 1}: ${BLADES[state.blade].name}. Hilt ${state.hilt + 1}: ${HILTS[state.hilt].name}.`;
+  for (const l of bladeLights) l.position.set(xAt(spec.mid, l.userData.y) / 1000, l.userData.y / 1000, 0.26);
+  const lit = state.light === 'surge';
+  surge.uSurge.value = lit ? 1 : 0;
+  surge.uColor.value.set(look.surge);
+  for (const l of bladeLights) { l.color.set(look.surge); l.intensity = lit ? 0.09 : 0; }
+  $('#name').textContent = `Great sword of ${school}`;
+  $('#text').textContent = `Blade ${state.blade + 1}: ${spec.name}. Hilt ${state.hilt + 1}: ${SCHOOLS[school].hilts[state.hilt].name}.`;
+  for (const b of document.querySelectorAll('button[data-school]')) b.setAttribute('aria-pressed', b.dataset.school === school);
   for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
   for (const b of document.querySelectorAll('button[data-hilt]')) b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt);
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === state.view);
   for (const b of document.querySelectorAll('button[data-light]')) b.setAttribute('aria-pressed', b.dataset.light === state.light);
 }
 
-function choose(part, i) {
-  state[part] = i;
-  history.replaceState(null, '', `#${state.blade + 1}-${state.hilt + 1}`);
+function choose(part, value) {
+  state[part] = value;
+  history.replaceState(null, '', `#${state.school}-${state.blade + 1}-${state.hilt + 1}`);
   show(); frame();
 }
+for (const b of document.querySelectorAll('button[data-school]')) b.onclick = () => choose('school', b.dataset.school);
 for (const part of ['blade', 'hilt']) for (const b of document.querySelectorAll(`button[data-${part}]`)) b.onclick = () => choose(part, +b.dataset[part]);
-addEventListener('hashchange', () => { [state.blade = 0, state.hilt = 0] = fromHash(); show(); frame(); });
+addEventListener('hashchange', () => { Object.assign(state, fromHash()); show(); frame(); });
 for (const b of document.querySelectorAll('button[data-view]')) b.onclick = () => { state.view = b.dataset.view; show(); frame(); };
 for (const b of document.querySelectorAll('button[data-light]')) b.onclick = () => { state.light = b.dataset.light; show(); };
 

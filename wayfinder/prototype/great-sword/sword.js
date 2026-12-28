@@ -1,9 +1,9 @@
-// PROTOTYPE, throwaway. The wood sword: three blades and three hilts, as approved in drawings/parts.py.
+// PROTOTYPE, throwaway. The great swords of the five schools, as approved in drawings/parts.py.
 // Numbers are the millimeters of the drawings; meshes are in meters. The stone is at 0,
 // the blade goes up (+y), x is the edge, z is the flat.
 import * as T from 'three';
+import DATA from './data.js';
 
-export const CORE = 0x46d46a;
 const MM = 0.001, BASE = 25;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -35,29 +35,27 @@ export function xAt(line, y) {
   return line[y < line[0][1] ? 0 : line.length - 1][0];
 }
 
-// ---------- the three blades ----------
-const mirrored = (right) => right.slice(0, -1).map(([x, y]) => [-x, y]);
-const SPECS = [
-  { name: 'Leaf',
-    right: [[27, 25], [26, 140], [34, 320], [70, 640], [80, 860], [64, 1010], [42, 1120], [30, 1190, 1]],
-    left: [[-27, 25], [-32, 140], [-46, 320], [-50, 640], [-42, 860], [-22, 1010], [2, 1120]] },
-  { name: 'Long leaf',
-    right: [[20, 25], [22, 200], [40, 450], [72, 760], [80, 930], [46, 1110], [-4, 1230], [-60, 1310, 1]],
-    left: [[-20, 25], [-30, 200], [-34, 450], [-24, 760], [-22, 930], [-38, 1110], [-52, 1220]],
-    ridge: [[0, 30], [4, 450], [24, 800], [2, 1100], [-60, 1310]] },
-  { name: 'Waisted leaf',
-    right: [[26, 25], [66, 130], [34, 300], [52, 520], [96, 780], [84, 920], [48, 1040], [22, 1150, 1]] },
-];
+// ---------- the blades ----------
+// The outermost x of an edge at height y: a barb of a fire blade can cross a height twice.
+function edgeX(edge, y, side) {
+  let best = null;
+  for (let i = 0; i + 1 < edge.length; i++) {
+    const [x0, y0] = edge[i], [x1, y1] = edge[i + 1];
+    if ((y - y0) * (y - y1) > 0) continue;
+    const x = y1 === y0 ? (side > 0 ? Math.max(x0, x1) : Math.min(x0, x1)) : x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+    if (best === null || (x - best) * side > 0) best = x;
+  }
+  return best ?? xAt(edge, y);
+}
 
-export const BLADES = SPECS.map((spec) => {
-  const right = spec.right, left = spec.left ?? mirrored(right), tip = right[right.length - 1];
+function shapeBlade({ name, right, left, mid, marks }) {
+  const tip = right[right.length - 1];
   const outline = [...right.map((p, i) => (i === 0 || i === right.length - 1 ? [p[0], p[1], 1] : p)), ...[...left].reverse().map((p, i) => (i === left.length - 1 ? [p[0], p[1], 1] : p))];
   const parts = segments(outline, true);
   const edgeR = parts.slice(0, right.length - 1).flat();
   const edgeL = parts.slice(right.length - 1, outline.length - 1).flat().reverse();
-  const mid = spec.ridge ?? [[0, 30], [tip[0] * 0.3, tip[1] * 0.55], [tip[0], tip[1]]];
-  return { name: spec.name, top: tip[1], edgeR, edgeL, mid };
-});
+  return { name, top: tip[1], edgeR, edgeL, mid, marks };
+}
 
 // The cross-section: a ground edge, then a flat rise to the ridge.
 export function blade({ top, edgeR, edgeL, mid }) {
@@ -68,13 +66,13 @@ export function blade({ top, edgeR, edgeL, mid }) {
     for (let c = 0; c < cuts.length - 1; c++) {
       const base = pos.length / 3;
       for (let i = 0; i <= rows; i++) {
-        const y = BASE + (top - BASE) * (i / rows), m = xAt(mid, y), l = xAt(edgeL, y), r = xAt(edgeR, y);
+        const y = BASE + (top - BASE) * (i / rows), m = xAt(mid, y), l = edgeX(edgeL, y, -1), r = edgeX(edgeR, y, 1);
         const h = 8.5 * (1 - (0.4 * i) / rows) * (0.25 + 0.75 * clamp((top - y) / 120));
         for (let k = 0; k <= cols; k++) {
           const u = cuts[c] + ((cuts[c + 1] - cuts[c]) * k) / cols;
           const x = u < 0 ? m - (l - m) * u : m + (r - m) * u;
           pos.push(x * MM, y * MM, side * h * height(u) * MM);
-          uv.push((x + 150) / 300, y / 1400);
+          uv.push((x + 200) / 400, y / 1450);
           st.push(u, y * MM);
           edge.push(smooth((Math.abs(u) - 0.86) / 0.14));
         }
@@ -95,25 +93,17 @@ export function blade({ top, edgeR, edgeL, mid }) {
   return g;
 }
 
-// The leaf veins of the drawings, cut into the blade. `groove` is the gray of the cut.
-export function veins({ top, mid }, groove) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 4096;
+// The engraving of the drawings, cut into the blade. `groove` is the gray of the cut.
+export function engraving({ marks }, groove) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 2048;
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
   ctx.strokeStyle = groove; ctx.lineCap = 'round';
-  const sx = (x) => ((x + 150) / 300) * c.width, sy = (y) => (1 - y / 1400) * c.height;
-  const cut = (points, width) => {
-    ctx.lineWidth = width * 1.5; ctx.beginPath();
-    segments(points, false).flat().forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
+  const sx = (x) => ((x + 200) / 400) * c.width, sy = (y) => (1 - y / 1450) * c.height;
+  for (const { p, w } of marks) {
+    ctx.lineWidth = w * 2; ctx.beginPath();
+    segments(p, false).flat().forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
     ctx.stroke();
-  };
-  const spine = [];
-  for (let y = 60; y < top - 60; y += 90) spine.push([xAt(mid, y), y]);
-  cut(spine, 6);
-  for (let i = 0, y = 130; y < top - 190; i++, y += 105) for (const s of [-1, 1]) {
-    const h = y + (s > 0 ? 40 : 0), m = xAt(mid, h);
-    cut([[m, h], [m + s * 24, h + 34], [m + s * 62, h + 120]], 4);
-    if (i % 2 === (s > 0 ? 1 : 0)) cut([[m + s * 24, h + 34], [m + s * 26, h + 80], [m + s * 40, h + 118]], 2.5);
   }
   const map = new T.CanvasTexture(c);
   map.anisotropy = 8;
@@ -234,12 +224,12 @@ export function stone() {
 }
 
 // ---------- grip, 30 cm ----------
-function grip() {
-  const top = -28, end = -328;
-  const body = tube(Array.from({ length: 9 }, (_, i) => V(0, top + ((end - top) * i) / 8)), (t) => 0.019 * (1 + 0.14 * Math.sin(Math.PI * t)), { seg: 100, round: 32, flat: 0.86 });
-  const n = 18 * 24;
+function grip(top = -28, length = 300, radius = 19) {
+  const end = top - length, k = radius / 19;
+  const body = tube(Array.from({ length: 9 }, (_, i) => V(0, top + ((end - top) * i) / 8)), (t) => 0.019 * k * (1 + 0.14 * Math.sin(Math.PI * t)), { seg: 100, round: 32, flat: 0.86 });
+  const turns = Math.round(length / 17), n = turns * 24;
   const cord = tube(Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n, a = t * 18 * Math.PI * 2, r = 19.2 * (1 + 0.14 * Math.sin(Math.PI * t));
+    const t = i / n, a = t * turns * Math.PI * 2, r = 19.2 * k * (1 + 0.14 * Math.sin(Math.PI * t));
     return V(Math.cos(a) * r, top - 6 + (end - top + 12) * t, Math.sin(a) * r * 0.86);
   }), 0.0024, { seg: n * 2, round: 8 });
   return { leather: [body], cord: [cord] };
@@ -294,4 +284,102 @@ function leaves() {
   return { metal, leaves: leafy };
 }
 
-export const HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leaves]].map(([name, make]) => ({ name, parts: () => ({ ...make(), ...grip() }) }));
+// ---------- hilts from the drawn shapes ----------
+const inside = (poly, x, y) => poly.reduce((hit, [x0, y0], i) => {
+  const [x1, y1] = poly[(i + 1) % poly.length];
+  return (y0 > y) !== (y1 > y) && x < x0 + ((x1 - x0) * (y - y0)) / (y1 - y0) ? !hit : hit;
+}, false);
+
+// A flat shape with thickness and a rounded edge. Seen from the front it keeps its outline.
+function solid(poly, depth, bevel, steps) {
+  const shape = new T.Shape(poly.map(([x, y]) => new T.Vector2(x * MM, y * MM)));
+  const g = new T.ExtrudeGeometry(shape, { depth: depth * MM, bevelThickness: Math.min(14, depth * 0.35) * MM, bevelSize: bevel * MM, bevelOffset: -bevel * MM, bevelSegments: steps });
+  return { g: g.translate(0, 0, (-depth / 2) * MM), half: depth / 2 + Math.min(14, depth * 0.35) };
+}
+
+// A flame of the drawings as a solid: broad near the root, a sharp tip.
+const flameRadius = (w) => (t) => ((w / 2) * (1 - t) ** 0.75 * (0.8 + 0.6 * Math.sin(Math.PI * Math.min(1, t * 1.5))) + 0.6) * MM;
+
+// The cup of the water shell, around the upper hand: at least 10 cm from the grip.
+function cup() {
+  const rows = [[16, 16], [46, 10], [78, -4], [102, -38], [113, -80], [115, -115], [110, -150]];
+  const g = new T.LatheGeometry(rows.map(([r, y]) => new T.Vector2(r * MM, y * MM)), 112);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z) / MM, a = Math.atan2(x, z);
+    const ribs = Math.abs(Math.sin(a * 7)), f = 1 + 0.075 * ribs * Math.min(1, r / 70);
+    p.setXYZ(i, x * f, y - 0.016 * ribs * Math.max(0, (r - 95) / 20), z * f);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function column({ x, y0, y1, w, f }) {
+  const one = (dx, z, from, to, turn) => new T.CylinderGeometry(w * 0.46 * MM, w * 0.5 * MM, (to - from) * MM, 6).rotateY(turn).translate((x + dx) * MM, ((from + to) / 2) * MM, z * MM);
+  const h = y1 - y0;
+  if (Math.abs(x) < 60) return [[f, one(0, 0, y0, y1, 0)]]; // no rock in front of the stone
+  return [[f, one(0, 0, y0, y1, 0)], [f === 'main' ? 'dark' : 'main', one(9, 32, y0 + h * 0.08, y1 - h * 0.22, 0.5)], [f, one(-9, -32, y0 + h * 0.12, y1 - h * 0.3, 0.9)]];
+}
+
+// The hilt of one school from the list of shapes of its drawing: parts by material, and the depth of the stone.
+function drawn(school, ops) {
+  const out = {}, put = (name, ...g) => (out[name] ??= []).push(...g);
+  const solids = [];
+  let stoneAt = [0, 0], stoneZ = 0, count = 0;
+  const covers = (z, at = [0, 0]) => { if (Math.hypot(...at) < 10) stoneZ = Math.max(stoneZ, z); };
+  for (const op of ops) {
+    if (op.t === 'grip') {
+      const g = grip(op.top, op.len, op.w * 0.56);
+      put('leather', ...g.leather); put('cord', ...g.cord);
+    } else if (op.t === 'band') {
+      const wide = Math.max(...op.p.map(([x]) => Math.abs(x))) > 60;
+      for (const k of wide ? [-0.28, 0.28] : [0]) put(op.f, sweep(tube(op.p.map(([x, y]) => V(x, y)), (t) => (op.w * 0.72) * (1 - op.k * t) * MM + 0.0005, { seg: 90 }), k));
+    } else if (op.t === 'lick') {
+      const small = op.f !== 'gold', curve = op.p.map(([x, y]) => V(x, y));
+      // two crowns of flames, one to the front and one to the back; a bright heart lies on each
+      for (const side of [-1, 1]) {
+        const lift = small ? side * op.w * 0.85 : side * 5;
+        put(op.f, sweep(tube(curve.map((v) => v.clone().setZ(lift * MM)), flameRadius(op.w * (small ? 1 : 1.12)), { seg: 48, round: 12, flat: 1 }), side * 0.42));
+      }
+    } else if (op.t === 'shape') {
+      if (school === 'water' && op.f === 'shell') { put('shell', cup()); covers(36); continue; }
+      const xs = op.p.map(([x]) => x), ys = op.p.map(([, y]) => y);
+      const wide = Math.max(...xs) - Math.min(...xs), pommel = Math.max(...ys) < -250;
+      const poly = segments(op.p, true).flat();
+      const depth = pommel ? Math.min(80, wide * 0.7) : (school === 'earth' ? 66 : 28) + count * 5;
+      const { g, half } = solid(poly, depth, school === 'earth' ? 9 : 4, school === 'earth' ? 1 : 3);
+      count++;
+      // the long arms of a metal guard open to the front and to the back
+      const arms = school === 'metal' && wide > 150 ? (Math.max(...ys) - Math.min(...ys) > 60 ? 0.45 : 0.3) : 0;
+      const sweeps = arms ? [-arms, arms] : [0];
+      for (const k of sweeps) put(op.f, sweep(g.clone(), k));
+      solids.push({ poly, half, sweeps });
+      if (inside(poly, 0, 0)) covers(half);
+    } else if (op.t === 'carve') {
+      // a line lies on the face of the solid under its start, and bends with it
+      const [x, y] = op.p[0], under = solids.filter((s) => inside(s.poly, x, y)).sort((a, b) => b.half - a.half)[0];
+      if (!under) continue;
+      const pts = segments(op.p, false).flat().map(([px, py]) => V(px, py));
+      for (const side of [-1, 1]) for (const k of under.sweeps) put('carve', sweep(tube(pts.map((v) => v.clone().setZ(side * (under.half + 0.5) * MM)), op.w * 0.55 * MM, { seg: pts.length, round: 6 }), k));
+    } else if (op.t === 'circle') {
+      if (op.f === 'white') continue;
+      const center = Math.hypot(op.x, op.y) < 10;
+      if (center && op.f === 'ember') { put('ember', new T.CylinderGeometry(op.r * MM, op.r * MM, (op.r * 1.62) * MM, 40).rotateX(Math.PI / 2)); covers(op.r * 0.81); }
+      else if (center && op.r >= 28) { const [body, ...rings] = collar(op.r); put(op.f, body, ...rings); covers(op.r * 0.8); }
+      else put(op.f, ball(op.y, op.r).translate(op.x * MM, 0, 0));
+    } else if (op.t === 'column') {
+      for (const [name, g] of column(op)) put(name, g);
+    } else if (op.t === 'stone') {
+      stoneAt = [op.x, op.y];
+    }
+  }
+  return { parts: out, stone: { x: stoneAt[0] * MM, y: stoneAt[1] * MM, z: (Math.max(stoneZ, 24) + 2) * MM } };
+}
+
+// ---------- the five schools ----------
+const WOOD_HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leaves]].map(([name, make]) => ({ name, build: () => ({ parts: { ...make(), ...grip() }, stone: { x: 0, y: 0, z: 0.033 } }) }));
+
+export const SCHOOLS = Object.fromEntries(Object.entries(DATA).map(([school, { blades, hilts }]) => [school, {
+  blades: blades.map(shapeBlade),
+  hilts: school === 'wood' ? WOOD_HILTS : hilts.map(({ name, ops }) => ({ name, build: () => drawn(school, ops) })),
+}]));

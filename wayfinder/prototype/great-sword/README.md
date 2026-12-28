@@ -1,10 +1,11 @@
-# Prototype: the great sword of wood (throwaway)
+# Prototype: the great swords in 3D (throwaway)
 
-It answers one question of [issue 199](https://github.com/chypriote/ordaren/issues/199): how does a great sword look as a finished 3D model? Never merge it to `main`.
+It answers one question of [issue 199](https://github.com/chypriote/ordaren/issues/199): how do the great swords look as finished 3D models? Never merge it to `main`.
 
 Start it with `python3 -m http.server` in this folder and open the page.
 
-- `sword.js`: the three blades, the three hilts and the stone, with the numbers of `drawings/parts.py`.
+- `data.js`: the shapes of the approved drawings. `drawings/export3d.py` writes it from `drawings/parts.py`.
+- `sword.js`: the blades, the hilts and the stone. The wood hilts are built by hand.
 - `main.js`: materials, light, views and buttons.
 
 The sizes are those of the approved drawings (1.6 to 1.7 m long). Each design still needs the checks of the knights, so that no blade goes through the armor.
