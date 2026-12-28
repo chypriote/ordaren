@@ -78,35 +78,33 @@ export function companies(food, luck, tell) {
 }
 
 const PRICE = +firstDay('prices').find(({ what }) => what === 'White stone, sold in secret').in_grams_of_astrel;
-// About one finder in four hides the stone. The knights catch some of them, and the history names a seller only now and then.
-const HIDES = 0.25, CAUGHT = 0.3, TALKED = 0.02, FAR_FROM_FINCREV = 3000, COLLECTS = 5;
+// About one finder in four hides the stone. The knights catch half of them. The history names a seller only now and then.
+const HIDES = 0.25, CAUGHT = 0.5, TALKED = 0.02, FAR_FROM_FINCREV = 3000;
+// No order stands in these towns, so a white stone can be sold there.
+const MARKETS = ['Campouvre', 'Barlegne', 'Grassaut'];
 const stat = (luck) => Math.round(luck.near(1, 10));
 // Who is brave and feels bound to nobody hides it more often.
 export const hides = (courage, loyalty) => HIDES * (courage + 11 - loyalty) / 11;
 // Rule: people 32.
 export function whiteStones(food, luck, tell) {
-  const orders = Object.values(food.orders.all), hidden = [];
-  for (const order of orders) for (let i = 0; i < order.finds; i++) {
+  const hidden = [];
+  for (const order of Object.values(food.orders.all)) for (let i = 0; i < order.finds; i++) {
     const own = luck.at(order.name, i);
     const courage = stat(own), loyalty = stat(own);
     if (!own.happens(hides(courage, loyalty))) continue;
     const caught = own.happens(CAUGHT);
-    const buyers = orders.filter(({ coins }) => coins >= PRICE);
-    const buyer = !caught && buyers.length ? own.pick(buyers, ({ coins, collects }) => coins * (collects ? COLLECTS : 1)) : null;
-    // A stone that the knights find stays with them. Each other one is gone, until somebody pays for it.
+    // A stone that the knights find stays with them. Each other one is gone from the orders.
     if (!caught) order.white -= 1;
-    if (buyer) { buyer.white += 1; buyer.coins -= PRICE; }
-    hidden.push({ order, buyer, caught, courage, loyalty });
+    hidden.push({ order: order.name, caught, courage, loyalty });
   }
   if (!hidden.length || !luck.happens(TALKED)) return;
   const towns = food.lands.filter(({ ruler, name }) => ruler && km(name, 'Fincrev') < Infinity);
   const land = luck.pick(towns, ({ name }) => poverty(food, name) * less(km(name, 'Fincrev'), FAR_FROM_FINCREV));
   if (!land) return;
-  const { order, buyer, caught, courage, loyalty } = luck.pick(hidden, ({ caught, buyer }) => (caught || buyer ? 1 : 0));
+  const { order, caught, courage, loyalty } = luck.pick(hidden);
   const one = newPerson(food.folk, luck, { home: land.name, years: Math.round(luck.near(18, 45)), courage, loyalty });
-  // The knights take the stone and close their road to the person.
-  if (caught) feel(food, order.name, land.name, 1);
-  tell({ what: 'a white stone is sold', land: land.name, who: one.id, order: (caught ? order : buyer).name, caught, grams: PRICE });
+  if (caught) { dies(food.folk, one, 'an execution'); feel(food, order, land.name, 1); }
+  tell({ what: 'a white stone is sold', land: land.name, who: one.id, order, caught, market: luck.pick(MARKETS), grams: PRICE });
 }
 
 const ruledBy = (folk, id) => folk.seats.find(({ rules, holder }) => rules && holder === id);

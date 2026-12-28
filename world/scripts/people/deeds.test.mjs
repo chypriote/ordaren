@@ -49,17 +49,16 @@ test('people 31: fighters without pay leave with a captain, and the roads have m
   assert.equal(told(companies, 'a company leaves', () => {}).length, 0);
 });
 
-test('people 32: about 1 of 4 finders hides a white stone, and an order pays for it when the knights miss it', () => {
-  const rich = (food) => { for (const order of Object.values(food.orders.all)) order.coins = 100000; };
+test('people 32: about 1 of 4 finders hides a white stone, and the knights execute half of them', () => {
   const total = (food, what) => Object.values(food.orders.all).reduce((sum, one) => sum + one[what], 0);
-  const before = yearWith(1, [], () => {}, rich).food;
-  const sold = many.slice(0, 100).map((seed) => { const { food } = yearWith(seed, [], whiteStones, rich); assert.equal(total(food, 'white'), total(before, 'white')); return (total(before, 'coins') - total(food, 'coins')) / 1000; });
-  const share = sold.reduce((sum, one) => sum + one, 0) / sold.length / total(before, 'finds');
-  assert.ok(share > 0.25 * 0.7 * 0.8 && share < 0.25 * 0.7 * 1.2, `${share}`);
-  const told32 = told(whiteStones, 'a white stone is sold', rich, [], 3000);
-  assert.ok(told32.length && told32.length < many.length / 20);
+  const before = yearWith(1, [], () => {}).food;
+  const gone = many.slice(0, 100).map((seed) => { const { food } = yearWith(seed, [], whiteStones); assert.equal(total(food, 'coins'), total(before, 'coins')); return total(before, 'white') - total(food, 'white'); });
+  const share = gone.reduce((sum, one) => sum + one, 0) / gone.length / total(before, 'finds');
+  assert.ok(share > 0.25 * 0.5 * 0.8 && share < 0.25 * 0.5 * 1.2, `${share}`);
+  const named = told(whiteStones, 'a white stone is sold', () => {}, [], 3000);
+  assert.ok(named.length && named.length < many.length / 20);
+  assert.ok(named.every(({ food, who, caught }) => !!food.folk.all[who].dead === caught));
   assert.ok(hides(9, 2) > 0.35 && hides(2, 9) < 0.15);
-  assert.ok(told32.some(({ caught }) => caught));
 });
 
 test('people 33: a threatened ruler pays, kills, or lets the secret come out', () => {
