@@ -12,10 +12,6 @@
 | Faith and knowledge | Give everything away. Become a priest. Find or sell a secret |
 | Danger | Go down into the crevices for a white stone. Search for a lost sword. Go into the Dry Sea. Escape from the mines |
 
-## Land, animals and trade
-
-- **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
-
 ## Days, hours and roads
 
 The scripts decide a whole year. A second script will give each event its days, its hours and its road, and never change what the others decide. Its choices come from [the test of one week](https://github.com/chypriote/ordaren/issues/174).

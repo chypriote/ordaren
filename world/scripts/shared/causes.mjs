@@ -183,6 +183,7 @@ const CAUSES = {
     'long spears in close rows': () => last(['rising', 'an order takes a town', 'a realm grows'], one.land, 1),
     'siege towers': () => last('a realm grows', one.land, 1),
     'armies that fight all year': () => last('a crown', one.land),
+    'knights without affinity': () => last('an order takes a town', one.land, Infinity),
   })[one.custom]?.(),
   'the old custom comes back': (one, { last }) => last('a new custom', one.custom, Infinity),
   'most towns have the new custom': (one, { last }) => last('a new custom', one.custom, Infinity),
