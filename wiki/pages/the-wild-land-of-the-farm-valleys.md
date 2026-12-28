@@ -30,7 +30,7 @@ East, near the volcanoes. The good soil lies on very old lava, and long, empty t
 
 ![A traveller stands where the path of a floating meadow ends at open water](../pictures/04-the-lands-and-the-waters/the-walking-meadow.webp)
 
-At the river mouths of the great lake, near [Solvano](solvano.md). No river leaves this lake, so the water rises in each melt season. The grass there does not drown. It lets go of the ground and floats, thick enough to carry a person and small trees. The wind moves it, so the path of last week can end in open water.
+At the river mouths of the great lake, near [Solvano](solvano.md). No river leaves this lake. Its water sinks only slowly into an old rift below it, so it rises in each melt season. The grass there does not drown. It lets go of the ground and floats, thick enough to carry a person and small trees. The wind moves it, so the path of last week can end in open water.
 
 ### The king's ditches
 

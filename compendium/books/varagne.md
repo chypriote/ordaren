@@ -5,7 +5,7 @@ subtitle: "The western farm valleys, with halls that are too large"
 
 ![The falls of Grassaut, before the flood](../pictures/06-the-places/grassaut-postcard.webp "opener")
 
-Varagne lies behind the [crevices](the-lands.md#the-crevices), on the side of the world that never sees the giant. It has deep soil, springs and the great lake. For three hundred years this was a kingdom with the name Estevarre. The [kings](history.md#the-kings-of-the-west) are gone. Their halls, their offices and their borders are still here.
+Varagne lies behind the [crevices](the-lands.md#the-crevices), and most of it lies on the side of the world that never sees the giant. Its towns nearest the middle see the giant very low. It has deep soil, springs and the great lake. For three hundred years this was a kingdom with the name Estevarre. The [kings](history.md#the-kings-of-the-west) are gone. Their halls, their offices and their borders are still here.
 
 ## In the villages
 
@@ -131,7 +131,7 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ![The arms of Cadorle](../pictures/06-the-places/cadorle.webp "right small")
 
-The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. In the snow, look for the smoke. It comes from the huge chimney of the kitchen of Orella, the oldest house of the town. The house of Orella rules the town, and it wants every caravan on its own pass.
+The town below the main pass over the far range, on the west side. Its towers stand on the mountain tops, and a long tunnel brings water from a high lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. In the snow, look for the smoke. It comes from the huge chimney of the kitchen of Orella, the oldest house of the town. The house of Orella rules the town, and it wants every caravan on its own pass.
 
 ### Attenport
 
