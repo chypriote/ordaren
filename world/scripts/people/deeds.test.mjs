@@ -6,7 +6,7 @@ import { many, yearWith } from '../shared/runs.mjs';
 import { judge } from '../towns/judge.mjs';
 import { chance } from '../shared/chance.mjs';
 import { court } from './court.mjs';
-import { companies, killers, peaces, threats, whiteStones } from './deeds.mjs';
+import { companies, hides, killers, peaces, threats, whiteStones } from './deeds.mjs';
 import { seatOfTown } from './seats.mjs';
 
 const landOf = (food, town) => food.lands.find(({ name }) => name === town);
@@ -49,17 +49,17 @@ test('people 31: fighters without pay leave with a captain, and the roads have m
   assert.equal(told(companies, 'a company leaves', () => {}).length, 0);
 });
 
-test('people 32: a white stone that is sold at Fincrev goes on the stack of an order', () => {
-  const all = told(whiteStones, 'a white stone is sold', (food) => { for (const order of Object.values(food.orders.all)) order.coins = 5000; }, [], 1000);
-  const stones = (food) => Object.values(food.orders.all).reduce((sum, { white }) => sum + white, 0);
-  const coins = (food) => Object.values(food.orders.all).reduce((sum, one) => sum + one.coins, 0);
-  const before = yearWith(1, [], () => {}, (food) => { for (const order of Object.values(food.orders.all)) order.coins = 5000; }).food;
-  const sold = all.find(({ caught }) => !caught), caught = all.find((event) => event.caught);
-  assert.equal(stones(sold.food), stones(before) + 1);
-  assert.equal(coins(sold.food), coins(before) - 1000);
-  assert.equal(stones(caught.food), stones(before) + 1);
-  assert.equal(coins(caught.food), coins(before));
-  assert.ok(quarrel(caught.food, caught.order, caught.land) > quarrel(before, caught.order, caught.land));
+test('people 32: about 1 of 4 finders hides a white stone, and an order pays for it when the knights miss it', () => {
+  const rich = (food) => { for (const order of Object.values(food.orders.all)) order.coins = 100000; };
+  const total = (food, what) => Object.values(food.orders.all).reduce((sum, one) => sum + one[what], 0);
+  const before = yearWith(1, [], () => {}, rich).food;
+  const sold = many.slice(0, 100).map((seed) => { const { food } = yearWith(seed, [], whiteStones, rich); assert.equal(total(food, 'white'), total(before, 'white')); return (total(before, 'coins') - total(food, 'coins')) / 1000; });
+  const share = sold.reduce((sum, one) => sum + one, 0) / sold.length / total(before, 'finds');
+  assert.ok(share > 0.25 * 0.7 * 0.8 && share < 0.25 * 0.7 * 1.2, `${share}`);
+  const told32 = told(whiteStones, 'a white stone is sold', rich, [], 3000);
+  assert.ok(told32.length && told32.length < many.length / 20);
+  assert.ok(hides(9, 2) > 0.35 && hides(2, 9) < 0.15);
+  assert.ok(told32.some(({ caught }) => caught));
 });
 
 test('people 33: a threatened ruler pays, kills, or lets the secret come out', () => {
