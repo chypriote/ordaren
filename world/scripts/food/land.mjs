@@ -87,7 +87,7 @@ function buildings(food, lands, luck, tell) {
   }
 }
 
-const GUARDS = 0.025, SHUT = 10, CARGO = 3;
+const GUARDS = 0.19, SHUT = 10, CARGO = 3;
 // A hired fighter and a bandit look the same, and nobody asks at the gate. The town that loses a caravan gives strangers no work.
 // Rule: food 25.
 function guards(food, lands, luck, tell) {
