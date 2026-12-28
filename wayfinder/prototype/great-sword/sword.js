@@ -409,6 +409,53 @@ function fountain() {
   return waterHilt(main);
 }
 
+// a swept guard around the hands, rings around the blade, an open grip and a whirlpool pommel
+function swept() {
+  const main = [...collar(36)];
+  const curve = (pts) => new T.CatmullRomCurve3(pts.map((p) => V(...p)));
+  const wire = (pts, r, seg = 60) => main.push(tube(pts.map((p) => V(...p)), r * MM, { seg, round: 10 }));
+  // a bar of the guard bulges to the front or to the back on its way down
+  const bulge = (pts, z) => pts.map(([x, y], i) => [x, y, z * Math.sin((Math.PI * i) / (pts.length - 1))]);
+  wire(bulge([[40, -8], [82, -66], [98, -150], [80, -240], [40, -306]], 34), 7.5);
+  wire(bulge([[104, -2], [150, -56], [168, -150], [142, -262], [84, -334]], -34), 7.5);
+  // the middle bar is two strands that twist around each other
+  const middle = curve([[70, -4], [118, -60], [134, -150], [112, -250], [62, -320], [34, -340]]);
+  for (const phase of [0, Math.PI]) {
+    wire(Array.from({ length: 121 }, (_, i) => {
+      const t = i / 120, p = middle.getPointAt(t), d = middle.getTangentAt(t), a = phase + t * Math.PI * 9;
+      return [p.x / MM - d.y * 9 * Math.cos(a), p.y / MM + d.x * 9 * Math.cos(a), 9 * Math.sin(a)];
+    }), 5, 240);
+  }
+  wire([[34, -340], [30, -362], [48, -372], [60, -356], [50, -344]], 4.5);
+  for (const s of [-1, 1]) {
+    wire([[s * 20, -2], [s * 104, -2], [s * 188, -2]], 10);
+    main.push(hoop(17, 12, 4.5).translate(s * 202 * MM, -2 * MM, 0), ball(-2, 9).translate(s * 228 * MM, 0, 0));
+  }
+  // two crossed rings on each of three levels, smaller toward the point
+  for (const [y, rx, rz] of [[26, 70, 40], [60, 58, 34], [90, 48, 26]]) {
+    for (const lean of [-0.16, 0.16]) main.push(hoop(rx, rz, 3.6).rotateX(Math.PI / 2 - 0.35).rotateZ(lean).translate(0, y * MM, 0));
+  }
+  // the open grip: five wires turn around a dark core
+  const radius = (t) => (t < 0.68 ? 13 + (8 * t) / 0.68 : 21 - (11 * (t - 0.68)) / 0.32);
+  const along = (t) => -58 - 258 * t;
+  for (let k = 0; k < 5; k++) {
+    wire(Array.from({ length: 49 }, (_, i) => {
+      const t = i / 48, a = (k * Math.PI * 2) / 5 + t * Math.PI * 2.4;
+      return [Math.cos(a) * radius(t), along(t), Math.sin(a) * radius(t)];
+    }), 4.5);
+  }
+  const core = tube(Array.from({ length: 13 }, (_, i) => V(0, along(i / 12), 0)), (t) => (radius(t) - 3) * MM, { seg: 48, round: 24 });
+  main.push(ball(-42, 17), hoop(16, 16, 4.5).rotateX(Math.PI / 2).translate(0, -60 * MM, 0), ball(-318, 11), ball(-404, 10));
+  // the pommel: five ribbons that turn like a whirlpool
+  for (let k = 0; k < 5; k++) {
+    wire(Array.from({ length: 17 }, (_, i) => {
+      const t = i / 16, a = (k * Math.PI * 2) / 5 + t * 2.6, r = 40 * Math.sin(Math.PI * t) + 3;
+      return [Math.cos(a) * r, -318 - 82 * t, Math.sin(a) * r];
+    }), 6.5);
+  }
+  return { parts: { main, leather: [core] }, stone: { x: 0, y: 0, z: 0.031 } };
+}
+
 // ---------- hilts from the drawn shapes ----------
 const inside = (poly, x, y) => poly.reduce((hit, [x0, y0], i) => {
   const [x1, y1] = poly[(i + 1) % poly.length];
@@ -503,7 +550,7 @@ const WOOD_HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leave
 
 const HAND_BUILT = { wood: WOOD_HILTS, metal: METAL_HILTS };
 // hand-built hilts that follow the drawn ones
-const MORE_HILTS = { water: [{ name: 'S stream', build: stream }, { name: 'Fountain', build: fountain }] };
+const MORE_HILTS = { water: [{ name: 'S stream', build: stream }, { name: 'Fountain', build: fountain }, { name: 'Swept', build: swept }] };
 
 export const SCHOOLS = Object.fromEntries(Object.entries(DATA).map(([school, { blades, hilts }]) => [school, {
   blades: blades.map(shapeBlade),

@@ -160,8 +160,8 @@ const holder = new T.Group();
 scene.add(holder, person);
 // the address holds the choice: #school-blade-hilt
 function fromHash() {
-  const [school, b, h] = location.hash.slice(1).split('-'), num = (n) => (n >= 1 && n <= 3 ? n - 1 : 0);
-  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b), hilt: num(h) };
+  const [school, b, h] = location.hash.slice(1).split('-'), num = (n, max) => (n >= 1 && n <= max ? n - 1 : 0);
+  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 3), hilt: num(h, 4) };
 }
 const state = { ...fromHash(), view: 'sword', light: 'fight' };
 
@@ -197,7 +197,8 @@ function frame() {
 }
 
 function show() {
-  const { school } = state, look = LOOK[school], spec = SCHOOLS[school].blades[state.blade];
+  const { school } = state, look = LOOK[school], spec = SCHOOLS[school].blades[state.blade], { hilts } = SCHOOLS[school];
+  if (state.hilt >= hilts.length) state.hilt = 0; // only some schools have a fourth hilt
   holder.clear();
   holder.add(...sword(school, state.blade, state.hilt), coreLight, ...bladeLights);
   coreLight.color.set(look.core);
@@ -212,7 +213,7 @@ function show() {
   $('#text').textContent = `Blade ${state.blade + 1}: ${spec.name}. Hilt ${state.hilt + 1}: ${SCHOOLS[school].hilts[state.hilt].name}.`;
   for (const b of document.querySelectorAll('button[data-school]')) b.setAttribute('aria-pressed', b.dataset.school === school);
   for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
-  for (const b of document.querySelectorAll('button[data-hilt]')) b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt);
+  for (const b of document.querySelectorAll('button[data-hilt]')) { b.hidden = +b.dataset.hilt >= hilts.length; b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt); }
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === state.view);
   for (const b of document.querySelectorAll('button[data-light]')) b.setAttribute('aria-pressed', b.dataset.light === state.light);
 }

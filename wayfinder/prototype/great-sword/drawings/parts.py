@@ -160,6 +160,16 @@ def metal_knot():
     return engraved("metal", [(24, 25), (23, 360), (48, 420, "c"), (22, 480), (21, 900), (18, 1150), (34, 1200, "c"), (0, 1290, "c")])
 
 
+# ideas from the links that Nico sent
+def metal_split():
+    gap = [(0, 80, "c"), (17, 118, "c"), (9, 156), (8, 700), (0, 880, "c"), (-8, 700), (-9, 156), (-17, 118, "c")]
+    return engraved("metal", [(34, 25), (34, 300), (32, 800), (25, 1060), (0, 1280, "c")], holes=[gap]) + shape(gap, PAPER, 4)
+
+
+def metal_shoulder():
+    return engraved("metal", [(18, 25), (18, 128, "c"), (42, 156, "c"), (38, 420), (29, 850), (17, 1110), (0, 1290, "c")])
+
+
 def flowing(top, center, half):
     """A water blade from its middle line and half width. t goes from 0 at the guard to 1 at the tip."""
     ts = [i / 30 for i in range(30)]
@@ -430,6 +440,45 @@ def metal_fins():
     return s + facet(mirror([(0, -336), (16, -340), (40, -330), (18, -376), (0, -440)]))
 
 
+def metal_octagon():
+    s = wrapped("metal", 320, width=28)
+    s += facet([(-222, -9), (222, -9), (222, 9), (-222, 9)])
+    for x in (-1, 1):  # two wedges behind each other, like the flights of an arrow
+        for tip, size in ((236, 32), (194, 25)):
+            s += facet([(x * tip, 0), (x * (tip - 36), size), (x * (tip - 24), 0), (x * (tip - 36), -size)])
+
+    def eight(r):
+        return [(r * math.cos(i * math.pi / 4), r * math.sin(i * math.pi / 4), "c") for i in range(8)]
+
+    s += shape(eight(104), BRIGHT, 4, holes=[eight(70)])
+    for i in range(8):  # the corners between the faces of the ring
+        a = i * math.pi / 4
+        s += line([(70 * math.cos(a), 70 * math.sin(a)), (104 * math.cos(a), 104 * math.sin(a))], 2.5)
+    s += facet([(0, 44), (32, 0), (0, -44), (-32, 0)]) + stone("metal", 0, 0, 20)
+    # a short lightning rod under the grip
+    s += facet([(-22, -346), (22, -346), (22, -362), (-22, -362)]) + facet(mirror([(8, -362), (5, -384), (10, -404)]))
+    return s + facet([(-19, -404), (19, -404), (19, -418), (-19, -418)]) + facet([(-15, -418), (15, -418), (0, -492)])
+
+
+def metal_spikes():
+    s = wrapped("metal", 320, width=28)
+    for x in (-1, 1):
+        s += facet([(x * a, b) for a, b in ((26, 9), (58, 8), (84, 34), (108, 15), (238, 5), (238, -5), (108, -15), (84, -34), (58, -8), (26, -9))])
+        s += line([(x * 30, 0), (x * 236, 0)], 2.5) + circle(x * 248, 0, 12, BRIGHT)
+    s += circle(0, 0, 40, BRIGHT) + stone("metal", 0, 0, 24)
+    return s + facet([(0, -346), (26, -372), (0, -430), (-26, -372)])
+
+
+def metal_arrowheads():
+    s = wrapped("metal", 320, width=28)
+    s += facet([(-9, 30), (-8, 112), (-20, 132), (0, 200), (20, 132), (8, 112), (9, 30)])  # a barbed tongue on the blade
+    s += facet(mirror([(0, -46), (14, -40), (28, -14), (46, -20), (56, -46), (72, -18), (112, -12), (196, -20), (64, 30), (0, 46)]))
+    for x in (-1, 1):
+        s += line([(x * 30, 8), (x * 186, -19)], 2.5)
+    s += facet([(0, 38), (30, 0), (0, -38), (-30, 0)]) + stone("metal", 0, 0, 19)
+    return s + facet([(0, -444), (32, -376), (8, -386), (0, -344), (-8, -386), (-32, -376)])
+
+
 # water: waves and frost
 def water_curls():
     s = wrapped("water", 260, width=28)
@@ -509,14 +558,14 @@ SCHOOLS = [
      [("Blaze", fire_blaze), ("Swirl", fire_swirl), ("Wings", fire_wings)]),
     ("earth", "Earth", [("Slab", earth_slab), ("Steps", earth_steps), ("Shoulders", earth_shoulders)],
      [("One rock", earth_blocks), ("Columns", earth_columns), ("Carved stone", earth_lintel)]),
-    ("metal", "Metal", [("Needle", metal_needle), ("Bolt", metal_bolt), ("Knot", metal_knot)],
-     [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
+    ("metal", "Metal", [("Needle", metal_needle), ("Bolt", metal_bolt), ("Knot", metal_knot), ("Split needle", metal_split), ("Shoulder", metal_shoulder)],
+     [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins), ("Octagon", metal_octagon), ("Four spikes", metal_spikes), ("Arrowheads", metal_arrowheads)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
      [("Curls", water_curls), ("S stream", water_stream), ("Fountain", water_fountain), ("Swept", water_swept)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("water", "h", 4)]
+OPEN = [("metal", "b", 4), ("metal", "b", 5), ("metal", "h", 4), ("metal", "h", 5), ("metal", "h", 6)]
 
 
 def svg(box, body, cls, label):

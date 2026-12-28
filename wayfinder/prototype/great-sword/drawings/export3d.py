@@ -2,7 +2,7 @@
 
 Run `python3 export3d.py` in this folder. It runs the drawing functions of parts.py and records what
 they draw, so the 3D swords have the same shapes. The wood hilts, the metal hilts and
-water hilts 2 and 3 are built by hand in sword.js.
+water hilts 2 to 4 are built by hand in sword.js.
 """
 import json
 import pathlib
@@ -56,7 +56,7 @@ def run(make):
 data = {}
 for element, name, blades, hilts in parts.SCHOOLS:
     school = data[element] = {"blades": [], "hilts": []}
-    for title, make in blades:
+    for title, make in blades[:3]:  # the others are ideas
         marks = run(make)  # while a blade is drawn, the only lines are its engraving
         school["blades"].append({"name": title, **outline, "marks": [{"p": m["p"], "w": m["w"]} for m in marks]})
     for number in APPROVED_HILTS.get(element, ()):
