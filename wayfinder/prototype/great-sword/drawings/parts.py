@@ -468,6 +468,40 @@ def water_stream():
     return s + drop(-314)
 
 
+def strand(points, amp, step, width, phase=0.0):
+    """A wire that winds around a line."""
+    dense = [(a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8) for a, b in zip(points, points[1:]) for k in range(8)]
+    out, run = [], 0.0
+    for (x, y), (x1, y1) in zip(dense, dense[1:]):
+        d = math.hypot(x1 - x, y1 - y) or 1
+        off = amp * math.sin(run / step + phase)
+        out.append((x - (y1 - y) / d * off, y + (x1 - x) / d * off))
+        run += d
+    return band(out, width)
+
+
+# after the sword that Nico linked: a swept guard, twisted rings, an open grip and a whirlpool pommel
+def water_swept():
+    s = band([(40, -8), (82, -66), (98, -150), (80, -240), (40, -306)], 12)
+    s += band([(104, -2), (150, -56), (168, -150), (142, -262), (84, -334)], 12)
+    middle = [(70, -4), (118, -60), (134, -150), (112, -250), (62, -320), (34, -340)]
+    s += strand(middle, 9, 16, 8) + strand(middle, 9, 16, 8, math.pi)
+    s += band([(34, -340), (30, -362), (48, -372), (60, -356), (50, -344)], 8, taper=0.5)
+    s += shape([(-13, -58), (13, -58), (21, -232), (10, -316), (-10, -316), (-21, -232)], FITTING, 4)
+    for y in range(-84, -290, -28):  # slanting slits
+        w = 11 + 7 * math.sin(math.pi * (y + 58) / -258)
+        s += line([(-w, y), (w, y - 22)], 7)
+    s += circle(0, -42, 17) + band([(-15, -60), (15, -60)], 9)
+    for x in (-1, 1):
+        s += band([(x * 20, -2), (x * 188, -2)], 14) + ring(x * 202, -2, 17, 12, 7) + circle(x * 228, -2, 9)
+    for y, rx in ((26, 70), (60, 52), (90, 34)):  # rings around the base of the blade
+        s += ring(0, y, rx, 14, 6, 9) + ring(0, y, rx, 14, 6, -9)
+    s += circle(0, 0, 32) + stone("water", 0, 0, 20)
+    for k in range(5):  # ribbons that turn like a whirlpool
+        s += band([(42 * math.sin(math.pi * t) * math.cos(k * math.tau / 5 + t * 2.6), -316 - 80 * t) for t in (i / 12 for i in range(13))], 11)
+    return s + circle(0, -404, 10)
+
+
 SCHOOLS = [
     ("wood", "Wood", [("Leaf", wood_leaf), ("Long leaf", wood_long), ("Waisted leaf", wood_waist)],
      [("Spread roots", wood_spread), ("Braid", wood_braid), ("Leaves", wood_leaves)]),
@@ -478,11 +512,11 @@ SCHOOLS = [
     ("metal", "Metal", [("Needle", metal_needle), ("Bolt", metal_bolt), ("Knot", metal_knot)],
      [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
-     [("Curls", water_curls), ("S stream", water_stream), ("Fountain", water_fountain)]),
+     [("Curls", water_curls), ("S stream", water_stream), ("Fountain", water_fountain), ("Swept", water_swept)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("water", "h", 2)]
+OPEN = [("water", "h", 4)]
 
 
 def svg(box, body, cls, label):
