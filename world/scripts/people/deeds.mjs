@@ -1,0 +1,204 @@
+// Decides what a person does beyond the own family and seat: a peace at Selmarc, a company of fighters without pay, a white stone that
+// is sold in secret, a threat with a secret, and a murder for money.
+import { feel, quarrel } from '../food/hunger.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { less, more } from '../shared/scales.mjs';
+import { way } from '../shared/roads.mjs';
+import { seatOfOrder } from '../orders/splits.mjs';
+import { seatOf } from '../war/army.mjs';
+import { poverty } from '../war/prisoners.mjs';
+import { comesOut } from './court.mjs';
+import { homesApart, wrongs } from './heart.mjs';
+import { change, isAdult, isAlive, isFalse, newPerson, wantsMore } from './people.mjs';
+import { dies, seatOfTown } from './seats.mjs';
+
+const km = (one, two) => way(one, two)?.km ?? Infinity;
+const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+// The ruler of a town that obeys nobody else.
+const rulerOf = (food, town) => {
+  const land = landOf(food, town), seat = land && !land.holder && seatOfTown(food.folk, town);
+  const one = seat && food.folk.all[seat.regent ?? seat.holder];
+  return isAlive(one) && !one.fled ? one : null;
+};
+const obeys = (land, by) => { if (land) land.obeys = Math.min(9, Math.max(1, land.obeys + by)); };
+
+// The old law court of the Mere stands in Selmarc, with a door for each lord. The farther a town is, the more seldom its ruler goes there.
+const COURT = 'Selmarc', FAR_FROM_THE_COURT = 5000;
+// The war must be fresh. A quarrel of this size and a war of so many years make a ruler tired of it.
+const FRESH = 2, HATES = 5, TIRED_OF_IT = 3, CALLS = 0.15;
+// A peace takes most of an old quarrel away, and a meeting that fails adds to it. Like all feelings, both fade over the years.
+const PEACE = -4, FAILED = 1, RESTS = 3;
+// Rule: people 30.
+export function peaces(food, luck, tell) {
+  const host = seatOfTown(food.folk, COURT);
+  for (const [pair, war] of Object.entries(food.fought)) {
+    const towns = pair.split(' and ');
+    if (food.year - war.last > FRESH || towns.includes(COURT) || towns.some((town) => !rulerOf(food, town))) continue;
+    const own = luck.at(pair);
+    // The more loyal and clever ruler of the two calls the other one.
+    const [first, second] = towns.map((town) => ({ town, one: rulerOf(food, town) })).sort((a, b) => b.one.loyalty + b.one.cleverness - a.one.loyalty - a.one.cleverness);
+    const hate = quarrel(food, first.town, second.town);
+    const tired = more(food.year - war.since + 1, TIRED_OF_IT);
+    if (!own.happens(CALLS * (first.one.loyalty + first.one.cleverness) / 10 * tired * more(hate, HATES) * less(km(first.town, COURT), FAR_FROM_THE_COURT))) continue;
+    // Who comes to the court mostly wants an end. Only a great hate keeps a ruler at home, or stops the last point.
+    const comes = own.happens((6 + second.one.loyalty * 0.4) / 10 * less(hate, 14));
+    const signs = comes && own.happens((first.one.cleverness + second.one.cleverness) / 12 * less(hate, 14));
+    feel(food, first.town, second.town, signs ? PEACE : FAILED);
+    if (signs) for (const town of towns) { const land = landOf(food, town); land.tired = Math.max(land.tired, food.year + RESTS); }
+    tell({ what: 'a peace at Selmarc', land: first.town, other: second.town, who: first.one.id, with: second.one.id, holds: host?.holder, comes, signs });
+  }
+}
+
+const places = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.fighters_in_a_war]));
+const LEAVES = 0.2, PART = [0.1, 0.3];
+// Hired fighters seldom go without their pay. In a fight, so many of them fall, and as many of the town. Winners take so much grain.
+const GO_IN_PEACE = 0.025, FALL = [0.1, 0.3], TAKEN = 0.15;
+const lostBy = ({ what, land, other, who, won }) => {
+  if (what === 'a ransom') return [land, other];
+  if (what === 'attack') return won ? [land, who] : [who, land];
+  return null;
+};
+// Rule: people 31.
+export function companies(food, luck, tell) {
+  const lost = new Map(food.news.map(lostBy).filter(Boolean));
+  for (const [town, winner] of lost) {
+    const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
+    // An empty chest pays nobody, and a loyal ruler pays the fighters first.
+    if (!ruler || !places[town] || !own.happens(LEAVES * poverty(food, town) * (11 - ruler.loyalty) / 5)) continue;
+    const one = newPerson(food.folk, own, { home: town, group: `the company of ${town}`, is: 'captain', years: Math.round(own.near(22, 40)), ambition: Math.round(own.near(6, 10)), courage: Math.round(own.near(6, 10)) });
+    const fighters = Math.round(places[town] * land.people / land.atFirst * own.near(...PART));
+    // A loyal ruler more often finds words that send them away in peace.
+    const fights = !own.happens(GO_IN_PEACE * ruler.loyalty);
+    const wins = fights && own.happens(one.courage / (one.courage + ruler.courage));
+    const dead = fights ? Math.round(fighters * own.near(...FALL)) : 0;
+    const many = fighters - dead;
+    land.people -= fighters + dead;
+    food.bandits[land.region] += many;
+    if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
+    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many, dead, fights, wins });
+  }
+}
+
+const PRICE = +firstDay('prices').find(({ what }) => what === 'White stone, sold in secret').in_grams_of_astrel;
+// About one finder in four hides the stone. The knights catch half of them. The history names a seller only now and then.
+const HIDES = 0.25, CAUGHT = 0.5, TALKED = 0.02;
+// No order stands in these towns, so a white stone can be sold there. Only its own paths lead to Grassaut, with these km.
+const MARKETS = ['Campouvre', 'Barlegne', 'Grassaut'];
+const PATHS = { Grassaut: { Fincrev: 1290, Permol: 1680, Luscet: 2340 } };
+const FAR_WITH_A_STONE = 3000, MANY_GUARDS = 2;
+// How well a market is reached: a short way counts, and each guard house of an order on it makes it worse.
+export function reach(food, from, to) {
+  const ways = PATHS[to] ? Object.entries(PATHS[to]).map(([end, more]) => ({ km: way(from, end).km + more, through: [...way(from, end).through, end] })) : [way(from, to)];
+  const [best] = ways.sort((one, two) => one.km - two.km);
+  const guarded = new Set(Object.values(food.orders.all).flatMap(({ posts }) => posts));
+  return less(best.km, FAR_WITH_A_STONE) * less(best.through.filter((place) => guarded.has(place)).length, MANY_GUARDS);
+}
+const stat = (luck) => Math.round(luck.near(1, 10));
+// Who is brave and feels bound to nobody hides it more often.
+export const hides = (courage, loyalty) => HIDES * (courage + 11 - loyalty) / 11;
+// Rule: people 32.
+export function whiteStones(food, luck, tell) {
+  const hidden = [];
+  for (const order of Object.values(food.orders.all)) for (let i = 0; i < order.finds; i++) {
+    const own = luck.at(order.name, i);
+    const courage = stat(own), loyalty = stat(own);
+    if (!own.happens(hides(courage, loyalty))) continue;
+    const caught = own.happens(CAUGHT);
+    // A stone that the knights find stays with them. Each other one is gone from the orders.
+    if (!caught) order.white -= 1;
+    hidden.push({ order: order.name, caught, courage, loyalty });
+  }
+  if (!hidden.length || !luck.happens(TALKED)) return;
+  const { order, caught, courage, loyalty } = luck.pick(hidden);
+  // The stone comes out of the rock near the stronghold of the order, and the finder lives in a town near it.
+  const found = seatOfOrder(food, order) ?? seatOf(order);
+  const towns = food.lands.filter(({ ruler }) => ruler);
+  const land = luck.pick(towns, ({ name }) => poverty(food, name) * less(km(name, found), FAR_WITH_A_STONE));
+  if (!land) return;
+  const one = newPerson(food.folk, luck, { home: land.name, years: Math.round(luck.near(18, 45)), courage, loyalty });
+  if (caught) { dies(food.folk, one, 'an execution'); feel(food, order, land.name, 1); }
+  tell({ what: 'a white stone is sold', land: land.name, who: one.id, order, caught, market: luck.pick(MARKETS, (to) => reach(food, found, to)), grams: PRICE });
+}
+
+const ruledBy = (folk, id) => folk.seats.find(({ rules, holder }) => rules && holder === id);
+// Who must be afraid of a secret: the ruler whom it is about.
+function afraid(folk, { what, who, land }) {
+  if (ruledBy(folk, who)) return ruledBy(folk, who);
+  const child = what === 'birth' && folk.all[who];
+  return child ? folk.seats.find((seat) => seat.rules && seat.land === child.group) : what === 'paid' && folk.seats.find((seat) => seat.rules && seat.land === land);
+}
+const KNOWS = ['a cook', 'a clerk', 'a healer', 'the keeper of the keys'];
+const THREATENS = 0.01;
+// Rule: people 33.
+export function threats(food, luck, tell) {
+  const { folk } = food;
+  for (const secret of [...folk.secrets]) {
+    const seat = afraid(folk, secret), ruler = seat && folk.all[seat.holder];
+    const own = luck.at(secret.what, secret.who);
+    if (!isAlive(ruler) || !isAlive(folk.all[secret.who]) || !own.happens(THREATENS)) continue;
+    const one = newPerson(folk, own, { home: seat.place, group: seat.land, years: Math.round(own.near(20, 55)), job: own.pick(KNOWS), ambition: Math.round(own.near(5, 10)), loyalty: Math.round(own.near(1, 5)) });
+    // A clever ruler pays, a brave one says no, and one without loyalty has the person killed.
+    const end = own.pick(['pays', 'refuses', 'kills'], (how) => ({ pays: ruler.cleverness, refuses: ruler.courage, kills: 11 - ruler.loyalty })[how]);
+    tell({ what: 'a threat', land: seat.land, who: one.id, holds: ruler.id, job: one.job, end, about: secret.what });
+    // The farmers bring the money for the silence, and each year of it makes them angrier.
+    if (end === 'pays') obeys(landOf(food, seat.land), -1);
+    if (end === 'kills') { dies(folk, one, 'murder'); change(folk, ruler, 'loyalty', -1, 'Had a servant killed'); }
+    if (end === 'refuses') comesOut(folk, secret, own.at('comes out'), (event) => event && tell(event));
+  }
+}
+
+// So far a paid killer walks for half as much work. Above this quarrel, a ruler thinks of it.
+const FAR_FOR_A_KILLER = 2000, DEADLY = 7, PAYS = 0.08;
+// In a family feud, who does not dare to go pays somebody. An old hate moves less.
+const PAYS_IN_A_FEUD = 0.04, FORGETS = 25;
+const KILLS = 0.5, CAUGHT_AFTER = 0.3, CAUGHT_BEFORE = 0.7, TALKS = 0.6, KNOWN = 4;
+// One person takes the coins, and goes alone.
+function sends(food, own, payer, target, feud) {
+  const { folk } = food;
+  const from = payer.group, to = target.group;
+  const killer = newPerson(folk, own, { home: payer.home, years: Math.round(own.near(20, 45)), courage: Math.round(own.near(6, 10)), loyalty: Math.round(own.near(1, 5)) });
+  const killed = own.happens(KILLS);
+  const known = own.happens(killed ? CAUGHT_AFTER : CAUGHT_BEFORE) && own.happens(TALKS);
+  if (killed) dies(folk, target, 'murder');
+  if (killed && known) wrongs(folk, payer, target);
+  if (known && from !== to) feel(food, from, to, KNOWN);
+  if (known) obeys(landOf(food, from), -1);
+  else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to, from, since: folk.year, victim: target.name, of: target.id });
+  return { what: 'a paid murder', land: to, other: from, who: payer.id, with: killer.id, before: target.id, killed, known, ...feud };
+}
+
+// Only who belongs to the family of a ruler has the coins for it.
+const hasCoins = (folk, one) => folk.seats.some(({ rules, holder }) => rules && folk.all[holder]?.group === one.group && folk.all[holder]?.family === one.family);
+// Rule: people 34.
+export function killers(food, luck, tell) {
+  const { folk } = food;
+  for (const one of Object.values(folk.all)) {
+    if (!one.grudges?.length || !isAlive(one) || !isAdult(folk, one) || one.fled || !hasCoins(folk, one)) continue;
+    for (const hate of one.grudges) {
+      const target = folk.all[hate.who], own = luck.at(one.id, hate.who);
+      if (!isAlive(target) || target.fled) continue;
+      const grown = folk.year - Math.max(hate.since, one.born + 18);
+      if (!own.happens(PAYS_IN_A_FEUD * (11 - one.courage) / 5 * (11 - one.loyalty) / 5 * less(grown, FORGETS) * less(homesApart(one, target), FAR_FOR_A_KILLER))) continue;
+      one.grudges = one.grudges.filter((other) => other !== hate);
+      tell(sends(food, own, one, target, { of: hate.of }));
+      return;
+    }
+  }
+  for (const from of food.lands) {
+    const payer = rulerOf(food, from.name);
+    if (!payer) continue;
+    const wants = PAYS * wantsMore(payer) * isFalse(payer) * (1 - poverty(food, from.name) / 2);
+    for (const to of food.lands) {
+      const target = to !== from && rulerOf(food, to.name);
+      if (!target || target === payer) continue;
+      const own = luck.at(from.name, to.name);
+      if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER))) continue;
+      tell(sends(food, own, payer, target));
+      return;
+    }
+  }
+}
+
+export function deedsYear(food, luck, tell) {
+  for (const one of [peaces, companies, whiteStones, threats, killers]) one(food, luck.at(food.year, one.name), tell);
+}
