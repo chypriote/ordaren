@@ -83,7 +83,7 @@ test('orders 5, orders 6: orders open ways of their own, and break roads that ot
 
 test('orders 15: each second stronghold can break away, but no outpost', () => {
   const places = seconds(firstFood()).map(({ place }) => place).sort();
-  assert.deepEqual(places, ['Catrovie', 'Colsass', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
+  assert.deepEqual(places, ['Catrovie', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
 });
 
 test('orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often', () => {

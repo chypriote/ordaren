@@ -69,7 +69,7 @@ A town between the forest and the volcanoes. Warm springs keep the ground free o
 
 ### Vannot
 
-The last wells before the paved road over the black lava. The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
+Wells on the way to the black lava. The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
 
 ### Vorbort
 

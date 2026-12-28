@@ -49,6 +49,10 @@ The main stronghold, on a hill above a narrow valley. The land around it is high
 
 An outpost at the first lake, deep in the crevices. A few raft people and guards live here. You climb down, and a raft waits.
 
+### Zafred
+
+A guard house east of the black lava, on the road from [Zommar](neresol.md#zommar). Caravans rest here before they cross to Picendre.
+
 ### Picendre
 
 A stronghold at the feet of the volcanoes. A road goes from here over a high pass and over the black lava to [Zommar](neresol.md#zommar). Everything is a bit grey, also the washing. The people farm and make green glass with small bubbles in it.
