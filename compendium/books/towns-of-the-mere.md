@@ -5,7 +5,7 @@ subtitle: "On stilts, between the mud and the water"
 
 ![Lumera at night, with the giant in the water between the houses](../pictures/06-the-places/lumera-postcard.webp "opener")
 
-The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide a wide belt along the shore is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Eight stand on the shore, where the rafts meet the roads. Many of these towns have a lord as their protector. Such a town sends the lord grain each year, and fighters when the lord is attacked. A town that grows strong does not like to do this.
+The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so shallow that at low tide a wide belt along the shore is mud. So its towns stand on stilts. Three of them stand on islands, far out in the water. Eight stand on the shore, where the rafts meet the roads. Many of these towns have a lord as their protector. Such a town sends the lord grain or coins each year, and fighters when the lord is attacked. A town that grows strong does not like to do this.
 
 > "When the water turns, I blow the horn, and everybody runs."
 > — a boy from Lumera, on tide watch

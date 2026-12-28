@@ -37,12 +37,19 @@ test('protection 1: a town that another one takes loses its protector, and a tak
   assert.deepEqual(taken.events.filter(({ why }) => why === 'gone').map(({ land }) => land), ['Tendelo']);
 });
 
-test('protection 2: a protected town sends grain to its protector, less with a quarrel and none when it is hungry', () => {
-  const sends = (change) => { const [{ food }] = worlds(change, {}, [1]); return landIn(day(), 'Selmarc').store - landIn(food, 'Selmarc').store; };
+test('protection 2: a protected town sends grain to its protector, or coins when it needs the grain, and less with a quarrel', () => {
+  const sends = (change) => {
+    const [{ food }] = worlds(change, {}, [1]), town = landIn(food, 'Selmarc');
+    return { tons: landIn(day(), 'Selmarc').store - town.store, grams: -(town.coins ?? 0), got: landIn(food, 'Foscar').coins ?? 0 };
+  };
   const usual = sends();
-  assert.ok(usual > 0);
-  assert.ok(sends(hates('Selmarc', 'Foscar', 8)) < usual / 2);
-  assert.equal(sends((food) => { landIn(food, 'Selmarc').hungry = 2; }), 0);
+  assert.ok(usual.tons > 0);
+  assert.ok(sends(hates('Selmarc', 'Foscar', 8)).tons < usual.tons / 2);
+  const hungry = sends((food) => { landIn(food, 'Selmarc').hungry = 2; });
+  assert.equal(hungry.tons, 0);
+  assert.ok(hungry.grams > 0 && hungry.got >= hungry.grams);
+  const low = sends((food) => { landIn(food, 'Selmarc').store = landIn(food, 'Selmarc').full / 4; });
+  assert.ok(low.grams > usual.grams);
 });
 
 test('protection 3: protected towns come to help when their protector is attacked, a friend more often', () => {
