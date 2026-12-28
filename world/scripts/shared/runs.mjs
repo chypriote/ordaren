@@ -1,4 +1,9 @@
 // Runs of the living world that more than one test file needs.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { argv, env } from 'node:process';
+import { pathToFileURL } from 'node:url';
+import { deserialize, serialize } from 'node:v8';
 import { firstFood, harvest } from '../food/food.mjs';
 import { beastsYear } from '../magic/beasts.mjs';
 import { magicYear } from '../magic/magic.mjs';
@@ -19,9 +24,8 @@ export const years = (seed, count, wars) => {
   return { food, events };
 };
 
-// A century of the orders for each seed, with the events and the state after each year.
-let runs;
-export const centuries = () => runs ??= [1, 2, 3, 4].map((seed) => {
+// A century of the orders, with the events and the state after each year.
+const century = (seed) => {
   const luck = chance(seed), events = [], states = [];
   let food = firstFood();
   for (let i = 0; i < 200; i++) {
@@ -31,7 +35,20 @@ export const centuries = () => runs ??= [1, 2, 3, 4].map((seed) => {
     if (i % 2) states.push(food);
   }
   return { events, states };
-});
+};
+
+export const SEEDS = [1, 2, 3, 4];
+
+// all-tests.mjs plays these centuries one time, before the tests, and names the folder where they are.
+const load = (folder, seed) => {
+  const read = (what) => deserialize(readFileSync(join(folder, `${what}-${seed}`)));
+  let states;
+  // The states are large, so they are read only when a test asks for them.
+  return { events: read('events'), get states() { return states ??= read('states'); } };
+};
+
+let runs;
+export const centuries = () => runs ??= SEEDS.map((seed) => (env.ORDAREN_CENTURIES ? load(env.ORDAREN_CENTURIES, seed) : century(seed)));
 
 export const day = firstFood();
 
@@ -61,3 +78,9 @@ export const yearWith = (seed, news, step, change = () => {}) => {
   step(food, luck, (event) => events.push(event));
   return { food, events };
 };
+
+// node world/scripts/shared/runs.mjs <seed> <folder>: plays one century and saves it.
+if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
+  const [seed, folder] = argv.slice(2);
+  for (const [what, list] of Object.entries(century(+seed))) writeFileSync(join(folder, `${what}-${seed}`), serialize(list));
+}

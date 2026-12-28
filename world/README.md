@@ -46,9 +46,20 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node --test "world/scripts/**/*.test.mjs"     all tests, in about ten minutes
+node world/scripts/all-tests.mjs              all tests, in about ten minutes
 node --test world/scripts/war/war.test.mjs    the tests of one subject
 ```
+
+`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them.
+
+**Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
+
+- `world/scripts/`, `world/rates.csv`, `names/`, `globe/page/data.js` or `wiki/numbers/`
+- the wiki pages [All places](../wiki/chapters/08-all-places.md), [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md) and [Rules of an exchange](../wiki/pages/rules-of-an-exchange.md)
+- the position on the page of a place
+- the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page
+
+**To see how a change moves how often events come,** compare 32 centuries before and after it. Use 256 centuries only for a change that can move crowns or hunger.
 
 ## Scripts
 
@@ -114,6 +125,7 @@ Each script decides one thing.
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe, and on the paths of the Sorenai |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
+| `all-tests.mjs` | Nothing: it plays the whole centuries of the tests one time, and runs all tests |
 
 ```
 node world/scripts/war/battle.mjs Ferrun Foscar          Ferrun attacks Foscar, which stands behind its walls
