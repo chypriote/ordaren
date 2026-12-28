@@ -12,7 +12,7 @@ import { bearersOf, end, leaderOf, marchOf, seatOfOrder, strongholds } from '../
 import { today } from '../towns/state.mjs';
 
 const at = (place) => PLACE[place] ? { longitude: PLACE[place].x, latitude: PLACE[place].y } : positionOf(place);
-const far = (one, two) => kilometers(at(one), at(two));
+export const far = (one, two) => kilometers(at(one), at(two));
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 
 const GRASSAUT = 'Grassaut', SELLS_THE_STONES = '537';

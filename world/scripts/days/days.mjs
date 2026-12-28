@@ -2,6 +2,7 @@
 // A time is the number of hours from the start of the half year.
 import { kilometers } from '../../../names/regions.mjs';
 import { has } from '../customs/customs.mjs';
+import { far } from '../magic/beasts.mjs';
 import { danger, traffic } from '../orders/tolls.mjs';
 import { PLACE, path, way } from '../shared/roads.mjs';
 
@@ -9,6 +10,11 @@ export const LONG_DAY = 96, HALF_YEAR = 50 * LONG_DAY;
 const DARK_NOON = 5 * LONG_DAY;
 // How far a walker, an army, news and a raft come in 24 hours, with the rest and the sleep, in km.
 export const FOOT = 30, ARMY = 20, NEWS = 50, RAFT = 60;
+// So many km a huge beast comes nearer in 24 hours: the first number when it starts, and the second one close to what draws it.
+const BEAST = 10, BEAST_CLOSE = 40;
+// The hours of a walk on which the beast gets faster with each step, and of a walk back.
+const drawn = (km) => Math.ceil(km / (BEAST_CLOSE - BEAST) * Math.log(BEAST_CLOSE / BEAST) * 24);
+const slow = (km) => Math.ceil(km / BEAST * 24);
 // The carts of one caravan, and the tons on one cart.
 const CARTS = 12, LOAD = 0.25;
 
@@ -149,6 +155,35 @@ function grain(event, at, journeys) {
   return arrive;
 }
 
+// A huge beast walks to a stack and back, and Domurdom walks to the next volcano. Gives the time when the event is over.
+// Rule: days 12.
+function beast(event, { at, end }, before, food, journeys) {
+  const walks = (who, from, to, km, leave, more) => {
+    const arrive = leave + (more?.home ? slow(km) : drawn(km));
+    journeys.push({ what: 'beast', event: event.id, who, from, to, km: Math.round(km), leave, arrive, ...more });
+    return arrive;
+  };
+  if (event.what === 'the Tremor walks') return { end: walks('Domurdom', event.land, event.other, far(event.land, event.other), at) };
+  const { beast: who, place } = event, comes = event.what === 'a beast walks';
+  let here = end ?? at;
+  if (comes) {
+    const { near, km } = before.beasts.live[who];
+    here = walks(who, near, place, near === place ? km : far(near, place) + km, at);
+  }
+  // Without a limb, or when it has eaten, it goes back.
+  if (event.what === 'a beast goes back' || (event.limb && !event.dies)) walks(who, place, place, food.beasts.live[who].km, here, { home: true });
+  return comes ? { end: here } : {};
+}
+
+// Ur wanders without an event. Nobody can say where it is next.
+// Rule: days 12.
+function wanders(before, food, events, luck, journeys) {
+  const [old, now] = [before.beasts.live.Ur, food.beasts.live.Ur];
+  if (!old || !now || old.near === now.near || events.some((event) => event.beast === 'Ur')) return;
+  const km = far(old.near, now.near), leave = Math.floor(luck.next() * HALF_YEAR);
+  journeys.push({ what: 'beast', who: 'Ur', from: old.near, to: now.near, km: Math.round(km), leave, arrive: leave + drawn(km) });
+}
+
 // Grain goes where somebody buys it: most of it toward the Mere, and more of it to a place where people are hungry.
 const TO_THE_MERE = 4, HUNGRY = 4;
 // Rule: days 6.
@@ -212,10 +247,12 @@ export function days(before, { food, events }, seed) {
     }
     if (event.what === 'shares' || event.what === 'keeps') time.end = grain(event, at, journeys);
     if (FOLLOWS.includes(event.what)) time.seated = dawn(at + 1);
+    if (event.beast || event.what === 'the Tremor walks') time = { ...time, ...beast(event, time, before, food, journeys) };
     ends.set(event.id, time.end ?? time.seated ?? at);
     return time;
   });
   const hungry = new Set(events.filter(({ what }) => what === 'hunger').map(({ land }) => land));
   caravans(food, { year, half }, seed, closed, journeys, hungry);
+  wanders(before, food, events, seed.at(year, half, 'days', 'Ur'), journeys);
   return { events: timed, journeys };
 }
