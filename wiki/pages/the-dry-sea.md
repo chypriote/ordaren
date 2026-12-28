@@ -11,7 +11,7 @@ aliases: ["The Dry Sea"]
 
 ![The Dry Sea](../pictures/04-the-lands-and-the-waters/the-dry-sea.jpg)
 
-The floor of a sea that died about 100,000 years ago. The world became colder, and the south ice locked up the water. From north to south, the land slowly changes from dry plains to old coast, bare seabed and ice.
+The floor of a sea that died about 100,000 years ago. The world became colder, and the ice at both poles locked up the water. In the north, ash buries it. From north to south, the land slowly changes from dry plains to old coast, bare seabed and ice.
 
 - The last water stood in the lowest places and left the salt.
 - River mud buried the forest of the coast, and its trunks turned to stone. Cold, dry wind from the ice uncovered them.

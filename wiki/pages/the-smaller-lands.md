@@ -22,7 +22,7 @@ aliases: ["The smaller lands"]
 | Sand desert | South-west | Wind carries the old seabed over the low coast | Nobody stays. Salcassen goes around its north edge |
 | Fold hills | South of the old shield | The crevices push the ground to the west and fold it | Villages in the long valleys, and fruit terraces at [Vauquet](vauquet.md) |
 | Old shield | Between the great lake and the west farm valleys | The oldest rock of the world, worn flat, with thin soil and a thousand small lakes | Few people. Stone cutters at [Permol](permol.md), in [houses of stone slabs](the-houses-of-each-land.md#small-towns-on-thin-soil) |
-| Great lake | Middle of the western farmland | The lowest ground, where all rivers meet | [Solvano](solvano.md) and hundreds of villages |
+| Great lake | Middle of the western farmland | An old rift opened here and stopped, long before the crevices. It is the lowest ground, where all rivers meet, and the water sinks into the rift | [Solvano](solvano.md) and hundreds of villages |
 | Far range | Middle of the far face, from the high range to the south | Two plates met here and stopped | [Cadorle](cadorle.md) keeps the main pass open, 2,300 m high. The ruin [Murvec](murvec.md) and the town [Attenport](attenport.md) stand at the low pass, 1,150 m high. Boat builders use the woods on the wet east side |
 | Salt basin | West of the far range | The range stops the rain, and no river leaves the basin | Salt cutters at [Gadolz](gadolz.md) |
 | Dead cones | North of the farmlands | An old line of volcanoes, cold for a very long time | The best soil. Terraces go up the sides |
@@ -51,4 +51,4 @@ More about some of them:
 - **Fold hills.** The crevices push the ground to the west and fold it into long ridges. Woods stand on the ridges, and villages in the valleys between them.
 - **Empty strip.** Cold land below the high range, with floods in each melt season and no old town. People also say that the ground there brings bad luck. Nobody remembers that the huge beasts came down here.
 - **Stone forest.** River mud buried the forest of the old coast. Its trunks turned to stone, and the wind uncovered them.
-- **South ice.** The world became colder, and the ice took the water of the southern sea.
+- **South ice.** The world became colder, and the ice at both poles took the water of the southern sea. The south ice holds one part, and the ice under the northern ash holds the rest.

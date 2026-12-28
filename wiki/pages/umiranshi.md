@@ -13,4 +13,4 @@ aliases: ["Umiranshi"]
 
 ![Umiranshi](../pictures/06-the-three-peoples/umiranshi.webp)
 
-(Sea. 33,000 years). At [Modorumi](modorumi.md), three wells at [Mirova](mirova.md). It walked back to the last water of the sea 800 years ago. The other clans call it brave or mad. Name: Japanese umi, sea. Symbol: a wave that rolls into a spiral.
+(Sea. 33,000 years). At [Modorumi](modorumi.md), three wells at [Mirova](mirova.md). It walked back to Mirova, its last water of the sea, 800 years ago. The other clans call it brave or mad. Name: Japanese umi, sea. Symbol: a wave that rolls into a spiral.
