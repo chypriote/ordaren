@@ -23,7 +23,7 @@ The school is called Egn today. Its very old name was Ignarun.
 
 - **Stance:** Forward on the front foot, with the blade low and the point at the enemy. It never goes back.
 - **Defense:** The blade takes in a whole blow. The fighter must give it back at once, or it turns on the wielder.
-- **Surge:** Attack: a running flame, a burst, embers, a burning line or fire in the ground. Defense: a ribbon of fire, a glowing blade, a curtain of flames, a burst or smoke. [How they look](what-a-surge-looks-like.md#fire).
+- **Surge:** Attack: a running flame, a burst, embers, a burning line or fire in the ground. Defense: a ribbon of fire, a glowing blade, a curtain of flames, a blast back at the attacker or a cloud of smoke. [How they look](what-a-surge-looks-like.md#fire).
 - **Ultimate:** A pillar of white fire. Armor melts, and the ground becomes glass and ash.
 - **What must follow:** Earth grounds it. If not, the wielder burns.
 - **The sword:** Broad and heavy at the front, with a thick back.

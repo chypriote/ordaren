@@ -58,56 +58,56 @@ A surge for attack meets a surge for defense, and each material does what it doe
 ## Wood
 
 - **The sign before:** Buds open along the blade.
-- **After a defense that holds:** A branch whips back.
+- **After a defense that holds:** Leaves and chips of wood blow back at the attacker.
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
 | Branches | They shoot out of the cut, divide and break on the armor: from thin twigs to boughs as thick as an arm | A whole crown of a tree bursts out of the blade on all sides, down to the ground, and blows apart into leaves |
-| Thorns | A curved row of thorns flies on from the cut: from the length of a finger to the length of an arm | The row closes to a wheel of thorns, which rolls over the ground and breaks on the enemy |
-| Vine | It follows the blade and lashes a second time: from a string to a rope as thick as an arm | Vines lash from all sides, one after the other |
-| Roots | They break out of the ground in a line and strike up: from a few tips to roots as high as the hip | One root as thick as a trunk rises like a snake and strikes down |
+| Thorns | They grow on the blade, open like a fan and fly at the enemy. The ones that hit break on the armor, and the others stick in the ground and fall to pieces: from the length of a finger to the length of an arm | The thorns close to a wheel, which rolls over the ground and breaks on the enemy |
+| Vines | They wind around the blade and lash at the enemy, one after the other, with leaves and flowers: from one string to five vines as thick as an arm | Vines break out of the ground on all sides and lash too |
+| Roots | They break out of the ground in a row like sharp stakes. The last ones come up around the enemy, and all their points meet on the armor: from a few tips to roots as high as the chest | One root as thick as a trunk rises like a snake and strikes down |
 | Leaves | They fly out of the cut with sharp edges: from a handful to a swarm | A storm of leaves turns around the enemy, cuts from all sides and falls down |
 
 | Defense | From small to large | Special form at the very end |
 |---|---|---|
 | Net | Branches cross in front of the fighter: from two twigs to a thick net | Trunks twist up in a half ring, higher than the fighter |
 | Bark | It grows on the blade, takes the blow and breaks off: from the size of a hand to a shield | A gate of bark stands there and bursts into pieces |
-| Roots | They come up and push the blow away: from one root to a row | An arch of roots lifts the blow over the head of the fighter |
+| Flower | A large flower opens in front of the fighter, takes the blow and loses its petals: from the size of a hand to the size of a shield | A bud, higher than a person, closes around the fighter and opens after the blow |
 | Tree | It stands up and takes the blow in its trunk: from a thin shoot to a young tree | A full tree stands there for a moment and loses all its leaves with the blow |
 | Leaves | They whirl up, and the blow loses its force in them: from a few to a cloud | The fighter disappears in a column of leaves, and the blow meets only leaves |
 
 ## Fire
 
 - **The sign before:** All flames and sparks near the fighter lean to the sword.
-- **After a defense that holds:** A tongue of flame goes back.
+- **After a defense that holds:** A short blast of flame goes back at the attacker.
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
 | Flame | It runs on from the cut: from the length of a hand to the length of a person | A wave of fire, higher than a person, runs over ten steps |
-| Burst | The fire explodes where the blade touches: from a pop to a ball as large as a person | The ball turns white, and a ring of fire runs over the ground |
+| Burst | The heat comes together in one white point on the blade and bursts like a star: from a pop to a star as large as a person | The star is larger than a person, and a ring of fire runs over the ground |
 | Embers | They fly out of the cut like a fan: from a few sparks to a wide shower | Embers rain down from above on a wide circle |
 | Burning line | The cut stays in the air as a line of fire and then flies forward: from the length of a hand to the length of the blade | A burning half moon, as high as two persons, flies at the enemy |
-| Fire in the ground | It runs from the stamp of the foot and comes up in front of the enemy: from a small line to flames as high as the hip | A row of flames jumps up, one after the other, each one higher |
+| Fire in the ground | It runs from the stamp of the foot and comes up around the enemy as a column: from the height of the knee to higher than a person | Flames jump up in a row, each one higher, and the last column stands around the enemy |
 
 | Defense | From small to large | Special form at the very end |
 |---|---|---|
 | Ribbon | A ribbon of fire turns with the blade: from a glint of ember to a full turn | A ring of fire turns around the fighter and changes from red to white with what it eats |
 | Glow | The blade drinks the blow and glows: from one red place to the whole blade | The blade is white, and for a moment it lights the whole place |
 | Curtain | Flames hang from the blade in front of the body: from a few to a full curtain | The curtain becomes wide and falls like a waterfall of fire |
-| Counter | The fire explodes where the blades meet: from a pop to a blast | The blast pushes dust and smoke away in a ring |
-| Smoke | The air shakes with heat, and smoke comes up: from a thin line to a cloud | The fighter stands in black smoke, and embers glow in it |
+| Counter | The fire blasts out where the blades meet, back at the attacker: from a pop to a blast | The blast pushes dust and smoke away in a ring |
+| Smoke | A thick, round cloud rolls up in front of the fighter and takes the blow: from the size of a head to the height of the fighter | The cloud hides the whole fighter, and embers glow in it |
 
 ## Earth
 
 - **The sign before:** Small stones begin to jump.
-- **After a defense that holds:** Stone slides forward onto the enemy.
+- **After a defense that holds:** Small stones and dust fly back at the attacker.
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
 | Slabs | They break out in a row in front of the blade: from the height of a foot to the height of the hip | A long row of slabs, each one larger, up to the height of a person |
-| Wave | The ground rolls forward: from a small fold to the height of the knee | The ground stands up like a wave of the sea and breaks in front of the enemy |
+| Hammer | Stones fly up to the blade and make a hammer, which breaks on the enemy: from the size of a fist to larger than a head | The head of the hammer is a rock as large as a cart |
 | Stones | They jump out of the ground and fly: from gravel to stones as large as a head | A rock as large as a horse breaks out, hits and falls to gravel |
-| Crack | It runs from the blade to the enemy, and dust shoots up: from a thin line to the width of a hand | The crack opens as wide as a step, throws up a wall of dust, and closes again |
+| Sand | Sand runs up the blade and flies at the enemy in a stream: from a thin stream to one as wide as a person | A whirlwind of sand, as high as a house, runs over the enemy |
 | Weight | The blow presses the ground down in a ring: from a small dent to a wide one | The ring sinks, and stones jump up all around it at the same time |
 
 | Defense | From small to large | Special form at the very end |
@@ -116,46 +116,46 @@ A surge for attack meets a surge for defense, and each material does what it doe
 | Plates | Stone lies down on the blade and the arm, takes the blow and breaks off: from one plate to many | The whole fighter is of stone for a moment, and then the stone falls off |
 | Dust | The blow dies with a dull sound, and dust goes away in a ring: from the feet to the knees | The ground sinks around the fighter, and the dust stands higher than the head |
 | Heap | Loose stones roll together in front of the fighter: from a few to a heap | The stones fly together in the air to a round shield, and then fall down |
-| Pillars | They come up at the sides and stop the blade: from the height of the knee to the height of the shoulder | Two pillars, higher than a person, close like a gate |
+| Hand | A hand of stone comes out of the ground and takes the blow with its palm: from the size of a real hand to the height of the chest | Two hands, higher than a person, close in front of the fighter |
 
 ## Metal
 
-- **The sign before:** Silence, and a thin bright line joins the point and the enemy.
-- **After a defense that holds:** The force goes back along the same line.
+- **The sign before:** Silence, and lightning crawls around the blade from the guard to the point.
+- **After a defense that holds:** A lightning jumps back to the attacker.
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
-| Lightning | It jumps from the point along the line: from a spark to a bright arc | One strike of lightning comes down from the sky through the sword and along the line, with thunder |
-| Web | Lightning runs over the armor of the enemy: from two plates to the whole armor | The web jumps from the armor into the ground on all sides, like the roots of a tree of light |
-| Rings | The sound of the blade flies forward as bright rings: from one thin ring to many | The rings are so strong that dust and stones on the ground jump into patterns |
-| Needles | Metal dust becomes needles, which fly along the line: from three to a swarm | Hundreds of needles come together and fly as one long spear |
-| Line of light | The thrust leaves a line in the air: from a hair to the width of a finger | The line goes on behind the enemy for a hundred steps |
+| Lightning | It jumps from the point to the enemy: from a spark to a bright arc | One strike of lightning comes down from the sky through the sword and on to the enemy, with thunder |
+| Ball of lightning | It rolls up the blade, grows, leaves the point and bursts on the enemy: from the size of a nut to larger than a head | The ball is as large as a person, and its arms strike the ground on all sides |
+| Rings | The sound runs up the blade as bright rings, which grow and fly forward: from three to many | The rings are so strong that dust and stones on the ground jump into patterns |
+| Swords | Copies of the sword appear in a ring around the blade and fly at the enemy: from two to eight | A half circle of swords stands around the fighter, and they fly one after the other |
+| Threads of light | They wind around the blade, twist together to a point, bore into the enemy and come apart. They follow the moving sword: from three thin threads to a thick bundle | The threads go on behind the enemy for a hundred steps |
 
 | Defense | From small to large | Special form at the very end |
 |---|---|---|
-| Needles | They hang in front of the fighter and ring: from a few to a cloud | Hundreds of needles hang in curved lines, like iron dust around a magnet |
-| Mirror | The blade flashes, and the other one slides away: from a glint to a bright flash | A row of mirror images of the blade stands around the fighter for a moment |
-| Fan | Small lightning stands between the blade and the ground: from one to many | A dome of lightning stands over the fighter |
+| Needles | Thin pins of steel hang in front of the fighter and ring: from a few to a cloud | Hundreds of needles hang in curved lines, like iron dust around a magnet |
+| Mirror | Mirror images of the sword stand upright in front of the fighter, and the blow breaks them: from one to a row | Tall mirror images stand around the fighter, and lightning runs along them and jumps from one to the next |
+| Fan | Lightning opens like an upright fan in front of the fighter: from the size of a shield to the height of the fighter | A dome of lightning stands over the fighter |
 | Rings | Bright rings go out from the blade and push the blow away: from one thin ring to many | The rings run over the whole place and draw patterns in the dust |
 | Sparks | They fly where the blades meet: from a few to a shower | A fountain of sparks, as high as a house |
 
 ## Water
 
 - **The sign before:** A clear mist hangs around the enemy.
-- **After a defense that holds:** Pieces of ice fly back.
+- **After a defense that holds:** Pieces of ice and snow fly back at the attacker.
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
 | Ice flower | Crystals grow from the guard up the blade, each one larger, and burst as a flower on the enemy: from the size of a coin to the size of a shield | The flower on the enemy is as large as a person. All the mist turns to ice with it, and everything flies to pieces |
-| Cold breath | White mist flows down from the blade: from a breath to a cloud | The mist rolls over the enemy like an avalanche, with snow in it |
-| Splinters | Ice grows on the blade and flies off: from a few to a swarm | Long pieces of ice fall from above, all around the enemy |
-| Ice on the ground | It runs from the blade to the enemy, with small spikes: from a narrow line to a wide sheet | A frozen wave stands up in front of the enemy and breaks |
+| Cold breath | White wind with snow blows out of the blade: from a breath to a storm as wide as a person | The mist rolls over the enemy like an avalanche, with snow in it |
+| Lance | One long lance of ice grows along the blade and breaks on the enemy: from the length of an arm to the length of a person | Lances of ice, longer than a person, fall from above, all around the enemy |
+| Wave | A wave of water rolls to the enemy, turns to ice and breaks: from the height of the knee to the height of the chest | The wave stands up higher than a person, turns to ice and breaks |
 | Whip of water | It follows the blade and turns to ice when it hits: from a thin line to a thick stream | A large ring of water swings around, turns to ice at once and breaks |
 
 | Defense | From small to large | Special form at the very end |
 |---|---|---|
 | Shield | It is round and of ice: from the size of a hand to the size of a door | A wall of ice and frozen mist, higher than a person |
-| Mist | The fighter becomes a shadow, and the blow goes past: from a thin mist to a thick one | The mist takes the whole place for a moment, and only the two swords shine in it |
-| Smooth ice | The other blade slides off: from a thin skin on the sword to a small ramp | The blow slides over a long, curved ramp of ice around the fighter |
+| Wall of mist | It stands in front of the fighter, and the blow loses itself in it: from a small patch to a wall higher than the fighter | The wall goes across the whole road, and only the two swords shine in it |
+| Fountain | Water jumps out of the ground and throws the other blade up: from one thin jet to a row of thick ones | Columns of water stand around the fighter, turn to ice and break |
 | Ring of water | It turns with the blade and carries the blow past: from a few drops to a full ring | The ring turns to ice while it moves, and breaks |
 | Stillness | Dust, drops and sparks stop in the air: from a few near the blade to all around the fighter | Everything in the air stands still, also far away, and then falls at the same time |

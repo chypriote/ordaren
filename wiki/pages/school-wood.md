@@ -23,7 +23,7 @@ The school is called Arv today. Its very old name was Arborun.
 
 - **Stance:** Tall and open, with the blade high. The tip never comes to rest.
 - **Defense:** A net of branches catches blades. A parry can take root and become a support.
-- **Surge:** Attack: branches, thorns, a vine, roots or sharp leaves. Defense: a net of branches, bark, roots, a tree or a cloud of leaves. [How they look](what-a-surge-looks-like.md#wood).
+- **Surge:** Attack: branches, thorns, vines, roots or sharp leaves. Defense: a net of branches, bark, a flower, a tree or a cloud of leaves. [How they look](what-a-surge-looks-like.md#wood).
 - **Ultimate:** A forest grows in moments and closes around the enemy. The trees stay there.
 - **What must follow:** Fire burns the growth away. If not, the roots grow through the wielder.
 - **The sword:** Shaped like a leaf, with a light curve.
