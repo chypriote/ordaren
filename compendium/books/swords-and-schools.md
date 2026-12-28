@@ -24,9 +24,9 @@ People say that the swords die because they are old. The orders want to make new
 
 ## The swords of the heroes
 
-Each of the [five heroes](history.md#the-five-heroes) had a sword, and each sword has a name. This is what the storytellers say about them.
+Each of the [five heroes](history.md#the-five-heroes) had a sword, and each sword has a name. People know that Argorsev is a sword of wood, Dongreval of water and Maforlis of earth. Their names are only praise. Nobody has seen the other two for a very long time, so people believe their names.
 
-| Sword | Hero | What people say | Where it is |
+| Sword | Hero | What the name says | Where it is |
 | --- | --- | --- | --- |
 | Argorsev | Severo | It strikes like lightning | With [Severast](severast.md) |
 | Dongreval | Galbren | It is as heavy as a hill | With [Luctarond](luctarond.md) |
