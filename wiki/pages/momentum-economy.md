@@ -20,7 +20,7 @@ Momentum is the magic that collects in a living sword while its bearer moves wit
 
 ## The ultimate, in the old time
 
-Nobody alive can do this, so these lines change nothing in a duel of today.
+Nobody alive can do this, so these lines change nothing in a duel of today. How an enemy could stop an ultimate is in the [dueling rules](rules-of-an-exchange.md#the-ultimate-in-the-old-time).
 
 - The ultimate unlocks at 10 momentum, two full circles, in any stance, and takes all of it. A fighter who only saves needs at least ten exchanges, and each surge for attack costs two more.
 - The release puts the fighter back to neutral, and the next move must go into the style after the element of the sword.
