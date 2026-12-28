@@ -9,7 +9,7 @@ aliases: ["The five swords of the Cindeval"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-People have kept the swords of the heroes like holy things. Each one was first called Padon, an old word for a great sword, with the name of its hero. Over time, the swords got new names that tell of an element. All five names point to the wrong element. People have seen Argorsev, Dongreval and Maforlis for a very long time: they know the elements of these three, and the names are only praise. Nobody has seen the other two for a very long time, so people believe their names.
+People have kept the swords of the heroes like holy things. Each one was first called Padon, an old word for a great sword, with the name of its hero. Over time, the swords got new names that tell of an element. All five names point to the wrong element. People have seen Argorsev, Dongreval and Maforlis for a very long time: they know the elements of these three, and the names are only praise. People do not know where the other two are, so they believe their names.
 
 - **Argorsev** (first Padon di Severo). “Acciaro folgorante”, the steel that strikes like lightning. It is wood. [Severast](severast.md) has it. People believe that it lives. It is dead.
 - **Dongreval** (first Padon di Galbren). “Padon greve”, the heavy great sword. It is water. [Luctarond](luctarond.md) has it. People believe that it lives. It is dead. [Galbrond](galbrond.md) has the name of the hero, and wants the sword back.
