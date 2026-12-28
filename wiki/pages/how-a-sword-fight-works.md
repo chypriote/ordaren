@@ -83,7 +83,7 @@ With a dead sword or a normal one, nobody can make a surge. So momentum has no u
 - **They attack more.** A parry only holds the enemy for a moment. Who parries one strong blow after another is pushed back and gets tired arms.
 - **The plate does a part of the work.** A light blow slides off it, so a fighter in full plate can let it land and strike at the same time. They still parry strong blows, because these can throw them down.
 - **The stances count as much as before.** A strong blow that breaks the stance of the enemy is their best chance to wound.
-- **The end is not so beautiful.** Both become tired. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
+- **The end is not so beautiful.** Both become tired, and more moves come too late. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
 
 ## A living sword against one without magic
 
@@ -94,7 +94,7 @@ The other sword can be dead or normal. The two fighters want different things, s
 - **Each surge tires the bearer a little.** So the other one has two good chances: early, before the first surge, or late, when the magic has made the arms of the bearer heavy.
 - **Who wins:** With the same training, the living sword wins about eight of ten duels.
 - **Training can be stronger than the sword.** A master without a living sword usually beats a beginner with one.
-- **A normal sword is worse than a dead one,** because it can break in the middle of the duel.
+- **A normal sword is worse than a dead one,** because it can break in the middle of the duel, and its weight makes the bearer [late more often](rules-of-an-exchange.md#a-move-that-fails).
 
 ## What fighters know today
 

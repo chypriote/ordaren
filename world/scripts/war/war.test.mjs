@@ -8,7 +8,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
-import { breaksIn, counted, duel, hides, meets, weaker, isNew } from './duel.mjs';
+import { breaksIn, counted, duel, hides, meets, weaker, isNew, late } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
@@ -272,6 +272,15 @@ test('war 15: a clean step is the safest one', () => {
 test('war 15: only a strong blow that moves on and a clean step make a stance new', () => {
   assert.ok(isNew({ reaches: true }, { kind: 'strong' }) && isNew({}, { kind: 'step', to: 3 }));
   assert.ok(!isNew({}, { kind: 'strong' }) && !isNew({ answers: true }, { kind: 'parry' }) && !isNew({}, { kind: 'step', to: 2 }) && !isNew({}, { kind: 'step', to: 1 }) && !isNew({}, { kind: 'nothing' }));
+});
+
+test('war 15: a normal sword and a tired body make a fighter late more often', () => {
+  const fresh = { who: { training: 40 }, great: true, force: 10 };
+  const near = (one, two) => assert.ok(Math.abs(one - two) < 1e-9, `${one}, ${two}`);
+  near(late({ ...fresh, force: 5 }), late(fresh));
+  near(late({ ...fresh, force: 4 }), 0.05 + late(fresh));
+  near(late({ ...fresh, great: false }), 1.25 * late(fresh));
+  assert.ok(late({ ...fresh, who: { training: 95 } }) < 0.02 && late({ who: { training: 0 }, great: false, force: 1 }) <= 1);
 });
 
 test('war 15: each surge gives a sign, in each stance', () => {

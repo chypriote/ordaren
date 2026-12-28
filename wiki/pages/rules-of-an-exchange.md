@@ -39,6 +39,15 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 
 A move fails when it comes too late or at the wrong moment. Beginners fail often, and a master fails about once in 100 moves.
 
+Every exchange takes the same time, and each fighter makes one move in it. So a slow fighter does not make fewer moves, but is too late more often:
+
+- **With a normal sword:** It is heavier than a great sword, so its bearer is late a little more often.
+- **With tired arms or wounds:** Who has less than half of the force left is late in about 5 more of 100 moves, also a master. So the end of a duel looks different from its start.
+
+[Momentum](momentum-economy.md) makes nobody faster. It only counts the magic in the sword.
+
+When a move fails, this happens:
+
 - The fighter does nothing in this exchange, stays in the stance and gains nothing. This is also true for a step.
 - The move of the enemy works as if nobody stood against it. A strong blow reaches: it moves on and gains 1. A quick blow hits, but it gains nothing. A parry has nothing to answer, so it gains nothing. A step arrives.
 - A surge that fails does not break out, so its momentum is not lost. A clean step that fails costs nothing too.

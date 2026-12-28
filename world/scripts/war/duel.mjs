@@ -35,6 +35,9 @@ const lasts = (blows) => { const minutes = Math.round(blows * SECONDS / 60); ret
 
 // A beginner fails often, and a master about once in 100 moves.
 const fails = (training) => 0.4 * (1 / 40) ** (training / 100);
+// A slower fighter is too late more often: with a heavy normal sword, and with less than half of the force.
+const HEAVY_SWORD = 1.25, TIRED_BODY = 0.05;
+export const late = ({ who, great, force }) => fails(who.training) * (great ? 1 : HEAVY_SWORD) + (force < FORCE / 2 ? TIRED_BODY : 0);
 // A trained body turns, so that the blow meets the plate.
 const turns = (training) => 0.85 * 0.4 ** (training / 100);
 
@@ -106,9 +109,9 @@ const movesOn = ({ reaches }, move) => (reaches ? 1 : move.to ?? 0);
 // Only a strong blow that moves on and a clean step make the stance new.
 export const isNew = ({ reaches }, move) => Boolean(reaches) || move.to === CLEAN.to;
 
-function solve(living, trainings) {
+function solve(living, great, trainings) {
   const [states, most, ages] = [[], living.map((one) => (one ? COUNTS : 0)), living.map((one) => (one ? [NEW, OLD] : [NEW]))];
-  const all = MOVES.length, every = [...MOVES, NOTHING], [f, g] = trainings.map(fails);
+  const all = MOVES.length, every = [...MOVES, NOTHING], [f, g] = trainings.map((training, i) => late({ who: { training }, great: great[i], force: FORCE }));
   const becomes = (side, age, isFresh) => (!living[side] || isFresh ? NEW : age === OLD ? OLD : OLDER);
   for (let between = 0; between < 5; between++) {
     const [me, enemy] = [{ stance: 0 }, { stance: between }];
@@ -170,7 +173,7 @@ function thinks(me, enemy) {
   const trainings = turned ? [level2, level1] : [level1, level2];
   const [mine, theirs] = [one, two].map(({ living, momentum }) => (living ? Math.min(COUNTS, momentum) : 0));
   const [age, ageEnemy] = [one, two].map(({ living, stays }) => (living && stays >= TOO_LONG ? OLD : NEW));
-  const { can, pays, often } = (known[`${one.living} ${two.living} ${trainings}`] ??= solve([one.living, two.living], trainings)).get(index((two.stance - one.stance + 5) % 5, mine, theirs, age, ageEnemy));
+  const { can, pays, often } = (known[[one.living, two.living, one.great, two.great, trainings].join(' ')] ??= solve([one.living, two.living], [one.great, two.great], trainings)).get(index((two.stance - one.stance + 5) % 5, mine, theirs, age, ageEnemy));
   const free = MOVES.map((_, i) => i).filter((i) => can[side][i]);
   const brave = (me.who.courage + 5) / 10.5;
   return {
@@ -211,7 +214,7 @@ export function duel(one, two, world, toTheDeath = false) {
     blows++;
     const minds = sides.map((side, i) => thinks(side, sides[1 - i]));
     const planned = sides.map((side, i) => (side.who.habit ? takes(side, side.who.habit(side, sides[1 - i])) : minds[i].plan(luck)));
-    const moves = sides.map((side, i) => (luck.happens(fails(side.who.training)) ? NOTHING : !side.who.habit && sees(side, sides[1 - i], planned[1 - i]) ? minds[i].answer(planned[1 - i]) : planned[i]));
+    const moves = sides.map((side, i) => (luck.happens(late(side)) ? NOTHING : !side.who.habit && sees(side, sides[1 - i], planned[1 - i]) ? minds[i].answer(planned[1 - i]) : planned[i]));
     const results = sides.map((side, i) => meets(side, moves[i], sides[1 - i], moves[1 - i]));
     const hits = sides.map((side, i) => {
       const [enemy, comes, { hurt = 0, heavy, pushed }] = [sides[1 - i], moves[1 - i], results[i]];
