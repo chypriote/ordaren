@@ -36,7 +36,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
 | [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
 | [Towns](scripts/towns/rules.md) | What a town looks like when it changes, how its people are today, and how a judge decides |
-| [Days](scripts/days/rules.md) | When each event happens, and how armies, caravans and messengers go on the roads |
+| [Days](scripts/days/rules.md) | When each event happens, how armies, caravans and messengers go on the roads, and where the huge beasts walk |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
 **No rule lives without a script.** Each rule has a number, such as `war 3`. Above the function that does it stands `// Rule: war 3.`, and the name of its test begins with `war 3:`. So a failed test says which rule the scripts break.
@@ -106,7 +106,7 @@ Each script decides one thing.
 | `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
 | `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
-| `days/days.mjs` | The day and the hour of each event of a half year, and each journey on the roads. It changes nothing |
+| `days/days.mjs` | The day and the hour of each event of a half year, each journey on the roads and each walk of a huge beast. It changes nothing |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |

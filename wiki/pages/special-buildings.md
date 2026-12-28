@@ -48,7 +48,7 @@ All eight have the same rooms.
 | Room | How it looks | Why |
 | --- | --- | --- |
 | Ceremonial hall | The highest house, 30 × 14 m, with walls of 12 m. Bare stone, a few high windows, no lamps. A low stone block in the middle carries the sword. People stand along the walls | The [selection](becoming-a-knight-ranks-and-aims.md) is at the dark noon, and in the dark people see even a weak glow. The contests are outside. Then all go in and wait for the dark |
-| Armory | A long room with a vaulted roof in the second row. Suits on wooden stands in two rows, swords on the wall, and a small forge at the end. The cellars with the white stones are below it | A [suit of plate](what-fighters-wear.md#why-only-the-orders-have-full-plate) goes from a dead knight to a new one, and a smith changes it. The suits without a knight are the largest part |
+| Armory | A long room with a vaulted roof in the second row. Armor on wooden stands in two rows, swords on the wall, and a small forge at the end. The cellars with the white stones are below it | The [armor](what-fighters-wear.md#the-armor-of-an-order) goes from a dead knight to a new one, and a smith changes it. The armor without a knight is the largest part |
 | Place to eat | A hall of 25 × 10 m with long tables. The kitchen, with two large fireplaces, is at its end | All eat at the same time |
 | Dormitories | Three floors above the place to eat. Long rooms with 20 beds for recruits, and small rooms for two for knights. More than half of them are closed | The wind on the mountain is cold, and the kitchen below gives heat |
 | Council room and archives | A small house next to the ceremonial hall. The archives have one door and no window | It is the place farthest from the two gates |
