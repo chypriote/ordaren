@@ -25,9 +25,10 @@ const NEAR_A_BEAST = 1500;
 const all = (names, moves) => names.map((name) => [name, moves]);
 
 // Who won, who lost, and which town stood behind its walls.
-function fightIn({ what, land, other, who, won, lords, place, how, town, villages }) {
+function fightIn({ what, land, other, who, won, lords, place, how, town, villages, against = {} }) {
   const sides = (one, two) => (won ? [one, two] : [two, one]);
-  if (what === 'attack') return { sides: sides([who], [land]), walls: town || !villages ? land : null };
+  const side = (name) => [name, ...Object.keys(against).filter((one) => against[one].friend === name)];
+  if (what === 'attack') return { sides: sides(side(who), side(land)), walls: town || !villages ? land : null };
   if (what === 'a realm grows') return ['opens', 'bread'].includes(how) ? null : { sides: sides([land], [other]), walls: other };
   if (what === 'the others unite') return { sides: sides(lords, [land]), walls: place };
   if (what === 'an order takes a town' || what === 'the realm of the knights attacks') return { sides: sides([land], [other]), walls: other };
