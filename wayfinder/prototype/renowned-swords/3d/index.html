@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brangelnar in 3D</title>
+<meta name="claude:search" content="A 3D test page of Brangelnar, the lost fire sword of the fantasy world Ordaren. You turn the sword, look closely at its twisted and worn hilt and compare its size with a person.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* one dark stage; the sword fills it, a bar at the bottom holds the controls */
+  :root { --ink: #e8e4da; --dim: #9aa0a8; --panel: #1a1d22e6; --line: #343a43; --accent: #ff7a45; --font: system-ui, sans-serif; color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1013; color: var(--ink); font: 15px/1.4 var(--font); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; left: 16px; right: 16px; top: 14px; pointer-events: none; }
+  h1 { margin: 0; font-size: 19px; }
+  header p { margin: 4px 0 0; color: var(--dim); max-width: 52ch; }
+  nav { position: fixed; left: 8px; right: 8px; bottom: 12px; display: flex; justify-content: center; }
+  .group { display: flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
+  button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  button:hover { background: #ffffff14; }
+  button:focus-visible { outline: 2px solid var(--accent); }
+  button[aria-pressed="true"] { background: var(--ink); color: #111; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Brangelnar in 3D. Drag to turn it."></canvas>
+<header>
+  <h1>Brangelnar</h1>
+  <p>The sword of Nagaro, fire, with the Twist hilt. Drag to turn it.</p>
+</header>
+<nav>
+  <div class="group"><button data-view="sword">Sword</button><button data-view="hilt">Close up</button><button data-view="size">Size</button></div>
+</nav>
+<script type="module" src="main.js"></script>
+</body>
+</html>

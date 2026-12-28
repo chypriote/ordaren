@@ -47,7 +47,7 @@ function edgeX(edge, y, side) {
   return best ?? xAt(edge, y);
 }
 
-function shapeBlade({ name, right, left, mid, marks }) {
+export function shapeBlade({ name, right, left, mid, marks }) {
   const tip = right[right.length - 1];
   const outline = [...right.map((p, i) => (i === 0 || i === right.length - 1 ? [p[0], p[1], 1] : p)), ...[...left].reverse().map((p, i) => (i === left.length - 1 ? [p[0], p[1], 1] : p))];
   const parts = segments(outline, true);
@@ -111,7 +111,7 @@ export function engraving({ marks }, groove) {
 
 // ---------- shapes for the hilts ----------
 // A tube along a curve. radius(t) sets the thickness, ribs make ridges that twist.
-function tube(points, radius, { seg = 80, round = 16, ribs = 0, depth = 0, twist = 0, flat = 1 } = {}) {
+export function tube(points, radius, { seg = 80, round = 16, ribs = 0, depth = 0, twist = 0, flat = 1 } = {}) {
   const curve = new T.CatmullRomCurve3(points), frames = curve.computeFrenetFrames(seg, false);
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= seg; i++) {
@@ -149,8 +149,8 @@ function tube(points, radius, { seg = 80, round = 16, ribs = 0, depth = 0, twist
 
 // A branch or a root: [x, y, z] points, the width of the drawing, taper 1 ends in a point.
 const root = (pts, width, taper) => tube(pts.map((p) => V(...p)), (t) => (width / 2) * (1 - taper * t) * MM + 0.0005, { ribs: 4, depth: 0.12, twist: 14 });
-const hoop = (rx, ry, r) => tube(Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return V(Math.cos(a) * rx, Math.sin(a) * ry); }), r * MM, { seg: 64, round: 10 });
-const ball = (y, r, squash = 1) => new T.IcosahedronGeometry(r * MM, 3).scale(1, 1, squash).translate(0, y * MM, 0);
+export const hoop = (rx, ry, r) => tube(Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return V(Math.cos(a) * rx, Math.sin(a) * ry); }), r * MM, { seg: 64, round: 10 });
+export const ball = (y, r, squash = 1) => new T.IcosahedronGeometry(r * MM, 3).scale(1, 1, squash).translate(0, y * MM, 0);
 
 // The round body around the stone, with a ring on each face.
 function collar(r) {
@@ -159,7 +159,7 @@ function collar(r) {
 }
 
 // Sweep a flat part to the front (+) or to the back (-) as it goes out from the middle.
-function sweep(g, k, from = 30) {
+export function sweep(g, k, from = 30) {
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + k * Math.max(0, Math.abs(p.getX(i)) - from * MM));
   g.computeVertexNormals();
@@ -466,14 +466,14 @@ const inside = (poly, x, y) => poly.reduce((hit, [x0, y0], i) => {
 }, false);
 
 // A flat shape with thickness and a rounded edge. Seen from the front it keeps its outline.
-function solid(poly, depth, bevel, steps) {
+export function solid(poly, depth, bevel, steps) {
   const shape = new T.Shape(poly.map(([x, y]) => new T.Vector2(x * MM, y * MM)));
   const g = new T.ExtrudeGeometry(shape, { depth: depth * MM, bevelThickness: Math.min(14, depth * 0.35) * MM, bevelSize: bevel * MM, bevelOffset: -bevel * MM, bevelSegments: steps });
   return { g: g.translate(0, 0, (-depth / 2) * MM), half: depth / 2 + Math.min(14, depth * 0.35) };
 }
 
 // A flame of the drawings as a solid: broad near the root, a sharp tip.
-const flameRadius = (w) => (t) => ((w / 2) * (1 - t) ** 0.75 * (0.8 + 0.6 * Math.sin(Math.PI * Math.min(1, t * 1.5))) + 0.6) * MM;
+export const flameRadius = (w) => (t) => ((w / 2) * (1 - t) ** 0.75 * (0.8 + 0.6 * Math.sin(Math.PI * Math.min(1, t * 1.5))) + 0.6) * MM;
 
 function column({ x, y0, y1, w, f }) {
   const one = (dx, z, from, to, turn) => new T.CylinderGeometry(w * 0.46 * MM, w * 0.5 * MM, (to - from) * MM, 6).rotateY(turn).translate((x + dx) * MM, ((from + to) / 2) * MM, z * MM);
