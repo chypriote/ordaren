@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { CUSTOMS } from '../customs/customs.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
+import { personName, placeName, withChance } from '../../../names/names.mjs';
+import { positionOf } from '../../../names/regions.mjs';
 import { chance } from '../shared/chance.mjs';
 import { centuries, years } from '../shared/runs.mjs';
 import { TELLS, TOLD } from './century.mjs';
@@ -11,6 +13,13 @@ import { TELLS, TOLD } from './century.mjs';
 test('century 1: the same seed gives the same history', () => {
   assert.deepEqual(years(7, 12).events, years(7, 12).events);
   assert.notDeepEqual(years(7, 12).events, years(8, 12).events);
+});
+
+test('century 1: the same seed gives the same new people, with the same names', () => {
+  const born = (seed) => { const first = firstFood().folk.all; return Object.entries(years(seed, 12).food.folk.all).filter(([id]) => !first[id]).map(([, { name, group }]) => `${name} ${group}`); };
+  assert.ok(born(7).length > 20);
+  assert.deepEqual(born(7), born(7));
+  assert.notDeepEqual(born(7), born(8));
 });
 
 const lines = centuries().flatMap(({ events }) => events).filter(({ what }) => TELLS[what] ?? TOLD[what]).map((event) => (TELLS[event.what] ?? TOLD[event.what])(event)).filter(Boolean);
@@ -65,4 +74,11 @@ test('century 5: no script takes chance from another place', () => {
   const scripts = globSync(new URL('../**/*.mjs', import.meta.url).pathname).filter((file) => !file.endsWith('.test.mjs'));
   assert.ok(scripts.length > 40);
   for (const file of scripts) assert.ok(!/Math\.random|Date\.now|new Date|randomUUID/.test(readFileSync(file, 'utf8')), file);
+});
+
+test('century 5: the same rolls give the same name, also for a whole region', () => {
+  const names = (place) => Array.from({ length: 60 }, (_, seed) => withChance(chance(seed).next, () => [personName({ place, people: 'ondavan', who: 'women' }), placeName({ place }).name]));
+  for (const place of ['Campouvre', 'Tranelle', 'Varagne']) assert.deepEqual(names(place), names(place), place);
+  // Without rolls, nobody picks a town of a region.
+  assert.throws(() => positionOf('Tranelle'));
 });
