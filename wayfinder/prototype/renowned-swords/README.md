@@ -6,6 +6,7 @@
 - `python3 dardembra.py` writes `dardembra.html`: the ideas for Dardembra.
 - `3d/dardembra.html`: Dardembra with the Storm star in 3D, accepted by Nico.
 - `python3 maforlis.py` writes `maforlis.html`: the ideas for Maforlis.
+- `3d/maforlis.html`: Maforlis with the Vines in 3D.
 
 `draw.py` and `parts.py` are the drawing helpers of the school swords (commit e5eef32), unchanged.
 Not for main.

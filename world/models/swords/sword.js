@@ -167,7 +167,7 @@ export function sweep(g, k, from = 30) {
 }
 
 // A leaf from (x, y) at an angle of the drawing: a thin lens with a midrib and side veins.
-function leaf(x, y, angle, length, wide, z = 0, sideVeins = false) {
+export function leaf(x, y, angle, length, wide, z = 0, sideVeins = false) {
   const n = 24, cols = 8, pos = [], uv = [], idx = [];
   const outline = segments([[0, 0], [0.35, 1], [0.7, 0.65], [1, 0]], false).flat();
   const at = (along, across, depth) => {
