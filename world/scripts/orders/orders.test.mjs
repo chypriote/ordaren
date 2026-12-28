@@ -224,7 +224,7 @@ test('orders 17: the watch begins again with a few knights, and most often it en
 });
 
 test('orders 18: each secret of the first day comes out one time at most', () => {
-  const secrets = ['the bridge of Foscar', 'the slave hunts', 'the poisoned wells', 'the thin coins', 'the robbers of Mespont', 'grain at night'];
+  const secrets = ['the bridge of Foscar', 'the slave hunts', 'the poisoned wells', 'the robbers of Mespont', 'grain at night'];
   const lives = many.slice(0, 40).map((seed) => alone(seed, 60, () => {}, [rulers, secretsYear]));
   for (const what of secrets) assert.ok(lives.every(({ events }) => events.filter((event) => event.what === what).length < 2), what);
   for (const what of secrets) assert.ok(lives.some(({ events }) => events.some((event) => event.what === what)), what);

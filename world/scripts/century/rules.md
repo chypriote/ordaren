@@ -22,6 +22,9 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Death of a ruler | Heirs who fight, duels, a realm that breaks | A clear heir whom people fear or love | people 11, people 12, people 14, realms 8 |
 | Danger on a road | Caravans change their road, one order becomes poor and another one rich | More guards | orders 1, orders 2 |
 | People killed the prey near their fields | Hungry hunters on the road, fewer carts, later herds that eat the grain | The town leaves the prey alone | animals 1, animals 2 |
+| A city that pays too little for the grain | Fewer stones for the towns that sell there, a new market, a pact, a war against the city | A new ruler, a lost war | trade 2, trade 3, trade 4, trade 5 |
+| Thin coins | People pay with grain, a ruler flees, a city takes the mine | A ruler who puts all the metal into them | trade 6, trade 7 |
+| Few carts on the roads | Two trading houses ruin each other | A marriage | trade 8, trade 9 |
 | A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
 | An unfair judgement | People who rise, an outlaw who leads brigands years later | A judge who punishes the rich too | towns 10, towns 11, towns 12 |
 | Old quarrels | Revenge, alliances against the same enemy, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25, war 28 |
