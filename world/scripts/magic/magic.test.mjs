@@ -53,9 +53,11 @@ test('magic 18, magic 19: people can make a beast hide, but nobody kills it with
 test('magic 20: Domurdom walks about once in a hundred years, and its lava is good soil after fifty', () => {
   const runs = many.slice(0, 100).map((seed) => alone(seed, 100, () => {}, [beastsYear]).events);
   const walks = runs.map((events) => events.filter(({ what }) => what === 'the Tremor walks'));
-  assert.ok(walks.every((list) => list.length < 2));
+  assert.ok(walks.every((list) => list.length < 3));
   const once = walks.filter((list) => list.length).length;
-  assert.ok(once > 50 && once < 90, `${once} of 100`);
+  assert.ok(once > 90, `${once} of 100`);
+  const often = many.slice(0, 50).reduce((all, seed) => all + alone(seed, 1000, () => {}, [beastsYear]).events.filter(({ what }) => what === 'the Tremor walks').length, 0) / 50;
+  assert.ok(often > 7 && often < 10, `${often} walks in 1,000 years`);
   for (const events of runs) for (const { year } of events.filter(({ what }) => what === 'the Tremor walks')) assert.ok(year >= 10 && (year > 50 || events.some((one) => one.what === 'new soil' && one.year === year + 50)));
 });
 
