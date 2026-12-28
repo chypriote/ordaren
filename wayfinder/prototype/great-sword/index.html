@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Great sword of wood</title>
+<meta name="claude:search" content="A 3D test page of one great sword of the wood school of the fantasy world Ordaren, in three designs. You turn the sword, look at the hilt, compare its size with a person and switch the light of the blade.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* one dark stage; the sword fills it, a bar at the bottom holds the controls */
+  :root { --ink: #e8e4da; --dim: #9aa0a8; --panel: #1a1d22e6; --line: #343a43; --accent: #6fdc8c; --font: system-ui, sans-serif; color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1013; color: var(--ink); font: 15px/1.4 var(--font); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; left: 16px; right: 16px; top: 14px; pointer-events: none; }
+  h1 { margin: 0; font-size: 19px; }
+  header p { margin: 4px 0 0; color: var(--dim); max-width: 52ch; }
+  nav { position: fixed; left: 8px; right: 8px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .group { display: flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
+  button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  button:hover { background: #ffffff14; }
+  button:focus-visible { outline: 2px solid var(--accent); }
+  button[aria-pressed="true"] { background: var(--ink); color: #111; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="The great sword in 3D. Drag to turn it."></canvas>
+<header>
+  <h1 id="name">Great sword of wood</h1>
+  <p id="text">Loading…</p>
+</header>
+<nav>
+  <div class="group"><button id="prev" aria-label="Design before">◀</button><button id="next">Next design ▶</button></div>
+  <div class="group"><button data-view="sword">Sword</button><button data-view="hilt">Hilt</button><button data-view="size">Size</button></div>
+  <div class="group"><button data-light="fight">Fight</button><button data-light="wood">Wood surge</button><button data-light="fire">Fire surge</button></div>
+</nav>
+<script type="module" src="main.js"></script>
+</body>
+</html>
