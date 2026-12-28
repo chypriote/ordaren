@@ -41,7 +41,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node --test "world/scripts/**/*.test.mjs"     all tests, in about four minutes
+node --test "world/scripts/**/*.test.mjs"     all tests, in about five minutes
 node --test world/scripts/war/war.test.mjs    the tests of one subject
 ```
 
@@ -62,13 +62,14 @@ Each script decides one thing.
 | `war/army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `war/target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `war/battle.mjs` | Who wins a battle, who dies, who is caught, and why |
-| `war/duel.mjs` | Who wins a duel, move by move, with the [rules of an exchange](../wiki/pages/rules-of-an-exchange.md) |
+| `war/duel.mjs` | Who wins a duel, move by move, with the [dueling rules](../wiki/pages/rules-of-an-exchange.md) |
 | `war/training.mjs` | How well a person fights, from 0 to 100: school, order, teacher and duels |
 | `war/challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `war/siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `war/prisoners.mjs` | What happens with the people whom the winner catches: a ransom, the way home, or the mines |
 | `war/others.mjs` | What the other towns do while two of them fight: who helps a side, and who takes a town whose fighters are away |
+| `war/pacts.mjs` | Which towns swear to defend each other or to fight together, who comes on that day, and who breaks the word |
 | `war/war.mjs` | One war from the start to the end, with the scripts above |
 | `realms/hold.mjs` | If a town that was taken still obeys, year by year |
 | `realms/coalition.mjs` | Which lords stand together against a ruler, and with how many people |
@@ -91,7 +92,7 @@ Each script decides one thing.
 | `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
-| `shared/chance.mjs` | Chance from a seed. The same seed always gives the same history |
+| `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |

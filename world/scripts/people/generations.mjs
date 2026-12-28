@@ -33,8 +33,9 @@ const WEAK = 42, OLD = 60;
 
 const km = (one, two) => (one.home === two.home ? 0 : PLACE[one.home] && PLACE[two.home] ? way(one.home, two.home).km : Infinity);
 
-function deaths(folk, luck) {
+function deaths(folk, all) {
   for (const one of Object.values(folk.all)) {
+    const luck = all.at(one.id);
     if (!isAlive(one) || !luck.happens(danger(age(folk, one)))) continue;
     dies(folk, one, age(folk, one) > OLD ? 'old age' : 'a sickness');
     if (one.is === 'cabal') newPerson(folk, luck, { home: one.home, group: one.group, is: 'cabal', years: Math.round(luck.near(28, 45)), ambition: Math.round(luck.near(6, 10)) });
@@ -71,11 +72,12 @@ const kin = (folk, one, two) => {
 };
 
 // Rule: people 5.
-function marriages(folk, luck, tell, quarrel) {
+function marriages(folk, all, tell, quarrel) {
   const free = Object.values(folk.all).filter((one) => single(folk, one));
   const first = new Set(folk.seats.filter(({ how }) => how.startsWith('first')).flatMap((seat) => [seat.holder, heirs(folk, seat)[0]?.id]));
   for (const one of free) {
     if (one.spouse || !isAlive(one)) continue;
+    const luck = all.at(one.id);
     const other = folk.all[one.promised?.to];
     if (other && single(folk, other)) {
       // Both wait for each other.
@@ -105,8 +107,9 @@ function marriages(folk, luck, tell, quarrel) {
   }
 }
 
-function births(folk, luck) {
+function births(folk, all) {
   for (const mother of Object.values(folk.all)) {
+    const luck = all.at(mother.id);
     const years = age(folk, mother);
     if (!mother.woman || !isAlive(mother) || !mother.spouse || years > LAST_CHILD || !luck.happens(BIRTH * (1 - (years - FIRST_MARRIAGE) / 40))) continue;
     const father = folk.all[mother.spouse];
@@ -188,15 +191,16 @@ function peace(folk, one, two) {
 export function aYear(folk, luck, { mood = () => 5, quarrel = grudge } = {}) {
   const events = [];
   const tell = (event) => event && events.push(withNames(folk, event));
-  deaths(folk, luck);
-  fillSeats(folk, luck, tell, mood);
-  comesBack(folk, luck, tell);
-  court(folk, luck, tell, { mood, quarrel });
-  yearlyChoices(folk, luck, tell, mood);
-  marriages(folk, luck, tell, quarrel);
-  births(folk, luck);
+  const own = (part) => luck.at('people', folk.year, part);
+  deaths(folk, own('deaths'));
+  fillSeats(folk, own('seats'), tell, mood);
+  comesBack(folk, own('claims'), tell);
+  court(folk, own('court'), tell, { mood, quarrel });
+  yearlyChoices(folk, own('choices'), tell, mood);
+  marriages(folk, own('marriages'), tell, quarrel);
+  births(folk, own('births'));
   lifeChanges(folk);
-  passSwords(folk, luck);
+  passSwords(folk, own('swords'));
   forget(folk);
   folk.year++;
   return events;

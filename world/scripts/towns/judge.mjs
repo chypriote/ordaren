@@ -86,5 +86,8 @@ export function judge(food, land, luck, tell, sure = {}) {
 }
 
 export function judgements(food, luck, tell) {
-  for (const land of food.lands) if (land.ruler && luck.happens(A_YEAR * (land.hungry ? 2 : 1))) judge(food, land, luck, tell);
+  for (const land of food.lands) {
+    const own = luck.at(food.year, land.name);
+    if (land.ruler && own.happens(A_YEAR * (land.hungry ? 2 : 1))) judge(food, land, own, tell);
+  }
 }

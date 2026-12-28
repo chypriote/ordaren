@@ -11,6 +11,8 @@ aliases: ["How a sword fight works", "Moves of the five schools"]
 
 Each of the [five schools](the-five-schools.md) has one stance and three moves: a quick blow, a strong blow and a parry. The page of each school describes them.
 
+This page tells why a duel works as it does. What happens in each case, with all numbers, is only on the page [Dueling rules](rules-of-an-exchange.md).
+
 - **The circle is in the body:** Each strong blow ends in the stance of the next school. The arc of wood falls forward into the low stance of fire. The cut of fire stamps down into the wide stance of earth.
 - **Each strong blow breaks one stance:** the stance of the school that it beats. The reason is in the body, so it also works without magic.
 - **Each parry answers one kind of blow:** the blows of the school that feeds it.
@@ -23,21 +25,6 @@ The sword is light, so every move works with one hand. The second hand is a choi
 - **Every stance works with every sword.** The shape of a sword looks right for the moves of its own school: a wide blade to block, and a narrow one to thrust.
 
 The second hand and the shape of the sword show how a fighter likes to fight. They change no rule.
-
-## One exchange
-
-Both fighters choose at the same time, so each one must guess from the stance and the first movement of the other.
-
-| You do | Against a quick blow | Against a strong blow | Against a parry |
-|---|---|---|---|
-| Quick blow | The faster one hits, or the blades meet | You hit first and stop it. If it beats your stance, it hits you | The enemy stops it and answers |
-| Strong blow | You are hit before it lands. If you beat the stance, it goes through | Both are in danger. If one stance beats the other, only this blow goes through | It pushes the enemy back and carries you on. If you beat the stance, it hits. If you feed it, the enemy stops it and answers |
-| Parry | You stop it and answer | You hold it, but it pushes you back. If it beats your stance, it hits you. If it feeds your stance, you stop it and answer | Nothing happens |
-
-The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in each case.
-
-- **You beat the stance of the enemy:** neither a quick blow nor a parry stops your strong blow.
-- **You feed the stance of the enemy:** the parry of the enemy also answers your strong blow, and you do not move on.
 
 ## The strong blow that breaks a stance
 
@@ -61,40 +48,33 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 
 ## Surges decide a duel
 
-- **Everybody parries well.** Good fighters stop almost all normal blows, and [full plate](what-fighters-wear.md) stops most of the others. A blow wounds only when it finds a gap.
-- **So people need surges.** A surge goes through a normal parry and through plate. A surge for defense holds it, a quick blow at the right moment stops it, and a clean step often gets out of its way. The normal blows build up the [momentum](momentum-economy.md) for it.
+- **A normal parry stops most kinds of blows,** and the [plate](what-fighters-wear.md) turns away most of the others. A blow wounds only when it finds a gap.
+- **A surge goes through a normal parry and through plate.** The answers to it are a surge for defense, a quick blow and a clean step. The normal blows and parries build up the [momentum](momentum-economy.md) for it.
 - **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one. [What a surge looks like](what-a-surge-looks-like.md) describes them.
-- **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter.
 
 ## Three kinds of sword
 
 | Sword | Surges | Can it break? | Weight |
 |---|---|---|---|
-| Living great sword | Yes, often | Never | Light |
+| Living great sword | Yes | Never | Light |
 | Dead great sword | No | Never | Light |
-| Normal sword | No | Yes, on a living sword and on a dead one | As its steel |
-
-A normal sword can break when its strong blow or its parry meets a strong blow or a surge for attack of a great sword, or when its strong blow meets a surge for defense. This does not happen in each duel. After it, most fighters give up.
+| Normal sword | No | Yes, on a living sword and on a dead one | As its steel, so an untrained bearer is late more often |
 
 ## Without a living sword
 
-With a dead sword or a normal one, nobody can make a surge. So momentum has no use for them, and they put less weight on parries. A duel between two living swords is a spectacle. This one is hard work.
+With a dead sword or a normal one, nobody can make a surge. So momentum has no use for these fighters, and they attack more and parry less. A duel between two living swords is a spectacle. This one is hard work.
 
-- **They attack more.** A parry only holds the enemy for a moment. Who parries one strong blow after another is pushed back and gets tired arms.
-- **The plate does a part of the work.** A light blow slides off it, so a fighter in full plate can let it land and strike at the same time. They still parry strong blows, because these can throw them down.
-- **The stances count as much as before.** A strong blow that breaks the stance of the enemy is their best chance to wound.
-- **The end is not so beautiful.** Both become tired. They come close, push each other, and the first one who falls or lets the arms sink has a tip in a gap of the plate.
+- **A parry is only half an answer.** A strong blow pushes it back and can tire the arms.
+- **A strong blow that breaks the stance** is their best chance to wound.
+- **The end is not beautiful.** They come close and push each other, and tired arms are too late.
 
 ## A living sword against one without magic
 
-The other sword can be dead or normal. The two fighters want different things, so the roles are clear from the start.
+The other sword can be dead or normal. The two fighters want different things.
 
-- **The bearer of the living sword waits.** The bearer parries, answers and collects momentum. Two good moments are enough for a surge, and the other one has no surge for defense against it.
-- **The other one never gives them rest.** A parry does not help against a surge, so this fighter seldom parries. They stay close and strike with one quick blow after another, because a quick blow is the best way to stop a surge before it breaks out. But each quick blow that the bearer parries gives momentum.
-- **Each surge tires the bearer a little.** So the other one has two good chances: early, before the first surge, or late, when the magic has made the arms of the bearer heavy.
-- **Who wins:** With the same training, the living sword wins about eight of ten duels.
-- **Training can be stronger than the sword.** A master without a living sword usually beats a beginner with one.
-- **A normal sword is worse than a dead one,** because it can break in the middle of the duel.
+- **The bearer of the living sword** parries, answers and collects momentum for a surge. The other one has no surge for defense against it.
+- **The other one never gives them rest.** A normal parry does not stop a surge, but a quick blow does. Each quick blow that the bearer parries gives momentum.
+- **Two good chances:** early, before the first surge, or late, when the surges have tired the arms of the bearer.
 
 ## What fighters know today
 
@@ -108,10 +88,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 - **A good teacher makes it faster.** It depends on how well the teacher fights, how clever both are, and how much the pupil wants it or how loyal the teacher is. A teacher helps less when the pupil is nearly as good.
 - **Every land has teachers.** Lands without an order have fighters and [schools](the-schools.md) too, and their old fighters teach the young ones. They teach less well than a sword bearer of an order, because they are not used to fighting with a living sword or against one.
 - **Without training,** a fighter loses a part of the skill, but never all of it.
-- **Mistakes:** With training, they become rare. A master fails about once in 100 moves.
-- **Masters:** Their duels are the longest. This compares duels with the same kind of swords. Two masters with living swords fight for several minutes, with a surge about every ten seconds. A master loses only about one duel in ten against a beginner.
-- **The plate:** A trained body turns with a blow, so that it meets the plate and not the gap.
-- **The dance:** A good duelist breaks it with the school that beats the stance of the dancer. But it still beats a beginner, who makes too many mistakes to use its weakness.
+- **What it changes in a duel** is in the [dueling rules](rules-of-an-exchange.md).
 
 ## How a duelist breaks the dance
 

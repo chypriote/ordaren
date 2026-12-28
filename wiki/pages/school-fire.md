@@ -18,7 +18,7 @@ aliases: ["Fire school"]
 The school is called Egn today. Its very old name was Ignarun.
 
 1. **In the world:** The magic eats the force around it and turns it into speed. It cannot rest.
-2. **In the sword:** Contact eats the strength and the momentum of the enemy, and turns them into speed and heat.
+2. **In the sword:** Contact eats the force of the enemy and turns it into heat.
 3. **In the body:** So the fighter leans forward, always advances, and answers a blow with a counter, not with a block.
 
 - **Stance:** Forward on the front foot, with the blade low and the point at the enemy. It never goes back.
@@ -41,7 +41,7 @@ The front knee is bent, the body leans forward, the hilt is at the hip and the p
 | Parry: consuming parry | A step into the blow. The fighter lets the blow turn the own blade around, so that its force swings it over the head and down on the other side. The answer is the second half of the parry. A fighter who waits stands there with crossed arms. | The hilt rises and the tip falls | Forward again |
 
 - **When the blades stay together:** The fighter pushes forward until the hilts touch.
-- **With magic:** Each contact takes strength from the enemy, and the next cut is faster. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
+- **With magic:** Each contact takes force from the enemy and turns it into heat. This is what people see and feel. It changes no [rule of a duel](rules-of-an-exchange.md).
 
 [How a sword fight works](how-a-sword-fight-works.md) says which blow beats which stance.
 

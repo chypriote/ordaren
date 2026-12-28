@@ -9,13 +9,13 @@ aliases: ["What a surge looks like"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md) › [How a sword fight works](how-a-sword-fight-works.md)
 
-A surge is a strong blow or a parry with the magic let loose. Each [school](the-five-schools.md) has five surges for attack and five for defense. Each one goes from small to large, and has a special form at the very end. This page tells only what people see. The [rules of an exchange](rules-of-an-exchange.md#surges) tell what a surge does.
+A surge is a strong blow or a parry with the magic let loose. Each [school](the-five-schools.md) has five surges for attack and five for defense. Each one goes from small to large, and has a special form at the very end. This page tells only what people see. The [dueling rules](rules-of-an-exchange.md#surges) tell what a surge does.
 
 ## What decides the look
 
 - **The move:** A surge for attack comes out of the strong blow, and a surge for defense out of the parry. The body makes the same blow or parry as always.
 - **The style gives the element.** A parry in the style of fire shows fire, also with a sword of water. The sword only adds a small sign of its own element, such as embers in the bark of a branch or frost at the edge of a flame.
-- **Affinity and the sword give the size.** The size changes only the look. A small surge follows the same rules as a large one.
+- **Affinity and the sword give the size.** The size changes only the look.
 - **All five are possible.** Every fighter can show all five of a school. The fight takes one of them, but never the same one two times in a row.
 
 | | Sword of another element | Sword of the same element |
@@ -35,7 +35,7 @@ These are three points on a line. An affinity between low and high gives a size 
 
 The magic hits, breaks and is gone. The enemy takes at most one step back. Nothing holds a fighter, covers the eyes, breaks the armor or stays on the body, and nobody slips on the ice. In the next exchange, both fight as before.
 
-Masters make a surge about every ten seconds, so each one is short, about two seconds. A small one leaves nothing. A large one leaves a flat mark on the ground until the end of the duel.
+Each surge is short, about two seconds. A small one leaves nothing. A large one leaves a flat mark on the ground until the end of the duel.
 
 The special forms stay below the [ultimates](duel-rules-in-detail.md). An ultimate changes the whole place: a forest, a pillar of white fire, an earthquake, many bolts, deep winter.
 

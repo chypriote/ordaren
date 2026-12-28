@@ -14,6 +14,10 @@ Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. F
 
 An inn is one long house. Below is a large room with a fire and long tables, and everybody asks everybody about the road. The beds are above it, in one long room. If you pay more, you get a small room with a door. On the water, the beds are behind the main room. In the villages of [Neresol](neresol.md), you sleep on the flat roof below a cloth. The owner lives in a small house that leans on the inn, and hears who comes and goes.
 
+## A long day on the road
+
+At the end of the hot afternoon, everybody lies down in the shade. In the evening you walk again, and you go on until the middle of the deep night. Then you sleep around a fire until the morning. Only on the paved roads over the lava, you walk in the dark and sleep by day.
+
 ## Through the crevices
 
 | Road | Way | What to expect |

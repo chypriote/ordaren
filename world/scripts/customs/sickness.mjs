@@ -66,7 +66,8 @@ function better(food, luck, tell) {
 
 // Rule: customs 15.
 export function sicknessYear(food, luck, tell) {
-  small(food, luck, tell);
-  if (food.year >= NOT_BEFORE) for (const region of ['Tranelle', 'Varagne', 'Neresol']) if (luck.happens(GREAT)) sickness(food, region, luck, tell);
-  better(food, luck, tell);
+  const own = (part) => luck.at(food.year, part);
+  small(food, own('small'), tell);
+  if (food.year >= NOT_BEFORE) for (const region of ['Tranelle', 'Varagne', 'Neresol']) if (own(region).happens(GREAT)) sickness(food, region, own(`${region} is sick`), tell);
+  better(food, own('better'), tell);
 }
