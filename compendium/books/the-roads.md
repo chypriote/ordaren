@@ -70,6 +70,8 @@ A few paths go through the crevices without a guard, a toll or a good bridge. Th
 
 One small path goes over the ridges from [Maigel](varagne.md#maigel) to [Vauquet](varagne.md#vauquet). It is much shorter than the great road, but no cart can use it.
 
+Another small path goes from [Vannot](neresol.md#vannot) along a river and from village to village to [Zafred](galbrond.md#zafred). It is shorter than the way by the large roads, but no cart can use it.
+
 Footpaths join the villages with the nearest inn. No village stands on a large road, because bandits use the road too.
 
 ## Good advice
