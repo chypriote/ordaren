@@ -80,7 +80,7 @@ export const CUSTOMS = {
   'knights without affinity': {
     kind: 'law', chance: 1,
     among: (food) => Object.keys(food.orders.all).map((name) => ({ name, ruler: leaderOf(food, name), place: seatOfOrder(food, name), region: 'the orders' })),
-    starts: (food) => failed(food, 'an order takes a town', ({ won, land }) => won && isRich(food.orders.all[land])),
+    starts: (food) => Object.values(food.orders.all).filter(({ towns }) => towns.length).map(({ name }) => name),
     takes: (food, { name, ruler }, luck) => food.orders.all[name].foot > 0 && isRich(food.orders.all[name]) && luck.happens(less(ruler.loyalty, 5.5, 8)),
   },
 };

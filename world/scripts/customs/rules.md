@@ -28,12 +28,12 @@ How a custom, a law, a weapon or a faith goes from town to town, what never come
 | siege towers | An army waits outside the walls | An army that stays all year, and does not come over a wall |
 | people learn to read | Most people cannot read | A trader teaches it, and the cabal fights it |
 | rich traders have a family name | Few families have a family name (Tranelle) | Trade, marriages and debts |
-| knights without affinity | Only who wakes a sword is a knight (the orders) | A rich order with soldiers takes a town |
+| knights without affinity | Only who wakes a sword is a knight (the orders) | A rich order with soldiers rules a town |
 
 - **customs 5. Some things never come:** machines, crossbows, gunpowder, machines that throw stones, strong bows for others than the Olmiri, and animals that carry or pull goods. In the low gravity, a stone flies far but falls with little force. A bow grows on the living tree. Pack animals would make grain cheap in the east. The page of [rejected ideas](../../../wiki/pages/rejected-by-nico-do-not-propose-again.md) has more.
 - **customs 6. War prisoners and criminals always do the hard and dangerous work.** Only the hunt for the Sorenai can end: through a revolt in the crevices, or when an order closes its road to slave caravans. The price is fewer strong stones, then hunger in Varagne, so the hunt can come back.
 - **customs 7. After a great loss,** somebody with a talent makes one thing, such as a bridge or a song, and never again.
-- **customs 18. Knights without affinity.** A rich order with soldiers that takes a town can give its best soldiers armor and the name of a knight, although they wake no sword. Other rich orders with soldiers copy it, sooner when they are near. A leader who holds to the tradition seldom does it. In each rich year, about one soldier of twenty becomes such a knight.
+- **customs 18. Knights without affinity.** A rich order with soldiers that rules a town can give its best soldiers armor and the name of a knight, although they wake no sword, because it needs knights to hold the town. Other rich orders with soldiers copy it, sooner when they are near. A leader who holds to the tradition seldom does it. In each rich year, about one soldier of twenty becomes such a knight.
 
 ## Faith
 
