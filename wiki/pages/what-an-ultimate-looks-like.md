@@ -14,7 +14,7 @@ Nobody alive has seen an ultimate, and nobody can make one. This page tells what
 ## What all five share
 
 - **It changes the place.** A [surge](what-a-surge-looks-like.md) is gone after two seconds. An ultimate leaves a mark in the land for centuries. Only the ice of water thaws.
-- **It has one size,** also when the wielder has little affinity (proposal). It covers a circle about 40 to 50 m wide.
+- **It has one size,** also when the wielder has little affinity. It covers a circle about 40 to 50 m wide.
 - **Each one comes from another direction.** Wood closes in from all sides, fire goes up, earth comes from below, metal falls from the sky, and water spreads over the ground.
 - **It can hold the enemy.** A surge never does.
 - **The price shows on the wielder.** The magic begins to turn on the wielder, and the first move of the next style takes it away. If that move does not come, the wielder dies.
