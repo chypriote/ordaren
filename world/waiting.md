@@ -4,7 +4,6 @@
 
 ## People and places
 
-- **Others take what stands empty** while the neighbors fight, or take a side because of an old quarrel. Today, only who promised to protect a town comes.
 - **The state of an order.** The seven stats of a town change with its events. The stats of an order stay as on the first day.
 - **Acts of a person.** The scripts let people marry, have children, duel, fight for a seat or give it up, murder, uncover secrets, and lead wars, orders and leagues. These acts still wait:
 

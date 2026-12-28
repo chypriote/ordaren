@@ -15,6 +15,7 @@ import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
 import { change, firstPeople } from '../people/people.mjs';
 import { way } from '../shared/roads.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
+import { takesEmpty } from '../war/others.mjs';
 import { carts, eaten, huntersYear } from '../animals/hunters.mjs';
 import { decides, dies, seatOfTown } from '../people/seats.mjs';
 import { firstSecrets, secretsYear } from '../orders/secrets.mjs';
@@ -206,13 +207,14 @@ export function harvest(before, luck, wars = before.wars) {
   food.arrives = arrives;
 
   // What an attack changes: the dead, the villages, the town, and the two rulers.
-  function fights(attack, land) {
+  function fights(attack, land = lands.find(({ name }) => name === attack?.land)) {
     if (!attack) return;
     tell(attack);
     const who = lands.find(({ name }) => name === attack.who);
-    for (const side of [who, land]) side.people -= attack.dead[side.name];
+    for (const [name, dead] of Object.entries(attack.dead)) lands.find((one) => one.name === name).people -= dead;
     who.tired = year + 4;
-    food.wars.push(who.name, land.name);
+    for (const name of Object.keys(attack.against)) { const one = lands.find((land) => land.name === name); one.tired = Math.max(one.tired, year + 1); }
+    food.wars.push(who.name, land.name, ...Object.keys(attack.against));
     if (attack.villages) {
       // The villages change their lord, with their people, fields and grain.
       const part = attack.villages * farmVillage(land.region).people / land.people;
@@ -233,6 +235,8 @@ export function harvest(before, luck, wars = before.wars) {
     fought(food, who.name, land.name);
     for (const caught of attack.caught) prisoners(food, caught, attack.town, luck, tellFolk);
     findRulers();
+    // Others see that the fighters are away.
+    fights(takesEmpty(food, lands, attack, luck));
   }
 
   let missing = 0, needed = 0;
@@ -287,6 +291,7 @@ export function harvest(before, luck, wars = before.wars) {
     }
     fights(attacked(food, land, lands, luck), land);
   }
+  if (half === 1) for (const event of [...events]) if (['a realm grows', 'the others unite'].includes(event.what)) fights(takesEmpty(food, lands, event, luck));
   // A child on the seat, or a family that nobody knows yet, is a good moment for an old enemy.
   for (const land of lands) {
     const seat = seatOfTown(folk, land.name);

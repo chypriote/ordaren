@@ -8,6 +8,8 @@ import { grudge, targets } from '../war/target.mjs';
 import { rule, war } from '../war/war.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
+import { helpers } from '../war/others.mjs';
+import { army, size } from '../war/army.mjs';
 
 const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
 // Farther away, the people who pull the carts eat too much, and the help comes too late.
@@ -17,6 +19,8 @@ const HATES = 5;
 const pair = (one, two) => [one, two].sort().join(' and ');
 // The quarrel between two towns, from 0 to 10: the one of the first day, with what happened since then.
 export const quarrel = (food, one, two) => Math.min(10, Math.max(0, grudge(one, two) + (food.feelings[pair(one, two)] ?? 0)));
+// How much two towns like each other, from 0 to 10: they gave grain or help, or their families married. An old quarrel must be gone first.
+export const friendship = (food, one, two) => Math.min(10, Math.max(0, -grudge(one, two) - (food.feelings[pair(one, two)] ?? 0)));
 export const feel = (food, one, two, change) => { food.feelings[pair(one, two)] = (food.feelings[pair(one, two)] ?? 0) + change; };
 const near = (one, two) => way(one.name, two.name)?.km ?? Infinity;
 
@@ -82,22 +86,36 @@ export function attacked(food, land, lands, luck, hungry = true) {
   const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) >= HATES);
   const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * 0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
   if (!who) return null;
-  const now = today({ lands });
-  const aims = targets(who.name, [], now).filter(({ town }) => town === land.name);
+  const aims = targets(who.name, [], today({ lands })).filter(({ town }) => town === land.name);
   const aim = aims.find(({ villages }) => villages) ?? aims[0];
-  if (!aim) return null;
+  return aim ? fightFor(food, lands, who, land, aim, luck, { hungry }) : null;
+}
+
+// The fight itself, with everybody who comes to help, as an event. "empty" says that the fighters of the town are away.
+export function fightFor(food, lands, who, land, aim, luck, { hungry = false, empty = false } = {}) {
+  const now = today({ lands });
+  const { helps, against } = empty ? { helps: {}, against: {} } : helpers(food, lands, [who.name, land.name], luck);
   const leaders = food.folk ? Object.fromEntries([who.name, land.name].map((name) => [name, leads(food.folk, name)])) : {};
-  const end = war(who.name, [], luck, { aim, hungry, leaders, now });
+  const end = war(who.name, [], luck, { aim, hungry, empty, leaders, helps, now });
   if (end.how === 'stays at home') return null;
   const fights = [end.fight, end.then?.fight].filter(Boolean);
-  const dead = (name) => fights.reduce((all, { sides }) => all + (sides.find((side) => side.name === name)?.dead ?? 0), 0);
+  const camp = (end.camp ?? end.then?.camp)?.dead;
+  const dead = (name) => fights.reduce((all, { sides }) => all + (sides.find((side) => side.name === name)?.dead ?? 0), Math.round(camp?.[name === who.name ? 'attacker' : 'defender'] ?? 0));
   // The leader can fall in the battle or in the duel.
   const fallen = [who.name, land.name].filter((name) => leaders[name] && (fights.some(({ sides }) => sides.find((side) => side.name === name)?.fallen.includes(leaders[name].name))
     || [end.duel, end.then?.duel].some((duel) => duel?.fight.end === 'dies' && duel.fight.loser === leaders[name].name)));
   const broken = [end.duel, end.then?.duel].find((duel) => duel && !duel.kept);
   const town = aim.villages ? Boolean(end.then?.won) : end.won;
   feel(food, who.name, land.name, 1);
-  return { what: 'attack', land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: { [who.name]: dead(who.name), [land.name]: dead(land.name) }, obeys: town ? rule(aim, aim.km, luck).years : 0 };
+  // The dead of a side come from all who stand there. A shared enemy makes friends.
+  const lost = Object.fromEntries([who.name, land.name].flatMap((name) => {
+    const whole = dead(name), others = helps[name] ?? [];
+    const all = size(aim.villages || name === who.name ? army(name, aim.km, now) : army(name, 0, now)) + others.reduce((sum, one) => sum + size(one), 0);
+    const theirs = others.map((one) => [one.name, Math.round(whole * size(one) / all)]);
+    return [[name, whole - theirs.reduce((sum, [, n]) => sum + n, 0)], ...theirs];
+  }));
+  for (const [name, { friend, enemy }] of Object.entries(against)) { feel(food, name, friend, -1); feel(food, name, enemy, 0.5); }
+  return { what: 'attack', against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, luck).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

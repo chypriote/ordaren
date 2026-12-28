@@ -13,7 +13,7 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | --- | --- | --- | --- |
 | Fewer slaves | Fewer strong stones, then less grain | New slave hunts | food 3, customs 6 |
 | Less grain. Slow: too few stones for the tired soil. Fast: a bad harvest | Fights for food, expensive bread, people who leave | Full stores, a good harvest, more fields, a good price for the farmers, grain from neighbors | food 2, food 7, food 8, food 9, food 12, food 15 |
-| More war | Villages change their owner, people die, harvests shrink | A tired army, the next harvest | food 2, war 7, war 21, realms 14 |
+| More war | Villages change their owner, people die, harvests shrink, others take empty towns | A tired army, the next harvest | food 2, war 7, war 21, war 26, realms 14 |
 | No new sword | Orders collect more white stones | A person finds the secret | magic 10, magic 15 |
 | Stacks of stones | A huge beast walks | Stones are sold or packed in salt | magic 13, magic 14, magic 16 |
 | Orders that want land | Foot soldiers, a taken town, an order that splits | The other orders and the lords stand together | orders 8, orders 9, orders 15 |
@@ -22,7 +22,7 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | People killed the prey near their fields | Hungry hunters on the road, fewer carts, later herds that eat the grain | The town leaves the prey alone | animals 1, animals 2 |
 | A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
 | An unfair judgement | People who rise, an outlaw who leads brigands years later | A judge who punishes the rich too | towns 10, towns 11, towns 12 |
-| Old quarrels | Revenge, broken alliances | Time, a marriage | people 5, war 2, war 3 |
+| Old quarrels | Revenge, broken alliances, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25 |
 | Secrets | A new sword, a wizard who dies, a hunt for the druids | The person dies or stays silent | magic 3, magic 10, magic 11, people 17 |
 | Magic | Somebody goes through all five flows, an open school, an old room or book. The magic that stays in the ground helps a stack to call a beast | The orders and the cabal of priests, who want to keep it secret | magic 1, magic 4, magic 6, magic 8 |
 

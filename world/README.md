@@ -41,7 +41,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node --test "world/scripts/**/*.test.mjs"     all tests, in about two minutes
+node --test "world/scripts/**/*.test.mjs"     all tests, in about four minutes
 node --test world/scripts/war/war.test.mjs    the tests of one subject
 ```
 
@@ -68,6 +68,7 @@ Each script decides one thing.
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `war/siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `war/prisoners.mjs` | What happens with the people whom the winner catches: a ransom, the way home, or the mines |
+| `war/others.mjs` | What the other towns do while two of them fight: who helps a side, and who takes a town whose fighters are away |
 | `war/war.mjs` | One war from the start to the end, with the scripts above |
 | `realms/hold.mjs` | If a town that was taken still obeys, year by year |
 | `realms/coalition.mjs` | Which lords stand together against a ruler, and with how many people |
