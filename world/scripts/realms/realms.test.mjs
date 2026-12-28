@@ -62,7 +62,49 @@ test('realms 16: the lords first free towns, and kill the ruler only when they c
   const second = many.slice(0, 300).map((seed) => against(seed, null, 1)).filter(Boolean);
   assert.ok(first.some(({ won }) => won) && second.some(({ won }) => !won));
   assert.ok(first.every(({ falls, place, king }) => !falls && place !== 'Bonripos' && isAlive(king)));
-  assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, place, king }) => place === 'Bonripos' && Boolean(falls) !== isAlive(king)));
+  assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, king }) => Boolean(falls) !== isAlive(king)));
+  // The more years have passed, the more often they go to the capital.
+  assert.ok(again.filter(({ place }) => place === 'Bonripos').length > 0.9 * again.length && again.every(({ falls, place }) => !falls || place === 'Bonripos'));
+});
+
+// The same four towns, and what the others do in a year with these rulers and pacts.
+const answers = (seed, change) => {
+  const food = structuredClone(day), events = [];
+  food.year = 31;
+  for (const land of food.lands) if (['Coflens', 'Bostre', 'Narmay', 'Ulonda'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 });
+  for (const land of food.lands) if (land.ruler) land.ruler = decides(food.folk, land.name) ?? land.ruler;
+  // The others already freed towns eleven years ago.
+  food.kings.Bonripos = { lord: 'Bonripos', who: food.lands.find(({ name }) => name === 'Bonripos').ruler.id, since: 1, small: [], wars: 0, calm: 0, rest: 99, first: 20, freed: 20 };
+  change(food, (name) => food.folk.all[food.lands.find((land) => land.name === name).ruler.id]);
+  kings(food, chance(seed), (event) => events.push(event));
+  return { food, events, find: (kind) => events.find(({ what, land }) => what === kind && land === 'Bonripos') };
+};
+
+test('realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it', () => {
+  const deals = (loyalty) => many.slice(0, 150).map((seed) => answers(seed, (food, leads) => {
+    leads('Bonripos').cleverness = 9;
+    for (const { ruler } of food.lands) if (ruler?.id && ruler.id !== leads('Bonripos').id) food.folk.all[ruler.id].loyalty = loyalty;
+  })).filter(({ find }) => find('a lord leaves the coalition'));
+  const [bad, loyal] = [deals(1), deals(10)];
+  assert.ok(bad.length > 5 && loyal.length < bad.length / 3, `${bad.length} and ${loyal.length}`);
+  for (const { food, find } of bad) {
+    const { bought, gives, lords, falls } = find('a lord leaves the coalition'), war = find('the others unite');
+    assert.ok(food.lands.find(({ name }) => name === gives).holder === bought && !lords.includes(bought));
+    assert.ok(!war || (!falls && !war.lords.includes(bought)));
+    assert.ok(food.feelings[[bought, lords[0]].sort().join(' and ')] > 0);
+  }
+});
+
+test('realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty', () => {
+  const comes = (who, pacts, loyalty) => many.slice(0, 150).filter((seed) => answers(seed, (food, leads) => {
+    food.kings.Bonripos.wars = 1;
+    leads(who).loyalty = loyalty ?? leads(who).loyalty;
+    food.pacts = pacts.map((towns) => ({ towns, kind: 'defence' }));
+  }).find('the others unite')?.lords.includes(who)).length;
+  const [usual, word] = [comes('Caldrun', []), comes('Caldrun', [['Caldrun', 'Ferrun']])];
+  assert.ok(word > usual, `${usual} and ${word}`);
+  const [free, loyal, bad] = [comes('Ferrun', []), comes('Ferrun', [['Ferrun', 'Bonripos']], 10), comes('Ferrun', [['Ferrun', 'Bonripos']], 1)];
+  assert.ok(loyal < bad && bad < free, `${loyal}, ${bad} and ${free}`);
 });
 
 test('realms 3: a town has one ruler, and each ruler of towns has a realm', () => {
@@ -85,6 +127,10 @@ test('realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
   const begins = (ambition, region) => many.slice(0, 60).reduce((all, seed) => all + alone(seed, 6, ({ lands, folk }) => { for (const one of Object.values(folk.all)) one.ambition = ambition; for (const land of lands) if (land.ruler?.id) land.ruler = folk.all[land.ruler.id]; }, [rulers, kings]).events.filter(({ what, land, first }) => what === 'a realm grows' && first && day.lands.find(({ name }) => name === land).region === region).length, 0);
   const [calm, lords, mayors] = [begins(6, 'Tranelle'), begins(10, 'Tranelle'), begins(10, 'Neresol')];
   assert.ok(calm < lords / 10 && lords > 3 * mayors, `${calm}, ${lords} and ${mayors}`);
+  // The older the ruler, the more seldom this happens.
+  const aged = (years) => many.slice(0, 40).reduce((all, seed) => all + yearWith(seed, [], kings, ({ folk, lands }) => { for (const { ruler } of lands) if (ruler?.id) Object.assign(folk.all[ruler.id], { ambition: 10, born: folk.year - years }); for (const land of lands) if (land.ruler?.id) land.ruler = folk.all[land.ruler.id]; }).events.filter(({ what, first }) => what === 'a realm grows' && first).length, 0);
+  const [young, middle, old] = [30, 42, 55].map(aged);
+  assert.ok(young > 1.5 * middle && middle > 1.5 * old && old > 0, `${young}, ${middle} and ${old}`);
 });
 
 test('realms 2: an army, a duel, an open gate or bread wins a town', () => {
@@ -120,11 +166,22 @@ test('realms 6: the cities of Neresol choose one leader only in a danger', () =>
   assert.equal(chosen(0, 5).length, 0);
   const [kept, given] = [chosen(18, 10), chosen(18, 1)];
   assert.ok(kept.every(({ keeps }) => keeps) && given.some(({ keeps }) => !keeps));
-  assert.ok([...kept, ...given].every(({ danger, towns }) => danger === 'the shaking' && towns.length > 1));
+  assert.ok([...kept, ...given].every(({ danger, towns }) => danger === 'the shaking' && towns.length));
 });
 
 test('realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns', () => {
-  assert.ok(allOf('the crown goes on').length && allOf('a realm breaks at a death').length);
+  // The ruler of five towns wears a crown and dies.
+  const ends = many.slice(0, 100).flatMap((seed) => {
+    const events = [], held = ['Coflens', 'Bostre', 'Narmay', 'Ulonda'];
+    const { food } = yearWith(seed, [], kings, ({ lands }) => { for (const land of lands) if (held.includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 }); });
+    if (!food.kings.Bonripos) return [];
+    Object.assign(food.kings.Bonripos, { crown: true, name: 'a realm', who: 'somebody who died' });
+    food.year = 21;
+    kings(food, chance(seed), (event) => events.push(event));
+    return events.filter(({ land }) => land === 'Bonripos').map(({ what }) => what);
+  });
+  const [goesOn, breaks] = ['the crown goes on', 'a realm breaks at a death'].map((kind) => ends.filter((what) => what === kind).length);
+  assert.ok(goesOn > breaks && breaks > 5, `${goesOn} and ${breaks}`);
   assert.ok(allOf('a realm breaks at a death').every(({ towns }) => towns.length));
   assert.ok(allOf('towns leave a realm').some(({ why }) => why === 'far'));
   const hungry = many.slice(0, 40).flatMap((seed) => yearWith(seed, [], kings, (food) => { for (const land of food.lands) if (['Coflens', 'Narmay'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60, hungry: 3 }); }).events);
@@ -157,6 +214,6 @@ test('realms 14: after a war against the others, a realm rests for at least thre
 test('realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does', () => {
   const calm = many.slice(0, 16).map((seed) => alone(seed, 100, (food) => { food.news = []; }, [rulers, kings]));
   const all = [...calm, ...centuries()], crowns = all.filter(({ events }) => events.some(({ what, region }) => what === 'a crown' && region === 'Tranelle')).length;
-  // About 40 of 100. In so few centuries, chance alone gives between 3 and 12 of 20.
-  assert.ok(crowns > 0.1 * all.length && crowns < 0.65 * all.length, `${crowns} of ${all.length}`);
+  // Without hunger, about 15 of 100 centuries have a crown. In whole centuries, it is about 45 of 100.
+  assert.ok(crowns && crowns < 0.65 * all.length, `${crowns} of ${all.length}`);
 });

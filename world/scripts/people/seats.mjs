@@ -1,7 +1,8 @@
 // Decides who takes a seat when it is empty: an heir, the winner of a duel or an election, or somebody who takes it by force.
 import { duel } from '../war/duel.mjs';
 import { CITIES } from '../shared/lists.mjs';
-import { ADULT, age, change, childrenOf, household, isAdult, isAlive, newPerson, seatsOf } from './people.mjs';
+import { ADULT, age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { less } from '../shared/scales.mjs';
 import { learn } from '../war/training.mjs';
 
 const pickBest = (list, points) => list.map((one) => [one, points(one)]).sort((one, two) => two[1] - one[1])[0]?.[0];
@@ -73,7 +74,7 @@ function fight(folk, seat, holds, wants, luck) {
   return { winner, loser, end, byDuel };
 }
 
-const wantsIt = (one) => 0.04 * Math.max(0, one.ambition - 4) * Math.max(0, 6 - one.loyalty);
+const wantsIt = (one) => 1.7 * wantsMore(one) * isFalse(one);
 
 // An heir takes the seat. A child gets a regent, and an ambitious relative can fight for the seat.
 // Rule: people 12.
@@ -280,7 +281,7 @@ export function comesBack(folk, luck, tell) {
   folk.claims = folk.claims.filter((claim) => {
     const one = folk.all[claim.who];
     const seat = folk.seats.find(({ id }) => id === claim.seat);
-    if (!seat || folk.year - claim.since > CLAIM_YEARS || seat.holder === one.id || seat.how === 'election') return false;
+    if (!seat || seat.holder === one.id || seat.how === 'election') return false;
     if (!isAlive(one)) {
       const years = Math.min(25, age(folk, one) - 20);
       if (one.dead !== folk.year || years < 0 || !luck.happens(0.5)) {
@@ -291,7 +292,7 @@ export function comesBack(folk, luck, tell) {
       claim.who = newPerson(folk, luck, { home: FLEES_TO, parents: [one], years, fled: folk.year, group: FLEES_TO, woman: seat.how === 'first daughter' ? true : undefined }).id;
       return true;
     }
-    if (age(folk, one) < ADULT + 2 || !luck.happens(0.004 * (one.ambition + one.courage))) return true;
+    if (age(folk, one) < ADULT + 2 || !luck.happens(0.0045 * (one.ambition + one.courage) * less(folk.year - claim.since, CLAIM_YEARS, 8))) return true;
     const holds = folk.all[seat.holder];
     const { winner, loser, end } = fight(folk, seat, holds, one, luck);
     if (winner === one) {

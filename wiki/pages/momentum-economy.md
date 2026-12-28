@@ -9,27 +9,14 @@ aliases: ["Momentum economy"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-| What happens | Momentum |
-|---|---|
-| Your strong blow reaches the enemy: it hits, meets another strong blow, pushes a parry back or makes the enemy step away | +1 |
-| Your parry answers: against a quick blow, or a strong blow that feeds your school | +1 |
-| Your strong blow is stopped: by a quick blow, by a parry that answers, or by a strong blow that beats your stance | 0 |
-| Your quick blow, your parry that only holds, or your move that fails | 0 |
-| You step forward, or into the style that yours beats, without a blow | 0 |
-| You step backward, or into the style that beats yours, without a blow | -2 |
-| You make a surge for attack | -2 |
-| You make a surge for defense | -1 |
-| A surge goes through your parry, breaks your stance or meets your move that fails | -1 |
+Momentum is the magic that collects in a living sword while its bearer moves with the circle. The [dueling rules](rules-of-an-exchange.md) tell how much each move gains and costs. This page tells why.
 
-The [rules of an exchange](rules-of-an-exchange.md) tell when each of these happens.
-
-- **From 0 to 10:** Who loses more than is there has 0. At 10, nothing more is gained, until the fighter spends some on a surge.
-- **Only two things gain 1:** a strong blow that reaches the enemy or the parry of the enemy, and a [parry that answers](how-a-sword-fight-works.md). A step into the next stance without a blow gains nothing, so nobody can collect momentum with a dance alone. Five strong blows in the order of the circle are one full cycle.
-- **Surges:** Nobody can make a surge for attack before two such blows or parries. A surge comes out of a strong blow or a parry, so it can also gain 1 in the same exchange. In the stance of the own sword, it costs the same. The [surge tables](rules-of-an-exchange.md#surges) give both totals for each case.
-- **A surge that feeds the defense:** The defender gets back the 1 that the surge for defense cost. The attacker loses 2.
-- **A surge that beats the defense:** It breaks the defense and hits. The 2 momentum are not given back, and the blow only gains its usual 1 (proposal).
-- **Without a living sword,** momentum has no use, so nobody counts it, and a clean step costs nothing. These fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
-- **Today, people surge often,** because a surge is the way to hit. So they seldom collect much momentum. Who gets to 10 by chance still makes no ultimate, because it also needs a movement that nobody knows anymore.
+- **Only a strong blow that moves on and a parry that answers gain momentum.** The blow moves with the road of the magic, and the parry takes the force of the enemy. A step without a blow gains nothing, so nobody can collect momentum with a dance alone.
+- **A surge spends it.** Its blow or parry can gain momentum in the same exchange.
+- **A surge that feeds the defense** gives the defender back what the defense cost.
+- **Without a living sword,** momentum has no use, so nobody counts it. These fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
+- **It makes nobody faster.** It only counts the magic in the sword.
+- **Today, people spend it on surges.** Who gets to 10 still makes no ultimate, because it also needs a movement that nobody knows anymore.
 
 ## The ultimate, in the old time
 

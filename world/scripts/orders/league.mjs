@@ -7,7 +7,8 @@ import { coalition } from '../realms/coalition.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { side } from './knights.mjs';
 import { firstDay } from '../shared/lists.mjs';
-import { isAlive } from '../people/people.mjs';
+import { isAlive, wantsMore } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
 import { leaderOf, seatOfOrder } from './splits.mjs';
@@ -20,13 +21,13 @@ const peopleOf = (town) => +places.find(({ place }) => place === town).people;
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const inReach = (name) => PLACE[name].t !== 'stilt' && !PLACE[name].k.includes('on an island');
 
-const NOT_BEFORE = 15, FORMS = 0.002, NOT_AGAIN = 40, FRIENDS = 5, FEWEST = 3;
+const NOT_BEFORE = 15, FORMS = 0.0085, FORGET = 40, FRIENDS = 5, FEW = 2.5;
 const HIGH_TOLL = 2.5, USUAL_TOLL = 1;
 // Some traders do not pay so much, and stay at home.
 const STAYS_AT_HOME = 0.3;
-const UNITE = 0.12, FARTHEST_LORD = 3500, DARE = 0.8;
+const UNITE = 0.12, FAR_LORD = 3500, DARE = 0.8;
 const AGREE = 0.08, FALLS_OUT = 0.03, FOUNDS = 0.2, AFTER_A_WON_WAR = 0.6;
-const INVADES = 0.35, FARTHEST_TOWN = 2500, STRONG_ENOUGH = 0.75;
+const INVADES = 0.35, FAR = 2500, STRONG_ENOUGH = 0.75;
 // This realm can pay more soldiers than one order.
 const SOLDIERS = 2;
 
@@ -50,16 +51,17 @@ function losses(food, { members }, came, end) {
 // Rule: orders 20.
 function begins(food, luck, tell) {
   const { orders, lands, year } = food;
-  if (year < (orders.leagueRest ?? 0)) return;
+  // After a league, nobody trusts the next one for a generation.
+  const forgets = orders.leagueEnded ? more(year - orders.leagueEnded, FORGET, 8) : 1;
   const all = Object.values(orders.all).filter(({ name, two }) => !two && isAlive(leaderOf(food, name)));
-  const first = all.find(({ name }) => luck.happens(FORMS * Math.max(0, leaderOf(food, name).ambition - 5)));
+  const first = all.find(({ name }) => luck.happens(FORMS * forgets * wantsMore(leaderOf(food, name))));
   if (!first) return;
   const leader = leaderOf(food, first.name);
-  const joins = all.filter((one) => one === first || (quarrel(food, first.name, one.name) < FRIENDS && luck.happens((one.poor ? 0.6 : 0.3) + 0.03 * leader.cleverness)));
-  if (joins.length < FEWEST) return;
+  const joins = all.filter((one) => one === first || luck.happens(((one.poor ? 0.6 : 0.3) + 0.03 * leader.cleverness) * less(quarrel(food, first.name, one.name), FRIENDS, 8)));
+  if (joins.length < 2 || !luck.happens(more(joins.length, FEW, 10))) return;
   const members = joins.map(({ name }) => name);
   // They choose the town whose ruler makes most trouble for them.
-  const against = luck.pick(lands.filter(({ ruler, buys, name }) => ruler?.id && buys && inReach(name) && members.some((order) => km(seatOfOrder(food, order), name) < FARTHEST_LORD)), ({ ruler, name }) => ruler.ambition + 2 * Math.max(...members.map((order) => quarrel(food, order, name))));
+  const against = luck.pick(lands.filter(({ ruler, buys, name }) => ruler?.id && buys && inReach(name)), ({ ruler, name }) => less(Math.min(...members.map((order) => km(seatOfOrder(food, order), name))), FAR_LORD, 8) * (ruler.ambition + 2 * Math.max(...members.map((order) => quarrel(food, order, name)))));
   if (!against) return;
   orders.league = { name: 'the league of the orders', members, since: year, first: first.name, who: leader.id, against: against.name, wars: 0, towns: [], realm: null };
   tell({ what: 'the orders make a league', land: first.name, members, who: leader.id, other: against.name });
@@ -76,7 +78,7 @@ function ends(food, how, tell) {
   if (how === 'a quarrel') league.members.forEach((name, i) => feel(food, name, league.members[(i + 1) % league.members.length], 2));
   tell({ what: 'the league ends', land: league.first, how, years: year - (league.founded ?? league.since), realm: league.realm, towns: league.towns.map(({ town }) => town) });
   orders.league = null;
-  orders.leagueRest = year + NOT_AGAIN;
+  orders.leagueEnded = year;
 }
 
 // A realm gets a new name, with the old words and the accent of the place where it begins.
@@ -103,12 +105,12 @@ function lordsUnite(food, luck, tell) {
   const { orders, lands, year } = food;
   const { league } = orders;
   const place = seatOfOrder(food, league.first);
-  const near = lands.filter(({ ruler, name, holder }) => ruler && !holder && inReach(name) && km(place, name) < FARTHEST_LORD).map(({ name }) => name);
-  const { members, army: whole } = coalition(near, place, place, { wars: league.wars, years: year - league.since });
+  const near = lands.filter(({ ruler, name, holder }) => ruler && !holder && inReach(name) && luck.at(year, 'comes so far', name).happens(less(km(place, name), FAR_LORD, 8))).map(({ name }) => name);
+  const { members, army: whole } = coalition(near, place, place, { wars: league.wars, years: year - league.since, luck: luck.at(year, 'comes') });
   if (!whole) return null;
   const comes = { ...whole, name: 'the lords' };
   const waits = together(food, league, place, 0.35, true);
-  if (compare(comes, waits) < DARE) return null;
+  if (!luck.happens(more(compare(comes, waits), DARE, 10))) return null;
   const fight = battle(comes, waits, luck);
   league.wars++;
   league.rest = year + 3;
@@ -129,14 +131,16 @@ function invades(food, luck, tell) {
   const held = [...league.towns.map(({ town }) => town), ...Object.values(orders.all).flatMap((one) => [...one.posts, ...one.towns.map(({ town }) => town)])];
   const aims = lands.map(({ name }) => name).filter((town) => towns.includes(town) && inReach(town) && !held.includes(town) && !protectorOf(town)).map((town) => {
     const far = Math.min(...seats.map((seat) => km(seat, town)));
-    if (far > FARTHEST_TOWN) return null;
+    const near = less(far, FAR, 8);
+    if (near < 0.01) return null;
     const ratio = compare(together(food, league, town, 0.7), defence(town, today(food)));
     // A large town feeds more knights.
     const aim = rateAim({ town, km: far, ratio, hate: town === league.against ? 8 : 0, onTheWay: [] });
-    return { ...aim, wish: aim.wish * Math.sqrt(peopleOf(town)) };
-  }).filter((aim) => aim?.ratio > STRONG_ENOUGH);
+    return { ...aim, wish: aim.wish * Math.sqrt(peopleOf(town)), goes: near * more(ratio, STRONG_ENOUGH, 10) };
+  }).filter(Boolean);
   if (!aims.length) return;
-  const aim = luck.pick(aims, ({ wish }) => wish ** 2);
+  const aim = luck.pick(aims, ({ wish, goes }) => goes * wish ** 2);
+  if (!luck.happens(aim.goes)) return;
   const comes = together(food, league, aim.town, 0.7);
   const fight = battle(comes, defence(aim.town, today(food)), luck);
   losses(food, league, comes, fight.sides[0]);

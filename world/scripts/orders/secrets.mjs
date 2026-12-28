@@ -1,4 +1,4 @@
-// The secrets of the first day about roads, wells, coins, slave hunts and grain. Each one comes out one day, or its people take it with them.
+// The secrets of the first day about roads, wells, slave hunts and grain. Each one comes out one day, or its people take it with them.
 import { feel } from '../food/hunger.mjs';
 import { change, isAlive } from '../people/people.mjs';
 import { flees, seatOfTown } from '../people/seats.mjs';
@@ -29,13 +29,6 @@ const SECRETS = {
     feel(food, 'Cadorle', 'Gadolz', 3);
     return { what: 'the poisoned wells', land: 'Gadolz', other: 'Cadorle', saved: luck.happens(0.5) };
   } },
-  // The ruler of Permol keeps a part of the metal for the coins.
-  coins: { who: '160', chance: 0.05, rules: true, comes(food, ruler, luck) {
-    feel(food, 'Solvano', 'Permol', 2);
-    const pays = luck.happens(0.08 * ruler.cleverness);
-    if (!pays) flees(food.folk, ruler, holds(food.folk, ruler.id));
-    return { what: 'the thin coins', land: 'Permol', other: 'Solvano', pays };
-  } },
   // The keeper of the gate of Luscet pays the robbers of Mespont, and the other three families do not know it.
   robbers: { who: '125', chance: 0.06, comes(food, keeper) {
     feel(food, 'Benarve', 'Luscet', 2);
@@ -58,9 +51,9 @@ export const firstSecrets = () => Object.keys(SECRETS);
 export function secretsYear(food, luck, tell) {
   if (food.year < 3) return;
   food.secrets = food.secrets.filter((name) => {
-    const { who, chance, always, rules, comes } = SECRETS[name];
+    const { who, chance, always, comes } = SECRETS[name];
     const one = food.folk.all[who];
-    if (!isAlive(one) || one.fled || (rules && !holds(food.folk, who))) return false;
+    if (!isAlive(one) || one.fled) return false;
     if (!always?.(food) && !luck.happens(chance)) return true;
     tell({ who, ...comes(food, one, luck) });
     return false;

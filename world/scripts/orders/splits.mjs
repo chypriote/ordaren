@@ -5,6 +5,7 @@ import { duel } from '../war/duel.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { change, isAlive, newPerson } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
 import { fights, side } from './knights.mjs';
@@ -100,8 +101,8 @@ export function seconds({ orders, folk }) {
 export function plots(food, luck, tell) {
   const { orders, folk, year } = food;
   const commands = seconds(food);
-  const wants = ({ holder }) => folk.all[holder].ambition >= 5 && folk.all[holder].loyalty <= 4;
-  if (!orders.plot && luck.happens(NEW_PLAN * commands.filter(wants).length)) orders.plot = { who: [luck.pick(commands.filter(wants)).holder] };
+  const wants = ({ holder }) => more(folk.all[holder].ambition, 5, 6) * less(folk.all[holder].loyalty, 4, 6);
+  if (!orders.plot && commands.length && luck.happens(NEW_PLAN * commands.reduce((all, one) => all + wants(one), 0))) orders.plot = { who: [luck.pick(commands, wants).holder] };
   if (!orders.plot) return;
   orders.plot.who = orders.plot.who.filter((id) => commands.some(({ holder }) => holder === id));
   const seats = orders.plot.who.map((id) => commands.find(({ holder }) => holder === id));
@@ -142,13 +143,15 @@ export function plots(food, luck, tell) {
 }
 
 const NO_CLEAR_END = 0.02, ENDS = 0.35, MOST_BREAK = 0.35;
+// A small order does not break so easily.
+const TWO_HALLS = 30, TWO_ORDERS = 80;
 // Sometimes the duel for the seat has no clear end. Then there are two halls and two seals.
 // Rule: orders 15.
 export function twoLeaders(food, luck, tell, events) {
   const { orders, folk } = food;
   for (const { land } of events.filter(({ what }) => what === 'the bearers duel')) {
     const order = orders.all[land];
-    if (!order || order.two || food.year < 4 || order.knights < 30 || !luck.happens(NO_CLEAR_END)) continue;
+    if (!order || order.two || food.year < 4 || !luck.happens(NO_CLEAR_END * more(order.knights, TWO_HALLS))) continue;
     const others = bearersOf(food, land).filter(({ id }) => id !== leaderOf(food, land).id);
     if (!others.length) continue;
     const second = others.reduce((best, one) => (one.ambition + one.courage > best.ambition + best.courage ? one : best));
@@ -163,8 +166,8 @@ export function twoLeaders(food, luck, tell, events) {
     const { part, since } = order.two;
     order.two = null;
     const about = { land: order.name, years: folk.year - since };
-    const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && strongholds.includes(post) && order.knights > 80);
-    if (place && food.year >= FIRST_CALM && luck.happens(MOST_BREAK)) {
+    const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && strongholds.includes(post));
+    if (place && food.year >= FIRST_CALM && luck.happens(MOST_BREAK * more(order.knights, TWO_ORDERS))) {
       const one = newOrder(food, luck, second, [{ order, places: [place] }], part);
       feel(food, order.name, one.name, 5);
       tell({ what: 'an order breaks', ...about, places: [place], from: [order.name], who: second.id, name: one.name, leaders: true });
@@ -183,30 +186,31 @@ export function twoLeaders(food, luck, tell, events) {
 }
 
 const SAYS_YES = 0.06, FEW_KNIGHTS = 25, LAST_KNIGHTS = 8;
-// Who is this ambitious does not give up the own order.
-const NEVER_ASKS = 7, FAR = 1000;
+// Who is more ambitious than this seldom gives up the own order.
+const AMBITIOUS = 6.5, FAR = 1000, MUCH_RICHER = 20, ENEMIES = 6;
 // The leader of a poor order asks a richer one to take in the last knights. Nagarast already writes such letters on the first day.
 // Rule: orders 11.
 export function endings(food, luck, tell) {
   const { orders } = food;
   for (const order of Object.values(orders.all)) {
     const leader = leaderOf(food, order.name);
-    if ((order.knights >= FEW_KNIGHTS && !order.asks) || !isAlive(leader) || Object.keys(orders.all).length < 3) continue;
+    if (!isAlive(leader) || Object.keys(orders.all).length < 3) continue;
     const poor = order.coins < order.cost && order.income < order.cost;
-    if (poor && order.asks == null && luck.happens(0.03 * (10 - leader.ambition))) {
-      const rich = Object.values(orders.all).filter((one) => one !== order && one.coins > 20 * order.cost && quarrel(food, order.name, one.name) < 6);
-      if (rich.length) order.asks = luck.pick(rich, (one) => one.coins / (300 + km(order.posts[0], one.posts[0]))).name;
+    if (poor && order.asks == null && luck.happens(0.03 * (10 - leader.ambition) * less(order.knights, FEW_KNIGHTS, 8))) {
+      const likes = (one) => more(one.coins / order.cost, MUCH_RICHER) * less(quarrel(food, order.name, one.name), ENEMIES, 8);
+      const rich = luck.pick(Object.values(orders.all).filter((one) => one !== order), (one) => likes(one) * one.coins / (300 + km(order.posts[0], one.posts[0])));
+      if (rich && luck.happens(likes(rich))) order.asks = rich.name;
     }
     const takes = orders.all[order.asks];
-    if (takes && poor && leader.ambition < NEVER_ASKS && food.year > 3 && luck.happens(SAYS_YES)) {
+    if (takes && poor && food.year > 3 && luck.happens(SAYS_YES * less(leader.ambition, AMBITIOUS, 12))) {
       const { knights } = order;
       end(food, order, luck, takes);
       // Nobody wants to feed a stronghold that is too far away.
-      takes.posts = takes.posts.filter((place) => !order.posts.includes(place) || km(place, seatOfOrder(food, takes.name)) < FAR);
+      takes.posts = takes.posts.filter((place) => !order.posts.includes(place) || luck.happens(less(km(place, seatOfOrder(food, takes.name)), FAR)));
       tell({ what: 'an order is taken in', land: takes.name, other: order.name, who: leader.id, with: leaderOf(food, takes.name)?.id, knights, secret: true });
       continue;
     }
-    if (order.knights > LAST_KNIGHTS) continue;
+    if (!luck.happens(less(order.knights, LAST_KNIGHTS, 8))) continue;
     const how = luck.pick(['teach', 'sell', 'leave'], (one) => ({ teach: leader.loyalty, sell: 11 - leader.loyalty, leave: 4 })[one]);
     end(food, order, luck);
     tell({ what: 'an order dies', land: order.name, who: leader.id, how, knights: Math.round(order.knights), place: order.posts[0] });
@@ -265,16 +269,17 @@ export function watch(food, luck, tell) {
   }
 }
 
-const FALSE_KNIGHTS = 0.006;
+const FALSE_KNIGHTS = 0.006, MANY_ARE_GONE = 0.6, A_SMALL_ORDER = 50;
 // Old armor is easy to find, and nobody asks a knight for a paper. They come where the true knights are few.
 export function falseKnights(food, luck, tell) {
   const { orders } = food;
-  const weak = Object.values(orders.all).filter(({ knights, first }) => knights < 0.6 * first || first < 50);
-  if (!luck.happens(FALSE_KNIGHTS * (weak.length + 2 * orders.dead.length))) return;
-  const order = weak.length ? luck.pick(weak) : null;
+  const weak = ({ knights, first }) => Math.max(less(knights / first, MANY_ARE_GONE, 10), less(first, A_SMALL_ORDER, 8));
+  const all = Object.values(orders.all), many = all.reduce((sum, one) => sum + weak(one), 0);
+  if (!luck.happens(FALSE_KNIGHTS * (many + 2 * orders.dead.length))) return;
+  const order = !orders.dead.length || luck.happens(more(many, 0.5)) ? luck.pick(all, weak) : null;
   if (!order) return tell({ what: 'false knights', land: orders.dead.at(-1).name, end: 'rob' });
   const leader = leaderOf(food, order.name);
-  const how = luck.pick(['hunted', 'taken in', 'rob'], (one) => ({ hunted: leader.courage, 'taken in': leader.cleverness / 2 + (order.knights < 40 ? 4 : 0), rob: 3 })[one]);
+  const how = luck.pick(['hunted', 'taken in', 'rob'], (one) => ({ hunted: leader.courage, 'taken in': leader.cleverness / 2 + 4 * less(order.knights, 40, 8), rob: 3 })[one]);
   if (how === 'taken in') order.knights += 8;
   if (how === 'rob') order.fame *= 0.8;
   tell({ what: 'false knights', land: order.name, who: leader.id, end: how });

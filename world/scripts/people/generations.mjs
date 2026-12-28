@@ -11,6 +11,7 @@ import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive
 import { PLACE, way } from '../shared/roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
 import { grudge } from '../war/target.mjs';
+import { less } from '../shared/scales.mjs';
 import { trainingOf } from '../war/training.mjs';
 
 // Half of the adults die before the usual age, and one of ten becomes older than 60. The danger grows with each year.
@@ -27,14 +28,15 @@ const KEEPS_A_PROMISE = 0.05;
 const MARRIES = 0.2, MARRIES_AGAIN = 0.1;
 // So many of the marriages of a ruling family are with somebody from another family with a seat.
 const WITH_A_FAMILY = 0.45;
-const FARTHEST_WEDDING = 2500;
+const FAR_FOR_A_WEDDING = 3000, YEARS_BETWEEN = 13, TOO_OLD = 48, ENEMIES = 3.5;
 const BIRTH = 0.26, DIES_AT_BIRTH = 0.012;
 const WEAK = 42, OLD = 60;
 
 const km = (one, two) => (one.home === two.home ? 0 : PLACE[one.home] && PLACE[two.home] ? way(one.home, two.home).km : Infinity);
 
-function deaths(folk, luck) {
+function deaths(folk, all) {
   for (const one of Object.values(folk.all)) {
+    const luck = all.at(one.id);
     if (!isAlive(one) || !luck.happens(danger(age(folk, one)))) continue;
     dies(folk, one, age(folk, one) > OLD ? 'old age' : 'a sickness');
     if (one.is === 'cabal') newPerson(folk, luck, { home: one.home, group: one.group, is: 'cabal', years: Math.round(luck.near(28, 45)), ambition: Math.round(luck.near(6, 10)) });
@@ -71,11 +73,12 @@ const kin = (folk, one, two) => {
 };
 
 // Rule: people 5.
-function marriages(folk, luck, tell, quarrel) {
+function marriages(folk, all, tell, quarrel) {
   const free = Object.values(folk.all).filter((one) => single(folk, one));
   const first = new Set(folk.seats.filter(({ how }) => how.startsWith('first')).flatMap((seat) => [seat.holder, heirs(folk, seat)[0]?.id]));
   for (const one of free) {
     if (one.spouse || !isAlive(one)) continue;
+    const luck = all.at(one.id);
     const other = folk.all[one.promised?.to];
     if (other && single(folk, other)) {
       // Both wait for each other.
@@ -89,11 +92,14 @@ function marriages(folk, luck, tell, quarrel) {
       tell({ what: 'a marriage', land: from, other: to, who: one.id, with: other.id, promised: why, hate: quarrel(from, to), peace: calm });
       continue;
     }
-    if (age(folk, one) > 45 || !luck.happens(one.widowed ? MARRIES_AGAIN : MARRIES)) continue;
+    if (!luck.happens((one.widowed ? MARRIES_AGAIN : MARRIES) * less(age(folk, one), TOO_OLD, 12))) continue;
     // A family with an old enemy sometimes gives a child for a peace.
-    const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && Math.abs(two.born - one.born) <= 10 && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
-      && !kin(folk, one, two) && km(one, two) < FARTHEST_WEDDING);
-    const two = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => (quarrel(one.group, two.group) >= 4 ? 0.08 : 1) / (100 + km(one, two))) : null;
+    const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
+      && !kin(folk, one, two));
+    // The two families look for somebody who lives near and has nearly the same age.
+    const fit = (two) => less(Math.abs(two.born - one.born), YEARS_BETWEEN, 8) * less(km(one, two), FAR_FOR_A_WEDDING, 8);
+    const best = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => fit(two) * (0.08 + 0.92 * less(quarrel(one.group, two.group), ENEMIES, 12)) / (100 + km(one, two))) : null;
+    const two = best && luck.happens(fit(best)) ? best : null;
     if (!two) {
       marry(folk, one, newPerson(folk, luck, { home: one.home, group: one.group, people: one.people, woman: !one.woman, years: Math.max(FIRST_MARRIAGE, Math.round(age(folk, one) + luck.near(-6, 6))) }));
       continue;
@@ -105,8 +111,9 @@ function marriages(folk, luck, tell, quarrel) {
   }
 }
 
-function births(folk, luck) {
+function births(folk, all) {
   for (const mother of Object.values(folk.all)) {
+    const luck = all.at(mother.id);
     const years = age(folk, mother);
     if (!mother.woman || !isAlive(mother) || !mother.spouse || years > LAST_CHILD || !luck.happens(BIRTH * (1 - (years - FIRST_MARRIAGE) / 40))) continue;
     const father = folk.all[mother.spouse];
@@ -188,15 +195,16 @@ function peace(folk, one, two) {
 export function aYear(folk, luck, { mood = () => 5, quarrel = grudge } = {}) {
   const events = [];
   const tell = (event) => event && events.push(withNames(folk, event));
-  deaths(folk, luck);
-  fillSeats(folk, luck, tell, mood);
-  comesBack(folk, luck, tell);
-  court(folk, luck, tell, { mood, quarrel });
-  yearlyChoices(folk, luck, tell, mood);
-  marriages(folk, luck, tell, quarrel);
-  births(folk, luck);
+  const own = (part) => luck.at('people', folk.year, part);
+  deaths(folk, own('deaths'));
+  fillSeats(folk, own('seats'), tell, mood);
+  comesBack(folk, own('claims'), tell);
+  court(folk, own('court'), tell, { mood, quarrel });
+  yearlyChoices(folk, own('choices'), tell, mood);
+  marriages(folk, own('marriages'), tell, quarrel);
+  births(folk, own('births'));
   lifeChanges(folk);
-  passSwords(folk, luck);
+  passSwords(folk, own('swords'));
   forget(folk);
   folk.year++;
   return events;

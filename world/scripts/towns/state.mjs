@@ -1,5 +1,6 @@
 // The state of the people of a town today: seven stats from 1 to 10. Events move them, and a quiet year moves them back.
 import { firstDay } from '../shared/lists.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
 // The names in the lists of the wiki.
@@ -39,7 +40,8 @@ function fightIn({ what, land, other, who, won, lords, place, how, town, village
 // What an event changes for whom.
 // Rule: towns 6.
 const MOVES = {
-  hunger: ({ land, miss, to, leave }, { many }) => [[land, { hope: -0.3 - 2 * miss }], ...(to && leave > 0.01 * many(to) ? [[to, { welcome: -0.4 }]] : [])],
+  'a pact': ({ land, other }) => all([land, other], { trust: 0.3 }),
+  hunger: ({ land, miss, to, leave }, { many }) => [[land, { hope: -0.3 - 2 * miss }], ...(to ? [[to, { welcome: -0.4 * more(leave / many(to), 0.01) }]] : [])],
   shares: ({ land, to }) => [[land, { trust: 0.2 }], [to, { trust: 0.4 }]],
   keeps: ({ to }) => [[to, { trust: -0.2 }]],
   'a marriage': ({ land, other, peace }) => (peace ? all([land, other], { trust: 0.5 }) : []),
@@ -47,7 +49,7 @@ const MOVES = {
   raid: ({ land }) => [[land, { welcome: -0.2 }]],
   'brigands rob villages': ({ land, won }) => (won ? [[land, { welcome: -0.3, hope: -0.2 }]] : []),
   'a great sickness': ({ region }, { inRegion }) => all(inRegion(region), { welcome: -1, hope: -0.7 }),
-  'a beast walks': ({ place }, { near }) => all(near(place), { hope: -1.5 }),
+  'a beast walks': ({ place }, { towns, far }) => towns.map((name) => [name, { hope: -1.5 * less(far(place, name), NEAR_A_BEAST, 8) }]),
   'the Tremor walks': ({ land, other, between }) => all([land, other, ...between], { hope: -1.5 }),
   'a crown': ({ land }) => [[land, { fame: 2 }]],
   'somebody makes one thing': ({ land }) => [[land, { fame: 1, hope: 0.5 }]],
@@ -56,8 +58,8 @@ const MOVES = {
 };
 
 const limit = (n) => Math.min(10, Math.max(1, n));
-// The people build higher walls after an attack, but not without an end.
-const HIGHER = 0.5, HIGHEST = 9, BROKEN = 1;
+// The people build higher walls after an attack. The higher they are, the less a new row of stones adds.
+const HIGHER = 0.5, HIGH = 9, BROKEN = 1;
 
 // Events of one year.
 function events(lands, news) {
@@ -65,19 +67,21 @@ function events(lands, news) {
   const about = {
     many: (name) => town[name]?.people ?? Infinity,
     inRegion: (region) => lands.filter((land) => land.region === region).map(({ name }) => name),
-    near: (place) => lands.filter(({ name, ruler }) => ruler && (way(place, name)?.km ?? Infinity) < NEAR_A_BEAST).map(({ name }) => name),
+    towns: lands.filter(({ ruler }) => ruler).map(({ name }) => name),
+    far: (one, two) => way(one, two)?.km ?? Infinity,
   };
   const move = ([name, moves]) => { const land = town[name]; if (land?.ruler) for (const [stat, by] of Object.entries(moves)) land[stat] = limit(land[stat] + by); };
   for (const event of news) {
     (MOVES[event.what]?.(event, about) ?? []).forEach(move);
     // Everybody hears who broke the promise of a duel.
     if (event.broke) move([event.broke, { fame: -1, trust: -0.5 }]);
+    for (const { name, to } of event.broken ?? []) { move([name, { fame: -1, trust: -0.5 }]); move([to, { trust: -0.5 }]); }
     const fight = fightIn(event);
     if (!fight) continue;
     const [winners, losers] = fight.sides;
     [...all(winners, WINS), ...all(losers, LOSES), [fight.walls, { defense: -BROKEN }]].forEach(move);
     const attacked = town[fight.walls];
-    if (attacked?.ruler) attacked.walls = Math.max(attacked.walls, Math.min(HIGHEST, attacked.walls + HIGHER));
+    if (attacked?.ruler) attacked.walls = limit(attacked.walls + HIGHER * less(attacked.walls, HIGH, 16));
   }
   return new Set(news.flatMap((event) => fightIn(event)?.sides.flat() ?? []));
 }
@@ -103,10 +107,10 @@ export function stateYear({ lands, news }) {
   for (const land of lands) if (land.ruler) quiet(land, fought.has(land.name));
 }
 
-// Where the hungry can stay. Below this, the gate is closed for them.
+// How many of the hungry can stay. Below this, the gate is nearly closed for them.
 const CLOSED = 2;
 // Rule: towns 8.
-export const letsIn = ({ welcome = 5 }) => (welcome <= CLOSED ? 0 : welcome / 5);
+export const letsIn = ({ welcome = 5 }) => welcome / 5 * more(welcome, CLOSED, 8);
 // People without hope become bandits sooner. A famous town is attacked less often, and more towns open the gate to its ruler.
 export const despair = ({ hope = 5 }) => 1.5 - 0.1 * hope;
 export const dares = ({ fame }) => 1.4 - 0.08 * fame;

@@ -5,6 +5,7 @@ import { army } from '../war/army.mjs';
 import { side } from '../orders/knights.mjs';
 import { CITIES } from '../shared/lists.mjs';
 import { isAlive, newPerson } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
 import { bearersOf, end, leaderOf, seatOfOrder, strongholds } from '../orders/splits.mjs';
@@ -105,7 +106,7 @@ function leaves(food, order, place, luck, tell) {
 }
 
 // Most people near a beast die in a few seconds. It loses a limb only when very many come, and when some of them can make it weak.
-const EVERYBODY = 9000, KILLS = [0.25, 0.7], FEWEST = 3;
+const EVERYBODY = 9000, KILLS = [0.25, 0.7], FEW = 2.5;
 // Rule: magic 19.
 function fight(food, name, sides, luck) {
   const { folk, orders } = food;
@@ -123,7 +124,9 @@ function fight(food, name, sides, luck) {
   let swords = 0;
   for (const { id } of bearers) {
     const one = folk.all[id];
-    if (!isAlive(one) || bearersOf(food, one.order).length < FEWEST || !luck.happens(part)) continue;
+    // The last two of an order hold their swords back.
+    const others = bearersOf(food, one.order).length;
+    if (!isAlive(one) || others < 2 || !luck.happens(part * more(others, FEW, 8))) continue;
     one.sword = '';
     swords++;
     dies(folk, one, 'a huge beast');
@@ -140,19 +143,19 @@ function goes(food, name, place, luck) {
   beasts.walks = null;
 }
 
-// After three times, nobody comes anymore.
-const HUNTS = 0.3, TRIES = 3, ONLY_ONE = 0.15, NEAR = 3000;
+// After each time, fewer people want to try it again.
+const HUNTS = 0.3, TRIES = 2.5, ONLY_ONE = 0.15, NEAR = 3000;
 // Rule: magic 18.
 function damage(food, luck, tell) {
   const { beasts, orders, lands, magic, year } = food;
   const { walks } = beasts;
   const { beast, place, since } = walks;
-  if (since === year) return hurts(food, place);
+  if (since === year) return hurts(food, place, luck);
   const about = { beast, place, years: year - since };
-  if (walks.stops < TRIES && luck.happens(HUNTS)) {
+  if (luck.happens(HUNTS * less(walks.stops, TRIES))) {
     walks.stops++;
-    const names = Object.keys(orders.all).filter((name) => far(seatOfOrder(food, name), place) < NEAR && luck.happens(0.75));
-    const lords = luck.happens(ONLY_ONE) ? [] : lands.filter(({ ruler, buys, name }) => ruler?.id && buys && PLACE[name].t !== 'stilt' && far(name, place) < NEAR && luck.happens(0.05 * ruler.courage)).map(({ name }) => name);
+    const names = Object.keys(orders.all).filter((name) => luck.happens(0.75 * less(far(seatOfOrder(food, name), place), NEAR, 8)));
+    const lords = luck.happens(ONLY_ONE) ? [] : lands.filter(({ ruler, buys, name }) => ruler?.id && buys && PLACE[name].t !== 'stilt' && luck.happens(0.05 * ruler.courage * less(far(name, place), NEAR, 8))).map(({ name }) => name);
     const km = (one) => way(one, place)?.km ?? NEAR;
     const sides = [...names.map((name) => side(food, name, { share: 0.6, km: Math.min(NEAR, km(seatOfOrder(food, name))) })), ...lords.map((name) => army(name, km(name), today(food)))];
     if (sides.length) {
@@ -170,13 +173,13 @@ function damage(food, luck, tell) {
     beasts.walks = null;
     return;
   }
-  hurts(food, place);
+  hurts(food, place, luck);
 }
 
 // No caravan goes near it, and the others walk a longer way.
 const AFRAID = 700;
-function hurts(food, place) {
-  for (const part of food.roads) if (!part.house && Math.min(far(part.from, place), far(part.to, place)) < AFRAID) part.brokenUntil = Math.max(part.brokenUntil, food.year + 1);
+function hurts(food, place, luck) {
+  for (const part of food.roads) if (!part.house && luck.at(food.year, 'stays away', part.id).happens(less(Math.min(far(part.from, place), far(part.to, place)), AFRAID, 8))) part.brokenUntil = Math.max(part.brokenUntil, food.year + 1);
   food.passes *= 0.8;
 }
 
@@ -204,7 +207,7 @@ export function drum(food, luck, tell) {
     tell({ what: 'new soil', land: beasts.soil[0].town, towns: beasts.soil.map(({ town }) => town) });
     beasts.soil = [];
   }
-  if (year < NOT_BEFORE || year - beasts.drum < RESTS || !luck.happens(WAKES)) return;
+  if (year < NOT_BEFORE || !luck.happens(WAKES * more(year - beasts.drum, RESTS, 12))) return;
   const from = luck.pick(NEXT_TO_LAVA);
   const to = luck.pick(NEXT_TO_LAVA.filter((town) => town !== from), (town) => 1 / far(from, town));
   const between = NEXT_TO_LAVA.filter((town) => town !== from && town !== to && far(from, town) + far(town, to) < 1.25 * far(from, to));
@@ -227,9 +230,10 @@ export function drum(food, luck, tell) {
 }
 
 export function beastsYear(food, luck, tell) {
-  salt(food, luck);
-  wanders(food, luck);
-  drum(food, luck, tell);
-  if (food.beasts.walks) damage(food, luck, tell);
-  smells(food, luck, tell);
+  const own = (part) => luck.at(food.year, part);
+  salt(food, own('salt'));
+  wanders(food, own('Domurdom'));
+  drum(food, own('shaking'), tell);
+  if (food.beasts.walks) damage(food, own('damage'), tell);
+  smells(food, own('stacks'), tell);
 }

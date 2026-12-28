@@ -6,26 +6,32 @@ import { grain, weathers } from './harvest.mjs';
 import { customsYear, firstCustoms } from '../customs/customs.mjs';
 import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
-import { attacked, feel, follows, help, quarrel, raid, rises } from './hunger.mjs';
+import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
 import { CITIES, firstDay, rate } from '../shared/lists.mjs';
 import { kings } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
+import { farmVillage, inTranelle, EATS, perHectare, reserve } from './village.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
 import { change, firstPeople } from '../people/people.mjs';
 import { way } from '../shared/roads.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
 import { takesEmpty } from '../war/others.mjs';
+import { pactsYear, plan } from '../war/pacts.mjs';
 import { carts, eaten, huntersYear } from '../animals/hunters.mjs';
 import { decides, dies, seatOfTown } from '../people/seats.mjs';
 import { firstSecrets, secretsYear } from '../orders/secrets.mjs';
 import { firstSickness, sicknessYear } from '../customs/sickness.mjs';
 import { firstRoads } from '../orders/tolls.mjs';
+import { drySeaYear, firstDrySea } from '../clans/drysea.mjs';
+import { firstMedrenne, medrenneEats, medrenneYear } from '../clans/medrenne.mjs';
+import { earns, firstTrade, paid, tradeYear } from '../trade/trade.mjs';
+import { firstForest, forestYear } from '../forest/forest.mjs';
+import { firstFree, freeEat, freeYear } from '../villages/free.mjs';
 import { judgements } from '../towns/judge.mjs';
-import { despair, firstState, letsIn, stateYear } from '../towns/state.mjs';
+import { despair, firstState, stateYear } from '../towns/state.mjs';
 
-const DAYS = 400, FIRST_YEAR = 1041;
-const EATS = rate('Food of one person') * DAYS / 1000;
+const FIRST_YEAR = 1041;
 const [DIE, LEAVE, BANDITS] = [rate('Dead when food is missing') / 10, rate('People who leave when food is missing') / 10, rate('People who leave because of hunger, and become bandits') / 100];
 const GROWS = 1 + (rate('Births') - rate('Deaths without hunger, war or a great sickness')) / 1000;
 const [FOR_FIELDS, FOR_OTHER_USES] = [rate('Stones that the fields of Varagne need'), rate('Stones for all other uses')];
@@ -47,9 +53,6 @@ const ENOUGH = 1.01;
 
 const places = firstDay('places');
 const regions = Object.fromEntries(firstDay('food-by-region').map((row) => [row.where, row]));
-const kinds = firstDay('villages-by-kind');
-const inTranelle = kinds.filter(({ where }) => ['Tranelle', 'Everywhere', 'Upriver of Caldrun'].includes(where));
-const farmVillage = (region) => kinds.find(({ kind, where }) => kind === 'Farm village' && where === region);
 const ON_THE_WATER = ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'];
 const TOWNS_AT_THE_MERE = 100000;
 
@@ -60,14 +63,9 @@ const COUNCIL = { name: '', ambition: 5, courage: 5, loyalty: 5, cleverness: 5 }
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const place = (name) => places.find((row) => row.place === name);
-// A store right after a harvest. Who lives from fields eats a part of it until the next harvest, 200 days later. The rest is a reserve.
-// Fish and carts come all the time. "fields" is the part of the food that comes from fields.
-const reserve = (days, people, fields = 1) => Math.max(0, days - DAYS / 2 * Math.min(1, fields)) / DAYS * people * EATS;
 
 // For one normal year, in tons: "grain" comes from the fields, "other" from fish, moss and the wood, "sells" and "buys" go over the roads.
 function firstLands() {
-  const farm = farmVillage('Tranelle');
-  const perHectare = (farm.people * EATS + +farm.grain_left_in_tons) / farm.fields_in_hectares;
   const villages = Object.groupBy(firstDay('villages-of-the-lords'), ({ lord }) => lord);
   const mere = [...Object.keys(villages), ...ON_THE_WATER].map((name) => {
     const own = (villages[name] ?? []).map(({ kind }) => inTranelle.find((row) => row.kind.toLowerCase() === kind));
@@ -106,26 +104,16 @@ function firstLands() {
 }
 
 const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name]) => [region, +bands.find((row) => row.name === name).fighters]));
-export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, arrives: 1, passes: 1 }; };
-
-// Where the hungry go: to a near and large land that has enough food, or to Nocant, where the knights take everybody.
-// Nobody walks farther than this without food. The food that people carry is for 60 days.
-const NOCANT = 20000, FARTHEST = 2500;
-// Rule: food 12.
-function goal(from, lands, luck) {
-  const start = from.name === 'the crevices' ? 'Nocant' : from.name;
-  const open = [...lands.filter((land) => !land.hungry && land !== from && land.region !== 'the crevices'), { name: 'Nocant', people: NOCANT }]
-    .map((land) => ({ name: land.name, people: land.people * letsIn(land), km: way(start, land.name)?.km }))
-    .filter(({ people, km }) => people && km > 0 && km <= FARTHEST);
-  return open.length ? luck.pick(open, ({ people, km }) => people / (km * km * km)).name : null;
-}
+export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), arrives: 1, passes: 1 }; };
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.
-export function harvest(before, luck, wars = before.wars) {
-  const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).map(([who, much]) => [who, much * FORGETS])), wars: [], ...structuredClone({ folk: before.folk, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, faith: before.faith, sick: before.sick, fought: before.fought, customs: before.customs }) };
+export function harvest(before, seed, wars = before.wars) {
+  const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).map(([who, much]) => [who, much * FORGETS])), wars: [], ...structuredClone({ folk: before.folk, pacts: before.pacts, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, trade: before.trade, clans: before.clans, forest: before.forest, free: before.free, faith: before.faith, sick: before.sick, fought: before.fought, customs: before.customs }) };
   const { year, half, folk } = food;
-  const sky = weathers(year, luck);
+  // Each subject and each town has its own rolls in this half of the year.
+  const own = (...names) => seed.at(year, half, ...names);
+  const sky = weathers(year, own('weather'));
   const events = [];
   const tell = (event) => event && events.push({ year, half, ...event });
   const tellFolk = (event) => event && tell(withNames(folk, event));
@@ -133,9 +121,11 @@ export function harvest(before, luck, wars = before.wars) {
   const mood = (town) => lands.find(({ name }) => name === town)?.obeys ?? 5;
   const findRulers = () => lands.forEach((land) => { if (land.ruler) land.ruler = decides(folk, land.name) ?? COUNCIL; });
   food.lands = lands;
+  medrenneEats(food, sky, tell);
+  freeEat(food, sky, own('the hungry of the villages'), tell);
   if (half === 1) {
     stateYear(food);
-    for (const event of aYear(folk, luck, { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
+    for (const event of aYear(folk, own('people'), { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
       tell(event);
       if (event.what === 'a marriage' && event.peace) feel(food, event.land, event.other, -event.peace);
       if (event.quarrel) feel(food, ...event.quarrel);
@@ -143,21 +133,29 @@ export function harvest(before, luck, wars = before.wars) {
       if (land) land.obeys = Math.max(1, land.obeys + event.mood[1]);
     }
     findRulers();
-    ordersYear(food, luck, tellFolk, events);
-    secretsYear(food, luck, tellFolk);
-    magicYear(food, luck, tellFolk, events);
-    beastsYear(food, luck, tellFolk);
-    kings(food, luck, tellFolk);
+    ordersYear(food, own('orders'), tellFolk, events);
+    secretsYear(food, own('secrets'), tellFolk);
+    magicYear(food, own('magic'), tellFolk, events);
+    beastsYear(food, own('beasts'), tellFolk);
+    kings(food, own('kings'), tellFolk);
     findRulers();
-    sicknessYear(food, luck, tellFolk);
-    faithYear(food, luck, tellFolk);
+    pactsYear(food, own('pacts'), tellFolk);
+    tradeYear(food, own('trade'), tellFolk);
     findRulers();
-    customsYear(food, luck, tellFolk);
-    huntersYear(food, luck, tellFolk);
+    sicknessYear(food, own('sickness'), tellFolk);
+    faithYear(food, own('faith'), tellFolk);
     findRulers();
-    judgements(food, luck, tell);
-    fillSeats(folk, luck, tellFolk, mood);
-  }
+    customsYear(food, own('customs'), tellFolk);
+    huntersYear(food, own('animals'), tellFolk);
+    medrenneYear(food, own('Medrenne'), tellFolk);
+    findRulers();
+    forestYear(food, own('forest'), tellFolk);
+    findRulers();
+    freeYear(food, own('villages'), tellFolk);
+    findRulers();
+    judgements(food, own('judges'), tell);
+    fillSeats(folk, own('seats'), tellFolk, mood);
+  } else drySeaYear(food, own('the Dry Sea'), tellFolk); // The water from the ice comes at the start of the second half year.
   findRulers();
   for (const land of lands) {
     if (!land.ruler) continue;
@@ -173,7 +171,7 @@ export function harvest(before, luck, wars = before.wars) {
   // New fields need ditches and years of work, so a land follows the price slowly. Without hands, the new fields are the first to go.
   // Rule: food 15.
   if (half === 1) for (const land of lands) if (land.sells) {
-    const wants = hasHands(land) && !land.hungry ? Math.min(TO_SELL, SELLS_MORE * Math.max(0, food.bread - PAYS_FROM[land.region])) : 0;
+    const wants = hasHands(land) && !land.hungry ? Math.min(TO_SELL, SELLS_MORE * Math.max(0, food.bread * paid(food, land) - PAYS_FROM[land.region])) : 0;
     land.forSale = Math.max(0, land.forSale + Math.min(NEW_FIELDS, Math.max(-2 * NEW_FIELDS, wants - land.forSale)));
   }
   const works = (land) => land.work + more(land) + (land.forSale ?? 0);
@@ -182,15 +180,18 @@ export function harvest(before, luck, wars = before.wars) {
   const worked = sum(west, ({ people }) => people) / sum(west, ({ atFirst }) => atFirst);
   const supply = (stones(food.mines) - FOR_OTHER_USES * (1 - givesUp(food))) / (FOR_FIELDS * worked * need(food.mines));
 
+  // Who gets less for the grain buys fewer stones.
+  const buys = (land) => land.pays * Math.sqrt(earns(food, land));
+
   // First the lands that sell, because the others wait for their carts.
   // From Neresol, the walk to the Mere pays only when bread is expensive there.
   // Rule: food 6.
   const longWalk = Math.min(2.5, Math.max(1, food.bread));
   let sold = 0;
   const left = new Map(lands.map((land) => {
-    const weather = sky.of(land.region);
+    const weather = sky.of(land.region, land.name);
     const eats = land.people * EATS / 2;
-    const field = grain({ fields: land.fields, stones: land.pays ? supply * land.pays : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) }, weather) * (1 - eaten(land, year));
+    const field = grain({ fields: land.fields, stones: land.pays ? supply * buys(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) }, weather) * (1 - eaten(land, year));
     let rest = (field + land.other) * works(land) / 2 - eats;
     // Rule: food 5.
     if (land.sells) {
@@ -209,6 +210,7 @@ export function harvest(before, luck, wars = before.wars) {
   // What an attack changes: the dead, the villages, the town, and the two rulers.
   function fights(attack, land = lands.find(({ name }) => name === attack?.land)) {
     if (!attack) return;
+    const luck = own('after a fight', attack.who, land.name);
     tell(attack);
     const who = lands.find(({ name }) => name === attack.who);
     for (const [name, dead] of Object.entries(attack.dead)) lands.find((one) => one.name === name).people -= dead;
@@ -236,7 +238,7 @@ export function harvest(before, luck, wars = before.wars) {
     for (const caught of attack.caught) prisoners(food, caught, attack.town, luck, tellFolk);
     findRulers();
     // Others see that the fighters are away.
-    fights(takesEmpty(food, lands, attack, luck));
+    fights(takesEmpty(food, lands, attack, luck.at('empty')));
   }
 
   let missing = 0, needed = 0;
@@ -248,7 +250,7 @@ export function harvest(before, luck, wars = before.wars) {
     return [land, Math.max(0, -store)];
   }));
   for (const land of lands) {
-    const { eats, weather } = left.get(land);
+    const { eats, weather } = left.get(land), luck = own('hunger', land.name);
     let lacks = short.get(land);
     // Below 3 of 100, people only eat a little less, and nobody asks for help.
     if (land.ruler && lacks / eats >= 0.03) {
@@ -273,7 +275,7 @@ export function harvest(before, luck, wars = before.wars) {
     const to = goal(land, lands, luck);
     if (!to) [dead, leave] = [dead + Math.round(leave / 3), 0];
     const bandits = Math.round(leave * BANDITS * despair(land));
-    const tired = land.pays && supply * land.pays < 0.9;
+    const tired = land.pays && supply * buys(land) < 0.9;
     const why = weather < 1 ? (tired ? 'a bad harvest on tired soil, with too few stones' : 'a bad harvest') : wars.includes(land.name) ? 'the war' : tired ? 'too few stones for the tired soil' : land.buys && arrives < 0.9 ? 'too few carts from the west' : 'an empty store';
     land.people -= dead + leave;
     if (to) lands.find(({ name }) => name === (to === 'Nocant' ? 'the crevices' : to)).people += leave - bandits;
@@ -291,13 +293,21 @@ export function harvest(before, luck, wars = before.wars) {
     }
     fights(attacked(food, land, lands, luck), land);
   }
-  if (half === 1) for (const event of [...events]) if (['a realm grows', 'the others unite'].includes(event.what)) fights(takesEmpty(food, lands, event, luck));
+  if (half === 1) for (const event of [...events]) if (['a realm grows', 'the others unite'].includes(event.what)) fights(takesEmpty(food, lands, event, own('empty', event.land, event.what)));
   // A child on the seat, or a family that nobody knows yet, is a good moment for an old enemy.
   for (const land of lands) {
     const seat = seatOfTown(folk, land.name);
     if (!seat || land.hungry || seat.weak < FIRST_YEAR + year - 1) continue;
-    const attack = attacked(food, land, lands, luck, false);
+    const attack = attacked(food, land, lands, own('weak seat', land.name), false);
     fights(attack && { ...attack, child: Boolean(seat.regent) }, land);
+  }
+  // After the second harvest, all stores are full, and two allies can go to war.
+  const war = half === 2 && plan(food, lands, own('plans'));
+  if (war) {
+    // Two who fight for a better price want to beat the army of the city, not to take villages far from home.
+    const aim = war.price ? { town: war.land.name, villages: true, km: Math.round(way(war.who.name, war.land.name).km / 2), hate: quarrel(food, war.who.name, war.land.name) } : aimFor(lands, war.who, war.land, own('allies'));
+    const attack = aim && fightFor(food, lands, war.who, war.land, aim, own('allies'));
+    fights(attack && { ...attack, ally: war.ally, price: war.price, villages: war.price ? 0 : attack.villages });
   }
   const bread = food.bread * 0.5 + 0.5 * Math.min(6, Math.max(0.7, Math.sqrt(1 / Math.max(0.1, arrives)) * (1 + 5 * missing / needed) * (sky.Tranelle < 1 ? 1.25 : sky.Tranelle > 1 ? 0.88 : 1)));
   for (const [region, how] of Object.entries(sky)) if (how < 1) events.push({ year, half, what: how < 0.5 ? 'very bad harvest' : 'bad harvest', region });

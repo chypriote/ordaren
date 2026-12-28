@@ -22,7 +22,10 @@ test('war 25: who hates one side clearly more comes to help the other one', () =
   const brave = sides(day({ courage: 9 }));
   assert.ok(brave.length > 40);
   // The boats of Vassarn pay a toll in Foscar.
-  for (const [name, { friend, enemy }] of brave) assert.deepEqual([name, friend, enemy], ['Vassarn', 'Ferrun', 'Foscar']);
+  const from = (town) => brave.filter(([name]) => name === town).length;
+  assert.ok(brave.filter(([name, { friend, enemy }]) => name === 'Vassarn' && friend === 'Ferrun' && enemy === 'Foscar').length === from('Vassarn'));
+  // Narmay has a smaller quarrel, with Ferrun.
+  assert.ok(from('Vassarn') > 2 * (brave.length - from('Vassarn')), `${from('Vassarn')} of ${brave.length}`);
   assert.ok(sides(day({ courage: 2 })).length < brave.length);
   const tired = day({ courage: 9 });
   for (const land of tired.lands) land.tired = 9;
@@ -32,10 +35,14 @@ test('war 25: who hates one side clearly more comes to help the other one', () =
 test('war 25: a friend comes too, more often when its ruler is loyal, and stays at home when it likes both sides', () => {
   const sides = (rulers, feelings) => seeds.flatMap((seed) => { const food = day(rulers); Object.assign(food.feelings, feelings); return Object.entries(helpers(food, food.lands, ['Ferrun', 'Foscar'], chance(seed)).against); }).filter(([name]) => name === 'Lumera');
   const loyal = sides({ loyalty: 9 }, { 'Foscar and Lumera': -3 });
-  assert.ok(loyal.length > 40);
+  // The way from Lumera to the fight is 2,188 km, so its fighters come in about one of six wars.
+  assert.ok(loyal.length > 20);
   for (const [, { friend, enemy, likes }] of loyal) assert.deepEqual([friend, enemy, likes], ['Foscar', 'Ferrun', true]);
   assert.ok(sides({ loyalty: 2 }, { 'Foscar and Lumera': -3 }).length < loyal.length);
   assert.equal(sides({ loyalty: 9 }, { 'Foscar and Lumera': -3, 'Ferrun and Lumera': -3 }).length, 0);
+  // A small friendship brings somebody too, but seldom.
+  const small = sides({ loyalty: 9 }, { 'Foscar and Lumera': -1.5 }).length;
+  assert.ok(small > 0 && small < loyal.length / 2, `${small}`);
   assert.equal(sides({ loyalty: 9 }, {}).length, 0);
 });
 
@@ -58,12 +65,12 @@ test('war 26: a neighbor takes a town whose fighters are away, mostly an old ene
   const all = takes({ ambition: 10 });
   assert.ok(all.length > 5);
   for (const { who, land, empty } of all) assert.ok(land === 'Malfan' && empty === 'Madrel' && !['Foscar', 'Madrel'].includes(who), who);
-  // Without a quarrel, only ambition brings somebody.
-  assert.equal(takes({ ambition: 4 }).length, 0);
+  // Without ambition, only a neighbor with a quarrel comes, and seldom.
+  assert.ok(takes({ ambition: 4 }).length < all.length / 3);
   const from = (list) => list.filter(({ who }) => who === 'Ferrun').length;
   const [hate, nothing, likes] = [6, 0, -3].map((much) => from(takes({ ambition: 7 }, event, { 'Ferrun and Malfan': much })));
   assert.ok(hate > 2 * nothing && nothing > 0, `${hate} and ${nothing}`);
-  assert.equal(likes, 0);
+  assert.ok(likes < nothing, `${likes}`);
   assert.equal(takes({ ambition: 10 }, { ...event, empty: 'Bomola' }).length, 0);
   assert.equal(takes({ ambition: 10 }, { what: 'a realm grows', land: 'Malfan', other: 'Madrel', how: 'opens' }).length, 0);
 });

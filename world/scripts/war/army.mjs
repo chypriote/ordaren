@@ -63,8 +63,10 @@ const person = ({ id }) => (({ name, courage, cleverness, strength, loyalty, tra
 // The rafts belong to the people of the islands. An army that wants to land there finds place for so many of its people.
 const ON_RAFTS = { taken: 0.3, paid: 0.5 };
 const COINS_FOR_A_PLACE = 2;
-// The sea people do not want one lord in every harbour. They take no money from a ruler who holds so many other towns.
-const TOO_LARGE = 3;
+// The sea people do not want one lord in every harbour. For each other town that a ruler holds, they find less place for the money.
+const EACH_TOWN = 0.7;
+
+export const onRafts = (holds) => ON_RAFTS.taken + (ON_RAFTS.paid - ON_RAFTS.taken) * EACH_TOWN ** holds.length;
 
 // The army that arrives at a place. It fights for its own home behind the walls.
 // Rule: war 22.
@@ -73,8 +75,8 @@ export function arrives(name, place, km, holds = [], now = {}) {
   if (!PLACE[place].k.includes('on an island') || seatOf(name) === place) return whole;
   const { coins_in_grams_of_astrel: coins } = orders.find(({ order }) => order === name) ?? places.find((row) => row.place === name);
   const price = Math.round(size(whole) * ON_RAFTS.paid * COINS_FOR_A_PLACE);
-  const paid = holds.length < TOO_LARGE && coins >= price;
-  return { ...whole, carts: 0, pays: paid ? price : 0, fighters: part(whole.fighters, paid ? ON_RAFTS.paid : ON_RAFTS.taken) };
+  const sold = coins >= price ? onRafts(holds) : ON_RAFTS.taken;
+  return { ...whole, carts: 0, pays: Math.round(price * (sold - ON_RAFTS.taken) / (ON_RAFTS.paid - ON_RAFTS.taken)), fighters: part(whole.fighters, sold) };
 }
 
 // Several armies under one banner. The leader of the largest one leads all.
@@ -94,7 +96,9 @@ export function join(name, armies) {
 }
 
 // The order that holds a place or an outpost, or the lord who promised to protect it.
-export function protectorOf(place) {
+const protectors = {};
+export const protectorOf = (place) => (place in protectors ? protectors[place] : protectors[place] = readProtector(place));
+function readProtector(place) {
   const lord = people.find(({ promised }) => promised.split('; ').some((promise) => promise.startsWith('To protect ') && promise.includes(place)));
   const post = PLACE[place]?.t === 'post' && people.find(({ lives_in, sword }) => lives_in === place && sword);
   return PLACE[place]?.o || post?.group || lord?.group;

@@ -1,6 +1,7 @@
 // The people with a name: who they are on the first day, how a new one appears, and how life changes them.
 import { personName, withChance } from '../../../names/names.mjs';
 import { firstDay } from '../shared/lists.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { teacherOf, trainingOf } from '../war/training.mjs';
 
 export const STATS = ['ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
@@ -78,6 +79,9 @@ export function firstPeople() {
 
 export const isAlive = (one) => Boolean(one) && !one.dead;
 export const age = (folk, one) => folk.year - one.born;
+// How much somebody wants more, and how easily somebody breaks a promise, from 0 to 1. Most people do neither.
+export const wantsMore = ({ ambition }) => more(ambition, 7.5, 5);
+export const isFalse = ({ loyalty }) => less(loyalty, 3.5, 5);
 export const isAdult = (folk, one) => isAlive(one) && age(folk, one) >= ADULT;
 // The oldest one first.
 export const childrenOf = (folk, id) => (folk.all[id]?.children ?? []).map((child) => folk.all[child]).filter(Boolean);

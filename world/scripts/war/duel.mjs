@@ -1,4 +1,4 @@
-// Decides a duel, move by move, with the rules of wiki/pages/rules-of-an-exchange.md and wiki/pages/how-a-sword-fight-works.md
+// Decides a duel, move by move, with the dueling rules in wiki/pages/rules-of-an-exchange.md. Tests compare the numbers here with the tables there.
 //
 //   node world/scripts/war/duel.mjs Orora Carisa
 import { argv } from 'node:process';
@@ -13,35 +13,42 @@ const feeds = (one, two) => (one + 1) % 5 === two;
 
 const SURGE_COSTS = 2, DEFENSE_COSTS = 1, MOST_MOMENTUM = 10;
 // A fighter has so much force. A light hit or tired arms take 1, a heavy hit takes 2.
-const FORCE = 10, LIGHT = 1, HEAVY = 2;
+export const FORCE = 10, LIGHT = 1, HEAVY = 2;
 // How often a blow that lands finds a gap in the armor of an untrained body.
 const FINDS = { bothQuick: 0.012, answer: 0.048, bothStrong: 0.036, breaks: 0.24, failed: 0.12 };
 // A surge goes through plate, so most of them wound: through a parry, or together with a strong blow, or when it breaks a stance. The answer of a surge for defense can wound too.
 const SURGE_FINDS = { parry: 0.65, strong: 0.2, breaks: 0.45, answer: 0.2 };
 // So often a surge still breaks out when a quick blow hits first.
-const BREAKS_OUT = 0.4;
+export const BREAKS_OUT = 0.4;
 // In the stance of the own sword, a surge is stronger. A court knight has only a breastplate and a helmet.
-const OWN_STANCE = 1.25, LESS_ARMOR = 1.5;
+export const OWN_STANCE = 1.25, LESS_ARMOR = 1.5;
 // Some heavy hits end the duel at once.
-const DEEP = 0.05;
-const TIRED_BY_A_PARRY = 0.5, TIRED_BY_A_SURGE = 0.06;
+export const DEEP = 0.05;
+export const TIRED_BY_A_PARRY = 0.5;
+// How often an own surge tires the arms.
+export const tiredByASurge = (strength) => (15 - strength) / 150;
+// The strength that the fighters expect when they plan.
+const STRENGTH = 5.5;
 // Who stays longer than this in one style becomes tired, because the living sword turns on its bearer. Only a strong blow that moves on or a clean step ends this.
-const TOO_LONG = 10, TIRED_BY_STAYING = 0.1;
-const BREAKS = 0.04, FIGHTS_ON_WITHOUT = 0.2;
+export const TOO_LONG = 10, TIRED_BY_STAYING = 0.1;
+export const BREAKS = 0.04, FIGHTS_ON_WITHOUT = 0.2;
 // So often a last heavy hit kills, and not only ends the duel. About half of the duels between two armies end with a death.
-const DIES = 0.8;
-const SECONDS = 1.75;
+export const DIES = 0.8;
+export const SECONDS = 1.75;
 const lasts = (blows) => { const minutes = Math.round(blows * SECONDS / 60); return minutes < 1 ? 'less than a minute' : minutes === 1 ? 'about a minute' : `about ${minutes} minutes`; };
 
-// A beginner fails often, and a master about once in 100 moves.
+// How often a move fails.
 const fails = (training) => 0.4 * (1 / 40) ** (training / 100);
+// A slower fighter is too late more often. Training makes a body used to the weight of a normal sword. A tired body becomes slower with each force that it loses below half.
+const HEAVY_SWORD = 0.5, TIRED_BODY = 0.02;
+export const late = ({ who, great, force }) => fails(who.training) * (great ? 1 : 1 + HEAVY_SWORD * (1 - who.training / 100)) + TIRED_BODY * Math.max(0, FORCE / 2 - force);
 // A trained body turns, so that the blow meets the plate.
-const turns = (training) => 0.85 * 0.4 ** (training / 100);
+export const turns = (training) => 0.85 * 0.4 ** (training / 100);
 
 const QUICK = { kind: 'quick' }, STRONG = { kind: 'strong' }, PARRY = { kind: 'parry' }, NOTHING = { kind: 'nothing' };
 // A change of stance without a blow. A clean step goes into the style that beats the old one and costs momentum, a forced one into the style that it beats.
-const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
-const FORWARD = { ...FORCED, to: 1 };
+export const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
+export const FORWARD = { ...FORCED, to: 1 };
 const surge = (move) => ({ ...move, surge: true });
 const price = ({ kind, costs = 0, surge }) => (!surge ? costs : kind === 'parry' ? DEFENSE_COSTS : SURGE_COSTS);
 
@@ -72,8 +79,13 @@ export function meets(me, mine, enemy, comes) {
   return comes.surge && enemy.own === enemy.stance && result.hurt ? { ...result, hurt: result.hurt * OWN_STANCE } : result;
 }
 
-// The quick blow and the parry of metal give no sign. A surge always gives one, because the blade starts to shine.
+// Only in the stance of metal, a quick blow and a parry give no sign. A surge always gives one, because the blade starts to shine.
 export const hides = ({ stance }, { kind, surge }) => !surge && CIRCLE[stance] === 'metal' && ['quick', 'parry'].includes(kind);
+
+// How often a fighter sees a sign. Training and cleverness help.
+export const reads = ({ cleverness, training }) => 0.03 * cleverness * (0.5 + training / 100);
+// How often a wounded fighter gives up. Each lost force counts, and courage goes on.
+export const wantsToStop = ({ who, force }) => 0.01 * (FORCE - force) * (16 - who.courage) / 4;
 
 // A normal sword can break when the blades meet with force: my strong blow or my parry against a strong blow, or my strong blow against a surge for defense.
 export const breaksIn = (mine, comes) => ['strong', 'parry'].includes(mine.kind) && (comes.kind === 'strong' || Boolean(comes.surge && mine.kind === 'strong'));
@@ -99,16 +111,16 @@ function share(all, can) {
 }
 // What an exchange costs a fighter, in force. A wound weighs a little more, because the fighter can give up after it.
 const WORSE = 0.3;
-const loses = ({ hurt = 0, heavy, pushed }, move, training) => hurt * turns(training) * ((heavy ? HEAVY + DEEP * (FORCE - HEAVY) : LIGHT) + WORSE) + (pushed ? TIRED_BY_A_PARRY : 0) + (move.surge ? TIRED_BY_A_SURGE : 0);
+const loses = ({ hurt = 0, heavy, pushed }, move, training) => hurt * turns(training) * ((heavy ? HEAVY + DEEP * (FORCE - HEAVY) : LIGHT) + WORSE) + (pushed ? TIRED_BY_A_PARRY : 0) + (move.surge ? tiredByASurge(STRENGTH) : 0);
 // The momentum after one exchange. A move is paid first, then the fighter gains 1, and a surge of the enemy takes 1.
 export const counted = (momentum, move, { reaches, answers, struck }, most) => Math.max(0, Math.min(most, Math.max(0, momentum - price(move)) + (reaches || answers ? 1 : 0)) - (struck ? 1 : 0));
 const movesOn = ({ reaches }, move) => (reaches ? 1 : move.to ?? 0);
 // Only a strong blow that moves on and a clean step make the stance new.
 export const isNew = ({ reaches }, move) => Boolean(reaches) || move.to === CLEAN.to;
 
-function solve(living, trainings) {
+function solve(living, great, trainings) {
   const [states, most, ages] = [[], living.map((one) => (one ? COUNTS : 0)), living.map((one) => (one ? [NEW, OLD] : [NEW]))];
-  const all = MOVES.length, every = [...MOVES, NOTHING], [f, g] = trainings.map(fails);
+  const all = MOVES.length, every = [...MOVES, NOTHING], [f, g] = trainings.map((training, i) => late({ who: { training }, great: great[i], force: FORCE }));
   const becomes = (side, age, isFresh) => (!living[side] || isFresh ? NEW : age === OLD ? OLD : OLDER);
   for (let between = 0; between < 5; between++) {
     const [me, enemy] = [{ stance: 0 }, { stance: between }];
@@ -170,7 +182,7 @@ function thinks(me, enemy) {
   const trainings = turned ? [level2, level1] : [level1, level2];
   const [mine, theirs] = [one, two].map(({ living, momentum }) => (living ? Math.min(COUNTS, momentum) : 0));
   const [age, ageEnemy] = [one, two].map(({ living, stays }) => (living && stays >= TOO_LONG ? OLD : NEW));
-  const { can, pays, often } = (known[`${one.living} ${two.living} ${trainings}`] ??= solve([one.living, two.living], trainings)).get(index((two.stance - one.stance + 5) % 5, mine, theirs, age, ageEnemy));
+  const { can, pays, often } = (known[[one.living, two.living, one.great, two.great, trainings].join(' ')] ??= solve([one.living, two.living], [one.great, two.great], trainings)).get(index((two.stance - one.stance + 5) % 5, mine, theirs, age, ageEnemy));
   const free = MOVES.map((_, i) => i).filter((i) => can[side][i]);
   const brave = (me.who.courage + 5) / 10.5;
   return {
@@ -201,7 +213,7 @@ export function duel(one, two, world, toTheDeath = false) {
     return { who: { training: 40, ...who }, own: element, stays: 0, living: element >= 0, great: element >= 0 || Boolean(who.deadSword), stance: element >= 0 ? element : CIRCLE.indexOf(luck.pick(CIRCLE)), momentum: 0, force: FORCE, wounds: 0 };
   });
   const told = {};
-  const sees = ({ who }, enemy, comes) => !hides(enemy, comes) && luck.happens(0.03 * who.cleverness * (0.5 + who.training / 100));
+  const sees = ({ who }, enemy, comes) => !hides(enemy, comes) && luck.happens(reads(who));
   const ends = (loser, end) => {
     const winner = sides.find((side) => side !== loser);
     return { winner: winner.who.name, loser: loser.who.name, end: toTheDeath ? 'dies' : end, blows, lasts: lasts(blows), wounds: winner.wounds, turns: [told.surge, told.breaks].filter(Boolean) };
@@ -211,11 +223,11 @@ export function duel(one, two, world, toTheDeath = false) {
     blows++;
     const minds = sides.map((side, i) => thinks(side, sides[1 - i]));
     const planned = sides.map((side, i) => (side.who.habit ? takes(side, side.who.habit(side, sides[1 - i])) : minds[i].plan(luck)));
-    const moves = sides.map((side, i) => (luck.happens(fails(side.who.training)) ? NOTHING : !side.who.habit && sees(side, sides[1 - i], planned[1 - i]) ? minds[i].answer(planned[1 - i]) : planned[i]));
+    const moves = sides.map((side, i) => (luck.happens(late(side)) ? NOTHING : !side.who.habit && sees(side, sides[1 - i], planned[1 - i]) ? minds[i].answer(planned[1 - i]) : planned[i]));
     const results = sides.map((side, i) => meets(side, moves[i], sides[1 - i], moves[1 - i]));
     const hits = sides.map((side, i) => {
       const [enemy, comes, { hurt = 0, heavy, pushed }] = [sides[1 - i], moves[1 - i], results[i]];
-      if (moves[i].surge && luck.happens(TIRED_BY_A_SURGE * 5.5 / side.who.strength)) side.force--;
+      if (moves[i].surge && luck.happens(tiredByASurge(side.who.strength))) side.force--;
       if (side.living) side.momentum = counted(side.momentum, moves[i], results[i], MOST_MOMENTUM);
       if (pushed && luck.happens(TIRED_BY_A_PARRY * enemy.who.strength / side.who.strength)) side.force--;
       if (!luck.happens(hurt * (side.who.is === 'court' ? LESS_ARMOR : 1) * turns(side.who.training))) return false;
@@ -241,7 +253,7 @@ export function duel(one, two, world, toTheDeath = false) {
       broke.broken = true;
       broke.force = Math.ceil(broke.force / 2);
     }
-    const stop = sides.filter((side, i) => hits[i] && luck.happens(0.01 * (FORCE - side.force) * (16 - side.who.courage) / 4));
+    const stop = sides.filter((side, i) => hits[i] && luck.happens(wantsToStop(side)));
     if (stop.length && !toTheDeath) return ends(stop.length === 2 ? weaker(sides, luck) : stop[0], 'gives up');
   }
 }

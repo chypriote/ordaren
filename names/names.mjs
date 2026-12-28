@@ -69,7 +69,7 @@ export function borderNames(home, regions, bornYearsAgo) {
 // and only they need who: 'women' or 'men'.
 export function personName({ place, longitude, latitude, people, who, born = TODAY }) {
   const bornYearsAgo = TODAY - born;
-  const regions = people === 'ondavan' ? nearestRegions(place ? positionOf(place) : { longitude, latitude }) : [];
+  const regions = people === 'ondavan' ? nearestRegions(place ? positionOf(place, random) : { longitude, latitude }) : [];
   const home = regions.length ? speechAt(regions) : { region: people };
   const fromAbroad = borderNames(home, regions, bornYearsAgo);
   const big = (region, whose) => pickBig(BIG_NAMES[region][whose] ?? Object.values(BIG_NAMES[region]).flat());
@@ -121,7 +121,7 @@ function joinWords(all) {
 // Old words that people really said in this region give the real town, such as Tagnova, and no other name.
 export function placeName({ kind = 'town', place, longitude, latitude, people = 'ondavan', year = TODAY }) {
   const isOndavan = people === 'ondavan';
-  const region = isOndavan ? speechAt(nearestRegions(place ? positionOf(place) : { longitude, latitude })).region : people;
+  const region = isOndavan ? speechAt(nearestRegions(place ? positionOf(place, random) : { longitude, latitude })).region : people;
   const all = WORDS[kind].filter((one) => (one.region === people || (isOndavan && !['olmiri', 'sorenai'].includes(one.region))));
   const here = all.filter((town) => town.name && town.region === region);
   const oneWord = kind === 'river' && isOndavan;
