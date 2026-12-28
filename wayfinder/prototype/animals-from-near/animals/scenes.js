@@ -1,5 +1,5 @@
 // PROTOTYPE. One small place for each animal. make() gives {g, step(t,ev), where(), span}. Buildings, ground, people and clothes are placeholders.
-import*as T from'../lib/three.min.js';import{V,noise}from'../lib/sdf.js';import{std}from'../lib/skin.js';import{rng,smooth,clamp}from'../lib/small.js';import{Bake,thatch,cyl,Q,Z1,X1}from'../lib/shapes.js';import{Crowd}from'../hunters/folk.js';import{ladrin,sail,pendavel,aratol,raspel,zanzel}from'./models.js';
+import*as T from'../lib/three.min.js';import{V,noise}from'../lib/sdf.js';import{std}from'../lib/skin.js';import{rng,smooth,clamp}from'../lib/small.js';import{Bake,thatch,cyl,Q,Z1,X1}from'../lib/shapes.js';import{Crowd}from'../hunters/folk.js';import{ladrin,sail,unzavel,pendavel,aratol,raspel,zanzel}from'./models.js';
 const PI=Math.PI,cc=h=>new T.Color(h),L3=(a,b,k)=>a.clone().lerp(b,k),ease=(a,b,t)=>smooth(a,b,t);
 export const day={hi:'#7fa9c6',lo:'#cfdcd6',gr:'#a9ad8c',fog:'#c3d0c9',f:[45,160],sun:'#ffe6bd',si:3.2,d:[-.5,.55,.65],hs:'#c4d8e0',hg:'#7d7648',h:1.5,env:.4,ex:1,gl:.12},
   eve={hi:'#2c3b55',lo:'#c98a62',gr:'#3c352c',fog:'#5a4f4e',f:[30,110],sun:'#ff9a55',si:1.1,d:[-.75,.2,.55],hs:'#8c98b8',hg:'#4a3c2c',h:1.0,env:.35,ex:1.2,gl:.45};
@@ -93,7 +93,7 @@ function mere(){const g=new T.Group,R=rng('mere'),mud=ground('#6d5a46','#4b3f33'
   const b=new Bake,st=[[0,0],[3.4,0],[6.8,0],[0,-3.4],[3.4,-3.4],[6.8,-3.4]];for(const[x,z]of st){b.add(cyl(.17,.22,12,10),'#6a533c',x,6,z);b.add(cyl(.23,.24,1.3,10),'#4d4a38',x,.55,z);for(let i=0;i<14;i++){const a=R()*6.28;b.box('#b79c73',x+Math.cos(a)*.222,.15+R()*.5,z+Math.sin(a)*.222,.015,.14+R()*.1,.015,Q(Z1,(R()-.5)*.7),.02)}}
   b.box('#6e5237',3.4,12.1,-1.7,8.2,.22,4.8);b.box('#9a7b55',3.4,13.3,-1.7,6,2.2,3.6);thatch(b,6,3.6,14.4,.7,{cx:3.4,cz:-1.7,rows:4});g.add(cast(new T.Mesh(b.geo(),solid())));
   g.add(tufts(1400,R,r=>{const x=(r()-.5)*40,z=(r()-.5)*40;return noise(x*.25,9,z*.25)>.58&&Math.hypot(x,z)>5?[x,-.05,z]:null},['#7b8b4c','#8fa058','#6a7b45'],.9));return{g,pool}}
-function mereRaspel(){const F=mere(),g=F.g,r=raspel(),P=person({seed:4}),C=new Crowd(g,[P]),stick=pole(2.4),un=sail({span:2.55,body:'#211f23',dk:'#0f0e11',skin:'#37333c',ears:.3,hook:2.3});g.add(r,stick,un);
+function mereRaspel(){const F=mere(),g=F.g,r=raspel(),P=person({seed:4}),C=new Crowd(g,[P]),stick=pole(2.4),un=unzavel();g.add(r,stick,un);
   const dive=curve([V(-9,8,5),V(-4,3.4,2.6),V(-1.4,1.15,1.1),V(.3,2.2,1.6),V(3,4.6,3.4),V(9,8,6)]);
   // calm: it goes round the foot of a stilt, stops and scrapes
   const R0=.72,calm=t=>{const e=t%9,k=Math.floor(t/9),a=1.2+(k+ease(0,3,e))*1.3,go=e<3?1:0,scr=ease(3,3.6,e)*(1-ease(8.4,9,e)),face=ease(2.7,3.6,e)*(1-ease(8.6,9,e));r.position.set(Math.cos(a)*(R0-.1*face),0,Math.sin(a)*(R0-.1*face));const tang=-a-PI/2,inward=-a+PI;r.rotation.set(0,tang+(inward-tang)*face,0);r.pose(t,go,scr,0)};
@@ -108,7 +108,7 @@ function mereZanzel(){const F=mere(),g=F.g,z=zanzel(2200),P=person({seed:6}),C=n
     if(ev=='person'){walk(P,[-2.8,1.6],[5.4,1.9],1,11,e);hole=V(P.x,0,P.z);hr=.95}
     if(ev=='smoke'){const k=ease(2,4,e)*(1-ease(11,13,e));walk(P,[-3,3],[.2,2.3],.3,2,e);P.crouch=.5*(1-ease(3,4,e))*ease(2,2.5,e);jar.visible=true;jar.position.set(.7,0,2);fx.position.set(.7,.25,2);fx.burn(t,k,.3,1);hole=V(.7,0,2);hr=2*ease(3,6,e)*(1-ease(11,13.5,e))}
     z.fly(t,at,hole,hr);C.draw(t)}}}
-function merePendavel(){const F=mere(),g=F.g,z=zanzel(900),P=person({seed:11}),C=new Crowd(g,[P]),un=sail({span:2.55,body:'#211f23',dk:'#0f0e11',skin:'#37333c',ears:.3,hook:2.3});g.add(z,un);
+function merePendavel(){const F=mere(),g=F.g,z=zanzel(900),P=person({seed:11}),C=new Crowd(g,[P]),un=unzavel();g.add(z,un);
   // a road of planks between two houses, low enough to see below it
   const b=new Bake;for(let i=0;i<22;i++)b.box(i%2?'#8a6a48':'#7c5e40',-1.6+i*.26,2.42,.75,.24,.07,.9);for(const d of[.42,1.08])b.box('#5d4432',1.1,2.31,d,5.9,.13,.1);for(const x of[-1.5,3.9])b.add(cyl(.11,.13,2.5,8),'#6a533c',x,1.2,.75);g.add(cast(new T.Mesh(b.geo(),solid())));
   const at=[-.3,.35,.95,1.8,2.7].map((x,i)=>V(x,2.245,i%2?1.08:.42)),L=at.map((p,i)=>{const s=pendavel();s.k=i;g.add(s);return s});
@@ -122,6 +122,23 @@ function merePendavel(){const F=mere(),g=F.g,z=zanzel(900),P=person({seed:11}),C
     if(ev=='person'){walk(P,[-3,1.6],[.45,.9],1,4.5,e);if(e>4.5){P.arm=2.4*ease(4.5,5.6,e)*(1-ease(7,8,e));P.dir=0}if(e>8)walk(P,[.45,.9],[-3,1.8],8,11,e);const d=(e-5.2)/4;if(d>0&&d<1)run(L[1],R[1],d,t);if(e>5&&e<10){const d2=(e-5.6)/4;if(d2>0&&d2<1)run(L[2],R[2],d2,t)}}
     if(ev=='hunter'){const d=(e-2)/6;if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));const[f,k]=beat(t*.75,1.2);fly(un,p,q,f,0,1,k);if(d>.47){L[1].position.copy(p).add(V(0,-.3,0))}}else if(d>=1)L[1].visible=false}
     z.fly(t,V(1.4,.7,-1.1),null,0);C.draw(t)}}}
+// ---- the Unzavel at home: it hangs on a stilt, catches in the pools and hangs its prey up
+function prey(){const g=new T.Group,M=std({roughness:.5},{f:[40,40,40],a:.003,dark:.4}),b=new Bake;b.add(new T.SphereGeometry(1,20,12),'#59707a',0,0,0,undefined,.19,.07,.05);b.add(new T.ConeGeometry(.075,.12,3),'#46606c',-.22,0,0,Q(Z1,-PI/2),1,1,.25);for(const s of[-1,1])b.add(cyl(.008,.016,.14,5),'#46606c',.02,-.08,.035*s,Q(Z1,.4));g.add(cast(new T.Mesh(b.geo(),solid({roughness:.5}))));return g}
+function mereUnzavel(){const F=mere(),g=F.g,un=unzavel(),P=person({seed:13}),C=new Crowd(g,[P]),stick=pole(2.6),fish=prey(),old=prey();g.add(un,stick,fish,old);
+  const H=3.4,at=V(-.75,H,0),low=V(-.42,1.3,.12),peg=new Bake;peg.add(cyl(.05,.075,.75,7),'#5d4630',-.45,H-.04,0,Q(Z1,PI/2));peg.add(cyl(.03,.045,.34,6),'#5d4630',-.3,1.3,.12,Q(Z1,PI/2));g.add(cast(new T.Mesh(peg.geo(),solid())));
+  const home=V(at.x+un.hookAt.y,at.y-un.hookAt.x,at.z),pool=V(-3.2,.12,2.4),q0=new T.Quaternion().setFromEuler(new T.Euler(0,0,PI/2)),q1=new T.Quaternion;
+  const perch=t=>{un.position.copy(home);un.quaternion.copy(q0);un.leg.rotation.z=0;un.head.rotation.z=-1.25;un.fold(.22+.05*Math.sin(t*.9),0,0,1)};
+  // flight from the peg and back: k is 0 on the peg and 1 in full flight
+  const soar=(c,d,t)=>{const p=c.getPointAt(clamp(d)),n=c.getPointAt(clamp(d+.02));if(d>.98)n.copy(p).add(V(1,0,0));const k=ease(0,.14,d)*(1-ease(.86,1,d)),[f,u]=beat(t*.7,1.1);fly(un,p,n,f,0,1,u*k);q1.copy(un.quaternion);un.quaternion.copy(q0).slerp(q1,k);un.leg.rotation.z=PI*.93*k;un.head.rotation.z=-1.25*(1-k);un.fold(.22*(1-k),f*k,u*k,1-k)};
+  const out=curve([home,V(-2.4,2.4,.9),V(-3.3,1.5,2.0),pool.clone().add(V(0,.75,0))]),back=curve([pool.clone().add(V(0,.75,0)),V(-2.4,1.9,3.4),V(.2,2.9,2.6),V(-1.5,3.1,.8),home]),
+    round=curve([home,V(-3,2.8,-1.5),V(-5,4,1),V(-2,4.6,4.5),V(2,4.2,3),V(1,3.6,-2.5),V(-2.5,3.2,-2),home]);
+  return{g,span:14,lift:0,where:()=>un.position.clone(),step(t,ev){const e=t%16;this.lift=0;F.pool.position.y=-.035;stick.visible=false;Object.assign(P,person({seed:13,x:-2.6,z:-1.6,dir:.5}));perch(t);old.position.copy(low);old.rotation.set(0,0,PI/2);fish.visible=ev=='calm';
+    if(ev=='calm'){old.visible=false;fish.position.copy(pool).add(V(Math.sin(t)*.25,-.05,Math.cos(t)*.25));fish.rotation.set(0,t+PI,0);
+      if(e>3&&e<6)soar(out,(e-3)/3*.86,t);if(e>=6&&e<11){const d=(e-6)/5;soar(back,.14+.86*d,t);if(d<.62){fish.position.copy(un.position).add(V(0,-.3,0))}else{fish.position.copy(low);fish.rotation.set(0,0,PI/2)}}if(e>=11){fish.position.copy(low);fish.rotation.set(0,0,PI/2)}}
+    else old.visible=true;
+    if(ev=='person'){stick.visible=true;walk(P,[-5,-2.4],[-1.9,-.7],1,4.5,e);if(e>10)walk(P,[-1.9,-.7],[-5,-2.4],10,13,e);const swing=e>4.5&&e<8?Math.sin(e*7):0;if(e>=4.5&&e<=10){P.dir=.45;P.arm=2+.5*swing}hold(stick,P,.3+.4*swing,.3,1.1);if(e>5&&e<14)soar(round,(e-5)/9,t)}
+    if(ev=='tide'){const h=1.62*ease(1,7,e)*(1-ease(12,15.5,e));F.pool.position.y=-.035+h;this.lift=h*.25;P.hide=h>.3;if(P.hide)P.x=-30}
+    C.draw(t)}}}
 // ---- what you can choose
 const W='Wiki: ',I='Idea: ';
 export const ANIMALS={
@@ -133,6 +150,8 @@ export const ANIMALS={
   ev:{calm:['Alone',W+'a low ridge that moves. '+I+'at times it comes out of the soil, moves on top of it for some seconds and goes down again.'],farmers:['Farmers attack it',W+'no spade goes through its plates. '+I+'it does not stop and does not turn.'],wall:['A wall in its way',W+'it breaks walls.'],ditch:['A wet ditch',W+'a wet ditch stops the ground swimmers. '+I+'it turns in a wide curve.'],fire:['Fire',I+'it goes deeper, and the ridge almost disappears until the fire is out.']}},
  raspel:{name:'Raspel',where:'Below a house at the Mere, low tide',L:day,make:mereRaspel,cams:[['The stilt',{t:[0,.55,.3],d:4.6,yaw:.5,pit:.2}],['Its body',{follow:'raspel',out:1,d:2.1,yaw:.5,pit:.18}],['The house above',{t:[3,5,-1.5],d:30,yaw:.45,pit:.12}]],
   ev:{calm:['Alone',W+'it scrapes the borers from the stilts and leaves scratches.'],person:['A person comes',W+'nobody can move it. '+I+'it does not stop, also when a hand is on it.'],hunter:['An Unzavel comes',W+'people chase the Unzavel away with poles, so it does not take the Raspel.'],tide:['The tide comes',W+'in deep water the fins open and it swims. '+I+'it swims around its stilt and goes down again with the water.']}},
+ unzavel:{name:'Unzavel',where:'A stilt at the Mere, low tide',L:day,make:mereUnzavel,cams:[['The stilt',{t:[-.9,2.2,.3],d:7,yaw:-.62,pit:.08}],['Its body',{follow:'un',d:4,yaw:-.55,pit:.05}],['Far away',{t:[0,2.4,0],d:19,yaw:-.9,pit:.14}]],
+  ev:{calm:['Alone',W+'it hangs its prey on a stilt, to keep it for later. '+I+'it catches in a pool, hangs the prey up and hangs itself above it.'],person:['A person with a pole',W+'people chase it away from the towns with poles. '+I+'it flies a wide round and comes back.'],tide:['The tide comes',W+'the tide drowns the prey that it hung up. That is an accident, but people think that it is cruel.']}},
  pendavel:{name:'Pendavel',where:'Below a road of planks at the Mere',L:day,make:merePendavel,cams:[['The road',{t:[1,1.75,.9],d:5,yaw:.35,pit:.04}],['One of them',{follow:'pen',d:.75,yaw:.5,pit:-.1}],['Far away',{t:[2,2,0],d:20,yaw:.4,pit:.14}]],
   ev:{calm:['Alone',W+'it hangs below houses and roads like a folded leaf, and it eats Zanzel. '+I+'at times one drops, flies through the cloud and hooks on again.'],person:['A person comes',I+'it does not move until a hand is near. Then it drops and glides back when the hand is gone.'],hunter:['An Unzavel comes',W+'the Unzavel eats it. '+I+'the others hold still, like leaves.']}},
  zanzel:{name:'Zanzel',where:'Mud at the Mere, low tide',L:day,make:mereZanzel,cams:[['The cloud',{t:[1,.8,1.6],d:5,yaw:.3,pit:.16}],['Inside it',{t:[1.3,.95,1.7],d:1.1,yaw:.5,pit:.1}],['Far away',{t:[1,1,0],d:22,yaw:.4,pit:.2}]],

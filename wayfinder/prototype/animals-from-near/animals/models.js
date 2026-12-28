@@ -25,30 +25,37 @@ let LM;export function ladrin(){LM??={s:std({roughness:.85},{f:[90,90,90],a:.001
   return g}
 
 // ---- the sails. Lampavel: 1 person wide, grey, large ears. Unzavel: 1.5 persons wide, black, a very long hook.
-export function sail(o={}){const{span=1.7,body='#8d8b86',dk='#5f5d5a',skin='#a9a69e',ears=1.4,hook=1,veins}=o,k=span/1.7,g=new T.Group,all=new T.Group;all.scale.setScalar(k);g.add(all);
-  const M=std({roughness:.92},{f:[26,26,26],a:.004,dark:.4}),MS=std({roughness:.8,side:T.DoubleSide},{f:[14,14,14],a:.002,dark:.2}),a=cc(body),b=cc(dk),pale=cc(body).lerp(cc('#ffffff'),.25);
-  all.add(shade(new T.Mesh(blob(.3,.12,.105,(c,x,y,z,nx,ny)=>{c.copy(a).lerp(b,noise(x*22,y*22,z*22)*.8).lerp(pale,smooth(.1,-.9,ny)*.6)},v=>{v.y*=1-.25*smooth(0,-.3,v.x)}),M)));
+export function sail(o={}){const{span=1.7,body='#8d8b86',dk='#5f5d5a',skin='#a9a69e',ears=1.4,hook=1,veins,stalk=0,notch=.07,rib,eyes='#2a1b0c',pale=.25}=o,k=span/1.7,g=new T.Group,all=new T.Group;all.scale.setScalar(k);g.add(all);
+  const M=std({roughness:.92},{f:[26,26,26],a:.004,dark:.4}),MS=std({roughness:.8,side:T.DoubleSide},{f:[14,14,14],a:.002,dark:.2}),a=cc(body),b=cc(dk),light=cc(body).lerp(cc('#ffffff'),pale);
+  all.add(shade(new T.Mesh(blob(.3,.12,.105,(c,x,y,z,nx,ny)=>{c.copy(a).lerp(b,noise(x*22,y*22,z*22)*.8).lerp(light,smooth(.1,-.9,ny)*.6)},v=>{v.y*=1-.25*smooth(0,-.3,v.x)}),M)));
   const head=new T.Group;head.position.set(.3,.035,0);all.add(head);
   head.add(shade(new T.Mesh(blob(.11,.09,.09,c=>c.copy(a),v=>{if(v.x>0){const q=v.x/.11;v.y*=1-.45*q*q;v.z*=1-.45*q*q;v.y-=.02*q*q}}),M)));
   const nose=shade(new T.Mesh(blob(.022,.018,.022,plain(dk)),M));nose.position.set(.11,-.02,0);head.add(nose);
-  for(const s of[-1,1]){const e=new T.Group;e.position.set(-.02,.05,.055*s);e.rotation.set(s*.45,0,.35);const h=.22*ears;
-    e.add(shade(new T.Mesh(blob(.016,h/2,.05*ears,(c,x,y,z)=>c.copy(x>.004?cc('#b39089'):a),v=>{const q=v.y/(h/2);v.z*=1-.55*Math.max(0,q)**2;v.x+=.012*q*q;v.y+=h/2},24),M)));head.add(e);head.add(eye(.02,.065,.022,.062*s,'#2a1b0c'))}
+  for(const s of[-1,1]){if(!ears){head.add(eye(.016,.05,.04,.064*s,eyes));continue}const e=new T.Group;e.position.set(-.02,.05,.055*s);e.rotation.set(s*.45,0,.35);const h=.22*ears;
+    e.add(shade(new T.Mesh(blob(.016,h/2,.05*ears,(c,x,y,z)=>c.copy(x>.004?cc('#b39089'):a),v=>{const q=v.y/(h/2);v.z*=1-.55*Math.max(0,q)**2;v.x+=.012*q*q;v.y+=h/2},24),M)));head.add(e);head.add(eye(.02,.065,.022,.062*s,eyes))}
   // arms and sail: each frame the skin is morphed between open and closed
   const NU=16,NV=10,wings=[-1,1].map(s=>{const P=new Float32Array((NU+1)*(NV+1)*3),I=[],col=[],ba=cc(skin),bd=cc(dk);for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){C.copy(ba).lerp(bd,.6*noise(i*.7,j*.7,s*3)+(j==NV||i==NU?.4:0));if(veins&&(i%4==2||(i+j)%7==0))C.lerp(cc(veins),.7);col.push(C.r,C.g,C.b);if(i<NU&&j<NV){const q=j*(NU+1)+i,w=q+NU+1;I.push(q,w,q+1,q+1,w,w+1)}}const G=new T.BufferGeometry;G.setAttribute('position',new T.BufferAttribute(P,3));G.setAttribute('color',new T.Float32BufferAttribute(col,3));G.setIndex(I);const m=shade(new T.Mesh(G,MS));m.frustumCulled=false;all.add(m);
-      const arm=[0,1].map(i=>{const q=shade(new T.Mesh(new T.CylinderGeometry(i?.012:.022,i?.022:.034,1,8).translate(0,.5,0),new T.MeshStandardMaterial({color:body,roughness:.9})));all.add(q);return q});return{s,G,P,arm}});
+      const arm=[0,1].map(i=>{const q=shade(new T.Mesh(new T.CylinderGeometry(i?.012:.022,i?.022:.034,1,8).translate(0,.5,0),new T.MeshStandardMaterial({color:body,roughness:.9})));all.add(q);return q});const ribs=rib?[1,2].map(()=>{const q=shade(new T.Mesh(new T.CylinderGeometry(.004,.012,1,6).translate(0,.5,0),new T.MeshStandardMaterial({color:rib,roughness:.6})));all.add(q);return q}):[];return{s,G,P,arm,ribs}});
   const bone=(m,p,q)=>{const d=q.clone().sub(p),L=d.length();m.position.copy(p);m.quaternion.setFromUnitVectors(V(0,1,0),d.divideScalar(L||1));m.scale.set(1,L,1)};
   // the one back leg: a hook
-  const hk=shade(new T.Mesh(limb([[-.24,-.02,0],[-.4,-.05,0],[-.4-.1*hook,-.02,0],[-.44-.16*hook,.06*hook,0],[-.4-.14*hook,.13*hook,0],[-.34-.13*hook,.1*hook,0]],t=>.04*(1-t)+.007,(c,x)=>c.copy(x<-.42?cc('#3a3430'):a),28),M));all.add(hk);
-  g.hookAt=V((-.4-.1*hook)*k,.11*hook*k,0);
-  const shp=[.0,.0];g.fold=(shut,flap=0,tuck=0)=>{for(const w of wings){const{s,P}=w,open=(u,v)=>{const sh=V(.16,.04,.07*s),el=V(.24+.09*tuck,.1+flap*.5,(.42-.08*tuck)*s),tip=V(.06-.26*tuck,.06+flap-.09*tuck,(.85-.34*tuck)*s),f=u<.5?sh.clone().lerp(el,u*2):el.clone().lerp(tip,u*2-1),back=V(-.3+.3*u*u-.07*Math.sin(u*PI*3)**2,-.03+flap*u*u,(.05+.78*u*(1-.34*tuck))*s);return f.lerp(back,v).setY(f.y+(back.y-f.y)*v+.05*Math.sin(v*PI)*(1-u*.5))},
+  if(!stalk){const hk=shade(new T.Mesh(limb([[-.24,-.02,0],[-.4,-.05,0],[-.4-.1*hook,-.02,0],[-.44-.16*hook,.06*hook,0],[-.4-.14*hook,.13*hook,0],[-.34-.13*hook,.1*hook,0]],t=>.04*(1-t)+.007,(c,x)=>c.copy(x<-.42?cc('#3a3430'):a),28),M));all.add(hk);
+    g.hookAt=V((-.4-.1*hook)*k,.11*hook*k,0)}
+  else{// from Nico's picture: a long thin leg rises from the upper back, and the body ends in a point
+    const leg=new T.Group;leg.position.set(.1,.075,0);leg.rotation.z=PI*.93;all.add(leg);const L=stalk;
+    leg.add(shade(new T.Mesh(limb([[-.03,-.02,0],[L*.22,.012,0],[L*.6,.004,0],[L,0,0],[L+.075,.03,0],[L+.085,.095,0],[L+.04,.125,0],[L-.025,.1,0]],t=>t<.5?.052-.072*t:.016-.024*(t-.5),plain(body),48),M)));
+    all.add(shade(new T.Mesh(limb([[-.22,0,0],[-.34,-.012,0],[-.44,-.015,0],[-.49,.012,0],[-.465,.045,0]],t=>.06*(1-t)**1.6+.004,plain(body),24),M)));
+    g.leg=leg;g.hookAt=V((.1+L+.04)*k,(.075+.06)*k,0)}
+  const shp=[.0,.0];g.fold=(shut,flap=0,tuck=0,raise=0)=>{for(const w of wings){const{s,P}=w,open=(u,v)=>{const sh=V(.16,.04,.07*s),el=V(.24+.09*tuck+.1*raise,.1+flap*.5,(.42-.08*tuck)*s),tip=V(.06-.26*tuck+.4*raise,.06+flap-.09*tuck,(.85-.34*tuck)*s),f=u<.5?sh.clone().lerp(el,u*2):el.clone().lerp(tip,u*2-1),back=V(-.3+.3*u*u-notch*Math.abs(Math.sin(u*PI*3))**(rib?.6:2)+.4*raise*u*u*u,-.03+flap*u*u,(.05+.78*u*(1-.34*tuck))*s);return f.lerp(back,v).setY(f.y+(back.y-f.y)*v+.05*Math.sin(v*PI)*(1-u*.5))},
         closed=(u,v)=>{const an=(u*1.12-.12)*PI,r=.135+.012*Math.sin(u*19+v*3)+.035*v*(1-v);return V(.2-.46*v,Math.cos(an)*r*(1-.3*v),Math.sin(an)*r*s*(1-.25*v))};
       const at=(u,v)=>open(u,v).lerp(closed(u,v),shut);for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const p=at(i/NU,j/NV),n=(j*(NU+1)+i)*3;P[n]=p.x;P[n+1]=p.y;P[n+2]=p.z}
       w.G.attributes.position.needsUpdate=true;w.G.computeVertexNormals();if(!w.G.attributes.rest)w.G.setAttribute('rest',new T.Float32BufferAttribute(P.slice(),3));
-      const sh=V(.14,.02,.06*s),el=at(.5,0),tip=at(1,0);bone(w.arm[0],sh,el);bone(w.arm[1],el,tip)}};
+      const sh=V(.14,.02,.06*s),el=at(.5,0),tip=at(1,0);bone(w.arm[0],sh,el);bone(w.arm[1],el,tip);w.ribs.forEach((q,i)=>bone(q,el,at((i+1)/3,1)))}};
   g.fold(0);g.head=head;return g}
 
 // the Pendavel is the same sail, 1 hand wide, with a skin like a leaf
 export const pendavel=()=>sail({span:.19,body:'#8b7a52',dk:'#5d5038',skin:'#77906a',veins:'#b9b47c',ears:.55,hook:1.2});
+// the Unzavel: black, 1.5 persons wide, with a very long hook
+export const unzavel=()=>sail({span:2.55,body:'#1d1c22',dk:'#0b0b0e',skin:'#25232c',ears:0,stalk:.6,notch:.17,rib:'#45414f',eyes:'#f0dc96',pale:.05});
 // ---- Aratol: 3 persons long. Broad, dull plates and a fringe that rows the soil.
 export function aratol(){const g=new T.Group,M=std({roughness:.8},{f:[7,7,7],a:.02,dark:.55}),FR=std({roughness:1},{f:[30,8,30],a:.004,dark:.5}),N=11,L=5.1;g.plates=[];
   const cols=['#77725c','#666c68','#80704f'],edge=cc('#b4a57e'),w=u=>.6*Math.sin(PI*(.06+u*.9))**.65,h=u=>.52*Math.sin(PI*(.05+u*.9))**.8;
