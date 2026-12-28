@@ -224,7 +224,8 @@ test('orders 18: each secret of the first day comes out one time at most', () =>
 });
 
 test('orders 19: all roads close against a ruler, and less grain comes', () => {
-  const closed = kind('all roads close');
+  // The orders also close all roads after a ruler took a pass.
+  const closed = [...kind('all roads close'), ...kind('a ruler takes a pass').filter(({ closed }) => closed)];
   assert.ok(closed.length && kind('the roads open again').length <= closed.length);
   const food = structuredClone(day);
   food.orders.closed = { land: 'Ferrun', who: '1', since: 5 };

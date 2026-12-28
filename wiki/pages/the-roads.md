@@ -47,6 +47,8 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Past the volcanoes, it is about 165 days to Zommar and about 180 days to Bandur. In the farm valleys, the next inn is three to five days away. On the small path to [Porsenza](porsenza.md) there is none, for 55 days. West of Soffisal, Salcassen also has no inn for 640 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
 
+**A long day on the road.** Travellers keep the [rhythm of the towns](how-life-works.md#the-long-day). They rest for about 8 of our hours in the heat at the end of the afternoon. They walk again in the evening and in the first half of the deep night, and then they sleep around a fire. On the two paved roads over the lava, they walk in the dark, when the stones are cold, and sleep by day.
+
 **Nobody walks alone.** [Hunters on the roads](hunters-on-the-roads.md) take the person who is alone. So travellers wait at the gate of a town until enough people go the same way, and caravans pay hired fighters. Of the roads through the crevices, only Vasolson is quiet enough to go alone.
 
 **East of the strongholds.** The land between the crevices and the Mere is safer than the crevices, so no order guards the roads there. Caravans hire fighters.

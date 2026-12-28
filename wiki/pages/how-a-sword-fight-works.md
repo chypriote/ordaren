@@ -20,7 +20,7 @@ The sword is light, so every move works with one hand. The second hand is a choi
 
 - **Fire and earth** put it on the grip for the strong blow, because this blow must go through the blade of the enemy. With one hand, the blow works too.
 - **Wood, metal and water** can use it when the blades stay together and the enemy pushes. In their other moves, it would make the reach shorter.
-- **Every stance works with every sword.** The shape of a sword helps the moves of its own school: a wide blade blocks well, and a narrow one thrusts well.
+- **Every stance works with every sword.** The shape of a sword looks right for the moves of its own school: a wide blade to block, and a narrow one to thrust.
 
 The second hand and the shape of the sword show how a fighter likes to fight. They change no rule.
 
