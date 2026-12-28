@@ -16,11 +16,12 @@ This page has all rules of a duel, with their exact numbers, and it is the only 
 ## Before the duel
 
 - **Force:** Each fighter has 10. Wounds and tired arms take it.
+- **Swords:** A living sword and a dead one are both great swords. Every other sword is a normal one.
 - **Momentum:** Only the bearer of a living sword counts it, from 0 to 10. It starts at 0. A fighter with a dead sword or a normal one has none, cannot make a surge, and pays nothing for a step.
 - **First stance:** The bearer of a living sword starts in the stance of that sword. For everybody else, chance decides.
 - **Stats:** Strength, cleverness and courage go from 1 to 10. Most people are near 5.
 - **Training:** A number from 0 to 100.
-- **Armor:** There are numbers for full plate and for the breastplate and helmet of a court knight.
+- **Armor:** All chances to wound are for full plate. A court knight has only a breastplate and a helmet, and gets a [factor](#tired-arms-and-wounds).
 
 ## One exchange
 
@@ -71,8 +72,8 @@ A fighter whose move fails does nothing, stays in the stance, pays nothing and g
 Which stance beats or feeds which one is on the page [The circle of five](the-circle-of-five.md). Read each row from both sides: when the enemy beats you, look for the row where you are the enemy. A row without a stance counts for every pair of stances that has no own row.
 
 - **Move on:** The fighter stands in the next stance of the circle before the next exchange starts. "Stay" is the same stance as before, also when it was broken.
-- **Momentum:** The number is the whole change in this exchange. A move is paid first, then the fighter gains, up to 10. At last, a surge of the enemy takes 1. It never goes below 0.
-- **Wounded:** The chance to get a wound, of 100, before the [factors](#tired-arms-and-wounds). "–" means that no wound is possible. A blow that does not wound changes nothing more.
+- **Momentum:** The number is the whole change in this exchange. A move is paid first, then the fighter gains, up to 10. At last, a surge of the enemy takes 1, but only when it goes through a parry, breaks a stance or meets a move that fails. It never goes below 0. The number in the table already counts all of this.
+- **Wounded:** The chance to get a wound, of 100, before the [factors](#tired-arms-and-wounds). "–" means that no wound is possible. A table has no other roll. Everything else in a row always happens, also when the blow does not wound.
 
 | You | The enemy | What happens | You do | The enemy does | You are wounded | The enemy is wounded |
 |---|---|---|---|---|---|---|
@@ -101,12 +102,12 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 
 | You | The enemy | What happens | You do | The enemy does | You are wounded | The enemy is wounded |
 |---|---|---|---|---|---|---|
-| Quick blow | Clean step | You hit or miss | Stay, 0 | Arrive, -2 | – | 2 light |
-| Quick blow | Other step | You hit or miss | Stay, 0 | Arrive, 0 | – | 7 light |
-| Strong blow | Clean step | You hit or miss | Move on, +1 | Arrive, -2 | – | 4 heavy |
-| Strong blow | Other step | You hit or miss | Move on, +1 | Arrive, 0 | – | 9 heavy |
-| Surge for attack | Clean step | You hit or miss | Move on, -1 | Arrive, -2 | – | 25 heavy |
-| Surge for attack | Other step | You hit or miss | Move on, -1 | Arrive, 0 | – | 60 heavy |
+| Quick blow | Clean step | You strike, but cannot stop the step | Stay, 0 | Arrive, -2 | – | 2 light |
+| Quick blow | Other step | You strike, but cannot stop the step | Stay, 0 | Arrive, 0 | – | 7 light |
+| Strong blow | Clean step | You strike, but cannot stop the step | Move on, +1 | Arrive, -2 | – | 4 heavy |
+| Strong blow | Other step | You strike, but cannot stop the step | Move on, +1 | Arrive, 0 | – | 9 heavy |
+| Surge for attack | Clean step | You strike, but cannot stop the step | Move on, -1 | Arrive, -2 | – | 25 heavy |
+| Surge for attack | Other step | You strike, but cannot stop the step | Move on, -1 | Arrive, 0 | – | 60 heavy |
 
 "Other step" is a forced, forward or backward one. The backward step still costs its 2. Against a parry, a step or a move that fails, each step arrives, and nobody is wounded.
 
@@ -145,7 +146,7 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 | What tires the arms | How often, of 100 |
 |---|---|
 | Your parry is pushed back by a strong blow | 50 × strength of the enemy ÷ own strength |
-| You make a surge | 33 ÷ own strength |
+| You make a surge | (15 − own strength) ÷ 1.5 |
 | Your living sword is too long in one style | 10 |
 
 **Too long in one style:** Count the exchanges, with this one, since the last strong blow or surge for attack that moved on, or the last clean step. The count begins at the start of the duel. When it is above 10, roll in each exchange. Every other move counts as staying, also the other steps and a move that fails. This happens only with a living sword.
@@ -155,7 +156,7 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 | What counts | Factor |
 |---|---|
 | The training of the one who is hit | 0.85 × 0.4^(training ÷ 100) |
-| The surge of the enemy comes in the stance of the own sword | 1.25 |
+| Who makes the surge stands in the stance of the own sword | 1.25 |
 | The one who is hit has the armor of a court knight | 1.5 |
 
 A light wound takes 1 force, and a heavy one takes 2. But in 5 of 100 cases, a heavy wound takes 10.
@@ -165,8 +166,8 @@ A light wound takes 1 force, and a heavy one takes 2. But in 5 of 100 cases, a h
 Look at these points in this order:
 
 1. **Is somebody without force?** Then the duel ends. If both are, the one with less force loses, and chance decides when it is the same. If a heavy wound of this exchange took the last force, the loser dies in 80 of 100 cases. In all other cases, the loser gives up.
-2. **Does a normal sword break?** This can happen in 4 of 100 cases when its strong blow or its parry meets a strong blow or a surge for attack of a great sword, or when its strong blow meets a surge for defense. Then this fighter gives up in 80 of 100 cases. If not, the fighter goes on with all moves and half of the force, rounded up. A broken sword cannot break again. A great sword never breaks.
-3. **Does a wounded fighter give up?** A player decides this. For everybody else, roll one time for each fighter who was wounded in this exchange: lost force × (16 − courage) ÷ 4, of 100. If both want to give up, the one with less force does, and chance decides when it is the same.
+2. **Does a normal sword break?** This can happen in 4 of 100 cases when its strong blow or its parry meets a great sword that makes a strong blow or a surge for attack, or when its strong blow meets a surge for defense. A move that fails meets nothing, and two normal swords never break each other. Then this fighter gives up in 80 of 100 cases. If not, the fighter goes on with all moves and half of the force, rounded up. A broken sword cannot break again. A great sword never breaks.
+3. **Does a wounded fighter give up?** A player decides this. For everybody else, roll one time for each fighter who was wounded in this exchange: lost force × (16 − courage) ÷ 4, of 100. The lost force is 10 less the force that is left now. If both want to give up, the one with less force does, and chance decides when it is the same.
 
 When a fight goes to the death, nobody can give up at point 3, and the loser always dies.
 

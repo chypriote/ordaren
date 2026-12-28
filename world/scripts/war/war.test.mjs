@@ -314,7 +314,7 @@ test('war 15: the script uses the numbers of the dueling rules', () => {
     `Each one takes ${rules.SECONDS} seconds`,
     `In ${percent(rules.BREAKS_OUT)} of 100 cases, the surge still breaks out`,
     `pushed back by a strong blow | ${percent(rules.TIRED_BY_A_PARRY)} × strength of the enemy ÷ own strength |`,
-    `You make a surge | ${percent(rules.TIRED_BY_A_SURGE)} ÷ own strength |`,
+    'You make a surge | (15 − own strength) ÷ 1.5 |',
     `too long in one style | ${percent(rules.TIRED_BY_STAYING)} |`,
     `When it is above ${rules.TOO_LONG}, roll in each exchange`,
     `in the stance of the own sword | ${OWN_STANCE} |`,
@@ -326,6 +326,7 @@ test('war 15: the script uses the numbers of the dueling rules', () => {
   ]) assert.ok(PAGE.includes(text), text);
   // The formulas of the text.
   const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a}, ${b}`);
+  for (const strength of [1, 5, 10]) near(100 * rules.tiredByASurge(strength), (15 - strength) / 1.5);
   for (const training of [0, 8, 40, 77, 100]) for (const force of [10, 5, 2]) {
     const fails = 40 * (1 / 40) ** (training / 100), tired = 2 * Math.max(0, 5 - force), who = { training, cleverness: 7, courage: 3 };
     near(100 * late({ who, great: true, force }), fails + tired);
@@ -401,6 +402,16 @@ test('war 15: a living sword wins about eight of ten duels, for beginners and fo
   for (const training of [8, 40, 95]) {
     const won = many.filter((seed) => duel({ ...some, training, sword: 'fire', name: 'one' }, { ...some, training, sword: '', deadSword: true, name: 'two' }, chance(seed)).winner === 'one').length / 1000;
     assert.ok(won > 0.7 && won < 0.86, `${training}: ${won}`);
+  }
+});
+
+test('war 15: a living sword stays the better one for weak and for strong bearers', () => {
+  for (const strength of [1, 10]) {
+    const some = { strength, courage: 5, cleverness: 5, training: 40 }, part = (one, two) => many.filter((seed) => duel({ ...some, ...one, name: 'one' }, { ...some, ...two, name: 'two' }, chance(seed)).winner === 'one').length / 1000;
+    const won = part({ sword: 'fire' }, { deadSword: true });
+    assert.ok(won > 0.7 && won < 0.86, `${strength}: ${won}`);
+    const habit = part({ sword: 'fire', habit: (me, enemy) => ((enemy.stance + 2) % 5 === me.stance ? 'clean step' : 'strong') }, { sword: 'water' });
+    assert.ok(habit < 0.52, `${strength}: ${habit}`);
   }
 });
 
