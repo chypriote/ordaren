@@ -20,6 +20,7 @@ import { takesEmpty } from '../war/others.mjs';
 import { pactsYear, plan } from '../war/pacts.mjs';
 import { carts, eaten, huntersYear } from '../animals/hunters.mjs';
 import { decides, dies, seatOfTown } from '../people/seats.mjs';
+import { wrongs } from '../people/heart.mjs';
 import { firstSecrets, secretsYear } from '../orders/secrets.mjs';
 import { firstSickness, sicknessYear } from '../customs/sickness.mjs';
 import { firstRoads } from '../orders/tolls.mjs';
@@ -234,6 +235,7 @@ export function harvest(before, seed, wars = before.wars) {
     for (const name of [attack.who, attack.land]) {
       if (attack.fallen.includes(name) && leader[name].id) {
         dies(folk, leader[name], attack.duel ? 'a duel' : 'a battle');
+        wrongs(folk, leader[name === attack.who ? attack.land : attack.who], leader[name]);
         fillSeats(folk, luck, tellFolk, mood);
       } else if (leader[name]?.id) change(folk, leader[name], 'courage', (name === attack.who) === attack.won ? 1 : -1, (name === attack.who) === attack.won ? 'Won a war' : 'Lost a war');
     }

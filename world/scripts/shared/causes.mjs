@@ -5,7 +5,7 @@
 const HARVEST = ['bad harvest', 'very bad harvest'];
 const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine'];
 // These bring two together. All other events that name two set them against each other.
-const FRIENDLY = ['shares', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'the forest opens', ...HARVEST];
+const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'the forest opens', ...HARVEST];
 // Who dies or loses the seat in each kind of event.
 const LOSES = {
   attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name]?.id),
@@ -14,7 +14,18 @@ const LOSES = {
   'nobody pays the ransom': (one) => [one.who], 'a lost heir': (one) => [one.holds], 'brigands attack a town': (one) => [one.before, one.who],
   'a monk speaks against a ruler': (one) => [one.before], rising: (one) => [one.next?.before], 'a wedding with knives': (one) => [one.before],
   'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
+  revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
 };
+// Who killed somebody in each kind of event. The children of the dead do not forget it.
+const inAFight = (one) => (one.end === 'dies' ? [one.loser === one.who ? one.holds : one.who] : []);
+const KILLS = {
+  'heirs fight': inAFight, 'the regent does not leave': inAFight, 'somebody comes back': inAFight,
+  'a murder comes out': (one) => [one.who],
+  attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name === one.who ? one.land : one.who]?.id),
+  'a murder': (one) => [one.who],
+  revenge: (one) => (one.end === 'kills' ? [one.who] : one.end === 'dies' ? [one.holds] : []),
+};
+const ofTheKiller = (one, { killed }) => killed(one.holds);
 const follows = (one, { person }) => person(one.before, 1);
 const first = (...causes) => causes.find(Boolean);
 
@@ -37,8 +48,19 @@ const CAUSES = {
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
     if (one.hungry) return last('hunger', one.land, 0);
-    return seat(one.land, 5);
+    const revenge = last('a ruler wants revenge', one.who, 5);
+    return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : seat(one.land, 5);
   },
+
+  'love against the family': (one, { against }) => against(one.land, one.other),
+  'a marriage ends': (one, { against }) => (one.why === 'the quarrel' ? against(one.land, one.other) : undefined),
+  'two houses promise their children': (one, { against }) => against(one.land, one.other),
+  'a promise is broken': (one, { last }) => last('two houses promise their children', one.land, Infinity),
+  'a marriage': (one, { last }) => (one.promised === 'peace' ? last('two houses promise their children', one.land, Infinity) : undefined),
+  'a child of the dead': ofTheKiller,
+  revenge: ofTheKiller,
+  'a ruler wants revenge': ofTheKiller,
+  'somebody forgives': ofTheKiller,
 
   'a ransom': (one, { fought }) => fought(one.land, one.other),
   'nobody pays the ransom': (one, { fought }) => fought(one.land, one.other),
@@ -213,6 +235,7 @@ function reader(food, year) {
     fought: (one, two) => newest([`fought|${pair(one, two)}`], FORGOTTEN),
     seat: (town, years) => newest([`seat|${town}`], years),
     person: (id, years) => newest([`person|${id}`], years),
+    killed: (id) => newest([`killed|${id}`], Infinity),
     region: (town) => food.lands.find(({ name }) => name === town)?.region,
   };
 }
@@ -230,6 +253,7 @@ function remember(food, event) {
   if (event.title) memory[`seat|${event.land}`] = found;
   if (event.bandits > 0) memory[`bandits|${event.region ?? 'Tranelle'}`] = found;
   for (const person of LOSES[what]?.(event) ?? []) if (person) memory[`person|${person}`] = found;
+  for (const killer of KILLS[what]?.(event) ?? []) if (killer) memory[`killed|${killer}`] = found;
 }
 
 // Rule: century 7.
