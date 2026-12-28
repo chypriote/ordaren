@@ -7,7 +7,7 @@ import { withNames } from '../people/generations.mjs';
 import { leads, overthrow } from '../people/seats.mjs';
 import { grudge, OLD_QUARREL, targets } from '../war/target.mjs';
 import { rule, war } from '../war/war.mjs';
-import { dares, today } from '../towns/state.mjs';
+import { dares, letsIn, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
 import { helpers } from '../war/others.mjs';
 import { breaks, called, fears, keepsWord } from '../war/pacts.mjs';
@@ -54,6 +54,19 @@ export function help(food, land, lands, missing, luck) {
     events.push({ what: 'shares', land: one.name, region: one.region, to: land.name, ruler: fullName(one.ruler), tons: gives });
   }
   return { arrives: missing - Math.max(0, left), events };
+}
+
+// Where the hungry go: to a near and large land that has enough food, or to Nocant, where the knights take everybody.
+// The food that people carry is for 60 days, so fewer and fewer of them go when the way is longer than this.
+const NOCANT = 20000, TOO_FAR = 2500;
+// Rule: food 12.
+export function goal(from, lands, luck) {
+  const start = from.name === 'the crevices' ? 'Nocant' : from.name;
+  const open = [...lands.filter((land) => !land.hungry && land !== from && land.region !== 'the crevices'), { name: 'Nocant', people: NOCANT }]
+    .map((land) => ({ name: land.name, people: land.people * letsIn(land), km: way(start, land.name)?.km }))
+    .filter(({ people, km }) => people && km > 0);
+  const place = luck.pick(open, ({ people, km }) => people / (km * km * km));
+  return luck.happens(less(place.km, TOO_FAR)) ? place.name : null;
 }
 
 // People who saw a death in public are afraid for some years.
