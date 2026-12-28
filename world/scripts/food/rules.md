@@ -17,3 +17,12 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
 - **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.
 - **food 15. Who can sell grain grows more of it when the price is good.** Varagne does it when bread at the Mere becomes dearer than usual. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.
+
+## What many people do
+
+- **food 16. A crowd without weapons.** Sometimes the hungry take no weapons, and only stand before the gate. The guards are people of the town. The less the town obeys, the more often they put their spears down, and the ruler gives in. When they strike, many die, and the town obeys even less.
+- **food 17. The villages follow.** A rising can spread to hungry towns near it, more often to towns that obey little.
+- **food 18. A dead leader is stronger than a living one.** When the leaders of a rising hang in public, people make a song of them. In some years after it, the town can rise again.
+- **food 19. The new rulers become as hard as the old ones.** A family that came to power by a rising fears the next one. Some years later its guards become hard, more often with a ruler of little loyalty, and the town obeys less.
+- **food 20. People look for someone to blame.** After a great sickness, a hard hunger or a lost war, neighbors can drive out or kill the people from a town that they hate. After a sickness, it is the town that gave the sickness its name. A town with little trust does it more often, and a loyal ruler stops it more often.
+
