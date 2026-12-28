@@ -13,7 +13,7 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 
 ## Words
 
-- **Hit:** The blow lands on the body or the armor. On full plate, most hits only push, tire and dent. A hit **wounds** when it finds a gap.
+- **Hit:** The blow lands on the body or the armor. On full plate, most hits only push and dent, and change nothing in the duel. A hit **wounds** when it finds a gap.
 - **Touch:** The beaten blow still arrives, with little force. It seldom wounds.
 - **Stopped:** The blow does not land. The fighter stays in the stance.
 - **Reach:** A strong blow reaches the enemy when nobody stops it. It hits, it meets another strong blow, it pushes a parry back, or it makes the enemy step away.
@@ -22,7 +22,7 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 
 | One fighter | The other one | What happens | Stances | Momentum |
 |---|---|---|---|---|
-| Quick blow | Quick blow | Mostly, the blades meet. Sometimes the faster one hits, and seldom both do | Both stay | Nobody gains |
+| Quick blow | Quick blow | Mostly, the blades meet. Sometimes one of them hits, and seldom both do | Both stay | Nobody gains |
 | Quick blow | Strong blow | The quick blow hits while the strong one still rises, and stops it | Both stay | Nobody gains |
 | Quick blow | Strong blow that beats its stance | The strong blow hits and breaks the stance. The quick one can still touch | The strong one moves on | The strong one gains 1 |
 | Quick blow | Parry | The parry stops it and answers with a hit | Both stay | The parry gains 1 |
@@ -61,8 +61,8 @@ A step takes the whole exchange. The enemy cannot stop it, so the fighter arrive
 
 | Step | Danger during the step | Momentum |
 |---|---|---|
-| Clean: into the style that beats yours | Small. Three of four strong blows miss | Lose 2, or what is left |
-| Forced: into the style that yours beats | Large. More than half of the strong blows hit | Keep it |
+| Clean: into the style that beats yours | Small. A blow or a surge wounds less than half as often as during another step | Lose 2, or what is left |
+| Forced: into the style that yours beats | Large | Keep it |
 | Forward: into the next style | As for a forced step | Keep it, gain nothing |
 | Backward: into the style before | Large, and in the next exchange the fighter cannot make a strong blow or a surge for attack | Lose 2, or what is left |
 
@@ -120,7 +120,7 @@ So against a quick blow, a normal parry is better: it does the same and gains 1.
 
 ## Signs
 
-Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The sign comes before the blow, so a fighter who sees it in time has not begun the own move yet. The quick blow and the parry of metal give no sign, so nobody can see them come.
+Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The sign comes before the blow, so a fighter who sees it in time has not begun the own move yet. Only in the stance of metal, a quick blow and a parry give no sign, so nobody can see them come.
 
 A step has a sign too, in each stance. A surge always has a sign, also in the stance of metal, because the blade starts to shine before the magic breaks out.
 
@@ -142,7 +142,7 @@ All losses of force in one exchange count together. First an own surge and a par
 Look at these points in this order:
 
 1. **Nobody can fight on without force.** Tired arms and wounds take it. If both are at the end in the same exchange, the one with less force loses. If it is the same, chance decides. A few heavy wounds take all the force at once, and then this point decides too.
-2. **A normal sword can break.** The exchange still counts. After it, most fighters give up, and the others go on with half of their force.
+2. **A normal sword can break.** The exchange still counts. After it, most fighters give up, and the others go on with half of their force. A broken sword cannot break again.
 3. **A fighter who was wounded in this exchange can give up.** The more force is lost, the more often this happens. Each fighter decides once, after the sword broke. If both want to, the one with less force does, and chance decides when it is the same.
 
 A fighter dies when a heavy wound of this exchange takes the last force, in most cases. Who ends with a light wound, or with arms that become tired after the wound, gives up. When a fighter is already without force, no sword breaks anymore.

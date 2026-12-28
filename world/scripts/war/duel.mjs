@@ -43,8 +43,8 @@ const turns = (training) => 0.85 * 0.4 ** (training / 100);
 
 const QUICK = { kind: 'quick' }, STRONG = { kind: 'strong' }, PARRY = { kind: 'parry' }, NOTHING = { kind: 'nothing' };
 // A change of stance without a blow. A clean step goes into the style that beats the old one and costs momentum, a forced one into the style that it beats.
-const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
-const FORWARD = { ...FORCED, to: 1 };
+export const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
+export const FORWARD = { ...FORCED, to: 1 };
 const surge = (move) => ({ ...move, surge: true });
 const price = ({ kind, costs = 0, surge }) => (!surge ? costs : kind === 'parry' ? DEFENSE_COSTS : SURGE_COSTS);
 
@@ -75,8 +75,13 @@ export function meets(me, mine, enemy, comes) {
   return comes.surge && enemy.own === enemy.stance && result.hurt ? { ...result, hurt: result.hurt * OWN_STANCE } : result;
 }
 
-// The quick blow and the parry of metal give no sign. A surge always gives one, because the blade starts to shine.
+// Only in the stance of metal, a quick blow and a parry give no sign. A surge always gives one, because the blade starts to shine.
 export const hides = ({ stance }, { kind, surge }) => !surge && CIRCLE[stance] === 'metal' && ['quick', 'parry'].includes(kind);
+
+// How often a fighter sees a sign. Training and cleverness help.
+export const reads = ({ cleverness, training }) => 0.03 * cleverness * (0.5 + training / 100);
+// How often a wounded fighter gives up. Each lost force counts, and courage goes on.
+export const wantsToStop = ({ who, force }) => 0.01 * (FORCE - force) * (16 - who.courage) / 4;
 
 // A normal sword can break when the blades meet with force: my strong blow or my parry against a strong blow, or my strong blow against a surge for defense.
 export const breaksIn = (mine, comes) => ['strong', 'parry'].includes(mine.kind) && (comes.kind === 'strong' || Boolean(comes.surge && mine.kind === 'strong'));
@@ -204,7 +209,7 @@ export function duel(one, two, world, toTheDeath = false) {
     return { who: { training: 40, ...who }, own: element, stays: 0, living: element >= 0, great: element >= 0 || Boolean(who.deadSword), stance: element >= 0 ? element : CIRCLE.indexOf(luck.pick(CIRCLE)), momentum: 0, force: FORCE, wounds: 0 };
   });
   const told = {};
-  const sees = ({ who }, enemy, comes) => !hides(enemy, comes) && luck.happens(0.03 * who.cleverness * (0.5 + who.training / 100));
+  const sees = ({ who }, enemy, comes) => !hides(enemy, comes) && luck.happens(reads(who));
   const ends = (loser, end) => {
     const winner = sides.find((side) => side !== loser);
     return { winner: winner.who.name, loser: loser.who.name, end: toTheDeath ? 'dies' : end, blows, lasts: lasts(blows), wounds: winner.wounds, turns: [told.surge, told.breaks].filter(Boolean) };
@@ -244,7 +249,7 @@ export function duel(one, two, world, toTheDeath = false) {
       broke.broken = true;
       broke.force = Math.ceil(broke.force / 2);
     }
-    const stop = sides.filter((side, i) => hits[i] && luck.happens(0.01 * (FORCE - side.force) * (16 - side.who.courage) / 4));
+    const stop = sides.filter((side, i) => hits[i] && luck.happens(wantsToStop(side)));
     if (stop.length && !toTheDeath) return ends(stop.length === 2 ? weaker(sides, luck) : stop[0], 'gives up');
   }
 }

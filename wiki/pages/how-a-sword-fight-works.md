@@ -30,7 +30,7 @@ Both fighters choose at the same time, so each one must guess from the stance an
 
 | You do | Against a quick blow | Against a strong blow | Against a parry |
 |---|---|---|---|
-| Quick blow | The faster one hits, or the blades meet | You hit first and stop it. If it beats your stance, it hits you | The enemy stops it and answers |
+| Quick blow | The blades meet, or a blow hits | You hit first and stop it. If it beats your stance, it hits you | The enemy stops it and answers |
 | Strong blow | You are hit before it lands. If you beat the stance, it goes through | Both are in danger. If one stance beats the other, only this blow goes through | It pushes the enemy back and carries you on. If you beat the stance, it hits. If you feed it, the enemy stops it and answers |
 | Parry | You stop it and answer | You hold it, but it pushes you back. If it beats your stance, it hits you. If it feeds your stance, you stop it and answer | Nothing happens |
 

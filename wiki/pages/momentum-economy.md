@@ -24,7 +24,7 @@ aliases: ["Momentum economy"]
 The [rules of an exchange](rules-of-an-exchange.md) tell when each of these happens.
 
 - **From 0 to 10:** Who loses more than is there has 0. At 10, nothing more is gained, until the fighter spends some on a surge.
-- **Only two things gain 1:** a strong blow that reaches the enemy or the parry of the enemy, and a [parry that answers](how-a-sword-fight-works.md). A step into the next stance without a blow gains nothing, so nobody can collect momentum with a dance alone. Five strong blows in the order of the circle are one full cycle.
+- **Only two things gain 1:** a strong blow that [reaches the enemy](rules-of-an-exchange.md#words), and a [parry that answers](how-a-sword-fight-works.md). A step into the next stance without a blow gains nothing, so nobody can collect momentum with a dance alone. Five strong blows in the order of the circle are one full cycle.
 - **Surges:** Nobody can make a surge for attack before two such blows or parries. A surge comes out of a strong blow or a parry, so it can also gain 1 in the same exchange. In the stance of the own sword, it costs the same. The [surge tables](rules-of-an-exchange.md#surges) give both totals for each case.
 - **A surge that feeds the defense:** The defender gets back the 1 that the surge for defense cost. The attacker loses 2.
 - **A surge that beats the defense:** It breaks the defense and hits. The 2 momentum are not given back, and the blow only gains its usual 1 (proposal).

@@ -8,7 +8,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
-import { breaksIn, counted, duel, hides, meets, weaker, isNew, late } from './duel.mjs';
+import { breaksIn, counted, duel, hides, meets, weaker, isNew, late, reads, wantsToStop, CLEAN, FORCED, FORWARD } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
@@ -259,6 +259,24 @@ test('war 15: how often each blow finds a gap', () => {
     [0, strong, 1, parry, 0.048], [0, attack, 0, defense, 0.2], [0, strong, 0, attack, 0.2], [0, attack, 0, attack, 0.2], [2, strong, 0, attack, 0.45],
     [0, parry, 0, attack, 0.65], [2, parry, 0, attack, 0.65], [2, defense, 0, attack, 0.45], [0, nothing, 0, strong, 0.12], [0, nothing, 0, attack, 0.65],
   ]) assert.equal(Number((meets({ stance: me }, mine, { stance: enemy }, comes).hurt ?? 0).toFixed(3)), hurt, JSON.stringify([me, mine, enemy, comes]));
+});
+
+test('war 15: how often a blow wounds a fighter who steps', () => {
+  const [quick, strong, attack] = [{ kind: 'quick' }, { kind: 'strong' }, { kind: 'strong', surge: true }];
+  for (const [step, chances] of [[CLEAN, [0.02, 0.04, 0.25]], [FORCED, [0.07, 0.09, 0.6]], [FORWARD, [0.07, 0.09, 0.6]]]) {
+    assert.deepEqual([quick, strong, attack].map((comes) => meets({ stance: 0 }, step, { stance: 0 }, comes).hurt), chances);
+  }
+});
+
+test('war 15: a move fails, a sign is seen and a wounded fighter gives up as often as the numbers say', () => {
+  const percent = (chance) => Math.round(1000 * chance) / 10;
+  const fails = (great) => [0, 20, 40, 60, 80, 100].map((training) => percent(late({ who: { training }, great, force: 10 })));
+  assert.deepEqual(fails(true), [40, 19.1, 9.1, 4.4, 2.1, 1]);
+  assert.deepEqual(fails(false), [60, 26.8, 11.9, 5.2, 2.3, 1]);
+  assert.equal(percent(reads({ cleverness: 5, training: 40 })), 13.5);
+  assert.equal(percent(reads({ cleverness: 10, training: 100 })), 45);
+  assert.equal(percent(wantsToStop({ who: { courage: 5 }, force: 6 })), 11);
+  assert.equal(percent(wantsToStop({ who: { courage: 10 }, force: 10 })), 0);
 });
 
 test('war 15: a clean step is the safest one', () => {
