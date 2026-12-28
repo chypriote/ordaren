@@ -110,8 +110,8 @@ function attack(e, from, seats, luck) {
   };
   let winner = null;
   const [leaves, there] = comesNear(ready, e.km, meetsAt(luck));
-  add(leaves, there, `${many(came)} of ${e.who}${led(e.who)} march against ${e.land}.`, { from: home, to: other, part: [0, field ? 0.5 : 1], army: came ?? 1500, of: `Army of ${e.who}`, going: field ? `going to meet ${e.land}` : `going to ${e.land}` });
-  if (field) { const n = side(first.fight, e.land)?.came; add(leaves, there, `${many(n)} of ${e.land}${led(e.land)} march against them.`, { from: other, to: home, part: [0, 0.5], army: n ?? 1500, of: `Army of ${e.land}`, going: `going to meet ${e.who}` }); }
+  add(leaves, there, `${many(came)} of ${e.who}${led(e.who)} march against ${e.land}.`, { from: home, to: other, part: [0, field ? 0.5 : 1], army: came ?? 1500, of: `Army of ${e.who}`, going: field ? `going to fight the army of ${e.land}` : `going to ${e.land}` });
+  if (field) { const n = side(first.fight, e.land)?.came; add(leaves, there, `${many(n)} of ${e.land}${led(e.land)} march against them.`, { from: other, to: home, part: [0, 0.5], army: n ?? 1500, of: `Army of ${e.land}`, going: `going to fight the army of ${e.who}` }); }
   let over = fight(there, first, field ? { between: [home, other] } : { place: other }, field ? `Battle of ${both}` : `Attack on ${e.land}`, field ? 'field' : 'walls');
   winner = first.fight?.winner ?? null;
   if (field) walksHome(e.land, over, true, other, first.fight ? size(side(first.fight, e.land).left) : 1500);

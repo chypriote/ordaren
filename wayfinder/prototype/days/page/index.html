@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 <tr><td>Who dies and who follows</td><td>The hour of the death, and the day when the next one takes the seat</td></tr>
 <tr><td>Who sends grain, and how much</td><td>The messenger who asks, and the carts on the road</td></tr></table></div>
 <p style="margin-top:12px">The days have their own chance. So more detail never changes the history.</p>
-<h2 style="margin-top:32px">What one night costs</h2><div class="fig"><div><b>64,000</b>journeys in one of our nights, twice the old guess</div><div><b>128,000</b>rows if each journey has its own row. The free limit is 100,000</div><div><b>700</b>rows if all journeys of one long day share one row</div><div><b>3.7 years</b>until one free database is full, before it was 8 months</div></div></section></main>
+<h2 style="margin-top:32px">What one night costs</h2><div class="fig"><div><b>64,000</b>journeys in one of our nights, twice the old guess</div><div><b>1</b>row for each journey, the simplest way to save them</div><div><b>0.8 GB</b>more in each of our years, measured in a local SQLite file</div></div></section></main>
 <script type="module">
 const $=id=>document.getElementById(id),D=await(await fetch('days.json')).json(),L=96,W=168,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PART=['morning','afternoon','evening','deep night'],P=Object.fromEntries(D.places.map(p=>[p[0],p]));
