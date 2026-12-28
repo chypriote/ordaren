@@ -22,14 +22,14 @@ export const SKIES={
 };
 // The dark noon: a black giant with a thin red ring. The town is silent, and almost nobody is outside.
 export const NOON={name:'Dark noon',note:'The giant is black, with a thin red ring of sunlight around it. The land is almost dark.',s:of({sun:GIANT,sunShow:1,dir:GIANT,lamps:1,crowd:.05,wind:.5,cloud:.1,moon:0,giant:1,ring:1,light:'#ff7a48',li:.55,sky:'#5b4a70',ground:'#2c1c20',hi:.42,fill:.06,fog:'#140e1c',haze:[.03,.008,.004],gain:[1.05,.94,.96],sat:1,zenith:'#05060f',horizon:'#3a1a1c',stars:1,cloudC:'#3a2430'})};
-export const PLAY=16;
+export const PLAY=11;
 // Where the sun stands next to the giant, t seconds after the start of a dark noon.
-export function sunAt(t,r){const k=[[0,r+.12],[3.5,r-.015],[12.5,-(r-.015)],[16,-(r+.12)]];for(let i=1;i<4;i++)if(t<=k[i][0]){const[a,u]=k[i-1],[b,v]=k[i];return u+(v-u)*(t-a)/(b-a)}return k[3][1]}
+export function sunAt(t,r){t*=16/PLAY;const k=[[0,r+.12],[3.5,r-.015],[12.5,-(r-.015)],[16,-(r+.12)]];for(let i=1;i<4;i++)if(t<=k[i][0]){const[a,u]=k[i-1],[b,v]=k[i];return u+(v-u)*(t-a)/(b-a)}return k[3][1]}
 const side=V(0,1,0).cross(GIANT).normalize();
 export const sunDir=off=>GIANT.clone().multiplyScalar(Math.cos(off)).addScaledVector(side,Math.sin(off));
 export function mix(a,b,k){const o={};for(const i in a){const p=a[i],q=b[i];o[i]=typeof p=='number'?p+(q-p)*k:Array.isArray(p)?p.map((v,j)=>v+(q[j]-v)*k):p.isVector3?p.clone().lerp(q,k).normalize():'#'+C(p).lerp(C(q),k).getHexString()}return o}
 
-function makeSky(){const u={zen:{value:C()},hor:{value:C()},gd:{value:GIANT},gr:{value:.17},sun:{value:V()},sunShow:{value:1},giant:{value:1},moon:{value:1},ring:{value:0},stars:{value:0},cloud:{value:0},cc:{value:C()},t:{value:0},flash:{value:0}};
+function makeSky(){const u={zen:{value:C()},hor:{value:C()},gd:{value:GIANT},gr:{value:.113},sun:{value:V()},sunShow:{value:1},giant:{value:1},moon:{value:1},ring:{value:0},stars:{value:0},cloud:{value:0},cc:{value:C()},t:{value:0},flash:{value:0}};
   const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:u,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:NOISE+`
   uniform vec3 zen,hor,gd,sun,cc;uniform float gr,sunShow,giant,moon,ring,stars,cloud,t,flash;varying vec3 v;
   void main(){vec3 d=normalize(v);float y=max(d.y,0.);vec3 c=mix(hor,zen,pow(min(1.,y*1.6),.55));
