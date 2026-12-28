@@ -6,8 +6,8 @@ What happens with wizards, schools, old books and swords, and when a huge beast 
 
 - **magic 1. Magic stays in the ground** where people cast it. It smells like a small stack of stones, and the ground loses half of it in about 300 years.
 - **magic 2. A few wizards hide,** and each one looks for a pupil. Sometimes one of them helps in front of everybody. Then the people say that they saw nothing, or somebody sells the name to the priests.
-- **magic 3. The cabal finds a wizard** from time to time. When both have the same wish, the wizard joins it. In all other cases, the wizard dies.
-- **magic 4. An open school makes the orders afraid,** because nobody needs a knight when everybody can do magic. They burn most schools. A school that lives for about 20 years is too large to burn, and then many towns have wizards. After a burned school, nobody opens a new one for about 50 years.
+- **magic 3. The cabal finds a wizard** from time to time, more often near its own priests. When both have the same wish, the wizard joins it. In all other cases, the wizard dies.
+- **magic 4. An open school makes the orders afraid,** because nobody needs a knight when everybody can do magic. They burn most schools. A school that lives for about 20 years is most often too large to burn, and then many towns have wizards. After a burned school, nobody opens a new one for about 50 years.
 - **magic 5. A student who escaped comes back** years later. The student kills the leader of the order, teaches the knights, or opens a second school.
 - **magic 6. All five flows in one fight:** this can happen only in a real fight between knights. Who does it dies, stays silent, or teaches.
 - **magic 7. An order learns the art again,** one element after the other, over generations, and can lose it again.
@@ -28,5 +28,5 @@ What happens with wizards, schools, old books and swords, and when a huge beast 
 - **magic 16. The hidden town [Grassaut](../../../wiki/pages/grassaut.md) clears its ground with salt,** so a beast comes there only in a very rare case: the person in Fincrev who buys the salt dies, nobody follows, and the two hidden paths bring too little for many years.
 - **magic 17. The leader decides:** leave the stronghold, or fight behind the walls. The order moves to its nearest other stronghold. If it has none, it ends.
 - **magic 18. It is a slow disaster.** The beast destroys one stronghold and eats the stack, and it does damage for years. An empty road stays, brigands in the ruin, and less grain at the Mere. Nobody kills it at once: the art of the five ultimates is lost, and it takes generations to learn it again.
-- **magic 19. An army can make it leave.** When a beast loses one limb, it hides for 20 to 60 years. This costs a large part of a whole army.
+- **magic 19. An army can make it leave.** When a beast loses one limb, it hides for 20 to 60 years. This costs a large part of a whole army, so after each time fewer people want to try it again.
 - **magic 20. [Domurdom](../../../wiki/pages/domurdom.md) needs no stack.** It walks to a different volcano about once in a hundred years. Lava covers fields and closes roads. After fifty years, this is the best soil of the land.

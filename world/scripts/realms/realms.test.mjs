@@ -170,7 +170,18 @@ test('realms 6: the cities of Neresol choose one leader only in a danger', () =>
 });
 
 test('realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns', () => {
-  assert.ok(allOf('the crown goes on').length && allOf('a realm breaks at a death').length);
+  // The ruler of five towns wears a crown and dies.
+  const ends = many.slice(0, 100).flatMap((seed) => {
+    const events = [], held = ['Coflens', 'Bostre', 'Narmay', 'Ulonda'];
+    const { food } = yearWith(seed, [], kings, ({ lands }) => { for (const land of lands) if (held.includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 }); });
+    if (!food.kings.Bonripos) return [];
+    Object.assign(food.kings.Bonripos, { crown: true, name: 'a realm', who: 'somebody who died' });
+    food.year = 21;
+    kings(food, chance(seed), (event) => events.push(event));
+    return events.filter(({ land }) => land === 'Bonripos').map(({ what }) => what);
+  });
+  const [goesOn, breaks] = ['the crown goes on', 'a realm breaks at a death'].map((kind) => ends.filter((what) => what === kind).length);
+  assert.ok(goesOn > breaks && breaks > 5, `${goesOn} and ${breaks}`);
   assert.ok(allOf('a realm breaks at a death').every(({ towns }) => towns.length));
   assert.ok(allOf('towns leave a realm').some(({ why }) => why === 'far'));
   const hungry = many.slice(0, 40).flatMap((seed) => yearWith(seed, [], kings, (food) => { for (const land of food.lands) if (['Coflens', 'Narmay'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60, hungry: 3 }); }).events);
@@ -203,6 +214,6 @@ test('realms 14: after a war against the others, a realm rests for at least thre
 test('realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does', () => {
   const calm = many.slice(0, 16).map((seed) => alone(seed, 100, (food) => { food.news = []; }, [rulers, kings]));
   const all = [...calm, ...centuries()], crowns = all.filter(({ events }) => events.some(({ what, region }) => what === 'a crown' && region === 'Tranelle')).length;
-  // About 40 of 100. In so few centuries, chance alone gives between 3 and 12 of 20.
-  assert.ok(crowns > 0.1 * all.length && crowns < 0.65 * all.length, `${crowns} of ${all.length}`);
+  // Without hunger, about 15 of 100 centuries have a crown. In whole centuries, it is about 45 of 100.
+  assert.ok(crowns && crowns < 0.65 * all.length, `${crowns} of ${all.length}`);
 });

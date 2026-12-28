@@ -3,6 +3,7 @@
 import { duel } from '../war/duel.mjs';
 import { feel } from '../food/hunger.mjs';
 import { age, isAlive, newPerson } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies, WEAK_YEARS } from '../people/seats.mjs';
 import { bearersOf, leaderOf, seatOfOrder } from '../orders/splits.mjs';
@@ -23,12 +24,12 @@ const stays = ({ magic }, place, much) => { magic.ground[place] = (magic.ground[
 const wizard = (food, luck, home, more = {}) => newPerson(food.folk, luck, { home, group: 'Wizards', is: 'wizard', years: Math.round(luck.near(17, 30)), cleverness: Math.round(luck.near(5, 10)), ...more });
 
 // Seven wizards hide on the first day. After the age of 30, each one looks for a pupil, but death is often faster.
-const TAKES_A_PUPIL = 0.08, HELPS = 0.004, FOUND = 0.0025, OPENS = 0.0006, RARE = 12;
+const TAKES_A_PUPIL = 0.08, HELPS = 0.004, FOUND = 0.0012, OPENS = 0.0006, RARE = 12;
 // Rules: magic 2, magic 3.
 function wizards(food, luck, tell) {
   const { folk, magic } = food;
   for (const one of all(food, 'wizard')) {
-    if (age(folk, one) > 30 && !one.pupil && luck.happens(TAKES_A_PUPIL)) one.pupil = wizard(food, luck, one.home).id;
+    if (!one.pupil && luck.happens(TAKES_A_PUPIL * more(age(folk, one), 30, 12))) one.pupil = wizard(food, luck, one.home).id;
     // Somebody needs help now, and only magic is fast enough. After that, everybody knows it.
     if (food.year >= magic.helped && luck.happens(HELPS * one.courage / 5)) {
       magic.helped = food.year + RARE;
@@ -41,9 +42,9 @@ function wizards(food, luck, tell) {
       continue;
     }
     // The cabal of priests wants to be the only group with magic.
-    const near = all(food, 'cabal').filter(({ home }) => km(home, one.home) < 1500);
-    if (near.length && !magic.open && luck.happens(FOUND * Math.sqrt(near.length))) {
-      const priest = luck.pick(near);
+    const near = ({ home }) => less(km(home, one.home), 1500, 8), cabal = all(food, 'cabal');
+    if (cabal.length && !magic.open && luck.happens(FOUND * cabal.reduce((sum, priest) => sum + near(priest), 0))) {
+      const priest = luck.pick(cabal, near);
       const joins = luck.happens((one.ambition - one.loyalty + 5) / 20);
       tell({ what: 'the cabal finds a wizard', land: one.home, who: one.id, holds: priest.id, from: priest.home, joins });
       if (joins) Object.assign(one, { is: 'cabal', home: priest.home, group: 'Cabal' });
@@ -91,7 +92,7 @@ function school(food, luck, tell) {
     Object.assign(magic, { school: null, noSchool: year + AFRAID });
     return;
   }
-  if (years < TOO_LATE) return;
+  if (!luck.happens(more(years, TOO_LATE, 20))) return;
   // Too many people can do it now, and no order can burn each town.
   magic.school = null;
   magic.open = year;
@@ -296,10 +297,10 @@ function newSword(food, luck, tell) {
     tell({ what: 'the oldest tree dies', land: 'Umbraprim' });
   }
   if (!magic.wood) {
-    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(id === LIORAME ? HER_LOVE : TALKS * Math.max(0, 7 - loyalty)));
+    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(id === LIORAME ? HER_LOVE : TALKS * 3.2 * less(loyalty, 5, 3)));
     if (!one) return;
-    const order = luck.pick(richest(food).filter(({ white }) => white >= 100), ({ coins }) => 10000 + coins);
-    if (!order) return;
+    const order = luck.pick(richest(food), ({ coins, white }) => (10000 + coins) * more(white, 100, 8));
+    if (!order || !luck.happens(more(order.white, 100, 8))) return;
     magic.wood = { order: order.name, since: year };
     return tell({ what: 'an apprentice tells', land: order.name, other: one.group, who: one.id, love: one.id === LIORAME });
   }

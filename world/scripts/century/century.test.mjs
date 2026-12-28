@@ -8,7 +8,7 @@ import { personName, placeName, withChance } from '../../../names/names.mjs';
 import { positionOf } from '../../../names/regions.mjs';
 import { chance } from '../shared/chance.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { centuries, years } from '../shared/runs.mjs';
+import { centuries, many, years } from '../shared/runs.mjs';
 import { TELLS, TOLD } from './century.mjs';
 
 test('century 1: the same seed gives the same history', () => {
@@ -54,6 +54,11 @@ test('century 5: the rolls of a subject do not depend on the rolls before', () =
   // Near names and near seeds do not give near rolls.
   const first = Array.from({ length: 4000 }, (_, i) => chance(1).at('weather', i).next());
   for (const part of [0.1, 0.5, 0.9]) assert.ok(Math.abs(first.filter((roll) => roll < part).length / 4000 - part) < 0.03);
+});
+
+test('century 5: each world has its own rolls, in each year', () => {
+  const rolls = many.slice(0, 100).flatMap((seed) => Array.from({ length: 100 }, (_, year) => chance(seed).at(year, 'war').next()));
+  assert.equal(new Set(rolls).size, rolls.length);
 });
 
 test('century 5: a different fate of some towns does not change the weather', () => {

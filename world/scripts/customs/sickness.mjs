@@ -1,5 +1,6 @@
 // Decides when a sickness comes, how it walks along the roads, and how life is after it. It comes from chance alone, or with people who travel.
 import { firstDay, rate } from '../shared/lists.mjs';
+import { less } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -24,7 +25,7 @@ function small(food, luck, tell) {
 }
 
 // It walks from inn to inn. A clever ruler closes the gate in time, but then no cart comes in either.
-const CLOSES = 0.04, BEHIND_THE_GATE = 0.15, FARTHEST = 6000;
+const CLOSES = 0.04, BEHIND_THE_GATE = 0.15, FAR = 6000;
 // Rules: customs 15, customs 16.
 export function sickness(food, region, luck, tell, brought = null) {
   const { lands, sick, year } = food;
@@ -34,10 +35,9 @@ export function sickness(food, region, luck, tell, brought = null) {
   const closed = [];
   for (const land of all) {
     const far = km(first.name, land.name);
-    if (far > FARTHEST) continue;
     const gate = land !== first && luck.happens(CLOSES * land.ruler.cleverness * Math.min(1, far / 500));
     if (gate) closed.push(land.name);
-    const dies = land.people * DIE_IN_A_REGION * luck.near(0.4, 1.6) * (gate ? BEHIND_THE_GATE : 1);
+    const dies = land.people * DIE_IN_A_REGION * less(far, FAR, 8) * luck.near(0.4, 1.6) * (gate ? BEHIND_THE_GATE : 1);
     land.people -= dies;
     dead += dies;
   }

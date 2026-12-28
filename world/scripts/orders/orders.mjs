@@ -13,7 +13,8 @@ import { fights, side } from './knights.mjs';
 import { league } from './league.mjs';
 import { CITIES, firstDay, rate } from '../shared/lists.mjs';
 import { passes } from './passes.mjs';
-import { change, isAlive, newPerson } from '../people/people.mjs';
+import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, plots, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
@@ -103,6 +104,7 @@ function count(food, luck) {
   return gives;
 }
 
+// An order seldom goes farther than this.
 const NEAR = 1000;
 const reach = (order, place) => Math.min(...order.posts.map((post) => km(post, place)));
 // Who holds the largest share of a road besides this order.
@@ -119,18 +121,23 @@ const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.hou
 
 // A small fight at a guard house, or two knights decide. The orders do not call it a war.
 const BY_DUEL = 0.4, SMALL = 0.25, EMPTY = 0.1;
+// A road is worth a fight when one guard house brings such a part of what the order pays, and when the order does not hold most of it.
+const IS_WORTH_IT = 0.03, MOST_OF_IT = 0.7;
 // Rule: orders 3.
 function takeRoad(food, order, gives, luck) {
   const { roads } = food;
-  const aims = roads.filter((part) => !part.king && (part.holds[order.name] ?? 0) < 0.7 && gives.get(part.id) * SLICE > 0.03 * order.cost && reach(order, part.from) < NEAR).map((part) => {
-    const worth = Math.sqrt(gives.get(part.id));
+  const aims = roads.filter((part) => !part.king).map((part) => {
+    const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(gives.get(part.id) * SLICE / order.cost, IS_WORTH_IT);
+    if (goes < 0.01) return null;
+    const worth = goes * Math.sqrt(gives.get(part.id));
     const holds = emptyPart(part) > EMPTY ? null : holderOf(part, order.name);
-    if (!holds) return { part, holds, wish: 1.5 * worth };
+    if (!holds) return { part, holds, goes, wish: 1.5 * worth };
     const ratio = compare(side(food, order.name, { share: SMALL }), side(food, holds, { share: SMALL }));
-    return { part, holds, wish: worth * ratio ** 2 / (1 + ratio ** 2) * (0.5 + quarrel(food, order.name, holds) / 5) };
-  });
+    return { part, holds, goes, wish: worth * ratio ** 2 / (1 + ratio ** 2) * (0.5 + quarrel(food, order.name, holds) / 5) };
+  }).filter(Boolean);
   if (!aims.length) return null;
-  const { part, holds } = luck.pick(aims, ({ wish }) => wish);
+  const { part, holds, goes } = luck.pick(aims, ({ wish }) => wish);
+  if (!luck.happens(goes)) return null;
   const event = { what: 'an order takes a road', land: order.name, other: holds, brings: gives.get(part.id), ...about(part) };
   if (!holds) {
     move(part, null, order.name);
@@ -150,20 +157,20 @@ function takeRoad(food, order, gives, luck) {
 }
 
 // Two rich orders fight in the open. The winner takes most of the best road that it can reach, and all white stones of the main stronghold.
-const HATE_FOR_A_WAR = 5, REST = 8;
+const HATE_FOR_A_WAR = 5, REST = 8, A_LARGE_ORDER = 40, DARES_A_WAR = 0.8;
 // Rule: orders 8.
 function openWar(food, order, gives, luck, tell) {
   const { roads, orders } = food;
-  const enemy = Object.values(orders.all).filter((one) => one !== order && quarrel(food, order.name, one.name) >= HATE_FOR_A_WAR && one.first > 60 && one.tired <= food.year)
+  const enemy = Object.values(orders.all).filter((one) => one !== order && quarrel(food, order.name, one.name) > 0 && one.tired <= food.year)
     .sort((one, two) => quarrel(food, order.name, two.name) - quarrel(food, order.name, one.name))[0];
-  if (!enemy) return null;
+  if (!enemy || !luck.happens(more(quarrel(food, order.name, enemy.name), HATE_FOR_A_WAR, 8) * more(enemy.first, A_LARGE_ORDER))) return null;
   const far = Math.min(2000, reach(order, seatOfOrder(food, enemy.name)));
   const [comes, waits] = [side(food, order.name, { share: 0.7, km: far / 2 }), side(food, enemy.name, { share: 0.7, km: far / 2 })];
-  if (compare(comes, waits) < 0.8) return null;
+  if (!luck.happens(more(compare(comes, waits), DARES_A_WAR, 10))) return null;
   const { won, dead } = fights(food, comes, waits, luck);
   const [winner, loser] = won ? [order, enemy] : [enemy, order];
-  const worth = (part) => gives.get(part.id) * part.holds[loser.name];
-  const [best] = roads.filter((part) => part.holds[loser.name] && reach(winner, part.from) < NEAR).sort((one, two) => worth(two) - worth(one));
+  const worth = (part) => gives.get(part.id) * part.holds[loser.name] * less(reach(winner, part.from), NEAR, 8);
+  const [best] = roads.filter((part) => part.holds[loser.name]).sort((one, two) => worth(two) - worth(one));
   if (best) for (let i = 0; i < 2 && best.holds[loser.name]; i++) move(best, loser.name, winner.name);
   winner.white += loser.white;
   loser.white = 0;
@@ -176,22 +183,26 @@ function openWar(food, order, gives, luck, tell) {
 }
 
 // The orders want land and soldiers. When one of them rules a town, the others want the same. All of them must buy their grain in the farm cities, so only a rich order with much infantry dares to attack one. It goes there with nearly everybody.
-const FARTHEST_TOWN = 1600, OPENS_THE_GATE = 0.35, DUES = 4;
-const INFANTRY = 300, DARES = 0.5, ONE_FAMILY_OPENS = 0.1;
+const FAR = 1600, TOO_LARGE = 4000, DARES = 0.9, OPENS_THE_GATE = 0.35, DUES = 4;
+const INFANTRY = 300, DARES_A_CITY = 0.5, ONE_FAMILY_OPENS = 0.1;
 const farmCities = Object.values(CITIES).flat();
 const isOrders = (food, town) => Object.values(food.orders.all).some(({ posts, towns: held }) => posts.includes(town) || held.some((one) => one.town === town));
 // Rules: orders 9, orders 10.
 function takeTown(food, order, luck, city = false) {
   const share = city ? 0.9 : 0.6;
   const seat = seatOfOrder(food, order.name);
-  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && (city ? farmCities.includes(town) : !farmCities.includes(town) && peopleOf(town) < 4000)).map((town) => {
+  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && (city ? farmCities.includes(town) : !farmCities.includes(town))).map((town) => {
     const [near] = order.posts.map((post) => ({ post, km: km(post, town) })).sort((one, two) => one.km - two.km);
-    if (!near || near.km > FARTHEST_TOWN || near.km === 0) return null;
+    if (!near?.km) return null;
+    const reaches = less(near.km, FAR, 8) * (city ? 1 : less(peopleOf(town), TOO_LARGE, 8));
+    // Nobody plans what will never happen, so the fighters are not counted.
+    if (reaches < 0.01) return null;
     const ratio = compare(side(food, order.name, { share, km: near.km, farmers: true }), defence(town, today(food)));
-    return rateAim({ town, km: near.km, ratio, hate: grudge(order.name, town), onTheWay: [] });
-  }).filter((aim) => aim?.ratio > (city ? DARES : 0.9));
+    return { ...rateAim({ town, km: near.km, ratio, hate: grudge(order.name, town), onTheWay: [] }), goes: reaches * more(ratio, city ? DARES_A_CITY : DARES, 10) };
+  }).filter(Boolean);
   if (!aims.length) return null;
-  const aim = luck.pick(aims, ({ wish }) => wish ** 2);
+  const aim = luck.pick(aims, ({ wish, goes }) => goes * wish ** 2);
+  if (!luck.happens(aim.goes)) return null;
   const opens = luck.happens(city ? ONE_FAMILY_OPENS : OPENS_THE_GATE);
   const { won, dead } = opens ? { won: true } : fights(food, side(food, order.name, { share, km: aim.km, farmers: true }), defence(aim.town, today(food)), luck);
   const event = { what: 'an order takes a town', land: order.name, other: aim.town, km: aim.km, from: seat, opens, won, dead, city };
@@ -206,7 +217,7 @@ function takeTown(food, order, luck, city = false) {
   food.orders.rulesATown = true;
   const held = { town: aim.town, dues: peopleOf(aim.town) * DUES, until: food.year + rule(aim, aim.km, luck).years + (opens ? 5 : 0), city };
   order.towns.push(held);
-  for (const { ruler, name } of food.lands) if (ruler && name !== aim.town && km(name, aim.town) < NEAR) feel(food, order.name, name, 1.5);
+  for (const { ruler, name } of food.lands) if (ruler && name !== aim.town) feel(food, order.name, name, 1.5 * less(km(name, aim.town), NEAR, 8));
   const land = food.lands.find(({ name }) => name === aim.town);
   if (land) Object.assign(land, { holder: order.name, until: held.until, obeys: opens ? 5 : 3 });
   return event;
@@ -220,8 +231,9 @@ function newWay(food, order, gives, luck) {
   const seat = seatOfOrder(food, order.name);
   const name = `the new way from ${seat}`;
   if (roads.some((part) => part.name === name)) return null;
-  const [rival] = roads.filter((part) => !part.house && !part.holds[order.name] && part.group === 'crevices' && km(seat, part.from) < NEAR).sort((one, two) => gives.get(two.id) - gives.get(one.id));
-  if (!rival) return null;
+  const near = (part) => less(km(seat, part.from), NEAR, 8), worth = (part) => gives.get(part.id) * near(part);
+  const [rival] = roads.filter((part) => !part.house && !part.holds[order.name] && part.group === 'crevices').sort((one, two) => worth(two) - worth(one));
+  if (!rival || !luck.happens(near(rival))) return null;
   order.coins -= Math.min(order.coins, NEW_WAY_COSTS);
   if (luck.happens(WAY_FAILS)) return { what: 'a new way', land: order.name, from: seat, to: rival.to, fails: true };
   const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
@@ -251,9 +263,11 @@ const SOMEBODY_SEES = 0.35;
 function breakRoad(food, order, gives, luck) {
   const { roads, orders, year } = food;
   const mine = new Set(roads.filter(({ holds }) => holds[order.name]).map(({ group }) => group));
-  const aims = roads.filter((part) => !part.house && !part.holds[order.name] && holderOf(part) && mine.has(part.group) && !isBroken(part, year) && reach(order, part.from) < NEAR);
+  const aims = roads.filter((part) => !part.house && !part.holds[order.name] && holderOf(part) && mine.has(part.group) && !isBroken(part, year));
   if (!aims.length) return null;
-  const rival = luck.pick(aims, (part) => gives.get(part.id) * (1 + quarrel(food, order.name, holderOf(part))));
+  const near = (part) => less(reach(order, part.from), NEAR, 8);
+  const rival = luck.pick(aims, (part) => near(part) * gives.get(part.id) * (1 + quarrel(food, order.name, holderOf(part))));
+  if (!luck.happens(near(rival))) return null;
   const other = holderOf(rival), road = rival.name ?? rival.road;
   // An order without coins needs more years for the repair.
   const years = orders.all[other].coins < REPAIR ? 5 : 2;
@@ -293,29 +307,30 @@ function stranger(food, order, luck) {
 // A leader who collects white stones does not sell them.
 function sellStones(food, order, luck) {
   if (order.collects && order.collects === leaderOf(food, order.name)?.id) return null;
-  const rich = Object.values(food.orders.all).filter((one) => one !== order && one.coins > 100000);
+  const rich = Object.values(food.orders.all).filter((one) => one !== order);
   const many = Math.min(100, order.white);
-  if (!rich.length || many < 50) return null;
-  const buys = luck.pick(rich);
+  const buys = many && luck.pick(rich, ({ coins }) => more(coins, RICH, 8));
+  // Nobody walks so far for a few stones.
+  if (!buys || !luck.happens(more(buys.coins, RICH, 8) * more(many, A_HEAP, 8))) return null;
   order.white -= many;
   buys.white += many;
   buys.coins -= many * STONE_IN_A_HEAP;
   order.coins += many * STONE_IN_A_HEAP;
   return { what: 'white stones are sold', land: order.name, other: buys.name, many };
 }
-const STONE_IN_A_HEAP = 150;
+const STONE_IN_A_HEAP = 150, A_HEAP = 50;
 
 // A leader wants the first new great sword in 3,600 years, and believes that only the number of white stones is missing.
 // The order pays each digger for them, until the leader dies or the cellar has no coins. When another order makes a sword, many leaders want one too.
-const WANTS_A_SWORD = 0.0025, IF_OTHERS_HAVE_ONE = 3, MOST_STONES = 300, RICH = 100000;
+const WANTS_A_SWORD = 0.0175, IF_OTHERS_HAVE_ONE = 3, MOST_STONES = 300, RICH = 100000;
 // Rule: magic 15.
 function collects(food, luck, tell) {
   for (const order of Object.values(food.orders.all)) {
     const leader = leaderOf(food, order.name);
     if (!isAlive(leader)) continue;
     if (order.collects !== leader.id) {
-      const wants = WANTS_A_SWORD * Math.max(0, leader.ambition - 4) * (food.magic?.made ? IF_OTHERS_HAVE_ONE : 1);
-      if (!order.finds || food.year < FIRST_CALM || order.coins < RICH || !luck.happens(wants)) continue;
+      const wants = WANTS_A_SWORD * wantsMore(leader) * more(order.coins, RICH, 8) * (food.magic?.made ? IF_OTHERS_HAVE_ONE : 1);
+      if (!order.finds || food.year < FIRST_CALM || !luck.happens(wants)) continue;
       order.collects = leader.id;
       tell({ what: 'an order collects white stones', land: order.name, who: leader.id });
     }
@@ -326,32 +341,34 @@ function collects(food, luck, tell) {
 }
 
 const FIRST_CALM = 7, NO_WAR_BEFORE = 12;
+// What a leader calls much money: so many times of what the order pays in a year.
+const MUCH_MONEY = 1.5, FEW_KNIGHTS = 0.65;
 // What a leader can do, with the wish for each thing. The first one that works is done.
 // Rules: orders 4, orders 7.
 function acts(food, order, gives, luck, tell) {
   const leader = leaderOf(food, order.name);
   if (!isAlive(leader) || food.year < order.tired || order.two) return;
   const { ambition, courage, loyalty, cleverness } = leader;
-  const rich = !order.poor && order.coins > 1.5 * order.cost;
+  const rich = order.poor ? 0 : more(order.coins / order.cost, MUCH_MONEY, 8);
   // A leader acts early, before the cellar is empty.
   const empty = order.coins < order.cost ? 2.5 : 1;
   // Soldiers cost coins every year, so the leader must use them soon.
-  if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.012 * Math.max(0, ambition - 3) * (order.foot ? 2 : 1))) return;
+  if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.1 * wantsMore(leader) * (order.foot ? 2 : 1))) return;
   const calm = food.year < FIRST_CALM;
   const wishes = [
-    [order.poor && order.first <= order.knights * 1.5 ? 2 : 0, () => { const up = cleverness < 5; for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
-    [calm ? 0 : courage / (order.poor ? 1.5 : 3), () => takeRoad(food, order, gives, luck)],
+    [order.poor ? 2 * less(order.first / order.knights, 1.5, 8) : 0, () => { const up = luck.happens(less(cleverness, 4.5, 8)); for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
+    [calm ? 0 : courage / (order.poor ? 1 : 2), () => takeRoad(food, order, gives, luck)],
     [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7) * (order.foot ? 3 : 1), () => takeTown(food, order, luck)],
-    [!order.poor && order.coins > order.cost && !calm && order.foot >= INFANTRY ? ambition : 0, () => takeTown(food, order, luck, true)],
+    [order.poor || calm ? 0 : ambition * more(order.coins / order.cost, 1, 8) * more(order.foot, INFANTRY, 8), () => takeTown(food, order, luck, true)],
     [calm || order.coins < (order.poor ? 3000 : NEW_WAY_COSTS) ? 0 : order.poor ? cleverness / 3 : (ambition + cleverness) / 8, () => newWay(food, order, gives, luck)],
-    [order.poor ? Math.max(0, 6 - loyalty) / 2 : 0, () => payBandits(food, order, gives)],
-    [calm ? 0 : Math.max(0, 7 - loyalty) / 3, () => breakRoad(food, order, gives, luck)],
-    [rich && !order.foot && !calm && (['Severast', 'Luctarond'].includes(order.name) || loyalty < 4) ? 3 : 0, () => footSoldiers(food, order)],
-    [rich && !order.more && loyalty < 6 ? 1 : 0, () => { order.more = true; return { what: 'the tradition is broken', land: order.name, who: leader.id }; }],
-    [rich && food.year > NO_WAR_BEFORE ? courage / 4 : 0, () => openWar(food, order, gives, luck, tell)],
-    [!calm && !order.strangers && order.knights < 0.65 * order.first ? 0.7 : 0, () => stranger(food, order, luck)],
+    [order.poor ? 2.5 * isFalse(leader) : 0, () => payBandits(food, order, gives)],
+    [calm ? 0 : 4 * isFalse(leader), () => breakRoad(food, order, gives, luck)],
+    [order.foot || calm ? 0 : 3 * rich * (['Severast', 'Luctarond'].includes(order.name) ? 1 : isFalse(leader)), () => footSoldiers(food, order)],
+    [order.more ? 0 : rich * less(loyalty, 5.5, 8), () => { order.more = true; return { what: 'the tradition is broken', land: order.name, who: leader.id }; }],
+    [food.year > NO_WAR_BEFORE ? rich * courage / 3 : 0, () => openWar(food, order, gives, luck, tell)],
+    [calm || order.strangers ? 0 : 0.7 * less(order.knights / order.first, FEW_KNIGHTS, 12), () => stranger(food, order, luck)],
     [order.poor && order.coins < order.cost ? 1.5 : 0, () => sellStones(food, order, luck)],
-  ].filter(([wish]) => wish > 0);
+  ].filter(([wish]) => wish > 0.001);
   while (wishes.length) {
     const next = luck.pick(wishes, ([wish]) => wish);
     const event = next[1]();
@@ -384,7 +401,7 @@ function heldTowns(food, luck, tell) {
   }
 }
 
-const WANTS_A_GATE = 0.004, MAYOR = 0.25, CLOSED = 0.25, GIVES_IN = 0.3, OPENS_IN_SECRET = 0.1;
+const WANTS_A_GATE = 0.012, MANY_CARTS = 100, NEAR_A_GATE = 1500, MAYOR = 0.25, CLOSED = 0.25, GIVES_IN = 0.3, OPENS_IN_SECRET = 0.1;
 // A ruler wants a part of the tolls. A mayor, who is only elected for five years, dares it less often. All orders close their roads against this ruler, as they did against the kings.
 // Rule: orders 19.
 function closedRoads(food, luck, tell) {
@@ -392,7 +409,7 @@ function closedRoads(food, luck, tell) {
   const now = orders.closed;
   if (!now) {
     if (year < NO_WAR_BEFORE || orders.league) return;
-    const land = lands.find(({ ruler, buys, sells, name, holder }) => ruler?.id && !holder && (buys > 100 || sells) && luck.happens(WANTS_A_GATE * (CITIES.Neresol.includes(name) ? MAYOR : 1) * Math.max(0, ruler.ambition - 6) * (Object.values(orders.all).some(({ posts }) => posts.some((post) => km(post, name) < 1500)) ? 1 : 0)));
+    const land = lands.find(({ ruler, buys, sells, name, holder }) => ruler?.id && !holder && (buys || sells) && luck.happens(WANTS_A_GATE * (CITIES.Neresol.includes(name) ? MAYOR : 1) * (sells ? 1 : more(buys, MANY_CARTS)) * more(ruler.ambition, 8.5, 8) * less(Math.min(...Object.values(orders.all).map((order) => reach(order, name))), NEAR_A_GATE, 8)));
     if (!land) return;
     orders.closed = { land: land.name, who: land.ruler.id, since: year };
     tell({ what: 'all roads close', land: land.name, who: land.ruler.id });

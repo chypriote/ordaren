@@ -3,6 +3,7 @@
 import { army } from '../war/army.mjs';
 import { battle, compare } from '../war/battle.mjs';
 import { fights, side } from './knights.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { firstDay, rate } from '../shared/lists.mjs';
 import { age, isAlive, newPerson } from '../people/people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
@@ -17,21 +18,21 @@ const MOVE_IN = 0.2;
 // After a fight, the gate is burned and the stores are empty, so nobody comes for some years.
 const BURNED = 20;
 // Each year more hungry people and old fighters come. The fields around a stronghold cannot feed more than the last number.
-const COME = 0.1, MOST = 1200, TOO_FEW = 30;
-const RAIDS = 0.4, FARTHEST_RAID = 1800;
+const COME = 0.1, MOST = 1200, TOO_FEW = 20;
+const RAIDS = 0.45, FAR_FOR_A_RAID = 2300;
 // The people of one village who can hold a spear.
 const VILLAGE = 80;
-const INVADES = 0.05, MANY = 250, FARTHEST_TOWN = 4700, DARES = 0.45, OPENS_THE_GATE = 0.2;
-const HUNTED = 0.006, MOST_HUNTED = 0.04, FARTHEST_HUNT = 1500, KEEPS_IT = 0.3;
+const INVADES = 0.05, MANY = 250, FAR = 4700, DARES = 0.45, OPENS_THE_GATE = 0.2;
+const HUNTED = 0.045, MANY_RAIDS = 3.5, FAR_FOR_A_HUNT = 1500, KEEPS_IT = 0.3;
 
 // Brigands have no rafts.
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
 
 // Somebody who escaped from a judge can lead them.
-const NEAR_HOME = 2500, TOO_OLD = 55;
+const FAR_FROM_HOME = 2500, OLD = 55;
 // Rule: towns 12.
 export function newChief(food, luck, place) {
-  const outlaw = Object.values(food.folk.all).find((one) => one.is === 'outlaw' && isAlive(one) && age(food.folk, one) < TOO_OLD && km(one.from, place) < NEAR_HOME);
+  const outlaw = Object.values(food.folk.all).find((one) => one.is === 'outlaw' && isAlive(one) && luck.happens(less(age(food.folk, one), OLD, 12) * less(km(one.from, place), FAR_FROM_HOME)));
   if (outlaw) return Object.assign(outlaw, { is: 'brigand', home: place, group: `the brigands of ${place}` }).id;
   return newPerson(food.folk, luck, { home: place, group: `the brigands of ${place}`, is: 'brigand', years: Math.round(luck.near(25, 45)), ambition: Math.round(luck.near(5, 10)), courage: Math.round(luck.near(6, 10)), loyalty: Math.round(luck.near(1, 5)) }).id;
 }
@@ -44,9 +45,10 @@ function band(food, nest, { share = 1, far = 0, walls = 0 } = {}) {
 
 // Rule: orders 12.
 function robs(food, nest, luck, tell) {
-  const near = food.lands.filter(({ ruler, name }) => ruler && km(nest.place, name) < FARTHEST_RAID);
-  if (!near.length || !luck.happens(RAIDS)) return;
+  const near = food.lands.filter(({ ruler, name }) => ruler && km(nest.place, name) < Infinity);
+  if (!near.length) return;
   const land = luck.pick(near, ({ name }) => 1e9 / km(nest.place, name) ** 3);
+  if (!luck.happens(RAIDS * less(km(nest.place, land.name), FAR_FOR_A_RAID, 8))) return;
   const guards = Math.round(places.find(({ place }) => place === land.name).always_ready / 2);
   const village = { ...army(land.name, 0, today(food)), fighters: { farmers: VILLAGE, soldiers: guards }, leader: null, walls: 0, bearers: [] };
   const fight = battle(band(food, nest, { share: 0.7, far: km(nest.place, land.name) }), village, luck);
@@ -68,15 +70,17 @@ function robs(food, nest, luck, tell) {
 function invades(food, nest, luck, tell) {
   const { folk } = food;
   const chief = folk.all[nest.who];
-  if (nest.many < MANY || !luck.happens(INVADES * chief.ambition)) return false;
-  const aims = food.lands.filter(({ name, region }) => ['Tranelle', 'Varagne'].includes(region) && !onWater(name) && km(nest.place, name) < FARTHEST_TOWN && seatOfTown(folk, name)).map((land) => {
+  if (!luck.happens(INVADES * chief.ambition * more(nest.many, MANY, 8))) return false;
+  const aims = food.lands.filter(({ name, region }) => ['Tranelle', 'Varagne'].includes(region) && !onWater(name) && km(nest.place, name) < Infinity && seatOfTown(folk, name)).map((land) => {
     const far = km(nest.place, land.name);
     const [comes, waits] = [band(food, nest, { far }), army(land.name, 0, today(food))];
     if (land.hungry) waits.hope = Math.max(1, waits.hope - 2);
-    return { land, comes, waits, ratio: compare(comes, waits) * (land.hungry ? 1.3 : 1) };
-  }).filter(({ ratio }) => ratio > DARES);
+    const ratio = compare(comes, waits) * (land.hungry ? 1.3 : 1);
+    return { land, comes, waits, ratio, goes: less(far, FAR, 8) * more(ratio, DARES, 10) };
+  });
   if (!aims.length) return false;
-  const { land, comes, waits } = luck.pick(aims, ({ ratio, comes: { days } }) => ratio ** 2 / Math.sqrt(days));
+  const { land, comes, waits, goes } = luck.pick(aims, (aim) => aim.goes * aim.ratio ** 2 / Math.sqrt(aim.comes.days));
+  if (!luck.happens(goes)) return false;
   const opens = luck.happens(OPENS_THE_GATE);
   const fight = opens ? null : battle(comes, waits, luck);
   const won = opens || fight.winner === nest.name;
@@ -107,10 +111,11 @@ function invades(food, nest, luck, tell) {
 // The more they rob, the sooner somebody pays an order to go there.
 // Rule: orders 14.
 function hunted(food, nest, luck, tell) {
-  if (!luck.happens(Math.min(MOST_HUNTED, HUNTED * nest.raids))) return false;
+  if (!luck.happens(HUNTED * more(nest.raids, MANY_RAIDS, 2))) return false;
   const far = ({ posts }) => Math.min(...posts.map((post) => km(post, nest.place)));
-  const [order] = Object.values(food.orders.all).filter((one) => far(one) < FARTHEST_HUNT).sort((one, two) => two.knights - one.knights);
-  if (!order) return false;
+  const near = (one) => less(far(one), FAR_FOR_A_HUNT, 8);
+  const [order] = Object.values(food.orders.all).sort((one, two) => two.knights * near(two) - one.knights * near(one));
+  if (!order || !luck.happens(near(order))) return false;
   const { won, dead } = fights(food, side(food, order.name, { share: 0.5, km: far(order) }), band(food, nest, { walls: 5 }), luck);
   nest.many -= dead[nest.name];
   const keeps = won && luck.happens(KEEPS_IT);
@@ -139,6 +144,6 @@ export function brigands(food, luck, tell) {
     if (!isAlive(folk.all[nest.who])) nest.who = newChief(food, luck, nest.place);
     const ends = hunted(food, nest, luck, tell) || invades(food, nest, luck, tell);
     if (ends) orders.burned[nest.place] = year + BURNED;
-    return !ends && nest.many >= TOO_FEW;
+    return !ends && luck.happens(more(nest.many, TOO_FEW, 8));
   });
 }

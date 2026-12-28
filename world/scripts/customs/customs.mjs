@@ -1,6 +1,7 @@
 // Decides how customs, laws and weapons change. A new way begins where an event made the old one fail, and goes from town to town along
 // the roads: rules.md . Only what stands in this list can change.
 import { change, isAlive, newPerson } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfTown } from '../people/seats.mjs';
 
@@ -13,7 +14,7 @@ const holds = ({ lands }, town) => lands.filter(({ holder }) => holder === town)
 // Rule: customs 3.
 const SPEED = { law: 0.045, weapon: 0.028, custom: 0.014 };
 // "starts" gives the towns where the old way failed since last year, and "takes" says who can copy it.
-const failed = ({ news }, what, more = () => true) => news.filter((one) => one.what === what && more(one)).map(({ land }) => land);
+const failed = ({ news }, what, also = () => true) => news.filter((one) => one.what === what && also(one)).map(({ land }) => land);
 // Rules: customs 1, customs 4, customs 5.
 export const CUSTOMS = {
   'the children divide the land': {
@@ -27,7 +28,7 @@ export const CUSTOMS = {
   },
   'the village chooses its leader': {
     kind: 'custom', region: 'Varagne', chance: 0.05,
-    starts: (food) => failed(food, 'hunger', ({ miss }) => miss > 0.15),
+    starts: (food, luck) => failed(food, 'hunger', ({ miss }) => luck.happens(more(miss, 0.15))),
     comes: (food, land) => obey(land, 1),
   },
   elections: {
@@ -39,8 +40,8 @@ export const CUSTOMS = {
   },
   'one family keeps the seat': {
     kind: 'law', region: 'Neresol', chance: 0.006,
-    starts: ({ lands }) => lands.filter(({ region, ruler, obeys }) => region === 'Neresol' && ruler?.ambition >= 8 && obeys < 6).map(({ name }) => name),
-    takes: (food, { name, ruler }) => ruler.ambition >= 8 && !food.kings[name]?.crown && seatOfTown(food.folk, name)?.how === 'election',
+    starts: ({ lands }, luck) => lands.filter(({ region, obeys }) => region === 'Neresol' && luck.happens(less(obeys, 6, 8))).map(({ name }) => name),
+    takes: (food, { name, ruler }, luck) => luck.happens(more(ruler.ambition, 7.5, 12)) && !food.kings[name]?.crown && seatOfTown(food.folk, name)?.how === 'election',
     comes(food, land) { seatOfTown(food.folk, land.name).how = 'first child'; obey(land, -1.5); },
     goes(food, land) { if (!food.kings[land.name]?.crown) seatOfTown(food.folk, land.name).how = 'election'; obey(land, 1); },
   },
@@ -51,8 +52,8 @@ export const CUSTOMS = {
   },
   'armies that fight all year': {
     kind: 'weapon', chance: 0.04,
-    starts: (food) => Object.values(food.kings).filter(({ crown, lord }) => crown || holds(food, lord) > 3).map(({ lord }) => lord),
-    takes: (food, { ruler }) => ruler.ambition > 5,
+    starts: (food, luck) => Object.values(food.kings).filter(({ crown, lord }) => crown || luck.happens(more(holds(food, lord), 3.5, 8))).map(({ lord }) => lord),
+    takes: (food, { ruler }, luck) => luck.happens(more(ruler.ambition, 5.5, 8)),
   },
   'long spears in close rows': {
     kind: 'weapon', chance: 0.05,
@@ -83,11 +84,11 @@ function spreads(food, luck, tell) {
   for (const [what, custom] of Object.entries(CUSTOMS)) {
     const own = lands.filter(({ region, ruler }) => ruler?.id && (!custom.region || region === custom.region));
     const towns = customs.has[what] ?? {};
-    const can = (land) => !towns[land.name] && (custom.takes?.(food, land) ?? true);
+    const can = (land) => !towns[land.name] && (custom.takes?.(food, land, luck) ?? true);
     const old = Object.keys(towns);
     const comes = (land) => { towns[land.name] = year; customs.has[what] = towns; custom.comes?.(food, land); };
     if (!old.length) {
-      const names = custom.starts(food);
+      const names = custom.starts(food, luck);
       const first = own.find((land) => names.includes(land.name) && can(land) && luck.happens(custom.chance));
       if (!first) continue;
       comes(first);
@@ -120,13 +121,13 @@ function spreads(food, luck, tell) {
 }
 
 // War prisoners always do the hard work. Only the hunt for the Sorenai can end, and hungry cities bring it back.
-const REVOLT = 0.004, CLOSED = 0.003, KILLS_IT = 0.35, BACK = 0.05;
+const REVOLT = 0.004, CLOSED = 0.005, KILLS_IT = 0.35, BACK = 0.05;
 // Rule: customs 6.
 function hunts(food, luck, tell) {
   const { customs, mines, orders, news, year } = food;
   const { hunts: state } = customs;
   if (state.end) {
-    const hungry = news.filter(({ what, region, miss }) => what === 'hunger' && region === 'Varagne' && miss > 0.1).length;
+    const hungry = news.filter(({ what, region }) => what === 'hunger' && region === 'Varagne').reduce((all, { miss }) => all + more(miss, 0.1), 0);
     if (!hungry || !luck.happens(BACK * Math.min(3, hungry))) return;
     Object.assign(mines, { caught: state.before / 2 });
     tell({ what: 'the slave hunts come back', land: 'Luscet', years: year - state.end });
@@ -145,7 +146,7 @@ function hunts(food, luck, tell) {
     tell({ what: 'a revolt in the crevices', land: 'the crevices', dead, falls });
     return;
   }
-  const order = Object.values(orders.all).find((one) => { const leader = food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${one.name}`)?.holder]; return leader?.loyalty >= 7 && luck.happens(CLOSED); });
+  const order = Object.values(orders.all).find((one) => { const leader = food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${one.name}`)?.holder]; return leader && luck.happens(CLOSED * more(leader.loyalty, 7, 8)); });
   if (!order) return;
   Object.assign(state, { end: year, before: mines.caught });
   mines.caught = 0;
