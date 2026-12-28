@@ -86,3 +86,17 @@ A wall is expensive. So it shows who pays for it, and what people fear.
 | Bank of earth with a fence | Tagnova, Vassarn, Ulonda, Rialta, Bangald, Vetroner | They are young, small or far from the wars, and wood is near or somebody else protects them |
 | Open | [Valmor](valmor.md), Vorbort, Attenport, Tabui, Centelay, Cantermon, Quires, Ridouce, Vannot, Vosperse, Bomola, Fierpel, Ovarim, Piassut, [Grassaut](grassaut.md) | Nobody pays for a wall. Valmor has wet ground, Fierpel pays bandits, and everybody needs Ovarim and Piassut. The traders of Vorbort trust the thick walls of their stores |
 | The water | Lumera, Madrel, Porzate | Nobody crosses the mud without the rafts of the people who live there |
+
+**What the wall is made of.** In Varagne, a city wall is of pressed earth on a foot of stone. In Neresol, it is of lava stone.
+
+**Where the land is the wall.** People do not pay for a wall where a cliff or the water does its work. The wall ends at the cliff, goes over its edge or goes down into the water, and leaves no gap.
+
+| City | Where it has no wall |
+| --- | --- |
+| [Luscet](luscet.md) | Along the cliffs at the road from the crevices |
+| [Maigel](maigel.md) | Along the cliff with the stores |
+| [Ruvalda](ruvalda.md) | Along the high bank above the lake. The houses go up to the edge |
+| [Solvano](solvano.md) | Along the lake and the small river |
+| [Labrig](labrig.md) | Along the bay |
+
+**Both shores.** A city at a river builds on both shores where war is rare, because it wants to control the river. The part on the other shore often has no wall. [Coflens](coflens.md) and [Foscar](foscar.md) stay on one shore, because their wars come over the river. Ruvalda does too, because the other shore is under water in each melt season.

@@ -4,7 +4,7 @@
 //   node world/scripts/war/war.mjs Lirost 40   the same, from another seed on
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { army, arrives, defence, part, protectorOf, pullers, size } from './army.mjs';
+import { army, arrives, defence, join, part, protectorOf, pullers, size } from './army.mjs';
 import { battle, compare } from './battle.mjs';
 import { challenge } from './challenge.mjs';
 import { chance } from '../shared/chance.mjs';
@@ -20,14 +20,22 @@ const STORMS = 1.05;
 const YEARS = 100;
 const HUNGRY_DAYS = 40;
 
-// With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year.
-// Rule: war 10.
-export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, leaders = {} } = {}) {
-  const led = (side) => (leaders[side.name] ? { ...side, leader: leaders[side.name] } : side);
-  const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
-  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds)), weak(defence(aim.town)), aim.town, aim.km, luck) };
+// When the fighters of a town are away, only the guards and the old people stand on the walls.
+const STAY = 0.25;
+const leaves = (side) => ({ ...side, fighters: { ...part(side.fighters, STAY), soldiers: side.fighters.soldiers } });
 
-  const [comes, waits] = [led(army(who, aim.km)), weak(army(aim.town, aim.km))];
+// With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year,
+// and "helps" the armies of others who stand with a side.
+// Rule: war 10.
+export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, empty = false, leaders = {}, helps = {} } = {}) {
+  const led = (side) => {
+    const all = helps[side.name] ? { ...join(side.name, [side, ...helps[side.name]]), leader: side.leader } : side;
+    return leaders[side.name] ? { ...all, leader: leaders[side.name] } : all;
+  };
+  const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
+  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(empty ? leaves(defence(aim.town, now)) : defence(aim.town, now)), aim.town, aim.km, luck) };
+
+  const [comes, waits] = [led(army(who, aim.km, now)), weak(army(aim.town, aim.km, now))];
   const duel = challenge(comes, waits, luck);
   if (duel?.kept) return { aim, how: 'duel', duel, villages: VILLAGES, won: duel.winner === who };
   const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
@@ -38,7 +46,7 @@ export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slic
 
   // On the longer way, more people must pull carts. The guards wait there, with everybody who ran home.
   const [winner, loser] = [who, aim.town].map((name) => fight.sides.find((side) => side.name === name).left);
-  const guards = army(aim.town, 0);
+  const guards = army(aim.town, 0, now);
   const share = (1 - pullers(2 * comes.days)) / (1 - pullers(comes.days));
   const goesOn = { ...winner, days: 2 * comes.days, fighters: part(winner.fighters, share) };
   const behindWalls = { ...loser, days: 0, carts: 0, walls: guards.walls, fighters: { ...loser.fighters, soldiers: guards.fighters.soldiers } };

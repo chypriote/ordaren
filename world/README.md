@@ -31,7 +31,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Magic](scripts/magic/rules.md) | Wizards, schools, great swords and huge beasts |
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
 | [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
-| [Towns](scripts/towns/rules.md) | What a town looks like when it changes |
+| [Towns](scripts/towns/rules.md) | What a town looks like when it changes, how its people are today, and how a judge decides |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
 **No rule lives without a script.** Each rule has a number, such as `war 3`. Above the function that does it stands `// Rule: war 3.`, and the name of its test begins with `war 3:`. So a failed test says which rule the scripts break.
@@ -41,7 +41,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node --test "world/scripts/**/*.test.mjs"     all tests, in about two minutes
+node --test "world/scripts/**/*.test.mjs"     all tests, in about four minutes
 node --test world/scripts/war/war.test.mjs    the tests of one subject
 ```
 
@@ -68,6 +68,7 @@ Each script decides one thing.
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `war/siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `war/prisoners.mjs` | What happens with the people whom the winner catches: a ransom, the way home, or the mines |
+| `war/others.mjs` | What the other towns do while two of them fight: who helps a side, and who takes a town whose fighters are away |
 | `war/war.mjs` | One war from the start to the end, with the scripts above |
 | `realms/hold.mjs` | If a town that was taken still obeys, year by year |
 | `realms/coalition.mjs` | Which lords stand together against a ruler, and with how many people |
@@ -86,6 +87,8 @@ Each script decides one thing.
 | `customs/sickness.mjs` | When a sickness comes, how it goes from town to town, and how life is after it |
 | `customs/customs.mjs` | Where a new custom, law or weapon begins, which town takes it next, and when the slave hunts end |
 | `animals/hunters.mjs` | When people kill the prey of the Levren, how many carts stay away, and how much grain the Pascol eats |
+| `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
+| `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | Chance from a seed. The same seed always gives the same history |

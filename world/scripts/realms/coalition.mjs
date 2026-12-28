@@ -9,22 +9,22 @@ import { grudge } from '../war/target.mjs';
 const STAYS_AT_HOME = 0.25;
 
 // The will of one lord to fight with the others, from 0 to 1. It gets lower with each war, won or lost, with the years, and with
-// the way from home. A lord who hates the ruler comes more willingly. "danger" means that the ruler stands at the own border.
+// the way from home. A lord who hates the ruler comes more willingly, and one who trusts the neighbors too. "danger" means that the ruler stands at the own border.
 // Rule: realms 15.
-export function will({ wars, years, km, hate, danger }) {
-  const first = Math.min(1, 0.6 + hate * 0.04 + (danger ? 0.2 : 0));
+export function will({ wars, years, km, hate, danger, trust = 5 }) {
+  const first = Math.min(1, 0.6 + hate * 0.04 + (danger ? 0.2 : 0) + (trust - 5) * 0.03);
   return first * 0.75 ** wars * 0.97 ** years / (1 + km / 6000);
 }
 
 // "where" is the place of the battle: a town that they free, or later the capital.
-export function coalition(lords, ruler, where, { wars = 0, years = 0, hates = (lord) => grudge(lord, ruler) } = {}) {
+export function coalition(lords, ruler, where, { wars = 0, years = 0, hates = (lord) => grudge(lord, ruler), now = {} } = {}) {
   const members = lords.map((lord) => {
     const km = distance(lord, where);
-    const wants = will({ wars, years, km, hate: hates(lord), danger: distance(lord, ruler) < 1500 });
+    const wants = will({ wars, years, km, hate: hates(lord), danger: distance(lord, ruler) < 1500, trust: now[lord]?.trust });
     return { lord, km, will: +wants.toFixed(3), comes: wants >= STAYS_AT_HOME };
   });
   const armies = members.filter(({ comes }) => comes).map(({ lord, km, will: share }) => {
-    const whole = arrives(lord, where, km);
+    const whole = arrives(lord, where, km, [], now);
     return { ...whole, fighters: part(whole.fighters, share) };
   });
   return { members, army: armies.length ? join('the coalition', armies) : null };

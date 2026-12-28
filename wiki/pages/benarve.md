@@ -15,4 +15,4 @@ aliases: ["Benarve"]
 
 *Coat of arms*
 
-Farm city, 76° W, 19° N. *Farming and trade.* The first settlers who crossed the crevices to the west found black soil and springs here. People farm, press oil and trade. Caravans to the [Mere](the-mere.md) start here. They wait in the [caravan yard](buildings-and-walls-of-the-towns.md#work-and-water) until enough people are there. Name: from “Ben arrivati”, then Benarvat: well arrived, said by the first families after the crevices. Key: `Bonavo`.
+Farm city, 76° W, 19° N. *Farming and trade.* The first settlers who crossed the crevices to the west found black soil and springs here. The oldest streets go around three springs. People farm, press oil and trade. Caravans to the [Mere](the-mere.md) start here. They wait in the [caravan yard](buildings-and-walls-of-the-towns.md#work-and-water) until enough people are there. Name: from “Ben arrivati”, then Benarvat: well arrived, said by the first families after the crevices. Key: `Bonavo`.

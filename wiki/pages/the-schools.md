@@ -9,7 +9,7 @@ aliases: ["The schools", "Borlesan", "Lesigna", "Dulsaran", "Losferd", "Turlezon
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-- Wizards founded them long ago. There are five branches, one for each element, and many schools of each branch all over the world, also in the west. Long ago, each branch taught only its own style of magic and sword. Today all teach every style. The priests do not know what their traditions are for.
+- Wizards founded them long ago. There are five branches, one for each element, and many schools of each branch all over the world, also in the west. Each city of the Ondavan has a school. Long ago, each branch taught only its own style of magic and sword. Today all teach every style. The priests do not know what their traditions are for.
 - They have little political power, but they control books and education. A cabal of priests uses this to try to shape the world. Most people cannot read, so they do not know the history.
 - Children start at a school at about 10 years. A person who attends a school and follows its traditions builds affinity. The orders pay the schools with stones for the altars.
 - The priests of the schools changed the names of the two heroes who were not [Ondavan](ondavan.md). [Severast](severast.md) and [Nagarast](nagarast.md) each say that they are the true heir, and the schools do not judge between them. This quarrel does not change politics.

@@ -66,13 +66,13 @@ The palace of Estevar and of all the kings after him stands here, in a valley be
 
 ![The arms of Luscet](../pictures/06-the-places/luscet.webp "right small")
 
-The city at the north door of the crevices, next to the last good soil. The road comes out between two cliffs, through one gate with a heavy bar. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
+The city at the north door of the crevices, next to the last good soil. The road comes out between two cliffs, through one gate with a heavy bar, and the cliffs are the wall of the city. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
 
 ### Maigel
 
 ![The arms of Maigel](../pictures/06-the-places/maigel.webp "left small")
 
-A river cut a deep valley, and the city lies at the bottom of it. The wind stays above, so the winter is mild. From the edge, you look down on the roofs. The people keep the harvest in the dry rock. You see rows of small doors high in the cliff, with ladders.
+A river cut a deep valley, and the city lies on the foot of both slopes, around its fields. The wind stays above, so the winter is mild. From the edge, you look down on the roofs. The people keep the harvest in the dry rock. You see rows of small doors high in the cliff, with ladders.
 
 ### Centelay
 
@@ -92,13 +92,13 @@ A lost town at the edge of the crevices, in the north. A whole river falls there
 
 ![The arms of Solvano](../pictures/06-the-places/solvano.webp "right small")
 
-The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. The boats go in under a long roof on stone arches that stand in the lake, and the grain stays dry. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
+The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. A small river ends in the lake beside the city and turns its mills. The city has grown over it, and has no wall on this side. The boats go in under a long roof on stone arches that stand in the lake, and the grain stays dry. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
 
 ### Durrive
 
 ![The arms of Durrive](../pictures/drawings/durrive-arms.webp "left small")
 
-Two rivers come close together here, and the city lies between them. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
+Two rivers come close together here, and the city lies between them and over both. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
 
 ### Labrig
 

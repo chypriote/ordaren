@@ -31,6 +31,7 @@ export function trainingOf(one, age) {
   const { cleverness } = one;
   // Each land has teachers, but only the orders fight with living swords and against them. A school has its teachers in its points.
   const teacher = one.teacher !== undefined ? one.teacher : one.sword ? null : OLD_KNIGHT;
+  // Only a sword bearer of an order has a teacher of the own (people.mjs).
   const knows = one.teacher ? 1 : KNOWS_NO_LIVING_SWORD;
   const learns = (now, points) => now + points * (0.75 + 0.05 * cleverness) * (1 - now / 100);
   let now = 0, best = 0;

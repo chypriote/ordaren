@@ -110,4 +110,6 @@ Version 25 (2026-12-27): the shields one zoom step earlier. No data changes. The
 
 Version 26 (2026-12-27): two hidden paths from Grassaut, to Permol and to Luscet. Run `python3 v26.py` once on the files of version 22, because versions 23 to 25 change no data. roads26.json holds the lines. The path to Luscet stays 50 km away from the miner camps. North of the last camp, it crosses the footpath of the miners. `check.py paths` reports this crossing, and it is on purpose.
 
+Version 27 (2026-12-27): a small river at Solvano, 125 km long. Run `python3 v27.py` once on the files of version 26. WAY in the script holds the line. It starts in the wooded hills in the south-east, and the ground falls along it to the lake. It gives water to the farm village at 155.2° W, 0.5° N, which was 95 km from a river. It changes only rivers.json and the pictures in `page/t`.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

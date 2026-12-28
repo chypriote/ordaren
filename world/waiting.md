@@ -4,20 +4,7 @@
 
 ## People and places
 
-- **Others take what stands empty** while the neighbors fight, or take a side because of an old quarrel. Today, only who promised to protect a town comes.
-- **A judgement** starts from [an example](../wiki/pages/crime-and-punishment.md), because no land has a written law. Then three things change it: what the judge needs that day, how rich or known the person is, and chance. When a rich person goes free or a poor one hangs, loyalty to the ruler falls. A death in public makes people afraid, or it starts the next revolt. A person who escapes or is banished becomes a bandit or a hired fighter, or starts a new life far away.
-- **The state of a place.** Seven stats from 1 to 10 show the state of the people today, and events move them. They are never a fixed habit, because no town and no order has a type of character. Today, only the loyalty changes. The others stay as on the first day.
-
-| Stat | Goes up | Goes down | What it changes |
-| --- | --- | --- | --- |
-| Trust in neighbors | Help, trade, a shared enemy | A stolen field, a betrayal | Alliances, or the next quarrel |
-| Welcome to strangers | Good trade, long peace | Bandits, slave hunters, too many people who flee | If caravans, refugees and clans can stay |
-| Defense | They build | A siege, years without repair | How hard the place is to take |
-| War training | Each war | A long peace | How well they fight |
-| Fame | A victory, a great sword | A lost war, a broken promise | Who joins them, who dares to attack |
-| Loyalty to their ruler | Full stores, a fair peace | Hunger, dead farmers, a bad heir | Revolts, or a place that changes sides |
-| Hope | Good harvests, peace | Hunger, war, a beast | If people stay, leave or become bandits |
-
+- **The state of an order.** The seven stats of a town change with its events. The stats of an order stay as on the first day.
 - **Acts of a person.** The scripts let people marry, have children, duel, fight for a seat or give it up, murder, uncover secrets, and lead wars, orders and leagues. These acts still wait:
 
 | Part of life | Acts |
@@ -37,6 +24,14 @@
 - **Wood.** Olmiri take arms against cutters, dukes fight for the last roots, and stilts fall. It gets better when the cutters go to a different edge of the forest.
 - **A change of prices.** A war against the one who makes the price, a coin that nobody trusts, or a trading house that falls. It ends when the price falls, or when somebody else makes it.
 - **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
+
+## Days, hours and roads
+
+The scripts decide a whole year. A second script will give each event its days, its hours and its road, and never change what the others decide. Its choices come from [the test of one week](https://github.com/chypriote/ordaren/issues/174).
+
+- **Travel.** People walk and rest as on [the roads](../wiki/pages/the-roads.md). Rafts on the Mere leave at high water, by day or by night. On the near face, no caravan leaves at the dark noon. Caravans to a closed town wait until the army goes.
+- **An army on its way.** The villages need 5 to 20 days to gather. In most cases, the army comes near late in the day, camps, and fights at the next dawn. In about one of five cases, the two sides meet by surprise in the morning. The beaten army goes home at once. The winner buries the dead and leaves the next morning.
+- **Long events.** An event that is not finished at the end of a half year goes on into the next one. The script saves a half year only when it is complete.
 
 ## How a century looks
 
