@@ -1,4 +1,4 @@
-// PROTOTYPE, throwaway. The regular swords that Nico picked from the drawings, as 3D models.
+// The regular swords (not great swords): a long sword, a court sword and two wooden practice swords.
 // Numbers are millimeters; meshes are in meters. The top of the grip is at 0, the blade goes up (+y),
 // x is the edge, z is the flat. Only plain materials, so that a .glb file holds the whole look.
 import * as T from 'three';
@@ -78,7 +78,7 @@ function outline(steps) {
   return s;
 }
 
-// The bent guard of drawing B: two arms that turn down toward the hand.
+// The bent guard: two arms that turn down toward the hand.
 const bentGuard = () => slab(outline([
   ['moveTo', -24, 14], ['lineTo', 24, 14], ['bezierCurveTo', 70, 10, 105, -8, 122, -40], ['lineTo', 104, -48],
   ['bezierCurveTo', 82, -20, 55, -12, 22, -14], ['lineTo', -22, -14], ['bezierCurveTo', -55, -12, -82, -20, -104, -48],
@@ -117,7 +117,7 @@ function sword(name, parts) {
   return group;
 }
 
-// Mix of A and B: the wide blade and bent guard of B, the fuller and round pommel of A.
+// A wide blade and a bent guard, with a fuller and a round pommel.
 function long() {
   const g = grip(240, 19, 2.4, 15), p = disc(-272, 34, 28);
   return sword('long-sword', [
@@ -127,7 +127,7 @@ function long() {
   ]);
 }
 
-// Drawing D.
+// A straight cross for one hand, used with a shield.
 function court() {
   const g = grip(118, 18, 2.4, 8), p = disc(-150, 36, 28);
   return sword('court-sword', [
@@ -137,7 +137,7 @@ function court() {
   ]);
 }
 
-// Drawings G and H.
+// Wood and rope, no metal.
 function wooden(name, length, width, hilt, guard) {
   const g = grip(hilt, 17, 3.4, Math.round(hilt / 14));
   return sword(name, [
