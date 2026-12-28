@@ -109,3 +109,4 @@ export const east = [['oven', 'Village oven, Neresol', [
   v('Three vaults beside each other', '20 × 12 m, 4 m deep', 'For a small city, where several clans share one water. Pillars of salt carry three vaults.', tankThree, 46, .35, { g: '#d3c8ba', y: 5, pol: 1.16 }),
   v('In the lava tube', '25 m long, 8 m wide', 'At an old volcano, such as Nunosemi. Lava left an empty tube, and a wall of salt closes it. The water comes down from the crater.', tankTube, 50, .35, { g: '#c9bcae', y: 6, pol: 1.2 }),
   v('Small tank of a poor village', '4.6 m wide, 2.2 m deep', 'The clan shows it to strangers. Slave hunters see little water and some old people, and believe that this is all.', tankPoor, 34, .35, { g: '#d3c8ba', y: 3.6, pol: 1.14 })]]];
+export { step, long, porch, smoke, seats, arcs, tankThree };

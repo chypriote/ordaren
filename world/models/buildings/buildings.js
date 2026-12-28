@@ -107,23 +107,6 @@ function stronghold() {
   for (const [x, a] of [[-14, -P], [-21, -P], [-29, -P], [13, P], [30, P]]) { cart(x, x < 0 ? -.4 : .6, a, land(x, 0) + .1); person(x + (a < 0 ? -2.8 : 2.8), x < 0 ? -.4 : .6, '#7d6a3a', land(x, 0) + .1) } for (const [x, z] of [[-8.6, 3], [-8.6, -3], [9, -4.6], [59.4, 3], [59.4, -3], [42, 4]]) person(x, z, '#7a2413', 0, null, 1.8); box(1.8, .9, .9, wood, 10, 0, -6);
 }
 
-function hall() {
-  // front of grey stone, higher and wider than the house behind it
-  const z0 = 15, H = 17.5; box(14, 9, 30, brick); gable(14, 30, 6, reed, brick, 0, 9, 0, .5);
-  box(19, H, 1.8, cut, 0, 0, z0 + .5); box(20.4, .9, 3, grey, 0, H, z0 + .7); box(19.6, .5, 2.4, cut, 0, H - .5, z0 + .6); box(19, 1.6, 2.6, greyD, 0, 0, z0 + .6);
-  for (const x of [-8.7, -5.4, 5.4, 8.7]) { tube(.75, .9, H - 1.6, grey, x, 1.6, z0 + 2, 14); box(2, .6, 1.8, cut, x, H - 1.1, z0 + 2) }
-  gate(0, 1.2, z0 + 1.46, 0, 3.8, 6.6, wood); arch(2.1, .3, grey, 0, 5.9, z0 + 1.5); for (const s of [-1, 1]) box(.6, 4.7, .5, grey, s * 2.1, 1.2, z0 + 1.6);
-  // the sign of the order, larger than the door: the left half of a star
-  on(1.6, 12.4, z0 + 1.45, 0, () => { box(.3, 7, .2, grey, .15, -3.5); for (const [a, b, c] of [[90, 120, 150], [150, 180, 210], [210, 240, 270]]) { const q = (t, l) => [Math.cos(t * Math.PI / 180) * l, Math.sin(t * Math.PI / 180) * l, .06]; for (const [m, e] of [[a, b], [c, b]]) tri([[0, 0, .06], q(m, 1.5), q(e, 3.6)], C('#d3a866')) } });
-  for (const s of [-1, 1]) banner(s * 7.05, 14.6, z0 + 1.6, 0, 1.7, 8, '#a11d22', '#d3a866');
-  for (let i = 0; i < 6; i++) box(13 - i * .9, .2, 5 - i * .75, cut, 0, i * .2, z0 + 1.2 + (5 - i * .75) / 2);
-  for (const s of [-1, 1]) banner(s * 5.9, 10.4, z0 + 1.4, 0, 1.9, 5.4, '#a11d22', '#d3a866');
-  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { box(.8, 8, .9, brick2, s * 7.2, 0, -13 + i * 5); if (s < 0 || i > 3 || 1) slit(s * 7.02, 5.6, -10.6 + i * 4.6, P, 1, 2.4) }
-  // the wing where the knights live
-  box(5, 2.6, 20, brick2, 9.6, 0, -4.4); shed(7, 5, 12.5, 2.5, -14.6, 5.8, reed2); quad([[7, 2.6, 5.6], [12.1, 2.6, 5.6], [7, 4.9, 5.6], [7, 4.9, 5.6]], brick2); quad([[7, 2.6, -14.4], [12.1, 2.6, -14.4], [7, 4.9, -14.4], [7, 4.9, -14.4]], brick2); for (let i = 0; i < 5; i++) win(12.12, 1.5, -12.6 + i * 4, P); door(12.12, -2.6, P); chimney(9.2, -14.8, 6.6);
-  box(9, .08, 18, sand, 17, 0, -4.6); for (let i = 0; i <= 9; i++) { rod([21.6, 0, -13.6 + i * 2], [21.6, 1.3, -13.6 + i * 2], .08, beam) } for (const y of [.6, 1.2]) rod([21.6, y, -13.6], [21.6, y, 4.4], .06, beam); for (const q of [-9, -5]) { rod([18.5, 0, q], [18.5, 1.9, q], .14, beam); on(18.5, 1.35, q, -P, () => { disc(.45, wood, 0, 0, .16); disc(.45, wood, 0, 0, .1) }) }
-  person(16, -7, '#a11d22', 0, null, 1.8); person(16, -3.6, '#a11d22', 0, null, 1.8); person(-1.6, 24); person(.2, 25, '#4f5d3a'); person(2, 24.4, '#7d6a3a'); cart(6, 25, 1.3); box(60, .06, 9, road, 0, 0, 26);
-}
 
 // where the owner's place stands: x, z, turn, side of its door
 const OWN = { back: [6.4, -7.4, 0, -1], mid: [1, -7.4, 0, -1], end: [12.9, -.4, -P, 1], front: [6.4, 7.4, Math.PI, 1] };
@@ -182,4 +165,4 @@ function school() {
 }
 const tubeStone = c => { tube(.02, .15, .5, C(c), 0, 0, 0, 5) };
 
-export { grey, cut, greyD, slab, brick, brick2, reed, reed2, sand, road, wood, beam, dark, rock, clay, wet, gate, slit, teeth, cart, well, chimney, banner, house, castle, stronghold, hall, inn, own, roadside, street, kiln, school, eye, fire, ground, mountain, climb, rows, steps, valley, guardHouse, stable, bedHouse, armory, ceremonial, councilHouse, highTower, tubeStone };
+export { grey, cut, greyD, slab, brick, brick2, reed, reed2, sand, road, wood, beam, dark, rock, clay, wet, gate, slit, teeth, cart, well, chimney, banner, house, castle, stronghold, inn, own, roadside, street, kiln, school, eye, fire, ground, mountain, climb, rows, steps, valley, guardHouse, stable, bedHouse, armory, ceremonial, councilHouse, highTower, tubeStone };

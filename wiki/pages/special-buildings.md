@@ -55,11 +55,11 @@ All eight have the same rooms.
 
 ## Hall of an order in a town
 
-A big, empty, vain hall for audiences, with small living quarters on the side. It is one room of 30 × 14 m, 12 m high, with a door of 5 m and wide steps. At the far end is a high seat with the arms of the order above it, and nothing else. Only the front is of grey stone, and it is higher than the house. The rest is what the town builds with. On one long side, a low wing of 20 × 5 m has the kitchen, the beds and a small training yard.
+A big, empty, vain hall for audiences, with small living quarters on the side. It is one room of 30 × 13 m with walls of 10 m, all of cut stone. At the far end is a high seat with the arms of the order above it, and nothing else. The gate is only 2.6 m wide, because the hall stands in a street of small houses. The front has four pillars or one large arch. On one long side, a low house of 18 × 5 m has the kitchen and the beds. It is of the same material as the other houses of the town.
 
-Traders choose the order that they pay by what they see. So the order spends its money on the front, and the knights sleep in small rooms.
+Traders choose the order that they pay by what they see. So the order spends its money on the hall, and the knights sleep in small rooms.
 
-The front has four tall pillars or one very large arch. A hall from better times shows it: a pillar is broken, or a wing has no roof.
+**A poor order** sells the stones of its hall, because cut stone is worth money in the towns. It fills the holes with brick, clay and reed. So everybody sees how the order is doing.
 
 **Where.** Halls stand only in towns of Tranelle, on the side of the [Mere](the-mere.md), where the roads from the strongholds arrive. A hall has no wall and no tower, and the duke or the count permits it.
 
