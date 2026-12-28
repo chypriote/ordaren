@@ -21,6 +21,7 @@ def patch(old, new):
 patch("vw=innerWidth;vh=innerHeight;", "vw=gc.clientWidth;vh=gc.clientHeight;")
 # layers of the living world, under and over the map
 patch(" // the border between the near face and the far face\n", " LIVE.under(cx);\n")
+patch("box.push(b);had.push(a);hits.push([b,{l}])", "if(l.w==2)LIVE.region(cx,l.n,b);box.push(b);had.push(a);hits.push([b,{l}])")
 patch(" // scale and position\n", " LIVE.over(cx,hits);\n")
 patch("function show(o,go){pin=null;panel();", "function show(o,go){pin=null;panel();if(LIVE.show(o,go))return;")
 patch("get c(){return[cam.x/D,cam.y/D,cam.s]}};", "get c(){return[cam.x/D,cam.y/D,cam.s]}};\nLIVE.init({proj,un,fly,card,close,km,smin,R,redraw:()=>dirty=true,size:()=>size(),get s(){return cam.s},PLACES,ROADS,VILLAGES,COL});")
@@ -51,7 +52,9 @@ for pic in re.findall(r'0[89][\w./-]*?-symbol\.svg|0[89][\w./-]*?\.webp', data):
     pics.add(ROOT / 'wiki/pictures' / pic.replace('-symbol.svg', '-arms.webp'))
 # the signs of the faiths, the groves and the clans of Medrenne (Nico, 2026-12-28)
 pics |= set((HERE / 'symbols').glob('*.webp'))
-arms = {p.name: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted(pics) if p.exists()}
+# the symbols of the regions of the Ondavan
+pics |= set((ROOT / 'wiki/pictures/07-the-regions-of-the-ondavan').glob('symbol-*.svg'))
+arms = {p.name: ('data:image/svg+xml;base64,' if p.suffix == '.svg' else 'data:image/webp;base64,') + base64.b64encode(p.read_bytes()).decode() for p in sorted(pics) if p.exists()}
 (out / 'arms.js').write_text('const ARMS=' + json.dumps(arms) + ';\n')
 
 people = list(csv.DictReader((ROOT / 'wiki/numbers/people.csv').open()))

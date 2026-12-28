@@ -16,19 +16,19 @@ const ARMY=80,WALK=120;
 const KINDS={ruler:'Rulers',war:'War',rise:'People rise',order:'Orders',faith:'Faith',magic:'Magic',land:'Land and hunger',road:'Roads and news',people:'Clans and groves',beast:'Huge beasts'};
 const E=[];const ev=(id,t,k,g,at_,s,text,o={})=>E.push({id,t,k,g,at:at_,s,text,c:[],who:[],...o});
 ev('mill',at(1042,1,8),'rise',0,'Campouvre','Campouvre farmers burn a mill','The farmers of Campouvre burn a mill, because the miller takes too much, and nobody builds it again.',{c:['an old quarrel']});
-ev('fields',at(1043,2,20),'war',1,'Narmay','Battle between Coflens and Narmay','Lariona of Coflens attacks Narmay for the river fields, near the end of the half year.',{c:['soldiers without pay','the harvest ends the half year'],who:[3,4],battle:1,dur:1,res:['Narmay keeps the fields','Narmay wins and keeps the fields.']});
+ev('fields',at(1043,2,20),'war',1,'Narmay','Battle between Coflens and Narmay','Lariona of Coflens attacks Narmay for the river fields, near the end of the half year.',{c:['soldiers without pay','the harvest ends the half year'],who:[3,4],battle:1,dur:1,res:['The army of Narmay keeps the fields','The army of Narmay wins, and Narmay keeps the fields.']});
 ev('harvest',at(1045,1,45),'land',1,'Bandur','Bad harvests around Bandur','Two bad harvests empty the stores around Bandur, and grain costs three times more until the third harvest.',{c:['tired soil'],hunger:['Bandur','Zommar','Mezzau','Galzot','Durrive','Vauquet'],dur:220});
 ev('store',at(1046,1,30),'rise',0,'Durrive','Durrive farmers open the store','The farmers of Durrive stand before the full store without weapons, the guards put down their spears, and the council opens it.',{c:['harvest']});
 ev('rock',at(1047,2,5),'road',0,'Donselva','Rock fall closes Rancasson','A rock fall closes the Rancasson road, and caravans go round for 40 long days.',{c:['the ground shakes'],closed:'Rancasson',dur:40});
 ev('pay',at(1048,1,3),'order',0,'Nocant','Two inns close near Nocant','The orders in the west cannot pay their road guards, and two inns on the road to Nocant close.',{c:['less money from the toll']});
 ev('walk',at(1050,2,1),'faith',0,'Valmor','Far face pilgrims stay in Valmor','People from the far face walk to the front face to pray to the giant, and many stay in Valmor.',{c:['harvest']});
-ev('march',at(1051,1,1),'war',0,'Ferrun','Ferrun marches on Rialta','Vidisa of Ferrun marches on Rialta for its ore. Tendelo is already under the protection of Ferrun.',{c:['Ferrun wants the ore of Rialta','an old quarrel with Foscar'],who:[1]});
-ev('rialta',at(1051,1,20),'war',1,'Rialta','Battle between Ferrun and Foscar','Foscar hears of the march of Ferrun and waits for Vidisa at Rialta.',{c:['march'],who:[1,2],own:{Rialta:'Ferrun'},battle:1,dur:1,res:['Ferrun takes Rialta','Vidisa wins and takes the town and its ore.']});
+ev('march',at(1051,1,1),'war',0,'Ferrun','The army of Ferrun marches on Rialta','Vidisa of Ferrun marches on Rialta for its ore. Tendelo is already under the protection of Ferrun.',{c:['Ferrun wants the ore of Rialta','an old quarrel with Foscar'],who:[1]});
+ev('rialta',at(1051,1,20),'war',1,'Rialta','Battle between Ferrun and Foscar','Foscar hears of the march of Ferrun and waits for Vidisa at Rialta.',{c:['march'],who:[1,2],own:{Rialta:'Ferrun'},battle:1,dur:1,res:['The army of Ferrun takes Rialta','Vidisa wins and takes the town and its ore.']});
 ev('letter',at(1051,1,22),'road',0,'Rialta','A peace letter comes too late','A letter of peace from Selmarc arrives after the battle.',{c:['rialta']});
 ev('guard',at(1052,2,11),'order',0,'Foscar','Severast guards the Rialta road','Foscar pays Severast to guard the road to Rialta, so Ferrun sends its ore by a longer way.',{c:['rialta'],who:[2]});
 ev('count',at(1054,1,40),'ruler',1,'Valmor','Orsante takes Valmor','Livero of Valmor dies, and the second child, Orsante, takes the seat, because the traders want it.',{c:['the death of a ruler'],who:[5,'orsante']});
 ev('wed',at(1055,2,30),'ruler',0,'Campouvre','Campouvre marries into Valmor','Odline of Campouvre marries into Valmor, so two seats share one heir.',{c:['count'],who:['odline','orsante']});
-ev('maigel',at(1056,1,19),'war',1,'Maigel','Battle between Campouvre and Maigel','Odline of Campouvre attacks Maigel for its fields.',{c:['harvest','an old quarrel'],who:['odline'],own:{Maigel:'Campouvre'},name:{Maigel:'Ripel'},battle:1,dur:1,res:['Campouvre takes Maigel','Campouvre takes the town and calls it Ripel.']});
+ev('maigel',at(1056,1,19),'war',1,'Maigel','Battle between Campouvre and Maigel','Odline of Campouvre attacks Maigel for its fields.',{c:['harvest','an old quarrel'],who:['odline'],own:{Maigel:'Campouvre'},name:{Maigel:'Ripel'},battle:1,dur:1,res:['The army of Campouvre takes Maigel','Campouvre takes the town and calls it Ripel.']});
 ev('school',at(1058,2,44),'magic',0,'Bevvig','A school of magic opens at Bevvig','An open school of magic starts at Bevvig, and two students go through all five flows.',{c:['old books of the wizards']});
 ev('wedding',at(1060,1,9),'ruler',0,'Coflens','Coflens and Narmay make peace','Bedora of Coflens and Aldegonda of Narmay marry their children, and the war for the fields ends.',{c:['fields'],who:['bedora','aldegonda']});
 ev('oldsong',at(1061,2,2),'people',0,'Tornasel','Grass fire at Tornasel','A grass fire reaches Tornasel, and the Olmiri cut a new burnt strip around the grove.',{c:['a dry season']});
@@ -40,13 +40,13 @@ ev('salt',at(1066,1,33),'faith',0,'Zommar','Zommar shuts out western traders','A
 ev('king',at(1066,2,20),'ruler',1,'Campouvre','Estvar calls himself king','Estvar of Campouvre calls himself king of the east fields, and Vauquet and Durrive refuse.',{c:['maigel','wed'],who:['estvar'],gov:{Campouvre:'Kingdom'}});
 ev('gather',at(1067,2,35),'war',0,'Vauquet','Vauquet calls its villages to arms','Vauquet calls its villages to arms against the new king, and waits for the harvest to end.',{c:['king','the harvest comes first']});
 ev('rafts',at(1067,2,48),'road',0,'Bostre','Bostre raft crews ask double','The raft crews of Bostre ask a double price, because the war takes their sons.',{c:['gather']});
-ev('siege',at(1068,1,1),'war',1,'Vauquet','Vauquet marches on Campouvre','The army of Vauquet leaves after the harvest, so that it is home before the next one.',{c:['king','gather'],who:['estvar']});
-ev('out',at(1068,1,6),'war',0,'Maigel','Maigel marches to help Campouvre','The army of Maigel leaves to join Campouvre against Vauquet, because its lord owes Campouvre.',{c:['siege','maigel']});
+ev('siege',at(1068,1,1),'war',1,'Vauquet','The army of Vauquet marches on Campouvre','The army of Vauquet leaves after the harvest, so that it is home before the next one.',{c:['king','gather'],who:['estvar']});
+ev('out',at(1068,1,6),'war',0,'Maigel','The army of Maigel marches to help Campouvre','The army of Maigel leaves to join Campouvre against Vauquet, because its lord owes Campouvre.',{c:['siege','maigel']});
 // written ahead: the page hides these until their time comes
 const soon=s=>NOW0+s/DAY;
-ev('camp',soon(12),'war',0,'Campouvre','Vauquet camps near Campouvre','The army of Vauquet sets camp one day from Campouvre.',{c:['siege']});
+ev('camp',soon(12),'war',0,'Campouvre','The army of Vauquet camps near Campouvre','The army of Vauquet sets camp one day from Campouvre.',{c:['siege']});
 ev('fire',soon(50),'land',0,'Luscet','A store burns at Luscet','A store burns at Luscet, and the town buys grain from its neighbors.',{c:['a dry season']});
-ev('battle',at(1068,1,23),'war',1,'Campouvre','Battle between Vauquet and Campouvre','Campouvre and Maigel meet Vauquet at dawn.',{c:['camp','out'],who:['estvar'],battle:1,dur:1.5,res:['Vauquet beats Campouvre','Vauquet wins, and Estvar goes back behind the walls.']});
+ev('battle',at(1068,1,23),'war',1,'Campouvre','Battle between Vauquet and Campouvre','The armies of Campouvre and Maigel meet the army of Vauquet at dawn.',{c:['camp','out'],who:['estvar'],battle:1,dur:1.5,res:['The army of Vauquet beats the army of Campouvre','The army of Vauquet wins, and Estvar goes back behind the walls.']});
 ev('flee',soon(200),'ruler',0,'Campouvre','Estvar flees, Campouvre opens','Estvar flees to Catrovie, and the council of Campouvre opens the gates.',{c:['battle'],who:['estvar'],own:{Maigel:'Maigel'},gov:{Campouvre:'Council of the office families'}});
 ev('old',soon(280),'road',0,'Ripel','Ripel is Maigel again','The people of Ripel take the old name Maigel again.',{c:['flee'],name:{Maigel:'Maigel'}});
 const byId=Object.fromEntries(E.map(e=>[e.id,e]));
@@ -158,7 +158,7 @@ function over(cx,hits){const t=T(),acts=past().filter(run);
  if(on.caravans)CARAVANS.forEach((c,i)=>{if(sieged&&c[1]=='Campouvre')return;const v=caravan(i),a=A.proj(...v.pos),b=A.proj(...v.ahead);if(a[2]<=.12)return;if(carId==i){line(cx,v.r.q);cx.setLineDash([4,4]);cx.strokeStyle='#f2e2b0';cx.lineWidth=2.5;cx.stroke();cx.setLineDash([])}wagon(cx,a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]));hit(a[0],a[1]-2,{caravan:i},11)});
  const met=[],names=[];if(on.armies)for(const m of armies()){const r=route(m.from,m.to),km=armyKm(m),c=arms[m.side];if(km<(m.max??r.len-(m.stop||0))){line(cx,r.q.filter((_,i)=>r.at[i]>=km));cx.setLineDash([3,5]);cx.strokeStyle=c;cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
   seen(along(r,km),(x0,y0)=>{const s=8+Math.sqrt(m.size)/10,near_=met.filter(q=>Math.hypot(q[0]-x0,q[1]-y0)<50),k=near_.length,x=x0+(k%2?1:-1)*Math.ceil(k/2)*s*2.1,y=y0;met.push([x0,y0]);helmet(cx,x,y,s,c);names.push({x:x0,y:y0,lift:[m.from,m.to].some(n=>{const p=place(n),q=A.proj(p.X,p.Y);return Math.hypot(q[0]-x0,q[1]-y0)<60})?68:30,rows:[[`Army of ${m.town}, ${num(m.size)}`,`color-mix(in srgb,${c} 55%,#fff)`],[m.goal,'#fff0e6']]});hit(x,y,{army:ARMIES.indexOf(m)},s+4)})}
- armyTags(cx,names);
+ if(A.s>A.smin()*2)armyTags(cx,names);
  for(const e of acts)if(e.battle){const p=place(e.at);seen([p.X,p.Y],(x,y)=>{const r=11+3*Math.sin(performance.now()/200);cross(cx,x,y+24,r,'#10161a',5);cross(cx,x,y+24,r-1,'#ff5a4a');tag(cx,'Battle of '+label(e.at),x,y+52,'#ff9c92');hit(x,y+24,{ev:e})})}
  if(on.beasts){const v=issurit();seen(v.q,(x,y)=>{cx.strokeStyle='#9be8ff';cx.lineWidth=2.5;cx.beginPath();for(let k=0;k<12;k++){const a=k*PI/6,l=k%2?9:19;cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l)}cx.stroke();tag(cx,'Issurit',x,y-24,'#c9f2ff');hit(x,y,{beast:1})})}
  // a new event blinks
@@ -187,7 +187,7 @@ function draw(fresh){if(!card_)return;const v=view,sw=v!=null&&card_.timed;if(sw
 function open(f,timed=true){card_={f,timed};cardToday=false;draw(true)}
 function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;sel=null;card_=null;A.redraw()}
 const FAITHS=['molpane','rommola','pelmora'];
-const pics=p=>p.t=='temple'||p.t=='abbey'?FAITHS.filter(f=>/all three/.test(p.k)||p.k.toLowerCase().includes(f)).map(f=>`sign-${f}.webp`):p.t=='enclave'||p.t=='clan'&&!p.i?[`sign-${p.n.toLowerCase()}.webp`]:p.n=='Rialta'?['foscar.webp']:p.c?.length?p.c.map(c=>c.toLowerCase()+'.webp'):p.i?[p.i.split('/').pop().replace('-symbol.svg','-arms.webp')]:[];
+const pics=p=>p.g?FAITHS.filter(f=>/all three/.test(p.k)||p.k.toLowerCase().includes(f)).map(f=>`sign-${f}.webp`):p.t=='enclave'||p.t=='clan'&&!p.i?[`sign-${p.n.toLowerCase()}.webp`]:p.n=='Rialta'?['foscar.webp']:p.c?.length?p.c.map(c=>c.toLowerCase()+'.webp'):p.i?[p.i.split('/').pop().replace('-symbol.svg','-arms.webp')]:[];
 // the coat of arms of a city, the symbol of an order, or the black signs of the clans that live there
 const coat=n=>{const p=place(n);return p?pics(p).map(u=>ARMS[u]?`<img class="coat${/shi\.webp$/.test(u)?' ink':''}" src="${ARMS[u]}" alt="">`:'').join(''):''};
 const opened=new Set(),isOpen=e=>F.long!=opened.has(e.id);// opened holds the rows that differ from the checkbox
@@ -202,6 +202,11 @@ const flyTo=n=>{const p=place(n);if(p)A.fly(p.X,p.Y,Math.max(1800,A.smin()*4))};
 function watchCoats(){const names=new RegExp('\\b('+[...A.PLACES.map(p=>p.n),'Ripel'].sort((a,b)=>b.length-a.length).join('|')+')\\b');
  for(const id of['side','card']){const el=$(id);new MutationObserver(()=>addCoats(el,names)).observe(el,{childList:true,subtree:true});addCoats(el,names)}
  $('card').addEventListener('click',e=>{const b=e.target.closest('[data-link]');if(b){placeCard(b.dataset.link);flyTo(b.dataset.link)}})}
+// the symbol of a region of the Ondavan stands left of its name on the map, in the gold of the name
+const signs={};
+function region(cx,name,box){const k=`symbol-${name.toLowerCase()}.svg`;if(!ARMS[k])return;
+ if(!signs[k]){signs[k]=new Image();signs[k].onload=()=>A.redraw();signs[k].src='data:image/svg+xml,'+encodeURIComponent(atob(ARMS[k].split(',')[1]).replace(/#000000/g,'#ffd98a'))}
+ const s=(box[3]-box[1])*2;if(signs[k].complete){cx.save();cx.shadowColor='#0c100e';cx.shadowBlur=5;for(let i=0;i<3;i++)cx.drawImage(signs[k],box[0]-s-4,(box[1]+box[3]-s)/2,s,s);cx.restore()}box[0]-=s+4}// drawn three times, for thin lines on bright ground
 function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
  return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb"><button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
 const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
@@ -330,5 +335,5 @@ function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph()
  queueMicrotask(()=>{layout();refresh();for(const e of past().filter(run))if(e.battle||e.closed)note(e,true);setInterval(beat,250)})}
 // only the road under the pointer and the chosen road have a name
 const named=r=>r==hover||seg&&r==seg.r||whole&&r.n==whole.n;
-return{init,under,over,show,clear,sacred,named}
+return{init,under,over,show,clear,sacred,named,region}
 })();
