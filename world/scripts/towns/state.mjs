@@ -39,6 +39,7 @@ function fightIn({ what, land, other, who, won, lords, place, how, town, village
 // What an event changes for whom.
 // Rule: towns 6.
 const MOVES = {
+  'a pact': ({ land, other }) => all([land, other], { trust: 0.3 }),
   hunger: ({ land, miss, to, leave }, { many }) => [[land, { hope: -0.3 - 2 * miss }], ...(to && leave > 0.01 * many(to) ? [[to, { welcome: -0.4 }]] : [])],
   shares: ({ land, to }) => [[land, { trust: 0.2 }], [to, { trust: 0.4 }]],
   keeps: ({ to }) => [[to, { trust: -0.2 }]],
@@ -72,6 +73,7 @@ function events(lands, news) {
     (MOVES[event.what]?.(event, about) ?? []).forEach(move);
     // Everybody hears who broke the promise of a duel.
     if (event.broke) move([event.broke, { fame: -1, trust: -0.5 }]);
+    for (const { name, to } of event.broken ?? []) { move([name, { fame: -1, trust: -0.5 }]); move([to, { trust: -0.5 }]); }
     const fight = fightIn(event);
     if (!fight) continue;
     const [winners, losers] = fight.sides;

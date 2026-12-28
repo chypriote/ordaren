@@ -94,7 +94,9 @@ export function join(name, armies) {
 }
 
 // The order that holds a place or an outpost, or the lord who promised to protect it.
-export function protectorOf(place) {
+const protectors = {};
+export const protectorOf = (place) => (place in protectors ? protectors[place] : protectors[place] = readProtector(place));
+function readProtector(place) {
   const lord = people.find(({ promised }) => promised.split('; ').some((promise) => promise.startsWith('To protect ') && promise.includes(place)));
   const post = PLACE[place]?.t === 'post' && people.find(({ lives_in, sword }) => lives_in === place && sword);
   return PLACE[place]?.o || post?.group || lord?.group;
