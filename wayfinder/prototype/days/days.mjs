@@ -13,19 +13,22 @@ export const LONG = 96, HALF = 50 * LONG;
 const DARK_NOON = 5, HARVEST = 46;
 // The giant hides the sun only on the near face. On the far face, nobody knows the dark noon, and people walk.
 const dark = (name) => (Math.abs(PLACE[name]?.x ?? 0) < 90 ? DARK_NOON : 0);
-const AWAKE = 72;                       // nobody walks in the deep night
+// People on the road follow the same rhythm as in the towns: they rest in the heat at the end of the afternoon, walk in the evening and in
+// the first half of the deep night, and then sleep until the morning. News goes on from inn to inn.
+const RESTS = [[40, 48], [84, 96]], WALKS = LONG - RESTS.reduce((all, [from, to]) => all + to - from, 0);
+const AWAKE = 72;
 const [ON_FOOT, ARMY, NEWS, RAFT] = ['Travel on foot, with or without a cart', 'Army on the march', 'News', 'Travel on a raft'].map(rate);
 const CARTS = rate('Caravan'), GUARDS = rate('Hired fighters in a caravan'), LOAD = rate('Load of a cart') / 1000;
 const GROUP = 10, CARTS_LOST_AT_ONCE = 4;
 
-// The rates give the way in 24 hours, as a middle over the whole long day. So who walks for three of the four parts walks faster then.
+// The rates give the way in 24 hours, as a middle over the whole long day. So who rests for a part of it walks faster in the other hours.
 export function arrives(start, km, inADay) {
   let left = km, at = start;
-  const inAnHour = inADay * 4 / AWAKE;
+  const inAnHour = inADay * 4 / WALKS;
   while (left > 0.01) {
-    const hour = at % LONG;
-    if (hour >= AWAKE) { at += LONG - hour; continue; }
-    const go = Math.min(left, (AWAKE - hour) * inAnHour);
+    const hour = at % LONG, [rest, wakes] = RESTS.find(([, to]) => hour < to);
+    if (hour >= rest) { at += wakes - hour; continue; }
+    const go = Math.min(left, (rest - hour) * inAnHour);
     left -= go; at += go / inAnHour;
   }
   return Math.round(at);
@@ -43,7 +46,7 @@ const km = (one, two) => (one === two ? 0 : way(one, two).km);
 
 // The hour of the day at which each kind of thing happens. The others come at any waking hour.
 const AT = {
-  'a marriage': 50, 'an election': 26, 'a murder': 80, 'grain at night': 82, 'a famous sword': 84, 'an order breaks a road': 84, 'the bearers duel': 4, 'heirs fight': 78, 'raid': 76,
+  'a marriage': 50, 'an election': 26, 'a murder': 87, 'grain at night': 86, 'a famous sword': 88, 'an order breaks a road': 88, 'the bearers duel': 4, 'heirs fight': 86, 'raid': 87,
   'a new custom': 52, 'the leader names': 8, 'a crown': 6, 'letters become a peace': 8,
 };
 // Rules that move an army: who goes, from where, to where, and how many hours the fight lasts.

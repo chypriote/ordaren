@@ -47,9 +47,10 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 const $=id=>document.getElementById(id),D=await(await fetch('days.json')).json(),L=96,W=168,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PART=['morning','afternoon','evening','deep night'],P=Object.fromEntries(D.places.map(p=>[p[0],p]));
 const land=new Image();land.src='land.webp';land.onload=()=>dirty=1;
-// The same rule for walking as in the script: nobody walks in the deep night.
-const walked=(from,to,rate)=>{let h=0;for(let d=Math.floor(from/L);d<=Math.floor(to/L);d++)h+=Math.max(0,Math.min(to,d*L+72)-Math.max(from,d*L));return h*rate*4/72};
-const arrive=(start,km,rate)=>{let left=km,at=start,v=rate*4/72;while(left>.01){const h=at%L;if(h>=72){at+=L-h;continue}const g=Math.min(left,(72-h)*v);left-=g;at+=g/v}return Math.round(at)};
+// The same rule for walking as in the script: people rest at the end of the hot afternoon and in the second half of the deep night.
+const RESTS=[[40,48],[84,96]],GO=[[0,40],[48,84]],HOURS=76,rests=h=>RESTS.some(([a,b])=>h%L>=a&&h%L<b);
+const walked=(from,to,rate)=>{let h=0;for(let d=Math.floor(from/L);d<=Math.floor(to/L);d++)for(const[a,b]of GO)h+=Math.max(0,Math.min(to,d*L+b)-Math.max(from,d*L+a));return h*rate*4/HOURS};
+const arrive=(start,km,rate)=>{let left=km,at=start,v=rate*4/HOURS;while(left>.01){const h=at%L,[r,w]=RESTS.find(x=>h<x[1]);if(h>=r){at+=w-h;continue}const g=Math.min(left,(r-h)*v);left-=g;at+=g/v}return Math.round(at)};
 for(const r of D.roads){r.back=[...r.line].reverse()}
 const lens=new Map();const along=(line,f)=>{let l=lens.get(line);if(!l){l=[0];for(let i=1;i<line.length;i++)l.push(l[i-1]+Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]));lens.set(line,l)}const x=Math.max(0,Math.min(1,f))*l.at(-1);let i=1;while(i<l.length-1&&l[i]<x)i++;const k=(x-l[i-1])/((l[i]-l[i-1])||1),a=line[i-1],b=line[i]||a;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
 const V=[];for(let i=0;i<D.walks.length;i+=4){const r=D.roads[D.walks[i]>>1],b=D.walks[i]&1,s=D.walks[i+2],rate=r.raft?60:30;V.push({r,b,kind:D.walks[i+1],s,rate,e:arrive(s,r.km,rate),rob:D.walks[i+3]})}
@@ -68,7 +69,7 @@ function draw(){const q=devicePixelRatio||1,h=w0+t;cx.setTransform(q,0,0,q,0,0);
   if(s.slow){cx.beginPath();cx.arc(X(p[0]),Y(p[1]),10,0,7);cx.lineWidth=3;cx.strokeStyle='#e0b93c';cx.stroke();continue}
   if(s.fight){cx.beginPath();cx.arc(X(p[0]),Y(p[1]),15,0,7);cx.lineWidth=3;cx.strokeStyle='#ff5a3c';cx.stroke()}
   dot(p[0],p[1],s.army?6+Math.sqrt(s.army)/18:6,s.army||s.fight?'#ff5a3c':'#c58bff',1);if(s.fight||s.army||zoom)label(p[0],p[1],s.fight?'Fight':s.army?(s.from===s.to?'':'Army to '+s.to):e.land)}
- const d=day(h);$('clock').textContent=`Year ${Math.floor(D.year+h/D.half/2).toLocaleString('en')}, ${d.half}, long day ${d.long}, ${d.part}, hour ${Math.floor(d.hour)} of 24. ${n.toLocaleString('en')} caravans and groups are on the roads.`}
+ const d=day(h);$('clock').textContent=`Year ${Math.floor(D.year+h/D.half/2).toLocaleString('en')}, ${d.half}, long day ${d.long}, ${d.part}, hour ${Math.floor(d.hour)} of 24. ${n.toLocaleString('en')} caravans and groups are on the roads${rests(((h%L)+L)%L)?', and they rest now':''}.`}
 const item=(h,s,e,extra='')=>`<li class="${s.fight?'fight':''}"><span>hour ${day(h).hour}</span><button data-e="${D.events.indexOf(e)}" data-h="${h}" data-s="${e.steps.indexOf(s)}"><b>${esc(s.text||e.told)}</b>${extra}</button></li>`;
 function diary(){const end=w0+W,open=[],list=[];for(const e of D.events)for(const s of e.steps){if(s.start<w0&&s.end>w0)open.push([e,s]);else if(s.start>=w0&&s.start<end)list.push([s.start,e,s]);if(s.army||s.walk||s.fight&&s.end-s.start>30)if(s.end>w0&&s.end<end&&s.line)list.push([s.end,e,s,1])}
  let out=open.length?`<h3>Already under way</h3><ol>${open.map(([e,s])=>`<li class="${s.fight?'fight':''}"><span>since day ${day(s.start).long}</span><button data-e="${D.events.indexOf(e)}" data-h="${w0}" data-s="${e.steps.indexOf(s)}"><b>${esc(s.text||e.told)}</b></button></li>`).join('')}</ol>`:'';
