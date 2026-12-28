@@ -31,4 +31,6 @@ aliases: ["Rejected by Nico: do not propose again"]
 
 **Names:** Lascot, Golent, Ramstor, Dinter, Sedas, Scozzit, Goscola, Colderam, Dinescol, Pescol, Sillud, Guttal, Lusram, Ludust, Callud (schools); Nedia, Manvas, Vulnar (faiths); one ending for all names of a group; plain English words as names; names that explain themselves; names that start with "The"; many K and H; Algur, Gurdum, Tolumandur, Arvezan, Egnarim, Terrogal, Sevrand, Quenvel, Lusvar, Domric, Dolmarast, Marenast, Riomarast (orders); Avuri, Duramuri, Noduri (druids); Arcolta, Covenna, Mounar, Gualdane, Teodrane (the kingdom); Quevalmor, Cinvalm, Tenevan, Albanera, Malcontar, Cendari (the group of heroes); Doromaru, Dolmar, Dolmaru, Marenu, Riomaru, Seonari, Fulvar, Baldora, Ismeran, Salicor, Tassalin, Tessalo (heroes); Ciar, Brant (the old word for the swords); Paspaga, Manscarp (roads).
 
+**Events of the living world:** fields that need no stones anymore.
+
 **How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas.

@@ -189,3 +189,12 @@ test('clans 16: after a revolt that frees the slaves, the ring of the Oruneshi c
   const gets = (loyalty) => all(worlds(day({}, (one) => { revolt(false)(one); for (const { name } of one.clans.drySea.clans) if (leaderOf(one, name)) leaderOf(one, name).loyalty = loyalty; }), drySeaYear), what).filter((one) => one.gets).length;
   assert.ok(gets(7) > 2 * gets(2));
 });
+
+test('clans 17: the more the hunters catch, the sooner they find a place that never fought', () => {
+  const what = 'a far settlement learns to fight';
+  const found = (caught) => all(worlds(day({}, (food) => { food.mines.caught = caught; }), drySeaYear, 1000), what);
+  assert.equal(found(0).length, 0);
+  const some = found(1500);
+  assert.ok(some.length > 2 * found(300).length, `${some.length}`);
+  assert.ok(some.every(({ how, dead }) => (how === 'leave') === !dead));
+});

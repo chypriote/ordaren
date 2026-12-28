@@ -99,3 +99,12 @@ test('war 37: a clever ruler with little loyalty tells a lie, and it can come ou
   assert.ok(told.length);
   assert.ok(quarrel(food, other, to) < before);
 });
+
+test('war 38: in a war between two cities of Varagne that hate each other, a dam can break, once in a city', () => {
+  const war = [{ what: 'attack', who: 'Benarve', land: 'Luscet', region: 'Varagne', town: false, course: [], dead: {} }];
+  const hate = (much) => (food) => { food.feelings['Benarve and Luscet'] = much; };
+  const broken = seen('a war kills the water', war, hate(10), {}, many);
+  assert.ok(broken.length > 2 * seen('a war kills the water', war, hate(-4), {}, many).length, `${broken.length}`);
+  for (const { food } of broken) assert.ok(landIn(food, 'Luscet').fields < landIn(firstFood(), 'Luscet').fields);
+  assert.equal(seen('a war kills the water', war, (food) => { hate(10)(food); landIn(food, 'Luscet').dry = 5; }, {}, many).length, 0);
+});

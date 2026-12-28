@@ -1,6 +1,8 @@
 // Decides when hungry hunters come to the roads and the fields of a town, and what the town does about it. In the farm valleys and around
 // the Mere, this is the Levren, and its prey is the Pascol, which eats the grain: wiki/pages/hunters-on-the-roads.md
 import { rate } from '../shared/lists.mjs';
+import { farmVillage } from '../food/village.mjs';
+import { less } from '../shared/scales.mjs';
 
 // So many of all people walk 1,000 km alone in a year. Then about 250 die in the farm valleys, as the wiki says.
 const ALONE = 0.0083;
@@ -18,6 +20,22 @@ export const carts = ({ prey }, year) => (prey && year < prey.safe ? FEWER_CARTS
 // Rule: animals 2.
 export const eaten = ({ prey }, year) => (!prey || year < prey.from || year >= prey.until ? 0 : prey.kills ? MUCH_GRAIN : SOME_GRAIN);
 
+// The towns at the volcano side of Neresol have villages at the lava.
+const AT_THE_LAVA = ['Bandur', 'Zommar', 'Galzot'], KILL_THEM = 0.04, CLEVER = 7, [SOONEST, LATEST] = [6, 25];
+// Farmers kill the last heat hunters. Then there are too many steam jumpers, they give false alarms, and one day nobody leaves.
+// Rule: animals 5.
+function lava(land, year, bad, luck, tell) {
+  if (land.quiet) {
+    if (year !== land.quiet.until) return;
+    const dead = Math.round(+farmVillage('Neresol').people * luck.near(0.3, 0.9));
+    land.people -= dead;
+    return tell({ what: 'a village under lava', land: land.name, region: land.region, dead, years: year - land.quiet.since });
+  }
+  if (!AT_THE_LAVA.includes(land.name) || !bad.has(land.region) || !luck.happens(KILL_THEM * less(land.ruler.cleverness, CLEVER))) return;
+  land.quiet = { since: year, until: year + Math.round(luck.near(SOONEST, LATEST)) };
+  tell({ what: 'the heat hunters are killed', land: land.name, region: land.region });
+}
+
 // Rules: animals 1, animals 2.
 export function huntersYear(food, all, tell) {
   const { lands, news, year } = food;
@@ -26,6 +44,7 @@ export function huntersYear(food, all, tell) {
     const luck = all.at(year, land.name);
     if (land.prey?.kills && year === land.prey.from) tell({ what: 'too many Pascol', land: land.name, years: year - land.prey.since });
     if (land.prey && year >= land.prey.until) delete land.prey;
+    if (land.ruler) lava(land, year, bad, luck.at('lava'), tell);
     if (land.prey || !land.ruler || !land.fields || !bad.has(land.region) || !luck.happens(COMES)) continue;
     // A clever ruler knows what comes later.
     const kills = !luck.happens(0.1 * land.ruler.cleverness);
