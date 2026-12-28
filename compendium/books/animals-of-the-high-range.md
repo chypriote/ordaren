@@ -16,14 +16,14 @@ The [high range](the-lands.md#the-high-range) is a wall of sharp mountains. Snow
 
 *Great sail · 8 persons wide · Only a few live*
 
-The Altavel is the largest flyer that people know. It glides for days without effort and eats perhaps once in ten days. It drops on the Ossavel from above and takes it out of the air. It has one young in about ten years, on the highest peaks.
+The Altavel is the largest flyer that people know. It glides for days without effort and eats perhaps once in ten days. It drops on the Spacos from above and takes it out of the air. It has one young in about ten years, on the highest peaks.
 
 - **Sign:** A shadow that does not move with the clouds.
 - **What to do:** Go below a rock. It rarely attacks people.
 
-### Ossavel
+### Spacos
 
-![An Ossavel carries a small animal in its hook](../pictures/drawings/ossavel.webp "right medium")
+![A Spacos carries a small animal in its hook](../pictures/drawings/spacos.webp "right medium")
 
 *Bone dropper · 5 persons wide · Rare*
 
@@ -71,9 +71,9 @@ Plain and grey, with a third eye on top of the head. This eye only looks up, bec
 
 ## In the cracks and on the snow
 
-### Cenerin
+### Satiev
 
-![A Cenerin in front of its hole](../pictures/13-animals/cenerin.jpg "wide")
+![A Satiev in front of its hole](../pictures/13-animals/satiev.jpg "wide")
 
 *Ash sleeper · Six legs · As long as a hand · Very many*
 

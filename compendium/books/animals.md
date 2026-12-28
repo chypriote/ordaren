@@ -18,7 +18,7 @@ The animals of Ordaren have three legs, or five arms, or a sail and a hook. Very
 
 ## Bodies
 
-![A Saltin in the middle of its jump](../pictures/drawings/saltin.webp "right medium")
+![A Galunga in the middle of its jump](../pictures/drawings/galunga.webp "right medium")
 
 - **A sail** has two arms with skin between them and one back leg, which is a hook. It must fall to start, so it lives where something is high. On flat ground it is almost helpless.
 - **A three-legged runner** jumps. The thick back leg pushes, and the two long front legs catch the landing.

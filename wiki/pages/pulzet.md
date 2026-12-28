@@ -16,5 +16,5 @@ aliases: ["Pulzet"]
 *Insect · 1 fingernail · Very many.* `S9`. Flat, and tight on the stones below the water. It is the food of the river. Name: pulce, a flea.
 
 - **Eats:** Water moss.
-- **Eaten by:** [Fiumel](fiumel.md), [Cantavel](cantavel.md).
+- **Eaten by:** [Fiumel](fiumel.md), [Socorda](socorda.md).
 - **Danger:** None.

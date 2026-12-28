@@ -61,9 +61,9 @@ No animal of Earth and no huge beast. Only the animals in this table have a sign
 
 | Land | Animals |
 | --- | --- |
-| [Mere](the-mere.md) | [Morvena](morvena.md), [Lontavel](lontavel.md) |
-| River Vell and small sea | [Morvalba](morvalba.md), Lontavel |
-| Grassland and old low range | [Sparvin](sparvin.md), [Fiamavel](fiamavel.md), skull of the [Rompasso](rompasso.md) |
+| [Mere](the-mere.md) | [Morvena](morvena.md), [Lunomb](lunomb.md) |
+| River Vell and small sea | [Morvalba](morvalba.md), Lunomb |
+| Grassland and old low range | [Sparvin](sparvin.md), [Bruerba](bruerba.md), skull of the [Rompasso](rompasso.md) |
 | High range | [Altavel](altavel.md), [Valangor](valangor.md) |
 | Volcanoes | head of the [Caldorso](caldorso.md), foot of the [Pedrasso](pedrasso.md) |
 

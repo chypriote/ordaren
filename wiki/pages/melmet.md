@@ -16,5 +16,5 @@ aliases: ["Melmet"]
 *Shrimp · 1 fingernail · Very many.* `M13`. Clear, and always full of mud, so people do not eat it. Almost all life in the [Mere](the-mere.md) depends on it. Name: melma, mud.
 
 - **Eats:** Mud, dead plants, the eggs of [Setara](setara.md).
-- **Eaten by:** [Ardel](ardel.md), [Girel](girel.md), [Lamin](lamin.md), [Pozzin](pozzin.md).
+- **Eaten by:** [Ardel](ardel.md), [Girel](girel.md), [Lamin](lamin.md), [Gupoz](gupoz.md).
 - **Danger:** None.

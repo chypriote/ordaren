@@ -13,9 +13,9 @@ aliases: ["Setara"]
 
 ![Setara](../pictures/15-animals/setara.jpg)
 
-*Worm, parasite · Thin as a hair · Hidden, not rare.* `M15`. It goes in through wet skin. After a month the person is always thirsty, walks into the water and drowns. Then the worm comes out, lays its eggs in the water and dies. The [Melmet](melmet.md) eats most of the eggs. The others become new worms. The [Ardel](ardel.md) and the [Pozzin](pozzin.md) always live in water, so the thirst does not kill them, and they carry the worm for life. Most people know somebody who died from it. Name: sete, thirst.
+*Worm, parasite · Thin as a hair · Hidden, not rare.* `M15`. It goes in through wet skin. After a month the person is always thirsty, walks into the water and drowns. Then the worm comes out, lays its eggs in the water and dies. The [Melmet](melmet.md) eats most of the eggs. The others become new worms. The [Ardel](ardel.md) and the [Gupoz](gupoz.md) always live in water, so the thirst does not kill them, and they carry the worm for life. Most people know somebody who died from it. Name: sete, thirst.
 
-- **Eats:** The inside of Ardel, of Pozzin and of people.
+- **Eats:** The inside of Ardel, of Gupoz and of people.
 - **Eaten by:** Melmet.
 - **Sign:** A thin red line below the skin.
 - **Danger:** Death by water.

@@ -45,11 +45,11 @@ The varied bodies are natural. Magic did not make them. All come from three very
 - **Hook:** it is the back leg, with one large claw.
 - **Start:** it opens the hook and falls. So it needs a cliff, a tree, a tower or a house.
 - **Landing:** it catches a high edge with the hook. On flat ground it is almost helpless. It pulls itself with its two arms to something high, and this is when it is easy to kill.
-- **Sleep:** it hangs with the sail closed around its body. The [Lontavel](lontavel.md) sleeps for minutes while it glides.
+- **Sleep:** it hangs with the sail closed around its body. The [Lunomb](lunomb.md) sleeps for minutes while it glides.
 - **Young:** two sails hang side by side to mate. The female glues the eggs below an edge and closes her sail around them. The young hold on to her body until their own sails are dry and strong.
-- **Leaving:** after about half a year the young fly away alone. Only the [Fiamavel](fiamavel.md) keeps its young for a full year.
+- **Leaving:** after about half a year the young fly away alone. Only the [Bruerba](bruerba.md) keeps its young for a full year.
 - **Food:** she covers the eggs for about ten days and does not eat. So she eats much before, and most sails have young only once a year.
-- **Limits:** some sails also climb ([Binganai](binganai.md)) or swim ([Tufavel](tufavel.md)).
+- **Limits:** some sails also climb ([Binganai](binganai.md)) or swim ([Cagiu](cagiu.md)).
 - **The Azarn never lands.** Two of them hold each other by the hook and glide in a circle inside the storm. She keeps the eggs in a fold on her back, and she can eat there, because the magic is all around her.
 
 ## Where the young of the other flyers live
@@ -66,7 +66,7 @@ Rows of hard plates move like a wave, and the body shakes. Loose ground then mov
 
 | Ground | How they move | What stops them |
 | --- | --- | --- |
-| Soil (the [Aratol](aratol.md), the [Aratin](aratin.md)) | As fast as a slow walk | Rock, wet clay, strong roots, wet ditches |
+| Soil (the [Aratol](aratol.md), the [Caradiz](caradiz.md)) | As fast as a slow walk | Rock, wet clay, strong roots, wet ditches |
 | Salt powder (the [Ashirane](ashirane.md), the [Dajimo](dajimo.md)) | As fast as a run, but only below the salt crust | Bare stone, brine |
 | Ash ([Sivur](sivur.md)) | Easy and deep | Buried ice, and ash that acid rain made hard |
 
@@ -80,7 +80,7 @@ Volcanic metals collect in the meat. It is worst near the volcanoes and in the a
 | --- | --- |
 | Grain, plants and flowers | Yes |
 | [Lamin](lamin.md) and the red shrimp ([Gambrosa](gambrosa.md), [Benibine](benibine.md)) | Yes. They live for a short time |
-| Plant eaters | No. A person becomes sick. A small piece of a young [Pascol](pascol.md) or a [Saltin](saltin.md) only gives stomach pain |
+| Plant eaters | No. A person becomes sick. A small piece of a young [Pascol](pascol.md) or a [Galunga](galunga.md) only gives stomach pain |
 | Hunters | No. A person dies |
 | Anything from the volcanoes, the ash waste and the crevices | No |
 
@@ -151,6 +151,6 @@ Gravity is about 60% of ours. The air is as thick as ours.
 
 - The bodies are much older than the peoples. No animal here is new.
 - In all this time, people tried to tame every animal. It worked with only two (the [Raspel](raspel.md) and the Dajimo). A tame animal must follow a leader, and here almost all animals live alone.
-- Some animals changed because of people. The Raspel, the Aratol, the [Granel](granel.md), the [Polvin](polvin.md), the [Lampavel](lampavel.md) and the [Mascel](mascel.md) now live almost only near houses and fields.
+- Some animals changed because of people. The Raspel, the Aratol, the [Granel](granel.md), the [Naspor](naspor.md), the [Ladlum](ladlum.md) and the [Coubuc](coubuc.md) now live almost only near houses and fields.
 - People know many rules about the animals, but often not the reason. The rules are older than the memory of them.
 - Only a few Drogg became huge beasts in this time.

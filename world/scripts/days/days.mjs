@@ -1,6 +1,7 @@
 // Gives the events of one half year their days and hours, and puts people on the roads. It reads the state and changes nothing.
 // A time is the number of hours from the start of the half year.
 import { kilometers } from '../../../names/regions.mjs';
+import { has } from '../customs/customs.mjs';
 import { danger, traffic } from '../orders/tolls.mjs';
 import { PLACE, path, way } from '../shared/roads.mjs';
 
@@ -77,13 +78,22 @@ export function kindOf({ who, from }, orders) {
 }
 
 // An army from its home to the fight and back. Gives the time of the fight and of its end.
-// Rules: days 4, days 5.
+// Rules: days 4, days 5, days 11.
 function march(event, at, luck, journeys, orders) {
   const armies = event.armies.filter(({ from, to }) => from !== to);
   const part = event.meets ? 0.5 : 1;
-  const ready = armies.map((army) => {
-    const leave = setsOut(at + Math.round(24 * luck.near(...GATHERS[kindOf(army, orders)])), army.from);
-    return { ...army, leave, there: arrival(leave, army.from, army.to, ARMY, part, event.won !== undefined) };
+  const hurry = event.won !== undefined;
+  const set = armies.map((army) => ({ ...army, leave: setsOut(at + Math.round(24 * luck.near(...GATHERS[kindOf(army, orders)])), army.from) }));
+  // In a fight for villages, a helper first walks to its friend, and the two march together.
+  const friendOf = (army) => event.meets && set.find((one) => one.who === event.against?.[army.who]?.friend);
+  const joins = set.flatMap((army) => {
+    const friend = friendOf(army);
+    return friend ? [{ army, friend, there: arrival(army.leave, army.from, friend.from, ARMY, 1, hurry) }] : [];
+  });
+  const ready = set.map((army) => {
+    const { from, to, leave: gathered } = friendOf(army) || army;
+    const leave = setsOut(Math.max(gathered, ...joins.filter(({ friend }) => friend.from === from).map(({ there }) => there)), from);
+    return { who: army.who, from, to, leave, there: arrival(leave, from, to, ARMY, part, hurry), join: joins.find((one) => one.army === army) };
   });
   const last = Math.max(at, ...ready.map(({ there }) => there));
   const surprise = luck.happens(BY_SURPRISE);
@@ -95,7 +105,7 @@ function march(event, at, luck, journeys, orders) {
   // The side that was attacked, with its helpers.
   const attacked = [event.land, event.other].find((name) => name && name !== event.armies[0].who);
   const theirs = [attacked, ...(event.helped ?? []), ...Object.keys(event.against ?? {}).filter((name) => event.against[name].friend === attacked)];
-  for (const { there, ...army } of ready) {
+  for (const { there, join, ...army } of ready) {
     const march = { what: 'army', event: event.id, who: army.who, from: army.from, to: army.to, ...(event.meets ? { meets: true } : {}) };
     if (walks) {
       journeys.push({ ...march, leave: army.leave, arrive: there });
@@ -103,13 +113,29 @@ function march(event, at, luck, journeys, orders) {
     }
     const arrive = surprise ? battle : battle - 56 + Math.floor(luck.next() * 8);
     // An army with a shorter way leaves later, by whole long days, so that the hours of its walk stay the same.
-    journeys.push({ ...march, leave: army.leave + Math.max(0, Math.floor((arrive - there) / LONG_DAY) * LONG_DAY), arrive });
+    const later = Math.max(0, Math.floor((arrive - there) / LONG_DAY) * LONG_DAY);
+    const helper = join && { what: 'army', event: event.id, who: army.who };
+    if (join) journeys.push({ ...helper, from: join.army.from, to: army.from, joins: join.friend.who, leave: join.army.leave + later, arrive: join.there + later });
+    journeys.push({ ...march, leave: army.leave + later, arrive });
     if (ONE_WAY.includes(event.what)) continue;
     const beaten = event.won !== undefined && theirs.includes(army.who) === event.won;
     const leave = setsOut(beaten ? end : dawn(end + 1), army.to);
-    journeys.push({ ...march, from: army.to, to: army.from, home: true, leave, arrive: arrival(leave, army.to, army.from, ARMY, part, false) });
+    const back = arrival(leave, army.to, army.from, ARMY, part, false);
+    journeys.push({ ...march, from: army.to, to: army.from, home: true, leave, arrive: back });
+    if (!join) continue;
+    const on = setsOut(back, army.from);
+    journeys.push({ ...helper, from: army.from, to: join.army.from, home: true, leave: on, arrive: arrival(on, army.from, join.army.from, ARMY, 1, false) });
   }
   return walks ? { end: last } : { battle, end };
+}
+
+// Farmers must be home for the harvest. Gives the hours to wait, for an army that would leave at "at" and be home at "home".
+// Rule: days 10.
+function wait(at, home, luck) {
+  const harvest = (Math.floor(at / HALF_YEAR) + 1) * HALF_YEAR;
+  // Whole long days, so that the hours of each walk stay the same.
+  if (home <= harvest) return Math.floor(luck.next() * (Math.floor((harvest - home) / LONG_DAY) + 1)) * LONG_DAY;
+  return at % HALF_YEAR < LONG_DAY ? 0 : Math.ceil((harvest - at) / LONG_DAY) * LONG_DAY;
 }
 
 // Rule: days 7.
@@ -164,12 +190,24 @@ export function days(before, { food, events }, seed) {
   const timed = events.map((event) => {
     const luck = seed.at(year, half, 'days', event.id);
     const after = ends.get(event.cause) ?? 0;
+    // A war of farmers is planned around the harvest, unless the ruler pays an army all year.
+    // The first army that walks leads the war. Who is attacked at home does not plan it.
+    const lead = event.armies?.find(({ from, to }) => from !== to);
+    const farmers = lead && event.won !== undefined && kindOf(lead, orders) === 'villages' && !has(food, 'armies that fight all year', lead.who);
     // The harvests open the half year.
-    const at = event.what.endsWith('harvest') ? 0 : nextIn(after + 1 + Math.floor(luck.next() * Math.max(LONG_DAY, HALF_YEAR - after)), WALK);
+    let at = event.what.endsWith('harvest') ? 0 : nextIn(after + 1 + (farmers ? 0 : Math.floor(luck.next() * Math.max(LONG_DAY, HALF_YEAR - after))), WALK);
     let time = { id: event.id, at };
     if (event.armies) {
-      const fight = march(event, at, luck, journeys, orders);
-      time = { ...time, ...fight };
+      const made = [];
+      let fight = march(event, at, luck, made, orders);
+      if (farmers) {
+        const later = wait(at, Math.max(...made.filter(({ who }) => who === lead.who).map(({ arrive }) => arrive)), luck);
+        at += later;
+        fight = { battle: fight.battle + later, end: fight.end + later };
+        for (const journey of made) Object.assign(journey, { leave: journey.leave + later, arrive: journey.arrive + later });
+      }
+      journeys.push(...made);
+      time = { ...time, at, ...fight };
       if (event.won !== undefined) for (const { to } of event.armies) closed.push({ place: to, from: fight.battle - 56, until: fight.end });
     }
     if (event.what === 'shares' || event.what === 'keeps') time.end = grain(event, at, journeys);

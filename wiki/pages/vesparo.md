@@ -16,7 +16,7 @@ aliases: ["Vesparo"]
 *Many-winged · 1 hand · Common.* `F4`. Black and yellow-green, with six wings. The fruit flowers need it, but grain does not. Farmers work at the start of the morning, when it is still cold and slow. Name: vespa, a wasp.
 
 - **Eats:** Nectar.
-- **Eaten by:** [Lampavel](lampavel.md).
+- **Eaten by:** [Ladlum](ladlum.md).
 - **Sign:** It stays in its holes: frost comes.
 - **Danger:** A few stings kill.
 - **Escape:** Do not run. Cover the skin.
