@@ -19,8 +19,7 @@
 
 ## Land, animals and trade
 
-- **Water in the Dry Sea.** Clans fight for wells, or walk to Mirova and meet the companies there. A strong melt season or clans that share a place make it better.
-- **Medrenne, the Olmiri, the Sorenai and the free villages** do not eat, move or fight in the scripts yet. When they do, a united Neresol can go into Medrenne.
+- **The Olmiri and the free villages** do not eat, move or fight in the scripts yet.
 - **Wood.** Olmiri take arms against cutters, dukes fight for the last roots, and stilts fall. It gets better when the cutters go to a different edge of the forest.
 - **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
 
