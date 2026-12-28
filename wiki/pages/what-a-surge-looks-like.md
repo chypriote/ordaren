@@ -39,6 +39,22 @@ Each surge is short, about two seconds. A small one leaves nothing. A large one 
 
 The special forms stay below the [ultimates](duel-rules-in-detail.md). An ultimate changes the whole place: a forest, a pillar of white fire, an earthquake, many bolts, deep winter.
 
+## When two surges meet
+
+A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school. The other surges behave in the same way (proposal).
+
+| Attack | Wood: net | Fire: ribbon | Earth: wall | Metal: needles | Water: shield |
+|---|---|---|---|---|---|
+| Wood: branches | Both grow into one knot | The branches burn, and the fire climbs back along them | A root enters one crack, and the wall opens like a book | The needles cut the branches to chips | The branches freeze in the ice and snap |
+| Fire: flame | The green wood is full of sap. The bark becomes black, steam comes out, and the fire dies | Both eat the same air and go out with a bang | The wall glows, gets a hard skin of glass, and bursts toward the attacker as black glass | The needles glow, bend and fall as drops | The flame turns to steam, from its tip to its root |
+| Earth: slabs | The roots hold the ground together, and the row of slabs ends | The fire eats the force, and the slabs fall as glowing sand | Row and wall crush each other to gravel | Each shock makes the needles ring louder and shine brighter | White cracks run through the ice, and it falls in plates |
+| Metal: lightning | The sap boils, and the branches burst from inside | The lightning climbs up the hot air of the fire into the sky | The rock leads the lightning into the ground | The lightning jumps from needle to needle and loses its way | The lightning freezes in the ice and shines there like a white tree |
+| Water: ice flower | The frost melts, the branches drink it and open flowers | A hiss, and the ribbon falls down as black crust | The ice climbs the rock and falls off | The needles ring, and the frost falls off them | Both freeze into one block between the fighters, and it breaks at once |
+
+- **Large against small:** A large attack that a small defense stops divides around the defender. A small attack that goes through a large defense still breaks all of it.
+- **The swords:** The blades cross for a moment. The part near the guard of the parrying sword catches the front half of the other one, and carries its point past the body. Then the attacker steps back.
+- **Only the magic reaches the enemy.** The swords stay away from the armor, also when the attack goes through.
+
 ## Wood
 
 - **The sign before:** Buds open along the blade.
