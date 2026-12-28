@@ -253,7 +253,11 @@ function setView(t){view=t==null||t>=now()-.05?null:Math.max(START,t);if(view==n
 // after a move the scale slides so that the new day gets the room
 function settle(from){cancelAnimationFrame(anim);held=null;const t0=performance.now(),step=n=>{const u=cl((n-t0)/350,0,1);focus=u<1?from+(T()-from)*u*u*(3-2*u):null;drawLine();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 let over_=null;
-function timeControls(){const c=$('line');let drag=false,wheel=null,timer=0;
+function timeControls(){const c=$('line'),menu=$('parts');
+ // the four parts of the shown long day; a part that did not come yet cannot be chosen
+ menu.onbeforetoggle=e=>{if(e.newState!='open')return;const day=Math.floor(T()),at_=Math.floor(T()%1*4),r=$('part').getBoundingClientRect();menu.style.left=cl(r.left+r.width/2-80,6,innerWidth-166)+'px';menu.style.bottom=innerHeight-r.top+6+'px';
+  menu.innerHTML=['Morning','Afternoon','Evening','Deep night'].map((n,i)=>`<button data-part="${i}" aria-pressed="${i==at_}"${day+i/4>now()?' disabled':''}>${PARTS[i]} ${n}</button>`).join('');
+  for(const b of menu.children)b.onclick=()=>{const from=center();menu.hidePopover();setView(day+(+b.dataset.part+.5)/4);settle(from)}};let drag=false,wheel=null,timer=0;
  const markAt=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,s=scale();if(e.clientY-r.top>=21)return null;let m=null,d=7;for(const v of E)if(v.g&&v.t<=now()&&Math.abs(s.x(v.t)-x)<d)d=Math.abs(s.x(v.t)-x),m=v;return m};
  const point=m=>{if(m==over_)return;over_=m;c.style.cursor=m?'pointer':'';const t=$('tip');t.hidden=!m;if(m){const r=c.getBoundingClientRect();t.textContent=num(year(m.t))+' · '+head(m);t.style.left=cl(r.left+scale().x(m.t),t.offsetWidth/2+6,innerWidth-t.offsetWidth/2-6)+'px';t.style.top=r.top-t.offsetHeight-4+'px'}drawLine()};
  c.addEventListener('pointerleave',()=>point(null));
@@ -268,7 +272,7 @@ function timeControls(){const c=$('line');let drag=false,wheel=null,timer=0;
  $('back').onclick=()=>day(-1);$('fwd').onclick=()=>day(1);$('today').onclick=()=>{const from=center();setView(null);settle(from)};
  $('play').onclick=()=>{playing^=1;refresh()};$('speed').onchange=e=>speed=+e.target.value}
 let dateHtml,shown;
-function refresh(){const past_=view!=null;$('label').textContent=`Alternate timeline, year ${num(year(T()))}. Not a fact of the wiki.`;const d=fmt(T(),false)+PARTS[Math.floor(T()%1*4)];if(d!=dateHtml)$('date').innerHTML=dateHtml=d;$('play').style.visibility=$('speed').style.visibility=past_?'':'hidden';$('today').setAttribute('aria-pressed',!past_);if(playing!=shown){shown=playing;$('play').innerHTML=playing?STOP:PLAY;$('play').title=$('play').ariaLabel=playing?'Stop':'Play'}drawLine();book();draw();A.redraw()}
+function refresh(){const past_=view!=null;$('label').textContent=`Alternate timeline, year ${num(year(T()))}. Not a fact of the wiki.`;const d=fmt(T(),false)+`<button id="part" popovertarget="parts" title="Time of day">${PARTS[Math.floor(T()%1*4)]}</button>`;if(d!=dateHtml)$('date').innerHTML=dateHtml=d;$('play').style.visibility=$('speed').style.visibility=past_?'':'hidden';$('today').setAttribute('aria-pressed',!past_);if(playing!=shown){shown=playing;$('play').innerHTML=playing?STOP:PLAY;$('play').title=$('play').ariaLabel=playing?'Stop':'Play'}drawLine();book();draw();A.redraw()}
 function layers(){$('layers').innerHTML=Object.entries(LAYERS).map(([k,[l,c]])=>`<button data-layer="${k}" aria-pressed="${!!on[k]}"><i style="background:${c}"></i>${l}</button>`).join('');for(const b of $('layers').querySelectorAll('button'))b.onclick=()=>{on[b.dataset.layer]^=1;layers();A.redraw()}}
 function wire(root){const q=(s,f,ev_='onclick')=>{for(const b of root.querySelectorAll(s))b[ev_]=e=>f(b,e)};
  q('[data-ev]',(b,e)=>{e.stopPropagation();const from=center();showEv(b.dataset.ev,true);settle(from)});
