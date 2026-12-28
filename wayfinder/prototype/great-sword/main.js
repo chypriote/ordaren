@@ -5,7 +5,7 @@ import { EffectComposer } from './lib/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from './lib/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './lib/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './lib/addons/postprocessing/OutputPass.js';
-import { CORE, BLADES, HILTS, blade, veins, stone } from './sword.js';
+import { CORE, BLADES, HILTS, blade, veins, stone, xAt } from './sword.js';
 
 const LIGHTS = { fight: null, wood: 0x3dff6a, fire: 0xff5a14 };
 const $ = (s) => document.querySelector(s);
@@ -42,7 +42,8 @@ orbit.maxDistance = 9;
 }
 // No direct lamps: their reflection on polished steel is so bright that the blade seems to glow.
 const coreLight = new T.PointLight(CORE, 0.035, 0.5, 2);
-const bladeLight = new T.PointLight(0xffffff, 0, 2.5, 2);
+// three small lamps along the ridge light the hilt and the dark with the color of a surge
+const bladeLights = [250, 600, 950].map((y) => Object.assign(new T.PointLight(0xffffff, 0, 1.4, 2), { userData: { y } }));
 
 const target = new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: 4 });
 const composer = new EffectComposer(renderer, target);
@@ -59,7 +60,7 @@ float fb(vec3 p){return ns(p)*.5+ns(p*2.1+3.)*.27+ns(p*4.3+7.)*.15+ns(p*8.7)*.08
 function patch(material, name, head, chunks, uniforms = {}, vertex = '') {
   material.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
-    s.vertexShader = 'varying vec3 vO;\n' + vertex + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;' + (vertex ? 'vE=ed;' : ''));
+    s.vertexShader = 'varying vec3 vO;\n' + vertex + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;' + (vertex ? 'vE=ed;vS=st;' : ''));
     s.fragmentShader = 'varying vec3 vO;\n' + head + NOISE + '\n' + s.fragmentShader;
     for (const [chunk, code] of Object.entries(chunks)) s.fragmentShader = s.fragmentShader.replace(`#include <${chunk}>`, `#include <${chunk}>\n${code}`);
   };
@@ -79,12 +80,13 @@ const hide = (color) => patch(new T.MeshStandardMaterial({ color, roughness: 0.6
 const surge = { uSurge: { value: 0 }, uColor: { value: new T.Color() }, uTime: { value: 0 } };
 const steel = patch(
   new T.MeshStandardMaterial({ color: 0xc9ced6, metalness: 1, roughness: 0.2, side: T.DoubleSide }), 'steel',
-  'varying float vE;uniform float uSurge,uTime;uniform vec3 uColor;',
-  { color_fragment: 'diffuseColor.rgb*=.9+.2*fb(vec3(vO.x*90.,vO.y*7.,vO.z*90.));diffuseColor.rgb*=1.+.14*vE;diffuseColor.rgb*=1.-.65*uSurge;',
-    roughnessmap_fragment: 'roughnessFactor=clamp(roughnessFactor*(.65+.8*ns(vec3(vO.x*700.,vO.y*14.,vO.z*700.)))-.07*vE,.07,1.);',
-    emissivemap_fragment: `float flow=fb(vec3(vO.x*38.,vO.y*11.-uTime*2.4,uTime*.7));
-      totalEmissiveRadiance+=uColor*uSurge*(.1+2.1*smoothstep(.46,.78,flow)*.9+2.0*vE*vE);` },
-  surge, 'attribute float ed;\nvarying float vE;\n');
+  'varying float vE;varying vec2 vS;uniform float uSurge,uTime;uniform vec3 uColor;',
+  { color_fragment: 'diffuseColor.rgb*=.9+.2*fb(vec3(vS.x*4.,vS.y*7.,vO.z*90.));diffuseColor.rgb*=1.+.14*vE;diffuseColor.rgb*=1.-.65*uSurge;',
+    roughnessmap_fragment: 'roughnessFactor=clamp(roughnessFactor*(.65+.8*ns(vec3(vS.x*30.,vS.y*14.,vO.z*700.)))-.07*vE,.07,1.);',
+    emissivemap_fragment: `float flow=fb(vec3(vS.x*5.,vS.y*4.5-uTime*2.2,uTime*.5));
+      float spine=exp(-vS.x*vS.x*70.)*(.55+.45*sin(vS.y*17.-uTime*7.));
+      totalEmissiveRadiance+=uColor*uSurge*(.08+1.9*smoothstep(.46,.72,flow)+2.2*spine+2.0*vE*vE);` },
+  surge, 'attribute float ed;\nattribute vec2 st;\nvarying float vE;\nvarying vec2 vS;\n');
 
 // ---------- a sword from one blade and one hilt ----------
 const gem = stone();
@@ -102,8 +104,8 @@ function build(h) {
   for (const z of [-1, 1]) {
     const shell = new T.Mesh(gem.shell, new T.MeshPhysicalMaterial({ color: 0x1d5a34, emissive: 0x07301a, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false }));
     const core = new T.Mesh(gem.core, new T.MeshBasicMaterial({ color: new T.Color(CORE).multiplyScalar(4.2) }));
-    core.position.set(0, 0, z * 0.0175);
-    shell.position.copy(core.position); shell.scale.z = 0.55; shell.renderOrder = 1; core.scale.z = 0.5;
+    core.position.set(0, 0, z * 0.033);
+    shell.position.copy(core.position); shell.scale.set(1.2, 1.2, 0.65); core.scale.set(1.15, 1.15, 0.6); shell.renderOrder = 1;
     hilt.add(core, shell);
   }
   return hilt;
@@ -167,13 +169,13 @@ function frame() {
 function show() {
   hilts[state.hilt] ??= build(state.hilt);
   holder.clear();
-  holder.add(blades[state.blade], hilts[state.hilt], coreLight, bladeLight);
-  coreLight.position.set(0, 0, 0.07);
-  bladeLight.position.set(0, 0.6, 0.3);
+  holder.add(blades[state.blade], hilts[state.hilt], coreLight, ...bladeLights);
+  coreLight.position.set(0, 0, 0.09);
+  for (const l of bladeLights) l.position.set(xAt(BLADES[state.blade].mid, l.userData.y) / 1000, l.userData.y / 1000, 0.26);
   const color = LIGHTS[state.light];
   surge.uSurge.value = color ? 1 : 0;
-  if (color) { surge.uColor.value.set(color); bladeLight.color.set(color); }
-  bladeLight.intensity = color ? 0.5 : 0;
+  if (color) surge.uColor.value.set(color);
+  for (const l of bladeLights) { if (color) l.color.set(color); l.intensity = color ? 0.09 : 0; }
   $('#text').textContent = `Blade ${state.blade + 1}: ${BLADES[state.blade].name}. Hilt ${state.hilt + 1}: ${HILTS[state.hilt].name}.`;
   for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
   for (const b of document.querySelectorAll('button[data-hilt]')) b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt);
