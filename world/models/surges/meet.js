@@ -1,5 +1,5 @@
 // How an attack meets a defense: both surges, and what their materials do to each other.
-import { V, clamp, sm, Branches, Bolt } from './fx.js'; import { Surge } from './surge.js';
+import { V, clamp, sm, Branches, Bolt } from './fx.js'; import { Surge } from './surge.js'; import { meetDefault } from './default.js';
 const mix = (a, b, x) => a + (b - a) * x, SIZE = { small: 0, middle: .5, large: 1 };
 // result: break, the attack goes through. feed, the defense stops it and grows from it. stop, the defense stops it
 export const TEXT = {
@@ -55,12 +55,13 @@ const CUT = {
   'fire wood': (v) => [(p) => p[12] < v.T0 + .2, null], 'fire fire': (v) => [(p) => p[12] < v.T0 + .1, (p) => p[12] < v.T0 + .1], 'fire water': (v) => [(p) => p[12] < v.T0 + .06 + .3 * clamp((v.zD - p[2]) / .9), null], 'water fire': (v) => [null, (p) => p[12] < v.T0 + .02], 'metal fire': () => [null, null] };
 
 export class Meeting {
-  constructor(a, d, sizeA, sizeD, c) { // c: T0, H, G, D, E, blade, other: [a, d], bone and geo of both
-    c.H.z = Math.min(c.H.z, c.D.z - .54); const [res] = TEXT[a][d], sa = SIZE[sizeA], sd = SIZE[sizeD], zD = c.H.z + .12, T0 = c.T0, P = V(c.H.x * .75, clamp(c.H.y - .1, .9, 1.5), zD), through = res == 'break', base = { T0, H: c.H, D: c.D, blade: c.blade, res }, v = { T0, H: c.H, G: c.G, E: c.E, P, zD, end: T0 + 1.25 }, cut = CUT[a + ' ' + d]?.(v) || [], keep = (f) => (S) => { if (f) S.puffs.l = S.puffs.l.filter((p) => p[18] != 0 || f(p)); };
+  constructor(a, d, sizeA, sizeD, c) { // c: T0, H, G, D, E, at, blade, num: [a, d], other: [a, d], bone, geo and body of both
+    const [na, nd] = c.num ?? [1, 1], plain = na > 1 || nd > 1; // only the first attack and the first defense of each school have their own picture
+    c.H.z = Math.min(c.H.z, c.D.z - .54); const [res] = TEXT[a][d], sa = SIZE[sizeA], sd = SIZE[sizeD], zD = c.H.z + .12, T0 = c.T0, P = V(c.H.x * .75, clamp(c.H.y - .1, .9, 1.5), zD), through = res == 'break', base = { T0, H: c.H, D: c.D, blade: c.blade, at: c.at, res }, v = { T0, H: c.H, G: c.G, E: c.E, P, zD, end: T0 + 1.25 }, cut = !plain && CUT[a + ' ' + d]?.(v) || [], keep = (f) => (S) => { if (f) S.puffs.l = S.puffs.l.filter((p) => p[18] != 0 || f(p)); };
     const wide = !through && sa - sd > .3; // a small defense opens a gap as wide as the body
-    this.A = new Surge(a, 'attack', sa, false, { ...base, G: through ? c.G : zD + .1, E: through ? c.E : P, other: c.other[0], bone: c.bone[0], geo: c.geo[0], stopZ: through ? null : zD, wide, realG: c.G, tune: keep(cut[0]) });
-    this.D = new Surge(d, 'defense', sd, false, { ...base, G: c.G, E: c.E, other: c.other[1], bone: c.bone[1], geo: c.geo[1], tune: keep(cut[1]) }); v.tipD = this.D.tip(1, T0, .6);
-    this.M = new Surge(a, 'attack', (sa + sd) / 2, false, { ...base, G: c.G, E: c.E, only: (M) => { MEET[a + ' ' + d](M, this.A, this.D, v); } }); this.all = [this.A, this.D, this.M]; this.res = res; this.T0 = T0; this.shake = Math.max(...this.all.map((x) => x.shake)); this.lights = [...this.M.lights, ...this.A.lights, ...this.D.lights]; }
+    this.A = new Surge(a, 'attack', sa, false, { ...base, G: through ? c.G : zD + .1, E: through ? c.E : P, num: na, body: c.body[0], foe: { bone: c.bone[1], geo: c.geo[1] }, other: c.other[0], bone: c.bone[0], geo: c.geo[0], stopZ: through ? null : zD, wide, realG: c.G, tune: keep(cut[0]) });
+    this.D = new Surge(d, 'defense', sd, false, { ...base, G: c.G, E: c.E, num: nd, body: c.body[1], foe: { bone: c.bone[0], geo: c.geo[0] }, other: c.other[1], bone: c.bone[1], geo: c.geo[1], tune: keep(cut[1]) }); v.tipD = this.D.tip(1, T0, .6);
+    this.M = new Surge(a, 'attack', (sa + sd) / 2, false, { ...base, G: c.G, E: c.E, only: (M) => { if (plain) meetDefault(M, this.A, this.D, v, a, d, res); else MEET[a + ' ' + d](M, this.A, this.D, v); } }); this.all = [this.A, this.D, this.M]; this.res = res; this.T0 = T0; this.shake = Math.max(...this.all.map((x) => x.shake)); this.lights = [...this.M.lights, ...this.A.lights, ...this.D.lights]; }
   set(t) { for (const x of this.all) x.set(t); }
   dim() { return 0; }
   free() { for (const x of this.all) x.free(); }
