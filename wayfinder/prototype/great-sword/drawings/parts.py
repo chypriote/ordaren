@@ -461,16 +461,6 @@ def water_shell():
     return s + circle(0, -340, 27, "#eef1ee") + circle(-8, -332, 7, "#ffffff", 2)
 
 
-def water_tides():
-    s = wrapped("water", 290, width=28)
-    for k in (-1, 0, 1):  # three streams that meet at the two ends
-        s += band([(x, k * 46 * (1 - (x / 168) ** 2) + 12 * math.sin(x / 26)) for x in range(-168, 169, 14)], 12)
-    s += circle(-168, -12 * math.sin(168 / 26), 14) + circle(168, 12 * math.sin(168 / 26), 14)
-    s += circle(0, 0, 34) + stone("water", 0, 0, 21)
-    s += shape([(0, -316, "c"), (20, -346), (32, -378), (18, -402), (0, -408), (-18, -402), (-32, -378), (-20, -346)], FITTING, 4)
-    return s + line([(-22, -380), (-8, -368), (8, -386), (22, -374)], 3)
-
-
 def drop(y):
     """A pommel like a falling drop."""
     return shape([(0, y, "c"), (20, y - 30), (32, y - 62), (18, y - 86), (0, y - 92), (-18, y - 86), (-32, y - 62), (-20, y - 30)], FITTING, 4)
@@ -485,12 +475,38 @@ def water_knuckle():
     return s + drop(-314)
 
 
-def water_ripples():
+def water_dropring():
     s = wrapped("water", 290, width=28)
-    s += band([(x, 0) for x in range(-184, 185, 46)], 12) + circle(-188, 0, 13) + circle(188, 0, 13)
-    for rx, ry, width in ((150, 52, 8), (104, 36, 7), (62, 22, 6)):  # rings on still water after one drop
-        s += ring(0, 0, rx, ry, width)
-    s += circle(0, 0, 30) + stone("water", 0, 0, 20)
+    s += both(lambda x: band([(x * 100, -8), (x * 140, -6), (x * 172, -6)], 14) + circle(x * 180, -6, 13))
+    loop = [(0, 214), (30, 142), (78, 78), (112, 16), (108, -36), (68, -72), (0, -86), (-68, -72), (-108, -36), (-112, 16), (-78, 78), (-30, 142), (0, 214)]
+    s += band(loop, 20) + band([(0, -34), (0, -84)], 16) + circle(0, 222, 12)
+    s += both(lambda x: band([(x * 30, -4), (x * 110, -8)], 13))
+    s += circle(0, 0, 34) + stone("water", 0, 0, 21)
+    return s + drop(-314)
+
+
+def water_fountain():
+    s = wrapped("water", 290, width=28)
+    for x in (-1, 1):  # jets that rise from the stone and fall again
+        def jet(pts, width):
+            return band([(x * a, b) for a, b in pts], width, taper=0.45)
+
+        s += jet([(8, 8), (30, 112), (66, 152), (104, 134), (116, 88)], 15) + circle(x * 119, 60, 9)
+        s += jet([(10, 4), (58, 64), (112, 74), (152, 36), (158, -20)], 19) + circle(x * 160, -48, 11)
+        s += jet([(12, -2), (92, 6), (162, -10), (196, -60), (194, -110)], 17) + circle(x * 192, -140, 12)
+    s += circle(0, 0, 36) + stone("water", 0, 0, 22)
+    return s + drop(-314)
+
+
+def water_tidebar():
+    s = wrapped("water", 290, width=28)
+    edge = [(-188, 12, "c"), (-100, 30), (0, 34), (100, 30), (188, 12, "c"), (184, -22, "c")]
+    for x in (150, 96, 42, -12, -66, -120, -174):  # the low edge falls in small waves
+        edge += [(x + 8, -46), (x - 14, -24, "c")]
+    s += shape(edge, FITTING, 4)
+    for y in (12, -6):
+        s += line([(x, y + 7 * math.sin(x / 19)) for x in range(-168, 169, 14)], 3.5)
+    s += shape([(0, 46, "c"), (38, 0, "c"), (0, -46, "c"), (-38, 0, "c")], FITTING, 4) + stone("water", 0, 0, 21)
     return s + drop(-314)
 
 
@@ -504,13 +520,13 @@ SCHOOLS = [
     ("metal", "Metal", [("Needle", metal_needle), ("Barbs", metal_barbs), ("Knot", metal_knot)],
      [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
-     [("Curls", water_curls), ("Shell", water_shell), ("Three tides", water_tides), ("Knuckle wave", water_knuckle), ("Ripples", water_ripples)]),
+     [("Curls", water_curls), ("Shell", water_shell), ("Knuckle wave", water_knuckle), ("Drop ring", water_dropring), ("Fountain", water_fountain), ("Tide bar", water_tidebar)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("wood", "h", 3), ("water", "h", 3), ("water", "h", 4), ("water", "h", 5)]
+OPEN = [("water", "h", 4), ("water", "h", 5), ("water", "h", 6)]
 # three ideas for one place
-LABEL = {("water", "h", 3): "3a", ("water", "h", 4): "3b", ("water", "h", 5): "3c"}
+LABEL = {("water", "h", 4): "3a", ("water", "h", 5): "3b", ("water", "h", 6): "3c"}
 
 
 def svg(box, body, cls, label):

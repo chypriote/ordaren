@@ -101,7 +101,7 @@ const gem = stone();
 const rock = (color) => patch(new T.MeshStandardMaterial({ color, roughness: 0.82, flatShading: true }), 'rock', '',
   { color_fragment: 'diffuseColor.rgb*=.6+.8*fb(vO*55.);',
     roughnessmap_fragment: 'roughnessFactor*=.8+.4*fb(vO*90.);' });
-const gold = fitting(0xd99a45, 0.3, 0x8a3c12), silver = new T.MeshStandardMaterial({ color: 0xe6e9f0, metalness: 1, roughness: 0.33, envMapIntensity: 1.7, side: T.DoubleSide }), sea = fitting(0xc3ccd0, 0.26, 0x4f7078);
+const gold = fitting(0xd99a45, 0.3, 0x8a3c12), silver = new T.MeshStandardMaterial({ color: 0xe6e9f0, metalness: 1, roughness: 0.3, envMapIntensity: 1.8, side: T.DoubleSide, flatShading: true }), sea = fitting(0xc3ccd0, 0.26, 0x4f7078);
 const carve = new T.MeshStandardMaterial({ color: 0x17130f, roughness: 0.9 });
 const grips = (leather, cord) => ({ leather: hide(leather), cord: hide(cord) });
 // the materials of the hilts of each school, by the fills of the drawings
@@ -111,7 +111,7 @@ const MATS = {
   fire: { main: gold, gold, glow: new T.MeshStandardMaterial({ color: 0xf4cf74, emissive: 0xc8701a, emissiveIntensity: 0.55, roughness: 0.35, metalness: 0.4 }),
     ember: new T.MeshPhysicalMaterial({ color: 0x9a2412, roughness: 0.25, clearcoat: 1 }), ...grips(0x551f14, 0x8a3c26) },
   earth: { main: rock(0xa4957a), dark: rock(0x6b5a44), carve, ...grips(0x4a3626, 0x6e5640) },
-  metal: { bright: silver, main: silver, carve, ...grips(0x221f2a, 0x46414f) },
+  metal: { bright: silver, carve, ...grips(0x221f2a, 0x46414f) },
   water: { main: sea, carve, shell: new T.MeshPhysicalMaterial({ color: 0xc9dde0, roughness: 0.28, metalness: 0.55, clearcoat: 1, side: T.DoubleSide }),
     pearl: new T.MeshPhysicalMaterial({ color: 0xeef1ee, roughness: 0.18, clearcoat: 1, iridescence: 1 }), ...grips(0x1d3644, 0x34586a) },
 };

@@ -1,7 +1,7 @@
 """PROTOTYPE, throwaway. Writes the shapes of the approved drawings to ../data.js for the 3D page.
 
 Run `python3 export3d.py` in this folder. It runs the drawing functions of parts.py and records what
-they draw, so the 3D swords have the same shapes. The wood hilts are built by hand in sword.js.
+they draw, so the 3D swords have the same shapes. The wood and metal hilts are built by hand in sword.js.
 """
 import json
 import pathlib
@@ -9,7 +9,7 @@ import pathlib
 import parts
 
 # the approved parts: the hilts are numbered as in parts.SCHOOLS
-APPROVED_HILTS = {"fire": (1, 2, 3), "earth": (1, 2, 3), "metal": (1, 2, 3), "water": (1, 2, 4)}
+APPROVED_HILTS = {"fire": (1, 2, 3), "earth": (1, 2, 3), "water": (1, 2, 3)}
 FILLS = {parts.FITTING: "main", parts.FITTING_DARK: "dark", parts.GOLD: "gold", parts.GLOW: "glow",
          parts.EMBER: "ember", parts.BRIGHT: "bright", "#d3dee0": "shell", "#eef1ee": "pearl", "#ffffff": "white"}
 
