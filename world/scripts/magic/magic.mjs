@@ -8,6 +8,7 @@ import { way } from '../shared/roads.mjs';
 import { dies, WEAK_YEARS } from '../people/seats.mjs';
 import { bearersOf, leaderOf, seatOfOrder } from '../orders/splits.mjs';
 import { learn } from '../war/training.mjs';
+import { famous } from '../orders/state.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const all = ({ folk }, is) => Object.values(folk.all).filter((one) => isAlive(one) && one.is === is);
@@ -122,7 +123,7 @@ function students(food, luck, tell) {
     }
     if (how === 'school') return openSchool(food, one, tell, about.from);
     // The order learns more about its swords than in the last thousand years.
-    order.fame += 0.5;
+    famous(order, 2);
     if (!magic.art) magic.art = { order: order.name, since: year, flows: 1 };
     return tell({ ...about, how, holds: leader.id });
   }
@@ -143,7 +144,7 @@ function fullCircle(food, events, luck, tell) {
     const end = luck.happens(0.75 - 0.05 * one.cleverness) ? 'dies' : luck.happens(0.05 * (one.ambition + 5)) && !magic.art ? 'teaches' : 'silent';
     const { order } = one, place = seatOfOrder(food, order), element = one.sword.split(' ')[0];
     stays(food, place, 200);
-    orders.all[order].fame += 0.4;
+    famous(orders.all[order], 2);
     tell({ what: 'all five flows', land: order, who: one.id, element, end });
     if (end === 'dies') dies(folk, one, 'magic');
     if (end === 'teaches') magic.art = { order, since: food.year, flows: 1 };
@@ -251,7 +252,7 @@ function famousSwords(food, luck, tell) {
     if (!magic.known[sword]) {
       if (!luck.happens(RECOGNIZED)) continue;
       magic.known[sword] = { since: food.year, owners: [one.name] };
-      owner.fame += 0.6;
+      famous(owner, 2, 1);
       for (const { name } of Object.values(orders.all)) if (name !== owner.name) feel(food, name, owner.name, 0.5);
       tell({ what: 'a lost sword is found', land: owner.name, who: one.id, sword });
       return;
@@ -267,7 +268,7 @@ function famousSwords(food, luck, tell) {
     const won = byDuel ? fight.winner === 'wants' : luck.happens(0.5);
     const { owners } = magic.known[sword];
     // The knight who loses gets the other sword.
-    if (won) { [one.sword, best.sword] = [best.sword, one.sword]; owners.push(best.name); feel(food, owner.name, next.name, 2); next.fame += 0.3; }
+    if (won) { [one.sword, best.sword] = [best.sword, one.sword]; owners.push(best.name); feel(food, owner.name, next.name, 2); famous(next, 1); }
     tell({ what: 'a famous sword', land: next.name, other: owner.name, who: best.id, before: one.id, sword, byDuel, won, many: owners.length });
     if (fight?.end === 'dies') {
       const lost = fight.winner === 'wants' ? one : best;
@@ -281,6 +282,7 @@ function famousSwords(food, luck, tell) {
     orders.secrets = orders.secrets.filter((one) => one !== secret);
     const order = orders.all[secret.order];
     order.fame *= 0.6;
+    order.known = Math.min(order.known, 5);
     order.knights *= 0.85;
     feel(food, 'Galbrond', order.name, 3);
     tell({ what: 'the dead sword is stolen', land: 'Galbrond', other: order.name, sword: 'Dongreval', who: leaderOf(food, 'Galbrond')?.id });
@@ -331,7 +333,7 @@ function makesSword(food, order, luck) {
   food.magic.made++;
   order.white--;
   order.knights++;
-  order.fame += 1;
+  famous(order, 3, 2);
   return newPerson(food.folk, luck, { home: seatOfOrder(food, order.name), group: order.name, order: order.name, is: 'bearer', sword, years: Math.round(luck.near(22, 35)), strength: Math.round(luck.near(5, 10)) });
 }
 

@@ -45,7 +45,7 @@ In the middle of the crevices, Ladrashon leaves the road and goes to the gate of
 
 ### Torlamp
 
-The main stronghold, in the high land near the crevices. From the tower you see the crevices go away in three directions. The street of the smiths is the busiest one in the town.
+The main stronghold, in the high land near the crevices. From the tower you see the crevices go away in three directions. Two rivers start here, and on the path to the south-east you pass a waterfall. The street of the smiths is the busiest one in the town.
 
 ### Salpian
 
