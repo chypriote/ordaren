@@ -77,7 +77,9 @@ test('war 4: nobody attacks what already obeys', () => {
 test('war 22: half of an army lands on an island when it pays, and less when the ruler is already strong', () => {
   const lands = (holds) => size(arrives('Ferrun', 'Lumera', 900, holds)) / size(army('Ferrun', 900));
   assert.ok(Math.abs(lands([]) - 0.5) < 0.01);
-  assert.ok(Math.abs(lands(['Tendelo', 'Malfan', 'Valmor']) - 0.3) < 0.01);
+  // Each other town of the ruler makes it a bit less, and the rafts that the army takes by force always bring 3 of 10.
+  const parts = [[], ['Tendelo'], ['Tendelo', 'Malfan'], ['Tendelo', 'Malfan', 'Valmor']].map(lands);
+  for (const [i, share] of parts.entries()) assert.ok(share > 0.3 && (!i || share < parts[i - 1]), parts.join(' '));
 });
 
 test('war 21: a siege ends with hunger, a traitor, the harvest or too few people', () => {

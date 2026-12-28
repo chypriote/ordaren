@@ -2,6 +2,7 @@
 import { arrives, part, protectorOf } from './army.mjs';
 import { today } from '../towns/state.mjs';
 import { feel, friendship, quarrel } from '../food/hunger.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -90,7 +91,7 @@ export function pactsYear(food, luck, tell) {
 }
 
 // So many of the fighters go with a partner. The others guard the own walls.
-const SENDS = 0.8, COMES = 0.5, BETRAYS = 0.03;
+const SENDS = 0.8, COMES = 0.5, BETRAYS = 0.9;
 // Everybody who swore to help one of the two. Some come, some stay at home, and some take the other side.
 // Rule: war 29.
 export function called(food, lands, [who, land], luck) {
@@ -103,7 +104,7 @@ export function called(food, lands, [who, land], luck) {
     // Hungry or tired people cannot come, and who swore to help both sides stays at home. Nobody calls this a broken word.
     if (!isFree(one) || one.hungry || food.year < one.tired || sworn(food, name, enemy)) continue;
     const { loyalty, ambition } = one.ruler, own = luck.at(name);
-    const betrays = own.happens(BETRAYS * Math.max(0, 6 - loyalty) * Math.max(0, ambition - 4));
+    const betrays = own.happens(BETRAYS * less(loyalty, 3, 3) * more(ambition, 7, 6));
     if (!betrays && !own.happens(COMES + 0.06 * loyalty)) { broken.push({ name, to: side, how: 'stays' }); continue; }
     if (betrays) broken.push({ name, to: side, how: 'betrays' });
     const [friend, other] = betrays ? [enemy, side] : [side, enemy];

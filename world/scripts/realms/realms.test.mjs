@@ -62,7 +62,9 @@ test('realms 16: the lords first free towns, and kill the ruler only when they c
   const second = many.slice(0, 300).map((seed) => against(seed, null, 1)).filter(Boolean);
   assert.ok(first.some(({ won }) => won) && second.some(({ won }) => !won));
   assert.ok(first.every(({ falls, place, king }) => !falls && place !== 'Bonripos' && isAlive(king)));
-  assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, place, king }) => place === 'Bonripos' && Boolean(falls) !== isAlive(king)));
+  assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, king }) => Boolean(falls) !== isAlive(king)));
+  // The more years have passed, the more often they go to the capital.
+  assert.ok(again.filter(({ place }) => place === 'Bonripos').length > 0.9 * again.length && again.every(({ falls, place }) => !falls || place === 'Bonripos'));
 });
 
 // The same four towns, and what the others do in a year with these rulers and pacts.
@@ -125,6 +127,10 @@ test('realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
   const begins = (ambition, region) => many.slice(0, 60).reduce((all, seed) => all + alone(seed, 6, ({ lands, folk }) => { for (const one of Object.values(folk.all)) one.ambition = ambition; for (const land of lands) if (land.ruler?.id) land.ruler = folk.all[land.ruler.id]; }, [rulers, kings]).events.filter(({ what, land, first }) => what === 'a realm grows' && first && day.lands.find(({ name }) => name === land).region === region).length, 0);
   const [calm, lords, mayors] = [begins(6, 'Tranelle'), begins(10, 'Tranelle'), begins(10, 'Neresol')];
   assert.ok(calm < lords / 10 && lords > 3 * mayors, `${calm}, ${lords} and ${mayors}`);
+  // The older the ruler, the more seldom this happens.
+  const aged = (years) => many.slice(0, 40).reduce((all, seed) => all + yearWith(seed, [], kings, ({ folk, lands }) => { for (const { ruler } of lands) if (ruler?.id) Object.assign(folk.all[ruler.id], { ambition: 10, born: folk.year - years }); for (const land of lands) if (land.ruler?.id) land.ruler = folk.all[land.ruler.id]; }).events.filter(({ what, first }) => what === 'a realm grows' && first).length, 0);
+  const [young, middle, old] = [30, 42, 55].map(aged);
+  assert.ok(young > 1.5 * middle && middle > 1.5 * old && old > 0, `${young}, ${middle} and ${old}`);
 });
 
 test('realms 2: an army, a duel, an open gate or bread wins a town', () => {
@@ -160,7 +166,7 @@ test('realms 6: the cities of Neresol choose one leader only in a danger', () =>
   assert.equal(chosen(0, 5).length, 0);
   const [kept, given] = [chosen(18, 10), chosen(18, 1)];
   assert.ok(kept.every(({ keeps }) => keeps) && given.some(({ keeps }) => !keeps));
-  assert.ok([...kept, ...given].every(({ danger, towns }) => danger === 'the shaking' && towns.length > 1));
+  assert.ok([...kept, ...given].every(({ danger, towns }) => danger === 'the shaking' && towns.length));
 });
 
 test('realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns', () => {

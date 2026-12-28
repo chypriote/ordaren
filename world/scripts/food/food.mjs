@@ -13,6 +13,7 @@ import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
 import { change, firstPeople } from '../people/people.mjs';
+import { less } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
 import { takesEmpty } from '../war/others.mjs';
@@ -110,15 +111,16 @@ const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name
 export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, arrives: 1, passes: 1 }; };
 
 // Where the hungry go: to a near and large land that has enough food, or to Nocant, where the knights take everybody.
-// Nobody walks farther than this without food. The food that people carry is for 60 days.
-const NOCANT = 20000, FARTHEST = 2500;
+// The food that people carry is for 60 days, so fewer and fewer of them go when the way is longer than this.
+const NOCANT = 20000, FAR = 2500;
 // Rule: food 12.
 function goal(from, lands, luck) {
   const start = from.name === 'the crevices' ? 'Nocant' : from.name;
   const open = [...lands.filter((land) => !land.hungry && land !== from && land.region !== 'the crevices'), { name: 'Nocant', people: NOCANT }]
     .map((land) => ({ name: land.name, people: land.people * letsIn(land), km: way(start, land.name)?.km }))
-    .filter(({ people, km }) => people && km > 0 && km <= FARTHEST);
-  return open.length ? luck.pick(open, ({ people, km }) => people / (km * km * km)).name : null;
+    .filter(({ people, km }) => people && km > 0);
+  const place = luck.pick(open, ({ people, km }) => people / (km * km * km));
+  return luck.happens(less(place.km, FAR)) ? place.name : null;
 }
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
@@ -307,7 +309,7 @@ export function harvest(before, seed, wars = before.wars) {
   // After the second harvest, all stores are full, and two allies can go to war.
   const war = half === 2 && plan(food, lands, own('plans'));
   if (war) {
-    const aim = aimFor(lands, war.who, war.land);
+    const aim = aimFor(lands, war.who, war.land, own('allies'));
     const attack = aim && fightFor(food, lands, war.who, war.land, aim, own('allies'));
     fights(attack && { ...attack, ally: war.ally });
   }

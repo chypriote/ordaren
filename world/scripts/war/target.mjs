@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { army, arrives, defence, protectorOf, seatOf } from './army.mjs';
 import { compare } from './battle.mjs';
 import { CITIES, firstDay } from '../shared/lists.mjs';
+import { more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 
 const quarrels = firstDay('quarrels');
@@ -31,7 +32,8 @@ function readGrudge(one, two) {
 }
 
 // Two lords with an old quarrel also meet halfway, and fight for the villages between them. No town changes its ruler then.
-const OLD_QUARREL = 5;
+// The older the quarrel, the more they want these villages.
+export const OLD_QUARREL = 5;
 
 // Rules: war 1, war 2.
 export function rate(aim) {
@@ -54,9 +56,10 @@ export function targets(who, holds = [], now = {}) {
     const onTheWay = through.filter((place) => towns.includes(place) && !homes.includes(place));
     return rate({ town, km, ratio, hate, onTheWay });
   });
-  const forVillages = LORDS.filter((lord) => lord !== who && LORDS.includes(who) && grudge(who, lord) >= OLD_QUARREL).map((lord) => {
+  const forVillages = LORDS.filter((lord) => lord !== who && LORDS.includes(who) && grudge(who, lord) > 0).map((lord) => {
     const km = Math.round(way(seat, lord).km / 2);
-    return rate({ town: lord, villages: true, km, ratio: compare(army(who, km, now), army(lord, km, now)), hate: grudge(who, lord), onTheWay: [] });
+    const aim = rate({ town: lord, villages: true, km, ratio: compare(army(who, km, now), army(lord, km, now)), hate: grudge(who, lord), onTheWay: [] });
+    return { ...aim, wish: +(aim.wish * more(aim.hate, OLD_QUARREL, 8)).toFixed(4) };
   });
   return [...forTowns, ...forVillages].sort((one, two) => two.wish - one.wish || one.km - two.km);
 }

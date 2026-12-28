@@ -7,6 +7,7 @@ import { firstFood, harvest } from '../food/food.mjs';
 import { personName, placeName, withChance } from '../../../names/names.mjs';
 import { positionOf } from '../../../names/regions.mjs';
 import { chance } from '../shared/chance.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { centuries, years } from '../shared/runs.mjs';
 import { TELLS, TOLD } from './century.mjs';
 
@@ -81,4 +82,15 @@ test('century 5: the same rolls give the same name, also for a whole region', ()
   for (const place of ['Campouvre', 'Tranelle', 'Varagne']) assert.deepEqual(names(place), names(place), place);
   // Without rolls, nobody picks a town of a region.
   assert.throws(() => positionOf('Tranelle'));
+});
+
+test('century 6: a scale goes step by step, and never jumps at a number', () => {
+  assert.equal(more(5, 5), 0.5);
+  assert.equal(less(5, 5), 0.5);
+  assert.equal(more(0, 5), 0);
+  for (let what = 1; what < 40; what++) {
+    assert.ok(more(what + 1, 20) > more(what, 20) && less(what + 1, 20) < less(what, 20));
+    assert.ok(more(what + 1, 20) - more(what, 20) < 0.1);
+  }
+  assert.ok(more(5, 20) > 0 && more(60, 20) < 1);
 });

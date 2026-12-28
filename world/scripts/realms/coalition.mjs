@@ -5,23 +5,25 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { arrives, distance, join, part, size } from '../war/army.mjs';
 import { grudge } from '../war/target.mjs';
+import { less, more } from '../shared/scales.mjs';
 
-const STAYS_AT_HOME = 0.25;
+// With less will than this, a lord most often stays at home.
+const STAYS_AT_HOME = 0.25, THE_BORDER = 1500;
 
 // The will of one lord to fight with the others, from 0 to 1. It gets lower with each war, won or lost, with the years, and with
-// the way from home. A lord who hates the ruler comes more willingly, and one who trusts the neighbors too. "danger" means that the ruler stands at the own border.
+// the way from home. A lord who hates the ruler comes more willingly, and one who trusts the neighbors too. "danger" is high when the ruler stands at the own border, from 0 to 1.
 // Rule: realms 15.
-export function will({ wars, years, km, hate, danger, trust = 5 }) {
-  const first = Math.min(1, 0.6 + hate * 0.04 + (danger ? 0.2 : 0) + (trust - 5) * 0.03);
+export function will({ wars, years, km, hate, danger = 0, trust = 5 }) {
+  const first = Math.min(1, 0.6 + hate * 0.04 + 0.2 * danger + (trust - 5) * 0.03);
   return first * 0.75 ** wars * 0.97 ** years / (1 + km / 6000);
 }
 
 // "where" is the place of the battle: a town that they free, or later the capital.
-export function coalition(lords, ruler, where, { wars = 0, years = 0, hates = (lord) => grudge(lord, ruler), now = {} } = {}) {
+export function coalition(lords, ruler, where, { wars = 0, years = 0, hates = (lord) => grudge(lord, ruler), now = {}, luck } = {}) {
   const members = lords.map((lord) => {
     const km = distance(lord, where);
-    const wants = will({ wars, years, km, hate: hates(lord), danger: distance(lord, ruler) < 1500, trust: now[lord]?.trust });
-    return { lord, km, will: +wants.toFixed(3), comes: wants >= STAYS_AT_HOME };
+    const wants = will({ wars, years, km, hate: hates(lord), danger: less(distance(lord, ruler), THE_BORDER), trust: now[lord]?.trust });
+    return { lord, km, will: +wants.toFixed(3), comes: luck ? luck.at(lord).happens(more(wants, STAYS_AT_HOME, 8)) : wants >= STAYS_AT_HOME };
   });
   const armies = members.filter(({ comes }) => comes).map(({ lord, km, will: share }) => {
     const whole = arrives(lord, where, km, [], now);
