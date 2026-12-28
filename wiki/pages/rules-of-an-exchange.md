@@ -129,7 +129,7 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 | Surge for attack | Surge for attack that you beat | You break the stance. It can still touch | Move on, -1 | Stay, -3 | 10 heavy | 45 heavy |
 | Surge for attack | Surge for defense | It stops you and answers | Stay, -2 | Stay, -1 | 20 heavy | – |
 | Surge for attack | Surge for defense that you feed | It stops you and answers | Stay, -2 | Stay, 0 | 20 heavy | – |
-| Surge for attack | Surge for defense that you beat | You go through and break the stance | Move on, -1 (proposal) | Stay, -2 | – | 45 heavy |
+| Surge for attack | Surge for defense that you beat | You go through and break the stance | Move on, -1 | Stay, -2 | – | 45 heavy |
 | Surge for attack | Move that fails | You hit | Move on, -1 | Stay, -1 | – | 65 heavy |
 | Surge for defense | Quick blow | You stop it and answer | Stay, 0 | Stay, 0 | – | 4.8 light |
 | Surge for defense | Strong blow | You stop it, also when it beats you | Stay, -1 | Stay, 0 | – | – |
