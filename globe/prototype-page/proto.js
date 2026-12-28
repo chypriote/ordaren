@@ -179,29 +179,23 @@ const goTo=e=>{const w=where(e);A.fly(w[0],w[1],Math.max(1500,A.smin()*4))};
 const shape=(cx,c,f)=>{cx.fillStyle=c;cx.strokeStyle='#10161a';cx.lineWidth=1.6;cx.lineJoin='round';cx.beginPath();f(cx);cx.fill();cx.stroke()};
 const dot=(c,r)=>cx=>shape(cx,c,p=>p.arc(20,14,r,0,7));
 const KEY=[['Signs',[
-  [cx=>helmet(cx,19,16,9,'#4363d8'),'An army, in the color of its town. The dotted line is its way'],
-  [cx=>wagon(cx,17,13,0),'A caravan. The point shows where it goes'],
-  [cx=>{cross(cx,20,14,9,'#10161a',5);cross(cx,20,14,8,'#ff5a4a')},'A battle'],
-  [cx=>{cx.setLineDash([6,5]);line2(cx,'#d9534f',4);cx.setLineDash([]);cross(cx,20,14,6,'#ff6b5e')},'A closed road'],
+  [cx=>helmet(cx,19,16,9,'#4363d8'),'Army'],
+  [cx=>wagon(cx,17,13,0),'Caravan'],
+  [cx=>{cross(cx,20,14,9,'#10161a',5);cross(cx,20,14,8,'#ff5a4a')},'Battle'],
+  [cx=>{cx.setLineDash([6,5]);line2(cx,'#d9534f',4);cx.setLineDash([]);cross(cx,20,14,6,'#ff6b5e')},'Closed road'],
   [cx=>{cx.strokeStyle='#ffb648';cx.lineWidth=2;cx.beginPath();cx.arc(20,9,9,.15*PI,.85*PI);cx.stroke()},'Hunger'],
-  [cx=>{cx.strokeStyle='#9be8ff';cx.lineWidth=2;cx.beginPath();for(let k=0;k<12;k++){const a=k*PI/6,l=k%2?6:13;cx.moveTo(20,14);cx.lineTo(20+Math.cos(a)*l,14+Math.sin(a)*l)}cx.stroke()},'A huge beast'],
-  [cx=>{cx.strokeStyle='#ffd98a';cx.lineWidth=3;cx.beginPath();cx.arc(20,14,10,0,7);cx.stroke()},'A new event']]],
+  [cx=>{cx.strokeStyle='#9be8ff';cx.lineWidth=2;cx.beginPath();for(let k=0;k<12;k++){const a=k*PI/6,l=k%2?6:13;cx.moveTo(20,14);cx.lineTo(20+Math.cos(a)*l,14+Math.sin(a)*l)}cx.stroke()},'Huge beast'],
+  [cx=>{cx.strokeStyle='#ffd98a';cx.lineWidth=3;cx.beginPath();cx.arc(20,14,10,0,7);cx.stroke()},'New event']]],
  ['Places',[
-  [dot('#fff3d6',5),'A town or a city'],
-  [dot('#fff0cd',2.6),'A village'],
-  [cx=>shape(cx,'#ff9d5c',p=>p.rect(17,11,6,6)),'An inn'],
-  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16])),'A temple'],
-  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16],true)),'A monastery'],
-  [cx=>shape(cx,'#9db8ff',p=>p.rect(16,10,8.4,8.4)),'A stronghold of knights, in the color of their order'],
-  [cx=>shape(cx,'#c9bda8',p=>{p.moveTo(16,18);p.lineTo(16,9);p.lineTo(19,13);p.lineTo(21.5,11);p.lineTo(24,15);p.lineTo(24,18);p.closePath()}),'A fallen city'],
-  [cx=>{shape(cx,'#fff',p=>p.rect(18.6,13,2.8,10));shape(cx,'#7fe6d6',p=>{p.moveTo(12,16);p.arc(15,13,4,2.4,4.9);p.arc(20,9,4.6,3.5,5.9);p.arc(25,13,4,4.5,7);p.closePath()})},'A grove of the Olmiri'],
-  [cx=>shape(cx,'#ffc4b4',p=>{p.moveTo(17,22);p.lineTo(17,8);p.lineTo(28,12);p.lineTo(18.6,16);p.lineTo(18.6,22);p.closePath()}),'A clan of the Sorenai']]],
- ['Colors of the held land',[
-  [cx=>{band(cx,'#4363d8',0,40)},'One color: the land that one town holds'],
-  [cx=>{band(cx,'#4363d8',0,20);band(cx,'#aab9ed',20,20);band(cx,'rgba(12,16,18,.4)',19,2)},'A shade and a faint line: a town protects its neighbor'],
-  [cx=>{band(cx,'#4363d8',0,20);band(cx,'#f58231',20,20);band(cx,'#0c1012',19,3)},'A dark line: two different holders'],
-  [cx=>{band(cx,'#6b7352',0,20);band(cx,'#2b3044',20,20)},'The darker side of the world: night']]]];
-const band=(cx,c,x,w)=>{cx.fillStyle=c;cx.fillRect(x,3,w,22)};
+  [dot('#fff3d6',5),'Town or city'],
+  [dot('#fff0cd',2.6),'Village'],
+  [cx=>shape(cx,'#ff9d5c',p=>p.rect(17,11,6,6)),'Inn'],
+  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16])),'Temple'],
+  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16],true)),'Monastery'],
+  [cx=>shape(cx,'#9db8ff',p=>p.rect(16,10,8.4,8.4)),'Stronghold'],
+  [cx=>shape(cx,'#c9bda8',p=>{p.moveTo(16,18);p.lineTo(16,9);p.lineTo(19,13);p.lineTo(21.5,11);p.lineTo(24,15);p.lineTo(24,18);p.closePath()}),'Fallen city'],
+  [cx=>{shape(cx,'#fff',p=>p.rect(18.6,13,2.8,10));shape(cx,'#7fe6d6',p=>{p.moveTo(12,16);p.arc(15,13,4,2.4,4.9);p.arc(20,9,4.6,3.5,5.9);p.arc(25,13,4,4.5,7);p.closePath()})},'Grove'],
+  [cx=>shape(cx,'#ffc4b4',p=>{p.moveTo(17,22);p.lineTo(17,8);p.lineTo(28,12);p.lineTo(18.6,16);p.lineTo(18.6,22);p.closePath()}),'Clan']]]];
 const line2=(cx,c,w)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(2,14);cx.lineTo(38,14);cx.stroke()};
 function helpBox_(){const b=$('helpbox'),d=devicePixelRatio||1;b.innerHTML=KEY.map(([h,rows])=>`<h3>${h}</h3>`+rows.map(([,t])=>`<p><canvas width="${40*d}" height="${28*d}"></canvas><span>${t}</span></p>`).join('')).join('');
  const draws=KEY.flatMap(k=>k[1]);b.querySelectorAll('canvas').forEach((c,i)=>{const cx=c.getContext('2d');cx.scale(d,d);draws[i][0](cx)})}
