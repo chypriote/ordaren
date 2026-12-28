@@ -2,6 +2,7 @@
 import { duel } from '../war/duel.mjs';
 import { CITIES } from '../shared/lists.mjs';
 import { ADULT, age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { wrongs } from './heart.mjs';
 import { less } from '../shared/scales.mjs';
 import { learn } from '../war/training.mjs';
 
@@ -68,7 +69,10 @@ function fight(folk, seat, holds, wants, luck) {
     end = luck.happens(0.5) ? 'dies' : 'flees';
   }
   const loser = winner === holds ? wants : holds;
-  if (end === 'dies') dies(folk, loser, byDuel ? 'a duel' : 'murder');
+  if (end === 'dies') {
+    dies(folk, loser, byDuel ? 'a duel' : 'murder');
+    wrongs(folk, winner, loser);
+  }
   else flees(folk, loser, seat);
   change(folk, winner, 'courage', 1, `Won the fight for the seat: ${seat.title}`);
   return { winner, loser, end, byDuel };
