@@ -175,6 +175,36 @@ function issurit(){const t=T(),w=byId.issurit.t,b=byId.broken.t,u=t<w?0:t<b?cl((
 function beastCard(){seg=whole=carId=null;sel=null;open(()=>`<h2>Issurit</h2><p class="kind">Huge beast</p>`+dl([['Now',issurit().now]])+past().filter(e=>e.k=='beast').reverse().map(e=>evRow(e)).join(''))}
 const where=e=>{const p=place(e.at);return[p.X,p.Y]};
 const goTo=e=>{const w=where(e);A.fly(w[0],w[1],Math.max(1500,A.smin()*4))};
+// ---- the key behind the "?" button: each sign is drawn with the code that draws it on the map
+const shape=(cx,c,f)=>{cx.fillStyle=c;cx.strokeStyle='#10161a';cx.lineWidth=1.6;cx.lineJoin='round';cx.beginPath();f(cx);cx.fill();cx.stroke()};
+const dot=(c,r)=>cx=>shape(cx,c,p=>p.arc(20,14,r,0,7));
+const KEY=[['Signs',[
+  [cx=>helmet(cx,19,16,9,'#4363d8'),'An army, in the color of its town. The dotted line is its way'],
+  [cx=>wagon(cx,17,13,0),'A caravan. The point shows where it goes'],
+  [cx=>{cross(cx,20,14,9,'#10161a',5);cross(cx,20,14,8,'#ff5a4a')},'A battle'],
+  [cx=>{cx.setLineDash([6,5]);line2(cx,'#d9534f',4);cx.setLineDash([]);cross(cx,20,14,6,'#ff6b5e')},'A closed road'],
+  [cx=>{cx.strokeStyle='#ffb648';cx.lineWidth=2;cx.beginPath();cx.arc(20,9,9,.15*PI,.85*PI);cx.stroke()},'Hunger'],
+  [cx=>{cx.strokeStyle='#9be8ff';cx.lineWidth=2;cx.beginPath();for(let k=0;k<12;k++){const a=k*PI/6,l=k%2?6:13;cx.moveTo(20,14);cx.lineTo(20+Math.cos(a)*l,14+Math.sin(a)*l)}cx.stroke()},'A huge beast'],
+  [cx=>{cx.strokeStyle='#ffd98a';cx.lineWidth=3;cx.beginPath();cx.arc(20,14,10,0,7);cx.stroke()},'A new event']]],
+ ['Places',[
+  [dot('#fff3d6',5),'A town or a city'],
+  [dot('#fff0cd',2.6),'A village'],
+  [cx=>shape(cx,'#ff9d5c',p=>p.rect(17,11,6,6)),'An inn'],
+  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16])),'A temple'],
+  [cx=>shape(cx,'#f7dc6f',p=>sacred(p,[20,16],true)),'A monastery'],
+  [cx=>shape(cx,'#9db8ff',p=>p.rect(16,10,8.4,8.4)),'A stronghold of knights, in the color of their order'],
+  [cx=>shape(cx,'#c9bda8',p=>{p.moveTo(16,18);p.lineTo(16,9);p.lineTo(19,13);p.lineTo(21.5,11);p.lineTo(24,15);p.lineTo(24,18);p.closePath()}),'A fallen city'],
+  [cx=>{shape(cx,'#fff',p=>p.rect(18.6,13,2.8,10));shape(cx,'#7fe6d6',p=>{p.moveTo(12,16);p.arc(15,13,4,2.4,4.9);p.arc(20,9,4.6,3.5,5.9);p.arc(25,13,4,4.5,7);p.closePath()})},'A grove of the Olmiri'],
+  [cx=>shape(cx,'#ffc4b4',p=>{p.moveTo(17,22);p.lineTo(17,8);p.lineTo(28,12);p.lineTo(18.6,16);p.lineTo(18.6,22);p.closePath()}),'A clan of the Sorenai']]],
+ ['Colors of the held land',[
+  [cx=>{band(cx,'#4363d8',0,40)},'One color: the land that one town holds'],
+  [cx=>{band(cx,'#4363d8',0,20);band(cx,'#aab9ed',20,20);band(cx,'rgba(12,16,18,.4)',19,2)},'A shade and a faint line: a town protects its neighbor'],
+  [cx=>{band(cx,'#4363d8',0,20);band(cx,'#f58231',20,20);band(cx,'#0c1012',19,3)},'A dark line: two different holders'],
+  [cx=>{band(cx,'#6b7352',0,20);band(cx,'#2b3044',20,20)},'The darker side of the world: night']]]];
+const band=(cx,c,x,w)=>{cx.fillStyle=c;cx.fillRect(x,3,w,22)};
+const line2=(cx,c,w)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(2,14);cx.lineTo(38,14);cx.stroke()};
+function helpBox_(){const b=$('helpbox'),d=devicePixelRatio||1;b.innerHTML=KEY.map(([h,rows])=>`<h3>${h}</h3>`+rows.map(([,t])=>`<p><canvas width="${40*d}" height="${28*d}"></canvas><span>${t}</span></p>`).join('')).join('');
+ const draws=KEY.flatMap(k=>k[1]);b.querySelectorAll('canvas').forEach((c,i)=>{const cx=c.getContext('2d');cx.scale(d,d);draws[i][0](cx)})}
 // ---- the road under the pointer, and the part of a road between two stops
 let px=0,py=0;
 function roadAt(x,y){const z=A.s/A.smin();for(const r of A.ROADS){if(r.k!='r'&&z<1.7)continue;let l=null;for(const a of r.q){const p=A.proj(...a);if(l&&p[2]>0&&l[2]>0){const dx=p[0]-l[0],dy=p[1]-l[1],t=cl(((x-l[0])*dx+(y-l[1])*dy)/(dx*dx+dy*dy||1),0,1);if(Math.hypot(x-l[0]-dx*t,y-l[1]-dy*t)<8)return r}l=p}}return null}
@@ -214,7 +244,7 @@ function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const
 const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
 const link=e=>`<button class="a" data-ev="${e.id}">${esc(head(e))}</button>`;
 function showEv(id,go){const e=byId[id];if(go){view=now()-e.t<(e.dur||1)?null:e.t+.05;goTo(e)}seg=whole=carId=null;sel=id;
- open(()=>`<h2>${esc(head(e))}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(body(e),e)}</p>`+dl([['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')],['Led to',E.filter(x=>x.t<=T()&&x.c.includes(id)).map(link).join('<br>')]]));if(go)refresh()}
+ open(()=>`<h2>${esc(head(e))}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(body(e),e)}</p>`+dl([['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['Led to',E.filter(x=>x.t<=now()&&x.c.includes(id)).map(link).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')]]));if(go)refresh()}
 const stat=(n,i)=>{let h=i*7+3;for(const c of n)h=(h*31+c.charCodeAt())%97;return 2+h%8};
 let statsOpen=false;
 function placeCard(n){const p=place(n);if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const s=nameOf(p.n),o=owner()[p.n],y=year(T());let gov=GOV[p.n];for(const e of past())if(e.gov?.[p.n])gov=e.gov[p.n];
@@ -327,7 +357,8 @@ function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph()
  fillGrid();colorLands();
  try{[bookOpen,width]=JSON.parse(localStorage.ordarenBook)}catch(e){}
  layers();timeControls();soundBox_();watchCoats();
- $('sound').onclick=()=>{const b=$('soundbox');b.hidden=!b.hidden;$('sound').setAttribute('aria-expanded',!b.hidden)};
+ helpBox_();
+ for(const[id,other]of[['sound','help'],['help','sound']])$(id).onclick=()=>{const b=$(id+'box');b.hidden=!b.hidden;$(id).setAttribute('aria-expanded',!b.hidden);$(other+'box').hidden=true;$(other).setAttribute('aria-expanded',false)};
  $('book').onclick=()=>{bookOpen=!bookOpen;layout()};
  const grip=$('grip');grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);grip.onpointermove=m=>{width=innerWidth-m.clientX;layout()};grip.onpointerup=()=>grip.onpointermove=null};
  addEventListener('resize',layout);
