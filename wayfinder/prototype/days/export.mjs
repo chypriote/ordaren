@@ -68,6 +68,6 @@ run(seed, (first + 2) / 2, ({ half, events: list, walks: all }) => {
   for (const w of all()) if (w.there > zero) walks.push([w.road * 2 + w.back, w.kind, w.leaves - zero, w.robbed ? w.robbed - zero : 0]);
 });
 const places = Object.values(PLACE).filter(({ t }) => t !== 'soren').map(({ n, x, y, m, t }) => [n, x, y, m ?? 0, t]);
-const json = JSON.stringify({ seed, first, year: 1041 + first / 2, half: HALF, places, roads: roads.map(({ road, from, to, km, raft, stops, kms, line }) => ({ road, from, to, km, raft, stops, kms, line })), events, walks: walks.flat() });
+const json = JSON.stringify({ seed, first, year: 1041 + first / 2, half: HALF, places, roads: roads.map(({ road, from, to, km, river, ways, stops, kms, line }) => ({ road, from, to, km, river, ways, stops, kms, line })), events, walks: walks.flat() });
 writeFileSync(new URL('page/days.json', import.meta.url), json);
 console.log(events.length, 'events', walks.length, 'journeys', Math.round(json.length / 1024), 'KB'); for (const e of events) console.log(Math.floor(e.start / 96 + 1), e.what, '|', e.told);

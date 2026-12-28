@@ -15,24 +15,47 @@ const DARK_NOON = 5, HARVEST = 46;
 const dark = (name) => (Math.abs(PLACE[name]?.x ?? 0) < 90 ? DARK_NOON : 0);
 // People on the road follow the same rhythm as in the towns: they rest in the heat at the end of the afternoon, walk in the evening and in
 // the first half of the deep night, and then sleep until the morning. News goes on from inn to inn.
-const RESTS = [[40, 48], [84, 96]], WALKS = LONG - RESTS.reduce((all, [from, to]) => all + to - from, 0);
+const RESTS = [[40, 48], [84, 96]];
+// The hours in which people walk: on most roads, on the paved roads over the lava (in the dark, when the stones are cold), and on the shore of
+// the Mere, where they pull rafts along the wooden roads (at high water). The wiki does not give the hours of high water: morning and evening are a guess.
+const [DAY, LAVA, TIDE] = [0, 1, 2];
+const GO = [[[0, 40], [48, 84]], [[48, 96]], [[0, 24], [48, 72]]];
 const AWAKE = 72;
 const [ON_FOOT, ARMY, NEWS, RAFT] = ['Travel on foot, with or without a cart', 'Army on the march', 'News', 'Travel on a raft'].map(rate);
 const CARTS = rate('Caravan'), GUARDS = rate('Hired fighters in a caravan'), LOAD = rate('Load of a cart') / 1000;
 const GROUP = 10, CARTS_LOST_AT_ONCE = 4;
 
 // The rates give the way in 24 hours, as a middle over the whole long day. So who rests for a part of it walks faster in the other hours.
-export function arrives(start, km, inADay) {
-  let left = km, at = start;
-  const inAnHour = inADay * 4 / WALKS;
-  while (left > 0.01) {
-    const hour = at % LONG, [rest, wakes] = RESTS.find(([, to]) => hour < to);
-    if (hour >= rest) { at += wakes - hour; continue; }
-    const go = Math.min(left, (rest - hour) * inAnHour);
-    left -= go; at += go / inAnHour;
+// A way is a number of km, or pieces with their km and their hours: [[404, DAY], [336, LAVA]].
+export function arrives(start, way, inADay) {
+  let at = start;
+  for (let [left, hours] of typeof way === 'number' ? [[way, DAY]] : way) {
+    const inAnHour = inADay * 4 / GO[hours].reduce((all, [from, to]) => all + to - from, 0);
+    while (left > 0.01) {
+      const hour = at % LONG, open = GO[hours].find(([, to]) => hour < to);
+      if (!open) { at += LONG - hour; continue; }
+      if (hour < open[0]) { at += open[0] - hour; continue; }
+      const go = Math.min(left, (open[1] - hour) * inAnHour);
+      left -= go; at += go / inAnHour;
+    }
   }
   return Math.round(at);
 }
+// Two roads join Tagnova and Caldrun: one on land, and the wooden road, which the list gives from Caldrun to Tagnova.
+// The two paved roads over the young lava: from where, to where, how far from the start they begin, and how long they are.
+const PAVED = [['Colsass', 'Vannot', 0, 336], ['Zommar', 'Picendre', 260, 330]];
+const SHORE = [['Tagnova', 'Bomola'], ['Bomola', 'Selmarc'], ['Selmarc', 'Malfan'], ['Malfan', 'Tendelo'], ['Tendelo', 'Ulonda'], ['Ulonda', 'Bostre'], ['Bostre', 'Caldrun'], ['Caldrun', 'Tagnova']];
+const backwards = (pieces) => [...pieces].reverse();
+function pieces(stops) {
+  return stops.slice(1).flatMap((to, i) => {
+    const from = stops[i], far = km(from, to), paved = PAVED.find((one) => one.includes(from) && one.includes(to));
+    if (SHORE.some((one) => one.includes(from) && one.includes(to))) return [[far, TIDE]];
+    if (!paved) return [[far, DAY]];
+    const [start, , before, lava] = paved, line = [[before, DAY], [lava, LAVA], [far - before - lava, DAY]].filter(([one]) => one > 0);
+    return start === from ? line : backwards(line);
+  });
+}
+const wayOf = (from, to) => (from === to ? [[0, DAY]] : pieces([from, ...way(from, to).through, to]));
 export const newsAt = (event, place) => {                                   // news goes from inn to inn, also at night
   const from = event.steps?.at(-1)?.place ?? event.place;
   if (!PLACE[from] || !PLACE[place]) return null;
@@ -136,7 +159,7 @@ function build(e, from, seats, luck) {
     const steps = [{ start: at, end: until, place: here, text: `The stores of ${e.land} are nearly empty. This lasts until the next harvest.`, slow: 1 }];
     if (e.to && place(e.to)) {
       const leaves = nextMorning(at + LONG * Math.floor(luck.near(8, 22)));
-      steps.push({ start: leaves, end: arrives(leaves, km(here, place(e.to)), ON_FOOT), from: here, to: place(e.to), text: `${e.leave.toLocaleString('en')} hungry people walk from ${e.land} to ${e.to}.`, walk: e.leave });
+      steps.push({ start: leaves, end: arrives(leaves, wayOf(here, place(e.to)), ON_FOOT), ways: wayOf(here, place(e.to)), from: here, to: place(e.to), text: `${e.leave.toLocaleString('en')} hungry people walk from ${e.land} to ${e.to}.`, walk: e.leave });
     }
     return steps;
   }
@@ -145,17 +168,17 @@ function build(e, from, seats, luck) {
     const asks = { start: at, end: Math.round(at + far / NEWS * 24), from: to, to: here, text: `A messenger of ${e.to} asks ${e.land} for grain.`, news: 1 };
     if (e.what === 'keeps') return [asks, { start: asks.end + 2, end: asks.end + 3, place: here, text: `${e.ruler || 'The council'} says no.` }];
     const leaves = nextMorning(asks.end), carts = Math.max(1, Math.round(e.tons / LOAD));
-    return [asks, { start: leaves, end: arrives(leaves, far, ON_FOOT), from: here, to, text: `${carts.toLocaleString('en')} carts with grain go from ${e.land} to ${e.to}.`, walk: carts * 2.5 }];
+    return [asks, { start: leaves, end: arrives(leaves, wayOf(here, to), ON_FOOT), ways: wayOf(here, to), from: here, to, text: `${carts.toLocaleString('en')} carts with grain go from ${e.land} to ${e.to}.`, walk: carts * 2.5 }];
   }
   if (e.what === 'a marriage') {
     const from = place(e.other);
     if (!from || !here || from === here) return single(at, 8);
-    const leaves = nextMorning(at), there = arrives(leaves, km(from, here), ON_FOOT), feast = nextMorning(there) + AT['a marriage'] - 1;
-    return [{ start: leaves, end: there, from, to: here, text: `${e.names.with ?? 'The family'} travels from ${e.other} to ${e.land}.`, walk: 20 }, ...single(feast, 8, { text: `The wedding of ${e.names.who} and ${e.names.with}.` })];
+    const leaves = nextMorning(at), there = arrives(leaves, wayOf(from, here), ON_FOOT), feast = nextMorning(there) + AT['a marriage'] - 1;
+    return [{ start: leaves, end: there, ways: wayOf(from, here), from, to: here, text: `${e.names.with ?? 'The family'} travels from ${e.other} to ${e.land}.`, walk: 20 }, ...single(feast, 8, { text: `The wedding of ${e.names.who} and ${e.names.with}.` })];
   }
   if (e.what === 'prisoners go to the mines') {
     const to = km(here, 'Nocant') < km(here, 'Trepass') ? 'Nocant' : 'Trepass', leaves = nextMorning(at);
-    return [{ start: leaves, end: arrives(leaves, km(here, to), ON_FOOT), from: here, to, text: `${e.sold} prisoners walk from ${e.land} to the mines behind ${to}.`, walk: e.sold }];
+    return [{ start: leaves, end: arrives(leaves, wayOf(here, to), ON_FOOT), ways: wayOf(here, to), from: here, to, text: `${e.sold} prisoners walk from ${e.land} to the mines behind ${to}.`, walk: e.sold }];
   }
   if (e.what === 'a sickness in a town' || e.what === 'a great sickness') return [{ start: at, end: at + LONG * Math.round(luck.near(8, 20)), place: here, slow: 1, text: `People in ${e.land} are sick.` }];
   if (ARMIES[e.what]) {
@@ -205,7 +228,7 @@ export function daysOf(half, after, yearly, { seed, seats, busy = new Map(), dea
 // The caravans and groups of one half. The rules give the number of carts, and this gives each caravan its morning.
 const roads = firstDay('roads').filter((row) => PLACE[row.from] && PLACE[row.to]);
 const toTheMere = (name) => Math.min(...['Selmarc', 'Caldrun', 'Bostre'].map((shore) => km(name, shore)));
-export const ROADS = roads.map((row) => ({ road: row.road, from: row.from, to: row.to, through: row.through.split(' and ').filter((name) => PLACE[name]), order: row.order, raft: /river|island/i.test(row.through) || row.from === 'Porzate', km: roadKm(row), stops: [row.from, ...row.through.split(' and ').filter((name) => PLACE[name]), row.to], down: toTheMere(row.to) < toTheMere(row.from) }));
+export const ROADS = roads.map((row) => ({ road: row.road, from: row.from, to: row.to, through: row.through.split(' and ').filter((name) => PLACE[name]), order: row.order, river: /^The river (Lorn|Sarn)$/.test(row.through), km: roadKm(row), stops: [row.from, ...row.through.split(' and ').filter((name) => PLACE[name]), row.to], down: toTheMere(row.to) < toTheMere(row.from) })).map((road) => ({ ...road, ways: road.from === 'Tagnova' && road.to === 'Caldrun' ? [[road.km, DAY]] : road.stops.length > 1 && road.stops.slice(1).some((to, i) => km(road.stops[i], to)) ? pieces(road.stops) : [[road.km, DAY]] }));
 function roadKm({ from, to, through }) {
   const stops = [from, ...through.split(' and ').filter((name) => PLACE[name]), to];
   return stops.slice(1).reduce((all, name, i) => all + km(stops[i], name), 0) || 200;
@@ -217,15 +240,19 @@ export function caravans(half, food, { seed, closed = [] }) {
   const all = [];
   roads.forEach((row, road) => {
     const carts = guarded.get(`${row.road} ${row.from} ${row.to}`) ?? { grain: row.grain_carts_toward_the_mere_in_a_year * food.arrives, other: row.other_carts_both_ways_in_a_year * (0.6 + 0.4 * food.arrives) };
-    const { km: far, raft, down, from, to } = ROADS[road], noon = Math.max(dark(from), dark(to));
+    const { ways, river, down, from, to } = ROADS[road], noon = Math.max(dark(from), dark(to));
+    // Boats and rafts go down the river. People pull them back up from the bank, and this takes twice as long.
+    const goes = (back) => (leaves) => arrives(leaves, back ? backwards(ways) : ways, river ? (back ? RAFT / 2 : RAFT) : ON_FOOT);
+    const sets = (back) => { const open = luck.pick(GO[(back ? ways.at(-1) : ways[0])[1]].filter(([from], i, all) => i === 0 || all[0][1] === 24)); return open[0]; };
     const go = (kind, carts, back) => {
       const many = Math.floor(carts / 2 / CARTS + luck.next());
       for (let i = 0; i < many; i++) {
         let leaves = start + morning(noon + Math.floor(luck.next() * (50 - noon)), Math.floor(luck.next() * 4));
-        let there = arrives(leaves, far, raft ? RAFT : ON_FOOT);
+        leaves += sets(back);
+        let there = goes(back)(leaves);
         // Nobody walks to a town that an army closed. The caravan waits until the army goes, and leaves in a morning after it.
         const stop = closed.find((one) => [from, to].includes(one.place) && there > one.start && leaves < one.end);
-        if (stop) { leaves = nextMorning(stop.end); there = arrives(leaves, far, raft ? RAFT : ON_FOOT); }
+        if (stop) { leaves = nextMorning(stop.end); there = goes(back)(leaves); }
         const robbed = luck.happens(row.lost_of_1000_carts / 1000 * CARTS / CARTS_LOST_AT_ONCE) ? Math.round(leaves + (there - leaves) * luck.next()) : 0;
         all.push({ road, back: back ? 1 : 0, kind, leaves, there, carts: CARTS, people: Math.round(CARTS * 2.5) + GUARDS, robbed, waits: stop ? 1 : 0 });
       }
@@ -235,8 +262,8 @@ export function caravans(half, food, { seed, closed = [] }) {
     // Travellers walk with a caravan. Only where few carts go, they wait until ten want to go.
     const caravansHere = (carts.grain + carts.other) / 2 / CARTS, groups = row.travellers_on_foot_in_a_year / 2 / GROUP;
     for (let i = 0, many = Math.floor(Math.max(0, groups - caravansHere) + luck.next()); i < many; i++) {
-      const leaves = start + morning(noon + Math.floor(luck.next() * (50 - noon)), Math.floor(luck.next() * 4));
-      all.push({ road, back: luck.happens(0.5) ? 1 : 0, kind: 2, leaves, there: arrives(leaves, far, raft ? RAFT : ON_FOOT), carts: 0, people: GROUP, robbed: 0, waits: 0 });
+      const back = luck.happens(0.5), leaves = start + morning(noon + Math.floor(luck.next() * (50 - noon)), Math.floor(luck.next() * 4)) + sets(back);
+      all.push({ road, back: back ? 1 : 0, kind: 2, leaves, there: goes(back)(leaves), carts: 0, people: GROUP, robbed: 0, waits: 0 });
     }
   });
   return all.sort((one, two) => one.leaves - two.leaves);
