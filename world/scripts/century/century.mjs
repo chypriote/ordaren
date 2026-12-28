@@ -339,6 +339,12 @@ const DEEDS = {
   'a white stone is sold': (one) => `${from(one.names.who, one.land)} hides a white stone, to sell it where no order stands. ${one.caught ? `The knights of ${one.order} catch ${one.names.who}, take the stone, and execute the finder.` : `The stone goes to ${one.market} for ${round(one.grams)} grams of Astrel.`}`,
   'a threat': (one) => `${one.names.who}, ${one.job} in ${one.land}, knows of ${SECRET[one.about]}, and wants coins from ${one.names.holds} for the silence. ${{ pays: `${one.names.holds} pays, and the farmers must bring the coins.`, refuses: `${one.names.holds} says no, so ${one.names.who} says it aloud.`, kills: `${one.names.holds} has ${one.names.who} killed, and the secret stays.` }[one.end]}`,
   'a paid murder': (one) => `${from(one.names.who, one.other)} ${one.of ? `cannot forget the death of ${one.of}` : `hates ${one.land}`}, and pays ${one.names.with} to kill ${one.names.before}${one.of ? '' : ', who decides there'}. ${one.killed ? `${one.names.before} is dead. ` : ''}${one.known ? `${one.names.with} is caught and says who paid, and ${one.land} will not forget it.` : one.killed ? `Nobody finds ${one.names.with}.` : `${one.names.with} fails, and nobody learns who paid.`}`,
+  'a secret is sold': (one) => `${one.names.who}, ${one.job} in ${one.land}, knows of ${SECRET[one.about]}, and sells it to ${from(one.names.with, one.other)}, who says it aloud to harm ${one.names.holds}.`,
+  'a new mill or ditch': (one) => `After the hunger, ${from(one.names.who, one.land)} has a new ${one.mill ? 'mill' : 'ditch'} built, and ${one.land} can work more fields.`,
+  'a statue': (one) => `After the victory over ${one.other}, ${from(one.names.who, one.land)} puts up a statue${one.hungry ? ', and pays for it while the people are hungry' : ', and people far away hear of it'}.`,
+  'somebody gives everything away': (one) => `In the hunger, ${from(one.names.who, one.land)} gives all grain and goods away for the Giant, and lives as a monk.`,
+  'a child becomes a priest': (one) => `${one.names.who}, a child of ${one.names.holds} of ${one.land}, becomes a priest of the schools, and will never take the seat.`,
+  'a farmer escapes the mines': (one) => `${from(one.names.who, one.land)}, a farmer who was sold by ${one.other}, escapes from the mines, comes home and tells what ${one.other} did.`,
   'a paid murder comes out': (one) => `${one.land} learns that ${one.names.who} of ${one.other} paid for the murder of ${one.victim} ${one.years > 1 ? `${one.years} years` : 'a year'} ago.`,
 };
 const CROWDS = {

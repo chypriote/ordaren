@@ -48,13 +48,13 @@ const CAUSES = {
   keeps: (one, { last, region }) => first(last(HARVEST, region(one.to), 0), last(WARS, one.to, 1)),
   raid: (one, { last }) => last('bandits', one.region, 10),
   rising: (one, { last }) => (one.hanged ? last('a judgement', one.land, 0) : last('hunger', one.land, 0)),
-  attack(one, { last, seat }) {
+  attack(one, { last, seat, against }) {
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
     if (one.small) return last('a small quarrel', one.small, 0);
     if (one.hungry) return last('hunger', one.land, 0);
     const revenge = last('a ruler wants revenge', one.who, 5);
-    return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : seat(one.land, 5);
+    return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : first(seat(one.land, 5), against(one.who, one.land), last(WARS, one.land));
   },
 
   'love against the family': (one, { against }) => against(one.land, one.other),
@@ -221,6 +221,11 @@ const CAUSES = {
   'a threat': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
   'a paid murder': (one, { against, killed }) => (one.of ? killed(one.before) : against(one.land, one.other)),
   'a paid murder comes out': (one, { last }) => last('a paid murder', one.land, Infinity),
+  'a secret is sold': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
+  'a new mill or ditch': (one, { last }) => last('hunger', one.land, 1),
+  'a statue': (one, { fought }) => fought(one.land, one.other),
+  'somebody gives everything away': (one, { last }) => last('hunger', one.land, 1),
+  'a farmer escapes the mines': (one, { last }) => last('prisoners go to the mines', one.land, 1),
   'the court finds out': (one, { last }) => last('an old ruler', one.land, Infinity),
   'a held town rises': (one, { last }) => last('a realm grows', one.other, 0),
   'a small quarrel': (one, { against }) => against(one.other, one.to),
