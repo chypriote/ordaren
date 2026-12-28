@@ -25,6 +25,13 @@ patch(" // scale and position\n", " LIVE.over(cx,hits);\n")
 patch("function show(o,go){pin=null;panel();", "function show(o,go){pin=null;panel();if(LIVE.show(o,go))return;")
 patch("get c(){return[cam.x/D,cam.y/D,cam.s]}};", "get c(){return[cam.x/D,cam.y/D,cam.s]}};\nLIVE.init({proj,un,fly,card,close,km,smin,R,redraw:()=>dirty=true,size:()=>size(),get s(){return cam.s},PLACES,ROADS,VILLAGES,COL});")
 patch("'../wiki/pictures/'+u}", "ARMS[u.split('/').pop()]||''}")
+# icons for temples and monasteries
+patch("if(p.g){const d=p.t=='abbey'?5:7;cx.moveTo(a[0],a[1]-d);cx.lineTo(a[0]+d,a[1]);cx.lineTo(a[0],a[1]+d);cx.lineTo(a[0]-d,a[1]);cx.closePath()}", "if(p.g){LIVE.sacred(cx,a,p.t=='abbey')}")
+# only the road under the pointer and the chosen road have a name
+patch("if(z>(small?1.6:1.25)){const fs=", "{const fs=")
+patch("ROADS.filter(r=>r.n&&(r.k=='r'||z>1.7))", "ROADS.filter(r=>r.n&&LIVE.named(r))")
+# a click on the map drops the chosen road or caravan
+patch("const click=(x,y)=>{panel();", "const click=(x,y)=>{panel();LIVE.clear(x,y);")
 # fewer files: no closest ground pictures
 patch("while(L<3&&", "while(L<2&&")
 (out / 'globe.js').write_text(js)

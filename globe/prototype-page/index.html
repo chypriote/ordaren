@@ -1,65 +1,57 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Living world page test</title>
-<meta name="claude:search" content="A rough test page with invented events on the globe of Ordaren, a fantasy world. It compares three layouts for a chronicle, a timeline, map switches, person and place cards, a follow list, stories and sound settings.">
+<meta name="claude:search" content="A rough test page with invented events on the globe of Ordaren, a fantasy world. It has a chronicle book at the side, a timeline that zooms on the chosen day, map switches, armies, caravans, person, place and road cards and a follow list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@600&display=swap">
 <style>
-:root{--bg:#10161a;--pan:#192126;--ink:#ece5d3;--soft:#a9aea6;--line:#3b474c;--water:#8cc3c9;--gold:#ffd98a;--red:#ff8f8a;--right:0px;--bottom:0px;color-scheme:dark}
+:root{--bg:#10161a;--pan:#192126;--ink:#ece5d3;--soft:#a9aea6;--line:#3b474c;--water:#8cc3c9;--gold:#ffd98a;--right:380px;--bottom:112px;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif}
-canvas{position:fixed;left:0;top:0;width:calc(100% - var(--right));height:calc(100% - var(--bottom))}#lab{touch-action:none;cursor:grab;outline:none}#lab.drag{cursor:grabbing}#lab.hit{cursor:pointer}
-button,select,input[type=text],input[type=password]{font:inherit;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:4px;min-height:34px;padding:0 10px}
-button{cursor:pointer}button:hover{background:#24303a}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--water);outline-offset:1px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#gl,#lab{position:fixed;left:0;top:0;width:calc(100% - var(--right));height:calc(100% - var(--bottom))}#lab{touch-action:none;cursor:grab;outline:none}#lab.drag{cursor:grabbing}#lab.hit{cursor:pointer}
+button,select,input[type=text],input[type=password]{font:inherit;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:4px;min-height:32px;padding:0 10px}
+button{cursor:pointer}button:hover{background:#24303a}button:focus-visible,select:focus-visible,input:focus-visible,#line:focus-visible{outline:2px solid var(--water);outline-offset:1px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 h1,h2,h3{font-family:"Grenze Gotisch",serif;font-weight:600;margin:0}
 a,.a{color:var(--water);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;min-height:0;font:inherit}.a:hover{background:none}
 #head{position:fixed;left:20px;top:12px;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 14px var(--bg);z-index:2}#head h1{font-size:34px;line-height:1}#head>div{pointer-events:auto;font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}#head select{min-height:26px;font-size:14px;padding:0 4px}
-#tools{display:none}#find{position:relative}#q{width:200px}#found{position:absolute;left:0;right:0;top:38px;margin:0;padding:4px 0;list-style:none;background:var(--pan);border:1px solid var(--line);border-radius:6px;max-height:50vh;overflow:auto;z-index:9}#found li{display:flex;gap:8px;padding:6px 10px;cursor:pointer}#found li[aria-selected=true]{background:#2f3e49}#found span{display:block;color:var(--soft);font-size:14px}.sign{width:24px;height:30px;object-fit:contain;display:none}
+#tools,#list{display:none}#found{display:none}
 #zoom{position:fixed;right:calc(var(--right) + 14px);bottom:calc(var(--bottom) + 14px);display:grid;gap:6px;justify-items:end;z-index:2}#zoom .z{width:38px;height:38px;padding:0;font-size:20px}
 #foot{position:fixed;left:20px;bottom:calc(var(--bottom) + 12px);pointer-events:none;font-size:14px;text-shadow:0 0 4px var(--bg),0 0 10px var(--bg)}#bar{height:6px;border:1.5px solid var(--ink);border-top:0;margin:2px 0}
 .pan,.box{background:var(--pan);border:1px solid var(--line);border-radius:6px}
 .pan{position:fixed;padding:14px 16px;overflow:auto;overscroll-behavior:contain;z-index:4}
 #card{left:14px;top:86px;width:330px;max-height:calc(100% - var(--bottom) - 150px)}
-.pan h2{font-size:28px;line-height:1.05;margin:0 36px 2px 0}.pan h3,.tab h3{font-size:20px;margin:16px 0 4px}.kind{color:var(--soft);margin:0 0 8px}.pan p{margin:0 0 8px}
+.pan h2{font-size:28px;line-height:1.05;margin:0 36px 2px 0}.pan h3{font-size:20px;margin:16px 0 4px}.kind{color:var(--soft);margin:0 0 8px}.pan p{margin:0 0 8px}
 .x{position:absolute;right:6px;top:6px;border:0;background:none;width:36px;padding:0;font-size:20px}
+.when{display:flex;margin:0 40px 10px 0}.when button{min-height:28px;border-radius:0;font-size:14px}
 dl{margin:10px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;text-align:end}
-.pips{letter-spacing:1px;color:var(--gold);font-size:12px}
-.ev{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 2px}.ev small{display:block;color:var(--soft)}.ev.big b{color:var(--gold);font-weight:700}.ev.new{border-left:3px solid var(--gold);padding-left:8px}.ev.on{background:#2f3e49}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.filters select{flex:1;min-width:0;width:30%}
+.pips{display:inline-flex;gap:3px;align-items:center}.pips i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gold)}.pips i.on{background:var(--gold)}
+/* the book */
+#side{right:0;top:0;bottom:var(--bottom);width:var(--right);border-radius:0;z-index:3}
+#grip{position:fixed;right:calc(var(--right) - 4px);top:0;bottom:var(--bottom);width:8px;cursor:col-resize;z-index:5;touch-action:none}#grip:hover{background:#8cc3c955}
+#book{position:fixed;right:var(--right);top:50%;z-index:6;width:26px;height:64px;padding:0;border-radius:6px 0 0 6px;font-size:18px}
+.tabs{display:flex;gap:4px;margin:0 0 8px}.tabs button{flex:1}
+.ev{display:flex;gap:8px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:5px 2px;min-height:0;line-height:1.35}.ev time{color:var(--soft);flex:none;width:38px;font-variant-numeric:tabular-nums}.ev span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ev.long span{white-space:normal}.ev.big span{color:var(--gold);font-weight:700}.ev.new{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}.ev.on{background:#2f3e49}
+.person{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 2px}.person small{display:block;color:var(--soft)}
+.filters{display:flex;gap:6px;margin:8px 0}.filters select{flex:1;min-width:0}
+.checks{display:flex;gap:14px;margin:0 0 4px;font-size:15px}
 .since{border:1px solid var(--gold);border-radius:6px;padding:8px 10px;margin:0 0 10px}.since b{color:var(--gold)}
-.layers{display:flex;flex-wrap:wrap;gap:5px}.layers button{min-height:28px;font-size:14px;padding:0 9px}.layers button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .vol label{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0}
-/* timeline */
-.time{display:flex;gap:8px;align-items:center}.time .date{min-width:275px;font-variant-numeric:tabular-nums}.time .track{flex:1;position:relative;height:40px;min-width:120px}.time input[type=range]{position:absolute;left:0;top:12px;width:100%;margin:0;accent-color:var(--gold)}.time .m{position:absolute;top:2px;width:3px;height:9px;background:var(--gold);border:0;border-radius:1px;padding:0;min-height:0;cursor:pointer}.time .y{position:absolute;top:28px;font-size:12px;color:var(--soft);transform:translateX(-50%)}
-#toast{position:fixed;left:calc((100% - var(--right))/2);top:52px;transform:translateX(-50%);z-index:6;max-width:520px;width:max-content;padding:8px 14px;border-color:var(--gold);cursor:pointer;box-shadow:0 6px 24px #0008}
-#variant{position:fixed;left:calc((100% - var(--right))/2);top:8px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;align-items:center;background:#3a1f4a;border:1px dashed #e3a8ff;border-radius:20px;padding:3px 8px;font-size:14px;white-space:nowrap}#variant button{min-height:26px;border-radius:13px;background:none;border-color:#e3a8ff}
-.tabs{display:flex;gap:4px;margin:0 0 6px}.tabs button{flex:1}
-/* A: the book at the side */
-.v-a{--right:370px;--bottom:96px}.v-a #side{position:fixed;right:0;top:0;bottom:var(--bottom);width:var(--right);border-radius:0;z-index:3}
-.v-a #bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottom);border-radius:0;padding:6px 14px;z-index:3}.v-a #bottom .layers{margin-bottom:4px}
-/* B: the clean moon */
-#rail{position:fixed;right:14px;top:14px;display:grid;gap:8px;z-index:5}#rail button{width:110px;min-height:40px}
-.v-b #side{position:fixed;right:136px;top:14px;width:360px;max-height:calc(100% - 100px);z-index:5}
-.v-b #bottom{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;padding:6px 14px;max-width:calc(100% - 300px)}.v-b #bottom.open{width:760px}.v-b #foot{bottom:14px}
-.v-b #bottom.open .time{flex-wrap:wrap}.v-b #bottom.open .track{flex-basis:100%}
-#welcome{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:420px;z-index:7;max-height:80%}
-/* C: time first */
-.v-c{--bottom:310px}.v-c #bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottom);border-radius:0;padding:6px 14px 8px;z-index:3;display:flex;flex-direction:column;gap:5px}
-.v-c #side{position:fixed;right:136px;top:14px;width:360px;max-height:calc(100% - var(--bottom) - 30px);z-index:5}
-#lanes{flex:1;overflow:auto;position:relative}.lane{display:flex;align-items:center;border-bottom:1px solid var(--line);height:23px;flex:none}.lane>button{width:120px;min-height:20px;border:0;text-align:start;font-size:14px;background:none;padding:0 4px}.lane>button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lane>div{flex:1;position:relative;height:100%;cursor:crosshair}
-.mk{position:absolute;top:7px;width:9px;height:9px;min-height:0;padding:0;border-radius:50%;background:var(--soft);border:0;transform:translateX(-50%)}.mk.big{top:4px;width:14px;height:14px;background:var(--gold)}.mk.on{outline:3px solid var(--ink)}
-.cur{position:absolute;top:0;bottom:0;width:2px;background:var(--red);pointer-events:none}.shade{position:absolute;top:0;bottom:0;right:0;background:#ffd98a14;pointer-events:none;border-left:1px dashed var(--gold)}
-.pick{min-height:40px;font-size:15px}
-</style></head><body class="v-a">
+/* notices */
+#notes{position:fixed;right:calc(var(--right) + 14px);top:12px;z-index:4;display:grid;gap:6px;justify-items:end;width:300px}
+.note{display:flex;align-items:center;background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:4px;box-shadow:0 4px 14px #0007;max-width:100%}.note button{border:0;background:none;text-align:start;font-size:15px;min-height:34px;padding:4px 8px}.note .go{line-height:1.25}
+/* time */
+#bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottom);border-radius:0;padding:6px 14px 4px;z-index:3}
+#layers{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}#layers button{min-height:26px;font-size:14px;padding:0 9px}#layers button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#time{display:flex;gap:6px;align-items:center}#date{min-width:270px;font-variant-numeric:tabular-nums}#line{flex:1;min-width:120px;height:58px;touch-action:none;cursor:ew-resize}
+#msg{position:fixed;left:calc((100% - var(--right))/2);bottom:calc(var(--bottom) + 12px);transform:translateX(-50%);z-index:6;padding:8px 14px}
+</style></head><body>
 <canvas id="gl"></canvas><canvas id="lab" tabindex="0" role="application" aria-label="Map of Ordaren. Drag to turn, scroll to zoom."></canvas>
 <header id="head"><h1>Ordaren</h1><div><span id="label"></span><select id="history" aria-label="History"><option>Running history, seed 4187</option><option>The long war (ended)</option></select></div></header>
-<div id="tools"><div id="find"><input id="q" type="text" role="combobox" aria-label="Search a place" aria-controls="found" aria-expanded="false" placeholder="Search a place" autocomplete="off"><ul id="found" role="listbox" hidden></ul></div><button id="mg" aria-pressed="true">Globe</button><button id="mf" aria-pressed="false">Flat</button><button id="open">Places</button><button id="about">About</button></div>
+<div id="tools"><div id="find"><input id="q" type="text" aria-label="Search a place" aria-expanded="false" aria-controls="found"><ul id="found" hidden></ul></div><button id="mg" aria-pressed="true">Globe</button><button id="mf" aria-pressed="false">Flat</button><button id="open">Places</button><button id="about">About</button></div>
 <div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button id="all">Whole world</button></div>
 <div id="foot"><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
 <section id="card" class="pan" hidden></section><section id="list" class="pan" hidden></section>
-<nav id="rail"></nav>
-<section id="side" class="pan" hidden></section>
-<section id="bottom" class="box"></section>
-<section id="welcome" class="pan" hidden></section>
-<div id="toast" class="box" hidden></div>
-<div id="variant"></div>
+<aside id="side" class="pan"></aside><div id="grip" title="Drag to change the width of the book"></div><button id="book" aria-label="Close the book" aria-expanded="true">›</button>
+<div id="notes" aria-live="polite"></div>
+<section id="bottom" class="box"><div id="layers"></div><div id="time"><button id="back" aria-label="One long day back">‹</button><span id="date"></span><button id="fwd" aria-label="One long day forward">›</button><button id="play" hidden>Play</button><select id="speed" aria-label="Speed" hidden><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option><option value="1000">1000×</option></select><button id="today" hidden><b>Back to today</b></button><canvas id="line" tabindex="0" role="slider" aria-label="Timeline. Drag, scroll or use the arrow keys."></canvas></div></section>
+<div id="msg" class="box" hidden></div>
 <script src="data.js"></script><script src="people.js"></script><script src="arms.js"></script><script src="proto.js"></script><script src="globe.js"></script></body></html>
