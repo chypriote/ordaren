@@ -18,14 +18,6 @@
 
 - **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
 
-## Days, hours and roads
-
-The scripts decide a whole year. A second script will give each event its days, its hours and its road, and never change what the others decide. Its choices come from [the test of one week](https://github.com/chypriote/ordaren/issues/174).
-
-- **Travel.** People walk and rest as on [the roads](../wiki/pages/the-roads.md). Rafts on the Mere leave at high water, by day or by night. On the near face, no caravan leaves at the dark noon. Caravans to a closed town wait until the army goes.
-- **An army on its way.** The villages need 5 to 20 days to gather. In most cases, the army comes near late in the day, camps, and fights at the next dawn. In about one of five cases, the two sides meet by surprise in the morning. The beaten army goes home at once. The winner buries the dead and leaves the next morning.
-- **Long events.** An event that is not finished at the end of a half year goes on into the next one. The script saves a half year only when it is complete.
-
 ## How a century looks
 
 - **An event leaves a scar,** such as an heir without land or a hated name. After 20 to 60 years, a new event looks for such a scar first, and only then for a new cause.
