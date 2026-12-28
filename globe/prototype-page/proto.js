@@ -186,7 +186,8 @@ function draw(fresh){if(!card_)return;const v=view,sw=v!=null&&card_.timed;if(sw
  view=v}
 function open(f,timed=true){card_={f,timed};cardToday=false;draw(true)}
 function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;sel=null;card_=null;A.redraw()}
-const pics=p=>p.n=='Rialta'?['foscar.webp']:p.c?.length?p.c.map(c=>c.toLowerCase()+'.webp'):p.i?[p.i.split('/').pop().replace('-symbol.svg','-arms.webp')]:[];
+const FAITHS=['molpane','rommola','pelmora'];
+const pics=p=>p.t=='temple'||p.t=='abbey'?FAITHS.filter(f=>/all three/.test(p.k)||p.k.toLowerCase().includes(f)).map(f=>`sign-${f}.webp`):p.t=='enclave'||p.t=='clan'&&!p.i?[`sign-${p.n.toLowerCase()}.webp`]:p.n=='Rialta'?['foscar.webp']:p.c?.length?p.c.map(c=>c.toLowerCase()+'.webp'):p.i?[p.i.split('/').pop().replace('-symbol.svg','-arms.webp')]:[];
 // the coat of arms of a city, the symbol of an order, or the black signs of the clans that live there
 const coat=n=>{const p=place(n);return p?pics(p).map(u=>ARMS[u]?`<img class="coat${/shi\.webp$/.test(u)?' ink':''}" src="${ARMS[u]}" alt="">`:'').join(''):''};
 const opened=new Set(),isOpen=e=>F.long!=opened.has(e.id);// opened holds the rows that differ from the checkbox

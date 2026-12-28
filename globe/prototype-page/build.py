@@ -49,6 +49,8 @@ pics = {ROOT / 'wiki/pictures/08-all-places/foscar.webp'}
 pics |= set((ROOT / 'wiki/pictures/06-the-three-peoples').glob('*shi.webp'))
 for pic in re.findall(r'0[89][\w./-]*?-symbol\.svg|0[89][\w./-]*?\.webp', data):
     pics.add(ROOT / 'wiki/pictures' / pic.replace('-symbol.svg', '-arms.webp'))
+# the signs of the faiths, the groves and the clans of Medrenne (Nico, 2026-12-28)
+pics |= set((HERE / 'symbols').glob('*.webp'))
 arms = {p.name: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted(pics) if p.exists()}
 (out / 'arms.js').write_text('const ARMS=' + json.dumps(arms) + ';\n')
 
