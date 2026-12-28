@@ -32,7 +32,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 | Stat | What it changes |
 | --- | --- |
 | Trust in neighbors | If the town sends grain to a hungry neighbor and swears a pact, and if its fighters come when the lords stand together |
-| Welcome to strangers | How many of the hungry come. When it is very low, the gate is closed for them |
+| Welcome to strangers | How many of the hungry come. When it is very low, nearly nobody comes in |
 | Defense | How strong the walls are in a battle |
 | War training | How well the farmers and soldiers fight |
 | Fame | A famous town is attacked less often, and more towns open the gate to its ruler without a fight |

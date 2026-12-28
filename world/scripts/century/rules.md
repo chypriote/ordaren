@@ -5,6 +5,7 @@
 - **century 3. A line has one round number at most.** The scripts count the fighters, and the text does not.
 - **century 4. The chronicle follows each slow change.** It tells when a new way starts, when most of a region has it, and when it goes back.
 - **century 5. Each subject has its own rolls.** All chance comes from one start number, the seed of the world, and from one script. The seed, the subject, the year and the town together decide a roll. So a duel in one town does not change the weather, or what happens in a different town. The world can go on from any saved year with only its seed. But a consequence is not chance: when a different ruler wins the duel, this ruler decides differently.
+- **century 6. Scales, not hard limits.** A cause makes a thing more or less likely, step by step. So a long way, a small quarrel or a high age makes something rare, but nothing stops at a fixed number. A limit stays only where nature or a law gives it: nobody rules after death, and grain that the people eat on the way does not arrive.
 
 ## Causes
 

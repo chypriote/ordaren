@@ -1,5 +1,6 @@
 // The state of the people of a town today: seven stats from 1 to 10. Events move them, and a quiet year moves them back.
 import { firstDay } from '../shared/lists.mjs';
+import { more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
 // The names in the lists of the wiki.
@@ -105,10 +106,10 @@ export function stateYear({ lands, news }) {
   for (const land of lands) if (land.ruler) quiet(land, fought.has(land.name));
 }
 
-// Where the hungry can stay. Below this, the gate is closed for them.
+// How many of the hungry can stay. Below this, the gate is nearly closed for them.
 const CLOSED = 2;
 // Rule: towns 8.
-export const letsIn = ({ welcome = 5 }) => (welcome <= CLOSED ? 0 : welcome / 5);
+export const letsIn = ({ welcome = 5 }) => welcome / 5 * more(welcome, CLOSED, 8);
 // People without hope become bandits sooner. A famous town is attacked less often, and more towns open the gate to its ruler.
 export const despair = ({ hope = 5 }) => 1.5 - 0.1 * hope;
 export const dares = ({ fame }) => 1.4 - 0.08 * fame;
