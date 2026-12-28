@@ -15,31 +15,27 @@ figure{margin:0}svg{display:block;width:100%;height:auto}
 figcaption{padding:6px 4px;font-size:16px;line-height:1.35}b{font-size:23px;display:block;margin:0}
 .best b::after{content:" · my advice";color:var(--red)}
 </style></head><body>
-<section><h1>Which material for a normal knight?</h1><p>Rough drawings, all proposals. The robe is only clothing. In this row, all helmets are of metal.</p><div class="g" id="bodies" style="--w:215px"></div></section>
-<section><h2>More metal with each rank</h2><p>Drawn with body A. The leader has cloth in the colors of the order on both shoulders.</p><div class="g" id="ranks" style="--w:215px"></div></section>
-<section><h2>Where is the sign of the order?</h2><p>You can choose more than one place.</p><div class="g" id="signs" style="--w:215px"></div></section>
-<section><h2>Which helmets?</h2><p>An order can use several. The mane of the Ondavan comes out at the back.</p><div class="g" id="helms" style="--w:165px"></div></section>
+<section><h1>How much metal for a sword bearer?</h1><p>The other ranks use your choices: metal bands on rushes for the knight, and the iron hat for the recruit.</p><div class="g" id="ranks" style="--w:175px"></div></section>
+<section><h2>Parade</h2><p>Only here: the crest and the cape, both with the sign of the order.</p><div class="g" id="parade" style="--w:270px"></div></section>
+<section><h2>Knights of the eight orders</h2><p>All orders have the same armor. The three helmets are mixed in each order.</p><div class="g" id="orders" style="--w:270px"></div></section>
 <script type="module">
-import { knight, helm } from './draw.js';
-const put = (id, a) => document.getElementById(id).innerHTML = a.map(([svg, t, d, best]) => `<figure${best ? ' class="best"' : ''}>${svg}<figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
-put('bodies', [
-  [knight('A', { o: 'Belisond' }), 'A. Shell', 'Shells of the animals that attack the caravans in the crevices. The knights kill them already, so nobody hunts more.', 1],
-  [knight('B', { o: 'Nagarast', h: 'bucket', hair: '#777069' }), 'B. Parts of old suits', 'One old suit of plate is divided between several knights. No part matches, and some places have no protection.'],
-  [knight('C', { o: 'Galbrond', h: 'open', hair: '#3d2a1f' }), 'C. Metal bands', 'Narrow bands of metal on a thick vest of woven rushes. It needs less metal than a breastplate.'],
-  [knight('D', { o: 'Luctarond', h: 'bucket', hair: '#54331f' }), 'D. Wood', 'Boards from the great forest, tied with rope. The wood comes from far away: Tranelle has few trees.'],
-  [knight('E', { o: 'Ambrast', h: 'mask', hair: '#8a5a34' }), 'E. Round shells', 'Shells of the Sarane. It is very common on the walls of the crevices, but somebody must collect it.'],
-]);
+import { knight, ORDERS } from './draw.js';
+const put = (id, a) => document.getElementById(id).innerHTML = a.map(([svg, t, d = '', best]) => `<figure${best ? ' class="best"' : ''}>${svg}<figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+const o = 'Galbrond';
 put('ranks', [
-  [knight('recruit', { o: 'Galbrond', h: 'hat' }), 'Recruit', 'A vest of shell and an iron hat. Only an armband, no sign yet.'],
-  [knight('A', { o: 'Galbrond' }), 'Knight', 'Shell on the body, metal on the head and the sword arm.'],
-  [knight('bearer', { o: 'Galbrond' }), 'Sword bearer', 'Metal on the body, both arms, hips and knees. Shell on one shoulder and the shins.'],
-  [knight('leader', { o: 'Galbrond' }), 'Leader in a fight', 'Full plate, and cloth on both shoulders. No cape.'],
-  [knight('leader', { o: 'Galbrond', signs: ['front', 'crest'], cape: 1 }), 'Leader at a parade', 'The same with a cape and a crest.'],
+  [knight('recruit', { o, h: 'hat' }), 'Recruit', 'Vest of rushes without metal, an armband, no sign yet.'],
+  [knight('knight', { o, h: 'open' }), 'Knight', 'Metal bands. The sign is on the front cloth.'],
+  [knight('bearer1', { o }), 'Bearer 1', 'A painted breastplate, and metal on the sword arm.'],
+  [knight('bearer2', { o, h: 'bucket' }), 'Bearer 2', 'Also metal on the other arm and the legs. One painted shoulder.', 1],
+  [knight('bearer3', { o }), 'Bearer 3', 'Metal almost everywhere. Two painted shoulders.'],
+  [knight('leader', { o }), 'Leader', 'Full plate, and cloth in the colors of the order on both shoulders.'],
 ]);
-const crop = '-125 -84 250 440', S = (p, t, d, b) => [knight('A', { o: 'Ambrast', signs: [p] }, crop), t, d, b];
-put('signs', [
-  S('front', '1. Front cloth', 'Large, cheap, and it moves in a fight.', 1), S('shoulder', '2. Shoulder', 'Painted on a metal plate. You also see it from the side.', 1),
-  S('chest', '3. Chest', 'Painted, as the wiki says today.'), S('scarf', '4. Scarf', 'Only the color, no sign.'), S('crest', '5. Crest', 'Easy to see from far away, but it can break in a fight.'),
+put('parade', [
+  [knight('knight', { o: 'Ambrast', h: 'open', parade: 1 }), 'Knight'],
+  [knight('bearer2', { o: 'Luctarond', h: 'bucket', parade: 1 }), 'Sword bearer'],
+  [knight('leader', { o: 'Severast', parade: 1 }), 'Leader'],
+  [knight('back', { o: 'Severast' }), 'From behind', 'The cape has the large sign.'],
 ]);
-put('helms', [['visor', 'Closed, with a visor', 'As in your drawings.'], ['bucket', 'Bucket', 'Simple to make from flat metal.'], ['open', 'Open, with a nose piece', 'You see the face.'], ['mask', 'Half mask', 'Covers the eyes, not the mouth.'], ['hat', 'Iron hat', 'For recruits. Guards of lords also wear it.'], ['shell', 'Shell', 'No metal at all.']].map(([h, t, d]) => [helm(h), t, d]));
+const hs = ['visor', 'bucket', 'open', 'visor', 'open', 'bucket', 'open', 'visor'], hair = ['#6b3a22', '#3d2a1f', '#8a5a34', '#777069', '#54331f', '#a06c3c', '#3a2c26', '#6b4a35'];
+put('orders', Object.keys(ORDERS).map((o, i) => [knight('knight', { o, h: hs[i], hair: hair[i] }), o]));
 </script></body></html>
