@@ -27,7 +27,9 @@ test('magic 16: the hidden town clears its ground with salt, so a beast nearly n
 });
 
 test('magic 15: an ambitious and rich leader buys white stones, and the stack grows until this leader dies', () => {
-  const stacks = centuries().flatMap(({ events, states }) => events.filter(({ what }) => what === 'an order collects white stones').map(({ year, land, who }) => [states[year - 1].orders.all[land], states[year]?.orders.all[land], states[year]?.folk.all[who]]));
+  // An order that breaks into two shares its stones, so its stack can become smaller.
+  const breaks = (events, name, year) => events.some((event) => event.what === 'an order breaks' && event.land === name && event.year === year);
+  const stacks = centuries().flatMap(({ events, states }) => events.filter(({ what, year, land }) => what === 'an order collects white stones' && !breaks(events, land, year + 1)).map(({ year, land, who }) => [states[year - 1].orders.all[land], states[year]?.orders.all[land], states[year]?.folk.all[who]]));
   assert.ok(stacks.length);
   for (const [before, after, leader] of stacks) if (after && isAlive(leader)) assert.ok(after.white > before.white || after.collects !== leader.id || after.coins < 100000, after.name);
 });
