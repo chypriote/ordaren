@@ -15,7 +15,7 @@ aliases: ["Nastrel"]
 
 *No legs · 1 arm · Regular.* `H4`. Thinner than a finger. It moves through the cracks and eats sleeping animals. Name: nastro, a ribbon.
 
-- **Eats:** [Cenerin](cenerin.md), [Nidel](nidel.md).
+- **Eats:** [Satiev](satiev.md), [Nidel](nidel.md).
 - **Eaten by:** Nothing.
 - **What limits it:** It cannot cross snow, so it stays in one group of rocks.
 - **Danger:** None.

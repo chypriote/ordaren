@@ -1,19 +1,20 @@
 ---
+old: ossavel
 kind: animal
 status: decided
 tags: [animal, the-high-range]
-aliases: ["Ossavel"]
+aliases: ["Spacos"]
 ---
 
-# Ossavel
+# Spacos
 
 [Chapter 15: Animals](../chapters/15-animals.md) › [The high range](the-high-range-2.md)
 
 *bone dropper*
 
-![Ossavel](../pictures/15-animals/ossavel.jpg)
+![Spacos](../pictures/15-animals/spacos.jpg)
 
-*Sail · 5 persons wide · Rare.* `H6`. Brown, with a thick hook. It can lift an animal that is knee high. It cannot lift a person, but it can push a person off a path. It eats what is inside the bones. It takes prey only near a cliff edge, because it must fall to start. Name: ossa, bones.
+*Sail · 5 persons wide · Rare.* `H6`. Brown, with a thick hook. It can lift an animal that is knee high. It cannot lift a person, but it can push a person off a path. It eats what is inside the bones. It takes prey only near a cliff edge, because it must fall to start. Name: from “spacca ossa”, it breaks bones.
 
 - **Eats:** [Triocco](triocco.md), young [Camozel](camozel.md).
 - **Eaten by:** [Altavel](altavel.md).

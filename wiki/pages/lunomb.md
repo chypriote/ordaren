@@ -1,19 +1,20 @@
 ---
+old: lontavel
 kind: animal
 status: decided
 tags: [animal, the-mere]
-aliases: ["Lontavel"]
+aliases: ["Lunomb"]
 ---
 
-# Lontavel
+# Lunomb
 
 [Chapter 15: Animals](../chapters/15-animals.md) › [The Mere](the-mere-3.md)
 
 *far sail*
 
-![Lontavel](../pictures/15-animals/lontavel.jpg)
+![Lunomb](../pictures/15-animals/lunomb.jpg)
 
-*Sail · 4 persons wide · Rare.* `M10`. Narrow and grey. Its body is not heavier than a child, so about twenty small fish in a day are enough. It drinks while it touches the water and sleeps for minutes while it glides. Fishing crews follow it, so many fights start below it. Name: lontano, far.
+*Sail · 4 persons wide · Rare.* `M10`. Narrow and grey. Its body is not heavier than a child, so about twenty small fish in a day are enough. It drinks while it touches the water and sleeps for minutes while it glides. Fishing crews follow it, so many fights start below it. Name: from “lunga ombra”, long shadow.
 
 - **Eats:** [Lamin](lamin.md), [Fiumel](fiumel.md).
 - **Eaten by:** Nothing.

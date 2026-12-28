@@ -16,7 +16,7 @@ aliases: ["Rubinel"]
 *Mite · A grain of dust · Very many.* `H5`. Red, because the ash gives it metal. Red snow is toxic. Name: rubino, a ruby, for its red color.
 
 - **Eats:** Ash dust on the snow.
-- **Eaten by:** [Cenerin](cenerin.md), [Nidel](nidel.md).
+- **Eaten by:** [Satiev](satiev.md), [Nidel](nidel.md).
 - **Sign:** Red snow.
 - **Danger:** A person who drinks it becomes sick.
 - **Escape:** Dig for white snow.

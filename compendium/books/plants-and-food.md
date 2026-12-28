@@ -18,7 +18,7 @@ Most people live from plants, because [meat is poison](#meat). A plant opens in 
 
 ## Meat
 
-The meat of a plant eater makes a person sick, and the meat of a hunter kills. In a hungry year, farmers still eat a small piece of a young [Pascol](animals-of-the-grass.md#pascol) or a [Saltin](animals-of-the-grass.md#saltin), and their stomach hurts. Whoever lives from meat is dead after some months. Only a few small water animals are safe, because they live for a short time: the [Lamin](animals-of-the-mere.md#lamin) and the red [Gambrosa](animals-of-the-rivers.md#gambrosa).
+The meat of a plant eater makes a person sick, and the meat of a hunter kills. In a hungry year, farmers still eat a small piece of a young [Pascol](animals-of-the-grass.md#pascol) or a [Galunga](animals-of-the-grass.md#galunga), and their stomach hurts. Whoever lives from meat is dead after some months. Only a few small water animals are safe, because they live for a short time: the [Lamin](animals-of-the-mere.md#lamin) and the red [Gambrosa](animals-of-the-rivers.md#gambrosa).
 
 A ground [stone](stones-and-magic.md) and one of two rare spices make meat safe. The very rich do this, to show that they can.
 
@@ -138,7 +138,7 @@ Grey bark, few leaves and long thorns. Look twice before you tie something to a 
 
 *Grain · Up to the waist*
 
-The bread of the world. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Polvin](animals-of-the-farm-valleys.md#polvin) is on it.
+The bread of the world. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Naspor](animals-of-the-farm-valleys.md#naspor) is on it.
 
 ### Albela
 

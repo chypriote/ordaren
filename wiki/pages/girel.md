@@ -15,7 +15,7 @@ aliases: ["Girel"]
 
 *Fish, no legs · 2 persons long · Regular.* `M4`. The young of the [Morvena](morvena.md), with a high fin along its back. It hunts in the lanes of the [Segarn](segarn.md) and swims in a ring until the water turns. Adults eat most of the young, so only a few become large. Name: girare, to turn.
 
-- **Eats:** [Pozzin](pozzin.md), [Melmet](melmet.md), [Remol](remol.md).
+- **Eats:** [Gupoz](gupoz.md), [Melmet](melmet.md), [Remol](remol.md).
 - **Eaten by:** Morvena.
 - **Sign:** A ring of foam.
 - **Danger:** It can turn over a small raft.

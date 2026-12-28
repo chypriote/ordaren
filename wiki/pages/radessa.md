@@ -15,6 +15,6 @@ aliases: ["Radessa"]
 
 *Grass · Up to the waist.* `deep-root-grass`. Green, with very deep roots. After the seeds, it becomes dry and burns easily. The roots survive the fire. Name: radice, a root.
 
-- **Eaten by:** [Pascol](pascol.md), [Saltin](saltin.md), [Formigo](formigo.md). [Dormel](dormel.md) (seeds). [Piovetta](piovetta.md) (sap).
-- **People:** In the dry season, travellers burn a circle around their camp before they sleep. The [Fiamavel](fiamavel.md) can bring a fire.
+- **Eaten by:** [Pascol](pascol.md), [Galunga](galunga.md), [Formigo](formigo.md). [Dormel](dormel.md) (seeds). [Piovetta](piovetta.md) (sap).
+- **People:** In the dry season, travellers burn a circle around their camp before they sleep. The [Bruerba](bruerba.md) can bring a fire.
 - **Defence:** The roots. They are so strong that no ground swimmer lives here.
