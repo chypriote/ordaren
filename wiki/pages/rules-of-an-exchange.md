@@ -172,4 +172,12 @@ Look at these points in this order:
 
 When a fight goes to the death, nobody can give up at point 3, and the loser always dies.
 
-The [ultimate](momentum-economy.md#the-ultimate-in-the-old-time) is not in these rules, because nobody alive can make one.
+## The ultimate, in the old time
+
+Nobody alive can make an ultimate, so the script leaves it out. In a duel of the old time, these rules came on top of the others.
+
+- **Before 10 momentum,** the enemy stops it with the rules above. A surge that goes through takes 1 momentum, a fighter with a broken stance gains nothing, and a wound can end the duel.
+- **At 10 momentum,** the ultimate is one move, and it kills the enemy. It can only [fail as each move can fail](#a-move-that-fails). Then the fighter pays nothing and can try again in the next exchange. Nothing else stops it, and there is no extra roll.
+- **The call before the release** is only what people see. The enemy knows what comes, but it is too late.
+
+What it costs, and what can kill the wielder, is on the page [Momentum economy](momentum-economy.md#the-ultimate-in-the-old-time).

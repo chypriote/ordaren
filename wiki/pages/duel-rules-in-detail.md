@@ -15,7 +15,7 @@ aliases: ["What the magic does in a duel", "Duel rules in detail"]
 
 This page tells what the magic of a great sword looks like. It has no rules: what a surge does in a duel, and what it costs, is only on the page [Dueling rules](rules-of-an-exchange.md).
 
-**The ultimate:** Nobody alive has seen one. It kills the other duelist and is dangerous for everybody near. Nothing blocks it, also no surge for defense. The enemy can only prevent it before the release. It takes all momentum and puts the fighter back to neutral. Then the fighter must go on with the style after the element of the sword: from wood to fire, from fire to earth, from earth to metal, from metal to water, from water to wood. If not, the magic kills the wielder in the way of the element.
+**The ultimate:** Nobody alive has seen one. It kills the other duelist and is dangerous for everybody near. Nothing blocks it, also no surge for defense. The enemy can only stop the fighter [before the momentum is complete](rules-of-an-exchange.md#the-ultimate-in-the-old-time). It takes all momentum and puts the fighter back to neutral. Then the fighter must go on with the style after the element of the sword: from wood to fire, from fire to earth, from earth to metal, from metal to water, from water to wood. If not, the magic kills the wielder in the way of the element.
 
 The table tells what the magic looks like and what people say about it.
 
