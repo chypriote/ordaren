@@ -186,15 +186,21 @@ function draw(fresh){if(!card_)return;const v=view,sw=v!=null&&card_.timed;if(sw
  view=v}
 function open(f,timed=true){card_={f,timed};cardToday=false;draw(true)}
 function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;sel=null;card_=null;A.redraw()}
-const coat=n=>{const p=place(n),u=p&&(p.n=='Rialta'?'foscar.webp':p.i?.split('/').pop().replace('-symbol.svg','-arms.webp'));return ARMS[u]?`<img class="coat" src="${ARMS[u]}" alt="">`:''};
+const pics=p=>p.n=='Rialta'?['foscar.webp']:p.c?.length?p.c.map(c=>c.toLowerCase()+'.webp'):p.i?[p.i.split('/').pop().replace('-symbol.svg','-arms.webp')]:[];
+// the coat of arms of a city, the symbol of an order, or the black signs of the clans that live there
+const coat=n=>{const p=place(n);return p?pics(p).map(u=>ARMS[u]?`<img class="coat${/shi\.webp$/.test(u)?' ink':''}" src="${ARMS[u]}" alt="">`:'').join(''):''};
 const opened=new Set(),isOpen=e=>F.long!=opened.has(e.id);// opened holds the rows that differ from the checkbox
-// every city name in the cards, the book and the notices gets its coat of arms in front, when the city has a picture
-function addCoats(root,towns){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,t=>t.parentElement.closest('.c,select')||!towns.test(t.data)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT),found=[];while(walk.nextNode())found.push(walk.currentNode);
- const wrap=(node,name)=>{const s=document.createElement('span');s.className='nb c';s.innerHTML=coat(name);node.replaceWith(s);s.append(node);return s};
- for(const t of found){const b=t.parentElement;if(b.matches('button')&&b.textContent==t.data){wrap(b,t.data.match(towns)[0]);continue}
-  const bits=t.data.split(towns).map((x,i)=>i%2?document.createTextNode(x):x);t.replaceWith(...bits);bits.forEach((x,i)=>i%2&&wrap(x,x.data))}}
-function watchCoats(){const towns=new RegExp('\\b('+[...A.PLACES.map(p=>p.n),'Ripel'].filter(coat).join('|')+')\\b');
- for(const id of['side','card','notes']){const el=$(id);new MutationObserver(()=>addCoats(el,towns)).observe(el,{childList:true,subtree:true});addCoats(el,towns)}}
+// each place name in the book and in a card gets its arms in front. The short lines of events get none.
+// In a card, a name in plain text also becomes a button that goes to the place
+function addCoats(root,names){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,t=>t.parentElement.closest('.c,select,.ev:not(.long),.person,[data-ev]')||!names.test(t.data)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT),found=[];while(walk.nextNode())found.push(walk.currentNode);
+ const wrap=(node,name)=>{const s=document.createElement('span');s.className='nb c';s.innerHTML=coat(name);node.replaceWith(s);s.append(node)};
+ for(const t of found){const b=t.parentElement;if(b.matches('button')&&b.textContent==t.data){wrap(b,t.data.match(names)[0]);continue}
+  const link=root.id=='card'&&!b.closest('h2,button,summary,a'),bits=t.data.split(names).map((x,i)=>{if(!(i%2))return document.createTextNode(x);if(!link)return document.createTextNode(x);const a=document.createElement('button');a.className='a';a.dataset.link=a.textContent=x;return a});
+  t.replaceWith(...bits);bits.forEach((x,i)=>i%2&&wrap(x,x.textContent))}}
+const flyTo=n=>{const p=place(n);if(p)A.fly(p.X,p.Y,Math.max(1800,A.smin()*4))};
+function watchCoats(){const names=new RegExp('\\b('+[...A.PLACES.map(p=>p.n),'Ripel'].sort((a,b)=>b.length-a.length).join('|')+')\\b');
+ for(const id of['side','card']){const el=$(id);new MutationObserver(()=>addCoats(el,names)).observe(el,{childList:true,subtree:true});addCoats(el,names)}
+ $('card').addEventListener('click',e=>{const b=e.target.closest('[data-link]');if(b){placeCard(b.dataset.link);flyTo(b.dataset.link)}})}
 function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
  return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb"><button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
 const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
@@ -283,7 +289,6 @@ function refresh(){const past_=view!=null;$('label').textContent=`Alternate time
 function layers(){$('layers').innerHTML=Object.entries(LAYERS).map(([k,[l,c]])=>`<button data-layer="${k}" aria-pressed="${!!on[k]}"><i style="background:${c}"></i>${l}</button>`).join('');for(const b of $('layers').querySelectorAll('button'))b.onclick=()=>{on[b.dataset.layer]^=1;layers();A.redraw()}}
 function wire(root){const q=(s,f,ev_='onclick')=>{for(const b of root.querySelectorAll(s))b[ev_]=e=>f(b,e)};
  q('[data-ev]',(b,e)=>{e.stopPropagation();const from=center();showEv(b.dataset.ev,true);settle(from)});
- const flyTo=n=>{const p=place(n);if(p)A.fly(p.X,p.Y,Math.max(1800,A.smin()*4))};
  q('[data-person]',b=>{personCard(b.dataset.person);flyTo(P[b.dataset.person].lives_in)});q('[data-place]',b=>{placeCard(b.dataset.place);flyTo(b.dataset.place)});
  q('[data-beast]',()=>{beastCard();const v=issurit();A.fly(v.q[0],v.q[1],Math.max(1800,A.smin()*4))});
  q('[data-more]',b=>{const i=b.dataset.more;opened.has(i)?opened.delete(i):opened.add(i);refresh()});
