@@ -41,5 +41,6 @@ The clans paint their sign on round wooden shields.
 ![Shield of the Brandig](../pictures/07-the-regions-of-the-ondavan/shield-brandig.webp)
 ![Shield of the Orsar](../pictures/07-the-regions-of-the-ondavan/shield-orsar.webp)
 ![Shield of the Crizev](../pictures/07-the-regions-of-the-ondavan/shield-crizev.webp)
+![Shield of the Sevin](../pictures/07-the-regions-of-the-ondavan/shield-sevin.webp)
 
-From left to right: Petroz, Solnar, Brandig, Orsar, Crizev.
+From left to right: Petroz, Solnar, Brandig, Orsar, Crizev, Sevin.
