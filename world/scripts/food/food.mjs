@@ -36,6 +36,7 @@ import { firstForest, forestYear } from '../forest/forest.mjs';
 import { firstFree, freeEat, freeYear } from '../villages/free.mjs';
 import { judgements } from '../towns/judge.mjs';
 import { despair, firstState, stateYear } from '../towns/state.mjs';
+import { deedsYear } from '../people/deeds.mjs';
 import { numbered } from '../shared/causes.mjs';
 
 const FIRST_YEAR = 1041;
@@ -129,6 +130,13 @@ export function harvest(before, seed, wars = before.wars) {
   const lands = food.lands.map((land) => ({ ...land, hungry: Math.max(0, land.hungry - 1) }));
   const mood = (town) => lands.find(({ name }) => name === town)?.obeys ?? 5;
   const findRulers = () => lands.forEach((land) => { if (land.ruler) land.ruler = decides(folk, land.name) ?? COUNCIL; });
+  // What an event about a person changes between two towns, and for the people of one.
+  const felt = (event) => {
+    if (event.quarrel) feel(food, ...event.quarrel);
+    const land = event.mood && lands.find(({ name }) => name === event.mood[0]);
+    if (land) land.obeys = Math.max(1, land.obeys + event.mood[1]);
+  };
+  const tellDeed = (event) => { if (!event) return; tellFolk(event); felt(event); };
   food.lands = lands;
   medrenneEats(food, sky, tell);
   freeEat(food, sky, own('the hungry of the villages'), tell);
@@ -137,9 +145,7 @@ export function harvest(before, seed, wars = before.wars) {
     for (const event of aYear(folk, own('people'), { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
       tell(event);
       if (event.what === 'a marriage' && event.peace) feel(food, event.land, event.other, -event.peace);
-      if (event.quarrel) feel(food, ...event.quarrel);
-      const land = event.mood && lands.find(({ name }) => name === event.mood[0]);
-      if (land) land.obeys = Math.max(1, land.obeys + event.mood[1]);
+      felt(event);
     }
     findRulers();
     ordersYear(food, own('orders'), tellFolk, events);
@@ -161,6 +167,8 @@ export function harvest(before, seed, wars = before.wars) {
     forestYear(food, own('forest'), tellFolk);
     findRulers();
     freeYear(food, own('villages'), tellFolk);
+    findRulers();
+    deedsYear(food, own('deeds'), tellDeed);
     findRulers();
     judgements(food, own('judges'), tell);
     fillSeats(folk, own('seats'), tellFolk, mood);

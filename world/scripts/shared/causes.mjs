@@ -16,6 +16,7 @@ const LOSES = {
   'strangers stay one winter': (one) => (one.end === 'hanged' ? [one.who] : []), 'a mayor against the council': (one) => (one.closes ? [] : [one.before]),
   'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
   revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
+  'a paid murder': (one) => (one.killed ? [one.before] : []),
 };
 // Who killed somebody in each kind of event. The children of the dead do not forget it.
 const inAFight = (one) => (one.end === 'dies' ? [one.loser === one.who ? one.holds : one.who] : []);
@@ -25,6 +26,8 @@ const KILLS = {
   attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name === one.who ? one.land : one.who]?.id),
   'a murder': (one) => [one.who],
   revenge: (one) => (one.end === 'kills' ? [one.who] : one.end === 'dies' ? [one.holds] : []),
+  'a paid murder': (one) => (one.killed && one.known ? [one.who] : []),
+  'a paid murder comes out': (one) => [one.who],
 };
 const ofTheKiller = (one, { killed }) => killed(one.holds);
 const follows = (one, { person }) => person(one.before, 1);
@@ -214,6 +217,11 @@ const CAUSES = {
   'too many Pascol': (one, { last }) => last('hunters come to the road', one.land, Infinity),
 
   'a murder comes out': (one, { last }) => last('a murder', one.land),
+  'a peace at Selmarc': (one, { fought }) => fought(one.land, one.other),
+  'a company leaves': (one, { fought }) => fought(one.land, one.other),
+  'a threat': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
+  'a paid murder': (one, { against, killed }) => (one.of ? killed(one.before) : against(one.land, one.other)),
+  'a paid murder comes out': (one, { last }) => last('a paid murder', one.land, Infinity),
   'the court finds out': (one, { last }) => last('an old ruler', one.land, Infinity),
   'a held town rises': (one, { last }) => last('a realm grows', one.other, 0),
   'a small quarrel': (one, { against }) => against(one.other, one.to),
@@ -271,7 +279,7 @@ function remember(food, event) {
   const names = FIELDS.flatMap((field) => event[field] ?? []).filter((name) => typeof name === 'string' && name);
   for (const name of ['', ...names]) memory[`${what}|${name}`] = found;
   const parties = names.filter((name) => !/^\d+$/.test(name));
-  const how = FRIENDLY.includes(what) ? 'friends' : 'against';
+  const how = FRIENDLY.includes(what) || event.signs ? 'friends' : 'against';
   for (const [i, one] of parties.entries()) for (const two of parties.slice(i + 1)) {
     memory[`${how}|${pair(one, two)}`] = found;
     if (WARS.includes(what)) memory[`fought|${pair(one, two)}`] = found;

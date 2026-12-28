@@ -19,7 +19,7 @@ Each stone has a core, and the core shines. Its color can be different from the 
 - **Amber** heals the soil.
 - **Violet** breaks and throws.
 - **Blue** cleans water and makes people sleep.
-- **White** belongs to the orders. They buy every white stone on their roads, and nobody asks them twice. They want to make new [swords](swords-and-schools.md) with them. So far they have made none.
+- **White** belongs to the orders. They buy every white stone on their roads, and nobody asks them twice. A person who hides one from them can die for it. They want to make new [swords](swords-and-schools.md) with them. So far they have made none.
 
 ## Where they come from
 

@@ -16,7 +16,7 @@ No land has a written law. The person who judges decides each time, from custom,
 - **A great crime:** murder, poison, robbery on a road, a burned mill or store, a broken dam or well, help for an enemy, and a call to rebel against the ruler.
 - **A small crime:** theft, false weights, a fight.
 - **No crime:** a duel that both sides accept.
-- **Only for the orders:** a hidden white stone. The knights take the stone and close their road to that person.
+- **Only for the orders:** a hidden white stone. The knights take the stone and execute the person.
 
 ## Who judges, and what often happens
 

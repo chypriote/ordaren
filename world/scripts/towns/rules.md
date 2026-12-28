@@ -45,6 +45,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 - **towns 10. People see what is unfair.** When a rich person goes free or a poor one hangs, loyalty to the ruler falls. When a rich person is punished like a poor one, it rises.
 - **towns 11. A death in public makes people afraid** for some years. But when they do not love their ruler, it can start the next revolt.
 - **towns 12. Who escapes or must leave starts again somewhere:** as a bandit, as a hired fighter, or far away with a new life. When brigands move into an empty stronghold near the old home years later, such a person can lead them.
+- **towns 13. A burned mill or a broken dam takes grain** from the town: a tenth of its store. In a hunger, people hate the full mill, and burn it more often.
 
 ## The mayor and the council
 
