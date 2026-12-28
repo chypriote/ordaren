@@ -7,6 +7,7 @@ import { west } from './west.js';
 import { north } from './north.js';
 import { trade } from './trade.js';
 import { east } from './east.js';
+import { stoneHall } from './halls.js';
 const { grey, cut, greyD, slab, brick, brick2, reed, reed2, sand, road, wood, beam, dark, rock, clay, wet, gate, slit, teeth, cart, well, chimney, banner, house, own, roadside } = B, F = H.F, I = Math.PI;
 const people = (...l) => l.forEach(([x, z, y = 0], i) => person(x, z, ['#8a4b2c', '#4f5d3a', '#7d6a3a', '#6b4a5a', '#7a5236'][i % 5], y));
 const mudFlat = () => { ring(0, 46, M('earth', '#7d6a55'), .02); for (const [x, z, r] of [[-20, 16, 9], [22, -14, 11], [14, 24, 7]]) ring(0, r, wet, .04, x, z) };
@@ -99,35 +100,6 @@ function towerCastle() { // 4: a count with little: store below, home above
   house(-14.6, 11.6, 5.6, 7.4, P, 2.7, 1, brick2, reed2); house(14.4, -12.6, 6, 8, -P, 2.7, 1, brick); well(9, 12); cart(2, 13, .2); people([0, 9], [5, 15], [-1, 25]); box(4.4, .06, 22, road, 0, 0, 26);
 }
 
-// ---- hall of an order: only the front changes, the house behind it is the same
-const shell = (len = 30, w = 14, wingSide = 1, wing = 20) => { box(w, 9, len, brick); gable(w, len, 6, reed, brick, 0, 9, 0, .5); for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { box(.8, 8, .9, brick2, s * (w / 2 + .2), 0, -len / 2 + 2 + i * (len - 5) / 5); if (i < 5) slit(s * (w / 2 + .02), 5.6, -len / 2 + 2 + (i + .5) * (len - 5) / 5, P, 1, 2.4) } if (wing) lodge(w, wingSide, wing) };
-const lodge = (w, s, L, z = -4.4) => on(0, 0, 0, s > 0 ? 0 : I, () => { const q = s > 0 ? z : -z; box(5, 2.6, L, brick2, w / 2 + 2.6, 0, q); shed(w / 2, 5, w / 2 + 5.5, 2.5, q - L / 2 - .3, q + L / 2 + .3, reed2); for (const e of [-1, 1]) tri([[w / 2, 2.6, q + e * L / 2], [w / 2 + 5.1, 2.6, q + e * L / 2], [w / 2, 4.9, q + e * L / 2]], brick2); for (let i = 0; i < L / 4; i++) win(w / 2 + 5.12, 1.5, q - L / 2 + 2 + i * 4, P); door(w / 2 + 5.12, q + 2, P) });
-const training = (x, z, w = 9, d = 16) => { box(w, .08, d, sand, x, 0, z); for (const q of [-4, 0, 4]) { rod([x + w / 4, 0, z + q], [x + w / 4, 1.9, z + q], .14, beam); on(x + w / 4, 1.35, z + q, -P, () => disc(.45, wood, 0, 0, .16)) } person(x - 1.6, z - 1, '#6c7276', 0, null, 1.8); person(x - 1.4, z + 3, '#6c7276', 0, null, 1.8) };
-const stepsTo = (w, z, n = 6, x = 0) => { for (let i = 0; i < n; i++) box(w - i * .9, .2, 5 - i * .75, cut, x, i * .2, z + (5 - i * .75) / 2) };
-function archHall() { // 2: one very large arch
-  shell(30, 14, -1); training(-17, -4.6); const z = 15.5, H0 = 19;
-  for (const s of [-1, 1]) { box(4.4, H0, 3, cut, s * 7, 0, z); box(4.8, 1.6, 3.4, greyD, s * 7, 0, z); for (const y of [6, 11]) { box(2.2, 3.4, .1, dark, s * 7, y, z + 1.5); box(2.6, .4, .8, grey, s * 7, y - .4, z + 1.7); cyl(.24, .5, 1.9, grey, s * 7, y, z + 1.7, 10); ball(.26, grey, s * 7, y + 2.15, z + 1.7) } }
-  box(9.8, 3.4, 3, cut, 0, H0 - 3.4, z); for (let i = 0; i < 12; i++) { const a = i * I / 12, b = (i + 1) * I / 12, r = 4.8, y0 = 10.8; quad([[Math.cos(a) * r, y0 + Math.sin(a) * r, z + 1.5], [Math.cos(b) * r, y0 + Math.sin(b) * r, z + 1.5], [Math.cos(b) * r, H0 - 3.3, z + 1.5], [Math.cos(a) * r, H0 - 3.3, z + 1.5]], cut) } arch(4.8, .35, grey, 0, 10.8, z + 1.5);
-  box(9.6, 15.4, .4, grey, 0, 0, z - .4); gate(0, 1.2, z - .16, 0, 3.6, 6, wood); box(19.6, 1, 4, grey, 0, H0, z); for (let i = 0; i < 9; i++) box(1.1, 1.3, 1.1, cut, -8.8 + i * 2.2, H0 + 1, z + 1); banner(0, 14.4, z + .1, 0, 3, 4.4, '#1f5a3c', '#d9c07a'); stepsTo(13, z + 1.5); box(60, .06, 9, road, 0, 0, 27); people([-3, 24], [2, 25], [4, 23.6]); cart(9, 26, 1.4);
-}
-function dividedHall() { // 3: Foscar, the old hall of Lirovast, one half for each order
-  shell(34, 17, 1, 18); lodge(17, -1, 14, -7); const z = 17.5, H0 = 16;
-  box(22, H0, 2, cut, 0, 0, z); box(22.6, 1.4, 2.6, greyD, 0, 0, z); for (const x of [-10.4, -6.9, -3.4, 3.4, 6.9, 10.4]) box(1.1, H0 - 1.4, .8, grey, x, 1.4, z + 1.2); box(23, .9, 3.2, grey, 0, H0, z + .2); tri([[-11.5, H0 + .9, z + 1.4], [11.5, H0 + .9, z + 1.4], [0, H0 + 5.6, z + 1.4]], cut); tri([[-11.5, H0 + .9, z - .8], [11.5, H0 + .9, z - .8], [0, H0 + 5.6, z - .8]], cut); for (const s of [-1, 1]) quad([[s * 11.7, H0 + .8, z - 1], [s * 11.7, H0 + .8, z + 1.7], [0, H0 + 5.9, z + 1.7], [0, H0 + 5.9, z - 1]], greyD);
-  // the first door in the middle is closed with bricks. The wall goes through the door, the roof and the stairs
-  gate(0, 1.2, z + .95, 0, 4, 7, brick2); arch(2.1, .3, grey, 0, 6.2, z + 1); box(.9, 17.4, 36, brick2, 0, 0, 0); box(.9, 2.8, 7, brick2, 0, 0, z + 4.6); box(1.3, .2, 7.3, cut, 0, 2.8, z + 4.6);
-  for (const [s, a, b] of [[-1, '#33536e', '#d8dcd8'], [1, '#6b7f3f', '#e0cf9a']]) { gate(s * 5.2, 1.2, z + 1.02, 0, 2.3, 4.6, wood); banner(s * 8.7, 13.4, z + 1.3, 0, 1.8, 7.4, a, b); stepsTo(8, z + 1, 6, s * 5.2) }
-  training(18.5, -4); training(-19, -7, 8, 12); box(64, .06, 9, road, 0, 0, 29.6); people([-6, 26], [-4, 27], [5, 26.6], [8, 27]); cart(14, 29, 1.6);
-}
-function oldHall() { // 4: built in better times, with a deep porch; one wing has no roof today
-  shell(30, 14, 1, 11); const z = 15, H0 = 14.4;
-  box(18, H0, 1.6, cut, 0, 0, z + .4); for (const x of [-8, -4.8, -1.8, 1.8, 4.8, 8]) { const broken = x == 8; tube(.62, .75, broken ? 7.6 : H0 - 1.4, grey, x, 1.4, z + 5, 14, 0, I * 2, true); if (!broken) box(1.7, .5, 1.7, cut, x, H0 - .5, z + 5) } box(15.2, 1.6, 6.4, cut, -1.4, H0, z + 3.2); box(18.6, 1.4, 6.6, greyD, 0, 0, z + 3.4); box(3.6, .9, 1.2, cut, 8.6, 0, z + 9.4, .5); tube(.62, .62, 3.4, grey, 11.6, 0, z + 7.4, 14, 0, I * 2, true);
-  gate(0, 1.4, z + 1.26, 0, 3.6, 6.6, wood); on(0, 0, 0, P, () => 0); gable(15.2, 6.4, 3.4, slab, cut, -1.4, H0 + 1.6, z + 3.2, .3, .3); 
-  banner(-6.4, 11, z + 1.4, 0, 1.6, 5, '#b9a26a', '#5a4a34'); for (let i = 0; i < 6; i++) box(17 - i * .4, .23, 4 - i * .6, cut, 0, i * .23, z + 6.6 + (4 - i * .6) / 2);
-  // the wing without a roof
-  for (const [x, w, d, h] of [[-9.6, .5, 14, 2], [-7.4, 4, .5, 2.6]]) box(w, h, d, brick2, x - (w < 1 ? 2.4 : 2), 0, d < 1 ? 2.4 : -4.6); for (let i = 0; i < 8; i++) mound(.8 + rnd(), .7, .8, C('#84905a'), -9 - rnd() * 3, -10 + rnd() * 11); for (let i = 0; i < 22; i++) mound(.4 + rnd() * .4, .4, .4, C('#84905a'), -9 + rnd() * 18, z + 11.6 + rnd() * 2);
-  training(17.4, -4); box(60, .06, 9, road, 0, 0, 33); people([-2, 28], [6, 30]); cart(-10, 32, 1.5);
-}
-
 // ---- inn: one for each land
 function stiltInn(pos = 'end') { // 2: one floor, so the beds are behind the main room
   const own4 = () => { const z = { end: .4, back: -5, front: 4.8, apart: 0 }[pos], x = pos == 'apart' ? 0 : 10; box(4.4, 2.2, 5.6, H.plank, x, 0, z); gable(4.4, 5.6, .9, H.reed, H.plank, x, 2.2, z, .5); if (pos == 'front') door(x - 2.24, z + 1.6, P); else door(x, z + 2.84); win(x + 2.24, 1.4, z, P) };
@@ -207,8 +179,9 @@ function stiltSchool() {
   stilts(12, 6, F, H.pile, 0, -14.4); box(13, .35, 7, H.deck, 0, F, -14.6); stilts(3, 22, F, H.pile, 0, 22); box(3.4, .3, 22, H.deck, 0, F, 22); H.rail(-1.6, 11.6, -1.6, 33, F + .3); H.rail(1.6, 11.6, 1.6, 33, F + .3); people([0, 20, F + .3], [.6, 27, F + .3]);
   schoolOf({ wall: H.plank, roof: H.reed, pil: 18, post: () => cyl(.13, .15, 2.4, H.pile, 0, 0, 0, 8), floor: H.deck, yard: M('plank', '#a07c55'), y0: F + .3, h: 2.8, rooms: () => { altar(cut, .8); jambs(H.plank); on(0, 0, -14.6, 0, () => { box(12, 2.6, 4.8, H.plank); on(0, 0, 0, P, () => gable(4.8, 12, 1, H.reed, H.plank, 0, 2.6, 0, .6)); for (const x of [-4, 0, 4]) win(x, 1.6, -2.42) }) } });
 }
+export const schoolEarth = () => schoolOf({ wall: H.earth, roof: H.straw, pil: 14, post: () => { box(.75, 2.25, .75, H.earth) }, floor: M('earth', '#b48d58'), rooms: () => { altar(H.well); jambs(H.earth, .32, 1.6); for (const [a, L] of [[I - .6, 7], [I + .6, 7]]) on(Math.sin(a) * 13, 0, Math.cos(a) * 13, a, () => { box(L, 3, 4, H.earth); on(0, 0, 0, P, () => gable(4, L, 1.9, H.straw, H.earth, 0, 3, 0, .5)); win(-1.6, 1.7, 2.02); win(1.6, 1.7, 2.02) }) } });
 function earthSchool() {
-  schoolOf({ wall: H.earth, roof: H.straw, pil: 14, post: () => { box(.75, 2.25, .75, H.earth) }, floor: M('earth', '#b48d58'), rooms: () => { altar(H.well); jambs(H.earth, .32, 1.6); for (const [a, L] of [[I - .6, 7], [I + .6, 7]]) on(Math.sin(a) * 13, 0, Math.cos(a) * 13, a, () => { box(L, 3, 4, H.earth); on(0, 0, 0, P, () => gable(4, L, 1.9, H.straw, H.earth, 0, 3, 0, .5)); win(-1.6, 1.7, 2.02); win(1.6, 1.7, 2.02) }) } }); box(4.4, .05, 14, road, 0, 0, 17); box(14, .1, 10, C('#c9a94e'), 24, .02, -4); box(12, .1, 14, C('#b9a349'), -24, .02, -6); people([1, 16], [-.8, 19]);
+  schoolEarth(); box(4.4, .05, 14, road, 0, 0, 17); box(14, .1, 10, C('#c9a94e'), 24, .02, -4); box(12, .1, 14, C('#b9a349'), -24, .02, -6); people([1, 16], [-.8, 19]);
 }
 function lavaSchool() {
   schoolOf({ wall: H.lava, roof: H.gold, pil: 16, post: () => { box(.6, 2.4, .6, H.lava) }, floor: M('stone', '#6a625c'), yard: '#a8957a', roofKind: 'flat', h: 2.6, rooms: () => { altar(H.lava); jambs(H.lava); for (const s of [-1, 1]) on(s * 5.4, 0, -13.4, s * -.35, () => { H.flatHut(8, 5, 2.4); win(0, 1.5, -2.52); door(2, -2.52, 0, 0, 1.8) }) } }); box(4.4, .05, 14, road, 0, 0, 17); people([1, 16], [-.8, 19]); for (let i = 0; i < 9; i++) mound(.8 + rnd(), .6, .8, H.lava, -22 + rnd() * 44, -20 - rnd() * 6);
@@ -229,10 +202,10 @@ export const list = [
     ['Castle of a duke', '84 × 56 m, tower 23 m', 'A duke gets grain from more villages. So there are two stores, and a wall between them and the home.', dukeCastle, 118],
     ['On the crater rim', '48 × 38 m, on a rock 9 m high', 'The upper towns of the coast have little firm ground. The wall follows the rock, and the stone is that of the rim.', rimCastle, 100],
     ['One house', '38 × 38 m, 24 m high', 'A lord with few villages has one house. The grain lies below, and the family lives above it.', towerCastle, 78]),
-  L('hall', 'Hall of an order', ['With four pillars', '14 × 30 m, front 18 m high', 'Only the front is of grey stone, and it is higher than the house. The knights sleep in the low wing.', B.hall, 60, .5],
-    ['With one arch', '14 × 30 m, front 19 m high', 'The arch makes the door look small, and the people in front of it too.', archHall, 62, -.5],
-    ['Divided in two', '17 × 34 m, front 22 m high', 'Only Foscar. The hall of Lirovast. Its middle door is closed, and a wall gives one half to Ambrast and one to Tessalorn.', dividedHall, 70, .45],
-    ['From better times', '14 × 30 m, front 16 m high', 'The order is poor today. One pillar is broken, and one wing has no roof.', oldHall, 66, -.5]),
+  L('hall', 'Hall of an order', ['With four pillars', '13 × 30 m, front 17 m high', 'The hall is all of cut stone. The knights live in the low house beside it, which is of brick and reed like the houses of the town.', () => stoneHall({ a: '#a11d22', b: '#d3a866' }), 60, .5],
+    ['With one arch', '13 × 30 m, front 17 m high', 'The arch is large, but the gate is small, so the hall fits into the street.', () => stoneHall({ form: 'arch', a: '#e0a526', b: '#0b4a3d' }), 60, .5],
+    ['Divided in two', '13 × 30 m, front 17 m high', 'Only Foscar. The hall of Lirovast. Its middle door is closed, and a wall gives one half to Ambrast and one to Tessalorn. Ambrast sold more of its stones.', () => stoneHall({ form: 'two', a: ['#33536e', '#6b7f3f'], b: ['#d8dcd8', '#e0cf9a'], poor: [1, .45] }), 60, .5],
+    ['A poor order', '13 × 30 m, front 17 m high', 'The order sells its stones, and fills the holes with brick, clay and reed.', () => stoneHall({ a: '#5d5a80', b: '#c9b48a', poor: 1.5 }), 60, .5]),
   L('inn', 'Inn on a road', ...[['Tranelle', B.inn, '18 × 7 m', 48, 1.02], ['Neresol', lavaInn, '18 × 7 m, one floor', 48, .5], ['Varagne', earthInn, '20 × 4.4 m', 52, .6], ['Medrenne', logInn, '20 × 7 m', 52, .6]].flatMap(([land, f, size, d, az]) => [
     ['back', 'behind', 'The owner lives behind the warm end of the house. The yard is quiet, and the carts are safe there.'], ['mid', 'in the middle', 'The owner lives behind the middle of the house. So the carts have one yard, and the garden and the well have the other one.'],
     ['end', 'in one line', 'There is little ground between the road and a slope or a river. So the owner lives at the end of the house, and all is one long line.'], ['front', 'toward the road', 'The owner lives in front of the house and sees each traveler who comes. The road is far enough from the house for this.']]
@@ -254,3 +227,5 @@ export const list = [
     ['Medrenne', 'Yard 15 m wide', 'The logs are short and straight. So the ring has twelve sides, and its roof is of grass.', logSchool, 48]),
   ...[...water, ...west, ...north, ...trade, ...east].map(([k, n, v]) => ({ k, n, v: v.map(o => ({ ...o, make: () => { reseed(11); const G = build(o.f); for (const w of ['high', 'low']) if (o[w]) { reseed(5); const g = build(o[w]); g.name = w; G.add(g) } return G } })) })),
 ];
+export { store, gateHouse, watch, dukeCastle };
+export const schoolBrick = B.school;

@@ -4,8 +4,9 @@ import { army } from '../war/army.mjs';
 import { battle, compare } from '../war/battle.mjs';
 import { fights, side } from './knights.mjs';
 import { firstDay, rate } from '../shared/lists.mjs';
-import { isAlive, newPerson } from '../people/people.mjs';
+import { age, isAlive, newPerson } from '../people/people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
+import { today } from '../towns/state.mjs';
 import { dies, flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 
 const MARCH = rate('Army on the march');
@@ -26,7 +27,14 @@ const HUNTED = 0.006, MOST_HUNTED = 0.04, FARTHEST_HUNT = 1500, KEEPS_IT = 0.3;
 // Brigands have no rafts.
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
 
-const newChief = (food, luck, place) => newPerson(food.folk, luck, { home: place, group: `the brigands of ${place}`, is: 'brigand', years: Math.round(luck.near(25, 45)), ambition: Math.round(luck.near(5, 10)), courage: Math.round(luck.near(6, 10)), loyalty: Math.round(luck.near(1, 5)) }).id;
+// Somebody who escaped from a judge can lead them.
+const NEAR_HOME = 2500, TOO_OLD = 55;
+// Rule: towns 12.
+export function newChief(food, luck, place) {
+  const outlaw = Object.values(food.folk.all).find((one) => one.is === 'outlaw' && isAlive(one) && age(food.folk, one) < TOO_OLD && km(one.from, place) < NEAR_HOME);
+  if (outlaw) return Object.assign(outlaw, { is: 'brigand', home: place, group: `the brigands of ${place}` }).id;
+  return newPerson(food.folk, luck, { home: place, group: `the brigands of ${place}`, is: 'brigand', years: Math.round(luck.near(25, 45)), ambition: Math.round(luck.near(5, 10)), courage: Math.round(luck.near(6, 10)), loyalty: Math.round(luck.near(1, 5)) }).id;
+}
 
 // Half of them were farmers, and half of them know how to fight. They pull no carts, because they rob their food on the way.
 function band(food, nest, { share = 1, far = 0, walls = 0 } = {}) {
@@ -40,7 +48,7 @@ function robs(food, nest, luck, tell) {
   if (!near.length || !luck.happens(RAIDS)) return;
   const land = luck.pick(near, ({ name }) => 1e9 / km(nest.place, name) ** 3);
   const guards = Math.round(places.find(({ place }) => place === land.name).always_ready / 2);
-  const village = { ...army(land.name, 0), fighters: { farmers: VILLAGE, soldiers: guards }, leader: null, walls: 0, bearers: [] };
+  const village = { ...army(land.name, 0, today(food)), fighters: { farmers: VILLAGE, soldiers: guards }, leader: null, walls: 0, bearers: [] };
   const fight = battle(band(food, nest, { share: 0.7, far: km(nest.place, land.name) }), village, luck);
   const won = fight.winner === nest.name;
   const [ours, theirs] = fight.sides.map(({ dead }) => dead);
@@ -63,7 +71,7 @@ function invades(food, nest, luck, tell) {
   if (nest.many < MANY || !luck.happens(INVADES * chief.ambition)) return false;
   const aims = food.lands.filter(({ name, region }) => ['Tranelle', 'Varagne'].includes(region) && !onWater(name) && km(nest.place, name) < FARTHEST_TOWN && seatOfTown(folk, name)).map((land) => {
     const far = km(nest.place, land.name);
-    const [comes, waits] = [band(food, nest, { far }), army(land.name, 0)];
+    const [comes, waits] = [band(food, nest, { far }), army(land.name, 0, today(food))];
     if (land.hungry) waits.hope = Math.max(1, waits.hope - 2);
     return { land, comes, waits, ratio: compare(comes, waits) * (land.hungry ? 1.3 : 1) };
   }).filter(({ ratio }) => ratio > DARES);
@@ -119,7 +127,7 @@ export function brigands(food, luck, tell) {
   for (const place of empty) if (luck.happens(MOVE_IN)) {
     const nest = { place, name: `the brigands of ${place}`, since: year, raids: 0, many: Math.round(luck.near(80, 160)), who: newChief(food, luck, place) };
     orders.nests.push(nest);
-    tell({ what: 'brigands move in', land: place, who: nest.who, many: nest.many });
+    tell({ what: 'brigands move in', land: place, who: nest.who, many: nest.many, judged: folk.all[nest.who].from });
   }
   const hunger = ['Tranelle', 'Varagne', 'the crevices'].reduce((all, region) => all + food.bandits[region] / food.firstBandits[region], 0) / 3;
   orders.nests = orders.nests.filter((nest) => {

@@ -152,3 +152,5 @@ export function soup(v, m) {
 // a part that lies on its back, its head to +x
 export function lie(x, y, z, f) { const o = at; at = o.clone().multiply(mv(x, y, z, 0, 0, -P)).multiply(mv(0, 0, 0, P)); f(); at = o }
 export const pic = (w, h, m, x, y, z, ry = 0) => put(new T.PlaneGeometry(w, h), m, mv(x, y, z, ry));
+// draws f smaller or larger
+export function scaled(x, y, z, ry, s, f) { const o = at; at = o.clone().multiply(mv(x, y, z, ry)).multiply(new T.Matrix4().makeScale(...(s.length ? s : [s, s, s]))); f(); at = o }

@@ -26,7 +26,7 @@ All eight main strongholds stand in one long line in the high land east of the c
 
 The farm cities in the west allow no stronghold. The orders have only guard houses there, where the roads end.
 
-In [Valmor](tranelle.md#valmor) and [Foscar](tranelle.md#foscar), the orders have halls. The front is of grey stone and very high. Inside there is one large, empty room with a high seat. Go around the corner, and you see the low house where the knights sleep.
+In [Valmor](tranelle.md#valmor) and [Foscar](tranelle.md#foscar), the orders have halls. A hall is all of cut stone, high and grey between the small houses. Inside there is one large, empty room with a high seat. Go around the corner, and you see the low house of brick where the knights sleep. When an order is poor, it sells the stones. Then you see brick and clay in the holes.
 
 ## How a person becomes a knight
 

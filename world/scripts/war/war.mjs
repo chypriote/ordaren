@@ -22,12 +22,12 @@ const HUNGRY_DAYS = 40;
 
 // With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year.
 // Rule: war 10.
-export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, leaders = {} } = {}) {
+export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now).slice(0, 5), ({ wish }) => wish ** 2), hungry = false, leaders = {} } = {}) {
   const led = (side) => (leaders[side.name] ? { ...side, leader: leaders[side.name] } : side);
   const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
-  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds)), weak(defence(aim.town)), aim.town, aim.km, luck) };
+  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(defence(aim.town, now)), aim.town, aim.km, luck) };
 
-  const [comes, waits] = [led(army(who, aim.km)), weak(army(aim.town, aim.km))];
+  const [comes, waits] = [led(army(who, aim.km, now)), weak(army(aim.town, aim.km, now))];
   const duel = challenge(comes, waits, luck);
   if (duel?.kept) return { aim, how: 'duel', duel, villages: VILLAGES, won: duel.winner === who };
   const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
@@ -38,7 +38,7 @@ export function war(who, holds, luck, { aim = luck.pick(targets(who, holds).slic
 
   // On the longer way, more people must pull carts. The guards wait there, with everybody who ran home.
   const [winner, loser] = [who, aim.town].map((name) => fight.sides.find((side) => side.name === name).left);
-  const guards = army(aim.town, 0);
+  const guards = army(aim.town, 0, now);
   const share = (1 - pullers(2 * comes.days)) / (1 - pullers(comes.days));
   const goesOn = { ...winner, days: 2 * comes.days, fighters: part(winner.fighters, share) };
   const behindWalls = { ...loser, days: 0, carts: 0, walls: guards.walls, fighters: { ...loser.fighters, soldiers: guards.fighters.soldiers } };

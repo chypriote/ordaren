@@ -13,4 +13,4 @@ aliases: ["Fermafoi"]
 
 ![Fermafoi](../pictures/08-all-places/fermafoi.jpg)
 
-Grove of the [Olmiri](olmiri.md), 3° E, 25.5° N. *Life of a grove.* In the long war, the fire stopped at the wet valley below this tree. The people who fought it there stayed. People hunt, gather, make what they need, and care for the tree. The shade flowers here are copper. Name: from “Ferma fuoco”, then Fermafoghi: stop, fire: the fire ended here. Key: `Felori`.
+Grove of the [Olmiri](olmiri.md), 3° E, 25.5° N. *Life of a grove.* In the long war, the fire stopped at the wet valley below this tree. The people who fought it there stayed. The forest ends here, and the grass begins on the other side of the valley. Three huts on the ground at the edge are for young [Ondavan](ondavan.md) who visit. People hunt, gather, make what they need, and care for the tree. The shade flowers here are copper. Name: from “Ferma fuoco”, then Fermafoghi: stop, fire: the fire ended here. Key: `Felori`.

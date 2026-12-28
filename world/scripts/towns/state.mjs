@@ -1,0 +1,112 @@
+// The state of the people of a town today: seven stats from 1 to 10. Events move them, and a quiet year moves them back.
+import { firstDay } from '../shared/lists.mjs';
+import { way } from '../shared/roads.mjs';
+
+// The names in the lists of the wiki.
+const STATS = {
+  trust: 'trust in neighbors', welcome: 'welcome to strangers', defense: 'defense', training: 'war training',
+  fame: 'fame', obeys: 'loyalty to their ruler', hope: 'hope',
+};
+const rows = firstDay('stats-that-are-not-5');
+const first = (name, stat) => +(rows.find((row) => row.who === name && row.stat === STATS[stat])?.value ?? 5);
+
+// Rule: towns 5.
+export function firstState(name) {
+  const state = Object.fromEntries(Object.keys(STATS).map((stat) => [stat, first(name, stat)]));
+  // How strong the walls are after all repairs, and how many strangers come because of the roads.
+  return { ...state, walls: state.defense, open: state.welcome };
+}
+
+// The state of all towns, for the scripts of war.
+export const today = ({ lands }) => Object.fromEntries(lands.map((land) => [land.name, land]));
+
+const [WINS, LOSES] = [{ fame: 1, hope: 0.3, training: 0.5, trust: -0.3 }, { fame: -0.5, hope: -0.7, training: 0.5, trust: -0.5 }];
+const NEAR_A_BEAST = 1500;
+const all = (names, moves) => names.map((name) => [name, moves]);
+
+// Who won, who lost, and which town stood behind its walls.
+function fightIn({ what, land, other, who, won, lords, place, how, town, villages }) {
+  const sides = (one, two) => (won ? [one, two] : [two, one]);
+  if (what === 'attack') return { sides: sides([who], [land]), walls: town || !villages ? land : null };
+  if (what === 'a realm grows') return ['opens', 'bread'].includes(how) ? null : { sides: sides([land], [other]), walls: other };
+  if (what === 'the others unite') return { sides: sides(lords, [land]), walls: place };
+  if (what === 'an order takes a town' || what === 'the realm of the knights attacks') return { sides: sides([land], [other]), walls: other };
+  if (what === 'brigands attack a town') return { sides: sides([], [land]), walls: land };
+  return null;
+}
+
+// What an event changes for whom.
+// Rule: towns 6.
+const MOVES = {
+  hunger: ({ land, miss, to, leave }, { many }) => [[land, { hope: -0.3 - 2 * miss }], ...(to && leave > 0.01 * many(to) ? [[to, { welcome: -0.4 }]] : [])],
+  shares: ({ land, to }) => [[land, { trust: 0.2 }], [to, { trust: 0.4 }]],
+  keeps: ({ to }) => [[to, { trust: -0.2 }]],
+  'a marriage': ({ land, other, peace }) => (peace ? all([land, other], { trust: 0.5 }) : []),
+  'letters become a peace': ({ land, other }) => all([land, other], { trust: 1, hope: 0.5 }),
+  raid: ({ land }) => [[land, { welcome: -0.2 }]],
+  'brigands rob villages': ({ land, won }) => (won ? [[land, { welcome: -0.3, hope: -0.2 }]] : []),
+  'a great sickness': ({ region }, { inRegion }) => all(inRegion(region), { welcome: -1, hope: -0.7 }),
+  'a beast walks': ({ place }, { near }) => all(near(place), { hope: -1.5 }),
+  'the Tremor walks': ({ land, other, between }) => all([land, other, ...between], { hope: -1.5 }),
+  'a crown': ({ land }) => [[land, { fame: 2 }]],
+  'somebody makes one thing': ({ land }) => [[land, { fame: 1, hope: 0.5 }]],
+  'towns leave a realm': ({ towns }) => all(towns, { hope: 0.7 }),
+  'towns are free again': ({ towns }) => all(towns, { hope: 0.7 }),
+};
+
+const limit = (n) => Math.min(10, Math.max(1, n));
+// The people build higher walls after an attack, but not without an end.
+const HIGHER = 0.5, HIGHEST = 9, BROKEN = 1;
+
+// Events of one year.
+function events(lands, news) {
+  const town = Object.fromEntries(lands.map((land) => [land.name, land]));
+  const about = {
+    many: (name) => town[name]?.people ?? Infinity,
+    inRegion: (region) => lands.filter((land) => land.region === region).map(({ name }) => name),
+    near: (place) => lands.filter(({ name, ruler }) => ruler && (way(place, name)?.km ?? Infinity) < NEAR_A_BEAST).map(({ name }) => name),
+  };
+  const move = ([name, moves]) => { const land = town[name]; if (land?.ruler) for (const [stat, by] of Object.entries(moves)) land[stat] = limit(land[stat] + by); };
+  for (const event of news) {
+    (MOVES[event.what]?.(event, about) ?? []).forEach(move);
+    // Everybody hears who broke the promise of a duel.
+    if (event.broke) move([event.broke, { fame: -1, trust: -0.5 }]);
+    const fight = fightIn(event);
+    if (!fight) continue;
+    const [winners, losers] = fight.sides;
+    [...all(winners, WINS), ...all(losers, LOSES), [fight.walls, { defense: -BROKEN }]].forEach(move);
+    const attacked = town[fight.walls];
+    if (attacked?.ruler) attacked.walls = Math.max(attacked.walls, Math.min(HIGHEST, attacked.walls + HIGHER));
+  }
+  return new Set(news.flatMap((event) => fightIn(event)?.sides.flat() ?? []));
+}
+
+const towards = (now, goal, step) => (now < goal ? Math.min(goal, now + step) : Math.max(goal, now - step));
+const REPAIRS = 0.2, FALLS_DOWN = 0.1, FORGETS = 0.05, HOPES = 0.15, HOPEFUL = 6, NO_PRACTICE = 0.1, STILL_KNOWS = 4, OPENS = 0.1;
+
+// A year without a war and without hunger.
+// Rule: towns 7.
+function quiet(land, fought) {
+  const { hungry } = land;
+  // Only people with bread repair a wall.
+  land.defense = hungry ? limit(land.defense - FALLS_DOWN) : towards(land.defense, land.walls, REPAIRS);
+  for (const stat of ['trust', 'fame']) land[stat] = towards(land[stat], 5, FORGETS);
+  land.welcome = towards(land.welcome, land.open, OPENS);
+  if (fought) return;
+  if (land.training > STILL_KNOWS) land.training = Math.max(STILL_KNOWS, land.training - NO_PRACTICE);
+  if (!hungry && land.hope < HOPEFUL) land.hope = Math.min(HOPEFUL, land.hope + HOPES);
+}
+
+export function stateYear({ lands, news }) {
+  const fought = events(lands, news);
+  for (const land of lands) if (land.ruler) quiet(land, fought.has(land.name));
+}
+
+// Where the hungry can stay. Below this, the gate is closed for them.
+const CLOSED = 2;
+// Rule: towns 8.
+export const letsIn = ({ welcome = 5 }) => (welcome <= CLOSED ? 0 : welcome / 5);
+// People without hope become bandits sooner. A famous town is attacked less often, and more towns open the gate to its ruler.
+export const despair = ({ hope = 5 }) => 1.5 - 0.1 * hope;
+export const dares = ({ fame }) => 1.4 - 0.08 * fame;
+export const bows = ({ fame }) => 0.6 + 0.08 * fame;

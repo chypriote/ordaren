@@ -53,7 +53,7 @@ The first settlers who crossed the volcano pass found good soil here, at the edg
 
 ![The arms of Zommar](../pictures/06-the-places/zommar.webp "right small")
 
-All roads from the eastern valleys meet here, and all loads change backs. The grain stores are round towers with roofs of tiles, because a round wall holds best when the ground shakes. Most people farm or work for the caravans.
+All roads from the eastern valleys meet here, and all loads change backs. The grain stores are round towers with roofs of tiles, because a round wall holds best when the ground shakes. After the great shaking, many people fled here from the lava. They built between the old wall and a new one, and then they broke holes into the old wall for their carts. Most people farm or work for the caravans.
 
 ### Galzot
 
@@ -81,19 +81,19 @@ Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders di
 
 ![The arms of Girest](../pictures/06-the-places/girest.webp "right small")
 
-Two large rivers meet below the walls, and three great roads meet at the bridge. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. A real stair goes up the nearest one, with water running down beside it. The soil is the best that there is.
+Two large rivers and a small one meet here, and the city stands on all their shores. Three great roads meet at the bridge. Rafts load at the harbour, and each raft from up the valley pays at the water gate. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. A real stair goes up the nearest one, with water running down beside it. The soil is the best that there is.
 
 ### Ruvalda
 
 ![The arms of Ruvalda](../pictures/06-the-places/ruvalda.webp "left small")
 
-A city on a high bank, where a wide river ends in a lake. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. A stair as wide as a market goes down to the water. The harvest comes down the river on rafts, and all roads of this land meet here.
+A city on a high bank, where a wide river ends in a lake. When the snow melts, the river comes up and leaves mud on the fields, and everybody stands on the bank and watches. A woman of stone stands there too, high above the lake. She belonged to the first families who came here on rafts. Nobody lives on the low shores. There are only small stores, landing places and a yard where people build boats. A stair as wide as a market goes down to the water. The harvest comes down the river on rafts, and all roads of this land meet here.
 
 ### Mezzau
 
 ![The arms of Mezzau](../pictures/06-the-places/mezzau.webp "right small")
 
-Long lakes lie here in the middle of drier land. Families from Girest and families from Ruvalda met on the shore. The people farm, fish and trade between the north and the south.
+Long lakes lie here in the middle of drier land. Families from Girest and families from Ruvalda met on the shore, so the city has two old middles. The lakes are lower in dry years, and some old landing places stand on dry mud. The people farm, fish and trade between the north and the south.
 
 ### Bevvig
 
