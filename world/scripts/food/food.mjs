@@ -13,6 +13,7 @@ import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
 import { landYear } from './land.mjs';
 import { council } from '../towns/council.mjs';
+import { smallThings } from '../towns/small.mjs';
 import { farmVillage, inTranelle, EATS, perHectare, reserve } from './village.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
@@ -323,6 +324,7 @@ export function harvest(before, seed, wars = before.wars) {
   crowdsYear(food, lands, events, own('crowds'), tellFolk, tell);
   landYear(food, lands, events, own('land'), tellFolk, mood);
   if (half === 1) council(food, lands, own('councils'), tellFolk);
+  if (half === 1) smallThings(food, lands, events, own('small things'), tellFolk);
   findRulers();
   const bread = food.bread * 0.5 + 0.5 * Math.min(6, Math.max(0.7, Math.sqrt(1 / Math.max(0.1, arrives)) * (1 + 5 * missing / needed) * (sky.Tranelle < 1 ? 1.25 : sky.Tranelle > 1 ? 0.88 : 1)));
   return { food: { ...food, lands, bread, news: half === 1 ? events : [...food.news, ...events], year: half === 2 ? year + 1 : year, half: half === 2 ? 1 : 2, mines: half === 2 ? dig(food.mines) : food.mines }, events, supply, arrives };
