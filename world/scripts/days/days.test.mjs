@@ -201,3 +201,11 @@ test('days 11: in a fight for villages, a helper joins its friend, and they marc
   }
   assert.ok(helpers);
 });
+
+test('days 10: who is attacked and stays at home does not plan the war', () => {
+  const [{ before, end }] = halves;
+  const armies = [{ who: 'Vauquet', from: 'Vauquet', to: 'Vauquet' }, { who: 'Luscet', from: 'Luscet', to: 'Vauquet' }];
+  const events = [{ id: 1, what: 'the others unite', armies, land: 'Vauquet', won: true }];
+  const [time] = days(before, { food: { ...end.food, roads: [] }, events }, chance(3)).events;
+  assert.ok(Number.isFinite(time.at) && Number.isFinite(time.end), `${time.at}, ${time.end}`);
+});

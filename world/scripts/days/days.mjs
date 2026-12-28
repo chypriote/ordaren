@@ -191,7 +191,8 @@ export function days(before, { food, events }, seed) {
     const luck = seed.at(year, half, 'days', event.id);
     const after = ends.get(event.cause) ?? 0;
     // A war of farmers is planned around the harvest, unless the ruler pays an army all year.
-    const lead = event.armies?.[0];
+    // The first army that walks leads the war. Who is attacked at home does not plan it.
+    const lead = event.armies?.find(({ from, to }) => from !== to);
     const farmers = lead && event.won !== undefined && kindOf(lead, orders) === 'villages' && !has(food, 'armies that fight all year', lead.who);
     // The harvests open the half year.
     let at = event.what.endsWith('harvest') ? 0 : nextIn(after + 1 + (farmers ? 0 : Math.floor(luck.next() * Math.max(LONG_DAY, HALF_YEAR - after))), WALK);
