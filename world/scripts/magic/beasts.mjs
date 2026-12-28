@@ -8,6 +8,7 @@ import { isAlive, newPerson } from '../people/people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
 import { bearersOf, end, leaderOf, seatOfOrder, strongholds } from '../orders/splits.mjs';
+import { today } from '../towns/state.mjs';
 
 const at = (place) => PLACE[place] ? { longitude: PLACE[place].x, latitude: PLACE[place].y } : positionOf(place);
 const far = (one, two) => kilometers(at(one), at(two));
@@ -153,7 +154,7 @@ function damage(food, luck, tell) {
     const names = Object.keys(orders.all).filter((name) => far(seatOfOrder(food, name), place) < NEAR && luck.happens(0.75));
     const lords = luck.happens(ONLY_ONE) ? [] : lands.filter(({ ruler, buys, name }) => ruler?.id && buys && PLACE[name].t !== 'stilt' && far(name, place) < NEAR && luck.happens(0.05 * ruler.courage)).map(({ name }) => name);
     const km = (one) => way(one, place)?.km ?? NEAR;
-    const sides = [...names.map((name) => side(food, name, { share: 0.6, km: Math.min(NEAR, km(seatOfOrder(food, name))) })), ...lords.map((name) => army(name, km(name)))];
+    const sides = [...names.map((name) => side(food, name, { share: 0.6, km: Math.min(NEAR, km(seatOfOrder(food, name))) })), ...lords.map((name) => army(name, km(name), today(food)))];
     if (sides.length) {
       const { limb, dead } = fight(food, beast, sides, luck);
       // One ultimate of each element, and the knights do not let it rest.

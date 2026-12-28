@@ -31,7 +31,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Magic](scripts/magic/rules.md) | Wizards, schools, great swords and huge beasts |
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
 | [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
-| [Towns](scripts/towns/rules.md) | What a town looks like when it changes |
+| [Towns](scripts/towns/rules.md) | What a town looks like when it changes, how its people are today, and how a judge decides |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
 **No rule lives without a script.** Each rule has a number, such as `war 3`. Above the function that does it stands `// Rule: war 3.`, and the name of its test begins with `war 3:`. So a failed test says which rule the scripts break.
@@ -86,6 +86,8 @@ Each script decides one thing.
 | `customs/sickness.mjs` | When a sickness comes, how it goes from town to town, and how life is after it |
 | `customs/customs.mjs` | Where a new custom, law or weapon begins, which town takes it next, and when the slave hunts end |
 | `animals/hunters.mjs` | When people kill the prey of the Levren, how many carts stay away, and how much grain the Pascol eats |
+| `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
+| `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | Chance from a seed. The same seed always gives the same history |

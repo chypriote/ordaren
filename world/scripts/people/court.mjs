@@ -47,8 +47,9 @@ const reveal = {
     const one = folk.all[secret.who];
     const about = { what: 'a murder comes out', who: one.id, land: secret.land, blamed: secret.blamed, truth: secret.truth, victim: secret.victim, years: folk.year - secret.since };
     if (secret.truth) {
-      const seat = folk.seats.find(({ how, land }) => how === 'election' && land === secret.land);
-      const falls = isAlive(folk.all[seat.holder]) && folk.all[seat.holder].family === one.family;
+      // Since the murder, the mayor can have taken a crown. Then there is no election.
+      const seat = folk.seats.find(({ rules, land }) => rules && land === secret.land);
+      const falls = seat.how === 'election' && isAlive(folk.all[seat.holder]) && folk.all[seat.holder].family === one.family;
       if (falls) {
         flees(folk, folk.all[seat.holder], seat);
         election(folk, seat, luck, () => {});

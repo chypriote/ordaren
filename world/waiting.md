@@ -5,19 +5,7 @@
 ## People and places
 
 - **Others take what stands empty** while the neighbors fight, or take a side because of an old quarrel. Today, only who promised to protect a town comes.
-- **A judgement** starts from [an example](../wiki/pages/crime-and-punishment.md), because no land has a written law. Then three things change it: what the judge needs that day, how rich or known the person is, and chance. When a rich person goes free or a poor one hangs, loyalty to the ruler falls. A death in public makes people afraid, or it starts the next revolt. A person who escapes or is banished becomes a bandit or a hired fighter, or starts a new life far away.
-- **The state of a place.** Seven stats from 1 to 10 show the state of the people today, and events move them. They are never a fixed habit, because no town and no order has a type of character. Today, only the loyalty changes. The others stay as on the first day.
-
-| Stat | Goes up | Goes down | What it changes |
-| --- | --- | --- | --- |
-| Trust in neighbors | Help, trade, a shared enemy | A stolen field, a betrayal | Alliances, or the next quarrel |
-| Welcome to strangers | Good trade, long peace | Bandits, slave hunters, too many people who flee | If caravans, refugees and clans can stay |
-| Defense | They build | A siege, years without repair | How hard the place is to take |
-| War training | Each war | A long peace | How well they fight |
-| Fame | A victory, a great sword | A lost war, a broken promise | Who joins them, who dares to attack |
-| Loyalty to their ruler | Full stores, a fair peace | Hunger, dead farmers, a bad heir | Revolts, or a place that changes sides |
-| Hope | Good harvests, peace | Hunger, war, a beast | If people stay, leave or become bandits |
-
+- **The state of an order.** The seven stats of a town change with its events. The stats of an order stay as on the first day.
 - **Acts of a person.** The scripts let people marry, have children, duel, fight for a seat or give it up, murder, uncover secrets, and lead wars, orders and leagues. These acts still wait:
 
 | Part of life | Acts |

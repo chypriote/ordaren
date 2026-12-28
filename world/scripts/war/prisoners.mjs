@@ -33,13 +33,18 @@ export function fought(food, one, two) {
 const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === town || holder === town)
   .reduce((all, { name, people, atFirst, hungry }) => all + (towns[name]?.coins ?? 0) * people / atFirst * (hungry ? HUNGRY : 1), 0);
 
-// How long the two towns are at war, how much the winner hates the loser, and how much it needs money, from 0 to 1. Few coins for many
-// fighters, hunger and a long war make it need money. "poor" is the same without the war.
+// How much a town needs money, from 0 to 1: it has few coins for many fighters, or it is hungry.
+export function poverty(food, town) {
+  const { coins = 0, fighters = 1 } = towns[town] ?? {};
+  const hungry = food.lands.find(({ name }) => name === town)?.hungry;
+  return 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0);
+}
+
+// How long the two towns are at war, how much the winner hates the loser, and how much it needs money. A long war also makes it need
+// money, and "poor" is the same without the war.
 function stateOf(food, winner, loser) {
   const years = food.year - (food.fought[pair(winner, loser)]?.since ?? food.year);
-  const { coins = 0, fighters = 1 } = towns[winner] ?? {};
-  const hungry = food.lands.find(({ name }) => name === winner)?.hungry;
-  const poor = 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0);
+  const poor = poverty(food, winner);
   return { years, hate: quarrel(food, winner, loser), poor, needs: Math.min(0.9, poor + WAR_COSTS * Math.sqrt(years)) };
 }
 

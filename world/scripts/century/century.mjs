@@ -105,7 +105,7 @@ const ORDERS = {
   'the league ends': (one) => `${one.realm ?? 'The league of the orders'} ends after ${one.years > 1 ? `${one.years} years` : 'a year'}. ${{ beaten: 'Each order goes home, with fewer knights.', 'a quarrel': `The orders cannot agree who ${one.realm ? 'rules' : 'leads'}.${one.towns.length ? ` ${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free again.` : ''}`, 'a promise': 'The lords promise to leave the roads to the orders, and the tolls fall again.' }[one.how]}`,
   'a ruler takes a pass': (one) => `${one.names.who}, who rules ${list(one.towns)}, does not want knights in the passes anymore, and sends the army against ${list(one.orders)}. ${round(one.dead)} people die. ${one.won ? `Now soldiers of ${one.land} stand on ${one.road} and take a small toll.${one.closed ? ` All orders close their other roads against ${one.land}.` : ''}` : 'The knights stay.'}`,
   'the pass is free': (one) => `${{ dead: `${one.ruler} is dead, and the soldiers leave`, fled: `${one.ruler} has fled, and the soldiers leave`, coins: `The soldiers of ${one.ruler} get no pay anymore, and leave` }[one.why]} ${list(one.roads)}. Nobody guards ${one.roads.length > 1 ? 'these roads' : 'it'} now.`,
-  'brigands move in': (one) => `The gate of ${one.land} is open, and nobody lives there. ${one.names.who} moves in with ${round(one.many)} brigands.`,
+  'brigands move in': (one) => `The gate of ${one.land} is open, and nobody lives there. ${one.names.who} moves in with ${round(one.many)} brigands.${one.judged ? ` Years ago, this person stood before a judge in ${one.judged}.` : ''}`,
   'brigands rob villages': (one) => one.won && `The brigands of ${one.place} rob the villages of ${one.land}${one.raids > 1 ? ' again' : ''}, and ${one.tons < 10 ? 'find little' : `carry ${round(one.tons)} tons of grain away`}.`,
   'an order hunts brigands': (one) => (one.won ? `Knights of ${one.land} drive the brigands out of ${one.place}, after ${one.years} years. ${one.keeps ? `Some of them stay there, so ${one.land} has one more stronghold.` : 'Then they go home, and the stronghold is empty again.'}` : `Knights of ${one.land} go to ${one.place} to drive the brigands out. The walls are too good, and they come home with fewer people.`),
   'brigands attack a town': (one) => (one.won ? `${one.names.who} leads the brigands of ${one.place} to ${one.land}. ${one.opens ? 'Somebody opens the gate for them at night.' : `${round(one.dead)} people die at the wall.`} ${one.names.before} ${one.end}, and a brigand rules ${one.land}. The children of this family will not like questions about it.` : `${one.names.who} wants to be a lord, and leads the brigands of ${one.place} against ${one.land}. The town holds, and ${round(one.dead)} people die.${one.falls ? ` ${one.names.who} is one of them.` : ''}`),
@@ -231,20 +231,34 @@ const PRISONERS = {
   'nobody pays the ransom': (one) => isGreat(one) && `${one.names.who}, ${seatName(one.title)}, loses a battle against ${one.other} and is caught. ${one.names.heir} likes the empty seat and does not pay the ransom. ${one.names.heir} rules now, and ${one.names.who} waits in ${one.other} for a day to come back.`,
   'prisoners go to the mines': (one) => one.sold >= 100 && `After the battle, ${one.land} sells ${one.sold === 200 ? 'two hundred' : `about ${round(one.sold)}`} farmers of ${one.other} to a slave caravan${one.why ? `, because ${one.why}` : ''}. ${one.first ? `${one.other} had no time to buy them back` : `The ruler of ${one.other} did not buy them back`}, and they walk to the mines in the crevices.`,
 };
+const WHAT_THEY_DO = {
+  Tranelle: 'digs clay in the mud, where the animals of the Mere hunt', Varagne: 'repairs dams in the floods', Neresol: 'clears ash and fallen rock from the volcano roads',
+};
+const LIVES_AS = { outlaw: 'lives with bandits', 'a hired fighter': 'walks with caravans as a hired fighter', 'a new life': 'starts a new life far away' };
+const JUDGES = {
+  // A revolt has its own line, and most poor people just work.
+  'a judgement': (one) => !one.revolt && (one.rich || one.later || ['hangs', 'sold'].includes(one.how)) && `${one.names.who} of ${one.land}${one.rich ? ', from a rich family,' : ''} ${one.crime}. ${{
+    hangs: `${one.names.who} hangs in front of the whole town.`,
+    sold: 'The lord needs money, and sells this person to a slave caravan.',
+    leaves: 'The oldest women take the fishing place away, and the family must leave the water.',
+    works: `${one.names.who} ${WHAT_THEY_DO[one.place]}${one.escapes ? `, and escapes.${one.later ? '' : ' The guards catch and kill this person.'}` : ' for many harvests.'}`,
+    'goes free': one.rich ? 'The family pays, and nobody is punished. The poor people of the town remember it.' : 'Nobody can prove it, and the judge lets this person go.',
+  }[one.how]}${one.later ? ` Now ${one.names.who} ${LIVES_AS[one.later]}.` : ''}`,
+};
 const ANIMALS = {
   'hunters come to the road': (one) => `After the bad harvest, the farmers of ${one.land} kill the Pascol near their fields. The Levren finds no prey and comes to the road, where it kills ${one.dead < 10 ? 'some people' : `about ${round(one.dead)} people`} who walk alone. ${one.kills ? `${one.land} pays fighters to kill the Levren, and the road is safe again.` : `${one.land} leaves the last Pascol alone and loses some grain. After a few years, the Levren goes back to its prey.`}`,
   'too many Pascol': (one) => `Nothing hunts the Pascol near ${one.land} anymore, because the town paid fighters to kill the Levren. Now large herds eat the grain in the fields.`,
 };
-export const TELLS = { ...PRISONERS, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
+export const TELLS = { ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20 };
+const SELDOM = { 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 // A ruler whom nobody buys back can return years later, so the reader must know it.
 const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');
 
 export const TOLD = {
-  rising: ({ land, ruler, how, dead, next }) => `The hungry people of ${land} rise against ${ruler || 'the council'}. ${{ 'gives in': 'The stores open, and they go home.', 'beats them': `The guards kill ${round(dead)} of them, and the leaders hang in public.`, falls: `${round(dead)} people die${next ? `. ${ruler} ${next.end}. ${newRuler(next)}` : ', and somebody else decides now.'}` }[how]}`,
+  rising: ({ land, ruler, how, dead, next, hanged, crime }) => `${hanged ? `${hanged} of ${land} ${crime}, and hangs in front of the whole town. The people say that a rich person would live, and` : `The hungry people of ${land}`} rise against ${ruler || 'the council'}. ${{ 'gives in': hanged ? 'The ruler says in front of everybody that the judgement was wrong, and they go home.' : 'The stores open, and they go home.', 'beats them': `The guards kill ${round(dead)} of them, and the leaders hang in public.`, falls: `${round(dead)} people die${next ? `. ${ruler} ${next.end}. ${newRuler(next)}` : ', and somebody else decides now.'}` }[how]}`,
   attack: ({ land, who, won, town, villages, duel, dead, hungry, child, fallen, leaders }) => `${who} attacks ${land}, because ${hungry ? 'it is hungry and weak' : child ? 'a child sits on the seat there' : 'its new ruler is still weak'}. ${duel ? 'A duel decides it. ' : ''}${town ? `${who} takes the town.` : villages ? `${who} wins, and takes ${villages > 1 ? 'some villages' : 'a village'}.` : won ? `${who} wins.` : `${who} loses.`}${duel ? '' : ` ${round(dead[who] + dead[land])} people die.`}${fallen.map((side) => ` ${fullName(leaders[side])}, who leads ${side}, falls.`).join('')}`,
   raid: ({ land, tons }) => `Bandits rob the carts and the stores of ${land}, and take ${round(tons)} tons of grain.`,
 };
