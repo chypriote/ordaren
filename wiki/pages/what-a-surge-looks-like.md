@@ -28,7 +28,7 @@ These are three points on a line. An affinity between low and high gives a size 
 ## How the sword shines
 
 - **Between surges, only the core shines.** People see it in the middle of the sword, and it leaves a small trail in its color when the sword moves. The blade is plain steel.
-- **In a surge, the blade shines too.** It takes the look of the surge: it changes its color or carries flames. The core keeps its own color. So a sword of water in a surge of fire has a burning blade and a blue core. A small surge lights only a part of the blade (proposal).
+- **In a surge, the whole blade shines too,** also in a small one. It takes the look of the surge: it changes its color or carries flames. The core keeps its own color. So a sword of water in a surge of fire has a burning blade and a blue core.
 - **After the surge,** the blade is plain steel again.
 
 ## What happens to the fighters
@@ -41,7 +41,17 @@ The special forms stay below the [ultimates](what-an-ultimate-looks-like.md). An
 
 ## When two surges meet
 
-A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school. The other surges behave in the same way (proposal).
+A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school.
+
+The other surges meet as the table shows when the same thing can happen to them. A flower or a tree drinks the frost as the net does, and a heap of stones leads lightning into the ground as the wall does.
+
+All other pairs meet in a simple way until they have [their own animation](meetings-of-surges-to-make-later.md):
+
+- **The defense stops the attack:** The attack bursts where it meets the defense, and falls apart into small pieces.
+- **The defense grows from the attack:** The attack bursts in the same way. Its pieces fly into the defense, which shines brighter for a moment.
+- **The attack goes through:** The defense opens where the attack hits it, and falls apart from there.
+
+The first attack against the first defense:
 
 | Attack | Wood: net | Fire: ribbon | Earth: wall | Metal: needles | Water: shield |
 |---|---|---|---|---|---|
@@ -51,7 +61,7 @@ A surge for attack meets a surge for defense, and each material does what it doe
 | Metal: lightning | The sap boils, and the branches burst from inside | The lightning climbs up the hot air of the fire into the sky | The rock leads the lightning into the ground | The lightning jumps from needle to needle and loses its way | The lightning freezes in the ice and shines there like a white tree |
 | Water: ice flower | The frost melts, the branches drink it and open flowers | A hiss, and the ribbon falls down as black crust | The ice climbs the rock and falls off | The needles ring, and the frost falls off them | Both freeze into one block between the fighters, and it breaks at once |
 
-- **Large against small:** A large attack that a small defense stops divides around the defender. A small attack that goes through a large defense still breaks all of it.
+- **Large against small:** A large attack that a small defense stops divides around the defender when it is the first attack of its school. The other attacks fall apart in front of the defender. A small attack that goes through a large defense still breaks all of it.
 - **The swords:** The blades cross for a moment. The part near the guard of the parrying sword catches the front half of the other one, and carries its point past the body. Then the attacker steps back.
 - **Only the magic reaches the enemy.** The swords stay away from the armor, also when the attack goes through.
 

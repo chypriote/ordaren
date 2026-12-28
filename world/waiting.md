@@ -14,10 +14,6 @@
 | Faith and knowledge | Give everything away. Become a priest. Find or sell a secret |
 | Danger | Go down into the crevices for a white stone. Search for a lost sword. Go into the Dry Sea. Escape from the mines |
 
-## Land, animals and trade
-
-- **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
-
 ## How a century looks
 
 - **An event leaves a scar,** such as an heir without land or a hated name. After 20 to 60 years, a new event looks for such a scar first, and only then for a new cause.
