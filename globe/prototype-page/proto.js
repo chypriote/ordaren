@@ -98,8 +98,19 @@ function caravan(i){const[a,b]=CARAVANS[i],r=route(a,b),f=((T()*WALK/r.len+i*.37
 const on={held:1,caravans:1,armies:1,beasts:1,night:1,hunger:1};
 const LAYERS={held:['Held land','#c99bd8'],caravans:['Caravans','#f2e2b0'],armies:['Armies','#ff8f8a'],beasts:['Huge beasts','#9be8ff'],night:['Night','#31476b'],hunger:['Hunger','#e8a33d']};
 let seats=null,land=null,nc=null;
+const REACH=200,GW=2000,GH=1000;let grid=null,names_=[],hc=null,heldKey='';const rgbs={};
+function fillGrid(){grid=new Int16Array(GW*GH).fill(-1);const best=new Float32Array(GW*GH).fill(Math.cos(REACH/3183)),a=REACH/3183,id={};
+ for(const[v,n]of land){const i=id[n]??=names_.push(n)-1,[lo,la]=v,sv=Math.sin(la),cv=Math.cos(la);
+  for(let r=Math.max(0,Math.floor((la-a+PI/2)/PI*GH));r<Math.min(GH,(la+a+PI/2)/PI*GH);r++){const l=(r+.5)/GH*PI-PI/2,sl=Math.sin(l),cl_=Math.cos(l),w=Math.min(PI,a/Math.max(.02,cl_));
+   for(let c=Math.floor((lo-w+PI)/(2*PI)*GW);c<=(lo+w+PI)/(2*PI)*GW;c++){const k=r*GW+(c%GW+GW)%GW,d=sv*sl+cv*cl_*Math.cos((c+.5)/GW*2*PI-PI-lo);if(d>best[k])best[k]=d,grid[k]=i}}}}
+const rgb=n=>rgbs[n]??=(()=>{const g=document.createElement('canvas').getContext('2d');g.fillStyle=arms[n];g.fillRect(0,0,1,1);return g.getImageData(0,0,1,1).data})();
+function held_(cx){if(!grid)fillGrid();const own=owner(),step=3,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step),key=[W,H,A.s,...A.proj(0,0),...A.proj(1.5,.5),JSON.stringify(own)].join();
+ if(key!=heldKey){heldKey=key;hc=hc||document.createElement('canvas');hc.width=W;hc.height=H;const g=hc.getContext('2d'),im=g.createImageData(W,H),col=names_.map(n=>rgb(own[n]||n));
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=95}
+  g.putImageData(im,0,0)}
+ cx.imageSmoothingEnabled=true;cx.drawImage(hc,0,0,W*step,H*step)}
 function under(cx){const t=T(),z=A.s;
- if(on.held){const own=owner(),r=Math.max(2,z*55/3183);cx.globalAlpha=.16;for(const[v,s]of land){const a=A.proj(v[0],v[1]);if(a[2]<.1||a[0]<-r||a[0]>innerWidth+r||a[1]<-r||a[1]>innerHeight+r)continue;cx.fillStyle=arms[own[s]||s];cx.beginPath();cx.arc(a[0],a[1],r,0,7);cx.fill()}cx.globalAlpha=1}
+ if(on.held)held_(cx);
  if(on.night){const sun=(.25-t%1)*2*PI,step=14,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step);nc=nc||document.createElement('canvas');nc.width=W;nc.height=H;const g=nc.getContext('2d'),im=g.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un(i*step+7,j*step+7);if(!p)continue;const c=Math.cos(p[1])*Math.cos(p[0]-sun),k=(j*W+i)*4;im.data[k]=5;im.data[k+1]=10;im.data[k+2]=30;im.data[k+3]=cl(.5-c*2.5,0,1)*150}g.putImageData(im,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(nc,0,0,W*step,H*step)}}
 const line=(cx,q)=>{let pen=false;cx.beginPath();for(const a of q){const p=A.proj(a[0],a[1]);if(p[2]<=0){pen=false;continue}cx[pen?'lineTo':'moveTo'](p[0],p[1]);pen=true}};
 const tag=(cx,s,x,y,c)=>{cx.font='700 13px "Alegreya Sans",system-ui';cx.textAlign='center';cx.lineWidth=3.5;cx.strokeStyle='rgba(10,14,16,.85)';cx.strokeText(s,x,y);cx.fillStyle=c;cx.fillText(s,x,y)};
@@ -210,23 +221,27 @@ function drawLine(){const c=$('line'),w=c.clientWidth,h=c.clientHeight,d=deviceP
  // ticks: days near the chosen day, then halves and years further away
  const used=[];g.textAlign='center';g.font='13px "Alegreya Sans",system-ui';
  for(const[step,text,tall]of[[500,v=>num(year(v)),11],[100,v=>num(year(v)),9],[50,v=>'2nd half',7],[10,v=>'day '+(v%50+1),6],[1,v=>'day '+(v%50+1),4]])for(let v=Math.ceil((START-(step==500?400:0))/step)*step+(step==500?400:0);v<=end;v+=step){if(v<START)continue;const x=s.x(v);if(Math.abs(s.x(v+step)-x)<7&&Math.abs(x-s.x(v-step))<7)continue;g.fillStyle='#a9aea6';g.fillRect(x,28,1,tall);if(!used.some(u=>Math.abs(u-x)<52)&&x>20&&x<w-20){g.fillText(text(v),x,52);used.push(x)}}
- for(const e of E)if(e.g&&e.t<=end){g.fillStyle='#ffd98a';g.fillRect(s.x(e.t)-1.5,8,3,11)}
+ for(const e of E)if(e.g&&e.t<=end){const big=e==over_;g.fillStyle=big?'#fff6df':'#ffd98a';g.fillRect(s.x(e.t)-(big?3:1.5),big?4:8,big?6:3,big?17:11)}
  g.beginPath();g.arc(s.x(t),24,8,0,7);g.fillStyle='#fff6df';g.fill();g.strokeStyle='#10161a';g.lineWidth=2;g.stroke();
  c.setAttribute('aria-valuetext',fmt(t))}
 function setView(t){view=t==null||t>=now()-.05?null:Math.max(START,t);if(view==null)playing=0;refresh()}
 // after a move the scale slides so that the new day gets the room
 function settle(from){cancelAnimationFrame(anim);held=null;const t0=performance.now(),step=n=>{const u=cl((n-t0)/350,0,1);focus=u<1?from+(T()-from)*u*u*(3-2*u):null;drawLine();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+let over_=null;
 function timeControls(){const c=$('line');let drag=false,wheel=null,timer=0;
+ const markAt=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,s=scale();if(e.clientY-r.top>=21)return null;let m=null,d=7;for(const v of E)if(v.g&&v.t<=now()&&Math.abs(s.x(v.t)-x)<d)d=Math.abs(s.x(v.t)-x),m=v;return m};
+ const point=m=>{if(m==over_)return;over_=m;c.style.cursor=m?'pointer':'';const t=$('tip');t.hidden=!m;if(m){const r=c.getBoundingClientRect();t.textContent=num(year(m.t))+' · '+head(m);t.style.left=cl(r.left+scale().x(m.t),t.offsetWidth/2+6,innerWidth-t.offsetWidth/2-6)+'px';t.style.top=r.top-t.offsetHeight-4+'px'}drawLine()};
+ c.addEventListener('pointerleave',()=>point(null));
  const pick=e=>{const s=scale();setView(s.t(e.clientX-c.getBoundingClientRect().left))};
- c.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=scale();if(y<21){const m=E.find(v=>v.g&&v.t<=now()&&Math.abs(s.x(v.t)-x)<5);if(m){const from=center();focus=null;showEv(m.id,true);settle(from);return}}held=center();drag=true;c.setPointerCapture(e.pointerId);pick(e)});
- c.addEventListener('pointermove',e=>{if(drag)pick(e)});
+ c.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);const m=markAt(e);if(m){const from=center();focus=null;point(null);showEv(m.id,true);settle(from);return}held=center();drag=true;c.setPointerCapture(e.pointerId);pick(e)});
+ c.addEventListener('pointermove',e=>{if(drag)pick(e);else point(markAt(e))});
  const up=()=>{if(!drag)return;drag=false;settle(held)};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  // the wheel starts with one day for each notch, and the steps grow as you go away
  c.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);if(!wheel){wheel={from:T()};held=center()}const dir=Math.sign(e.deltaY||e.deltaX);setView(T()+dir*Math.max(1,Math.abs(T()-wheel.from)/6));clearTimeout(timer);timer=setTimeout(()=>{const h=held;wheel=null;settle(h)},500)},{passive:false});
  const day=d=>{const from=center();setView(T()+d);focus=null;settle(from)};
  c.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();day(d*(e.shiftKey?10:1))}});
  $('back').onclick=()=>day(-1);$('fwd').onclick=()=>day(1);$('today').onclick=()=>{const from=center();setView(null);settle(from)};
- $('play').onclick=()=>{playing^=1;refresh()};$('speed').onclick=e=>{speed=speed==1000?1:speed*10;e.target.textContent=speed+'×'}}
+ $('play').onclick=()=>{playing^=1;refresh()};$('speed').onchange=e=>speed=+e.target.value}
 let dateHtml,shown;
 function refresh(){const past_=view!=null;$('label').textContent=`Alternate timeline, year ${num(year(T()))}. Not a fact of the wiki.`;const d=fmt(T(),false)+PARTS[Math.floor(T()%1*4)];if(d!=dateHtml)$('date').innerHTML=dateHtml=d;$('play').style.visibility=$('speed').style.visibility=past_?'':'hidden';$('today').setAttribute('aria-pressed',!past_);if(playing!=shown){shown=playing;$('play').innerHTML=playing?STOP:PLAY;$('play').title=$('play').ariaLabel=playing?'Stop':'Play'}drawLine();book();draw();A.redraw()}
 function layers(){$('layers').innerHTML=Object.entries(LAYERS).map(([k,[l,c]])=>`<button data-layer="${k}" aria-pressed="${!!on[k]}"><i style="background:${c}"></i>${l}</button>`).join('');for(const b of $('layers').querySelectorAll('button'))b.onclick=()=>{on[b.dataset.layer]^=1;layers();A.redraw()}}
@@ -256,9 +271,9 @@ function beat(){tick++;
  if(tick%(playing?2:8)==0&&!$('pw')?.firstChild)refresh();
  blink=blink.filter(b=>performance.now()<b.until);A.redraw()}
 function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph();
- seats=A.PLACES.filter(p=>['farm','stilt','shore','town','mine'].includes(p.t));const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt())%360;return h};
+ seats=A.PLACES.filter(p=>['farm','stilt','shore','town','mine'].includes(p.t));
  land=A.VILLAGES.filter(v=>[1,2,4,5,8].includes(v[2])).map(v=>{let b,bd=450;for(const s of seats){const d=A.km(v,[s.X,s.Y]);if(d<bd)bd=d,b=s}return b&&[v,b.n]}).filter(Boolean);
- for(const s of A.PLACES)arms[s.n]=`hsl(${hue(s.n)},62%,62%)`;
+ [...A.PLACES].sort((a,b)=>a.X-b.X).forEach((s,i)=>arms[s.n]=`hsl(${Math.round(i*137.5)%360},62%,55%)`);
  try{[bookOpen,width]=JSON.parse(localStorage.ordarenBook)}catch(e){}
  layers();timeControls();
  $('book').onclick=()=>{bookOpen=!bookOpen;layout()};
