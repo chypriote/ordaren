@@ -12,3 +12,5 @@ The grip, the length (1.5 m) and the width of the guard are those of the wood sw
 ## 2D drawings first
 
 Nico asked for 2D drawings before more modeling. `drawings/draw.py` draws three designs for each of the five schools and writes `drawings/index.html`.
+
+`drawings/parts.py` draws the default swords as parts: three engraved blades and three hilts for each school, in `drawings/parts.html`.

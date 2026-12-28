@@ -100,7 +100,7 @@ def grip(length, top=-28, width=34, turns=None, fill=LEATHER):
     return body
 
 
-def blade(right, left=None, holes=(), ridge=None, inner=0.55, base=30):
+def blade(right, left=None, holes=(), ridge=None, inner=0.55, base=30, marks=""):
     """right and left are the two edges from the guard to the tip; left is the mirror if missing."""
     tip = right[-1]
     if left is None:
@@ -120,7 +120,7 @@ def blade(right, left=None, holes=(), ridge=None, inner=0.55, base=30):
     while y < tip[1]:
         out += line([(-260, y), (-8, y + 70)], 1.4, opacity=0.35)
         y += 17
-    out += "</g>"
+    out += marks + "</g>"  # marks are engravings, cut off at the edge of the blade
     out += line(mid, 3)
     if inner:  # the line where the edge is ground
         for side in (right, left):
@@ -419,4 +419,5 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-pathlib.Path(__file__).with_name("index.html").write_text(page())
+if __name__ == "__main__":
+    pathlib.Path(__file__).with_name("index.html").write_text(page())
