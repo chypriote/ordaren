@@ -1,5 +1,4 @@
 // Decides what happens around a war: what the loser and the winner do after it, what a peace hides, and who lies to start one.
-import { protectorOf } from './army.mjs';
 import { risk } from '../realms/hold.mjs';
 import { feel, fightFor, quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
@@ -46,7 +45,7 @@ function smallQuarrel(food, lands, luck, tell) {
   const attacks = [];
   // A small town can have only a council.
   for (const small of lands.filter(({ ruler, holder }) => ruler && !holder)) {
-    const protector = landOf(lands, protectorOf(small.name));
+    const protector = landOf(lands, small.protector);
     if (!isFree(protector) || protector.hungry || food.year < protector.tired) continue;
     for (const other of lands) {
       if (other === protector || other === small || !isFree(other) || other.hungry || food.year < other.tired) continue;
