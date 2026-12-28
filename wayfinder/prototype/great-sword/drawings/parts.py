@@ -5,6 +5,7 @@ that grow from its element. parts.html shows the parts in OPEN. The helpers are 
 """
 import math
 import pathlib
+import random
 
 from draw import (FITTING, FITTING_DARK, INK, PAPER, PERSON_X, TOP, BOTTOM, HALF,
                   band, blade, pts_to_path, circle, grip, leaf, line, person, ring, shape, stone, mirror)
@@ -60,27 +61,61 @@ def strata(mid, top):
 
 
 def bolts(mid, top):
-    out = ""
-    y, side, trunk = 40, 1, []
-    while y < top - 120:
-        trunk.append((x_at(mid, y) + side * 9, y, "c"))
-        y, side = y + 70, -side
-    out += cut(trunk, 4.5)
-    for i, (x, y, _) in enumerate(trunk[2:-1:2]):
-        s = 1 if i % 2 else -1
-        out += cut([(x, y, "c"), (x + s * 24, y + 34, "c"), (x + s * 14, y + 44, "c"), (x + s * 50, y + 96, "c")], 3)
+    """Lightning that strikes up the blade from the stone: a jagged channel with forks."""
+    rng = random.Random(int(top) + 5)
+
+    def jagged(a, b, rough, depth):
+        """A line from a to b, broken again and again at uneven places."""
+        if depth == 0:
+            return [a, b]
+        t = rng.uniform(0.35, 0.65)
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        d = math.hypot(dx, dy) or 1
+        off = rng.choice((-1, 1)) * rng.uniform(0.4, 1) * rough * d
+        m = (a[0] + dx * t - dy / d * off, a[1] + dy * t + dx / d * off)
+        return jagged(a, m, rough, depth - 1)[:-1] + jagged(m, b, rough, depth - 1)
+
+    def stroke(points, start, end):
+        """Cut a line that gets thinner from start to end."""
+        n = len(points) - 1
+        return "".join(cut([(*points[i], "c"), (*points[i + 1], "c")], start + (end - start) * i / n) for i in range(n))
+
+    nodes = [36]
+    while nodes[-1] < top - 260:
+        nodes.append(nodes[-1] + rng.uniform(150, 230))
+    nodes.append(top - 45)
+    trunk = []
+    for y0, y1 in zip(nodes, nodes[1:]):
+        trunk += jagged((x_at(mid, y0), y0), (x_at(mid, y1), y1), 0.13, 3)[:-1]
+    trunk.append((x_at(mid, nodes[-1]), nodes[-1]))
+    out = stroke(trunk, 14, 5)
+    i, s = 4, 1
+    while i < len(trunk) - 4:
+        x, y = trunk[i]
+        end = (x_at(mid, y) + s * rng.uniform(30, 44), y + rng.uniform(55, 130))  # it runs out at the edge
+        fork = jagged((x, y), end, 0.16, 3)
+        out += stroke(fork, 8.5, 2.8)
+        fx, fy = fork[3]
+        out += stroke(jagged((fx, fy), (fx + s * rng.uniform(0, 10), fy + rng.uniform(45, 80)), 0.18, 2), 4.6, 2.2)
+        i, s = i + rng.randint(5, 9), -s
     return out
 
 
 def waves(mid, top):
-    out = ""
-    for phase in (0, 2.4):  # two streams that cross
-        out += cut([(x_at(mid, y) + 9 * math.sin(y / 95 + phase), y) for y in range(50, int(top) - 120, 26)], 5.5)
-    for i, y in enumerate(range(180, int(top) - 230, 210)):
-        c, s = x_at(mid, y), 1 if i % 2 else -1
-        spiral = [(c + s * (17 - a * 1.5) * math.cos(a), y + (17 - a * 1.5) * math.sin(a) * 1.5) for a in (k * 0.7 for k in range(12))]
-        out += cut(spiral, 4.5)
-        out += f'<circle cx="{c - s * 7:.0f}" cy="{-(y + 66)}" r="5" fill="none" stroke="{INK}" stroke-width="2.5" opacity=".7"/>'
+    """Breaking waves that roll up the blade, to one side and then to the other."""
+    out, y, s = "", 90, 1
+    while y + 180 < top - 50:
+        half = 30 * (1 - 0.3 * y / top)
+
+        def at(u, up):
+            return (x_at(mid, y + up) + s * u * half, y + up)
+
+        swell = [at(-1.05, 0), at(-0.75, 48), at(-0.05, 86), at(0.65, 118), at(0.85, 150)]
+        curl = [at(0.62, 176), at(0.18, 180), at(-0.12, 160), at(-0.02, 136), at(0.28, 132), at(0.38, 150)]
+        out += cut(swell + curl, 6)
+        for low, width in ((30, 4), (56, 2.6)):  # the water that follows the crest
+            out += cut([(x, v - low) for x, v in swell[:4]], width)
+        y, s = y + 170, -s
     return out
 
 

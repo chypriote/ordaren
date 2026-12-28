@@ -111,18 +111,15 @@ const MATS = {
   fire: { main: gold, gold, glow: new T.MeshStandardMaterial({ color: 0xf4cf74, emissive: 0xc8701a, emissiveIntensity: 0.55, roughness: 0.35, metalness: 0.4 }),
     ember: new T.MeshPhysicalMaterial({ color: 0x9a2412, roughness: 0.25, clearcoat: 1 }), ...grips(0x551f14, 0x8a3c26) },
   earth: { main: rock(0xa4957a), dark: rock(0x6b5a44), carve, ...grips(0x4a3626, 0x6e5640) },
-  metal: { bright: silver, ...grips(0x221f2a, 0x46414f),
-    dark: new T.MeshStandardMaterial({ color: 0x6d6b7c, metalness: 1, roughness: 0.42, side: T.DoubleSide, flatShading: true }),
-    vein: new T.MeshStandardMaterial({ color: 0x5b3aa6, metalness: 0.6, roughness: 0.22 }) },
-  water: { main: sea, carve, shell: new T.MeshPhysicalMaterial({ color: 0xc9dde0, roughness: 0.28, metalness: 0.55, clearcoat: 1, side: T.DoubleSide }),
-    pearl: new T.MeshPhysicalMaterial({ color: 0xeef1ee, roughness: 0.18, clearcoat: 1, iridescence: 1 }), ...grips(0x1d3644, 0x34586a) },
+  metal: { bright: silver, ...grips(0x221f2a, 0x46414f) },
+  water: { main: sea, ...grips(0x1d3644, 0x34586a) },
 };
 const made = {};
 function sword(school, b, h) {
   made[`${school}-b${b}`] ??= (() => {
     const spec = SCHOOLS[school].blades[b], material = steel.clone();
     material.onBeforeCompile = steel.onBeforeCompile; material.customProgramCacheKey = () => 'steel' + school + b;
-    material.map = engraving(spec, '#777'); material.bumpMap = engraving(spec, '#000'); material.bumpScale = 2.2;
+    material.map = engraving(spec, school === 'metal' ? '#3a3a3a' : '#777'); // lightning must read from far material.bumpMap = engraving(spec, '#000'); material.bumpScale = 2.2;
     return new T.Mesh(blade(spec), material);
   })();
   made[`${school}-h${h}`] ??= (() => {
@@ -160,8 +157,8 @@ const holder = new T.Group();
 scene.add(holder, person);
 // the address holds the choice: #school-blade-hilt
 function fromHash() {
-  const [school, b, h] = location.hash.slice(1).split('-'), num = (n, max) => (n >= 1 && n <= max ? n - 1 : 0);
-  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 4), hilt: num(h, 7) };
+  const [school, b, h] = location.hash.slice(1).split('-'), num = (n) => (n >= 1 && n <= 3 ? n - 1 : 0);
+  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b), hilt: num(h) };
 }
 const state = { ...fromHash(), view: 'sword', light: 'fight' };
 
@@ -197,17 +194,13 @@ function frame() {
 }
 
 function show() {
-  const { school } = state, look = LOOK[school], { blades, hilts } = SCHOOLS[school];
-  if (state.hilt >= hilts.length) state.hilt = 0; // only some schools have a fourth part
-  if (state.blade >= blades.length) state.blade = 0;
-  const spec = blades[state.blade];
+  const { school } = state, look = LOOK[school], spec = SCHOOLS[school].blades[state.blade];
   holder.clear();
   holder.add(...sword(school, state.blade, state.hilt), coreLight, ...bladeLights);
   coreLight.color.set(look.core);
   coreLight.intensity = school === 'metal' ? 0.005 : school === 'water' ? 0.02 : 0.035;
   coreLight.position.set(0, 0, 0.09);
-  // beside a slit: a lamp over it flares on the inside of the blade
-  for (const l of bladeLights) l.position.set((xAt(spec.mid, l.userData.y) + (spec.slit ? 140 : 0)) / 1000, l.userData.y / 1000, 0.26);
+  for (const l of bladeLights) l.position.set(xAt(spec.mid, l.userData.y) / 1000, l.userData.y / 1000, 0.26);
   const lit = state.light === 'surge';
   surge.uSurge.value = lit ? 1 : 0;
   surge.uColor.value.set(look.surge);
@@ -215,8 +208,8 @@ function show() {
   $('#name').textContent = `Great sword of ${school}`;
   $('#text').textContent = `Blade ${state.blade + 1}: ${spec.name}. Hilt ${state.hilt + 1}: ${SCHOOLS[school].hilts[state.hilt].name}.`;
   for (const b of document.querySelectorAll('button[data-school]')) b.setAttribute('aria-pressed', b.dataset.school === school);
-  for (const b of document.querySelectorAll('button[data-blade]')) { b.hidden = +b.dataset.blade >= blades.length; b.setAttribute('aria-pressed', +b.dataset.blade === state.blade); }
-  for (const b of document.querySelectorAll('button[data-hilt]')) { b.hidden = +b.dataset.hilt >= hilts.length; b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt); }
+  for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
+  for (const b of document.querySelectorAll('button[data-hilt]')) b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt);
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === state.view);
   for (const b of document.querySelectorAll('button[data-light]')) b.setAttribute('aria-pressed', b.dataset.light === state.light);
 }
