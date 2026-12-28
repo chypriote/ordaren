@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { has } from '../customs/customs.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
 import { chance } from '../shared/chance.mjs';
 import { many } from '../shared/runs.mjs';
@@ -81,9 +82,10 @@ test('days 3: a raft leaves at high water and does not stop', () => {
 test('days 4: an army gathers, camps and fights at dawn, or meets the enemy by surprise in the morning', () => {
   let surprises = 0;
   for (const { event, time, on } of fights) {
-    const out = on.filter(({ home }) => !home);
     // An army that has a short way leaves later, and does not stay on the road.
-    for (const { from, to, meets, leave, arrive } of out) assert.ok(arrive - arrival(leave, from, to, ARMY, meets ? 0.5 : 1) < 2 * LONG_DAY, `${event.what}: ${from} to ${to}`);
+    for (const { from, to, meets, leave, arrive } of on.filter(({ home }) => !home)) assert.ok(arrive - arrival(leave, from, to, ARMY, meets ? 0.5 : 1) < 2 * LONG_DAY, `${event.what}: ${from} to ${to}`);
+    // A helper on its way to its friend does not camp.
+    const out = on.filter(({ home, joins }) => !home && !joins);
     const surprise = out.every(({ arrive }) => arrive === time.battle);
     if (surprise) assert.ok(time.battle % LONG_DAY < 24);
     else {
@@ -166,4 +168,36 @@ test('days 8: the next one takes the seat the next morning', () => {
 
 test('days 9: what is not finished at the end of a half year goes on into the next one', () => {
   assert.ok(journeys.some(({ leave, arrive }) => leave < HALF_YEAR && arrive > HALF_YEAR));
+});
+
+test('days 10: an army of farmers is home before the next harvest, or leaves right after one', () => {
+  let home = 0, long = 0;
+  for (const { before, end, events, journeys } of halves) {
+    const orders = { ...before.orders.all, ...end.food.orders.all };
+    end.events.forEach((event, i) => {
+      const lead = event.armies?.[0];
+      if (!lead || event.won === undefined || kindOf(lead, orders) !== 'villages' || has(end.food, 'armies that fight all year', lead.who)) return;
+      const back = journeys.find((one) => one.event === event.id && one.who === lead.who && one.home);
+      if (!back) return;
+      const { at } = events[i];
+      if (back.arrive <= (Math.floor(at / HALF_YEAR) + 1) * HALF_YEAR) return home++;
+      assert.ok(at % HALF_YEAR < LONG_DAY, `${event.what} of ${lead.who} leaves at ${at}`);
+      long++;
+    });
+  }
+  assert.ok(home > long, `${home} home, ${long} too long`);
+});
+
+test('days 11: in a fight for villages, a helper joins its friend, and they march together', () => {
+  let helpers = 0;
+  for (const { event, on } of timed.filter(({ event }) => event.meets)) {
+    for (const first of on.filter(({ joins }) => joins)) {
+      const [friend, together] = [first.joins, first.who].map((name) => on.find((one) => one.who === name && !one.home && !one.joins));
+      assert.equal(first.to, friend.from, event.what);
+      assert.ok(first.arrive <= together.leave);
+      assert.deepEqual([together.from, together.to, together.leave], [friend.from, friend.to, friend.leave]);
+      helpers++;
+    }
+  }
+  assert.ok(helpers);
 });
