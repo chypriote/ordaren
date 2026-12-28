@@ -2,7 +2,7 @@
 # Run it once in globe/build, on the files of version 29: python3 v30.py
 # Rivers that climbed get a downhill valley, and four rivers that stopped on dry ground reach water. Some heights change:
 # the mud of the Mere, lakes that lay far below their shores, the high lake behind Cadorle, and the sill before Sorenamai.
-# Cadorle and Nienfer move down the west side of the main pass.
+# Cadorle and Nienfer move south-west, and the road over the main pass goes through Cadorle, on the lowest way.
 import heapq,json,math,re,sys
 import numpy as np
 from PIL import Image,ImageDraw
@@ -107,20 +107,22 @@ for k,l in NEW.items():   # the new part of each river and the green ground besi
             for ty in range(y0//2048,y1//2048+1):
                 f=f'../page/t/{lv}_{tx%n}_{ty}.webp';t=np.asarray(Image.open(f).convert('RGB')).astype('f4').copy();u0,u1,v0,v1=max(x0,tx*2048),min(x1,tx*2048+2048),max(y0,ty*2048),min(y1,ty*2048+2048);b=t[v0-ty*2048:v1-ty*2048,u0-tx*2048:u1-tx*2048];c=(slice(v0-y0,v1-y0),slice(u0-x0,u1-x0))
                 b[:]=b*(1-g[c])+np.array([72,96,52])*g[c];b[:]=b*(1-a[c]*.85)+np.array([56,112,118])*a[c]*.85;Image.fromarray(np.clip(np.round(t),0,255).astype('u1')).save(f,quality=86,method=5);print('picture',lv,tx%n,ty)
-# 4. Cadorle and Nienfer: down the west side of the pass
+# 4. Cadorle and Nienfer: south-west, to the lowest way over the range
 def move(n,q,text):
     p=P[n];p.update(x=q[0],y=q[1],h=int(height(np.array([q]))[0]));p['l']=text(p['l']);print(n,'->',q,p['h'],'m')
 NEWCAD=(155.4,23.55)
-move('Cadorle',NEWCAD,lambda l:[l[0],'It holds the west side of the main pass over the far range. Its towers stand on the mountain tops, and a long tunnel brings water from a high lake.',l[2]])
+move('Cadorle',NEWCAD,lambda l:[l[0],'It holds the main pass over the far range. Its towers stand on the mountain tops, and a long tunnel brings water from a high lake.',l[2]])
 move('Nienfer',(155.62,23.58),lambda l:l)
 move('Sorenamai',(P['Sorenamai']['x'],P['Sorenamai']['y']),lambda l:l)
 P['Modorumi']['l'][1]=P['Modorumi']['l'][1].replace('Mirova is the last water','For the Sorenai, Mirova is the last water')
 P['Ovarim']['l'][1]=P['Ovarim']['l'][1].replace('had a harbour here before the southern sea died.','had their last harbour here, when Mirova stood higher.')
 road=lambda a,b:next(r for r in R if r['k']=='r' and (say(r['a']),say(r['b']))==(a,b))
 e,w=road('Solvano','Cadorle'),road('Cadorle','Girest');p,q=e['p'],w['p']
-k,j=max((k,j) for k in range(40) for j in range(len(p)-40,len(p)) if km(q[k],p[j])<1)   # the fork below the old town
 i=min(range(len(q)),key=lambda i:km(q[i],NEWCAD))
-e['p'],w['p']=p[:j+1]+q[k+1:i]+[list(NEWCAD)],[list(NEWCAD)]+q[i+1:]
+j=min(range(len(p)),key=lambda j:km(p[j],(157.93,23.21)))   # the east end of the climb to the old town
+new=[[round(float(x),2),round(float(y),2)] for x,y in G.best(tuple(p[j]),NEWCAD)]
+for k,c in enumerate(new[1:-1],1): c[1]=round(c[1]+(.03,-.01,.02,-.03,.01)[k%5],2)   # a road is not a ruled line
+e['p'],w['p']=p[:j]+new,[list(NEWCAD)]+q[i+1:]
 for r in(e,w):
     st=[P[say(x)] for x in r['v']];l=r['p'];at=[0]+[near(l,(x['x'],x['y'])) for x in st]+[len(l)-1]
     r['s']=[r10(L(l[u:v+1])) for u,v in zip(at,at[1:])];r['km']=sum(r['s']);print(say(r['a']),say(r['b']),r['s'])

@@ -131,7 +131,7 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ![The arms of Cadorle](../pictures/06-the-places/cadorle.webp "right small")
 
-The town below the main pass over the far range, on the west side. Its towers stand on the mountain tops, and a long tunnel brings water from a high lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. In the snow, look for the smoke. It comes from the huge chimney of the kitchen of Orella, the oldest house of the town. The house of Orella rules the town, and it wants every caravan on its own pass.
+The town at the main pass over the far range. The road goes through it. Its towers stand on the mountain tops, and a long tunnel brings water from a high lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. In the snow, look for the smoke. It comes from the huge chimney of the kitchen of Orella, the oldest house of the town. The house of Orella rules the town, and it wants every caravan on its own pass.
 
 ### Attenport
 
