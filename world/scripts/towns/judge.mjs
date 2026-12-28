@@ -4,6 +4,7 @@ import { CITIES } from '../shared/lists.mjs';
 import { follows, revolt } from '../food/hunger.mjs';
 import { poverty } from '../war/prisoners.mjs';
 import { PLACE } from '../shared/roads.mjs';
+import { less } from '../shared/scales.mjs';
 import { withNames } from '../people/generations.mjs';
 import { dies } from '../people/seats.mjs';
 import { newPerson } from '../people/people.mjs';
@@ -13,6 +14,8 @@ const A_YEAR = 0.012, RICH = 0.3;
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
 const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[region] ? region : 'Tranelle');
 
+// How much people hate a ruler whom they do not love.
+const ANGRY = 5, LOVES_NOBODY = 3.5;
 // What often happens for a great crime: the table in wiki/pages/crime-and-punishment.md .
 const OFTEN = {
   Tranelle: { works: 3, sold: 1, hangs: 2 },
@@ -24,7 +27,7 @@ const OFTEN = {
 const crimes = (food, { name, region, hungry, obeys }) => ({
   'robbed a grain store': hungry ? 6 : 0,
   [onWater(name) ? 'robbed boats' : 'robbed caravans']: 2 * food.bandits[region] / food.firstBandits[region],
-  'called the farmers to rise': onWater(name) ? 0 : Math.max(0, 6 - obeys),
+  'called the farmers to rise': onWater(name) ? 0 : ANGRY * less(obeys, LOVES_NOBODY, 5),
   'killed a neighbor': 2,
   'poisoned somebody of the own family': 1,
   'burned a mill': onWater(name) ? 0 : 1,
@@ -75,7 +78,7 @@ export function judge(food, land, luck, tell, sure = {}) {
   }
   // The death of a poor person makes people afraid, or it starts the next revolt.
   // Rule: towns 11.
-  event.revolt = how === 'hangs' && !rich && luck.happens(NEXT_REVOLT * Math.max(0, 6 - land.obeys));
+  event.revolt = how === 'hangs' && !rich && luck.happens(NEXT_REVOLT * ANGRY * less(land.obeys, LOVES_NOBODY, 5));
   tell(withNames(folk, event));
   // The world follows only the ones who can come back with other brigands.
   if (event.later === 'outlaw') who.is = 'outlaw';

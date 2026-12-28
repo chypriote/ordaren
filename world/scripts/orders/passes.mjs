@@ -4,12 +4,13 @@ import { army, join } from '../war/army.mjs';
 import { compare } from '../war/battle.mjs';
 import { feel } from '../food/hunger.mjs';
 import { fights, side } from './knights.mjs';
-import { fullName, isAlive } from '../people/people.mjs';
+import { fullName, isAlive, wantsMore } from '../people/people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { emptyPart } from './tolls.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const NOT_BEFORE = 12, WANTS = 0.01, NEXT = 0.25, NEAR = 1700, DARES = 0.8;
+const NOT_BEFORE = 12, WANTS = 0.05, NEXT = 0.25, NEAR = 1700, DARES = 0.8;
 const GOES_HOME = 0.05, CLOSE_ALL_ROADS = 0.4;
 
 // The towns of each ruler, with those that were taken by force.
@@ -26,15 +27,17 @@ export function realms(lands) {
 function takesPass(food, { who, towns }, luck, tell) {
   const { roads, orders, folk } = food;
   const far = (part) => Math.min(...towns.flatMap((town) => [km(town, part.from), km(town, part.to)]));
-  const aims = roads.filter((part) => !part.house && !part.king && emptyPart(part) < 0.9 && far(part) < NEAR && Object.keys(part.holds).every((name) => !orders.league?.members.includes(name)));
+  const aims = roads.filter((part) => !part.house && !part.king && emptyPart(part) < 1 && Object.keys(part.holds).every((name) => !orders.league?.members.includes(name)));
   if (!aims.length) return;
-  const part = luck.pick(aims, (one) => one.grain + one.other + 1);
+  const goes = (one) => less(far(one), NEAR, 8) * (1 - emptyPart(one));
+  const part = luck.pick(aims, (one) => goes(one) * (one.grain + one.other + 1));
+  if (!luck.happens(goes(part))) return;
   const ruler = folk.all[who];
   const comes = { ...join(towns[0], towns.map((town) => army(town, Math.min(km(town, part.from), km(town, part.to))))), leader: ruler };
   const order = Object.keys(part.holds).sort((one, two) => part.holds[two] - part.holds[one])[0];
   // The knights stand in a narrow place, but only a part of them is there.
   const waits = side(food, order, { share: 0.5, km: Math.min(2000, km(orders.all[order].posts[0], part.from)), walls: 6 });
-  if (compare(comes, waits) < DARES) return;
+  if (!luck.happens(more(compare(comes, waits), DARES, 10))) return;
   const { won, dead } = fights(food, comes, waits, luck);
   for (const name of Object.keys(part.holds)) feel(food, towns[0], name, 3);
   const names = Object.keys(part.holds);
@@ -58,6 +61,6 @@ export function passes(food, luck, tell) {
   for (const realm of realms(lands)) {
     const { ambition, courage } = folk.all[realm.who];
     const has = roads.some(({ king }) => king === realm.who);
-    if (luck.happens(has ? NEXT * (ambition / 10) : WANTS * Math.max(0, ambition - 5) * courage / 5)) takesPass(food, realm, luck, tell);
+    if (luck.happens(has ? NEXT * (ambition / 10) : WANTS * wantsMore(folk.all[realm.who]) * courage / 5)) takesPass(food, realm, luck, tell);
   }
 }

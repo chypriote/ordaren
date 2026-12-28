@@ -1,7 +1,8 @@
 // What happens around a seat besides births and deaths: secrets, a murder, a false heir, an old ruler, and people who leave a seat or look for one.
 // The kinds come from the family "Rulers and heirs" in events.md.
 import { placeName, withChance } from '../../../names/names.mjs';
-import { age, change, childrenOf, household, isAdult, isAlive, newPerson, seatsOf } from './people.mjs';
+import { age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies, election, flees, follow, heirs, sit, WEAK_YEARS } from './seats.mjs';
 
@@ -86,7 +87,7 @@ function secrets(folk, luck, tell) {
 }
 
 // Somebody who wants the seat and cannot wait. The world blames an old enemy, and only the DM knows the truth.
-const MURDER = 0.0025, BELIEVES_FROM = 3;
+const MURDER = 0.045, AN_ENEMY = 3;
 // Rule: people 18.
 function murders(folk, luck, tell, quarrel) {
   for (const seat of lands(folk)) {
@@ -94,9 +95,9 @@ function murders(folk, luck, tell, quarrel) {
     if (!isAdult(folk, holder)) continue;
     const [first] = heirs(folk, seat);
     const one = first && !isAdult(folk, first) ? folk.all[holder.spouse] : first;
-    if (!one || !isAlive(one) || !isAdult(folk, one) || !luck.happens(MURDER * Math.max(0, one.ambition - 5) * Math.max(0, 6 - one.loyalty))) continue;
+    if (!one || !isAlive(one) || !isAdult(folk, one) || !luck.happens(MURDER * wantsMore(one) * isFalse(one))) continue;
     const [enemy] = [...new Set(lands(folk).map(({ land }) => land))].filter((land) => land !== seat.land).map((land) => [land, quarrel(seat.land, land)]).sort((a, b) => b[1] - a[1]);
-    const blamed = enemy?.[1] >= BELIEVES_FROM ? enemy[0] : null;
+    const blamed = enemy && luck.happens(more(enemy[1], AN_ENEMY, 8)) ? enemy[0] : null;
     dies(folk, holder, 'murder');
     change(folk, one, 'loyalty', -1, 'Killed for the seat');
     folk.secrets.push({ what: 'murder', who: one.id, land: seat.land, since: folk.year, victim: holder.name, blamed });
@@ -106,19 +107,20 @@ function murders(folk, luck, tell, quarrel) {
 }
 
 // Nobody saw the body of an heir who fled. Years later, somebody comes and has the name.
-const APPEARS = 0.012, LOST_YEARS = 40, IS_TRUE = 0.25;
+const APPEARS = 0.06, LOST_YEARS = 40, OLDEST = 80, IS_TRUE = 0.25, HELPS_FROM = 4;
+const hopes = (mood) => less(mood, 5.5);
 // Rule: people 19.
 function lostHeirs(folk, luck, tell, mood, quarrel) {
   folk.lost = folk.lost.filter((lost) => {
     const seat = byTown(folk, lost.land);
-    if (!seat || folk.year - lost.since > LOST_YEARS) return false;
+    if (!seat || folk.year - lost.born > OLDEST) return false;
     // People need a hope most when they do not love their ruler.
-    if (folk.year - lost.since < 3 || !luck.happens(APPEARS * (8 - mood(seat.land)))) return true;
+    if (folk.year - lost.since < 3 || !luck.happens(APPEARS * hopes(mood(seat.land)) * less(folk.year - lost.since, LOST_YEARS, 8))) return true;
     const isReal = luck.happens(IS_TRUE);
     const one = newPerson(folk, luck, { home: seat.place, group: seat.land, family: lost.family, woman: lost.woman, years: Math.min(60, Math.max(18, folk.year - lost.born)), name: lost.name, ambition: Math.round(luck.near(5, 10)) });
     const holds = folk.all[seat.holder];
-    const [enemy] = lands(folk).filter(({ land }) => land !== seat.land && quarrel(seat.land, land) >= 4);
-    const end = luck.pick(['wins', 'hangs', ...(enemy ? ['neighbor'] : [])], (how) => ({ wins: 8 - mood(seat.land), hangs: 5, neighbor: 3 })[how]);
+    const [enemy] = lands(folk).filter(({ land }) => land !== seat.land && luck.happens(more(quarrel(seat.land, land), HELPS_FROM, 8)));
+    const end = luck.pick(['wins', 'hangs', ...(enemy ? ['neighbor'] : [])], (how) => ({ wins: 5 * hopes(mood(seat.land)), hangs: 5, neighbor: 3 })[how]);
     const about = { what: 'a lost heir', land: seat.land, title: seat.title, who: one.id, holds: holds.id, isReal, end, years: folk.year - lost.since };
     if (end === 'wins') {
       flees(folk, holds, seat);
@@ -137,7 +139,7 @@ function lostHeirs(folk, luck, tell, mood, quarrel) {
 }
 
 // An old ruler who cannot think clearly. Somebody of the court decides, and nobody says it aloud.
-const OLD = 60, CANNOT_THINK = 0.08, FOUND_OUT = 0.15;
+const OLD = 62, CANNOT_THINK = 0.08, FOUND_OUT = 0.15;
 const COURT = ['the cook', 'the clerk', 'the healer', 'the keeper of the keys'];
 // Rule: people 20.
 function oldRulers(folk, luck, tell) {
@@ -149,7 +151,7 @@ function oldRulers(folk, luck, tell) {
       const behind = folk.all[seat.behind];
       sit(folk, seat, next);
       tell({ what: 'the court finds out', land: seat.land, title: seat.title, before: holder.id, behind: behind.id, job: behind.job, who: next.id, well: behind.cleverness >= 6 });
-    } else if (age(folk, holder) > OLD && luck.happens(CANNOT_THINK)) {
+    } else if (luck.happens(CANNOT_THINK * more(age(folk, holder), OLD, 20))) {
       const one = newPerson(folk, luck, { home: seat.place, group: seat.land, years: Math.round(luck.near(25, 55)), job: luck.pick(COURT) });
       seat.behind = one.id;
       tell({ what: 'an old ruler', land: seat.land, title: seat.title, holds: holder.id, behind: one.id, job: one.job });
@@ -158,7 +160,7 @@ function oldRulers(folk, luck, tell) {
 }
 
 // A good ruler without a child gives the seat to the town. Some towns that live without a lord want one again.
-const GIVES_AWAY = 0.03, WANTS_A_LORD = 0.03;
+const GIVES_AWAY = 0.03, LOYAL = 7, NO_CHILD_COMES = 40, WANTS_A_LORD = 0.03;
 // Rule: people 21.
 function giftsOfASeat(folk, luck, tell) {
   for (const seat of folk.seats) {
@@ -166,7 +168,7 @@ function giftsOfASeat(folk, luck, tell) {
     if (seat.wasLord && folk.year > seat.free && luck.happens(WANTS_A_LORD)) {
       Object.assign(seat, { title: seat.wasLord, how: 'first child', wasLord: null });
       tell({ what: 'a lord again', land: seat.land, title: seat.title, who: holder.id, years: folk.year - seat.free });
-    } else if (isLord(seat) && !seat.regent && holder.loyalty >= 7 && age(folk, holder) >= 40 && !childrenOf(folk, holder.id).some(isAlive) && luck.happens(GIVES_AWAY)) {
+    } else if (isLord(seat) && !seat.regent && !childrenOf(folk, holder.id).some(isAlive) && luck.happens(GIVES_AWAY * more(holder.loyalty, LOYAL, 8) * more(age(folk, holder), NO_CHILD_COMES, 12))) {
       const before = holder.id;
       withoutALord(folk, seat, luck);
       tell({ what: 'a seat is given away', land: seat.land, title: seat.wasLord, before, who: seat.holder });
@@ -179,14 +181,15 @@ export function withoutALord(folk, seat, luck) {
 }
 
 // Younger children get no land. When there are enough of them, they go together and take some, far from home.
-const TOGETHER = 4, GO = 0.0012, NEAR_THE_NEW_LAND = 'Timpoz';
+const TOGETHER = 4, YOUNG = 35, GO = 0.0014, NEAR_THE_NEW_LAND = 'Timpoz';
 const FIGHTS_WELL = 6;
 // Rule: people 22.
 function youngerChildren(folk, luck, tell) {
   const first = new Set(lands(folk).map((seat) => heirs(folk, seat)[0]?.id));
   const none = lands(folk).filter(isLord).flatMap(({ holder, land }) => [holder, ...folk.all[holder].parents].flatMap((id) => childrenOf(folk, id)).filter((one) => one.id !== holder && one.group === land))
-    .filter((one) => isAdult(folk, one) && age(folk, one) < 35 && one.ambition >= FIGHTS_WELL && !first.has(one.id) && !seatsOf(folk, one.id).length && !one.fled && !one.sword && !one.is);
-  if (none.length < TOGETHER || !luck.happens(GO * none.length)) return;
+    .filter((one) => isAdult(folk, one) && !first.has(one.id) && !seatsOf(folk, one.id).length && !one.fled && !one.sword && !one.is)
+    .filter((one) => luck.happens(less(age(folk, one), YOUNG, 12) * more(one.ambition, FIGHTS_WELL, 8)));
+  if (none.length < 2 || !luck.happens(GO * none.length * more(none.length, TOGETHER, 8))) return;
   const group = [...none].sort((one, two) => two.courage + two.ambition - one.courage - one.ambition).slice(0, 6);
   const [leader, ...others] = group;
   const about = { what: 'younger children take land', land: leader.group, who: leader.id, from: [...new Set(group.map((one) => one.group))], many: group.length };

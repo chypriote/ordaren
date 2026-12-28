@@ -11,6 +11,7 @@ import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive
 import { PLACE, way } from '../shared/roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
 import { grudge } from '../war/target.mjs';
+import { less } from '../shared/scales.mjs';
 import { trainingOf } from '../war/training.mjs';
 
 // Half of the adults die before the usual age, and one of ten becomes older than 60. The danger grows with each year.
@@ -27,7 +28,7 @@ const KEEPS_A_PROMISE = 0.05;
 const MARRIES = 0.2, MARRIES_AGAIN = 0.1;
 // So many of the marriages of a ruling family are with somebody from another family with a seat.
 const WITH_A_FAMILY = 0.45;
-const FARTHEST_WEDDING = 2500;
+const FAR_FOR_A_WEDDING = 3000, YEARS_BETWEEN = 13, TOO_OLD = 48, ENEMIES = 3.5;
 const BIRTH = 0.26, DIES_AT_BIRTH = 0.012;
 const WEAK = 42, OLD = 60;
 
@@ -91,11 +92,14 @@ function marriages(folk, all, tell, quarrel) {
       tell({ what: 'a marriage', land: from, other: to, who: one.id, with: other.id, promised: why, hate: quarrel(from, to), peace: calm });
       continue;
     }
-    if (age(folk, one) > 45 || !luck.happens(one.widowed ? MARRIES_AGAIN : MARRIES)) continue;
+    if (!luck.happens((one.widowed ? MARRIES_AGAIN : MARRIES) * less(age(folk, one), TOO_OLD, 12))) continue;
     // A family with an old enemy sometimes gives a child for a peace.
-    const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && Math.abs(two.born - one.born) <= 10 && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
-      && !kin(folk, one, two) && km(one, two) < FARTHEST_WEDDING);
-    const two = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => (quarrel(one.group, two.group) >= 4 ? 0.08 : 1) / (100 + km(one, two))) : null;
+    const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
+      && !kin(folk, one, two));
+    // The two families look for somebody who lives near and has nearly the same age.
+    const fit = (two) => less(Math.abs(two.born - one.born), YEARS_BETWEEN, 8) * less(km(one, two), FAR_FOR_A_WEDDING, 8);
+    const best = luck.happens(WITH_A_FAMILY) && fits.length ? luck.pick(fits, (two) => fit(two) * (0.08 + 0.92 * less(quarrel(one.group, two.group), ENEMIES, 12)) / (100 + km(one, two))) : null;
+    const two = best && luck.happens(fit(best)) ? best : null;
     if (!two) {
       marry(folk, one, newPerson(folk, luck, { home: one.home, group: one.group, people: one.people, woman: !one.woman, years: Math.max(FIRST_MARRIAGE, Math.round(age(folk, one) + luck.near(-6, 6))) }));
       continue;

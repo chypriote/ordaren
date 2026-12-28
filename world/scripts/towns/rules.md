@@ -20,7 +20,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 | --- | --- | --- |
 | Trust in neighbors | A neighbor sends grain, a marriage or letters bring a peace, a [pact](../war/rules.md) | A war, a neighbor who keeps the grain, a broken promise |
 | Welcome to strangers | Years without trouble | Bandits, a great sickness, many hungry people who come at one time |
-| Defense | Repairs each year. After an attack, the people build the walls higher than before | An attack on the walls, and hunger, because nobody repairs them then |
+| Defense | Repairs each year. After an attack, the people build the walls higher than before. The higher they are, the less each new row adds | An attack on the walls, and hunger, because nobody repairs them then |
 | War training | Each war | Years of peace |
 | Fame | A won war, a crown, a great work | A lost war, a broken promise |
 | Loyalty to their ruler | Full stores, farmers who are bought back, a ruler who gives in | Hunger, sold farmers, an unfair judgement, a bad heir |
