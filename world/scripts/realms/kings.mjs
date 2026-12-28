@@ -305,7 +305,7 @@ function ends(food, realm, tell) {
 // A crown means nothing anymore when too few people obey it.
 const LOST = 0.26, GIVES_BACK = 0.7;
 // Rules: realms 1, realms 7.
-export function kings(food, luck, tell) {
+export function kings(food, all, tell) {
   const { folk, lands, year } = food;
   // A lord who took a town in an old quarrel also has a realm now.
   for (const land of lands) {
@@ -314,16 +314,17 @@ export function kings(food, luck, tell) {
   }
   for (const land of lands) {
     if (year < NOT_BEFORE || !land.ruler?.id || land.holder || food.kings[land.name] || land.hungry || year < land.tired || isIsland(land.name) || age(folk, land.ruler) > TOO_OLD) continue;
-    const { ambition, courage } = land.ruler;
+    const { ambition, courage } = land.ruler, luck = all.at(year, 'begins', land.name);
     // A mayor must ask the noble families first.
     const elected = seatOfTown(folk, land.name)?.how === 'election';
     if (!luck.happens((elected ? ASKS_FIRST : WANTS_MORE) * Math.max(0, ambition - 6) * courage / 5)) continue;
     const realm = food.kings[land.name] = begins(land, year);
     goes(food, realm, luck, tell);
   }
-  oneLeader(food, luck, tell);
+  oneLeader(food, all.at(year, 'one leader'), tell);
   for (const realm of Object.values(food.kings)) {
     if (!food.kings[realm.lord]) continue;
+    const luck = all.at(year, realm.lord);
     const home = landOf(food, realm.lord);
     if (home.holder || !home.ruler?.id) { ends(food, realm, tell); continue; }
     if (home.ruler.id !== realm.who && !isAlive(folk.all[realm.who])) afterADeath(food, realm, luck, tell);

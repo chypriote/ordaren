@@ -243,5 +243,5 @@ function cults(food, luck, tell) {
 
 export function faithYear(food, luck, tell) {
   moves(food);
-  for (const one of [speaks, believersRule, walk, byForce, judgement, arrives, namesAnAbbot, newFaith, cults]) one(food, luck, tell);
+  for (const one of [speaks, believersRule, walk, byForce, judgement, arrives, namesAnAbbot, newFaith, cults]) one(food, luck.at(food.year, one.name), tell);
 }

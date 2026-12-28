@@ -366,16 +366,18 @@ function branches(food, luck, tell) {
 export function magicYear(food, luck, tell, events) {
   const { ground } = food.magic;
   for (const place of Object.keys(ground)) ground[place] *= FADES;
-  fullCircle(food, events, luck, tell);
-  art(food, luck, tell);
-  wizards(food, luck, tell);
-  school(food, luck, tell);
-  students(food, luck, tell);
-  book(food, luck, tell);
-  room(food, luck, tell);
-  if (luck.happens(READS)) reads(food, luck, tell);
-  heroes(food, luck, tell);
-  famousSwords(food, luck, tell);
-  newSword(food, luck, tell);
-  branches(food, luck, tell);
+  const own = (part) => luck.at(food.year, part);
+  fullCircle(food, events, own('five flows'), tell);
+  art(food, own('art'), tell);
+  wizards(food, own('wizards'), tell);
+  school(food, own('school'), tell);
+  students(food, own('students'), tell);
+  book(food, own('book'), tell);
+  room(food, own('room'), tell);
+  const reader = own('reader');
+  if (reader.happens(READS)) reads(food, reader, tell);
+  heroes(food, own('heroes'), tell);
+  famousSwords(food, own('famous swords'), tell);
+  newSword(food, own('new sword'), tell);
+  branches(food, own('branches'), tell);
 }

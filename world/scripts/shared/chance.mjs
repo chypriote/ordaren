@@ -1,4 +1,14 @@
-// Chance for the living world. The same seed always gives the same numbers, so the same seed gives the same history.
+// All chance of the living world comes from here. The same seed always gives the same numbers, so the same seed gives the same history.
+
+// Makes a new seed from a seed and some names.
+const seedOf = (seed, names) => {
+  let mixed = seed ^ 0x811c9dc5;
+  for (const letter of names.join('/')) mixed = Math.imul(mixed ^ letter.codePointAt(0), 0x01000193);
+  mixed = Math.imul(mixed ^ (mixed >>> 16), 0x85ebca6b);
+  mixed = Math.imul(mixed ^ (mixed >>> 13), 0xc2b2ae35);
+  return (mixed ^ (mixed >>> 16)) >>> 0;
+};
+
 // Rule: century 1.
 export function chance(seed) {
   let state = seed >>> 0;
@@ -10,6 +20,10 @@ export function chance(seed) {
   };
   return {
     next,
+    // The own rolls of a subject, such as at('weather', 40, 'Tranelle'). They depend only on the seed and the names, not on the rolls before.
+    // The same names give the same rolls again, so the year must be one of them.
+    // Rule: century 5.
+    at: (...names) => chance(seedOf(seed >>> 0, names)),
     // True in this part of the cases, from 0 to 1.
     happens: (part) => next() < part,
     // One of the list. The ones with more weight come more often.

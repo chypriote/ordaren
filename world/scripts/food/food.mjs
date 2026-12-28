@@ -122,10 +122,12 @@ function goal(from, lands, luck) {
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.
-export function harvest(before, luck, wars = before.wars) {
+export function harvest(before, seed, wars = before.wars) {
   const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).map(([who, much]) => [who, much * FORGETS])), wars: [], ...structuredClone({ folk: before.folk, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, faith: before.faith, sick: before.sick, fought: before.fought, customs: before.customs }) };
   const { year, half, folk } = food;
-  const sky = weathers(year, luck);
+  // Each subject and each town has its own rolls in this half of the year.
+  const own = (...names) => seed.at(year, half, ...names);
+  const sky = weathers(year, own('weather'));
   const events = [];
   const tell = (event) => event && events.push({ year, half, ...event });
   const tellFolk = (event) => event && tell(withNames(folk, event));
@@ -135,7 +137,7 @@ export function harvest(before, luck, wars = before.wars) {
   food.lands = lands;
   if (half === 1) {
     stateYear(food);
-    for (const event of aYear(folk, luck, { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
+    for (const event of aYear(folk, own('people'), { mood, quarrel: (one, two) => quarrel(food, one, two) })) {
       tell(event);
       if (event.what === 'a marriage' && event.peace) feel(food, event.land, event.other, -event.peace);
       if (event.quarrel) feel(food, ...event.quarrel);
@@ -143,20 +145,20 @@ export function harvest(before, luck, wars = before.wars) {
       if (land) land.obeys = Math.max(1, land.obeys + event.mood[1]);
     }
     findRulers();
-    ordersYear(food, luck, tellFolk, events);
-    secretsYear(food, luck, tellFolk);
-    magicYear(food, luck, tellFolk, events);
-    beastsYear(food, luck, tellFolk);
-    kings(food, luck, tellFolk);
+    ordersYear(food, own('orders'), tellFolk, events);
+    secretsYear(food, own('secrets'), tellFolk);
+    magicYear(food, own('magic'), tellFolk, events);
+    beastsYear(food, own('beasts'), tellFolk);
+    kings(food, own('kings'), tellFolk);
     findRulers();
-    sicknessYear(food, luck, tellFolk);
-    faithYear(food, luck, tellFolk);
+    sicknessYear(food, own('sickness'), tellFolk);
+    faithYear(food, own('faith'), tellFolk);
     findRulers();
-    customsYear(food, luck, tellFolk);
-    huntersYear(food, luck, tellFolk);
+    customsYear(food, own('customs'), tellFolk);
+    huntersYear(food, own('animals'), tellFolk);
     findRulers();
-    judgements(food, luck, tell);
-    fillSeats(folk, luck, tellFolk, mood);
+    judgements(food, own('judges'), tell);
+    fillSeats(folk, own('seats'), tellFolk, mood);
   }
   findRulers();
   for (const land of lands) {
@@ -188,7 +190,7 @@ export function harvest(before, luck, wars = before.wars) {
   const longWalk = Math.min(2.5, Math.max(1, food.bread));
   let sold = 0;
   const left = new Map(lands.map((land) => {
-    const weather = sky.of(land.region);
+    const weather = sky.of(land.region, land.name);
     const eats = land.people * EATS / 2;
     const field = grain({ fields: land.fields, stones: land.pays ? supply * land.pays : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) }, weather) * (1 - eaten(land, year));
     let rest = (field + land.other) * works(land) / 2 - eats;
@@ -209,6 +211,7 @@ export function harvest(before, luck, wars = before.wars) {
   // What an attack changes: the dead, the villages, the town, and the two rulers.
   function fights(attack, land = lands.find(({ name }) => name === attack?.land)) {
     if (!attack) return;
+    const luck = own('after a fight', attack.who, land.name);
     tell(attack);
     const who = lands.find(({ name }) => name === attack.who);
     for (const [name, dead] of Object.entries(attack.dead)) lands.find((one) => one.name === name).people -= dead;
@@ -236,7 +239,7 @@ export function harvest(before, luck, wars = before.wars) {
     for (const caught of attack.caught) prisoners(food, caught, attack.town, luck, tellFolk);
     findRulers();
     // Others see that the fighters are away.
-    fights(takesEmpty(food, lands, attack, luck));
+    fights(takesEmpty(food, lands, attack, luck.at('empty')));
   }
 
   let missing = 0, needed = 0;
@@ -248,7 +251,7 @@ export function harvest(before, luck, wars = before.wars) {
     return [land, Math.max(0, -store)];
   }));
   for (const land of lands) {
-    const { eats, weather } = left.get(land);
+    const { eats, weather } = left.get(land), luck = own('hunger', land.name);
     let lacks = short.get(land);
     // Below 3 of 100, people only eat a little less, and nobody asks for help.
     if (land.ruler && lacks / eats >= 0.03) {
@@ -291,12 +294,12 @@ export function harvest(before, luck, wars = before.wars) {
     }
     fights(attacked(food, land, lands, luck), land);
   }
-  if (half === 1) for (const event of [...events]) if (['a realm grows', 'the others unite'].includes(event.what)) fights(takesEmpty(food, lands, event, luck));
+  if (half === 1) for (const event of [...events]) if (['a realm grows', 'the others unite'].includes(event.what)) fights(takesEmpty(food, lands, event, own('empty', event.land, event.what)));
   // A child on the seat, or a family that nobody knows yet, is a good moment for an old enemy.
   for (const land of lands) {
     const seat = seatOfTown(folk, land.name);
     if (!seat || land.hungry || seat.weak < FIRST_YEAR + year - 1) continue;
-    const attack = attacked(food, land, lands, luck, false);
+    const attack = attacked(food, land, lands, own('weak seat', land.name), false);
     fights(attack && { ...attack, child: Boolean(seat.regent) }, land);
   }
   const bread = food.bread * 0.5 + 0.5 * Math.min(6, Math.max(0.7, Math.sqrt(1 / Math.max(0.1, arrives)) * (1 + 5 * missing / needed) * (sky.Tranelle < 1 ? 1.25 : sky.Tranelle > 1 ? 0.88 : 1)));
