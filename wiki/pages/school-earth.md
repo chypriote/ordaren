@@ -24,7 +24,7 @@ The school is called Terr today. Its very old name was Terradur.
 - **Stance:** Low, wide and square, with the tip of the blade down. The feet move only in short steps.
 - **Defense:** Nothing moves the fighter, and the blow dies in the blade. The feet feel steps through the ground.
 - **Surge:** Attack: slabs, a hammer of stones, flying stones, sand or a great weight. Defense: a wall, plates of stone, dust, a heap of stones or a hand of stone. [How they look](what-a-surge-looks-like.md#earth).
-- **Ultimate:** An earthquake opens the ground and lifts a mountain, and the enemy turns to stone. A mountain pass can close.
+- **Ultimate:** An earthquake opens the ground and lifts a mountain, and the enemy turns to stone. A mountain pass can close. [How it looks](what-an-ultimate-looks-like.md#earth).
 - **What must follow:** Metal releases the weight in one line. If not, the wielder turns to stone.
 - **The sword:** The widest blade, with a square tip and a heavy pommel.
 - **Weakness:** Being forced to move.

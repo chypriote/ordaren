@@ -19,7 +19,7 @@ This page tells what the magic of a great sword looks like. It has no rules: wha
 
 The table tells what the magic looks like and what people say about it.
 
-The surges of each element are on the page [What a surge looks like](what-a-surge-looks-like.md).
+The surges of each element are on the page [What a surge looks like](what-a-surge-looks-like.md), and the ultimates on the page [What an ultimate looks like](what-an-ultimate-looks-like.md).
 
 | Element | Attack property | Defence property | Ultimate | Follow-up / failure |
 |---|---|---|---|---|

@@ -37,7 +37,7 @@ The magic hits, breaks and is gone. The enemy takes at most one step back. Nothi
 
 Each surge is short, about two seconds. A small one leaves nothing. A large one leaves a flat mark on the ground until the end of the duel.
 
-The special forms stay below the [ultimates](duel-rules-in-detail.md). An ultimate changes the whole place: a forest, a pillar of white fire, an earthquake, many bolts, deep winter.
+The special forms stay below the [ultimates](what-an-ultimate-looks-like.md). An ultimate changes the whole place: a forest, a pillar of white fire, an earthquake, many bolts, deep winter.
 
 ## When two surges meet
 
