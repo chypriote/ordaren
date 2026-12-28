@@ -89,7 +89,6 @@ for k,l in whole.items():
 on=np.isfinite(target);D,(I,J)=nd.distance_transform_edt(~on,return_indices=True)
 bank=(D<=3)&~np.isin(land,[4,5,6])
 h[bank]=np.minimum(h[bank],target[I,J][bank]+150*np.maximum(D-1,0)[bank]);h=np.round(h)
-v=(h+4000).astype(int);im[...,0]=v>>8;im[...,1]=v&255;Image.fromarray(im).save('../page/height.png',optimize=True)
 for k,l in whole.items():
     if k not in NEW: continue
     p=np.round(np.stack([(l[:,0]+180)*4096/360-.5,(90-l[:,1])*2048/180-.5],1),2);RV[k][0]=p.tolist();RV[k][2:]=[float(z) for z in(p[:,0].min(),p[:,0].max(),p[:,1].min(),p[:,1].max())]
@@ -107,7 +106,43 @@ for k,l in NEW.items():   # the new part of each river and the green ground besi
             for ty in range(y0//2048,y1//2048+1):
                 f=f'../page/t/{lv}_{tx%n}_{ty}.webp';t=np.asarray(Image.open(f).convert('RGB')).astype('f4').copy();u0,u1,v0,v1=max(x0,tx*2048),min(x1,tx*2048+2048),max(y0,ty*2048),min(y1,ty*2048+2048);b=t[v0-ty*2048:v1-ty*2048,u0-tx*2048:u1-tx*2048];c=(slice(v0-y0,v1-y0),slice(u0-x0,u1-x0))
                 b[:]=b*(1-g[c])+np.array([72,96,52])*g[c];b[:]=b*(1-a[c]*.85)+np.array([56,112,118])*a[c]*.85;Image.fromarray(np.clip(np.round(t),0,255).astype('u1')).save(f,quality=86,method=5);print('picture',lv,tx%n,ty)
-# 4. Cadorle and Nienfer: south-west, to the lowest way over the range
+# 4. each lake that lay on a slope gets one level: the middle of its shore, but no higher than a river that runs into it
+# can come from. The low ground around it rises to hold the water, except where a river runs
+lk=nd.label(land==6,structure=np.ones((3,3)))[0]
+for a,b in zip(lk[:,0],lk[:,-1]):
+    if a and b and a!=b: lk[lk==b]=a
+ids=[i for i in np.unique(lk) if i];around=nd.grey_dilation(lk,size=3,mode='wrap')
+slope=[i for i,a,b in zip(ids,nd.maximum(h,lk,ids),nd.minimum(h,lk,ids)) if a-b>20]
+level={i:round(float(m)) for i,m in zip(slope,nd.median(h,np.where(lk>0,0,around),slope))}
+wet=np.zeros(h.shape,bool);course=[];climb=lambda z:(z-np.minimum.accumulate(z)).max()
+for k in range(len(RV)):
+    l=unwrap(line(k));d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))];u=np.arange(0,d[-1],.05);q=np.stack([np.interp(u,d,l[:,0]),np.interp(u,d,l[:,1])],1)
+    z=height(q)
+    if z[0]<z[-1]: q,z=q[::-1],z[::-1]
+    course.append((q,climb(z)))
+    wet[tuple(np.array([c for a in q for c in four(a)]).T)]=True   # the cells that give the height of the river
+    c=tuple(np.array([cell(a) for a in q]).T);on=lk[c]
+    for i in set(around[c])&set(level):
+        first=np.argmax(on==i)
+        if first>5 and (on[:first]==0).any(): level[i]=min(level[i],int(z[:first][on[:first]==0].min()))
+lv=np.full(lk.max()+1,-np.inf);was4=h.copy()
+for i,z in level.items(): h[lk==i]=z;lv[i]=z+1
+hold=np.max([lv[np.roll(lk,(a,b),(0,1))] for a in(-1,0,1) for b in(-1,0,1)],axis=0)
+dry=(lk==0)&~wet&~np.isin(land,[4,5,13]);h[dry]=np.maximum(h[dry],hold[dry])
+for k,(q,old) in enumerate(course):   # a river that now climbs out of a lake gets its valley cut again
+    z=height(q)
+    if climb(z)-old>20:
+        print('river',k,'cut, m',int((z-np.minimum.accumulate(z)).max()))
+        for a,t in zip(q,np.minimum.accumulate(z)):
+            for c in four(a):
+                if not lk[c]: h[c]=min(h[c],round(t))
+print('lakes made flat',len(level),'ground raised',int(((h>was4)&(lk==0)).sum()))
+for n in Z['places']:
+    q=np.array([(n['x'],n['y'])]);z=height(q)[0]
+    new,h[:]=h.copy(),was4;old=height(q)[0];h[:]=new
+    if abs(z-old)>=1: n['h']=int(round(z));print('higher place',say(n['n']),int(round(old)),'->',n['h'])
+v=(h+4000).astype(int);im[...,0]=v>>8;im[...,1]=v&255;Image.fromarray(im).save('../page/height.png',optimize=True)
+# 5. Cadorle and Nienfer: south-west, to the lowest way over the range
 def move(n,q,text):
     p=P[n];p.update(x=q[0],y=q[1],h=int(height(np.array([q]))[0]));p['l']=text(p['l']);print(n,'->',q,p['h'],'m')
 NEWCAD=(155.4,23.55)
@@ -127,10 +162,13 @@ for r in(e,w):
     st=[P[say(x)] for x in r['v']];l=r['p'];at=[0]+[near(l,(x['x'],x['y'])) for x in st]+[len(l)-1]
     r['s']=[r10(L(l[u:v+1])) for u,v in zip(at,at[1:])];r['km']=sum(r['s']);print(say(r['a']),say(r['b']),r['s'])
 for a,path in enumerate(Z['fp']):   # the footpath that ended at the old town
-    if km(path[-1],(156.45,24.35))<3: Z['fp'][a]=[[round(float(x),2),round(float(y),2)] for x,y in G.best(tuple(path[0]),NEWCAD)];print('footpath to Cadorle drawn again')
+    if km(path[-1],(156.45,24.35))<3:   # it goes to the road, and ends where it meets it
+        way=G.best(tuple(path[0]),NEWCAD);road_=check.dense(e['p']+w['p'])[0];gap=[min((km(c,q),j) for j,q in enumerate(road_)) for c in way]
+        i=next(i for i,g in enumerate(gap) if g[0]<8)
+        Z['fp'][a]=[[round(float(x),2),round(float(y),2)] for x,y in way[:i]+[road_[gap[i][1]]]];print('footpath to the pass road drawn again')
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
 VIL=Z['vil'];fp=Z['fp'];exec(v19[v19.index('def steps(p):'):])   # page/data.js
-# 5. texts of the lands
+# 6. texts of the lands
 TEXT=[('It holds the last water of the dead southern sea.','No river leaves it, so the sun leaves the salt. The Sorenai believe that it is the last water of their sea.'),
       ('the ice took the water of the southern sea.','the ice at both poles took the water of the southern sea.'),
       ('No river leaves the great lake, so the water rises in each melt season.','No river leaves the great lake, and its water sinks only slowly into an old rift, so it rises in each melt season.')]
