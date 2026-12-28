@@ -1,8 +1,10 @@
 // Counts the people in the crevices and the stones that they find, year by year.
 import { rate } from '../shared/lists.mjs';
 
-const SORENAI = 5000;
 const WORKERS = rate('People who work in the crevices');
+const PRISONERS = rate('War prisoners and criminals in the mines');
+const SORENAI = WORKERS - rate('Free miners') - PRISONERS;
+const [LIVES, PRISONER_LIVES] = [rate('Years that a Sorenai slave lives in the crevices'), rate('Years that a war prisoner or criminal lives in the mines')];
 const FINDS = rate('Colored stones that one worker finds');
 const [CAUGHT, FEWER_CAUGHT] = [rate('Sorenai caught in the first year'), 1 + rate('Sorenai caught, change') / 100];
 const [SOLD, MORE_SOLD] = [rate('War prisoners and criminals sold to slave caravans'), 1 + rate('War prisoners and criminals sold, change') / 100];
@@ -10,14 +12,14 @@ const HARDER = 1 - rate('Easy stones lost') / 100;
 // The lords do not sell more and more people for ever.
 const MOST_SOLD = 4 * SOLD;
 
-export const firstMines = () => ({ sorenai: SORENAI, prisoners: rate('War prisoners and criminals in the mines'), caught: CAUGHT, sold: SOLD, easy: 1 });
+export const firstMines = () => ({ sorenai: SORENAI, prisoners: PRISONERS, caught: CAUGHT, sold: SOLD, easy: 1 });
 
 // One year later. Free miners take the empty places, so the number of workers stays the same.
 // Rule: food 3.
 export function dig(mines) {
   return {
-    sorenai: mines.sorenai * (1 - 1 / 15) + mines.caught,
-    prisoners: mines.prisoners * (1 - 1 / 10) + mines.sold,
+    sorenai: mines.sorenai * (1 - 1 / LIVES) + mines.caught,
+    prisoners: mines.prisoners * (1 - 1 / PRISONER_LIVES) + mines.sold,
     caught: mines.caught * FEWER_CAUGHT,
     sold: Math.min(MOST_SOLD, mines.sold * MORE_SOLD),
     easy: mines.easy * HARDER,
