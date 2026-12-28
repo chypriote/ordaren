@@ -16,19 +16,19 @@ const ARMY=80,WALK=120;
 const KINDS={ruler:'Rulers',war:'War',rise:'People rise',order:'Orders',faith:'Faith',magic:'Magic',land:'Land and hunger',road:'Roads and news',people:'Clans and groves',beast:'Huge beasts'};
 const E=[];const ev=(id,t,k,g,at_,s,text,o={})=>E.push({id,t,k,g,at:at_,s,text,c:[],who:[],...o});
 ev('mill',at(1042,1,8),'rise',0,'Campouvre','Campouvre farmers burn a mill','The farmers of Campouvre burn a mill, because the miller takes too much, and nobody builds it again.',{c:['an old quarrel']});
-ev('fields',at(1043,2,20),'war',1,'Narmay','Battle between Coflens and Narmay','Lariona of Coflens attacks Narmay for the river fields, near the end of the half year.',{c:['soldiers without pay','the harvest ends the half year'],who:[3,4],battle:1,dur:1,res:'Narmay keeps the fields'});
+ev('fields',at(1043,2,20),'war',1,'Narmay','Battle between Coflens and Narmay','Lariona of Coflens attacks Narmay for the river fields, near the end of the half year.',{c:['soldiers without pay','the harvest ends the half year'],who:[3,4],battle:1,dur:1,res:['Narmay keeps the fields','Narmay wins and keeps the fields.']});
 ev('harvest',at(1045,1,45),'land',1,'Bandur','Bad harvests around Bandur','Two bad harvests empty the stores around Bandur, and grain costs three times more until the third harvest.',{c:['tired soil'],hunger:['Bandur','Zommar','Mezzau','Galzot','Durrive','Vauquet'],dur:220});
 ev('store',at(1046,1,30),'rise',0,'Durrive','Durrive farmers open the store','The farmers of Durrive stand before the full store without weapons, the guards put down their spears, and the council opens it.',{c:['harvest']});
 ev('rock',at(1047,2,5),'road',0,'Donselva','Rock fall closes Rancasson','A rock fall closes the Rancasson road, and caravans go round for 40 long days.',{c:['the ground shakes'],closed:'Rancasson',dur:40});
 ev('pay',at(1048,1,3),'order',0,'Nocant','Two inns close near Nocant','The orders in the west cannot pay their road guards, and two inns on the road to Nocant close.',{c:['less money from the toll']});
 ev('walk',at(1050,2,1),'faith',0,'Valmor','Far face pilgrims stay in Valmor','People from the far face walk to the front face to pray to the giant, and many stay in Valmor.',{c:['harvest']});
 ev('march',at(1051,1,1),'war',0,'Ferrun','Ferrun marches on Rialta','Vidisa of Ferrun marches on Rialta for its ore. Tendelo is already under the protection of Ferrun.',{c:['Ferrun wants the ore of Rialta','an old quarrel with Foscar'],who:[1]});
-ev('rialta',at(1051,1,20),'war',1,'Rialta','Battle between Ferrun and Foscar','Foscar hears of the march of Ferrun and waits for Vidisa at Rialta.',{c:['march'],who:[1,2],own:{Rialta:'Ferrun'},battle:1,dur:1,res:'Ferrun takes Rialta and its ore'});
+ev('rialta',at(1051,1,20),'war',1,'Rialta','Battle between Ferrun and Foscar','Foscar hears of the march of Ferrun and waits for Vidisa at Rialta.',{c:['march'],who:[1,2],own:{Rialta:'Ferrun'},battle:1,dur:1,res:['Ferrun takes Rialta','Vidisa wins and takes the town and its ore.']});
 ev('letter',at(1051,1,22),'road',0,'Rialta','A peace letter comes too late','A letter of peace from Selmarc arrives after the battle.',{c:['rialta']});
 ev('guard',at(1052,2,11),'order',0,'Foscar','Severast guards the Rialta road','Foscar pays Severast to guard the road to Rialta, so Ferrun sends its ore by a longer way.',{c:['rialta'],who:[2]});
 ev('count',at(1054,1,40),'ruler',1,'Valmor','Orsante takes Valmor','Livero of Valmor dies, and the second child, Orsante, takes the seat, because the traders want it.',{c:['the death of a ruler'],who:[5,'orsante']});
 ev('wed',at(1055,2,30),'ruler',0,'Campouvre','Campouvre marries into Valmor','Odline of Campouvre marries into Valmor, so two seats share one heir.',{c:['count'],who:['odline','orsante']});
-ev('maigel',at(1056,1,19),'war',1,'Maigel','Battle between Campouvre and Maigel','Odline of Campouvre attacks Maigel for its fields.',{c:['harvest','an old quarrel'],who:['odline'],own:{Maigel:'Campouvre'},name:{Maigel:'Ripel'},battle:1,dur:1,res:'Campouvre takes Maigel and calls it Ripel'});
+ev('maigel',at(1056,1,19),'war',1,'Maigel','Battle between Campouvre and Maigel','Odline of Campouvre attacks Maigel for its fields.',{c:['harvest','an old quarrel'],who:['odline'],own:{Maigel:'Campouvre'},name:{Maigel:'Ripel'},battle:1,dur:1,res:['Campouvre takes Maigel','Campouvre takes the town and calls it Ripel.']});
 ev('school',at(1058,2,44),'magic',0,'Bevvig','A school of magic opens at Bevvig','An open school of magic starts at Bevvig, and two students go through all five flows.',{c:['old books of the wizards']});
 ev('wedding',at(1060,1,9),'ruler',0,'Coflens','Coflens and Narmay make peace','Bedora of Coflens and Aldegonda of Narmay marry their children, and the war for the fields ends.',{c:['fields'],who:['bedora','aldegonda']});
 ev('oldsong',at(1061,2,2),'people',0,'Tornasel','Grass fire at Tornasel','A grass fire reaches Tornasel, and the Olmiri cut a new burnt strip around the grove.',{c:['a dry season']});
@@ -46,7 +46,7 @@ ev('out',at(1068,1,6),'war',0,'Maigel','Maigel marches to help Campouvre','The a
 const soon=s=>NOW0+s/DAY;
 ev('camp',soon(12),'war',0,'Campouvre','Vauquet camps near Campouvre','The army of Vauquet sets camp one day from Campouvre.',{c:['siege']});
 ev('fire',soon(50),'land',0,'Luscet','A store burns at Luscet','A store burns at Luscet, and the town buys grain from its neighbors.',{c:['a dry season']});
-ev('battle',at(1068,1,23),'war',1,'Campouvre','Battle between Vauquet and Campouvre','Campouvre and Maigel meet Vauquet at dawn.',{c:['camp','out'],who:['estvar'],battle:1,dur:1.5,res:'Vauquet wins, and Estvar goes back behind the walls'});
+ev('battle',at(1068,1,23),'war',1,'Campouvre','Battle between Vauquet and Campouvre','Campouvre and Maigel meet Vauquet at dawn.',{c:['camp','out'],who:['estvar'],battle:1,dur:1.5,res:['Vauquet beats Campouvre','Vauquet wins, and Estvar goes back behind the walls.']});
 ev('flee',soon(200),'ruler',0,'Campouvre','Estvar flees, Campouvre opens','Estvar flees to Catrovie, and the council of Campouvre opens the gates.',{c:['battle'],who:['estvar'],own:{Maigel:'Maigel'}});
 ev('old',soon(280),'road',0,'Ripel','Ripel is Maigel again','The people of Ripel take the old name Maigel again.',{c:['flee'],name:{Maigel:'Maigel'}});
 const byId=Object.fromEntries(E.map(e=>[e.id,e]));
@@ -79,6 +79,7 @@ const pid=i=>P[i]?`<button class="a" data-person="${i}">${esc(P[i].name)}</butto
 // ---- places
 let A,PL,arms={};const place=n=>PL[n]||PL[{Ripel:'Maigel'}[n]];
 const done=(e,t)=>t>=e.t+(e.battle?e.dur||1:0);
+const head=e=>e.res&&done(e,T())?e.res[0]:e.s,body=e=>e.res&&done(e,T())?e.text+' '+e.res[1]:e.text;
 const nameOf=n=>{let v=n;for(const e of past())if(e.name&&e.name[n]&&done(e,T()))v=e.name[n];return v};
 const nameNow=n=>{let v=n;for(const e of E.filter(e=>done(e,now())).sort((a,b)=>a.t-b.t))if(e.name&&e.name[n])v=e.name[n];return v};
 const label=n=>nameOf(n)+(view!=null&&nameOf(n)!=nameNow(n)?` (now ${nameNow(n)})`:'');
@@ -114,8 +115,8 @@ function wagon(cx,x,y,g){const left=Math.abs(g)>PI/2;cx.save();cx.translate(x,y)
  for(const w of[-6,2]){cx.beginPath();cx.arc(w,4.5,3.2,0,7);cx.fillStyle='#10161a';cx.fill();cx.strokeStyle='#f2e2b0';cx.stroke();cx.beginPath();cx.arc(w,4.5,.9,0,7);cx.fillStyle='#f2e2b0';cx.fill()}
  cx.strokeStyle='#10161a';cx.fillStyle='#fff';cx.beginPath();cx.moveTo(9,-4);cx.lineTo(17,1);cx.lineTo(9,6);cx.closePath();cx.fill();cx.stroke();cx.restore()}
 function sacred(cx,a,small){const[x,y]=a;cx.lineJoin='round';
- // a monastery: a ring of stones
- if(small){for(let k=0;k<6;k++){const g=k*PI/3-PI/2,u=x+Math.cos(g)*6,v=y+Math.sin(g)*6;cx.moveTo(u+2.3,v);cx.arc(u,v,2.3,0,7)}}
+ // a monastery: one standing stone on a step
+ if(small){cx.moveTo(x-2.8,y+3.5);cx.lineTo(x-2.2,y-6);cx.quadraticCurveTo(x,y-9,x+2.2,y-6);cx.lineTo(x+2.8,y+3.5);cx.closePath();cx.rect(x-6.5,y+3.5,13,3)}
  // a temple: a court without a roof, three pillars on a step
  else{for(const d of[-6,0,6])cx.rect(x+d-1.8,y-8+Math.abs(d)*.35,3.6,12-Math.abs(d)*.35);cx.rect(x-9,y+4,18,3.5)}}
 let sel=null,seg=null,whole=null,carId=null,hover=null,blink=[];
@@ -158,10 +159,10 @@ function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;
 const opened=new Set();
 function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
  return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button>`)}
-const evRow=e=>{const o=opened.has(e.id);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?e.text:e.s,e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
-const link=e=>`<button class="a" data-ev="${e.id}">${esc(e.s)}</button>`;
+const evRow=e=>{const o=opened.has(e.id);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
+const link=e=>`<button class="a" data-ev="${e.id}">${esc(head(e))}</button>`;
 function showEv(id,go){const e=byId[id];if(go){view=now()-e.t<(e.dur||1)?null:e.t+.05;goTo(e)}seg=whole=carId=null;sel=id;
- open(()=>`<h2>${esc(e.s)}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(e.text,e)}</p>`+dl([['Result',e.res&&done(e,T())?e.res:''],['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')],['Led to',E.filter(x=>x.t<=T()&&x.c.includes(id)).map(link).join('<br>')]]));if(go)refresh()}
+ open(()=>`<h2>${esc(head(e))}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(body(e),e)}</p>`+dl([['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')],['Led to',E.filter(x=>x.t<=T()&&x.c.includes(id)).map(link).join('<br>')]]));if(go)refresh()}
 const stat=(n,i)=>{let h=i*7+3;for(const c of n)h=(h*31+c.charCodeAt())%97;return 2+h%8};
 function placeCard(n){const p=place(n);if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const s=nameOf(p.n),o=owner()[p.n],seat=o&&o!=p.n?o:p.n,y=year(T()),rulers=Object.values(P).filter(q=>q.lives_in==seat&&/^(duke|count|lord|lady|mayor|king)/.test(q.role||'')&&q.born<=y&&y-q.born<75).sort((a,b)=>b.born-a.born);
  return`<h2>${esc(label(p.n))}</h2><p class="kind">${esc(p.k)}</p><p>${esc(p.l[2])}</p>`+dl([['Rules here',rulers[0]?pid(rulers[0].id):'a council'],['Held by',seat!=p.n?esc(seat):'itself'],...['Trust in neighbors','Welcome to strangers','Defense','War training','Fame','Loyalty to the ruler','Hope'].map((k,i)=>[k,pips(stat(p.n,i))])])
@@ -184,7 +185,7 @@ function chronicle(){const list=past().filter(e=>(F.small||e.g||F.place||F.who)&
  return`<div class="filters"><select data-f="place" aria-label="Place">${opt('','All places',F.place)}${[...new Set(E.filter(e=>e.t<=now()).map(e=>e.at))].sort().map(p=>opt(p,p,F.place)).join('')}</select><select data-f="who" aria-label="Person">${opt('','All people',F.who)}${who.map(i=>opt(i,P[i].name,F.who)).join('')}</select><select data-f="kind" aria-label="Kind">${opt('','All kinds',F.kind)}${Object.entries(KINDS).map(([k,l])=>opt(k,l,F.kind)).join('')}</select></div><div class="checks"><label><input type="checkbox" data-check="small" ${F.small?'checked':''}> Small events</label></div>`+(list.map(e=>evRow(e)).join('')||'<p>No event.</p>')}
 function since(){const n=E.filter(e=>e.t>LAST&&e.t<=now()),big=n.filter(e=>e.g),mine=n.filter(e=>e.who.some(w=>follow.includes(String(w))));
  return`<div class="since"><b>Since your last visit</b>, ${Math.round((now()-LAST)/100)} years ago there<br>${big.length} great events, ${n.length-big.length} small, ${mine.length} about people you follow.</div>`}
-const following=()=>`<p class="kind">People on your list.</p>`+follow.map(i=>{const p=P[i],last=past().filter(e=>e.who.map(String).includes(i)).pop();return`<button class="person" data-person="${i}"><b>${esc(p.name)}</b><small>${esc(p.role)} · in ${esc(label(p.lives_in))}</small><small>${last?esc(last.s):'A quiet life so far.'}</small></button>`}).join('');
+const following=()=>`<p class="kind">People on your list.</p>`+follow.map(i=>{const p=P[i],last=past().filter(e=>e.who.map(String).includes(i)).pop();return`<button class="person" data-person="${i}"><b>${esc(p.name)}</b><small>${esc(p.role)} · in ${esc(label(p.lives_in))}</small><small>${last?esc(head(last)):'A quiet life so far.'}</small></button>`}).join('');
 const STORIES=[['How Rialta fell','rialta'],['The store of Durrive','store'],['Glass before the walls','issurit']];
 const stories=()=>`<p class="kind">Claude writes these when you ask, from the events only.</p>`+STORIES.map(([t,e])=>`<button class="person" data-story="${e}"><b>${t}</b><small>${fmt(byId[e].t,false)}</small></button>`).join('');
 const vol={'Main':60,'Music':50,'World sounds':70};let sound=false;
