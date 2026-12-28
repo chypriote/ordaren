@@ -1,6 +1,6 @@
 # The 3D models
 
-The models that Nico accepted for the living world. Code makes each one with Three.js, so there are no `.glb` files. A page shows each group of models. When a model and the [wiki](../../wiki/README.md) do not agree, the wiki is right.
+The models that Nico accepted for the living world. Code makes each one with Three.js. A page shows each group of models. The great swords are also `.glb` files in [`swords/glb/`](swords/glb/), for a 3D editor. To make those files again, open `swords/?export`. When a model and the [wiki](../../wiki/README.md) do not agree, the wiki is right.
 
 Start `python3 -m http.server` in the root of the repository, then open a page:
 

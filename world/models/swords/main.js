@@ -125,11 +125,12 @@ function sword(school, b, h) {
   })();
   made[`${school}-h${h}`] ??= (() => {
     const hilt = new T.Group(), { parts, stone: at } = SCHOOLS[school].hilts[h].build(), look = LOOK[school];
-    for (const [part, list] of Object.entries(parts)) for (const g of list) hilt.add(new T.Mesh(g, MATS[school][part]));
+    for (const [part, list] of Object.entries(parts)) for (const g of list) hilt.add(Object.assign(new T.Mesh(g, MATS[school][part]), { name: part }));
     for (const z of [-1, 1]) {
       const shell = new T.Mesh(gem.shell, new T.MeshPhysicalMaterial({ color: look.gem, emissive: look.gem, emissiveIntensity: 0.3, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false }));
       const core = new T.Mesh(gem.core, new T.MeshBasicMaterial({ color: new T.Color(look.core).multiplyScalar(4.2) }));
       core.position.set(at.x, at.y, z * at.z);
+      core.name = 'core'; shell.name = 'stone';
       shell.position.copy(core.position); shell.scale.set(1.2, 1.2, 0.65); core.scale.set(1.15, 1.15, 0.6); shell.renderOrder = 1;
       hilt.add(core, shell);
     }
@@ -237,3 +238,4 @@ addEventListener('resize', resize);
 show();
 resize();
 renderer.setAnimationLoop((ms) => { surge.uTime.value = ms / 1000; orbit.update(); composer.render(); });
+if (location.search === '?export') (await import('./export.js')).save(sword, SCHOOLS);
