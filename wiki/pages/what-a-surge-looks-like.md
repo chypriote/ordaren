@@ -14,7 +14,7 @@ A surge is a strong blow or a parry with the magic let loose. Each [school](the-
 ## What decides the look
 
 - **The move:** A surge for attack comes out of the strong blow, and a surge for defense out of the parry. The body makes the same blow or parry as always.
-- **The style gives the element.** A parry in the style of fire shows fire, also with a sword of water. The sword only adds a small sign of its own element, such as embers in the bark of a branch or frost at the edge of a flame (proposal).
+- **The style gives the element.** A parry in the style of fire shows fire, also with a sword of water. The sword only adds a small sign of its own element, such as embers in the bark of a branch or frost at the edge of a flame.
 - **Affinity and the sword give the size.** The size changes only the look. A small surge follows the same rules as a large one.
 - **All five are possible.** Every fighter can show all five of a school. The fight takes one of them, but never the same one two times in a row.
 
@@ -46,7 +46,7 @@ The special forms stay below the [ultimates](duel-rules-in-detail.md). An ultima
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
-| Branches | They shoot out of the cut, divide and break on the armor: from thin twigs to boughs as thick as an arm | A whole crown of a tree bursts out of the blade and blows apart into leaves |
+| Branches | They shoot out of the cut, divide and break on the armor: from thin twigs to boughs as thick as an arm | A whole crown of a tree bursts out of the blade on all sides, down to the ground, and blows apart into leaves |
 | Thorns | A curved row of thorns flies on from the cut: from the length of a finger to the length of an arm | The row closes to a wheel of thorns, which rolls over the ground and breaks on the enemy |
 | Vine | It follows the blade and lashes a second time: from a string to a rope as thick as an arm | Vines lash from all sides, one after the other |
 | Roots | They break out of the ground in a line and strike up: from a few tips to roots as high as the hip | One root as thick as a trunk rises like a snake and strikes down |
@@ -130,7 +130,7 @@ The special forms stay below the [ultimates](duel-rules-in-detail.md). An ultima
 
 | Attack | From small to large | Special form at the very end |
 |---|---|---|
-| Ice flower | Crystals open where the point touches, and break at once: from the size of a coin to the size of a shield | All the mist turns to ice, opens as a flower as large as a person, and falls to pieces |
+| Ice flower | Crystals grow from the guard up the blade, each one larger, and burst as a flower on the enemy: from the size of a coin to the size of a shield | The flower on the enemy is as large as a person. All the mist turns to ice with it, and everything flies to pieces |
 | Cold breath | White mist flows down from the blade: from a breath to a cloud | The mist rolls over the enemy like an avalanche, with snow in it |
 | Splinters | Ice grows on the blade and flies off: from a few to a swarm | Long pieces of ice fall from above, all around the enemy |
 | Ice on the ground | It runs from the blade to the enemy, with small spikes: from a narrow line to a wide sheet | A frozen wave stands up in front of the enemy and breaks |
