@@ -188,9 +188,16 @@ function open(f,timed=true){card_={f,timed};cardToday=false;draw(true)}
 function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;sel=null;card_=null;A.redraw()}
 const coat=n=>{const p=place(n),u=p&&(p.n=='Rialta'?'foscar.webp':p.i?.split('/').pop().replace('-symbol.svg','-arms.webp'));return ARMS[u]?`<img class="coat" src="${ARMS[u]}" alt="">`:''};
 const opened=new Set(),isOpen=e=>F.long!=opened.has(e.id);// opened holds the rows that differ from the checkbox
-function named_(text,e,coats){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
- return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb">${coats&&n!='Issurit'&&!(n in who)?coat(n):''}<button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
-const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e,o)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
+// every city name in the cards, the book and the notices gets its coat of arms in front, when the city has a picture
+function addCoats(root,towns){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,t=>t.parentElement.closest('.c,select')||!towns.test(t.data)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT),found=[];while(walk.nextNode())found.push(walk.currentNode);
+ const wrap=(node,name)=>{const s=document.createElement('span');s.className='nb c';s.innerHTML=coat(name);node.replaceWith(s);s.append(node);return s};
+ for(const t of found){const b=t.parentElement;if(b.matches('button')&&b.textContent==t.data){wrap(b,t.data.match(towns)[0]);continue}
+  const bits=t.data.split(towns).map((x,i)=>i%2?document.createTextNode(x):x);t.replaceWith(...bits);bits.forEach((x,i)=>i%2&&wrap(x,x.data))}}
+function watchCoats(){const towns=new RegExp('\\b('+[...A.PLACES.map(p=>p.n),'Ripel'].filter(coat).join('|')+')\\b');
+ for(const id of['side','card','notes']){const el=$(id);new MutationObserver(()=>addCoats(el,towns)).observe(el,{childList:true,subtree:true});addCoats(el,towns)}}
+function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
+ return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb"><button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
+const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
 const link=e=>`<button class="a" data-ev="${e.id}">${esc(head(e))}</button>`;
 function showEv(id,go){const e=byId[id];if(go){view=now()-e.t<(e.dur||1)?null:e.t+.05;goTo(e)}seg=whole=carId=null;sel=id;
  open(()=>`<h2>${esc(head(e))}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(body(e),e)}</p>`+dl([['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')],['Led to',E.filter(x=>x.t<=T()&&x.c.includes(id)).map(link).join('<br>')]]));if(go)refresh()}
@@ -306,7 +313,7 @@ function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph()
  [...A.PLACES].sort((a,b)=>a.X-b.X).forEach((s,i)=>arms[s.n]=`hsl(${Math.round(i*137.5)%360},62%,55%)`);
  fillGrid();colorLands();
  try{[bookOpen,width]=JSON.parse(localStorage.ordarenBook)}catch(e){}
- layers();timeControls();soundBox_();
+ layers();timeControls();soundBox_();watchCoats();
  $('sound').onclick=()=>{const b=$('soundbox');b.hidden=!b.hidden;$('sound').setAttribute('aria-expanded',!b.hidden)};
  $('book').onclick=()=>{bookOpen=!bookOpen;layout()};
  const grip=$('grip');grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);grip.onpointermove=m=>{width=innerWidth-m.clientX;layout()};grip.onpointerup=()=>grip.onpointermove=null};
