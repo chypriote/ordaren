@@ -1,6 +1,7 @@
 // node --test world/scripts/war/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { firstPeople } from '../people/people.mjs';
 import { chance } from '../shared/chance.mjs';
 import { rate } from '../shared/lists.mjs';
@@ -8,7 +9,8 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
-import { breaksIn, counted, duel, hides, meets, weaker, isNew } from './duel.mjs';
+import * as rules from './duel.mjs';
+import { breaksIn, counted, duel, hides, meets, weaker, isNew, late, reads, wantsToStop, CLEAN, FORCED, FORWARD } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
@@ -263,6 +265,97 @@ test('war 15: how often each blow finds a gap', () => {
   ]) assert.equal(Number((meets({ stance: me }, mine, { stance: enemy }, comes).hurt ?? 0).toFixed(3)), hurt, JSON.stringify([me, mine, enemy, comes]));
 });
 
+// The wiki page with the dueling rules is the source. These tests read its tables, so the script cannot say something else.
+const PAGE = readFileSync(new URL('../../../wiki/pages/rules-of-an-exchange.md', import.meta.url), 'utf8');
+const rowsOf = (first) => PAGE.split('\n\n').filter((part) => part.startsWith(`| ${first} |`)).flatMap((part) => part.split('\n').filter((line) => line.startsWith('|')).slice(2).map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim())));
+
+test('war 15: the script decides each pair of moves as the tables of the dueling rules', () => {
+  const kinds = { 'Quick blow': { kind: 'quick' }, 'Strong blow': { kind: 'strong' }, Parry: { kind: 'parry' }, 'Move that fails': { kind: 'nothing' }, 'Clean step': CLEAN, 'Other step': FORCED, 'Surge for attack': { kind: 'strong', surge: true }, 'Surge for defense': { kind: 'parry', surge: true } };
+  // How far the enemy stands after me in the circle.
+  const stances = { 'that you beat': 2, 'that beats you': 3, 'that you feed': 1, 'that feeds you': 4 };
+  const rows = rowsOf('You').map(([mine, comes, , me, enemy, meWounded, enemyWounded]) => {
+    const words = Object.keys(stances).find((end) => comes.endsWith(end));
+    return { mine, comes: words ? comes.replace(` ${words}`, '') : comes, stance: stances[words], ends: [me, enemy].map((cell) => cell.replace(' (proposal)', '')), wounds: [meWounded, enemyWounded] };
+  });
+  assert.equal(rows.length, 34);
+  const seen = new Set();
+  const one = (me, mine, enemy, comes) => {
+    const result = meets({ stance: me }, mine, { stance: enemy }, comes), change = counted(5, mine, result, 10) - 5;
+    const goes = mine.kind === 'step' ? 'Arrive' : result.reaches ? 'Move on' : 'Stay';
+    return [`${goes}, ${change > 0 ? '+' : ''}${change}`, result.hurt ? `${Number((100 * result.hurt).toFixed(2))} ${result.heavy ? 'heavy' : 'light'}` : '–'];
+  };
+  for (const [mine, my] of Object.entries(kinds)) for (const [comes, their] of Object.entries(kinds)) for (const between of [0, 1, 2, 3, 4]) {
+    const row = rows.filter((row) => row.mine === mine && row.comes === comes).sort((a, b) => (b.stance ?? -1) - (a.stance ?? -1)).find(({ stance }) => stance === undefined || stance === between);
+    const [me, enemy] = [one(0, my, between, their), one(between, their, 0, my)];
+    // Two equal moves have one row for both sides, so the other side reads it from the place of the enemy.
+    if (mine === comes && row?.stance === undefined && rows.some((other) => other.mine === mine && other.comes === mine && other.stance === (5 - between) % 5)) continue;
+    if (row) {
+      seen.add(row);
+      assert.deepEqual([me[0], enemy[0], me[1], enemy[1]], [...row.ends, ...row.wounds], `${mine} against ${comes}, ${between}`);
+    } else if (!rows.some((row) => row.mine === comes && row.comes === mine)) {
+      // The other pairs stand in the text: nothing can strike, so nobody is wounded, and each one pays the own move.
+      const free = ['parry', 'step', 'nothing'];
+      assert.ok(free.includes(my.kind) && free.includes(their.kind), `${mine} against ${comes} has no row`);
+      const costs = (move) => (move.surge ? -1 : move === CLEAN ? -2 : 0);
+      assert.deepEqual([me, enemy], [my, their].map((move) => [`${move.kind === 'step' ? 'Arrive' : 'Stay'}, ${costs(move)}`, '–']), `${mine} against ${comes}`);
+    }
+  }
+  assert.equal(seen.size, rows.length);
+});
+
+test('war 15: the script uses the numbers of the dueling rules', () => {
+  for (const [training, fails, heavy, wounds] of rowsOf('Training').map((row) => row.map(Number))) {
+    const who = { training };
+    assert.deepEqual([Math.round(100 * late({ who, great: true, force: 10 })), Math.round(100 * late({ who, great: false, force: 10 })), Number(rules.turns(training).toFixed(2))], [fails, heavy, wounds], `training ${training}`);
+  }
+  assert.equal(rowsOf('Training').length, 11);
+  // Each number of the text, as the script has it.
+  const percent = (chance) => Number((100 * chance).toFixed(2)), { FORCE, OWN_STANCE, LESS_ARMOR } = rules;
+  for (const text of [
+    `**Force:** Each fighter has ${FORCE}.`,
+    `Each one takes ${rules.SECONDS} seconds`,
+    `In ${percent(rules.BREAKS_OUT)} of 100 cases, the surge still breaks out`,
+    `pushed back by a strong blow | ${percent(rules.TIRED_BY_A_PARRY)} × strength of the enemy ÷ own strength |`,
+    `You make a surge | ${percent(rules.TIRED_BY_A_SURGE)} ÷ own strength |`,
+    `too long in one style | ${percent(rules.TIRED_BY_STAYING)} |`,
+    `When it is above ${rules.TOO_LONG}, roll in each exchange`,
+    `in the stance of the own sword | ${OWN_STANCE} |`,
+    `the armor of a court knight | ${LESS_ARMOR} |`,
+    `in ${percent(rules.DEEP)} of 100 cases, a heavy wound takes ${FORCE}`,
+    `the loser dies in ${percent(rules.DIES)} of 100 cases`,
+    `This can happen in ${percent(rules.BREAKS)} of 100 cases`,
+    `this fighter gives up in ${percent(1 - rules.FIGHTS_ON_WITHOUT)} of 100 cases`,
+  ]) assert.ok(PAGE.includes(text), text);
+  // The formulas of the text.
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a}, ${b}`);
+  for (const training of [0, 8, 40, 77, 100]) for (const force of [10, 5, 2]) {
+    const fails = 40 * (1 / 40) ** (training / 100), tired = 2 * Math.max(0, 5 - force), who = { training, cleverness: 7, courage: 3 };
+    near(100 * late({ who, great: true, force }), fails + tired);
+    near(100 * late({ who, great: false, force }), fails * (1.5 - training / 200) + tired);
+    near(rules.turns(training), 0.85 * 0.4 ** (training / 100));
+    near(100 * reads(who), 3 * 7 * (0.5 + training / 100));
+    near(100 * wantsToStop({ who, force }), (10 - force) * (16 - 3) / 4);
+  }
+});
+
+test('war 15: how often a blow wounds a fighter who steps', () => {
+  const [quick, strong, attack] = [{ kind: 'quick' }, { kind: 'strong' }, { kind: 'strong', surge: true }];
+  for (const [step, chances] of [[CLEAN, [0.02, 0.04, 0.25]], [FORCED, [0.07, 0.09, 0.6]], [FORWARD, [0.07, 0.09, 0.6]]]) {
+    assert.deepEqual([quick, strong, attack].map((comes) => meets({ stance: 0 }, step, { stance: 0 }, comes).hurt), chances);
+  }
+});
+
+test('war 15: a move fails, a sign is seen and a wounded fighter gives up as often as the numbers say', () => {
+  const percent = (chance) => Math.round(1000 * chance) / 10;
+  const fails = (great) => [0, 20, 40, 60, 80, 100].map((training) => percent(late({ who: { training }, great, force: 10 })));
+  assert.deepEqual(fails(true), [40, 19.1, 9.1, 4.4, 2.1, 1]);
+  assert.deepEqual(fails(false), [60, 26.8, 11.9, 5.2, 2.3, 1]);
+  assert.equal(percent(reads({ cleverness: 5, training: 40 })), 13.5);
+  assert.equal(percent(reads({ cleverness: 10, training: 100 })), 45);
+  assert.equal(percent(wantsToStop({ who: { courage: 5 }, force: 6 })), 11);
+  assert.equal(percent(wantsToStop({ who: { courage: 10 }, force: 10 })), 0);
+});
+
 test('war 15: a clean step is the safest one', () => {
   // A fighter who only steps lives longest when each step is clean.
   const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
@@ -274,6 +367,19 @@ test('war 15: a clean step is the safest one', () => {
 test('war 15: only a strong blow that moves on and a clean step make a stance new', () => {
   assert.ok(isNew({ reaches: true }, { kind: 'strong' }) && isNew({}, { kind: 'step', to: 3 }));
   assert.ok(!isNew({}, { kind: 'strong' }) && !isNew({ answers: true }, { kind: 'parry' }) && !isNew({}, { kind: 'step', to: 2 }) && !isNew({}, { kind: 'step', to: 1 }) && !isNew({}, { kind: 'nothing' }));
+});
+
+test('war 15: a normal sword and a tired body make a fighter late more often, less with training and more with each lost force', () => {
+  const fresh = { who: { training: 40 }, great: true, force: 10 };
+  const near = (one, two) => assert.ok(Math.abs(one - two) < 1e-9, `${one}, ${two}`);
+  near(late({ ...fresh, force: 5 }), late(fresh));
+  near(late({ ...fresh, force: 4 }), 0.02 + late(fresh));
+  near(late({ ...fresh, force: 1 }), 0.08 + late(fresh));
+  const weighs = (training) => late({ ...fresh, who: { training }, great: false }) / late({ ...fresh, who: { training } });
+  near(weighs(0), 1.5);
+  near(weighs(40), 1.3);
+  near(weighs(100), 1);
+  assert.ok(late({ ...fresh, who: { training: 95 } }) < 0.02 && late({ who: { training: 0 }, great: false, force: 1 }) <= 1);
 });
 
 test('war 15: each surge gives a sign, in each stance', () => {
