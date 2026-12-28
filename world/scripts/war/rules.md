@@ -24,7 +24,11 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 - **war 12. A lord fights in person,** sends a knight of the court or pays a knight of an order. Who fights in person wins more honor, and the loser breaks the promise less often.
 - **war 13. The winner takes a living sword of the loser.** A knight with a living sword costs more and brings a squire, who is in truth a second knight and tries to bring the sword home.
 - **war 14. A leader with little loyalty can break the promise,** and then the own people fight with less hope.
-- **war 15. Who wins a duel** follows the [rules of an exchange](../../../wiki/pages/rules-of-an-exchange.md), move by move. Training counts most, then the sword, then the stats. With the same training, a living sword wins about eight of ten duels against one without magic. The fighters choose well: they know how often they fail, how much momentum they have, and if the own sword already tires them. No simple habit, such as a surge at each chance or only quick blows, wins against them, for beginners and for masters. Nobody steps backward, because it is never the best choice. The knights of a court have less armor, so their fights are shorter. Strength pushes a parry back and tires later. Cleverness sees what the enemy will do. Courage dares more strong blows, and goes on after a wound.
+- **war 15. Who wins a duel** follows the [dueling rules](../../../wiki/pages/rules-of-an-exchange.md), move by move. That page has every rule and every number, and the tests compare the script with it. The fighters of the script choose well: they know how often they fail, how much momentum they have, and if the own sword already tires them. The numbers are chosen so that duels end as below. These are goals that the tests check, not rules of a duel:
+  - With the same training, a living sword wins between 70 and 86 of 100 duels against a dead one.
+  - Training counts most, then the sword, then the stats.
+  - No simple habit, such as a surge at each chance or only quick blows, wins more than 52 of 100 duels against an equal fighter.
+  - With the same kind of swords, masters fight the longest. Knights of a court fight shorter.
 - **war 16. After the duel,** the winner is famous, and the world follows this person until death. The lord gives land. An ambitious winner asks to rule a town, and a lord who says no makes an enemy. A young one can walk to a stronghold and try to wake a sword. Others come to fight for the same fame.
 
 ## Training
