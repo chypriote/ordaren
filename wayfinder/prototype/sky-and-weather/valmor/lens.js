@@ -30,7 +30,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
   const u={
     projection:{value:new T.Vector4()},plate:{value:target.texture},depth:{value:target.depthTexture},pixel:{value:new T.Vector2()},radius:{value:1},edge:{value:1},
     light:{value:1},sky:{value:null},scatter:{value:diffusion.texture},halo:{value:bloom.texture},
-    eyeToWorld:{value:new T.Matrix4()},clock:{value:0},altitude:{value:15},cloudiness:{value:0},outside:{value:false},haze3:{value:new T.Vector3()},gain:{value:new T.Vector3(1,1,1)},sat:{value:1},paint:{value:0},mist:{value:0},mistC:{value:new T.Color()},wind:{value:1}
+    eyeToWorld:{value:new T.Matrix4()},clock:{value:0},altitude:{value:15},cloudiness:{value:0},outside:{value:false},haze3:{value:new T.Vector3()},gain:{value:new T.Vector3(1,1,1)},sat:{value:1},paint:{value:0},mist:{value:0},mistC:{value:new T.Color()},wind:{value:1},gust:{value:0}
   }
   const pass=shader(u,`
     uniform sampler2D plate,depth,scatter,halo,sky;
@@ -43,7 +43,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
         mix(projection.x,projection.y,z);
     }
     uniform bool outside;
-    uniform vec3 haze3,gain,mistC;uniform float sat,paint,mist,wind;
+    uniform vec3 haze3,gain,mistC;uniform float sat,paint,mist,wind,gust;
     float occ(float z,vec2 offset){
       float dz=z-distanceAt(texture2D(depth,v+offset).x);
       return smoothstep(.08,.5,dz)*(1.-smoothstep(.8,4.5,dz));
@@ -100,6 +100,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
         float beam=.74+.14*sin(v.x*18.-v.y*7.)+.07*sin(v.x*43.+v.y*22.);
         c+=haze3*haze*sun*beam;
         c+=vec3(.009,.007,.004)*sun;
+        c*=1.+gust*(smoothstep(.45,.7,texture2D(sky,world.xz*vec2(.0045,.009)-vec2(clock*.13,clock*.025)).r)*.48-.11);
         c=mix(c,mistC,min(.66,mist*(1.-smoothstep(top-6.,top+3.,world.y))*(.45+.55*smoothstep(.34,.66,wisp))*(1.-smoothstep(900.,1150.,length(world.xz)))));
       }
       vec3 glow=texture2D(scatter,v).rgb*.13+texture2D(halo,v).rgb*.39;
@@ -127,7 +128,7 @@ export function makeLens(renderer,scene,defaultCamera,soft){
     }
     const air=subject.userData.air
     u.outside.value=!!air;u.sky.value=air?.billow.value||null
-    u.clock.value=air?.time.value||0;u.mist.value=air?.mist.value||0;u.mistC.value.set(air?.mistC||'#ffffff');u.wind.value=air?.wind||1;u.cloudiness.value=air?.cloud||0
+    u.clock.value=air?.time.value||0;u.mist.value=air?.mist.value||0;u.mistC.value.set(air?.mistC||'#ffffff');u.wind.value=air?.wind||1;u.gust.value=air?.gust||0;u.cloudiness.value=air?.cloud||0
     u.eyeToWorld.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
     u.pixel.value.set(1/w,1/h);u.radius.value=clamp(h/camera.top*.3,3,18)
     u.edge.value=enabled*clamp(h/935,.74,1.34);u.light.value=1-night;u.altitude.value=camera.top

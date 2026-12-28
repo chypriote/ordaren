@@ -34,19 +34,21 @@ import*as town from'./valmor/town.js';import{makeWeather,SKIES,NOONS,GIANT,PLAY,
 const $=i=>document.getElementById(i),c=$('c'),q=new URLSearchParams(location.search);
 let variant=NOONS[q.get('variant')]?q.get('variant'):'A',sky=q.get('sky')||'noon',season=q.get('season')||'harvested',harvest=q.get('harvest')||'normal',size=+q.get('giant')||20,playing=-1,now=null;
 const view=window.view={x:-30,z:10,half:240,yaw:-.75,pitch:.62,look:false,turn:1.17,up:.5,fov:82,lens:true},goal={...view};
-const PLACES={Town:{x:-30,z:10,half:240,yaw:-.75,pitch:.62,look:false},Market:{x:-3,z:2,half:48,yaw:.55,pitch:.68,look:false},Fields:{x:430,z:-250,half:80,yaw:-1,pitch:.55,look:false},'The hollow':{x:250,z:-120,half:900,yaw:-1,pitch:.75,look:false},'The ground, at the sky':{look:true,turn:1.17,up:.5,fov:82}};
+const PLACES={Town:{x:-30,z:10,half:240,yaw:-.75,pitch:.62,look:false},Market:{x:-3,z:2,half:48,yaw:.55,pitch:.68,look:false},Fields:{x:310,z:-170,half:200,yaw:-1,pitch:.62,look:false},'The hollow':{x:250,z:-120,half:900,yaw:-1,pitch:.75,look:false},'The ground, at the sky':{look:true,turn:1.17,up:.5,fov:82}};
 const SEASONS={ripe:['Grain stands','Grain stands before the harvest.'],harvested:['After harvest','Stubble and sheaves. The world starts here: the second harvest of 1,041 is just in.'],melt:['Melt','Not at Valmor, which changes little. Wet ground, pools and new green in the south.'],dry:['Dry season','Not at Valmor, which changes little. Pale grass and empty ditch on the open plains.'],fire:['Grass fire','Not at Valmor, shown here for the look only. A front of flames, black ground and smoke.']};
 const HARVESTS={good:'Good',normal:'Normal',bad:'Bad',verybad:'Very bad'};
 const row=(id,items,get,set)=>{const l=Object.entries(items).map(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(k);paint()};$(id).append(b);return[k,b]});return()=>l.forEach(([k,b])=>b.setAttribute('aria-pressed',k==String(get())))};
 let repaint=false,seasonNote=false;
+// A season or a harvest shows on the fields, so go there in daylight.
+const showFields=()=>{seasonNote=true;sky='clear';playing=-1;Object.assign(goal,PLACES.Fields)};
 const marks=[row('sky',Object.fromEntries(Object.entries(SKIES).map(([k,v])=>[k,v.name])),()=>sky,k=>{sky=k;playing=-1;seasonNote=false}),
-  row('season',Object.fromEntries(Object.entries(SEASONS).map(([k,v])=>[k,v[0]])),()=>season,k=>{season=k;repaint=seasonNote=true}),
-  row('harvest',HARVESTS,()=>harvest,k=>{harvest=k;repaint=seasonNote=true}),
+  row('season',Object.fromEntries(Object.entries(SEASONS).map(([k,v])=>[k,v[0]])),()=>season,k=>{season=k;repaint=true;showFields()}),
+  row('harvest',HARVESTS,()=>harvest,k=>{harvest=k;if(season!='harvested')season='ripe';repaint=true;showFields()}),
   row('giant',{20:'20°: fits a dark noon of a few hours',40:'40°: as in your picture'},()=>size,k=>size=+k),
   row('go',Object.fromEntries(Object.keys(PLACES).map(k=>[k,k])),()=>Object.keys(PLACES).find(k=>goal.look?PLACES[k].look:PLACES[k].half==goal.half),k=>Object.assign(goal,PLACES[k]))];
 function paint(){marks.forEach(f=>f());const d=sky=='noon'?NOONS[variant]:SKIES[sky],h=$('note').children;
   h[0].textContent=seasonNote?SEASONS[season][0]+', '+HARVESTS[harvest].toLowerCase()+' harvest':sky=='noon'?'Dark noon: '+d.name:d.name;
-  h[1].textContent=seasonNote?SEASONS[season][1]+(harvest=='bad'||harvest=='verybad'?' Proposal: the harvest of the rules shows on the field.':''):d.note;
+  h[1].textContent=seasonNote?SEASONS[season][1]+(season=='ripe'||season=='harvested'?' The harvest changes only the fields: how full the grain stands, how much bare earth you see and how many sheaves there are.':''):d.note;
   $('vn').textContent='Dark noon '+variant+': '+NOONS[variant].name;
   try{history.replaceState(null,'','?'+new URLSearchParams({variant,sky,season,harvest,giant:size}))}catch{}}
 const turnVariant=d=>{const l=Object.keys(NOONS);variant=l[(l.indexOf(variant)+d+l.length)%l.length];sky='noon';seasonNote=false;paint()};
