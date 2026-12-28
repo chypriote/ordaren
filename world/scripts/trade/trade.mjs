@@ -7,7 +7,9 @@ import { way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { today } from '../towns/state.mjs';
 import { targets } from '../war/target.mjs';
-import { rule, war } from '../war/war.mjs';
+import { course, rule, war } from '../war/war.mjs';
+import { march, protectorOf, seatOf } from '../war/army.mjs';
+import { marchOf } from '../orders/splits.mjs';
 
 // The first years are calm.
 const CALM = 5;
@@ -153,7 +155,9 @@ function coinYear(food, luck, tell) {
   who.tired = year + 4;
   feel(food, who.name, MINT, 1);
   if (end.won) Object.assign(coin, { taken: { by: who.name, since: year, until: year + rule(aim, aim.km, own).years } });
-  tell({ what: 'a town takes the mine', land: who.name, other: MINT, who: who.ruler.id, won: end.won, dead });
+  const protector = protectorOf(MINT);
+  const guards = !protector || seatOf(protector) === MINT ? [] : (food.orders.all[protector] ? marchOf(food, MINT, protector) : march(MINT, protector));
+  tell({ what: 'a town takes the mine', armies: [...march(MINT, who.name), ...guards], km: aim.km, course: course(end), land: who.name, other: MINT, who: who.ruler.id, won: end.won, dead });
 }
 
 // Two houses that sell the same thing in two near cities. The fewer carts there are on the roads, the less there is for both of them.

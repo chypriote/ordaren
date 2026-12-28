@@ -22,9 +22,9 @@ Before the harvest, the village empties its store and eats the old grain, with t
 
 ## When the lava comes
 
-![A Vaporin sits in the steam](../pictures/drawings/vaporin.webp "left small")
+![A Zafum sits in the steam](../pictures/drawings/zafum.webp "left small")
 
-On the slopes live the [Vaporin](animals-of-the-volcanoes.md#vaporin), small jumpers in the steam. When all of them go down the hill, everybody leaves the village. Each village has a partner that must take it in. Not every partner opened the door the last time, and nobody has forgotten it.
+On the slopes live the [Zafum](animals-of-the-volcanoes.md#zafum), small jumpers in the steam. When all of them go down the hill, everybody leaves the village. Each village has a partner that must take it in. Not every partner opened the door the last time, and nobody has forgotten it.
 
 The walls are lava stone and stay behind. The roof is flat, with straw on loose beams. The beams are rare wood, so each family carries its beams away. When two people marry, both families give beams for the new house.
 
@@ -69,7 +69,7 @@ A town between the forest and the volcanoes. Warm springs keep the ground free o
 
 ### Vannot
 
-The last wells before the paved road over the black lava. The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
+Wells on the way to the black lava. The people sell water, food and a bed for the day. They tell every caravan to go on at night, when the stones are cold.
 
 ### Vorbort
 

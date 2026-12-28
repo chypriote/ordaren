@@ -38,3 +38,31 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 - **orders 20. Some orders make a league.** An ambitious leader finds at least two others, and they raise all tolls on the same day, against a lord who makes trouble for them. Bread at the Mere gets dear. Then the lords unite and go to the stronghold of this leader, or they promise to leave the roads to the orders, or the league ends in a quarrel. After a league, the orders do not trust each other. The next one seldom comes before about 40 years have passed.
 - **orders 21. A league can found a realm of the knights,** sooner when it won against the lords. The name generator makes its name on that day, from the old words of the place. It pays many soldiers, and attacks the easiest town again and again. Its towns are free again when the orders cannot agree who rules.
 - **orders 22. A strong ruler drives the knights out of the passes.** This is a ruler of two towns or more, at the Mere or in Varagne, and the passes near the own towns come first. The soldiers take a smaller toll there, and the order gets nothing. The passes are free again when the ruler dies, gives in because all orders close their roads, or cannot pay the soldiers.
+
+## The state of an order
+
+- **orders 23. An order has the same [seven stats](../towns/rules.md) as a town.** They show its knights in this year, never a type of character. The [first day](../../../wiki/numbers/stats-that-are-not-5.csv) gives them. A new order begins with much hope and loyalty, because its knights believe in the new leader. They fight as well as before, but few people know the new name.
+- **orders 24. Events move the stats:**
+
+| Stat | Goes up | Goes down |
+| --- | --- | --- |
+| Trust in neighbors | A league, and a promise that is kept | A lost war, a league that ends in a quarrel, a road that another order broke |
+| Welcome to strangers | A stranger who stays, knights of a dead order who come | A stranger who does not stay |
+| Defense | Repairs each year | An attack on the stronghold, a huge beast, years with few coins |
+| War training | Each fight | Years of peace |
+| Fame | A won war, a new or a famous sword | A lost war, a secret that comes out, a huge beast that the knights do not stop |
+| Loyalty to their leader | A won war, a duel that ends a quarrel for the seat | Two leaders, a plot, a secret that comes out, years with few coins, soldiers in place of knights |
+| Hope | A won war, a new way, a new sword | A lost war, a part that breaks away, a huge beast, years with few coins |
+
+- **orders 25. Quiet years bring the knights back,** slowly, to what is usual for this order. Hope comes back sooner. Some fame stays: people still tell about a new sword after a generation, and an order whose famous sword was dead never gets its old fame back by waiting. A year with few coins does not let hope, loyalty and walls come back. The more coins are missing, the more they fall.
+- **orders 26. The stats change what happens next.**
+
+| Stat | What it changes |
+| --- | --- |
+| Trust in neighbors | If the order joins a league |
+| Welcome to strangers | If a stranger who wants to become a knight can stay |
+| Defense | How strong the walls of its stronghold are when brothers or lords attack it |
+| War training | How well its knights fight |
+| Fame | How many young people come to become knights, and if another order dares to attack |
+| Loyalty to their leader | How long the knights hold in a battle, how soon somebody plots, and if the council takes the seat |
+| Hope | How long the knights hold in a battle, how many leave a poor order, and if the leader gives up |

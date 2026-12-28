@@ -24,7 +24,7 @@ A castle is of cut stone. It is about 60 × 50 m, with one gate and one plain wa
 
 ## Main stronghold of an order
 
-A [main stronghold](main-strongholds-of-the-orders-from-north-to-south.md) stands where a road goes through a narrow place in the highland, 26 to 132 km east of the crevices. It is a group of grey stone houses with several floors on the flank of a mountain. The rock protects their back.
+A [main stronghold](main-strongholds-of-the-orders-from-north-to-south.md) stands where a road goes through a narrow place in the highland, about 90 to 230 km east of the crevices. It is a group of grey stone houses with several floors on the flank of a mountain. The rock protects their back.
 
 - **Two gates.** At each end, a wall of 11 m closes the valley, with a gate house over the road. A heavy wooden grid hangs above each gate, and one cut rope lets it fall. The caravans stop between the two gates.
 - **Three rows of houses.** They stand above each other on the slope. The guards and the training ground are beside the road.

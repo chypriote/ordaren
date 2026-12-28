@@ -47,9 +47,9 @@ Thin and silver. It lives for one year only, so it is safe to eat. It is the fis
 
 - **Danger:** None. The other fishers are the danger.
 
-### Pozzin
+### Gupoz
 
-![A Pozzin raises its fins](../pictures/drawings/pozzin.webp "left medium")
+![A Gupoz raises its fins](../pictures/drawings/gupoz.webp "left medium")
 
 *Pool keeper · As long as a forearm · Common*
 
@@ -143,7 +143,7 @@ A round body with four broad paddles. It moves slowly above the reeds, as if it 
 
 *Mud fly · As small as a fingernail · Very many*
 
-Four hard, narrow wings and a loud sound. It is the food of many others.
+Four hard, narrow wings and a loud sound. It is the food of many others. A cloud of them opens for you and closes again behind you. A smoke pot sends it away.
 
 - **Danger:** None.
 
@@ -166,7 +166,7 @@ A pale worm with a hard ring of teeth. It eats the wood of houses and roads. A f
 
 *Stilt cleaner · Knee high · Only at the towns*
 
-It scratches the worms out of the stilts with a mouth like a scraper. Nobody owns it, and it stays for the food. People chase away the Unzavel for it. If somebody feeds it, it stops working.
+It scratches the worms out of the stilts with a mouth like a scraper. Nobody owns it, and it stays for the food. People chase away the Gancine for it. If somebody feeds it, it stops working.
 
 - **Sign:** Scratches on the stilts.
 - **What to do:** Do not feed it.
@@ -174,19 +174,19 @@ It scratches the worms out of the stilts with a mouth like a scraper. Nobody own
 > "I know that it looks hungry."
 > — a fisher from Madrel
 
-### Pendavel
+### Dosoto
 
-![A Pendavel below a roof](../pictures/drawings/pendavel.webp "right small")
+![A Dosoto below a roof](../pictures/drawings/dosoto.webp "right small")
 
 *Roof hanger · As long as a hand · Common*
 
-It hangs below houses and roads like a folded leaf. In the evening it flies out and eats the flies.
+It hangs below houses and roads like a folded leaf. In the evening it flies out and eats the flies. It does not move until your hand is near, and then it drops.
 
 - **Danger:** None.
 
-### Unzavel
+### Gancine
 
-![An Unzavel hangs from a pole](../pictures/drawings/unzavel.webp "left medium")
+![A Gancine hangs from a pole](../pictures/drawings/gancine.webp "left medium")
 
 *Drowner · 1.5 persons wide · Regular*
 
@@ -195,9 +195,9 @@ A black sail with a very long hook. It hangs animals on the stilts, and the tide
 - **Sign:** Dead animals on the stilts.
 - **What to do:** Keep the children below a roof at dusk.
 
-### Lontavel
+### Lunomb
 
-![A Lontavel touches the water](../pictures/drawings/lontavel.webp "right medium")
+![A Lunomb touches the water](../pictures/drawings/lunomb.webp "right medium")
 
 *Far sail · 4 persons wide · Rare*
 

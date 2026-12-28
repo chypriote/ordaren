@@ -5,11 +5,11 @@ subtitle: "“Last through the gate”"
 
 ![A knight of Luctarond with a sword and a toll book](../pictures/drawings/luctarond-knight.webp "beside")
 
-Luctarond has two gates, and both are busy. In the east, all the grain that comes past the volcanoes goes through [Lacaten](#lacaten). In the west, loaded caravans climb up to [Falsariva](#falsariva), because it stands lower than the other strongholds. The order is rich.
+Luctarond has two gates, and both are busy. In the east, all the grain that comes past the volcanoes goes through [Lacaten](#lacaten). In the west, loaded caravans climb up to [Falsariva](#falsariva), because it stands lower than Torlamp. The order is rich.
 
 | At a glance | |
 | --- | --- |
-| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) and [Colsass](#colsass) in the east |
+| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) in the east |
 | Roads today | Orshon, Pashon Shon and Ladrashon |
 | Arms | A green key on sand |
 | Known for | The toll book |
@@ -33,7 +33,7 @@ The shield shows a green key on the color of sand. Above the helmet stands a tow
 
 ## The sword of Galbren
 
-The order keeps Dongreval, the sword of Galbren, one of the [five heroes](history.md#the-five-heroes). People say that it lives and that it is as heavy as a hill. Another order, [Galbrond](galbrond.md), has the name of the hero and wants the sword back.
+The order keeps Dongreval, the sword of Galbren, one of the [five heroes](history.md#the-five-heroes). It is a sword of water, although its name says that it is as heavy as a hill. People say that it lives. Another order, [Galbrond](galbrond.md), has the name of the hero and wants the sword back.
 
 ## The sister order
 
@@ -53,7 +53,7 @@ The richest gate of the world: a chain, a table, a book, and a line of loads dow
 
 ### Colsass
 
-A small stronghold with wells, where the paved road comes out of the black lava. The knights guard the water, and the people keep inns.
+A guard house where the paved road goes into the black lava. The knights guard the road. Caravans rest here and wait for the cool stones.
 
 ### The guard house at the edge
 

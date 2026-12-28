@@ -43,11 +43,15 @@ Sarshon follows the river Sarn down into the dark. At the first lake, travellers
 
 ### Dobeve
 
-The main stronghold, on a hill above a narrow valley. The land around it is high and cold, and this valley makes an easy way through. The river goes into the crevices here. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
+The main stronghold, on a hill above a narrow valley. The land around it is high and cold, and this valley makes an easy way through. A side river meets it here, and then it goes on to the crevices. The miners bring their stones here, and somebody weighs them inside the walls. The miners wait outside.
 
 ### Cambarca
 
 An outpost at the first lake, deep in the crevices. A few raft people and guards live here. You climb down, and a raft waits.
+
+### Zafred
+
+A guard house east of the black lava, on the road from [Zommar](neresol.md#zommar). Caravans rest here before they cross to Picendre.
 
 ### Picendre
 

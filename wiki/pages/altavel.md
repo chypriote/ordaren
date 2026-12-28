@@ -13,9 +13,9 @@ aliases: ["Altavel"]
 
 ![Altavel](../pictures/15-animals/altavel.jpg)
 
-*Sail · 8 persons wide · Only a few.* `H8`. The largest ordinary flyer. It attacks the [Ossavel](ossavel.md) from above and takes its prey in the air. Name: alto, high.
+*Sail · 8 persons wide · Only a few.* `H8`. The largest ordinary flyer. It attacks the [Spacos](spacos.md) from above and takes its prey in the air. Name: alto, high.
 
-- **Eats:** Ossavel, [Triocco](triocco.md).
+- **Eats:** Spacos, [Triocco](triocco.md).
 - **Eaten by:** Nothing.
 - **What limits it:** It has one young in about ten years, only on the highest peaks. It eats once in about ten days and glides without effort.
 - **Sign:** A shadow that does not move with the clouds.

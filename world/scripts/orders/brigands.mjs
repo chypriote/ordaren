@@ -9,6 +9,7 @@ import { age, isAlive, newPerson } from '../people/people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { today } from '../towns/state.mjs';
 import { dies, flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
+import { marchOf } from './splits.mjs';
 
 const MARCH = rate('Army on the march');
 const places = firstDay('places');
@@ -27,6 +28,7 @@ const HUNTED = 0.045, MANY_RAIDS = 3.5, FAR_FOR_A_HUNT = 1500, KEEPS_IT = 0.3;
 
 // Brigands have no rafts.
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
+const bandMarch = (nest, to) => [{ who: nest.name, from: nest.place, to }];
 
 // Somebody who escaped from a judge can lead them.
 const FAR_FROM_HOME = 2500, OLD = 55;
@@ -62,7 +64,7 @@ function robs(food, nest, luck, tell) {
   land.store -= tons;
   // People ask what a lord is for.
   if (won) land.obeys = Math.max(1, land.obeys - 0.2);
-  tell({ what: 'brigands rob villages', land: land.name, place: nest.place, who: nest.who, won, tons, dead: ours + theirs, raids: nest.raids });
+  tell({ what: 'brigands rob villages', armies: bandMarch(nest, land.name), land: land.name, place: nest.place, who: nest.who, won, tons, dead: ours + theirs, raids: nest.raids });
 }
 
 // The chief wants to be a lord. Who wins, takes the seat, and the stronghold is empty again.
@@ -89,7 +91,7 @@ function invades(food, nest, luck, tell) {
   land.people -= theirs;
   const seat = seatOfTown(folk, land.name);
   const before = folk.all[seat.holder];
-  const about = { what: 'brigands attack a town', land: land.name, place: nest.place, who: chief.id, before: before.id, won, opens, dead: ours + theirs };
+  const about = { what: 'brigands attack a town', armies: bandMarch(nest, land.name), land: land.name, place: nest.place, who: chief.id, before: before.id, won, opens, dead: ours + theirs };
   if (!won) {
     if (fight.sides[0].fallen.length || !luck.happens(0.5)) dies(folk, chief, 'a battle');
     nest.many *= 0.5;
@@ -116,12 +118,13 @@ function hunted(food, nest, luck, tell) {
   const near = (one) => less(far(one), FAR_FOR_A_HUNT, 8);
   const [order] = Object.values(food.orders.all).sort((one, two) => two.knights * near(two) - one.knights * near(one));
   if (!order || !luck.happens(near(order))) return false;
+  const armies = marchOf(food, nest.place, order.name);
   const { won, dead } = fights(food, side(food, order.name, { share: 0.5, km: far(order) }), band(food, nest, { walls: 5 }), luck);
   nest.many -= dead[nest.name];
   const keeps = won && luck.happens(KEEPS_IT);
   if (keeps) order.posts.push(nest.place);
   if (won && isAlive(food.folk.all[nest.who])) dies(food.folk, food.folk.all[nest.who], 'a battle');
-  tell({ what: 'an order hunts brigands', land: order.name, place: nest.place, won, keeps, dead: dead[order.name] + dead[nest.name], years: food.year - nest.since });
+  tell({ what: 'an order hunts brigands', armies, land: order.name, place: nest.place, won, keeps, dead: dead[order.name] + dead[nest.name], years: food.year - nest.since });
   return won;
 }
 

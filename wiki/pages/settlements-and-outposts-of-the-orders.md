@@ -16,3 +16,5 @@ aliases: ["Settlements and outposts of the orders"]
 - [Salpian](salpian.md): Settlement of Belisond
 - [Rocaud](rocaud.md): Outpost of Luctarond in the crevices
 - [Cambarca](cambarca.md): Outpost of Galbrond at the first rift lake
+- [Colsass](colsass.md): Guard house of Luctarond
+- [Zafred](zafred.md): Guard house of Galbrond

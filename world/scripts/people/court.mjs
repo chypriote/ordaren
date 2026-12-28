@@ -2,6 +2,7 @@
 // The kinds come from the family "Rulers and heirs" in events.md.
 import { placeName, withChance } from '../../../names/names.mjs';
 import { age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { wrongs } from './heart.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies, election, flees, follow, heirs, sit, WEAK_YEARS } from './seats.mjs';
@@ -57,6 +58,7 @@ const reveal = {
       }
       return tell({ ...about, falls, next: seat.holder });
     }
+    if (folk.all[secret.of]) wrongs(folk, one, folk.all[secret.of]);
     const seat = byTown(folk, secret.land);
     const falls = seat?.holder === one.id && luck.happens(0.6);
     tell({ ...about, falls, quarrel: secret.blamed && [secret.land, secret.blamed, -2], mood: [secret.land, falls ? 0 : -2] });
@@ -100,7 +102,7 @@ function murders(folk, luck, tell, quarrel) {
     const blamed = enemy && luck.happens(more(enemy[1], AN_ENEMY, 8)) ? enemy[0] : null;
     dies(folk, holder, 'murder');
     change(folk, one, 'loyalty', -1, 'Killed for the seat');
-    folk.secrets.push({ what: 'murder', who: one.id, land: seat.land, since: folk.year, victim: holder.name, blamed });
+    folk.secrets.push({ what: 'murder', who: one.id, land: seat.land, since: folk.year, victim: holder.name, of: holder.id, blamed });
     tell({ what: 'a murder', land: seat.land, title: seat.title, before: holder.id, who: one.id, blamed, quarrel: blamed && [seat.land, blamed, 2] });
     follow(folk, seat, luck, tell);
   }
@@ -192,7 +194,9 @@ function youngerChildren(folk, luck, tell) {
   if (none.length < 2 || !luck.happens(GO * none.length * more(none.length, TOGETHER, 8))) return;
   const group = [...none].sort((one, two) => two.courage + two.ambition - one.courage - one.ambition).slice(0, 6);
   const [leader, ...others] = group;
-  const about = { what: 'younger children take land', land: leader.group, who: leader.id, from: [...new Set(group.map((one) => one.group))], many: group.length };
+  // A house that is not a town starts where its lord lives.
+  const armies = [...new Set(group.map((one) => one.group))].map((town) => ({ who: town, from: folk.seats.find(({ land }) => land === town).place, to: NEAR_THE_NEW_LAND }));
+  const about = { what: 'younger children take land', armies, land: leader.group, who: leader.id, from: [...new Set(group.map((one) => one.group))], many: group.length };
   if (!luck.happens(0.05 * (leader.courage + leader.cleverness))) {
     for (const one of group) if (luck.happens(0.7)) dies(folk, one, 'a battle');
     return tell({ ...about, won: false });

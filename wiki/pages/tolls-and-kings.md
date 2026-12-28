@@ -90,7 +90,7 @@ Most of the first names are forgotten. These are the names that farmers and cara
 
 *1,600 years ago · knight orders*
 
-When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. [Luctarond](luctarond.md) opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at [Falsariva](falsariva.md), 770 m lower than [Torlamp](torlamp.md). In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
+When Estevarre was gone, the orders opened their roads again. The cities of the west needed metal, and they paid with grain, so many heavy caravans came to Secorshon at the same time. [Luctarond](luctarond.md) opened a lower way up. It leaves Secorshon in the middle of the crevices and ends at [Falsariva](falsariva.md), 1,300 m lower than [Torlamp](torlamp.md). In Torlamp, people called it “ladra calsone”, the thief road, because it stole their caravans.
 
 ## The families keep their keys
 
@@ -136,7 +136,7 @@ About 1,100 years ago, the new mines and their camps needed wood, and the cutter
 
 *1,000 years ago · knight orders*
 
-The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 370 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
+The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 450 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
 
 The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [Olmiri](olmiri.md), who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Nagare became Nagaro. The name of Nagarast did not change, because it never had the last letter of the hero.
 

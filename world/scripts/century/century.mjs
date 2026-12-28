@@ -76,6 +76,28 @@ const PEOPLE = {
   'the bearers duel': (one) => one.dead.length > 0 && `${one.names.before}, who led ${one.land}, is dead. The best knights duel for the seat, and one of them dies. ${one.names.who} leads the order now.`,
   'an election': (one) => one.close && one.again === false && `${one.names.who} becomes the mayor of ${one.land}, with only a few more votes.`,
 };
+const YEARS_AGO = (years) => (years > 1 ? `${years} years ago` : 'a year ago');
+const HEART = {
+  'love against the family': (one) => `${from(one.names.who, one.land)} and ${from(one.names.with, one.other)} love each other, against the old quarrel of the two families. ${{
+    marry: `${one.names.holds} lets them marry, and the quarrel becomes smaller.`,
+    'run away': 'In one night, both are gone. They live in Mirova without a name, and each family blames the other one.',
+    apart: `${one.names.holds} finds the letters and takes them apart. They never forget it.`,
+  }[one.end]}`,
+  'a marriage ends': (one) => (one.why === 'no child'
+    ? `After many years without a child, ${one.names.with}, who rules ${one.land}, sends ${one.names.who} home to ${one.other}. The family there does not forget it.`
+    : `${one.land} and ${one.other} hate each other again. ${one.names.who}, who came from ${one.other} for the marriage with ${one.names.with}, goes home, and the children stay.`),
+  'two rulers become friends': (one) => `${from(one.names.who, one.land)} and ${from(one.names.with, one.other)} become friends. They visit each other each year, and their towns help each other sooner now.`,
+  'two houses promise their children': (one) => `${one.land} and ${one.other} are tired of their quarrel. They promise that ${one.names.who} and ${one.names.with}, who are still children, will marry.`,
+  'a promise is broken': (one) => `${from(one.names.who, one.land)} should marry ${from(one.names.with, one.other)}, as the families promised ${YEARS_AGO(one.years)}. But ${one.names.holds} has a better offer and breaks the promise. ${one.other} hates ${one.land} more than before.`,
+  'a child of the dead': (one) => `${one.names.who} is still a child, and ${one.names.holds}, who killed ${one.of}, rules ${one.land}. ${one.stays ? `${one.names.holds} takes the child into the own house.` : `${one.names.holds} sends the child away. ${one.names.who} grows up in Mirova and hears one sentence each day: that is our house.`}`,
+  revenge: (one) => `${from(one.names.holds, one.land)} killed ${one.of} ${YEARS_AGO(one.years)}. ${one.names.who}, who never forgot it, ${one.open ? 'asks for a duel' : 'comes at night'}. ${{
+    kills: `${one.names.holds} dies.${one.deaths > 2 ? ' The children of both families have hated each other since they were small.' : ''}`,
+    dies: `But ${one.names.who} dies there.`,
+    caught: `The guards are awake, and ${one.names.who} escapes to Mirova.`,
+  }[one.end]}`,
+  'a ruler wants revenge': (one) => `${one.names.who} rules ${one.other}, and has not forgotten that ${from(one.names.holds, one.land)} killed ${one.of}. ${one.other} starts to count its fighters.`,
+  'somebody forgives': (one) => `${from(one.names.holds, one.land)} killed ${one.of} ${YEARS_AGO(one.years)}. ${one.names.who}${one.soft ? ', who grew up in this house,' : ''} comes to the hall and says in front of everybody: it ends with me.`,
+};
 // "Luctarond takes a guard house on Ducashon"
 const onRoad = ({ road, house }) => (house ? 'the guard house where Sarshon and Pashon Shon meet' : road);
 // Small fights at the guard houses happen all the time. The chronicle tells only of the busy roads.
@@ -147,7 +169,7 @@ const MAGIC = {
   'an apprentice tells': (one) => `${one.names.who}, an apprentice of the druids in ${one.other}, tells ${one.love ? 'the child of a smith in Tagnova, out of love,' : 'a stranger'} how a great sword is made. ${one.land} hears about it. After 300 years, an order knows whom to ask.`,
   'a new great sword': (one) => (one.asks
     ? `${one.names.holds} of ${one.land} goes to ${one.other} without a weapon, and asks for the wood of the old tree that dies. ${one.works ? `The druids close it around a white stone. ${one.names.who} carries the first new great sword in 3,600 years.` : 'The druids try it, but the tree is too weak.'}`
-    : `Knights of ${one.land} cut the sacred tree of ${one.other}. ${one.works ? `A druid closes the wood around a white stone, with a knife at the throat. ${one.names.who} carries the first new great sword in 3,600 years.` : 'The druid does not help them and dies, and the tree gave its life for nothing.'} The Olmiri close the forest, and the Mere gets no beams.`),
+    : `Knights of ${one.land} cut the sacred tree of ${one.other}. ${one.works ? `A druid closes the wood around a white stone, with a knife at the throat. ${one.names.who} carries the first new great sword in 3,600 years.` : 'The druid does not help them and dies, and the tree gave its life for nothing.'}`),
   'the hunt for the druids': (one) => (one.makes ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, and gets a new great sword.` : one.caught ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, who dies and says nothing.` : `Knights of ${one.land} go into the forest to catch a druid of ${one.other}. Few of them come out.`),
   'the schools break': (one) => `${one.names.who}, a priest from ${one.land}, says aloud what the secret circle hid from the other schools, and dies for it. The five branches meet in five towns, each one keeps a part of the books, and each order takes a side.`,
   'an order collects white stones': (one) => `${one.names.who} of ${one.land} wants a new great sword, and believes that only the number of white stones is missing. The order pays each digger for them, and the cellar gets full.`,
@@ -204,6 +226,7 @@ const FAITH = {
 };
 const MADE = { 'a bridge': 'People cross the water on it for nothing', 'a song': 'Everybody knows it, and nobody can sing it without tears', 'a bell': 'People hear it a day away', 'a painted wall': 'People walk for weeks to see it', 'a lamp for the harbour': 'No raft is lost there anymore' };
 const NEW_WAY = {
+  'knights without affinity': (one) => `${one.names.who}, who leads ${one.land}, gives armor and the name of a knight to the best soldiers. They wake no sword, but the order is rich and needs knights for its towns.`,
   'the children divide the land': (one) => `The children of ${one.names.who} of ${one.land} do not fight. Each one gets one town.`,
   'the village chooses its leader': (one) => `The mill families near ${one.land} took their full part in the hunger. Now the villages choose their own leaders.`,
   elections: (one) => `The families with the offices are gone from ${one.land}. The city elects who keeps the gate, the scales, the water and the grain.`,
@@ -215,13 +238,13 @@ const NEW_WAY = {
   'people learn to read': (one) => `A trader in ${one.land} teaches everybody to read who brings a lamp.`,
   'rich traders have a family name': (one) => `The rich traders of ${one.land} give themselves family names, as if they were nobles.`,
 };
-const EVERYWHERE = { 'the children divide the land': 'most lords divide their land among their children', 'the village chooses its leader': 'most villages choose their leader', elections: 'most cities elect their offices', 'one family keeps the seat': 'the seat of most cities stays in one family', 'the nobles own the fields': 'most fields belong to nobles', 'armies that fight all year': 'most rulers pay an army all year', 'long spears in close rows': 'most farmers fight with long spears', 'siege towers': 'most armies bring siege towers', 'people learn to read': 'many people in the towns can read', 'rich traders have a family name': 'all rich traders have a family name' };
+const EVERYWHERE = { 'knights without affinity': 'most orders make knights without affinity', 'the children divide the land': 'most lords divide their land among their children', 'the village chooses its leader': 'most villages choose their leader', elections: 'most cities elect their offices', 'one family keeps the seat': 'the seat of most cities stays in one family', 'the nobles own the fields': 'most fields belong to nobles', 'armies that fight all year': 'most rulers pay an army all year', 'long spears in close rows': 'most farmers fight with long spears', 'siege towers': 'most armies bring siege towers', 'people learn to read': 'many people in the towns can read', 'rich traders have a family name': 'all rich traders have a family name' };
 // Rule: century 4.
 const CHANGES = {
   'a new custom': (one) => NEW_WAY[one.custom]({ ...one, names: { who: one.names.who.replace(` of ${one.land}`, '') } }),
   'a school of letters burns': (one) => `A trader in ${one.land} teaches people to read. One night the house burns. A priest is seen in the street, and nobody asks why.`,
-  'most towns have the new custom': (one) => `What began in ${one.land} is normal now: ${WHERE[one.region]}, ${EVERYWHERE[one.custom]}.`,
-  'the old custom comes back': (one) => `${one.land} was the last town where ${EVERYWHERE[one.custom].replace(/^(most|all|many) /, '')}. The old way is back.`,
+  'most towns have the new custom': (one) => `What began in ${one.land} is normal now: ${WHERE[one.region] ?? `in ${one.region}`}, ${EVERYWHERE[one.custom]}.`,
+  'the old custom comes back': (one) => one.custom === 'knights without affinity' ? `${one.land} was the last order that made knights without affinity. Now no order makes new ones.` : `${one.land} was the last town where ${EVERYWHERE[one.custom].replace(/^(most|all|many) /, '')}. The old way is back.`,
   'a revolt in the crevices': (one) => `The Sorenai slaves in the crevices rise. ${round(one.dead)} die. ${one.falls ? 'The guards win, and the hunt for new slaves goes on.' : 'The others walk south, and nobody hunts Sorenai anymore. Soon the fields of Varagne miss the strong stones that only they find.'}`,
   'an order closes its road to slave caravans': (one) => `${one.names.who} of ${one.land} lets no slave caravan pass anymore. The hunters find no other way, and the hunt for the Sorenai ends.`,
   'the slave hunts come back': (one) => `The fields of Varagne are hungry. After ${one.years} years, hunters go south again to catch Sorenai.`,
@@ -264,10 +287,72 @@ const TRADE = {
   'a house is ruined': (one) => `After ${one.years} years, ${from(one.names.loser, one.other)} has no coins left. ${from(one.names.who, one.land)} sells all the ${one.goods} now.`,
   'two houses are ruined': (one) => `After ${one.years} years, the store houses of ${from(one.names.who, one.land)} and ${from(one.names.with, one.other)} are both empty. ${from(one.names.next, one.from)} buys them for little, and sells all the ${one.goods} now. Many people in the two cities have no work.`,
 };
-export const TELLS = { ...TRADE, ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
+const CLANS = {
+  'a hungry winter': (one) => one.dead > 100 && `The summer was cold in Medrenne, and the clans find too little game in the winter${one.clans.length ? `, most of all the ${list(one.clans)}` : ''}. They divide equally what they have. About ${round(one.dead)} people die, and more leave for Fierpel and the towns in the south.`,
+  'two clans fight for a field': (one) => `${one.hungry ? `The stores of the ${one.land} are empty. They` : `The ${one.land}`} go to the field of the ${one.other} with weapons. ${one.won ? `They win, and take a part of it.` : `They lose, and the ${one.other} take a part of their own field.`} ${round(one.dead)} people die for it.`,
+  'a clan robs a town': (one) => `In a hungry winter, ${one.names.who} leads the ${one.land} down to ${one.other}. ${one.won ? 'They rob the stores at night, and are gone in the morning.' : 'The guards wait for them, and they go home with nothing.'}`,
+  'two clans share a field': (one) => `Since ${one.names.who} and ${one.names.with} are married, the ${one.land} and the ${one.other} sow the wide field together. It has two names now. The other clans fear the two.`,
+  'a wedding with knives': (one) => `At the wedding of ${one.names.who} and ${one.names.with}, somebody of the ${one.land} or the ${one.other} brings a knife. ${one.names.before}, who leads one of the two clans, dies with about ${round(one.dead)} others. The hate is larger than before.`,
+  'a clan leaves its land': (one) => `After several hungry winters, the ${one.land} leave their land. ${one.other === 'Fierpel' ? 'They go to Fierpel, which the clans call a place for the weak' : `The ${one.other} take them in, and after one winter they are one clan`}.${one.field ? ` The ${one.field} sow their field now.` : ''}`,
+  'a whole people walks': (one) => `Hunger has stayed in Medrenne for years. ${one.names.who} leads ${round(one.went)} people of all clans to the south, to ${one.land}. ${{
+    serves: `${one.names.before} gives them land, and they serve there. In ${one.land}, people speak in two ways now.`,
+    takes: `They take the town. ${one.names.before} flees, and ${one.names.who} rules there. In ${one.land}, people speak in two ways now.`,
+    loses: `They lose the battle in front of the walls. Many of them die before the others are home.`,
+    dies: `The gates stay closed, and many of them die before the others are home.`,
+  }[one.how]}`,
+  'the clans stand together': (one) => `${one.other} has held ${one.land} for ${one.years > 1 ? `${one.years} years` : 'a year'}, and wants a part of each hunt. For the first time in many years, the clans of Medrenne fight on one side, and the ${one.lead} lead them. ${one.won ? `The guards leave, and ${one.land} is free.` : 'The guards win, and the clans go home.'}`,
+  'empty tanks': (one) => `Too little water comes to the Dry Sea. ${{ 'the ice': 'The summer was cold, and the ice in the south did not melt.', 'the wells': 'After some cold summers, the wells are low.', 'too many people': 'The clans have more people than their water can carry.' }[one.why]}${one.dead < 100 ? '' : ` About ${round(one.dead)} Sorenai die.`}`,
+  'a clan shares its water': (one) => `The tank of the ${one.other} is empty. The ${one.land} carry water to them${one.names.who ? `, because ${one.names.who}, their keeper, says that nobody owns the ice` : ''}.`,
+  'two clans fight for water': (one) => `${one.thirsty ? `The ${one.land} have no water left, and` : `The ${one.land}`} fight against the ${one.other} for the places where the mist comes and for a field. ${one.won ? 'They win some of them.' : 'They lose some of their own.'} Nobody touches a well.`,
+  'a clan walks to Mirova': (one) => `${one.land === 'A clan' ? 'A clan of the Dry Sea' : `The ${one.land}`} can wait no longer for water, and walk to Mirova. ${one.won ? `They take a well from the ${one.other}, and stay at the last water of their sea.` : `The ${one.other} guard their well, and the clan walks back into the salt.`}${one.dead < 10 ? '' : ` ${round(one.dead)} of them die.`}`,
+  'all clans come out': (one) => `The tanks are empty in all of the Dry Sea. The clans count how many they are, and come out together. ${round(one.came)} fighters of the Sorenai stand at Mirova${one.names.who ? `, and ${one.names.who} leads them` : ''}. ${one.won ? 'They hold the shore. The north knows now how many they are, and few hunters dare to go south.' : 'The companies, the hunters and Timpoz win. The clans have lost their secret for nothing, and more hunters go south.'}`,
+  'hunters find a hidden place': (one) => `A slave hunter follows salt that is too clean, and finds the hidden wells of the ${one.land}. ${one.won ? 'The clan fights. No hunter comes home.' : one.fights ? `The clan fights and loses. The hunters take ${one.taken < 10 ? 'some' : `about ${round(one.taken)}`} people.` : `The clan leaves in the night. ${one.dead < 10 ? 'Some' : `About ${round(one.dead)}`} die on the way to other water.`}`,
+  'one clan sells another': (one) => `Slave hunters have the children of the ${one.land} in their cages. ${one.names.who ?? 'The keeper of the clan'} shows them the way to the ${one.other}, and they take about ${round(one.taken)} people there. ${one.kept ? 'The children come home.' : 'The children do not come home.'} No clan speaks with the ${one.land} anymore, and soon nobody will say this name.`,
+  'a clan dies': (one) => `Nobody of the ${one.land} is left. ${one.outcast ? 'There is no silent year for them.' : 'All clans of the Sorenai stop their fights for one silent year. The keepers carry the last water of the tank to Nemuriz, and close it with salt.'}`,
+  'a dead clan returns': (one) => `Among the slaves who come home to the Dry Sea is ${one.names.who}, with an old ring${one.first ? ' that the family hid in the mines' : ''}. It is the ring of the Oruneshi, whom everybody thought dead. ${round(one.people)} people without a clan take this name, and ask for its old land. ${one.gets ? 'The other clans give it back.' : 'The other clans say no, and they stay at Mirova.'}`,
+};
+const VILLAGES = {
+  'hunger in the free villages': (one) => one.dead > 100 && `The harvest is bad, and the free villages ${one.near.length > 1 ? 'around the Mere' : `near ${one.land}`} have no lord who sends grain. ${round(one.dead)} people die there.`,
+  'free villages swear to a lord': (one) => `The free villages near ${one.land} have eaten their stores. ${one.names.who} of ${one.land} has grain and a good name, and ${villagesOf(one)} give an oath for bread.`,
+  'a lord takes free villages': (one) => `${one.names.who} of ${one.land} sends guards to ${villagesOf(one)} that have no lord. Now they have one. Nobody asked them.`,
+  'free villages fight a lord': (one) => `${one.names.who} of ${one.land} wants the free villages in the neighborhood. ${one.names.with}, a farmer, calls all of them together. ${one.won ? 'They beat the guards, and stay free. For a generation, no lord tries it again.' : `They lose, and ${villagesOf(one)} get a lord.`} About ${round(one.dead)} people die.`,
+  'villages leave a lord': (one) => `Far from ${one.land}, ${villagesOf(one)} stop to pay ${one.names.who}, whom nobody loves there. No guard comes, and they are free.`,
+  'bandits rob free villages': (one) => `Bandits rob the free villages near ${one.land}, where no lord has guards.${one.villages ? ` After this, some of them give their oath to ${one.names.who} of ${one.land} for protection.` : ''}`,
+};
+const villagesOf = ({ villages }) => (villages > 1 ? 'some villages' : 'one village');
+const FOREST = {
+  'the young leave a grove': (one) => `So many young Olmiri of ${one.land} have gone to ${one.other}, where there is music, that some houses on the tree are empty. ${one.shares ? `${one.names.who}, the main Tassur, takes a child from outside as an apprentice, for the first time. More of the young stay now.` : `${one.names.who}, the main Tassur, says that the tree has its rules. The grove becomes smaller each year.`}`,
+  'a grove fights the cutters': (one) => `The wood cutters of ${one.other} come too near to ${one.land}, with guards of ${one.names.with}. ${one.names.who ? `${one.names.who} leads the bows of the grove.` : 'The grove takes its bows.'} ${one.won ? 'The cutters flee and leave their axes.' : 'The grove loses, and more trees fall.'} About ${round(one.dead)} people die.`,
+  'the cutters go to another edge': (one) => `${one.names.who} sends the wood cutters of ${one.land} to another edge of the great forest. ${one.other} hears no axe now. ${one.to} will hear them soon.`,
+  'the forest closes': (one) => `${one.tree ? `Somebody has cut down the sacred tree of ${one.land}. No grove waits for the next gathering: they` : `At the gathering, the Tassur speak about ${one.land}, where the cutters of ${one.other} stand near the houses, and`} close the great forest. Roots grow over the paths, and arrows wait behind them. No beam comes to the Mere anymore.`,
+  'a war at the edge of the forest': (one) => `The great forest is closed, and beams are too dear. ${one.names.who} of ${one.land} leads fighters to the edge near ${one.other}. The bows of all groves wait there. ${one.won ? 'The lord wins, and the axes come back.' : 'The fighters die between trees where they see nobody, and the forest stays closed.'} About ${round(one.dead)} people are dead.`,
+  'the forest opens': (one) => `${one.names.who} of ${one.land} goes to the Tassur without guards, and swears where nobody will cut. After ${one.years > 1 ? `${one.years} years` : 'one year'}, the great forest is open again.`,
+  'a town goes ashore': (one) => `New stilts for ${one.land} cost too much, and floors sink into the mud. ${round(one.went)} people go ashore to ${one.other}. ${one.gives ? `${one.names.who} gives them land, and takes an oath.` : `${one.names.who} does not want them, so they take the land.`} A row of stilts without houses stays in the water.`,
+  'the last roots': (one) => `Around ${one.land} and ${one.other}, people have burned most of the old roots. The two duchies hate each other more for each wood that still has some.`,
+  'a duke holds the last roots': (one) => `After the war, ${one.names.who} of ${one.land} holds the last woods with roots for charcoal. The smiths of ${one.other} must buy it from the enemy.`,
+};
+const CROWDS = {
+  'a crowd without weapons': (one) => `The hungry people of ${one.land} stand before the gate without weapons. ${one.how === 'gives in' ? 'The guards see their mothers, and put down their spears. The ruler gives in.' : `The guards strike, and ${round(one.dead)} people die. Everything after this day is harder.`}`,
+  'the villages follow': (one) => `The towns near ${one.land} hear of the rising. ${list(one.towns)} ${one.towns.length > 1 ? 'rise' : 'rises'} too.`,
+  'a dead leader': (one) => `In ${one.land}, people sing a forbidden song about the leaders who hanged ${one.years > 1 ? `${one.years} years` : 'a year'} ago, and rise again.`,
+  'the new rulers become hard': (one) => `${one.names.who} came to power in ${one.land} by a rising, and now fears the next one. The guards become as hard as before.`,
+  'somebody is blamed': (one) => `After ${one.why}, the people of ${one.land} blame those from ${one.other}. ${one.leave ? `They drive about ${round(one.many)} of them out.` : `They kill about ${round(one.many)} of them.`}`,
+};
+const AFTER = {
+  'a held town rises': (one) => `The army of ${one.other} is away, and ${one.land} rises against its guards. ${one.free ? `${one.land} is free.` : `The guards of ${one.other} come back in time, and ${round(one.dead)} people die.`}`,
+  'a small quarrel': (one) => `A small quarrel about ${one.land} brings its protector ${one.to} into a war with ${one.other}. Nobody wanted this war.`,
+  'a helper stays': (one) => `${one.names.who} comes with fighters to protect ${one.land} against bandits, and does not leave. ${one.other} holds the keys of the gate now.`,
+  'a peace with one hard sentence': (one) => `${one.land} and ${one.other} are too tired to talk about the worst point. They sign a paper that each side reads differently.`,
+  'the old peace is read again': (one) => `The children in ${one.land} and ${one.other} read the old peace again after ${one.years} years, and fight for one sentence.`,
+  'the peace comes too late': (one) => `The rulers of ${one.land} and ${one.other} agree on a peace, but the letter arrives after the battle. ${round(one.dead)} people die in a war that is already over. Each side says that the other one had the letter.`,
+  'a lie sets two towns against each other': (one) => `${one.names.who} fears a larger neighbor, and tells a lie about ${one.to} in ${one.other}. Now ${one.other} and ${one.to} are enemies.`,
+  'a lie comes out': (one) => `After ${one.years > 1 ? `${one.years} years` : 'a year'}, ${one.other} and ${one.to} learn that ${one.land} lied to them. They make peace, and both hate ${one.land}.`,
+  'a gate opens from inside': (one) => `In ${one.land}, ${one.names.who} opens a gate at night for ${one.other}, ${one.why === 'hate' ? 'out of hate for the ruler' : 'out of love for people outside'}.`,
+};
+export const TELLS = { ...CROWDS, ...AFTER, ...CLANS, ...VILLAGES, ...FOREST, ...TRADE, ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...HEART, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10 };
+const SELDOM = { 'two rulers become friends': 15, 'two houses promise their children': 10, 'a child of the dead': 12, 'hunger in the free villages': 20, 'free villages swear to a lord': 25, 'a lord takes free villages': 20, 'villages leave a lord': 20, 'bandits rob free villages': 30, 'a grove fights the cutters': 15, 'the cutters go to another edge': 20, 'a town goes ashore': 15, 'a hungry winter': 30, 'two clans fight for a field': 30, 'a clan robs a town': 40, 'empty tanks': 30, 'a clan shares its water': 60, 'two clans fight for water': 40, 'hunters find a hidden place': 25, 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10, 'a held town rises': 12, 'a small quarrel': 15, 'a helper stays': 10, 'a peace with one hard sentence': 15, 'the peace comes too late': 20, 'a lie sets two towns against each other': 15, 'a gate opens from inside': 10, 'a crowd without weapons': 8, 'the villages follow': 10, 'a dead leader': 15, 'the new rulers become hard': 15, 'somebody is blamed': 20 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 // A ruler whom nobody buys back can return years later, so the reader must know it.
 const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');

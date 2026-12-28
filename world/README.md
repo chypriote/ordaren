@@ -10,7 +10,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | [Kinds of events](events.md) | The 118 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
 | [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
-| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, each with a page that shows it |
+| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
 
 The living world also reads two other places:
 
@@ -27,12 +27,16 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Food](scripts/food/rules.md) | Harvests, stones, trade with grain, and hunger |
 | [War](scripts/war/rules.md) | Who attacks whom, battles, duels, training and sieges |
 | [Trade](scripts/trade/rules.md) | Who makes the price of the grain, what a thin coin does, and how trading houses ruin each other |
+| [Clans](scripts/clans/rules.md) | How the clans of Medrenne and the Dry Sea eat, drink, fight, walk away, die and return |
+| [Forest](scripts/forest/rules.md) | How the groves of the Olmiri live, how near the wood cutters come, and what a beam costs |
+| [Villages](scripts/villages/rules.md) | How the villages around the Mere live that have no lord |
 | [Realms](scripts/realms/rules.md) | How a ruler unites towns, takes a crown and loses it |
 | [Orders](scripts/orders/rules.md) | Tolls, roads, brigands, and how an order begins, breaks and ends |
 | [Magic](scripts/magic/rules.md) | Wizards, schools, great swords and huge beasts |
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
 | [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
 | [Towns](scripts/towns/rules.md) | What a town looks like when it changes, how its people are today, and how a judge decides |
+| [Days](scripts/days/rules.md) | When each event happens, and how armies, caravans and messengers go on the roads |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
 **No rule lives without a script.** Each rule has a number, such as `war 3`. Above the function that does it stands `// Rule: war 3.`, and the name of its test begins with `war 3:`. So a failed test says which rule the scripts break.
@@ -42,7 +46,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node --test "world/scripts/**/*.test.mjs"     all tests, in about five minutes
+node --test "world/scripts/**/*.test.mjs"     all tests, in about ten minutes
 node --test world/scripts/war/war.test.mjs    the tests of one subject
 ```
 
@@ -54,13 +58,20 @@ Each script decides one thing.
 | --- | --- |
 | `people/generations.mjs` | Who of the people with a name dies, marries and has children, and how life changes them |
 | `people/seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
+| `people/heart.mjs` | What people do for love, friendship and hate: lovers of two enemy families, the end of a marriage, friends, promised children, revenge and forgiving |
 | `people/court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people/people.mjs` | Who the people with a name are on the first day, and who a new person is |
 | `food/harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
+| `food/village.mjs` | What a village of each kind has on the first day |
 | `food/mines.mjs` | How many stones the crevices give, and how many a field needs |
 | `food/food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger |
 | `food/hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
 | `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and which trading houses ruin each other |
+| `clans/medrenne.mjs` | If the clans of Medrenne have enough food, who fights for a field, who marries, who walks away, and when they stand together against a lord |
+| `clans/drysea.mjs` | How much water each clan of the Dry Sea has, who shares it, who fights or walks for it, whom the slave hunters find, and which clan dies or returns |
+| `clans/band.mjs` | How many fighters a clan has, and who falls in a fight |
+| `forest/forest.mjs` | How near the cutters come to a grove, when the Olmiri fight or close the forest, what a beam costs, which town on stilts goes ashore, how long the old roots last, and if the young stay |
+| `villages/free.mjs` | What the free villages eat, when they swear to a lord or fight one, and when villages leave a lord |
 | `war/army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `war/target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `war/battle.mjs` | Who wins a battle, who dies, who is caught, and why |
@@ -79,6 +90,7 @@ Each script decides one thing.
 | `orders/tolls.mjs` | Which road the caravans take, and what each order gets and pays in a year |
 | `orders/orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, broken roads, soldiers and wars |
 | `orders/splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
+| `orders/state.mjs` | How the knights of an order are today: seven stats, which events move, and how quiet or poor years change them |
 | `orders/brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `orders/league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `orders/passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |
@@ -93,10 +105,12 @@ Each script decides one thing.
 | `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
 | `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
+| `days/days.mjs` | The day and the hour of each event of a half year, and each journey on the roads. It changes nothing |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |
-| `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
+| `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
+| `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe, and on the paths of the Sorenai |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
 
@@ -130,7 +144,7 @@ A battle goes on hour by hour, until one side loses its courage and runs. Seven 
 - One year takes 8.4 hours of our time, and a century about 5 weeks. The world goes on when nobody watches.
 - **A trial comes first,** to see what is boring and what comes too often. Its events are thrown away. The real history begins when Nico says so, and Nico chooses the seed, the start number that all chance comes from.
 - **When the wiki changes:** what no event can change follows the wiki from then on. Everything else in the wiki counts only for the first day, at the next new start.
-- **When a rule or a rate changes,** it counts from the next day on. The past stays as it happened.
+- **When a rule or a rate changes,** it counts from the next half year that is not written yet. A half year is saved only when it is complete. The past stays as it happened.
 - **The saved event holds more than the line of the chronicle:** the exact numbers, the place, the time, the road, who takes part, and which events led to it.
 - **The world keeps for each person** the name, people, birth, parents, marriage, children, seat, home, faith, stats, hates, promises and known secrets. It keeps no looks. Nico can add any person whom you see from near.
 

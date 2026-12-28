@@ -15,7 +15,7 @@ aliases: ["Morvalba"]
 
 *Fish, no legs · 4 persons long · Rare.* `S1`. A pale kind of [Morvena](morvena.md) that stays short, because the sea is small. It moves with the tides between the sea and the lower river, only as far as the tide goes. There it takes the [Pascol](pascol.md) when it drinks. Name: a white Morvena.
 
-- **Eats:** [Salvasco](salvasco.md), [Fiumel](fiumel.md), [Pozzin](pozzin.md), Pascol.
+- **Eats:** [Salvasco](salvasco.md), [Fiumel](fiumel.md), [Gupoz](gupoz.md), Pascol.
 - **Eaten by:** Nothing.
 - **What limits it:** The size of the small sea.
 - **Sign:** A low wave that moves up the river.

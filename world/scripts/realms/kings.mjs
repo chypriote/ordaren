@@ -1,6 +1,6 @@
 // Decides when a lord wants more than one town, wins a crown, and loses all of it again. A ruler who unites land rules long. The heir
 // goes further, until the others come together, something runs out, or the realm breaks at a death.
-import { army, defence, join, onRafts, part, size } from '../war/army.mjs';
+import { army, defence, join, march, onRafts, part, protectorOf, seatOf, size } from '../war/army.mjs';
 import { battle, caughtIn, compare } from '../war/battle.mjs';
 import { coalition } from './coalition.mjs';
 import { has } from '../customs/customs.mjs';
@@ -13,7 +13,8 @@ import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { rate as rateAim, towns } from '../war/target.mjs';
-import { attack, rule } from '../war/war.mjs';
+import { attack, course, rule } from '../war/war.mjs';
+import { marchOf } from '../orders/splits.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
 import { breaks, called, keepsWord, partners, sworn } from '../war/pacts.mjs';
 import { bows, today } from '../towns/state.mjs';
@@ -112,6 +113,12 @@ function goes(food, realm, luck, tell) {
   breaks(food, broken);
   buries(food, lord, lost[0]);
   const land = landOf(food, aim.town), before = land?.holder;
+  // A town that obeys for bread sees no army. The defenders walk only when there is a fight.
+  const names = (list = []) => list.map(({ name }) => name);
+  const protector = protectorOf(aim.town);
+  const guards = !protector || protector === lord || seatOf(protector) === aim.town ? [] : (food.orders.all[protector] ? marchOf(food, aim.town, protector) : march(aim.town, protector));
+  const owner = food.kings[before] ? [before, ...heldBy(food, before)].filter((town) => town !== aim.town) : [];
+  const armies = end.how === 'bread' ? undefined : [...march(aim.town, lord, ...holds, ...names(helps[lord])), ...(byForce ? [...guards, ...march(aim.town, ...owner, ...names(helps[aim.town]))] : [])];
   // Each side buries its own dead.
   const own = byForce ? Object.keys(against).filter((name) => against[name].friend === aim.town) : [], all = size(waits);
   if (byForce) for (const one of helps[aim.town] ?? []) {
@@ -127,7 +134,7 @@ function goes(food, realm, luck, tell) {
   realm.rest = year + Math.round(luck.near(...REST) * (1 + lost[0] / size(aim.comes) / MANY_DEAD) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);
-    if (land) Object.assign(land, { holder: lord, until, obeys: Math.max(3, land.obeys - 1) });
+    if (land) Object.assign(land, { holder: lord, since: year, until, obeys: Math.max(3, land.obeys - 1) });
     else realm.small.push({ town: aim.town, until });
     // The towns of a beaten ruler look at the winner, and most of them bend the knee too.
     for (const other of lands) if (other.holder === aim.town && luck.happens(BEND_TOO)) Object.assign(other, { holder: lord, until: until + Math.round(luck.near(-5, 5)) });
@@ -137,7 +144,7 @@ function goes(food, realm, luck, tell) {
   feel(food, lord, aim.town, 1);
   for (const { name, region } of lands) if (end.won && region === home.region && name !== lord) feel(food, lord, name, 0.3);
   // The scripts do not count the people of a small town, so its dead only stand in the story.
-  tell({ what: 'a realm grows', uncounted: land ? 0 : lost[1], broke: end.duel?.kept === false ? end.duel.loser : undefined, land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: sum(lost, Number), helped: own, broken, from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
+  tell({ what: 'a realm grows', armies, km: aim.km, course: course(end), uncounted: land ? 0 : lost[1], broke: end.duel?.kept === false ? end.duel.loser : undefined, land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: sum(lost, Number), helped: own, broken, from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
   fought(food, lord, aim.town);
   if (end.fight) prisoners(food, caughtIn(end.fight), end.won, luck, tell);
 }
@@ -233,7 +240,8 @@ function othersUnite(food, realm, luck, tell) {
   buries(food, lord, own.dead);
   const won = fight.winner === 'the lords';
   Object.assign(realm, { wars: realm.wars + 1, calm: year + 5, rest: year + Math.round(luck.near(...REST_AFTER_A_GREAT_WAR)) });
-  const about = { what: 'the others unite', land: lord, who: realm.who, realm: realm.name, lords: came, place, again: Boolean(again), won, broken, dead: theirs.dead + own.dead };
+  const armies = march(place, ...came, ...[lord, ...holds].filter((town) => town !== place));
+  const about = { what: 'the others unite', armies, land: lord, who: realm.who, realm: realm.name, lords: came, place, again: Boolean(again), won, broken, dead: theirs.dead + own.dead };
   if (!won) return tell({ ...about, towns: [] });
   const towns = again ? holds : holds.toSorted((one, two) => near(one) - near(two)).slice(0, Math.ceil(holds.length * luck.near(0.4, 1)));
   free(food, realm, towns);
@@ -260,7 +268,7 @@ function loses(food, realm, luck, tell) {
   if (landOf(food, lord).region !== 'Tranelle' || !sea.length || !luck.happens(BURN * more(heldBy(food, lord).length, MANY_HARBOURS))) return;
   for (const land of lands) if (land.name === lord || land.holder === lord) land.store *= 0.8;
   realm.rest = Math.max(realm.rest, year) + 2;
-  tell({ what: 'the sea people burn the rafts', land: lord, who: realm.who, realm: realm.name, lords: sea });
+  tell({ what: 'the sea people burn the rafts', armies: march(lord, ...sea), land: lord, who: realm.who, realm: realm.name, lords: sea });
 }
 
 // A king with an army and no enemy at home goes to a stronghold. The order bends the knee and pays, or the army dies far from its bread.
@@ -284,7 +292,7 @@ function order(food, realm, luck, tell) {
   realm.rest = year + Math.round(luck.near(...REST_AFTER_A_GREAT_WAR));
   if (won) next.one.king = lord;
   feel(food, lord, next.one.name, 3);
-  tell({ what: 'an order bends the knee', land: next.one.name, other: lord, who: realm.who, realm: realm.name, place: next.place, won, dead: dead[lord] + dead[next.one.name] });
+  tell({ what: 'an order bends the knee', armies: march(next.place, lord, ...heldBy(food, lord)), land: next.one.name, other: lord, who: realm.who, realm: realm.name, place: next.place, won, dead: dead[lord] + dead[next.one.name] });
 }
 
 // The ruler is dead. All towns fear the heir, or the realm breaks: the strongest other town takes the ones near it, or each one goes alone.

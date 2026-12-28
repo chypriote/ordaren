@@ -25,7 +25,7 @@ The motto was once longer: "Name the dead, and stand in their place." Severast k
 
 ## The sword of Severo
 
-The order keeps Argorsev, the sword of Severo. People say that it lives and that it strikes like lightning. Young people come from everywhere because of it.
+The order keeps Argorsev, the sword of Severo. It is a sword of wood, although its name says that it strikes like lightning. People say that it lives. Young people come from everywhere because of it.
 
 ## The arms
 
@@ -43,11 +43,11 @@ Two loads fit side by side on Ducashon, and this gave the road its name. One way
 
 ### Trepass
 
-The main stronghold, in the high land east of the crevices. The two gates are busy, with red cloth and half a star above them. Traders sit on their loads and wait until enough people want to start.
+The main stronghold, in a river valley of the high land east of the crevices. The two gates are busy, with red cloth and half a star above them. Traders sit on their loads and wait until enough people want to start.
 
 ### Nocant
 
-A settlement where the road goes down into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
+A settlement where the road goes down to a river, on the way into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
 
 > "It is just not done. I asked, and they said that it was always so."
 > — a carrier, about the songs of Nocant

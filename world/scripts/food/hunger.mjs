@@ -6,12 +6,13 @@ import { change, fullName } from '../people/people.mjs';
 import { withNames } from '../people/generations.mjs';
 import { leads, overthrow } from '../people/seats.mjs';
 import { grudge, OLD_QUARREL, targets } from '../war/target.mjs';
-import { rule, war } from '../war/war.mjs';
-import { dares, today } from '../towns/state.mjs';
+import { course, rule, war } from '../war/war.mjs';
+import { dares, letsIn, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
 import { helpers } from '../war/others.mjs';
 import { breaks, called, fears, keepsWord } from '../war/pacts.mjs';
-import { army, size } from '../war/army.mjs';
+import { army, march, protectorOf, seatOf, size } from '../war/army.mjs';
+import { marchOf } from '../orders/splits.mjs';
 
 const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
 // A hungry town asks a neighbor. It asks seldom when the way is longer than this, when the store is emptier, or when the quarrel is larger.
@@ -54,6 +55,19 @@ export function help(food, land, lands, missing, luck) {
     events.push({ what: 'shares', land: one.name, region: one.region, to: land.name, ruler: fullName(one.ruler), tons: gives });
   }
   return { arrives: missing - Math.max(0, left), events };
+}
+
+// Where the hungry go: to a near and large land that has enough food, or to Nocant, where the knights take everybody.
+// The food that people carry is for 60 days, so fewer and fewer of them go when the way is longer than this.
+const NOCANT = 20000, TOO_FAR = 2500;
+// Rule: food 12.
+export function goal(from, lands, luck) {
+  const start = from.name === 'the crevices' ? 'Nocant' : from.name;
+  const open = [...lands.filter((land) => !land.hungry && land !== from && land.region !== 'the crevices'), { name: 'Nocant', people: NOCANT }]
+    .map((land) => ({ name: land.name, people: land.people * letsIn(land), km: way(start, land.name)?.km }))
+    .filter(({ people, km }) => people && km > 0);
+  const place = luck.pick(open, ({ people, km }) => people / (km * km * km));
+  return luck.happens(less(place.km, TOO_FAR)) ? place.name : null;
 }
 
 // People who saw a death in public are afraid for some years.
@@ -132,7 +146,11 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
     return [[name, whole - theirs.reduce((sum, [, n]) => sum + n, 0)], ...theirs];
   }));
   for (const [name, { friend, enemy }] of Object.entries(against)) { feel(food, name, friend, -1); feel(food, name, enemy, 0.5); }
-  return { what: 'attack', against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, broken: words, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, own).years : 0 };
+  // The protector of the town comes from a stronghold, and everybody who helps comes from home. Two who fight for villages meet halfway.
+  const protector = protectorOf(land.name);
+  const guards = aim.villages || !protector || seatOf(protector) === land.name ? [] : (food.orders?.all[protector] ? marchOf(food, land.name, protector) : march(land.name, protector));
+  const armies = [...march(land.name, who.name), ...(aim.villages ? march(who.name, land.name) : guards), ...march(land.name, ...Object.keys(against))];
+  return { what: 'attack', armies, km: aim.km, meets: Boolean(aim.villages), course: course(end), against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, broken: words, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, own).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

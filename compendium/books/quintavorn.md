@@ -45,7 +45,7 @@ About 2,100 years ago, two orders with the names Gorvadun and Rosmadur joined an
 
 ### Passavent
 
-The main stronghold, in the high land. It is well swept and has few guests. The knights polish their armor and are glad when somebody comes to talk.
+The main stronghold, in a deep river valley of the high land. It is well swept and has few guests. The knights polish their armor and are glad when somebody comes to talk.
 
 ### The hall in Valmor
 

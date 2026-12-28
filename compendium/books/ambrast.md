@@ -55,4 +55,4 @@ A farm city in the west, next to the last good soil before the crevices. The peo
 
 ### Donselva
 
-The main stronghold stands where the crevices meet the great forest. A small town lies around it. The people farm, cut dead wood and trade.
+The main stronghold stands where the crevices meet the great forest, at the place where Rancasson crosses a river. A small town lies around it. The people farm, cut dead wood and trade.
