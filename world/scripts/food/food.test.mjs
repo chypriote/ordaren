@@ -43,12 +43,13 @@ test('food 14: nobody appears or disappears without a cause in a hunger', () => 
   const luck = chance(3);
   let food = firstFood();
   for (let i = 0; i < 200; i++) {
-    const all = (lands) => lands.reduce((sum, { people }) => sum + people, 0);
-    const before = all(food.lands);
+    // People also move between the towns, the free villages and the groves.
+    const all = ({ lands, free, forest }) => [...lands, ...free, ...forest.groves].reduce((sum, { people }) => sum + people, 0);
+    const before = all(food);
     const end = harvest(food, luck);
-    const dies = { hunger: ({ dead, bandits }) => dead + bandits, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead, uncounted }) => dead - uncounted, 'a town takes the mine': ({ dead }) => dead, 'the realm of the knights attacks': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead, 'a great sickness': ({ dead }) => dead, 'a sickness in a town': ({ dead }) => dead, 'the walk to the giant': ({ dead }) => dead, 'prisoners go to the mines': ({ sold }) => sold, 'brigands attack a town': ({ joins = 0 }) => -joins };
+    const dies = { hunger: ({ dead, bandits }) => dead + bandits, 'hunger in the free villages': ({ dead, bandits }) => dead + bandits, 'free villages fight a lord': ({ dead }) => dead, 'a grove fights the cutters': ({ dead }) => dead, 'a war at the edge of the forest': ({ dead }) => dead, rising: ({ dead }) => dead, attack: ({ dead }) => Object.values(dead).reduce((sum, n) => sum + n, 0), 'the Tremor walks': ({ dead }) => dead, 'people fight a beast': ({ dead }) => dead, 'an accident of a student': ({ dead }) => dead, 'the lords unite': ({ dead }) => dead, 'a realm grows': ({ dead, uncounted }) => dead - uncounted, 'a town takes the mine': ({ dead }) => dead, 'the realm of the knights attacks': ({ dead }) => dead, 'the others unite': ({ dead }) => dead, 'an order bends the knee': ({ dead }) => dead, 'a great sickness': ({ dead }) => dead, 'a sickness in a town': ({ dead }) => dead, 'the walk to the giant': ({ dead }) => dead, 'prisoners go to the mines': ({ sold }) => sold, 'brigands attack a town': ({ joins = 0 }) => -joins };
     const gone = end.events.reduce((sum, event) => sum + (dies[event.what]?.(event) ?? 0), 0);
-    const born = all(end.food.lands) - before + gone;
+    const born = all(end.food) - before + gone;
     assert.ok(born >= 0 && born < before * 0.001, `${born}`);
     assert.ok(end.food.lands.every(({ people, store }) => people > 0 && store >= 0));
     food = end.food;

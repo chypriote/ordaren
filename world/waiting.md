@@ -19,8 +19,6 @@
 
 ## Land, animals and trade
 
-- **The Olmiri and the free villages** do not eat, move or fight in the scripts yet.
-- **Wood.** Olmiri take arms against cutters, dukes fight for the last roots, and stilts fall. It gets better when the cutters go to a different edge of the forest.
 - **Knights without affinity** as a new custom, when a rich order with soldiers wins a town. Today, soldiers stay with the order that pays them.
 
 ## Days, hours and roads
