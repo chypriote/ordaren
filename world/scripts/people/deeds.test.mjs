@@ -6,7 +6,7 @@ import { many, yearWith } from '../shared/runs.mjs';
 import { judge } from '../towns/judge.mjs';
 import { chance } from '../shared/chance.mjs';
 import { court } from './court.mjs';
-import { companies, hides, killers, peaces, threats, whiteStones } from './deeds.mjs';
+import { companies, hides, killers, peaces, reach, threats, whiteStones } from './deeds.mjs';
 import { seatOfTown } from './seats.mjs';
 
 const landOf = (food, town) => food.lands.find(({ name }) => name === town);
@@ -59,6 +59,12 @@ test('people 32: about 1 of 4 finders hides a white stone, and the knights execu
   assert.ok(named.length && named.length < many.length / 20);
   assert.ok(named.every(({ food, who, caught }) => !!food.folk.all[who].dead === caught));
   assert.ok(hides(9, 2) > 0.35 && hides(2, 9) < 0.15);
+  const free = structuredClone(before);
+  for (const order of Object.values(free.orders.all)) order.posts = [];
+  assert.ok(reach(free, 'Falsariva', 'Campouvre') > reach(free, 'Falsariva', 'Barlegne'));
+  assert.ok(reach(free, 'Falsariva', 'Barlegne') > reach(before, 'Falsariva', 'Barlegne'));
+  const to = (market) => named.filter((event) => event.market === market).length;
+  assert.ok(to('Campouvre') > to('Barlegne'));
 });
 
 test('people 33: a threatened ruler pays, kills, or lets the secret come out', () => {
@@ -92,6 +98,18 @@ test('people 34: a ruler with ambition and without loyalty pays for the murder o
   const later = many.slice(0, 300).flatMap((seed) => { const events = []; court(structuredClone(hidden.food.folk), chance(seed), (event) => event && events.push(event), { mood: () => 5, quarrel: () => 0 }); return events; }).find(({ what }) => what === 'a paid murder comes out');
   assert.deepEqual(later.quarrel, [hidden.land, 'Coflens', 4]);
   assert.ok(later.years < 100);
+});
+
+test('people 34: in a family feud, who does not dare to go pays for the murder', () => {
+  const feud = (courage) => (food) => {
+    const one = ruler(food, 'Coflens');
+    Object.assign(one, { courage, loyalty: 1, grudges: [{ who: ruler(food, 'Narmay').id, of: 'Somebody', since: 19, deaths: 1, house: true }] });
+  };
+  const paid = (courage) => told(killers, 'a paid murder', feud(courage), [], 1000).filter(({ of }) => of === 'Somebody');
+  const coward = paid(2);
+  assert.ok(coward.length > paid(10).length);
+  assert.ok(coward.every(({ land, other }) => land === 'Narmay' && other === 'Coflens'));
+  assert.equal(coward[0].food.folk.all[coward[0].who].grudges.length, 0);
 });
 
 test('towns 13: a burned mill takes grain from the town', () => {

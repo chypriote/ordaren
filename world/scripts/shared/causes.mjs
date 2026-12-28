@@ -211,7 +211,7 @@ const CAUSES = {
   'a peace at Selmarc': (one, { fought }) => fought(one.land, one.other),
   'a company leaves': (one, { fought }) => fought(one.land, one.other),
   'a threat': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
-  'a paid murder': (one, { against }) => against(one.land, one.other),
+  'a paid murder': (one, { against, killed }) => (one.of ? killed(one.before) : against(one.land, one.other)),
   'a paid murder comes out': (one, { last }) => last('a paid murder', one.land, Infinity),
   'the court finds out': (one, { last }) => last('an old ruler', one.land, Infinity),
   'a held town rises': (one, { last }) => last('a realm grows', one.other, 0),
