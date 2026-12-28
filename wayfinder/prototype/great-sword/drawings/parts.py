@@ -218,26 +218,34 @@ def wood_braid():
     return s + circle(0, -320, 12)
 
 
-def wood_fork():
+def wood_coil():
     s = wrapped("wood", 300, width=32)
 
-    def sawn(x, y, rx, angle):
-        """The cut end of a limb, with its rings."""
-        turn = f'transform="rotate({angle} {x} {-y})"'
-        out = f'<ellipse cx="{x}" cy="{-y}" rx="{rx}" ry="{rx * 0.45:.0f}" fill="#dccfae" stroke="{INK}" stroke-width="3" {turn}/>'
-        return out + f'<ellipse cx="{x}" cy="{-y}" rx="{rx * 0.5:.0f}" ry="{rx * 0.2:.0f}" fill="none" stroke="{INK}" stroke-width="2" {turn}/>'
+    def scales(pts, size):
+        """Short arcs of bark along a root."""
+        out = ""
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            d = math.hypot(x1 - x0, y1 - y0) or 1
+            nx, ny = -(y1 - y0) / d * size, (x1 - x0) / d * size
+            out += line([(mx + nx, my + ny), (x1, y1), (mx - nx, my - ny)], 2.5)
+        return out
 
-    for x, top, out in ((-1, 196, 0), (1, 232, 8)):  # two thick limbs of one fork, not quite alike
-        s += band([(x * 66, 24), (x * (112 + out), 34), (x * (138 + out), 58)], 24, taper=0.3) + sawn(x * (138 + out), 58, 10, x * 50)
-        s += band([(0, -26), (x * 56, -16), (x * 88, 34), (x * (94 + out), 108), (x * (108 + out), top)], 64, taper=0.3)
-        s += sawn(x * (108 + out), top, 23, x * 14)
-        s += line([(x * 22, -30), (x * 66, -8), (x * 84, 42), (x * (90 + out), 110), (x * (102 + out), top - 26)], 2.5)
-        s += line([(x * 40, -4), (x * 74, 34), (x * (80 + out), 96)], 2)
-    s += circle(0, 0, 38) + circle(0, 0, 29, FITTING_DARK) + stone("wood", 0, 0, 21)
-    s += shape([(-30, -322), (20, -316), (46, -346), (36, -388), (2, -400), (-34, -386), (-44, -352)], FITTING, 4)
-    for r in (24, 13, 5):
-        s += f'<ellipse cx="3" cy="{356}" rx="{r}" ry="{r * 0.8:.0f}" fill="none" stroke="{INK}" stroke-width="2.5"/>'
-    return s
+    for x in (-1, 1):  # two claws of the root bend down beside the hand
+        s += band([(x * 24, -2), (x * 86, 8), (x * 136, -14), (x * 158, -58), (x * 148, -104)], 40, taper=0.9)
+    coil = []
+    for i in range(40):  # one turn and a half around the stone
+        t = i / 39
+        a = math.radians(200 - 540 * t)
+        r = 40 + 52 * math.sin(math.pi * t)
+        coil.append((math.cos(a) * r * 1.15, math.sin(a) * r * 0.8 + 70 * t - 22))
+    s += band(coil, 44, taper=0.6) + scales(coil[2:-6:2], 11)
+    s += circle(0, 0, 33) + stone("wood", 0, 0, 22)
+    for y in (-112, -218):  # two green knots set in the grip
+        s += rock([(0, y + 30), (22, y), (0, y - 30), (-22, y)]) + stone("wood", 0, y, 9)
+    for x in (-1, 0, 1):
+        s += band([(x * 8, -322), (x * 40, -352), (x * 34, -392), (x * 8, -418)], 22, taper=0.9)
+    return s + stone("wood", 0, -350, 15)
 
 
 def tongue(x, pts, width):
@@ -367,26 +375,15 @@ def earth_columns():
     return s
 
 
-def earth_geode():
+def earth_lintel():
     s = wrapped("earth", 300, top=-60, width=44)
-
-    def geode(cx, cy, rx, ry, teeth):
-        """A rough nodule, split open: rings of agate and crystals that grow to the middle."""
-        def oval(k, jag=0.0, n=18):
-            return [(cx + math.cos(i * math.tau / n) * rx * (k + jag * math.sin(i * 2.7)), cy + math.sin(i * math.tau / n) * ry * (k + jag * math.cos(i * 1.9)), "c") for i in range(n)]
-
-        out = rock(oval(1, 0.08), FITTING_DARK)
-        out += shape(oval(0.82, 0.03), "#d9c9a4", 3) + shape(oval(0.7, 0.04), "#a9986f", 2) + shape(oval(0.6, 0.05), "#5a4630", 2)
-        for i in range(teeth):
-            a = i * math.tau / teeth
-            def at(turn, k):
-                return (cx + math.cos(a + turn) * rx * k, cy + math.sin(a + turn) * ry * k, "c")
-            half = math.pi / teeth
-            out += shape([at(-half, 0.6), at(0, 0.34 + 0.08 * (i % 3)), at(half, 0.6)], "#efcd86", 2)
-        return out
-
-    s += geode(0, 0, 180, 68, 22) + stone("earth", 0, 0, 25)
-    return s + geode(0, -385, 62, 64, 11) + circle(0, -385, 8, "#dd9416", 3)
+    s += rock([(-96, 40), (96, 40), (120, 26), (188, 26), (188, -112), (138, -112), (138, -34), (96, -34), (72, -56), (-72, -56), (-96, -34), (-138, -34), (-138, -112), (-188, -112), (-188, 26), (-120, 26)])
+    for x in (-1, 1):  # square spirals cut into the stone
+        s += crack([(x * a, b) for a, b in ((52, -40), (52, 20), (112, 20), (112, -18), (76, -18), (76, 2), (92, 2))])
+        s += crack([(x * a, b) for a, b in ((128, 10), (174, 10), (174, -96), (150, -96), (150, -52), (164, -52))])
+    s += rock([(-42, 0), (0, 44), (42, 0), (0, -44)], FITTING_DARK) + stone("earth", 0, 0, 23)
+    s += rock([(-34, -326), (34, -326), (56, -350), (56, -412), (34, -436), (-34, -436), (-56, -412), (-56, -350)])
+    return s + crack([(-32, -356), (32, -356), (32, -408), (-32, -408), (-32, -374), (12, -374), (12, -392)])
 
 
 def bolt(points, width, fill=FITTING):
@@ -423,7 +420,7 @@ def spark(points):
 def metal_strike():
     s = wrapped("metal", 320, width=28)
     for x in (-1, 1):
-        arm = [(x * a, b) for a, b in ((0, 0), (78, 32), (96, -22), (176, 24), (192, -16), (268, 38))]
+        arm = [(x * a, b) for a, b in ((0, 0), (58, 29), (72, -20), (132, 22), (144, -15), (200, 34))]
         s += bolt(arm, 46, BRIGHT) + spark(arm[:-1])
     s += facet([(0, 46), (34, 0), (0, -46), (-34, 0)]) + stone("metal", 0, 0, 20)
     s += facet([(0, -326), (34, -370), (0, -440), (-34, -370)])
@@ -461,52 +458,59 @@ def water_curls():
     return s + band([(0, -320), (30, -334), (36, -366), (14, -386), (-6, -372), (-2, -354), (10, -356)], 17, taper=0.6) + circle(0, -318, 18)
 
 
-def water_breaker():
+def water_shell():
     s = wrapped("water", 290, width=28)
-    for x in (-1, 1):  # two heavy waves that break toward the blade, away from the hand
-        def at(pts):
-            return [(x * p[0], *p[1:]) for p in pts]
-
-        s += shape(at([(0, -30), (86, -40), (152, -18), (190, 34), (188, 100), (158, 144), (112, 154), (76, 132), (66, 100, "c"), (90, 112),
-                       (96, 88, "c"), (112, 112), (128, 94, "c"), (136, 116), (150, 88), (138, 52), (100, 30), (50, 26), (0, 30)]), "#d3dee0", 4)
-        s += line(at([(30, -8), (96, -12), (150, 12), (168, 62), (156, 108), (128, 132), (96, 128)]), 4)
-        s += line(at([(36, 10), (90, 6), (132, 26), (150, 60)]), 3)
+    s += both(lambda x: band([(x * 40, 2), (x * 118, 6), (x * 160, 2)], 14) + circle(x * 170, 2, 14))
+    rim = [(-112, -14)]
+    for i in range(1, 8):  # the scalloped lip of the shell
+        a = math.pi + math.pi * i / 7
+        mid = math.pi + math.pi * (i - 0.5) / 7
+        rim.append((math.cos(mid) * 132, math.sin(mid) * 142 - 10))
+        rim.append((math.cos(a) * 112, math.sin(a) * 122 - 14, "c"))
+    s += shape([(-112, -14, "c"), (-60, 16), (0, 24), (60, 16), (112, -14, "c")] + rim[::-1][1:-1], "#d3dee0", 4)
+    for i in range(1, 7):
+        a = math.pi + math.pi * i / 7
+        s += line([(math.cos(a) * 34, math.sin(a) * 34), (math.cos(a + 0.09) * 76, math.sin(a + 0.09) * 80 - 8), (math.cos(a) * 108, math.sin(a) * 118 - 14)], 3)
     s += circle(0, 0, 36) + stone("water", 0, 0, 21)
-    return s + shape([(-20, -318, "c"), (20, -318, "c"), (38, -358), (26, -392), (0, -404), (-26, -392), (-38, -358)], "#d3dee0", 4) + line([(-22, -362), (-8, -386), (12, -386)], 3)
+    return s + circle(0, -340, 27, "#eef1ee") + circle(-8, -332, 7, "#ffffff", 2)
 
 
-ICE = "#dbe6e8"
-
-
-def water_frost():
+def water_whirl():
     s = wrapped("water", 290, width=28)
-    for x in (-1, 1):  # ice grows toward the blade only; the side of the hand is smooth
-        for bx, tx, ty, w in ((44, 62, 176, 36), (82, 124, 134, 34), (122, 176, 92, 32), (150, 208, 44, 28)):
-            px, py = -(ty - 6) / math.hypot(tx - bx, ty - 6) * w / 2, (tx - bx) / math.hypot(tx - bx, ty - 6) * w / 2
-            s += rock([(x * (bx - px), 6 - py), (x * (tx - px * 0.45), ty - py * 0.45 - 16), (x * tx, ty), (x * (tx + px * 0.45), ty + py * 0.45 - 16), (x * (bx + px), 6 + py)], ICE)
-            s += crack([(x * bx, 10), (x * (tx - (tx - bx) * 0.12), ty - 22)])
-    s += shape([(-184, 4), (-150, 24, "c"), (150, 24, "c"), (184, 4), (158, -24), (90, -36), (0, -40), (-90, -36), (-158, -24)], ICE, 4)
-    s += line([(-140, -8), (-60, -20), (60, -20), (140, -8)], 3, "#ffffff")
-    s += rock([(0, 44), (36, 0), (0, -42), (-36, 0)], ICE) + stone("water", 0, 0, 21)
-    return s + shape([(-18, -318, "c"), (18, -318, "c"), (34, -362), (22, -396), (0, -408), (-22, -396), (-34, -362)], ICE, 4) + line([(-20, -366), (-8, -390), (8, -392)], 4, "#ffffff")
+
+    def arm(cx, cy, start, r0, r1, sweep, width):
+        pts = []
+        for i in range(30):
+            t = i / 29
+            a = math.radians(start + sweep * t)
+            r = r0 + (r1 - r0) * t
+            pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+        return band(pts, width, taper=0.75)
+
+    for k in range(3):  # three streams turn around the stone
+        s += arm(0, 0, k * 120 + 10, 30, 118, 250, 22) + arm(0, 0, k * 120 + 70, 30, 82, 190, 10)
+    s += ring(0, 0, 122, 122, 5)
+    s += circle(0, 0, 34) + stone("water", 0, 0, 21)
+    for k in range(3):
+        s += arm(0, -356, k * 120, 6, 36, 240, 14)
+    return s + circle(0, -356, 11)
 
 
 SCHOOLS = [
     ("wood", "Wood", [("Leaf", wood_leaf), ("Long leaf", wood_long), ("Waisted leaf", wood_waist)],
-     [("Spread roots", wood_spread), ("Braid", wood_braid), ("Forked limb", wood_fork)]),
+     [("Spread roots", wood_spread), ("Braid", wood_braid), ("Coiled root", wood_coil)]),
     ("fire", "Fire", [("Tongues", fire_tongues), ("Cleaver", fire_cleaver), ("Sabre", fire_sabre)],
      [("Blaze", fire_blaze), ("Swirl", fire_swirl), ("Wings", fire_wings)]),
     ("earth", "Earth", [("Slab", earth_slab), ("Steps", earth_steps), ("Shoulders", earth_shoulders)],
-     [("One rock", earth_blocks), ("Columns", earth_columns), ("Geode", earth_geode)]),
+     [("One rock", earth_blocks), ("Columns", earth_columns), ("Carved stone", earth_lintel)]),
     ("metal", "Metal", [("Needle", metal_needle), ("Barbs", metal_barbs), ("Knot", metal_knot)],
      [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
-     [("Curls", water_curls), ("Breaker", water_breaker), ("Frost crown", water_frost)]),
+     [("Curls", water_curls), ("Shell", water_shell), ("Whirlpool", water_whirl)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("wood", "h", 3), ("fire", "h", 2), ("earth", "h", 3), ("metal", "h", 1),
-        ("water", "b", 1), ("water", "b", 2), ("water", "b", 3), ("water", "h", 2), ("water", "h", 3)]
+OPEN = [("wood", "h", 3), ("earth", "h", 3), ("metal", "h", 1), ("water", "h", 2), ("water", "h", 3)]
 
 
 def svg(box, body, cls, label):
@@ -542,7 +546,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Great sword rework</title>
-<meta name="claude:search" content="Line drawings of new hilts and water blades for the default great swords of the fantasy world Ordaren. Each new part is shown on a whole sword beside a person, and close up.">
+<meta name="claude:search" content="Line drawings of new hilts for the default great swords of the fantasy world Ordaren. Each new part is shown on a whole sword beside a person, and close up.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   /* a sheet of parts on paper: for each school the blades, the hilts and then every mix */
@@ -568,7 +572,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <main>
 <h1>Great sword rework</h1>
-<p>Only the parts that changed. A new hilt is on blade 1 of its school, and a new water blade is on water hilt 1.</p>
+<p>Only the parts that changed. Each hilt is on blade 1 of its school.</p>
 {rows}
 </main>
 </body>
