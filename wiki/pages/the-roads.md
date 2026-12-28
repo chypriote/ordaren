@@ -101,7 +101,7 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 
 **The small ways.**
 
-- Lorcal Shon is small paths in the highland along the crevices. Between Dobeve and Passavent, they go through the mountains, from village to village. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
+- Lorcal Shon is small paths in the highland along the crevices. Between Dobeve and Passavent, they go through the mountains, from village to village. Near [Torlamp](torlamp.md), at 49.9° W, 16.1° N, the path passes a waterfall, where a river drops over a step of hard rock. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
 
 - Four more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them. The monks of [Tifort](temples-and-monasteries.md#rommola) repair the ropes of the path between [Rocaud](rocaud.md) and [Salpian](salpian.md).
 - One of them goes from [Fincrev](fincrev.md) to [Grassaut](grassaut.md), 1,290 km. Only a few people who carry stones and salt take it.

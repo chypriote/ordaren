@@ -1,10 +1,12 @@
 # Version 29: Donselva, Trepass and Passavent move to water, the Lorcal Shon goes through the mountains, and a new road
-# goes from Donselva to the Nova Shon along the lakes (2026-12-28).
+# goes from Donselva to the Nova Shon along the lakes. Two new rivers start at Torlamp, one with a waterfall (2026-12-28).
 # Run it once in globe/build, on the files of version 28: python3 v29.py
 import heapq,json,math,re,sys
 import numba as nb
 import numpy as np
 from PIL import Image,ImageDraw
+from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter,gaussian_filter1d
 from scipy.spatial import cKDTree
 import patois
 sys.path.insert(0,'..');import check
@@ -57,6 +59,21 @@ redraw('Passavent',road('Nocant','Passavent'),chain(NEW['Passavent'],at('Nocant'
 nova=thick(R[next(i for i,r in enumerate(R) if (say(r['n']),say(r['b']))==('Nova Shon','Benarve'))]['p'])
 end=list(nova[near(nova,(-51.5,23.4))])
 lake=chain(NEW['Donselva'],(-48.1,31.7),(-50.4,28.5),(-51.5,26.0),end)
+# the two rivers of Torlamp: rain on its high crest runs west into a lake, and south-east to the next river
+RIVERS=[[(-50.5,16.72),(-50.74,16.72),(-50.98,16.72),(-51.22,16.72),(-51.46,16.72),(-51.64,16.77),(-51.88,16.84),(-52.06,16.84),(-52.3,16.84),(-52.6,16.84)],
+        [(-50.3,16.44),(-50.12,16.28),(-49.94,16.14),(-49.76,15.97),(-49.58,15.83),(-49.46,15.72),(-49.28,15.55),(-49.1,15.48),(-48.86,15.36),(-48.74,15.24),(-48.56,15.06),(-48.38,14.88),(-48.26,14.76),(-48.08,14.58),(-48.02,14.52)]]
+def wind(way):
+    w=np.array(way);d=np.r_[0,np.cumsum(np.hypot(*np.diff(w,axis=0).T))];n=int(d[-1]/.02);l=PchipInterpolator(d,w)(np.linspace(0,d[-1],n+1))
+    rs=np.random.RandomState(29);a=np.stack([gaussian_filter1d(rs.randn(n+1),4)*.1+gaussian_filter1d(rs.randn(n+1),1.6)*.022 for _ in(0,1)],1)
+    return l+a*np.minimum(1,np.minimum(np.arange(n+1),np.arange(n,-1,-1))/8)[:,None]
+RIVERS=[wind(w) for w in RIVERS]
+for l in RIVERS:
+    z=G.height(l);print('river km',round(float(L(l.tolist()))),'heights, m',round(float(z[0])),'->',round(float(z[-1])),'most that it would go up, m',round(float((z-np.minimum.accumulate(z)).max())))
+# the Lorcal Shon from Torlamp goes beside the south-east river, past the waterfall
+i=road('Torlamp','Falsariva');old=OLD[i];k=near(old,(-49.03,15.48));b=RIVERS[1].tolist();at_km=[L(b[:j+1]) for j in range(len(b))]
+beside=[[b[j][0]-.012,b[j][1]-.012] for j in(next(j for j,x in enumerate(at_km) if x>=d) for d in range(20,92,8))]   # 2 km south-west of the water
+new=[list(old[0]),[-50.22,16.5]]+beside+[list(old[k])]
+PIECE[i]=(old[:k+1],new);LINES[i]=new+old[k+1:]
 # 2. the places and the roads
 for n,q in NEW.items():
     p=P[n];print(f'{n}: {km(at(n),q):.0f} km, {p["h"]} m',end=' ')
@@ -117,3 +134,20 @@ start+=[b for a,b in moved if walked.query(uv(a))[0][0]<3 and b not in start]
 Z['fp']+=grow(start,[r['p'] for r in R if r['k'] in 'rwomcfp']+Z['fp'],600.)
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
 fp=Z['fp'];exec(v19[v19.index('def steps(p):'):])   # page/data.js
+# 5. the rivers on the globe
+RV=json.load(open('rivers.json'))
+for l in RIVERS:
+    p=np.round(np.stack([(l[:,0]+180)*4096/360-.5,(90-l[:,1])*2048/180-.5],1),2)
+    RV.append([p.tolist(),[.7,1.15],*(float(v) for v in(p[:,0].min(),p[:,0].max(),p[:,1].min(),p[:,1].max()))])
+json.dump(RV,open('rivers.json','w'))
+def ink(l,w,hh,ox,oy,d,wide):
+    a=Image.new('L',(w*4,hh*4));q=[(float(((x+180)*d-ox)*4),float(((90-y)*d-oy)*4)) for x,y in l];dr=ImageDraw.Draw(a);n=len(q)-1
+    for j in range(n): dr.line(q[j:j+2],fill=255,width=max(2,round(wide*4*(.6+.4*j/n))),joint='curve')
+    return np.asarray(a.resize((w,hh),Image.BOX))/255.
+for l in RIVERS:
+    for lv in(3,2,1,0):   # the river and the green ground beside it, as in version 27
+        d=2048*2**lv/360;sc=2**(lv-3);x0,x1=int((l[:,0].min()+180)*d-20*sc-8),int((l[:,0].max()+180)*d+20*sc+8);y0,y1=int((90-l[:,1].max())*d-20*sc-8),int((90-l[:,1].min())*d+20*sc+8);a=ink(l,x1-x0,y1-y0,x0,y0,d,1.9*sc)[...,None];g=np.clip(gaussian_filter(a[...,0],6*sc)[...,None]*2.2,0,.35)
+        for tx in range(x0//2048,x1//2048+1):
+            for ty in range(y0//2048,y1//2048+1):
+                f=f'../page/t/{lv}_{tx}_{ty}.webp';t=np.asarray(Image.open(f).convert('RGB')).astype('f4').copy();u0,u1,v0,v1=max(x0,tx*2048),min(x1,tx*2048+2048),max(y0,ty*2048),min(y1,ty*2048+2048);b=t[v0-ty*2048:v1-ty*2048,u0-tx*2048:u1-tx*2048];c=(slice(v0-y0,v1-y0),slice(u0-x0,u1-x0))
+                b[:]=b*(1-g[c])+np.array([72,96,52])*g[c];b[:]=b*(1-a[c]*.85)+np.array([56,112,118])*a[c]*.85;Image.fromarray(np.clip(np.round(t),0,255).astype('u1')).save(f,quality=86,method=5);print('picture',lv,tx,ty)
