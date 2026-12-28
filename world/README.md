@@ -36,6 +36,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Customs](scripts/customs/rules.md) | New customs, laws, weapons and faiths, what never comes, and sickness |
 | [Animals](scripts/animals/rules.md) | When hungry hunters come to the roads and fields, and what a town does about it |
 | [Towns](scripts/towns/rules.md) | What a town looks like when it changes, how its people are today, and how a judge decides |
+| [Days](scripts/days/rules.md) | When each event happens, and how armies, caravans and messengers go on the roads |
 | [A century](scripts/century/rules.md) | Causes, how often the great things come, and how the chronicle tells them |
 
 **No rule lives without a script.** Each rule has a number, such as `war 3`. Above the function that does it stands `// Rule: war 3.`, and the name of its test begins with `war 3:`. So a failed test says which rule the scripts break.
@@ -105,11 +106,12 @@ Each script decides one thing.
 | `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
 | `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
+| `days/days.mjs` | The day and the hour of each event of a half year, and each journey on the roads. It changes nothing |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |
 | `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
-| `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
+| `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe, and on the paths of the Sorenai |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
 
@@ -143,7 +145,7 @@ A battle goes on hour by hour, until one side loses its courage and runs. Seven 
 - One year takes 8.4 hours of our time, and a century about 5 weeks. The world goes on when nobody watches.
 - **A trial comes first,** to see what is boring and what comes too often. Its events are thrown away. The real history begins when Nico says so, and Nico chooses the seed, the start number that all chance comes from.
 - **When the wiki changes:** what no event can change follows the wiki from then on. Everything else in the wiki counts only for the first day, at the next new start.
-- **When a rule or a rate changes,** it counts from the next day on. The past stays as it happened.
+- **When a rule or a rate changes,** it counts from the next half year that is not written yet. A half year is saved only when it is complete. The past stays as it happened.
 - **The saved event holds more than the line of the chronicle:** the exact numbers, the place, the time, the road, who takes part, and which events led to it.
 - **The world keeps for each person** the name, people, birth, parents, marriage, children, seat, home, faith, stats, hates, promises and known secrets. It keeps no looks. Nico can add any person whom you see from near.
 

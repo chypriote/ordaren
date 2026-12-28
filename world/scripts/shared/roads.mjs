@@ -78,3 +78,17 @@ export function way(from, to) {
   if (!found) throw new Error(`No way goes from ${from} to ${to}`);
   return { km: Math.round(found.km), through: found.through.filter((place) => PLACE[place]) };
 }
+
+// The paths that only the Sorenai know. Gives the km between two places on them, and Infinity when no path joins the two.
+const paths = {};
+for (const { a, v, b, s } of ROADS.filter(({ k }) => k === 's')) {
+  [a, ...v, b].slice(1).forEach((two, i) => {
+    const one = [a, ...v, b][i];
+    (paths[one] ??= {})[two] = (paths[two] ??= {})[one] = s[i];
+  });
+}
+export function path(from, to, seen = [from]) {
+  if (from === to) return 0;
+  const next = Object.entries(paths[from] ?? {}).filter(([name]) => !seen.includes(name));
+  return Math.min(Infinity, ...next.map(([name, km]) => km + path(name, to, [...seen, name])));
+}
