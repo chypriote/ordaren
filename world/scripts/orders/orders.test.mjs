@@ -11,7 +11,7 @@ import { brigands } from './brigands.mjs';
 import { league } from './league.mjs';
 import { firstOrders, open, ordersYear } from './orders.mjs';
 import { passes, realms } from './passes.mjs';
-import { seconds } from './splits.mjs';
+import { endings, seconds } from './splits.mjs';
 import { secretsYear } from './secrets.mjs';
 import { danger, emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
 import { alone, centuries, day, many, rulers } from '../shared/runs.mjs';
@@ -181,7 +181,10 @@ test('orders 9: the others free the towns of an order together', () => {
 });
 
 test('orders 11: an order ends with few knights, or a richer one takes it in', () => {
-  assert.ok(kind('an order dies').length && kind('an order dies').every(({ knights }) => knights <= 9));
+  assert.ok(kind('an order dies').every(({ knights }) => knights <= 9));
+  // Not each ten centuries see an order die, so here one has only a few knights.
+  const dies = (knights) => many.slice(0, 40).filter((seed) => alone(seed, 1, ({ orders }) => { orders.all.Nagarast.knights = knights; }, [endings]).events.some(({ what, land }) => what === 'an order dies' && land === 'Nagarast')).length;
+  assert.deepEqual([dies(8), dies(15)], [40, 0]);
   assert.ok(kind('an order is taken in').length && kind('an order is taken in').every(({ land, other }) => land !== other));
   const { food } = alone(1, 10, ({ orders }) => { Object.assign(orders.all.Galbrond, { coins: 0, gifts: 0, keeps: 0 }); }, [(one, luck, tell) => ordersYear(one, luck, tell)]);
   assert.ok(!food.orders.all.Galbrond || food.orders.all.Galbrond.pays < day.orders.all.Galbrond.pays);

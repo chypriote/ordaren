@@ -93,10 +93,11 @@ export function attacked(food, land, lands, luck, hungry = true) {
 
 // The fight itself, with everybody who comes to help, as an event. "empty" says that the fighters of the town are away.
 export function fightFor(food, lands, who, land, aim, luck, { hungry = false, empty = false } = {}) {
-  const now = today({ lands });
-  const { helps, against } = empty ? { helps: {}, against: {} } : helpers(food, lands, [who.name, land.name], luck);
+  // The rolls of a fight are its own, so a long one does not change what comes after it.
+  const own = luck.at('fight', who.name, land.name), now = today({ lands });
+  const { helps, against } = empty ? { helps: {}, against: {} } : helpers(food, lands, [who.name, land.name], own.at('help'));
   const leaders = food.folk ? Object.fromEntries([who.name, land.name].map((name) => [name, leads(food.folk, name)])) : {};
-  const end = war(who.name, [], luck, { aim, hungry, empty, leaders, helps, now });
+  const end = war(who.name, [], own, { aim, hungry, empty, leaders, helps, now });
   if (end.how === 'stays at home') return null;
   const fights = [end.fight, end.then?.fight].filter(Boolean);
   const camp = (end.camp ?? end.then?.camp)?.dead;
@@ -115,7 +116,7 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
     return [[name, whole - theirs.reduce((sum, [, n]) => sum + n, 0)], ...theirs];
   }));
   for (const [name, { friend, enemy }] of Object.entries(against)) { feel(food, name, friend, -1); feel(food, name, enemy, 0.5); }
-  return { what: 'attack', against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, luck).years : 0 };
+  return { what: 'attack', against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, own).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

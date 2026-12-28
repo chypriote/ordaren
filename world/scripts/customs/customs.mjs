@@ -167,7 +167,7 @@ function oneThing(food, luck, tell) {
 }
 
 export function customsYear(food, luck, tell) {
-  if (food.year >= NOT_BEFORE) spreads(food, luck, tell);
-  hunts(food, luck, tell);
-  oneThing(food, luck, tell);
+  if (food.year >= NOT_BEFORE) spreads(food, luck.at(food.year, 'customs'), tell);
+  hunts(food, luck.at(food.year, 'hunts'), tell);
+  oneThing(food, luck.at(food.year, 'one thing'), tell);
 }

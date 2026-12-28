@@ -415,21 +415,22 @@ function closedRoads(food, luck, tell) {
 export const open = (food, name) => (food.orders.closed?.land === name ? CLOSED : 1);
 
 export function ordersYear(food, luck, tell, events = []) {
+  const own = (part) => luck.at(food.year, part);
   food.passes = 1;
-  const gives = count(food, luck);
-  twoLeaders(food, luck, tell, events);
-  truths(food, luck, tell);
-  plots(food, luck, tell);
-  heldTowns(food, luck, tell);
-  closedRoads(food, luck, tell);
-  for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, luck, tell);
-  collects(food, luck, tell);
-  endings(food, luck, tell);
-  brigands(food, luck, tell);
-  league(food, luck, tell);
-  passes(food, luck, tell);
-  falseKnights(food, luck, tell);
-  watch(food, luck, tell);
+  const gives = count(food, own('tolls'));
+  twoLeaders(food, own('leaders'), tell, events);
+  truths(food, own('truths'), tell);
+  plots(food, own('plots'), tell);
+  heldTowns(food, own('towns'), tell);
+  closedRoads(food, own('roads'), tell);
+  for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, own(order.name), tell);
+  collects(food, own('stones'), tell);
+  endings(food, own('endings'), tell);
+  brigands(food, own('brigands'), tell);
+  league(food, own('league'), tell);
+  passes(food, own('passes'), tell);
+  falseKnights(food, own('false knights'), tell);
+  watch(food, own('watch'), tell);
   // Fewer knights on the roads, or a broken road and a detour, and more carts are lost.
   const grain = food.roads.filter(({ house, group }) => !house && group !== 'south');
   const empty = sum(grain, (part) => part.grain * (isBroken(part, food.year) ? 1 : emptyPart(part))) / sum(grain, (part) => part.grain);

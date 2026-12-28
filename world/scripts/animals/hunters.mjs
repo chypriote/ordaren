@@ -19,10 +19,11 @@ export const carts = ({ prey }, year) => (prey && year < prey.safe ? FEWER_CARTS
 export const eaten = ({ prey }, year) => (!prey || year < prey.from || year >= prey.until ? 0 : prey.kills ? MUCH_GRAIN : SOME_GRAIN);
 
 // Rules: animals 1, animals 2.
-export function huntersYear(food, luck, tell) {
+export function huntersYear(food, all, tell) {
   const { lands, news, year } = food;
   const bad = new Set(news.filter(({ what }) => what.endsWith('bad harvest')).map(({ region }) => region));
   for (const land of lands) {
+    const luck = all.at(year, land.name);
     if (land.prey?.kills && year === land.prey.from) tell({ what: 'too many Pascol', land: land.name, years: year - land.prey.since });
     if (land.prey && year >= land.prey.until) delete land.prey;
     if (land.prey || !land.ruler || !land.fields || !bad.has(land.region) || !luck.happens(COMES)) continue;

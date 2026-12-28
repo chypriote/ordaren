@@ -1,9 +1,10 @@
 # Rules: a century, and how it is told
 
-- **century 1. The same seed gives the same history.** A cause makes an event likely, and chance decides when it comes and how it ends. All chance comes from one start number. So round each power, root and distance before you compare it. Programs calculate the last digit differently, and one digit changes a whole century.
+- **century 1. The same seed gives the same history.** Two people who start the world with the same seed see the same story, with the same people and the same names. A cause makes an event likely, and chance decides when it comes and how it ends. Round each power, root and distance before you compare it. Programs calculate the last digit differently, and one digit changes a whole century.
 - **century 2. Each line of the chronicle says who does what, why, and how it ends,** in plain words. A reader who knows only this line understands it. It says the true cause, also when nobody in the world knows it.
 - **century 3. A line has one round number at most.** The scripts count the fighters, and the text does not.
 - **century 4. The chronicle follows each slow change.** It tells when a new way starts, when most of a region has it, and when it goes back.
+- **century 5. Each subject has its own rolls.** All chance comes from one start number, the seed of the world, and from one script. The seed, the subject, the year and the town together decide a roll. So a duel in one town does not change the weather, or what happens in a different town. The world can go on from any saved year with only its seed. But a consequence is not chance: when a different ruler wins the duel, this ruler decides differently.
 
 ## Causes
 

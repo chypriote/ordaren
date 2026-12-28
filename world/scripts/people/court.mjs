@@ -226,11 +226,12 @@ export function realmsBreak(folk, luck, tell) {
 }
 
 export function court(folk, luck, tell, { mood, quarrel }) {
-  realmsBreak(folk, luck, tell);
-  secrets(folk, luck, tell);
-  murders(folk, luck, tell, quarrel);
-  lostHeirs(folk, luck, tell, mood, quarrel);
-  oldRulers(folk, luck, tell);
-  giftsOfASeat(folk, luck, tell);
-  youngerChildren(folk, luck, tell);
+  const own = (part) => luck.at(folk.year, part);
+  realmsBreak(folk, own('divided lands'), tell);
+  secrets(folk, own('secrets'), tell);
+  murders(folk, own('murders'), tell, quarrel);
+  lostHeirs(folk, own('lost heirs'), tell, mood, quarrel);
+  oldRulers(folk, own('old rulers'), tell);
+  giftsOfASeat(folk, own('gifts'), tell);
+  youngerChildren(folk, own('younger children'), tell);
 }

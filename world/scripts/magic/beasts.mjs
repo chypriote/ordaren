@@ -227,9 +227,10 @@ export function drum(food, luck, tell) {
 }
 
 export function beastsYear(food, luck, tell) {
-  salt(food, luck);
-  wanders(food, luck);
-  drum(food, luck, tell);
-  if (food.beasts.walks) damage(food, luck, tell);
-  smells(food, luck, tell);
+  const own = (part) => luck.at(food.year, part);
+  salt(food, own('salt'));
+  wanders(food, own('Domurdom'));
+  drum(food, own('shaking'), tell);
+  if (food.beasts.walks) damage(food, own('damage'), tell);
+  smells(food, own('stacks'), tell);
 }
