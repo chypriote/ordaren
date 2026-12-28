@@ -9,7 +9,7 @@ Luctarond has two gates, and both are busy. In the east, all the grain that come
 
 | At a glance | |
 | --- | --- |
-| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) and [Colsass](#colsass) in the east |
+| Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) in the east |
 | Roads today | Orshon, Pashon Shon and Ladrashon |
 | Arms | A green key on sand |
 | Known for | The toll book |
@@ -53,7 +53,7 @@ The richest gate of the world: a chain, a table, a book, and a line of loads dow
 
 ### Colsass
 
-A small stronghold with wells, where the paved road comes out of the black lava. The knights guard the water, and the people keep inns.
+A guard house where the paved road goes into the black lava. The knights guard the road. Caravans rest here and wait for the cool stones.
 
 ### The guard house at the edge
 
