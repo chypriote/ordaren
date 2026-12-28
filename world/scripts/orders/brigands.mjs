@@ -128,6 +128,19 @@ function hunted(food, nest, luck, tell) {
   return won;
 }
 
+const SETTLES = 0.05, OLD_CAMP = 7, LARGE = 250, KEPT_FOR = 200;
+// A camp that is old and large becomes a town with laws. Traders thank it for the safe road, or an army burns it.
+// Rule: orders 27.
+function settles(food, nest, luck, tell) {
+  const years = food.year - nest.since;
+  if (!luck.happens(SETTLES * more(years, OLD_CAMP, 8) * more(nest.many, LARGE))) return false;
+  const burned = luck.happens(0.5);
+  const dead = burned ? Math.round(nest.many * luck.near(0.3, 0.8)) : 0;
+  food.orders.burned[nest.place] = food.year + (burned ? BURNED : KEPT_FOR);
+  tell({ what: 'a camp becomes a town', land: nest.place, who: nest.who, burned, dead, years });
+  return true;
+}
+
 export function brigands(food, luck, tell) {
   const { orders, year, folk } = food;
   const held = Object.values(orders.all).flatMap(({ posts }) => posts);
@@ -143,6 +156,7 @@ export function brigands(food, luck, tell) {
     if (!isAlive(folk.all[nest.who])) nest.who = newChief(food, luck, nest.place);
     nest.many = Math.min(MOST, nest.many * (1 + COME * hunger));
     for (const part of food.roads) if (part.from === nest.place || part.to === nest.place) part.robbedUntil = year + 1;
+    if (settles(food, nest, luck.at('settles', nest.place), tell)) return false;
     robs(food, nest, luck, tell);
     if (!isAlive(folk.all[nest.who])) nest.who = newChief(food, luck, nest.place);
     const ends = hunted(food, nest, luck, tell) || invades(food, nest, luck, tell);

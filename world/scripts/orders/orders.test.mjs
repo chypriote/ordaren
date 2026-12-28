@@ -353,3 +353,12 @@ test('orders 26: the stats change battles, new knights, who leaves, who plots, a
   const members = [9, 1].map((trust) => often({ trust, poor: true }, 60, league, (orders) => orders.league?.members.length ?? 0));
   assert.ok(members[0] > 1.3 * members[1], members.join(' and '));
 });
+
+test('orders 27: an old and large camp of brigands becomes a town, or an army burns it', () => {
+  const camps = (since, men) => many.slice(0, 300).flatMap((seed) => alone(seed, 1, (food) => {
+    food.orders.nests.push({ place: 'Soffisal', name: 'the brigands of Soffisal', since, raids: 0, many: men, who: null });
+  }, [rulers, brigands]).events).filter(({ what }) => what === 'a camp becomes a town');
+  const old = camps(-18, 900);
+  assert.ok(old.length > 3 * camps(-1, 100).length, `${old.length}`);
+  assert.ok(old.some(({ burned, dead }) => burned && dead > 0) && old.some(({ burned, dead }) => !burned && !dead));
+});

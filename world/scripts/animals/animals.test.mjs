@@ -62,3 +62,17 @@ test('animals 4: an order that loses half of its knights has a more dangerous ro
   const lost = (knights) => { const { food } = alone(1, 1, ({ orders }) => { orders.all.Belisond.knights *= knights; }, [rulers, (food, luck, tell) => ordersYear(food, luck, tell)]); return danger(food.roads.find(({ road }) => road === 'Secorshon')); };
   assert.ok(lost(0.5) > 1.2 * lost(1));
 });
+
+test('animals 5: farmers kill the heat hunters after a bad summer, and years later a village is under lava', () => {
+  const bad = [{ what: 'bad harvest', region: 'Neresol' }];
+  const killers = (cleverness) => all(bad, cleverness).filter(({ what }) => what === 'the heat hunters are killed');
+  assert.ok(killers(3).length > killers(9).length, `${killers(3).length} and ${killers(9).length}`);
+  assert.ok(killers(3).every(({ land }) => ['Bandur', 'Zommar', 'Galzot'].includes(land)));
+  assert.equal(all([]).filter(({ what }) => what === 'the heat hunters are killed').length, 0);
+  const { food } = comes(many.find((seed) => comes(seed, bad).food.lands.some(({ quiet }) => quiet)), bad);
+  const land = food.lands.find(({ quiet }) => quiet), before = land.people, events = [];
+  Object.assign(food, { year: land.quiet.until, news: [] });
+  huntersYear(food, chance(1), (event) => events.push(event));
+  const [lava] = events.filter(({ what }) => what === 'a village under lava');
+  assert.ok(lava.dead > 0 && lava.land === land.name && before - land.people >= lava.dead);
+});

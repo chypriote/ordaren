@@ -26,3 +26,9 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 19. The new rulers become as hard as the old ones.** A family that came to power by a rising fears the next one. Some years later its guards become hard, more often with a ruler of little loyalty, and the town obeys less.
 - **food 20. People look for someone to blame.** After a great sickness, a hard hunger or a lost war, neighbors can drive out or kill the people from a town that they hate. After a sickness, it is the town that gave the sickness its name. A town with little trust does it more often, and a loyal ruler stops it more often.
 
+## What happens to a town
+
+- **food 21. A town can walk away.** After lava or a hard hunger, a large part of a town of Neresol can walk away together. A near and large town takes them in, and they serve there. Or they fight, take the town, and one of them rules it. Or nobody lets them in, and many die.
+- **food 22. Strangers ask for one winter.** People who walk from hunger ask at a gate, and the ruler says yes. They leave in spring, or they stay. A town that likes strangers little asks for its houses back, and a town that obeys little can hang the ruler who said yes.
+- **food 23. A great building falls.** An ambitious ruler of a city of Varagne can build a great hall. Somebody warns, and the hall falls with people on it. The town hangs the builder, or the one who warned builds it again. It happens once in a city.
+
