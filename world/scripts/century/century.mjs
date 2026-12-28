@@ -226,6 +226,7 @@ const FAITH = {
 };
 const MADE = { 'a bridge': 'People cross the water on it for nothing', 'a song': 'Everybody knows it, and nobody can sing it without tears', 'a bell': 'People hear it a day away', 'a painted wall': 'People walk for weeks to see it', 'a lamp for the harbour': 'No raft is lost there anymore' };
 const NEW_WAY = {
+  'knights without affinity': (one) => `${one.names.who}, who leads ${one.land}, gives armor and the name of a knight to the best soldiers. They wake no sword, but the order is rich and needs knights for its towns.`,
   'the children divide the land': (one) => `The children of ${one.names.who} of ${one.land} do not fight. Each one gets one town.`,
   'the village chooses its leader': (one) => `The mill families near ${one.land} took their full part in the hunger. Now the villages choose their own leaders.`,
   elections: (one) => `The families with the offices are gone from ${one.land}. The city elects who keeps the gate, the scales, the water and the grain.`,
@@ -237,13 +238,13 @@ const NEW_WAY = {
   'people learn to read': (one) => `A trader in ${one.land} teaches everybody to read who brings a lamp.`,
   'rich traders have a family name': (one) => `The rich traders of ${one.land} give themselves family names, as if they were nobles.`,
 };
-const EVERYWHERE = { 'the children divide the land': 'most lords divide their land among their children', 'the village chooses its leader': 'most villages choose their leader', elections: 'most cities elect their offices', 'one family keeps the seat': 'the seat of most cities stays in one family', 'the nobles own the fields': 'most fields belong to nobles', 'armies that fight all year': 'most rulers pay an army all year', 'long spears in close rows': 'most farmers fight with long spears', 'siege towers': 'most armies bring siege towers', 'people learn to read': 'many people in the towns can read', 'rich traders have a family name': 'all rich traders have a family name' };
+const EVERYWHERE = { 'knights without affinity': 'most orders make knights without affinity', 'the children divide the land': 'most lords divide their land among their children', 'the village chooses its leader': 'most villages choose their leader', elections: 'most cities elect their offices', 'one family keeps the seat': 'the seat of most cities stays in one family', 'the nobles own the fields': 'most fields belong to nobles', 'armies that fight all year': 'most rulers pay an army all year', 'long spears in close rows': 'most farmers fight with long spears', 'siege towers': 'most armies bring siege towers', 'people learn to read': 'many people in the towns can read', 'rich traders have a family name': 'all rich traders have a family name' };
 // Rule: century 4.
 const CHANGES = {
   'a new custom': (one) => NEW_WAY[one.custom]({ ...one, names: { who: one.names.who.replace(` of ${one.land}`, '') } }),
   'a school of letters burns': (one) => `A trader in ${one.land} teaches people to read. One night the house burns. A priest is seen in the street, and nobody asks why.`,
-  'most towns have the new custom': (one) => `What began in ${one.land} is normal now: ${WHERE[one.region]}, ${EVERYWHERE[one.custom]}.`,
-  'the old custom comes back': (one) => `${one.land} was the last town where ${EVERYWHERE[one.custom].replace(/^(most|all|many) /, '')}. The old way is back.`,
+  'most towns have the new custom': (one) => `What began in ${one.land} is normal now: ${WHERE[one.region] ?? `in ${one.region}`}, ${EVERYWHERE[one.custom]}.`,
+  'the old custom comes back': (one) => one.custom === 'knights without affinity' ? `${one.land} was the last order that made knights without affinity. Now no order makes new ones.` : `${one.land} was the last town where ${EVERYWHERE[one.custom].replace(/^(most|all|many) /, '')}. The old way is back.`,
   'a revolt in the crevices': (one) => `The Sorenai slaves in the crevices rise. ${round(one.dead)} die. ${one.falls ? 'The guards win, and the hunt for new slaves goes on.' : 'The others walk south, and nobody hunts Sorenai anymore. Soon the fields of Varagne miss the strong stones that only they find.'}`,
   'an order closes its road to slave caravans': (one) => `${one.names.who} of ${one.land} lets no slave caravan pass anymore. The hunters find no other way, and the hunt for the Sorenai ends.`,
   'the slave hunts come back': (one) => `The fields of Varagne are hungry. After ${one.years} years, hunters go south again to catch Sorenai.`,

@@ -4,6 +4,7 @@ import { change, isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfTown } from '../people/seats.mjs';
+import { leaderOf, seatOfOrder } from '../orders/splits.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const seats = ({ folk }, town) => folk.seats.filter(({ land, rules, office }) => land === town && (rules || office));
@@ -13,8 +14,10 @@ const holds = ({ lands }, town) => lands.filter(({ holder }) => holder === town)
 // The part of the towns next to one with the new way that take it in a year.
 // Rule: customs 3.
 const SPEED = { law: 0.045, weapon: 0.028, custom: 0.014 };
-// "starts" gives the towns where the old way failed since last year, and "takes" says who can copy it.
+// "starts" gives the towns where the old way failed since last year, and "takes" says who can copy it. "among" gives others than towns.
 const failed = ({ news }, what, also = () => true) => news.filter((one) => one.what === what && also(one)).map(({ land }) => land);
+// An order with coins for a year and more.
+const isRich = (order) => Boolean(order) && !order.poor && order.coins > order.usual;
 // Rules: customs 1, customs 4, customs 5.
 export const CUSTOMS = {
   'the children divide the land': {
@@ -72,6 +75,14 @@ export const CUSTOMS = {
     kind: 'custom', region: 'Tranelle', chance: 0.0008,
     starts: ({ lands }) => lands.filter(({ region, hungry }) => region === 'Tranelle' && !hungry).map(({ name }) => name),
   },
+  // The orders copy it from each other. A leader who holds to the tradition does not.
+  // Rule: customs 18.
+  'knights without affinity': {
+    kind: 'law', chance: 1,
+    among: (food) => Object.keys(food.orders.all).map((name) => ({ name, ruler: leaderOf(food, name), place: seatOfOrder(food, name), region: 'the orders' })),
+    starts: (food) => failed(food, 'an order takes a town', ({ won, land }) => won && isRich(food.orders.all[land])),
+    takes: (food, { name, ruler }, luck) => food.orders.all[name].foot > 0 && isRich(food.orders.all[name]) && luck.happens(less(ruler.loyalty, 5.5, 8)),
+  },
 };
 
 export const firstCustoms = () => ({ has: {}, most: {}, hunts: { end: null, rest: 0 }, made: 0 });
@@ -82,8 +93,11 @@ const NOT_BEFORE = 5, READS = 1.5, BUSY = 0.4, GOES_BACK = 0.004, MOST = 0.5;
 function spreads(food, luck, tell) {
   const { customs, lands, wars, year } = food;
   for (const [what, custom] of Object.entries(CUSTOMS)) {
-    const own = lands.filter(({ region, ruler }) => ruler?.id && (!custom.region || region === custom.region));
+    const own = (custom.among?.(food) ?? lands).filter(({ region, ruler }) => ruler?.id && (!custom.region || region === custom.region));
     const towns = customs.has[what] ?? {};
+    const at = (town) => own.find(({ name }) => name === town)?.place ?? town;
+    // An order can end, and then nobody copies it anymore.
+    if (custom.among) for (const name of Object.keys(towns)) if (!own.some((one) => one.name === name)) delete towns[name];
     const can = (land) => !towns[land.name] && (custom.takes?.(food, land, luck) ?? true);
     const old = Object.keys(towns);
     const comes = (land) => { towns[land.name] = year; customs.has[what] = towns; custom.comes?.(food, land); };
@@ -100,8 +114,8 @@ function spreads(food, luck, tell) {
     }
     for (const land of own) {
       if (!can(land)) continue;
-      const near = old.toSorted((one, two) => km(one, land.name) - km(two, land.name))[0];
-      const speed = SPEED[custom.kind] / (1 + km(near, land.name) / 1500) * (has(food, 'people learn to read', near) && has(food, 'people learn to read', land.name) ? READS : 1) * (land.hungry || wars.includes(land.name) ? BUSY : 1);
+      const near = old.toSorted((one, two) => km(at(one), at(land.name)) - km(at(two), at(land.name)))[0];
+      const speed = SPEED[custom.kind] / (1 + km(at(near), at(land.name)) / 1500) * (has(food, 'people learn to read', near) && has(food, 'people learn to read', land.name) ? READS : 1) * (land.hungry || wars.includes(land.name) ? BUSY : 1);
       if (luck.happens(speed)) comes(land);
     }
     for (const town of old) {
@@ -117,6 +131,19 @@ function spreads(food, luck, tell) {
       customs.most[what] = year;
       tell({ what: 'most towns have the new custom', custom: what, land: old[0], region });
     }
+  }
+}
+
+// Of the soldiers of an order with this custom, so many become knights in a rich year: twice as many as the tradition takes with affinity.
+const KNIGHTED = 0.05;
+// Rule: customs 18.
+function knighting({ customs, orders }) {
+  for (const name of Object.keys(customs.has['knights without affinity'] ?? {})) {
+    const order = orders.all[name];
+    if (!isRich(order)) continue;
+    const many = Math.round(order.foot * KNIGHTED);
+    order.foot -= many;
+    order.knights += many;
   }
 }
 
@@ -169,6 +196,7 @@ function oneThing(food, luck, tell) {
 
 export function customsYear(food, luck, tell) {
   if (food.year >= NOT_BEFORE) spreads(food, luck.at(food.year, 'customs'), tell);
+  knighting(food);
   hunts(food, luck.at(food.year, 'hunts'), tell);
   oneThing(food, luck.at(food.year, 'one thing'), tell);
 }
