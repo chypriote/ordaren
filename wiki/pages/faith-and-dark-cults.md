@@ -23,6 +23,14 @@ Believers say that the giant rules the world and decides the fate of each person
 - **Pilgrims.** People walk to see the giant, usually near the end of their life, to become clean. Some stay in a [monastery](temples-and-monasteries.md) until they die.
 - **Missionaries.** They come from the temples, walk the roads and bring a faith to new villages.
 
+## The signs
+
+![Sign of Molpane](../pictures/07-the-regions-of-the-ondavan/sign-molpane.webp)
+![Sign of Rommola](../pictures/07-the-regions-of-the-ondavan/sign-rommola.webp)
+![Sign of Pelmora](../pictures/07-the-regions-of-the-ondavan/sign-pelmora.webp)
+
+From left to right: Molpane, Rommola, Pelmora.
+
 ## Where each faith is at home
 
 The faiths cross borders with the caravans, so they overlap. All three meet around the [Mere](the-mere.md).

@@ -31,3 +31,15 @@ aliases: ["Medrenne: the clans"]
 - **Open to strangers.** A clan is open to new people. A stranger who works with it through one winter belongs to it.
 - **Towns that wait.** [Barlegne](barlegne.md) and [Fincrev](fincrev.md) are [trading posts with walls](special-buildings.md#trading-post). They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
 - **Fierpel.** [Fierpel](fierpel.md) is closer to a normal town, where hunters sell their skins. The clans see it as a place for the weak.
+
+## Shields
+
+The clans paint their sign on round wooden shields.
+
+![Shield of the Petroz](../pictures/07-the-regions-of-the-ondavan/shield-petroz.webp)
+![Shield of the Solnar](../pictures/07-the-regions-of-the-ondavan/shield-solnar.webp)
+![Shield of the Brandig](../pictures/07-the-regions-of-the-ondavan/shield-brandig.webp)
+![Shield of the Orsar](../pictures/07-the-regions-of-the-ondavan/shield-orsar.webp)
+![Shield of the Crizev](../pictures/07-the-regions-of-the-ondavan/shield-crizev.webp)
+
+From left to right: Petroz, Solnar, Brandig, Orsar, Crizev.
