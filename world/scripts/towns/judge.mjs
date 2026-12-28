@@ -11,6 +11,9 @@ import { newPerson } from '../people/people.mjs';
 
 // Of all judgements, the world follows only those that people talk about for years.
 const A_YEAR = 0.012, RICH = 0.3;
+// A burned mill or a broken dam takes so much of the grain of a town: about what a mill family keeps.
+const LOST = 0.1;
+const GRAIN = ['burned a mill', 'broke a dam'];
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
 const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[region] ? region : 'Tranelle');
 
@@ -30,7 +33,8 @@ const crimes = (food, { name, region, hungry, obeys }) => ({
   'called the farmers to rise': onWater(name) ? 0 : ANGRY * less(obeys, LOVES_NOBODY, 5),
   'killed a neighbor': 2,
   'poisoned somebody of the own family': 1,
-  'burned a mill': onWater(name) ? 0 : 1,
+  // In a hunger, people hate the full mill.
+  'burned a mill': onWater(name) ? 0 : hungry ? 3 : 1,
   'broke a dam': region === 'Varagne' ? 1 : 0,
 });
 // Rich people do not do this.
@@ -79,6 +83,8 @@ export function judge(food, land, luck, tell, sure = {}) {
   // The death of a poor person makes people afraid, or it starts the next revolt.
   // Rule: towns 11.
   event.revolt = how === 'hangs' && !rich && luck.happens(NEXT_REVOLT * ANGRY * less(land.obeys, LOVES_NOBODY, 5));
+  // Rule: towns 13.
+  if (GRAIN.includes(crime)) land.store *= 1 - LOST;
   tell(withNames(folk, event));
   // The world follows only the ones who can come back with other brigands.
   if (event.later === 'outlaw') who.is = 'outlaw';

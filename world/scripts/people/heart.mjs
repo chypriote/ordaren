@@ -6,7 +6,7 @@ import { decides, dies, flees } from './seats.mjs';
 
 const HOPES_FOR_A_NEW_LIFE = 'Mirova';
 const houses = (folk) => folk.seats.filter(({ rules, how }) => rules && how === 'first child');
-const km = (one, two) => (one.home === two.home ? 0 : PLACE[one.home] && PLACE[two.home] ? way(one.home, two.home).km : Infinity);
+export const homesApart = (one, two) => (one.home === two.home ? 0 : PLACE[one.home] && PLACE[two.home] ? way(one.home, two.home).km : Infinity);
 const isFree = (one) => isAlive(one) && !one.spouse && !one.sword && !one.is && !one.fled && !one.promised;
 const leaves = (folk, one) => Object.assign(one, { fled: folk.year, home: HOPES_FOR_A_NEW_LIFE, group: HOPES_FOR_A_NEW_LIFE });
 
@@ -20,7 +20,7 @@ function love(folk, luck, tell, quarrel) {
       if (!isFree(one) || !isAdult(folk, one) || one.group !== seat.land || !own.happens(LOVES * less(age(folk, one), YOUNG, 8))) continue;
       // The two must meet: at a market, a wedding or a talk about a peace. The family says no because of the old quarrel.
       const enemies = Object.values(folk.all).filter((two) => isFree(two) && isAdult(folk, two) && two.woman !== one.woman && two.people === one.people && two.group !== one.group && houses(folk).some(({ land }) => land === two.group) && !kin(folk, one, two))
-        .filter((two) => own.happens(more(quarrel(one.group, two.group), AN_ENEMY, 6) * less(km(one, two), NEAR, 4) * less(Math.abs(two.born - one.born), 10, 6)));
+        .filter((two) => own.happens(more(quarrel(one.group, two.group), AN_ENEMY, 6) * less(homesApart(one, two), NEAR, 4) * less(Math.abs(two.born - one.born), 10, 6)));
       if (!enemies.length) continue;
       const two = own.pick(enemies);
       const end = own.pick(['marry', 'run away', 'apart'], (how) => ({ marry: ruler.loyalty, 'run away': one.courage, apart: ruler.ambition })[how]);
@@ -62,8 +62,8 @@ function friends(folk, luck, tell, quarrel) {
     const own = luck.at(one.id);
     // Who has a friend looks less for the next one.
     if (!own.happens(FRIENDS * more(one.loyalty, LOYAL, 5) * less(friendsOf(folk, one).length, MANY_FRIENDS, 3))) continue;
-    const fits = free.filter(({ one: two }) => two !== one && !one.friends?.includes(two.id) && km(one, two) < Infinity);
-    const near = fits.filter(({ one: two, land: other }) => own.happens(more(two.loyalty, LOYAL, 5) * less(km(one, two), NEIGHBORS, 6) * less(Math.abs(one.born - two.born), SAME_AGE, 5) * less(quarrel(land, other), NO_QUARREL, 6)));
+    const fits = free.filter(({ one: two }) => two !== one && !one.friends?.includes(two.id) && homesApart(one, two) < Infinity);
+    const near = fits.filter(({ one: two, land: other }) => own.happens(more(two.loyalty, LOYAL, 5) * less(homesApart(one, two), NEIGHBORS, 6) * less(Math.abs(one.born - two.born), SAME_AGE, 5) * less(quarrel(land, other), NO_QUARREL, 6)));
     if (!near.length) continue;
     const { one: two, land: other } = own.pick(near);
     (one.friends ??= []).push(two.id);
@@ -81,7 +81,7 @@ function promises(folk, luck, tell, quarrel) {
     const own = luck.at('promise', holder), one = folk.all[holder];
     if (!own.happens(PROMISES * more(one.cleverness, LOYAL, 4))) continue;
     // A family gives a child for a peace only to an enemy who lives near. A quarrel in blood is too large for it.
-    const with_ = all.filter((seat) => seat.land !== land && folk.all[seat.holder].people === one.people && own.happens(more(quarrel(land, seat.land), AN_ENEMY, 6) * less(km(one, folk.all[seat.holder]), NEAR, 4)));
+    const with_ = all.filter((seat) => seat.land !== land && folk.all[seat.holder].people === one.people && own.happens(more(quarrel(land, seat.land), AN_ENEMY, 6) * less(homesApart(one, folk.all[seat.holder]), NEAR, 4)));
     const pairs = with_.flatMap((seat) => youngest(land).flatMap((child) => youngest(seat.land).filter((two) => two.woman !== child.woman && !kin(folk, child, two)).map((two) => [child, two, seat])));
     if (!pairs.length) continue;
     const [child, two, seat] = own.pick(pairs);

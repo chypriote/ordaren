@@ -45,6 +45,11 @@ const reveal = {
     if (end === 'thrown out' && age(folk, child) >= 10) flees(folk, child, own);
     tell({ ...about, holds: ruler.id, end: end === 'thrown out' && !child.fled ? 'accepted' : end });
   },
+  paid(folk, secret, luck, tell) {
+    const one = folk.all[secret.who];
+    if (folk.all[secret.of]) wrongs(folk, one, folk.all[secret.of]);
+    tell({ what: 'a paid murder comes out', who: one.id, land: secret.land, other: secret.from, victim: secret.victim, years: folk.year - secret.since, quarrel: [secret.land, secret.from, 4], mood: [secret.from, -1] });
+  },
   murder(folk, secret, luck, tell) {
     const one = folk.all[secret.who];
     const about = { what: 'a murder comes out', who: one.id, land: secret.land, blamed: secret.blamed, truth: secret.truth, victim: secret.victim, years: folk.year - secret.since };
@@ -68,6 +73,13 @@ const reveal = {
     }
   },
 };
+
+// A secret that somebody says aloud now.
+export function comesOut(folk, secret, luck, tell) {
+  folk.secrets = folk.secrets.filter((other) => other !== secret);
+  if (secret.what === 'letters') return;
+  reveal[secret.what](folk, secret, luck, tell);
+}
 
 // Rule: people 17.
 function secrets(folk, luck, tell) {
