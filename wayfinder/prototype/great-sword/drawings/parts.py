@@ -218,34 +218,45 @@ def wood_braid():
     return s + circle(0, -320, 12)
 
 
-def wood_coil():
+def rings(x, y, radii, squash=0.8):
+    """Growth rings of cut wood."""
+    return "".join(f'<ellipse cx="{x}" cy="{-y}" rx="{r}" ry="{r * squash:.0f}" fill="none" stroke="{INK}" stroke-width="2.5"/>' for r in radii)
+
+
+def wood_knot():
     s = wrapped("wood", 300, width=32)
+    s += both(lambda x: band([(x * 40, 0), (x * 108, -2), (x * 150, -14), (x * 176, -30)], 44, taper=0.3) + circle(x * 178, -31, 15))
+    s += both(lambda x: line([(x * 82, 8), (x * 128, 2), (x * 162, -14)], 2.5) + line([(x * 88, -12), (x * 138, -20)], 2))
+    lump = [(math.cos(i * math.tau / 14) * (84 + 9 * math.sin(i * 2.9)), math.sin(i * math.tau / 14) * (62 + 7 * math.cos(i * 1.7))) for i in range(14)]
+    s += shape(lump, FITTING, 4) + rings(0, 0, (68, 52, 38)) + stone("wood", 0, 0, 22)
+    return s + circle(0, -350, 38) + rings(0, -350, (27, 16, 6))
 
-    def scales(pts, size):
-        """Short arcs of bark along a root."""
-        out = ""
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-            d = math.hypot(x1 - x0, y1 - y0) or 1
-            nx, ny = -(y1 - y0) / d * size, (x1 - x0) / d * size
-            out += line([(mx + nx, my + ny), (x1, y1), (mx - nx, my - ny)], 2.5)
-        return out
 
-    for x in (-1, 1):  # two claws of the root bend down beside the hand
-        s += band([(x * 24, -2), (x * 86, 8), (x * 136, -14), (x * 158, -58), (x * 148, -104)], 40, taper=0.9)
-    coil = []
-    for i in range(40):  # one turn and a half around the stone
-        t = i / 39
-        a = math.radians(200 - 540 * t)
-        r = 40 + 52 * math.sin(math.pi * t)
-        coil.append((math.cos(a) * r * 1.15, math.sin(a) * r * 0.8 + 70 * t - 22))
-    s += band(coil, 44, taper=0.6) + scales(coil[2:-6:2], 11)
-    s += circle(0, 0, 33) + stone("wood", 0, 0, 22)
-    for y in (-112, -218):  # two green knots set in the grip
-        s += rock([(0, y + 30), (22, y), (0, y - 30), (-22, y)]) + stone("wood", 0, y, 9)
-    for x in (-1, 0, 1):
-        s += band([(x * 8, -322), (x * 40, -352), (x * 34, -392), (x * 8, -418)], 22, taper=0.9)
-    return s + stone("wood", 0, -350, 15)
+def wood_heart():
+    heartwood = "#9a7650"
+    s = wrapped("wood", 300, width=32)
+    s += shape([(-192, 26, "c"), (-176, 30, "c"), (-60, 20), (0, 32), (60, 20), (176, 30, "c"), (192, 26, "c"), (192, -26, "c"), (176, -30, "c"), (60, -20), (0, -32), (-60, -20), (-176, -30, "c"), (-192, -26, "c")], heartwood, 4)
+    for x in (-1, 1):
+        for y, lift in ((13, 6), (0, -5), (-13, 4)):  # the grain
+            s += line([(x * 30, y), (x * 80, y * 0.6 + lift * 0.4), (x * 130, y + lift), (x * 178, y)], 2.2)
+        s += rock([(x * 150, 34), (x * 168, 34), (x * 168, -34), (x * 150, -34)], FITTING_DARK)
+    s += rock([(-36, 0), (0, 40), (36, 0), (0, -40)], FITTING_DARK) + stone("wood", 0, 0, 21)
+    s += rock([(-24, -322), (24, -322), (40, -340), (40, -376), (24, -394), (-24, -394), (-40, -376), (-40, -340)], heartwood)
+    return s + rings(0, -358, (26, 15, 5), 1)
+
+
+def wood_leaves():
+    green = "#b4bb8a"
+    s = wrapped("wood", 300, width=32)
+    s += leaf(14, 4, -14, 186, 48, green) + leaf(-14, 4, 194, 186, 48, green)
+    for x in (-1, 1):
+        for along in (50, 90, 128):  # side veins
+            y = 4 - along * 0.25
+            s += line([(x * (14 + along), y), (x * (14 + along + 30), y + 18)], 2) + line([(x * (14 + along), y), (x * (14 + along + 22), y - 26)], 2)
+    s += circle(0, 0, 34) + stone("wood", 0, 0, 22)
+    for a in (-64, -116, -90):
+        s += leaf(0, -322, a, 92, 24, green)
+    return s + circle(0, -324, 17)
 
 
 def tongue(x, pts, width):
@@ -475,30 +486,38 @@ def water_shell():
     return s + circle(0, -340, 27, "#eef1ee") + circle(-8, -332, 7, "#ffffff", 2)
 
 
-def water_whirl():
+def fist(top):
+    """An armored hand on the grip, seen from the side: the knuckles to the right, the thumb to the left."""
+    steel = "#a9adb3"
+    s = shape([(-30, top, "c"), (38, top - 4), (60, top - 20), (64, top - 88), (48, top - 108), (-28, top - 110, "c"), (-50, top - 82), (-50, top - 26)], steel, 4)
+    for k in (1, 2, 3):  # four fingers
+        y = top - k * 27
+        s += line([(-6, y), (28, y - 3), (62, y)], 3)
+    return s + shape([(-46, top - 14), (-12, top - 4), (14, top - 26), (2, top - 40), (-30, top - 28), (-52, top - 34)], steel, 3)
+
+
+def shell_cut():
+    """The shell hilt cut from the side: one armored hand in the shell, the other below it."""
+    s = shape([(-7, 24, "c"), (7, 24, "c"), (4, 120, "c"), (-4, 120, "c")], "#e9e6dd", 3)
+    s += wrapped("water", 290, width=28) + fist(-26) + fist(-176)
+    s += both(lambda x: band([(x * 8, 16), (x * 58, 10), (x * 96, -20), (x * 112, -70), (x * 114, -118), (x * 108, -150)], 14, "#d3dee0"))
+    s += circle(0, 2, 24) + stone("water", 0, 2, 15)
+    return s + circle(0, -340, 27, "#eef1ee") + circle(-8, -332, 7, "#ffffff", 2)
+
+
+def water_tides():
     s = wrapped("water", 290, width=28)
-
-    def arm(cx, cy, start, r0, r1, sweep, width):
-        pts = []
-        for i in range(30):
-            t = i / 29
-            a = math.radians(start + sweep * t)
-            r = r0 + (r1 - r0) * t
-            pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
-        return band(pts, width, taper=0.75)
-
-    for k in range(3):  # three streams turn around the stone
-        s += arm(0, 0, k * 120 + 10, 30, 118, 250, 22) + arm(0, 0, k * 120 + 70, 30, 82, 190, 10)
-    s += ring(0, 0, 122, 122, 5)
+    for k in (-1, 0, 1):  # three streams that meet at the two ends
+        s += band([(x, k * 46 * (1 - (x / 168) ** 2) + 12 * math.sin(x / 26)) for x in range(-168, 169, 14)], 12)
+    s += circle(-168, -12 * math.sin(168 / 26), 14) + circle(168, 12 * math.sin(168 / 26), 14)
     s += circle(0, 0, 34) + stone("water", 0, 0, 21)
-    for k in range(3):
-        s += arm(0, -356, k * 120, 6, 36, 240, 14)
-    return s + circle(0, -356, 11)
+    s += shape([(0, -316, "c"), (20, -346), (32, -378), (18, -402), (0, -408), (-18, -402), (-32, -378), (-20, -346)], FITTING, 4)
+    return s + line([(-22, -380), (-8, -368), (8, -386), (22, -374)], 3)
 
 
 SCHOOLS = [
     ("wood", "Wood", [("Leaf", wood_leaf), ("Long leaf", wood_long), ("Waisted leaf", wood_waist)],
-     [("Spread roots", wood_spread), ("Braid", wood_braid), ("Coiled root", wood_coil)]),
+     [("Spread roots", wood_spread), ("Braid", wood_braid), ("Knot", wood_knot), ("Heartwood bar", wood_heart), ("Two leaves", wood_leaves)]),
     ("fire", "Fire", [("Tongues", fire_tongues), ("Cleaver", fire_cleaver), ("Sabre", fire_sabre)],
      [("Blaze", fire_blaze), ("Swirl", fire_swirl), ("Wings", fire_wings)]),
     ("earth", "Earth", [("Slab", earth_slab), ("Steps", earth_steps), ("Shoulders", earth_shoulders)],
@@ -506,11 +525,13 @@ SCHOOLS = [
     ("metal", "Metal", [("Needle", metal_needle), ("Barbs", metal_barbs), ("Knot", metal_knot)],
      [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
-     [("Curls", water_curls), ("Shell", water_shell), ("Whirlpool", water_whirl)]),
+     [("Curls", water_curls), ("Shell", water_shell), ("Three tides", water_tides)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("wood", "h", 3), ("earth", "h", 3), ("metal", "h", 1), ("water", "h", 2), ("water", "h", 3)]
+OPEN = [("wood", "h", 3), ("wood", "h", 4), ("wood", "h", 5), ("water", "h", 2), ("water", "h", 3)]
+# three ideas for one place
+LABEL = {("wood", "h", 3): "3a", ("wood", "h", 4): "3b", ("wood", "h", 5): "3c"}
 
 
 def svg(box, body, cls, label):
@@ -533,9 +554,11 @@ def page():
                 whole = svg(f"{PERSON_X - 240} {-TOP} {HALF - PERSON_X + 270} {TOP - BOTTOM}", person() + f'<g id="{uid}w">{b}{h}</g>', "whole", f"{name} {word} {i} on a sword")
                 if kind == "b":
                     near = svg(f"-200 {-TOP} 400 {TOP + 10}", b, "near", f"{name} blade {i}")
+                elif (element, i) == ("water", 2):
+                    near = svg("-190 -140 380 520", shell_cut(), "near boxed", "The shell cut from the side, with two armored hands")
                 else:
                     near = svg("-280 -420 560 910", f'<use href="#{uid}w"/>', "near boxed", f"{name} hilt {i}")
-                cards += f'<figure><div class="pair">{whole}{near}</div><figcaption><b>{key} {word} {i}</b> {title}</figcaption></figure>'
+                cards += f'<figure><div class="pair">{whole}{near}</div><figcaption><b>{key} {word} {LABEL.get((school, k, i), i)}</b> {title}</figcaption></figure>'
             if cards:
                 rows += f'<section><h2 class="{element}">{name} <small>new {word}s</small></h2><div class="row">{cards}</div></section>'
     return TEMPLATE.replace("{rows}", rows)
@@ -572,7 +595,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <main>
 <h1>Great sword rework</h1>
-<p>Only the parts that changed. Each hilt is on blade 1 of its school.</p>
+<p>Only the parts that are still open. Each hilt is on blade 1 of its school. Water hilt 2 is cut from the side, to show that the hands fit.</p>
 {rows}
 </main>
 </body>
