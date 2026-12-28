@@ -13,3 +13,4 @@ Not for main.
 - `argorsev.py`, `argorsev.html`: Argorsev, the real dead sword, with three wood hilts.
 - `3d/argorsev.html`: Argorsev with the Roots and red Venross stones in 3D.
 - `dongreval.py`, `dongreval.html`: Dongreval, the real dead sword, with three water hilts.
+- `3d/dongreval.html`: Dongreval with the Fountain and gemstones on the tips in 3D.
