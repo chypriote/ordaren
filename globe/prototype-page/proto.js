@@ -37,7 +37,7 @@ ev('leave',at(1062,1,37),'order',0,'Torlamp','Belisond leaves Torlamp','The news
 ev('broken',at(1062,1,38)+.25,'beast',1,'Torlamp','Issurit breaks Torlamp','Issurit breaks Torlamp, eats the stones and goes back into the crevices, and Secorshon stays empty.',{c:['issurit'],closed:'Secorshon',dur:300});
 ev('hunt',at(1064,1,25),'people',0,'Nunosemi','Sorenai flee Nunosemi','Slave hunters find a water tank of the Sorenai near Nunosemi, and the clan leaves in one night.',{c:['fewer stones, so more miners are needed']});
 ev('salt',at(1066,1,33),'faith',0,'Zommar','Zommar shuts out western traders','A sickness comes with western pilgrims, and the traders of Zommar close their doors to them.',{c:['walk']});
-ev('king',at(1066,2,20),'ruler',1,'Campouvre','Estvar calls himself king','Estvar of Campouvre calls himself king of the east fields, and Vauquet and Durrive refuse.',{c:['maigel','wed'],who:['estvar']});
+ev('king',at(1066,2,20),'ruler',1,'Campouvre','Estvar calls himself king','Estvar of Campouvre calls himself king of the east fields, and Vauquet and Durrive refuse.',{c:['maigel','wed'],who:['estvar'],gov:{Campouvre:'Kingdom'}});
 ev('gather',at(1067,2,35),'war',0,'Vauquet','Vauquet calls its villages to arms','Vauquet calls its villages to arms against the new king, and waits for the harvest to end.',{c:['king','the harvest comes first']});
 ev('rafts',at(1067,2,48),'road',0,'Bostre','Bostre raft crews ask double','The raft crews of Bostre ask a double price, because the war takes their sons.',{c:['gather']});
 ev('siege',at(1068,1,1),'war',1,'Vauquet','Vauquet marches on Campouvre','The army of Vauquet leaves after the harvest, so that it is home before the next one.',{c:['king','gather'],who:['estvar']});
@@ -47,7 +47,7 @@ const soon=s=>NOW0+s/DAY;
 ev('camp',soon(12),'war',0,'Campouvre','Vauquet camps near Campouvre','The army of Vauquet sets camp one day from Campouvre.',{c:['siege']});
 ev('fire',soon(50),'land',0,'Luscet','A store burns at Luscet','A store burns at Luscet, and the town buys grain from its neighbors.',{c:['a dry season']});
 ev('battle',at(1068,1,23),'war',1,'Campouvre','Battle between Vauquet and Campouvre','Campouvre and Maigel meet Vauquet at dawn.',{c:['camp','out'],who:['estvar'],battle:1,dur:1.5,res:['Vauquet beats Campouvre','Vauquet wins, and Estvar goes back behind the walls.']});
-ev('flee',soon(200),'ruler',0,'Campouvre','Estvar flees, Campouvre opens','Estvar flees to Catrovie, and the council of Campouvre opens the gates.',{c:['battle'],who:['estvar'],own:{Maigel:'Maigel'}});
+ev('flee',soon(200),'ruler',0,'Campouvre','Estvar flees, Campouvre opens','Estvar flees to Catrovie, and the council of Campouvre opens the gates.',{c:['battle'],who:['estvar'],own:{Maigel:'Maigel'},gov:{Campouvre:'Council of the office families'}});
 ev('old',soon(280),'road',0,'Ripel','Ripel is Maigel again','The people of Ripel take the old name Maigel again.',{c:['flee'],name:{Maigel:'Maigel'}});
 const byId=Object.fromEntries(E.map(e=>[e.id,e]));
 const past=()=>{const t=T();return E.filter(e=>e.t<=t).sort((a,b)=>a.t-b.t)},run=e=>{const t=T();return t>=e.t&&t<e.t+(e.dur||1)};
@@ -68,13 +68,15 @@ const CARAVANS=[['Foscar','Valmor','ore'],['Valmor','Passavent','grain'],['Cofle
 // ---- people: the rulers of today from the wiki, and a few invented heirs
 const born=(id,name,w,b,seat,role,stats,extra={})=>({id,name,woman_or_man:w,born:b,people:'Ondavan',lives_in:seat,comes_from:seat,role,ambition:stats[0],courage:stats[1],loyalty:stats[2],cleverness:stats[3],strength:stats[4],faith:'None',...extra});
 const P={};for(const p of PEOPLE)P[p.id]={...p,born:+p.born};
-P.orsante=born('orsante','Orsante','man',1026,'Valmor','count of Valmor',[7,5,4,6,5],{hates:'the duke of Ferrun'});
-P.odline=born('odline','Odline','woman',1027,'Campouvre','lady of Campouvre',[9,6,3,7,4],{promised:'To give her child the seat of Valmor',secret:'She bought two votes of the council of Vauquet.'});
-P.estvar=born('estvar','Estvar','man',1035,'Campouvre','king of the east fields (says he)',[9,8,4,3,6],{sword:'yes, living',hates:'the council of Bevvig'});
-P.bedora=born('bedora','Bedora','woman',1019,'Coflens','duke of Coflens',[3,4,7,6,4]);
-P.aldegonda=born('aldegonda','Aldegonda','woman',1021,'Narmay','duke of Narmay',[4,5,6,7,4]);
+P.orsante=born('orsante','Orsante','man',1026,'Valmor','count of Valmor',[7,5,4,6,5],{from:1054,hates:'the duke of Ferrun'});
+P.odline=born('odline','Odline','woman',1027,'Campouvre','keeper of the grain of Campouvre',[9,6,3,7,4],{promised:'To give her child the seat of Valmor',secret:'She bought two votes of the council of Vauquet.'});
+P.estvar=born('estvar','Estvar','man',1035,'Campouvre','king of the east fields (says he)',[9,8,4,3,6],{from:1066,sword:'yes, living',hates:'the council of Bevvig'});
+P.bedora=born('bedora','Bedora','woman',1019,'Coflens','duke of Coflens',[3,4,7,6,4],{from:1058});
+P.aldegonda=born('aldegonda','Aldegonda','woman',1021,'Narmay','duke of Narmay',[4,5,6,7,4],{from:1058});
 P.lavina=born('lavina','Lavina','woman',1041,'Valmor','brick maker',[4,6,7,5,5],{faith:'Rommola'});
 let follow=['estvar','lavina'];
+const GOV={};for(const[g,list]of Object.entries({'Duchy':'Ferrun Foscar Coflens Narmay','County':'Valmor Vassarn Timpoz Lirost Graddon Boccalt Bonripos Vetroner','Lordship':'Selmarc Malfan Tendelo Bostre Caldrun Tagnova Ulonda','Council of the oldest women':'Lumera Madrel Porzate','Elected council and mayor':'Bandur Zommar Galzot Girest Ruvalda Mezzau Bevvig','Council of the office families':'Benarve Campouvre Vauquet Luscet Maigel Solvano Durrive Labrig','One noble family':'Permol Cadorle Bangald Gadolz','A few families':'Centelay Cantermon Vorbort','All houses together':'Tabui Attenport Ridouce Quires Vannot','No real leader':'Fierpel'}))for(const n of list.split(' '))GOV[n]=g;
+const HEADED=['Duchy','County','Lordship','Elected council and mayor','One noble family','Kingdom'];
 const pid=i=>P[i]?`<button class="a" data-person="${i}">${esc(P[i].name)}</button>`:'';
 // ---- places
 let A,PL,arms={};const place=n=>PL[n]||PL[{Ripel:'Maigel'}[n]];
@@ -83,7 +85,7 @@ const head=e=>e.res&&done(e,T())?e.res[0]:e.s,body=e=>e.res&&done(e,T())?e.text+
 const nameOf=n=>{let v=n;for(const e of past())if(e.name&&e.name[n]&&done(e,T()))v=e.name[n];return v};
 const nameNow=n=>{let v=n;for(const e of E.filter(e=>done(e,now())).sort((a,b)=>a.t-b.t))if(e.name&&e.name[n])v=e.name[n];return v};
 const label=n=>nameOf(n)+(view!=null&&nameOf(n)!=nameNow(n)?` (now ${nameNow(n)})`:'');
-const owner=()=>{const o={};for(const e of past())if(done(e,T()))Object.assign(o,e.own);return o};
+const owner=()=>{const o={Rialta:'Foscar'};for(const e of past())if(done(e,T()))Object.assign(o,e.own);return o};
 // ---- roads as a graph, for armies and caravans
 let G=null;const key=q=>q[0].toFixed(3)+','+q[1].toFixed(3),routes={};
 function graph(){G=new Map();for(const r of A.ROADS)for(let i=1;i<r.q.length;i++){const a=r.q[i-1],b=r.q[i],ka=key(a),kb=key(b),d=A.km(a,b);for(const[k,p,o]of[[ka,a,kb],[kb,b,ka]]){if(!G.has(k))G.set(k,{p,n:[]});G.get(k).n.push([o,d])}}}
@@ -104,11 +106,21 @@ function fillGrid(){grid=new Int16Array(GW*GH).fill(-1);const best=new Float32Ar
   for(let r=Math.max(0,Math.floor((la-a+PI/2)/PI*GH));r<Math.min(GH,(la+a+PI/2)/PI*GH);r++){const l=(r+.5)/GH*PI-PI/2,sl=Math.sin(l),cl_=Math.cos(l),w=Math.min(PI,a/Math.max(.02,cl_));
    for(let c=Math.floor((lo-w+PI)/(2*PI)*GW);c<=(lo+w+PI)/(2*PI)*GW;c++){const k=r*GW+(c%GW+GW)%GW,d=sv*sl+cv*cl_*Math.cos((c+.5)/GW*2*PI-PI-lo);if(d>best[k])best[k]=d,grid[k]=i}}}}
 const rgb=n=>rgbs[n]??=(()=>{const g=document.createElement('canvas').getContext('2d');g.fillStyle=arms[n];g.fillRect(0,0,1,1);return g.getImageData(0,0,1,1).data})();
-function held_(cx){if(!grid)fillGrid();const own=owner(),step=3,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step),key=[W,H,A.s,...A.proj(0,0),...A.proj(1.5,.5),JSON.stringify(own)].join();
+function held_(cx){const own=owner(),step=3,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step),key=[W,H,A.s,...A.proj(0,0),...A.proj(1.5,.5),JSON.stringify(own)].join();
  if(key!=heldKey){heldKey=key;hc=hc||document.createElement('canvas');hc.width=W;hc.height=H;const g=hc.getContext('2d'),im=g.createImageData(W,H),col=names_.map(n=>rgb(own[n]||n));
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=95}
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=115}
   g.putImageData(im,0,0)}
  cx.imageSmoothingEnabled=true;cx.drawImage(hc,0,0,W*step,H*step)}
+const PALETTE=['#e6194b','#3cb44b','#ffe119','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45','#fabed4','#00807a','#dcbeff','#9a6324','#ffffff'];
+function colorLands(){const adj=names_.map(()=>new Set()),join=(i,j)=>{if(i>=0&&j>=0&&i!=j)adj[i].add(j),adj[j].add(i)};
+ for(let r=0;r<GH-1;r++)for(let c=0;c<GW;c++){const k=r*GW+c;join(grid[k],grid[k+1]);join(grid[k],grid[k+GW])}
+ const at_=names_.map(n=>[PL[n].X,PL[n].Y]),far=at_.map(a=>at_.map(b=>A.km(a,b)));
+ names_.forEach((n,i)=>far[i].forEach((d,j)=>d<700&&join(i,j)));
+ for(const a of ARMIES)for(const b of ARMIES)join(names_.indexOf(a.town),names_.indexOf(b.town));
+ const hex=PALETTE.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),diff=(a,b)=>Math.hypot(2*(hex[a][0]-hex[b][0]),4*(hex[a][1]-hex[b][1]),3*(hex[a][2]-hex[b][2])),col=[];
+ for(const i of names_.map((n,i)=>i).sort((a,b)=>adj[b].size-adj[a].size)){let best=0,score=-1;
+  PALETTE.forEach((h,c)=>{let near=1e9,like=1e9;col.forEach((d,j)=>{if(d==c)near=Math.min(near,far[i][j])});for(const j of adj[i])if(col[j]!=null)like=Math.min(like,diff(c,col[j]));const v=Math.min(like,800)*10+Math.min(near,9999)/10;if(v>score)score=v,best=c});col[i]=best}
+ names_.forEach((n,i)=>arms[n]=PALETTE[col[i]])}
 function under(cx){const t=T(),z=A.s;
  if(on.held)held_(cx);
  if(on.night){const sun=(.25-t%1)*2*PI,step=14,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step);nc=nc||document.createElement('canvas');nc.width=W;nc.height=H;const g=nc.getContext('2d'),im=g.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un(i*step+7,j*step+7);if(!p)continue;const c=Math.cos(p[1])*Math.cos(p[0]-sun),k=(j*W+i)*4;im.data[k]=5;im.data[k+1]=10;im.data[k+2]=30;im.data[k+3]=cl(.5-c*2.5,0,1)*150}g.putImageData(im,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(nc,0,0,W*step,H*step)}}
@@ -139,7 +151,7 @@ function over(cx,hits){const t=T(),acts=past().filter(run);
  const sieged=acts.some(e=>e.battle&&e.at=='Campouvre');
  if(on.caravans)CARAVANS.forEach((c,i)=>{if(sieged&&c[1]=='Campouvre')return;const v=caravan(i),a=A.proj(...v.pos),b=A.proj(...v.ahead);if(a[2]<=.12)return;if(carId==i){line(cx,v.r.q);cx.setLineDash([4,4]);cx.strokeStyle='#f2e2b0';cx.lineWidth=2.5;cx.stroke();cx.setLineDash([])}wagon(cx,a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]));hit(a[0],a[1]-2,{caravan:i},11)});
  const met=[];if(on.armies)for(const m of armies()){const r=route(m.from,m.to),km=armyKm(m),c=arms[m.side];if(km<(m.max??r.len-(m.stop||0))){line(cx,r.q.filter((_,i)=>r.at[i]>=km));cx.setLineDash([3,5]);cx.strokeStyle=c;cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
-  seen(along(r,km),(x0,y0)=>{const s=8+Math.sqrt(m.size)/10,near_=met.filter(q=>Math.hypot(q[0]-x0,q[1]-y0)<50),k=near_.length,x=x0+(k%2?1:-1)*Math.ceil(k/2)*s*2.1,y=y0,top=(k?near_[0][2]:y0-s*2)-k*32;met.push([x0,y0,top]);helmet(cx,x,y,s,c);tag(cx,`Army of ${m.town}, ${num(m.size)}`,x0,top-14,c);tag(cx,m.goal,x0,top,'#fff0e6');hit(x,y,{army:ARMIES.indexOf(m)},s+4)})}
+  seen(along(r,km),(x0,y0)=>{const s=8+Math.sqrt(m.size)/10,near_=met.filter(q=>Math.hypot(q[0]-x0,q[1]-y0)<50),k=near_.length,x=x0+(k%2?1:-1)*Math.ceil(k/2)*s*2.1,y=y0,top=(k?near_[0][2]:y0-s*2)-k*32;met.push([x0,y0,top]);helmet(cx,x,y,s,c);tag(cx,`Army of ${m.town}, ${num(m.size)}`,x0,top-14,`color-mix(in srgb,${c} 55%,#fff)`);tag(cx,m.goal,x0,top,'#fff0e6');hit(x,y,{army:ARMIES.indexOf(m)},s+4)})}
  for(const e of acts)if(e.battle){const p=place(e.at);seen([p.X,p.Y],(x,y)=>{const r=11+3*Math.sin(performance.now()/200);cross(cx,x,y+24,r,'#10161a',5);cross(cx,x,y+24,r-1,'#ff5a4a');tag(cx,'Battle of '+label(e.at),x,y+52,'#ff9c92');hit(x,y+24,{ev:e})})}
  if(on.beasts){const v=issurit();seen(v.q,(x,y)=>{cx.strokeStyle='#9be8ff';cx.lineWidth=2.5;cx.beginPath();for(let k=0;k<12;k++){const a=k*PI/6,l=k%2?9:19;cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l)}cx.stroke();tag(cx,'Issurit',x,y-24,'#c9f2ff');hit(x,y,{beast:1})})}
  // a new event blinks
@@ -167,20 +179,24 @@ function draw(fresh){if(!card_)return;const v=view,sw=v!=null&&card_.timed;if(sw
  view=v}
 function open(f,timed=true){card_={f,timed};cardToday=false;draw(true)}
 function clear(x,y){if(x!=null&&x.clientX==null){px=x;py=y}seg=whole=carId=null;sel=null;card_=null;A.redraw()}
-const opened=new Set();
-function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
- return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button>`)}
-const evRow=e=>{const o=opened.has(e.id);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
+const coat=n=>{const p=place(n),u=p&&(p.n=='Rialta'?'foscar.webp':p.i?.split('/').pop().replace('-symbol.svg','-arms.webp'));return ARMS[u]?`<img class="coat" src="${ARMS[u]}" alt="">`:''};
+const opened=new Set(),isOpen=e=>F.long!=opened.has(e.id);// opened holds the rows that differ from the checkbox
+function named_(text,e,coats){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
+ return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb">${coats&&n!='Issurit'?coat(n in who?P[who[n]].lives_in:n):''}<button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
+const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e,o)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
 const link=e=>`<button class="a" data-ev="${e.id}">${esc(head(e))}</button>`;
 function showEv(id,go){const e=byId[id];if(go){view=now()-e.t<(e.dur||1)?null:e.t+.05;goTo(e)}seg=whole=carId=null;sel=id;
  open(()=>`<h2>${esc(head(e))}</h2><p class="kind">${fmt(e.t,false)} · ${esc(label(e.at))} · ${KINDS[e.k]}</p><p>${named_(body(e),e)}</p>`+dl([['Because of',e.c.map(c=>byId[c]?link(byId[c]):esc(c)).join('<br>')],['People',e.who.map(pid).join(', ')],['Armies',ARMIES.filter(a=>a.evs.includes(id)).map(a=>`${a.town}, ${num(a.size)}`).join('<br>')],['Led to',E.filter(x=>x.t<=T()&&x.c.includes(id)).map(link).join('<br>')]]));if(go)refresh()}
 const stat=(n,i)=>{let h=i*7+3;for(const c of n)h=(h*31+c.charCodeAt())%97;return 2+h%8};
-function placeCard(n){const p=place(n);if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const s=nameOf(p.n),o=owner()[p.n],seat=o&&o!=p.n?o:p.n,y=year(T()),rulers=Object.values(P).filter(q=>q.lives_in==seat&&/^(duke|count|lord|lady|mayor|king)/.test(q.role||'')&&q.born<=y&&y-q.born<75).sort((a,b)=>b.born-a.born);
- return`<h2>${esc(label(p.n))}</h2><p class="kind">${esc(p.k)}</p><p>${esc(p.l[2])}</p>`+dl([['Rules here',rulers[0]?pid(rulers[0].id):'a council'],['Held by',seat!=p.n?esc(seat):'itself'],...['Trust in neighbors','Welcome to strangers','Defense','War training','Fame','Loyalty to the ruler','Hope'].map((k,i)=>[k,pips(stat(p.n,i))])])
+let statsOpen=false;
+function placeCard(n){const p=place(n);if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const s=nameOf(p.n),o=owner()[p.n],y=year(T());let gov=GOV[p.n];for(const e of past())if(e.gov?.[p.n])gov=e.gov[p.n];
+ const ruler=HEADED.includes(gov)&&Object.values(P).filter(q=>q.lives_in==p.n&&/^(duke|count|lord|mayor|rules|king)/i.test(q.role||'')&&q.born<=y&&y-q.born<90&&(q.from||0)<=y).sort((a,b)=>b.born-a.born)[0];
+ return`<h2>${esc(label(p.n))}</h2><p class="kind">${esc(p.k)}</p><p>${esc(p.l[2])}</p>`+dl([['Government',gov?gov+(ruler?'<br>'+pid(ruler.id):''):''],['Held by',o&&o!=p.n?esc(o):'']])
+ +`<details${statsOpen?' open':''}><summary>Stats</summary>`+dl(['Trust in neighbors','Welcome to strangers','Defense','War training','Fame','Loyalty to the ruler','Hope'].map((k,i)=>[k,pips(stat(p.n,i))]))+'</details>'
  +(p.n=='Valmor'?`<h3>In the street (close view)</h3><p>You see a brick maker, a carter, a child with a goat.</p><p><button data-follow-street>Follow the carter</button></p><div id="pw"></div>`:'')
  +`<h3>Here</h3>`+(past().filter(e=>e.at==p.n||e.at==s).reverse().map(e=>evRow(e)).join('')||'<p>Nothing yet.</p>')+`<p><a href="https://chypriote.github.io/ordaren/wiki/pages/${p.n.toLowerCase()}.html" target="_blank" rel="noopener">Open in the wiki</a></p>`})}
 function personCard(i){const p=P[i];if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const f=follow.includes(i),y=year(T()),mine=past().filter(e=>e.who.map(String).includes(String(i))).reverse();
- return`<h2>${esc(p.name)}</h2><p class="kind">${esc(p.role||'')} · ${p.people}${p.born<=y?', '+(y-p.born)+' years old':''}</p><p><button data-toggle="${i}" aria-pressed="${f}">${f?'✓ Followed':'Follow'}</button> <button data-goto="${esc(p.lives_in)}">Show on the map</button></p>`+dl([['Lives in',`<button class="a" data-place="${esc(p.lives_in)}">${esc(label(p.lives_in))}</button>`],['From',esc(p.comes_from||'')],['Faith',esc(p.faith||'None')],['Sword',esc(p.sword||'')],['Ambition',pips(+p.ambition)],['Courage',pips(+p.courage)],['Loyalty',pips(+p.loyalty)],['Cleverness',pips(+p.cleverness)],['Strength',pips(+p.strength)],['Hates',esc(P[p.hates]?.name||(isNaN(parseInt(p.hates))?p.hates:'')||'')],['Promised',esc(p.promised||'')],['Secret',esc(p.secret||'')]])+'<h3>Life</h3>'+(mine.map(e=>evRow(e)).join('')||'<p>Nothing that history remembers yet.</p>')})}
+ return`<div class="who">${coat(p.lives_in)}<div><h2>${esc(p.name)}</h2><p class="kind">${esc(p.role||'')} · ${p.people}${p.born<=y?', '+(y-p.born)+' years old':''}</p></div></div><p><button data-toggle="${i}" aria-pressed="${f}">${f?'✓ Followed':'Follow'}</button> <button data-goto="${esc(p.lives_in)}">Show on the map</button></p>`+dl([['Lives in',`<button class="a" data-place="${esc(p.lives_in)}">${esc(label(p.lives_in))}</button>`],['From',esc(p.comes_from||'')],['Faith',esc(p.faith||'None')],['Sword',esc(p.sword||'')],['Ambition',pips(+p.ambition)],['Courage',pips(+p.courage)],['Loyalty',pips(+p.loyalty)],['Cleverness',pips(+p.cleverness)],['Strength',pips(+p.strength)],['Hates',esc(P[p.hates]?.name||(isNaN(parseInt(p.hates))?p.hates:'')||'')],['Promised',esc(p.promised||'')],['Secret',esc(p.secret||'')]])+'<h3>Life</h3>'+(mine.map(e=>evRow(e)).join('')||'<p>Nothing that history remembers yet.</p>')})}
 function roadCard(r){const s=partAt(r);seg=s;whole=null;carId=null;sel=null;open(()=>{const shut=past().find(e=>e.closed&&e.closed==r.n&&run(e)),all=whole?A.ROADS.filter(q=>q.n&&q.n==r.n||q==r):[];
  return`<h2>${esc(r.n||'Path')}</h2><p class="kind">${whole?'The whole road':esc(s.from)+' to '+esc(s.to)}</p>`+(shut?`<p style="color:#ff9c92"><b>Closed.</b> ${link(shut)}</p>`:'')
  +(whole?dl(all.flatMap(q=>parts(q).map(x=>[esc(x.from+' to '+x.to),num(x.km)+' km, '+long(x.km)]))):dl([['Length',num(s.km)+' km'],['On foot',long(s.km)],['Guarded by',r.o||'nobody']]))
@@ -190,18 +206,20 @@ function armyCard(i){const m=ARMIES[i];seg=whole=carId=null;sel=null;open(()=>{c
 function carCard(i){seg=whole=null;sel=null;carId=i;open(()=>{const v=caravan(i);return`<h2>Caravan</h2><p class="kind">${esc(v.from)} to ${esc(v.to)}</p>`+dl([['Carries',v.cargo],['Carts','12'],['Way to go',num(v.left)+' km, '+long(v.left)]])})}
 function show(o){if(o.ev)showEv(o.ev.id);else if(o.p)placeCard(o.p.n);else if(o.road)roadCard(o.road);else if(o.beast)beastCard();else if(o.army!=null)armyCard(o.army);else if(o.caravan!=null)carCard(o.caravan);else{card_=null;return false}A.redraw();return true}
 // ---- the book
-const F={place:'',who:'',kind:'',small:false};let tab='chronicle',bookOpen=true,width=380,sideHtml='';
+const F={place:'',who:'',kind:'',small:false,long:false};let tab='chronicle',bookOpen=true,width=380,sideHtml='';
 function chronicle(){const list=past().filter(e=>(F.small||e.g||F.place||F.who)&&(!F.place||e.at==F.place)&&(!F.who||e.who.map(String).includes(F.who))&&(!F.kind||e.k==F.kind)).reverse();
  const opt=(v,l,c)=>`<option value="${v}"${v==c?' selected':''}>${esc(l)}</option>`,who=[...new Set(E.filter(e=>e.t<=now()).flatMap(e=>e.who.map(String)))];
- return`<div class="filters"><select data-f="place" aria-label="Place">${opt('','All places',F.place)}${[...new Set(E.filter(e=>e.t<=now()).map(e=>e.at))].sort().map(p=>opt(p,p,F.place)).join('')}</select><select data-f="who" aria-label="Person">${opt('','All people',F.who)}${who.map(i=>opt(i,P[i].name,F.who)).join('')}</select><select data-f="kind" aria-label="Kind">${opt('','All kinds',F.kind)}${Object.entries(KINDS).map(([k,l])=>opt(k,l,F.kind)).join('')}</select></div><div class="checks"><label><input type="checkbox" data-check="small" ${F.small?'checked':''}> Small events</label></div>`+(list.map(e=>evRow(e)).join('')||'<p>No event.</p>')}
+ return`<div class="filters"><select data-f="place" aria-label="Place">${opt('','All places',F.place)}${[...new Set(E.filter(e=>e.t<=now()).map(e=>e.at))].sort().map(p=>opt(p,p,F.place)).join('')}</select><select data-f="who" aria-label="Person">${opt('','All people',F.who)}${who.map(i=>opt(i,P[i].name,F.who)).join('')}</select><select data-f="kind" aria-label="Kind">${opt('','All kinds',F.kind)}${Object.entries(KINDS).map(([k,l])=>opt(k,l,F.kind)).join('')}</select></div><div class="checks"><label><input type="checkbox" data-check="small" ${F.small?'checked':''}> Small events</label><label><input type="checkbox" data-check="long" ${F.long?'checked':''}> Long lines</label></div>`+(list.map(e=>evRow(e)).join('')||'<p>No event.</p>')}
 function since(){const n=E.filter(e=>e.t>LAST&&e.t<=now()),big=n.filter(e=>e.g),mine=n.filter(e=>e.who.some(w=>follow.includes(String(w))));
  return`<div class="since"><b>Since your last visit</b>, ${Math.round((now()-LAST)/100)} years ago there<br>${big.length} great events, ${n.length-big.length} small, ${mine.length} about people you follow.</div>`}
-const following=()=>`<p class="kind">People on your list.</p>`+follow.map(i=>{const p=P[i],last=past().filter(e=>e.who.map(String).includes(i)).pop();return`<button class="person" data-person="${i}"><b>${esc(p.name)}</b><small>${esc(p.role)} · in ${esc(label(p.lives_in))}</small><small>${last?esc(head(last)):'A quiet life so far.'}</small></button>`}).join('');
+const following=()=>`<p class="kind">People on your list.</p>`+follow.map(i=>{const p=P[i],last=past().filter(e=>e.who.map(String).includes(i)).pop();return`<button class="person" data-person="${i}"><span><b>${esc(p.name)}</b><small>${esc(p.role)} · in ${esc(label(p.lives_in))}</small><small>${last?esc(head(last)):'A quiet life so far.'}</small></span>${coat(p.lives_in)}</button>`}).join('');
 const STORIES=[['How Rialta fell','rialta'],['The store of Durrive','store'],['Glass before the walls','issurit']];
 const stories=()=>`<p class="kind">Claude writes these when you ask, from the events only.</p>`+STORIES.map(([t,e])=>`<button class="person" data-story="${e}"><b>${t}</b><small>${fmt(byId[e].t,false)}</small></button>`).join('');
 const vol={'Main':60,'Music':50,'World sounds':70};let sound=false;
-const soundBox=()=>`<div class="vol"><p><button data-sound aria-pressed="${sound}">${sound?'Sound on':'Start sound'}</button> <span class="kind">No sound in this test.</span></p>`+Object.entries(vol).map(([k,v])=>`<label>${k}<input type="range" value="${v}" data-vol="${k}"></label>`).join('')+'</div>';
-const TABS={chronicle:['Chronicle',chronicle],following:['Following',following],stories:['Stories',stories],sound:['Sound',soundBox]};
+const speaker=()=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${sound?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+function soundBox_(){const b=$('soundbox');b.innerHTML=soundBox();wire(b);$('sound').innerHTML=speaker()}
+const soundBox=()=>`<div class="vol"><p><button data-sound aria-pressed="${sound}" aria-label="Sound" title="${sound?'Sound on':'Sound off'}">${speaker()}</button> <span class="kind">No sound in this test.</span></p>`+Object.entries(vol).map(([k,v])=>`<label>${k}<input type="range" value="${v}" data-vol="${k}"></label>`).join('')+'</div>';
+const TABS={chronicle:['Chronicle',chronicle],following:['Following',following],stories:['Stories',stories]};
 function book(){const h=`<div class="tabs">${Object.entries(TABS).map(([k,[l]])=>`<button data-tab="${k}" aria-pressed="${tab==k}">${l}</button>`).join('')}</div>`+(tab=='chronicle'&&view==null?since():'')+TABS[tab][1]();
  if(h==sideHtml||$('side').contains(document.activeElement)&&document.activeElement.matches('select,input[type=range]'))return;const s=$('side'),st=s.scrollTop;s.innerHTML=sideHtml=h;s.scrollTop=st;wire(s)}
 // the width of the book, and open or closed
@@ -254,12 +272,13 @@ function wire(root){const q=(s,f,ev_='onclick')=>{for(const b of root.querySelec
  q('[data-goto]',b=>{const p=place(b.dataset.goto);if(p)A.fly(p.X,p.Y,1800)});
  q('[data-toggle]',b=>{const i=b.dataset.toggle;follow=follow.includes(i)?follow.filter(f=>f!=i):[...follow,i];refresh()});
  q('[data-follow-street]',()=>{$('pw').innerHTML='<p><input type="password" placeholder="Password" aria-label="Password"> <button>OK</button></p><p class="kind">Asked one time. In this test, any word works.</p>';$('pw').querySelector('button').onclick=()=>{P.orsa=P.orsa||born('orsa','Derisi','man',1040,'Valmor','carter',[5,4,6,7,6]);if(!follow.includes('orsa'))follow.push('orsa');personCard('orsa');book()}});
+ for(const d of root.querySelectorAll('details'))d.ontoggle=()=>statsOpen=d.open;
  q('[data-when]',b=>{cardToday=b.dataset.when=='1';draw()});
  q('[data-whole]',b=>{whole=b.dataset.whole=='1'?seg.r:null;draw();A.redraw()});
  q('[data-tab]',b=>{tab=b.dataset.tab;book()});
  q('[data-story]',b=>{const e=byId[b.dataset.story],title=b.querySelector('b').textContent;seg=whole=carId=null;open(()=>`<h2>${title}</h2><p class="kind">A story, ${fmt(e.t,false)}</p><p>The story text stands here. It is a text file, and it invents nothing.</p><p>${link(e)}</p>`,false)});
- q('[data-sound]',()=>{sound=!sound;book()});q('[data-vol]',b=>vol[b.dataset.vol]=b.value,'oninput');
- q('[data-f]',b=>{F[b.dataset.f]=b.value;b.blur();book()},'onchange');q('[data-check]',b=>{F[b.dataset.check]=b.checked;book()},'onchange')}
+ q('[data-sound]',()=>{sound=!sound;soundBox_()});q('[data-vol]',b=>vol[b.dataset.vol]=b.value,'oninput');
+ q('[data-f]',b=>{F[b.dataset.f]=b.value;b.blur();book()},'onchange');q('[data-check]',b=>{F[b.dataset.check]=b.checked;if(b.dataset.check=='long')opened.clear();refresh()},'onchange')}
 // ---- the clock of the page
 let told=new Set(E.filter(e=>e.t<=NOW0).map(e=>e.id)),tick=0,was=null;
 function beat(){tick++;
@@ -274,8 +293,10 @@ function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph()
  seats=A.PLACES.filter(p=>['farm','stilt','shore','town','mine'].includes(p.t));
  land=A.VILLAGES.filter(v=>[1,2,4,5,8].includes(v[2])).map(v=>{let b,bd=450;for(const s of seats){const d=A.km(v,[s.X,s.Y]);if(d<bd)bd=d,b=s}return b&&[v,b.n]}).filter(Boolean);
  [...A.PLACES].sort((a,b)=>a.X-b.X).forEach((s,i)=>arms[s.n]=`hsl(${Math.round(i*137.5)%360},62%,55%)`);
+ fillGrid();colorLands();
  try{[bookOpen,width]=JSON.parse(localStorage.ordarenBook)}catch(e){}
- layers();timeControls();
+ layers();timeControls();soundBox_();
+ $('sound').onclick=()=>{const b=$('soundbox');b.hidden=!b.hidden;$('sound').setAttribute('aria-expanded',!b.hidden)};
  $('book').onclick=()=>{bookOpen=!bookOpen;layout()};
  const grip=$('grip');grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);grip.onpointermove=m=>{width=innerWidth-m.clientX;layout()};grip.onpointerup=()=>grip.onpointermove=null};
  addEventListener('resize',layout);
