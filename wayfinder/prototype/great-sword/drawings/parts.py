@@ -479,6 +479,98 @@ def metal_arrowheads():
     return s + facet([(0, -444), (32, -376), (8, -386), (0, -344), (-8, -386), (-32, -376)])
 
 
+# more metal ideas
+def middle(s, r=40):
+    """A faceted block with the stone, where the parts of a hilt meet."""
+    return s + facet([(0, r * 1.2), (r, 0), (0, -r * 1.2), (-r, 0)]) + stone("metal", 0, 0, r * 0.5)
+
+
+def metal_tuning():
+    s = wrapped("metal", 320, width=28)
+    for x in (-1, 1):  # two needles on each side, like the Split needle
+        for up, end in ((1, 270), (-1, 215)):
+            s += facet([(x * a, up * b) for a, b in ((22, 5), (64, 22), (end - 66, 21), (end, 14), (end - 66, 8), (64, 7))])
+        s += facet([(x * 92, -16), (x * 108, -16), (x * 108, 16), (x * 92, 16)])
+    s = middle(s)
+    return s + facet([(-18, -346), (18, -346), (13, -460), (4, -376), (-4, -376), (-13, -460)])
+
+
+def metal_star():
+    s = wrapped("metal", 320, width=28)
+    s += facet(mirror([(0, -74), (16, -26), (60, -60), (32, -13), (250, 0), (32, 13), (60, 60), (16, 28), (0, 140)]))
+    for tip in ((250, 0), (-250, 0), (0, 140), (0, -74), (60, 60), (-60, 60), (60, -60), (-60, -60)):
+        s += line([(0, 0), tip], 2.5)
+    s += stone("metal", 0, 0, 22)
+    return s + facet(mirror([(0, -440), (11, -398), (42, -386), (11, -374), (0, -344)]))
+
+
+def metal_cage():
+    s = wrapped("metal", 320, width=28)
+
+    def diamond(w, low, high, at):
+        return [(0, low, "c"), (w, at, "c"), (0, high, "c"), (-w, at, "c")]
+
+    s += shape(diamond(58, -38, 196, 32), BRIGHT, 4, holes=[diamond(34, 34, 146, 62)])
+    s += shape(diamond(186, -52, 52, 0), BRIGHT, 4, holes=[[(x * 58, 0, "c"), (x * 100, 22, "c"), (x * 146, 0, "c"), (x * 100, -22, "c")] for x in (-1, 1)])
+    for x in (-1, 1):
+        s += facet([(x * 172, -8), (x * 244, 0), (x * 172, 8)])
+    s = middle(s, 36)
+    return s + shape(diamond(32, -430, -340, -382), BRIGHT, 4, holes=[diamond(12, -406, -362, -383)])
+
+
+def metal_crescent():
+    s = wrapped("metal", 320, width=28)
+    s += facet(mirror([(0, -32), (92, -30), (174, 6), (214, 82), (198, 210), (170, 100), (128, 48), (62, 28), (0, 48)]))
+    for x in (-1, 1):
+        s += facet([(x * a, b) for a, b in ((150, -10), (226, -34), (188, 26))])
+        s += line([(x * 30, 2), (x * 102, -2), (x * 160, 26), (x * 192, 88), (x * 196, 190)], 2.5)
+    s = middle(s, 36)
+    return s + facet(mirror([(0, -434), (14, -384), (48, -390), (30, -354), (0, -342)]))
+
+
+def metal_angle_bow():
+    s = wrapped("metal", 320, width=28)
+    s += facet([(-178, -10), (150, -10), (150, 10), (-178, 10)])
+    s += facet([(-170, -12), (-214, 0), (-170, 12)])
+    s += bolt([(132, 0), (146, -96), (104, -128), (134, -236), (78, -336), (6, -362)], 30, BRIGHT)  # a guard in the angles of a bolt
+    s += facet([(140, -16), (196, 44), (138, 20)])
+    s = middle(s, 36)
+    return s + facet([(0, -344), (24, -370), (0, -420), (-24, -370)])
+
+
+def metal_hex():
+    s = wrapped("metal", 320, width=28)
+    slits = [[(x * a, b, "c") for a, b in ((50, -10), (84, 20), (90, 4), (128, 10), (94, -22), (88, -6))] for x in (-1, 1)]
+    s += shape([(-168, 0, "c"), (-112, 46, "c"), (112, 46, "c"), (168, 0, "c"), (112, -38, "c"), (-112, -38, "c")], BRIGHT, 4, holes=slits)
+    for x in (-1, 1):
+        s += facet([(x * 162, -10), (x * 222, 0), (x * 162, 10)])
+    s = middle(s, 34)
+    return s + facet([(-16, -344), (16, -344), (32, -374), (0, -440), (-32, -374)])
+
+
+def metal_window_arrow():
+    s = wrapped("metal", 320, width=28)
+    half = [(0, -46), (34, -30), (92, 34), (150, 56, "c"), (130, 70), (178, 102, "c"), (150, 108), (172, 156, "c"), (84, 100), (30, 56), (0, 42)]
+    windows = [[(x * a, b, "c") for a, b in points] for x in (-1, 1) for points in (((34, 26), (78, 74), (86, 44)), ((18, -24), (58, 10), (34, 12)))]
+    s += shape([(*p[:2], "c") for p in mirror(half)], BRIGHT, 4, holes=windows)
+    for x in (-1, 1):
+        s += line([(x * 24, 8), (x * 108, 82), (x * 168, 150)], 2.5)
+    s = middle(s, 36)
+    return s + shape([(0, -342, "c"), (30, -388, "c"), (0, -446, "c"), (-30, -388, "c")], BRIGHT, 4, holes=[[(0, -374, "c"), (11, -390, "c"), (0, -408, "c"), (-11, -390, "c")]])
+
+
+def metal_stepped():
+    s = wrapped("metal", 320, width=28)
+    step = [(0, 156), (24, 156), (24, 116), (54, 116), (54, 78), (86, 78), (86, 40), (122, 40), (122, 0)]
+    low = [(x, -y * 0.4) for x, y in reversed(step[:-1])]  # flat under the stone, so the hand has room
+    right = step + low
+    outline = [(*p, "c") for p in right] + [(-x, y, "c") for x, y in reversed(right[1:-1])]
+    s += shape(outline, BRIGHT, 4)
+    s += line([(0, 104, "c"), (78, 0, "c"), (0, -34, "c"), (-78, 0, "c"), (0, 104, "c")], 3)
+    s = middle(s, 36)
+    return s + facet([(0, -342), (30, -376), (0, -410), (-30, -376)])
+
+
 # water: waves and frost
 def water_curls():
     s = wrapped("water", 260, width=28)
@@ -559,13 +651,13 @@ SCHOOLS = [
     ("earth", "Earth", [("Slab", earth_slab), ("Steps", earth_steps), ("Shoulders", earth_shoulders)],
      [("One rock", earth_blocks), ("Columns", earth_columns), ("Carved stone", earth_lintel)]),
     ("metal", "Metal", [("Needle", metal_needle), ("Bolt", metal_bolt), ("Knot", metal_knot), ("Split needle", metal_split), ("Shoulder", metal_shoulder)],
-     [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins), ("Octagon", metal_octagon), ("Four spikes", metal_spikes), ("Arrowheads", metal_arrowheads)]),
+     [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins), ("Octagon", metal_octagon), ("Four spikes", metal_spikes), ("Arrowheads", metal_arrowheads), ("Twin needles", metal_tuning), ("Storm star", metal_star), ("Cage", metal_cage), ("Raised horns", metal_crescent), ("Bolt bow", metal_angle_bow), ("Slit plate", metal_hex), ("Window arrow", metal_window_arrow), ("Stepped diamond", metal_stepped)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
      [("Curls", water_curls), ("S stream", water_stream), ("Fountain", water_fountain), ("Swept", water_swept)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("metal", "b", 4), ("metal", "b", 5), ("metal", "h", 4), ("metal", "h", 5), ("metal", "h", 6)]
+OPEN = [("metal", "h", n) for n in (13, 14, 7, 8, 9, 10, 11, 12, 4, 5, 6)]  # the newest first
 
 
 def svg(box, body, cls, label):

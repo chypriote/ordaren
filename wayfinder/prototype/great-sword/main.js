@@ -161,7 +161,7 @@ scene.add(holder, person);
 // the address holds the choice: #school-blade-hilt
 function fromHash() {
   const [school, b, h] = location.hash.slice(1).split('-'), num = (n, max) => (n >= 1 && n <= max ? n - 1 : 0);
-  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 3), hilt: num(h, 4) };
+  return { school: NAMES.includes(school) ? school : NAMES[0], blade: num(b, 4), hilt: num(h, 4) };
 }
 const state = { ...fromHash(), view: 'sword', light: 'fight' };
 
@@ -197,14 +197,17 @@ function frame() {
 }
 
 function show() {
-  const { school } = state, look = LOOK[school], spec = SCHOOLS[school].blades[state.blade], { hilts } = SCHOOLS[school];
-  if (state.hilt >= hilts.length) state.hilt = 0; // only some schools have a fourth hilt
+  const { school } = state, look = LOOK[school], { blades, hilts } = SCHOOLS[school];
+  if (state.hilt >= hilts.length) state.hilt = 0; // only some schools have a fourth part
+  if (state.blade >= blades.length) state.blade = 0;
+  const spec = blades[state.blade];
   holder.clear();
   holder.add(...sword(school, state.blade, state.hilt), coreLight, ...bladeLights);
   coreLight.color.set(look.core);
   coreLight.intensity = school === 'metal' ? 0.005 : school === 'water' ? 0.02 : 0.035;
   coreLight.position.set(0, 0, 0.09);
-  for (const l of bladeLights) l.position.set(xAt(spec.mid, l.userData.y) / 1000, l.userData.y / 1000, 0.26);
+  // beside a slit: a lamp over it flares on the inside of the blade
+  for (const l of bladeLights) l.position.set((xAt(spec.mid, l.userData.y) + (spec.slit ? 140 : 0)) / 1000, l.userData.y / 1000, 0.26);
   const lit = state.light === 'surge';
   surge.uSurge.value = lit ? 1 : 0;
   surge.uColor.value.set(look.surge);
@@ -212,7 +215,7 @@ function show() {
   $('#name').textContent = `Great sword of ${school}`;
   $('#text').textContent = `Blade ${state.blade + 1}: ${spec.name}. Hilt ${state.hilt + 1}: ${SCHOOLS[school].hilts[state.hilt].name}.`;
   for (const b of document.querySelectorAll('button[data-school]')) b.setAttribute('aria-pressed', b.dataset.school === school);
-  for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
+  for (const b of document.querySelectorAll('button[data-blade]')) { b.hidden = +b.dataset.blade >= blades.length; b.setAttribute('aria-pressed', +b.dataset.blade === state.blade); }
   for (const b of document.querySelectorAll('button[data-hilt]')) { b.hidden = +b.dataset.hilt >= hilts.length; b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt); }
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === state.view);
   for (const b of document.querySelectorAll('button[data-light]')) b.setAttribute('aria-pressed', b.dataset.light === state.light);

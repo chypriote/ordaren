@@ -9,10 +9,11 @@ import pathlib
 
 import parts
 
-# the approved parts: the hilts are numbered as in parts.SCHOOLS
+# the approved parts, numbered as in parts.SCHOOLS
+APPROVED_BLADES = {"metal": (1, 2, 3, 4)}  # the other schools: 1 to 3
 APPROVED_HILTS = {"fire": (1, 2, 3), "earth": (1, 2, 3), "water": (1,)}
 FILLS = {parts.FITTING: "main", parts.FITTING_DARK: "dark", parts.GOLD: "gold", parts.GLOW: "glow",
-         parts.EMBER: "ember", parts.BRIGHT: "bright", "#d3dee0": "shell", "#eef1ee": "pearl", "#ffffff": "white"}
+         parts.EMBER: "ember", parts.BRIGHT: "bright", "#d3dee0": "shell", "#eef1ee": "pearl", "#ffffff": "white", parts.PAPER: "paper"}
 
 ops, outline = [], {}
 
@@ -37,10 +38,10 @@ parts.column = lambda x, y0, y1, w, fill=parts.FITTING: record(t="column", x=x, 
 parts.wrapped = lambda element, length, top=-28, width=34: record(t="grip", len=length, top=top, w=width)
 
 
-def blade(right, left=None, ridge=None, **_):
+def blade(right, left=None, ridge=None, holes=(), **_):
     if left is None:
         left = [(-p[0], *p[1:]) for p in right[:-1]]
-    outline.update(right=pts(right), left=pts(left), mid=pts(ridge))
+    outline.update(right=pts(right), left=pts(left), mid=pts(ridge), gap=pts(holes[0]) if holes else None)
     return ""
 
 
@@ -56,9 +57,10 @@ def run(make):
 data = {}
 for element, name, blades, hilts in parts.SCHOOLS:
     school = data[element] = {"blades": [], "hilts": []}
-    for title, make in blades[:3]:  # the others are ideas
+    for number in APPROVED_BLADES.get(element, (1, 2, 3)):
+        title, make = blades[number - 1]
         marks = run(make)  # while a blade is drawn, the only lines are its engraving
-        school["blades"].append({"name": title, **outline, "marks": [{"p": m["p"], "w": m["w"]} for m in marks]})
+        school["blades"].append({"name": title, **outline, "marks": [{"p": m["p"], "w": m["w"]} for m in marks if m["t"] == "carve"]})
     for number in APPROVED_HILTS.get(element, ()):
         title, make = hilts[number - 1]
         school["hilts"].append({"name": title, "ops": run(make)})

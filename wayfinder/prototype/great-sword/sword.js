@@ -48,17 +48,20 @@ function edgeX(edge, y, side) {
   return best ?? xAt(edge, y);
 }
 
-function shapeBlade({ name, right, left, mid, marks }) {
+function shapeBlade({ name, right, left, mid, marks, gap }) {
   const tip = right[right.length - 1];
   const outline = [...right.map((p, i) => (i === 0 || i === right.length - 1 ? [p[0], p[1], 1] : p)), ...[...left].reverse().map((p, i) => (i === left.length - 1 ? [p[0], p[1], 1] : p))];
   const parts = segments(outline, true);
   const edgeR = parts.slice(0, right.length - 1).flat();
   const edgeL = parts.slice(right.length - 1, outline.length - 1).flat().reverse();
-  return { name, top: tip[1], edgeR, edgeL, mid, marks };
+  // the right side of a slit in the blade, from its low end to its high end
+  const slit = gap && segments(gap, true).flat().filter(([x]) => x >= 0).sort((a, b) => a[1] - b[1]);
+  return { name, top: tip[1], edgeR, edgeL, mid, marks, slit };
 }
 
 // The cross-section: a ground edge, then a flat rise to the ridge.
-export function blade({ top, edgeR, edgeL, mid }) {
+export function blade({ top, edgeR, edgeL, mid, slit }) {
+  const half = (y) => (slit && y > slit[0][1] && y < slit[slit.length - 1][1] ? xAt(slit, y) : 0); // half the width of the slit
   const rows = 240, cols = 14, cuts = [-1, -0.62, 0, 0.62, 1];
   const pos = [], uv = [], st = [], edge = [], idx = [];
   const height = (u) => { const a = Math.abs(u); return a >= 0.62 ? (0.74 * (1 - a)) / 0.38 : 0.74 + 0.42 * (1 - a / 0.62); };
@@ -70,7 +73,8 @@ export function blade({ top, edgeR, edgeL, mid }) {
         const h = 8.5 * (1 - (0.4 * i) / rows) * (0.25 + 0.75 * clamp((top - y) / 120));
         for (let k = 0; k <= cols; k++) {
           const u = cuts[c] + ((cuts[c + 1] - cuts[c]) * k) / cols;
-          const x = u < 0 ? m - (l - m) * u : m + (r - m) * u;
+          const s = c < 2 ? m - half(y) : m + half(y); // the two middle strips open around a slit
+          const x = c < 2 ? s - (l - s) * u : s + (r - s) * u;
           pos.push(x * MM, y * MM, side * h * height(u) * MM);
           uv.push((x + 200) / 400, y / 1450);
           st.push(u, y * MM);
@@ -83,6 +87,18 @@ export function blade({ top, edgeR, edgeL, mid }) {
       }
     }
   }
+  // the walls inside a slit, from the front face to the back face
+  const walls = pos.length / 3;
+  for (const side of [-1, 1]) for (let i = 0; i < rows; i++) {
+    const y0 = BASE + (top - BASE) * (i / rows), y1 = BASE + (top - BASE) * ((i + 1) / rows);
+    if (!half(y0) && !half(y1)) continue;
+    const base = pos.length / 3;
+    for (const [y, row] of [[y0, i], [y1, i + 1]]) {
+      const x = xAt(mid, y) + side * half(y), z = 8.5 * (1 - (0.4 * row) / rows) * 1.16;
+      for (const face of [1, -1]) { pos.push(x * MM, y * MM, face * z * MM); uv.push((x + 200) / 400, y / 1450); st.push(0.6, y * MM); edge.push(0); }
+    }
+    idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+  }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
@@ -90,6 +106,9 @@ export function blade({ top, edgeR, edgeL, mid }) {
   g.setAttribute('st', new T.Float32BufferAttribute(st, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
+  // a wall takes its light like the faces: seen edge-on it would flare in a surge
+  const n = g.attributes.normal;
+  for (let i = walls; i < n.count; i++) n.setXYZ(i, 0, 0, Math.sign(pos[i * 3 + 2]));
   return g;
 }
 
