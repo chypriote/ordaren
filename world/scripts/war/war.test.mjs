@@ -16,7 +16,7 @@ import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
 import { trainingOf } from './training.mjs';
 import { war } from './war.mjs';
-import { centuries, halfway, many } from '../shared/runs.mjs';
+import { centuries, halfway, many, years } from '../shared/runs.mjs';
 
 const wins = (attacker, defender) => many.filter((seed) => battle(attacker, defender, chance(seed)).winner === attacker.name).length;
 
@@ -561,7 +561,8 @@ const MOVES = ['attack', 'the others unite', 'two orders fight', 'an order takes
 const moves = ({ what, how, dead }) => MOVES.includes(what) || (what === 'a realm grows' && how !== 'bread') || (what === 'an order takes a road' && dead !== undefined);
 
 test('war 31: no event with an army misses its start or its goal, and each lord has one', () => {
-  for (const event of centuries().flatMap(({ events }) => events).filter(moves)) {
+  // In the world with the seed 6, the younger children of a house that is not a town take land in the year 77.
+  for (const event of [...centuries(), years(6, 80)].flatMap(({ events }) => events).filter(moves)) {
     assert.ok(event.armies?.length, event.what);
     for (const { who, from, to } of event.armies) assert.ok(who && PLACE[from] && PLACE[to], `${event.what}: ${who} from ${from} to ${to}`);
     if (['the others unite', 'the lords unite'].includes(event.what)) for (const lord of event.lords) assert.ok(event.armies.some(({ who }) => who === lord), `${event.what}: ${lord}`);
