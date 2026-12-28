@@ -19,6 +19,8 @@ const HATES = 5;
 const pair = (one, two) => [one, two].sort().join(' and ');
 // The quarrel between two towns, from 0 to 10: the one of the first day, with what happened since then.
 export const quarrel = (food, one, two) => Math.min(10, Math.max(0, grudge(one, two) + (food.feelings[pair(one, two)] ?? 0)));
+// How much two towns like each other, from 0 to 10: they gave grain or help, or their families married. An old quarrel must be gone first.
+export const friendship = (food, one, two) => Math.min(10, Math.max(0, -grudge(one, two) - (food.feelings[pair(one, two)] ?? 0)));
 export const feel = (food, one, two, change) => { food.feelings[pair(one, two)] = (food.feelings[pair(one, two)] ?? 0) + change; };
 const near = (one, two) => way(one.name, two.name)?.km ?? Infinity;
 

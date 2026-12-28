@@ -29,6 +29,16 @@ test('war 25: who hates one side clearly more comes to help the other one', () =
   assert.equal(sides(tired).length, 0);
 });
 
+test('war 25: a friend comes too, more often when its ruler is loyal, and stays at home when it likes both sides', () => {
+  const sides = (rulers, feelings) => seeds.flatMap((seed) => { const food = day(rulers); Object.assign(food.feelings, feelings); return Object.entries(helpers(food, food.lands, ['Ferrun', 'Foscar'], chance(seed)).against); }).filter(([name]) => name === 'Lumera');
+  const loyal = sides({ loyalty: 9 }, { 'Foscar and Lumera': -3 });
+  assert.ok(loyal.length > 40);
+  for (const [, { friend, enemy, likes }] of loyal) assert.deepEqual([friend, enemy, likes], ['Foscar', 'Ferrun', true]);
+  assert.ok(sides({ loyalty: 2 }, { 'Foscar and Lumera': -3 }).length < loyal.length);
+  assert.equal(sides({ loyalty: 9 }, { 'Foscar and Lumera': -3, 'Ferrun and Lumera': -3 }).length, 0);
+  assert.equal(sides({ loyalty: 9 }, {}).length, 0);
+});
+
 test('war 25: the helper has dead too, hates the other side less than before, and the side with help wins more often', () => {
   const fight = (seed) => { const food = day({ courage: 9 }); return { food, end: fightFor(food, food.lands, landIn(food, 'Ferrun'), landIn(food, 'Foscar'), { town: 'Foscar', villages: true, km: 995, hate: 8 }, chance(seed)) }; };
   const all = seeds.map(fight).filter(({ end }) => end.caught.length);
@@ -42,13 +52,18 @@ test('war 25: the helper has dead too, hates the other side less than before, an
   assert.ok(won(helped) > won(alone), `${won(helped)} and ${won(alone)}`);
 });
 
-test('war 26: an ambitious neighbor takes a town whose fighters are away, but not its protector', () => {
+test('war 26: a neighbor takes a town whose fighters are away, mostly an old enemy, but not its protector and not a friend', () => {
   const event = { what: 'attack', who: 'Malfan', land: 'Madrel', won: true, villages: 0 };
-  const takes = (rulers, now = event) => seeds.map((seed) => { const food = day(rulers); return takesEmpty(food, food.lands, now, chance(seed)); }).filter(Boolean);
+  const takes = (rulers, now = event, feelings = {}) => seeds.map((seed) => { const food = day(rulers); Object.assign(food.feelings, feelings); return takesEmpty(food, food.lands, now, chance(seed)); }).filter(Boolean);
   const all = takes({ ambition: 10 });
   assert.ok(all.length > 5);
   for (const { who, land, empty } of all) assert.ok(land === 'Malfan' && empty === 'Madrel' && !['Foscar', 'Madrel'].includes(who), who);
+  // Without a quarrel, only ambition brings somebody.
   assert.equal(takes({ ambition: 4 }).length, 0);
+  const from = (list) => list.filter(({ who }) => who === 'Ferrun').length;
+  const [hate, nothing, likes] = [6, 0, -3].map((much) => from(takes({ ambition: 7 }, event, { 'Ferrun and Malfan': much })));
+  assert.ok(hate > 2 * nothing && nothing > 0, `${hate} and ${nothing}`);
+  assert.equal(likes, 0);
   assert.equal(takes({ ambition: 10 }, { ...event, empty: 'Bomola' }).length, 0);
   assert.equal(takes({ ambition: 10 }, { what: 'a realm grows', land: 'Malfan', other: 'Madrel', how: 'opens' }).length, 0);
 });
