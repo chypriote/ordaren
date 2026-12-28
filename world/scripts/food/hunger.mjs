@@ -9,7 +9,7 @@ import { rule, war } from '../war/war.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
 import { helpers } from '../war/others.mjs';
-import { breaks, called, fears } from '../war/pacts.mjs';
+import { breaks, called, fears, keepsWord } from '../war/pacts.mjs';
 import { army, size } from '../war/army.mjs';
 
 const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
@@ -85,7 +85,7 @@ const WEAK_SEAT = 0.4;
 // Rule: food 9.
 export function attacked(food, land, lands, luck, hungry = true) {
   const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) >= HATES);
-  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * 0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
+  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * keepsWord(food, one.name, land.name, one.ruler.loyalty) * 0.004 * one.ruler.ambition * quarrel(food, one.name, land.name)));
   if (!who) return null;
   const aim = aimFor(lands, who, land);
   return aim ? fightFor(food, lands, who, land, aim, luck, { hungry }) : null;

@@ -2,7 +2,7 @@
 import { arrives, part, protectorOf } from './army.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { fightFor, friendship, quarrel } from '../food/hunger.mjs';
-import { partners } from './pacts.mjs';
+import { keepsWord } from './pacts.mjs';
 import { way } from '../shared/roads.mjs';
 
 // Farther away, the news comes too late. A town that is empty for some weeks needs an even nearer neighbor.
@@ -57,8 +57,8 @@ export function takesEmpty(food, lands, event, luck) {
   for (const name of list) {
     const land = lands.find((one) => one.name === name);
     if (!land?.ruler) continue;
-    const near = free(food, lands, fighting).filter((one) => one.region === land.region && one.name !== land.holder && km(one.name, name) <= NEAR && !partners(food, name).some((partner) => partner.name === one.name));
-    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * wish(food, one, name)));
+    const near = free(food, lands, fighting).filter((one) => one.region === land.region && one.name !== land.holder && km(one.name, name) <= NEAR);
+    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * keepsWord(food, one.name, name, one.ruler.loyalty) * wish(food, one, name)));
     if (!who) continue;
     const enemy = [event.other, event.who, event.land].find((other) => other && other !== name);
     const end = fightFor(food, lands, who, land, { town: name, km: km(who.name, name), hate: quarrel(food, who.name, name) }, luck, { empty: true });

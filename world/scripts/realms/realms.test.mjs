@@ -93,11 +93,16 @@ test('realms 17: a clever ruler offers a town to the strongest lord, and one wit
   }
 });
 
-test('realms 17: who swore to help one of the others comes more often, and who swore to help the ruler does not', () => {
-  const comes = (pacts) => many.slice(0, 150).filter((seed) => answers(seed, (food) => { food.kings.Bonripos.wars = 1; food.pacts = pacts.map((towns) => ({ towns, kind: 'defence' })); }).find('the others unite')?.lords.includes('Caldrun')).length;
-  const [usual, word, friend] = [comes([]), comes([['Caldrun', 'Ferrun']]), comes([['Caldrun', 'Bonripos']])];
+test('realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty', () => {
+  const comes = (who, pacts, loyalty) => many.slice(0, 150).filter((seed) => answers(seed, (food, leads) => {
+    food.kings.Bonripos.wars = 1;
+    leads(who).loyalty = loyalty ?? leads(who).loyalty;
+    food.pacts = pacts.map((towns) => ({ towns, kind: 'defence' }));
+  }).find('the others unite')?.lords.includes(who)).length;
+  const [usual, word] = [comes('Caldrun', []), comes('Caldrun', [['Caldrun', 'Ferrun']])];
   assert.ok(word > usual, `${usual} and ${word}`);
-  assert.equal(friend, 0);
+  const [free, loyal, bad] = [comes('Ferrun', []), comes('Ferrun', [['Ferrun', 'Bonripos']], 10), comes('Ferrun', [['Ferrun', 'Bonripos']], 1)];
+  assert.ok(loyal < bad && bad < free, `${loyal}, ${bad} and ${free}`);
 });
 
 test('realms 3: a town has one ruler, and each ruler of towns has a realm', () => {
