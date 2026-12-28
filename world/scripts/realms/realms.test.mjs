@@ -8,7 +8,8 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, size } from '../war/army.mjs';
 import { coalition } from './coalition.mjs';
 import { risk, year } from './hold.mjs';
-import { armyOf, kings, shareOf } from './kings.mjs';
+import { armyOf, kings, plans, shareOf } from './kings.mjs';
+import { harvest } from '../food/food.mjs';
 import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
 const reigns = many.slice(0, 15).map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
@@ -216,4 +217,62 @@ test('realms 7: in some centuries somebody wears a crown at the Mere, and in mos
   const all = [...calm, ...centuries()], crowns = all.filter(({ events }) => events.some(({ what, region }) => what === 'a crown' && region === 'Tranelle')).length;
   // Without hunger, about 15 of 100 centuries have a crown. In whole centuries, it is about 45 of 100.
   assert.ok(crowns && crowns < 0.65 * all.length, `${crowns} of ${all.length}`);
+});
+
+// The ruler of Ferrun, who wants Coflens: the way there and back is longer than the time between two harvests.
+const ruler = (food, stats = {}) => {
+  const who = decides(food.folk, 'Ferrun');
+  Object.assign(who, { ambition: 5, cleverness: 5, ...stats });
+  food.kings.Ferrun = { lord: 'Ferrun', who: who.id, since: 1, small: [], wars: 0, calm: 99, rest: 99 };
+  food.lands.find(({ name }) => name === 'Ferrun').ruler = who;
+  return who;
+};
+const toCoflens = (stats, change = () => {}) => {
+  const food = structuredClone(day);
+  ruler(food, stats);
+  change(food);
+  return plans(food, 'Ferrun', 'Coflens');
+};
+const tons = ({ need }) => Object.values(need).reduce((all, n) => all + n, 0);
+const emptyCoflens = ({ lands }) => { lands.find(({ name }) => name === 'Coflens').store = 0; };
+
+test('realms 19: a ruler saves grain before a war too far to be home for the harvest', () => {
+  const near = structuredClone(day);
+  ruler(near);
+  assert.equal(plans(near, 'Ferrun', 'Bonripos'), null);
+  const clever = toCoflens({}, emptyCoflens);
+  assert.ok(tons(clever) > 0 && clever.away.Ferrun.harvests > 0);
+  // A ruler who is not clever counts too little, and one who counts on the grain of the town saves less.
+  assert.ok(tons(toCoflens({ cleverness: 2 }, emptyCoflens)) < tons(clever));
+  assert.ok(tons(toCoflens({}, ({ lands }) => { lands.find(({ name }) => name === 'Coflens').store = 3000; })) < tons(clever));
+  assert.ok(toCoflens({ ambition: 10 }).work > toCoflens({ ambition: 2 }).work);
+  assert.equal(toCoflens({}, (food) => { food.customs.has['armies that fight all year'] = { Ferrun: 1 }; }), null);
+  // The farmers work more while the ruler saves, so the store grows.
+  const after = (plan) => {
+    const food = structuredClone(day), who = ruler(food);
+    if (plan) food.kings.Ferrun.plan = { ...clever, who: who.id };
+    return harvest(food, chance(1)).food.lands.find(({ name }) => name === 'Ferrun').store;
+  };
+  assert.ok(after(true) > after(false), `${after(true)} and ${after(false)}`);
+});
+
+test('realms 20: the army of a far war misses the harvest, and the winner takes grain', () => {
+  const stored = (away) => {
+    const food = structuredClone(day);
+    Object.assign(food.lands.find(({ name }) => name === 'Ferrun'), away && { away: { share: 0.5, harvests: 2 } });
+    return harvest(food, chance(1)).food.lands.find(({ name }) => name === 'Ferrun');
+  };
+  assert.ok(stored(true).store < stored(false).store);
+  assert.equal(stored(true).away.harvests, 1);
+  // The stores are full, so the ruler marches now.
+  const wars = many.slice(0, 200).map((seed) => yearWith(seed, [], kings, (food) => {
+    const who = ruler(food, { ambition: 10, courage: 10 });
+    // Towns near Coflens feed the army on its long way.
+    for (const land of food.lands) if (['Narmay', 'Bostre', 'Ulonda', 'Foscar'].includes(land.name)) Object.assign(land, { holder: 'Ferrun', until: 60 });
+    Object.assign(food.kings.Ferrun, { rest: 0, plan: { ...plans(food, 'Ferrun', 'Coflens'), who: who.id, need: { Ferrun: 0 } } });
+  })).map(({ food, events }) => ({ food, war: events.find(({ what, planned }) => what === 'a realm grows' && planned) })).filter(({ war }) => war);
+  const land = (food, town) => food.lands.find(({ name }) => name === town);
+  assert.ok(wars.length && wars.every(({ food }) => land(food, 'Ferrun').away && !food.kings.Ferrun?.plan));
+  assert.ok(wars.some(({ war }) => war.won));
+  for (const { food, war } of wars) if (war.won) assert.ok(land(food, 'Coflens').store < land(day, 'Coflens').store && land(food, 'Ferrun').store > land(day, 'Ferrun').store);
 });

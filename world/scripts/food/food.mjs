@@ -8,7 +8,7 @@ import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
 import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
 import { CITIES, firstDay, rate } from '../shared/lists.mjs';
-import { kings } from '../realms/kings.mjs';
+import { kings, saves } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
 import { landYear } from './land.mjs';
@@ -183,7 +183,7 @@ export function harvest(before, seed, wars = before.wars) {
     if (!land.hungry && land.obeys < 5) land.obeys += 0.1;
   }
   // Rule: food 7.
-  const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5));
+  const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5)) + (saves(food, land.name)?.need[land.name] ?? 0);
   // More fields need more hands, so a land that lost people or fights a war cannot do it.
   const hasHands = (land) => land.ruler && !wars.includes(land.name) && land.people > 0.95 * land.atFirst;
   const more = (land) => (hasHands(land) && land.store < room(land) ? Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
@@ -210,7 +210,10 @@ export function harvest(before, seed, wars = before.wars) {
   const left = new Map(lands.map((land) => {
     const weather = sky.of(land.region, land.name);
     const eats = land.people * EATS / 2;
-    const field = grain({ fields: land.fields, stones: land.pays ? supply * buys(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - eaten(land, year));
+    const field = grain({ fields: land.fields, stones: land.pays ? supply * buys(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - eaten(land, year)) * (1 - (land.away?.share ?? 0));
+    // Farmers far away with an army miss the harvest.
+    const { away } = land;
+    if (away) away.harvests > 1 ? land.away = { ...away, harvests: away.harvests - 1 } : delete land.away;
     let rest = (field + land.other) * works(land) / 2 - eats;
     // Rule: food 5.
     if (land.sells) {
@@ -221,7 +224,7 @@ export function harvest(before, seed, wars = before.wars) {
       sold += sells;
       rest -= sells;
     }
-    return [land, { rest, eats, weather }];
+    return [land, { rest, eats, weather, away }];
   }));
   const arrives = sold / (sum(lands, (land) => land.sells) / 2) * food.passes;
   food.arrives = arrives;
@@ -270,7 +273,7 @@ export function harvest(before, seed, wars = before.wars) {
     return [land, Math.max(0, -store)];
   }));
   for (const land of lands) {
-    const { eats, weather } = left.get(land), luck = own('hunger', land.name);
+    const { eats, weather, away } = left.get(land), luck = own('hunger', land.name);
     let lacks = short.get(land);
     // Below 3 of 100, people only eat a little less, and nobody asks for help.
     if (land.ruler && lacks / eats >= 0.03) {
@@ -297,7 +300,7 @@ export function harvest(before, seed, wars = before.wars) {
     if (!to) [dead, leave] = [dead + Math.round(leave / 3), 0];
     const bandits = Math.round(leave * BANDITS * despair(land));
     const tired = land.pays && supply * buys(land) < 0.9;
-    const why = weather < 1 ? (tired ? 'a bad harvest on tired soil, with too few stones' : 'a bad harvest') : wars.includes(land.name) ? 'the war' : tired ? 'too few stones for the tired soil' : land.buys && arrives < 0.9 ? 'too few carts from the west' : 'an empty store';
+    const why = weather < 1 ? (tired ? 'a bad harvest on tired soil, with too few stones' : 'a bad harvest') : wars.includes(land.name) || away ? 'the war' : tired ? 'too few stones for the tired soil' : land.buys && arrives < 0.9 ? 'too few carts from the west' : 'an empty store';
     land.people -= dead + leave;
     if (to) lands.find(({ name }) => name === (to === 'Nocant' ? 'the crevices' : to)).people += leave - bandits;
     // Hungry people break new ground, and fish farther out.
