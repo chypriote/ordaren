@@ -18,7 +18,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 
 | Stat | Goes up | Goes down |
 | --- | --- | --- |
-| Trust in neighbors | A neighbor sends grain, a marriage or letters bring a peace | A war, a neighbor who keeps the grain, a broken promise |
+| Trust in neighbors | A neighbor sends grain, a marriage or letters bring a peace, a [pact](../war/rules.md) | A war, a neighbor who keeps the grain, a broken promise |
 | Welcome to strangers | Years without trouble | Bandits, a great sickness, many hungry people who come at one time |
 | Defense | Repairs each year. After an attack, the people build the walls higher than before | An attack on the walls, and hunger, because nobody repairs them then |
 | War training | Each war | Years of peace |
@@ -31,7 +31,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 
 | Stat | What it changes |
 | --- | --- |
-| Trust in neighbors | If the town sends grain to a hungry neighbor, and if its fighters come when the lords stand together |
+| Trust in neighbors | If the town sends grain to a hungry neighbor and swears a pact, and if its fighters come when the lords stand together |
 | Welcome to strangers | How many of the hungry come. When it is very low, the gate is closed for them |
 | Defense | How strong the walls are in a battle |
 | War training | How well the farmers and soldiers fight |

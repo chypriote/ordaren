@@ -2,6 +2,7 @@
 import { arrives, part, protectorOf } from './army.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { fightFor, friendship, quarrel } from '../food/hunger.mjs';
+import { keepsWord } from './pacts.mjs';
 import { way } from '../shared/roads.mjs';
 
 // Farther away, the news comes too late. A town that is empty for some weeks needs an even nearer neighbor.
@@ -16,9 +17,9 @@ const HATES = 4, LIKES = 1.5, CLEARLY = 2, AGAINST_AN_ENEMY = 0.014, FOR_A_FRIEN
 // A friend is rare, so a small friendship counts as much as a larger quarrel.
 const FRIEND_COUNTS = 2;
 // Rule: war 25.
-export function helpers(food, lands, [who, land], luck) {
+export function helpers(food, lands, [who, land], luck, sworn = []) {
   const now = today({ lands }), helps = {}, against = {};
-  for (const one of free(food, lands, [who, land])) {
+  for (const one of free(food, lands, [who, land, ...sworn])) {
     if (Math.min(km(one.name, who), km(one.name, land)) > HELPS) continue;
     const [first, second] = [[who, land], [land, who]].map(([friend, enemy]) => {
       const hate = quarrel(food, one.name, enemy), likes = friendship(food, one.name, friend);
@@ -57,7 +58,7 @@ export function takesEmpty(food, lands, event, luck) {
     const land = lands.find((one) => one.name === name);
     if (!land?.ruler) continue;
     const near = free(food, lands, fighting).filter((one) => one.region === land.region && one.name !== land.holder && km(one.name, name) <= NEAR);
-    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * wish(food, one, name)));
+    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * keepsWord(food, one.name, name, one.ruler.loyalty) * wish(food, one, name)));
     if (!who) continue;
     const enemy = [event.other, event.who, event.land].find((other) => other && other !== name);
     const end = fightFor(food, lands, who, land, { town: name, km: km(who.name, name), hate: quarrel(food, who.name, name) }, luck, { empty: true });

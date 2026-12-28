@@ -21,8 +21,10 @@ const DAYS_THAT_HALVE_THE_WISH = 30;
 // A foreign town on the way can close its gate, or attack from behind.
 const A_TOWN_ON_THE_WAY = 0.5;
 
-// How strong the quarrel between two of them is, from 0 to 10.
-export function grudge(one, two) {
+// How strong the quarrel between two of them is on the first day, from 0 to 10. It is read once for each two of them.
+const grudges = {};
+export const grudge = (one, two) => grudges[`${one} and ${two}`] ??= readGrudge(one, two);
+function readGrudge(one, two) {
   const names = (text, name) => text.split(/, | and /).includes(name);
   return Math.max(0, ...quarrels.filter(({ who, against }) => (names(who, one) && names(against, two)) || (names(who, two) && names(against, one)))
     .map((row) => +row.strength_1_to_10));
