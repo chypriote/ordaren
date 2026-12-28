@@ -5,7 +5,7 @@ subtitle: "“Last through the gate”"
 
 ![A knight of Luctarond with a sword and a toll book](../pictures/drawings/luctarond-knight.webp "beside")
 
-Luctarond has two gates, and both are busy. In the east, all the grain that comes past the volcanoes goes through [Lacaten](#lacaten). In the west, loaded caravans climb up to [Falsariva](#falsariva), because it stands lower than the other strongholds. The order is rich.
+Luctarond has two gates, and both are busy. In the east, all the grain that comes past the volcanoes goes through [Lacaten](#lacaten). In the west, loaded caravans climb up to [Falsariva](#falsariva), because it stands lower than Torlamp. The order is rich.
 
 | At a glance | |
 | --- | --- |

@@ -47,7 +47,7 @@ The main stronghold, in the high land east of the crevices. The two gates are bu
 
 ### Nocant
 
-A settlement where the road goes down into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
+A settlement where the road goes down to a river, on the way into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
 
 > "It is just not done. I asked, and they said that it was always so."
 > — a carrier, about the songs of Nocant
