@@ -145,7 +145,8 @@ test('people 10: an order whose last bearer dies still gets a leader', () => {
 });
 
 // Ten centuries of the rulers and the orders alone, without a harvest that fails.
-const runs = many.slice(0, 10).map((seed) => alone(seed, 100, () => {}, [rulers, (food, luck, tell) => ordersYear(food, luck, tell), secretsYear]));
+const live = (seed) => alone(seed, 100, () => {}, [rulers, (food, luck, tell) => ordersYear(food, luck, tell), secretsYear]);
+const runs = many.slice(0, 10).map(live);
 const kind = (what) => runs.flatMap(({ events }) => events.filter((event) => event.what === what));
 
 test('orders 2: without knights, three times as many carts are lost', () => {
@@ -166,7 +167,8 @@ test('orders 4: orders act more often when less grain comes', () => {
 });
 
 test('orders 5, orders 6: some new ways fail, and a broken road is closed for two or five years', () => {
-  const ways = kind('a new way'), failed = ways.filter(({ fails }) => fails).length / ways.length;
+  // One century has only about four new ways, so ten centuries are too few to count how many fail.
+  const ways = [...runs, ...many.slice(10, 40).map(live)].flatMap(({ events }) => events.filter(({ what }) => what === 'a new way')), failed = ways.filter(({ fails }) => fails).length / ways.length;
   assert.ok(failed > 0.15 && failed < 0.55, `${failed}`);
   const broken = kind('an order breaks a road');
   assert.ok(broken.every(({ years }) => [2, 5].includes(years)) && broken.some(({ seen }) => seen) && broken.some(({ seen }) => !seen));
