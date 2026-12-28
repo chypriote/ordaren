@@ -111,7 +111,9 @@ const rgb=n=>rgbs[n]??=(()=>{const g=document.createElement('canvas').getContext
 function held_(cx){const own=owner(),step=3,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step),key=[W,H,A.s,...A.proj(0,0),...A.proj(1.5,.5),JSON.stringify(own)].join();
  if(key!=heldKey){heldKey=key;hc=hc||document.createElement('canvas');hc.width=W;hc.height=H;const g=hc.getContext('2d'),im=g.createImageData(W,H),col=names_.map(n=>rgb(own[n]||n)),who=names_.map(n=>names_.indexOf(own[n]||n)),at_=new Int16Array(W*H).fill(-1);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;at_[j*W+i]=who[o];const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=ALPHA}
-  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const q=j*W+i,a=at_[q];if(a>=0&&[at_[q+1],at_[q+W]].some(b=>b>=0&&b!=a))im.data.set([12,16,18,220],q*4)}
+  // the line is faint between a protector and the towns that it protects
+  const grp=i=>PROTECTOR[names_[i]]||names_[i];
+  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const q=j*W+i,a=at_[q];if(a<0)continue;const other=[at_[q+1],at_[q+W]].filter(b=>b>=0&&b!=a);if(other.length)im.data.set([12,16,18,other.every(b=>grp(b)==grp(a))?100:220],q*4)}
   g.putImageData(im,0,0)}
  cx.imageSmoothingEnabled=true;cx.drawImage(hc,0,0,W*step,H*step)}
 const PALETTE=['#e6194b','#4363d8','#ffe119','#f58231','#911eb4','#42d4f4','#f032e6','#ffffff','#fabed4','#7a3b10','#00807a','#6d0019'],ALPHA=170;
