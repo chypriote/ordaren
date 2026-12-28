@@ -73,4 +73,5 @@ On the first day, there are none. The only bond is the [protection of some towns
 - **war 35. A gate opens from inside.** In a siege, a traitor can open the town. When the world follows a person there who hates the ruler, or who has family in the other town, the chronicle gives the name.
 - **war 36. The peace arrives after the battle.** News walks. The rulers agree, but the letter is too late, more often on a long way. Each side says that the other one had the letter, and the quarrel grows.
 - **war 37. A small third side makes two large ones fight.** A town that fears a larger neighbor tells a lie, and two larger neighbors become enemies. A clever ruler with little loyalty does it more often. The lie can come out years later. Then both hate the liar.
+- **war 38. A war can kill the water.** When two cities of Varagne fight and hate each other much, a dam of the mills can break. A part of the fields of the attacked city has no water again. It happens once in a city.
 

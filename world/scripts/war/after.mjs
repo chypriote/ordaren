@@ -160,7 +160,22 @@ function opensTheGate(food, event, luck, tell) {
 }
 
 // Gives the fights that a small quarrel starts.
+const DAM = 0.1, DEEP_HATE = 5;
+// The mills of Varagne live from dams. In a war between two of its cities, a dam can break, and the fields have no water again.
+// Rule: war 38.
+function damsBreak(food, lands, events, luck, tell) {
+  for (const { land: town, who } of events.filter(({ what, region }) => what === 'attack' && region === 'Varagne')) {
+    const land = lands.find(({ name }) => name === town), from = lands.find(({ name }) => name === who);
+    const own = luck.at('dam', town, who);
+    if (from?.region !== 'Varagne' || land.dry || !own.happens(DAM * more(quarrel(food, town, who), DEEP_HATE, 6))) continue;
+    land.dry = food.year;
+    land.fields *= 1 - own.near(0.15, 0.35);
+    tell({ what: 'a war kills the water', land: town, other: who, region: land.region });
+  }
+}
+
 export function afterWars(food, lands, events, luck, tell) {
+  damsBreak(food, lands, events, luck, tell);
   for (const event of [...events]) {
     opensTheGate(food, event, luck, tell);
     rising(food, lands, event, luck, tell);

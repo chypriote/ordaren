@@ -49,4 +49,4 @@ How a custom, a law, a weapon or a faith goes from town to town, what never come
 
 - **customs 15. A great sickness** comes about once in a century. Some centuries have none, and some have two or three. It comes from chance alone, and about one of ten people of the region die.
 - **customs 16. It walks from inn to inn.** A clever ruler closes the gate in time. On a very long way, it gets weaker.
-- **customs 17. Life after it is better.** About 8 to 25 years later, there are more fields than hands, and the farmers ask for more. The ruler gives it, or the people are angry.
+- **customs 17. Life after a disaster is better.** About 8 to 25 years after a great sickness, there are more fields than hands, and the farmers ask for more. The ruler gives it, or the people are angry. The same comes after lava in Neresol, and sometimes after a hard hunger.

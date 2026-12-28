@@ -1,6 +1,6 @@
 # Kinds of events
 
-What *can* happen in the living world: 118 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](README.md#rules) say what makes an event likely, and chance decides when it comes.
+What *can* happen in the living world: 117 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](README.md#rules) say what makes an event likely, and chance decides when it comes.
 
 The themes come from many fantasy books and games, and nothing is copied. [The research](https://github.com/chypriote/ordaren/blob/feature/project-thread-u09g72/wayfinder/research/events-of-the-world.md) names them.
 
@@ -16,7 +16,7 @@ The themes come from many fantasy books and games, and nothing is copied. [The r
 
 ## The list
 
-**Size:** ★ big turn, ● important, · small. The last column gives a place or a fact of today that could carry the event. It is an example, not the only place. The strongest kinds are B7, B9, B10, B11, C6, C8, D7, E4, F6, F7, G8, I3, B15, B17, C10, D11 and G14.
+**Size:** ★ big turn, ● important, · small. The last column gives a place or a fact of today that could carry the event. It is an example, not the only place. The strongest kinds are B7, B9, B10, B11, C6, C8, D7, E4, F6, F7, I3, B15, B17, C10, D11 and G14.
 
 ### A. Rulers and heirs
 
@@ -144,7 +144,6 @@ The leaders of a faith are monks and abbots. Priests lead the schools.
 | G5 ● | Life after the disaster is better | Half of the people are dead, and all of the fields are there | Farmers ask for more, and get it. Or a lord ties them to the land by force | A loved time, about which nobody likes to say why it was good | 10 to 30 years after G1, G2 or G3 |
 | G6 ★ | A whole people walks | Lava, hunger, or a stronger people behind it | It takes a land, serves a lord, or dies on the road | One town with two ways to speak | From Neresol, from [Medrenne](../wiki/pages/medrenne-the-clans.md) |
 | G7 ● | A small river moves in the melt season | More water than ever | A village wakes up on the land of the enemy | Two people who both have the right papers for one field | Between the villages of Coflens and Narmay |
-| G8 ★ | The fields need no stones anymore | A city lets a third of its land rest, brings mud, and does not give up for 20 years | Other cities copy it, or an order burns the fields | Nobody needs the mines. The orders lose the grain, the hunters lose their buyers, and the crevices become quiet | One city of Varagne |
 | G9 ● | Too many good years | Peace and full stores | The grandchildren have no land, and look at the neighbor | A war that starts with a feast | It led to the [closed Mere](../wiki/pages/the-long-peace.md#the-closed-mere) |
 | G10 ● | A town on the water goes ashore | Beams cost too much, the stilts rot | A lord gives land, and takes an oath. Or the people take it | A row of stilts without houses | A small town at the Mere |
 | G11 ● | Strangers ask to stay for one winter | Lava, war or hunger behind them, and one person at the gate who says yes | They leave in spring, they stay as neighbors, or the town asks for its houses back | The person who said yes is loved or hanged, and it is the same person | The partner villages in [Neresol](../wiki/pages/neresol-the-villages.md) |
@@ -202,7 +201,6 @@ Each one loses its force when it comes twice.
 | Chain | Steps |
 | --- | --- |
 | The victory that eats itself | B1 a lord takes a town → B2 the threatened stand together → B9 a tired peace → A8 younger children without land |
-| The cure | G1 hunger → G8 fields without stones → C3 the mines rise or become empty → D2 an order dies → D7 a few knights begin the watch again |
 | The good helper | H2 bandits → B7 the helper who stays → C1 the farmers rise → C6 the new rulers become hard |
 | The question in the book | D8 knights leave → F6 somebody reads the first reason → an order spreads its stones, and G4 never happens |
 | The warning | G14 people kill the heat hunters → G3 lava over a village that did not leave → G11 strangers ask to stay for one winter → C8 people look for someone to blame |

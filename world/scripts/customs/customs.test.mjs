@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import { chance } from '../shared/chance.mjs';
 import { CUSTOMS, customsYear, has } from './customs.mjs';
 import { faithYear } from './faith.mjs';
-import { sickness, sicknessYear } from './sickness.mjs';
+import { hardTime, sickness, sicknessYear } from './sickness.mjs';
+import { firstFood } from '../food/food.mjs';
+import { decides } from '../people/seats.mjs';
 import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
 test('customs 1: a new way begins only where the old one failed, and only in its own region', () => {
@@ -146,7 +148,7 @@ test('customs 14: dark cults grow only in a hunger or near a beast, where people
 test('customs 17: 8 to 25 years after a great sickness, the farmers ask for more', () => {
   for (const seed of many.slice(0, 20)) {
     const { events } = alone(seed, 40, () => {}, [rulers, (food, luck, tell) => { food.passes = 1; if (food.year === 5) sickness(food, 'Neresol', luck, tell); sicknessYear(food, luck, tell); }]);
-    assert.ok(events.some(({ what, region, year }) => what === 'life after the sickness' && region === 'Neresol' && year >= 13 && year <= 30));
+    assert.ok(events.some(({ what, region, year }) => what === 'life after the disaster' && region === 'Neresol' && year >= 13 && year <= 30));
   }
 });
 
@@ -162,4 +164,16 @@ test('customs 18: a rich order with soldiers that rules a town can make knights 
   const { food } = yearWith(1, [], customsYear, (one) => { rich(one); one.customs.has['knights without affinity'] = { Severast: 10 }; });
   const order = food.orders.all.Severast;
   assert.deepEqual([order.foot, order.knights], [152, day.orders.all.Severast.knights + 8]);
+});
+
+test('customs 17: after a hard hunger or lava, life can be better too', () => {
+  const after = (miss) => many.filter((seed) => { const sick = { after: [] }; hardTime(sick, 'Neresol', 20, miss, chance(seed)); return sick.after.length; }).length;
+  assert.ok(after(0.6) > 3 * after(0.2), `${after(0.6)} and ${after(0.2)}`);
+  const food = firstFood();
+  Object.assign(food, { year: 20 });
+  food.lands.find(({ name }) => name === 'Bandur').ruler = decides(food.folk, 'Bandur');
+  food.sick.after = [{ region: 'Neresol', year: 20, why: 'the lava' }];
+  const events = [];
+  sicknessYear(food, chance(1), (event) => events.push(event));
+  assert.ok(events.some(({ what, why }) => what === 'life after the disaster' && why === 'the lava'));
 });

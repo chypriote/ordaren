@@ -227,6 +227,7 @@ export function drum(food, luck, tell) {
   const broken = roads.filter(({ group }) => group === 'volcanoes').filter((part, i) => i === 0 || luck.happens(0.5));
   for (const part of broken) part.brokenUntil = year + Math.round(luck.near(2, 7));
   beasts.drum = year;
+  food.sick.after.push({ region: 'Neresol', year: year + Math.round(luck.at('after the lava').near(10, 25)), why: 'the lava' });
   tell({ what: 'the Tremor walks', land: from, other: to, between, dead: Math.round(dead), roads: [...new Set(broken.map(({ road }) => road))] });
 }
 
