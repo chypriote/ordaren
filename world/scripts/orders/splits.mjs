@@ -8,6 +8,8 @@ import { change, isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
+import { despair } from '../towns/state.mjs';
+import { newOrderState } from './state.mjs';
 import { fights, side } from './knights.mjs';
 import { learn } from '../war/training.mjs';
 import { seatOf } from '../war/army.mjs';
@@ -16,6 +18,9 @@ export const leaderOf = (food, name) => food.folk.all[food.folk.seats.find(({ ti
 export const seatOfOrder = (food, name) => food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.place;
 export const bearersOf = (food, name) => Object.values(food.folk.all).filter((one) => isAlive(one) && one.sword && one.order === name);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
+// How soon somebody acts against the leader: 1 in a usual order, and more when few of the knights are loyal.
+// Rule: orders 26.
+const unrest = ({ obeys }) => (11 - obeys) / 6;
 
 // An army of an order starts at the stronghold of the order that is nearest to its goal. An outpost has too few people for an army.
 // An order that is gone starts from the seat of the first day.
@@ -44,7 +49,7 @@ export function newOrder(food, luck, leader, from, share) {
   const { orders, folk, roads } = food;
   const name = nameOf(food, leader, from[0].order.name);
   const places = from.flatMap((one) => one.places);
-  const next = { name, coins: 0, knights: 0, foot: 0, white: 0, finds: 0, pays: Math.min(...from.map(({ order }) => order.pays)), usualPay: Math.max(...from.map(({ order }) => order.usualPay)), gifts: 0, keeps: 1, income: 0, cost: 0, usual: 0, posts: places, towns: [], tired: food.year + 5, fame: 1, since: food.year };
+  const next = { ...newOrderState(from[0].order), name, coins: 0, knights: 0, foot: 0, white: 0, finds: 0, pays: Math.min(...from.map(({ order }) => order.pays)), usualPay: Math.max(...from.map(({ order }) => order.usualPay)), gifts: 0, keeps: 1, income: 0, cost: 0, usual: 0, posts: places, towns: [], tired: food.year + 5, since: food.year };
   for (const { order, places: leave } of from) {
     for (const [what, part] of [['knights', share], ['foot', share], ['coins', 0.1], ['white', 0.1]]) {
       const goes = Math.round(order[what] * part);
@@ -111,7 +116,7 @@ export function seconds({ orders, folk }) {
 export function plots(food, luck, tell) {
   const { orders, folk, year } = food;
   const commands = seconds(food);
-  const wants = ({ holder }) => more(folk.all[holder].ambition, 5, 6) * less(folk.all[holder].loyalty, 4, 6);
+  const wants = ({ land, holder }) => more(folk.all[holder].ambition, 5, 6) * less(folk.all[holder].loyalty, 4, 6) * unrest(orders.all[land]);
   if (!orders.plot && commands.length && luck.happens(NEW_PLAN * commands.reduce((all, one) => all + wants(one), 0))) orders.plot = { who: [luck.pick(commands, wants).holder] };
   if (!orders.plot) return;
   orders.plot.who = orders.plot.who.filter((id) => commands.some(({ holder }) => holder === id));
@@ -138,7 +143,7 @@ export function plots(food, luck, tell) {
   if (!angry) return;
   const far = Math.min(3000, km(seatOfOrder(food, angry.name), about.places[0]));
   const armies = marchOf(food, about.places[0], angry.name);
-  const { won, dead } = fights(food, side(food, angry.name, { share: 0.6, km: far }), side(food, one.name, { walls: 5 }), luck);
+  const { won, dead } = fights(food, side(food, angry.name, { share: 0.6, km: far }), side(food, one.name, { walls: 'home' }), luck);
   tell({ what: 'a war between brothers', armies, land: angry.name, other: one.name, place: about.places[0], far: far > 1000, won, dead });
   if (!won) return;
   // Everything goes back to the old order.
@@ -207,7 +212,7 @@ export function endings(food, luck, tell) {
     const leader = leaderOf(food, order.name);
     if (!isAlive(leader) || Object.keys(orders.all).length < 3) continue;
     const poor = order.coins < order.cost && order.income < order.cost;
-    if (poor && order.asks == null && luck.happens(0.03 * (10 - leader.ambition) * less(order.knights, FEW_KNIGHTS, 8))) {
+    if (poor && order.asks == null && luck.happens(0.03 * (10 - leader.ambition) * despair(order) * less(order.knights, FEW_KNIGHTS, 8))) {
       const likes = (one) => more(one.coins / order.cost, MUCH_RICHER) * less(quarrel(food, order.name, one.name), ENEMIES, 8);
       const rich = luck.pick(Object.values(orders.all).filter((one) => one !== order), (one) => likes(one) * one.coins / (300 + km(order.posts[0], one.posts[0])));
       if (rich && luck.happens(likes(rich))) order.asks = rich.name;
@@ -241,6 +246,8 @@ export function truths(food, luck, tell) {
     const leave = Math.round(order.knights * luck.near(0.05, 0.3));
     order.knights -= leave;
     order.fame *= 0.6;
+    // Its fame came from this sword.
+    if (secret.what === 'a dead sword') order.known = Math.min(order.known, 5);
     if (secret.against) feel(food, order.name, secret.against, 2);
     tell({ what: 'knights leave', land: order.name, who: leaderOf(food, order.name)?.id, why: secret.what, sword: secret.sword, other: secret.against, road: secret.road, leave });
     if (!orders.watch && luck.happens(0.35)) beginWatch(food, luck, tell, order.name, 'they do not want to serve a lie');
@@ -303,7 +310,7 @@ export function councilActs(food, order, luck, tell) {
   const seat = folk.seats.find(({ title }) => title === `Leader of ${order.name}`);
   const before = folk.all[seat.holder];
   const others = bearersOf(food, order.name).filter(({ id }) => id !== before.id && !folk.seats.some(({ holder }) => holder === id));
-  if (!isAlive(before) || !others.length || !luck.happens(COUNCIL)) return;
+  if (!isAlive(before) || !others.length || !luck.happens(COUNCIL * unrest(order))) return;
   const best = others.reduce((one, two) => (two.loyalty + two.cleverness > one.loyalty + one.cleverness ? two : one));
   Object.assign(seat, { holder: best.id, since: folk.year });
   best.home = seat.place;

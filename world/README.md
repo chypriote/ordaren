@@ -88,6 +88,7 @@ Each script decides one thing.
 | `orders/tolls.mjs` | Which road the caravans take, and what each order gets and pays in a year |
 | `orders/orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, broken roads, soldiers and wars |
 | `orders/splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
+| `orders/state.mjs` | How the knights of an order are today: seven stats, which events move, and how quiet or poor years change them |
 | `orders/brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `orders/league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `orders/passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |

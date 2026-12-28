@@ -18,8 +18,8 @@ export function firstState(name) {
   return { ...state, walls: state.defense, open: state.welcome };
 }
 
-// The state of all towns, for the scripts of war.
-export const today = ({ lands }) => Object.fromEntries(lands.map((land) => [land.name, land]));
+// The state of all towns and orders, for the scripts of war.
+export const today = ({ lands, orders }) => Object.fromEntries([...lands, ...Object.values(orders?.all ?? {})].map((one) => [one.name, one]));
 
 const [WINS, LOSES] = [{ fame: 1, hope: 0.3, training: 0.5, trust: -0.3 }, { fame: -0.5, hope: -0.7, training: 0.5, trust: -0.5 }];
 const NEAR_A_BEAST = 1500;
