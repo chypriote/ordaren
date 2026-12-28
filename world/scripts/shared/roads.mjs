@@ -20,6 +20,8 @@ const point = ([x, y]) => ({ longitude: x, latitude: y });
 const roads = ROADS.filter(({ k }) => k !== 's').map(({ a, v, b, s, p }) => {
   const line = [{ km: 0, ...point(p[0]) }];
   p.slice(1).forEach((next, i) => line.push({ km: line[i].km + kilometers(point(p[i]), point(next)), ...point(next) }));
+  // A road that starts with 'the fork' shares a part with another road. Its line is only its own part.
+  if (v[0] === 'the fork') return { line, stops: [{ name: 'the fork', km: 0 }, ...[...v.slice(1), b].map((name) => stopOn(line, name))] };
   const whole = s.reduce((sum, km) => sum + km, 0), scale = whole / line.at(-1).km;
   for (const spot of line) spot.km *= scale;
   let km = 0;
@@ -40,6 +42,11 @@ for (const { line, stops } of roads) {
 }
 function nearest(spots, far) {
   return spots.reduce((best, spot) => (far(spot) < far(best) ? spot : best));
+}
+// A line that does not come to its place ends on another road, as one more fork.
+function stopOn(line, name) {
+  const spot = nearest(line, (one) => kilometers(one, at(PLACE[name])));
+  return kilometers(spot, at(PLACE[name])) < FORK_IS_NEAR ? { name, km: spot.km } : { name: 'the fork', km: line.at(-1).km };
 }
 
 // Islands, groves and the Sorenai have no road to the others. They reach the two nearest places that have one.

@@ -10,3 +10,8 @@ test('roads meet at a fork, and nobody walks through a grove', () => {
   assert.ok(way('Donselva', 'Vassarn').through.every((place) => place !== 'Pluvisem'));
   assert.ok(!way('Fincrev', 'Luscet').through.includes('Grassaut'));
 });
+
+test('a road that shares its first part with another road leaves it at the fork', () => {
+  assert.deepEqual(way('Boccalt', 'Caldrun').through, []);
+  assert.ok(way('Boccalt', 'Caldrun').km < 1100);
+});
