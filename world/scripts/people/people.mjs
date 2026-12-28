@@ -120,7 +120,16 @@ export function newPerson(folk, luck, { home, years = 0, parents = [], people = 
   return (folk.all[id] = one);
 }
 
+// Also when only a mother knows it: she does not let two children of one father marry.
+export const kin = (folk, one, two) => {
+  const parents = ({ id, parents }) => [...parents, ...folk.secrets.filter(({ what, who, real }) => what === 'birth' && who === id && real).map(({ real }) => real)];
+  const [first, second] = [parents(one), parents(two)];
+  return first.some((id) => second.includes(id)) || second.includes(one.id) || first.includes(two.id);
+};
+
 export function marry(folk, one, two) {
+  const { home, group, family } = two;
+  two.from = { home, group, family, since: folk.year };
   // Who has a seat, or gets one, stays at home. The other one comes, and takes the name of the family.
   Object.assign(two, { home: one.home, group: one.group, family: one.family || two.family });
   [one.spouse, two.spouse] = [two.id, one.id];

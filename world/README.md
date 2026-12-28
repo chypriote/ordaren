@@ -10,7 +10,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | [Kinds of events](events.md) | The 118 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
 | [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
-| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, each with a page that shows it |
+| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
 
 The living world also reads two other places:
 
@@ -57,6 +57,7 @@ Each script decides one thing.
 | --- | --- |
 | `people/generations.mjs` | Who of the people with a name dies, marries and has children, and how life changes them |
 | `people/seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
+| `people/heart.mjs` | What people do for love, friendship and hate: lovers of two enemy families, the end of a marriage, friends, promised children, revenge and forgiving |
 | `people/court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people/people.mjs` | Who the people with a name are on the first day, and who a new person is |
 | `food/harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
@@ -88,6 +89,7 @@ Each script decides one thing.
 | `orders/tolls.mjs` | Which road the caravans take, and what each order gets and pays in a year |
 | `orders/orders.mjs` | What each order of knights does: new knights, tolls, guard houses, towns, new ways, broken roads, soldiers and wars |
 | `orders/splits.mjs` | How an order begins, breaks and ends, and what its leaders hide |
+| `orders/state.mjs` | How the knights of an order are today: seven stats, which events move, and how quiet or poor years change them |
 | `orders/brigands.mjs` | Who lives in a stronghold that no order holds: whom the brigands rob, which town their chief attacks, and who drives them out |
 | `orders/league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `orders/passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |

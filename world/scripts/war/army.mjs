@@ -30,12 +30,12 @@ export function pullers(days) {
   return Math.min(1, food + (1 - food) / FIGHTERS_FOR_A_CART);
 }
 
-// "now" gives the state of the towns in a later year, from towns/state.mjs. Without it, it is the first day.
+// "now" gives the state of the towns and orders in a later year, from towns/state.mjs. Without it, it is the first day.
 export function army(name, km, now = {}) {
   const order = orders.find((row) => row.order === name);
   const place = places.find((row) => row.place === seatOf(name));
   if (!place) throw new Error(`No list has fighters for ${name}`);
-  const stat = (which, key, who = name) => now[who]?.[key] ?? +(stats.find((row) => row.who === who && row.stat === which)?.value ?? 5);
+  const stat = (which, key) => now[name]?.[key] ?? +(stats.find((row) => row.who === name && row.stat === which)?.value ?? 5);
 
   const bearers = people.filter(({ group, sword }) => order && group === name && sword).map(person);
   // Who walks away leaves the guards at home.
@@ -54,7 +54,7 @@ export function army(name, km, now = {}) {
     name, fighters, days, carts, bearers,
     leader: leads && person(leads),
     training: stat('war training', 'training'), loyalty: stat('loyalty to their ruler', 'obeys'), hope: stat('hope', 'hope'),
-    walls: km ? 0 : stat('defense', 'defense', seatOf(name)),
+    walls: km ? 0 : stat('defense', 'defense'),
   };
 }
 const { all } = firstPeople();

@@ -76,6 +76,28 @@ const PEOPLE = {
   'the bearers duel': (one) => one.dead.length > 0 && `${one.names.before}, who led ${one.land}, is dead. The best knights duel for the seat, and one of them dies. ${one.names.who} leads the order now.`,
   'an election': (one) => one.close && one.again === false && `${one.names.who} becomes the mayor of ${one.land}, with only a few more votes.`,
 };
+const YEARS_AGO = (years) => (years > 1 ? `${years} years ago` : 'a year ago');
+const HEART = {
+  'love against the family': (one) => `${from(one.names.who, one.land)} and ${from(one.names.with, one.other)} love each other, against the old quarrel of the two families. ${{
+    marry: `${one.names.holds} lets them marry, and the quarrel becomes smaller.`,
+    'run away': 'In one night, both are gone. They live in Mirova without a name, and each family blames the other one.',
+    apart: `${one.names.holds} finds the letters and takes them apart. They never forget it.`,
+  }[one.end]}`,
+  'a marriage ends': (one) => (one.why === 'no child'
+    ? `After many years without a child, ${one.names.with}, who rules ${one.land}, sends ${one.names.who} home to ${one.other}. The family there does not forget it.`
+    : `${one.land} and ${one.other} hate each other again. ${one.names.who}, who came from ${one.other} for the marriage with ${one.names.with}, goes home, and the children stay.`),
+  'two rulers become friends': (one) => `${from(one.names.who, one.land)} and ${from(one.names.with, one.other)} become friends. They visit each other each year, and their towns help each other sooner now.`,
+  'two houses promise their children': (one) => `${one.land} and ${one.other} are tired of their quarrel. They promise that ${one.names.who} and ${one.names.with}, who are still children, will marry.`,
+  'a promise is broken': (one) => `${from(one.names.who, one.land)} should marry ${from(one.names.with, one.other)}, as the families promised ${YEARS_AGO(one.years)}. But ${one.names.holds} has a better offer and breaks the promise. ${one.other} hates ${one.land} more than before.`,
+  'a child of the dead': (one) => `${one.names.who} is still a child, and ${one.names.holds}, who killed ${one.of}, rules ${one.land}. ${one.stays ? `${one.names.holds} takes the child into the own house.` : `${one.names.holds} sends the child away. ${one.names.who} grows up in Mirova and hears one sentence each day: that is our house.`}`,
+  revenge: (one) => `${from(one.names.holds, one.land)} killed ${one.of} ${YEARS_AGO(one.years)}. ${one.names.who}, who never forgot it, ${one.open ? 'asks for a duel' : 'comes at night'}. ${{
+    kills: `${one.names.holds} dies.${one.deaths > 2 ? ' The children of both families have hated each other since they were small.' : ''}`,
+    dies: `But ${one.names.who} dies there.`,
+    caught: `The guards are awake, and ${one.names.who} escapes to Mirova.`,
+  }[one.end]}`,
+  'a ruler wants revenge': (one) => `${one.names.who} rules ${one.other}, and has not forgotten that ${from(one.names.holds, one.land)} killed ${one.of}. ${one.other} starts to count its fighters.`,
+  'somebody forgives': (one) => `${from(one.names.holds, one.land)} killed ${one.of} ${YEARS_AGO(one.years)}. ${one.names.who}${one.soft ? ', who grew up in this house,' : ''} comes to the hall and says in front of everybody: it ends with me.`,
+};
 // "Luctarond takes a guard house on Ducashon"
 const onRoad = ({ road, house }) => (house ? 'the guard house where Sarshon and Pashon Shon meet' : road);
 // Small fights at the guard houses happen all the time. The chronicle tells only of the busy roads.
@@ -308,10 +330,10 @@ const FOREST = {
   'the last roots': (one) => `Around ${one.land} and ${one.other}, people have burned most of the old roots. The two duchies hate each other more for each wood that still has some.`,
   'a duke holds the last roots': (one) => `After the war, ${one.names.who} of ${one.land} holds the last woods with roots for charcoal. The smiths of ${one.other} must buy it from the enemy.`,
 };
-export const TELLS = { ...CLANS, ...VILLAGES, ...FOREST, ...TRADE, ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
+export const TELLS = { ...CLANS, ...VILLAGES, ...FOREST, ...TRADE, ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...HEART, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'hunger in the free villages': 20, 'free villages swear to a lord': 25, 'a lord takes free villages': 20, 'villages leave a lord': 20, 'bandits rob free villages': 30, 'a grove fights the cutters': 15, 'the cutters go to another edge': 20, 'a town goes ashore': 15, 'a hungry winter': 30, 'two clans fight for a field': 30, 'a clan robs a town': 40, 'empty tanks': 30, 'a clan shares its water': 60, 'two clans fight for water': 40, 'hunters find a hidden place': 25, 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10 };
+const SELDOM = { 'two rulers become friends': 15, 'two houses promise their children': 10, 'a child of the dead': 12, 'hunger in the free villages': 20, 'free villages swear to a lord': 25, 'a lord takes free villages': 20, 'villages leave a lord': 20, 'bandits rob free villages': 30, 'a grove fights the cutters': 15, 'the cutters go to another edge': 20, 'a town goes ashore': 15, 'a hungry winter': 30, 'two clans fight for a field': 30, 'a clan robs a town': 40, 'empty tanks': 30, 'a clan shares its water': 60, 'two clans fight for water': 40, 'hunters find a hidden place': 25, 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the abbot': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10 };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 // A ruler whom nobody buys back can return years later, so the reader must know it.
 const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');

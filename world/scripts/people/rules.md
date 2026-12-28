@@ -32,3 +32,13 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 20. An old ruler** cannot always think clearly anymore. Before the age of about 60, this is rare. A cook or a clerk decides, until the court says it aloud.
 - **people 21. A loyal ruler without a child** can give the seat to the town, more often when the ruler is old.
 - **people 22. Younger children without land** can go south together and take some. This is rare.
+
+## Love, friends and hate
+
+- **people 23. A child of a ruling family can love somebody from an enemy family** who lives near. A loyal ruler lets them marry, and the quarrel becomes smaller. Brave lovers go away together to [Mirova](../../../wiki/pages/mirova.md), and both families lose a child. An ambitious ruler takes them apart, and they never forget it.
+- **people 24. A marriage can end.** When the quarrel between the two families becomes large, the one who came from the other family goes home. An ambitious ruler without a child sends the other one home after many years. In both cases, the quarrel grows. The children stay.
+- **people 25. Two rulers can become friends.** They live near each other, are loyal and nearly of the same age, and their towns have no quarrel. The more friends a ruler has, the less often a new one comes. The two towns then like each other more.
+- **people 26. Two enemies can promise their children to each other** while these are still small. The quarrel becomes smaller on this day, and again at the wedding. But a ruler with much ambition and little loyalty breaks the promise when a better offer comes. Then the quarrel is larger than before.
+- **people 27. People take revenge.** When somebody kills a person with a name, the children and the friends of the dead do not forget who it was. A brave one comes for the killer, in a duel or at night. Then the children of this dead person hate too, and so a feud goes on until somebody forgives or nobody is left. A ruler does not come alone: the quarrel between the two towns grows, and can become a war.
+- **people 28. The killer decides about the small children of the dead.** A loyal one takes them into the own house, and then they seldom take revenge. Others send them away, and years later they can come back for the seat.
+- **people 29. A loyal person can forgive,** more often somebody who grew up in the house of the killer. The quarrel between the two families becomes smaller.

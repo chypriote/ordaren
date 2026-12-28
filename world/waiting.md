@@ -4,13 +4,10 @@
 
 ## People and places
 
-- **The state of an order.** The seven stats of a town change with its events. The stats of an order stay as on the first day.
-- **Acts of a person.** The scripts let people marry, have children, duel, fight for a seat or give it up, murder, uncover secrets, and lead wars, orders and leagues. These acts still wait:
+- **Acts of a person.** The scripts let people love, marry, have children, become friends, take revenge, forgive, duel, fight for a seat or give it up, murder, uncover secrets, and lead wars, orders and leagues. These acts still wait:
 
 | Part of life | Acts |
 | --- | --- |
-| Family and heart | Love in secret or against the family. Leave a marriage. Become friends. Take in a child of the dead. Throw a child out. Forgive an enemy |
-| Promises and hate | Make a promise, or betray somebody. Take revenge |
 | Power | Call a peace at Selmarc. Swear to a new lord. Refuse to pay a ransom. Leave with fighters and start a company |
 | Crime | Poison. Hide a white stone and sell it at Fincrev. Threaten someone with a secret. Burn a mill or break a dam. Pay someone to kill |
 | Work and fame | Build a mill, a wall or a ditch. Start a village. Become rich, or lose everything. Put up a statue |

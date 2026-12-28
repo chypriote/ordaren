@@ -136,7 +136,7 @@ About 1,100 years ago, the new mines and their camps needed wood, and the cutter
 
 *1,000 years ago · knight orders*
 
-The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 360 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
+The schools wrote down the history of the orders. A written name does not wear down, so the names of the orders stopped changing. In the same time, Lirovast broke. Its east part, at [Mondorm](mondorm.md), became [Tessalorn](tessalorn.md) and built [Montrem](montrem.md), only 450 km from [Donselva](donselva.md), the stronghold of its sister order [Ambrast](ambrast.md).
 
 The book also tells the story of the [Cindeval](the-cindeval.md). Nobody wanted to hear that one of the heroes came from a people of slaves, and another one from the [Olmiri](olmiri.md), who had just left the orders. So the priests changed two names. Ambarui became Ambra, and Nagare became Nagaro. The name of Nagarast did not change, because it never had the last letter of the hero.
 
