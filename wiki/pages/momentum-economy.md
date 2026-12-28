@@ -28,7 +28,7 @@ The [rules of an exchange](rules-of-an-exchange.md) tell when each of these happ
 - **Surges:** Nobody can make a surge for attack before two such blows or parries. A surge comes out of a strong blow or a parry, so it can also gain 1 in the same exchange. In the stance of the own sword, it costs the same. The [surge tables](rules-of-an-exchange.md#surges) give both totals for each case.
 - **A surge that feeds the defense:** The defender gets back the 1 that the surge for defense cost. The attacker loses 2.
 - **A surge that beats the defense:** It breaks the defense and hits. The 2 momentum are not given back, and the blow only gains its usual 1 (proposal).
-- **Without a living sword,** momentum has no use, so these fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
+- **Without a living sword,** momentum has no use, so nobody counts it, and a clean step costs nothing. These fighters [fight in another way](how-a-sword-fight-works.md#without-a-living-sword).
 - **Today, people surge often,** because a surge is the way to hit. So they seldom collect much momentum. Who gets to 10 by chance still makes no ultimate, because it also needs a movement that nobody knows anymore.
 
 ## The ultimate, in the old time
