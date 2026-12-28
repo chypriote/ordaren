@@ -16,5 +16,5 @@ aliases: ["Zanzel"]
 *Many-winged · 1 fingernail · Very many.* `M16`. Four hard, narrow wings and a loud sound. A cloud of them opens for a person and closes again behind. People put down a smoke pot, and the cloud moves away. Name: zanzara, a mosquito.
 
 - **Eats:** Dead matter.
-- **Eaten by:** [Pozzin](pozzin.md), [Pendavel](pendavel.md).
+- **Eaten by:** [Gupoz](gupoz.md), [Dosoto](dosoto.md).
 - **Danger:** None.

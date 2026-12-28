@@ -22,8 +22,8 @@ Near face. This is not one grassland: there are rings of broken hills, burnt woo
 - [Rompasso](rompasso.md): mound breaker
 - [Spinarda](spinarda.md): spine back
 - [Formigo](formigo.md): mound builder
-- [Saltin](saltin.md): leaper
+- [Galunga](galunga.md): leaper
 - [Piovetta](piovetta.md): rain floater
 - [Sparvin](sparvin.md): top catcher
-- [Fiamavel](fiamavel.md): fire carrier
+- [Bruerba](bruerba.md): fire carrier
 - [Pascol](pascol.md): plain grazer

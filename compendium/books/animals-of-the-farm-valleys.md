@@ -8,7 +8,7 @@ subtitle: "What eats the harvest, and what helps"
 The fields in the [farm valleys](the-lands.md#the-farm-valleys) are the largest table of the world, and many animals sit at it. Farmers fight against some of them, need others, and do not agree about the rest.
 
 > "It eats the beetles, so it is a friend. It closes my throat, so it is not a friend."
-> — a farmer from near Ruvalda, about the Polvin
+> — a farmer from near Ruvalda, about the Naspor
 
 ## In the wild grass
 
@@ -39,9 +39,9 @@ It swims through the soil and leaves it as soft as cake. The owner of an empty f
 > "I put out a chair and watch. If it goes for my wall, I shout. It makes no difference."
 > — a farmer from near Ruvalda
 
-### Aratin
+### Caradiz
 
-![An Aratin pulls at a root](../pictures/13-animals/aratin.jpg "left medium")
+![A Caradiz pulls at a root](../pictures/13-animals/caradiz.jpg "left medium")
 
 *Root puller · As long as an arm · Common*
 
@@ -50,20 +50,20 @@ The young of the Aratol. It pulls whole plants down from below. A wet ditch arou
 - **Sign:** A plant that shakes without wind.
 - **What to do:** Keep the ditch wet.
 
-### Mascel
+### Coubuc
 
-![A Mascel puts its jaw on the ground](../pictures/13-animals/mascel.jpg "right medium")
+![A Coubuc puts its jaw on the ground](../pictures/13-animals/coubuc.jpg "right medium")
 
 *Jaw listener · As long as a person · Regular*
 
-A long, low body with a very wide jaw. It puts the jaw on the ground and hears what moves below. It eats the Aratin, so farmers like it. It lives in the sides of the ditches.
+A long, low body with a very wide jaw. It puts the jaw on the ground and hears what moves below. It eats the Caradiz, so farmers like it. It lives in the sides of the ditches.
 
 - **Sign:** A flat mark in the soil.
 - **What to do:** Look at the ditch before you jump.
 
-### Lombrin
+### Muzol
 
-![A Lombrin](../pictures/drawings/lombrin.webp "left medium")
+![A Muzol](../pictures/drawings/muzol.webp "left medium")
 
 *Field worm · As long as a finger · Very many*
 
@@ -97,9 +97,9 @@ Round and brown. It eats the stored grain, and then there is no bread before the
 - **Sign:** Dust below the store.
 - **What to do:** Build the store on posts, and put the posts in water.
 
-### Polvin
+### Naspor
 
-![A Polvin blows its dust](../pictures/drawings/polvin.webp "right medium")
+![A Naspor blows its dust](../pictures/drawings/naspor.webp "right medium")
 
 *Dust blower · As large as a hand · Regular*
 
@@ -118,9 +118,9 @@ A round flyer with a bright red throat. It hides grain and forgets where. So gra
 
 - **Danger:** None.
 
-### Lampavel
+### Ladlum
 
-![A Lampavel next to a lamp](../pictures/13-animals/lampavel.jpg "right medium")
+![A Ladlum next to a lamp](../pictures/13-animals/ladlum.jpg "right medium")
 
 *Lamp hunter · As wide as a person is tall · Regular*
 

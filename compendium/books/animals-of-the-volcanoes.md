@@ -34,9 +34,9 @@ Long and black, with its belly close to the ground. It has no eyes. Rows of hole
 - **Sign:** Smooth black skin on the rock.
 - **What to do:** Cover yourself with cold, wet clay.
 
-### Vaporin
+### Zafum
 
-![A Vaporin in the steam](../pictures/drawings/vaporin.webp "right medium")
+![A Zafum in the steam](../pictures/drawings/zafum.webp "right medium")
 
 *Steam jumper · As large as a hand · Common*
 
@@ -45,9 +45,9 @@ A wide mouth on three legs. It catches flies in the steam, and it feels the heat
 - **Sign:** All of them go down the slope.
 - **What to do:** Leave everything and go with them.
 
-### Forbizo
+### Dafelz
 
-![A Forbizo](../pictures/drawings/forbizo.webp "left medium")
+![A Dafelz](../pictures/drawings/dafelz.webp "left medium")
 
 *Fern cutter · Knee high · Common*
 
@@ -58,9 +58,9 @@ A shell with metal scales and jaws like scissors. It cuts the shining ferns.
 
 ## At the lakes and above them
 
-### Patinel
+### Biundo
 
-![A Patinel on an acid lake](../pictures/drawings/patinel.webp "right medium")
+![A Biundo on an acid lake](../pictures/drawings/biundo.webp "right medium")
 
 *Acid skater · As wide as a hand · Very many*
 
@@ -91,9 +91,9 @@ A thin, open bag of skin, like a small lantern. The hot air lifts it. On a quiet
 
 - **Danger:** None.
 
-### Volcavel
+### Zubel
 
-![A Volcavel above the volcanoes](../pictures/13-animals/volcavel.jpg "left medium")
+![A Zubel above the volcanoes](../pictures/13-animals/zubel.jpg "left medium")
 
 *Smoke sail · 3 persons wide · Regular*
 

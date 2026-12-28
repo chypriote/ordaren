@@ -16,6 +16,6 @@ aliases: ["Luzen"]
 *Worm · 1 finger · Very many.* `M9`. It shines on some nights, in some places. Some people say that it shows deep mud, others that it shows the drowned. Nobody knows. Name: luce, light.
 
 - **Eats:** Dead matter in the mud.
-- **Eaten by:** [Pozzin](pozzin.md).
+- **Eaten by:** [Gupoz](gupoz.md).
 - **Sign:** Not understood.
 - **Danger:** None.

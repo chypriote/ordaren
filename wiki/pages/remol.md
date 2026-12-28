@@ -16,5 +16,5 @@ aliases: ["Remol"]
 *Rower · Knee high · Common.* `M17`. A round body with four broad paddles. It moves slowly and low above the reeds, as if it swims in the air. Name: remo, an oar.
 
 - **Eats:** Reed seeds.
-- **Eaten by:** [Girel](girel.md), [Unzavel](unzavel.md).
+- **Eaten by:** [Girel](girel.md), [Gancine](gancine.md).
 - **Danger:** None.

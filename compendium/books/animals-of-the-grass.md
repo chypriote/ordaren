@@ -23,9 +23,9 @@ A narrow body on three long legs, with amber eyes that glow in the dark. It hunt
 - **Sign:** Steps behind you that never stop.
 - **What to do:** Keep warm and keep walking until dawn.
 
-### Fiamavel
+### Bruerba
 
-![A Fiamavel with burning grass in its hook](../pictures/drawings/fiamavel.webp "left medium")
+![A Bruerba with burning grass in its hook](../pictures/drawings/bruerba.webp "left medium")
 
 *Fire carrier · 2 persons wide · Rare*
 
@@ -40,7 +40,7 @@ A black sail. In the dry season it picks up burning grass with its hook, drops i
 
 *Top catcher · As wide as a person is tall · Regular*
 
-Four stiff, narrow wings, and very fast. It waits until a Saltin is at the highest point of its jump. You hear a snap.
+Four stiff, narrow wings, and very fast. It waits until a Galunga is at the highest point of its jump. You hear a snap.
 
 - **Danger:** None.
 
@@ -68,9 +68,9 @@ Thin and grey, on three legs. It sleeps standing and looks like a dead tree.
 - **Sign:** A dead tree where there was none yesterday.
 - **What to do:** Do not go behind it. Its kick breaks bones.
 
-### Saltin
+### Galunga
 
-![A Saltin jumps](../pictures/drawings/saltin.webp "left medium")
+![A Galunga jumps](../pictures/drawings/galunga.webp "left medium")
 
 *Leaper · Knee high · Common*
 

@@ -15,6 +15,6 @@ aliases: ["Bulbora"]
 
 *Crop · Below the ground.* `root-bulbs`. Green tops and thick, pale roots. They grow after the grain and keep for a long time. Name: bulbo, a bulb.
 
-- **Eaten by:** [Aratin](aratin.md), which pulls them down from below.
+- **Eaten by:** [Caradiz](caradiz.md), which pulls them down from below.
 - **People:** The roots stop the [Aratol](aratol.md). A farmer who wants this animal in the field must dig the bulbs first.
 - **Defence:** They are deep.

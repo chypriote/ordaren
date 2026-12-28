@@ -15,13 +15,13 @@
   - [Segarn](../pages/segarn.md): reed mower
   - [Girel](../pages/girel.md): circler
   - [Lamin](../pages/lamin.md): deep fish
-  - [Pozzin](../pages/pozzin.md): pool keeper
+  - [Gupoz](../pages/gupoz.md): pool keeper
   - [Tarlin](../pages/tarlin.md): stilt borer
   - [Raspel](../pages/raspel.md): stilt cleaner
   - [Luzen](../pages/luzen.md): light worm
-  - [Lontavel](../pages/lontavel.md): far sail
-  - [Pendavel](../pages/pendavel.md): roof hanger
-  - [Unzavel](../pages/unzavel.md): drowner
+  - [Lunomb](../pages/lunomb.md): far sail
+  - [Dosoto](../pages/dosoto.md): roof hanger
+  - [Gancine](../pages/gancine.md): drowner
   - [Melmet](../pages/melmet.md): silt shrimp
   - [Lavossa](../pages/lavossa.md): bone washer
   - [Setara](../pages/setara.md): water caller
@@ -48,40 +48,40 @@
   - [Rompasso](../pages/rompasso.md): mound breaker
   - [Spinarda](../pages/spinarda.md): spine back
   - [Formigo](../pages/formigo.md): mound builder
-  - [Saltin](../pages/saltin.md): leaper
+  - [Galunga](../pages/galunga.md): leaper
   - [Piovetta](../pages/piovetta.md): rain floater
   - [Sparvin](../pages/sparvin.md): top catcher
-  - [Fiamavel](../pages/fiamavel.md): fire carrier
+  - [Bruerba](../pages/bruerba.md): fire carrier
   - [Pascol](../pages/pascol.md): plain grazer
 - [The farmlands](../pages/the-farmlands-2.md)
   - [Aratol](../pages/aratol.md): soil turner
-  - [Aratin](../pages/aratin.md): root puller
+  - [Caradiz](../pages/caradiz.md): root puller
   - [Vesparo](../pages/vesparo.md): pollen stinger
   - [Granel](../pages/granel.md): grain beetle
-  - [Polvin](../pages/polvin.md): dust blower
+  - [Naspor](../pages/naspor.md): dust blower
   - [Ladrin](../pages/ladrin.md): seed thief
-  - [Lampavel](../pages/lampavel.md): lamp hunter
-  - [Lombrin](../pages/lombrin.md): field worm
-  - [Mascel](../pages/mascel.md): jaw listener
+  - [Ladlum](../pages/ladlum.md): lamp hunter
+  - [Muzol](../pages/muzol.md): field worm
+  - [Coubuc](../pages/coubuc.md): jaw listener
 - [The high range](../pages/the-high-range-2.md)
   - [Camozel](../pages/camozel.md): ledge leaper
   - [Valangor](../pages/valangor.md): slide maker
-  - [Cenerin](../pages/cenerin.md): ash sleeper
+  - [Satiev](../pages/satiev.md): ash sleeper
   - [Nastrel](../pages/nastrel.md): crack ribbon
   - [Rubinel](../pages/rubinel.md): red snow mite
-  - [Ossavel](../pages/ossavel.md): bone dropper
+  - [Spacos](../pages/spacos.md): bone dropper
   - [Nidel](../pages/nidel.md): crack nester
   - [Altavel](../pages/altavel.md): great sail
   - [Triocco](../pages/triocco.md): three-eye
 - [The volcanoes, lava fields and crater lakes](../pages/the-volcanoes-lava-fields-and-crater-lakes-2.md)
   - [Pedrasso](../pages/pedrasso.md): stone foot
   - [Caldorso](../pages/caldorso.md): heat hunter
-  - [Patinel](../pages/patinel.md): acid skater
+  - [Biundo](../pages/biundo.md): acid skater
   - [Ferluma](../pages/ferluma.md): iron snail
-  - [Vaporin](../pages/vaporin.md): steam jumper
-  - [Volcavel](../pages/volcavel.md): smoke sail
+  - [Zafum](../pages/zafum.md): steam jumper
+  - [Zubel](../pages/zubel.md): smoke sail
   - [Lanterel](../pages/lanterel.md): ember floater
-  - [Forbizo](../pages/forbizo.md): fern cutter
+  - [Dafelz](../pages/dafelz.md): fern cutter
   - [Zolfin](../pages/zolfin.md): vent fly
 - [The ash waste](../pages/the-ash-waste-3.md)
   - [Drogg](../pages/drogg.md): pale tunneler
@@ -109,12 +109,12 @@
 - [The river, the small sea and the old ruins](../pages/the-river-the-small-sea-and-the-old-ruins-2.md)
   - [Morvalba](../pages/morvalba.md): pale serpent fish
   - [Salvasco](../pages/salvasco.md): salt grazer
-  - [Visaro](../pages/visaro.md): face copier
-  - [Rovinel](../pages/rovinel.md): ruin gatherer
+  - [Falfaci](../pages/falfaci.md): face copier
+  - [Vemur](../pages/vemur.md): ruin gatherer
   - [Gambrosa](../pages/gambrosa.md): red shrimp
   - [Fiumel](../pages/fiumel.md): river runner
-  - [Cantavel](../pages/cantavel.md): singing sail
-  - [Tufavel](../pages/tufavel.md): wall diver
+  - [Socorda](../pages/socorda.md): singing sail
+  - [Cagiu](../pages/cagiu.md): wall diver
   - [Pulzet](../pages/pulzet.md): river louse
 - [The Dry Sea](../pages/the-dry-sea-3.md)
   - [Ashirane](../pages/ashirane.md): step follower
