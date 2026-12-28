@@ -3,7 +3,7 @@ title: "Animals of the rivers and the small sea"
 subtitle: "What the tide brings up"
 ---
 
-![A Rovinel with old stones on its back](../pictures/drawings/rovinel.webp "beside")
+![A Vemur with old stones on its back](../pictures/drawings/vemur.webp "beside")
 
 The river Vell joins the [Mere](the-lands.md#the-mere) to the salty [Mirova](mirova.md), and the tide runs up and down in it. At the small sea, ruins stand in the water, much older than any town. Many animals live in their walls, their towers and their drowned rooms.
 
@@ -44,9 +44,9 @@ So many of them live in Mirova that the water is red. It is one of the few anima
 
 - **Danger:** None. Eat it today.
 
-### Visaro
+### Falfaci
 
-![A Visaro looks like a carved face](../pictures/13-animals/visaro.jpg "left medium")
+![A Falfaci looks like a carved face](../pictures/13-animals/falfaci.jpg "left medium")
 
 *Face copier · 1.5 persons wide · Rare*
 
@@ -71,9 +71,9 @@ It carries a thick crust of salt. Once a year the crust falls off, and people ru
 - **Sign:** Red marks on the stones.
 - **Danger:** None.
 
-### Rovinel
+### Vemur
 
-![A Rovinel with old stones on its back](../pictures/drawings/rovinel.webp "left medium")
+![A Vemur with old stones on its back](../pictures/drawings/vemur.webp "left medium")
 
 *Ruin gatherer · As long as a forearm · Common*
 
@@ -82,9 +82,9 @@ It covers itself with pieces of the old cities. Some pieces have writing on them
 - **Sign:** A small wall that walks.
 - **Danger:** None.
 
-### Cantavel
+### Socorda
 
-![A Cantavel in the window of a tower](../pictures/13-animals/cantavel.jpg "right medium")
+![A Socorda in the window of a tower](../pictures/13-animals/socorda.jpg "right medium")
 
 *Singing sail · As wide as a person is tall · Regular*
 
@@ -93,9 +93,9 @@ It hangs in old towers, and the wind makes its sail hum. Some travellers cannot 
 - **Sign:** A tone in the wind.
 - **Danger:** None.
 
-### Tufavel
+### Cagiu
 
-![A Tufavel dives from a wall](../pictures/13-animals/tufavel.jpg "left medium")
+![A Cagiu dives from a wall](../pictures/13-animals/cagiu.jpg "left medium")
 
 *Wall diver · 1.5 persons wide · Regular*
 

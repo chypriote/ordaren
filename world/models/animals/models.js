@@ -24,7 +24,7 @@ let LM;export function ladrin(){LM??={s:std({roughness:.85},{f:[90,90,90],a:.001
   g.row=(t,v=1,up=0)=>{for(const p of g.paddles){const a=t*7*v+(p.front?0:PI/2);p.rotation.x=-p.side*(.45*Math.sin(a)*v+.4*up);p.rotation.y=.35*Math.cos(a)*v*p.side}};
   return g}
 
-// ---- the sails. Lampavel: 1 person wide, grey, large ears. Unzavel: 1.5 persons wide, black, a very long hook.
+// ---- the sails. Ladlum: 1 person wide, grey, large ears. Gancine: 1.5 persons wide, black, a very long hook.
 export function sail(o={}){const{span=1.7,body='#8d8b86',dk='#5f5d5a',skin='#a9a69e',ears=1.4,hook=1,veins}=o,k=span/1.7,g=new T.Group,all=new T.Group;all.scale.setScalar(k);g.add(all);
   const M=std({roughness:.92},{f:[26,26,26],a:.004,dark:.4}),MS=std({roughness:.8,side:T.DoubleSide},{f:[14,14,14],a:.002,dark:.2}),a=cc(body),b=cc(dk),pale=cc(body).lerp(cc('#ffffff'),.25);
   all.add(shade(new T.Mesh(blob(.3,.12,.105,(c,x,y,z,nx,ny)=>{c.copy(a).lerp(b,noise(x*22,y*22,z*22)*.8).lerp(pale,smooth(.1,-.9,ny)*.6)},v=>{v.y*=1-.25*smooth(0,-.3,v.x)}),M)));
@@ -47,12 +47,12 @@ export function sail(o={}){const{span=1.7,body='#8d8b86',dk='#5f5d5a',skin='#a9a
       const sh=V(.14,.02,.06*s),el=at(.5,0),tip=at(1,0);bone(w.arm[0],sh,el);bone(w.arm[1],el,tip)}};
   g.fold(0);g.head=head;return g}
 
-// the Pendavel is the same sail, 1 hand wide, with a skin like a leaf
-export const pendavel=()=>sail({span:.19,body:'#8b7a52',dk:'#5d5038',skin:'#77906a',veins:'#b9b47c',ears:.55,hook:1.2});
-// ---- the Unzavel: traced from Nico's picture, so it does not share the soft body of the other sails.
+// the Dosoto is the same sail, 1 hand wide, with a skin like a leaf
+export const dosoto=()=>sail({span:.19,body:'#8b7a52',dk:'#5d5038',skin:'#77906a',veins:'#b9b47c',ears:.55,hook:1.2});
+// ---- the Gancine: traced from Nico's picture, so it does not share the soft body of the other sails.
 // A point [a,b] is a place on that picture (grid of the trace): b goes down the picture, a goes to the right.
 // Body frame: head to +x, back to +y. fold(shut,flap,tuck,hung): hung=1 is the pose of the picture, hung=0 flies.
-export function unzavel(){const S=.00155,at=(a,b)=>V((950-b)*S,(560-a)*S,0),g=new T.Group,mix=(a,b,t)=>a+(b-a)*t;
+export function gancine(){const S=.00155,at=(a,b)=>V((950-b)*S,(560-a)*S,0),g=new T.Group,mix=(a,b,t)=>a+(b-a)*t;
   const skin=std({roughness:.34,metalness:.2},{f:[34,34,34],a:.0025,dark:.35}),ink=cc('#0b0e14'),sheen=cc('#1b2432'),black=(c,x,y,z,nx,ny)=>c.copy(ink).lerp(sheen,smooth(.2,1,ny)*.6+.3*noise(x*25,y*25,z*25));
   // a skin over rings: ring(t) gives the middle and the two half axes
   const loft=(ring,n,k=22)=>{const P=[],I=[];for(let i=0;i<=n;i++){const[c,u,w]=ring(i/n);for(let j=0;j<=k;j++){const a=j/k*2*PI;P.push(c.x+u.x*Math.cos(a)+w.x*Math.sin(a),c.y+u.y*Math.cos(a)+w.y*Math.sin(a),c.z+u.z*Math.cos(a)+w.z*Math.sin(a));if(i<n&&j<k){const q=i*(k+1)+j,r=q+k+1;I.push(q,q+1,r,r,q+1,r+1)}}}const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setIndex(I);return shade(new T.Mesh(paint(G,black),skin))};

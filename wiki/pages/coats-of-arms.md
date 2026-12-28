@@ -37,7 +37,7 @@ The corner square has the color of the protector.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Selmarc](selmarc.md) | White [Lontavel](lontavel.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
+| [Selmarc](selmarc.md) | White [Lunomb](lunomb.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
 | [Malfan](malfan.md) | White [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
 | [Tendelo](tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
 | [Bostre](bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
@@ -50,7 +50,7 @@ The corner square has the color of the protector.
 | --- | --- | --- |
 | [Valmor](valmor.md) | Two crossed white bands on purple | Many roads meet in the town |
 | [Vassarn](vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
-| [Foscar](foscar.md) | Black [Fiamavel](fiamavel.md) on sand | It carries fire over the dry grass of the burnt woodland |
+| [Foscar](foscar.md) | Black [Bruerba](bruerba.md) on sand | It carries fire over the dry grass of the burnt woodland |
 | [Ferrun](ferrun.md) | Silver grey steel fist on red | The duke holds the ore |
 | [Narmay](narmay.md) | White upright band on sky blue | The Vell between its two banks |
 | [Coflens](coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |

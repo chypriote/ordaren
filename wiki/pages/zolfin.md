@@ -16,5 +16,5 @@ aliases: ["Zolfin"]
 *Many-winged · 1 fingernail · Very many.* `V9`. Two pairs of short wings. Name: zolfo, sulfur.
 
 - **Eats:** Living mats.
-- **Eaten by:** [Vaporin](vaporin.md), [Lanterel](lanterel.md).
+- **Eaten by:** [Zafum](zafum.md), [Lanterel](lanterel.md).
 - **Danger:** None.

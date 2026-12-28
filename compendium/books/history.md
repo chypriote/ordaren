@@ -58,6 +58,6 @@ Since then, all the orders buy every [stone with a white core](stones-and-magic.
 ## Things that still lie around
 
 - **Dead harbours.** In the [Dry Sea](the-lands.md#the-dry-sea), stone quays have rings for boats and no water.
-- **Old towers.** They stand along the roads, a day or two apart. Those with water are inns now. In the others live birds, bandits or a humming [Cantavel](animals-of-the-rivers.md#cantavel).
+- **Old towers.** They stand along the roads, a day or two apart. Those with water are inns now. In the others live birds, bandits or a humming [Socorda](animals-of-the-rivers.md#socorda).
 - **Half a bridge.** At the west edge of the crevices, [Mespont](varagne.md#mespont) goes out over the edge and stops.
 - **Green coins.** The kings put their faces on them. People still pay with them.

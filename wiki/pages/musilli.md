@@ -15,5 +15,5 @@ aliases: ["Musilli"]
 
 *Low layers · Flat.* `moss-fungus`. They grow on wood and rock, where little else can. They also live in the high range and on the volcanoes. Name: muschio, moss.
 
-- **Eaten by:** [Boccuri](boccuri.md), [Camozel](camozel.md), [Cenerin](cenerin.md), [Pedrasso](pedrasso.md).
+- **Eaten by:** [Boccuri](boccuri.md), [Camozel](camozel.md), [Satiev](satiev.md), [Pedrasso](pedrasso.md).
 - **Defence:** None.
