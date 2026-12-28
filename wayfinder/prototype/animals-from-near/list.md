@@ -15,7 +15,7 @@ Nico (28 December): the living world starts with Valmor and Bostre only, so thes
 | [Aratol](../../../wiki/pages/aratol.md), and the small [Aratin](../../../wiki/pages/aratin.md) | Fields after the harvest | Wiki: spades do not stop it, it breaks walls, a wet ditch stops it. Idea: it goes deeper below a fire. |
 | [Raspel](../../../wiki/pages/raspel.md) | Stilts of the towns at the Mere, at low tide | Wiki: nobody can move it. People chase the Unzavel away with poles. |
 | [Unzavel](../../../wiki/pages/unzavel.md) | Around the towns at the Mere | Wiki: people chase it with poles. |
-| [Pendavel](../../../wiki/pages/pendavel.md) | Below houses and roads at the Mere | Idea: it opens only when a hand is near, then falls and glides to the next beam. |
+| [Pendavel](../../../wiki/pages/pendavel.md) | Below houses and roads at the Mere | Idea: it opens only when a hand is near, then drops and glides back. |
 
 The [Zanzel](../../../wiki/pages/zanzel.md) has no model for each fly. The page draws a cloud over the mud.
 
