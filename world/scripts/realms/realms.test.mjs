@@ -65,6 +65,41 @@ test('realms 16: the lords first free towns, and kill the ruler only when they c
   assert.ok(again.some(({ falls }) => falls) && again.every(({ falls, place, king }) => place === 'Bonripos' && Boolean(falls) !== isAlive(king)));
 });
 
+// The same four towns, and what the others do in a year with these rulers and pacts.
+const answers = (seed, change) => {
+  const food = structuredClone(day), events = [];
+  food.year = 31;
+  for (const land of food.lands) if (['Coflens', 'Bostre', 'Narmay', 'Ulonda'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 });
+  for (const land of food.lands) if (land.ruler) land.ruler = decides(food.folk, land.name) ?? land.ruler;
+  // The others already freed towns eleven years ago.
+  food.kings.Bonripos = { lord: 'Bonripos', who: food.lands.find(({ name }) => name === 'Bonripos').ruler.id, since: 1, small: [], wars: 0, calm: 0, rest: 99, first: 20, freed: 20 };
+  change(food, (name) => food.folk.all[food.lands.find((land) => land.name === name).ruler.id]);
+  kings(food, chance(seed), (event) => events.push(event));
+  return { food, events, find: (kind) => events.find(({ what, land }) => what === kind && land === 'Bonripos') };
+};
+
+test('realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it', () => {
+  const deals = (loyalty) => many.slice(0, 150).map((seed) => answers(seed, (food, leads) => {
+    leads('Bonripos').cleverness = 9;
+    for (const { ruler } of food.lands) if (ruler?.id && ruler.id !== leads('Bonripos').id) food.folk.all[ruler.id].loyalty = loyalty;
+  })).filter(({ find }) => find('a lord leaves the coalition'));
+  const [bad, loyal] = [deals(1), deals(10)];
+  assert.ok(bad.length > 5 && loyal.length < bad.length / 3, `${bad.length} and ${loyal.length}`);
+  for (const { food, find } of bad) {
+    const { bought, gives, lords, falls } = find('a lord leaves the coalition'), war = find('the others unite');
+    assert.ok(food.lands.find(({ name }) => name === gives).holder === bought && !lords.includes(bought));
+    assert.ok(!war || (!falls && !war.lords.includes(bought)));
+    assert.ok(food.feelings[[bought, lords[0]].sort().join(' and ')] > 0);
+  }
+});
+
+test('realms 17: who swore to help one of the others comes more often, and who swore to help the ruler does not', () => {
+  const comes = (pacts) => many.slice(0, 150).filter((seed) => answers(seed, (food) => { food.kings.Bonripos.wars = 1; food.pacts = pacts.map((towns) => ({ towns, kind: 'defence' })); }).find('the others unite')?.lords.includes('Caldrun')).length;
+  const [usual, word, friend] = [comes([]), comes([['Caldrun', 'Ferrun']]), comes([['Caldrun', 'Bonripos']])];
+  assert.ok(word > usual, `${usual} and ${word}`);
+  assert.equal(friend, 0);
+});
+
 test('realms 3: a town has one ruler, and each ruler of towns has a realm', () => {
   for (const { food } of reigns) for (const { name, holder } of food.lands) if (holder) assert.ok(food.kings[holder] && holder !== name, `${name} and ${holder}`);
 });

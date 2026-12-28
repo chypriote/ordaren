@@ -23,7 +23,8 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | People killed the prey near their fields | Hungry hunters on the road, fewer carts, later herds that eat the grain | The town leaves the prey alone | animals 1, animals 2 |
 | A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
 | An unfair judgement | People who rise, an outlaw who leads brigands years later | A judge who punishes the rich too | towns 10, towns 11, towns 12 |
-| Old quarrels | Revenge, broken alliances, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25 |
+| Old quarrels | Revenge, alliances against the same enemy, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25, war 28 |
+| A ruler who takes one town after the other | Pacts, and a coalition of the others | A broken word, a good offer to one of them | war 27, war 29, realms 16, realms 17 |
 | Secrets | A new sword, a wizard who dies, a hunt for the druids | The person dies or stays silent | magic 3, magic 10, magic 11, people 17 |
 | Magic | Somebody goes through all five flows, an open school, an old room or book. The magic that stays in the ground helps a stack to call a beast | The orders and the cabal of priests, who want to keep it secret | magic 1, magic 4, magic 6, magic 8 |
 
