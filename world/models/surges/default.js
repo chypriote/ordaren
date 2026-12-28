@@ -1,4 +1,4 @@
-// The default meeting, for each pair that has no own picture in meet.js. It does not look at the material: the attack falls apart where it meets the defense, or the defense opens and falls apart.
+// The default meeting, for each pair that does not use a picture of meet.js. It does not look at the material: the attack falls apart where it meets the defense, or the defense opens and falls apart.
 import * as T from '../lib/three.min.js'; import { V, sm, mix, Bolt, Mark } from './fx.js';
 export const SAY = { stop: 'The attack bursts where it meets the defense, and falls apart.', feed: 'The attack bursts where it meets the defense. Its pieces fly into the defense, which shines brighter.', break: 'The defense opens where the attack hits it, and falls apart.' };
 const COLOR = { wood: 0x9be06a, fire: 0xffa040, earth: 0xd8a860, metal: 0xa98cff, water: 0x9fdcff };
@@ -20,11 +20,14 @@ function pieces(M, school, n, at, time, go, s) {
     else if (i % 2) M.toss(M.ice(), 1, p, V(), .5, t, mix(.03, .08, s), { die: t + .7, v }); else M.smoke(t, p, v.clone().multiplyScalar(.6), mix(.16, .42, s), { c1: 0xe2f1fa, dense: .3 }); }
   if (school == 'metal') { const b = new Bolt(900), h = (k, i) => Math.abs(Math.sin((k + 1) * 78.233 + i * 12.9898) * 43758.5453) % 1, p = at(), t0 = time(p), r = mix(.35, 1.1, s); M.bolts.push({ b, f: (t) => { const u = t - t0; if (u < 0 || u > .22) return null; const k = Math.floor(u * 22); return Array.from({ length: 4 }, (_, i) => { const a = h(k, i) * 6.283; return [[p, p.clone().add(V(Math.cos(a) * r, Math.sin(a) * r, (h(k, i + 9) - .5) * r))], mix(.02, .05, s), 1 - u / .22, .18, .1, .7]; }); } }); }
 }
+// the end of a surge: open, a hole grows from the place of the hit, else all that comes behind the defense is gone, and then the rest
+export function fade(M, X, v, open, late = 0) { const c = cut(X), when = v.T0 + .1 + late; if (open) M.each((t) => { const u = (t - when) / .4; c(v.P.x, v.P.y, v.zD, u < 0 ? 0 : 2.6 * Math.min(1, u) ** 1.5, u < .5); }); else M.each((t) => { const u = (t - when) / .32; c(0, 0, u < 0 ? v.zD + .22 : mix(v.zD + .22, -1.6, Math.min(1, u)), -1, u < .5); }); }
 // a, d: the schools. when: the moment when the magic of the attack is at the defense
 export function meetDefault(M, A, D, v, a, d, res) {
-  const when = v.T0 + .1, S = res == 'break' ? D : A, c = cut(S), w = mix(.12, .6, S.s), P = v.P, side = (k) => V(M.r(k), M.r(-.2, k), M.r(k * .4));
-  if (res == 'break') { M.each((t) => { const u = (t - when) / .4; c(P.x, P.y, v.zD, u < 0 ? 0 : 2.6 * Math.min(1, u) ** 1.5, u < .5); }); pieces(M, d, M.n(14, 110), () => V(P.x + M.r(w), Math.max(.1, P.y + M.r(w)), v.zD + M.r(.1)), (p) => when + .28 * Math.hypot(p.x - P.x, p.y - P.y), () => side(1.6).add(V(0, 0, 1.4)), D.s); }
-  else { M.each((t) => { const u = (t - when) / .32; c(0, 0, u < 0 ? v.zD + .22 : mix(v.zD + .22, -1.6, Math.min(1, u)), -1, u < .5); }); const f = res == 'feed', to = D.tip(1, when + .15, .55); pieces(M, a, M.n(14, 110), () => V(P.x + M.r(w), Math.max(.1, P.y + M.r(w)), v.zD - .08 - .7 * M.R() ** 2 * mix(.4, 1, A.s)), (p) => when + .28 * (v.zD - p.z), (p) => f ? to.clone().sub(p).multiplyScalar(M.r(2.4, 4)).add(side(.4)) : side(1.7).add(V(0, 0, -.8)), A.s);
+  const when = v.T0 + .1, S = res == 'break' ? D : A, w = mix(.12, .6, S.s), P = v.P, side = (k) => V(M.r(k), M.r(-.2, k), M.r(k * .4));
+  fade(M, S, v, res == 'break');
+  if (res == 'break') pieces(M, d, M.n(14, 110), () => V(P.x + M.r(w), Math.max(.1, P.y + M.r(w)), v.zD + M.r(.1)), (p) => when + .28 * Math.hypot(p.x - P.x, p.y - P.y), () => side(1.6).add(V(0, 0, 1.4)), D.s);
+  else { const f = res == 'feed', to = D.tip(1, when + .15, .55); pieces(M, a, M.n(14, 110), () => V(P.x + M.r(w), Math.max(.1, P.y + M.r(w)), v.zD - .08 - .7 * M.R() ** 2 * mix(.4, 1, A.s)), (p) => when + .28 * (v.zD - p.z), (p) => f ? to.clone().sub(p).multiplyScalar(M.r(2.4, 4)).add(side(.4)) : side(1.7).add(V(0, 0, -.8)), A.s);
     if (f) { const g = (t) => t < when ? 0 : sm((t - when) / .2) * (1 - sm((t - when - .3) / .35)); M.glow(to, mix(.4, 1.3, D.s), COLOR[d], (t) => g(t) * .8); M.light(to, COLOR[d], (t) => g(t) * mix(4, 18, D.s)); } }
   M.flash(P, mix(.35, 1.3, M.s), COLOR[a], when, 9, .7); M.flash(P, mix(.25, .8, M.s), COLOR[d], when + .02, 9, .5); M.light(P, COLOR[a], (t) => t < when ? 0 : Math.exp(-(t - when) * 9) * mix(3, 18, M.s)); M.shake = mix(.1, .5, M.s);
 }

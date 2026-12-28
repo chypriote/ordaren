@@ -43,7 +43,9 @@ The special forms stay below the [ultimates](what-an-ultimate-looks-like.md). An
 
 A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school.
 
-All other pairs of surges meet in one simple way (proposal):
+The other surges meet as the table shows when the same thing can happen to them. A flower or a tree drinks the frost as the net does, and a heap of stones leads lightning into the ground as the wall does.
+
+All other pairs meet in a simple way until they have [their own animation](meetings-of-surges-to-make-later.md):
 
 - **The defense stops the attack:** The attack bursts where it meets the defense, and falls apart into small pieces.
 - **The defense grows from the attack:** The attack bursts in the same way. Its pieces fly into the defense, which shines brighter for a moment.
@@ -59,7 +61,7 @@ The first attack against the first defense:
 | Metal: lightning | The sap boils, and the branches burst from inside | The lightning climbs up the hot air of the fire into the sky | The rock leads the lightning into the ground | The lightning jumps from needle to needle and loses its way | The lightning freezes in the ice and shines there like a white tree |
 | Water: ice flower | The frost melts, the branches drink it and open flowers | A hiss, and the ribbon falls down as black crust | The ice climbs the rock and falls off | The needles ring, and the frost falls off them | Both freeze into one block between the fighters, and it breaks at once |
 
-- **Large against small:** In the table, a large attack that a small defense stops divides around the defender. In all other pairs it falls apart in front of the defender (proposal). A small attack that goes through a large defense still breaks all of it.
+- **Large against small:** A large attack that a small defense stops divides around the defender when it is the first attack of its school. The other attacks fall apart in front of the defender. A small attack that goes through a large defense still breaks all of it.
 - **The swords:** The blades cross for a moment. The part near the guard of the parrying sword catches the front half of the other one, and carries its point past the body. Then the attacker steps back.
 - **Only the magic reaches the enemy.** The swords stay away from the armor, also when the attack goes through.
 
