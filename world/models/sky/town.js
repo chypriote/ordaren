@@ -1,5 +1,5 @@
-// The decided Valmor (wiki/pages/valmor.md), in the manner of Mossmere. Metres, x = east, z = south.
-import*as T from'../lib/three.min.js';import{makeLens}from'./lens.js';import{surfaces}from'./surfaces.js';import{rng,clamp,smooth}from'../lib/small.js';import*as M from'../lib/shapes.js';import plan from'./plan.js';import{wardrobe}from'../lib/people.js';
+// The Valmor of ../valmor/, with sky, weather and seasons (issue 184). Metres, x = east, z = south.
+import*as T from'../lib/three.min.js';import{makeLens}from'./lens.js';import{surfaces}from'./surfaces.js';import{rng,clamp,smooth}from'../lib/small.js';import*as M from'../lib/shapes.js';import plan from'../valmor/plan.js';import{wardrobe}from'../lib/people.js';
 const{V,X1,Y1,Z1,Q,Bake,cyl,ball}=M,R=rng('valmor'),r=(a=1,b=0)=>b+(a-b)*R();
 export const duel={x:0,z:0},folk={x:0,z:0};export let ren,scene,cam,eye,draw3;let innerCtx,innerBase,inner,leafMat,landTex,landCtx,tufts,sheaves,flames,smokeFire,sway={value:1},field={season:'',harvest:''};let sun,hemi,fill,mats,P,mask,time={value:0},glowMat,winMat,rushMat,air,smoke,sources=[],inst={},walkers=[],knights=[],carts=[],G,flags=[];
 const IN=330,MS=660;
