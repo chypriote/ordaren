@@ -18,9 +18,9 @@ export function weather(year, luck) {
 }
 
 export function weathers(year, luck) {
-  const all = Object.fromEntries(REGIONS.map((region) => [region, weather(year, luck)]));
+  const all = Object.fromEntries(REGIONS.map((region) => [region, weather(year, luck.at(year, region))]));
   // A land has the weather of its region, or its own.
-  return { ...all, of: (region) => (region in all ? (luck.happens(SAME) ? all[region] : weather(year, luck)) : 1) };
+  return { ...all, of: (region, name) => { const own = luck.at(year, region, name); return region in all ? (own.happens(SAME) ? all[region] : weather(year, own)) : 1; } };
 }
 
 // The part of a normal harvest that tired soil gives. "stones" is the part of its need that it gets.
