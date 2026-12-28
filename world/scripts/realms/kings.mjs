@@ -134,7 +134,7 @@ function goes(food, realm, luck, tell) {
   realm.rest = year + Math.round(luck.near(...REST) * (1 + lost[0] / size(aim.comes) / MANY_DEAD) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);
-    if (land) Object.assign(land, { holder: lord, until, obeys: Math.max(3, land.obeys - 1) });
+    if (land) Object.assign(land, { holder: lord, since: year, until, obeys: Math.max(3, land.obeys - 1) });
     else realm.small.push({ town: aim.town, until });
     // The towns of a beaten ruler look at the winner, and most of them bend the knee too.
     for (const other of lands) if (other.holder === aim.town && luck.happens(BEND_TOO)) Object.assign(other, { holder: lord, until: until + Math.round(luck.near(-5, 5)) });

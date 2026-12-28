@@ -5,7 +5,7 @@
 const HARVEST = ['bad harvest', 'very bad harvest'];
 const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine'];
 // These bring two together. All other events that name two set them against each other.
-const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'the forest opens', ...HARVEST];
+const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
 // Who dies or loses the seat in each kind of event.
 const LOSES = {
   attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name]?.id),
@@ -47,6 +47,7 @@ const CAUSES = {
   attack(one, { last, seat }) {
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
+    if (one.small) return last('a small quarrel', one.small, 0);
     if (one.hungry) return last('hunger', one.land, 0);
     const revenge = last('a ruler wants revenge', one.who, 5);
     return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : seat(one.land, 5);
@@ -205,6 +206,15 @@ const CAUSES = {
 
   'a murder comes out': (one, { last }) => last('a murder', one.land),
   'the court finds out': (one, { last }) => last('an old ruler', one.land, Infinity),
+  'a held town rises': (one, { last }) => last('a realm grows', one.other, 0),
+  'a small quarrel': (one, { against }) => against(one.other, one.to),
+  'a helper stays': (one, { last }) => last(['brigands rob villages', 'raid'], one.land, 0),
+  'a peace with one hard sentence': (one, { fought }) => fought(one.land, one.other),
+  'the old peace is read again': (one, { last }) => last('a peace with one hard sentence', one.land, Infinity),
+  'the peace comes too late': (one, { fought }) => fought(one.land, one.other),
+  'a lie comes out': (one, { last }) => last('a lie sets two towns against each other', one.land, Infinity),
+  'a gate opens from inside': (one, { fought }) => fought(one.land, one.other),
+
   'a lord again': (one, { last }) => last(['a town without a lord', 'a seat is given away'], one.land, Infinity),
   'a realm breaks': (one, { seat }) => seat(one.land, 1),
   'somebody comes back': (one, { person }) => person(one.who, Infinity),
