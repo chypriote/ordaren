@@ -4,10 +4,10 @@ It answers one question of [issue 199](https://github.com/chypriote/ordaren/issu
 
 Start it with `python3 -m http.server` in this folder and open the page.
 
-- `sword.js`: the blade, the three hilts and the stone.
+- `sword.js`: the three blades, the three hilts and the stone, with the numbers of `drawings/parts.py`.
 - `main.js`: materials, light, views and buttons.
 
-The grip, the length (1.5 m) and the width of the guard are those of the wood sword of the knight prototype. A chosen design still needs the checks of the knights, so that no blade goes through the armor.
+The sizes are those of the approved drawings (1.6 to 1.7 m long). Each design still needs the checks of the knights, so that no blade goes through the armor.
 
 ## 2D drawings first
 

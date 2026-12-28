@@ -5,18 +5,9 @@ import { EffectComposer } from './lib/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from './lib/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './lib/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './lib/addons/postprocessing/OutputPass.js';
-import { CORE, Y0, TIP, blade, stone, HILTS } from './sword.js';
+import { CORE, BLADES, HILTS, blade, veins, stone } from './sword.js';
 
-const DESIGNS = {
-  painting: { name: 'A · From your painting', text: 'Branches of metal with leaves, a bud as pommel, a raised rib in the blade.', profile: 'painting',
-    metal: [0x9a8a52, 0.36, 0x1f2a16], dark: [0x3a3a2c, 0.55], leather: 0x2b4222, cord: 0x55703f, leaf: 0x7f8f4e },
-  plain: { name: 'B · Old and plain', text: 'A straight guard with two leaf ends, a wheel as pommel, one groove in the blade. Age shows on the hilt.', profile: 'plain',
-    metal: [0x77726a, 0.42, 0x1d130c], dark: [0x3b332b, 0.6], leather: 0x4a2e19, cord: 0x6d4a2e, leaf: 0x77726a },
-  grown: { name: 'C · Grown', text: 'Roots of metal hold the stone, climb the blade and wind down the grip. Veins are cut into the blade.', profile: 'grown',
-    metal: [0xaeb4ad, 0.3, 0x262d29], dark: [0x3a3f3c, 0.55], leather: 0x252d2a, cord: 0x46524d, leaf: 0xaeb4ad },
-};
 const LIGHTS = { fight: null, wood: 0x3dff6a, fire: 0xff5a14 };
-const KEYS = Object.keys(DESIGNS);
 const $ = (s) => document.querySelector(s);
 
 // ---------- scene ----------
@@ -95,44 +86,27 @@ const steel = patch(
       totalEmissiveRadiance+=uColor*uSurge*(.1+2.1*smoothstep(.46,.78,flow)*.9+2.0*vE*vE);` },
   surge, 'attribute float ed;\nvarying float vE;\n');
 
-// leaf veins, cut into the blade of design C
-function veins() {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 2048;
-  const x = c.getContext('2d');
-  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-  x.strokeStyle = '#000'; x.lineCap = 'round';
-  const line = (w, ...p) => { x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); x.quadraticCurveTo(p[2], p[3], p[4], p[5]); x.stroke(); };
-  line(5, 128, 2048, 128, 1024, 128, 120);
-  for (let i = 0; i < 15; i++) for (const s of [-1, 1]) {
-    const y = 1930 - i * 116 - (s > 0 ? 55 : 0);
-    line(3, 128, y, 128 + s * 45, y - 30, 128 + s * 92, y - 150);
-    line(1.5, 128 + s * 40, y - 42, 128 + s * 52, y - 90, 128 + s * 44, y - 140);
-  }
-  const map = new T.CanvasTexture(c);
-  map.anisotropy = 8;
-  return map;
-}
-const VEINS = veins();
-
-// ---------- the three swords ----------
+// ---------- a sword from one blade and one hilt ----------
 const gem = stone();
-function build(id) {
-  const D = DESIGNS[id], sword = new T.Group();
-  const bladeMat = steel.clone();
-  bladeMat.onBeforeCompile = steel.onBeforeCompile; bladeMat.customProgramCacheKey = () => 'steel' + id;
-  if (id === 'grown') { bladeMat.bumpMap = VEINS; bladeMat.bumpScale = 2.2; }
-  sword.add(new T.Mesh(blade(D.profile), bladeMat));
-  const hilt = HILTS[id](), leafMat = fitting(D.leaf, D.metal[1], D.metal[2]);
-  const mats = { metal: fitting(...D.metal), dark: fitting(...D.dark, D.metal[2]), leather: hide(D.leather), cord: hide(D.cord), leaves: leafMat };
-  for (const [part, list] of Object.entries(hilt)) for (const g of list) sword.add(new T.Mesh(g, mats[part]));
+// old bronze with green in the hollows; the leaves are greener
+const mats = { metal: fitting(0xb4a47c, 0.36, 0x2c3322), leaves: fitting(0x929c6c, 0.42, 0x6f7b4d), leather: hide(0x3c4230), cord: hide(0x67704c) };
+const blades = BLADES.map((spec, i) => {
+  const material = steel.clone();
+  material.onBeforeCompile = steel.onBeforeCompile; material.customProgramCacheKey = () => 'steel' + i;
+  material.map = veins(spec, '#777'); material.bumpMap = veins(spec, '#000'); material.bumpScale = 2.2;
+  return new T.Mesh(blade(spec), material);
+});
+function build(h) {
+  const hilt = new T.Group();
+  for (const [part, list] of Object.entries(HILTS[h].parts())) for (const g of list) hilt.add(new T.Mesh(g, mats[part]));
   for (const z of [-1, 1]) {
     const shell = new T.Mesh(gem.shell, new T.MeshPhysicalMaterial({ color: 0x1d5a34, emissive: 0x07301a, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false }));
     const core = new T.Mesh(gem.core, new T.MeshBasicMaterial({ color: new T.Color(CORE).multiplyScalar(4.2) }));
-    core.position.set(0, 0.12, z * 0.0175);
+    core.position.set(0, 0, z * 0.0175);
     shell.position.copy(core.position); shell.scale.z = 0.55; shell.renderOrder = 1; core.scale.z = 0.5;
-    sword.add(core, shell);
+    hilt.add(core, shell);
   }
-  return sword;
+  return hilt;
 }
 
 // ---------- a person for scale, 1.75 m ----------
@@ -153,16 +127,20 @@ const person = new T.Group();
 
 const holder = new T.Group();
 scene.add(holder, person);
-const swords = {};
-const state = { design: KEYS.includes(location.hash.slice(1)) ? location.hash.slice(1) : KEYS[0], view: 'sword', light: 'fight' };
+const hilts = [];
+// the address holds the choice: #blade-hilt
+const fromHash = () => location.hash.slice(1).split('-').map((n) => (n >= 1 && n <= 3 ? n - 1 : 0));
+const [b0 = 0, h0 = 0] = fromHash();
+const state = { blade: b0, hilt: h0, view: 'sword', light: 'fight' };
 
 // ---------- views ----------
-const BOTTOM = -0.34, LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
+const BOTTOM = -0.42;
 function frame() {
+  const TIP = BLADES[state.blade].top / 1000, LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
   const a = camera.aspect, k = Math.tan((camera.fov * Math.PI) / 360);
   // keep the picture between the title and the buttons
   const top = $('header').getBoundingClientRect().bottom, bottom = innerHeight - $('nav').getBoundingClientRect().top;
-  const free = state.view === 'hilt' ? 1 : Math.max(0.5, (innerHeight - bottom - (a < 1 ? top : 0)) / innerHeight);
+  const free = state.view === 'hilt' && a >= 1 ? 1 : Math.max(0.5, (innerHeight - bottom - (a < 1 ? top : 0)) / innerHeight);
   camera.setViewOffset(innerWidth, innerHeight, 0, (bottom - (a < 1 ? top : 0)) / 2, innerWidth, innerHeight);
   const fit = (w, h) => Math.max(h / (2 * k * free), w / (2 * k * a)) * 1.1;
   const tilt = state.view === 'sword' ? Math.atan(Math.min(2.2, Math.max(0.42, 1 / a))) - Math.PI / 2 : 0;
@@ -171,11 +149,11 @@ function frame() {
   let look, dist;
   if (state.view === 'hilt') {
     holder.position.set(0, 0, 0);
-    look = new T.Vector3(0, -0.11, 0); dist = fit(0.42, 0.72);
+    look = new T.Vector3(0, -0.07, 0); dist = fit(0.48, 0.8);
   } else if (state.view === 'size') {
     holder.position.set(0.55, -BOTTOM, 0);
     person.position.set(-0.05, 0, 0);
-    look = new T.Vector3(0.25, 0.88, 0); dist = fit(1.25, 1.85);
+    look = new T.Vector3(0.25, 0.9, 0); dist = fit(1.25, 1.95);
   } else {
     const dir = new T.Vector3(-Math.sin(tilt), Math.cos(tilt), 0);
     holder.position.copy(dir).multiplyScalar(-MID);
@@ -187,30 +165,29 @@ function frame() {
 }
 
 function show() {
-  swords[state.design] ??= build(state.design);
+  hilts[state.hilt] ??= build(state.hilt);
   holder.clear();
-  holder.add(swords[state.design], coreLight, bladeLight);
-  coreLight.position.set(0, 0.12, 0.07);
-  bladeLight.position.set(0, 0.7, 0.12);
+  holder.add(blades[state.blade], hilts[state.hilt], coreLight, bladeLight);
+  coreLight.position.set(0, 0, 0.07);
+  bladeLight.position.set(0, 0.6, 0.3);
   const color = LIGHTS[state.light];
   surge.uSurge.value = color ? 1 : 0;
   if (color) { surge.uColor.value.set(color); bladeLight.color.set(color); }
   bladeLight.intensity = color ? 0.5 : 0;
-  $('#name').textContent = DESIGNS[state.design].name;
-  $('#text').textContent = DESIGNS[state.design].text;
+  $('#text').textContent = `Blade ${state.blade + 1}: ${BLADES[state.blade].name}. Hilt ${state.hilt + 1}: ${HILTS[state.hilt].name}.`;
+  for (const b of document.querySelectorAll('button[data-blade]')) b.setAttribute('aria-pressed', +b.dataset.blade === state.blade);
+  for (const b of document.querySelectorAll('button[data-hilt]')) b.setAttribute('aria-pressed', +b.dataset.hilt === state.hilt);
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === state.view);
   for (const b of document.querySelectorAll('button[data-light]')) b.setAttribute('aria-pressed', b.dataset.light === state.light);
 }
 
-function step(d) {
-  state.design = KEYS[(KEYS.indexOf(state.design) + d + KEYS.length) % KEYS.length];
-  history.replaceState(null, '', '#' + state.design);
-  show();
+function choose(part, i) {
+  state[part] = i;
+  history.replaceState(null, '', `#${state.blade + 1}-${state.hilt + 1}`);
+  show(); frame();
 }
-$('#prev').onclick = () => step(-1);
-$('#next').onclick = () => step(1);
-addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (KEYS.includes(h)) { state.design = h; show(); } });
+for (const part of ['blade', 'hilt']) for (const b of document.querySelectorAll(`button[data-${part}]`)) b.onclick = () => choose(part, +b.dataset[part]);
+addEventListener('hashchange', () => { [state.blade = 0, state.hilt = 0] = fromHash(); show(); frame(); });
 for (const b of document.querySelectorAll('button[data-view]')) b.onclick = () => { state.view = b.dataset.view; show(); frame(); };
 for (const b of document.querySelectorAll('button[data-light]')) b.onclick = () => { state.light = b.dataset.light; show(); };
 

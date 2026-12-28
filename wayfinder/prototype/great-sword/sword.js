@@ -1,61 +1,80 @@
-// PROTOTYPE, throwaway. The wood sword in three designs.
-// Units are meters. The hand is at 0, the blade goes up (+y), x is the edge, z is the flat.
-// Same length, grip and width of the guard as the sword of the knight prototype.
+// PROTOTYPE, throwaway. The wood sword: three blades and three hilts, as approved in drawings/parts.py.
+// Numbers are the millimeters of the drawings; meshes are in meters. The stone is at 0,
+// the blade goes up (+y), x is the edge, z is the flat.
 import * as T from 'three';
 
 export const CORE = 0x46d46a;
-export const Y0 = 0.135, TIP = 1.2;
-const V = (x, y, z) => new T.Vector3(x, y, z);
+const MM = 0.001, BASE = 25;
+const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const bell = (x) => Math.exp(-x * x);
 let seed = 7;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// ---------- blade: a leaf with a light curve ----------
-export const bend = (t) => 0.04 * t * t;
-const halfWidth = (t) => {
-  const e = clamp(((1 - t) * (TIP - Y0)) / 0.24); // the last 24 cm close to the point
-  const leaf = 0.033 + 0.027 * bell((t - 0.64) / 0.23) - 0.009 * bell((t - 0.2) / 0.19) + 0.006 * bell(t / 0.06);
-  return Math.max(0.0005, leaf * Math.pow(e, 0.62));
-};
-const thick = (t) => 0.0085 * (1 - 0.4 * t) * (0.25 + 0.75 * clamp(((1 - t) * (TIP - Y0)) / 0.12));
+// The smooth line of the drawings through [x, y] points. A third value marks a sharp corner.
+function segments(points, closed) {
+  const n = points.length, get = (i) => points[closed ? (i + n) % n : clamp(i, 0, n - 1)];
+  return Array.from({ length: closed ? n : n - 1 }, (_, i) => {
+    const a = get(i), b = get(i + 1);
+    const before = a[2] ? a : get(i - 1), after = b[2] ? b : get(i + 2);
+    const c1 = [a[0] + (b[0] - before[0]) / 6, a[1] + (b[1] - before[1]) / 6];
+    const c2 = [b[0] - (after[0] - a[0]) / 6, b[1] - (after[1] - a[1]) / 6];
+    return Array.from({ length: 25 }, (_, k) => {
+      const t = k / 24, u = 1 - t;
+      return [0, 1].map((d) => u * u * u * a[d] + 3 * u * u * t * c1[d] + 3 * u * t * t * c2[d] + t * t * t * b[d]);
+    });
+  });
+}
 
-// The cross-section, as height of one face over u (-1 edge .. 1 edge). Each pair of
-// numbers in `cuts` is one smooth strip, so the lines between strips stay sharp.
-const PROFILES = {
-  painting: { cuts: [-1, -0.62, -0.26, -0.07, 0, 0.07, 0.26, 0.62, 1], z: (u, f) => {
-    const a = Math.abs(u);
-    if (a >= 0.62) return (0.78 * (1 - a)) / 0.38;
-    if (a >= 0.26) return 0.78 + (0.62 - a) * 0.4;
-    if (a >= 0.07) return 0.92 - 0.42 * f * (1 - ((a - 0.165) / 0.095) ** 2);
-    return 0.92 + 0.22 * f * (1 - a / 0.07);
-  } },
-  plain: { cuts: [-1, -0.6, -0.3, 0.3, 0.6, 1], z: (u, f) => {
-    const a = Math.abs(u);
-    if (a >= 0.6) return (0.8 * (1 - a)) / 0.4;
-    if (a >= 0.3) return 0.8 + (0.6 - a) * 0.6;
-    return 0.98 - 0.45 * f * (1 - (a / 0.3) ** 2);
-  } },
-  grown: { cuts: [-1, -0.66, 0, 0.66, 1], z: (u) => {
-    const a = Math.abs(u);
-    return a >= 0.66 ? (0.74 * (1 - a)) / 0.34 : 0.74 + 0.42 * (1 - a / 0.66);
-  } },
-};
+// x of a line of points (y going up) at height y
+function xAt(line, y) {
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [x0, y0] = line[i], [x1, y1] = line[i + 1];
+    if (y >= y0 && y <= y1) return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0 || 1);
+  }
+  return line[y < line[0][1] ? 0 : line.length - 1][0];
+}
 
-export function blade(kind) {
-  const P = PROFILES[kind], rows = 220, cols = 14;
+// ---------- the three blades ----------
+const mirrored = (right) => right.slice(0, -1).map(([x, y]) => [-x, y]);
+const SPECS = [
+  { name: 'Leaf',
+    right: [[27, 25], [26, 140], [34, 320], [70, 640], [80, 860], [64, 1010], [42, 1120], [30, 1190, 1]],
+    left: [[-27, 25], [-32, 140], [-46, 320], [-50, 640], [-42, 860], [-22, 1010], [2, 1120]] },
+  { name: 'Long leaf',
+    right: [[20, 25], [22, 200], [40, 450], [72, 760], [80, 930], [46, 1110], [-4, 1230], [-60, 1310, 1]],
+    left: [[-20, 25], [-30, 200], [-34, 450], [-24, 760], [-22, 930], [-38, 1110], [-52, 1220]],
+    ridge: [[0, 30], [4, 450], [24, 800], [2, 1100], [-60, 1310]] },
+  { name: 'Waisted leaf',
+    right: [[26, 25], [66, 130], [34, 300], [52, 520], [96, 780], [84, 920], [48, 1040], [22, 1150, 1]] },
+];
+
+export const BLADES = SPECS.map((spec) => {
+  const right = spec.right, left = spec.left ?? mirrored(right), tip = right[right.length - 1];
+  const outline = [...right.map((p, i) => (i === 0 || i === right.length - 1 ? [p[0], p[1], 1] : p)), ...[...left].reverse().map((p, i) => (i === left.length - 1 ? [p[0], p[1], 1] : p))];
+  const parts = segments(outline, true);
+  const edgeR = parts.slice(0, right.length - 1).flat();
+  const edgeL = parts.slice(right.length - 1, outline.length - 1).flat().reverse();
+  const mid = spec.ridge ?? [[0, 30], [tip[0] * 0.3, tip[1] * 0.55], [tip[0], tip[1]]];
+  return { name: spec.name, top: tip[1], edgeR, edgeL, mid };
+});
+
+// The cross-section: a ground edge, then a flat rise to the ridge.
+export function blade({ top, edgeR, edgeL, mid }) {
+  const rows = 240, cols = 14, cuts = [-1, -0.62, 0, 0.62, 1];
   const pos = [], uv = [], edge = [], idx = [];
+  const height = (u) => { const a = Math.abs(u); return a >= 0.62 ? (0.74 * (1 - a)) / 0.38 : 0.74 + 0.42 * (1 - a / 0.62); };
   for (const side of [1, -1]) {
-    for (let c = 0; c < P.cuts.length - 1; c++) {
+    for (let c = 0; c < cuts.length - 1; c++) {
       const base = pos.length / 3;
       for (let i = 0; i <= rows; i++) {
-        const t = i / rows, w = halfWidth(t), h = thick(t);
-        const fuller = smooth((t - 0.015) / 0.06) * smooth((0.74 - t) / 0.16);
+        const y = BASE + (top - BASE) * (i / rows), m = xAt(mid, y), l = xAt(edgeL, y), r = xAt(edgeR, y);
+        const h = 8.5 * (1 - (0.4 * i) / rows) * (0.25 + 0.75 * clamp((top - y) / 120));
         for (let k = 0; k <= cols; k++) {
-          const u = P.cuts[c] + ((P.cuts[c + 1] - P.cuts[c]) * k) / cols;
-          pos.push(u * w + bend(t), Y0 + (TIP - Y0) * t, side * h * P.z(u, fuller));
-          uv.push(u * 0.5 + 0.5, t);
+          const u = cuts[c] + ((cuts[c + 1] - cuts[c]) * k) / cols;
+          const x = u < 0 ? m - (l - m) * u : m + (r - m) * u;
+          pos.push(x * MM, y * MM, side * h * height(u) * MM);
+          uv.push((x + 150) / 300, y / 1400);
           edge.push(smooth((Math.abs(u) - 0.86) / 0.14));
         }
       }
@@ -74,9 +93,34 @@ export function blade(kind) {
   return g;
 }
 
+// The leaf veins of the drawings, cut into the blade. `groove` is the gray of the cut.
+export function veins({ top, mid }, groove) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 4096;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = groove; ctx.lineCap = 'round';
+  const sx = (x) => ((x + 150) / 300) * c.width, sy = (y) => (1 - y / 1400) * c.height;
+  const cut = (points, width) => {
+    ctx.lineWidth = width * 1.5; ctx.beginPath();
+    segments(points, false).flat().forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
+    ctx.stroke();
+  };
+  const spine = [];
+  for (let y = 60; y < top - 60; y += 90) spine.push([xAt(mid, y), y]);
+  cut(spine, 6);
+  for (let i = 0, y = 130; y < top - 190; i++, y += 105) for (const s of [-1, 1]) {
+    const h = y + (s > 0 ? 40 : 0), m = xAt(mid, h);
+    cut([[m, h], [m + s * 24, h + 34], [m + s * 62, h + 120]], 4);
+    if (i % 2 === (s > 0 ? 1 : 0)) cut([[m + s * 24, h + 34], [m + s * 26, h + 80], [m + s * 40, h + 118]], 2.5);
+  }
+  const map = new T.CanvasTexture(c);
+  map.anisotropy = 8;
+  return map;
+}
+
 // ---------- shapes for the hilts ----------
 // A tube along a curve. radius(t) sets the thickness, ribs make ridges that twist.
-export function tube(points, radius, { seg = 80, round = 24, ribs = 0, depth = 0, twist = 0, flat = 1 } = {}) {
+function tube(points, radius, { seg = 80, round = 16, ribs = 0, depth = 0, twist = 0, flat = 1 } = {}) {
   const curve = new T.CatmullRomCurve3(points), frames = curve.computeFrenetFrames(seg, false);
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= seg; i++) {
@@ -112,176 +156,131 @@ export function tube(points, radius, { seg = 80, round = 24, ribs = 0, depth = 0
   return g;
 }
 
-// A turned part: a list of [radius, height] around the y axis.
-const turned = (profile, seg = 48, sz = 1) => {
-  const g = new T.LatheGeometry(profile.map(([r, y]) => new T.Vector2(r, y)), seg).toNonIndexed();
-  g.scale(1, 1, sz);
-  g.computeVertexNormals();
-  return g;
-};
+// A branch or a root: [x, y, z] points, the width of the drawing, taper 1 ends in a point.
+const root = (pts, width, taper) => tube(pts.map((p) => V(...p)), (t) => (width / 2) * (1 - taper * t) * MM + 0.0005, { ribs: 4, depth: 0.12, twist: 14 });
+const hoop = (rx, ry, r) => tube(Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return V(Math.cos(a) * rx, Math.sin(a) * ry); }), r * MM, { seg: 64, round: 10 });
+const ball = (y, r, squash = 1) => new T.IcosahedronGeometry(r * MM, 3).scale(1, 1, squash).translate(0, y * MM, 0);
 
-// A small metal leaf, folded along its middle. It points along +y from 0.
-function leaf(len, wide, curl = 0.25) {
-  const n = 16, pos = [], uv = [], idx = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, w = wide * Math.sin(Math.PI * Math.pow(t, 0.75)) * (1 - 0.3 * t) + 0.0004;
-    const z = curl * len * t * t;
-    for (const [x, dz] of [[-w, 0.35 * w], [0, -0.0008], [w, 0.35 * w]]) { pos.push(x, t * len, z + dz); uv.push(x, t); }
-  }
-  for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) {
-    const a = i * 3 + k, b = a + 1, d = a + 3, e = d + 1;
-    idx.push(a, b, d, b, e, d);
+// The body around the stone, with a ring on each face.
+function collar(r) {
+  const body = new T.CylinderGeometry(r * MM, r * MM, 0.028, 48).rotateX(Math.PI / 2);
+  return [body, ...[-1, 1].map((z) => hoop(r - 3, r - 3, 5.5).translate(0, 0, z * 0.015))];
+}
+
+// A leaf from (x, y) at an angle of the drawing: a thin lens with a midrib and side veins.
+function leaf(x, y, angle, length, wide, z = 0, sideVeins = false) {
+  const n = 24, cols = 8, pos = [], uv = [], idx = [];
+  const outline = segments([[0, 0], [0.35, 1], [0.7, 0.65], [1, 0]], false).flat();
+  const at = (along, across, depth) => {
+    const a = (angle * Math.PI) / 180;
+    return [x + Math.cos(a) * along - Math.sin(a) * across, y + Math.sin(a) * along + Math.cos(a) * across, depth];
+  };
+  const widthAt = (t) => wide * Math.max(0, xAt(outline.map(([a, b]) => [b, a]), t));
+  for (const side of [1, -1]) {
+    const base = pos.length / 3;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, w = widthAt(t) + 0.3;
+      for (let k = 0; k <= cols; k++) {
+        const u = (k / cols) * 2 - 1;
+        const depth = z + side * 3.5 * (1 - u * u) * Math.min(1, w / 8) + 0.12 * w * u * u;
+        pos.push(...at(t * length, u * w, depth).map((v) => v * MM));
+        uv.push(u * 0.5 + 0.5, t);
+      }
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < cols; k++) {
+      const a = base + i * (cols + 1) + k, b = a + 1, d = a + cols + 1, e = d + 1;
+      if (side > 0) idx.push(a, d, b, b, d, e); else idx.push(a, b, d, b, e, d);
+    }
   }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
-  return g;
+  const out = [g];
+  for (const s of [-1, 1]) {
+    out.push(root([at(0, 0, z + s * 4), at(length * 0.45, 0, z + s * 4), at(length * 0.86, 0, z + s * 1.5)], 7, 0.85));
+    if (!sideVeins) continue;
+    for (const along of [50, 90, 128]) for (const u of [-1, 1]) {
+      const end = along + 30, w = widthAt(end / length) * 0.7;
+      out.push(root([at(along, 0, z + s * 4), at(along + 17, u * w * 0.55, z + s * 4), at(end, u * w, z + s * 3)], 3, 0.6));
+    }
+  }
+  return out;
 }
-const placed = (g, at, dir, spin = 0) => {
-  g.applyQuaternion(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), spin));
-  g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir.clone().normalize()));
-  return g.translate(at.x, at.y, at.z);
-};
 
 // ---------- the stone and its core, in the middle of the hilt ----------
 export function stone() {
-  const shell = new T.IcosahedronGeometry(0.024, 1), p = shell.attributes.position, seen = new Map();
+  const shell = new T.IcosahedronGeometry(0.021, 1), p = shell.attributes.position, seen = new Map();
   for (let i = 0; i < p.count; i++) {
     const key = [p.getX(i), p.getY(i), p.getZ(i)].map((x) => x.toFixed(4)).join();
     if (!seen.has(key)) seen.set(key, 0.86 + rand() * 0.28);
     const s = seen.get(key);
-    p.setXYZ(i, p.getX(i) * s, p.getY(i) * s * 1.15, p.getZ(i) * s);
+    p.setXYZ(i, p.getX(i) * s, p.getY(i) * s * 1.2, p.getZ(i) * s);
   }
   shell.computeVertexNormals();
-  const core = new T.OctahedronGeometry(0.0115, 0).scale(0.8, 1.55, 0.8);
+  const core = new T.OctahedronGeometry(0.01, 0).scale(0.8, 1.55, 0.8);
   return { shell, core };
 }
 
-// ---------- grips ----------
-const GRIP_TOP = 0.092, GRIP_END = -0.255;
-function grip(width = 0.0158, swell = 0.12) {
-  const pts = Array.from({ length: 9 }, (_, i) => V(0, GRIP_TOP + ((GRIP_END - GRIP_TOP) * i) / 8, 0));
-  return tube(pts, (t) => width * (1 + swell * Math.sin(Math.PI * t)), { seg: 120, round: 40, flat: 0.82 });
-}
-// a flat leather band or cord, wound around the grip
-function wrap(turns, r, thickness, { from = GRIP_TOP - 0.006, to = GRIP_END + 0.006, dir = 1 } = {}) {
-  const n = turns * 28;
-  const pts = Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n, y = from + (to - from) * t, a = dir * t * turns * Math.PI * 2;
-    const rr = r * (1 + 0.12 * Math.sin(Math.PI * ((y - GRIP_TOP) / (GRIP_END - GRIP_TOP))));
-    return V(Math.cos(a) * rr, y, Math.sin(a) * rr * 0.82);
-  });
-  return tube(pts, thickness, { seg: n * 2, round: 8 });
+// ---------- grip, 30 cm ----------
+function grip() {
+  const top = -28, end = -328;
+  const body = tube(Array.from({ length: 9 }, (_, i) => V(0, top + ((end - top) * i) / 8)), (t) => 0.0148 * (1 + 0.1 * Math.sin(Math.PI * t)), { seg: 100, round: 32, flat: 0.82 });
+  const n = 22 * 24;
+  const cord = tube(Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n, a = t * 22 * Math.PI * 2, r = 14.9 * (1 + 0.1 * Math.sin(Math.PI * t));
+    return V(Math.cos(a) * r, top - 6 + (end - top + 12) * t, Math.sin(a) * r * 0.82);
+  }), 0.0016, { seg: n * 2, round: 6 });
+  return { leather: [body], cord: [cord] };
 }
 
-// ---------- design A: after the painting of the wood knight ----------
-function painting() {
-  const metal = [], dark = [], leather = [], cord = [], leaves = [];
+// ---------- hilt 1: spread roots ----------
+function spread() {
+  const metal = [];
   for (const s of [-1, 1]) {
-    // main branch: from the stone out to the tip, and then up
-    const main = [V(s * 0.006, 0.098, 0), V(s * 0.045, 0.108, 0.004), V(s * 0.095, 0.118, -0.003), V(s * 0.135, 0.142, 0.002), V(s * 0.15, 0.178, 0), V(s * 0.138, 0.2, 0)];
-    metal.push(tube(main, (t) => 0.0165 * (1 - 0.78 * t) + 0.001, { ribs: 6, depth: 0.14, twist: s * 22 }));
-    // side twigs
-    for (const [from, to, r] of [
-      [main[2], V(s * 0.118, 0.082, 0.006), 0.0065],
-      [main[1], V(s * 0.072, 0.168, 0.012), 0.0062],
-      [main[1], V(s * 0.066, 0.158, -0.014), 0.0055],
-      [main[3], V(s * 0.178, 0.135, -0.005), 0.0048],
-    ]) {
-      const mid = from.clone().lerp(to, 0.55).add(V(s * 0.008, -0.004, 0.004));
-      metal.push(tube([from, mid, to], (t) => r * (1 - 0.8 * t) + 0.0007, { seg: 40, round: 14, ribs: 5, depth: 0.12, twist: 9 }));
-      leaves.push(placed(leaf(0.038, 0.0105, 0.18), to, to.clone().sub(mid), rand() - 0.5));
-    }
-    leaves.push(placed(leaf(0.05, 0.013, 0.1), main[5], V(-s * 0.45, 0.9, 0), 0));
-    // two shoots that climb the root of the blade
-    for (const z of [-1, 1]) {
-      const vine = [V(s * 0.02, 0.112, z * 0.014), V(s * 0.03, 0.15, z * 0.01), V(s * 0.012, 0.19, z * 0.0095), V(s * 0.022, 0.232, z * 0.0085), V(s * 0.01, 0.262, z * 0.0085)];
-      metal.push(tube(vine, (t) => 0.0048 * (1 - 0.85 * t) + 0.0006, { seg: 60, round: 10, ribs: 4, depth: 0.15, twist: 14 }));
-      leaves.push(placed(leaf(0.026, 0.007, 0.1), vine[2], V(s * 0.9, 0.55, z * 0.1), 0));
-    }
+    metal.push(root([[s * 8, -62, 6], [s * 40, -28, 14], [s * 44, 10, 16], [s * 90, 30, 6], [s * 140, 14, -4], [s * 196, 58, 0]], 24, 0.85));
+    metal.push(root([[-s * 10, -52, -8], [s * 20, -34, -15], [s * 62, -22, -10], [s * 112, -6, 8], [s * 160, -26, 6], [s * 176, -70, 0]], 20, 0.85));
+    metal.push(root([[s * 90, 30, 6], [s * 108, 68, 10], [s * 138, 76, 2], [s * 148, 108, -6]], 9, 0.85));
+    for (const z of [-1, 1]) metal.push(root([[s * 36, -10, z * 17], [s * 44, 50, z * 13], [s * 20, 92, z * 12], [s * 8, 150, z * 11], [s * 20, 215, z * 10], [s * 4, 280, z * 8]], 14, 0.9));
   }
-  // the setting: two twisted rings around the stone, on each face
-  for (const z of [-1, 1]) for (const [r, p] of [[0.031, 0], [0.035, Math.PI]]) {
-    const pts = Array.from({ length: 33 }, (_, i) => { const a = (i / 32) * Math.PI * 2; return V(Math.cos(a) * r * 0.95, 0.12 + Math.sin(a) * r * 1.12, z * (0.02 + 0.0028 * Math.sin(a * 5 + p))); });
-    metal.push(tube(pts, 0.0036, { seg: 90, round: 10 }));
-  }
-  metal.push(turned([[0, 0.088], [0.02, 0.09], [0.023, 0.096], [0.017, 0.101], [0, 0.101]], 40, 0.85));
-  // grip and a bud as pommel
-  leather.push(grip());
-  cord.push(wrap(13, 0.0166, 0.0027), wrap(3, 0.0172, 0.0016, { dir: -1 }));
-  metal.push(turned([[0, -0.3], [0.014, -0.297], [0.026, -0.283], [0.023, -0.266], [0.017, -0.259], [0.021, -0.254], [0.016, -0.248], [0, -0.248]], 48, 0.85));
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2, out = V(Math.cos(a), 0, Math.sin(a) * 0.85);
-    leaves.push(placed(leaf(0.052, 0.013, 0.02), V(out.x * 0.018, -0.262, out.z * 0.018), V(out.x * 0.28, -1, out.z * 0.28), -a - Math.PI / 2));
-  }
-  metal.push(turned([[0, -0.328], [0.005, -0.318], [0.008, -0.302], [0, -0.296]], 16));
-  return { metal, dark, leather, cord, leaves };
-}
-
-// ---------- design B: old and plain ----------
-function plain() {
-  const metal = [], dark = [], leather = [], cord = [], leaves = [];
-  // a straight bar, eight-sided, that opens into a flat leaf at each end
-  for (const s of [-1, 1]) {
-    const pts = [V(s * 0.012, 0.116, 0), V(s * 0.06, 0.117, 0), V(s * 0.1, 0.12, 0), V(s * 0.128, 0.124, 0)];
-    const bar = tube(pts, (t) => 0.0135 - 0.004 * Math.sin(Math.PI * Math.min(1, t * 1.1)), { seg: 40, round: 8, flat: 0.8 }).toNonIndexed();
-    bar.computeVertexNormals();
-    metal.push(bar);
-    metal.push(turned([[0.0105, -0.008], [0.015, -0.004], [0.015, 0.002], [0.0105, 0.006]], 8, 0.8).rotateZ(-s * Math.PI / 2).translate(s * 0.122, 0.1235, 0));
-    for (const z of [-1, 1]) metal.push(placed(leaf(0.062, 0.022, 0), V(s * 0.124, 0.125, z * 0.0015), V(s, 0.22, 0), z > 0 ? 0 : Math.PI));
-  }
-  // a plain round setting for the stone
-  for (const z of [-1, 1]) {
-    metal.push(new T.TorusGeometry(0.029, 0.006, 16, 56).scale(1, 1.12, 1).translate(0, 0.12, z * 0.019));
-    dark.push(new T.TorusGeometry(0.0365, 0.0022, 8, 56).scale(1, 1.12, 1).translate(0, 0.12, z * 0.015));
-  }
-  metal.push(turned([[0, 0.086], [0.0185, 0.087], [0.02, 0.099], [0, 0.099]], 8, 0.85));
-  // leather grip with two iron rings
-  leather.push(grip(0.0165, 0.06));
-  cord.push(wrap(22, 0.0164, 0.0017));
-  for (const y of [0.078, -0.082, -0.242]) dark.push(turned([[0.0182, -0.007], [0.0205, -0.004], [0.0205, 0.004], [0.0182, 0.007]], 40, 0.83).translate(0, y, 0));
-  // a wheel as pommel
-  const wheel = turned([[0, -0.019], [0.018, -0.019], [0.022, -0.013], [0.034, -0.012], [0.039, -0.005], [0.039, 0.005], [0.034, 0.012], [0.022, 0.013], [0.018, 0.019], [0, 0.019]], 56);
-  wheel.rotateX(Math.PI / 2).translate(0, -0.291, 0);
-  metal.push(wheel);
-  for (const z of [-1, 1]) dark.push(new T.TorusGeometry(0.027, 0.0018, 8, 56).translate(0, -0.291, z * 0.0135));
-  metal.push(turned([[0, -0.338], [0.007, -0.334], [0.009, -0.328], [0.0075, -0.318], [0, -0.318]], 16));
-  return { metal, dark, leather, cord, leaves };
-}
-
-// ---------- design C: grown, roots of metal around the stone ----------
-function grown() {
-  const metal = [], dark = [], leather = [], cord = [], leaves = [];
-  const root = (pts, r, o = {}) => metal.push(tube(pts, (t) => r * Math.pow(1 - t, 0.8) + 0.0007, { seg: 90, round: 14, ribs: 4, depth: 0.16, twist: 18, ...o }));
-  for (const s of [-1, 1]) for (const z of [-1, 1]) {
-    // around the stone and out to the side
-    root([V(s * 0.006, 0.066, z * 0.016), V(s * 0.03, 0.094, z * 0.023), V(s * 0.037, 0.124, z * 0.019), V(s * 0.07, 0.137 + z * 0.006, z * 0.012), V(s * 0.112, 0.127 - z * 0.008, z * 0.004), V(s * 0.158, 0.15 + z * 0.012, -z * 0.006)], 0.0105);
-    // under the stone and out, crossing the first one
-    root([V(-s * 0.012, 0.072, z * 0.015), V(s * 0.012, 0.088, z * 0.024), V(s * 0.048, 0.1, z * 0.014), V(s * 0.09, 0.113 + z * 0.01, z * 0.009), V(s * 0.128, 0.102 + z * 0.004, z * 0.001), V(s * 0.146, 0.074, 0)], 0.0085);
-    // up into the blade
-    root([V(s * 0.03, 0.1, z * 0.019), V(s * 0.035, 0.14, z * 0.012), V(s * 0.016, 0.172, z * 0.01), V(s * 0.006, 0.215, z * 0.0092), V(s * 0.014, 0.265, z * 0.0085), V(s * 0.003, 0.31, z * 0.0075)], 0.006);
-    // thin hair roots
-    root([V(s * 0.07, 0.137, z * 0.012), V(s * 0.085, 0.162, z * 0.016), V(s * 0.107, 0.168, z * 0.008), V(s * 0.114, 0.188, z * 0.002)], 0.0038, { seg: 40, round: 8 });
-  }
-  // two strands that go down around the grip and end in a knot
   for (const k of [0, 1, 2]) {
-    const n = 40, pts = Array.from({ length: n + 1 }, (_, i) => {
-      const t = i / n, a = (k / 3) * Math.PI * 2 + t * Math.PI * 4.5, r = 0.0172 + 0.004 * Math.pow(1 - t, 4);
-      return V(Math.cos(a) * r, 0.094 - 0.35 * t, Math.sin(a) * r * 0.84);
-    });
-    metal.push(tube(pts, (t) => 0.0048 - 0.0022 * Math.sin(Math.PI * t), { seg: 200, round: 10, ribs: 3, depth: 0.14, twist: 40 }));
+    const pts = Array.from({ length: 27 }, (_, i) => { const a = k * 2.1 + i * 0.55; return [Math.sin(a) * 18.5, -20 - i * 12, Math.cos(a) * 16]; });
+    metal.push(root(pts, 9, 0.15));
   }
-  leather.push(grip(0.0152, 0.14));
-  cord.push(wrap(26, 0.0153, 0.0013, { dir: -1 }));
-  for (let k = 0; k < 5; k++) {
-    const axis = V(Math.sin(k * 2.4), Math.cos(k * 1.7), Math.sin(k * 3.1 + 1)).normalize(), q = new T.Quaternion().setFromUnitVectors(V(0, 0, 1), axis);
-    const pts = Array.from({ length: 29 }, (_, i) => { const a = (i / 28) * Math.PI * 1.75 + k; return V(Math.cos(a) * 0.019, Math.sin(a) * 0.019, 0.006 * Math.sin(a * 2)).applyQuaternion(q).add(V(0, -0.28, 0)); });
-    metal.push(tube(pts, (t) => 0.0064 * (1 - 0.6 * t) + 0.001, { seg: 60, round: 10, ribs: 4, depth: 0.14, twist: 10 }));
-  }
-  metal.push(new T.IcosahedronGeometry(0.016, 2).translate(0, -0.28, 0));
-  return { metal, dark, leather, cord, leaves };
+  metal.push(...collar(33), ball(-345, 19));
+  for (let k = 0; k < 5; k++) metal.push(hoop(27, 12, 4.5).rotateZ(k * 1.257).rotateY(k * 0.63).translate(0, -0.345, 0));
+  return { metal };
 }
 
-export const HILTS = { painting, plain, grown };
+// ---------- hilt 2: braid ----------
+function braid() {
+  const metal = [];
+  for (const s of [-1, 1]) for (const z of [-1, 1]) {
+    metal.push(root([[s * 6, -80, z * 14], [s * 46, -34, z * 18], [s * 50, 26, z * 15], [s * 22, 62, z * 17], [-s * 12, 110, z * (s > 0 ? 17 : 11)], [s * 4, 170, z * 10]], 22, 0.8));
+    metal.push(root([[-s * 16, -70, z * 12], [s * 30, -52, z * 20], [s * 66, -6, z * 8], [s * 58, 52, z * 14], [s * 92, 84, z * 6], [s * 88, 128, z * 3]], 17, 0.8));
+  }
+  for (const s of [-1, 1]) metal.push(root([[s * 40, -10, 0], [s * 88, -18, 6], [s * 106, 14, 0], [s * 90, 34, -6], [s * 76, 20, 0]], 14, 0.55));
+  metal.push(...collar(33), ball(-320, 12));
+  [0, 45, 90, 135, 20, 110].forEach((a, i) => metal.push(hoop(36 - (i % 3) * 6, 15, 4.5).rotateZ((a * Math.PI) / 180).rotateY(i * 0.52).translate(0, -0.32, 0)));
+  return { metal };
+}
+
+// ---------- hilt 3: leaves ----------
+function leaves() {
+  const metal = [], leafy = [];
+  for (const [s, angle, length, wide, z] of [[1, 38, 128, 34, 6], [-1, 44, 112, 30, -6], [1, -52, 104, 28, -6], [-1, -48, 120, 32, 6]]) {
+    leafy.push(...leaf(s * 16, 6, s > 0 ? angle : 180 - angle, length, wide, z));
+  }
+  leafy.push(...leaf(14, 4, -14, 186, 48, 0, true), ...leaf(-14, 4, 194, 186, 48, 0, true));
+  // the pommel is a bud: the three leaves of the drawing, on both axes
+  for (const turn of [0, Math.PI / 2]) for (const a of turn ? [-64, -116] : [-64, -116, -90]) {
+    for (const g of leaf(0, -322, a, 92, 24)) {
+      leafy.push(g.rotateY(turn));
+    }
+  }
+  metal.push(...collar(34), ball(-324, 17));
+  return { metal, leaves: leafy };
+}
+
+export const HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leaves]].map(([name, make]) => ({ name, parts: () => ({ ...make(), ...grip() }) }));

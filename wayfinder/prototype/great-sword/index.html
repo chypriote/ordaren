@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Great sword of wood</title>
-<meta name="claude:search" content="A 3D test page of one great sword of the wood school of the fantasy world Ordaren, in three designs. You turn the sword, look at the hilt, compare its size with a person and switch the light of the blade.">
+<meta name="claude:search" content="A 3D test page of the great sword of the wood school of the fantasy world Ordaren, with three blades and three hilts to mix. You turn the sword, look at the hilt, compare its size with a person and switch the light of the blade.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   /* one dark stage; the sword fills it, a bar at the bottom holds the controls */
@@ -16,6 +16,7 @@
   nav { position: fixed; left: 8px; right: 8px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .group { display: flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
   button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  .group span { align-self: center; padding: 0 4px 0 12px; color: var(--dim); }
   button:hover { background: #ffffff14; }
   button:focus-visible { outline: 2px solid var(--accent); }
   button[aria-pressed="true"] { background: var(--ink); color: #111; }
@@ -25,12 +26,13 @@
 <body>
 <canvas id="view" aria-label="The great sword in 3D. Drag to turn it."></canvas>
 <header>
-  <h1 id="name">Great sword of wood</h1>
+  <h1>Great sword of wood</h1>
   <p id="text">Loading…</p>
 </header>
 <nav>
-  <div class="group"><button id="prev" aria-label="Design before">◀</button><button id="next">Next design ▶</button></div>
-  <div class="group"><button data-view="sword">Sword</button><button data-view="hilt">Hilt</button><button data-view="size">Size</button></div>
+  <div class="group"><span>Blade</span><button data-blade="0">1</button><button data-blade="1">2</button><button data-blade="2">3</button></div>
+  <div class="group"><span>Hilt</span><button data-hilt="0">1</button><button data-hilt="1">2</button><button data-hilt="2">3</button></div>
+  <div class="group"><button data-view="sword">Sword</button><button data-view="hilt">Close up</button><button data-view="size">Size</button></div>
   <div class="group"><button data-light="fight">Fight</button><button data-light="wood">Wood surge</button><button data-light="fire">Fire surge</button></div>
 </nav>
 <script type="module" src="main.js"></script>
