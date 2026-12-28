@@ -21,7 +21,8 @@ import { grudge, rate as rateAim, towns } from '../war/target.mjs';
 import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
 import { rule } from '../war/war.mjs';
-import { today } from '../towns/state.mjs';
+import { firstOrderState, orderStates } from './state.mjs';
+import { dares, despair, today } from '../towns/state.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -47,7 +48,7 @@ export function firstOrders(roads = firstRoads()) {
     const fromRoads = tollsOf(roads, gives, name);
     return [name, {
       name, knights, first: knights, foot: 0, coins: +row.coins_in_grams_of_astrel, white: +row.white_stones, finds: +row.new_white_stones_in_a_year,
-      pays: row.cost_in_a_year / knights, usualPay: row.cost_in_a_year / knights, gifts: Math.max(0, income - fromRoads), keeps: Math.min(1, income / (fromRoads || 1)), usual: income, income, cost: +row.cost_in_a_year, fame: 1, tired: 0,
+      pays: row.cost_in_a_year / knights, usualPay: row.cost_in_a_year / knights, gifts: Math.max(0, income - fromRoads), keeps: Math.min(1, income / (fromRoads || 1)), usual: income, income, cost: +row.cost_in_a_year, tired: 0, ...firstOrderState(name),
       posts: places.map(({ place }) => place).filter((place) => protectorOf(place) === name), towns: [],
     }];
   }));
@@ -88,11 +89,10 @@ function count(food, luck) {
     order.pays = Math.max(POOREST, Math.min(order.usualPay, order.pays * (order.coins < 2 * order.cost ? 0.95 : 1.02)));
     order.knights *= 1 - LEAVE_OR_DIE;
     const can = Math.min(1.3, Math.max(0.2, 0.5 + order.coins / (4 * order.cost))) * (rest < 0 ? 0.7 : 1);
-    order.knights += usualRecruits(order) * order.fame * can * (order.more ? 1.6 : 1) * (order.strangers ? 1.2 : 1);
-    order.fame += (1 - order.fame) * 0.05;
+    order.knights += usualRecruits(order) * order.fame / order.usualFame * can * (order.more ? 1.6 : 1) * (order.strangers ? 1.2 : 1);
     if (poor) {
       // Knights without pay leave. Who has lived like this for years, stays longer.
-      order.knights *= 1 - Math.min(0.12, 0.2 * -rest / order.cost) * (order.pays > POOREST ? 1 : 0.3);
+      order.knights *= 1 - Math.min(0.12, 0.2 * -rest / order.cost) * (order.pays > POOREST ? 1 : 0.3) * despair(order);
       order.foot = Math.round(order.foot * 0.5);
       order.coins = 0;
     }
@@ -163,7 +163,7 @@ function openWar(food, order, gives, luck, tell) {
   const { roads, orders } = food;
   const enemy = Object.values(orders.all).filter((one) => one !== order && quarrel(food, order.name, one.name) > 0 && one.tired <= food.year)
     .sort((one, two) => quarrel(food, order.name, two.name) - quarrel(food, order.name, one.name))[0];
-  if (!enemy || !luck.happens(more(quarrel(food, order.name, enemy.name), HATE_FOR_A_WAR, 8) * more(enemy.first, A_LARGE_ORDER))) return null;
+  if (!enemy || !luck.happens(more(quarrel(food, order.name, enemy.name), HATE_FOR_A_WAR, 8) * more(enemy.first, A_LARGE_ORDER) * dares(enemy))) return null;
   const far = Math.min(2000, reach(order, seatOfOrder(food, enemy.name)));
   const [comes, waits] = [side(food, order.name, { share: 0.7, km: far / 2 }), side(food, enemy.name, { share: 0.7, km: far / 2 })];
   if (!luck.happens(more(compare(comes, waits), DARES_A_WAR, 10))) return null;
@@ -298,7 +298,7 @@ function stranger(food, order, luck) {
   const one = newPerson(folk, luck, { home: people === 'Sorenai' ? 'Modorumi' : 'Tornasel', group: order.name, people, faith: 'None', family: '', years: Math.round(luck.near(19, 32)), courage: Math.round(luck.near(6, 10)), sword: old.sword, order: order.name, is: 'bearer' });
   Object.assign(one, { home: old.home });
   old.sword = '';
-  const stays = luck.happens(0.35 + 0.05 * leaderOf(food, order.name).courage);
+  const stays = luck.happens(0.15 + 0.05 * leaderOf(food, order.name).courage + 0.04 * order.welcome);
   if (stays) order.strangers = true;
   else order.knights *= 0.6;
   return { what: 'a stranger joins', land: order.name, who: one.id, people, stays };
@@ -434,6 +434,7 @@ export const open = (food, name) => (food.orders.closed?.land === name ? CLOSED 
 export function ordersYear(food, luck, tell, events = []) {
   const own = (part) => luck.at(food.year, part);
   food.passes = 1;
+  orderStates(food);
   const gives = count(food, own('tolls'));
   twoLeaders(food, own('leaders'), tell, events);
   truths(food, own('truths'), tell);
