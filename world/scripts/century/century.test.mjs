@@ -99,3 +99,18 @@ test('century 6: a scale goes step by step, and never jumps at a number', () => 
   }
   assert.ok(more(5, 20) > 0 && more(60, 20) < 1);
 });
+
+test('century 7: each event has a number, and its cause is an earlier event of the same history', () => {
+  for (const { events } of centuries()) {
+    const byId = new Map(events.map((event) => [event.id, event]));
+    events.forEach((event, i) => {
+      assert.ok(i === 0 || event.id > events[i - 1].id);
+      if (event.cause && event.cause !== 'chance') assert.ok(byId.has(event.cause) && event.cause < event.id, `${event.what}: ${event.cause}`);
+    });
+    const of = (...whats) => events.filter(({ what }) => whats.includes(what));
+    for (const event of of('a sickness in a town', 'the Tremor walks', 'bad harvest', 'very bad harvest')) assert.equal(event.cause, 'chance');
+    for (const ransom of of('a ransom')) assert.ok(byId.get(ransom.cause)?.armies, 'a ransom comes after a war');
+    for (const hunger of of('hunger').filter(({ why }) => why.startsWith('a bad harvest'))) assert.ok(hunger.cause === 'chance' || byId.get(hunger.cause)?.region === hunger.region);
+    assert.ok(of('attack').every(({ cause }) => cause));
+  }
+});

@@ -16,7 +16,7 @@ import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
 import { trainingOf } from './training.mjs';
 import { war } from './war.mjs';
-import { halfway, many } from '../shared/runs.mjs';
+import { centuries, halfway, many } from '../shared/runs.mjs';
 
 const wins = (attacker, defender) => many.filter((seed) => battle(attacker, defender, chance(seed)).winner === attacker.name).length;
 
@@ -554,4 +554,16 @@ test('war 21: hunger never opens a town on stilts', () => {
   assert.ok(stilts.length);
   for (const place of stilts) for (const seed of many.slice(0, 200)) assert.notEqual(siege({ ...army('Solvano', 100) }, { ...defence(place), foodDays: 10 }, place, 100, chance(seed)).how, 'hunger');
   assert.ok(many.slice(0, 200).some((seed) => siege(army('Solvano', 100), { ...defence('Ridouce'), foodDays: 10 }, 'Ridouce', 100, chance(seed)).how === 'hunger'));
+});
+
+// The events that move an army. A realm that grows by bread sends none, and an order can take a road by a duel.
+const MOVES = ['attack', 'the others unite', 'two orders fight', 'an order takes a town', 'brigands rob villages', 'brigands attack a town', 'an order hunts brigands', 'a ruler takes a pass', 'a war between brothers', 'the lords unite', 'the realm of the knights attacks', 'people fight a beast', 'younger children take land', 'somebody comes back', 'two clans fight for a field', 'a clan robs a town', 'a whole people walks', 'the clans stand together', 'two clans fight for water', 'a clan walks to Mirova', 'all clans come out', 'hunters find a hidden place', 'a grove fights the cutters', 'a war at the edge of the forest', 'free villages fight a lord', 'a town takes the mine', 'the sea people burn the rafts', 'an order bends the knee', 'an order burns a school', 'the hunt for the druids'];
+const moves = ({ what, how, dead }) => MOVES.includes(what) || (what === 'a realm grows' && how !== 'bread') || (what === 'an order takes a road' && dead !== undefined);
+
+test('war 31: no event with an army misses its start or its goal, and each lord has one', () => {
+  for (const event of centuries().flatMap(({ events }) => events).filter(moves)) {
+    assert.ok(event.armies?.length, event.what);
+    for (const { who, from, to } of event.armies) assert.ok(who && PLACE[from] && PLACE[to], `${event.what}: ${who} from ${from} to ${to}`);
+    if (['the others unite', 'the lords unite'].includes(event.what)) for (const lord of event.lords) assert.ok(event.armies.some(({ who }) => who === lord), `${event.what}: ${lord}`);
+  }
 });

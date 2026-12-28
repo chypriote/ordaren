@@ -105,6 +105,7 @@ Each script decides one thing.
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |
+| `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
