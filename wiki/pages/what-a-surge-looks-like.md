@@ -28,7 +28,7 @@ These are three points on a line. An affinity between low and high gives a size 
 ## How the sword shines
 
 - **Between surges, only the core shines.** People see it in the middle of the sword, and it leaves a small trail in its color when the sword moves. The blade is plain steel.
-- **In a surge, the blade shines too.** It takes the look of the surge: it changes its color or carries flames. The core keeps its own color. So a sword of water in a surge of fire has a burning blade and a blue core. A small surge lights only a part of the blade (proposal).
+- **In a surge, the whole blade shines too,** also in a small one. It takes the look of the surge: it changes its color or carries flames. The core keeps its own color. So a sword of water in a surge of fire has a burning blade and a blue core.
 - **After the surge,** the blade is plain steel again.
 
 ## What happens to the fighters
