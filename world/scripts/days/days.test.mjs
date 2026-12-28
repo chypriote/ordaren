@@ -211,7 +211,7 @@ test('days 10: who is attacked and stays at home does not plan the war', () => {
   assert.ok(Number.isFinite(time.at) && Number.isFinite(time.end), `${time.at}, ${time.end}`);
 });
 
-test('days 12: a huge beast comes 10 km nearer in 24 hours, and walks back when it loses a limb', () => {
+test('days 12: a huge beast gets faster as it comes closer, and walks back slowly when it loses a limb', () => {
   const [{ before, end }] = halves;
   const live = { Issurit: { near: 'Torlamp', km: 100 }, Ur: { near: 'Nocant', km: 100 } };
   const food = { ...end.food, roads: [], beasts: { ...end.food.beasts, live } };
@@ -221,11 +221,14 @@ test('days 12: a huge beast comes 10 km nearer in 24 hours, and walks back when 
   ];
   const { events: [walk, tremor], journeys } = days(before, { food, events }, chance(3));
   const [there, back, drum, ur] = journeys;
+  const drawn = (km) => Math.ceil(km * Math.log(4) / 30 * 24);
   // On the first day, Issurit is 90 km from Torlamp.
-  assert.deepEqual([there.what, there.who, there.km, there.leave, there.arrive - there.leave], ['beast', 'Issurit', 90, walk.at, 216]);
+  assert.deepEqual([there.what, there.who, there.km, there.leave, there.arrive - there.leave], ['beast', 'Issurit', 90, walk.at, drawn(90)]);
+  // Faster than 10 km, and slower than 40 km all the way.
+  assert.ok(drawn(90) < 90 / 10 * 24 && drawn(90) > 90 / 40 * 24);
   assert.equal(walk.end, there.arrive);
   assert.deepEqual([back.home, back.km, back.leave, back.arrive - back.leave], [true, 100, there.arrive, 240]);
-  assert.deepEqual([drum.who, drum.from, drum.to, drum.arrive - drum.leave], ['Domurdom', 'Zommar', 'Picendre', Math.ceil(far('Zommar', 'Picendre') / 10 * 24)]);
+  assert.deepEqual([drum.who, drum.from, drum.to, drum.arrive - drum.leave], ['Domurdom', 'Zommar', 'Picendre', drawn(far('Zommar', 'Picendre'))]);
   assert.equal(tremor.end, drum.arrive);
   assert.deepEqual([ur.who, ur.to], ['Ur', 'Nocant']);
 });
