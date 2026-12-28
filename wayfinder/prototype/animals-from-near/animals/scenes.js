@@ -1,5 +1,5 @@
 // PROTOTYPE. One small place for each animal. make() gives {g, step(t,ev), where(), span}. Buildings, ground, people and clothes are placeholders.
-import*as T from'../lib/three.min.js';import{V,noise}from'../lib/sdf.js';import{std}from'../lib/skin.js';import{rng,smooth,clamp}from'../lib/small.js';import{Bake,thatch,cyl,Q,Z1,X1}from'../lib/shapes.js';import{Crowd}from'../hunters/folk.js';import{ladrin,sail,aratol,raspel,zanzel}from'./models.js';
+import*as T from'../lib/three.min.js';import{V,noise}from'../lib/sdf.js';import{std}from'../lib/skin.js';import{rng,smooth,clamp}from'../lib/small.js';import{Bake,thatch,cyl,Q,Z1,X1}from'../lib/shapes.js';import{Crowd}from'../hunters/folk.js';import{ladrin,sail,pendavel,aratol,raspel,zanzel}from'./models.js';
 const PI=Math.PI,cc=h=>new T.Color(h),L3=(a,b,k)=>a.clone().lerp(b,k),ease=(a,b,t)=>smooth(a,b,t);
 export const day={hi:'#7fa9c6',lo:'#cfdcd6',gr:'#a9ad8c',fog:'#c3d0c9',f:[45,160],sun:'#ffe6bd',si:3.2,d:[-.5,.55,.65],hs:'#c4d8e0',hg:'#7d7648',h:1.5,env:.4,ex:1,gl:.12},
   eve={hi:'#2c3b55',lo:'#c98a62',gr:'#3c352c',fog:'#5a4f4e',f:[30,110],sun:'#ff9a55',si:1.1,d:[-.75,.2,.55],hs:'#8c98b8',hg:'#4a3c2c',h:1.0,env:.35,ex:1.2,gl:.45};
@@ -17,41 +17,46 @@ const person=(o={})=>({x:0,y:0,z:0,dir:0,go:0,cut:0,hk:2,tall:1,seed:3,ph:0,...o
 function walk(p,a,b,t0,t1,t){const k=clamp((t-t0)/(t1-t0));p.x=a[0]+(b[0]-a[0])*k;p.z=a[1]+(b[1]-a[1])*k;p.go=k>0&&k<1?1:0;p.ph=k*Math.hypot(b[0]-a[0],b[1]-a[1])*4.4;if(p.go)p.dir=Math.atan2(b[1]-a[1],b[0]-a[0])}
 const hold=(mesh,p,tilt,f=.34,h=.55)=>{mesh.position.set(p.x+Math.cos(p.dir)*f,h,p.z+Math.sin(p.dir)*f);mesh.rotation.set(0,-p.dir,-tilt,'YXZ')};
 // ---- the farm: a barn with a lamp and a low grain shed
-const SHED={x:0,z:0,w:2.4,d:2,y:1.25,p:.6},roofY=(z,S=SHED)=>S.y+S.d/2*S.p-Math.abs(z-S.z)*S.p+.22;
+const SHED={w:2.4,d:2,y:1.25,p:.6},DOWN=new T.Raycaster(V(),V(0,-1,0));
 function farm(){const g=new T.Group,R=rng('farm');g.add(ground('#a98f5e','#8c7349',90,180));g.add(tufts(5000,R,r=>{const x=(r()-.5)*44,z=(r()-.5)*44;return Math.abs(x)<1.6&&Math.abs(z)<1.3||Math.abs(x-6.5)<3&&Math.abs(z)<2.2?null:[x,0,z]},['#d2b267','#c29e55','#dcc17a']));
-  {const n=3200,I=new T.InstancedMesh(new T.BoxGeometry(.008,.005,.26),new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),n),o=new T.Object3D;for(let i=0;i<n;i++){const z=(R()-.5)*2.5;o.position.set((R()-.5)*2.7,roofY(z)+.012+R()*.022,z);o.rotation.set(Math.sign(z)*Math.atan(SHED.p),(R()-.5)*.22,0,'XYZ');o.updateMatrix();I.setMatrixAt(i,o.matrix);I.setColorAt(i,cc('#c9a85e').lerp(cc('#8f7440'),R()))}I.castShadow=I.receiveShadow=true;g.add(I)}
   const b=new Bake;for(const x of[-1.1,1.1])for(const z of[-.9,.9])b.box('#5d4432',x,.65,z,.14,1.3,.14);for(const z of[-.92,.92])for(let i=0;i<9;i++)b.box(i%2?'#8a6a48':'#7c5e40',-1+i*.25,.62,z,.22,1.16,.05);for(const x of[-1.12,1.12])for(let i=0;i<7;i++)b.box('#7c5e40',x,.62,-.75+i*.25,.05,1.16,.22);
-  thatch(b,SHED.w,SHED.d,SHED.y,SHED.p,{th:.2,rows:4,step:.5,eave:.25,over:.2});
+  const rb=new Bake;thatch(rb,SHED.w,SHED.d,SHED.y,SHED.p,{th:.2,rows:4,step:.5,eave:.25,over:.2});const roof=cast(new T.Mesh(rb.geo(),solid()));roof.updateMatrixWorld();g.add(roof);
+  // the top of the roof at a place, or 0 beside the shed
+  const surf=(x,z)=>{DOWN.ray.origin.set(x,9,z);return DOWN.intersectObject(roof)[0]?.point.y??0};
+  {const n=3200,I=new T.InstancedMesh(new T.BoxGeometry(.008,.005,.26),new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),n),o=new T.Object3D;for(let i=0;i<n;i++){const z=(R()-.5)*2.5;const x=(R()-.5)*2.7;o.position.set(x,surf(x,z)+.004+R()*.012,z);o.rotation.set(Math.sign(z)*Math.atan(SHED.p),(R()-.5)*.22,0,'XYZ');o.updateMatrix();I.setMatrixAt(i,o.matrix);I.setColorAt(i,cc('#c9a85e').lerp(cc('#8f7440'),R()))}I.castShadow=I.receiveShadow=true;g.add(I)}
   // the barn: open sides, a high roof and a beam below it
   for(const x of[4.4,8.6])for(const z of[-1.5,1.5])b.box('#4f3a2a',x,1.6,z,.22,3.2,.22);for(const z of[-1.5,1.5])b.box('#5d4432',6.5,3.15,z,4.6,.18,.2);for(const x of[4.4,6.5,8.6])b.box('#5d4432',x,3.2,0,.18,.18,3.2);for(let i=0;i<5;i++)b.box('#d5b56a',7.4+R()*.8,.18+i*.03,-.8+R()*1.6,.7,.34,.5,Q(V(0,1,0),R()*3));
   thatch(b,4.6,3.4,3.3,.55,{cx:6.5,th:.24,rows:5,step:.9,eave:.4,over:.3});g.add(cast(new T.Mesh(b.geo(),solid())));
   const lb=new Bake;lb.box('#3a2c20',0,0,0,.2,.035,.2).box('#3a2c20',0,.28,0,.22,.035,.22).add(cyl(.012,.012,.5,5),'#3a2c20',0,.55,0);const lamp=new T.Group;lamp.add(new T.Mesh(lb.geo(),solid()),new T.Mesh(new T.BoxGeometry(.13,.22,.13).translate(0,.14,0),new T.MeshBasicMaterial({color:cc('#ffb45a').multiplyScalar(2.2)})));const ll=new T.PointLight('#ffa04d',9,9,1.6);ll.position.y=.15;lamp.add(ll);g.add(lamp);
-  const sprouts=tufts(60,rng('sp'),r=>{const x=(r()-.5)*2.4,z=(r()-.5)*1.9;return[x,roofY(z)-.03,z]},['#7f9a45','#93ab52'],.13);g.add(sprouts);
-  return{g,lamp,ll}}
+  const sprouts=tufts(60,rng('sp'),r=>{const x=(r()-.5)*2.4,z=(r()-.5)*1.9;return[x,surf(x,z)-.02,z]},['#7f9a45','#93ab52'],.13);g.add(sprouts);
+  return{g,lamp,ll,surf}}
 const HOOK=V(6.5,3.12,0),LAMP=V(5.35,2.35,.25);
 // the sail of the lamp hunter: hang upside down from a point, or fly along a direction
 function hang(s,at,open=0){s.rotation.set(0,0,-PI/2);s.position.set(at.x-s.hookAt.y,at.y+s.hookAt.x,at.z);s.fold(1-open)}
-function fly(s,p,q,flap,bank=0,open=1){const d=q.clone().sub(p),yaw=Math.atan2(-d.z,d.x),pit=Math.atan2(d.y,Math.hypot(d.x,d.z));s.position.copy(p);s.rotation.set(bank,yaw,pit,'YZX');s.fold(1-open,flap)}
+function fly(s,p,q,flap,bank=0,open=1,tuck=0){const d=q.clone().sub(p),yaw=Math.atan2(-d.z,d.x),pit=Math.atan2(d.y,Math.hypot(d.x,d.z));s.position.copy(p);s.rotation.set(bank,yaw,pit,'YZX');s.fold(1-open,flap,tuck)}
+// one wing beat: up with the wing half folded, down with the wing wide
+const beat=(t,k=1)=>[.13*k*Math.sin(t*7),k*(.12+.5*Math.max(0,Math.cos(t*7)))];
 const curve=pts=>new T.CatmullRomCurve3(pts,false,'centripetal');
 function farmLadrin(){const F=farm(),g=F.g,L=[0,1,2].map(i=>{const o=ladrin();o.k=i;g.add(o);return o}),P=person({seed:5}),C=new Crowd(g,[P]),hunter=sail();g.add(hunter);const fx=fire(g);fx.position.set(1.45,0,1.15);
-  const spot=[V(-.55,roofY(.5)+.07,.5),V(.35,roofY(.25)+.07,.25),V(.05,roofY(.75)+.07,.72)],far=[V(-3.4,.5,2.6),V(2.6,.4,3.4),V(-2.2,.6,3.8)],high=[V(-.9,3.3,.4),V(.6,3.7,-.3),V(0,3.1,1.3)];
+  const spot=[[-.9,.5],[0,.28],[.9,.7]].map(([x,z])=>V(x,F.surf(x,z)+.085,z)),far=[V(-3.4,.5,2.6),V(2.6,.4,3.4),V(-2.2,.6,3.8)],high=[V(-.9,3.3,.4),V(.6,3.7,-.3),V(0,3.1,1.3)];
   // one round: from the field to the roof, hide the grain, go back
-  const calm=(o,t)=>{const i=o.k,e=(t+i*3.7)%12,a=far[i],b=spot[i];let p,dir,sit=0;if(e<4){const k=ease(0,4,e);p=L3(a,b,k);p.y+=Math.sin(k*PI)*.6;dir=b.clone().sub(a)}else if(e<7.5){p=b.clone();sit=1;dir=V(1,0,-.3*(i-1));p.y-=.012*Math.abs(Math.sin(e*6))}else{const k=ease(7.5,12,e);p=L3(b,a,k);p.y+=Math.sin(k*PI)*.7;dir=a.clone().sub(b)}
-    o.position.copy(p);o.rotation.set(0,Math.atan2(-dir.z,dir.x),sit?-.35*Math.abs(Math.sin(e*6)):0,'YZX');o.row(t+i,sit?0:1)};
+  const calm=(o,t)=>{const i=o.k,e=(t+i*3.7)%12,a=far[i],b=spot[i];let p,dir,sit=0;if(e<4){const k=ease(0,4,e);p=L3(a,b,k);p.y+=Math.sin(k*PI)*.6;dir=b.clone().sub(a)}else if(e<7.5){p=b.clone();sit=1;dir=V(1,0,-.3*(i-1));p.y-=.008*Math.abs(Math.sin(e*6))}else{const k=ease(7.5,12,e);p=L3(b,a,k);p.y+=Math.sin(k*PI)*.7;dir=a.clone().sub(b)}
+    o.position.copy(p);o.rotation.set(0,Math.atan2(-dir.z,dir.x),sit?-.2*Math.abs(Math.sin(e*6)):0,'YZX');o.row(t+i,sit?0:1,sit)};
+  const clear=o=>{const h=F.surf(o.position.x,o.position.z);if(h)o.position.y=Math.max(o.position.y,h+.072)};
   const to=(o,p,k,t,row=1)=>{o.position.lerp(p,k);if(k>.02)o.row(t+o.k,row)};
-  const hp=V(HOOK.x-2.1,HOOK.y,-.2),dive=curve([V(4.4,2.4,0),V(2.4,2.3,.2),spot[1].clone().add(V(.1,.25,0)),V(-1.6,2.8,.6),V(-.6,3.9,-1.4),V(2.6,3.4,-.9),V(4.4,3,0)]);
+  const hp=V(HOOK.x-2.1,HOOK.y,-.2),dive=curve([V(4.4,2.4,0),V(2.4,2.3,.2),spot[1].clone().add(V(.1,.42,0)),V(-1.6,2.8,.6),V(-.6,3.9,-1.4),V(2.6,3.4,-.9),V(4.4,3,0)]);
   return{g,span:14,step(t,ev){const e=t%(ev=='calm'?1e9:14);for(const o of L){o.scale.setScalar(1);o.visible=true;calm(o,ev=='calm'?t:o.k*3.7+5)}F.lamp.position.copy(LAMP);Object.assign(P,person({seed:5,x:-2.3,z:-.2,dir:0}));fx.burn(t,0);hang(hunter,hp);
     if(ev=='person'){walk(P,[-5,.3],[-1.9,.35],1,4,e);if(e>8)walk(P,[-1.9,.35],[-5,.3],8,11,e);const k=ease(2.6,4.6,e)*(1-ease(10,12.5,e));for(const o of L)to(o,high[o.k],k,t)}
-    if(ev=='hunter'){const d=(e-3)/4,flat=ease(2.6,3.4,e)*(1-ease(9,10,e));for(const o of L){o.position.copy(spot[o.k]);o.position.y-=.025*flat;o.scale.set(1,1-.22*flat,1);o.rotation.set(0,o.k,0);o.row(0,0)}
-      if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));if(d>.98)q.copy(p).add(V(1,0,0));fly(hunter,p,q,Math.sin(t*5)*.06,0,ease(0,.12,d)*(1-ease(.9,1,d)));if(d>.34){const o=L[1];o.position.copy(p).add(V(0,-.16,0));o.scale.setScalar(.95)}}else if(d>=1){hang(hunter,V(HOOK.x-2.1,HOOK.y,.0));L[1].visible=false}}
-    if(ev=='fire'){const k=ease(1,3,e)*(1-ease(12,13.8,e));fx.burn(t,k,.8,1.4);const away=ease(2.4,9,e)*(1-ease(12,14,e));for(const o of L){const q=V(4.35+o.k*.45,4.25,.55-o.k*.35),m=spot[o.k].clone().lerp(q,away);m.y+=Math.sin(away*PI)*.45;o.position.copy(m);if(away>.01){o.row(t+o.k,away<.98?1:0);o.rotation.set(0,0,0)}}}
-    C.draw(t)}}}
+    if(ev=='hunter'){const d=(e-3)/4,flat=ease(2.6,3.4,e)*(1-ease(9,10,e));for(const o of L){o.position.copy(spot[o.k]);o.position.y-=.012*flat;o.scale.set(1,1-.22*flat,1);o.rotation.set(0,o.k,0);o.row(0,0,1)}
+      if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));if(d>.98)q.copy(p).add(V(1,0,0));const[f,k]=beat(t,.8);fly(hunter,p,q,f,0,ease(0,.12,d)*(1-ease(.9,1,d)),k);if(d>.34){const o=L[1];o.position.copy(p).add(V(0,-.24,0));o.scale.setScalar(.95)}}else if(d>=1){hang(hunter,V(HOOK.x-2.1,HOOK.y,.0));L[1].visible=false}}
+    if(ev=='fire'){const k=ease(1,3,e)*(1-ease(12,13.8,e));fx.burn(t,k,.8,1.4);const away=ease(2.4,9,e)*(1-ease(12,14,e));for(const o of L){const q=V(4.35+o.k*.45,4.5,.55-o.k*.35),m=spot[o.k].clone().lerp(q,away);m.y=spot[o.k].y+(q.y-spot[o.k].y)*Math.min(1,away*1.6)+Math.sin(away*PI)*.45;o.position.copy(m);if(away>.01){o.row(t+o.k,away<.98?1:0);o.rotation.set(0,0,0)}}}
+    for(const o of L)clear(o);C.draw(t)}}}
 function farmLampavel(){const F=farm(),g=F.g,s=sail(),P=person({seed:8}),C=new Crowd(g,[P]),stick=pole(2.6);g.add(s,stick);const fx=fire(g);
   const flies=new T.InstancedMesh(new T.SphereGeometry(.012,5,4),new T.MeshBasicMaterial({color:'#2a2118'}),26),o=new T.Object3D;g.add(flies);
   const hp=HOOK.clone().add(V(0,0,.2)),loop=curve([V(6.2,2.3,.2),V(5.5,2.3,.75),V(4.7,2.45,.3),V(5.2,2.4,-.55),V(6.3,2.2,-.6),V(7.2,2,.1),V(7.1,2.6,.45),V(6.6,2.7,.3)]),
     flee=curve([V(6.2,2.3,.2),V(4,2.5,.6),V(1.6,3.3,2.4),V(-1,3.6,1),V(-.4,2.9,-2),V(3,3,-1.6),V(5.6,2.6,0),V(6.5,2.7,.2)]),
     crash=curve([V(6.3,2.3,.1),V(5.45,2.42,.3),V(4.3,2.2,.9),V(2.4,3.6,2),V(0,5,3),V(-6,6,4)]);
-  const run=(c,d,t)=>{const p=c.getPointAt(clamp(d)),q=c.getPointAt(clamp(d+.015));if(d>.985)q.copy(p).add(V(1,0,0));fly(s,p,q,Math.sin(t*6)*.08,-.35*Math.sin(d*PI*2),ease(0,.08,d)*(1-.9*ease(.93,1,d)))};
+  const run=(c,d,t)=>{const p=c.getPointAt(clamp(d)),q=c.getPointAt(clamp(d+.015));if(d>.985)q.copy(p).add(V(1,0,0));const[f,k]=beat(t);fly(s,p,q,f,-.35*Math.sin(d*PI*2),ease(0,.08,d)*(1-.9*ease(.93,1,d)),k)};
   return{g,span:14,lift:0,step(t,ev){const e=ev=='calm'?t%11:t%15;this.lift=ev=='lamp'?-.9*ease(4,5.5,e)*(1-ease(13.6,14.8,e)):0;Object.assign(P,person({seed:8,x:2.9,z:2.1,dir:-.7}));F.lamp.position.copy(LAMP);F.lamp.rotation.set(0,0,.03*Math.sin(t));F.ll.intensity=9*(1+.08*Math.sin(t*9));stick.visible=false;fx.burn(t,0);hang(s,hp,0);
     if(ev=='calm'&&e>3&&e<9.5){const d=(e-3)/6.5;run(loop,d,t)}
     if(ev=='person'){stick.visible=true;walk(P,[1,2.6],[5.6,.9],1,4.5,e);if(e>10)walk(P,[5.6,.9],[1,2.6],10,14,e);const poke=e>4.5&&e<6?Math.abs(Math.sin((e-4.5)*6)):0;hold(stick,P,.15+.3*poke,.3,.75+.35*poke);P.arm=1.5+.4*poke;if(e>5&&e<11)run(flee,(e-5)/6,t);else if(e>=11)hang(s,hp)}
@@ -67,10 +72,10 @@ function farmAratol(){const F=field(),g=F.g,A=aratol(),P=[person({seed:2}),perso
   const straight=s=>({x:s,z:0,a:0}),turn=s=>{const R=4,s0=4.2;if(s<s0)return{x:s,z:0,a:0};const q=(s-s0)/R;if(q<PI/2)return{x:s0+R*Math.sin(q),z:R*(1-Math.cos(q)),a:q};return{x:s0+R,z:R+(s-s0-R*PI/2),a:PI/2}};
   let see=false;const api={g,span:22,see(v){see=v;F.clods.visible=!v;const m=F.soil.material;m.transparent=v;m.opacity=v?.22:1;m.depthWrite=!v;m.needsUpdate=true},where:()=>api.at.clone(),at:V(),
    step(t,ev){const v=.9,len=ev=='calm'?24:22,e=t%len;let s=-12+v*e*(ev=='calm'?1:1.05),path=straight,depth=.5,up=1;
-    if(ev=='calm'){const show=ease(9,11,e)*(1-ease(13,15,e));depth=.5-.34*show}
+    if(ev=='calm'){const out=ease(6,9,e)*(1-ease(16,19,e));depth=.5-.64*out;up=1-.8*out}
     if(ev=='ditch'){path=turn;s=-5+v*e}
     if(ev=='wall'){s=-17+v*e*1.15;depth=.34}
-    if(ev=='farmers'){depth=.5-.38*ease(2,4,e);s=-9+v*e}
+    if(ev=='farmers'){const out=ease(2,4.5,e)*(1-ease(15,18,e));depth=.5-.52*out;up=1-.65*out;s=-9+v*e}
     if(ev=='fire'){depth=.5+.45*ease(4,8,e)*(1-ease(17,20,e));up=1-.85*ease(4,8,e)*(1-ease(17,20,e))}
     const pts=[];for(const p of A.plates){const q=path(s+(p.u-.5)*5.1);p.position.set(q.x,0,q.z);p.rotation.y=-q.a;p.rotation.z=.025*Math.sin(t*2.6+p.u*9-1);p.position.y=-depth+.045*Math.sin(t*2.6+p.u*9);pts.push([q.x,q.z])}
     const h=path(s+2.6);api.at.set(path(s).x,.2,path(s).z);
@@ -94,7 +99,7 @@ function mereRaspel(){const F=mere(),g=F.g,r=raspel(),P=person({seed:4}),C=new C
   const R0=.72,calm=t=>{const e=t%9,k=Math.floor(t/9),a=1.2+(k+ease(0,3,e))*1.3,go=e<3?1:0,scr=ease(3,3.6,e)*(1-ease(8.4,9,e)),face=ease(2.7,3.6,e)*(1-ease(8.6,9,e));r.position.set(Math.cos(a)*(R0-.1*face),0,Math.sin(a)*(R0-.1*face));const tang=-a-PI/2,inward=-a+PI;r.rotation.set(0,tang+(inward-tang)*face,0);r.pose(t,go,scr,0)};
   return{g,span:14,lift:0,where:()=>r.position.clone(),step(t,ev){const e=t%14;this.lift=0;un.position.y=-60;stick.visible=false;F.pool.position.y=-.035;Object.assign(P,person({seed:4,x:-2.2,z:1.6,dir:-.6}));calm(t);
     if(ev=='person'){r.position.set(0,0,R0-.1);r.rotation.set(0,PI/2,0);r.pose(t,0,1,0);if(e<7)walk(P,[-4,1],[-.62,.66],1,4.5,e);else walk(P,[-.62,.66],[-3,3.2],7,10,e);if(e>4.5&&e<7){P.arm=1.1;P.dir=0;P.crouch=.3}}
-    if(ev=='hunter'){r.position.set(0,0,R0-.1);r.rotation.set(0,PI/2,0);r.pose(t,0,1,0);stick.visible=true;walk(P,[-4.5,2.4],[-1.3,1.1],.5,3.5,e);const swing=e>3.5&&e<9?Math.sin(e*7):0;P.dir=Math.atan2(2,-3)*(1-ease(5,7,e));P.arm=1.8+.5*swing;hold(stick,P,.5+.45*swing,.3,.9);const d=(e-2)/7;if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));fly(un,p,q,Math.sin(t*5)*.15,0,1)}}
+    if(ev=='hunter'){r.position.set(0,0,R0-.1);r.rotation.set(0,PI/2,0);r.pose(t,0,1,0);stick.visible=true;walk(P,[-4.5,2.4],[-1.3,1.1],.5,3.5,e);const swing=e>3.5&&e<9?Math.sin(e*7):0;P.dir=Math.atan2(2,-3)*(1-ease(5,7,e));P.arm=1.8+.5*swing;hold(stick,P,.5+.45*swing,.3,.9);const d=(e-2)/7;if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));const[f,k]=beat(t*.75,1.2);fly(un,p,q,f,0,1,k)}}
     if(ev=='tide'){const h=1.7*ease(1,8,e)*(1-ease(11,13.8,e));F.pool.position.y=-.035+h;this.lift=h*.8;const swim=ease(.45,.75,h);if(swim>0){const a=t*.5,y=(h-.32)*swim;r.position.set(Math.cos(a)*1.25,y,Math.sin(a)*1.25);r.rotation.set(0,-a-PI/2,0);r.pose(t,0,0,swim)}P.x=-2.2-2*ease(1,3,e);if(h>.3)P.hide=true}
     C.draw(t)}}}
 function mereZanzel(){const F=mere(),g=F.g,z=zanzel(2200),P=person({seed:6}),C=new Crowd(g,[P]),fx=fire(g,true),pot=new Bake;pot.add(cyl(.17,.12,.24,10),'#8a4a34',0,.12,0);const jar=cast(new T.Mesh(pot.geo(),solid()));g.add(z,jar);
@@ -103,6 +108,20 @@ function mereZanzel(){const F=mere(),g=F.g,z=zanzel(2200),P=person({seed:6}),C=n
     if(ev=='person'){walk(P,[-2.8,1.6],[5.4,1.9],1,11,e);hole=V(P.x,0,P.z);hr=.95}
     if(ev=='smoke'){const k=ease(2,4,e)*(1-ease(11,13,e));walk(P,[-3,3],[.2,2.3],.3,2,e);P.crouch=.5*(1-ease(3,4,e))*ease(2,2.5,e);jar.visible=true;jar.position.set(.7,0,2);fx.position.set(.7,.25,2);fx.burn(t,k,.3,1);hole=V(.7,0,2);hr=2*ease(3,6,e)*(1-ease(11,13.5,e))}
     z.fly(t,at,hole,hr);C.draw(t)}}}
+function merePendavel(){const F=mere(),g=F.g,z=zanzel(900),P=person({seed:11}),C=new Crowd(g,[P]),un=sail({span:2.55,body:'#211f23',dk:'#0f0e11',skin:'#37333c',ears:.3,hook:2.3});g.add(z,un);
+  // a road of planks between two houses, low enough to see below it
+  const b=new Bake;for(let i=0;i<22;i++)b.box(i%2?'#8a6a48':'#7c5e40',-1.6+i*.26,2.42,.75,.24,.07,.9);for(const d of[.42,1.08])b.box('#5d4432',1.1,2.31,d,5.9,.13,.1);for(const x of[-1.5,3.9])b.add(cyl(.11,.13,2.5,8),'#6a533c',x,1.2,.75);g.add(cast(new T.Mesh(b.geo(),solid())));
+  const at=[-.3,.35,.95,1.8,2.7].map((x,i)=>V(x,2.245,i%2?1.08:.42)),L=at.map((p,i)=>{const s=pendavel();s.k=i;g.add(s);return s});
+  const rest=(s,i,t)=>{hang(s,at[i]);s.rotation.y=i*1.3;s.rotation.x=.05*Math.sin(t*1.3+i*2)};
+  // one round: it drops, flies through the cloud and hooks on again
+  const round=i=>curve([at[i],at[i].clone().add(V(.1,-.5,.3)),V(1.2,1.2,-.6),V(1.9,1.0,-1.3),V(1,1.5,-.9),at[i].clone().add(V(-.2,-.45,.35)),at[i]]),R=L.map((_,i)=>round(i));
+  const run=(s,c,d,t)=>{const p=c.getPointAt(clamp(d)),q=c.getPointAt(clamp(d+.02));if(d>.975)q.copy(p).add(V(1,0,0));const[f,k]=beat(t*2,.9);fly(s,p,q,f,0,ease(0,.1,d)*(1-ease(.9,1,d)),k)};
+  const hand=V(.6,1.95,.75),dive=curve([V(-9,7,6),V(-3.5,3,3.2),V(-.9,1.9,1.7),at[1].clone().add(V(.1,-.25,.25)),V(2,1.6,1.9),V(4.5,3.2,3),V(10,7,5)]);
+  return{g,span:14,where:()=>L[1].position.clone(),step(t,ev){const e=t%12;un.position.y=-60;Object.assign(P,person({seed:11,x:-1.6,z:2.2,dir:-.7}));L.forEach((s,i)=>{s.visible=true;rest(s,i,t)});
+    if(ev=='calm')for(const i of[1,3]){const q=(t+i*3.3)%11;if(q<5)run(L[i],R[i],q/5,t)}
+    if(ev=='person'){walk(P,[-3,1.6],[.45,.9],1,4.5,e);if(e>4.5){P.arm=2.4*ease(4.5,5.6,e)*(1-ease(7,8,e));P.dir=0}if(e>8)walk(P,[.45,.9],[-3,1.8],8,11,e);const d=(e-5.2)/4;if(d>0&&d<1)run(L[1],R[1],d,t);if(e>5&&e<10){const d2=(e-5.6)/4;if(d2>0&&d2<1)run(L[2],R[2],d2,t)}}
+    if(ev=='hunter'){const d=(e-2)/6;if(d>0&&d<1){const p=dive.getPointAt(d),q=dive.getPointAt(Math.min(1,d+.02));const[f,k]=beat(t*.75,1.2);fly(un,p,q,f,0,1,k);if(d>.47){L[1].position.copy(p).add(V(0,-.3,0))}}else if(d>=1)L[1].visible=false}
+    z.fly(t,V(1.4,.7,-1.1),null,0);C.draw(t)}}}
 // ---- what you can choose
 const W='Wiki: ',I='Idea: ';
 export const ANIMALS={
@@ -111,8 +130,10 @@ export const ANIMALS={
  lampavel:{name:'Lampavel',where:'A barn with a lamp, in the evening',L:eve,make:farmLampavel,cams:[['The barn',{t:[5.6,2.3,.1],d:6.4,yaw:.35,pit:-.04}],['Its head',{follow:'lampavel',d:2.3,yaw:.7,pit:.04}],['From the field',{t:[4,2.6,0],d:16,yaw:.3,pit:.14}]],
   ev:{calm:['Alone',W+'it hangs below the high roof, starts from there and flies at the flies around the lamp.'],person:['A person with a pole',W+'farmers destroy its nests. '+I+'it drops, takes one long glide and comes back when the person is gone.'],lamp:['It breaks the lamp',W+'it breaks lamps by accident, and the danger is a fire. '+I+'it flies away and does not come back that evening.']}},
  aratol:{name:'Aratol',where:'An empty field after the harvest',L:day,make:farmAratol,cams:[['The ridge',{follow:'back',d:11,yaw:.5,pit:.36}],['Near',{follow:'back',d:5.5,yaw:-.25,pit:.2}],['From high up',{t:[0,0,1],d:30,yaw:.2,pit:.75}]],
-  ev:{calm:['Alone',W+'a low ridge that moves. '+I+'at times the plates come up for a short time.'],farmers:['Farmers attack it',W+'no spade goes through its plates. '+I+'it does not stop and does not turn.'],wall:['A wall in its way',W+'it breaks walls.'],ditch:['A wet ditch',W+'a wet ditch stops the ground swimmers. '+I+'it turns in a wide curve.'],fire:['Fire',I+'it goes deeper, and the ridge almost disappears until the fire is out.']}},
- raspel:{name:'Raspel',where:'Below a house at the Mere, low tide',L:day,make:mereRaspel,cams:[['The stilt',{t:[0,.55,.3],d:4.6,yaw:.5,pit:.2}],['Its body',{follow:'raspel',d:2.1,yaw:.2,pit:.12}],['The house above',{t:[3,5,-1.5],d:30,yaw:.45,pit:.12}]],
+  ev:{calm:['Alone',W+'a low ridge that moves. '+I+'at times it comes out of the soil, moves on top of it for some seconds and goes down again.'],farmers:['Farmers attack it',W+'no spade goes through its plates. '+I+'it does not stop and does not turn.'],wall:['A wall in its way',W+'it breaks walls.'],ditch:['A wet ditch',W+'a wet ditch stops the ground swimmers. '+I+'it turns in a wide curve.'],fire:['Fire',I+'it goes deeper, and the ridge almost disappears until the fire is out.']}},
+ raspel:{name:'Raspel',where:'Below a house at the Mere, low tide',L:day,make:mereRaspel,cams:[['The stilt',{t:[0,.55,.3],d:4.6,yaw:.5,pit:.2}],['Its body',{follow:'raspel',out:1,d:2.1,yaw:.5,pit:.18}],['The house above',{t:[3,5,-1.5],d:30,yaw:.45,pit:.12}]],
   ev:{calm:['Alone',W+'it scrapes the borers from the stilts and leaves scratches.'],person:['A person comes',W+'nobody can move it. '+I+'it does not stop, also when a hand is on it.'],hunter:['An Unzavel comes',W+'people chase the Unzavel away with poles, so it does not take the Raspel.'],tide:['The tide comes',W+'in deep water the fins open and it swims. '+I+'it swims around its stilt and goes down again with the water.']}},
+ pendavel:{name:'Pendavel',where:'Below a road of planks at the Mere',L:day,make:merePendavel,cams:[['The road',{t:[1,1.75,.9],d:5,yaw:.35,pit:.04}],['One of them',{follow:'pen',d:.75,yaw:.5,pit:-.1}],['Far away',{t:[2,2,0],d:20,yaw:.4,pit:.14}]],
+  ev:{calm:['Alone',W+'it hangs below houses and roads like a folded leaf, and it eats Zanzel. '+I+'at times one drops, flies through the cloud and hooks on again.'],person:['A person comes',I+'it does not move until a hand is near. Then it drops and glides back when the hand is gone.'],hunter:['An Unzavel comes',W+'the Unzavel eats it. '+I+'the others hold still, like leaves.']}},
  zanzel:{name:'Zanzel',where:'Mud at the Mere, low tide',L:day,make:mereZanzel,cams:[['The cloud',{t:[1,.8,1.6],d:5,yaw:.3,pit:.16}],['Inside it',{t:[1.3,.95,1.7],d:1.1,yaw:.5,pit:.1}],['Far away',{t:[1,1,0],d:22,yaw:.4,pit:.2}]],
   ev:{calm:['Alone',W+'very many, with a loud sound. '+I+'no model for one fly. The page draws a cloud, with each fly 3 times too large.'],person:['A person walks through',I+'the cloud opens and closes behind the person.'],smoke:['Smoke',I+'people put a smoke pot down, and the cloud moves away.']}}};
