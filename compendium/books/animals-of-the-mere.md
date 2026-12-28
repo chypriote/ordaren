@@ -143,7 +143,7 @@ A round body with four broad paddles. It moves slowly above the reeds, as if it 
 
 *Mud fly · As small as a fingernail · Very many*
 
-Four hard, narrow wings and a loud sound. It is the food of many others.
+Four hard, narrow wings and a loud sound. It is the food of many others. A cloud of them opens for you and closes again behind you. A smoke pot sends it away.
 
 - **Danger:** None.
 
@@ -180,7 +180,7 @@ It scratches the worms out of the stilts with a mouth like a scraper. Nobody own
 
 *Roof hanger · As long as a hand · Common*
 
-It hangs below houses and roads like a folded leaf. In the evening it flies out and eats the flies.
+It hangs below houses and roads like a folded leaf. In the evening it flies out and eats the flies. It does not move until your hand is near, and then it drops.
 
 - **Danger:** None.
 
