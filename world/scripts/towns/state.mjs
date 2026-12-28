@@ -46,6 +46,7 @@ const MOVES = {
   keeps: ({ to }) => [[to, { trust: -0.2 }]],
   'a marriage': ({ land, other, peace }) => (peace ? all([land, other], { trust: 0.5 }) : []),
   'letters become a peace': ({ land, other }) => all([land, other], { trust: 1, hope: 0.5 }),
+  'a peace at Selmarc': ({ land, other, signs }) => (signs ? all([land, other], { trust: 1, hope: 0.5 }) : []),
   raid: ({ land }) => [[land, { welcome: -0.2 }]],
   'brigands rob villages': ({ land, won }) => (won ? [[land, { welcome: -0.3, hope: -0.2 }]] : []),
   'a great sickness': ({ region }, { inRegion }) => all(inRegion(region), { welcome: -1, hope: -0.7 }),

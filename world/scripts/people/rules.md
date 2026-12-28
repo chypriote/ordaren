@@ -32,3 +32,11 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 20. An old ruler** cannot always think clearly anymore. Before the age of about 60, this is rare. A cook or a clerk decides, until the court says it aloud.
 - **people 21. A loyal ruler without a child** can give the seat to the town, more often when the ruler is old.
 - **people 22. Younger children without land** can go south together and take some. This is rare.
+
+## What a person does
+
+- **people 30. A ruler calls a peace at Selmarc,** where the [old law court](../../../wiki/pages/selmarc.md) of the Mere stands. A war of some years and an old quarrel make a ruler tired of it, and a loyal and clever one calls sooner. The other one comes or stays at home. If both sign, most of the quarrel is gone, and both armies rest. A meeting that fails makes the quarrel larger. A peace fades like each feeling, so the grandchildren quarrel again.
+- **people 31. Fighters who get no pay leave and start a company.** This comes after a lost war or a ransom, more often when the town is poor and its ruler has little loyalty. A named captain leads them. The town has fewer people, and the roads of its region have more bandits.
+- **people 32. Somebody hides a white stone and sells it at [Fincrev](../../../wiki/pages/fincrev.md).** A poor or hungry town near Fincrev sends such people more often. An order buys the stone, most often one that collects them, and puts it on its stack. When the knights catch the seller, they take the stone for nothing, and the order and the town like each other less.
+- **people 33. Somebody of the court threatens a ruler with a secret.** The ruler pays, has this person killed, or says no. Who pays takes the coins from the farmers, and they love the ruler less. After a no, the secret comes out at once.
+- **people 34. A ruler pays somebody to kill an enemy.** Only a ruler with much ambition and little loyalty does this, in a great quarrel, and a poor one more seldom. The killer does not always succeed. A caught killer can say the name, and then the two towns hate each other much more. If nobody is caught, it stays a secret that can come out later.

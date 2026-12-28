@@ -11,8 +11,6 @@
 | --- | --- |
 | Family and heart | Love in secret or against the family. Leave a marriage. Become friends. Take in a child of the dead. Throw a child out. Forgive an enemy |
 | Promises and hate | Make a promise, or betray somebody. Take revenge |
-| Power | Call a peace at Selmarc. Swear to a new lord. Refuse to pay a ransom. Leave with fighters and start a company |
-| Crime | Poison. Hide a white stone and sell it at Fincrev. Threaten someone with a secret. Burn a mill or break a dam. Pay someone to kill |
 | Work and fame | Build a mill, a wall or a ditch. Start a village. Become rich, or lose everything. Put up a statue |
 | Faith and knowledge | Give everything away. Become a priest. Find or sell a secret |
 | Danger | Go down into the crevices for a white stone. Search for a lost sword. Go into the Dry Sea. Escape from the mines |

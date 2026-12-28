@@ -59,6 +59,7 @@ Each script decides one thing.
 | `people/seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
 | `people/court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people/people.mjs` | Who the people with a name are on the first day, and who a new person is |
+| `people/deeds.mjs` | What a person does beyond family and seat: a peace at Selmarc, a company without pay, a white stone sold in secret, a threat with a secret, and a murder for money |
 | `food/harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
 | `food/village.mjs` | What a village of each kind has on the first day |
 | `food/mines.mjs` | How many stones the crevices give, and how many a field needs |
