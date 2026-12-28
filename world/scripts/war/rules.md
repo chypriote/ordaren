@@ -74,4 +74,6 @@ On the first day, there are none. The only bond is the [protection of some towns
 - **war 36. The peace arrives after the battle.** News walks. The rulers agree, but the letter is too late, more often on a long way. Each side says that the other one had the letter, and the quarrel grows.
 - **war 37. A small third side makes two large ones fight.** A town that fears a larger neighbor tells a lie, and two larger neighbors become enemies. A clever ruler with little loyalty does it more often. The lie can come out years later. Then both hate the liar.
 - **war 38. A war can kill the water.** When two cities of Varagne fight and hate each other much, a dam of the mills can break. A part of the fields of the attacked city has no water again. It happens once in a city.
+- **war 39. An old ruler settles a feud.** An old and ambitious ruler with a great quarrel wants to end it before death, and takes land from the rival. Each ruler does it once.
+- **war 40. Too many good years start a war.** After many years without war and hunger, with full stores, the young people have no land. An ambitious ruler leads them to a near neighbor, after a feast.
 
