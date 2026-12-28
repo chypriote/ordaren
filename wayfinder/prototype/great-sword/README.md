@@ -8,3 +8,7 @@ Start it with `python3 -m http.server` in this folder and open the page.
 - `main.js`: materials, light, views and buttons.
 
 The grip, the length (1.5 m) and the width of the guard are those of the wood sword of the knight prototype. A chosen design still needs the checks of the knights, so that no blade goes through the armor.
+
+## 2D drawings first
+
+Nico asked for 2D drawings before more modeling. `drawings/draw.py` draws three designs for each of the five schools and writes `drawings/index.html`.
