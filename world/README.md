@@ -27,6 +27,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Food](scripts/food/rules.md) | Harvests, stones, trade with grain, and hunger |
 | [War](scripts/war/rules.md) | Who attacks whom, battles, duels, training and sieges |
 | [Trade](scripts/trade/rules.md) | Who makes the price of the grain, what a thin coin does, and how trading houses ruin each other |
+| [Clans](scripts/clans/rules.md) | How the clans of Medrenne and the Dry Sea eat, drink, fight, walk away, die and return |
 | [Realms](scripts/realms/rules.md) | How a ruler unites towns, takes a crown and loses it |
 | [Orders](scripts/orders/rules.md) | Tolls, roads, brigands, and how an order begins, breaks and ends |
 | [Magic](scripts/magic/rules.md) | Wizards, schools, great swords and huge beasts |
@@ -61,6 +62,9 @@ Each script decides one thing.
 | `food/food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger |
 | `food/hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
 | `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and which trading houses ruin each other |
+| `clans/medrenne.mjs` | If the clans of Medrenne have enough food, who fights for a field, who marries, who walks away, and when they stand together against a lord |
+| `clans/drysea.mjs` | How much water each clan of the Dry Sea has, who shares it, who fights or walks for it, whom the slave hunters find, and which clan dies or returns |
+| `clans/band.mjs` | How many fighters a clan has, and who falls in a fight |
 | `war/army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `war/target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `war/battle.mjs` | Who wins a battle, who dies, who is caught, and why |
