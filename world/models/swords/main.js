@@ -1,10 +1,10 @@
-// PROTOTYPE, throwaway. Scene, materials and buttons.
+// Scene, materials and buttons.
 import * as T from 'three';
-import { OrbitControls } from './lib/addons/controls/OrbitControls.js';
-import { EffectComposer } from './lib/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from './lib/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from './lib/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from './lib/addons/postprocessing/OutputPass.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SCHOOLS, blade, engraving, stone, xAt } from './sword.js';
 
 // for each school: the color of the core, of the stone around it and of a surge
@@ -119,7 +119,8 @@ function sword(school, b, h) {
   made[`${school}-b${b}`] ??= (() => {
     const spec = SCHOOLS[school].blades[b], material = steel.clone();
     material.onBeforeCompile = steel.onBeforeCompile; material.customProgramCacheKey = () => 'steel' + school + b;
-    material.map = engraving(spec, school === 'metal' ? '#3a3a3a' : '#777'); // lightning must read from far material.bumpMap = engraving(spec, '#000'); material.bumpScale = 2.2;
+    material.map = engraving(spec, school === 'metal' ? '#3a3a3a' : '#777'); // lightning must read from far
+    material.bumpMap = engraving(spec, '#000'); material.bumpScale = 2.2;
     return new T.Mesh(blade(spec), material);
   })();
   made[`${school}-h${h}`] ??= (() => {

@@ -1,5 +1,4 @@
-// PROTOTYPE, throwaway. The great swords of the five schools, as approved in drawings/parts.py.
-// Numbers are the millimeters of the drawings; meshes are in meters. The stone is at 0,
+// The great swords of the five schools. Numbers are millimeters; meshes are in meters. The stone is at 0,
 // the blade goes up (+y), x is the edge, z is the flat.
 import * as T from 'three';
 import DATA from './data.js';
@@ -284,7 +283,7 @@ function leaves() {
   return { metal, leaves: leafy };
 }
 
-// ---------- metal: solid faceted steel, in the shapes of the drawings ----------
+// ---------- metal: solid faceted steel, in the shapes of data.js ----------
 const facets = (pos) => {
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(pos.flat().map((v) => v * MM), 3));
@@ -379,7 +378,7 @@ function stormStar() {
 }
 
 // ---------- water ----------
-// the drop at the end of the grip, the grip and the stone, for the two hand-built hilts
+// the drop at the end of the grip, the grip and the stone, for the stream and the fountain
 function waterHilt(main) {
   main.push(new T.LatheGeometry([[0, -34], [22, -24], [32, 0], [18, 30], [0, 62]].map(([d, h]) => new T.Vector2(d * MM, h * MM)), 24).translate(0, -374 * MM, 0));
   return { parts: { main, ...grip(-28, 290, 16) }, stone: { x: 0, y: 0, z: 0.033 } };
