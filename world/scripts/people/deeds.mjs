@@ -1,7 +1,8 @@
-// Decides what a person does beyond the own family and seat: a peace at Selmarc, a company of fighters without pay, a white stone that
-// is sold in secret, a threat with a secret, and a murder for money.
+// Decides what a person does beyond the own family and seat: a peace, a company without pay, secrets and murder for money, a ditch, a
+// statue, a gift of everything, the life of a priest, and a way out of the mines.
 import { feel, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
+import { EATS } from '../food/village.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfOrder } from '../orders/splits.mjs';
@@ -9,8 +10,8 @@ import { seatOf } from '../war/army.mjs';
 import { poverty } from '../war/prisoners.mjs';
 import { comesOut } from './court.mjs';
 import { homesApart, wrongs } from './heart.mjs';
-import { change, isAdult, isAlive, isFalse, newPerson, wantsMore } from './people.mjs';
-import { dies, seatOfTown } from './seats.mjs';
+import { age, change, childrenOf, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { dies, heirs, seatOfTown } from './seats.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
@@ -128,14 +129,27 @@ function afraid(folk, { what, who, land }) {
   return child ? folk.seats.find((seat) => seat.rules && seat.land === child.group) : what === 'paid' && folk.seats.find((seat) => seat.rules && seat.land === land);
 }
 const KNOWS = ['a cook', 'a clerk', 'a healer', 'the keeper of the keys'];
-const THREATENS = 0.01;
+const THREATENS = 0.01, SELLS_IT = 0.01, AN_ENEMY = 4;
+// Who finds a secret can also sell it to the town that hates the ruler most, and this town says it aloud.
+// Rule: people 39.
+function sells(food, secret, seat, ruler, luck, tell) {
+  const [enemy] = food.lands.filter(({ name }) => name !== seat.land && rulerOf(food, name)).map(({ name }) => [name, quarrel(food, seat.land, name)]).sort((one, two) => two[1] - one[1]);
+  if (!enemy || !luck.happens(SELLS_IT * more(enemy[1], AN_ENEMY, 6))) return false;
+  const one = newPerson(food.folk, luck, { home: seat.place, group: seat.land, years: Math.round(luck.near(20, 55)), job: luck.pick(KNOWS), loyalty: Math.round(luck.near(1, 5)) });
+  feel(food, seat.land, enemy[0], 2);
+  tell({ what: 'a secret is sold', land: seat.land, other: enemy[0], who: one.id, holds: ruler.id, with: rulerOf(food, enemy[0]).id, job: one.job, about: secret.what });
+  comesOut(food.folk, secret, luck.at('comes out'), (event) => event && tell(event));
+  return true;
+}
 // Rule: people 33.
 export function threats(food, luck, tell) {
   const { folk } = food;
   for (const secret of [...folk.secrets]) {
     const seat = afraid(folk, secret), ruler = seat && folk.all[seat.holder];
     const own = luck.at(secret.what, secret.who);
-    if (!isAlive(ruler) || !isAlive(folk.all[secret.who]) || !own.happens(THREATENS)) continue;
+    if (!isAlive(ruler) || !isAlive(folk.all[secret.who])) continue;
+    if (sells(food, secret, seat, ruler, own.at('sells'), tell)) continue;
+    if (!own.happens(THREATENS)) continue;
     const one = newPerson(folk, own, { home: seat.place, group: seat.land, years: Math.round(own.near(20, 55)), job: own.pick(KNOWS), ambition: Math.round(own.near(5, 10)), loyalty: Math.round(own.near(1, 5)) });
     // A clever ruler pays, a brave one says no, and one without loyalty has the person killed.
     const end = own.pick(['pays', 'refuses', 'kills'], (how) => ({ pays: ruler.cleverness, refuses: ruler.courage, kills: 11 - ruler.loyalty })[how]);
@@ -199,6 +213,80 @@ export function killers(food, luck, tell) {
   }
 }
 
+// A ditch brings water to more fields. In Varagne, a mill lets the families work more of them.
+const BUILDS = 0.008, MORE_FIELDS = 1.03;
+const hungryLastYear = ({ news }) => new Set(news.filter(({ what }) => what === 'hunger').map(({ land }) => land));
+// Rule: people 35.
+export function builders(food, luck, tell) {
+  for (const town of hungryLastYear(food)) {
+    const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
+    if (!ruler || !land.fields || !own.happens(BUILDS * ruler.cleverness / 5)) continue;
+    land.fields *= MORE_FIELDS;
+    tell({ what: 'a new mill or ditch', land: town, who: ruler.id, mill: land.region === 'Varagne' });
+  }
+}
+
+const STATUE = 0.06;
+// Rule: people 36.
+export function statues(food, luck, tell) {
+  const won = new Map(food.news.filter(({ what }) => what === 'attack').map(({ land, who, won }) => (won ? [who, land] : [land, who])));
+  for (const [town, other] of won) {
+    const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
+    if (!ruler || !own.happens(STATUE * ruler.ambition / 10)) continue;
+    land.fame = Math.min(10, land.fame + 1);
+    const hungry = Boolean(land.hungry);
+    // Stone and stone cutters cost grain.
+    if (hungry) obeys(land, -1);
+    tell({ what: 'a statue', land: town, other, who: ruler.id, hungry });
+  }
+}
+
+// In the faith Rommola, people give away what they will miss. In a hunger, a few give everything.
+const GIVES = 0.06, A_PART = 0.01, FOLLOW = 0.03;
+// Rule: people 37.
+export function givers(food, luck, tell) {
+  for (const town of hungryLastYear(food)) {
+    const land = landOf(food, town), own = luck.at(town), share = food.faith.shares[town]?.Rommola ?? 0;
+    if (!rulerOf(food, town) || !own.happens(GIVES * share)) continue;
+    const one = newPerson(food.folk, own, { home: town, faith: 'Rommola', is: 'monk', years: Math.round(own.near(25, 60)), loyalty: Math.round(own.near(6, 10)) });
+    const tons = land.people * EATS * A_PART;
+    land.store += tons;
+    food.faith.shares[town].Rommola = Math.min(0.97, share + FOLLOW);
+    tell({ what: 'somebody gives everything away', land: town, who: one.id, tons });
+  }
+}
+
+const PRIEST = 0.02, CLEVER = 6.5, YOUNG = [15, 28];
+// Rule: people 38.
+export function priests(food, luck, tell) {
+  const { folk } = food;
+  for (const seat of folk.seats.filter(({ rules, how }) => rules && how === 'first child')) {
+    const [first] = heirs(folk, seat);
+    for (const one of childrenOf(folk, seat.holder)) {
+      const years = age(folk, one);
+      if (one === first || !isAlive(one) || one.fled || one.sword || one.is || one.spouse || one.promised || years < YOUNG[0] || years > YOUNG[1] || seatsOf(folk, one.id).length) continue;
+      if (!luck.at(one.id).happens(PRIEST * 2 * more(one.cleverness, CLEVER, 6))) continue;
+      one.is = 'priest';
+      tell({ what: 'a child becomes a priest', land: seat.land, who: one.id, holds: seat.holder });
+    }
+  }
+}
+
+// So many of the farmers who were sold get home, and people talk about it.
+const HOME = 0.12;
+// Rule: people 40.
+export function escapes(food, luck, tell) {
+  for (const { land: seller, other: town } of food.news.filter(({ what }) => what === 'prisoners go to the mines')) {
+    const land = landOf(food, town), own = luck.at(town, seller);
+    if (!land?.ruler?.id || !own.happens(HOME)) continue;
+    const one = newPerson(food.folk, own, { home: town, years: Math.round(own.near(18, 45)), courage: Math.round(own.near(6, 10)) });
+    feel(food, town, seller, 1.5);
+    // Their own lord did not buy them back.
+    obeys(land, -0.5);
+    tell({ what: 'a farmer escapes the mines', land: town, other: seller, who: one.id });
+  }
+}
+
 export function deedsYear(food, luck, tell) {
-  for (const one of [peaces, companies, whiteStones, threats, killers]) one(food, luck.at(food.year, one.name), tell);
+  for (const one of [peaces, companies, whiteStones, threats, killers, builders, statues, givers, priests, escapes]) one(food, luck.at(food.year, one.name), tell);
 }
