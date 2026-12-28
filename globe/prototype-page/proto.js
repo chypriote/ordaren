@@ -118,11 +118,14 @@ const PALETTE=['#e6194b','#4363d8','#ffe119','#f58231','#911eb4','#42d4f4','#f03
 // how a color looks over green ground, in OKLab, where equal distances look equally different
 function seen_(h){const[r,g,b]=[1,3,5].map((k,i)=>{const x=(parseInt(h.slice(k,k+2),16)*ALPHA+[95,105,70][i]*(255-ALPHA))/65025;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}),l=Math.cbrt(.4122*r+.5363*g+.0514*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),t=Math.cbrt(.0883*r+.2817*g+.6299*b);return[.2105*l+.7936*m-.0041*t,1.978*l-2.4286*m+.4506*t,.0259*l+.7828*m-.8087*t]}
 // each town takes the color that is least like the colors around it: the closer a town, the more it counts.
-// Towns that only stand near count too, not only towns whose lands touch
-function colorLands(){const lab=PALETTE.map(seen_),like=lab.map(a=>lab.map(b=>Math.exp(-Math.hypot(...a.map((v,k)=>v-b[k]))/.05))),at_=names_.map(n=>[PL[n].X,PL[n].Y]),pull=at_.map(a=>at_.map(b=>(500/Math.max(300,A.km(a,b)))**4)),col=names_.map(()=>null);
+// Towns that only stand near count too, not only towns whose lands touch.
+// A protected town takes a shade of its protector's color: paler, or darker when the color is pale already
+const shade=h=>{const n=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),pale=.3*n[0]+.59*n[1]+.11*n[2]>158;return'#'+n.map(v=>Math.round(pale?v*.55:v+(255-v)*.55).toString(16).padStart(2,'0')).join('')};
+function colorLands(){const all=[...PALETTE,...PALETTE.map(shade)],lab=all.map(seen_),like=lab.map(a=>lab.map(b=>Math.exp(-Math.hypot(...a.map((v,k)=>v-b[k]))/.05))),at_=names_.map(n=>[PL[n].X,PL[n].Y]),pull=at_.map(a=>at_.map(b=>(500/Math.max(300,A.km(a,b)))**4)),
+  head=names_.map((n,i)=>{const h=names_.indexOf(PROTECTOR[n]);return h<0?i:h}),col=names_.map(()=>null),shown=(c,i)=>head[i]==i?c:c+PALETTE.length;
  for(const a of ARMIES)for(const b of ARMIES){const i=names_.indexOf(a.town),j=names_.indexOf(b.town);if(i>=0&&j>=0)pull[i][j]=Math.max(pull[i][j],1)}
- for(let pass=0;pass<12;pass++)names_.forEach((n,i)=>{let best=0,low=1e9;PALETTE.forEach((h,c)=>{let v=0;col.forEach((d,j)=>{if(j!=i&&d!=null)v+=like[c][d]*pull[i][j]});if(v<low)low=v,best=c});col[i]=best});
- names_.forEach((n,i)=>arms[n]=PALETTE[col[i]])}
+ for(let pass=0;pass<12;pass++)for(const h of new Set(head)){let best=0,low=1e9;PALETTE.forEach((x,c)=>{let v=0;head.forEach((g,i)=>{if(g==h)head.forEach((f,j)=>{if(f!=h&&col[f]!=null)v+=like[shown(c,i)][shown(col[f],j)]*pull[i][j]})});if(v<low)low=v,best=c});col[h]=best}
+ names_.forEach((n,i)=>arms[n]=all[shown(col[head[i]],i)])}
 function under(cx){const t=T(),z=A.s;
  if(on.held)held_(cx);
  if(on.night){const sun=(.25-t%1)*2*PI,step=14,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step);nc=nc||document.createElement('canvas');nc.width=W;nc.height=H;const g=nc.getContext('2d'),im=g.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un(i*step+7,j*step+7);if(!p)continue;const c=Math.cos(p[1])*Math.cos(p[0]-sun),k=(j*W+i)*4;im.data[k]=5;im.data[k+1]=10;im.data[k+2]=30;im.data[k+3]=cl(.5-c*2.5,0,1)*150}g.putImageData(im,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(nc,0,0,W*step,H*step)}}
