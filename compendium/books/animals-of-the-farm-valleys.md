@@ -31,7 +31,7 @@ It lives in the grass between the rivers, far from the villages. In the deep nig
 
 *Soil turner · 3 persons long · Rare*
 
-It swims through the soil and leaves it as soft as cake. The owner of an empty field wants it. The owner of the wall behind the field does not. So neighbours fight about its way, and it goes where it wants. No spade goes through its plates.
+It swims through the soil and leaves it as soft as cake. The owner of an empty field wants it. The owner of the wall behind the field does not. So neighbours fight about its way, and it goes where it wants. No spade goes through its plates. At times it comes up for some seconds, and then you see its broad back.
 
 - **Sign:** A low ridge that moves.
 - **What to do:** Stand on stone or on wet ground.
@@ -114,7 +114,7 @@ It eats the Granel. It also blows a white dust that closes the throat, and the d
 
 *Seed thief · As large as a hand · Common*
 
-A round flyer with a bright red throat. It hides grain and forgets where. So grain grows on roofs and in the middle of roads.
+A round flyer with a bright red throat. It hides grain and forgets where. So grain grows on roofs and in the middle of roads. Go near, and it rows up out of reach.
 
 - **Danger:** None.
 
