@@ -69,7 +69,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Bevvig](../pages/bevvig.md): Farm city at the last springs
 - [Neresol: smaller towns](../pages/neresol-smaller-towns.md)
   - [Bangald](../pages/bangald.md): Town below the volcanoes
-  - [Vannot](../pages/vannot.md): Town at the last wells
+  - [Vannot](../pages/vannot.md): Town at the wells
   - [Vorbort](../pages/vorbort.md): Town before the gate
   - [Gadolz](../pages/gadolz.md): Town in the salt basin
 - [Medrenne](../pages/medrenne-2.md)
@@ -96,13 +96,14 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
   - [Picendre](../pages/picendre.md): East stronghold of Galbrond
   - [Lacaten](../pages/lacaten.md): East stronghold of Luctarond
-  - [Colsass](../pages/colsass.md): Second east stronghold of Luctarond
 - [Settlements and outposts of the orders](../pages/settlements-and-outposts-of-the-orders.md)
   - [Nocant](../pages/nocant.md): Settlement of Severast
   - [Catrovie](../pages/catrovie.md): Settlement of Severast
   - [Salpian](../pages/salpian.md): Settlement of Belisond
   - [Rocaud](../pages/rocaud.md): Outpost of Luctarond in the crevices
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
+  - [Colsass](../pages/colsass.md): Guard house of Luctarond
+  - [Zafred](../pages/zafred.md): Guard house of Galbrond
 - [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri

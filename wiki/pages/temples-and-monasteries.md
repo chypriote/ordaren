@@ -84,7 +84,7 @@ Name: from "sasso bagnato", then Sasbagnat: wet stone.
 | Name | Where | Why there, and what the monks do | Name from |
 | --- | --- | --- | --- |
 | Zenzon | 87° E, 4.2° S, at the lava between [Galzot](galzot.md) and [Zommar](zommar.md) | The monks watch the [Vaporin](vaporin.md) (steam jumpers) on the slopes all night. When these leave, the monks warn the villages | "senza sonno", without sleep |
-| Vagiorn | 75.6° E, 28.4° S, near [Colsass](colsass.md), where the paved part of Orshon begins | Everybody else crosses the lava at night, when the stones are cold. The pilgrims go by day | "va di giorno", go by day |
+| Vagiorn | 75.6° E, 28.4° S, near [Vannot](vannot.md). The pilgrims walk west from there to the paved part of Orshon | Everybody else crosses the lava at night, when the stones are cold. The pilgrims go by day | "va di giorno", go by day |
 | Binudi | 76.4° E, 36.6° N, on Zengalz north of [Bangald](bangald.md) | People pay before the dangerous pass. They walk the last part to it barefoot | "piedi nudi", bare feet |
 | Guscita | 13.5° W, 13.4° N, on the shore between [Selmarc](selmarc.md) and [Bomola](bomola.md) | The tide throws sharp shells on this shore, so no raft can land there and no village wanted it. People who go out on the water or into the forest walk slowly over the shells first. A cut is a mark, so a person with a cut must come again | "gusci taglienti", sharp shells |
 | Palento | 27.3° W, 5.7° S, on the road between [Foscar](foscar.md) and [Valmor](valmor.md) | It is the highest and coldest point of the road. [No lord reaches so far](tranelle-the-duchies-and-counties.md), so nobody protects the travellers. They walk the last part of the way up barefoot, to pay the giant for a safe journey | "passo lento", slow step |

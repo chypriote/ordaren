@@ -13,7 +13,7 @@ aliases: ["Galbrond"]
 
 *“Joined, we hold”*
 
-Galbrond guards Sarshon, the longest road through the crevices, and Brascalon at the volcanoes. Brascalon is the shortest way from the east valleys to [Coflens](coflens.md). But it is steep, and heavy grain goes by Orshon, so Galbrond keeps the tolls low.
+Galbrond guards Sarshon, the longest road through the crevices, and Brascalon at the volcanoes. Brascalon is the shortest way from the east valleys to [Coflens](coflens.md). But it is steep, and heavy grain goes by Orshon, so Galbrond keeps the tolls low. East of the lava, the order has the guard house of [Zafred](zafred.md).
 
 - **The motto:** Two orders became one and promised to help every other order. Today they help the order that pays for the letter.
 - **The knights:** Travellers from the other roads meet here, and the knights hear their news at the gates. They also carry letters between the strongholds for money, because the tolls alone are not enough.
