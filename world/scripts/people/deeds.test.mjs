@@ -30,6 +30,7 @@ test('people 30: a ruler calls a peace at Selmarc, and a signed peace takes most
   assert.ok(quarrel(signed.food, 'Coflens', 'Narmay') < quarrel(before, 'Coflens', 'Narmay') - 3);
   assert.ok(quarrel(failed.food, 'Coflens', 'Narmay') >= quarrel(before, 'Coflens', 'Narmay'));
   assert.ok(landOf(signed.food, 'Narmay').tired > 20);
+  assert.ok(loyal.filter(({ signs }) => signs).length > loyal.length / 2);
   assert.ok(loyal.length > told(peaces, 'a peace at Selmarc', war('Coflens', { loyalty: 2, cleverness: 2 }), [], 1000).length);
   assert.equal(told(peaces, 'a peace at Selmarc', () => {}).length, 0);
 });
@@ -40,6 +41,10 @@ test('people 31: fighters without pay leave with a captain, and the roads have m
   const [{ food, many: fighters, who }] = left;
   assert.ok(food.folk.all[who].is === 'captain' && fighters > 0);
   assert.equal(food.bandits.Tranelle, food.firstBandits.Tranelle + fighters);
+  assert.ok(left.filter(({ fights }) => fights).length > left.length * 0.8);
+  const store = (event) => landOf(event.food, 'Coflens').store;
+  assert.ok(store(left.find(({ wins }) => wins)) < store(left.find(({ wins }) => !wins)));
+  assert.ok(left.every(({ fights, dead }) => fights === dead > 0));
   assert.ok(left.length > told(companies, 'a company leaves', (one) => set(one, 'Coflens', { loyalty: 9 }), lost).length);
   assert.equal(told(companies, 'a company leaves', () => {}).length, 0);
 });
@@ -77,6 +82,7 @@ test('people 34: a ruler with ambition and without loyalty pays for the murder o
   const before = yearWith(1, [], () => {}, hate).food;
   const known = all.find((event) => event.known), hidden = all.find((event) => event.killed && !event.known);
   assert.ok(all.some(({ killed }) => !killed));
+  assert.ok(all.every((event) => event.food.folk.all[event.with] && event.with !== event.who));
   assert.ok(quarrel(known.food, 'Coflens', known.land) >= quarrel(before, 'Coflens', known.land));
   assert.equal(hidden.food.folk.all[hidden.before].why, 'murder');
   const wronged = ({ food, before: dead }) => Object.values(food.folk.all).filter(({ grudges }) => grudges?.some(({ of }) => of === food.folk.all[dead].name)).length;

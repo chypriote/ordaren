@@ -38,9 +38,9 @@ export function peaces(food, luck, tell) {
     const hate = quarrel(food, first.town, second.town);
     const tired = more(food.year - war.since + 1, TIRED_OF_IT);
     if (!own.happens(CALLS * (first.one.loyalty + first.one.cleverness) / 10 * tired * more(hate, HATES) * less(km(first.town, COURT), FAR_FROM_THE_COURT))) continue;
-    // Who hates more stays at home more often.
-    const comes = own.happens(0.2 * second.one.loyalty * less(hate, 9) * less(km(second.town, COURT), FAR_FROM_THE_COURT));
-    const signs = comes && own.happens(0.08 * (first.one.cleverness + second.one.cleverness) * less(hate, 9));
+    // Who comes to the court mostly wants an end. Only a great hate keeps a ruler at home, or stops the last point.
+    const comes = own.happens((6 + second.one.loyalty * 0.4) / 10 * less(hate, 14));
+    const signs = comes && own.happens((first.one.cleverness + second.one.cleverness) / 12 * less(hate, 14));
     feel(food, first.town, second.town, signs ? PEACE : FAILED);
     if (signs) for (const town of towns) { const land = landOf(food, town); land.tired = Math.max(land.tired, food.year + RESTS); }
     tell({ what: 'a peace at Selmarc', land: first.town, other: second.town, who: first.one.id, with: second.one.id, holds: host?.holder, comes, signs });
@@ -49,6 +49,8 @@ export function peaces(food, luck, tell) {
 
 const places = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.fighters_in_a_war]));
 const LEAVES = 0.2, PART = [0.1, 0.3];
+// Hired fighters seldom go without their pay. In a fight, so many of them fall, and as many of the town. Winners take so much grain.
+const GO_IN_PEACE = 0.025, FALL = [0.1, 0.3], TAKEN = 0.15;
 const lostBy = ({ what, land, other, who, won }) => {
   if (what === 'a ransom') return [land, other];
   if (what === 'attack') return won ? [land, who] : [who, land];
@@ -62,10 +64,16 @@ export function companies(food, luck, tell) {
     // An empty chest pays nobody, and a loyal ruler pays the fighters first.
     if (!ruler || !places[town] || !own.happens(LEAVES * poverty(food, town) * (11 - ruler.loyalty) / 5)) continue;
     const one = newPerson(food.folk, own, { home: town, group: `the company of ${town}`, is: 'captain', years: Math.round(own.near(22, 40)), ambition: Math.round(own.near(6, 10)), courage: Math.round(own.near(6, 10)) });
-    const many = Math.round(places[town] * land.people / land.atFirst * own.near(...PART));
-    land.people -= many;
+    const fighters = Math.round(places[town] * land.people / land.atFirst * own.near(...PART));
+    // A loyal ruler more often finds words that send them away in peace.
+    const fights = !own.happens(GO_IN_PEACE * ruler.loyalty);
+    const wins = fights && own.happens(one.courage / (one.courage + ruler.courage));
+    const dead = fights ? Math.round(fighters * own.near(...FALL)) : 0;
+    const many = fighters - dead;
+    land.people -= fighters + dead;
     food.bandits[land.region] += many;
-    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many });
+    if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
+    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many, dead, fights, wins });
   }
 }
 
@@ -130,13 +138,15 @@ export function killers(food, luck, tell) {
       if (!target || target === payer) continue;
       const own = luck.at(from.name, to.name);
       if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER))) continue;
+      // One person takes the coins, and goes alone.
+      const killer = newPerson(folk, own, { home: from.name, years: Math.round(own.near(20, 45)), courage: Math.round(own.near(6, 10)), loyalty: Math.round(own.near(1, 5)) });
       const killed = own.happens(KILLS);
       const known = own.happens(killed ? CAUGHT_AFTER : CAUGHT_BEFORE) && own.happens(TALKS);
       if (killed) dies(folk, target, 'murder');
       if (killed && known) wrongs(folk, payer, target);
       if (known) { feel(food, from.name, to.name, KNOWN); obeys(from, -1); }
       else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to.name, from: from.name, since: folk.year, victim: target.name, of: target.id });
-      tell({ what: 'a paid murder', land: to.name, other: from.name, who: payer.id, before: target.id, killed, known });
+      tell({ what: 'a paid murder', land: to.name, other: from.name, who: payer.id, with: killer.id, before: target.id, killed, known });
       return;
     }
   }
