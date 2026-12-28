@@ -92,7 +92,7 @@ export const HELMS = {
   bucket: S('M-25,6 Q0,-8 25,6 L27,60 L0,76 L-27,60Z', 'metal', L('M-27,20 L27,20', 1.6)) + S('M-28,24 L28,24 L28,40 L4,40 L4,74 L-4,74 L-4,40 L-28,40Z', 'old', '', 1.8) + `<path d="M-23,29 L-4,29 L-4,34 L-23,34Z M23,29 L4,29 L4,34 L23,34Z" fill="${INK}"/>` + L('M-16,46 l0,1 M-11,46 l0,1 M-16,53 l0,1 M-11,53 l0,1 M16,46 l0,1 M11,46 l0,1 M16,53 l0,1 M11,53 l0,1', 3),
   open: face + S('M-26,34 Q-27,8 0,-12 Q27,8 26,34 L24,58 L12,64 L13,36 L4,30 L3,50 L-3,50 L-4,30 L-13,36 L-12,64 L-24,58Z', 'metal', L('M0,-12 L0,30', 1.6)),
   hat: face + S('M-22,18 Q-20,-10 0,-12 Q20,-10 22,18Z', 'metal', L('M0,-12 L0,18')) + S('M-48,24 Q-20,8 0,8 Q20,8 48,24 Q0,32 -48,24Z', 'metal'),
-  skin: face + S('M-26,34 Q-27,-2 0,-8 Q27,-2 26,34 L25,64 L13,58 L14,30 Q0,22 -14,30 L-13,58 L-25,64Z', 'skin') + S('M-26,22 Q0,8 26,22 L26,31 Q0,17 -26,31Z', 'metal', '', 2) + S('M-4,-9 L4,-9 L4,16 L-4,16Z', 'metal', '', 2),
+  shell: face + S('M-27,36 Q-30,0 0,-12 Q30,0 27,36 L25,60 L13,54 L14,30 Q0,22 -14,30 L-13,54 L-25,60Z', 'ivory', L('M-22,2 Q0,-8 22,2 M-27,16 Q0,2 27,16 M-28,30 L-14,30 M28,30 L14,30 M-27,44 L-14,42 M27,44 L14,42', 1.8)),
   mask: face + S('M-26,40 Q-28,2 0,-8 Q28,2 26,40 L18,44 L4,40 L0,52 L-4,40 L-18,44Z', 'metal', L('M0,-8 L0,50 M-26,20 Q0,8 26,20', 1.6)) + `<path d="M-17,32 L-5,34 L-7,39 L-16,38Z M17,32 L5,34 L7,39 L16,38Z" fill="${INK}"/>`,
 };
 const crest = (o, plume) => `<g>${plume ? both(s => S(P(s, 'M-2,-4 Q-26,-22 -20,-58 Q-6,-46 0,-10Z'), ORDERS[o].b)) + S('M-3,-4 Q-14,-40 0,-70 Q14,-40 3,-4Z', ORDERS[o].a) : S('M-3,-4 L3,-4 L3,-20 L-3,-20Z', 'old', '', 2) + `<circle cx="0" cy="-42" r="25" fill="${ORDERS[o].a}" stroke="${INK}" stroke-width="2.6"/>` + (o === 'Belisond' || o === 'Quintavorn' ? '' : sign(o, 0, -42, 18))}</g>`;
@@ -105,32 +105,52 @@ const bootLegs = (t, kn) => both(thigh, t) + both(shin, t) + both(boot) + (kn ? 
 const fan = s => S(P(s, 'M-58,118 L-104,122 L-104,150 L-70,160 L-48,132Z'), 'metal') + S(P(s, 'M-46,104 L-112,84 L-116,122 L-74,136 L-42,120Z'), 'metal') + S(P(s, 'M-26,88 L-52,42 L-108,48 L-120,88 L-78,112 L-40,110Z'), 'metal', L(P(s, 'M-34,94 L-60,52 M-46,100 L-88,56 M-60,104 L-108,66'), 1.6));
 const strips = o => [[-56, 24, 336], [-34, 22, 366], [16, 22, 352], [38, 24, 374]].map(([x, w, y], i) => S(`M${x * .62},190 L${x * .62 + w * .8},190 L${x + w + 4},${y - 18} L${x + w * .7},${y - 34} L${x + w * .5},${y} L${x + w * .25},${y - 26} L${x - 5},${y - 10}Z`, ORDERS[o][i % 2 ? 'b' : 'a'], L(`M${x * .62 + 8},200 L${x + 8},${y - 40}`))).join('');
 
-// ---------- whole knights. k = { o: order, h: helmet, hair, signs: [places] } ----------
+// ---------- parts from the materials of Tranelle and the crevices ----------
+Object.assign(MAT, { ivory: ['#f7f0dc', '#dccfae', '#93835f'], brown: ['#a9754a', '#7b4e2e', '#472a17'], black: ['#66616c', '#3b3841', '#1f1d23'], disc: ['#c9a27c', '#a07a58', '#5f4430'],
+  robe: ['#a9664a', '#874a33', '#54291b'], wrap: ['#b9a67c', '#968359', '#5f5135'], bark: ['#7a6248', '#574330', '#33261a'], wood: ['#b98a55', '#8e6235', '#55371b'], rush: ['#cdbd7c', '#a8965a', '#6b5d33'] });
+const C2 = (x, y) => `M${x - 60},${y} Q${x},${y + 13} ${x + 60},${y}`;
+const bands = (y0, y1, dy) => { let r = ''; for (let y = y0; y < y1; y += dy) r += C2(0, y) + ' '; return L(r, 2.2, INK, .85) + L(r.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => `${x},${+y + 3.5}`), 1.6, '#fffaf0', .55); };
+const robeFold = L('M-26,200 Q-36,260 -48,330 M-10,205 Q-14,270 -20,330 M14,205 Q20,270 26,335 M28,200 Q40,260 52,328', 1.8, '#3c1c11', .8);
+const robe = (low = 326) => skirt('robe', robeFold, low, 60);
+const foot = s => wraps(s) + S(P(s, 'M-55,446 L-24,446 Q-18,466 -25,484 Q-50,494 -75,484 Q-73,466 -55,446Z'), 'bark', L(P(s, 'M-60,456 L-22,456 M-74,476 L-24,476 M-58,447 L-40,476 M-42,447 L-60,474'), 1.4));
+const armR = (up, fo, gl = 'wrap') => upper(1, up) + fore(1, fo) + glove(1, gl), armL = (up, fo, gl = 'wrap') => upper(-1, up) + fore(-1, fo) + glove(-1, gl);
+const bandFore = (s, m) => S(P(s, 'M-98,170 Q-109,200 -107,238 L-82,243 Q-70,212 -66,184Z'), m, L(P(s, 'M-104,184 L-68,194 M-107,197 L-71,206 M-108,210 L-75,218 M-108,223 L-79,230'), 2));
+const bandShin = (s, m) => S(P(s, 'M-58,344 Q-36,336 -12,344 Q-12,400 -24,446 L-55,446 Q-66,400 -58,344Z'), m, L(P(s, 'M-62,362 Q-36,372 -10,360 M-62,380 Q-36,390 -10,378 M-62,398 Q-38,408 -12,396 M-60,416 Q-38,426 -14,414 M-58,432 Q-38,440 -18,430'), 2));
+const dome = (s, m, big) => S(P(s, 'M-60,112 Q-100,112 -102,142 L-70,156 Q-54,138 -46,126Z'), m) + S(P(s, big ? 'M-28,86 Q-52,44 -94,62 Q-114,90 -102,132 Q-68,136 -40,114Z' : 'M-34,84 Q-58,64 -86,82 Q-98,104 -92,128 Q-64,130 -42,112Z'), m,
+  L(P(s, big ? 'M-40,72 Q-66,92 -70,132 M-58,58 Q-86,84 -90,130 M-34,100 Q-70,78 -106,92 M-46,116 Q-76,102 -106,114' : 'M-46,76 Q-62,96 -64,130 M-66,72 Q-82,96 -82,128 M-38,100 Q-66,86 -96,102'), 1.8, '#e9c99a', .8));
+const chestD = 'M-24,80 Q0,92 24,80 L44,90 Q42,112 51,134 Q48,172 37,198 Q0,212 -37,198 Q-48,172 -51,134 Q-42,112 -44,90Z';
+const shellChest = m => S(chestD, m, bands(94, 212, 15) + L('M0,86 L0,208', 1.6));
+const tassets = (m, low = 268) => both(s => S(P(s, `M-41,200 L-13,204 Q-12,236 -22,${low} Q-46,${low + 4} -64,${low - 14} Q-58,226 -41,200Z`), m, L(P(s, `M-62,222 Q-36,234 -8,226 M-66,238 Q-38,250 -8,242 M-68,254 Q-40,264 -10,256`), 2)));
+const disc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${MAT.disc[1]}" stroke="${INK}" stroke-width="2.6"/><path d="M${x - r * .7},${y + r * .7} A${r},${r} 0 0 1 ${x + r * .7},${y - r * .7} L${x},${y}Z" fill="${MAT.disc[0]}" opacity=".7"/>` + [.82, .6, .38].map(k => `<circle cx="${x}" cy="${y}" r="${r * k}" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".7"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${r * .16}" fill="${MAT.disc[0]}" stroke="${INK}" stroke-width="1.6"/>`;
+const cord = (...d) => d.map(x => L(x, 5, INK, 1) + L(x, 2.6, '#d9c68e', 1)).join('');
+const belt2 = bag => S('M-40,186 Q0,198 40,186 L42,203 Q0,215 -42,203Z', 'rush', L('M-42,195 Q0,207 42,195 M-30,188 L-24,206 M-12,192 L-6,210 M8,192 L14,210 M26,190 L32,206', 1.4)) + (bag ? S('M26,208 L54,204 L60,240 L30,244Z', 'wrap', L('M28,220 Q44,232 57,216', 2)) : '');
+const drape = (o, s) => { const d = P(s, 'M-22,74 Q-60,54 -94,80 Q-112,118 -104,170 L-92,158 L-84,176 L-72,156 L-62,168 L-54,146 Q-48,108 -22,96Z'); return field(o, d, s * -78, 106, 20, L(P(s, 'M-44,72 Q-68,100 -66,162 M-88,84 Q-100,120 -96,164'), 1.8, INK, .5)); };
+
+// ---------- whole knights. k = { o: order, h: helmet, hair, signs: [places], cape } ----------
 const has = (k, p) => (k.signs || ['front']).includes(p);
 const paintShoulder = k => has(k, 'shoulder') ? field(k.o, 'M-34,78 Q-60,58 -88,78 Q-102,98 -96,128 Q-68,132 -42,112Z', -70, 97, 15) : '';
-const head = k => HELMS[k.h] + (has(k, 'crest') ? crest(k.o) : '') + (k.plume ? crest(k.o, 1) : '');
+const head = k => HELMS[k.h] + (has(k, 'crest') ? crest(k.o) : '');
+const base = (k, low) => mane(k.hair) + both(thigh, 'cloth') + both(foot) + (k.shin ? both(bandShin, k.shin) : '') + robe(low);
 const FULL = {
-  A: k => mane(k.hair) + bootLegs('cloth', 'metal') + skirt('linen', quilt) + arms(['linen', 'metal'], ['linen', 'skin'], [1, 0]) + torso('linen', quilt) +
-    breast(has(k, 'chest') && k.o) + (has(k, 'front') ? front(k.o) : '') + belt(1, 1) + shoulderSmall(-1, 'skin') + shoulderBig(1, 'metal', paintShoulder(k)) + (has(k, 'scarf') ? scarf(ORDERS[k.o].a) : collar('skin')) + head(k),
-  B: k => mane(k.hair) + legs('cloth', wraps) + both(boot) + skirt('linen', plates, 318, 60) + arms(['linen', 'skin'], ['linen', 'skin'], [0, 0]) + torso('linen', plates) +
-    (has(k, 'front') ? front(k.o, 340, 18, 280, 20) : '') + belt(0, 0) + both(shoulderSmall, 'skin') + collar('skin') + head(k),
-  C: k => mane(k.hair) + legs('cloth', wraps, 'skin') + both(boot, 'dark') + skirt('pale', folds, 300, 56) + hips('skin') + arms(['pale', 'skin'], ['pale', 'skin'], [0, 0], 'dark') + torso('skin', scales) +
-    belt(1, 0) + (has(k, 'front') ? front(k.o, 318, 16, 268, 18) : '') + both(shoulderSmall, 'metal') + scarf(ORDERS[k.o].a) + head(k),
-  D: k => mane(k.hair) + bootLegs('cloth', 'metal') + split('pale', 372) + arms(['metal', 'metal', 'metal'], ['pale', 'linen'], [1, 0]) + torso('dark', L('M-34,150 L34,150 M-34,166 L34,166 M-34,182 L34,182', 2, '#a8734a')) +
-    S('M-22,82 Q0,96 22,82 L42,90 Q39,112 50,134 Q28,160 0,166 Q-28,160 -50,134 Q-39,112 -42,90Z', 'metal', L('M0,94 L0,164') + (has(k, 'chest') ? sign(k.o, 0, 126, 26) : '')) + (has(k, 'front') ? front(k.o) : '') + belt(0, 1) + shoulderBig(1) + S('M34,82 Q62,150 20,196 L10,192 Q46,140 22,86Z', 'skin') + collar('metal') + head(k),
-  E: k => mane(k.hair) + legs('cloth', greave, 'metal') + both(boot, 'dark') + both(greave) + split(ORDERS[k.o].a, 424, ORDERS[k.o].b) + arms(['pale', 'metal'], ['pale', 'metal'], [0, 0]) + torso(ORDERS[k.o].a, L('M0,90 L0,190', 9, ORDERS[k.o].b, 1)) +
-    belt(1, 1) + both(shoulderBig) + collar('metal') + sign(k.o, 0, 132, 25) + head(k),
-  F: k => mane(k.hair) + bootLegs('cloth', 'metal') + both(greave) + skirt('linen', quilt, 300, 54) + strips(k.o) + arms(['linen', 'metal'], ['linen', 'skin'], [1, 0]) + torso('linen', quilt) +
-    breast() + field(k.o, 'M0,112 L25,128 L22,160 L0,180 L-22,160 L-25,128Z', 0, 146, 20) + front(k.o, 372, 22, 300, 23) + belt(1, 1) + shoulderSmall(-1) + fan(1) + collar() + head(k),
-  recruit: k => mane(k.hair) + legs('cloth', wraps) + both(boot) + skirt('linen', quilt, 318, 58) + arms(['linen', 'skin'], ['linen', 'skin'], [0, 0]) + torso('linen', quilt) +
-    S('M-36,96 L36,96 L38,184 L-38,184Z', 'skin', L('M-38,118 L38,118 M-38,140 L38,140 M-38,162 L38,162', 2.2)) + belt(1, 0) + S('M-84,118 L-56,126 L-60,144 L-90,136Z', ORDERS[k.o].a) + collar('linen') + head(k),
-  bearer: k => mane(k.hair) + legs('cloth', shin, '') + both(boot) + both(greave) + both(cuisse) + both(knee) + skirt('linen', quilt, 292, 55) + hips() + arms(['linen', 'metal', 'metal'], ['linen', 'metal'], [1, 1]) + torso('linen', quilt) +
-    breast() + belt(0, 1) + front(k.o, 330, 18, 276, 20) + shoulderSmall(-1) + shoulderBig(1, 'metal', paintShoulder(k)) + collar() + head(k),
-  leader: k => (k.cape ? cape(ORDERS[k.o].a) : '') + mane(k.hair) + legs('shade', shin, '') + both(greave) + both(cuisse) + both(sabaton) + both(knee) + skirt('shade', '', 262, 48) + hips() + arms(['metal', 'metal', 'metal'], ['metal', 'metal', 'metal'], [1, 1]) +
-    breast(k.o) + S('M-39,186 Q0,198 39,186 L42,206 Q0,218 -42,206Z', 'metal') + front(k.o, 318, 17, 268, 18) + shoulderBig(-1) + shoulderBig(1, 'metal', paintShoulder(k)) + collar() + head(k),
+  A: k => base({ ...k, shin: 'ivory' }) + sword + tassets('brown') + armR('robe', 'metal') + elbow(1) + armL('robe', 'robe') + bandFore(-1, 'ivory') + shellChest('ivory') + (has(k, 'chest') ? sign(k.o, 0, 140, 28) : '') + (has(k, 'front') ? front(k.o) : '') + belt2() +
+    dome(-1, 'brown') + (paintShoulder(k) ? shoulderBig(1, 'metal', paintShoulder(k)) : dome(1, 'brown', 1)) + (has(k, 'scarf') ? scarf(ORDERS[k.o].a) : collar('wrap')) + head(k),
+  B: k => base(k) + both(s => s > 0 ? knee(1, 'old') + greave(1) : '') + sword + armR('robe', 'old') + elbow(1) + armL('robe', 'wrap') + torso('robe') + S(breastD, 'old', L('M0,94 L0,200 M-34,120 L-18,146 M20,166 L36,150', 1.8)) + S('M12,150 L34,146 L32,176 L14,178Z', 'metal', L('M16,154 l0,1 M30,152 l0,1 M17,173 l0,1 M28,172 l0,1', 4), 2) +
+    front(k.o) + belt2(1) + shoulderBig(1) + S(P(-1, 'M-36,84 Q-60,74 -80,92 Q-86,110 -78,128 L-66,122 L-60,130 L-44,112Z'), 'wrap') + collar('wrap') + head(k),
+  C: k => base(k, 312) + sword + armR('robe', 'rush') + armL('robe', 'rush') + both(s => [0, 9, 18].map(i => S(P(s, `M${-99 + i},184 L${-93 + i},186 L${-95 + i * .75},238 L${-101 + i * .75},237Z`), 'metal', '', 1.6)).join('')) + skirt('rush', L([-44, -30, -16, 0, 16, 30, 44].map(x => `M${x * .8},196 L${x * 1.2},290`).join(' '), 1.5), 282, 54) +
+    S(chestD, 'rush', L([-40, -30, -20, -10, 0, 10, 20, 30, 40].map(x => `M${x},80 L${x},212`).join(' '), 1.3)) + [98, 120, 142, 164].map((y, i) => S(`M${-45 - i * 1.5},${y} Q0,${y + 13} ${45 + i * 1.5},${y} L${45 + i},${y + 12} Q0,${y + 25} ${-45 - i},${y + 12}Z`, 'metal', L(`M-36,${y + 8} l0,1 M-18,${y + 11} l0,1 M0,${y + 12} l0,1 M18,${y + 11} l0,1 M36,${y + 8} l0,1`, 4), 2)).join('') +
+    both(s => [212, 232, 252].map(y => S(P(s, `M${-44 - (y - 212) * .25},${y} L-16,${y + 5} L-17,${y + 16} L${-46 - (y - 212) * .25},${y + 11}Z`), 'metal', '', 1.8)).join('')) + front(k.o, 340) + belt2() + both(shoulderSmall, 'metal') + collar('wrap') + head(k),
+  D: k => base(k, 318) + sword + armR('robe', 'wood') + armL('robe', 'wood') + both(s => cord(P(s, 'M-105,196 L-72,204'), P(s, 'M-106,226 L-79,232'))) +
+    [-52, -34, -16, 2, 20, 38].map(x => S(`M${x * .85},196 L${x * .85 + 14},196 L${x * 1.12 + 17},${276 - Math.abs(x + 7) * .4} L${x * 1.12},${276 - Math.abs(x + 7) * .4}Z`, 'wood', '', 2)).join('') + cord('M-56,250 Q0,262 58,250') + torso('robe') +
+    [-46, -31, -16, -1, 14, 29].map(x => S(`M${x},${92 - (15 - Math.abs(x + 8) * .35)} L${x + 14},${92 - (15 - Math.abs(x + 8) * .35)} L${x * .9 + 14},200 L${x * .9},200Z`, 'wood', L(`M${x + 7},96 L${x * .9 + 6},140 M${x + 5},160 L${x * .9 + 6},190`, 1.1), 2)).join('') + cord('M-46,112 Q0,122 44,112', 'M-44,142 Q0,152 42,142', 'M-42,172 Q0,182 40,172') +
+    front(k.o) + belt2(1) + both(s => S(P(s, 'M-60,112 L-98,118 L-98,142 L-66,150Z'), 'wood') + S(P(s, 'M-34,80 L-88,74 L-100,120 L-46,124Z'), 'wood', L(P(s, 'M-36,92 L-94,90 M-40,106 L-98,106'), 1.8)) + cord(P(s, 'M-66,76 L-72,122'))) + collar('metal') + head(k),
+  E: k => base({ ...k, shin: 'black' }) + sword + tassets('black', 262) + armR('robe', 'robe') + bandFore(1, 'black') + armL('robe', 'robe') + bandFore(-1, 'black') + torso('robe') + front(k.o) + belt2() + cord('M-38,92 L-22,112', 'M38,92 L22,112', 'M-40,170 L-26,162', 'M40,170 L26,162') + disc(0, 142, 43) + disc(-72, 104, 33) + disc(72, 104, 33) + collar('wrap') + head(k),
+  recruit: k => base(k, 318) + sword + armR('robe', 'wrap') + armL('robe', 'wrap') + torso('robe') + shellChest('ivory') + belt2(1) + S('M-84,118 L-56,126 L-60,144 L-90,136Z', ORDERS[k.o].a) + collar('wrap') + head(k),
+  bearer: k => base({ ...k, shin: 'ivory' }, 306) + both(knee) + sword + tassets('metal') + armR('robe', 'metal', 'metal') + elbow(1) + armL('robe', 'metal') + elbow(-1) + breast() + front(k.o, 338) + belt2() + dome(-1, 'brown') + (paintShoulder(k) ? shoulderBig(1, 'metal', paintShoulder(k)) : shoulderBig(1)) + collar() + head(k),
+  leader: k => (k.cape ? cape(ORDERS[k.o].a) : '') + mane(k.hair) + both(thigh, 'shade') + both(shin, 'shade') + both(greave) + both(cuisse) + both(sabaton) + both(knee) + skirt('shade', '', 262, 48) + hips() + sword + armR('metal', 'metal', 'metal') + elbow(1) + armL('metal', 'metal', 'metal') + elbow(-1) +
+    breast() + S('M-39,186 Q0,198 39,186 L42,206 Q0,218 -42,206Z', 'metal') + front(k.o, 318, 17, 268, 18) + both(shoulderBig) + both(s => drape(k.o, s)) + collar() + head(k),
 };
 export function knight(kind, k, box = '-150 -80 300 580') {
   k = { o: 'Severast', h: 'visor', hair: '#6b3a22', ...k };
-  return `<svg viewBox="${box}" role="img" aria-label="${k.label || kind}"><ellipse cx="0" cy="484" rx="104" ry="10" fill="#000" opacity=".2"/>${FULL[kind](k)}</svg>`;
+  return `<svg viewBox="${box}" role="img" aria-label="${kind}"><ellipse cx="0" cy="484" rx="104" ry="10" fill="#000" opacity=".2"/>${FULL[kind](k)}</svg>`;
 }
-export const helm = (h, o, c) => `<svg viewBox="-62 -${c ? 74 : 24} 124 ${c ? 180 : 130}" role="img" aria-label="${h}">${mane('#6b3a22')}${collar('skin')}${HELMS[h]}</svg>`;
+export const helm = h => `<svg viewBox="-62 -24 124 130" role="img" aria-label="${h}">${mane('#6b3a22')}${collar('wrap')}${HELMS[h]}</svg>`;
