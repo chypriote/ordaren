@@ -4,6 +4,7 @@
 - `python3 brangelnar.py` writes `brangelnar.html`: the detailed ideas for Brangelnar.
 - `3d/`: Brangelnar Twist in 3D, accepted by Nico. Serve the repository and open `3d/`; `?export` writes the `.glb` file.
 - `python3 dardembra.py` writes `dardembra.html`: the ideas for Dardembra.
+- `3d/dardembra.html`: Dardembra with the Storm star in 3D.
 
 `draw.py` and `parts.py` are the drawing helpers of the school swords (commit e5eef32), unchanged.
 Not for main.

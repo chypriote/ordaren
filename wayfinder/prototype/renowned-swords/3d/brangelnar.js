@@ -23,6 +23,8 @@ function marks() {
   return out;
 }
 
+export const INFO = { name: 'Brangelnar', core: 0xff4a1e, light: 0.035, tip: 1.33 };
+
 export const SPEC = shapeBlade({
   name: 'Sabre',
   right: [[30, 25], [36, 300], [58, 640], [112, 940], [138, 1090], [120, 1190], [60, 1270], [-40, 1330, 1]],

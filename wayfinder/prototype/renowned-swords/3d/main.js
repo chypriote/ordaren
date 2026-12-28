@@ -1,12 +1,12 @@
-// PROTOTYPE, throwaway. Shows Brangelnar; ?export writes its .glb file with the code of the school swords.
+// PROTOTYPE, throwaway. Shows the sword that the page names; ?export writes its .glb file with the code of the school swords.
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { bladeMesh, hilt } from './brangelnar.js';
 
+const { INFO, bladeMesh, hilt } = await import(`./${document.body.dataset.sword}.js`);
 const $ = (s) => document.querySelector(s);
 const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true });
 renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -37,7 +37,7 @@ orbit.maxDistance = 9;
   lamp(0xffe2bc, 1.8, -5, 0, 1.5, 1, 4);
   scene.environment = new T.PMREMGenerator(renderer).fromScene(room, 0.02).texture;
 }
-const coreLight = new T.PointLight(0xff4a1e, 0.035, 0.5, 2);
+const coreLight = new T.PointLight(INFO.core, INFO.light, 0.5, 2);
 coreLight.position.set(0, 0, 0.09);
 
 const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: 4 }));
@@ -66,7 +66,7 @@ const holder = new T.Group();
 holder.add(...made, coreLight);
 scene.add(holder, person);
 
-const BOTTOM = -0.47, TIP = 1.33;
+const BOTTOM = -0.47, TIP = INFO.tip;
 let view = location.hash === '#close' ? 'hilt' : location.hash === '#size' ? 'size' : 'sword';
 function frame() {
   const LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
@@ -110,5 +110,5 @@ resize();
 renderer.setAnimationLoop(() => { orbit.update(); composer.render(); });
 if (location.search === '?export') {
   const { save } = await import('../../../../world/models/swords/export.js');
-  await save(() => made, { brangelnar: { blades: [1] } });
+  await save(() => made, { [document.body.dataset.sword]: { blades: [1] } });
 }
