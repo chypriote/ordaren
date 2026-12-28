@@ -22,7 +22,7 @@ These five are large and strange. Only the palace is almost empty.
 | [Vauquet](vauquet.md) | Palace of Estevar | A huge, grey block between two ridges, with light in one corner | [Estevar](tolls-and-kings.md#estevar-moves-his-power-east) ruled from here. The rulers of today use a few rooms |
 | [Campouvre](campouvre.md) | The army halls and the bridge | A straight line of long stone roofs, with small houses against them. Behind them is a bridge with two floors, and the legs of a giant king stand over it | Estevar built them for his army. Today the halls are markets, banks and places to sleep |
 | [Lirost](lirost.md) | The fortress of Lirovast | High, grey walls that are full to the edge. House roofs fill each yard and lean on each tower | It was the seat of an order that broke 1,000 years ago. The knights left, and the people moved in, because the walls stood there already. The count has the middle part |
-| [Ovarim](ovarim.md) | The dry harbour | Two long stone quays far above the water. The houses stand on them in two rows, and stairs go down to dry salt mud | The coast people built the harbour before the southern sea died. The quays are the only firm ground, so the town stands on them |
+| [Ovarim](ovarim.md) | The dry harbour | Two long stone quays far above the water. The houses stand on them in two rows, and stairs go down to dry salt mud | The coast people built the harbour when Mirova stood higher. The quays are the only firm ground, so the town stands on them |
 | [Selmarc](selmarc.md) | The law court of the Mere | A round hall of old stone at the top of the town, with a ring of doors | All lords of the Mere meet here at the [dark noon](the-dark-noon.md), also those who are at war. Nobody wants to walk in behind an enemy, so each lord has a door |
 
 ## Where two kinds of people meet
@@ -56,7 +56,7 @@ No Olmiri live in a town of the Ondavan. Young ones visit Tagnova to see the wor
 | [Vorbort](vorbort.md) | The store houses | A closed row of high walls without windows, along the road to the gate of Lacaten | Traders built them, so that they pay the toll only once |
 | [Centelay](centelay.md) | The row of wheels | Fifteen wheels below each other on one steep stream | One stream turns them all, and the looms stand beside them |
 | [Lumera](lumera.md) | The lamp mast | A mast of three tree trunks above the roofs, with lamps | The fishers work in the night, and the way home goes over the mud |
-| [Cadorle](cadorle.md) | The kitchen of Orella | One broad house with a huge chimney. Its smoke shows the way in the snow | Orella opened a kitchen here for people who waited at the pass. The family still lives above it |
+| [Cadorle](cadorle.md) | The towers of the pass | Stone towers and forts on the mountain tops above the road | The house of Orella holds the pass from there. In the town, the smoke of its old kitchen shows the way in the snow |
 | [Permol](permol.md) | The town in the quarry | The houses stand on the steps of the oldest quarry, out of the wind | The stone cutters built with what lay there |
 
 ## Castles that the land shaped
