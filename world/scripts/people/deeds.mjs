@@ -6,6 +6,7 @@ import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { poverty } from '../war/prisoners.mjs';
 import { comesOut } from './court.mjs';
+import { wrongs } from './heart.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from './people.mjs';
 import { dies, seatOfTown } from './seats.mjs';
 
@@ -132,8 +133,9 @@ export function killers(food, luck, tell) {
       const killed = own.happens(KILLS);
       const known = own.happens(killed ? CAUGHT_AFTER : CAUGHT_BEFORE) && own.happens(TALKS);
       if (killed) dies(folk, target, 'murder');
+      if (killed && known) wrongs(folk, payer, target);
       if (known) { feel(food, from.name, to.name, KNOWN); obeys(from, -1); }
-      else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to.name, from: from.name, since: folk.year, victim: target.name });
+      else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to.name, from: from.name, since: folk.year, victim: target.name, of: target.id });
       tell({ what: 'a paid murder', land: to.name, other: from.name, who: payer.id, before: target.id, killed, known });
       return;
     }

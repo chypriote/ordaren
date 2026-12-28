@@ -6,8 +6,9 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { anotherFather, court } from './court.mjs';
+import { heart } from './heart.mjs';
 import { rate } from '../shared/lists.mjs';
-import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive, marry, newPerson } from './people.mjs';
+import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive, kin, marry, newPerson } from './people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
 import { grudge } from '../war/target.mjs';
@@ -24,7 +25,7 @@ const FIRST_YEAR = YOUNG / 2;
 export const danger = (years) => (years < 1 ? FIRST_YEAR : years < 5 ? 1 - ((1 - YOUNG) / (1 - FIRST_YEAR)) ** (1 / 4) : years < 20 ? 1 - (1 - CHILD) ** (1 / 15) : Math.min(1, AT_20 * Math.exp(GROWS * (years - 20))));
 
 const FIRST_MARRIAGE = rate('Age at the first marriage'), LAST_CHILD = 42;
-const KEEPS_A_PROMISE = 0.05;
+const KEEPS_A_PROMISE = { love: 0.05, deal: 0.05, peace: 0.5 };
 const MARRIES = 0.2, MARRIES_AGAIN = 0.1;
 // So many of the marriages of a ruling family are with somebody from another family with a seat.
 const WITH_A_FAMILY = 0.45;
@@ -65,13 +66,6 @@ export function fillSeats(folk, luck, tell, mood = () => 5) {
 // Who belongs to a family with a seat, and may marry.
 const single = (folk, one) => isAlive(one) && !one.spouse && !one.sword && !one.is && !one.fled && age(folk, one) >= FIRST_MARRIAGE;
 
-// Also when only a mother knows it: she does not let two children of one father marry.
-const kin = (folk, one, two) => {
-  const parents = ({ id, parents }) => [...parents, ...folk.secrets.filter(({ what, who, real }) => what === 'birth' && who === id && real).map(({ real }) => real)];
-  const [first, second] = [parents(one), parents(two)];
-  return first.some((id) => second.includes(id)) || second.includes(one.id) || first.includes(two.id);
-};
-
 // Rule: people 5.
 function marriages(folk, all, tell, quarrel) {
   const free = Object.values(folk.all).filter((one) => single(folk, one));
@@ -82,7 +76,7 @@ function marriages(folk, all, tell, quarrel) {
     const other = folk.all[one.promised?.to];
     if (other && single(folk, other)) {
       // Both wait for each other.
-      if (!luck.happens(KEEPS_A_PROMISE)) continue;
+      if (!luck.happens(KEEPS_A_PROMISE[one.promised.why])) continue;
       const { why } = one.promised;
       delete one.promised;
       delete other.promised;
@@ -92,6 +86,8 @@ function marriages(folk, all, tell, quarrel) {
       tell({ what: 'a marriage', land: from, other: to, who: one.id, with: other.id, promised: why, hate: quarrel(from, to), peace: calm });
       continue;
     }
+    // The other one is still a child.
+    if (one.promised?.why === 'peace') continue;
     if (!luck.happens((one.widowed ? MARRIES_AGAIN : MARRIES) * less(age(folk, one), TOO_OLD, 12))) continue;
     // A family with an old enemy sometimes gives a child for a peace.
     const fits = free.filter((two) => single(folk, two) && !two.promised && two.woman !== one.woman && two.people === one.people && !(first.has(one.id) && first.has(two.id) && !luck.happens(0.15))
@@ -175,7 +171,7 @@ function forget(folk) {
     down(holder, 2);
     folk.all[holder].parents.forEach((id) => down(id, 2));
   }
-  for (const one of Object.values(folk.all)) if (isAlive(one) && (one.sword || one.is || one.promised)) stays.add(one.id);
+  for (const one of Object.values(folk.all)) if (isAlive(one) && (one.sword || one.is || one.promised || one.grudges?.length)) [one.id, ...(one.grudges ?? []).map(({ who }) => who)].forEach(add);
   for (const id of [...stays]) folk.all[id].parents.forEach(add);
   for (const id of Object.keys(folk.all)) if (!stays.has(id)) delete folk.all[id];
   for (const one of Object.values(folk.all)) if (one.spouse && !folk.all[one.spouse]) one.spouse = null;
@@ -200,6 +196,7 @@ export function aYear(folk, luck, { mood = () => 5, quarrel = grudge } = {}) {
   fillSeats(folk, own('seats'), tell, mood);
   comesBack(folk, own('claims'), tell);
   court(folk, own('court'), tell, { mood, quarrel });
+  heart(folk, own('heart'), tell, quarrel);
   yearlyChoices(folk, own('choices'), tell, mood);
   marriages(folk, own('marriages'), tell, quarrel);
   births(folk, own('births'));

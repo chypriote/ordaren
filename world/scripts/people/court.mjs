@@ -2,6 +2,7 @@
 // The kinds come from the family "Rulers and heirs" in events.md.
 import { placeName, withChance } from '../../../names/names.mjs';
 import { age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { wrongs } from './heart.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies, election, flees, follow, heirs, sit, WEAK_YEARS } from './seats.mjs';
@@ -46,6 +47,7 @@ const reveal = {
   },
   paid(folk, secret, luck, tell) {
     const one = folk.all[secret.who];
+    if (folk.all[secret.of]) wrongs(folk, one, folk.all[secret.of]);
     tell({ what: 'a paid murder comes out', who: one.id, land: secret.land, other: secret.from, victim: secret.victim, years: folk.year - secret.since, quarrel: [secret.land, secret.from, 4], mood: [secret.from, -1] });
   },
   murder(folk, secret, luck, tell) {
@@ -61,6 +63,7 @@ const reveal = {
       }
       return tell({ ...about, falls, next: seat.holder });
     }
+    if (folk.all[secret.of]) wrongs(folk, one, folk.all[secret.of]);
     const seat = byTown(folk, secret.land);
     const falls = seat?.holder === one.id && luck.happens(0.6);
     tell({ ...about, falls, quarrel: secret.blamed && [secret.land, secret.blamed, -2], mood: [secret.land, falls ? 0 : -2] });
@@ -111,7 +114,7 @@ function murders(folk, luck, tell, quarrel) {
     const blamed = enemy && luck.happens(more(enemy[1], AN_ENEMY, 8)) ? enemy[0] : null;
     dies(folk, holder, 'murder');
     change(folk, one, 'loyalty', -1, 'Killed for the seat');
-    folk.secrets.push({ what: 'murder', who: one.id, land: seat.land, since: folk.year, victim: holder.name, blamed });
+    folk.secrets.push({ what: 'murder', who: one.id, land: seat.land, since: folk.year, victim: holder.name, of: holder.id, blamed });
     tell({ what: 'a murder', land: seat.land, title: seat.title, before: holder.id, who: one.id, blamed, quarrel: blamed && [seat.land, blamed, 2] });
     follow(folk, seat, luck, tell);
   }

@@ -57,6 +57,7 @@ Each script decides one thing.
 | --- | --- |
 | `people/generations.mjs` | Who of the people with a name dies, marries and has children, and how life changes them |
 | `people/seats.mjs` | Who takes an empty seat: an heir, a regent, the winner of a duel or an election, or somebody who comes back |
+| `people/heart.mjs` | What people do for love, friendship and hate: lovers of two enemy families, the end of a marriage, friends, promised children, revenge and forgiving |
 | `people/court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people/people.mjs` | Who the people with a name are on the first day, and who a new person is |
 | `people/deeds.mjs` | What a person does beyond family and seat: a peace at Selmarc, a company without pay, a white stone sold in secret, a threat with a secret, and a murder for money |

@@ -79,6 +79,9 @@ test('people 34: a ruler with ambition and without loyalty pays for the murder o
   assert.ok(all.some(({ killed }) => !killed));
   assert.ok(quarrel(known.food, 'Coflens', known.land) >= quarrel(before, 'Coflens', known.land));
   assert.equal(hidden.food.folk.all[hidden.before].why, 'murder');
+  const wronged = ({ food, before: dead }) => Object.values(food.folk.all).filter(({ grudges }) => grudges?.some(({ of }) => of === food.folk.all[dead].name)).length;
+  assert.ok(all.some((event) => event.killed && event.known && wronged(event)));
+  assert.equal(wronged(hidden), 0);
   assert.equal(hidden.food.folk.secrets.filter(({ what }) => what === 'paid').length, 1);
   assert.equal(told(killers, 'a paid murder', (food) => { hate(food); set(food, 'Coflens', { loyalty: 10 }); }).filter(({ other }) => other === 'Coflens').length, 0);
   const later = many.slice(0, 300).flatMap((seed) => { const events = []; court(structuredClone(hidden.food.folk), chance(seed), (event) => event && events.push(event), { mood: () => 5, quarrel: () => 0 }); return events; }).find(({ what }) => what === 'a paid murder comes out');
