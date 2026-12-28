@@ -92,7 +92,7 @@ A lost town at the edge of the crevices, in the north. A whole river falls there
 
 ![The arms of Solvano](../pictures/06-the-places/solvano.webp "right small")
 
-The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. The boats go in under a long roof on stone arches that stand in the lake, and the grain stays dry. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
+The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. A small river ends in the lake beside the city and turns its mills. The boats go in under a long roof on stone arches that stand in the lake, and the grain stays dry. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
 
 ### Durrive
 
