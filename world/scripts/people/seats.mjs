@@ -17,7 +17,7 @@ const MIROVA_SHORE = 'Piassut';
 // Rules: people 6, people 7.
 export function heirs(folk, seat) {
   const found = new Set();
-  const can = (one) => isAlive(one) && !one.fled && !one.sword && one.id !== seat.holder && (seat.how !== 'first daughter' || one.woman);
+  const can = (one) => isAlive(one) && !one.fled && !one.sword && one.is !== 'priest' && one.id !== seat.holder && (seat.how !== 'first daughter' || one.woman);
   const down = (id) => {
     for (const child of childrenOf(folk, id)) {
       if (can(child)) found.add(child);
