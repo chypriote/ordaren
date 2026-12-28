@@ -107,19 +107,19 @@ function fillGrid(){grid=new Int16Array(GW*GH).fill(-1);const best=new Float32Ar
    for(let c=Math.floor((lo-w+PI)/(2*PI)*GW);c<=(lo+w+PI)/(2*PI)*GW;c++){const k=r*GW+(c%GW+GW)%GW,d=sv*sl+cv*cl_*Math.cos((c+.5)/GW*2*PI-PI-lo);if(d>best[k])best[k]=d,grid[k]=i}}}}
 const rgb=n=>rgbs[n]??=(()=>{const g=document.createElement('canvas').getContext('2d');g.fillStyle=arms[n];g.fillRect(0,0,1,1);return g.getImageData(0,0,1,1).data})();
 function held_(cx){const own=owner(),step=3,W=Math.ceil($('lab').clientWidth/step),H=Math.ceil($('lab').clientHeight/step),key=[W,H,A.s,...A.proj(0,0),...A.proj(1.5,.5),JSON.stringify(own)].join();
- if(key!=heldKey){heldKey=key;hc=hc||document.createElement('canvas');hc.width=W;hc.height=H;const g=hc.getContext('2d'),im=g.createImageData(W,H),col=names_.map(n=>rgb(own[n]||n));
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=115}
+ if(key!=heldKey){heldKey=key;hc=hc||document.createElement('canvas');hc.width=W;hc.height=H;const g=hc.getContext('2d'),im=g.createImageData(W,H),col=names_.map(n=>rgb(own[n]||n)),who=names_.map(n=>names_.indexOf(own[n]||n)),at_=new Int16Array(W*H).fill(-1);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=A.un((i+.5)*step,(j+.5)*step);if(!p)continue;const o=grid[Math.min(GH-1,(p[1]+PI/2)/PI*GH|0)*GW+Math.min(GW-1,(p[0]+PI)/(2*PI)*GW|0)];if(o<0)continue;at_[j*W+i]=who[o];const k=(j*W+i)*4,c=col[o];im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=ALPHA}
+  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const q=j*W+i,a=at_[q];if(a>=0&&[at_[q+1],at_[q+W]].some(b=>b>=0&&b!=a))im.data.set([12,16,18,220],q*4)}
   g.putImageData(im,0,0)}
  cx.imageSmoothingEnabled=true;cx.drawImage(hc,0,0,W*step,H*step)}
-const PALETTE=['#e6194b','#3cb44b','#ffe119','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45','#fabed4','#00807a','#dcbeff','#9a6324','#ffffff'];
-function colorLands(){const adj=names_.map(()=>new Set()),join=(i,j)=>{if(i>=0&&j>=0&&i!=j)adj[i].add(j),adj[j].add(i)};
- for(let r=0;r<GH-1;r++)for(let c=0;c<GW;c++){const k=r*GW+c;join(grid[k],grid[k+1]);join(grid[k],grid[k+GW])}
- const at_=names_.map(n=>[PL[n].X,PL[n].Y]),far=at_.map(a=>at_.map(b=>A.km(a,b)));
- names_.forEach((n,i)=>far[i].forEach((d,j)=>d<700&&join(i,j)));
- for(const a of ARMIES)for(const b of ARMIES)join(names_.indexOf(a.town),names_.indexOf(b.town));
- const hex=PALETTE.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),diff=(a,b)=>Math.hypot(2*(hex[a][0]-hex[b][0]),4*(hex[a][1]-hex[b][1]),3*(hex[a][2]-hex[b][2])),col=[];
- for(const i of names_.map((n,i)=>i).sort((a,b)=>adj[b].size-adj[a].size)){let best=0,score=-1;
-  PALETTE.forEach((h,c)=>{let near=1e9,like=1e9;col.forEach((d,j)=>{if(d==c)near=Math.min(near,far[i][j])});for(const j of adj[i])if(col[j]!=null)like=Math.min(like,diff(c,col[j]));const v=Math.min(like,800)*10+Math.min(near,9999)/10;if(v>score)score=v,best=c});col[i]=best}
+const PALETTE=['#e6194b','#4363d8','#ffe119','#f58231','#911eb4','#42d4f4','#f032e6','#ffffff','#fabed4','#7a3b10','#00807a','#6d0019'],ALPHA=170;
+// how a color looks over green ground, in OKLab, where equal distances look equally different
+function seen_(h){const[r,g,b]=[1,3,5].map((k,i)=>{const x=(parseInt(h.slice(k,k+2),16)*ALPHA+[95,105,70][i]*(255-ALPHA))/65025;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}),l=Math.cbrt(.4122*r+.5363*g+.0514*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),t=Math.cbrt(.0883*r+.2817*g+.6299*b);return[.2105*l+.7936*m-.0041*t,1.978*l-2.4286*m+.4506*t,.0259*l+.7828*m-.8087*t]}
+// each town takes the color that is least like the colors around it: the closer a town, the more it counts.
+// Towns that only stand near count too, not only towns whose lands touch
+function colorLands(){const lab=PALETTE.map(seen_),like=lab.map(a=>lab.map(b=>Math.exp(-Math.hypot(...a.map((v,k)=>v-b[k]))/.05))),at_=names_.map(n=>[PL[n].X,PL[n].Y]),pull=at_.map(a=>at_.map(b=>(500/Math.max(300,A.km(a,b)))**4)),col=names_.map(()=>null);
+ for(const a of ARMIES)for(const b of ARMIES){const i=names_.indexOf(a.town),j=names_.indexOf(b.town);if(i>=0&&j>=0)pull[i][j]=Math.max(pull[i][j],1)}
+ for(let pass=0;pass<12;pass++)names_.forEach((n,i)=>{let best=0,low=1e9;PALETTE.forEach((h,c)=>{let v=0;col.forEach((d,j)=>{if(j!=i&&d!=null)v+=like[c][d]*pull[i][j]});if(v<low)low=v,best=c});col[i]=best});
  names_.forEach((n,i)=>arms[n]=PALETTE[col[i]])}
 function under(cx){const t=T(),z=A.s;
  if(on.held)held_(cx);
