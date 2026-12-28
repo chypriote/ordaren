@@ -52,7 +52,7 @@ Grancausse is the great road of the farm valleys. It goes from Benarve past Vauq
 
 Grancausse goes from river to river. So the way is longer than a bird flies, but you find water, bread and a bed. From [Ruvalda](neresol.md#ruvalda) to Zommar there is a second road, along the north rivers. It is a little longer, and it has no inn. If you meet a cart there, do not ask what is in it.
 
-You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort).
+You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort). Another one goes from Donselva along the lakes to Nova Shon.
 
 On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 
