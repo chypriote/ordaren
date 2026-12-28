@@ -5,7 +5,7 @@ It answers one question of [issue 199](https://github.com/chypriote/ordaren/issu
 Start it with `python3 -m http.server` in this folder and open the page.
 
 - `data.js`: the shapes of the approved drawings. `drawings/export3d.py` writes it from `drawings/parts.py`.
-- `sword.js`: the blades, the hilts and the stone. The wood and metal hilts are built by hand.
+- `sword.js`: the blades, the hilts and the stone. The wood hilts, the metal hilts and the fountain are built by hand.
 - `main.js`: materials, light, views and buttons.
 
 The sizes are those of the approved drawings (1.6 to 1.7 m long). Each design still needs the checks of the knights, so that no blade goes through the armor.

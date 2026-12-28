@@ -111,7 +111,9 @@ const MATS = {
   fire: { main: gold, gold, glow: new T.MeshStandardMaterial({ color: 0xf4cf74, emissive: 0xc8701a, emissiveIntensity: 0.55, roughness: 0.35, metalness: 0.4 }),
     ember: new T.MeshPhysicalMaterial({ color: 0x9a2412, roughness: 0.25, clearcoat: 1 }), ...grips(0x551f14, 0x8a3c26) },
   earth: { main: rock(0xa4957a), dark: rock(0x6b5a44), carve, ...grips(0x4a3626, 0x6e5640) },
-  metal: { bright: silver, carve, ...grips(0x221f2a, 0x46414f) },
+  metal: { bright: silver, ...grips(0x221f2a, 0x46414f),
+    dark: new T.MeshStandardMaterial({ color: 0x6d6b7c, metalness: 1, roughness: 0.42, side: T.DoubleSide, flatShading: true }),
+    vein: new T.MeshStandardMaterial({ color: 0x5b3aa6, metalness: 0.6, roughness: 0.22 }) },
   water: { main: sea, carve, shell: new T.MeshPhysicalMaterial({ color: 0xc9dde0, roughness: 0.28, metalness: 0.55, clearcoat: 1, side: T.DoubleSide }),
     pearl: new T.MeshPhysicalMaterial({ color: 0xeef1ee, roughness: 0.18, clearcoat: 1, iridescence: 1 }), ...grips(0x1d3644, 0x34586a) },
 };

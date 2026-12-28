@@ -314,21 +314,13 @@ function bar(points) {
   return { g: facets(pos), points, sides };
 }
 
-// The lightning of the drawings, cut into both faces of a bar.
-function lightning({ points, sides }) {
-  const path = [];
-  let turn = 1;
-  for (let i = 0; i + 1 < points.length; i++) for (let k = 0; k < 4; k++) {
-    const at = (j, t) => points[i][j] + (points[i + 1][j] - points[i][j]) * t;
-    const [nx, ny] = sides[k < 2 ? i : i + 1], t = k / 4, s = (turn = -turn) * 0.3;
-    path.push([at(0, t) + nx * at(2, t) * s, at(1, t) + ny * at(2, t) * s, at(3, t) * 0.7 + 0.8]);
-    path.push([at(0, t + 0.125), at(1, t + 0.125), at(3, t + 0.125) + 0.8]); // over the ridge
-  }
-  return [-1, 1].flatMap((face) => path.slice(1).map((p, i) => {
-    const a = V(path[i][0], path[i][1], face * path[i][2]), b = V(p[0], p[1], face * p[2]);
-    return new T.TubeGeometry(new T.LineCurve3(a, b), 1, 1.7 * MM, 5);
-  }));
-}
+// A straight rod along a line of [x, y, z] points.
+const rods = (line, r) => line.slice(1).map((p, i) => new T.TubeGeometry(new T.LineCurve3(V(...line[i]), V(...p)), 1, r * MM, 6));
+
+// The mark of metal on the arms of a hilt. MARK: 'plain', 'edges' (dark steel, bright edges) or 'vein' (a violet seam).
+const MARK = 'plain';
+const ridges = ({ points }) => [1, -1].map((f) => points.map(([x, y, , d]) => [x, y, f * (d + 0.6)]));
+const rims = ({ points, sides }) => [1, -1].map((f) => points.map(([x, y, w], i) => [x + f * sides[i][0] * w, y + f * sides[i][1] * w, 0]));
 
 // A cut block, like a gem: the outline at the middle, a smaller flat face in front and behind.
 function block(outline, depth, inset = 0.6) {
@@ -347,45 +339,57 @@ function block(outline, depth, inset = 0.6) {
 // A pommel of four faces, turned around the middle line. [radius, height] from the low end up.
 const prism = (profile) => new T.LatheGeometry(profile.map(([r, y]) => new T.Vector2(r * MM, y * MM)), 4).toNonIndexed();
 
-const metalHilt = (bright, lines) => ({ parts: { bright, carve: lines, ...renamed(grip(-28, 320, 17)) }, stone: { x: 0, y: 0, z: 0.033 } });
-const renamed = ({ leather, cord }) => ({ leather, cord });
+// solid: the bright blocks and the pommel. arms: [bar, sweep] pairs.
+function metalHilt(solid, arms) {
+  const parts = { bright: [...solid], dark: [], vein: [] };
+  for (const [b, k = 0] of arms) {
+    const put = (name, list) => parts[name].push(...list.map((g) => (k ? sweep(g, k) : g)));
+    put(MARK === 'edges' ? 'dark' : 'bright', [b.g]);
+    if (MARK === 'edges') put('bright', rims(b).flatMap((l) => rods(l, 1.4)));
+    if (MARK === 'vein') put('vein', ridges(b).flatMap((l) => rods(l, 3.6)));
+  }
+  const { leather, cord } = grip(-28, 320, 17);
+  return { parts: { ...parts, leather, cord }, stone: { x: 0, y: 0, z: 0.033 } };
+}
 
 function strike() {
-  const bright = [block([[0, 48], [36, 0], [0, -48], [-36, 0]], 30)], lines = [];
-  for (const s of [-1, 1]) {
-    const arm = [[0, 0, 24, 24], [58, 29, 22, 23], [72, -20, 19, 20], [132, 22, 16, 17], [144, -15, 13, 14], [200, 34, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d]);
-    const b = bar(arm);
-    bright.push(sweep(b.g, s * 0.3));
-    lines.push(...lightning(b).map((g) => sweep(g, s * 0.3)));
-  }
-  bright.push(prism([[0, -446], [34, -370], [13, -326], [0, -322]]));
-  return metalHilt(bright, lines);
+  const arms = [-1, 1].map((s) => [bar([[0, 0, 24, 24], [58, 29, 22, 23], [72, -20, 19, 20], [132, 22, 16, 17], [144, -15, 13, 14], [200, 34, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d])), s * 0.3]);
+  return metalHilt([block([[0, 48], [36, 0], [0, -48], [-36, 0]], 30), prism([[0, -446], [34, -370], [13, -326], [0, -322]])], arms);
 }
 
 function mirrorCross() {
-  const bright = [block([[0, 62], [42, 0], [0, -46], [-42, 0]], 30)], lines = [];
-  for (const s of [-1, 1]) {
-    const b = bar([[20, 0, 20, 24], [110, 0, 16, 19], [170, 0, 13, 15], [197, 0, 31, 24], [264, 0, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d]));
-    bright.push(b.g);
-    lines.push(...lightning(b));
-  }
-  bright.push(prism([[0, -468], [31, -364], [13, -328], [0, -322]]));
-  return metalHilt(bright, lines);
+  const arms = [-1, 1].map((s) => [bar([[20, 0, 20, 24], [110, 0, 16, 19], [170, 0, 13, 15], [197, 0, 31, 24], [264, 0, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d]))]);
+  return metalHilt([block([[0, 62], [42, 0], [0, -46], [-42, 0]], 30), prism([[0, -468], [31, -364], [13, -328], [0, -322]])], arms);
 }
 
 function fins() {
-  const bright = [block([[0, 50], [36, 2], [0, -50], [-36, 2]], 30)], lines = [];
+  const arms = [];
   for (const s of [-1, 1]) {
     // a horn that leaves the stone, turns down beside the hand and ends in a point
     const spine = segments([[14, 0], [96, 8], [158, -46], [160, -128], [134, -196], [92, -262]], false).flat().filter((_, i) => i % 5 === 0);
     const last = spine.length - 1;
-    const horn = bar(spine.map(([x, y], i) => { const k = 1 - (i / last) ** 2.2; return [x * s, y, 32 * k + 0.5, 24 * k + 0.5]; }));
-    const spur = bar([[100, 12, 20, 18], [150, 62, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d]));
-    bright.push(sweep(horn.g, s * 0.28), sweep(spur.g, s * 0.28));
-    lines.push(...lightning(bar(spine.filter((_, i) => i % 4 === 0 && i < last - 2).map(([x, y]) => { const k = 0.9; return [x * s, y, 30 * k, 24 * k]; }))).map((g) => sweep(g, s * 0.28)));
+    arms.push([bar(spine.map(([x, y], i) => { const k = 1 - (i / last) ** 2.2; return [x * s, y, 32 * k + 0.5, 24 * k + 0.5]; })), s * 0.28]);
+    arms.push([bar([[100, 12, 20, 18], [150, 62, 0.5, 0.5]].map(([x, y, w, d]) => [x * s, y, w, d])), s * 0.28]);
   }
-  bright.push(prism([[0, -440], [18, -376], [40, -330], [14, -340], [0, -334]]));
-  return metalHilt(bright, lines);
+  return metalHilt([block([[0, 50], [36, 2], [0, -50], [-36, 2]], 30), prism([[0, -440], [18, -376], [40, -330], [14, -340], [0, -334]])], arms);
+}
+
+// ---------- water: a fountain with jets on several sides ----------
+function fountain() {
+  const main = [...collar(40)];
+  // a jet of [distance from the grip line, height] points, turned around the grip line
+  const jet = (pts, width, [x, y, r], turn) => {
+    const a = (turn * Math.PI) / 180, at = (d, h) => V(d * Math.cos(a), h, d * Math.sin(a));
+    main.push(tube(pts.map((p) => at(...p)), (t) => width * 0.82 * (1 - 0.45 * t) * MM, { seg: 60, round: 14 }));
+    main.push(drop(r, 1.7 * r).translate(...at(x, y).toArray()));
+  };
+  // the drop points up: [radius, height] around its own middle
+  const drop = (r, tip) => new T.LatheGeometry([[0, -r], [0.7 * r, -0.72 * r], [r, 0], [0.6 * r, 0.8 * r], [0, tip]].map(([d, h]) => new T.Vector2(d * MM, h * MM)), 20);
+  for (const turn of [0, 180]) jet([[12, -2], [92, 6], [162, -10], [196, -60], [194, -110]], 17, [192, -140, 12], turn);
+  for (const turn of [40, 140, 220, 320]) jet([[10, 4], [58, 64], [112, 74], [152, 36], [158, -20]], 17, [160, -48, 11], turn);
+  for (const turn of [72, 108, 252, 288]) jet([[8, 8], [30, 112], [66, 152], [104, 134], [116, 88]], 14, [119, 60, 9], turn);
+  main.push(drop(32, 62).translate(0, -374 * MM, 0));
+  return { parts: { main, ...grip(-28, 290, 16) }, stone: { x: 0, y: 0, z: 0.033 } };
 }
 
 // ---------- hilts from the drawn shapes ----------
@@ -481,8 +485,10 @@ const METAL_HILTS = [['Strike', strike], ['Mirror cross', mirrorCross], ['Fins',
 const WOOD_HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leaves]].map(([name, make]) => ({ name, build: () => ({ parts: { ...make(), ...grip() }, stone: { x: 0, y: 0, z: 0.033 } }) }));
 
 const HAND_BUILT = { wood: WOOD_HILTS, metal: METAL_HILTS };
+// hand-built hilts that follow the drawn ones
+const MORE_HILTS = { water: [{ name: 'Fountain', build: fountain }] };
 
 export const SCHOOLS = Object.fromEntries(Object.entries(DATA).map(([school, { blades, hilts }]) => [school, {
   blades: blades.map(shapeBlade),
-  hilts: HAND_BUILT[school] ?? hilts.map(({ name, ops }) => ({ name, build: () => drawn(school, ops) })),
+  hilts: HAND_BUILT[school] ?? [...hilts.map(({ name, ops }) => ({ name, build: () => drawn(school, ops) })), ...(MORE_HILTS[school] ?? [])],
 }]));
