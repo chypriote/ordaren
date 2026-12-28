@@ -8,18 +8,42 @@ import { run } from './run.mjs';
 const [seed = 2, first = 172] = process.argv.slice(2).map(Number), zero = first * HALF;
 const { ROADS: LINES } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { ROADS };`)();
 const far = ([a, b], [c, d]) => kilometers({ longitude: a, latitude: b }, { longitude: c, latitude: d });
-const near = (line, name) => line.reduce((best, p, i) => { const km = far(p, [PLACE[name].x, PLACE[name].y]); return km < best.km ? { km, i } : best; }, { km: 1e9, i: 0 });
-// The way on the map: along the drawn roads where one joins two stops, and straight elsewhere.
-function line(stops) {
-  return stops.slice(1).flatMap((to, i) => {
-    const from = stops[i];
-    const best = LINES.map(({ p }) => ({ p, a: near(p, from), b: near(p, to) })).filter(({ a, b }) => a.km < 30 && b.km < 30).sort((x, y) => Math.abs(x.a.i - x.b.i) - Math.abs(y.a.i - y.b.i))[0];
-    if (!best) return [[PLACE[from].x, PLACE[from].y], [PLACE[to].x, PLACE[to].y]];
-    const cut = best.p.slice(Math.min(best.a.i, best.b.i), Math.max(best.a.i, best.b.i) + 1);
-    return best.a.i > best.b.i ? cut.reverse() : cut;
-  }).filter((p, i, all) => i % 4 === 0 || i === all.length - 1).map(([x, y]) => [+x.toFixed(2), +y.toFixed(2)]);
+const near = (line, [x, y]) => line.reduce((best, p, i) => { const km = far(p, [x, y]); return km < best.km ? { km, i } : best; }, { km: 1e9, i: 0 });
+// All points of the drawn roads as one net. Roads join where two points lie near each other, so a way follows the roads also through a fork.
+const net = LINES.filter(({ k }) => k !== 's').flatMap(({ p }, road) => p.map((at, i) => ({ at, road, i, to: [] })));
+const cells = Map.groupBy(net, ({ at: [x, y] }) => `${Math.floor(x)} ${Math.floor(y)}`);
+net.forEach((one, n) => {
+  one.n = n;
+  if (net[n + 1]?.road === one.road) { const km = far(one.at, net[n + 1].at); one.to.push([n + 1, km]); net[n + 1].to.push([n, km]); }
+});
+for (const one of net) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const two of cells.get(`${Math.floor(one.at[0]) + dx} ${Math.floor(one.at[1]) + dy}`) ?? []) if (two.road !== one.road) { const km = far(one.at, two.at); if (km < 25) one.to.push([two.n, km + 1]); }
+const known = new Map();
+function walk(from, to) {
+  if (known.has(`${from} ${to}`)) return known.get(`${from} ${to}`);
+  const ends = [from, to].map((name) => [PLACE[name].x, PLACE[name].y]), [start, goal] = ends.map((at) => near(net.map((one) => one.at), at).i);
+  const best = new Map([[start, 0]]), before = new Map(), heap = [[0, start]];
+  const push = (item) => { let i = heap.push(item) - 1; while (i && heap[(i - 1) >> 1][0] > heap[i][0]) { const up = (i - 1) >> 1; [heap[i], heap[up]] = [heap[up], heap[i]]; i = up; } };
+  const pop = () => { const top = heap[0], end = heap.pop(); if (heap.length) { heap[0] = end; let i = 0; for (;;) { let small = i; for (const k of [2 * i + 1, 2 * i + 2]) if (k < heap.length && heap[k][0] < heap[small][0]) small = k; if (small === i) break; [heap[i], heap[small]] = [heap[small], heap[i]]; i = small; } } return top; };
+  while (heap.length) {
+    const [km, here] = pop();
+    if (here === goal) break;
+    if (km > best.get(here)) continue;
+    for (const [next, more] of net[here].to) if (km + more < (best.get(next) ?? 1e9)) { best.set(next, km + more); before.set(next, here); push([km + more, next]); }
+  }
+  const line = [];
+  if (best.has(goal)) for (let at = goal; at !== undefined; at = before.get(at)) line.unshift(net[at].at);
+  const found = [ends[0], ...line, ends[1]];
+  known.set(`${from} ${to}`, found);
+  return found;
 }
-const roads = ROADS.map((road) => ({ ...road, kms: road.stops.map((stop, i) => (i ? way(road.stops[i - 1], stop).km : 0)).reduce((all, km) => [...all, (all.at(-1) ?? 0) + km], []), line: line(road.stops) }));
+const thin = (line) => line.filter((p, i, all) => i % 4 === 0 || i === all.length - 1).map(([x, y]) => [+x.toFixed(2), +y.toFixed(2)]);
+const line = (stops) => thin(stops.slice(1).flatMap((to, i) => walk(stops[i], to)));
+// A road of the list keeps its own line when the globe draws it from one end to the other.
+const own = ({ from, to, stops }) => {
+  const drawn = LINES.find(({ a, b, v, p }) => p.length > 10 && ((a === from && b === to) || (a === to && b === from)) && stops.slice(1, -1).every((stop) => v.includes(stop)) && [from, to].every((name) => near(p, [PLACE[name].x, PLACE[name].y]).km < 40));
+  return drawn ? thin(drawn.a === from ? drawn.p : [...drawn.p].reverse()) : line(stops);
+};
+const roads = ROADS.map((road) => ({ ...road, kms: road.stops.map((stop, i) => (i ? way(road.stops[i - 1], stop).km : 0)).reduce((all, km) => [...all, (all.at(-1) ?? 0) + km], []), line: own(road) }));
 const small = {
   raid: (e) => TOLD.raid(e), attack: (e) => TOLD.attack(e), rising: (e) => TOLD.rising(e),
   hunger: (e) => `${e.land} has too little grain until the next harvest. About ${Math.max(10, Math.round(e.dead / 10) * 10).toLocaleString('en')} people die. Why: ${e.why}.`,

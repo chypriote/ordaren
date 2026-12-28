@@ -59,38 +59,70 @@ const ARMIES = {
   'brigands attack a town': (e) => [e.place, e.land], 'brigands rob villages': (e) => [e.place, e.land], 'an order hunts brigands': (e) => [e.land, e.place], 'an order bends the knee': (e) => [e.other, e.place],
   'a war between brothers': (e) => [e.land, e.place], 'an order burns a school': (e) => [e.land, e.other],
 };
+const OF = { 'the others unite': (e) => `Army against ${e.land}`, 'the lords unite': () => 'Army of the lords', 'brigands attack a town': (e) => `Brigands of ${e.place}`, 'brigands rob villages': (e) => `Brigands of ${e.place}` };
 const people = (e) => Object.entries(e).filter(([key]) => ['who', 'before', 'loser', 'regent', 'child', 'with', 'holds', 'heir', 'real', 'behind', 'next'].includes(key)).map(([, id]) => id).filter((id) => /^\d+$/.test(id ?? ''));
 const REACH = (title = '') => (title.startsWith('duke') ? 600 : title.startsWith('count') ? 300 : 150);
 const size = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
 
 // Each builder gives the steps of one event, from the hour when it can start.
+// An army leaves its home so that it comes near the enemy late in the day. It sets its camp, sleeps, and fights at the next dawn.
+// In one of five cases, they meet by surprise in the morning and fight at once.
+const LATE = [72, 84], EARLY = [2, 30], SURPRISE = 0.2;
+const inTheLight = (at) => { const hour = at % LONG, rest = RESTS.find(([from, to]) => hour >= from && hour < to); return rest ? at - hour + rest[1] : at; };
+function comesNear(ready, far, [low, high] = LATE) {
+  let leaves = inTheLight(ready), there = arrives(leaves, far, ARMY);
+  while (there % LONG < low || there % LONG >= high) { leaves = inTheLight(leaves + 2); there = arrives(leaves, far, ARMY); }
+  return [leaves, there];
+}
+const dawn = (at) => Math.ceil(at / LONG) * LONG;
+const battleDay = (there) => (there % LONG < LATE[0] ? there + 1 : dawn(there));
+const meetsAt = (luck) => (luck.happens(SURPRISE) ? EARLY : LATE);
+
 function attack(e, from, seats, luck) {
   const [home, other] = [place(e.who), place(e.land)];
   const steps = [];
   const add = (start, end, text, more = {}) => { steps.push({ start: Math.round(start), end: Math.round(end), text, ...more }); return Math.round(end); };
-  const gathers = REACH(seats[e.who]);
-  let at = add(from, from + gathers / ON_FOOT * 24, `The fighters of the villages walk to ${home}.`, { place: home });
   const first = e.fights, field = first.how === 'field';
   const side = (fight, name) => fight?.sides.find((one) => one.name === name);
   const came = side(first.fight, e.who)?.came ?? side(first.then?.fight, e.who)?.came;
-  const leader = e.leaders[e.who]?.name;
-  const march = (start, way, to, part, came2 = came) => { const leaves = nextMorning(start); return add(leaves, arrives(leaves, way, ARMY), `${came2 ? `${came2.toLocaleString('en')} fighters` : 'The army'} with ${leader ?? 'the council'} march${came2 ? '' : 'es'} from ${part ? 'the field' : home} to ${to}.`, { from: home, to: other, part: part ?? [0, field ? 0.5 : 1], army: came2 ?? 1500 }); };
-  const fight = (start, one, where) => {
-    if (one.duel) { const begins = nextMorning(start) + 2; start = add(begins, begins + 1, `Two people decide it: ${one.duel.called.join(' against ').replace(/,$/, '')}. ${one.duel.fight.loser} ${one.duel.fight.end}.${one.duel.kept ? '' : ' But the loser breaks the promise.'}`, { place: other, fight: 1 }); }
-    if (one.camp) start = add(nextMorning(start), nextMorning(start) + one.camp.days * 24, `The army camps around ${e.land} for ${one.camp.days} days. ${{ hunger: 'There is no food left, and the town opens.', traitor: 'Somebody opens a gate at night.', harvest: 'Then the farmers go home for the harvest.', 'too few': 'Then too few people are left, and they go.' }[one.camp.how]}`, { place: other, closed: other, fight: 1 });
-    if (one.fight) { const begins = nextMorning(start) + 3; start = add(begins, begins + one.fight.hours, `${where} ${one.fight.winner} wins after ${one.fight.hours} hours. ${one.fight.sides.reduce((all, { dead }) => all + dead, 0).toLocaleString('en')} people die.${one.fight.turns.length ? ` ${one.fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}`).join('. ')}.` : ''}`, { place: field && one === first ? null : other, between: field && one === first ? [home, other] : null, fight: 1 }); }
-    return start;
+  const led = (name) => (e.leaders[name] ? ` with ${e.leaders[name].name}` : '');
+  const many = (n) => (n ? `${n.toLocaleString('en')} fighters` : 'The fighters');
+  const both = `${e.who} and ${e.land}`;
+  const ready = add(from, from + REACH(seats[e.who]) / ON_FOOT * 24, `The fighters of the villages walk to ${home}.`, { place: home });
+
+  // The fights themselves: "where" is the place on the map.
+  const fight = (there, one, where, name, how) => {
+    let at = there;
+    if (one.camp) return add(at, at + one.camp.days * 24, `The army of ${e.who} camps around ${e.land} for ${one.camp.days} days. ${{ hunger: 'There is no food left, and the town opens.', traitor: 'Somebody opens a gate at night.', harvest: 'Then the farmers go home for the harvest.', 'too few': 'Then too few people are left, and they go.' }[one.camp.how]}`, { place: other, closed: other, fight: 1, label: `Siege of ${e.land}` });
+    const begins = battleDay(at);
+    if (begins > at + 1) add(at, begins, how === 'field' ? 'The two armies camp in sight of each other.' : `The army of ${e.who} camps in sight of ${e.land}.`, { ...where, camp: 1, label: how === 'field' ? `Camps of ${both}` : `Camp of ${e.who}` });
+    const surprise = begins > at + 1 ? '' : 'Nobody expected the others so near. ';
+    at = begins;
+    if (one.duel) at = add(at, at + 1, `${surprise}Two people decide it: ${one.duel.called.join(' against ').replace(/,$/, '')}. ${one.duel.fight.loser} ${one.duel.fight.end}.${one.duel.kept ? '' : ' But the loser breaks the promise.'}`, { ...where, fight: 1, label: `Duel for ${e.land}` });
+    if (one.fight) at = add(at, at + one.fight.hours, `${one.duel ? '' : surprise}${how === 'field' ? 'They meet on open land.' : 'They storm the walls.'} ${one.fight.winner} wins after ${one.fight.hours} hours. ${one.fight.sides.reduce((all, { dead }) => all + dead, 0).toLocaleString('en')} people die.${one.fight.turns.length ? ` ${one.fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}`).join('. ')}.` : ''}`, { ...where, fight: 1, label: name });
+    return at;
   };
-  const gathered = at;
-  at = march(at, e.km, field ? 'the villages between the two' : e.land);
-  const meets = (start, end, back, n) => steps.push({ start, end, from: other, to: home, part: back ? [0.5, 0] : [0, 0.5], army: n, text: back ? `The people of ${e.land} walk home.` : `${n.toLocaleString('en')} fighters of ${e.land}${e.leaders[e.land] ? ` with ${e.leaders[e.land].name}` : ''} march against them.` });
-  if (field) meets(nextMorning(gathered), at, false, side(first.fight, e.land)?.came ?? 1500);
-  at = fight(at, first, field ? 'They meet on open land.' : 'They storm the walls.');
-  let far = e.km;
-  if (field && first.fight) { const leaves = nextMorning(at); meets(leaves, arrives(leaves, e.km, ARMY), true, size(side(first.fight, e.land).left)); }
-  if (first.then && first.then.how !== 'stays at home') { const left = side(first.fight, e.who)?.left; at = march(at, e.km, e.land, [0.5, 1], left && size(left)); at = fight(at, first.then, 'They storm the walls.'); far = 2 * e.km; }
-  const leaves = nextMorning(at);
-  add(leaves, arrives(leaves, far, ARMY), `The people of ${e.who} walk home${e.town ? `. Guards stay in ${e.land}` : ''}.`, { from: other, to: home, part: [far > e.km || !field ? 0 : 0.5, 1], army: Math.round((came ?? 1500) * 0.7) });
+  // The beaten army leaves at once. The winner buries the dead and leaves on the next morning.
+  const walksHome = (name, over, part, to, n, more = '') => {
+    const leaves = winner && winner !== name ? inTheLight(over) : nextMorning(over), way = to === home ? [other, home] : [home, other];
+    if (winner === name && leaves > over) add(over, leaves, `The army of ${name} stays and buries the dead.`, { ...(part ? { between: [home, other] } : { place: other }), camp: 1, label: `Camp of ${name}` });
+    add(leaves, arrives(leaves, e.km * (part ? 1 : 2), ARMY), `The people of ${name} ${winner && winner !== name ? 'leave the field and ' : ''}walk home.${more}`, { from: way[0], to: way[1], part: part ? [0.5, 1] : [0, 1], army: n, of: `Army of ${name}`, going: 'going home' });
+  };
+  let winner = null;
+  const [leaves, there] = comesNear(ready, e.km, meetsAt(luck));
+  add(leaves, there, `${many(came)} of ${e.who}${led(e.who)} march against ${e.land}.`, { from: home, to: other, part: [0, field ? 0.5 : 1], army: came ?? 1500, of: `Army of ${e.who}`, going: field ? `going to meet ${e.land}` : `going to ${e.land}` });
+  if (field) { const n = side(first.fight, e.land)?.came; add(leaves, there, `${many(n)} of ${e.land}${led(e.land)} march against them.`, { from: other, to: home, part: [0, 0.5], army: n ?? 1500, of: `Army of ${e.land}`, going: `going to meet ${e.who}` }); }
+  let over = fight(there, first, field ? { between: [home, other] } : { place: other }, field ? `Battle of ${both}` : `Attack on ${e.land}`, field ? 'field' : 'walls');
+  winner = first.fight?.winner ?? null;
+  if (field) walksHome(e.land, over, true, other, first.fight ? size(side(first.fight, e.land).left) : 1500);
+  let whole = !field;
+  if (first.then && first.then.how !== 'stays at home') {
+    const left = side(first.fight, e.who)?.left, [goes, near] = comesNear(over, e.km);
+    add(goes, near, `${many(left && size(left))} of ${e.who}${led(e.who)} go on to ${e.land}.`, { from: home, to: other, part: [0.5, 1], army: left ? size(left) : 1500, of: `Army of ${e.who}`, going: `going to ${e.land}` });
+    over = fight(near, first.then, { place: other }, `Attack on ${e.land}`, 'walls');
+    winner = first.then.fight?.winner ?? null; whole = true;
+  }
+  walksHome(e.who, over, !whole, home, Math.round((came ?? 1500) * 0.7), e.town ? ` Guards stay in ${e.land}.` : '');
   return steps;
 }
 
@@ -130,8 +162,10 @@ function build(e, from, seats, luck) {
     const [who, to] = ARMIES[e.what](e).map((name) => name && place(name));
     if (who === to) return single(at, 6);
     if (!who || !to) return single(at, 6);
-    const far = km(who, to), leaves = nextMorning(at), there = arrives(leaves, far, ARMY), begins = nextMorning(there) + 3, over = begins + 6, back = nextMorning(over);
-    return [{ start: leaves, end: there, from: who, to, army: 500, text: `They march from ${who} to ${to}.` }, { start: begins, end: over, place: to, fight: 1, text: `The fight at ${to}.` }, { start: back, end: arrives(back, far, ARMY), from: to, to: who, army: 400, text: 'They walk home.' }];
+    const far = km(who, to), [leaves, there] = comesNear(at, far, meetsAt(luck)), begins = battleDay(there), over = begins + 6, back = nextMorning(over);
+    const of = OF[e.what]?.(e) ?? `Army of ${/^(an order bends|brigands)/.test(e.what) ? e.other ?? e.place : e.land}`, last = to === place(e.other) || to === place(e.land) || to === e.place ? to : `the road at ${to}`;
+    const camp = begins > there + 1 ? [{ start: there, end: begins, place: to, camp: 1, label: `Camp near ${to}`, text: `They camp in sight of ${last}.` }] : [];
+    return [{ start: leaves, end: there, from: who, to, army: 500, of, going: `going to ${to}`, text: `The ${of.replace(/^./, (l) => l.toLowerCase())} marches from ${who} to ${last}.` }, ...camp, { start: begins, end: over, place: to, fight: 1, label: `Fight at ${to}`, text: `The fight at ${to}.` }, { start: back, end: arrives(back, far, ARMY), from: to, to: who, army: 400, of, going: 'going home', text: `The ${of.replace(/^./, (l) => l.toLowerCase())} walks home.` }];
   }
   if (e.before && /follow|choose|family ends|names|best fighter|heirs|council takes/.test(e.what)) {
     const seat = nextMorning(at + LONG * Math.floor(luck.near(1, 4))) + 5;

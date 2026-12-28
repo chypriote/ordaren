@@ -52,7 +52,8 @@ const RESTS=[[40,48],[84,96]],GO=[[0,40],[48,84]],HOURS=76,rests=h=>RESTS.some((
 const walked=(from,to,rate)=>{let h=0;for(let d=Math.floor(from/L);d<=Math.floor(to/L);d++)for(const[a,b]of GO)h+=Math.max(0,Math.min(to,d*L+b)-Math.max(from,d*L+a));return h*rate*4/HOURS};
 const arrive=(start,km,rate)=>{let left=km,at=start,v=rate*4/HOURS;while(left>.01){const h=at%L,[r,w]=RESTS.find(x=>h<x[1]);if(h>=r){at+=w-h;continue}const g=Math.min(left,(r-h)*v);left-=g;at+=g/v}return Math.round(at)};
 for(const r of D.roads){r.back=[...r.line].reverse()}
-const lens=new Map();const along=(line,f)=>{let l=lens.get(line);if(!l){l=[0];for(let i=1;i<line.length;i++)l.push(l[i-1]+Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]));lens.set(line,l)}const x=Math.max(0,Math.min(1,f))*l.at(-1);let i=1;while(i<l.length-1&&l[i]<x)i++;const k=(x-l[i-1])/((l[i]-l[i-1])||1),a=line[i-1],b=line[i]||a;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+// A road over the edge of the map goes on at the other edge.
+const turn=x=>x>180?x-360:x<-180?x+360:x,lens=new Map();const along=(line,f)=>{let l=lens.get(line);if(!l){l=[0];for(let i=1;i<line.length;i++)l.push(l[i-1]+Math.hypot(turn(line[i][0]-line[i-1][0]),line[i][1]-line[i-1][1]));lens.set(line,l)}const x=Math.max(0,Math.min(1,f))*l.at(-1);let i=1;while(i<l.length-1&&l[i]<x)i++;const k=(x-l[i-1])/((l[i]-l[i-1])||1),a=line[i-1],b=line[i]||a;const x2=a[0]+turn(b[0]-a[0])*k;return[turn(x2),a[1]+(b[1]-a[1])*k]};
 const V=[];for(let i=0;i<D.walks.length;i+=4){const r=D.roads[D.walks[i]>>1],b=D.walks[i]&1,s=D.walks[i+2],rate=r.raft?60:30;V.push({r,b,kind:D.walks[i+1],s,rate,e:arrive(s,r.km,rate),rob:D.walks[i+3]})}
 let w0=11*L,t=0,now=[],cam={x:0,y:-8,k:0},dirty=1,playing=0,real=0,last=0;
 const cv=$('map'),cx=cv.getContext('2d');
@@ -60,22 +61,29 @@ const day=h=>{const half=h<0?-1:Math.floor(h/D.half);return{half:((half%2)+2)%2?
 function fit(){const r=cv.getBoundingClientRect(),q=devicePixelRatio||1;cv.width=r.width*q;cv.height=r.height*q;if(!cam.k)cam.k=Math.max(r.width/360,r.height/130);dirty=1}
 const X=x=>cv.clientWidth/2+(x-cam.x)*cam.k,Y=y=>cv.clientHeight/2-(y-cam.y)*cam.k;
 function dot(x,y,r,c,edge){cx.beginPath();cx.arc(X(x),Y(y),r,0,7);cx.fillStyle=c;cx.fill();if(edge){cx.lineWidth=1.5;cx.strokeStyle='#1b100c';cx.stroke()}}
-function label(x,y,s,c='#fff'){cx.font='700 15px "Alegreya Sans",sans-serif';cx.lineWidth=4;cx.strokeStyle='#10201bdd';cx.lineJoin='round';cx.strokeText(s,X(x)+9,Y(y)+5);cx.fillStyle=c;cx.fillText(s,X(x)+9,Y(y)+5)}
-function draw(){const q=devicePixelRatio||1,h=w0+t;cx.setTransform(q,0,0,q,0,0);cx.fillStyle='#1d2b27';cx.fillRect(0,0,cv.clientWidth,cv.clientHeight);if(land.complete&&land.naturalWidth)cx.drawImage(land,X(-180),Y(55),360*cam.k,130*cam.k);
- cx.strokeStyle='#f6ead0aa';cx.lineWidth=1;for(const r of D.roads){cx.beginPath();r.line.forEach((p,i)=>cx[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));cx.stroke()}
- const zoom=cam.k>9,C=['#ffe07a','#fff','#9fd0ff'];for(const p of D.places)if(p[4]!=='olmi'||zoom){dot(p[1],p[2],zoom?3.5:2,'#20302a',0);if(zoom)label(p[1],p[2],p[0],'#f3f0e2')}
+let boxes=[];
+function words(s,x,y,c,font){cx.font=font;cx.lineWidth=4;cx.strokeStyle='#10201bdd';cx.lineJoin='round';cx.strokeText(s,x,y);cx.fillStyle=c;cx.fillText(s,x,y)}
+function label(x,y,s,c='#fff',under=''){const big='700 15px "Alegreya Sans",sans-serif',low='500 14px "Alegreya Sans",sans-serif';cx.font=big;const w=Math.max(cx.measureText(s).width,cx.measureText(under).width),hi=under?33:17,px=X(x),py=Y(y);
+ // The label goes to the right of its dot, or to a free place near it.
+ const spots=[[12,-6],[-12-w,-6],[11,14],[-11-w,14],[11,-34],[-11-w,-34],[11,34],[-11-w,34]].map(([a,b])=>({x:px+a,y:py+b,w,h:hi})),hit=p=>boxes.some(o=>p.x<o.x+o.w&&o.x<p.x+p.w&&p.y<o.y+o.h&&o.y<p.y+p.h),p=spots.find(q=>!hit(q))||spots[0];boxes.push(p);
+ words(s,p.x,p.y+12,c,big);if(under)words(under,p.x,p.y+28,'#ffd9cc',low)}
+function draw(){boxes=[];const late=[];const q=devicePixelRatio||1,h=w0+t;cx.setTransform(q,0,0,q,0,0);cx.fillStyle='#1d2b27';cx.fillRect(0,0,cv.clientWidth,cv.clientHeight);if(land.complete&&land.naturalWidth)cx.drawImage(land,X(-180),Y(55),360*cam.k,130*cam.k);
+ cx.strokeStyle='#f6ead0aa';cx.lineWidth=1;for(const r of D.roads){cx.beginPath();r.line.forEach((p,i)=>cx[i&&Math.abs(p[0]-r.line[i-1][0])<180?'lineTo':'moveTo'](X(p[0]),Y(p[1])));cx.stroke()}
+ const zoom=cam.k>9,C=['#ffe07a','#fff','#9fd0ff'];for(const p of D.places)if(p[4]!=='olmi'||zoom){dot(p[1],p[2],zoom?3.5:2,'#20302a',0);if(zoom)late.push([p[1],p[2],p[0],'#f3f0e2'])}
  let n=0;for(const v of now)if(v.s<=h&&v.e>h){n++;const f=walked(v.s,h,v.rate)/v.r.km,p=along(v.b?v.r.back:v.r.line,f);cx.fillStyle=C[v.kind];const s=zoom?4:2;cx.fillRect(X(p[0])-s/2,Y(p[1])-s/2,s,s)}
  for(const e of D.events)for(const s of e.steps)if(s.start<=h&&s.end>h){const quick=s.news;let p;if(s.line){const f=quick?(h-s.start)/(s.end-s.start):s.end>s.start?walked(s.start,h,1)/walked(s.start,s.end,1):0;p=along(s.line,s.part[0]+(s.part[1]-s.part[0])*f)}else if(P[s.place])p=[P[s.place][1],P[s.place][2]];else continue;
   if(s.slow){cx.beginPath();cx.arc(X(p[0]),Y(p[1]),10,0,7);cx.lineWidth=3;cx.strokeStyle='#e0b93c';cx.stroke();continue}
   if(s.fight){cx.beginPath();cx.arc(X(p[0]),Y(p[1]),15,0,7);cx.lineWidth=3;cx.strokeStyle='#ff5a3c';cx.stroke()}
-  dot(p[0],p[1],s.army?6+Math.sqrt(s.army)/18:6,s.army||s.fight?'#ff5a3c':'#c58bff',1);if(s.fight||s.army||zoom)label(p[0],p[1],s.fight?'Fight':s.army?(s.from===s.to?'':'Army to '+s.to):e.land)}
+  if(s.camp){const a=X(p[0]),b=Y(p[1]);cx.beginPath();cx.moveTo(a-10,b+7);cx.lineTo(a,b-9);cx.lineTo(a+10,b+7);cx.closePath();cx.fillStyle='#ff5a3c';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#1b100c';cx.stroke()}
+  else dot(p[0],p[1],s.army?6+Math.sqrt(s.army)/18:6,s.army||s.fight?'#ff5a3c':'#c58bff',1);boxes.push({x:X(p[0])-10,y:Y(p[1])-10,w:20,h:20});if(s.fight||s.camp)late.unshift([p[0],p[1],s.label]);else if(s.army)late.unshift([p[0],p[1],s.of,'#fff',s.going]);else if(zoom)late.push([p[0],p[1],e.land])}
+ for(const l of late)label(...l);
  const d=day(h);$('clock').textContent=`Year ${Math.floor(D.year+h/D.half/2).toLocaleString('en')}, ${d.half}, long day ${d.long}, ${d.part}, hour ${Math.floor(d.hour)} of 24. ${n.toLocaleString('en')} caravans and groups are on the roads${rests(((h%L)+L)%L)?', and they rest now':''}.`}
 const item=(h,s,e,extra='')=>`<li class="${s.fight?'fight':''}"><span>hour ${day(h).hour}</span><button data-e="${D.events.indexOf(e)}" data-h="${h}" data-s="${e.steps.indexOf(s)}"><b>${esc(s.text||e.told)}</b>${extra}</button></li>`;
 function diary(){const end=w0+W,open=[],list=[];for(const e of D.events)for(const s of e.steps){if(s.start<w0&&s.end>w0)open.push([e,s]);else if(s.start>=w0&&s.start<end)list.push([s.start,e,s]);if(s.army||s.walk||s.fight&&s.end-s.start>30)if(s.end>w0&&s.end<end&&s.line)list.push([s.end,e,s,1])}
  let out=open.length?`<h3>Already under way</h3><ol>${open.map(([e,s])=>`<li class="${s.fight?'fight':''}"><span>since day ${day(s.start).long}</span><button data-e="${D.events.indexOf(e)}" data-h="${w0}" data-s="${e.steps.indexOf(s)}"><b>${esc(s.text||e.told)}</b></button></li>`).join('')}</ol>`:'';
  list.sort((a,b)=>a[0]-b[0]);for(let h=w0;h<end;h+=24){const d=day(h),here=list.filter(l=>l[0]>=h&&l[0]<h+24),go=now.filter(v=>v.s>=h&&v.s<h+24),come=now.filter(v=>v.e>=h&&v.e<h+24),rob=now.filter(v=>v.rob>=h&&v.rob<h+24);
   const sum=[go.length&&`${go.length} caravans and groups leave`,come.length&&`${come.length} arrive`,rob.length&&`bandits or animals stop ${rob.length}`].filter(Boolean).join(', ');
-  out+=`<h3>Long day ${d.long}, ${d.part}</h3><ol>${here.map(([at,e,s,came])=>came?`<li><span>hour ${day(at).hour}</span><button data-e="${D.events.indexOf(e)}" data-h="${at-1}" data-s="${e.steps.indexOf(s)}"><b>${s.army?'The army':'They'} from ${esc(s.from)} arrive${s.army?'s':''}${s.part[1]===.5||s.part[0]===.5&&s.to!==P[s.to]?.[0]?' on the field':` at ${esc(s.to)}`}.</b></button></li>`:item(at,s,e,s.text&&(s===e.steps.at(-1)||s.fight||s===e.steps[0])?`<small>The rules: ${esc(e.told)}</small>`:'')).join('')}<li><span>roads</span><span>${sum||'Nobody leaves or arrives.'}</span></li></ol>`}
+  out+=`<h3>Long day ${d.long}, ${d.part}</h3><ol>${here.map(([at,e,s,came])=>came?`<li><span>hour ${day(at).hour}</span><button data-e="${D.events.indexOf(e)}" data-h="${at-1}" data-s="${e.steps.indexOf(s)}"><b>${s.army?`The ${esc(s.of.replace(/^./,l=>l.toLowerCase()))} arrive${/^Brig/.test(s.of)?'':'s'}`:`They arrive`}${s.part[1]===.5?' near the field':` ${s.going==='going home'?'at home in':s.army?'near':'in'} ${esc(s.to)}`}.</b></button></li>`:item(at,s,e,s.text&&(s===e.steps.at(-1)||s.fight||s===e.steps[0])?`<small>The rules: ${esc(e.told)}</small>`:'')).join('')}<li><span>roads</span><span>${sum||'Nobody leaves or arrives.'}</span></li></ol>`}
  $('diary').innerHTML=out}
 function gate(){const n=$('town').value,end=w0+W,rows=new Map();const add=(k,h)=>{if(h>=w0&&h<end){if(!rows.has(k))rows.set(k,[]);rows.get(k).push(h)}};
  for(const v of now){const st=v.b?[...v.r.stops].reverse():v.r.stops,i=st.indexOf(n);if(i<0)continue;const km=v.b?v.r.km-v.r.kms[v.r.stops.length-1-i]:v.r.kms[i],h=km?arrive(v.s,km,v.rate):v.s;if(i)add('from '+st[i-1],h);if(i<st.length-1&&!i)add('to '+st[1],h)}
@@ -97,5 +105,6 @@ const ptr=new Map();cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.s
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left-r.width/2,my=e.clientY-r.top-r.height/2,k=Math.max(1,Math.min(60,cam.k*Math.exp(-e.deltaY*.0015)));cam.x+=mx/cam.k-mx/k;cam.y-=my/cam.k-my/k;cam.k=k;dirty=1},{passive:false});
 new ResizeObserver(fit).observe(cv);
 function loop(ms){const dt=Math.min(.1,(ms-last)/1000);last=ms;if(playing){t+=dt*(real?96/302.4:5);if(t>=W){t=0}$('t').value=t;dirty=1}if(dirty){dirty=0;const k=t;t=playing?t:Math.round(t);draw();t=k}requestAnimationFrame(loop)}
+{const c=D.events.flatMap(e=>e.what==='attack'?e.steps:[]).find(s=>s.camp);if(c)w0=Math.floor(c.start/L)*L}
 fit();year();week(w0);requestAnimationFrame(loop);
 </script></body></html>
