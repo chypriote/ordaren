@@ -11,6 +11,8 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 - **realms 5. A ruler with a crown looks farther,** past the border of the own region, and can force an order to pay a part of its tolls.
 - **realms 6. The cities of Neresol trust nobody for long.** But after a great shaking, in a hunger, or when another region has a king, they can choose one leader for all. This leader gives the power back after two years, or keeps it.
 - **realms 7. Somebody wears a crown at the Mere** in about 40 of 100 centuries.
+- **realms 19. A far war is planned.** When a town is so far from the seat of the ruler that the farmers cannot be home before the harvest, the ruler does not leave at once. First the farmers work more fields, until the stores hold the grain that the war will cost. This takes some half years, or many years. The farmers work harder when the ruler is more ambitious, hates the town more or is richer. A ruler who counts on the grain of the town saves less. A ruler who is not clever counts too little. A town with a low store waits longer. An heir keeps the plan, and a newly elected mayor drops it. A ruler with an [army that does not go home](../customs/rules.md) needs no plan.
+- **realms 20. A far war costs the harvest.** The farmers who walk with the army miss the next harvest, or more on a very long way, and the stores must pay for it. A ruler who wins takes a part of the grain of the town. While a ruler saves for a far war, the ruler can still take a near town.
 
 ## How it ends
 
