@@ -149,3 +149,17 @@ test('customs 17: 8 to 25 years after a great sickness, the farmers ask for more
     assert.ok(events.some(({ what, region, year }) => what === 'life after the sickness' && region === 'Neresol' && year >= 13 && year <= 30));
   }
 });
+
+test('customs 18: a rich order with soldiers that rules a town can make knights without affinity', () => {
+  const rich = (food) => Object.assign(food.orders.all.Severast, { foot: 160, coins: 1e6, poor: false });
+  const rules = (food) => { rich(food); food.orders.all.Severast.towns = [{ town: 'Vannot', dues: 0 }]; };
+  const starts = (change) => many.slice(0, 100).filter((seed) => has(yearWith(seed, [], customsYear, change).food, 'knights without affinity', 'Severast')).length;
+  assert.equal(starts(rich), 0);
+  assert.equal(starts((food) => { rules(food); food.orders.all.Severast.poor = true; }), 0);
+  assert.equal(starts((food) => { rules(food); food.orders.all.Severast.foot = 0; }), 0);
+  const loyal = (loyalty) => starts((food) => { rules(food); food.folk.all[food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder].loyalty = loyalty; });
+  assert.ok(loyal(2) > 5 * loyal(9), `${loyal(2)} and ${loyal(9)}`);
+  const { food } = yearWith(1, [], customsYear, (one) => { rich(one); one.customs.has['knights without affinity'] = { Severast: 10 }; });
+  const order = food.orders.all.Severast;
+  assert.deepEqual([order.foot, order.knights], [152, day.orders.all.Severast.knights + 8]);
+});
