@@ -1,6 +1,6 @@
 // Decides what happens to a person who did a great crime. No land has a written law, so the judge starts from what people often do
 // there. Then three things change it: what the judge needs on this day, how rich the person is, and chance.
-import { CITIES, rate } from '../shared/lists.mjs';
+import { CITIES } from '../shared/lists.mjs';
 import { follows, revolt } from '../food/hunger.mjs';
 import { poverty } from '../war/prisoners.mjs';
 import { PLACE } from '../shared/roads.mjs';
@@ -11,8 +11,8 @@ import { newPerson } from '../people/people.mjs';
 
 // Of all judgements, the world follows only those that people talk about for years.
 const A_YEAR = 0.012, RICH = 0.3;
-// A burned mill or a broken dam takes so much of the grain of a town: what a mill family keeps.
-const LOST = rate('Grain that a mill family keeps in Varagne') / 100;
+// A burned mill or a broken dam takes so much of the grain of a town: about what a mill family keeps.
+const LOST = 0.1;
 const GRAIN = ['burned a mill', 'broke a dam'];
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
 const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[region] ? region : 'Tranelle');
