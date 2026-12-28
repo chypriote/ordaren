@@ -63,8 +63,8 @@ test('days 2: people walk at their hours, and news at all hours', () => {
   assert.ok(Math.abs(walked - km / FOOT * 24) < LONG_DAY, walked);
   assert.ok(within(walked - 1, WALK));
   assert.equal(arrival(0, 'Mamenoga', 'Baitegan', NEWS), km / NEWS * 24);
-  // Between Colsass and Vannot, 336 km lie on lava, and people walk them in the dark.
-  assert.ok(within(arrival(0, 'Colsass', 'Vannot', FOOT) - 1, LAVA));
+  // Between Colsass and Lacaten, 336 km lie on lava, and people walk them in the dark.
+  assert.ok(within(arrival(0, 'Colsass', 'Lacaten', FOOT) - 1, LAVA));
   // The clans walk anywhere in the Dry Sea, more slowly than on their paths.
   assert.ok(arrival(0, 'Mamenoga', 'Baitegan', FOOT, 1, false) > walked);
 });
