@@ -39,7 +39,7 @@ One long day is about four of our days: two of light and two of dark. People div
 
 ## The year
 
-A year has a hundred long days and two halves. When the north is warm, the south is cold and dry, and its grass burns. When the north has its snow, the south is warm, and water comes down from the ice.
+A year has a hundred long days and two halves. When the north is warm, the south is cold and dry, and its grass burns. When the north has its snow, the south is warm, and water comes down from the ice. Very far to the north and the south, the sun does not rise for some long days in winter.
 
 In the middle of the world people notice little of this. The Mere and the farm valleys bring in two harvests in each year.
 

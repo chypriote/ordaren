@@ -35,7 +35,7 @@ Two peoples lived on Ordaren. The small [Olmiri](olmiri.md) lived in the forest 
 
 *100,000 years ago · [Sorenai](sorenai.md)*
 
-About 100,000 years ago, the world became colder, and the ice in the south took the water of the sea. It went away slowly, over many generations. Each time, the coast people built a new harbor closer to the water, and each time they lost it too. At last, each family had to choose. Some followed the water to the south and stayed on the dry seabed. The salt and the wind changed them, and they became the [Sorenai](sorenai.md).
+About 100,000 years ago, the world became colder, and the ice at both poles took the water of the sea. It went away slowly, over many generations. Each time, the coast people built a new harbor closer to the water, and each time they lost it too. At last, each family had to choose. Some followed the water to the south and stayed on the dry seabed. The salt and the wind changed them, and they became the [Sorenai](sorenai.md).
 
 ![The Dry Sea: broken arches of a dead harbor and trunks of stone stand on white salt under the giant planet](../pictures/04-the-lands-and-the-waters/the-dry-sea.jpg)
 
