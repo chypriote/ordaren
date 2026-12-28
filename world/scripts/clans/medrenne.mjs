@@ -8,7 +8,7 @@ import { dies, flees, follow, seatOfTown, sit, WEAK_YEARS } from '../people/seat
 import { way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { letsIn, today } from '../towns/state.mjs';
-import { army, defence, part } from '../war/army.mjs';
+import { army, defence, march, part } from '../war/army.mjs';
 import { compare } from '../war/battle.mjs';
 import { rate as rateAim } from '../war/target.mjs';
 
@@ -76,6 +76,7 @@ function forTheField(food, luck, tell) {
     if (!own.happens(FIGHTS * more(hate, OLD) * less(km(one.name, two.name), FAR) * (1 + HUNGRY * Math.max(one.lean, two.lean)))) continue;
     // The one who needs the field more comes first.
     const [comes, waits] = one.lean > two.lean || (one.lean === two.lean && own.happens(0.5)) ? [one, two] : [two, one];
+    const armies = march(waits.name, comes.name);
     const { won, dead } = meet(food, [bandOf(food, comes, km(one.name, two.name)), bandOf(food, waits, 0)], clans, own.at('fight'), SKIRMISH);
     const [winner, loser] = won ? [comes, waits] : [waits, comes];
     const field = loser.field * TAKES;
@@ -83,7 +84,7 @@ function forTheField(food, luck, tell) {
     winner.field += field;
     one.tired = two.tired = year + REST;
     feel(food, one.name, two.name, 1);
-    tell({ what: 'two clans fight for a field', land: comes.name, other: waits.name, won, hungry: comes.hungry, dead: sum(Object.values(dead), (n) => n), who: leaderOf(food, winner.name)?.id });
+    tell({ what: 'two clans fight for a field', armies, land: comes.name, other: waits.name, won, hungry: comes.hungry, dead: sum(Object.values(dead), (n) => n), who: leaderOf(food, winner.name)?.id });
   }
 }
 
@@ -106,7 +107,7 @@ function robs(food, luck, tell) {
     feel(food, clan.name, town, 0.5);
     const land = landOf(food, town);
     if (land && won) land.store = Math.max(0, land.store - clan.people * ROBS * YEAR * rate('Food of one person') / 1000);
-    tell({ what: 'a clan robs a town', land: clan.name, other: town, won, dead, who: leader?.id });
+    tell({ what: 'a clan robs a town', armies: march(town, clan.name), land: clan.name, other: town, won, dead, who: leader?.id });
   }
 }
 
@@ -176,7 +177,7 @@ function allWalk(food, luck, tell) {
   const comes = (far) => band(food, { name: OTHERS, people: go * (1 - EACH_1000 * far / 1000) }, FIGHTERS, far, { leader: lead, loyalty: 9, hope: 8 });
   const aim = food.lands.filter(({ ruler }) => ruler?.id).map(({ name }) => { const far = km('Fierpel', name); return rateAim({ town: name, km: far, ratio: compare(comes(far), defence(name, now)), hate: 0, onTheWay: [] }); }).toSorted((one, two) => two.wish - one.wish)[0];
   const land = landOf(food, aim.town), arrive = go * (1 - EACH_1000 * aim.km / 1000), before = land.ruler.id;
-  const about = { what: 'a whole people walks', land: land.name, who: lead.id, before, went: Math.round(go) };
+  const about = { what: 'a whole people walks', armies: [{ who: OTHERS, from: 'Fierpel', to: land.name }], land: land.name, who: lead.id, before, went: Math.round(go) };
   // A town with room, and a ruler who breaks no promise, gives them land. They serve there.
   if (own.happens(0.12 * land.ruler.loyalty * Math.min(1, letsIn(land)) * less(land.people / land.atFirst, 1, 8))) {
     land.people += arrive;
@@ -215,6 +216,7 @@ function against(food, luck, tell) {
     const people = sum(near, ({ clan, far }) => clan.people * less(far, WALKS_FAR));
     const strong = near.toSorted((one, two) => one.far - two.far)[0];
     if (!strong) continue;
+    const armies = march(small.town, ...near.map(({ clan }) => clan.name), realm.lord);
     const lord = army(realm.lord, 0, now), side = band(food, { name: strong.clan.name, people }, FIGHTERS, strong.far);
     const guard = { ...lord, name: realm.lord, fighters: part(lord.fighters, GUARD / realm.small.length), walls: army(small.town, 0, now).walls };
     const { won, dead } = meet(food, [side, guard], [], own.at('fight'));
@@ -222,7 +224,7 @@ function against(food, luck, tell) {
     const land = landOf(food, realm.lord);
     land.people -= dead[realm.lord];
     if (won) realm.small = realm.small.filter((one) => one !== small);
-    tell({ what: 'the clans stand together', land: small.town, other: realm.lord, lead: strong.clan.name, who: leaderOf(food, strong.clan.name)?.id, won, years, dead: sum(Object.values(dead), (n) => n) });
+    tell({ what: 'the clans stand together', armies, land: small.town, other: realm.lord, lead: strong.clan.name, who: leaderOf(food, strong.clan.name)?.id, won, years, dead: sum(Object.values(dead), (n) => n) });
   }
 }
 

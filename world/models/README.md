@@ -1,6 +1,6 @@
 # The 3D models
 
-The models that Nico accepted for the living world. Code makes each one with Three.js. A page shows each group of models. The great swords are also `.glb` files in [`swords/glb/`](swords/glb/), and the regular swords in [`swords/regular/glb/`](swords/regular/glb/), for a 3D editor. To make those files again, open `swords/?export` or `swords/regular/?export`. When a model and the [wiki](../../wiki/README.md) do not agree, the wiki is right.
+The models that Nico accepted for the living world. Code makes each one with Three.js. A page shows each group of models. The great swords are also `.glb` files in [`swords/glb/`](swords/glb/), the renowned swords in [`swords/renowned/glb/`](swords/renowned/glb/) and the regular swords in [`swords/regular/glb/`](swords/regular/glb/), for a 3D editor. To make those files again, open `swords/?export`, `swords/renowned/?export` or `swords/regular/?export`. When a model and the [wiki](../../wiki/README.md) do not agree, the wiki is right.
 
 Start `python3 -m http.server` in the root of the repository, then open a page:
 
@@ -14,6 +14,7 @@ Start `python3 -m http.server` in the root of the repository, then open a page:
 | [`buildings/special.html`](http://localhost:8000/world/models/buildings/special.html) | The [special buildings](https://github.com/chypriote/ordaren/issues/121), such as castles, inns and bridges | |
 | [`buildings/towns.html`](http://localhost:8000/world/models/buildings/towns.html) | [Nine towns as miniatures](https://github.com/chypriote/ordaren/issues/142), and the [buildings of four towns](https://github.com/chypriote/ordaren/issues/141) | |
 | [`swords/`](http://localhost:8000/world/models/swords/) | The [great swords of the five schools](https://github.com/chypriote/ordaren/issues/199), three blades and three hilts for each school | Sizes, materials, engravings, the person for size |
+| [`swords/renowned/`](http://localhost:8000/world/models/swords/renowned/) | The [seven renowned swords](https://github.com/chypriote/ordaren/issues/199): the five of the [Cindeval](../../wiki/pages/the-five-swords-of-the-cindeval.md) and the two false swords | Sizes, materials, engravings, small stones on the hilts, the person for size |
 | [`swords/regular/`](http://localhost:8000/world/models/swords/regular/) | The [regular swords](https://github.com/chypriote/ordaren/issues/199): a long sword, a court sword and two wooden practice swords | Sizes, materials, the person for size |
 | [`cities/`](http://localhost:8000/world/models/cities/) | [All 21 cities, the six groves and the three Sorenai cities](https://github.com/chypriote/ordaren/issues/179). In a city, one house stands for 10 houses | Distance of rivers and hills, number of ships and people, color of the flowers at Pluvisem |
 | [`surges/`](http://localhost:8000/world/models/surges/) | The [50 surges of the five schools](https://github.com/chypriote/ordaren/issues/102), each in four sizes, and the 25 meetings of an attack and a defense. The wiki tells [what a surge looks like](../../wiki/pages/what-a-surge-looks-like.md) | Knights, their armor and swords, place of the duel |

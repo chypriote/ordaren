@@ -126,7 +126,8 @@ function taken(food, luck, tell) {
     group.people -= dead[side.name];
     land.tired = year + 2;
     if (won) joins(group, land, villages); else group.safe = year;
-    tell({ what: 'free villages fight a lord', land: land.name, who: land.ruler.id, with: leader.id, villages, won: !won, dead: dead[land.name] + dead[side.name] });
+    // The villages are not far from their town, so the event gives the way.
+    tell({ what: 'free villages fight a lord', armies: [{ who: land.name, from: land.name, to: land.name }], km: group.km, land: land.name, who: land.ruler.id, with: leader.id, villages, won: !won, dead: dead[land.name] + dead[side.name] });
   }
 }
 

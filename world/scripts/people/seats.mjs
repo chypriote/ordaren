@@ -1,7 +1,7 @@
 // Decides who takes a seat when it is empty: an heir, the winner of a duel or an election, or somebody who takes it by force.
 import { duel } from '../war/duel.mjs';
 import { CITIES } from '../shared/lists.mjs';
-import { ADULT, age, change, childrenOf, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { ADULT, age, change, childrenOf, fullName, household, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
 import { wrongs } from './heart.mjs';
 import { less } from '../shared/scales.mjs';
 import { learn } from '../war/training.mjs';
@@ -10,6 +10,8 @@ const pickBest = (list, points) => list.map((one) => [one, points(one)]).sort((o
 // After a hard change, the neighbors see a weak time for some years.
 export const WEAK_YEARS = 3;
 const FLEES_TO = 'Mirova';
+// The place on the globe from where somebody comes back with fighters.
+const MIROVA_SHORE = 'Piassut';
 
 // All who can follow, the first one first: the children with their own children, then brothers and sisters with theirs.
 // Rules: people 6, people 7.
@@ -305,7 +307,7 @@ export function comesBack(folk, luck, tell) {
       seat.weak = folk.year + WEAK_YEARS;
       tell(both);
     }
-    tell({ what: 'somebody comes back', land: seat.land, title: seat.title, who: one.id, holds: holds.id, won: winner === one, end, helper: claim.helper, years: folk.year - claim.since, loser: loser.id });
+    tell({ what: 'somebody comes back', armies: [{ who: fullName(one), from: MIROVA_SHORE, to: seat.place }], land: seat.land, title: seat.title, who: one.id, holds: holds.id, won: winner === one, end, helper: claim.helper, years: folk.year - claim.since, loser: loser.id });
     return winner !== one && end !== 'dies';
   });
 }

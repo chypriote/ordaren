@@ -1,14 +1,14 @@
 // Decides when a huge beast walks, what it destroys, and who fights it: wiki/pages/how-magic-builds-up.md and how-the-beasts-fight.md
 // Only Issurit and Ur are near enough to come for a stack. Domurdom walks from volcano to volcano and needs no stack.
 import { kilometers, positionOf } from '../../../names/regions.mjs';
-import { army } from '../war/army.mjs';
+import { army, march } from '../war/army.mjs';
 import { side } from '../orders/knights.mjs';
 import { CITIES, rate } from '../shared/lists.mjs';
 import { isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { dies } from '../people/seats.mjs';
-import { bearersOf, end, leaderOf, seatOfOrder, strongholds } from '../orders/splits.mjs';
+import { bearersOf, end, leaderOf, marchOf, seatOfOrder, strongholds } from '../orders/splits.mjs';
 import { today } from '../towns/state.mjs';
 
 const at = (place) => PLACE[place] ? { longitude: PLACE[place].x, latitude: PLACE[place].y } : positionOf(place);
@@ -159,10 +159,11 @@ function damage(food, luck, tell) {
     const km = (one) => way(one, place)?.km ?? NEAR;
     const sides = [...names.map((name) => side(food, name, { share: 0.6, km: Math.min(NEAR, km(seatOfOrder(food, name))) })), ...lords.map((name) => army(name, km(name), today(food)))];
     if (sides.length) {
+      const armies = [...marchOf(food, place, ...names), ...march(place, ...lords)];
       const { limb, dead } = fight(food, beast, sides, luck);
       // One ultimate of each element, and the knights do not let it rest.
       const dies = limb && magic.art?.flows === 5 && names.includes(magic.art.order);
-      tell({ what: 'people fight a beast', land: names[0] ?? lords[0], members: names, lords, limb, dead, dies, art: dies ? magic.art.order : null, ...about });
+      tell({ what: 'people fight a beast', armies, land: names[0] ?? lords[0], members: names, lords, limb, dead, dies, art: dies ? magic.art.order : null, ...about });
       if (dies) { delete beasts.live[beast]; beasts.walks = null; return; }
       if (limb) return goes(food, beast, place, luck);
     }

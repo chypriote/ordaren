@@ -17,6 +17,10 @@ const SEATS = Object.fromEntries(people.filter(({ role }) => role.startsWith('Le
 export const seatOf = (name) => (orders.some(({ order }) => order === name) ? SEATS[name] : name);
 export const distance = (one, two) => way(seatOf(one), seatOf(two)).km;
 
+// Rule: war 31.
+// Where each army of a town starts, and where it goes. An army of an order starts as startOf in orders/splits.mjs says.
+export const march = (to, ...towns) => towns.map((town) => ({ who: town, from: seatOf(town), to }));
+
 // km is the way that the army walks. At 0, it fights at home, behind its walls.
 export const size = ({ fighters }) => Object.values(fighters).reduce((all, n) => all + n, 0);
 export const part = (fighters, share) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, Math.round(n * share)]));

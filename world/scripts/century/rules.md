@@ -6,6 +6,7 @@
 - **century 4. The chronicle follows each slow change.** It tells when a new way starts, when most of a region has it, and when it goes back.
 - **century 5. Each subject has its own rolls.** All chance comes from one start number, the seed of the world, and from one script. The seed, the subject, the year and the town together decide a roll. So a duel in one town does not change the weather, or what happens in a different town. The world can go on from any saved year with only its seed. But a consequence is not chance: when a different ruler wins the duel, this ruler decides differently.
 - **century 6. Scales, not hard limits.** A cause makes a thing more or less likely, step by step. So a long way, a small quarrel or a high age makes something rare, but nothing stops at a fixed number. A limit stays only where nature or a law gives it: nobody rules after death, and grain that the people eat on the way does not arrive.
+- **century 7. Each event has a number, and gives the number of the earlier event that caused it.** The number holds the year, the half year and the place in it, so more events in one half year do not change the numbers of the next. An event from chance alone says so, such as a sickness, a bad harvest or the Tremor. An event without a cause comes from what people decide and from what the world already was. The cause is the latest event that fits: the hunger before an attack for food, the war before its ransom, the death before the next ruler.
 
 ## Causes
 

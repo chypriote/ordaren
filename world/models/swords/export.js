@@ -60,7 +60,7 @@ function hiltOf(group) {
 export async function save(sword, schools) {
   for (const [school, { blades }] of Object.entries(schools)) for (let i = 0; i < blades.length; i++) {
     const [blade, hilt] = sword(school, i, i), whole = new T.Group();
-    whole.name = `${school}-${i + 1}`;
+    whole.name = blades.length > 1 ? `${school}-${i + 1}` : school;
     whole.add(bladeOf(blade), hiltOf(hilt));
     const data = await new GLTFExporter().parseAsync(whole, { binary: true });
     const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data])), download: `${whole.name}.glb` });
