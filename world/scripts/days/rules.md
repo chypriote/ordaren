@@ -13,3 +13,4 @@ The yearly scripts decide a half year. A second script then gives each event its
 - **days 9. An event that is not finished at the end of a half year goes on into the next one.**
 - **days 10. Farmers must be home for the harvest.** So an army of villages leaves early enough in the half year. When the time until the next harvest is too short, it waits for this harvest and leaves after it. A ruler who pays an army all year does not wait.
 - **days 11. In a fight for villages, a helper joins its friend.** It first walks to the friend's town, and then the two armies march together.
+- **days 12. A huge beast comes 10 km nearer in 24 hours.** It walks from its place to the stack, and back when it loses a limb or goes back. Domurdom walks from one volcano to the next, and Ur wanders, at the same speed.
