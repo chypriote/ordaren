@@ -11,4 +11,4 @@ aliases: ["Shionate"]
 
 *Small city of the Sorenai at the salt flat*
 
-Small city of the [Sorenai](sorenai.md) at the salt flat, 32° E, 56.5° S. *Farming and salt.* There are wells here, at the edge of the great salt flat. The clan [Yanureshi](yanureshi.md) settled at them. People grow salt globes, cut salt and trade for beans. Name: from “Shio no hate”, then Shionoate: where the salt ends. Key: `Seorinamai`.
+Small city of the [Sorenai](sorenai.md) at the salt flat, 32° E, 56.5° S. *Farming and salt.* There are wells here, at the edge of the great salt flat. The clan [Yanureshi](yanureshi.md) settled at them. People have cut the salt in steps for a very long time, and they live in the old pits. They grow salt globes, cut salt and trade for beans. Name: from “Shio no hate”, then Shionoate: where the salt ends. Key: `Seorinamai`.

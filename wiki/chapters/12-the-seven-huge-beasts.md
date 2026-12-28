@@ -18,5 +18,6 @@ People know them only from stories for children, and call them by simple names. 
   - [Amuruma](../pages/amuruma.md): the Mirage
   - [Eolur](../pages/eolur.md): the Drifter
   - [Domurdom](../pages/domurdom.md): the Tremor
+- [How the beasts fight](../pages/how-the-beasts-fight.md): what they want, what makes them weak and how a fight ends
 - [Orgomur](../pages/orgomur.md): the Weight, the eighth beast
 - [What the beasts left behind](../pages/what-the-beasts-left-behind.md)

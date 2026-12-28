@@ -13,7 +13,9 @@
   - [Earth school](../pages/school-earth.md): One of the five sword schools
 - [The circle of five](../pages/the-circle-of-five.md)
 - [From the circle to the fight](../pages/from-the-circle-to-the-fight.md)
-- [Duel rules in detail](../pages/duel-rules-in-detail.md)
+- [How a sword fight works](../pages/how-a-sword-fight-works.md)
+  - [Dueling rules](../pages/rules-of-an-exchange.md)
+- [What the magic does in a duel](../pages/duel-rules-in-detail.md)
 - [Moves from one flow to the next](../pages/moves-from-one-flow-to-the-next.md)
 - [Example duel](../pages/example-duel.md)
 - [Momentum economy](../pages/momentum-economy.md)

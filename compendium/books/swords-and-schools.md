@@ -5,20 +5,20 @@ subtitle: "A blade that glows, and five ways to dance"
 
 ![A knight with a sword of water, in an old drawing](../pictures/drawings/dance-vad.webp "beside")
 
-A great sword is so large that nobody believes that a person can lift it. Then the knight moves, and the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
+A great sword is so large that nobody believes that a person can lift it. But it is light, and a knight can swing it with one hand. Then the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
 
 > "They put the rope very far back, and I complained. Then it started, and I took five more steps back."
 > — a trader who saw a duel at Trepass
 
 ## Living swords
 
-A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. Most knights can use only a small part of this. A knight who can do more is famous.
+A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. In a duel, the gift breaks out again and again, and this is what people come to see.
 
 Nobody knows how many are left. Each order says "enough".
 
 ## Dead swords
 
-A dead sword does not glow for anybody. It never breaks and it never becomes dull, so it is still the best steel that a knight can carry.
+A dead sword does not glow for anybody. It never breaks, it never becomes dull, and it stays as light as before, so it is still the best steel that a knight can carry. A normal sword can break on it. But nothing breaks out of it in a duel. Two knights with dead swords parry less.
 
 People say that the swords die because they are old. The orders want to make new ones, and they buy every [white stone](stones-and-magic.md#the-core) for it. They have the stones and good smiths, and nothing comes out of it.
 
@@ -93,7 +93,7 @@ Round and slow, with the longest blade. The dancer never breaks the circle. Befo
 
 ## The schools
 
-Priests lead the schools, and there are schools everywhere, also in the west. They teach reading, the dances and many rules. A child who goes there has a better chance to become a knight. The books stay with the priests, and most people never see the inside of one. The priests wear the same plain, long robe in every land.
+Priests lead the schools, and there are schools everywhere, also in the west. A school has a round yard with an altar in the middle and a covered walk around it. The feet of the children wore a ring into the ground. They teach reading, the dances and many rules. A child who goes there has a better chance to become a knight. The books stay with the priests, and most people never see the inside of one. The priests wear the same plain, long robe in every land.
 
 Each school belongs to one of five branches: Borlesan, Lesigna, Dulsaran, Losferd or Turlezon. Today all of them teach the same things. The priests teach, and they do not speak for the [giant](faith-and-customs.md).
 

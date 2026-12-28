@@ -31,15 +31,15 @@ They pay with [Polsier](ondavan.md#money), a soft grey wire. They wear it around
 
 ![The arms of Fierpel](../pictures/06-the-places/fierpel.webp "left small")
 
-The town on the first ground that does not freeze. Hunters come down to sell their skins, so the whole town smells of them. The people clean skins, hunt and farm a little. Nobody really leads the town. The clans say that only weak people live here. Then they sleep in a warm bed.
+The town on the first ground that does not freeze. Hunters come down to sell their skins, so the whole town smells of them. They sell in one long hall. The clans built one half of it with logs and grass, and the buyers built the other half with earth and straw. The road goes through the middle. The people clean skins, hunt and farm a little. Nobody really leads the town. The clans say that only weak people live here. Then they sleep in a warm bed.
 
 ### Barlegne
 
-A wall, a gate and empty houses, at the place where two rivers meet. Several times in each year, the clans of both valleys come down with the water to trade, and then there is no free corner. Between the markets almost nobody is there.
+A wall of logs, two gates and long, empty houses, at the place where two rivers meet. Several times in each year, the clans of both valleys come down with the water to trade, and then there is no free corner. Between the markets almost nobody is there.
 
 ### Fincrev
 
-The west end of the [crevices](the-lands.md#the-crevices). No order of knights guards it, so miners sell here what they did not show at the other end. The walls are strong, and nobody asks long questions. Like Barlegne, the town is full only at the markets.
+The west end of the [crevices](the-lands.md#the-crevices). No order of knights guards it, so miners sell here what they did not show at the other end. The wall has a foot of stone and a tower on each corner, and nobody asks long questions. Like Barlegne, the town is full only at the markets.
 
 ## Ruins of the kings
 

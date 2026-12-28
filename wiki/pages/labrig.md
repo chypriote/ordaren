@@ -13,4 +13,4 @@ aliases: ["Labrig"]
 
 ![Labrig](../pictures/08-all-places/labrig.webp)
 
-Farm city on the south lake, 164.7° W, 9.6° S. *Farming and boats.* The north shore of the south lake is safe from the storms of the great lake. Families moved here from [Solvano](solvano.md). People farm, fish and bring grain to Solvano on carts. Name: from “L’abrigo”, then Labrigo: the shelter from the storms of the great lake. Key: `Riparo`.
+Farm city on the south lake, 164.7° W, 9.6° S. *Farming and boats.* The north shore of the south lake is safe from the storms of the great lake. Families moved here from [Solvano](solvano.md), and the city goes around the bay. People farm, fish and bring grain to Solvano on carts. Name: from “L’abrigo”, then Labrigo: the shelter from the storms of the great lake. Key: `Riparo`.

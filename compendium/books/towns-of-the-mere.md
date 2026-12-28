@@ -14,7 +14,7 @@ The [Mere](the-lands.md#the-mere) is so wide that nobody sees across it, and so 
 
 ![The Mere at low tide](../pictures/02-the-lands-and-the-waters/the-mere.jpg "wide")
 
-The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a horn, and everybody leaves the mud.
+The water rises two times in each long day, and two times it leaves only mud. At low tide, people walk over the mud to fish, to take water moss and to trade. In each town, one house keeps the watch. When the water comes back, the large fish come with it. The watch blows a wooden horn, longer than two people, and everybody leaves the mud. You hear it from far away.
 
 Near the shore, the high water is 10 m deep, so the floors stand 12 m above the mud. The houses are light: planks, and a low roof of reeds. At high tide the raft is at the door, and at low tide you climb.
 
@@ -24,7 +24,7 @@ A small worm eats the stilts, so no house is old and every family helps with the
 
 ### Lumera
 
-Families that followed the tide built the first huts here. The island is small, so the town stands beside it on the mud. The deep water is near, and only the deep water has fish that are safe to eat. Most families fish from rafts, also at night, with a lamp on each raft. You see the lights long before you see the town.
+Families that followed the tide built the first huts here. The island is small, so the town stands beside it on the mud. The deep water is near, and only the deep water has fish that are safe to eat. Most families fish from rafts, also at night, with a lamp on each raft. A high mast with more lamps shows them the way home. You see the lights long before you see the town.
 
 ### Madrel
 
@@ -42,13 +42,15 @@ Each of these towns is two towns. The lord, the walls and the stores stand on fi
 
 ![The arms of Selmarc](../pictures/drawings/selmarc-arms.webp "left small")
 
-One of the oldest towns of the shore. Wood from the forest and rafts from the lake met here before there were walls. The old law court of the Mere stands at the top of the town. At the [dark noon](the-world.md#the-dark-noon), the lords of all the coast meet in it.
+One of the oldest towns of the shore. Wood from the forest and rafts from the lake met here before there were walls. The old law court of the Mere stands at the top of the town. It is a round hall, and each lord has a door, because nobody wants to walk in behind an enemy. At the [dark noon](the-world.md#the-dark-noon), the lords of all the coast meet in it.
 
 ### Tagnova
 
 ![The arms of Tagnova](../pictures/06-the-places/tagnova.webp "right small")
 
 The wood harbour. A river brings the trunks from the [great forest](the-lands.md#the-great-forest), and the rafts take them to every town on stilts. The city is young, and its wood is still yellow. Young [Olmiri](olmiri.md) come here to see the world. They do not like what they see in the harbour.
+
+Between the fields of stumps stands one row of giant trees, from the forest to the water. The cutters left it, because the Olmiri do not walk on the ground. They come along the branches and sit in the last tree, above the harbour. At night, the rafts steer by the lamp in it.
 
 ### Malfan
 
@@ -60,13 +62,13 @@ The mud is wider here than in any other place, and its stones carry water moss. 
 
 ![The arms of Tendelo](../pictures/drawings/tendelo-arms.webp "right small")
 
-The landing place closest to the mines of [Ferrun](tranelle.md#ferrun). Ore goes down to the water, and food goes up. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here. Two floating paths go to the islands off the shore.
+The landing place closest to the mines of [Ferrun](tranelle.md#ferrun). Ore goes down to the water on a long, red slide, and food goes up on the backs of people. The first people here were carriers, who built huts to wait for the high tide. Carriers still wait here. Two floating paths go to the islands off the shore.
 
 ### Bostre
 
 ![The arms of Bostre](../pictures/06-the-places/bostre.webp "left small")
 
-The river Vell leaves the Mere here, through a narrow mouth. All rafts to the south must pass it, so the lord takes a toll. The road from [Narmay](tranelle.md#narmay) comes down along the river. The current is strong. Most rafts take a guide from the town.
+The river Vell leaves the Mere here, through a narrow mouth. All rafts to the south must pass it, so the lord takes a toll. A chain between two fat towers helps them to remember it. The road from [Narmay](tranelle.md#narmay) comes down along the river. The current is strong. Most rafts take a guide from the town.
 
 > "Pay the toll, and do not argue in the current."
 > — a raft loader from Bostre
@@ -77,7 +79,7 @@ The river Vell leaves the Mere here, through a narrow mouth. All rafts to the so
 
 The gate to the north and the east. Three roads and the river Brunn meet the water here, and the city follows both banks for half a day on foot. The cooks at the landing place work with pots so large that the town got its name from them. You smell the food first, and then the smoke of the forges.
 
-The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
+The Brunn is as busy as a street. The people dug it wider and deeper for their boats, and others walk on the banks and pull them. In the city, both banks are long quays of stone with cranes. Boats go up to the wood and the mines below the cliffs, ten days away. They come back in five, heavy with ore, metal and trunks. New fields lie between the landing places.
 
 ### Ulonda
 

@@ -1,0 +1,42 @@
+# Rules: a century, and how it is told
+
+- **century 1. The same seed gives the same history.** Two people who start the world with the same seed see the same story, with the same people and the same names. A cause makes an event likely, and chance decides when it comes and how it ends. Round each power, root and distance before you compare it. Programs calculate the last digit differently, and one digit changes a whole century.
+- **century 2. Each line of the chronicle says who does what, why, and how it ends,** in plain words. A reader who knows only this line understands it. It says the true cause, also when nobody in the world knows it.
+- **century 3. A line has one round number at most.** The scripts count the fighters, and the text does not.
+- **century 4. The chronicle follows each slow change.** It tells when a new way starts, when most of a region has it, and when it goes back.
+- **century 5. Each subject has its own rolls.** All chance comes from one start number, the seed of the world, and from one script. The seed, the subject, the year and the town together decide a roll. So a duel in one town does not change the weather, or what happens in a different town. The world can go on from any saved year with only its seed. But a consequence is not chance: when a different ruler wins the duel, this ruler decides differently.
+- **century 6. Scales, not hard limits.** A cause makes a thing more or less likely, step by step. So a long way, a small quarrel or a high age makes something rare, but nothing stops at a fixed number. A limit stays only where nature or a law gives it: nobody rules after death, and grain that the people eat on the way does not arrive.
+
+## Causes
+
+A cause makes an event likely. Only weather, sickness, accidents and the movements of the ground come from chance alone. Every war, revolt or betrayal has a reason that the DM can read. People answer each trouble, and each answer costs something, so the world does not go back to what it was in 1,041.
+
+| Cause | What it leads to | What works against it | Rules |
+| --- | --- | --- | --- |
+| Fewer slaves | Fewer strong stones, then less grain | New slave hunts | food 3, customs 6 |
+| Less grain. Slow: too few stones for the tired soil. Fast: a bad harvest | Fights for food, expensive bread, people who leave | Full stores, a good harvest, more fields, a good price for the farmers, grain from neighbors | food 2, food 7, food 8, food 9, food 12, food 15 |
+| More war | Villages change their owner, people die, harvests shrink, others take empty towns | A tired army, the next harvest | food 2, war 7, war 21, war 26, realms 14 |
+| No new sword | Orders collect more white stones | A person finds the secret | magic 10, magic 15 |
+| Stacks of stones | A huge beast walks | Stones are sold or packed in salt | magic 13, magic 14, magic 16 |
+| Orders that want land | Foot soldiers, a taken town, an order that splits | The other orders and the lords stand together | orders 8, orders 9, orders 15 |
+| Death of a ruler | Heirs who fight, duels, a realm that breaks | A clear heir whom people fear or love | people 11, people 12, people 14, realms 8 |
+| Danger on a road | Caravans change their road, one order becomes poor and another one rich | More guards | orders 1, orders 2 |
+| People killed the prey near their fields | Hungry hunters on the road, fewer carts, later herds that eat the grain | The town leaves the prey alone | animals 1, animals 2 |
+| A city that pays too little for the grain | Fewer stones for the towns that sell there, a new market, a pact, a war against the city | A new ruler, a lost war | trade 2, trade 3, trade 4, trade 5 |
+| Thin coins | People pay with grain, a ruler flees, a city takes the mine | A ruler who puts all the metal into them | trade 6, trade 7 |
+| Few carts on the roads | Two trading houses ruin each other | A marriage | trade 8, trade 9 |
+| A lost battle | A ransom, an heir who does not pay, farmers in the mines | A loyal ruler pays | war 23, war 24 |
+| An unfair judgement | People who rise, an outlaw who leads brigands years later | A judge who punishes the rich too | towns 10, towns 11, towns 12 |
+| Old quarrels | Revenge, alliances against the same enemy, help for the enemy of an enemy | Time, a marriage | people 5, war 2, war 3, war 25, war 28 |
+| A ruler who takes one town after the other | Pacts, and a coalition of the others | A broken word, a good offer to one of them | war 27, war 29, realms 16, realms 17 |
+| Secrets | A new sword, a wizard who dies, a hunt for the druids | The person dies or stays silent | magic 3, magic 10, magic 11, people 17 |
+| Magic | Somebody goes through all five flows, an open school, an old room or book. The magic that stays in the ground helps a stack to call a beast | The orders and the cabal of priests, who want to keep it secret | magic 1, magic 4, magic 6, magic 8 |
+
+## How often the great things come
+
+| What | How often | Rule |
+| --- | --- | --- |
+| A huge beast walks for a stack | In 2 to 3 of 100 centuries | magic 14 |
+| Somebody wears a crown at the Mere | In about 40 of 100 centuries | realms 7 |
+| A great sickness | About once in a century | customs 15 |
+| Tens of thousands of people walk to the giant | In about 4 of 100 centuries | customs 12 |

@@ -19,7 +19,7 @@ The varied bodies are natural. Magic did not make them. All come from three very
 | --- | --- | --- |
 | The sail line | It hung from cliffs. Two arms held a sail of skin, and the only back leg was a hook | **Sails** kept this body. **Three-legged runners** lost the sail: the two arms became the long front legs, and the hook became the leg that pushes. In **four-legged animals**, the back leg divided into two. Some still have folds of skin on their sides |
 | The water line | A soft animal with many limbs in the mud of the old sea | **Tide walkers**. **Arm climbers**, which climbed out of the water into the trees. **Ground swimmers**, which already lived deep in the mud, and stayed when the sea died |
-| The deep line | A blind, shelled animal at the hot cracks | **Shelled animals** with six or more legs, **insects**, and the [Urm](urm.md), so also the huge beasts |
+| The deep line | A blind, shelled animal at the hot cracks | **Shelled animals** with six or more legs, **insects**, and the [Drogg](drogg.md), so also the huge beasts |
 
 ## The families
 
@@ -80,9 +80,11 @@ Volcanic metals collect in the meat. It is worst near the volcanoes and in the a
 | --- | --- |
 | Grain, plants and flowers | Yes |
 | [Lamin](lamin.md) and the red shrimp ([Gambrosa](gambrosa.md), [Benibine](benibine.md)) | Yes. They live for a short time |
-| Plant eaters | No. A person becomes sick |
+| Plant eaters | No. A person becomes sick. A small piece of a young [Pascol](pascol.md) or a [Saltin](saltin.md) only gives stomach pain |
 | Hunters | No. A person dies |
 | Anything from the volcanoes, the ash waste and the crevices | No |
+
+In a hunger, farmers eat small pieces of plant eaters. A person who lives mostly from meat dies after some months.
 
 The very rich make meat safe with rare spices and a ground magical stone. This is only to show their wealth.
 
@@ -124,7 +126,7 @@ Magic is strongest in the north and becomes weaker to the south.
 - **Crevices:** hot water carries a little magic up, and it hardens into the stones. Only the [Iwanoe](iwanoe.md) and the [Sunari](sunari.md) eat from the stones. The water has too little magic to change an animal.
 - **Great forest:** only the oldest trees reach the magic in the deep water, and it makes their leaves shine. A tree needs centuries for this. No animal eats from these trees. The Faleni only flies to the light.
 - **All other lands:** no plant and no ordinary animal uses it.
-- **Huge beasts:** they were born as Urm. Thousands of years of northern magic changed the whole body of each one. Now they are hungry for magic, and in the oldest it burns.
+- **Huge beasts:** they were born as Drogg. Thousands of years of northern magic changed the whole body of each one. Now they are hungry for magic, and in the oldest it burns.
 
 ## Life alone
 
@@ -134,7 +136,7 @@ To have young, once a year, each kind goes to one meeting place for a few days. 
 
 ## Large hunters are rare
 
-This is the rule for hunters longer than two persons. They eat a lot at one time, then do not move much for many days. So they are rare, and many people never see one. The rare ones live long and have few young. Their number stays the same if each female has two young that become adults.
+This is the rule for hunters longer than two persons. They eat a lot at one time, then do not move much for many days. So they are rare, and many people never see one. But they [take people on the roads](hunters-on-the-roads.md). The rare ones live long and have few young. Their number stays the same if each female has two young that become adults.
 
 ## Light gravity
 
@@ -151,4 +153,4 @@ Gravity is about 60% of ours. The air is as thick as ours.
 - In all this time, people tried to tame every animal. It worked with only two (the [Raspel](raspel.md) and the Dajimo). A tame animal must follow a leader, and here almost all animals live alone.
 - Some animals changed because of people. The Raspel, the Aratol, the [Granel](granel.md), the [Polvin](polvin.md), the [Lampavel](lampavel.md) and the [Mascel](mascel.md) now live almost only near houses and fields.
 - People know many rules about the animals, but often not the reason. The rules are older than the memory of them.
-- Only a few Urm became huge beasts in this time.
+- Only a few Drogg became huge beasts in this time.

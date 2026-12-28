@@ -11,4 +11,4 @@ aliases: ["Knights today"]
 
 - **Famous.** The visit of a knight is an event, and people come from far away to see one. Most young people dream of joining an order.
 - **In decline.** For several centuries, the orders had no great war and no great threat. They fight over roads and tolls, and they follow customs that nobody can explain.
-- **Roads make them rich.** A road has value where it is busy and dangerous, because there the travellers need knights. Three orders are strong on such roads, and they are rivals.
+- **Roads make them rich.** A road has value where it is busy and dangerous, because there the travellers need knights. In the crevices, [large animals attack more often and are deadlier](hunters-on-the-roads.md#in-the-crevices-a-group-is-loud) than in other lands, and knights can fight them. Three orders are strong on such roads, and they are rivals.

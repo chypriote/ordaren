@@ -15,7 +15,7 @@ aliases: ["Dorv"]
 
 *Shelled, many legs · 2 persons long · Rare.* `A4`. A flat head as wide as the tunnel, like a door. It closes the tunnel on both sides of its prey and waits until there is no air. Name: a door that closes.
 
-- **Eats:** [Urm](urm.md), [Issen](issen.md), [Nizz](nizz.md).
+- **Eats:** [Drogg](drogg.md), [Issen](issen.md), [Nizz](nizz.md).
 - **Eaten by:** Nothing.
 - **What limits it:** It sometimes dies in its own closed tunnel.
 - **Sign:** The air in the tunnel does not move.

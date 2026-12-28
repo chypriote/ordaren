@@ -9,7 +9,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
 | [`names/`](names/README.md) | The name generator for people, towns, villages, rivers and mountains | The DM |
-| [`world/`](world/README.md) | The living world: the rules, events and rates that change Ordaren after the first day. It is not built yet | The DM only |
+| [`world/`](world/README.md) | The living world: the rules, events and rates that change Ordaren after the first day, and the accepted 3D models. It is not built yet | The DM only |
 
 ## The website
 

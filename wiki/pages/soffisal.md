@@ -11,4 +11,4 @@ aliases: ["Soffisal"]
 
 *Main stronghold of Nagarast*
 
-Main stronghold of [Nagarast](nagarast.md), 39.3° W, 31.5° S. *Farming and hunting.* The last stronghold before the salt wind. It watched the south end of the crevices and the way from the Dry Sea. A few knights guard the towers and the south road to [Catrovie](catrovie.md). To the east, travellers take [Famashon](the-roads.md), which nobody guards. The families around it farm and hunt. Name: from “Soffia sale”, then Soffisale: it blows salt. Key: `Bassand`.
+Main stronghold of [Nagarast](nagarast.md), 39.3° W, 31.5° S. *Farming and hunting.* The last stronghold before the salt wind. It watched the south end of the crevices and the way from the Dry Sea. It stands on a plain, so a [wall](special-buildings.md#main-stronghold-of-an-order) goes around all its houses. A few knights guard the tower and the south road to [Catrovie](catrovie.md). To the east, travellers take [Famashon](the-roads.md), which nobody guards. The families around it farm and hunt. Name: from “Soffia sale”, then Soffisale: it blows salt. Key: `Bassand`.

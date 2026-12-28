@@ -5,7 +5,7 @@ subtitle: "What waits on the walls"
 
 ![A Narimei on the rock](../pictures/drawings/narimei.webp "beside")
 
-Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in the steam. Most animals have no eyes. They have shells and many legs, and they feel your steps through the rock. Carriers who cross for the first time look for monsters. Carriers who cross often listen for silence.
+Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in the steam. Most animals have no eyes. They have shells and many legs, and they feel your steps through the rock. A loud caravan calls them, and a large group does not stop them. Almost every caravan is attacked on its way through. So people pay for [knights](the-knights.md). Carriers who cross for the first time look for monsters. Carriers who cross often listen for silence.
 
 > "Click, click, click, all the time. If it stops, you stop."
 > — a carrier who has crossed eleven times
@@ -18,7 +18,7 @@ Everything in the [crevices](the-lands.md#the-crevices) lives in the dark and in
 
 *Splinter back · 3 persons long · Rare*
 
-A long body on twelve thin legs, covered with broken crystals. It runs along the walls for a short way and cuts what it touches. It follows noise. It eats once in about a month.
+A long body on twelve thin legs, covered with broken crystals. It runs along the walls for a short way and cuts what it touches. It follows noise. It hangs on the wall above the path and strikes down, or it climbs over the edge from below. It eats once in about a month.
 
 - **Sign:** Fresh splinters on the path.
 - **What to do:** Stand still, and throw a stone far away.
@@ -27,9 +27,9 @@ A long body on twelve thin legs, covered with broken crystals. It runs along the
 
 ![A Narimei on the rock](../pictures/drawings/narimei.webp "left medium")
 
-*Hummer · 2 persons long · Rare*
+*Hummer · 1.5 persons long · Rare*
 
-A short body like a barrel, with a tight skin on its back. It makes a tone that people feel and do not hear. They become dizzy and fall, and it eats what falls.
+A short body like a barrel, with a tight skin on its back. It waits on the wall under the path and makes a tone that people feel and do not hear. They become dizzy and fall, and it eats what falls.
 
 - **Sign:** Small stones shake.
 - **What to do:** Sit down and tie yourself to the wall.
@@ -40,7 +40,7 @@ A short body like a barrel, with a tight skin on its back. It makes a tone that 
 
 *Lake climber · 2.5 persons long · Rare*
 
-A long, flat body with two hooks in front. It lives in the lakes and climbs the walls at night. It takes people who sleep.
+A long, flat body with two hooks in front. It lives in the lakes and climbs the walls at night. It takes people who sleep: the hooks pull them down to the water.
 
 - **Sign:** Wet rock above the lake.
 - **What to do:** Camp far above the wet line.

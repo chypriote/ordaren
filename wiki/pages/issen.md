@@ -16,5 +16,5 @@ aliases: ["Issen"]
 *Insect · 1 hand · Common.* `A5`. A shell as clear as glass, which acid does not hurt. Traders sell the shells. Name: breaking glass, as in [Issurit](issurit.md).
 
 - **Eats:** White web, black crusts.
-- **Eaten by:** [Urm](urm.md), [Dorv](dorv.md).
+- **Eaten by:** [Drogg](drogg.md), [Dorv](dorv.md).
 - **Danger:** None.

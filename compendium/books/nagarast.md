@@ -45,7 +45,7 @@ The old salt road starts at Soffisal. One end goes through the crevices to [Catr
 
 ### Soffisal
 
-The main stronghold, the last one before the salt wind. Grass grows between the stones of the yard. A few knights guard the towers, and the families around it farm and hunt.
+The main stronghold, the last one before the salt wind. It stands on a plain, with a wall around it and the tower in the middle. Grass grows between the stones of the yard. A few knights guard the tower, and the families around it farm and hunt.
 
 > "A guard on the tower waved at me. I think that they do not wave often."
 > — a carrier who took the south road once

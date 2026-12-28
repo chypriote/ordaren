@@ -1,0 +1,250 @@
+// node --test world/scripts/orders/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { firstFood } from '../food/food.mjs';
+import { isAlive } from '../people/people.mjs';
+import { follow } from '../people/seats.mjs';
+import { chance } from '../shared/chance.mjs';
+import { CITIES, firstDay } from '../shared/lists.mjs';
+import { PLACE } from '../shared/roads.mjs';
+import { brigands } from './brigands.mjs';
+import { league } from './league.mjs';
+import { firstOrders, open, ordersYear } from './orders.mjs';
+import { passes, realms } from './passes.mjs';
+import { endings, seconds } from './splits.mjs';
+import { secretsYear } from './secrets.mjs';
+import { danger, emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
+import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
+
+test('orders 1: in the first year, each order gets and pays what the list says', () => {
+  const roads = firstRoads();
+  const gives = tolls(roads);
+  const { all } = firstOrders(roads);
+  for (const row of firstDay('orders')) {
+    const { income, cost } = money(all[row.order], roads, gives);
+    assert.ok(Math.abs(income - row.income_in_a_year) < 1 && Math.abs(cost - row.cost_in_a_year) < 1, row.order);
+  }
+});
+
+test('orders 1: caravans leave a dear or a dangerous road, and take another one', () => {
+  const carts = (change) => {
+    const roads = firstRoads();
+    const [one, other] = ['Secorshon', 'Nova Shon'].map((name) => roads.find(({ road }) => road === name));
+    Object.assign(one, change);
+    const all = traffic(roads);
+    return [one, other].map((part) => all.get(part).grain);
+  };
+  const usual = carts({});
+  for (const change of [{ toll: 2 }, { holds: {} }, { robbedUntil: 5 }, { brokenUntil: 5 }]) {
+    const [less, more] = carts(change);
+    assert.ok(less < usual[0] * 0.8 && more > usual[1], JSON.stringify(change));
+  }
+});
+
+test('orders 3: for a hundred years, no toll is taken two times, and each order has a leader and living swords', () => {
+  for (const { states } of centuries()) for (const { roads, orders, folk, magic } of states) {
+    const names = Object.keys(orders.all);
+    for (const { holds } of roads) assert.ok(Object.keys(holds).every((name) => names.includes(name)) && Object.values(holds).reduce((sum, share) => sum + share, 0) < 1.001);
+    assert.ok(roads.every((part) => emptyPart(part) <= 1));
+    const bearers = Object.values(folk.all).filter((one) => one.sword);
+    assert.ok(bearers.length <= 122 + magic.made && bearers.every(({ order }) => names.includes(order)));
+    for (const [name, { knights, coins }] of Object.entries(orders.all)) {
+      assert.equal(folk.seats.filter(({ title }) => title === `Leader of ${name}`).length, 1);
+      assert.ok(knights > 0 && coins >= 0);
+    }
+  }
+});
+
+test('orders 7: the first years are calm: no order breaks, and no two orders fight in the open', () => {
+  for (const { events } of centuries()) {
+    assert.ok(!events.some(({ what, year }) => (what === 'an order breaks' && year < 8) || (what === 'two orders fight' && year <= 12)));
+  }
+});
+
+test('orders 3, orders 10: two orders can stand on one road, and only soldiers can take a farm city', () => {
+  assert.ok(centuries().some(({ states }) => states.some(({ roads }) => roads.some(({ holds }) => Object.keys(holds).length > 1))));
+  const farmCities = Object.values(CITIES).flat();
+  for (const { events, states } of centuries()) for (const { year, land, other, city } of events.filter(({ what }) => what === 'an order takes a town')) {
+    assert.equal(farmCities.includes(other), city);
+    if (city) assert.ok(states[year - 2].orders.all[land].foot >= 200);
+  }
+});
+
+test('orders 5, orders 6: orders open ways of their own, and break roads that others guard', () => {
+  const all = centuries().flatMap(({ events }) => events);
+  const ways = all.filter(({ what, fails }) => what === 'a new way' && !fails);
+  assert.ok(new Set(ways.map(({ land }) => land)).size > 2);
+  for (const { land, other } of all.filter(({ what }) => what === 'an order breaks a road')) assert.ok(other && other !== land);
+});
+
+test('orders 15: each second stronghold can break away, but no outpost', () => {
+  const places = seconds(firstFood()).map(({ place }) => place).sort();
+  assert.deepEqual(places, ['Catrovie', 'Colsass', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
+});
+
+test('orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often', () => {
+  const sizes = [];
+  for (const { states } of centuries()) for (const { orders } of states) {
+    const held = Object.values(orders.all).flatMap(({ posts }) => posts);
+    for (const { place, many } of orders.nests) { assert.ok(!held.includes(place) && many <= 1200, place); sizes.push(many); }
+  }
+  // A small group soon goes away.
+  assert.ok(sizes.filter((many) => many < 30).length < sizes.length / 10, `${sizes.filter((many) => many < 30).length} of ${sizes.length}`);
+  const robbed = centuries().flatMap(({ events }) => events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
+  assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
+});
+
+test('orders 20, orders 21: a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights', () => {
+  const ways = new Set(), names = new Set();
+  for (const seed of many.slice(0, 200)) {
+    const food = { ...structuredClone(day), year: 20, passes: 1 }, events = [], luck = chance(seed);
+    const members = ['Severast', 'Tessalorn', 'Ambrast'];
+    food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], realm: null };
+    league(food, luck, (event) => events.push(event));
+    assert.ok(food.passes < 1);
+    for (const { what, how, realm } of events) {
+      ways.add(how ?? what);
+      if (what !== 'the knights found a realm') continue;
+      assert.ok(!PLACE[realm]);
+      names.add(realm);
+    }
+  }
+  for (const way of ['beaten', 'a quarrel', 'a promise', 'the knights found a realm', 'the lords unite']) assert.ok(ways.has(way), way);
+  assert.ok(names.size > 5);
+});
+
+test('orders 22: a ruler with two towns can drive the knights out of a pass, and then no order gets its toll', () => {
+  const taken = many.slice(0, 400).map((seed) => {
+    const food = { ...structuredClone(day), year: 20 }, luck = chance(seed);
+    for (const land of food.lands) if (land.ruler) land.ruler = Object.values(food.folk.all).find(({ id }) => id === food.folk.seats.find((seat) => seat.land === land.name && (seat.rules || seat.office))?.holder) ?? land.ruler;
+    assert.equal(realms(food.lands).length, 0);
+    food.lands.find(({ name }) => name === 'Luscet').holder = 'Benarve';
+    Object.assign(food.lands.find(({ name }) => name === 'Benarve').ruler, { ambition: 10, courage: 10 });
+    passes(food, luck, () => {});
+    return food;
+  }).filter(({ roads }) => roads.some(({ king }) => king));
+  assert.ok(taken.length > 5);
+  for (const { roads } of taken) for (const part of roads) if (part.king) assert.ok(Object.keys(part.holds).length === 0 && emptyPart(part) === 0);
+});
+
+test('orders 11: most orders live longer than a century', () => {
+  for (const { states } of centuries()) assert.ok(Object.keys(states.at(-1).orders.all).length >= 6);
+});
+
+test('people 10: an order whose last bearer dies still gets a leader', () => {
+  const folk = structuredClone(day.folk);
+  for (const seat of folk.seats.filter(({ title }) => /^Leader of/.test(title))) {
+    for (const one of Object.values(folk.all)) if (one.sword && one.order === seat.land) one.dead = 1;
+    follow(folk, seat, chance(1), () => {});
+    assert.ok(isAlive(folk.all[seat.holder]), seat.title);
+  }
+});
+
+// Ten centuries of the rulers and the orders alone, without a harvest that fails.
+const runs = many.slice(0, 10).map((seed) => alone(seed, 100, () => {}, [rulers, (food, luck, tell) => ordersYear(food, luck, tell), secretsYear]));
+const kind = (what) => runs.flatMap(({ events }) => events.filter((event) => event.what === what));
+
+test('orders 2: without knights, three times as many carts are lost', () => {
+  const part = firstRoads()[0];
+  assert.ok(Math.abs(danger({ ...part, holds: {} }) / danger(part) - 3) < 1e-9);
+});
+
+test('orders 3: an order takes one guard house at a time, in a small fight or with a duel', () => {
+  const taken = kind('an order takes a road');
+  assert.ok(taken.some(({ duel }) => duel) && taken.some(({ duel, empty }) => !duel && !empty) && taken.some(({ won }) => !won));
+});
+
+test('orders 4: orders act more often when less grain comes', () => {
+  const acts = ['a new toll', 'an order takes a road', 'an order takes a town', 'an order pays bandits', 'white stones are sold', 'a new way'];
+  const count = (arrives) => many.slice(0, 12).reduce((sum, seed) => sum + alone(seed, 25, (food) => { food.arrives = arrives; }, [rulers, (food, luck, tell) => ordersYear(food, luck, tell)]).events.filter(({ what }) => acts.includes(what)).length, 0);
+  const [less, usual] = [count(0.5), count(1)];
+  assert.ok(less > 1.15 * usual, `${less} and ${usual}`);
+});
+
+test('orders 5, orders 6: some new ways fail, and a broken road is closed for two or five years', () => {
+  const ways = kind('a new way'), failed = ways.filter(({ fails }) => fails).length / ways.length;
+  assert.ok(failed > 0.15 && failed < 0.55, `${failed}`);
+  const broken = kind('an order breaks a road');
+  assert.ok(broken.every(({ years }) => [2, 5].includes(years)) && broken.some(({ seen }) => seen) && broken.some(({ seen }) => !seen));
+});
+
+test('orders 8: a rich order takes more knights or pays soldiers, and the winner of an open war carries the white stones home', () => {
+  assert.ok(kind('the tradition is broken').length && kind('foot soldiers').length);
+  const wars = kind('two orders fight');
+  assert.ok(wars.length && wars.every(({ winner, beaten, white, year }) => winner !== beaten && white >= 0 && year > 12));
+});
+
+test('orders 9: the others free the towns of an order together', () => {
+  const free = kind('towns are free again');
+  assert.ok(free.length && kind('an order takes a town').length);
+  const food = (towns) => (one) => { one.orders.all.Belisond.towns = towns.map((town) => ({ town, dues: 100, until: 999, city: false })); };
+  const together = (towns) => many.slice(0, 60).filter((seed) => alone(seed, 1, food(towns), [(one, luck, tell) => ordersYear(one, luck, tell)]).events.some((event) => event.what === 'towns are free again' && event.together)).length;
+  assert.equal(together(['Vannot']), 0);
+  assert.ok(together(['Vannot', 'Valmor', 'Foscar']) > 5);
+});
+
+test('orders 11: an order ends with few knights, or a richer one takes it in', () => {
+  assert.ok(kind('an order dies').every(({ knights }) => knights <= 20), kind('an order dies').map(({ knights }) => knights).join());
+  // Not each ten centuries see an order die, so here one has only a few knights.
+  const dies = (knights) => many.slice(0, 40).filter((seed) => alone(seed, 1, ({ orders }) => { orders.all.Nagarast.knights = knights; }, [endings]).events.some(({ what, land }) => what === 'an order dies' && land === 'Nagarast')).length;
+  const [last, few, more] = [4, 8, 15].map(dies);
+  assert.ok(last > few && few > more && more < 5, `${last}, ${few} and ${more}`);
+  assert.ok(kind('an order is taken in').length && kind('an order is taken in').every(({ land, other }) => land !== other));
+  const { food } = alone(1, 10, ({ orders }) => { Object.assign(orders.all.Galbrond, { coins: 0, gifts: 0, keeps: 0 }); }, [(one, luck, tell) => ordersYear(one, luck, tell)]);
+  assert.ok(!food.orders.all.Galbrond || food.orders.all.Galbrond.pays < day.orders.all.Galbrond.pays);
+});
+
+test('orders 13, orders 14: brigands attack towns of the east and of Varagne, and orders drive them out', () => {
+  // Many brigands live in Soffisal, after the end of Nagarast.
+  const nests = many.slice(0, 60).flatMap((seed) => alone(seed, 20, ({ orders }) => {
+    orders.all.Nagarast.posts = [];
+    orders.dead.push({ place: 'Soffisal' });
+    orders.nests.push({ place: 'Soffisal', name: 'the brigands of Soffisal', since: 0, raids: 0, many: 900, who: null });
+  }, [rulers, brigands]).events);
+  const all = (what) => nests.filter((event) => event.what === what), attacks = all('brigands attack a town'), hunts = all('an order hunts brigands');
+  assert.ok(attacks.length && attacks.every(({ land }) => ['Tranelle', 'Varagne'].includes(day.lands.find(({ name }) => name === land).region)));
+  assert.ok(hunts.some(({ won }) => won) && hunts.every(({ keeps, won }) => won || !keeps));
+});
+
+test('orders 15: a new order has a new name, its own leader and living swords', () => {
+  const breaks = kind('an order breaks');
+  assert.ok(breaks.length > 2 && breaks.every(({ name, from }) => !from.includes(name) && !day.orders.names.includes(name)));
+});
+
+test('orders 16: when a secret of the leaders comes out, knights leave', () => {
+  const leave = kind('knights leave');
+  assert.ok(leave.length > 5 && leave.every(({ leave: many }) => many >= 0));
+  assert.ok(new Set(leave.map(({ why }) => why)).size > 1);
+});
+
+test('orders 17: the watch begins again with a few knights, and most often it ends', () => {
+  const begins = kind('the watch begins again');
+  assert.ok(begins.length && begins.every(({ many }) => many >= 5 && many <= 12));
+  assert.ok(kind('the watch ends').length <= begins.length);
+});
+
+test('orders 18: each secret of the first day comes out one time at most', () => {
+  const secrets = ['the bridge of Foscar', 'the slave hunts', 'the poisoned wells', 'the robbers of Mespont', 'grain at night'];
+  const lives = many.slice(0, 40).map((seed) => alone(seed, 60, () => {}, [rulers, secretsYear]));
+  for (const what of secrets) assert.ok(lives.every(({ events }) => events.filter((event) => event.what === what).length < 2), what);
+  for (const what of secrets) assert.ok(lives.some(({ events }) => events.some((event) => event.what === what)), what);
+});
+
+test('orders 19: all roads close against a ruler, and less grain comes', () => {
+  // The orders also close all roads after a ruler took a pass.
+  const closed = [...kind('all roads close'), ...kind('a ruler takes a pass').filter(({ closed }) => closed)];
+  assert.ok(kind('the roads open again').length <= closed.length);
+  // An ambitious ruler wants a part of the tolls more often.
+  const wants = (ambition) => many.slice(0, 200).filter((seed) => yearWith(seed, [], ordersYear, ({ lands }) => { for (const { ruler } of lands) if (ruler) ruler.ambition = ambition; }).events.some(({ what }) => what === 'all roads close')).length;
+  assert.ok(wants(10) > 3 * wants(6), `${wants(10)} and ${wants(6)}`);
+  const food = structuredClone(day);
+  food.orders.closed = { land: 'Ferrun', who: '1', since: 5 };
+  assert.ok(open(food, 'Ferrun') < 0.5 && open(food, 'Foscar') === 1);
+});
+
+test('orders 20: after a league, the next one does not come for 40 years', () => {
+  for (const { events } of runs) {
+    const [ends, begins] = ['the league ends', 'the orders make a league'].map((what) => events.filter((event) => event.what === what).map(({ year }) => year));
+    for (const end of ends) assert.ok(begins.every((year) => year <= end || year >= end + 40));
+  }
+});

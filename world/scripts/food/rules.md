@@ -1,0 +1,19 @@
+# Rules: food
+
+How much grain each town has with its villages, who buys and sells it, and what people do when it is not enough. The scripts count it at each harvest, twice in a year.
+
+- **food 1. A calm start.** On the first day, each land has enough food for a normal year, the stores are full, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
+- **food 2. Three things make a harvest smaller:** bad weather, a war near the fields, and tired soil without stones.
+- **food 3. The strong stones become fewer.** Each year, fewer Sorenai are caught, so fewer people find the strong stones, and a field needs more of the others.
+- **food 4. A rich city buys more stones** than a poor one.
+- **food 5. The west sells first.** A city of Varagne with a low store sells only a small part of its grain, and a hungry one closes its gate for grain that leaves. Bread costs four times as much at the Mere, so traders would carry the last grain away. Grain can still come in. Then fewer carts reach the crevices and the Mere.
+- **food 6. Neresol has enough grain,** but the walk to the Mere is long. More carts go there only when bread is expensive.
+- **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need enough hands and no war for it. A clever ruler works more of these fields and builds more room for the grain.
+- **food 8. Neighbors help, or not.** A hungry town asks other towns for grain. It asks more often when they are near, when their stores are full and when there is no quarrel. A loyal ruler sends more, and an ambitious one keeps the grain. People remember both.
+- **food 9. An old enemy attacks a hungry town,** because its fighters have little hope and its stores are empty. The larger the quarrel, the more often this happens.
+- **food 10. Hungry people rise** against a ruler whom they do not love. The ruler opens the stores, beats them, or falls.
+- **food 11. Bandits rob a hungry town more often.**
+- **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/pages/nocant.md), where the knights take everybody. Some become bandits. The longer the way is, the more often they stay, and then more of them die.
+- **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
+- **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.
+- **food 15. Who can sell grain grows more of it when the price is good.** Varagne does it when bread at the Mere becomes dearer than usual. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.

@@ -1,0 +1,65 @@
+# Rules: war
+
+Who attacks whom, who wins a battle, a duel or a siege, and how well people fight. How long a taken town obeys stands in the [rules of the realms](../realms/rules.md).
+
+## Who attacks whom
+
+- **war 1. The map decides who fights.** Most wars are between neighbors. A foreign town on the way can close its gate or attack from behind. So whoever wants to unite the west has to deal with Ridouce and Quires first.
+- **war 2. The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
+- **war 3. Two lords with an old quarrel** also meet halfway, and fight for the villages between them. The older the quarrel, the more they want these.
+- **war 4. Who promised to protect a town comes to help it.** Nobody attacks a town that already obeys.
+
+## An army and a battle
+
+- **war 5. A caravan with food and weapons walks with the army.** On a long way, more people must pull carts, and they do not fight.
+- **war 6. The number of fighters is only one part of a battle.** Weapons, training, the leader, walls, hope, tired legs and chance count too, so the smaller side can win.
+- **war 7. Many people die,** as the [rates](../../rates.csv) say, so it is hard to keep a war going.
+- **war 8. A leader can fall,** and then the others lose courage.
+- **war 9. The winner takes most of the caravan.** A beaten army brings a small part home, and more when more people live.
+- **war 10. After a won battle for villages,** the winner often goes on to the town at once.
+
+## A duel instead of a battle
+
+- **war 11. Two leaders can let two people decide,** most often when the armies are equal. Nobody else dies. About half of these duels end with a death.
+- **war 12. A lord fights in person,** sends a knight of the court or pays a knight of an order. Who fights in person wins more honor, and the loser breaks the promise less often.
+- **war 13. The winner takes a living sword of the loser.** A knight with a living sword costs more and brings a squire, who is in truth a second knight and tries to bring the sword home.
+- **war 14. A leader with little loyalty can break the promise,** and then the own people fight with less hope.
+- **war 15. Who wins a duel** follows the [dueling rules](../../../wiki/pages/rules-of-an-exchange.md), move by move. That page has every rule and every number, and the tests compare the script with it. The fighters of the script choose well: they know how often they fail, how much momentum they have, and if the own sword already tires them. The numbers are chosen so that duels end as below. These are goals that the tests check, not rules of a duel:
+  - With the same training, a living sword wins between 70 and 86 of 100 duels against a dead one.
+  - Training counts most, then the sword, then the stats.
+  - No simple habit, such as a surge at each chance or only quick blows, wins more than 52 of 100 duels against an equal fighter.
+  - With the same kind of swords, masters fight the longest. Knights of a court fight shorter.
+- **war 16. After the duel,** the winner is famous, and the world follows this person until death. The lord gives land. An ambitious winner asks to rule a town, and a lord who says no makes an enemy. A young one can walk to a stronghold and try to wake a sword. Others come to fight for the same fame.
+
+## Training
+
+Training is a number from 0 to 100. It says how well a person fights, and it changes each year. A master is above 90.
+
+- **war 17. Where a person trains decides how fast it grows.** The [rates](../../rates.csv) give the points for each place. An order and a [school](../../../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
+- **war 18. Children learn faster,** and who knows more learns less each year, so nobody reaches 100. A clever person learns faster.
+- **war 19. A teacher makes a pupil up to twice as fast.** It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones. Every other land has its own teachers, for courts, guards and rich children. With the same skill they help less, because they never fight with a living sword or against one.
+- **war 20. Each duel teaches something.** Without training, the number falls slowly to 60 of 100 of its best.
+
+## Walls and water
+
+- **war 21. A siege.** An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
+- **war 22. The islands of the [Mere](../../../wiki/pages/the-mere.md) are hard to take,** because the rafts belong to the sea people. An army that pays finds more places. For each town that a ruler already holds, the sea people sell fewer places.
+
+## Prisoners
+
+- **war 23. A ruler who is caught goes home for a ransom, and it has no fixed price.** The winner sets it, and does not look at how rich the loser is. It costs more when the two towns hate each other, and when the winner is not poor or hungry. It rises with each year of the war, first fast and then more slowly, because the winner wants the cost of the war back. A duke costs more than a count. The winner pays the next war with it and rests less. The loser has no money for a war for some years, and longer after a dear ransom. But when an heir likes the empty seat, nobody pays. This heir rules, and the prisoner can [come back](../people/rules.md) years later with the fighters of the enemy.
+- **war 24. Farmers have no fixed ransom.** A loyal ruler buys them back, and the people like it. When a slave caravan passes, the winner sells them or not. A winner sells more often when it hates the other town, when it needs money, and when the other town is in a different province. Each year of war takes money from the chest, because the farmers who fight must be paid and fed. Farmers whom nobody buys do hard work for some harvests, and then they go home. When the winner takes the town, they go home. This never stops.
+
+## The others
+
+- **war 25. A friend or an old enemy joins a fight.** When two towns fight, a third one can send fighters. It comes for a friend, or against a town that it hates. The nearer it is and the stronger the feeling, the more often it comes. Towns become friends when they share grain, help in a war, or when their ruling families marry. A loyal ruler goes for a friend more often, and a brave one goes against an enemy. Who likes or hates both sides nearly the same seldom comes. Afterwards, the two that fought together like each other more, and the enemy remembers it.
+- **war 26. Others take what stands empty.** While the fighters of a town are away, only its guards and a part of its people stand on the walls. Most often, a near neighbor that hates the town sees this and attacks. A very ambitious ruler sometimes does it without a quarrel. A friend nearly never does it. Sometimes the fighters come home in time. The lord who promised to protect a town also leaves it alone.
+
+## Pacts and alliances
+
+On the first day, there are none. The only bond is the [protection of some towns](../../../wiki/pages/living-memory.md#who-holds-the-land-today) on the coast.
+
+- **war 27. Two towns swear to defend each other** when both fear a ruler who takes one town after the other, when they have the same enemy, when they are friends, or when the same city pays both too little for their grain. The larger the danger or the friendship, the sooner they do it. Clever rulers and people who trust their neighbors do it sooner too. Each of these things makes a pact less likely: a longer way between the two, a larger quarrel, each partner that one of them already has, and each town that one of them took from others. An enemy attacks a town less often with each partner that it has.
+- **war 28. An alliance goes further: the two also attack together.** They swear it against an enemy of both, or against an enemy of one of them. The more they like each other, the sooner a pact becomes an alliance. Two towns that lose by the same low price do not need to like each other. After a harvest, the more ambitious one leads the war, and the other one comes.
+- **war 29. A word can be broken, and nobody can enforce it.** Most partners come, and a loyal ruler nearly always comes. Who is hungry, tired from a war, or a partner of both sides stays at home, and nobody calls this a broken word. Some stay at home without a reason. A ruler with much ambition and little loyalty can change sides in the war, or attack the own partner. A broken word ends the pact, and brings hate. It also costs fame, and the people of both towns trust their neighbors less.
+- **war 30. A pact binds a person, not a town.** Each new ruler must swear again. A loyal one does it more often, and so does one who sees the danger. A quarrel ends a pact too, sooner when it is larger. Without a danger, the pact becomes weaker with each year. It is over when one of the two towns obeys somebody else.

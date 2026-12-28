@@ -22,9 +22,11 @@ The orders do not join the wars of the lords. They say that they are above this.
 
 ## Where they live
 
-All eight main strongholds stand in one long line on the east edge of the crevices. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.
+All eight main strongholds stand in one long line in the high land east of the crevices. Almost all of them close a narrow place on a road. The houses climb the side of a mountain in three rows, and a tower looks down from the cliff. You come in through one gate, pay, and go out through the other one. If there is danger, a guard cuts a rope, and a heavy grid falls into each gate. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.
 
 The farm cities in the west allow no stronghold. The orders have only guard houses there, where the roads end.
+
+In [Valmor](tranelle.md#valmor) and [Foscar](tranelle.md#foscar), the orders have halls. A hall is all of cut stone, high and grey between the small houses. Inside there is one large, empty room with a high seat. Go around the corner, and you see the low house of brick where the knights sleep. When an order is poor, it sells the stones. Then you see brick and clay in the holes.
 
 ## How a person becomes a knight
 
@@ -41,7 +43,7 @@ Most new knights went to a school first. Its strange rules seem to help.
 
 ## Ranks
 
-- **Recruits** learn the sword, the five [dances](swords-and-schools.md#the-five-dances) and the rules of the order.
+- **Recruits** learn to fight with a normal long sword. They also learn the five [dances](swords-and-schools.md#the-five-dances) and the rules of the order.
 - **Knights** guard the roads and the gates. They carry a sword that stays sharp and has no glow, or a plain one.
 - **Sword bearers** carry a living great sword. Only about one knight in seven does.
 - **The leader** rules for life. When the leader dies, the sword bearers fight for the place, one against one, until somebody gives up.

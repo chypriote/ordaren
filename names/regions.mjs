@@ -4,11 +4,11 @@ import { existsSync, readFileSync } from 'node:fs';
 const wiki = (file) => readFileSync(new URL(`../wiki/${file}`, import.meta.url), 'utf8');
 
 // The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin.
-// The name of a region gives the position of one of its towns.
-export function positionOf(place) {
+// The name of a region gives the position of one of its towns. random gives numbers from 0 to 1, and decides which town.
+export function positionOf(place, random) {
   if (REGIONS.includes(place.toLowerCase())) {
     const towns = TOWNS.filter(({ region }) => region === place.toLowerCase());
-    return towns[Math.floor(Math.random() * towns.length)];
+    return towns[Math.floor(random() * towns.length)];
   }
   const page = `pages/${place.toLowerCase()}.md`;
   const found = existsSync(new URL(`../wiki/${page}`, import.meta.url)) && wiki(page).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);

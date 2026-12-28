@@ -102,4 +102,14 @@ Version 21 (2026-12-27): a bridge over the Sarn on Pashon Shon. Run `python3 v21
 
 Version 22 (2026-12-27): no road beside another one. Run `python3 v22.py` once on the files of version 21. Brascalon joins Grancausse 260 km before Zommar. A guard house (kind 18 in VILLAGES) stands where Sarshon meets Pashon Shon. Where two roads use one line, `globe.js` writes only the name of the road that comes first in ROADS.
 
+Version 23 (2026-12-27): the arms of the owner above each place. No data changes. globe.js takes the picture `i` of each place from the map of the wiki and draws it as a small shield. The shields grow when you zoom in. An order shows its shield with the crest. Rialta shows the arms of Foscar, its owner. Fierpel has arms but no owner, so its shield is small. A place without arms has no shield. Bonripos and Ulonda get one when their pictures exist and `v13.py` runs again.
+
+Version 24 (2026-12-27): less crowded. The shields have no poles, and show only from about 3.5 times closer than the start, which is two presses of the plus button. The names of places show by the number of people, larger and brighter for large cities: from the start for cities from 7,000 people, after one press for places from 2,000 people, and after two presses for all others. TIER in globe.js holds the steps. `v13.py` now also gives each place its people `m` from `wiki/numbers/places.csv`, so run it again when these numbers change.
+
+Version 25 (2026-12-27): the shields one zoom step earlier. No data changes. They show from about 2 times closer than the start, which is one press of the plus button, and are 20 pixels high there. When there is no room beside a place, its name stands above its shield.
+
+Version 26 (2026-12-27): two hidden paths from Grassaut, to Permol and to Luscet. Run `python3 v26.py` once on the files of version 22, because versions 23 to 25 change no data. roads26.json holds the lines. The path to Luscet stays 50 km away from the miner camps. North of the last camp, it crosses the footpath of the miners. `check.py paths` reports this crossing, and it is on purpose.
+
+Version 27 (2026-12-27): a small river at Solvano, 125 km long. Run `python3 v27.py` once on the files of version 26. WAY in the script holds the line. It starts in the wooded hills in the south-east, and the ground falls along it to the lake. It gives water to the farm village at 155.2° W, 0.5° N, which was 95 km from a river. It changes only rivers.json and the pictures in `page/t`.
+
 Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".

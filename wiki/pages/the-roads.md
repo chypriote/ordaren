@@ -47,7 +47,11 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Past the volcanoes, it is about 165 days to Zommar and about 180 days to Bandur. In the farm valleys, the next inn is three to five days away. On the small path to [Porsenza](porsenza.md) there is none, for 55 days. West of Soffisal, Salcassen also has no inn for 640 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
 
-**East of the strongholds.** The land between the crevices and the Mere is safer, so no order guards the roads there.
+**A long day on the road.** Travellers keep the [rhythm of the towns](how-life-works.md#the-long-day). They rest for about 8 of our hours in the heat at the end of the afternoon. They walk again in the evening and in the first half of the deep night, and then they sleep around a fire. On the two paved roads over the lava, they walk in the dark, when the stones are cold, and sleep by day.
+
+**Nobody walks alone.** [Hunters on the roads](hunters-on-the-roads.md) take the person who is alone. So travellers wait at the gate of a town until enough people go the same way, and caravans pay hired fighters. Of the roads through the crevices, only Vasolson is quiet enough to go alone.
+
+**East of the strongholds.** The land between the crevices and the Mere is safer than the crevices, so no order guards the roads there. Caravans hire fighters.
 
 - Rancasson goes from Donselva around the high mountain in the south-east and down to a river. After 890 km, it meets Nova Shon and Secorshon at one crossroad, and all three go on together to the bridge of [Foscar](foscar.md), 710 km. They stay west of the Sarn and cross it only there. No road goes straight to the east, because a mountain and the great forest are in the way.
 - Two roads without a name go to [Vassarn](vassarn.md), up the river Sarn. One leaves the common road of the three 200 km after the crossroad and follows small rivers to the ford of Vassarn, 570 km. The other one leaves the road to Vosperse 240 km from Foscar and follows a small river past about 20 villages, 630 km. It is not the shortest way to the Mere, but it has water and food.
@@ -80,14 +84,15 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 
 **The quiet road.** Between [Ruvalda](ruvalda.md) and Zommar, Grancausse follows the south river. A second road goes along the north rivers and past a small lake, 1,720 km. It is 80 km longer and has no inn, so most caravans stay on the great road. Nobody watches the second one, so smugglers use it, and bandits wait there.
 
-**Bridges.** A city builds and repairs a stone bridge only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur, Girest and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. The bridge of Pashon Shon over the Sarn is made of wood, because no city is near. The duke of Foscar pays for it, because the villages there are his, and the people of the inn on the south bank repair it. On most other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md). The [monks of Barcom](temples-and-monasteries.md#rommola) row that ferry.
+**Bridges.** A city builds and repairs a [stone bridge](special-buildings.md#bridge-of-a-city) only where a busy road crosses a large river near it: at Foscar, [Coflens](coflens.md), Narmay, Bandur, Girest and [Bevvig](bevvig.md). The bridge of Campouvre is older, because the kings built it. The bridge of Pashon Shon over the Sarn is made of wood, because no city is near. The duke of Foscar pays for it, because the villages there are his, and the people of the inn on the south bank repair it. On most other roads, people cross at a ford, as at Vassarn, or on a ferry, as between [Lirost](lirost.md) and [Graddon](graddon.md). The [monks of Barcom](temples-and-monasteries.md#rommola) row that ferry.
 
 **The small ways.**
 
-- Lorcal Shon is small paths along the edge of the crevices. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
+- Lorcal Shon is small paths in the highland along the crevices. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
 
 - Four more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them. The monks of [Tifort](temples-and-monasteries.md#rommola) repair the ropes of the path between [Rocaud](rocaud.md) and [Salpian](salpian.md).
 - One of them goes from [Fincrev](fincrev.md) to [Grassaut](grassaut.md), 1,290 km. Only a few people who carry stones and salt take it.
+- Two hidden paths go from Grassaut through the crevices, one to Permol, 1,680 km, and one to Luscet, 2,340 km. Only the people of Grassaut know them.
 - A small path goes from Donselva over the mountain, at 2,500 m, and then along a river out of the great forest. After 730 km, it meets Rancasson again, and both go down to the crossroad, 200 km farther. The path is a little longer than the road and too steep for carts. But it has a river beside it on most of the way, and two villages in the forest sell food.
 - Two small paths are left of the old salt road. One goes from Bimagro to Porsenza, 1,650 km. The other one goes from there to the ruins of [Sorenamai](sorenamai.md), 1,710 km. Almost nobody takes them.
 - A small path of 800 km goes over the ridges between Maigel and [Vauquet](vauquet.md). Carts go around the ridges, 2,280 km.

@@ -52,7 +52,7 @@ Dead when food is missing,1,of 100 people for each 10 of 100 food that is missin
 People who leave when food is missing,3,of 100 people for each 10 of 100 food that is missing in a year,"To a city, to Nocant, to Mirova"
 "People who leave because of hunger, and become bandits",5,of 100,"Half of them are dead or work again after about 10 years"
 Small sickness in a town,4,of 100 in a year,2 of 100 people die
-Great sickness in a region,1,of 100 in a year,10 of 100 people die
+Great sickness in a region,0.4,of 100 in a year,10 of 100 people die
 Eruption that covers a village,10,of 100 in a year,In all Neresol
 Earthquake that closes Zengalz,15,of 100 in a year,For 3 to 9 months
 Domurdom walks,0,"of 100 in a year, for the first 10 years","Then 10 of 100. It walks once, then sleeps for about 100 years"
@@ -65,3 +65,18 @@ News,50,km in a day,Only along a road with inns
 Money far from home,-10,"of 100 of its worth for each 1,000 km",Never less than half. Astrel keeps its worth
 Dues of a village to its lord,10,tons of grain in a year,A fifth of what a normal village has left
 Grain that a mill family keeps in Varagne,10,of 100,Also in a bad year
+People who walk alone and are killed by an animal,20,"of 1,000 for each 1,000 km","In the wild land outside the crevices. In a group of ten or more, almost nobody"
+More dead where people killed too much of the prey,3,times as many,A hungry hunter comes closer to roads and fields
+Hired fighters in a caravan,3,for 12 carts,They walk last and keep the fire
+Caravans that a very large animal attacks,20,of 100 on the way through the crevices,"Togerai, Noborai or Narimei. They come to noise"
+Caravans that any animal attacks,90,of 100 on the way through the crevices,"Mostly smaller hunters, such as the Drogg and the Shuname. Fewer on the quiet road Vasolson"
+Attacks on a caravan with knights that kill one person,30,of 100 attacks in the crevices,"The others kill nobody. Without knights, many die"
+Training at home with a wooden sword,1.5,points in a year,"For a beginner, from 0 to 100. Who knows more learns less. Rich children, from about 7"
+Training at a school,3.5,points in a year,"From about 10. Pupils practice each day with one aim"
+Training in an order of knights,4,points in a year,
+Training as a court knight,2.5,points in a year,
+Training as a guard or a brigand,1,points in a year,
+Training by one duel,1,points,
+Help of a teacher who knows no living sword,60,of 100,"Of the help of a teacher in an order, with the same skill"
+More training for children under 16,50,of 100,
+Skill that stays without training,60,of 100,"Of the best years. It fades slowly, by 1 point in a year"

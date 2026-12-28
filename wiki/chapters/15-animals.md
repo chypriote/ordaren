@@ -8,6 +8,7 @@
 
 - [How to read an entry](../pages/how-to-read-an-entry.md)
 - [How life works](../pages/how-life-works.md)
+- [Hunters on the roads](../pages/hunters-on-the-roads.md): whom they take, and what people do against it
 - [The Mere](../pages/the-mere-3.md)
   - [Morvena](../pages/morvena.md): serpent fish
   - [Ardel](../pages/ardel.md): tide-line fisher
@@ -83,7 +84,7 @@
   - [Forbizo](../pages/forbizo.md): fern cutter
   - [Zolfin](../pages/zolfin.md): vent fly
 - [The ash waste](../pages/the-ash-waste-3.md)
-  - [Urm](../pages/urm.md): pale tunneler
+  - [Drogg](../pages/drogg.md): pale tunneler
   - [Sivur](../pages/sivur.md): ash sifter
   - [Zarn](../pages/zarn.md): lightning caller
   - [Dorv](../pages/dorv.md): tunnel closer

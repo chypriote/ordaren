@@ -39,7 +39,7 @@ The soil is tired. For generations the farmers have used [stones](stones-and-mag
 
 ![The arms of Benarve](../pictures/06-the-places/benarve.webp "left small")
 
-The first good soil after the crevices, with springs. The first settlers who crossed them stopped here. Two roads through the crevices end in this city, and the grain for the Mere starts here. The people farm, press oil and trade.
+The first good soil after the crevices, with springs. The first settlers who crossed them stopped here. Two roads through the crevices end in this city, and the grain for the Mere starts here. People wait in a huge yard with arches on all sides, because nobody goes into the crevices alone. The people farm, press oil and trade.
 
 > "I have seen carriers cry here. It was the bread."
 > — an innkeeper from Benarve
@@ -50,7 +50,9 @@ The first good soil after the crevices, with springs. The first settlers who cro
 
 A busy trade town on soft, deep dust. The roads from the southern crevices meet here. It was only a small market town, until King Estevar built it larger for his army. His great stone halls stand in a row along the main street, between broken statues, most of them without a head.
 
-The army is gone, and trade has moved in. You can buy grain in one hall, change your coins in the next one and sleep in a third. The people of the city built their houses around the halls. The bridge is huge, because the king wanted to walk his armies on it, and because he wanted everybody to see his money.
+The army is gone, and trade has moved in. You can buy grain in one hall, change your coins in the next one and sleep in a third, behind a curtain, with your cart beside your bed. The people of the city built their houses around the halls. The bridge is huge, because the king wanted to walk his armies on it, and because he wanted everybody to see his money. It has two floors: the king went above, and the soldiers walked below. Today you walk below too, past shops in the arches and knights of stone with great swords.
+
+In the middle, you go between the feet of Estevar. His statue was as high as a hill. When the kingdom broke, people pulled it down with ropes. Only the legs still stand, and the head lies in the river with its crown on.
 
 ### Vauquet
 
@@ -58,23 +60,23 @@ The army is gone, and trade has moved in. You can buy grain in one hall, change 
 
 ![The arms of Vauquet](../pictures/06-the-places/vauquet.webp "left small")
 
-The palace of Estevar and of all the kings after him stands here, in a valley between two long ridges that stop the wind. Estevar married into the family of the valley, and the city still talks about it. It has more than a hundred rooms, and the rulers of today use only a few of them. The people farm the slopes and grow fruit on terraces.
+The palace of Estevar and of all the kings after him stands here, in a valley between two long ridges that stop the wind. Estevar married into the family of the valley, and the city still talks about it. He built the palace around the old house of this family, a house of pressed earth. The palace has more than a hundred rooms around three yards, but only the old house is easy to heat. So the rulers of today live there, and at night you see light in only one corner. The council meets in the great hall, at a small table below a king without a head. The people farm the slopes and grow fruit on terraces.
 
 ### Luscet
 
 ![The arms of Luscet](../pictures/06-the-places/luscet.webp "right small")
 
-The city at the north door of the crevices, next to the last good soil. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
+The city at the north door of the crevices, next to the last good soil. The road comes out between two cliffs, through one gate with a heavy bar, and the cliffs are the wall of the city. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
 
 ### Maigel
 
 ![The arms of Maigel](../pictures/06-the-places/maigel.webp "left small")
 
-A river cut a deep valley, and the city lies at the bottom of it. The wind stays above, so the winter is mild. From the edge, you look down on the roofs.
+A river cut a deep valley, and the city lies on the foot of both slopes, around its fields. The wind stays above, so the winter is mild. From the edge, you look down on the roofs. The people keep the harvest in the dry rock. You see rows of small doors high in the cliff, with ladders.
 
 ### Centelay
 
-A town in the hills south of Vauquet. Fast streams come down from the ridges and turn the wheels. The people farm the valley, spin and weave linen. You cannot talk in the street, because the looms are so loud.
+A town in the hills south of Vauquet. Fast streams come down from the ridges and turn the wheels. On the steepest one, fifteen wheels stand below each other. The people farm the valley, spin and weave linen. You cannot talk in the street, because the looms are so loud.
 
 ### Tabui
 
@@ -90,13 +92,13 @@ A lost town at the edge of the crevices, in the north. A whole river falls there
 
 ![The arms of Solvano](../pictures/06-the-places/solvano.webp "right small")
 
-The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
+The city where the kings started. All rivers of the west bring their grain here on boats, so Solvano makes the price of bread. A small river ends in the lake beside the city and turns its mills. The city has grown over it, and has no wall on this side. The boats go in under a long roof on stone arches that stand in the lake, and the grain stays dry. The council hall is large enough for a village. One chair in it always stays empty. Nobody agrees who may sit there, and it is a mistake to ask.
 
 ### Durrive
 
 ![The arms of Durrive](../pictures/drawings/durrive-arms.webp "left small")
 
-Two rivers come close together here, and the city lies between them. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
+Two rivers come close together here, and the city lies between them and over both. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
 
 ### Labrig
 
@@ -116,7 +118,7 @@ A town at a long lake in dry land, on the road from [Durrive](#durrive) to Ridou
 
 ![The arms of Permol](../pictures/06-the-places/permol.webp "left small")
 
-A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan there for a toll.
+A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Their houses stand on the steps of the oldest quarry, out of the wind. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan there for a toll.
 
 ### Cantermon
 
@@ -129,11 +131,11 @@ A town high in the far range, in tall, wet woods. The people build boats on a mo
 
 ![The arms of Cadorle](../pictures/06-the-places/cadorle.webp "right small")
 
-The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. The house of Orella rules the town, and it wants every caravan on its own pass.
+The town at the main pass over the far range, next to a small lake. The people keep inns, clear the snow and carry loads to the other side. Everybody waits here for good weather, sometimes for a long time. In the snow, look for the smoke. It comes from the huge chimney of the kitchen of Orella, the oldest house of the town. The house of Orella rules the town, and it wants every caravan on its own pass.
 
 ### Attenport
 
-A small town at the low pass. There is almost no snow here, but also little water and no guard, so few caravans come. Behind the last inn stands the open gate of [Murvec](medrenne.md#murvec).
+A small town at the low pass. There is almost no snow here, but also little water and no guard, so few caravans come. Two kings of stone stand at the road, as high as a tower. One has no head, and the other one is broken at the knees. The head lies beside the road, and an inn leans on it. Behind the last inn stands the open gate of [Murvec](medrenne.md#murvec).
 
 ## Ruins of the kingdom
 
