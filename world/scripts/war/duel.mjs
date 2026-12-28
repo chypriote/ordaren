@@ -72,8 +72,8 @@ export function meets(me, mine, enemy, comes) {
   return comes.surge && enemy.own === enemy.stance && result.hurt ? { ...result, hurt: result.hurt * OWN_STANCE } : result;
 }
 
-// The quick blow and the parry of metal give no sign.
-export const hides = ({ stance }, { kind }) => CIRCLE[stance] === 'metal' && ['quick', 'parry'].includes(kind);
+// The quick blow and the parry of metal give no sign. A surge always gives one, because the blade starts to shine.
+export const hides = ({ stance }, { kind, surge }) => !surge && CIRCLE[stance] === 'metal' && ['quick', 'parry'].includes(kind);
 
 // A normal sword can break when the blades meet with force: my strong blow or my parry against a strong blow, or my strong blow against a surge for defense.
 export const breaksIn = (mine, comes) => ['strong', 'parry'].includes(mine.kind) && (comes.kind === 'strong' || Boolean(comes.surge && mine.kind === 'strong'));

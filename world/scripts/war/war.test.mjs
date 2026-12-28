@@ -274,6 +274,10 @@ test('war 15: only a strong blow that moves on and a clean step make a stance ne
   assert.ok(!isNew({}, { kind: 'strong' }) && !isNew({ answers: true }, { kind: 'parry' }) && !isNew({}, { kind: 'step', to: 2 }) && !isNew({}, { kind: 'step', to: 1 }) && !isNew({}, { kind: 'nothing' }));
 });
 
+test('war 15: each surge gives a sign, in each stance', () => {
+  for (const stance of [0, 1, 2, 3, 4]) for (const kind of ['strong', 'parry']) assert.ok(!hides({ stance }, { kind, surge: true }));
+});
+
 test('war 15: in a duel, a clever enemy sees each quick blow that comes, but not in the stance of metal', () => {
   const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
   const wins = (sword) => many.slice(0, 500).filter((seed) => duel({ ...some, training: 95, sword, name: 'one', habit: () => 'quick' }, { ...some, cleverness: 100, training: 8, name: 'two' }, chance(seed)).winner === 'one').length / 500;

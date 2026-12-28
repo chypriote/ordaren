@@ -113,7 +113,7 @@ So against a quick blow, a normal parry is better: it does the same and gains 1.
 
 Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The sign comes before the blow, so a fighter who sees it in time has not begun the own move yet. The quick blow and the parry of metal give no sign, so nobody can see them come.
 
-A step has a sign too, in each stance. A surge has the sign of the blow or the parry that it comes out of. So a surge for defense in the stance of metal gives no sign.
+A step has a sign too, in each stance. A surge always has a sign, also in the stance of metal, because the blade starts to shine before the magic breaks out.
 
 1. Both fighters choose a move.
 2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange, but the enemy can still see the sign of the move that fails. The enemy does not know yet that it fails.
