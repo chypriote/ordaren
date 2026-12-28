@@ -9,7 +9,7 @@ import { PLACE } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { kilometers } from '../../../names/regions.mjs';
 import { today } from '../towns/state.mjs';
-import { army, part } from '../war/army.mjs';
+import { army, march, part } from '../war/army.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const round = (number) => +number.toFixed(5);
@@ -92,7 +92,7 @@ function fights(food, luck, tell) {
     one.tired = year + REST;
     if (won) one.near = round(one.near + (1 - one.near) / 5); else { one.near = round(one.near * BACK); one.fear += 1; }
     feel(food, one.town, grove.name, 0.5);
-    tell({ what: 'a grove fights the cutters', land: grove.name, other: one.town, who: leader?.id, with: landOf(food, one.town).ruler.id, won: !won, dead: dead[one.town] + dead[grove.name] });
+    tell({ what: 'a grove fights the cutters', armies: march(grove.name, one.town), land: grove.name, other: one.town, who: leader?.id, with: landOf(food, one.town).ruler.id, won: !won, dead: dead[one.town] + dead[grove.name] });
   }
 }
 
@@ -142,7 +142,8 @@ function opens(food, luck, tell) {
     for (const each of all) each.people *= 1 - dead[grove.name] / sum(all, ({ people }) => people);
     one.tired = land.tired = year + REST;
     feel(food, one.town, grove.name, 2);
-    tell({ what: 'a war at the edge of the forest', land: one.town, other: grove.name, who: land.ruler.id, with: leaderOf(food, grove.name)?.id, won, years: year - forest.closed, dead: dead[one.town] + dead[grove.name] });
+    const armies = march(grove.name, one.town, ...all.filter((each) => each !== grove).map(({ name }) => name));
+    tell({ what: 'a war at the edge of the forest', armies, land: one.town, other: grove.name, who: land.ruler.id, with: leaderOf(food, grove.name)?.id, won, years: year - forest.closed, dead: dead[one.town] + dead[grove.name] });
     if (won) { one.near = 0.5; return end(); }
   }
   const own = luck.at('a deal');

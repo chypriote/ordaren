@@ -10,7 +10,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | [Kinds of events](events.md) | The 118 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
 | [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
-| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, each with a page that shows it |
+| [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
 
 The living world also reads two other places:
 
@@ -108,6 +108,7 @@ Each script decides one thing.
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |
+| `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |

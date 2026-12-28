@@ -6,7 +6,7 @@ import { age, isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { dies, WEAK_YEARS } from '../people/seats.mjs';
-import { bearersOf, leaderOf, seatOfOrder } from '../orders/splits.mjs';
+import { bearersOf, leaderOf, marchOf, seatOfOrder } from '../orders/splits.mjs';
 import { learn } from '../war/training.mjs';
 import { famous } from '../orders/state.mjs';
 
@@ -89,7 +89,7 @@ function school(food, luck, tell) {
     const [sees] = Array.from({ length: Math.round(luck.near(1, 4)) }, (_, i) => wizard(food, luck, luck.pick(towns(food).filter((town) => town !== now.place)), i ? {} : { hates: order.name, since: year, school: now.place }));
     if (isAlive(teacher) && luck.happens(0.7)) dies(folk, teacher, 'an execution');
     feel(food, order.name, now.place, 3);
-    tell({ what: 'an order burns a school', ...about, land: order.name, other: now.place, holds: leaderOf(food, order.name)?.id, dead: Boolean(teacher?.dead), child: sees.id });
+    tell({ what: 'an order burns a school', armies: marchOf(food, now.place, order.name), ...about, land: order.name, other: now.place, holds: leaderOf(food, order.name)?.id, dead: Boolean(teacher?.dead), child: sees.id });
     Object.assign(magic, { school: null, noSchool: year + AFRAID });
     return;
   }
@@ -351,7 +351,7 @@ function hunt(food, luck, tell) {
   if (caught) { dies(folk, druid, 'an execution'); seat.weak = folk.year + WEAK_YEARS; }
   if (makes) makesSword(food, order, luck);
   else order.knights *= 0.95;
-  tell({ what: 'the hunt for the druids', land: order.name, other: seat.land, who: druid.id, caught, makes });
+  tell({ what: 'the hunt for the druids', armies: marchOf(food, seat.land, order.name), land: order.name, other: seat.land, who: druid.id, caught, makes });
 }
 
 // The five branches of the schools have hidden books from each other for a long time.

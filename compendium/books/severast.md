@@ -25,7 +25,7 @@ The motto was once longer: "Name the dead, and stand in their place." Severast k
 
 ## The sword of Severo
 
-The order keeps Argorsev, the sword of Severo. People say that it lives and that it strikes like lightning. Young people come from everywhere because of it.
+The order keeps Argorsev, the sword of Severo. It is a sword of wood, although its name says that it strikes like lightning. People say that it lives. Young people come from everywhere because of it.
 
 ## The arms
 

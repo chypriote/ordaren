@@ -206,7 +206,9 @@ function youngerChildren(folk, luck, tell) {
   if (none.length < 2 || !luck.happens(GO * none.length * more(none.length, TOGETHER, 8))) return;
   const group = [...none].sort((one, two) => two.courage + two.ambition - one.courage - one.ambition).slice(0, 6);
   const [leader, ...others] = group;
-  const about = { what: 'younger children take land', land: leader.group, who: leader.id, from: [...new Set(group.map((one) => one.group))], many: group.length };
+  // A house that is not a town starts where its lord lives.
+  const armies = [...new Set(group.map((one) => one.group))].map((town) => ({ who: town, from: folk.seats.find(({ land }) => land === town).place, to: NEAR_THE_NEW_LAND }));
+  const about = { what: 'younger children take land', armies, land: leader.group, who: leader.id, from: [...new Set(group.map((one) => one.group))], many: group.length };
   if (!luck.happens(0.05 * (leader.courage + leader.cleverness))) {
     for (const one of group) if (luck.happens(0.7)) dies(folk, one, 'a battle');
     return tell({ ...about, won: false });

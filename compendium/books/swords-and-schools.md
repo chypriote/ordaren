@@ -5,14 +5,14 @@ subtitle: "A blade that glows, and five ways to dance"
 
 ![A knight with a sword of water, in an old drawing](../pictures/drawings/dance-vad.webp "beside")
 
-A great sword is so large that nobody believes that a person can lift it. But it is light, and a knight can swing it with one hand. Then the blade begins to glow. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
+A great sword is so large that nobody believes that a person can lift it. But it is light, and a knight can swing it with one hand. In a fight, the stone in it shines and leaves a thin trail of light. The best knights of the [eight orders](the-knights.md) carry such a sword. Nobody alive has seen a new one, and there are fewer of them each century.
 
 > "They put the rope very far back, and I complained. Then it started, and I took five more steps back."
 > — a trader who saw a duel at Trepass
 
 ## Living swords
 
-A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots hold a leg, lightning jumps, or a blow falls with the weight of a hill. In a duel, the gift breaks out again and again, and this is what people come to see.
+A living sword wakes in the hand of the right person. It has one of five gifts. Ice runs along the ground, fire stands around the blade, roots break out of the earth, lightning jumps, or a blow falls with the weight of a hill. In a duel, the gift breaks out again and again. Then the whole blade shines for a moment, and this is what people come to see.
 
 Nobody knows how many are left. Each order says "enough".
 
@@ -24,9 +24,9 @@ People say that the swords die because they are old. The orders want to make new
 
 ## The swords of the heroes
 
-Each of the [five heroes](history.md#the-five-heroes) had a sword, and each sword has a name. This is what the storytellers say about them.
+Each of the [five heroes](history.md#the-five-heroes) had a sword, and each sword has a name. People know that Argorsev is a sword of wood, Dongreval of water and Maforlis of earth. Their names are only praise. The other two are lost, and people believe what their names say.
 
-| Sword | Hero | What people say | Where it is |
+| Sword | Hero | What the name says | Where it is |
 | --- | --- | --- | --- |
 | Argorsev | Severo | It strikes like lightning | With [Severast](severast.md) |
 | Dongreval | Galbren | It is as heavy as a hill | With [Luctarond](luctarond.md) |

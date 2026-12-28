@@ -12,6 +12,7 @@ import { despair } from '../towns/state.mjs';
 import { newOrderState } from './state.mjs';
 import { fights, side } from './knights.mjs';
 import { learn } from '../war/training.mjs';
+import { seatOf } from '../war/army.mjs';
 
 export const leaderOf = (food, name) => food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.holder];
 export const seatOfOrder = (food, name) => food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.place;
@@ -20,6 +21,15 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 // How soon somebody acts against the leader: 1 in a usual order, and more when few of the knights are loyal.
 // Rule: orders 26.
 const unrest = ({ obeys }) => (11 - obeys) / 6;
+
+// An army of an order starts at the stronghold of the order that is nearest to its goal. An outpost has too few people for an army.
+// An order that is gone starts from the seat of the first day.
+// Rule: war 31.
+export function startOf(food, name, to) {
+  const [near] = (food.orders.all[name]?.posts.filter((place) => strongholds.includes(place)) ?? []).sort((one, two) => km(one, to) - km(two, to));
+  return near ?? seatOfOrder(food, name) ?? seatOf(name);
+}
+export const marchOf = (food, to, ...orders) => orders.map((who) => ({ who, from: startOf(food, who, to), to }));
 
 // The signs of the old orders are still in the names: the lance, the horn and the wave.
 function nameOf(food, leader, before) {
@@ -132,8 +142,9 @@ export function plots(food, luck, tell) {
   const angry = from.map(({ order }) => order).find(({ name }) => luck.happens(STARTS_A_WAR * leaderOf(food, name).courage));
   if (!angry) return;
   const far = Math.min(3000, km(seatOfOrder(food, angry.name), about.places[0]));
+  const armies = marchOf(food, about.places[0], angry.name);
   const { won, dead } = fights(food, side(food, angry.name, { share: 0.6, km: far }), side(food, one.name, { walls: 'home' }), luck);
-  tell({ what: 'a war between brothers', land: angry.name, other: one.name, place: about.places[0], far: far > 1000, won, dead });
+  tell({ what: 'a war between brothers', armies, land: angry.name, other: one.name, place: about.places[0], far: far > 1000, won, dead });
   if (!won) return;
   // Everything goes back to the old order.
   const lost = leaderOf(food, one.name);

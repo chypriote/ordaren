@@ -33,7 +33,7 @@ The shield shows a green key on the color of sand. Above the helmet stands a tow
 
 ## The sword of Galbren
 
-The order keeps Dongreval, the sword of Galbren, one of the [five heroes](history.md#the-five-heroes). People say that it lives and that it is as heavy as a hill. Another order, [Galbrond](galbrond.md), has the name of the hero and wants the sword back.
+The order keeps Dongreval, the sword of Galbren, one of the [five heroes](history.md#the-five-heroes). It is a sword of water, although its name says that it is as heavy as a hill. People say that it lives. Another order, [Galbrond](galbrond.md), has the name of the hero and wants the sword back.
 
 ## The sister order
 
