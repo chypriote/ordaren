@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. Brangelnar with the Twist hilt, from the drawing of brangelnar.py.
+// Brangelnar with the Twist hilt.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
-import { shapeBlade, blade, engraving, stone, xAt, tube, sweep, hoop, ball, flameRadius, solid } from '../../../../world/models/swords/sword.js';
+import { shapeBlade, blade, engraving, stone, xAt, tube, sweep, hoop, ball, flameRadius, solid } from '../sword.js';
 
 const MM = 0.001;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);

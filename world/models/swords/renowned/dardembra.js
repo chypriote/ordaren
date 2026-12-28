@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. Dardembra with the Storm star hilt of the metal school, worn from daily use.
+// Dardembra with the Storm star hilt of the metal school, worn from daily use.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
-import { SCHOOLS, shapeBlade, blade, engraving, stone, tube } from '../../../../world/models/swords/sword.js';
+import { SCHOOLS, shapeBlade, blade, engraving, stone, tube } from '../sword.js';
 
 const MM = 0.001;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);

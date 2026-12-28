@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. Argorsev with the Roots: the Spread roots hilt of the wood school, with a little old work.
+// Argorsev with the Roots: the Spread roots hilt of the wood school, with a little old work.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
-import { SCHOOLS, blade, engraving, stone, tube, hoop, sweep } from '../../../../world/models/swords/sword.js';
+import { SCHOOLS, blade, engraving, stone, tube, hoop, sweep } from '../sword.js';
 
 const MM = 0.001;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);

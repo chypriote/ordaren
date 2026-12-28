@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. Dongreval with the Fountain: the fountain hilt of the water school, with small blue stones at the ends.
+// Dongreval with the Fountain: the fountain hilt of the water school, with small blue stones at the ends.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
-import { SCHOOLS, blade, engraving, stone, hoop } from '../../../../world/models/swords/sword.js';
+import { SCHOOLS, blade, engraving, stone, hoop } from '../sword.js';
 
 const MM = 0.001;
 

@@ -1,10 +1,10 @@
-// PROTOTYPE, throwaway. Maforlis with the Vines: the One rock hilt of the earth school, under rich work.
+// Maforlis with the Vines: the One rock hilt of the earth school, under rich work.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
 import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import DATA from '../../../../world/models/swords/data.js';
-import { SCHOOLS, blade, engraving, stone, tube, hoop, leaf } from '../../../../world/models/swords/sword.js';
+import DATA from '../data.js';
+import { SCHOOLS, blade, engraving, stone, tube, hoop, leaf } from '../sword.js';
 
 const MM = 0.001;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);

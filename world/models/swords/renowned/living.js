@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. What the two false swords share: living stones, rare materials and the rich grip.
+// What the two false swords share: living stones, rare materials and the rich grip.
 // Numbers are millimeters; meshes are in meters.
 import * as T from 'three';
-import { stone, tube, hoop } from '../../../../world/models/swords/sword.js';
+import { stone, tube, hoop } from '../sword.js';
 
 const MM = 0.001;
 const V = (x, y, z = 0) => new T.Vector3(x * MM, y * MM, z * MM);

@@ -1,4 +1,4 @@
-// PROTOTYPE, throwaway. Shows the sword that the page names; ?export writes its .glb file with the code of the school swords.
+// Shows one of the seven renowned swords: ?sword= names it. ?export writes the .glb files of all seven with the code of the school swords.
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -6,8 +6,26 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const { INFO, bladeMesh, hilt } = await import(`./${document.body.dataset.sword}.js`);
+const SWORDS = {
+  brangelnar: ['Brangelnar', 'The fire sword of the Cindeval, lost in the Mirage, with the Twist hilt.'],
+  dardembra: ['Dardembra', 'The metal sword of the Cindeval, alive, which a knight carries and does not know. The Storm star hilt.'],
+  maforlis: ['Maforlis', 'The earth sword of the Cindeval, dead, at Belisond, with the Vines on the One rock hilt.'],
+  argorsev: ['Argorsev', 'The wood sword of the Cindeval, dead, hidden by Severast, with the Roots hilt.'],
+  dongreval: ['Dongreval', 'The water sword of the Cindeval, dead, hidden by Luctarond, with the Fountain hilt.'],
+  'false-argorsev': ['False Argorsev', 'The living wood sword that Severast shows as Argorsev.'],
+  'false-dongreval': ['False Dongreval', 'The living water sword that Luctarond shows as Dongreval.'],
+};
+const query = new URLSearchParams(location.search);
+const name = query.get('sword') in SWORDS ? query.get('sword') : 'brangelnar';
+const { INFO, bladeMesh, hilt } = await import(`./${name}.js`);
 const $ = (s) => document.querySelector(s);
+document.title = `${SWORDS[name][0]} in 3D`;
+[$('h1').textContent, $('header p').textContent] = [SWORDS[name][0], `${SWORDS[name][1]} Drag to turn it.`];
+for (const [key, [label]] of Object.entries(SWORDS)) {
+  const link = Object.assign(document.createElement('a'), { href: `?sword=${key}`, textContent: label });
+  if (key === name) link.setAttribute('aria-current', 'page');
+  $('#swords').append(link);
+}
 const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true });
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.35;
@@ -108,7 +126,9 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 renderer.setAnimationLoop(() => { orbit.update(); composer.render(); });
-if (location.search === '?export') {
-  const { save } = await import('../../../../world/models/swords/export.js');
-  await save(() => made, { [document.body.dataset.sword]: { blades: [1] } });
+if (query.has('export')) {
+  const { save } = await import('../export.js');
+  const all = {};
+  for (const key of Object.keys(SWORDS)) all[key] = await import(`./${key}.js`);
+  await save((key) => [all[key].bladeMesh(), all[key].hilt()], Object.fromEntries(Object.keys(SWORDS).map((key) => [key, { blades: [1] }])));
 }

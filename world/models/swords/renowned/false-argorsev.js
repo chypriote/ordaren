@@ -1,7 +1,7 @@
-// PROTOTYPE, throwaway. The false Argorsev: a living wood sword on the hilt of the real one, with all the work of the years since.
+// The false Argorsev: a living wood sword on the hilt of the real one, with all the work of the years since.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
-import { SCHOOLS, blade, engraving, tube, hoop, leaf } from '../../../../world/models/swords/sword.js';
+import { SCHOOLS, blade, engraving, tube, hoop, leaf } from '../sword.js';
 import { hilt as realHilt } from './argorsev.js';
 import { MAT, living, adder, richGrip } from './living.js';
 
