@@ -47,7 +47,7 @@ The newest road through the crevices, from Montrem to [Benarve](varagne.md#benar
 
 ### Montrem
 
-The main stronghold stands on a hill that shakes a little. The people put a cloth between the cups on the shelves. After three days, a visitor does not notice it anymore.
+The main stronghold stands on a hill that shakes a little, above a river. The people put a cloth between the cups on the shelves. After three days, a visitor does not notice it anymore.
 
 ### Mondorm
 

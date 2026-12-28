@@ -11,4 +11,4 @@ aliases: ["Nocant"]
 
 *Settlement of Severast*
 
-Settlement of [Severast](severast.md), 40° W, 17.5° S. *Inns and farming.* It stands where the road goes down into the crevices. Travellers always stopped here. The knights take travellers through the crevices. People farm and keep inns. Name: from “Non cantare”, then Nocantar: do not sing, because of the silence. Key: `Sordant`.
+Settlement of [Severast](severast.md), 41.6° W, 17.1° S. *Inns and farming.* It stands where the road goes down to a river, on the way into the crevices. Travellers always stopped here. The knights take travellers through the crevices. People farm and keep inns. Name: from “Non cantare”, then Nocantar: do not sing, because of the silence. Key: `Sordant`.

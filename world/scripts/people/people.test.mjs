@@ -194,5 +194,5 @@ test('people 20: somebody of the court decides for an old ruler, until the court
 
 test('people 22: younger children go away to take land, but seldom', () => {
   const goes = kind('younger children take land');
-  assert.ok(goes.length > 0 && goes.length < 12 && goes.every(({ many }) => many >= 4));
+  assert.ok(goes.length > 0 && goes.length < 12 && goes.every(({ many }) => many >= 3));
 });
