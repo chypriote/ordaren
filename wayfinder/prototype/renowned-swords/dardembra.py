@@ -6,11 +6,10 @@ import pathlib
 import random
 
 from brangelnar import TEMPLATE, svg
-from draw import INK, PERSON_X, TOP, BOTTOM, HALF, LEATHER, band, blade, circle, line, person, ring, shape
-from famous import VIOLET, core
+from draw import INK, PERSON_X, TOP, BOTTOM, HALF, LEATHER, blade, line, person, shape
+import parts
 from parts import bolts
 
-IRON, IRON_DARK = "#b4ae9f", "#807a6c"
 MID = [(0, 30), (0, 700), (0, 1260)]
 
 
@@ -41,45 +40,34 @@ def used_grip(end=-328):
     return s + line([(12, end + 74), (26, end + 58), (21, end + 40)], 2.2, "#9a7a52")
 
 
-def used(body, marks):
-    """Plain iron with the marks of use."""
-    return body + "".join(scratch(*m) for m in marks)
+def school_hilt(make, marks):
+    """A hilt of the metal school, as on each living sword of metal, with the old grip and the scratches of use."""
+    parts.wrapped = lambda element, length, **kw: used_grip(-28 - length)
+    return worn_blade() + make() + "".join(scratch(*m) for m in marks)
 
 
-def middle():
-    return circle(0, 0, 30, IRON) + core(VIOLET, r=18)
+def fins():
+    return school_hilt(parts.metal_fins, [(60, 16, 24, 10), (104, 28, 16, -12), (150, -40, 8, -22), (164, -120, -6, -26), (-66, 12, -30, 8),
+                                          (-130, 24, -10, -20), (-168, -84, 8, -18), (-142, -200, 10, -20), (-10, -382, 14, -22)])
 
 
-def disc():
-    return circle(0, -358, 31, IRON) + circle(0, -358, 12, IRON_DARK) + scratch(-20, -350, 14, -18) + scratch(8, -372, 16, 6)
+def window_arrow():
+    return school_hilt(parts.metal_window_arrow, [(30, 30, 22, 14), (104, 70, 18, 16), (128, 140, 10, -16), (-40, -20, -18, 10), (-100, 62, -20, 18),
+                                                  (-146, 100, 6, 20), (12, 40, 16, -6), (-8, -420, 14, 16)])
 
 
-def cross():
-    guard = shape([(-190, -10, "c"), (190, -10, "c"), (190, 9, "c"), (-190, 9, "c")], IRON, 4)
-    marks = [(-168, -6, 18, 11), (-120, 6, 26, -9), (-92, -7, 10, 12), (60, -4, 30, 8), (112, 7, 8, -13), (150, -8, 22, 10), (164, 6, 14, -8)]
-    return worn_blade() + used_grip() + used(guard, marks) + middle() + disc()
-
-
-def bent():
-    guard = band([(-168, -48), (-150, -10), (-100, 2), (0, 2), (100, 2), (150, -10), (168, -48)], 18, IRON)
-    marks = [(-152, -18, 12, 14), (-112, -5, 24, 9), (-70, 6, 16, -8), (66, -4, 26, 9), (120, 6, 10, -12), (152, -22, 10, -14)]
-    return worn_blade() + used_grip() + used(guard, marks) + middle() + disc()
-
-
-def side_ring():
-    guard = shape([(-150, -10, "c"), (150, -10, "c"), (150, 9, "c"), (-150, 9, "c")], IRON, 4)
-    bow = ring(0, 34, 76, 36, 13, 0, IRON)
-    marks = [(-134, -6, 20, 11), (-96, 6, 14, -10), (70, -5, 30, 9), (120, 7, 12, -12), (-72, 40, 10, 14), (58, 56, 14, -6)]
-    return worn_blade() + used_grip() + bow + used(guard, marks) + middle() + disc()
+def storm_star():
+    return school_hilt(parts.metal_star, [(60, 6, 34, 5), (150, -3, 40, 2), (-90, 8, -30, -4), (-200, 2, -24, -2), (6, 70, 4, 34),
+                                          (26, -34, 16, -14), (-34, 30, -12, 14), (-14, -390, 22, -6)])
 
 
 DESIGNS = [
-    ("Cross", cross, "A straight iron cross and a flat round pommel.",
-     "nobody would look at it two times.", "it is the least special to look at."),
-    ("Bent cross", bent, "The two ends of the cross turn down.",
-     "it has a shape that you can know again.", "it is a little less plain."),
-    ("Ring", side_ring, "A straight cross with one ring over the root of the blade.",
-     "it looks like a sword for work, which protects the hand.", "the ring hides part of the blade."),
+    ("Fins", fins, "Two horns turn down beside the hand.",
+     "it protects the hand best.", "the horns are its most special part, and people remember them."),
+    ("Window arrow", window_arrow, "An arrow with windows that points up the blade.",
+     "you can know it again from the windows.", "it is the busiest of the three."),
+    ("Storm star", storm_star, "A star with long straight points.",
+     "it is the most simple outline for a cross.", "the wide points can get in the way."),
 ]
 
 
@@ -88,16 +76,16 @@ def page():
     for i, (title, make, text, pro, con) in enumerate(DESIGNS, 1):
         art = make()
         whole = svg(f"{PERSON_X - 240} {-TOP} {HALF - PERSON_X + 250} {TOP - BOTTOM}", person() + f'<g id="d{i}">{art}</g>', "whole", f"Dardembra {i} beside a person")
-        near = svg("-230 -240 460 710", f'<use href="#d{i}"/>', "near", f"The hilt of Dardembra {i}")
+        near = svg("-265 -240 530 710", f'<use href="#d{i}"/>', "near", f"The hilt of Dardembra {i}")
         part = svg("-50 -760 100 420", f'<use href="#d{i}"/>', "near", f"The blade of Dardembra {i}")
         cards += f'<figure><div class="pair three">{whole}{near}{part}</div><figcaption><b>Dardembra {i} · {title}</b><span>{text}</span><span>Pro: {pro}</span><span>Con: {con}</span></figcaption></figure>'
     start, rest = TEMPLATE.split("<title>", 1)
     style = rest[rest.index("<style>"):rest.index("</head>")]
     return (f'{start}<title>Dardembra, the sword that nobody knows</title>\n'
-            '<meta name="claude:search" content="Line drawings of three ideas for Dardembra, a fire-named lightning sword of the fantasy world Ordaren, with a scratched blade and a plain used hilt beside a person for scale.">\n'
+            '<meta name="claude:search" content="Line drawings of three ideas for Dardembra, a fire-named lightning sword of the fantasy world Ordaren, with a scratched blade and a used hilt of the metal school beside a person for scale.">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'{style}<style>.pair.three {{ grid-template-columns: 1fr 1.7fr .45fr; }} .three svg:last-child {{ align-self: stretch; height: 100%; }}</style>\n</head>\n<body>\n<main>\n<h1>Dardembra</h1>\n'
-            '<p>The sword of Ambra, metal. A knight of Ambrast fights with it and does not know its name. The blade has many scratches and its lightning is faint. The hilt is plain: dark leather where the hand holds it, and a newer strip at the end.</p>\n'
+            '<p>The sword of Ambra, metal. A knight of Ambrast fights with it and does not know its name. The blade has many scratches and its lightning is faint. The hilt is one of the three hilts of the metal school, as on other living swords. It is scratched, the leather is dark where the hand holds it, and a newer strip is at the end.</p>\n'
             f'<div class="row">{cards}</div>\n</main>\n</body>\n</html>\n')
 
 
