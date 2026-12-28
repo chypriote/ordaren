@@ -41,8 +41,8 @@ A move fails when it comes too late or at the wrong moment. Beginners fail often
 
 Every exchange takes the same time, and each fighter makes one move in it. So a slow fighter does not make fewer moves, but is too late more often:
 
-- **With a normal sword:** It is heavier than a great sword, so its bearer is late a little more often.
-- **With tired arms or wounds:** Who has less than half of the force left is late in about 5 more of 100 moves, also a master. So the end of a duel looks different from its start.
+- **With a normal sword:** It is heavier than a great sword. A beginner with it is late clearly more often, a trained fighter only a little, and a master is used to the weight.
+- **With tired arms or wounds:** When half of the force is gone, each further loss makes a fighter late a little more often, also a master. So the end of a duel looks different from its start.
 
 [Momentum](momentum-economy.md) makes nobody faster. It only counts the magic in the sword.
 

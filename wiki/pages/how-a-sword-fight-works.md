@@ -94,7 +94,7 @@ The other sword can be dead or normal. The two fighters want different things, s
 - **Each surge tires the bearer a little.** So the other one has two good chances: early, before the first surge, or late, when the magic has made the arms of the bearer heavy.
 - **Who wins:** With the same training, the living sword wins about eight of ten duels.
 - **Training can be stronger than the sword.** A master without a living sword usually beats a beginner with one.
-- **A normal sword is worse than a dead one,** because it can break in the middle of the duel, and its weight makes the bearer [late more often](rules-of-an-exchange.md#a-move-that-fails).
+- **A normal sword is worse than a dead one,** because it can break in the middle of the duel, and its weight makes the bearer [late more often](rules-of-an-exchange.md#a-move-that-fails) until training makes the body used to it.
 
 ## What fighters know today
 

@@ -35,9 +35,9 @@ const lasts = (blows) => { const minutes = Math.round(blows * SECONDS / 60); ret
 
 // A beginner fails often, and a master about once in 100 moves.
 const fails = (training) => 0.4 * (1 / 40) ** (training / 100);
-// A slower fighter is too late more often: with a heavy normal sword, and with less than half of the force.
-const HEAVY_SWORD = 1.25, TIRED_BODY = 0.05;
-export const late = ({ who, great, force }) => fails(who.training) * (great ? 1 : HEAVY_SWORD) + (force < FORCE / 2 ? TIRED_BODY : 0);
+// A slower fighter is too late more often. Training makes a body used to the weight of a normal sword. A tired body becomes slower with each force that it loses below half.
+const HEAVY_SWORD = 0.5, TIRED_BODY = 0.02;
+export const late = ({ who, great, force }) => fails(who.training) * (great ? 1 : 1 + HEAVY_SWORD * (1 - who.training / 100)) + TIRED_BODY * Math.max(0, FORCE / 2 - force);
 // A trained body turns, so that the blow meets the plate.
 const turns = (training) => 0.85 * 0.4 ** (training / 100);
 

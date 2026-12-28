@@ -274,12 +274,16 @@ test('war 15: only a strong blow that moves on and a clean step make a stance ne
   assert.ok(!isNew({}, { kind: 'strong' }) && !isNew({ answers: true }, { kind: 'parry' }) && !isNew({}, { kind: 'step', to: 2 }) && !isNew({}, { kind: 'step', to: 1 }) && !isNew({}, { kind: 'nothing' }));
 });
 
-test('war 15: a normal sword and a tired body make a fighter late more often', () => {
+test('war 15: a normal sword and a tired body make a fighter late more often, less with training and more with each lost force', () => {
   const fresh = { who: { training: 40 }, great: true, force: 10 };
   const near = (one, two) => assert.ok(Math.abs(one - two) < 1e-9, `${one}, ${two}`);
   near(late({ ...fresh, force: 5 }), late(fresh));
-  near(late({ ...fresh, force: 4 }), 0.05 + late(fresh));
-  near(late({ ...fresh, great: false }), 1.25 * late(fresh));
+  near(late({ ...fresh, force: 4 }), 0.02 + late(fresh));
+  near(late({ ...fresh, force: 1 }), 0.08 + late(fresh));
+  const weighs = (training) => late({ ...fresh, who: { training }, great: false }) / late({ ...fresh, who: { training } });
+  near(weighs(0), 1.5);
+  near(weighs(40), 1.3);
+  near(weighs(100), 1);
   assert.ok(late({ ...fresh, who: { training: 95 } }) < 0.02 && late({ who: { training: 0 }, great: false, force: 1 }) <= 1);
 });
 
