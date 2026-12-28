@@ -76,6 +76,8 @@ P.aldegonda=born('aldegonda','Aldegonda','woman',1021,'Narmay','duke of Narmay',
 P.lavina=born('lavina','Lavina','woman',1041,'Valmor','brick maker',[4,6,7,5,5],{faith:'Rommola'});
 let follow=['estvar','lavina'];
 const GOV={};for(const[g,list]of Object.entries({'Duchy':'Ferrun Foscar Coflens Narmay','County':'Valmor Vassarn Timpoz Lirost Graddon Boccalt Bonripos Vetroner','Lordship':'Selmarc Malfan Tendelo Bostre Caldrun Tagnova Ulonda','Council of the oldest women':'Lumera Madrel Porzate','Elected council and mayor':'Bandur Zommar Galzot Girest Ruvalda Mezzau Bevvig','Council of the office families':'Benarve Campouvre Vauquet Luscet Maigel Solvano Durrive Labrig','One noble family':'Permol Cadorle Bangald Gadolz','A few families':'Centelay Cantermon Vorbort','All houses together':'Tabui Attenport Ridouce Quires Vannot','No real leader':'Fierpel'}))for(const n of list.split(' '))GOV[n]=g;
+// on the coast, the nearest lord protects each town, and the town keeps its own lord (wiki living-memory)
+const PROTECTOR={Selmarc:'Foscar',Malfan:'Foscar',Tendelo:'Ferrun',Bostre:'Narmay',Ulonda:'Bonripos',Caldrun:'Boccalt',Tagnova:'Boccalt'};
 const HEADED=['Duchy','County','Lordship','Elected council and mayor','One noble family','Kingdom'];
 const pid=i=>P[i]?`<button class="a" data-person="${i}">${esc(P[i].name)}</button>`:'';
 // ---- places
@@ -202,11 +204,6 @@ const flyTo=n=>{const p=place(n);if(p)A.fly(p.X,p.Y,Math.max(1800,A.smin()*4))};
 function watchCoats(){const names=new RegExp('\\b('+[...A.PLACES.map(p=>p.n),'Ripel'].sort((a,b)=>b.length-a.length).join('|')+')\\b');
  for(const id of['side','card']){const el=$(id);new MutationObserver(()=>addCoats(el,names)).observe(el,{childList:true,subtree:true});addCoats(el,names)}
  $('card').addEventListener('click',e=>{const b=e.target.closest('[data-link]');if(b){placeCard(b.dataset.link);flyTo(b.dataset.link)}})}
-// the symbol of a region of the Ondavan stands left of its name on the map, in the gold of the name
-const signs={};
-function region(cx,name,box){const k=`symbol-${name.toLowerCase()}.svg`;if(!ARMS[k])return;
- if(!signs[k]){signs[k]=new Image();signs[k].onload=()=>A.redraw();signs[k].src='data:image/svg+xml,'+encodeURIComponent(atob(ARMS[k].split(',')[1]).replace(/#000000/g,'#ffd98a'))}
- const s=(box[3]-box[1])*2;if(signs[k].complete){cx.save();cx.shadowColor='#0c100e';cx.shadowBlur=5;for(let i=0;i<3;i++)cx.drawImage(signs[k],box[0]-s-4,(box[1]+box[3]-s)/2,s,s);cx.restore()}box[0]-=s+4}// drawn three times, for thin lines on bright ground
 function named_(text,e){const who={};for(const i of e.who)who[P[i].name]=i;const names=[...new Set([...A.PLACES.map(p=>p.n),'Ripel','Issurit',...Object.keys(who)])].sort((a,b)=>b.length-a.length);
  return esc(text).replace(new RegExp('\\b('+names.join('|')+')\\b','g'),n=>`<span class="nb"><button class="a" ${n=='Issurit'?'data-beast="1"':n in who?`data-person="${who[n]}"`:`data-place="${n}"`}>${n}</button></span>`)}
 const evRow=e=>{const o=isOpen(e);return`<div class="ev${e.g?' big':''}${o?' long':''}${e.t>LAST&&view==null?' new':''}${e.id==sel?' on':''}"><time title="${fmt(e.t,false)}">${num(year(e.t))}</time><span>${named_(o?body(e):head(e),e)}</span><button data-more="${e.id}" aria-expanded="${o}" aria-label="Long line" title="Long line">${o?'▴':'▾'}</button><button data-ev="${e.id}" aria-label="Go to the event" title="Go to the event">→</button></div>`};
@@ -217,7 +214,7 @@ const stat=(n,i)=>{let h=i*7+3;for(const c of n)h=(h*31+c.charCodeAt())%97;retur
 let statsOpen=false;
 function placeCard(n){const p=place(n);if(!p)return;seg=whole=carId=null;sel=null;open(()=>{const s=nameOf(p.n),o=owner()[p.n],y=year(T());let gov=GOV[p.n];for(const e of past())if(e.gov?.[p.n])gov=e.gov[p.n];
  const ruler=HEADED.includes(gov)&&Object.values(P).filter(q=>q.lives_in==p.n&&/^(duke|count|lord|mayor|rules|king)/i.test(q.role||'')&&q.born<=y&&y-q.born<90&&(q.from||0)<=y).sort((a,b)=>b.born-a.born)[0];
- return`<h2>${esc(label(p.n))}</h2><p class="kind">${esc(p.k)}</p><p>${esc(p.l[2])}</p>`+dl([['Government',gov?gov+(ruler?'<br>'+pid(ruler.id):''):''],['Held by',o&&o!=p.n?esc(o):'']])
+ return`<h2>${esc(label(p.n))}</h2><p class="kind">${esc(p.k)}</p><p>${esc(p.l[2])}</p>`+dl([['Government',gov?gov+(ruler?'<br>'+pid(ruler.id):''):''],['Protected by',PROTECTOR[p.n]||''],['Held by',o&&o!=p.n?esc(o):'']])
  +`<details${statsOpen?' open':''}><summary>Stats</summary>`+dl(['Trust in neighbors','Welcome to strangers','Defense','War training','Fame','Loyalty to the ruler','Hope'].map((k,i)=>[k,pips(stat(p.n,i))]))+'</details>'
  +(p.n=='Valmor'?`<h3>In the street (close view)</h3><p>You see a brick maker, a carter, a child with a goat.</p><p><button data-follow-street>Follow the carter</button></p><div id="pw"></div>`:'')
  +`<h3>Here</h3>`+(past().filter(e=>e.at==p.n||e.at==s).reverse().map(e=>evRow(e)).join('')||'<p>Nothing yet.</p>')+`<p><a href="https://chypriote.github.io/ordaren/wiki/pages/${p.n.toLowerCase()}.html" target="_blank" rel="noopener">Open in the wiki</a></p>`})}
@@ -335,5 +332,5 @@ function init(api){A=api;PL=Object.fromEntries(A.PLACES.map(p=>[p.n,p]));graph()
  queueMicrotask(()=>{layout();refresh();for(const e of past().filter(run))if(e.battle||e.closed)note(e,true);setInterval(beat,250)})}
 // only the road under the pointer and the chosen road have a name
 const named=r=>r==hover||seg&&r==seg.r||whole&&r.n==whole.n;
-return{init,under,over,show,clear,sacred,named,region}
+return{init,under,over,show,clear,sacred,named}
 })();
