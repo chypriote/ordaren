@@ -29,7 +29,7 @@ dl{margin:10px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-
 #grip{position:fixed;right:calc(var(--right) - 4px);top:0;bottom:var(--bottom);width:8px;cursor:col-resize;z-index:5;touch-action:none}#grip:hover{background:#8cc3c955}
 #book{position:fixed;right:var(--right);top:50%;z-index:6;width:26px;height:64px;padding:0;border-radius:6px 0 0 6px;font-size:18px}
 .tabs{display:flex;gap:4px;margin:0 0 8px}.tabs button{flex:1}
-.ev{display:flex;gap:8px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:5px 2px;min-height:0;line-height:1.35}.ev time{color:var(--soft);flex:none;width:38px;font-variant-numeric:tabular-nums}.ev span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ev.long span{white-space:normal}.ev.big span{color:var(--gold);font-weight:700}.ev.new{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}.ev.on{background:#2f3e49}
+.ev{font-size:15px;display:flex;gap:4px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0 4px 2px;line-height:1.35}.ev time{color:var(--soft);flex:none;width:38px;font-variant-numeric:tabular-nums;padding-top:2px}.ev>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;padding-top:2px}.ev.long>span{white-space:normal}.ev>button{flex:none;width:22px;min-height:24px;padding:0;border:0;background:none;color:var(--soft)}.ev>button:hover{color:var(--ink);background:#2f3e49}.ev>span .a{color:inherit;text-decoration-color:var(--water);text-underline-offset:3px}.ev.big>span{color:var(--gold);font-weight:700}.ev.new{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}.ev.on{background:#2f3e49}
 .person{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 2px}.person small{display:block;color:var(--soft)}
 .filters{display:flex;gap:6px;margin:8px 0}.filters select{flex:1;min-width:0}
 .checks{display:flex;gap:14px;margin:0 0 4px;font-size:15px}
@@ -41,7 +41,7 @@ dl{margin:10px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-
 /* time */
 #bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottom);border-radius:0;padding:6px 14px 4px;z-index:3}
 #layers{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}#layers button{min-height:26px;font-size:14px;padding:0 9px}#layers button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#time{display:flex;gap:6px;align-items:center}#date{min-width:270px;font-variant-numeric:tabular-nums}#line{flex:1;min-width:120px;height:58px;touch-action:none;cursor:ew-resize}
+#time{display:flex;gap:6px;align-items:center}#date{width:296px;flex:none;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}.part{display:inline-flex;color:var(--gold)}#play{width:36px;padding:0}#speed{width:64px;padding:0}#line{flex:1;min-width:120px;height:58px;touch-action:none;cursor:ew-resize}
 #msg{position:fixed;left:calc((100% - var(--right))/2);bottom:calc(var(--bottom) + 12px);transform:translateX(-50%);z-index:6;padding:8px 14px}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="lab" tabindex="0" role="application" aria-label="Map of Ordaren. Drag to turn, scroll to zoom."></canvas>
@@ -52,6 +52,6 @@ dl{margin:10px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-
 <section id="card" class="pan" hidden></section><section id="list" class="pan" hidden></section>
 <aside id="side" class="pan"></aside><div id="grip" title="Drag to change the width of the book"></div><button id="book" aria-label="Close the book" aria-expanded="true">›</button>
 <div id="notes" aria-live="polite"></div>
-<section id="bottom" class="box"><div id="layers"></div><div id="time"><button id="back" aria-label="One long day back">‹</button><span id="date"></span><button id="fwd" aria-label="One long day forward">›</button><button id="play" hidden>Play</button><select id="speed" aria-label="Speed" hidden><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option><option value="1000">1000×</option></select><button id="today" hidden><b>Back to today</b></button><canvas id="line" tabindex="0" role="slider" aria-label="Timeline. Drag, scroll or use the arrow keys."></canvas></div></section>
+<section id="bottom" class="box"><div id="layers"></div><div id="time"><button id="back" aria-label="One long day back">‹</button><span id="date"></span><button id="fwd" aria-label="One long day forward">›</button><button id="play"></button><button id="speed" title="Speed of the play">1×</button><button id="today" title="Go to today">Today</button><canvas id="line" tabindex="0" role="slider" aria-label="Timeline. Drag, scroll or use the arrow keys."></canvas></div></section>
 <div id="msg" class="box" hidden></div>
 <script src="data.js"></script><script src="people.js"></script><script src="arms.js"></script><script src="proto.js"></script><script src="globe.js"></script></body></html>
