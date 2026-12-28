@@ -1,8 +1,0 @@
-// node write-settled.mjs [pairs|duel|row] : calculates the finished changes of every frame and writes settled-*.js, so that the page only plays them
-import * as T from './lib/three.module.js'; import { writeFileSync } from 'node:fs'; import { fork } from 'node:child_process'; import { bake, script } from './fight.js'; import { chain } from './moves.js'; import { encode } from './settle.js';
-const what = process.argv[2], part = process.argv[3], save = (n, o) => writeFileSync(`settled-${n}.js`, `// written by write-settled.mjs\nexport default ${JSON.stringify(o).replace(/\],"/g, '],\n"')};\n`);
-if (!what) for (const w of ['pairs', 'duel', 'row']) fork(process.argv[1], [w]);
-else if (what == 'pairs') { const { exchange, bakePair, PAIRS, nameOf } = await import('./clash.js'), { MEETS } = await import('./meets.js');
-  if (part === undefined) { const all = await Promise.all([0, 1, 2, 3].map((i) => new Promise((ok) => { let r; fork(process.argv[1], ['pairs', i]).on('message', (m) => r = m).on('exit', () => ok(r)); }))); save('pairs', Object.assign({}, ...all)); }
-  else { const o = {}; for (let i = +part; i < PAIRS.length; i += 4) { const k = nameOf(...PAIRS[i]), m = MEETS[k]; o[k] = encode(bakePair(exchange(...PAIRS[i]), { p: m.p, sides: m.side.map((x) => x && new T.Vector3(...x)), targets: m.on }, 600).off); } process.send(o, () => process.disconnect()); } }
-else { const t = Date.now(), S0 = what == 'duel' ? script() : chain((await import('./duel-moves.js')).DUEL.slice(0, 24)); S0.rounds = +part || 150; const F = bake(S0); console.log(what, F.N, 'frames', Date.now() - t, 'ms', JSON.stringify(F.report)); save(what, { [what]: encode(F.off) }); }

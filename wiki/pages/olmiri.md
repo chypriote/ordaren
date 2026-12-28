@@ -18,7 +18,7 @@ The people of the great forest lived in the north before all others. Only a few 
 - **Land:** Rain falls almost all the time, and the giant trees keep the ground dark. When the rain stops, the [Seccori](seccori.md) (dry-hour hunter) wakes up and attacks each sound, so everyone goes inside.
 - **Food:** The fruit of the [Olmari](olmari.md) (giant tree), which falls all year, and the safe [Velluri](velluri.md) (shade flowers), which they know by their smell. They eat no meat, because it is toxic, and no fish, because the safe fish live only in the deep [Mere](the-mere.md).
 - **Arms:** They have almost no metal. It goes to the person who pays the most, and they use no coins and sell little spice. Each grove makes its own armor, bows, cloth and rope. The bark of the [Corazzi](corazzi.md) (bark tree) is as tough and sharp as metal.
-- **The bow:** A strong bow grows on the living tree. The Olmiri bend a young branch for years before they cut it, so no other people can make one. The arrows do not go through plate armor, but they carry poison, which needs only a small wound in bare skin. So the bow is strong in the forest and weak in open land.
+- **The bow:** A strong bow grows on the living tree. The Olmiri bend a young branch for years before they cut it, so no other people can make one. The arrows do not go through metal, but they carry poison, which needs only a small wound in bare skin. So the bow is strong in the forest and weak in open land.
 
 ![An Olmiri archer, with armor of bark](../pictures/06-the-three-peoples/olmiri-archer.webp)
 

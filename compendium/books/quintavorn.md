@@ -21,7 +21,7 @@ Quintavorn guards Vasolson, a quiet road through the south of the [crevices](the
 
 ![A knight of Quintavorn shows the way with a stretched arm](../pictures/drawings/quintavorn-festival.webp "right medium")
 
-A town pays the order, and a few knights come to its festival in full armor. They stand in the square, and they dance the [five dances](swords-and-schools.md#the-five-dances). People walk for days to see it.
+A town pays the order, and a few knights come to its festival in full armor, with cape and crest. They stand in the square, and they dance the [five dances](swords-and-schools.md#the-five-dances). People walk for days to see it.
 
 ## The arms
 
