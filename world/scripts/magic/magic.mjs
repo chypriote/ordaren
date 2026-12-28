@@ -321,6 +321,8 @@ function newSword(food, luck, tell) {
     const druid = folk.all[folk.seats.find((seat) => seat.grove && seat.land === grove).holder];
     if (!works && isAlive(druid)) dies(folk, druid, 'an execution');
     for (const land of food.lands) if (land.region === 'Tranelle') land.obeys = Math.max(1, land.obeys - 0.3);
+    // The script about the forest closes it in the same year.
+    food.forest.cut = grove;
   }
   tell({ what: 'a new great sword', land: order.name, other: grove, who: one ? one.id : leader.id, holds: leader.id, asks, works: Boolean(works) });
 }

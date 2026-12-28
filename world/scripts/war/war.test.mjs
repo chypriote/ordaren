@@ -44,6 +44,11 @@ test('war 6: each part of an army changes how often it wins', () => {
   assert.ok(wins(one, { ...two, walls: 9 }) < before, 'walls');
 });
 
+test('war 6: a side whose last fighters fall in duels has lost, and the battle ends', () => {
+  const [one, two] = halfway('Ferrun', 'Foscar');
+  for (const seed of many.slice(0, 50)) assert.equal(battle({ ...one, fighters: { farmers: 0, soldiers: 0 } }, two, chance(seed)).winner, 'Foscar');
+});
+
 test('war 5, war 6: the smaller side can win, and a far army is small', () => {
   const [one, two] = halfway('Lirost', 'Graddon');
   assert.ok(wins(two, one) > 50);
