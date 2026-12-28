@@ -1,6 +1,9 @@
 // PROTOTYPE, throwaway. Maforlis with the Vines: the One rock hilt of the earth school, under rich work.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
+import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import DATA from '../../../../world/models/swords/data.js';
 import { SCHOOLS, blade, engraving, stone, tube, hoop, leaf } from '../../../../world/models/swords/sword.js';
 
 const MM = 0.001;
@@ -20,8 +23,7 @@ export function bladeMesh() {
 // ---------- the rare metals and the rock ----------
 const metal = (color, roughness) => new T.MeshStandardMaterial({ color, metalness: 0.85, roughness, side: T.DoubleSide });
 const astrel = metal(0xe6e8e3, 0.26), sanc = metal(0xa8432f, 0.32), foy = metal(0x5f7f4e, 0.4), moltren = metal(0x35507a, 0.2);
-const rock = new T.MeshStandardMaterial({ color: 0xa4957a, roughness: 0.82, flatShading: true });
-const carve = new T.MeshStandardMaterial({ color: 0x17130f, roughness: 0.9 });
+const rock = new T.MeshStandardMaterial({ roughness: 0.96, vertexColors: true });
 const leather = new T.MeshStandardMaterial({ color: 0x4a3426, roughness: 0.7 });
 
 // One petal from the heart of a flower: narrow at the root, round near the end, its tip bent up.
@@ -40,14 +42,53 @@ function petal(x, y, angle, length, z, side) {
   return g;
 }
 
+// ---------- stone: a chipped surface with grain, dark patches, pale veins and the cracks of the drawing ----------
+const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+function noise(x, y, z) {
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z);
+  const s = (t) => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), w = s(z - k);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const face = (d) => mix(mix(hash(i, j, k + d), hash(i + 1, j, k + d), u), mix(hash(i, j + 1, k + d), hash(i + 1, j + 1, k + d), u), v);
+  return mix(face(0), face(1), w);
+}
+const CRACKS = DATA.earth.hilts[0].ops.filter((op) => op.t === 'carve').flatMap((op) => op.p.slice(1).map((b, i) => [op.p[i], b]));
+function fromCrack(x, y) {
+  return Math.min(...CRACKS.map(([[x0, y0], [x1, y1]]) => {
+    const dx = x1 - x0, dy = y1 - y0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - x0 - dx * t, y - y0 - dy * t);
+  }));
+}
+function stony(geometry) {
+  geometry.deleteAttribute('uv'); geometry.deleteAttribute('normal');
+  const g = mergeVertices(new TessellateModifier(0.005, 12).modify(geometry));
+  g.computeVertexNormals();
+  const p = g.attributes.position, n = g.attributes.normal, colors = [];
+  const base = new T.Color(0x8f8371), deep = new T.Color(0x4d453a), pale = new T.Color(0xc3bba9);
+  for (let i = 0; i < p.count; i++) {
+    const v = new T.Vector3().fromBufferAttribute(p, i), [x, y, z] = v.clone().divideScalar(MM).toArray();
+    const at = (size, shift = 0) => noise(x / size + shift, y / size, z / size);
+    const crack = fromCrack(x, y) + 2 * at(6, 9) - 1 < 2.2 ? 1 : 0;
+    v.addScaledVector(new T.Vector3().fromBufferAttribute(n, i), ((at(22) - 0.5) * 9 + (at(7, 3) - 0.5) * 3.4 + (at(2.5, 5) - 0.5) * 1.3 - crack * 2.5) * MM);
+    p.setXYZ(i, v.x, v.y, v.z);
+    const color = base.clone().lerp(deep, Math.max(0, Math.min(1, (at(28, 11) - 0.45) * 3.5)));
+    if (Math.abs(at(34, 23) - 0.5) < 0.022) color.lerp(pale, 0.8);
+    color.multiplyScalar(0.7 + 0.6 * at(2.6, 31));
+    if (at(2, 41) > 0.76) color.multiplyScalar(0.45);
+    if (crack) color.multiplyScalar(0.3);
+    colors.push(color.r, color.g, color.b);
+  }
+  g.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+  g.computeVertexNormals(); // shared corners keep the .glb file small
+  return g;
+}
+
 export function hilt() {
   const group = new T.Group();
   const add = (name, material, ...list) => {
     for (const g of list) group.add(Object.assign(new T.Mesh(g, material), { name }));
   };
   const school = SCHOOLS.earth.hilts[0].build(); // One rock
-  add('rock', rock, ...school.parts.main);
-  add('carve', carve, ...school.parts.carve);
+  add('rock', rock, ...school.parts.main.map(stony));
 
   // the height of the rock and of the blade at (x, y), on the front (side 1) or the back (-1)
   const under = [bladeMesh(), ...group.children.filter((m) => m.name === 'rock')];
