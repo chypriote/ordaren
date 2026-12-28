@@ -1,4 +1,4 @@
-// PROTOTYPE, throwaway. Dongreval with the Fountain: the fountain hilt of the water school, with gemstones at the ends.
+// PROTOTYPE, throwaway. Dongreval with the Fountain: the fountain hilt of the water school, with small blue stones at the ends.
 // Numbers are millimeters; meshes are in meters. The stone is at 0 and the blade goes up.
 import * as T from 'three';
 import { SCHOOLS, blade, engraving, stone, hoop } from '../../../../world/models/swords/sword.js';
@@ -21,8 +21,9 @@ const astrel = new T.MeshStandardMaterial({ color: 0xe6e8e3, metalness: 0.85, ro
 const steel = new T.MeshStandardMaterial({ metalness: 0.9, roughness: 0.28, side: T.DoubleSide, vertexColors: true });
 const hide = (color) => new T.MeshStandardMaterial({ color, roughness: 0.7 });
 const leather = hide(0x1d3644), cord = hide(0x34586a);
-const gemstone = (color) => new T.MeshPhysicalMaterial({ color, metalness: 0.45, roughness: 0.06, clearcoat: 1, flatShading: true, side: T.DoubleSide });
-const blue = gemstone(0x1f46c0), green = gemstone(0x12a27c), clear = gemstone(0x8ff0ff);
+// small magical stones, whole, as people wear them in amulets; the same colors as a water stone in the school swords
+const stoneShell = new T.MeshPhysicalMaterial({ color: 0x123c72, emissive: 0x123c72, emissiveIntensity: 0.3, roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.5, flatShading: true, depthWrite: false });
+const stoneCore = new T.MeshBasicMaterial({ color: new T.Color(0x2f93ff).multiplyScalar(2.6) }); // weaker than in a living sword
 
 // pale metal with sea green in the hollows, painted on the corners so that the .glb file keeps it
 const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
@@ -45,14 +46,6 @@ function aged(g) {
   return g;
 }
 
-// a gemstone cut as a drop with eight sides, its point up, and a cap of Astrel that holds it
-const turned = (profile, sides) => new T.LatheGeometry(profile.map(([d, h]) => new T.Vector2(d * MM, h * MM)), sides);
-function gemDrop(r) {
-  const gem = turned([[0, -r], [0.72 * r, -0.72 * r], [r, 0], [0.62 * r, 0.8 * r], [0, 1.7 * r]], 8).toNonIndexed();
-  gem.computeVertexNormals();
-  return [gem, turned([[0.56 * r, 0.9 * r], [0.34 * r, 1.45 * r], [0, 1.85 * r]], 16)];
-}
-
 export function hilt() {
   const group = new T.Group();
   const add = (name, material, ...list) => {
@@ -65,26 +58,30 @@ export function hilt() {
   add('leather', leather, ...school.parts.leather);
   add('cord', cord, ...school.parts.cord);
 
-  // one color for each height of jets: blue below, green in the middle, light blue above
+  // one small stone and its shining core, k times the size of the stone in the middle of a sword
+  const small = stone();
+  const setStone = (x, y, z, k) => {
+    const shell = new T.Mesh(small.shell, stoneShell), core = new T.Mesh(small.core, stoneCore);
+    for (const m of [shell, core]) { m.position.set(x, y, z); group.add(m); }
+    shell.scale.setScalar(k); core.scale.setScalar(k * 1.15);
+    shell.name = 'stones'; core.name = 'core'; shell.renderOrder = 1;
+  };
   for (const old of drops) {
     old.computeBoundingBox();
     const box = old.boundingBox, r = Math.round((box.max.x - box.min.x) / 2 / MM);
-    const [name, material] = r > 11 ? ['gems-blue', blue] : r > 9 ? ['gems-green', green] : ['gems-light', clear];
-    const size = r * 1.4;
-    const [gem, cap] = gemDrop(size);
-    // each gemstone hangs from the end of its jet: [distance from the grip line, height] of the end, from sword.js
+    // each stone hangs from the end of its jet: [distance from the grip line, height] of the end, from sword.js
     const [out, up] = r > 11 ? [194, -110] : r > 9 ? [158, -20] : [116, 88];
     const x = box.min.x + box.max.x, z = box.min.z + box.max.z, away = Math.hypot(x, z);
-    const at = [(x / away) * out * MM, (up - 1.7 * size) * MM, (z / away) * out * MM];
-    add(name, material, gem.translate(...at));
+    const k = r / 15, half = 25 * k, at = [(x / away) * out * MM, (up - half - 3) * MM, (z / away) * out * MM];
+    setStone(...at, k);
+    const cap = new T.LatheGeometry([[0.62 * half, 0.55 * half], [0.34 * half, 1.05 * half], [0, 1.25 * half]].map(([d, h]) => new T.Vector2(d * MM, h * MM)), 16);
     add('astrel', astrel, cap.translate(...at));
   }
 
-  // one blue gemstone on each face of the pommel, in a seat of Astrel
+  // one stone on each face of the pommel, in a seat of Astrel
   for (const side of [-1, 1]) {
-    const [gem] = gemDrop(11);
-    add('gems-blue', blue, gem.scale(1, 1, 0.6).translate(0, -376 * MM, side * 32 * MM));
-    add('astrel', astrel, hoop(13, 15, 2.5).translate(0, -373 * MM, side * 31 * MM));
+    setStone(0, -374 * MM, side * 32 * MM, 0.6);
+    add('astrel', astrel, hoop(14, 17, 2.5).translate(0, -374 * MM, side * 31 * MM));
   }
 
   // two thin Astrel rings on the grip
