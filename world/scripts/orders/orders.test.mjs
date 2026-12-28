@@ -11,9 +11,13 @@ import { brigands } from './brigands.mjs';
 import { league } from './league.mjs';
 import { firstOrders, open, ordersYear } from './orders.mjs';
 import { passes, realms } from './passes.mjs';
-import { endings, seconds } from './splits.mjs';
+import { side } from './knights.mjs';
+import { endings, plots, seconds } from './splits.mjs';
+import { famous, orderStates } from './state.mjs';
 import { secretsYear } from './secrets.mjs';
 import { danger, emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
+import { firstState, today } from '../towns/state.mjs';
+import { army } from '../war/army.mjs';
 import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
 test('orders 1: in the first year, each order gets and pays what the list says', () => {
@@ -247,4 +251,103 @@ test('orders 20: after a league, the next one does not come for 40 years', () =>
     const [ends, begins] = ['the league ends', 'the orders make a league'].map((what) => events.filter((event) => event.what === what).map(({ year }) => year));
     for (const end of ends) assert.ok(begins.every((year) => year <= end || year >= end + 40));
   }
+});
+
+// The stats of an order after some news and quiet years, less those of the first day.
+const STATS = ['fame', 'training', 'trust', 'obeys', 'hope', 'welcome', 'defense'];
+const moved = (name, news, { years = 0 } = {}) => {
+  const food = structuredClone(day), order = food.orders.all[name], quiet = structuredClone(day);
+  for (const one of [food, quiet]) one.orders.all[name].poor = false;
+  orderStates({ ...food, news });
+  for (let i = 0; i < years; i++) orderStates({ ...food, news: [] });
+  // The same years without the news.
+  for (let i = 0; i <= years; i++) orderStates({ ...quiet, news: [] });
+  return Object.fromEntries(STATS.map((stat) => [stat, order[stat] - quiet.orders.all[name][stat]]));
+};
+
+test('orders 23: each order begins with the stats of the first day, and a new order with much hope and loyalty', () => {
+  const { orders } = firstFood();
+  for (const [name, order] of Object.entries(orders.all)) {
+    const first = firstState(name);
+    for (const stat of STATS) assert.equal(order[stat], first[stat], `${name} ${stat}`);
+  }
+  let found = 0;
+  for (const { events, states } of centuries()) for (const { what, name, year, from } of events) {
+    const order = what === 'an order breaks' && states[year - 1]?.orders.all[name];
+    if (!order || !states[year - 2].orders.all[from[0]]) continue;
+    found++;
+    assert.ok(order.hope > 6 && order.obeys > 6 && order.fame < 5);
+    assert.ok(Math.abs(order.practice - states[year - 2].orders.all[from[0]].practice) < 3);
+  }
+  assert.ok(found > 0);
+});
+
+test('orders 24: fights, splits, leagues, secrets and beasts move the stats of an order', () => {
+  const fight = [{ what: 'two orders fight', land: 'Severast', other: 'Belisond', winner: 'Severast', beaten: 'Belisond' }];
+  const wins = moved('Severast', fight), loses = moved('Belisond', fight);
+  assert.ok(wins.fame > 0 && wins.hope > 0 && wins.obeys > 0 && wins.training > 0);
+  assert.ok(loses.fame < 0 && loses.hope < 0 && loses.obeys < 0 && loses.trust < 0 && loses.training > 0);
+  const breaks = moved('Severast', [{ what: 'an order breaks', land: 'Severast', from: ['Severast'], name: 'x' }]);
+  assert.ok(breaks.hope < 0 && breaks.obeys < 0);
+  const league = (how) => moved('Severast', [{ what: 'the league ends', land: 'Belisond', members: ['Belisond', 'Severast'], how }]).trust;
+  assert.ok(league('a promise') > 0 && league('a quarrel') < 0);
+  assert.ok(moved('Severast', [{ what: 'knights leave', land: 'Severast' }]).obeys < 0);
+  assert.ok(moved('Severast', [{ what: 'a beast walks', land: 'Severast' }]).hope < -1);
+  assert.ok(moved('Severast', [{ what: 'a stranger joins', land: 'Severast', stays: true }]).welcome > 0);
+  const lords = moved('Severast', [{ what: 'the lords unite', land: 'Severast', members: ['Severast'], lords: ['Ferrun'], won: true }]);
+  assert.ok(lords.defense < 0 && lords.hope < 0);
+});
+
+test('orders 25: quiet years bring the knights back, some fame stays, and years with few coins let hope, loyalty and walls fall', () => {
+  const news = [{ what: 'a beast walks', land: 'Severast' }];
+  assert.ok(moved('Severast', news).hope < -1 && Math.abs(moved('Severast', news, { years: 30 }).hope) < 0.1);
+  const food = structuredClone(day), order = food.orders.all.Quintavorn, usual = order.fame;
+  famous(order, 3, 2);
+  const high = order.fame;
+  for (let i = 0; i < 100; i++) orderStates({ ...food, news: [] });
+  assert.ok(order.fame < high && order.fame > usual + 1);
+  const years = (missing) => {
+    const now = structuredClone(day), one = now.orders.all.Severast;
+    Object.assign(one, { poor: missing > 0, cost: 100, income: 100 * (1 - missing) });
+    for (let i = 0; i < 10; i++) orderStates({ ...now, news: [] });
+    return one;
+  };
+  const [rich, poor, poorest] = [0, 0.2, 0.6].map(years);
+  for (const stat of ['hope', 'obeys']) assert.ok(rich[stat] > poor[stat] && poor[stat] > poorest[stat], stat);
+  assert.ok(rich.defense > poor.defense);
+});
+
+test('orders 26: the stats change battles, new knights, who leaves, who plots, and who joins a league', () => {
+  const food = structuredClone(day);
+  Object.assign(food.orders.all.Severast, { training: 9, hope: 2, obeys: 3, defense: 8 });
+  const { training, hope, loyalty, walls } = side(food, 'Severast', { walls: 'home' });
+  assert.deepEqual([training, hope, loyalty, walls], [9, 2, 3, 8]);
+  const guards = army('Severast', 0, today(food));
+  assert.deepEqual([guards.training, guards.hope, guards.loyalty], [9, 2, 3]);
+  // One year of all orders: how it ends when only these stats differ.
+  const knights = (change) => many.slice(0, 20).reduce((sum, seed) => {
+    const { all } = yearWith(seed, [], ordersYear, ({ orders }) => { for (const one of Object.values(orders.all)) Object.assign(one, change); }).food.orders;
+    return sum + Object.values(all).reduce((total, one) => total + one.knights, 0);
+  }, 0);
+  assert.ok(knights({ fame: 9 }) > knights({ fame: 3 }));
+  // Too many soldiers for the coins: the knights get no pay.
+  const poor = { coins: 0, foot: 3000 };
+  assert.ok(knights({ ...poor, hope: 9 }) > knights({ ...poor, hope: 1 }));
+  // The same world again and again, with one act in it.
+  const often = (change, year, act, count) => {
+    const world = { ...structuredClone(day), year };
+    world.orders.plot = null;
+    rulers(world, chance(1), () => {});
+    for (const one of Object.values(world.orders.all)) Object.assign(one, change);
+    for (const { holder, title } of world.folk.seats) if (/^Leader of/.test(title)) world.folk.all[holder].ambition = 10;
+    return many.reduce((sum, seed) => {
+      const now = { ...world, orders: structuredClone(world.orders) };
+      act(now, chance(seed), () => {});
+      return sum + count(now.orders);
+    }, 0);
+  };
+  const plans = [1, 10].map((obeys) => often({ obeys }, 5, plots, ({ plot }) => Boolean(plot)));
+  assert.ok(plans[0] > 3 * plans[1], plans.join(' and '));
+  const members = [9, 1].map((trust) => often({ trust, poor: true }, 60, league, (orders) => orders.league?.members.length ?? 0));
+  assert.ok(members[0] > 1.3 * members[1], members.join(' and '));
 });

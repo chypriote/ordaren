@@ -6,11 +6,10 @@ import { isAlive } from '../people/people.mjs';
 import { dies } from '../people/seats.mjs';
 
 const MARCH = rate('Army on the march');
-const stats = firstDay('stats-that-are-not-5');
-const statOf = (name, stat) => +(stats.find((row) => row.who === name && row.stat === stat)?.value ?? 5);
 const places = firstDay('places');
 
-// A part of an order that goes to a fight. At home, or for a town, the people of the stronghold come too.
+// A part of an order that goes to a fight. At home, or for a town, the people of the stronghold come too. With walls: 'home', it stands behind the walls of its own stronghold.
+// Rule: orders 26.
 export function side(food, name, { share = 1, km = 0, walls = 0, farmers = false } = {}) {
   const { folk, orders } = food;
   const order = orders.all[name];
@@ -27,7 +26,7 @@ export function side(food, name, { share = 1, km = 0, walls = 0, farmers = false
     soldiers: walk(order.foot * share), knights: walk(Math.max(0, order.knights - all.length) * share), swords: bearers.length,
   };
   const everybody = Object.values(fighters).reduce((sum, n) => sum + n, 0);
-  return { name, fighters, days, carts: Math.round(everybody * pull), bearers, leader: isAlive(folk.all[seat.holder]) ? folk.all[seat.holder] : null, training: statOf(name, 'war training'), loyalty: statOf(name, 'loyalty to their ruler'), hope: statOf(name, 'hope'), walls };
+  return { name, fighters, days, carts: Math.round(everybody * pull), bearers, leader: isAlive(folk.all[seat.holder]) ? folk.all[seat.holder] : null, training: order.training, loyalty: order.obeys, hope: order.hope, walls: walls === 'home' ? order.defense : walls };
 }
 
 // Lets two sides of orders or towns fight, and takes the dead out of the orders. The winner can take the swords of the dead.
