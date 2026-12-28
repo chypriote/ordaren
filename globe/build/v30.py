@@ -106,14 +106,14 @@ for k,l in NEW.items():   # the new part of each river and the green ground besi
             for ty in range(y0//2048,y1//2048+1):
                 f=f'../page/t/{lv}_{tx%n}_{ty}.webp';t=np.asarray(Image.open(f).convert('RGB')).astype('f4').copy();u0,u1,v0,v1=max(x0,tx*2048),min(x1,tx*2048+2048),max(y0,ty*2048),min(y1,ty*2048+2048);b=t[v0-ty*2048:v1-ty*2048,u0-tx*2048:u1-tx*2048];c=(slice(v0-y0,v1-y0),slice(u0-x0,u1-x0))
                 b[:]=b*(1-g[c])+np.array([72,96,52])*g[c];b[:]=b*(1-a[c]*.85)+np.array([56,112,118])*a[c]*.85;Image.fromarray(np.clip(np.round(t),0,255).astype('u1')).save(f,quality=86,method=5);print('picture',lv,tx%n,ty)
-# 4. each lake holds its water. Its level is the middle of its shore, or lower, at the lowest point of a river that
+# 4. each lake holds its water. A lake on a slope, or one more than 500 m deep, takes the middle of its shore, or lower, at the lowest point of a river that
 # runs into it or beside it, because that river would drain it. Then the low ground around it rises to the water
 lk=nd.label(land==6,structure=np.ones((3,3)))[0]
 for a,b in zip(lk[:,0],lk[:,-1]):
     if a and b and a!=b: lk[lk==b]=a
 ids=[int(i) for i in np.unique(lk) if i];nb=np.stack([np.roll(lk,(a,b),(0,1)) for a in(-1,0,1) for b in(-1,0,1)])
 rim=nd.grey_dilation(lk,size=3,mode='wrap');rim[lk>0]=0
-level={i:round(float(m if a-b>20 else w)) for i,m,w,a,b in zip(ids,nd.median(h,rim,ids),nd.median(h,lk,ids),nd.maximum(h,lk,ids),nd.minimum(h,lk,ids))}
+level={i:round(float(m if a-b>20 or m-w>500 else w)) for i,m,w,a,b in zip(ids,nd.median(h,rim,ids),nd.median(h,lk,ids),nd.maximum(h,lk,ids),nd.minimum(h,lk,ids))}
 course=[];below=[];climb=lambda z:(z-np.minimum.accumulate(z)).max()
 for k in range(len(RV)):
     l=unwrap(line(k));d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))];u=np.arange(0,d[-1],.05);q=np.stack([np.interp(u,d,l[:,0]),np.interp(u,d,l[:,1])],1)
