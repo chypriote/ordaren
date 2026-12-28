@@ -73,6 +73,9 @@ function waysFrom(start) {
   return (known[start] = ways);
 }
 
+// As a bird flies, for two places that no road connects.
+export const straight = (one, two) => kilometers(at(PLACE[one]), at(PLACE[two]));
+
 export function way(from, to) {
   const found = waysFrom(from)[to];
   if (!found) throw new Error(`No way goes from ${from} to ${to}`);

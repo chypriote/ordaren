@@ -194,7 +194,7 @@ const isOrders = (food, town) => Object.values(food.orders.all).some(({ posts, t
 function takeTown(food, order, luck, city = false) {
   const share = city ? 0.9 : 0.6;
   const seat = seatOfOrder(food, order.name);
-  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town) && (city ? farmCities.includes(town) : !farmCities.includes(town))).map((town) => {
+  const aims = towns.filter((town) => !isOrders(food, town) && !protectorOf(town, today(food)) && (city ? farmCities.includes(town) : !farmCities.includes(town))).map((town) => {
     const [near] = order.posts.map((post) => ({ post, km: km(post, town) })).sort((one, two) => one.km - two.km);
     if (!near?.km) return null;
     const reaches = less(near.km, FAR, 8) * (city ? 1 : less(peopleOf(town), TOO_LARGE, 8));

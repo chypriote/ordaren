@@ -26,6 +26,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [People](scripts/people/rules.md) | Who the people with a name are, how they live, and who follows on a seat |
 | [Food](scripts/food/rules.md) | Harvests, stones, trade with grain, and hunger |
 | [War](scripts/war/rules.md) | Who attacks whom, battles, duels, training and sieges |
+| [Protection](scripts/protection/rules.md) | What a protected town gives, how it gets free, and who takes in whom |
 | [Trade](scripts/trade/rules.md) | Who makes the price of the grain, what a thin coin does, and how trading houses ruin each other |
 | [Clans](scripts/clans/rules.md) | How the clans of Medrenne and the Dry Sea eat, drink, fight, walk away, die and return |
 | [Forest](scripts/forest/rules.md) | How the groves of the Olmiri live, how near the wood cutters come, and what a beam costs |
