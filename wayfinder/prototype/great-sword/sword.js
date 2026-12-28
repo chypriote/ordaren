@@ -374,7 +374,25 @@ function fins() {
   return metalHilt([block([[0, 50], [36, 2], [0, -50], [-36, 2]], 30), prism([[0, -440], [18, -376], [40, -330], [14, -340], [0, -334]])], arms);
 }
 
-// ---------- water: a fountain with jets on several sides ----------
+// ---------- water ----------
+// the drop at the end of the grip, the grip and the stone, for the two hand-built hilts
+function waterHilt(main) {
+  main.push(new T.LatheGeometry([[0, -34], [22, -24], [32, 0], [18, 30], [0, 62]].map(([d, h]) => new T.Vector2(d * MM, h * MM)), 24).translate(0, -374 * MM, 0));
+  return { parts: { main, ...grip(-28, 290, 16) }, stone: { x: 0, y: 0, z: 0.033 } };
+}
+
+// one stream rises on one side and falls on the other; it also turns to the front and to the back
+function stream() {
+  const main = [...collar(40)];
+  for (const k of [1, -1]) {
+    const arm = (pts, width, taper, turn) => main.push(sweep(tube(pts.map(([x, y]) => V(k * x, k * y)), (t) => width * 0.72 * (1 - taper * t) * MM + 0.0005, { seg: 90, round: 20, ribs: 3, depth: 0.14, twist: 10 }), turn));
+    arm([[0, 0], [62, -6], [122, 10], [164, 50], [174, 100], [154, 136], [122, 134], [116, 110]], 30, 0.65, k * 0.3);
+    arm([[20, -18], [94, -28], [156, -4], [196, 40], [206, 82]], 14, 0.9, -k * 0.3);
+  }
+  return waterHilt(main);
+}
+
+// a fountain with jets on several sides
 function fountain() {
   const main = [...collar(40)];
   // a jet of [distance from the grip line, height] points, turned around the grip line
@@ -388,8 +406,7 @@ function fountain() {
   for (const turn of [0, 180]) jet([[12, -2], [92, 6], [162, -10], [196, -60], [194, -110]], 17, [192, -140, 12], turn);
   for (const turn of [40, 140, 220, 320]) jet([[10, 4], [58, 64], [112, 74], [152, 36], [158, -20]], 17, [160, -48, 11], turn);
   for (const turn of [72, 108, 252, 288]) jet([[8, 8], [30, 112], [66, 152], [104, 134], [116, 88]], 14, [119, 60, 9], turn);
-  main.push(drop(32, 62).translate(0, -374 * MM, 0));
-  return { parts: { main, ...grip(-28, 290, 16) }, stone: { x: 0, y: 0, z: 0.033 } };
+  return waterHilt(main);
 }
 
 // ---------- hilts from the drawn shapes ----------
@@ -486,7 +503,7 @@ const WOOD_HILTS = [['Spread roots', spread], ['Braid', braid], ['Leaves', leave
 
 const HAND_BUILT = { wood: WOOD_HILTS, metal: METAL_HILTS };
 // hand-built hilts that follow the drawn ones
-const MORE_HILTS = { water: [{ name: 'Fountain', build: fountain }] };
+const MORE_HILTS = { water: [{ name: 'S stream', build: stream }, { name: 'Fountain', build: fountain }] };
 
 export const SCHOOLS = Object.fromEntries(Object.entries(DATA).map(([school, { blades, hilts }]) => [school, {
   blades: blades.map(shapeBlade),

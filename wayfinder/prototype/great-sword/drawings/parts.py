@@ -147,32 +147,17 @@ def metal_needle():
     return engraved("metal", [(34, 25), (32, 90, "c"), (40, 110, "c"), (34, 500), (28, 900), (16, 1120), (0, 1250, "c")])
 
 
-def metal_barbs():
-    return engraved("metal", [(34, 30), (60, 62, "c"), (36, 84, "c"), (62, 118, "c"), (34, 138, "c"), (58, 176, "c"), (30, 210, "c"), (31, 330),
-                              (56, 376, "c"), (32, 410, "c"), (27, 900), (18, 1100), (0, 1270, "c")])
+def metal_bolt():
+    def straight(points):
+        return [(p[0] - 30 * (p[1] - 25) / 1265, *p[1:]) for p in points]
+
+    return engraved("metal", straight([(30, 25), (32, 440), (86, 640, "c"), (48, 632, "c"), (58, 850), (104, 1030, "c"), (66, 1022, "c"), (30, 1290, "c")]),
+                    straight([(-30, 25), (-30, 440), (6, 590, "c"), (-30, 602, "c"), (-12, 850), (32, 985, "c"), (0, 994, "c")]),
+                    ridge=straight([(0, 30), (2, 440), (28, 620), (24, 850), (58, 1010), (30, 1290)]), inner=0)
 
 
 def metal_knot():
     return engraved("metal", [(24, 25), (23, 360), (48, 420, "c"), (22, 480), (21, 900), (18, 1150), (34, 1200, "c"), (0, 1290, "c")])
-
-
-def metal_fork():
-    right = [(34, 25), (30, 500), (30, 800), (46, 872, "c"), (40, 1000), (30, 1260, "c"), (13, 1060), (10, 880), (0, 850, "c")]
-    left = [(-p[0], *p[1:]) for p in right[:-1]]
-    return engraved("metal", right, left, ridge=[(0, 30), (0, 850)], inner=0)
-
-
-def metal_bolt():
-    return engraved("metal", [(30, 25), (32, 440), (86, 640, "c"), (48, 632, "c"), (58, 850), (104, 1030, "c"), (66, 1022, "c"), (30, 1290, "c")],
-                    [(-30, 25), (-30, 440), (6, 590, "c"), (-30, 602, "c"), (-12, 850), (32, 985, "c"), (0, 994, "c")],
-                    ridge=[(0, 30), (2, 440), (28, 620), (24, 850), (58, 1010), (30, 1290)], inner=0)
-
-
-def metal_wedge():
-    return engraved("metal", [(22, 25), (24, 300), (38, 700), (64, 1040), (80, 1190, "c"), (-54, 1280, "c")],
-                    [(-22, 25), (-24, 300), (-32, 700), (-44, 1040), (-52, 1180)],
-                    ridge=[(0, 30), (0, 700), (-8, 1040), (-54, 1280)], inner=0.3,
-                    holes=[[(12, 1150, "c"), (24, 1060), (12, 920, "c"), (0, 1060)]])
 
 
 def flowing(top, center, half):
@@ -456,23 +441,6 @@ def water_curls():
     return s + band([(0, -320), (30, -334), (36, -366), (14, -386), (-6, -372), (-2, -354), (10, -356)], 17, taper=0.6) + circle(0, -318, 18)
 
 
-def water_shell():
-    s = wrapped("water", 290, width=28)
-    s += both(lambda x: band([(x * 40, 2), (x * 118, 6), (x * 160, 2)], 14) + circle(x * 170, 2, 14))
-    rim = [(-112, -14)]
-    for i in range(1, 8):  # the scalloped lip of the shell
-        a = math.pi + math.pi * i / 7
-        mid = math.pi + math.pi * (i - 0.5) / 7
-        rim.append((math.cos(mid) * 132, math.sin(mid) * 142 - 10))
-        rim.append((math.cos(a) * 112, math.sin(a) * 122 - 14, "c"))
-    s += shape([(-112, -14, "c"), (-60, 16), (0, 24), (60, 16), (112, -14, "c")] + rim[::-1][1:-1], "#d3dee0", 4)
-    for i in range(1, 7):
-        a = math.pi + math.pi * i / 7
-        s += line([(math.cos(a) * 34, math.sin(a) * 34), (math.cos(a + 0.09) * 76, math.sin(a + 0.09) * 80 - 8), (math.cos(a) * 108, math.sin(a) * 118 - 14)], 3)
-    s += circle(0, 0, 36) + stone("water", 0, 0, 21)
-    return s + circle(0, -340, 27, "#eef1ee") + circle(-8, -332, 7, "#ffffff", 2)
-
-
 def drop(y):
     """A pommel like a falling drop."""
     return shape([(0, y, "c"), (20, y - 30), (32, y - 62), (18, y - 86), (0, y - 92), (-18, y - 86), (-32, y - 62), (-20, y - 30)], FITTING, 4)
@@ -491,34 +459,12 @@ def water_fountain():
     return s + drop(-314)
 
 
-def water_splash():
-    s = wrapped("water", 290, width=28)
-    s += both(lambda x: band([(0, -8), (x * 62, -6), (x * 108, 6)], 26)
-              + band([(x * 28, 6), (x * 40, 56), (x * 56, 100)], 20, taper=0.75) + circle(x * 61, 120, 9)
-              + band([(x * 64, -2), (x * 98, 34), (x * 126, 80)], 22, taper=0.75) + circle(x * 133, 97, 10)
-              + band([(x * 92, 2), (x * 146, 14), (x * 186, 46)], 24, taper=0.75) + circle(x * 198, 57, 11))
-    s += circle(0, 0, 36) + stone("water", 0, 0, 22)
-    return s + drop(-314)
-
-
 def water_stream():
     s = wrapped("water", 290, width=28)
     for k in (1, -1):  # one stream rises on one side and falls on the other
         s += band([(k * a, k * b) for a, b in ((0, 0), (62, -6), (122, 10), (164, 50), (174, 100), (154, 136), (122, 134), (116, 110))], 30, taper=0.65)
         s += band([(k * a, k * b) for a, b in ((20, -18), (94, -28), (156, -4), (196, 40), (206, 82))], 12, taper=0.9)
     s += circle(0, 0, 35) + stone("water", 0, 0, 22)
-    return s + drop(-314)
-
-
-def water_pool():
-    s = wrapped("water", 290, width=28)
-
-    def oval(rx, ry, wave=0.0, n=48, cx=0):
-        return [(cx + math.cos(a) * rx * (1 + wave * math.cos(a * 12)), math.sin(a) * ry * (1 + wave * math.cos(a * 12))) for a in (i * math.tau / n for i in range(n))]
-
-    s += shape(oval(160, 54, 0.05), FITTING, 4, holes=[oval(40, 24, n=12, cx=x * 92) for x in (-1, 1)])
-    s += both(lambda x: line(oval(54, 34, n=16, cx=x * 92), 3))
-    s += circle(0, 0, 37) + stone("water", 0, 0, 22)
     return s + drop(-314)
 
 
@@ -529,16 +475,14 @@ SCHOOLS = [
      [("Blaze", fire_blaze), ("Swirl", fire_swirl), ("Wings", fire_wings)]),
     ("earth", "Earth", [("Slab", earth_slab), ("Steps", earth_steps), ("Shoulders", earth_shoulders)],
      [("One rock", earth_blocks), ("Columns", earth_columns), ("Carved stone", earth_lintel)]),
-    ("metal", "Metal", [("Needle", metal_needle), ("Barbs", metal_barbs), ("Knot", metal_knot), ("Fork", metal_fork), ("Bolt", metal_bolt), ("Wedge", metal_wedge)],
+    ("metal", "Metal", [("Needle", metal_needle), ("Bolt", metal_bolt), ("Knot", metal_knot)],
      [("Strike", metal_strike), ("Mirror cross", metal_mirror_cross), ("Fins", metal_fins)]),
     ("water", "Water", [("Current", water_current), ("Crest", water_crest), ("Ripple", water_ripple)],
-     [("Curls", water_curls), ("Shell", water_shell), ("Fountain", water_fountain), ("Splash crown", water_splash), ("S stream", water_stream), ("Oval pool", water_pool)]),
+     [("Curls", water_curls), ("S stream", water_stream), ("Fountain", water_fountain)]),
 ]
 
 # what Nico has not approved: (school, "b" blade or "h" hilt, number)
-OPEN = [("metal", "b", 4), ("metal", "b", 5), ("metal", "b", 6), ("water", "h", 4), ("water", "h", 5), ("water", "h", 6)]
-# three ideas for one place
-LABEL = {(school, kind, number): "2" + "abc"[number - 4] for school, kind, number in OPEN}
+OPEN = [("water", "h", 2)]
 
 
 def svg(box, body, cls, label):
@@ -563,7 +507,7 @@ def page():
                     near = svg(f"-200 {-TOP} 400 {TOP + 10}", b, "near", f"{name} blade {i}")
                 else:
                     near = svg("-280 -420 560 910", f'<use href="#{uid}w"/>', "near boxed", f"{name} hilt {i}")
-                cards += f'<figure><div class="pair">{whole}{near}</div><figcaption><b>{key} {word} {LABEL.get((school, k, i), i)}</b> {title}</figcaption></figure>'
+                cards += f'<figure><div class="pair">{whole}{near}</div><figcaption><b>{key} {word} {i}</b> {title}</figcaption></figure>'
             if cards:
                 rows += f'<section><h2 class="{element}">{name} <small>new {word}s</small></h2><div class="row">{cards}</div></section>'
     return TEMPLATE.replace("{rows}", rows)
