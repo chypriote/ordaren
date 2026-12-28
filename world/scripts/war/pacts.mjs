@@ -1,5 +1,5 @@
 // Decides which towns swear to help each other, who comes on the day when it is necessary, who breaks the word, and when a pact ends.
-import { arrives, part, protectorOf } from './army.mjs';
+import { arrives, part } from './army.mjs';
 import { today } from '../towns/state.mjs';
 import { samePrice } from '../trade/trade.mjs';
 import { feel, friendship, quarrel } from '../food/hunger.mjs';
@@ -49,7 +49,7 @@ function swear(food, luck, tell) {
   const { lands, pacts, year } = food, all = lands.filter(isFree);
   for (const [i, one] of all.entries()) for (const two of all.slice(i + 1)) {
     // The protector of a town already comes to help it.
-    if (one.ruler === two.ruler || protectorOf(one.name) === two.name || protectorOf(two.name) === one.name) continue;
+    if (one.ruler === two.ruler || one.protector === two.name || two.protector === one.name) continue;
     const own = luck.at(one.name, two.name), before = sworn(food, one.name, two.name);
     const has = [one, two].reduce((sum, { name }) => sum + partners(food, name).length, before ? -2 : 0), took = [one, two].reduce((sum, { name }) => sum + held(food, name).length, 0);
     // Two who sell in the same city meet there each year and lose the same coins, so the way between them matters less, and they swear sooner.

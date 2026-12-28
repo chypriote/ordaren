@@ -155,7 +155,7 @@ function coinYear(food, luck, tell) {
   who.tired = year + 4;
   feel(food, who.name, MINT, 1);
   if (end.won) Object.assign(coin, { taken: { by: who.name, since: year, until: year + rule(aim, aim.km, own).years } });
-  const protector = protectorOf(MINT);
+  const protector = protectorOf(MINT, today(food));
   const guards = !protector || seatOf(protector) === MINT ? [] : (food.orders.all[protector] ? marchOf(food, MINT, protector) : march(MINT, protector));
   tell({ what: 'a town takes the mine', armies: [...march(MINT, who.name), ...guards], km: aim.km, course: course(end), land: who.name, other: MINT, who: who.ruler.id, won: end.won, dead });
 }

@@ -5,7 +5,7 @@
 const HARVEST = ['bad harvest', 'very bad harvest'];
 const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine'];
 // These bring two together. All other events that name two set them against each other.
-const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
+const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'under protection', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
 // Who dies or loses the seat in each kind of event.
 const LOSES = {
   attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name]?.id),
@@ -52,6 +52,8 @@ const CAUSES = {
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
     if (one.small) return last('a small quarrel', one.small, 0);
+    if (one.back) return last('a town leaves its protector', one.land, 0);
+    if (one.way) return last('a town refuses', one.land, 0);
     if (one.hungry) return last('hunger', one.land, 0);
     const revenge = last('a ruler wants revenge', one.who, 5);
     return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : first(seat(one.land, 5), against(one.who, one.land), last(WARS, one.land));
@@ -71,7 +73,7 @@ const CAUSES = {
   'nobody pays the ransom': (one, { fought }) => fought(one.land, one.other),
   'prisoners go to the mines': (one, { fought }) => fought(one.land, one.other),
 
-  'a pact': (one, { last, against, friends }) => (one.why === 'a price' ? last('a low price') : one.why === 'a realm' ? last(['a realm grows', 'a crown'], one.against)
+  'a pact': (one, { last, against, friends }) => (one.why === 'the way' ? undefined : one.why === 'a price' ? last('a low price') : one.why === 'a realm' ? last(['a realm grows', 'a crown'], one.against)
     : one.why === 'friends' ? friends(one.land, one.other) : first(against(one.land, one.against), against(one.other, one.against))),
   'a pact ends': (one, { against, seat }) => (one.why === 'a quarrel' ? against(one.land, one.other) : one.why === 'a new ruler' ? seat(one.land, 5) : undefined),
 
@@ -228,6 +230,9 @@ const CAUSES = {
   'the court finds out': (one, { last }) => last('an old ruler', one.land, Infinity),
   'a held town rises': (one, { last }) => last('a realm grows', one.other, 0),
   'a small quarrel': (one, { against }) => against(one.other, one.to),
+  'under protection': (one, { last }) => (one.how === 'asks' ? last('attack', one.land, 5) : undefined),
+  'a town leaves its protector': (one, { last, against }) => (one.why === 'gone' ? last(WARS, one.other, 1) : against(one.land, one.other)),
+  'a town refuses': (one, { last }) => last('under protection', one.way, Infinity),
   'a helper stays': (one, { last }) => last(['brigands rob villages', 'raid'], one.land, 0),
   'a peace with one hard sentence': (one, { fought }) => fought(one.land, one.other),
   'the old peace is read again': (one, { last }) => last('a peace with one hard sentence', one.land, Infinity),
