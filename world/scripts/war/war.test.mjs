@@ -8,7 +8,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
-import { breaksIn, counted, duel, hides, meets, weaker } from './duel.mjs';
+import { breaksIn, counted, duel, hides, meets, weaker, isNew } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
 import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
@@ -233,6 +233,57 @@ test('war 15: no habit wins against a fighter who chooses well', () => {
     const won = many.slice(0, 500).filter((seed) => duel({ ...some, training, sword: 'fire', name: 'one', habit }, { ...some, training, sword: 'water', name: 'two' }, chance(seed)).winner === 'one').length / 500;
     assert.ok(won < 0.52, `${name}, training ${training}: ${won}`);
   }
+});
+
+test('war 15: no habit wins for a beginner either, and quick blows alone do not make up for a living sword', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5 };
+  const LIVING = { sword: 'fire' }, DEAD = { deadSword: true }, wins = (one, two, training, habit) => many.slice(0, 500).filter((seed) => duel({ ...some, training, ...one, name: 'one', habit }, { ...some, training, ...two, name: 'two' }, chance(seed)).winner === 'one').length / 500;
+  const beaten = (me, enemy) => (enemy.stance + 2) % 5 === me.stance;
+  const strong = (me) => (me.momentum >= 2 ? 'surge strong' : 'strong'), quick = () => 'quick';
+  const lines = [[LIVING, LIVING, 8, strong, 0.52], [DEAD, DEAD, 8, quick, 0.52], [DEAD, LIVING, 95, quick, 0.32], [{}, LIVING, 40, quick, 0.28]];
+  // A fighter who leaves a beaten stance with a step wins no more than half either.
+  for (const step of ['clean step', 'forced step', 'forward step']) lines.push([LIVING, LIVING, 40, (me, enemy) => (beaten(me, enemy) ? step : strong(me)), 0.52]);
+  for (const [one, two, training, habit, most] of lines) {
+    const part = wins(one, two, training, habit);
+    assert.ok(part < most, `${JSON.stringify([one, two])}, training ${training}, ${habit}: ${part}`);
+  }
+  assert.throws(() => duel({ ...some, name: 'one', habit: () => 'surge strong' }, { ...some, name: 'two' }, chance(1)), /surge strong/);
+});
+
+test('war 15: how often each blow finds a gap', () => {
+  const [quick, strong, parry, attack, defense, nothing] = [{ kind: 'quick' }, { kind: 'strong' }, { kind: 'parry' }, { kind: 'strong', surge: true }, { kind: 'parry', surge: true }, { kind: 'nothing' }];
+  // My stance, my move, the stance of the enemy, the blow that comes, and how often it finds a gap in the armor of an untrained body. Wood 0, fire 1, earth 2.
+  for (const [me, mine, enemy, comes, hurt] of [
+    [0, quick, 0, quick, 0.012], [0, quick, 0, parry, 0.048], [0, strong, 0, quick, 0.048], [0, quick, 0, attack, 0.26],
+    [0, strong, 0, strong, 0.036], [0, strong, 2, strong, 0.018], [2, strong, 0, strong, 0.24], [2, parry, 0, strong, 0.24],
+    [0, strong, 1, parry, 0.048], [0, attack, 0, defense, 0.2], [0, strong, 0, attack, 0.2], [0, attack, 0, attack, 0.2], [2, strong, 0, attack, 0.45],
+    [0, parry, 0, attack, 0.65], [2, parry, 0, attack, 0.65], [2, defense, 0, attack, 0.45], [0, nothing, 0, strong, 0.12], [0, nothing, 0, attack, 0.65],
+  ]) assert.equal(Number((meets({ stance: me }, mine, { stance: enemy }, comes).hurt ?? 0).toFixed(3)), hurt, JSON.stringify([me, mine, enemy, comes]));
+});
+
+test('war 15: a clean step is the safest one', () => {
+  // A fighter who only steps lives longest when each step is clean.
+  const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
+  const lasts = (step) => many.slice(0, 400).reduce((sum, seed) => sum + duel({ ...some, name: 'one', habit: () => step }, { ...some, sword: 'fire', name: 'two', habit: ({ momentum }) => (momentum >= 2 ? 'surge strong' : 'strong') }, chance(seed)).blows, 0) / 400;
+  const [clean, forced, forward] = ['clean step', 'forced step', 'forward step'].map(lasts);
+  assert.ok(clean > 1.8 * forced && clean > 1.8 * forward, `${clean}, ${forced}, ${forward}`);
+});
+
+test('war 15: only a strong blow that moves on and a clean step make a stance new', () => {
+  assert.ok(isNew({ reaches: true }, { kind: 'strong' }) && isNew({}, { kind: 'step', to: 3 }));
+  assert.ok(!isNew({}, { kind: 'strong' }) && !isNew({ answers: true }, { kind: 'parry' }) && !isNew({}, { kind: 'step', to: 2 }) && !isNew({}, { kind: 'step', to: 1 }) && !isNew({}, { kind: 'nothing' }));
+});
+
+test('war 15: in a duel, a clever enemy sees each quick blow that comes, but not in the stance of metal', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
+  const wins = (sword) => many.slice(0, 500).filter((seed) => duel({ ...some, training: 95, sword, name: 'one', habit: () => 'quick' }, { ...some, cleverness: 100, training: 8, name: 'two' }, chance(seed)).winner === 'one').length / 500;
+  assert.ok(wins('metal') > wins('fire') + 0.1, `${wins('metal')}, ${wins('fire')}`);
+});
+
+test('war 15: the story of a duel tells about a surge and about a broken sword', () => {
+  const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
+  const both = many.map((seed) => duel({ ...some, sword: 'fire', name: 'one' }, { ...some, name: 'two' }, chance(seed)).turns).filter((turns) => turns.length === 2);
+  assert.ok(both.length > 50 && both.every(([surge, breaks]) => surge.includes('surge') && breaks.endsWith('breaks')), `${both.length}`);
 });
 
 test('war 15: a living sword wins about eight of ten duels, for beginners and for masters', () => {

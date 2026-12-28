@@ -22,7 +22,7 @@ A fight is a row of exchanges. In each one, both fighters choose one move at the
 
 | One fighter | The other one | What happens | Stances | Momentum |
 |---|---|---|---|---|
-| Quick blow | Quick blow | Mostly, the blades meet. Sometimes the faster one hits, and seldom both do. Who saw the sign of the other one first is faster | Both stay | Nobody gains |
+| Quick blow | Quick blow | Mostly, the blades meet. Sometimes the faster one hits, and seldom both do | Both stay | Nobody gains |
 | Quick blow | Strong blow | The quick blow hits while the strong one still rises, and stops it | Both stay | Nobody gains |
 | Quick blow | Strong blow that beats its stance | The strong blow hits and breaks the stance. The quick one can still touch | The strong one moves on | The strong one gains 1 |
 | Quick blow | Parry | The parry stops it and answers with a hit | Both stay | The parry gains 1 |
@@ -113,8 +113,10 @@ So against a quick blow, a normal parry is better: it does the same and gains 1.
 
 Each move has a small sign before it, and the page of each [school](the-five-schools.md) tells which one. A clever and trained fighter sees it more often, and then chooses the best answer. The sign comes before the blow, so a fighter who sees it in time has not begun the own move yet. The quick blow and the parry of metal give no sign, so nobody can see them come.
 
+A step has a sign too, in each stance. A surge has the sign of the blow or the parry that it comes out of. So a surge for defense in the stance of metal gives no sign.
+
 1. Both fighters choose a move.
-2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange, but the enemy can still see the sign of the move that fails.
+2. A move can [fail](#a-move-that-fails). Who fails sees nothing in this exchange, but the enemy can still see the sign of the move that fails. The enemy does not know yet that it fails.
 3. Who sees the sign of the enemy can change the own move one time. It can be any move that the fighter can pay, also a step or a surge. The new move does not fail.
 4. When both see the sign of the other one, both answer the first choice, and nobody changes again.
 
@@ -126,12 +128,14 @@ A dead sword or a normal one does not do this. So two fighters without magic who
 
 ## The end of an exchange
 
+All losses of force in one exchange count together. First an own surge and a parry that is pushed back can tire the arms. Then a blow can wound. At last, a living sword can tire a bearer who stays too long.
+
 Look at these points in this order:
 
-1. **Nobody can fight on without force.** Tired arms and wounds take it. If both are at the end in the same exchange, the one with less force loses. If it is the same, chance decides.
+1. **Nobody can fight on without force.** Tired arms and wounds take it. If both are at the end in the same exchange, the one with less force loses. If it is the same, chance decides. A few heavy wounds take all the force at once, and then this point decides too.
 2. **A normal sword can break.** The exchange still counts. After it, most fighters give up, and the others go on with half of their force.
-3. **A fighter who was wounded in this exchange can give up.** If both want to, the one with less force does, and chance decides when it is the same.
+3. **A fighter who was wounded in this exchange can give up.** The more force is lost, the more often this happens. Each fighter decides once, after the sword broke. If both want to, the one with less force does, and chance decides when it is the same.
 
-A fighter dies when a heavy wound of this exchange takes the last force, in most cases. Who ends with tired arms or a light wound gives up.
+A fighter dies when a heavy wound of this exchange takes the last force, in most cases. Who ends with a light wound, or with arms that become tired after the wound, gives up. When a fighter is already without force, no sword breaks anymore.
 
 All gains and costs of momentum together are on the page [Momentum economy](momentum-economy.md).
