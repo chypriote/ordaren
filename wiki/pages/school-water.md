@@ -23,7 +23,7 @@ The school is called Vad today. Its very old name was Waturun.
 
 - **Stance:** Side-on, always in motion, with a long blade that draws circles and looks for contact.
 - **Defense:** Frost makes the blade slick. Each parry leaves frost on the weapon and the glove of the attacker.
-- **Surge:** Attack: frost bursts out of the blade. Defense: a shield of ice and frozen mist.
+- **Surge:** Attack: a flower of ice, cold breath, splinters, ice on the ground or a whip of water. Defense: a shield of ice, mist, smooth ice, a ring of water or complete stillness. [How they look](what-a-surge-looks-like.md#water).
 - **Ultimate:** Deep winter. Everything around freezes, also a river in summer, and a spike of ice goes through the enemy.
 - **What must follow:** Wood thaws it. If not, the wielder freezes into a statue.
 - **The sword:** The longest and narrowest, almost like a rapier.

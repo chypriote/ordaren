@@ -15,6 +15,7 @@
 - [From the circle to the fight](../pages/from-the-circle-to-the-fight.md)
 - [How a sword fight works](../pages/how-a-sword-fight-works.md)
   - [Rules of an exchange](../pages/rules-of-an-exchange.md)
+  - [What a surge looks like](../pages/what-a-surge-looks-like.md)
 - [Duel rules in detail](../pages/duel-rules-in-detail.md)
 - [Moves from one flow to the next](../pages/moves-from-one-flow-to-the-next.md)
 - [Example duel](../pages/example-duel.md)

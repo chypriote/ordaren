@@ -63,7 +63,7 @@ The [full rules of an exchange](rules-of-an-exchange.md) tell what happens in ea
 
 - **Everybody parries well.** Good fighters stop almost all normal blows, and [full plate](what-fighters-wear.md) stops most of the others. A blow wounds only when it finds a gap.
 - **So people need surges.** A surge goes through a normal parry and through plate. A surge for defense holds it, a quick blow at the right moment stops it, and a clean step often gets out of its way. The normal blows build up the [momentum](momentum-economy.md) for it.
-- **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one.
+- **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one. [What a surge looks like](what-a-surge-looks-like.md) describes them.
 - **The end:** A duel ends when somebody gives up, cannot fight on, or dies. Court knights have only a breastplate and a helmet, so their fights are shorter.
 
 ## Three kinds of sword
