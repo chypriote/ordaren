@@ -25,7 +25,7 @@ Two river farms stood far from the other listed settlements. Their water and fie
 
 ## 1,600 years ago: Eastern lake shores and river valleys
 
-Lake shores and rivers gave these western valleys two kinds of food and a way to move goods. Some people fished while others worked the scarce fields, so the settlement did not depend on one harvest. (proposal)
+Lake shores and rivers gave these eastern valleys two kinds of food and a way to move goods. Some people fished while others worked the scarce fields, so the settlement did not depend on one harvest. (proposal)
 
 [Calod](calod.md); [Coaverto](coaverto.md); [Faulti](faulti.md); [Graspol](graspol.md); [Lidomol](lidomol.md); [Pobran](pobran.md); [Sofal](sofal.md).
 

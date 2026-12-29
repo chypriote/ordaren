@@ -41,7 +41,7 @@ These villages stood on rivers, where water could reach fields. Their later foun
 
 Aslepre; Bogrise; Camila; Canera; Corel; Corla; Lepregra; Lucerno; Oliso; Pasul; Pognu; Porlor; Porne; Ricole; Saufermo; Saugo; Torpan; Viurat.
 
-## 3,600 years ago: Western river farms
+## 3,600 years ago: Far western river farms
 
 All four towns in this group stand on rivers. Their banks gave the new households water for fields and a route to nearby villages. (proposal)
 
