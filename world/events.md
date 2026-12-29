@@ -99,20 +99,20 @@ The themes come from many fantasy books and games, and nothing is copied. [The r
 
 ### E. Faith
 
-The leaders of a faith are monks and abbots. Priests lead the schools.
+The leaders of a faith are monks and head monks. Priests lead the schools.
 
 | No. | Event | What pushes it | How it can end | What stays | Where it could start |
 | --- | --- | --- | --- | --- | --- |
 | E1 ★ | A monk speaks against a ruler, and people take weapons | Hunger, and a ruler who gives nothing up | The ruler falls, converts, or makes a martyr | A town where the monks have a voice in the council | Molpane before a full store, Rommola before a rich house |
 | E2 ● | Tens of thousands walk to the front face to pray | Hunger, war or sickness on the far face | They return, die on the way, or stay | New villages of strangers, and a sickness that walked with them | From the east valleys to [Vagiorn](../wiki/pages/temples-and-monasteries.md#the-monasteries) and the Mere |
-| E3 · | Two abbots, one monastery | The new abbot arrives months late | One gives up, or one leaves with half of the monks | A new monastery at a strange place | Any of the [sixteen](../wiki/pages/temples-and-monasteries.md#who-lives-there) |
+| E3 · | Two head monks, one monastery | The new head monk arrives months late | One gives up, or one leaves with half of the monks | A new monastery at a strange place | Any of the [sixteen](../wiki/pages/temples-and-monasteries.md#who-lives-there) |
 | E4 ★ | A ruler takes a person out of a temple by force | The person knows something, or killed someone | The believers of that faith stop to obey, in many towns at once | A ruler who may not enter a festival, and a weaker custom | The murderer, the count without land or the escaped slave who is safe there |
 | E5 ● | People read a disaster as a judgement | An earthquake, a red sky, a child that dies | The ruler repairs the town and is loved, or hides and loses it | A new festival, or a new ruler | Neresol after an earthquake |
 | E6 ★ | A faith without magic begins | A beast has eaten a stack of stones | It spreads, or people laugh at it | They are right, and do not know it | Around the ruin of the stronghold |
 | E7 ● | A faith arrives where people have none | A missionary, a hungry year, and monks who share bread | The council forbids it, or half of the city fasts | Families that no longer trust only their dead | The [great lake](../wiki/pages/varagne-great-lake.md) |
 | E8 ● | The hunt for a dark cult goes too far | A real cult was found once | Innocent people hang, and the real cult helps to accuse them | A town where nobody talks about the night | A town that found bones in a tower |
 | E9 · | Two faiths fight over one place | A festival on the same evening, or one good rock | A wall, a fight, or a shared meal | A second name for the same place | [Trevoz](../wiki/pages/temples-and-monasteries.md#all-three-faiths), where three faiths share one court |
-| E10 ● | A ruler names the abbot | A monastery with something that the ruler needs | The monks accept, or they open the gate and leave, and the building is worth nothing | Two kinds of abbots, and people who ask which kind this one is | [Mescena](../wiki/pages/temples-and-monasteries.md#the-monasteries) with its full store, or the ferry of Barcom |
+| E10 ● | A ruler names the head monk | A monastery with something that the ruler needs | The monks accept, or they open the gate and leave, and the building is worth nothing | Two kinds of head monks, and people who ask which kind this one is | [Mescena](../wiki/pages/temples-and-monasteries.md#the-monasteries) with its full store, or the ferry of Barcom |
 | E11 ★ | The believers rule a town | A monk who was right once, in a hungry year | It works for one generation, or it asks a little more each year | A custom that stays when the faith is gone | A county that lost its lord |
 | E12 ★ | A dark cult grows, and the ground answers | A hungry or frightened time, and people who believe that dark deeds bring beasts that clean the world | A town finds them in time. Or so many die in one place that a real beast turns its way | The cult says that it was right, and it never learns that it was | A village where travellers disappear. The [dark cults](../wiki/pages/faith-and-dark-cults.md#not-a-faith) exist today, but they are few |
 | E13 ★ | A faith of the silence begins | The [Silence](../wiki/pages/ur.md) lost a leg in a fight. Near the leg there is no sound at all, and people come to stand there | It spreads, or the place frightens people and they close the way to it | People who pray without a word, and do not know what the thing in the ground is | Where the leg fell |
