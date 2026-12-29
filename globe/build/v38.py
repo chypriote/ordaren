@@ -30,5 +30,13 @@ for i,(n,(x,y)) in enumerate(cities+towns):
     why,fish=water(u[i]);city=i<len(cities)
     PL.append(dict(n=n,t='farm' if city else 'town',k='City' if city else 'Town',o='',x=x,y=y,h=int(round(float(h[i]))),
                    l=['Fishing and farming' if fish else 'Farming and trade',why,'People fish, farm and trade.' if fish else 'People farm and trade.'],w=0))
+# z: the zoom level of the dot (issue 253). 0 is a great city, 1 a city. The tiers of the old cities were accepted by Nico.
+GREAT='Solvano Campouvre Bandur Zommar Girest Galzot Caldrun'.split()
+CITY='''Benarve Vauquet Luscet Maigel Labrig Ruvalda Mezzau Bevvig Ridouce Quires Ferrun Foscar Coflens Narmay Valmor Lirost Graddon
+Bonripos Selmarc Malfan Tendelo Bostre Tagnova Ulonda Bomola Lumera Madrel Porzate'''.split()
+assert set(GREAT+CITY)<={p['n'] for p in PL}
+for p in PL:
+    if p['n'] in GREAT or p['k']=='Great city': p['z']=0
+    elif p['n'] in CITY or p['k']=='City': p['z']=1
 data,n=re.subn(r'const PLACES=.*?;\n',lambda m:'const PLACES='+json.dumps(PL,ensure_ascii=False,separators=(',',':'))+';\n',data,flags=re.S);assert n==1
 open('../page/data.js','w').write(data)
