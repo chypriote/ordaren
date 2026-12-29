@@ -1,11 +1,15 @@
 // How well a person can fight, from 0 to 100: where they trained, for how many years, with which teacher, and how many duels they lived through.
 // A master is above 90, a knight of an order is near 40 at the age of 20, and nobody reaches 100.
-import { rate } from '../shared/lists.mjs';
 
-const [HOME, SCHOOL, ORDER, COURT, GUARD] = ['at home with a wooden sword', 'at a school', 'in an order of knights', 'as a court knight', 'as a guard or a brigand'].map((where) => rate(`Training ${where}`));
-const DUEL = rate('Training by one duel');
-const CHILD = 1 + rate('More training for children under 16') / 100, STAYS = rate('Skill that stays without training') / 100;
-const KNOWS_NO_LIVING_SWORD = rate('Help of a teacher who knows no living sword') / 100;
+// Points in a year, from 0 to 100, for a beginner; who knows more learns less. At home with a wooden sword, at a school (from about 10,
+// each day with one aim), in an order of knights, as a court knight, and as a guard or a brigand.
+const [HOME, SCHOOL, ORDER, COURT, GUARD] = [1.5, 3.5, 4, 2.5, 1];
+// Points by one duel.
+const DUEL = 1;
+// Children under 16 learn more. Of the best years, this part of the skill stays without training.
+const CHILD = 1 + 50 / 100, STAYS = 60 / 100;
+// A teacher who knows no living sword gives this part of the help of a teacher of an order with the same skill.
+const KNOWS_NO_LIVING_SWORD = 60 / 100;
 const FIRST_SWORD = 7, SCHOOL_AGE = 10, ADULT = 18, PUPIL = 26;
 // Who has a seat or waits for one stops to train at this age.
 const RULES = 30;

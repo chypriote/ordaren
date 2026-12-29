@@ -1,7 +1,9 @@
 // Decides how much water the clans of the Dry Sea have, what a thirsty clan does, how slave hunters find a hidden place, and how a clan dies or returns.
 import { band, leaderOf, meet, noSeat, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { DEATHS } from '../food/village.mjs';
+import { CAUGHT } from '../food/mines.mjs';
 import { isFalse, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { PLACE } from '../shared/roads.mjs';
@@ -35,7 +37,9 @@ export const firstDrySea = () => {
   return { clans, others: first(OTHERS, 'Sorenamai', 'ice', ALL - sum(clans, ({ people }) => people)), wells: 1, silent: 0, known: 1, shore: null, ring: true };
 };
 
-const GROWS = (rate('Births among the Sorenai') - rate('Deaths without hunger, war or a great sickness')) / 1000;
+// Births among the Sorenai for 1,000 people in a year. Hunters take 5 of 1,000 each year, and they still survive.
+const SORENAI_BIRTHS = 42;
+const GROWS = (SORENAI_BIRTHS - DEATHS) / 1000;
 // The water in the ground comes from the ice of many years.
 const SLOW = 0.75, SAVES = 0.05, THIRST = 0.03, DIE = 0.3, FORGETS = 0.8, NEW_WELLS = 0.01, ROOM = 1.1, CROWDED = 1.08;
 
@@ -161,7 +165,7 @@ function allTogether(food, luck, tell) {
 }
 
 // The more hunters go south, the sooner one of them sees salt that is too clean. After each hunt, the Doloneshi move the marks.
-const FINDS = 0.0045, NORMAL = rate('Sorenai caught in the first year'), MOVES_MARKS = 0.5, SLOWLY = 0.7, CAGES = 0.4;
+const FINDS = 0.0045, NORMAL = CAUGHT, MOVES_MARKS = 0.5, SLOWLY = 0.7, CAGES = 0.4;
 // Rule: clans 13.
 function found(food, luck, tell) {
   const { drySea } = food.clans, { clans } = drySea, { year, mines } = food;

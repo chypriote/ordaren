@@ -1,11 +1,11 @@
 // The knights of an order as an army, and what a fight costs the order.
 import { pullers } from '../war/army.mjs';
 import { battle } from '../war/battle.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { ARMY } from '../shared/roads.mjs';
 import { isAlive } from '../people/people.mjs';
 import { dies } from '../people/seats.mjs';
 
-const MARCH = rate('Army on the march');
 const places = firstDay('places');
 
 // A part of an order that goes to a fight. At home, or for a town, the people of the stronghold come too. With walls: 'home', it stands behind the walls of its own stronghold.
@@ -17,7 +17,7 @@ export function side(food, name, { share = 1, km = 0, walls = 0, farmers = false
   const all = Object.values(folk.all).filter((one) => isAlive(one) && one.sword && one.order === name);
   const bearers = all.sort((one, two) => two.training - one.training).slice(0, Math.max(1, Math.round(all.length * share)))
     .map(({ id, name: called, courage, cleverness, strength, loyalty, training, sword }) => ({ id, name: called, courage, cleverness, strength, loyalty, training, sword }));
-  const days = km / MARCH;
+  const days = km / ARMY;
   const pull = km ? pullers(days) : 0;
   const home = places.find(({ place }) => place === seat.place);
   const walk = (n) => Math.round(n * (1 - pull));

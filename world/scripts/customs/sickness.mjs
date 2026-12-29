@@ -1,5 +1,5 @@
 // Decides when a sickness comes, how it walks along the roads, and how life is after it. It comes from chance alone, or with people who travel.
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
@@ -7,7 +7,8 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 const inTown = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 export const firstSickness = () => ({ last: {}, after: [] });
 
-const SMALL = rate('Small sickness in a town') / 100, GREAT = rate('Great sickness in a region') / 100;
+// In so many years, a town has a small sickness, and 2 of 100 people die. A region has a great one, and 10 of 100 die.
+const SMALL = 4 / 100, GREAT = 0.4 / 100;
 // The lists give the dead of both in their notes.
 const DIE_IN_A_TOWN = 0.02, DIE_IN_A_REGION = 0.1;
 const NOT_BEFORE = 8;

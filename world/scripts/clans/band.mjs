@@ -1,16 +1,15 @@
 // What the clans of Medrenne and of the Dry Sea have in common: the fighters of a clan, its leader, and what happens to its seat.
 import { battle } from '../war/battle.mjs';
 import { dies } from '../people/seats.mjs';
-import { rate } from '../shared/lists.mjs';
+import { FOOT } from '../shared/roads.mjs';
 
-const KM_IN_A_DAY = rate('Travel on foot, with or without a cart');
 
 export const seatOfClan = ({ folk }, clan) => folk.seats.find(({ land }) => land === clan);
 export const leaderOf = (food, clan) => food.folk.all[seatOfClan(food, clan)?.holder];
 
 // The fighters of a clan, in the form that battle.mjs reads. Each clan hunts, so its people know their weapons as well as a farmer who has fought before.
 export const band = (food, { name, people }, share, km, more = {}) => ({
-  name, fighters: { farmers: Math.round(people * share) }, days: km / KM_IN_A_DAY, carts: 0, bearers: [], leader: leaderOf(food, name), training: 5, loyalty: 8, hope: 5, walls: 0, ...more,
+  name, fighters: { farmers: Math.round(people * share) }, days: km / FOOT, carts: 0, bearers: [], leader: leaderOf(food, name), training: 5, loyalty: 8, hope: 5, walls: 0, ...more,
 });
 
 // In a fight between two clans for a field or for water, nobody wants to kill all of the others. So many of the dead of a real battle die there.

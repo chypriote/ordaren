@@ -7,7 +7,7 @@ import { customsYear, firstCustoms } from '../customs/customs.mjs';
 import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
 import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
-import { CITIES, firstDay, rate } from '../shared/lists.mjs';
+import { CITIES, firstDay } from '../shared/lists.mjs';
 import { kings, saves } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
@@ -16,7 +16,7 @@ import { council } from '../towns/council.mjs';
 import { smallThings } from '../towns/small.mjs';
 import { mereYear, onWater } from './mere.mjs';
 import { wishes } from '../war/wishes.mjs';
-import { farmVillage, inTranelle, EATS, perHectare, reserve } from './village.mjs';
+import { BANDITS, BIRTHS, DEATHS, DIE, EATS, farmVillage, inTranelle, LEAVE, perHectare, reserve } from './village.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
 import { change, firstPeople } from '../people/people.mjs';
@@ -44,9 +44,10 @@ import { protectorOf } from '../war/army.mjs';
 import { numbered } from '../shared/causes.mjs';
 
 const FIRST_YEAR = 1041;
-const [DIE, LEAVE, BANDITS] = [rate('Dead when food is missing') / 10, rate('People who leave when food is missing') / 10, rate('People who leave because of hunger, and become bandits') / 100];
-const GROWS = 1 + (rate('Births') - rate('Deaths without hunger, war or a great sickness')) / 1000;
-const [FOR_FIELDS, FOR_OTHER_USES] = [rate('Stones that the fields of Varagne need'), rate('Stones for all other uses')];
+const GROWS = 1 + (BIRTHS - DEATHS) / 1000;
+// Stones in a year that the fields of Varagne need, 40 for each farm village, and that all other uses need: water, amulets, altars,
+// weapons and meat.
+const [FOR_FIELDS, FOR_OTHER_USES] = [42000, 8000];
 // Beetles and wet stores take this part of a store in half a year.
 const ROTS = 0.01;
 // Hungry people work more land, and new ground gives less than the old one.

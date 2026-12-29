@@ -3,9 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { meet, SKIRMISH } from '../clans/band.mjs';
 import { goal } from '../food/hunger.mjs';
-import { EATS, inTranelle, perHectare, reserve } from '../food/village.mjs';
+import { BANDITS, BIRTHS, DEATHS, DIE, EATS, inTranelle, LEAVE, perHectare, reserve } from '../food/village.mjs';
 import { grain } from '../food/harvest.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { newPerson, wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { PLACE } from '../shared/roads.mjs';
@@ -47,8 +47,7 @@ const ENOUGH = 1.01;
 let first;
 export const firstFree = () => structuredClone(first ??= firstVillages());
 
-const [DIE, LEAVE, BANDITS] = [rate('Dead when food is missing') / 10, rate('People who leave when food is missing') / 10, rate('People who leave because of hunger, and become bandits') / 100];
-const GROWS = (rate('Births') - rate('Deaths without hunger, war or a great sickness')) / 1000;
+const GROWS = (BIRTHS - DEATHS) / 1000;
 const ROTS = 0.01, FORGETS = 0.85, SMALL = 0.03, WORKS_MORE = 0.03;
 
 // Half a year. No lord takes a part, and no lord helps.

@@ -1,8 +1,7 @@
 // Decides, year by year, if a town that was taken still obeys. A far town is harder to rule: news, orders and help come late.
 // It is not always lost.
-import { rate } from '../shared/lists.mjs';
+import { ARMY, NEWS } from '../shared/roads.mjs';
 
-const NEWS = rate('News'), MARCH = rate('Army on the march');
 // So many guards keep 100 people of the town quiet.
 const GUARDS = 0.03;
 
@@ -23,5 +22,5 @@ export function year(held, luck) {
   // A town with few guards or a hated ruler rises. A town that is only far away stops to send grain and letters.
   const fights = held.guard < held.people * GUARDS || loyalty <= 4;
   // The message walks to the ruler, and then the army walks back.
-  return { ...next, event: fights ? 'rises' : 'stops obeying', helpAfterDays: Math.round(held.km / NEWS + held.km / MARCH) };
+  return { ...next, event: fights ? 'rises' : 'stops obeying', helpAfterDays: Math.round(held.km / NEWS + held.km / ARMY) };
 }

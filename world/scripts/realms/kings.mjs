@@ -7,10 +7,10 @@ import { has } from '../customs/customs.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from '../orders/knights.mjs';
 import { nameOfRealm } from '../orders/league.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { age, change, fullName, isAlive } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { PLACE, way } from '../shared/roads.mjs';
+import { ARMY, PLACE, way } from '../shared/roads.mjs';
 import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { rate as rateAim, towns } from '../war/target.mjs';
 import { attack, course, rule } from '../war/war.mjs';
@@ -76,7 +76,7 @@ const BEND_TOO = 0.7;
 // Who lost 3 of 10 fighters rests about twice as long as somebody who lost nobody.
 const REST = [1, 3], REST_AFTER_A_GREAT_WAR = [3, 6], MANY_DEAD = 0.3;
 // An army walks there and back, and first it gathers. There is a harvest every 200 days.
-const MARCH = rate('Army on the march'), GATHERS = 13, HALF_YEAR = 200;
+const GATHERS = 13, HALF_YEAR = 200;
 // While a ruler saves for a war, the farmers work so much more land. A winner takes a part of the grain of the town.
 const SAVES = 0.04, TAKES = 0.3;
 const rows = Object.fromEntries(firstDay('places').map((row) => [row.place, row]));
@@ -85,7 +85,7 @@ const withCoins = Object.values(rows).filter(coins);
 const MIDDLE = sum(withCoins, coins) / withCoins.length;
 const senders = (food, lord) => [lord, ...heldBy(food, lord)].filter((town) => landOf(food, town) && rows[town]);
 
-const harvestsAway = (home, town) => Math.floor((2 * km(home, town) / MARCH + GATHERS) / HALF_YEAR);
+const harvestsAway = (home, town) => Math.floor((2 * km(home, town) / ARMY + GATHERS) / HALF_YEAR);
 // A war so far that farmers are not home for the harvest. "away" says, for each such town, which part of the workers go and how many
 // harvests they miss. About half of the people of a town work its fields. "need" is the grain that each of these towns must save: what its
 // fields lose, without the grain that the ruler hopes to take. A ruler who is not clever counts too little.

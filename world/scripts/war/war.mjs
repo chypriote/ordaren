@@ -10,11 +10,12 @@ import { challenge } from './challenge.mjs';
 import { chance } from '../shared/chance.mjs';
 import { year } from '../realms/hold.mjs';
 import { life, lifeAsText } from './duelist.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { siege, supply } from './siege.mjs';
 import { targets } from './target.mjs';
 
-const VILLAGES = rate('Villages that change their owner after a won war');
+// So many villages change their owner after a won war. Often it is none.
+const VILLAGES = 2;
 // An army storms the walls when it thinks that it is stronger. A weaker one waits outside, if it can close the town.
 const STORMS = 1.05;
 const YEARS = 100;

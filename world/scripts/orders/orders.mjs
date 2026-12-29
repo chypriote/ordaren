@@ -11,7 +11,7 @@ import { duel } from '../war/duel.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from './knights.mjs';
 import { league } from './league.mjs';
-import { CITIES, firstDay, rate } from '../shared/lists.mjs';
+import { CITIES, firstDay } from '../shared/lists.mjs';
 import { passes } from './passes.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -34,7 +34,8 @@ const LEAVE_OR_DIE = 0.04;
 const TRADITION = 4;
 // Large orders already take more than the four of the tradition, so their number stays the same.
 const usualRecruits = ({ first }) => Math.max(first * LEAVE_OR_DIE, Math.min(TRADITION, first * LEAVE_OR_DIE));
-const QUAKE = rate('Earthquake that closes Zengalz') / 100;
+// An earthquake closes Zengalz for 3 to 9 months in so many years.
+const QUAKE = 15 / 100;
 const DAYS = 400, REPAIR = 6000;
 // Also an empty road makes some noise: the smallest part of the usual carts that the animals hear.
 const QUIET = 0.3;

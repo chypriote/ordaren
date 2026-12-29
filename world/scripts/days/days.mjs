@@ -4,12 +4,11 @@ import { kilometers } from '../../../names/regions.mjs';
 import { has } from '../customs/customs.mjs';
 import { far } from '../magic/beasts.mjs';
 import { danger, traffic } from '../orders/tolls.mjs';
-import { PLACE, path, way } from '../shared/roads.mjs';
+import { ARMY, FOOT, NEWS, PLACE, RAFT, path, way } from '../shared/roads.mjs';
 
 export const LONG_DAY = 96, HALF_YEAR = 50 * LONG_DAY;
 const DARK_NOON = 5 * LONG_DAY;
-// How far a walker, an army, news and a raft come in 24 hours, with the rest and the sleep, in km.
-export const FOOT = 30, ARMY = 20, NEWS = 50, RAFT = 60;
+export { FOOT, ARMY, NEWS, RAFT };
 // So many km a huge beast comes nearer in 24 hours: the first number when it starts, and the second one close to what draws it.
 const BEAST = 10, BEAST_CLOSE = 40;
 // The hours of a walk on which the beast gets faster with each step, and of a walk back.

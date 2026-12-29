@@ -1,12 +1,13 @@
 // Decides when hungry hunters come to the roads and the fields of a town, and what the town does about it. In the farm valleys and around
 // the Mere, this is the Levren, and its prey is the Pascol, which eats the grain: wiki/pages/hunters-on-the-roads.md
-import { rate } from '../shared/lists.mjs';
 import { farmVillage } from '../food/village.mjs';
 import { less } from '../shared/scales.mjs';
 
 // So many of all people walk 1,000 km alone in a year. Then about 250 die in the farm valleys, as the wiki says.
 const ALONE = 0.0083;
-const KILLED = rate('People who walk alone and are killed by an animal') / 1000, HUNGRY = rate('More dead where people killed too much of the prey');
+// Of 1,000 people who walk alone for 1,000 km in the wild land, so many are killed by an animal. A group of ten or more loses almost
+// nobody. Where people killed too much of the prey, a hungry hunter comes closer to roads and fields, and kills 3 times as many.
+const KILLED = 20 / 1000, HUNGRY = 3;
 const COMES = 0.09;
 const SOME_GRAIN = 0.04, MUCH_GRAIN = 0.12;
 // Groups get larger, and hired fighters cost more, so fewer carts go.

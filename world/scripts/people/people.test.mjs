@@ -2,20 +2,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
-import { CITIES, rate } from '../shared/lists.mjs';
+import { CITIES } from '../shared/lists.mjs';
 import { PLACE } from '../shared/roads.mjs';
 import { court } from './court.mjs';
-import { aYear, danger } from './generations.mjs';
+import { aYear, CHILD, danger, USUAL, YOUNG } from './generations.mjs';
 import { heart, wrongs } from './heart.mjs';
 import { firstPeople, isAlive, STATS } from './people.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
 import { many } from '../shared/runs.mjs';
 
-test('people 2: people die as often as the rates say', () => {
+test('people 2: people die as often as the numbers of the script say', () => {
   const alive = (from, to) => Array.from({ length: to - from }, (_, i) => 1 - danger(from + i)).reduce((all, part) => all * part, 1);
-  assert.ok(Math.abs(1 - alive(0, 5) - rate('Children who die before the age of 5') / 100) < 0.01);
-  assert.ok(Math.abs(1 - alive(5, 20) - rate('Children who die between 5 and 20') / 100) < 0.01);
-  assert.ok(Math.abs(alive(20, rate('Usual age at death of an adult')) - 0.5) < 0.03);
+  assert.ok(Math.abs(1 - alive(0, 5) - YOUNG) < 0.01);
+  assert.ok(Math.abs(1 - alive(5, 20) - CHILD) < 0.01);
+  assert.ok(Math.abs(alive(20, USUAL) - 0.5) < 0.03);
   assert.ok(Math.abs(alive(20, 60) - 0.1) < 0.03);
 });
 

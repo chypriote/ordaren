@@ -2,7 +2,8 @@
 // the towns on stilts, how long the old roots for charcoal last, and if the young stay in a grove.
 import { band, leaderOf, meet, SKIRMISH } from '../clans/band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { BIRTHS, DEATHS } from '../food/village.mjs';
 import { wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { PLACE } from '../shared/roads.mjs';
@@ -35,7 +36,7 @@ export const firstForest = () => ({
   beam: 1, closed: null, deal: null, stilts: Object.fromEntries(ON_STILTS.map((town) => [town, 1])), roots: { left: ROOTS, holds: null }, cut: null,
 });
 
-const GROWS = (rate('Births') - rate('Deaths without hunger, war or a great sickness')) / 1000;
+const GROWS = (BIRTHS - DEATHS) / 1000;
 // The fruit falls all year, so no weather brings hunger. But a grove has only the fruit of the trees around it.
 const ROOM = 1.05, TO_TOWN = 0.012, FAR = 700, NO_TREE = 0.6, FEW = 0.8, TALKS = 0.12, STAYS = 0.25, AGAIN = 40;
 const TOWN = 'Tagnova';

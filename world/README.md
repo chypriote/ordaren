@@ -9,7 +9,6 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | [Scripts](scripts/) | One folder for each subject, with its rules, its scripts and their tests |
 | [Kinds of events](events.md) | The 117 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
-| [Rates](rates.csv) | Births, deaths, harvests, stones, slaves, losses in war, sickness and speed |
 | [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
 
 The living world also reads two other places:
@@ -55,7 +54,7 @@ node --test world/scripts/war/war.test.mjs    the tests of one subject
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
-- `world/scripts/`, `world/rates.csv`, `names/`, `globe/page/data.js` or `wiki/numbers/`
+- `world/scripts/`, `names/`, `globe/page/data.js` or `wiki/numbers/`
 - the wiki pages [All places](../wiki/chapters/08-all-places.md), [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md) and [Rules of an exchange](../wiki/pages/rules-of-an-exchange.md)
 - the position on the page of a place
 - the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page

@@ -7,7 +7,6 @@ import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { anotherFather, court } from './court.mjs';
 import { heart } from './heart.mjs';
-import { rate } from '../shared/lists.mjs';
 import { age, change, childrenOf, firstPeople, fullName, seatsOf, STATS, isAlive, kin, marry, newPerson } from './people.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { comesBack, dies, election, endOfRegent, follow, heirs, seatOfTown, VOTES } from './seats.mjs';
@@ -16,15 +15,17 @@ import { less } from '../shared/scales.mjs';
 import { trainingOf } from '../war/training.mjs';
 
 // Half of the adults die before the usual age, and one of ten becomes older than 60. The danger grows with each year.
-const USUAL = rate('Usual age at death of an adult');
+// The usual age at death of an adult, in years of Ordaren: about 49 of our years, in all three peoples.
+export const USUAL = 45;
 const GROWS = 0.072;
 const AT_20 = GROWS * Math.LN2 / (Math.exp(GROWS * (USUAL - 20)) - 1);
-const [YOUNG, CHILD] = [rate('Children who die before the age of 5') / 100, rate('Children who die between 5 and 20') / 100];
+// The part of the children who die before the age of 5, and between 5 and 20.
+export const [YOUNG, CHILD] = [30 / 100, 12 / 100];
 const FIRST_YEAR = YOUNG / 2;
 // Rule: people 2.
 export const danger = (years) => (years < 1 ? FIRST_YEAR : years < 5 ? 1 - ((1 - YOUNG) / (1 - FIRST_YEAR)) ** (1 / 4) : years < 20 ? 1 - (1 - CHILD) ** (1 / 15) : Math.min(1, AT_20 * Math.exp(GROWS * (years - 20))));
 
-const FIRST_MARRIAGE = rate('Age at the first marriage'), LAST_CHILD = 42;
+const FIRST_MARRIAGE = 18, LAST_CHILD = 42;
 const KEEPS_A_PROMISE = { love: 0.05, deal: 0.05, peace: 0.5 };
 const MARRIES = 0.2, MARRIES_AGAIN = 0.1;
 // So many of the marriages of a ruling family are with somebody from another family with a seat.

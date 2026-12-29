@@ -2,7 +2,8 @@
 // they do when a lord from outside takes a town of their land.
 import { band, leaderOf, meet, noSeat, seatOfClan, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { BIRTHS, DEATHS, DIE, FOOD, LEAVE } from '../food/village.mjs';
 import { isAlive, isFalse } from '../people/people.mjs';
 import { dies, flees, follow, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { way } from '../shared/roads.mjs';
@@ -32,8 +33,7 @@ export const firstMedrenne = () => ({
   others: first(OTHERS, all.people - inTowns - sum(rows, ({ people }) => +people)),
 });
 
-const [DIE, LEAVE] = [rate('Dead when food is missing') / 10, rate('People who leave when food is missing') / 10];
-const GROWS = (rate('Births') - rate('Deaths without hunger, war or a great sickness')) / 1000;
+const GROWS = (BIRTHS - DEATHS) / 1000;
 // A cold summer also leaves less for the animals and the trees. While the store is not full, people go farther into the wood. Fewer hands bring less.
 const COLD_WOOD = 0.33, FARTHER = 0.03, FEW_HANDS = 1.12, FORGETS = 0.85, SMALL = 0.03, A_FEW = 20;
 
@@ -106,7 +106,7 @@ function robs(food, luck, tell) {
     clan.tired = year + 1;
     feel(food, clan.name, town, 0.5);
     const land = landOf(food, town);
-    if (land && won) land.store = Math.max(0, land.store - clan.people * ROBS * YEAR * rate('Food of one person') / 1000);
+    if (land && won) land.store = Math.max(0, land.store - clan.people * ROBS * YEAR * FOOD / 1000);
     tell({ what: 'a clan robs a town', armies: march(town, clan.name), land: clan.name, other: town, won, dead, who: leader?.id });
   }
 }

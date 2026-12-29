@@ -1,17 +1,18 @@
 // Says who comes to a battle: the fighters, leader and stats of a place or an order on the first day, from the lists of the wiki.
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { FOOD, LOAD, PULLER_EATS } from '../food/village.mjs';
 import { firstPeople } from '../people/people.mjs';
-import { PLACE, way } from '../shared/roads.mjs';
+import { ARMY, PLACE, way } from '../shared/roads.mjs';
 
 const places = firstDay('places');
 const orders = firstDay('orders');
 const people = firstDay('people');
 const stats = firstDay('stats-that-are-not-5');
 
-const KM_IN_A_DAY = rate('Army on the march');
-const [EATS, PULLER_EATS, LOAD] = [rate('Food of one person'), rate('Food of a person who pulls a cart'), rate('Load of a cart')];
-const CARRIES = EATS * rate('Food that a fighter carries');
-const FIGHTERS_FOR_A_CART = 50 / rate('Carts with weapons, tents and tools');
+// A fighter carries food for this many days, for the way there and back.
+const CARRIES = FOOD * 60;
+// Each army has a caravan with its weapons, tents and tools: one cart for so many fighters.
+const FIGHTERS_FOR_A_CART = 50;
 
 const SEATS = Object.fromEntries(people.filter(({ role }) => role.startsWith('Leader of ')).map(({ group, lives_in }) => [group, lives_in]));
 export const seatOf = (name) => (orders.some(({ order }) => order === name) ? SEATS[name] : name);
@@ -29,7 +30,7 @@ export const part = (fighters, share) => Object.fromEntries(Object.entries(fight
 // then a cart holds only the food of the person who pulls it.
 // Rule: war 5.
 export function pullers(days) {
-  const [missing, over] = [EATS * 2 * days - CARRIES, LOAD - PULLER_EATS * 2 * days];
+  const [missing, over] = [FOOD * 2 * days - CARRIES, LOAD - PULLER_EATS * 2 * days];
   const food = missing <= 0 ? 0 : over <= 0 ? 1 : missing / (missing + over);
   return Math.min(1, food + (1 - food) / FIGHTERS_FOR_A_CART);
 }
@@ -47,7 +48,7 @@ export function army(name, km, now = {}) {
   if (order) Object.assign(fighters, { knights: order.knights - bearers.length, swords: bearers.length });
 
   // A caravan walks with the army. On a long way, more people must pull carts with food, and they do not fight.
-  const days = km / KM_IN_A_DAY;
+  const days = km / ARMY;
   const pull = km ? pullers(days) : 0;
   const everybody = Object.values(fighters).reduce((all, n) => all + n, 0);
   for (const kind of Object.keys(fighters)) if (kind !== 'swords') fighters[kind] = Math.round(fighters[kind] * (1 - pull));
