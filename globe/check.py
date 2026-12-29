@@ -7,6 +7,8 @@
     python globe/check.py roads                 all roads, and roads that lie on top of each other
     python globe/check.py villages              all villages and camps: road, path, water, food
     python globe/check.py paths                 all footpaths
+    python globe/check.py site Maigel           the best spots for a city within 150 km, by the land only
+    python globe/check.py site 5.8N 92.3W       the same around a point
 
 It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, scipy and Pillow.
 A finding is a reason to look at the map and the wiki, not a decision: Nico decides what is true."""
@@ -16,6 +18,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
@@ -70,6 +73,10 @@ PARALLEL = 12      # km from a path to a road that goes the same way
 JOINED = 3         # km from the end of a path to the thing that it goes to
 BROOK, STREAM = 15, 65     # km from a village to a river or a lake: on dry ground, and on ground where small brooks are not on the map
 FOOD = 15          # km from a village to the ground that feeds it
+AROUND_SITE, APART, SPOTS = 150, 30, 5      # km that a city may move, km between two spots of the list, and spots in the list
+# how much of a cell of ground can be a field. Each other ground feeds nobody
+SOIL = {'good soil': 1, 'open plain': .5, 'fold hills': .4, 'steppe': .3, 'great forest': .2, 'burnt woodland': .2,
+        'rift highland': .2, 'old shield': .2, 'salt basin': .2, 'badlands': .1}
 
 
 def xyz(q):
@@ -562,6 +569,115 @@ def judge_paths(g):
     return out
 
 
+class Land:
+    """what the land gives to a city at any point. It reads no road and no wiki page"""
+    def __init__(self, g):
+        self.g, self.cell = g, DEG * 360 / g.W
+        soil = np.array([SOIL.get(n, 0) for n in LAND] + [0] * 9)
+        y, x = np.mgrid[0:g.H, 0:g.W]
+        self.cells = cKDTree(xyz(np.stack([(x.ravel() + .5) * 360 / g.W - 180, 90 - (y.ravel() + .5) * 180 / g.H], 1)))
+        self.soil = soil[g.land.ravel()]
+        lines = [np.stack([(q[:, 0] + .5) * 360 / 4096 - 180, 90 - (q[:, 1] + .5) * 180 / 2048], 1)
+                 for q in (np.array(r[0], float) for r in json.loads((HERE / 'build/rivers.json').read_text())) if len(q) > 1]
+        lines = [dense(q)[0] for q in lines]
+        points = np.concatenate(lines)
+        self.river = np.repeat(np.arange(len(lines)), [len(q) for q in lines])
+        self.rivers = cKDTree(xyz(points))
+        # the banks where fields can lie: km of river and of lake shore, less on poor ground
+        lake = self.edge(['a lake'], outside=True)
+        self.banks = cKDTree(np.concatenate([xyz(points), lake[0]]))
+        self.bank = np.r_[soil[g.ground(points)] * 5, soil[g.land[lake[1], lake[2]]] * self.cell]
+        # fish: the shore of the Mere with its mud, of Mirova and of the lakes
+        mere, mirova, lakes = (self.edge(k)[0] for k in (['the Mere', 'mud flats'], ['Mirova'], ['a lake']))
+        self.fish = [(cKDTree(mere), 1), (cKDTree(lakes), .5), (cKDTree(mirova), .5)]
+        label = ndimage.label(g.land == LAND['a lake'])[0]
+        large = np.where((label > 0) & (np.bincount(label.ravel())[label] >= 60))
+        self.harbour = cKDTree(np.concatenate([mere, mirova, self.at_cells(*large)]))
+        self.fresh = cKDTree(np.concatenate([g.water, g.cells([LAND['the Mere'], LAND['mud flats']])]))
+        ends = xyz(np.array([q[e] for q in lines for e in (0, -1)]))
+        still = cKDTree(np.concatenate([mere, mirova, lakes]))
+        self.mouths = cKDTree(ends[still.query(ends)[0] <= 25])
+        self.wide = cKDTree(np.concatenate([xyz(q) for _, q in g.wide]))
+        self.danger = cKDTree(g.cells(DANGER + [LAND['ice']]))
+
+    def at_cells(self, y, x):
+        return xyz(np.stack([(x + .5) * 360 / self.g.W - 180, 90 - (y + .5) * 180 / self.g.H], 1))
+
+    def edge(self, kinds, outside=False):
+        """the cells along the shore of this water, on the land beside it or in the water: (points, rows, columns)"""
+        water = np.isin(self.g.land, [LAND[n] for n in kinds])
+        y, x = np.where(ndimage.binary_dilation(water) & ~water if outside else water & ndimage.binary_dilation(~water))
+        return self.at_cells(y, x), y, x
+
+    def look(self, points):
+        """what each point has, and its score"""
+        u = xyz(points)
+        within = lambda tree, far: tree.query_ball_point(u, far)
+        f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
+                 fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
+                 fish=sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell,
+                 water=self.fresh.query(u)[0],
+                 meet=np.array([len(set(self.river[c])) > 1 for c in within(self.rivers, 10)]),
+                 mouth=self.mouths.query(u)[0] <= 12,
+                 shore=self.harbour.query(u)[0] <= 15,
+                 wide=self.wide.query(u)[0] <= 12)
+        # fields count up to 600 km of bank, fish up to 30 km of shore. Water counts in full at 7 km, and not at all at 20
+        f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 150) + np.minimum(2, f['fish'] / 15) +
+                      2 * np.clip((20 - f['water']) / 13, 0, 1) + f['meet'] + f['mouth'] + f['shore'] + f['wide'])
+        return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
+
+    def site(self, at, others):
+        """the point at, and the best spots around it: (today, [(point, km, what it has)]).
+        A spot does not come much closer to another town than at does"""
+        g = self.g
+        lat, lon = np.mgrid[-2.7:2.71:.06, -2.7:2.71:.06]
+        points = np.stack([(at[0] + lon.ravel() / math.cos(math.radians(at[1])) + 180) % 360 - 180, at[1] + lat.ravel()], 1)
+        u, here = xyz(points), xyz([at])
+        far = arc(np.linalg.norm(u - here, axis=1))
+        ground = g.ground(points)
+        ban = WATER + DANGER + [LAND['ice']] + ([] if g.ground(at)[0] == LAND['mud flats'] else [LAND['mud flats']])
+        ok = (far <= AROUND_SITE) & ~np.isin(ground, ban)
+        if arc(self.danger.query(here)[0])[0] > 30:
+            ok &= arc(self.danger.query(u)[0]) > 30
+        if others:
+            towns = cKDTree(xyz(others))
+            keep = min(AROUND_SITE, .85 * arc(towns.query(here)[0])[0])
+            ok &= arc(towns.query(u)[0]) >= keep
+        points, u, far = points[ok], u[ok], far[ok]
+        has, spots = self.look(points), []
+        for i in sorted(range(len(has)), key=lambda i: (-round(has[i]['score'], 1), far[i])):
+            if all(np.linalg.norm(u[i] - u[j]) >= APART for j in spots):
+                spots.append(i)
+            if len(spots) == SPOTS:
+                break
+        return self.look([at])[0], [(tuple(points[i]), far[i], has[i]) for i in spots]
+
+
+def describe(has):
+    what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
+    what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
+    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'])
+
+
+def show_site(args):
+    g = Globe()
+    parts = [re.fullmatch(r'([\d.]+)([NSEW])', a.upper()) for a in args]
+    if len(args) == 2 and all(parts) and {p[2] in 'NS' for p in parts} == {True, False}:
+        value = {p[2] in 'NS': float(p[1]) * (-1 if p[2] in 'SW' else 1) for p in parts}
+        name, at = None, (value[False], value[True])
+    elif len(args) == 1 and args[0] in g.places:
+        name, at = args[0], g.at(args[0])
+    else:
+        sys.exit(__doc__)
+    # each town but the one that stands here
+    others = [g.at(n) for n, p in g.places.items() if p['t'] in TOWNS and n != name and km(g.at(n), at) > 5]
+    today, spots = Land(g).site(at, others)
+    print(f"{name or 'The point'}, {coord(at)}: {describe(today)}")
+    print(f'The best spots within {AROUND_SITE} km, by the land only:')
+    for i, (point, far, has) in enumerate(spots, 1):
+        print(f'  {i}. {coord(point)}, {far:.0f} km away: {describe(has)}')
+
+
 def km_straight(a, b):
     return float(arc(np.linalg.norm(xyz([a]) - xyz([b]))))
 
@@ -650,6 +766,8 @@ def check_all(what):
 
 
 def main(names):
+    if names[:1] == ['site']:
+        return show_site(names[1:])
     if len(names) not in (1, 2) or len(set(names)) < len(names):
         sys.exit(__doc__)
     if names[0] in ('towns', 'missing', 'roads', 'villages', 'paths'):
