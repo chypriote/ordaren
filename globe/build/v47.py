@@ -12,6 +12,12 @@ for p in PLACES:
 for p in PLACES:
     if p['n']=='Bonripos':
         p['l']=[t.replace('Quintavorn sent its wounded knights','The knights of Passavent send their wounded').replace('When the caravans left its road, the order','When the caravans left Vasolson, Nagarast').replace('Old knights of Quintavorn','Old knights of Nagarast') for t in p['l']]
+for p in PLACES:
+    if p['n']=='Luscet':
+        p['k']='Farm city at the west end of Rancasson'
+        p['l']=[t.replace('Rancasson comes out of the crevices here','Rancasson starts here') for t in p['l']]
+    if p['n']=='Taglab':
+        p['l']=[t.replace('The road that Rancasson and Nova Shon share parts here','The road that Rancasson and Nova Shon share comes up here through one gate in the rock, and parts') for t in p['l']]
 for r in ROADS:
     r['o']={'Rancasson':'Quintavorn','Vasolson':'Nagarast'}.get(r['n'],r.get('o')) if r['k']=='r' else r.get('o')
 for n,v in (('PLACES',PLACES),('ROADS',ROADS)):

@@ -84,7 +84,7 @@ All have the broken sand bar of the kings on top.
 | ![Coat of arms of Campouvre](../pictures/08-all-places/campouvre.webp) [Campouvre](campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
 | ![Coat of arms of Benarve](../pictures/08-all-places/benarve.webp) [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
 | ![Coat of arms of Maigel](../pictures/08-all-places/maigel.webp) [Maigel](maigel.md) | White band like a V, on green | The deep valley |
-| ![Coat of arms of Luscet](../pictures/08-all-places/luscet.webp) [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The way out of the crevices |
+| ![Coat of arms of Luscet](../pictures/08-all-places/luscet.webp) [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The gate where the carts start on Rancasson |
 
 ## Cities of Neresol
 

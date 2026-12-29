@@ -43,13 +43,13 @@ But they sell them almost no metal. The Olmiri use no coins, and other buyers pa
 
 ## The road Rancasson
 
-Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. At [Taglab](#taglab) it goes down into the crevices, and it crosses them to Donselva. Most of the way it is one road with Nova Shon, and the knights of [Tessalorn](tessalorn.md) stand there too. You hire one of the two orders and pay only this one. Then it goes along the edge of the great forest to the town Mesalce, where two other roads come in, and on to the bridge of [Foscar](tranelle.md#foscar). No knight guards that part.
+Rancasson starts at [Luscet](varagne.md#luscet), a farm city. At [Taglab](#taglab) it goes down into the crevices, and it crosses them to Donselva. Most of the way it is one road with Nova Shon, and the knights of [Tessalorn](tessalorn.md) stand there too. You hire one of the two orders and pay only this one. Then it goes along the edge of the great forest to the town Mesalce, where two other roads come in, and on to the bridge of [Foscar](tranelle.md#foscar). No knight guards that part.
 
 If you walk and carry little, you can climb over the mountain. The path comes down beside a river, under the trees, and leads to the same crossroad.
 
 ### Luscet
 
-A farm city in the west, next to the last good soil before the crevices. The people farm, keep inns and sell grain to the miners. The knights have a guard house here.
+A farm city in the west, next to the last good soil of the farm valleys. The people farm, keep inns and sell grain to the miners. The knights have a guard house here.
 
 ### Donselva
 
@@ -57,7 +57,7 @@ The main stronghold stands where the crevices meet the great forest, at the plac
 
 ### Taglab
 
-A town of the order at the west edge of the crevices. The road comes up into the light here and parts: one way goes to Luscet, and one to [Benarve](varagne.md#benarve). The knights take their lanterns and go back. Caravans rest here and count their loads.
+A town of the order at the west edge of the crevices. The road comes up into the light here, through one gate between two cliffs with a heavy bar, and parts: one way goes to Luscet, and one to [Benarve](varagne.md#benarve). The knights take their lanterns and go back. Caravans rest here and count their loads.
 
 ### The hall in Valmor
 

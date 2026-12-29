@@ -49,7 +49,7 @@ No Olmiri live in a town of the Ondavan. Young ones visit Tagnova to see the wor
 | [Galzot](galzot.md) | The house of the moulds | A thick, round house with one door and one chimney | [Moltren](money.md) for the money lies in the ground here. People melt it where nobody can carry it away |
 | [Maigel](maigel.md) | The stores in the cliff | Rows of small doors high in the wall of the valley, with ladders | The floor of the valley is wet, and it is the best ground for fields. The rock is dry, and takes no field away |
 | [Benarve](benarve.md) | The caravan yard | A huge square with a wall and arches on all sides | Nobody goes into the crevices alone. People wait here until a caravan is large enough |
-| [Luscet](luscet.md) | The gate in the rock | A wall between two cliffs, with one gate and a heavy bar | Rancasson comes out of the crevices through this gap. The coat of arms shows the gate |
+| [Taglab](taglab.md) | The gate in the rock | A wall between two cliffs, with one gate and a heavy bar | Rancasson and Nova Shon come up out of the crevices through this gap |
 | [Tendelo](tendelo.md) | The ore slide | A long, red ramp from the upper town down to the stilts | The ore of Ferrun is heavy, and nobody wants to carry it down the ladders |
 | [Bostre](bostre.md) | The chain | Two fat towers left and right of the Vell, with a chain between them | All rafts to the south must pass, and the lord takes the toll. The coat of arms shows the chain |
 | [Caldrun](caldrun.md) | The quays of the Brunn | Banks of stone on both sides of the river, with cranes and smoke | The people dug the river deeper for their boats, and the city grew along it |
@@ -92,7 +92,6 @@ A wall is expensive. So it shows who pays for it, and what people fear.
 
 | City | Where it has no wall |
 | --- | --- |
-| [Luscet](luscet.md) | Along the cliffs at the road from the crevices |
 | [Maigel](maigel.md) | Along the cliff with the stores |
 | [Ruvalda](ruvalda.md) | Along the high bank above the lake. The houses go up to the edge |
 | [Solvano](solvano.md) | Along the lake and the small river |

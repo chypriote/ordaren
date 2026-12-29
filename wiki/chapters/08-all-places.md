@@ -48,7 +48,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Benarve](../pages/benarve.md): Farm city
   - [Campouvre](../pages/campouvre.md): Farm city
   - [Vauquet](../pages/vauquet.md): Farm city, last seat of the kings
-  - [Luscet](../pages/luscet.md): Farm city at the north door of the crevices
+  - [Luscet](../pages/luscet.md): Farm city at the west end of Rancasson
   - [Maigel](../pages/maigel.md): Farm city in the deep valley
   - [Erbaut](../pages/erbaut.md): Town
   - [Fopesco](../pages/fopesco.md): Farm city
