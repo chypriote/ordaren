@@ -82,6 +82,8 @@ They also hunt the [Scorzi](animals-of-the-great-forest.md#scorzi), but not for 
 
 Young Olmiri travel to [Tagnova](towns-of-the-mere.md#tagnova) to see the world, and not all of them come back. They bring a little shade spice, the blue-black seeds of the [Velluri](plants-and-food.md#velluri), and they take goods for it, not coins. They are friendly until somebody talks about cutting wood.
 
+Some small villages near the groves have no single head. The oldest people decide together.
+
 ## The groves that strangers know
 
 ![Tornasel at night, alone in the grass](../pictures/06-the-places/tornasel-postcard.webp "wide")
