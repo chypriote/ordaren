@@ -1,10 +1,11 @@
-"""The easiest way near a line, on the fine heights (2.4 km) of heights.py. check.py and build/v44.py use it.
+"""The lines of roads and footpaths. Land.road gives a new road, Land.footpath the path of a village.
 
-A search over the whole globe on the fine heights takes too long. So check.py first looks for a way on the cells of
-height.png, and this search then finds the valleys near that way."""
+A search over the whole globe on the fine heights (2.4 km) of heights.py takes too long. So a road takes two steps:
+Land.rough chooses where it goes, on the cells of height.png, and Land.way then finds the valleys near that line."""
 import heapq,math
 import numpy as np
 from numba import njit
+from scipy.ndimage import binary_dilation
 from scipy.spatial import cKDTree
 import check as c,heights
 
@@ -16,6 +17,9 @@ NARROW,BROAD,FERRY=.8,2.4,.35             # the widths in rivers.json where this
 BANK,WETLAND=1.5,1.8                      # km from a river where the ground is wet, and how much harder it is there
 BESIDE,CROWD=10,2.5                       # km from another road, and how much harder a step is there. Two roads side by side make no sense
 WALL,WET,CLIMB=2000,30,12                 # a step in water, a step in water where the road of today already lies in it, and m of height that cost as much as 1 km
+# The rough line of a new road. These numbers choose the 13 lines that Nico chose from pictures (2026-12-29)
+RIVERSIDE,LAKE,CREVICE=.45,200,6          # water beside a road makes a step easier; a step in water; how much harder a step in the crevices is
+ALONG,WIDE=WALL/8,30                      # the cost for each tenth of a step that goes through water, and km of plain that a wide river costs
 # A walker on a footpath. A river is a real bar, and cheap only where a cart road crosses it
 FOOT=dict(brook=20,ford=60,ferry=.3,bank=5,wet=.75,pull=0,beside=3,crowd=1.6,ends=4)
 CART=dict(brook=BROOK,ford=FORD,ferry=FERRY,bank=BANK,wet=WETLAND,pull=PULL,beside=BESIDE,crowd=CROWD,ends=25)
@@ -88,10 +92,34 @@ class Land:
         for r in G.roads:   # the stones of the first watch are still there
             if r['n'] in('Orshon','Brascalon'):
                 t=cKDTree(c.xyz(c.dense(r['p'])[0]));lava=land.ravel()[band]==c.LAND['lava'];cost[lava&(t.query(u,distance_upper_bound=9.)[0]<9)]=1
-        stops=c.xyz([G.at(n) for n,p in G.places.items() if p['t'] in c.TOWNS]);cost*=np.interp(near(stops),[15,45],[TOWN,1])*np.interp(near(G.water),[16,60],[WATER,1])
+        stops=c.xyz([G.at(n) for n,p in G.places.items() if p['t'] in c.TOWNS]);town,river=np.interp(near(stops),[15,45],[TOWN,1]),near(G.water)
+        ground=land.ravel()[band];rough=cost.copy();rough[np.isin(ground,c.WATER)]=LAKE;rough[ground==c.LAND['crevices']]*=CREVICE
+        self.hard=np.full(G.H*G.W,9.);self.hard[band]=rough*town*np.interp(river,[16,60],[RIVERSIDE,1]);self.hard=self.hard.reshape(G.H,G.W)
+        cost*=town*np.interp(river,[16,60],[WATER,1])
         self.cost=np.full(G.H*G.W,9.);self.cost[band]=cost;self.cost=self.cost.reshape(G.H,G.W)
         d=np.minimum(self.water.query(c.xyz(pt),distance_upper_bound=40.,workers=-1)[0],40.)
         self.foot=self.cost*np.interp(d,[3,12],[NEARBY,1]).reshape(G.H,G.W)
+    def road(self,a,b,others=None):
+        """the line of a new road from a to b. others are points in space of the roads that it must not run beside"""
+        line=self.rough(a,b);return self.way(line,others) or line
+    def rough(self,a,b):
+        """where a new road from a to b goes, from cell to cell of height.png"""
+        G=self.G;px,py=360/G.W,180/G.H;bx=a[0]+float(wrap(b[0]-a[0]));m=(c.km(a,b)*.5+450)/DEG;mid=math.cos(math.radians(min(75,max(abs(a[1]),abs(b[1]))+m)))
+        x0=math.floor((min(a[0],bx)-m/mid+180)/px);x1=math.ceil((max(a[0],bx)+m/mid+180)/px);y0=int((90-min(56,max(a[1],b[1])+m))/py);y1=int((90-max(-56,min(a[1],b[1])-m))/py)
+        y,x=np.mgrid[y0:y1,x0:x1];NY,NX=y.shape;pt=np.stack([(x.ravel()+.5)*px-180,90-(y.ravel()+.5)*py],1);cost=self.hard[y,x%G.W]
+        g=np.array([(*p,p[0]+wrap(q[0]-p[0]),q[1]) for _,line in G.wide for p,q in zip(line,line[1:])]);ox=wrap(g[:,0]-a[0])+a[0]-g[:,0]
+        sx=np.stack([(g[:,0]+ox+180)/px-.5-x0,(90-g[:,1])/py-.5-y0,(g[:,2]+ox+180)/px-.5-x0,(90-g[:,3])/py-.5-y0,np.full(len(g),WIDE)],1)
+        ford=fords(sx[(sx[:,0]>-5)&(sx[:,0]<NX+5)&(sx[:,1]>-5)&(sx[:,1]<NY+5)],NY,NX,DIRS)
+        # a step beside water can go through it. A town can stand on the shore, in a cell of the lake
+        shore=np.where(binary_dilation(np.isin(G.land[y,x%G.W],c.WATER),np.ones((5,5))).ravel())[0];homes=cKDTree(c.xyz([G.at(n) for n in G.places]))
+        for n,(i,j) in enumerate(DIRS):
+            for t in np.arange(.1,1,.1):
+                q=pt[shore]+[j*px*t,-i*py*t];w=np.where(np.isin(G.ground(q),c.WATER))[0]
+                if len(w):ford.reshape(-1,len(DIRS))[shore[w[homes.query(c.xyz(q[w]))[0]>12]],n]+=ALONG
+        cell=lambda lon,lat:(int((90-lat)/py)-y0)*NX+int((lon+180)/px)-x0
+        goal=np.zeros(NY*NX,bool);goal[cell(bx,b[1])]=True
+        w,_=walk(cell(*a),goal,cost,G.h[y,x%G.W].astype(np.float64),ford,np.cos(np.radians(90-(np.arange(y0,y1)+.5)*py)),DIRS,py*DEG,CLIMB)
+        return [tuple(a),*[(float(wrap(q[0])),float(q[1])) for q in pt[w][1:-1]],tuple(b)]
     def way(self,line,others=None,reach=REACH,goals=None):
         """the easiest way near a line, between its two ends. With goals, a footpath from the start of the line to the
         goal that is cheapest to reach, as (line, cost). Then others are the cart roads"""

@@ -37,7 +37,12 @@ height.png has one height for each 10 km, so most valleys are missing in it. `he
 
 The heights are not in the repository, because the same land always gives the same heights. The first use takes about half a minute and puts a copy into the folder for temporary files. A change of height.png, rivers.json, a town or the script makes new ones. `python heights.py` measures the result.
 
-`ways.py` looks for the easiest way near a line on these heights, at most 40 km to each side. `check.py` uses it to find a better line for a road.
+`ways.py` holds the lines of roads and footpaths. Use it for new ones:
+
+- `Land(G).road(a, b)` gives the line of a new road. A rough step on height.png chooses where it goes, with the costs that give the lines that Nico chose. A fine step then moves it into the valleys, at most 40 km to each side.
+- `Land(G).footpath(…)` gives the path of a village (version 53).
+
+`check.py` uses the fine step to find a better line for a road.
 
 - Water beside the road and a town on the way make a step easier. A climb, a wet bank, the deep forest and another road beside this one make it harder.
 - The cost of a river grows with its width. It is lower beside a town or a crossroad, where people keep a ferry or a ford.
