@@ -107,7 +107,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
-| Betulve | 20.9° N, 27.3° W | betulla verde | green birch | 30,000 |
+| Betulve | 20.3° N, 27.8° W | betulla verde | green birch | 30,000 |
 | Biancogu | 34.1° N, 52.5° E | bianco guado | white ford | 30,000 |
 | Bivigra | 22.1° N, 39.6° W | bivio grasso | rich parting | 30,000 |
 | Bobalda | 5.8° S, 8.7° W | borgo Baldassero | hamlet of the founder Baldassero | 3,600 |
@@ -150,7 +150,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Largaol | 10.4° N, 39.9° W | larga oliva | wide olive | 3,600 |
 | Larsolco | 26.3° N, 55.2° E | largo solco | wide furrow | 30,000 |
 | Lefredo | 7.9° S, 0.9° E | letto freddo | cold bed | 3,600 |
-| Lenmole | 6.2° N, 26.1° E | legno molle | soft timber | 30,000 |
+| Lenmole | 6.6° N, 25.4° E | legno molle | soft timber | 30,000 |
 | Lidoca | 6.7° S, 6.0° E | lido caldo | warm beach | 3,600 |
 | Luguado | 28.3° S, 54.9° E | lungo guado | long ford | 30,000 |
 | Lunasse | 8.6° N, 24.9° W | lungo assedio | long siege | 30,000 |
@@ -218,7 +218,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
 | Anova | 10.6° S, 167.4° W | anguilla nuova | new eel | 20,000 |
-| Arapri | 27.1° S, 87.3° W | aratro primo | first plough | 20,000 |
+| Arapri | 26.7° S, 87.6° W | aratro primo | first plough | 20,000 |
 | Aslepre | 39.1° S, 152.4° W | aspra lepre | sour hare | 3,600 |
 | Asper | 6.1° S, 73.2° W | aspra pera | sour pear | 20,000 |
 | Atrot | 17.5° S, 165.0° W | aspra trota | sour trout | 20,000 |
@@ -297,7 +297,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Lunana | 9.5° N, 96.0° W | lunga anatra | long duck | 20,000 |
 | Melato | 9.2° N, 168.9° E | mela tonda | round apple | 20,000 |
 | Melolu | 17.0° N, 81.0° W | melo lungo | long apple tree | 20,000 |
-| Mesorda | 13.6° S, 168.0° W | mela sorda | deaf apple | 20,000 |
+| Mesorda | 13.2° S, 168.0° W | mela sorda | deaf apple | 20,000 |
 | Metor | 2.3° N, 75.3° W | mezza torre | half tower | 20,000 |
 | Meumli | 5.8° S, 75.9° W | melma liscia | smooth mud | 20,000 |
 | Meurosso | 7.1° N, 98.4° W | melo rosso | red apple tree | 20,000 |
@@ -315,7 +315,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Nogras | 16.3° S, 76.5° W | nodo grasso | rich knot | 20,000 |
 | Nucardo | 28.0° S, 170.7° E | nudo cardo | bare thistle | 3,600 |
 | Ogeno | 15.7° S, 93.3° W | orto Genoveva | garden of the founder Genoveva | 20,000 |
-| Oliso | 33.7° S, 162.6° W | oliva sorda | deaf olive | 3,600 |
+| Oliso | 33.7° S, 161.6° W | oliva sorda | deaf olive | 3,600 |
 | Olivli | 4.9° S, 102.6° W | oliva liscia | smooth olive | 20,000 |
 | Oraude | 20.9° N, 103.8° W | orto Aldegonda | garden of the founder Aldegonda | 20,000 |
 | Orcrisa | 31.4° N, 165.3° E | orto Crisanto | garden of the founder Crisanto | 20,000 |
@@ -333,7 +333,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Pioppoma | 13.0° S, 173.4° E | pioppo magro | thin poplar | 20,000 |
 | Piquet | 9.5° N, 150.3° E | pioppo quieto | quiet poplar | 20,000 |
 | Pocass | 20.8° S, 81.9° W | porto Cassandra | landing of the founder Cassandra | 20,000 |
-| Pognu | 18.4° S, 106.5° W | poggio nudo | bare knoll | 3,600 |
+| Pognu | 18.4° S, 106.0° W | poggio nudo | bare knoll | 3,600 |
 | Ponteri | 12.8° N, 167.1° E | ponte ricco | wealthy bridge | 20,000 |
 | Popove | 3.7° S, 151.2° W | porto povero | poor harbour | 20,000 |
 | Porama | 14.8° S, 164.7° W | porto Amadoro | landing of the founder Amadoro | 20,000 |
@@ -409,7 +409,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Viurat | 33.4° S, 103.8° W | villa Ratiso | farm of the founder Ratiso | 3,600 |
 | Votroto | 28.9° S, 114.6° W | voto rotto | broken vow | 20,000 |
 | Voupro | 22.1° N, 125.7° W | volpe rossa | red fox | 20,000 |
-| Zoppono | 2.2° S, 86.7° W | zoppo noce | lame walnut | 20,000 |
+| Zoppono | 2.3° S, 86.3° W | zoppo noce | lame walnut | 20,000 |
 | Zoqueta | 6.8° N, 168.3° W | zolla quieta | quiet clod | 20,000 |
 
 ### New towns of Neresol
@@ -443,7 +443,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Boggama | 15.2° N, 93.0° E | bocca matta | mad mouth | 20,000 |
 | Bogos | 19.6° S, 98.4° E | borgo Costanza | hamlet of the founder Costanza | 20,000 |
 | Borbela | 29.9° N, 102.9° E | borgo Pelagora | hamlet of the founder Pelagora | 20,000 |
-| Borbert | 15.4° S, 112.2° E | borgo Bertolano | hamlet of the founder Bertolano | 20,000 |
+| Borbert | 16.2° S, 112.6° E | borgo Bertolano | hamlet of the founder Bertolano | 20,000 |
 | Bordagi | 34.7° N, 106.5° E | porta chiusa | shut gate | 20,000 |
 | Bordobe | 10.3° S, 84.3° E | porto Benedora | landing of the founder Benedora | 20,000 |
 | Bordod | 19.3° S, 102.9° E | porto Odelina | landing of the founder Odelina | 20,000 |
@@ -527,15 +527,15 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Gugal | 17.8° S, 91.8° E | guado caldo | warm ford | 20,000 |
 | Gusor | 8.3° N, 122.1° E | guado sordo | deaf ford | 20,000 |
 | Laron | 19.7° N, 99.0° E | largo ontano | wide alder | 20,000 |
-| Liedabe | 29.5° S, 113.1° E | lieta pera | glad pear | 20,000 |
+| Liedabe | 29.6° S, 113.3° E | lieta pera | glad pear | 20,000 |
 | Liscigre | 14.2° S, 108.3° E | liscio greto | smooth gravel bed | 20,000 |
 | Liunione | 4.1° N, 105.3° E | lieta unione | glad joining | 20,000 |
-| Luboner | 17.8° S, 108.0° E | lupo nero | black wolf | 20,000 |
+| Luboner | 17.9° S, 108.7° E | lupo nero | black wolf | 20,000 |
 | Mabue | 13.7° N, 105.9° E | magro bue | thin ox | 20,000 |
 | Maddobi | 6.1° S, 107.7° E | matto pioppo | mad poplar | 20,000 |
 | Maddogo | 11.5° S, 97.2° E | matto gorgo | mad whirlpool | 20,000 |
 | Madrot | 24.7° S, 152.1° E | magra trota | thin trout | 20,000 |
-| Magrome | 25.7° N, 117.0° E | magro melo | thin apple tree | 20,000 |
+| Magrome | 25.9° N, 116.6° E | magro melo | thin apple tree | 20,000 |
 | Margisor | 0.7° S, 112.8° E | marcia sorda | muffled march | 20,000 |
 | Melgiaro | 17.2° S, 78.6° E | melo chiaro | clear apple tree | 20,000 |
 | Melis | 12.7° S, 114.0° E | melo liscio | smooth apple tree | 20,000 |

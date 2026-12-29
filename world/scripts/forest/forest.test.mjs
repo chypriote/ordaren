@@ -5,7 +5,7 @@ import { leaderOf } from '../clans/band.mjs';
 import { quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
 import { chance } from '../shared/chance.mjs';
-import { day as first, many } from '../shared/runs.mjs';
+import { day as first, many, once } from '../shared/runs.mjs';
 import { forestYear } from './forest.mjs';
 
 const grove = (food, name) => food.forest.groves.find((one) => one.name === name);
@@ -115,7 +115,7 @@ test('forest 9: old stilts and dear beams send a part of a small town ashore, an
   assert.ok(count(old, what) > 100 && count(runs(1), what) === 0 && gives(old) > gives(runs(0.4, 2)) + 0.3);
   const { food, events: [{ land, other, went }] } = only(old, what);
   assert.ok(Math.abs(landIn(first, land).people - landIn(food, land).people - went) < 1 && landIn(food, other).people > landIn(first, other).people);
-  const later = (beam) => goes(day((food) => { food.forest.beam = beam; if (beam > 1) food.forest.closed = 20; for (const land of food.lands) land.tired = 99; }, lords({ loyalty: 0.1 })), 3, 8).food.forest.stilts.Malfan;
+  const later = once((beam) => goes(day((food) => { food.forest.beam = beam; if (beam > 1) food.forest.closed = 20; for (const land of food.lands) land.tired = 99; }, lords({ loyalty: 0.1 })), 3, 8).food.forest.stilts.Malfan);
   assert.ok(later(5) < 0.9 && later(1) > 0.97, `${later(5)} and ${later(1)}`);
 });
 

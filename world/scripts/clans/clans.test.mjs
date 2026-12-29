@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { quarrel } from '../food/hunger.mjs';
 import { chance } from '../shared/chance.mjs';
-import { day as first, many } from '../shared/runs.mjs';
+import { day as first, many, once } from '../shared/runs.mjs';
 import { decides } from '../people/seats.mjs';
 import { drinks, drySeaYear } from './drysea.mjs';
 import { eats, medrenneYear } from './medrenne.mjs';
@@ -28,8 +28,6 @@ const goes = (food, step, seed = 1) => {
 };
 const worlds = (food, step, count = 300) => many.slice(0, count).map((seed) => goes(food, step, seed));
 const all = (runs, what) => runs.flatMap(({ events }) => events).filter((event) => event.what === what);
-// The same set of worlds is computed only once.
-const once = (make) => { const known = {}; return (...about) => known[JSON.stringify(about)] ??= make(...about); };
 const count = (runs, what) => all(runs, what).length;
 const OTHERS = 'the other clans', SOUTH = 'the other clans of the Dry Sea';
 

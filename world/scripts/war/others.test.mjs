@@ -5,7 +5,7 @@ import { chance } from '../shared/chance.mjs';
 import { firstFood } from '../food/food.mjs';
 import { fightFor } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 import { helpers, takesEmpty } from './others.mjs';
 
 // The first day, with a change for some of the rulers.
@@ -76,6 +76,6 @@ test('war 26: a neighbor takes a town whose fighters are away, mostly an old ene
 });
 
 test('war 26: a town without its fighters falls more often', () => {
-  const falls = (empty) => seeds.filter((seed) => { const food = day(); return fightFor(food, food.lands, landIn(food, 'Maigel'), landIn(food, 'Luscet'), { town: 'Luscet', km: 1080, hate: 5 }, chance(seed), { empty })?.town; }).length;
+  const falls = once((empty) => seeds.filter((seed) => { const food = day(); return fightFor(food, food.lands, landIn(food, 'Maigel'), landIn(food, 'Luscet'), { town: 'Luscet', km: 1080, hate: 5 }, chance(seed), { empty })?.town; }).length);
   assert.ok(falls(true) > 40 && falls(false) < 15, `${falls(true)} and ${falls(false)}`);
 });

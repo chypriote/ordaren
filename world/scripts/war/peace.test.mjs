@@ -6,7 +6,7 @@ import { chance } from '../shared/chance.mjs';
 import { firstFood } from '../food/food.mjs';
 import { quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 import { afterWars } from './after.mjs';
 
 // The first day in a later year, with a change for all rulers.
@@ -42,6 +42,6 @@ test('war 34: a peace hides the worst point, and the children fight for it', () 
 });
 
 test('war 36: the letter of peace comes too late more often on a long way', () => {
-  const late = (other) => seen('the peace comes too late', [{ what: 'a realm grows', land: 'Ferrun', other, won: false, how: 'field', dead: 500 }], undefined, {}, many).length;
+  const late = once((other) => seen('the peace comes too late', [{ what: 'a realm grows', land: 'Ferrun', other, won: false, how: 'field', dead: 500 }], undefined, {}, many).length);
   assert.ok(late('Lirost') > 3 * late('Tendelo'), `${late('Lirost')} and ${late('Tendelo')}`);
 });
