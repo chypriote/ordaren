@@ -16,7 +16,7 @@ WATCH=1.4                                # a new road must save this much on the
 CITIES,TOWNS,ORDER=1900,600,1500         # km in a straight line between two cities, two towns, and two places of one order
 ONTHEWAY,SHORT,BESIDE,SHORE=1.15,50,30,60   # detour by a place on the way; km between two crossroads that become one; km from a crossroad to a town that takes it; km from a town to a wooden road
 WALL=2000
-SHARP,NARROW,STEM=95,40,40               # degrees between two roads: at a town with two roads, and at each other town or crossroad. A smaller angle gets a fork, at least so many km away
+SHARP,NARROW,STEM,CITY=95,40,30,75               # degrees between two roads: at a town with two roads, and at each other town or crossroad. A smaller angle gets a fork, at least so many km away. A city or a stronghold takes a crossroad that is so many km away
 CHOSEN=("Coror Toarte","Trepass Colbe","Cadorle Pecorpe","Girest Bevvig","Mutripa Reclis","Ponteri Cazac","Gargin Liedabe","Selriv Pranunzi","Coflens Fogra","Aldore Mondorm","Cadopia Firoto","Faulti Calod","Picendre Coflens")   # the 12 roads of the pictures and the road of Brascalon come first, so that no other road takes their place
 GUARDS=("Ameza","Buegiaro")              # guard posts follow the road and do not pull it
 FAR=("Porsenza","Grassaut","Scurono")   # no cart road: Porsenza is a village at the Dry Sea, travellers think that Grassaut is dead, and Scurono stands behind the crevices, 2,900 km from a road
@@ -342,7 +342,7 @@ def together(pos,lines,homes,fixed):
                 rest=q[int(np.argmin(kmv(np.array(q),p[n][None])))+1:]
                 if not rest:continue
                 if n==len(p)-1:e=xe;keep=[]
-                else:new+=1;e=('part',new,len(lines));pos[e]=np.array(p[n]);keep=[[k,e,p[:n+1],'r'],[e,xe,p[n:],'r']]
+                else:new+=1;e=('part',len(pos));pos[e]=np.array(p[n]);keep=[[k,e,p[:n+1],'r'],[e,xe,p[n:],'r']]
                 z=[pos[e].copy()]+rest
                 if wet(z) or length(z)>length(q)-20:continue
                 drop(y)
@@ -367,8 +367,16 @@ def needed(lines):
         except nx.NetworkXNoPath:ok=False
         if not ok:g.add_edge(a,b,i,km=d)
     keep={i for *_,i in g.edges(keys=True)};return [l for i,l in enumerate(lines) if i in keep]
+def flat(l):p=np.array(l,float);p[:,0]=p[0,0]+np.r_[0,np.cumsum(wrap(np.diff(p[:,0])))];return p
+def leaves(l,step=60.):
+    """the direction in which a line leaves its first point"""
+    p=flat(l);t=np.r_[0,np.cumsum(kmv(p[:-1],p[1:]))];s=min(step,t[-1]);return np.array([(np.interp(s,t,p[:,0])-p[0,0])*math.cos(math.radians(p[0,1])),np.interp(s,t,p[:,1])-p[0,1]])
+angle=lambda u,v:math.degrees(math.acos(max(-1,min(1,float(u@v/(np.hypot(*u)*np.hypot(*v)+1e-12))))))
+def seats(pos,homes):
+    """the nodes of the cities and the strongholds"""
+    t=cKDTree(c.xyz([G.at(n) for n,p in P.items() if p.get('z') is not None or p['o']]));return {k for k in homes if k in pos and t.query(c.xyz([pos[k]])[0])[0]<12}
 def merge(pos,lines,homes,fixed,turn=0):
-    count=[];no=set();lines=[list(l) for l in lines]
+    count=[];no=set();lines=[list(l) for l in lines];big=seats(pos,homes)
     def ways(k):return sum((l[0]==k)+(l[1]==k) for l in lines)
     while True:
         deg=defaultdict(int)
@@ -379,7 +387,8 @@ def merge(pos,lines,homes,fixed,turn=0):
             if a in homes:a,b=b,a
             if l[3]!='r' or a==b or deg[a]<3 or deg[b]<3 and b not in homes or (a in homes and b in homes) or (a in fixed and b in fixed) or (a,b) in no:continue
             d=length(l[2])
-            if d<(SHORT if deg[b]>2 else BESIDE) and (best is None or d<best[0]):best=(d,n)
+            usual=SHORT if deg[b]>2 else BESIDE
+            if d<(CITY if a in big or b in big else usual) and (best is None or d<best[0]):best=(d,n,d<usual)
         if best is None:break
         l=lines[best[1]];a,b=l[0],l[1];anchor=lambda k:(k in homes)*2+(k in fixed)
         if anchor(b)>anchor(a):a,b=b,a
@@ -401,6 +410,8 @@ def merge(pos,lines,homes,fixed,turn=0):
                     extra+=twice(y[2])-twice(x[2])
                     y[0]=a if y[0]==b else y[0];y[1]=a if y[1]==b else y[1]
                 new.append(y)
+            if ok and not best[2]:     # a city takes a crossroad that is not so near only when its roads then leave it in different directions
+                u=[leaves(p,100.) for x in new for k,p in((x[0],x[2]),(x[1],x[2][::-1])) if k==a];ok=all(angle(p,q)>NARROW for i,p in enumerate(u) for q in u[:i])
             if ok and (found is None or extra<found[0]):found=extra,to,new
         if not found:no|={(a,b),(b,a)};continue
         _,to,new=found;pos[a]=np.array(to);lines=new;count.append(a)
@@ -439,7 +450,7 @@ def dry_feet(lines,stops):
         if c.longest(c.nearest(c.xyz(q),t,99.)<10,d)[0]<50:l[2]=m      # not beside another road
     return lines
 @njit(cache=True)
-def _reach(a,A,B,W,N,limit):
+def _reach(a,A,B,R,W,N,limit):
     """the cost from the cell a to each cell, and the way back"""
     far=np.full(N,np.inf);back=np.full(N,-1,np.int64);H=N//W;far[a]=0;todo=[(0.,a)]
     while todo:
@@ -451,25 +462,21 @@ def _reach(a,A,B,W,N,limit):
             for s in(1,-1):
                 i,j=y+s*D0[n],(x+s*D1[n])%W
                 if i<0 or i>=H:continue
-                m=i*W+j;e=k if s==1 else m;v=d+A[n,e]+B[n,e]
+                m=i*W+j;e=k if s==1 else m;v=d+A[n,e]*(SHARED if R[k]>0 and R[m]>0 else 1.)+B[n,e]
                 if v<far[m]:far[m]=v;back[m]=k;heapq.heappush(todo,(v,m))
     return far,back
-def flat(l):p=np.array(l,float);p[:,0]=p[0,0]+np.r_[0,np.cumsum(wrap(np.diff(p[:,0])))];return p
-def leaves(l,step=60.):
-    """the direction in which a line leaves its first point"""
-    p=flat(l);t=np.r_[0,np.cumsum(kmv(p[:-1],p[1:]))];s=min(step,t[-1]);return np.array([(np.interp(s,t,p[:,0])-p[0,0])*math.cos(math.radians(p[0,1])),np.interp(s,t,p[:,1])-p[0,1]])
-angle=lambda u,v:math.degrees(math.acos(max(-1,min(1,float(u@v/(np.hypot(*u)*np.hypot(*v)+1e-12))))))
 def busy(pos,lines,homes):
-    """the corners of the busiest ways, from a city to the next cities: (node, line, line)"""
+    """the corners of the busiest ways, from a city to the next cities and along the roads with a name: (node, line, line)"""
     import networkx as nx
     g=nx.MultiGraph()
     for i,l in enumerate(lines):g.add_edge(l[0],l[1],i,km=length(l[2]))
     near=cKDTree(c.xyz([pos[k] for k in homes]));hs=list(homes);city=[n for n,p in P.items() if p.get('z') is not None];w=lambda u,v,e:min(x['km'] for x in e.values());at={}
-    for n in city:
+    named=[(a,b) for _,_,*v in NAMES for a,b in zip(v,v[1:])]
+    for n in city+[n for v in named for n in v]:
         d,j=near.query(c.xyz([G.at(n)])[0])
         if d<12 and hs[j] in g:at[n]=hs[j]
     out={}
-    for _,a,b in pairs(list(at),CITIES):
+    for a,b in [(a,b) for _,a,b in pairs([n for n in city if n in at],CITIES)]+[v for v in named if set(v)<=set(at)]:
         try:q=nx.dijkstra_path(g,at[a],at[b],w)
         except nx.NetworkXNoPath:continue
         e=[lines[min(g[u][v],key=lambda i:g[u][v][i]['km'])] for u,v in zip(q,q[1:])]
@@ -489,26 +496,45 @@ def corners(pos,lines,homes):
     return sorted(out,key=lambda o:(not o[4],o[0]))
 def forks(pos,lines,homes,fixed,stops,log=print):
     """Roads without sharp angles. At a place, two roads that leave it with a sharp angle become one road, which forks farther on. A crossroad without a town moves. The land chooses the point: the easiest ways to all ends, and a way that is busy counts two times. Where the land gives no better point, the angle stays"""
-    A,B,_=ground(stops);no=set();new=0
+    A,B,_=ground(stops);no=set();new=0;R=np.zeros(N,np.int32)     # R: how many roads go over a cell
+    def tread(l,by):R[np.unique([cell(q) for q in c.dense([tuple(o) for o in l],8.)[0]])]+=by
+    for l in lines:tread(l[2],1)
+    big=seats(pos,homes)
+    todo=[];turn=0
     while True:
-        o=next((o for o in corners(pos,lines,homes) if (o[1],id(o[2]),id(o[3])) not in no),None)
-        if o is None:break
-        d,k,x,y,m=o;no.add((k,id(x),id(y)));here=[l for l in lines if k in(l[0],l[1])]
+        if not todo:
+            todo=[o for o in corners(pos,lines,homes) if (o[1],id(o[2]),id(o[3])) not in no];turn+=1
+            if not todo or turn>4:break
+        d,k,x,y,m=todo.pop(0);no.add((k,id(x),id(y)));stand={id(l) for l in lines}
+        if not {id(x),id(y)}<=stand:continue
+        here=[l for l in lines if k in(l[0],l[1])]
         move=k not in homes and k not in fixed and len(here)==3 and all(l[3]=='r' and l[0]!=l[1] for l in here)
         arms=[x,y]+([l for l in here if l is not x and l is not y] if move else [])
         old=[l[2] if l[0]==k else l[2][::-1] for l in arms];ends=[l[1] if l[0]==k else l[0] for l in arms]
-        if len(set(ends))<len(ends) or k in ends:continue
-        goal=[q[-1] for q in old]+([] if move else [pos[k]]);names=ends+([] if move else [k]);far=[_reach(cell(z),A,B,W,N,2.*sum(map(length,old))) for z in goal]
+        if len(set(ends))<len(ends) or k in ends or k in big:continue
+        [tread(q,-1) for q in old];goal=[q[-1] for q in old]+([] if move else [pos[k]]);names=ends+([] if move else [k]);far=[_reach(cell(z),A,B,R,W,N,2.*sum(map(length,old))) for z in goal]
         f=int(((1+m)*(far[0][0]+far[1][0])+far[2][0]).argmin())
         def back(i):
             w=[f]
             while far[i][1][w[-1]]>=0:w.append(int(far[i][1][w[-1]]))
             return [PT[z].copy() for z in w[:-1]]+[np.array(goal[i],float)]
         w=[back(i) for i in range(3)]
-        if min(map(len,w))<3:continue
-        w=[smooth(z) for z in w]
-        if min(map(length,w))<STEM or any(wet(z) for z in w) or angle(leaves(w[0]),leaves(w[1]))<max(d+15,60) or sum(map(twice,w))>sum(map(twice,old)):continue
-        new+=1;e=('fork',new);pos[e]=PT[f].copy();lines=[l for l in lines if not any(l is a for a in arms)]+[[e,z,v,'r'] for z,v in zip(names,w)]
+        if min(map(len,w))>2:w=[smooth(z) for z in w]
+        if min(map(len,w))<3 or min(map(length,w))<STEM or any(wet(z) for z in w) or angle(leaves(w[0]),leaves(w[1]))<max(d+15,60) or sum(map(twice,w))>sum(map(twice,old)):
+            # the crossroad of a busy corner that is near a place moves into this place
+            i=int(np.argmin(list(map(length,old))));z=[]
+            if m and move and ends[i] in homes and length(old[i])<100:
+                for j in range(3):
+                    if j==i:continue
+                    v=[cell(goal[j])]
+                    while far[i][1][v[-1]]>=0:v.append(int(far[i][1][v[-1]]))
+                    z.append([ends[j],ends[i],smooth([np.array(goal[j],float)]+[PT[u].copy() for u in v[1:-1]]+[np.array(goal[i],float)]),'r'])
+            if z and not any(wet(l[2]) for l in z) and sum(twice(l[2]) for l in z)<=sum(map(twice,old)):
+                new+=1;lines=[l for l in lines if not any(l is a for a in arms)]+z;[tread(l[2],1) for l in z];continue
+            for q in old:tread(q,1)
+            continue
+        for z in w:tread(z,1)
+        new+=1;e=('fork',len(pos));pos[e]=PT[f].copy();lines=[l for l in lines if not any(l is a for a in arms)]+[[e,z,v,'r'] for z,v in zip(names,w)]
     left=corners(pos,lines,homes);log('new forks',new,'| sharp angles that stay',len(left),'of them on busy ways',sum(o[4] for o in left));return pos,lines
 def picture(file,box,lines,merged,pos,S=80,legend=True):
     k_=S/40;z=lambda v:round(v*k_)
@@ -571,9 +597,8 @@ NAMES=[("Rancasson","Ambrast","Donselva","Luscet"),("Rancasson","","Donselva","F
  ("Vasolson","Quintavorn","Passavent","Catrovie"),("Vasolson","","Passavent","Valmor","Ferrun","Bonripos","Narmay"),("Vasolson","","Narmay","Ovarim"),("Salcassen","Nagarast","Soffisal","Catrovie"),
  ("Orshon","Luctarond","Vannot","Colsass","Lacaten"),("Orshon","","Lacaten","Coflens"),("Orshon","","Coflens","Narmay"),("Zengalz","Tessalorn","Bandur","Bangald","Mondorm"),
  ("Brascalon","Galbrond","Picendre","Zafred","Zommar"),("Brascalon","","Caldrun","Coflens","Picendre"),
- ("Grancausse","","Benarve","Vauquet"),("Grancausse","","Vauquet","Solvano"),("Grancausse","","Solvano","Ridouce","Cantermon","Cadorle"),("Grancausse","","Cadorle","Bevvig","Girest"),("Grancausse","","Girest","Bandur"),
- ("Grancausse","","Benarve","Campouvre"),("Grancausse","","Campouvre","Catrovie"),("Grancausse","","Gadolz","Ruvalda"),("Grancausse","","Ruvalda","Zommar"),("Grancausse","","Zommar","Vannot"),
- ("Grancausse","","Bandur","Galzot","Zommar"),("Grancausse","","Girest","Mezzau","Ruvalda"),("Grancausse","","Benarve","Maigel","Campouvre"),("Grancausse","","Solvano","Ridouce","Labrig"),("Grancausse","","Mezzau","Galzot")]
+ ("Grancausse","","Benarve","Vauquet","Solvano"),("Cornacau","","Benarve","Campouvre","Catrovie"),("Nevegal","","Solvano","Ridouce","Cantermon","Cadorle"),("Mandrason","","Cadorle","Bevvig","Girest","Bandur"),
+ ("Farnalzon","","Bandur","Galzot","Zommar","Vannot"),("Bianzon","","Gadolz","Ruvalda","Zommar"),("Ogalson","","Girest","Mezzau","Ruvalda"),("Ogalson","","Mezzau","Galzot")]
 STONE=("Foscar","Coflens","Narmay","Bandur","Girest","Bevvig");NEAR_CITY=60;SARN=(-38.45,9.0)
 CROSS="the crossroad"
 
@@ -678,7 +703,10 @@ def write(result,names=NAMES,file='../page/data.js'):
     R=[];used=set();ways_=[]
     for n,o,*via in names:
         edges=[]
-        for a,b in zip(via,via[1:]):edges+=net.way(net.node[a],net.node[b])
+        for a,b in zip(via,via[1:]):
+            for e in net.way(net.node[a],net.node[b]):
+                if edges and edges[-1][2]==e[2]:edges.pop()     # a place at the end of a short side road: the road with the name goes past it
+                else:edges.append(e)
         used|={i for *_,i in edges}
         if n=='Ladrashon':      # it has the first part in common with Secorshon, and its line is only its own part
             own=next(r for r in OLD if r['n']==n)['p'][0];near=lambda e:min(float(c.km_straight(own,q)) for q in(net.line(*e)[0],))
