@@ -3,7 +3,7 @@
 //   node --test world/scripts/protection/protection.test.mjs
 import { army, arrives, part, size } from '../war/army.mjs';
 import { targets } from '../war/target.mjs';
-import { sworn } from '../war/pacts.mjs';
+import { sworn, term } from '../war/pacts.mjs';
 import { feel, fightFor, friendship, quarrel } from '../food/hunger.mjs';
 import { today } from '../towns/state.mjs';
 import { coinsOf } from '../war/prisoners.mjs';
@@ -136,7 +136,7 @@ function onTheWay(food, lands, luck, tell) {
         town.protector = lord.name;
         tell({ what: 'under protection', land: town.name, other: lord.name, how: 'offered', who: town.ruler.id });
       } else if (town.ruler.id && roll.happens(SWEARS * likes)) {
-        food.pacts.push({ towns: [lord.name, town.name], kind: 'defence', against: null, why: 'the way', since: food.year, rulers: [lord.ruler.id, town.ruler.id] });
+        food.pacts.push({ towns: [lord.name, town.name], kind: 'defence', against: null, why: 'the way', since: food.year, rulers: [lord.ruler.id, town.ruler.id], ...term(food, lord.name, town.name) });
         tell({ what: 'a pact', land: lord.name, other: town.name, kind: 'defence', why: 'the way', who: lord.ruler.id, with: town.ruler.id });
       } else {
         town.store *= 1 - CUT;

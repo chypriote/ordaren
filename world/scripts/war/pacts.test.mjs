@@ -6,7 +6,7 @@ import { attacked, fightFor } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
 import { day as first, many } from '../shared/runs.mjs';
 import { stateYear } from '../towns/state.mjs';
-import { breaks, called, pactsYear, plan } from './pacts.mjs';
+import { breaks, called, pactsYear, plan, term } from './pacts.mjs';
 
 // The first day, with a change for some of the rulers, and with some pacts.
 const day = (rulers = {}, pacts = []) => {
@@ -111,4 +111,20 @@ test('war 30: a pact ends with a new ruler, a quarrel, a lost town or years with
   assert.ok(angry(2) < angry(4) && angry(4) < angry(6), `${angry(2)}, ${angry(4)} and ${angry(6)}`);
   assert.equal(count(ends((food) => { landIn(food, 'Valmor').holder = 'Foscar'; }), 'gone'), seeds.length);
   assert.ok(count(ends((food) => { food.year = 30; }), 'no danger') > 10);
+});
+
+test('war 27: a council swears less often than a lord', () => {
+  const count = (elects) => { const food = day(); if (elects) for (const seat of food.folk.seats) if (['Ferrun', 'Valmor'].includes(seat.land) && seat.rules) seat.how = 'election'; enemies(food); food.feelings['Ferrun and Valmor'] = -5; return pairs(inWorlds(1000, food)).filter((pair) => pair === 'Ferrun and Valmor').length; };
+  assert.ok(count(true) < 0.8 * count(false), `${count(true)} and ${count(false)}`);
+});
+
+test('war 30: the word of a council holds for some years, and longer between friends', () => {
+  const years = (friends) => { const food = day(); food.feelings['Benarve and Maigel'] = -friends; return term(food, 'Benarve', 'Maigel').until - food.year; };
+  assert.ok(years(0) >= 5 && years(5) > years(0));
+  assert.deepEqual(term(day(), 'Ferrun', 'Valmor'), {});
+  const ends = (now) => seeds.map((seed) => { const food = day({ loyalty: 2 }, [['Benarve', 'Maigel']]); Object.assign(food.pacts[0], { rulers: ['the old one', 'the old one'], until: 20 }); food.year = now; return year(food, seed).find(({ what, land, other }) => what === 'a pact ends' && [land, other].includes('Maigel'))?.why ?? 'stands'; });
+  const count = (list, why) => list.filter((one) => one === why).length;
+  // A new ruler changes nothing before the end of the years.
+  assert.equal(count(ends(19), 'stands'), seeds.length);
+  assert.ok(count(ends(20), 'the term') > 10);
 });
