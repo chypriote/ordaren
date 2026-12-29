@@ -14,8 +14,11 @@ const BEAST = 10, BEAST_CLOSE = 40;
 // The hours of a walk on which the beast gets faster with each step, and of a walk back.
 const drawn = (km) => Math.ceil(km / (BEAST_CLOSE - BEAST) * Math.log(BEAST_CLOSE / BEAST) * 24);
 const slow = (km) => Math.ceil(km / BEAST * 24);
-// The carts of one caravan, and the tons on one cart.
-const CARTS = 12, LOAD = 0.25;
+// The tons on one cart.
+const LOAD = 0.25;
+// The usual caravan has so many carts and hired fighters. Traders wait at the gate until enough go the same way, so a caravan is up to
+// three times smaller or larger.
+const CARTS = 12, FIGHTERS = 3;
 
 // The hours of a long day in which somebody moves.
 export const WALK = [[0, 40], [48, 84]], LAVA = [[48, 96]], ALWAYS = [[0, 96]], HIGH_WATER = [[0, 24], [48, 72]];
@@ -183,6 +186,49 @@ function wanders(before, food, events, luck, journeys) {
   journeys.push({ what: 'beast', who: 'Ur', from: old.near, to: now.near, km: Math.round(km), leave, arrive: leave + drawn(km) });
 }
 
+// News of a large caravan goes far, and more hired fighters come to it. A small one goes a little faster. The last carts at the gate
+// join the caravan before them, so no caravan is smaller than the smallest usual one.
+// Rule: days 13.
+function company(luck, left) {
+  const wish = Math.round(CARTS * 3 ** (2 * luck.next() - 1));
+  const carts = left - wish < CARTS / 3 ? Math.round(left) : wish;
+  const large = carts / CARTS;
+  return { carts, large, fighters: Math.max(1, Math.round(FIGHTERS * large ** 1.5)), speed: FOOT * large ** -0.1 };
+}
+
+// A band of bandits has so many people. Those who pull the carts also fight, each one half as well as a hired fighter.
+const BAND = [4, 30], PULLER = 0.5;
+// Against a usual caravan, bandits win in about this part of their attacks.
+const USUALLY_WIN = 0.65;
+
+// Bandits hear more of a large caravan, and attack it more often. More than one band can come. Fighters who fall are missing until
+// the next town, so the next band wins more often. A caravan that lost its goods is not attacked again.
+// Rule: days 14.
+function walk(luck, from, to, leave, { carts, large, fighters, speed }, lost) {
+  const attacks = -CARTS * Math.log(1 - lost / 1000) * large ** 0.7 / USUALLY_WIN;
+  const stops = [from, ...way(from, to).through, to], fought = [];
+  let at = leave, robbed;
+  for (let i = 1; i < stops.length; i++) {
+    const [one, two] = [stops[i - 1], stops[i]];
+    const there = arrival(at, one, two, speed);
+    const here = attacks * way(one, two).km / way(from, to).km;
+    const times = [];
+    while (luck.happens(here / (1 + here))) times.push(at + Math.floor(luck.next() * (there - at)));
+    // The caravan hires new fighters in each town.
+    let left = fighters;
+    for (const time of times.sort((first, second) => first - second)) {
+      if (robbed !== undefined) break;
+      const band = luck.near(...BAND);
+      const wins = band / (band + left + PULLER * carts);
+      if (luck.happens(wins)) robbed = time;
+      else fought.push(time);
+      for (let fighter = left; fighter > 0; fighter--) if (luck.happens(wins / 2)) left--;
+    }
+    at = there;
+  }
+  return { arrive: at, fought, robbed };
+}
+
 // Grain goes where somebody buys it: most of it toward the Mere, and more of it to a place where people are hungry.
 const TO_THE_MERE = 4, HUNGRY = 4;
 // Rule: days 6.
@@ -192,21 +238,22 @@ function caravans(food, { year, half }, seed, closed, journeys, hungry) {
     const luck = seed.at(year, half, 'caravans', road.id);
     // The Mere lies at 0° of longitude. The carts without grain go both ways.
     const [near, far] = [road.from, road.to].sort((one, two) => Math.abs(PLACE[one].x) - Math.abs(PLACE[two].x));
-    const lost = 1 - (1 - danger(road, { bandits, year }) / 1000) ** CARTS;
+    const lost = danger(road, { bandits, year });
     const [here, there] = [near, far].map((end) => (hungry.has(end) ? HUNGRY : 1));
     const toTheMere = TO_THE_MERE * here / (TO_THE_MERE * here + there);
     for (const [kind, ofThem] of [['grain', carts.grain], ['other', carts.other]]) {
-      for (let i = 0; i < Math.round(ofThem / 2 / CARTS); i++) {
+      for (let i = 0, left = ofThem / 2; left >= CARTS / 3; i++) {
+        const group = company(luck, left), { carts, fighters } = group;
+        left -= carts;
         const [from, to] = (kind === 'grain' ? luck.happens(toTheMere) : i % 2) ? [far, near] : [near, far];
         // On the near face, the days of the dark noon stand at the start of the half year.
         const first = Math.abs(PLACE[from].x) < 90 ? DARK_NOON : 0;
         let leave = setsOut(first + Math.floor(luck.next() * (HALF_YEAR - first)), from);
         const shut = (t) => closed.find((one) => one.place === to && t >= one.from && t < one.until);
         while (shut(leave)) leave = setsOut(shut(leave).until, from);
-        let arrive = arrival(leave, from, to, FOOT);
+        let { arrive, fought, robbed } = walk(luck, from, to, leave, group, lost);
         while (shut(arrive)) arrive = shut(arrive).until;
-        const robbed = luck.happens(lost) ? leave + Math.floor(luck.next() * (arrive - leave)) : null;
-        journeys.push({ what: 'caravan', from, to, road: road.road, goods: kind, leave, arrive, ...(robbed === null ? {} : { robbed }) });
+        journeys.push({ what: 'caravan', from, to, road: road.road, goods: kind, carts, fighters, leave, arrive, ...(robbed === undefined ? {} : { robbed }), ...(fought.length ? { fought } : {}) });
       }
     }
   }

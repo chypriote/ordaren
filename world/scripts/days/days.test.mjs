@@ -151,6 +151,33 @@ test('days 6: most grain goes toward the Mere, and not all of it', () => {
   assert.ok(toTheMere > 0.65 && toTheMere < 0.95, toTheMere);
 });
 
+const [small, large] = [caravans.filter(({ carts }) => carts <= 8), caravans.filter(({ carts }) => carts >= 18)];
+
+test('days 13: a large caravan has more fighters, a small one goes faster, and none has fewer than 4 carts', () => {
+  assert.ok(small.length > 100 && large.length > 100, `${small.length} small, ${large.length} large`);
+  assert.ok(caravans.every(({ carts }) => carts >= 4));
+  assert.ok(Math.max(...small.map(({ fighters }) => fighters)) < Math.min(...large.map(({ fighters }) => fighters)));
+  // On the same way, the small ones need less time.
+  const time = (list) => list.reduce((all, { leave, arrive }) => all + arrive - leave, 0) / list.length;
+  let faster = 0, slower = 0;
+  for (const way of Map.groupBy(caravans, ({ from, to }) => `${from}|${to}`).values()) {
+    const [one, two] = [way.filter(({ carts }) => carts <= 8), way.filter(({ carts }) => carts >= 18)];
+    if (one.length && two.length) time(one) < time(two) ? faster++ : slower++;
+  }
+  assert.ok(faster > 5 * slower, `${faster} faster, ${slower} slower`);
+});
+
+test('days 14: a large caravan is attacked more often, and bandits win more often against a small one', () => {
+  const attacks = ({ fought = [], robbed }) => fought.length + (robbed === undefined ? 0 : 1);
+  const attacked = (list) => list.filter((one) => attacks(one)).length / list.length;
+  const won = (list) => list.filter(({ robbed }) => robbed !== undefined).length / list.reduce((all, one) => all + attacks(one), 0);
+  assert.ok(attacked(large) > 2 * attacked(small), `${attacked(large)} and ${attacked(small)}`);
+  assert.ok(won(small) > 1.5 * won(large), `${won(small)} and ${won(large)}`);
+  assert.ok(caravans.some((one) => attacks(one) > 1));
+  // All attacks are on the way, and none comes after the goods are lost.
+  assert.ok(caravans.every(({ fought = [], robbed, leave, arrive }) => fought.every((time) => time >= leave && time < arrive && !(time > robbed))));
+});
+
 test('days 7: a messenger asks for grain, and then the grain comes by cart', () => {
   const shared = timed.filter(({ event }) => event.what === 'shares');
   assert.ok(shared.length);

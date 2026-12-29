@@ -33,7 +33,7 @@ No animal looks for people. A hunter takes a person as it takes any other prey: 
 ## Hired fighters
 
 - **Who they are:** single people who sell their fighting. A caravan hires them in a town. All of them look similar, with [armor from many places and no sign](what-fighters-wear.md). Bandits look the same, so nobody can see at the gate who is one.
-- **What they do:** they walk last and keep the fire in the deep night. They also help against bandits. Three of them go with a caravan of 12 carts. For 40 days they cost about as much as one cart of grain.
+- **What they do:** they walk last and keep the fire in the deep night. They also help against bandits. Most caravans have about 12 carts, and three of them go with it. News of a large caravan goes far, so more of them come to its gate, and more bandits hear of it. A small caravan has few of them and walks a little faster. A band of bandits has 4 to 30 people, and more than one band can attack on the same way. A caravan hires new fighters for the dead in the next town. For 40 days they cost about as much as one cart of grain.
 - **Where:** in the farm valleys and around the Mere, no order guards the roads, so they are the only guards. In the crevices they stay with the caravan and walk with the knights.
 
 ## In the crevices, a group is loud
