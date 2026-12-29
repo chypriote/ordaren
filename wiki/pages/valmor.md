@@ -15,7 +15,7 @@ aliases: ["Valmor"]
 
 *Coat of arms*
 
-County, 32° W, 16° S. *Farming and trade.* [The Cindeval](the-cindeval.md), five knights, killed a huge beast here. Their camp became a village, and then a town. It stands in a wide, round hollow, and people think that the hollow is natural. People farm, build and trade. Twelve farm villages stand along the brooks that come down from the hills, from one to three days away on foot. About 2,500 people live in the town, and 550 of them farm. [Severast](severast.md), [Nagarast](nagarast.md) and [Quintavorn](quintavorn.md) each have a [hall](special-buildings.md#hall-of-an-order-in-a-town) there. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
+County, 31.2° W, 15.4° S. *Farming and trade.* [The Cindeval](the-cindeval.md), five knights, killed a huge beast here. Their camp became a village, and then a town. It stands in a wide, round hollow, and people think that the hollow is natural. People farm, build and trade. Twelve farm villages stand along the brooks that come down from the hills, from one to three days away on foot. About 2,500 people live in the town, and 550 of them farm. [Severast](severast.md), [Nagarast](nagarast.md) and [Quintavorn](quintavorn.md) each have a [hall](special-buildings.md#hall-of-an-order-in-a-town) there. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
 
 ## The town and the hollow
 
