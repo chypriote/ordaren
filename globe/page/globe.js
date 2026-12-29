@@ -138,9 +138,9 @@ const HOME='#fff3d6';
 function shape(g,fill,f,w=1.2){g.beginPath();f();g.fillStyle=fill;g.strokeStyle='#10161a';g.lineWidth=w;g.lineJoin='round';g.fill();g.stroke()}
 const circle=(g,x,y,r,fill,w=1.5)=>shape(g,fill,()=>g.arc(x,y,r,0,7),w),square=(g,x,y,r,fill,w)=>shape(g,fill,()=>g.rect(x-r,y-r,2*r,2*r),w);
 // the ring of a great city is as wide as the line of a small cart road
-const ring=(g,x,y,r)=>{for(const[c,w]of[['#10161a',2.8],[HOME,1.3]]){g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle=c;g.lineWidth=w;g.stroke()}};
-const SIGN={village:(g,x,y)=>circle(g,x,y,1.8,HOME,1),town:(g,x,y)=>circle(g,x,y,3.8,HOME,1.2),city:(g,x,y)=>circle(g,x,y,5.2,HOME,1.2),great:(g,x,y)=>{ring(g,x,y,6.45);circle(g,x,y,5.2,HOME,1.2)},
- guard:(g,x,y,c)=>square(g,x,y,2.6,c,1),order:(g,x,y,c)=>circle(g,x,y,3.8,c),fort:(g,x,y,c)=>square(g,x,y,6,c,1.5)};
+const ring=(g,x,y,r)=>{for(const[c,w]of[['#10161a',2.8],[HOME,1.1]]){g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle=c;g.lineWidth=w;g.stroke()}};
+const SIGN={village:(g,x,y)=>circle(g,x,y,1.4,HOME,.8),town:(g,x,y)=>circle(g,x,y,2.7,HOME,1),city:(g,x,y)=>circle(g,x,y,3.6,HOME,1),great:(g,x,y)=>{ring(g,x,y,4.7);circle(g,x,y,3.6,HOME,1)},
+ guard:(g,x,y,c)=>square(g,x,y,2.6,c,1),order:(g,x,y,c)=>circle(g,x,y,2.7,c,1),fort:(g,x,y,c)=>square(g,x,y,6,c,1.5)};
 // villages: inns, outposts, mines, villages and the other small things
 function vsign(g,k,x,y){
  if(k==0)return square(g,x,y,2.2,'#ff9d5c',1);
