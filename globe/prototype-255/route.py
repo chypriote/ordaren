@@ -162,6 +162,28 @@ for i,p in enumerate(towns):
             vias.append((int(cell(M)),passing));print('one town for two at',np.round(M,2),'for',sorted(passing))
 if vias:
     towns,roads,forks=build(vias)
+# the roads of today through the crevices stay, as slower cart roads. Inns and outposts stand there already,
+# and a guard house every 10 to 14 days (Nico)
+VIL=np.array(P('VILLAGES'),float);VIL=np.c_[VIL[:,:2]/20,VIL[:,2]]
+rest=VIL[np.isin(VIL[:,2],[0,11])]
+crevice=[];houses=[]
+for r in P('ROADS'):
+    if r['k']!='r':continue
+    q,t=c.dense(r['p']);inside=G.ground(q)==c.LAND['crevices']
+    if inside.mean()>.15 and any(inbox(x) for x in q):crevice.append((inside.sum(),r,q,t,inside))
+stand=list(keeps.values())+list(cities.values())+[tuple(v[:2]) for v in VIL[VIL[:,2]==18]]
+water=cKDTree(G.water)
+for _,r,q,t,inside in sorted(crevice,key=lambda x:-x[0]):
+    u=c.xyz(q);k=np.nonzero(inside)[0];first,last=t[k[0]],t[k[-1]]
+    dist=[np.linalg.norm(u-c.xyz(p)[0],axis=1) for p in stand+houses]
+    stops=sorted([first,last]+[float(t[d.argmin()]) for d in dist if d.min()<30 and first<t[d.argmin()]<last])
+    wet=water.query(u)[0];n0=len(houses)
+    for x,y in zip(stops,stops[1:]):
+        n=int(np.ceil((y-x)/420))
+        for i in range(1,n):   # near the even spot, take the water
+            near=np.nonzero(abs(t-(x+(y-x)*i/n))<=45)[0]
+            houses.append(tuple(map(float,q[near[wet[near].argmin()]])))
+    print(r['n'] or 'road',r['a'],'-',r['b'],'crevices',round(last-first),'km,',len(houses)-n0,'new guard houses')
 # picture
 S=2048/45;W,H=int((BOX[1]-BOX[0])*S),int((BOX[3]-BOX[2])*S)
 im=Image.new('RGB',(W,H))
@@ -183,6 +205,13 @@ for r in P('ROADS'):
 for _,_,way in roads:
     for w,col in((10,(255,255,255,220)),(4,(90,50,30))):D.line([xy(p) for p in way],fill=col,width=w)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
+for _,r,q,t,inside in crevice:
+    for w,col in((10,(255,255,255,220)),(4,(90,50,30))):D.line([xy(p) for p in q],fill=col,width=w)
+for v in rest:
+    if inbox(v[:2]) and any(min(c.nearest(c.xyz(v[:2]),c.xyz(x[2])))<30 for x in crevice):
+        x,y=xy(v[:2]);D.ellipse([x-6,y-6,x+6,y+6],fill='white',outline=(40,40,40),width=2)
+for h in houses:
+    x,y=xy(h);D.polygon([(x,y-19),(x-18,y+13),(x+18,y+13)],fill=(240,200,40),outline='black',width=3)
 for t in towns:
     x,y=xy(t);D.ellipse([x-13,y-13,x+13,y+13],fill=(200,35,35),outline='white',width=3)
 for n,q in keeps.items():
