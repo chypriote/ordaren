@@ -7,7 +7,7 @@ aliases: ["Toarte"]
 
 # Toarte
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: west valleys](varagne-west-valleys.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-central-and-northern-western-valleys)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: west valleys](varagne-west-valleys.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-crevice-edge-road-towns)
 
 *Town of Luctarond · Guarding the road · proposed history*
 

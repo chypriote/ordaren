@@ -1,13 +1,13 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place]
 aliases: ["Asola"]
 ---
 
 # Asola
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-great-lake-river-flats-and-dark-soil)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-date-line-river-bends-and-dark-soil-banks)
 
 *Town · farming and trade*
 

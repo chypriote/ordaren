@@ -16,7 +16,6 @@ aliases: ["Varagne: west valleys"]
 - [Oliso](oliso.md): Town (proposal)
 - [Scurono](scurono.md): Town (proposal)
 - [Toarte](toarte.md): Town of Luctarond (proposal)
-
 - [Benarve](benarve.md): Farm city
 - [Campouvre](campouvre.md): Farm city
 - [Vauquet](vauquet.md): Farm city, last seat of the kings

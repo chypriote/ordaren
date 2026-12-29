@@ -7,7 +7,7 @@ aliases: ["Barcamat"]
 
 # Barcamat
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-date-line-river-bends-and-dark-soil-banks)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne: great lake](varagne-great-lake.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-great-lake-river-flats-and-dark-soil)
 
 *Town · Farming and trade · proposed history*
 

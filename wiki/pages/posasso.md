@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place]
 aliases: ["Posasso"]
 ---

@@ -7,7 +7,7 @@ aliases: ["Casgu"]
 
 # Casgu
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md) · [Founding event](history-of-the-new-towns-varagne.md#3600-years-ago-date-line-and-southern-river-farms)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md) · [Founding event](history-of-the-new-towns-varagne.md#3600-years-ago-river-farms-after-the-schools-closed)
 
 *Town · Farming and trade · proposed history*
 

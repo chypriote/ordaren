@@ -28,7 +28,6 @@ Each small town of the farm valleys and the far range buries its dead as the vil
 - [Saugo](saugo.md): Town (proposal)
 - [Tocataud](tocataud.md): Town (proposal)
 - [Viuclem](viuclem.md): Town (proposal)
-
 - [Permol](permol.md): Town on the old shield
 - [Centelay](centelay.md): Town in the fold hills
 - [Tabui](tabui.md): Town at the west forest

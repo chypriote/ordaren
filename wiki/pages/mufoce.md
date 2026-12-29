@@ -7,7 +7,7 @@ aliases: ["Mufoce"]
 
 # Mufoce
 
-[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-southern-western-fold-hill-rivers)
+[Chapter 8: All places](../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](varagne-and-the-far-range-smaller-towns.md) · [Founding event](history-of-the-new-towns-varagne.md#20000-years-ago-crevice-edge-road-towns)
 
 *Town of Nagarast · Guarding the road · proposed history*
 

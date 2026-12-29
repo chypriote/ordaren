@@ -19,24 +19,25 @@ River bends at the far face gave dry banks on open ground and dark-soil banks ne
 
 Fresauce; Vesauce; Tobraci; Piquet; Carosmi;
 Veciol; Nobas; Famne; Sozop; Cazac;
-Caudo; Orcrisa; Toroc; Lavanas; Ponteri;
-Melato; Troner; Uciusa; Pranunzi; Cadopia;
-Dipri; [Barcamat](barcamat.md)
+Caudo; Orcrisa; Nernodo; Toroc; Lavanas;
+Ponteri; Melato; Troner; Mutripa; Uciusa;
+Pioppoma; Pranunzi; [Frescapi](frescapi.md); [Momela](momela.md); [Tocataud](tocataud.md);
+Cadopia; Dipri; Nodoro; Firoto; [Asola](asola.md);
+Caube
 
 ## 20,000 years ago: Great lake river flats and dark soil
 
 The great lake, its southern rivers and old-shield shores gave dark soil, fish and landing places (proposal). Its river banks shared the first farmers’ cause with the far-face bends (proposal).
 
-Nernodo; Mutripa; Pioppoma; [Frescapi](frescapi.md); [Momela](momela.md);
-[Tocataud](tocataud.md); Nodoro; Firoto; [Asola](asola.md); Caube;
-[Piangra](piangra.md); Seprat; Coprospe; Fesmes; Zoqueta;
-Mesorda; Seccato; [Anova](anova.md); Posava; Pantalar;
-Rapove; Grava; Poroto; [Bolag](bolag.md); Atrot;
-Fangoas; Porama; Dufugi; Rentorta; Perase;
-Danlu; Giuncoca; Datruca; Rospor; [Basboca](basboca.md);
-Ouverde; Soubo; [Borsera](borsera.md); [Mepersa](mepersa.md); [Semias](semias.md);
-Popove; Toval; [Coteode](coteode.md); Batore; Rofan;
-Nofauce; Veciape; Pralargo; Coisa; [Viuclem](viuclem.md);
+[Piangra](piangra.md); [Barcamat](barcamat.md); Seprat; Coprospe; Fesmes;
+Zoqueta; Mesorda; Seccato; [Anova](anova.md); Posava;
+Pantalar; Rapove; Grava; Poroto; [Bolag](bolag.md);
+Atrot; Fangoas; Porama; Dufugi; Rentorta;
+Perase; Danlu; Giuncoca; Datruca; Rospor;
+[Basboca](basboca.md); Ouverde; Soubo; [Borsera](borsera.md); [Mepersa](mepersa.md);
+[Semias](semias.md); Popove; Toval; [Coteode](coteode.md); Batore;
+Rofan; Nofauce; Veciape; Pralargo; Coisa;
+[Viuclem](viuclem.md)
 
 ## 20,000 years ago: Central rivers and old-shield lakes
 
@@ -64,8 +65,7 @@ Coademro; Rossabo; Faner; Melolu; Timame;
 Unionmol; Bassare; Selunga; Tocori; Burosso;
 Salibas; Seccaca; Fienca; Meumli; Metor;
 Borsauv; Persazo; Asper; [Vallun](vallun.md); Sorme;
-Oveci; Prasav; Panci; Casgemi; Coror;
-[Toarte](toarte.md)
+Oveci; Prasav; Panci; Casgemi
 
 ## 20,000 years ago: Southern western fold-hill rivers
 
@@ -75,18 +75,26 @@ Pralot; Solorto; Ogeno; Serica; Bober;
 Frezol; Neponte; Sasdol; Pigras; [Arapri](arapri.md);
 Totavia; Selun; [Gudopi](gudopi.md); Spigno; Tondalo;
 Pocass; Baspi; Cololi; Liscimu; Gobbobue;
-Docampo; Nogras; Orneri; [Mufoce](mufoce.md)
+Docampo; Nogras; Orneri
 
-## 3,600 years ago: Date-line and southern river farms
+## 20,000 years ago: Crevice-edge road towns
 
-After the schools closed, far-face and southern river banks gave later households water for new fields (proposal). These farms used the river rather than a school road (proposal).
+These towns stood beside rivers and lakes at the west edge of the crevices (proposal). Their later roads and guards are separate from the farm-valley foundings (proposal).
+
+[Mufoce](mufoce.md); Coror; [Toarte](toarte.md)
+
+## 3,600 years ago: River farms after the schools closed
+
+Far-face and southern river banks gave later households water for new fields (proposal). These farms used the river rather than a school road (proposal).
+
+**Far-face and southern farms**
 
 [Casgu](casgu.md); Pecorpe; Reclis; Nucardo; [Oliso](oliso.md);
 Aslepre; Lepregra
 
-## 3,600 years ago: Western fold-hill and old-shield farms
+Western old-shield lakes and fold-hill streams supplied later farms (proposal). The valleys gave fields; the rock gave water (proposal).
 
-After the schools closed, western old-shield lakes and fold-hill streams supplied later farms (proposal). The valleys gave fields; the rock gave water (proposal).
+**Western farms**
 
 [Lucerno](lucerno.md); Bogrise; [Corla](corla.md); Torpan; Saufermo;
 [Pasul](pasul.md); [Porlor](porlor.md); Porne; [Camila](camila.md); Canera;

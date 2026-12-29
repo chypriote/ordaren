@@ -20,7 +20,6 @@ aliases: ["Varagne: great lake"]
 - [Maresto](maresto.md): Boat town of Solvano (proposal)
 - [Mepersa](mepersa.md): City (proposal)
 - [Semias](semias.md): City (proposal)
-
 - [Solvano](solvano.md): Farm city on the great lake
 - [Durrive](durrive.md): Town between two rivers
 - [Labrig](labrig.md): Farm city on the south lake
