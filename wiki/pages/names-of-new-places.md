@@ -48,3 +48,36 @@ A mountain gets two words: a shape, such as a tooth or a back, and what people s
 | Ondavan | monte calvo (bald mountain), dente rotto (broken tooth), monte cieco (blind mountain), dente solo (lonely tooth), corno storto (bent horn), dorso lungo (long back), picco muto (silent peak), tetto bianco (white roof), sasso fermo (stone that stands), muro freddo (cold wall), cima bianca (white top), sella rotta (broken saddle), punta secca (dry tip), testa bassa (low head), cresta nera (black crest), spalla curva (bent shoulder), cima persa (lost top), gola fredda (cold throat) |
 | Olmiri | petra alba (white stone), cima nuda (bare top), costa nebula (side in the mist), spina longa (long spine), umbra fredda (cold shade), corona bruna (brown crown) |
 | Sorenai | shiro mine (white peak), hai no yama (mountain of ash), nemuru mine (sleeping peak), oto no yama (mountain of sound), ishi no mune (chest of stone), nun meori (head of snow), dol meori (head of stone), bulgeun san (red mountain), furui iwa (old rock), samui yama (cold mountain) |
+
+## Places that have no page yet
+
+These places stand on the globe. The first words say what the site was when people settled it.
+
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Focol | fonte colle | spring hill | 30,000 |
+| Ilena | isola legna | wood isle | 30,000 |
+| Bosmez | bosco mezzo | middle wood | 30,000 |
+| Focemo | foce molle | soft river mouth | 30,000 |
+| Tettozo | tetto solo | lone roof | 30,000 |
+| Bilarga | piana larga | wide plain | 20,000 |
+| Fopesco | foce pescosa | fishing mouth | 20,000 |
+| Tergrassa | terra grassa | fat soil | 20,000 |
+| Dubraz | due braccia | two arms | 20,000 |
+| Bolag | bocca lago | lake mouth | 20,000 |
+| Posasso | porta sasso | stone gate | 20,000 |
+| Sponsol | sponda sole | sunny bank | 20,000 |
+| Erbaut | erba alta | tall grass | 20,000 |
+| Grafolt | grano folto | thick grain | 20,000 |
+| Asola | acqua sola | lone water | 20,000 |
+| Gamner | campo nero | black field | 20,000 |
+| Valbien | valle piena | full valley | 20,000 |
+| Piangra | piano grasso | fat plain | 20,000 |
+| Gudopi | guado doppio | double ford | 20,000 |
+| Vallun | valle lunga | long valley | 20,000 |
+| Brabas | prato basso | low meadow | 20,000 |
+| Fongiar | fonte chiara | clear spring | 20,000 |
+| Quebar | acque pari | equal waters | 20,000 |
+| Mescor | mezza corda | half rope | 3,600 |
+| Selriv | selva ripida | steep wood | 1,600 |
+| Crovi | croce vie | crossing ways | 1,000 |
