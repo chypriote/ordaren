@@ -1,4 +1,5 @@
 // Decides which towns swear to help each other, who comes on the day when it is necessary, who breaks the word, and when a pact ends.
+import { landIn } from '../shared/lists.mjs';
 import { arrives, part } from './army.mjs';
 import { today } from '../towns/state.mjs';
 import { samePrice } from '../trade/trade.mjs';
@@ -12,7 +13,7 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 const HALF_AS_LIKELY = 1000;
 const known = {};
 const nearness = (one, two) => (known[one] ??= {})[two] ??= 0.5 ** (km(one, two) / HALF_AS_LIKELY);
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 const holds = ({ lands }) => { const all = new Map(); for (const { name, holder } of lands) if (holder) all.set(holder, [...all.get(holder) ?? [], name]); return all; };
 // Who hates whom, and who holds which towns, at one moment.
 const view = (food) => { const hated = foes(food), seen = new Map(); return { hated: (town) => seen.get(town) ?? seen.set(town, hated(town)).get(town), held: holds(food) }; };

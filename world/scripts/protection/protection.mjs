@@ -7,12 +7,12 @@ import { sworn, term } from '../war/pacts.mjs';
 import { feel, fightFor, foes, friendship, quarrel } from '../food/hunger.mjs';
 import { today } from '../towns/state.mjs';
 import { coinsOf } from '../war/prisoners.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { straight, way } from '../shared/roads.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const landOf = (lands, town) => lands.find(({ name }) => name === town);
+const landOf = landIn;
 const isFree = (land) => Boolean(land?.ruler?.id) && !land.holder;
 const ready = (food, land) => isFree(land) && !land.hungry && food.year >= land.tired;
 const wardsOf = (lands, town) => lands.filter(({ protector }) => protector === town);

@@ -7,7 +7,7 @@ import { has } from '../customs/customs.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from '../orders/knights.mjs';
 import { nameOfRealm } from '../orders/league.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, landIn } from '../shared/lists.mjs';
 import { age, change, fullName, isAlive } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { ARMY, PLACE, way } from '../shared/roads.mjs';
@@ -23,7 +23,7 @@ const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const people = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 const isIsland = (town) => Boolean(PLACE[town]?.k.includes('on an island'));
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 // The strongholds fight as orders, and nobody finds the way to a grove.
 const aims = towns.filter((town) => !['fort', 'knight', 'post', 'enclave'].includes(PLACE[town].t));
 
