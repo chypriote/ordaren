@@ -25,13 +25,15 @@ dl{margin:12px 0 0;border-top:1px solid var(--line)}dl div{display:flex;justify-
 #list button.r{display:flex;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:9px 0;text-align:start;align-items:center}#list button.r span{margin-inline-start:auto;color:var(--soft);font-size:15px;text-align:end}
 .sign{width:28px;height:34px;object-fit:contain;flex:none}.ink{filter:invert(.92)}.pan h2 .sign{width:40px;height:48px;vertical-align:-11px;margin-right:12px}
 ul{padding-left:18px;margin:4px 0 10px}
+dd{white-space:pre-line}.nb{white-space:nowrap}.coat{height:1.3em;width:auto;vertical-align:-.3em;margin:0 6px 0 4px}.a,.a:hover{color:var(--water);background:none;border:0;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
+.pan p.key{display:flex;gap:10px;align-items:center;margin:0}.key canvas{position:static;width:40px;height:28px;flex:none}
 @media(max-width:700px){#head{left:16px;top:14px}h1{font-size:28px}#tools{right:10px;top:12px;gap:5px;flex-wrap:nowrap}#tools button{padding:0 9px;font-size:16px}#find{position:fixed;left:8px;right:8px;top:64px}#q{width:100%}#zoom{right:12px;bottom:calc(16px + env(safe-area-inset-bottom))}#foot{left:16px;bottom:18px}
 #card{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:44%}#list{left:8px;right:8px;width:auto;top:116px;max-height:calc(100% - 124px)}.card #zoom,.card #foot{display:none}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="lab" tabindex="0" role="application" aria-label="Map of Ordaren. Drag to turn, scroll or pinch to zoom. Arrow keys turn, plus and minus zoom. All places are also in the Places list."></canvas>
 <header id="head"><h1>Ordaren</h1></header>
 <div id="tools"><div id="find"><input id="q" type="text" role="combobox" aria-label="Search a place by name, type or position" aria-keyshortcuts="Control+F Control+K /" aria-autocomplete="list" aria-controls="found" aria-expanded="false" placeholder="Name, type or position" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="found" role="listbox" aria-label="Places found" hidden></ul></div><div class="seg" role="group" aria-label="View"><button id="mg" aria-pressed="true">Globe</button><button id="mf" aria-pressed="false">Flat</button></div><button id="open" aria-expanded="false">Places</button><button id="about" aria-expanded="false">About</button></div>
-<div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button id="all">Whole world</button></div>
+<div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button class="z" id="key" aria-label="Signs" title="Signs" aria-expanded="false">?</button><button id="held" aria-pressed="false">Held land</button><button id="all">Whole world</button></div>
 <div id="foot"><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
 <section id="card" class="pan" hidden aria-live="polite"></section><section id="list" class="pan" hidden></section>
 <script src="data.js"></script><script src="globe.js"></script></body></html>
