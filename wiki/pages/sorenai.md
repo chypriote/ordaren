@@ -23,6 +23,7 @@ They are the coast people who stayed in the Dry Sea. The coarse salt and the dry
 
 A clan is all the people who live from one water: a crater lake, a river from the ice, or a row of mist nets. A village is one clan. A small city is several clans that share a larger water. The Sorenai use no coins among themselves: they give goods for goods.
 
+- **The head of the clan.** The oldest of one family leads the clan. When the head dies, the next oldest of that family follows.
 - **The water keeper.** The water belongs to the whole clan, never to one person. A keeper measures it in a [covered tank](special-buildings.md#tank-of-the-sorenai) and divides it. The clan chooses a keeper each year, before the meltwater comes. The keeper gets the smallest share, so nobody wants the task for the water.
 - **The house.** A [vault of salt blocks](how-people-build-their-houses.md), half in the ground. There is no wood, so the roof is of salt too. [Nunosemi](nunosemi.md#the-volcano-and-the-village) has a plan of one village.
 - **When they work.** The morning and the evening are good. The afternoon is too hot, and the deep night freezes. They spend these behind thick walls, where they sleep, repair, cook and teach the children.

@@ -23,7 +23,7 @@ aliases: ["Medrenne: the clans"]
 | **Crizev** | In the south, 165.3° W, 17.6° N, north of the great lake | The last good soil north of the lake ends here |
 | **Sevin** | In the west, 176.8° E, 31.5° N, 30 days on foot from Barlegne | Several rivers join in this valley, so it has water, wood and game. It lies between the towns of Medrenne and the old mines of [Nienfer](nienfer.md) |
 
-- **The leader.** The clan chooses its leader.
+- **The leader.** The clan chooses its leader for life.
 - **Nobody is left behind.** In this land, a clan needs each person. When somebody does not come back, the others go out to search.
 - **The old and the injured.** People who can no longer hunt or fight learn a craft, an art or the knowledge of the clan. So they still do their part.
 - **Equal parts.** All food of the clan is divided equally.
