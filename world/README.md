@@ -124,6 +124,7 @@ Each script decides one thing.
 | `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe, and on the paths of the Sorenai |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
+| `shared/new-places.mjs` | Nothing: it gives people, fields, food and coins to the towns and cities on the globe that nobody described yet. Run it after such a place moves, comes or goes |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
 | `shared/progress.mjs` | Nothing: it counts the finished tests for the progress bar |
 | `shared/preplay.mjs` | Nothing: it plays the whole centuries of the tests one time, and keeps them in a cache folder |
