@@ -397,7 +397,7 @@ def judge_place(g, name):
     # cross-check the wiki text against the globe
     text = ' '.join(p.get('l', [])).lower()
     for word, need in KEYWORDS:
-        if re.search(rf'\b{re.escape(word)}\b', text):
+        if re.search(rf'\b{re.escape(word)}s?\b', text):
             if need == 'water' and wet > CITY_WATER:
                 out.append((False, f'The text mentions a "{word}", but the nearest water is {wet:.0f} km away'))
             elif need == 'shore' and kind not in ('shore', 'stilt') and wet > 15:
