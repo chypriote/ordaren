@@ -86,5 +86,28 @@
    "file": "../symbols/tower.svg",
    "color": "white"
   }
+ },
+ {
+  "name": "coflens",
+  "halves": {
+   "left": {
+    "field": "green",
+    "symbol": {
+     "file": "../symbols/heraldry/two-rivers-that-meet.svg",
+     "color": "white",
+     "cx": 0.25,
+     "ink": 0.1
+    }
+   },
+   "right": {
+    "field": "sky blue",
+    "pattern": {
+     "kind": "upright_band",
+     "color": "white",
+     "cx": 0.75,
+     "width": 0.17
+    }
+   }
+  }
  }
 ]

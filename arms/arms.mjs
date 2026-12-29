@@ -99,6 +99,10 @@ export function patternSvg(pat) {
         if ((i + j) % 2) out += rect(i * W / cols, j * H / rows, W / cols + 1, H / rows + 1, c);
       return out;
     }
+    case 'upright_band': {
+      const w = W * (pat.width ?? 0.26);
+      return rect(W * (pat.cx ?? 0.5) - w / 2, 0, w, H, c);
+    }
     case 'cross': {
       const w = W * (pat.width ?? 0.26);
       return rect((W - w) / 2, 0, w, H, c) + rect(0, (H - w) / 2, W, w, c);
@@ -160,6 +164,29 @@ const outline = svg => svg.replace(/(<(?:rect|path|circle) [^>]*?)(\/>)/g,
 // One coat as an SVG string. Options: grain (default true), paper
 // (default true; false leaves the outside of the shield clear).
 export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {}) {
+  if (spec.halves) {
+    // Two coats side by side, as after a wedding: each half is its own
+    // coat (field, pattern, marks, symbol), clipped to its half.
+    const parts = Object.entries(spec.halves).map(([side, sub]) => {
+      const layers = rect(0, 0, W, H, color(sub.field)) +
+        outline(patternSvg(sub.pattern) + (sub.marks ?? []).map(patternSvg).join('')) +
+        symbolSvg(sub.symbol, baseDir);
+      return `<g clip-path="url(#h${side[0]})">${layers}</g>`;
+    }).join('');
+    const defs = `<clipPath id="hl"><rect width="${W / 2}" height="${H}"/></clipPath>` +
+      `<clipPath id="hr"><rect x="${W / 2}" width="${W / 2}" height="${H}"/></clipPath>`;
+    const grainLayer = grain
+      ? `<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7"/>` +
+        `<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0.9 0.9 0 -0.9"/></filter>` +
+        `<rect width="${W}" height="${H}" filter="url(#g)" opacity="0.30" clip-path="url(#s)"/>`
+      : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<defs><clipPath id="s"><path d="${SHIELD}"/></clipPath>${defs}</defs>` +
+      (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
+      `<g clip-path="url(#s)">${parts}` +
+      `<line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${H}" stroke="${OUTLINE}" stroke-width="3"/></g>${grainLayer}` +
+      `<path d="${SHIELD}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
+  }
   const field = rect(0, 0, W, H, color(spec.field));
   const pat = outline(patternSvg(spec.pattern) +
     (spec.marks ?? []).map(patternSvg).join(''));
