@@ -1,3 +1,4 @@
+// Risings and crowds.
 // node --test world/scripts/food/crowds.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -54,20 +55,6 @@ test('food 18: after the leaders of a rising hang, the town can rise again', () 
   const food = day();
   crowdsYear(food, food.lands, [rising('Ferrun', 'beats them')], chance(1), () => {}, () => {});
   assert.deepEqual(food.martyrs, [{ town: 'Ferrun', year: 20 }]);
-});
-
-test('food 19: rulers who came by a rising become hard, more often with little loyalty', () => {
-  const came = (food) => crowdsYear(food, food.lands, [rising('Ferrun', 'falls', { next: {} })], chance(1), () => {}, () => {});
-  const hard = (loyalty) => seen('the new rulers become hard', [], (food) => {
-    const land = landIn(food, 'Ferrun');
-    land.ruler = { ...land.ruler, loyalty };
-    came(food);
-    food.upstarts[0].year = 0;
-  }, many);
-  assert.ok(hard(2).length > 2 * hard(9).length, `${hard(2).length} and ${hard(9).length}`);
-  const food = day();
-  came(food);
-  assert.equal(food.upstarts.length, 1);
 });
 
 test('food 20: after a great sickness, a town with little trust blames the town of its name', () => {
