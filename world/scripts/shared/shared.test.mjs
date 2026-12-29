@@ -23,7 +23,7 @@ test('two roads that run together meet there, also with no stop in common', () =
 });
 
 // When this fails, run new-places.mjs again.
-test('each town and city on the globe has its numbers, and the new ones feed themselves', () => {
+test('each town and city on the globe has its numbers', () => {
   const text = (row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, `${value}`]));
   const places = Object.fromEntries(firstDay('places').map((row) => [row.place, row]));
   for (const place of sized) assert.deepEqual(places[place.n], text(numbersOf(place)));

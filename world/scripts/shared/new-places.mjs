@@ -13,16 +13,19 @@ import { PLACE } from './roads.mjs';
 
 // The people of a normal place of each size.
 const PEOPLE = { Town: 1500, City: 4000, 'Great city': 9000 };
-// Hectares for each person, and days of food in a full store, by how the people live. A place with fields has about a third more food than
-// it eats, as a farm village has, and room for the food of a whole year.
+// A village of this size lives only from its fields: every house farms, and a house of 5 keeps 2.5 hectares.
+const VILLAGE = 500, HECTARES = 0.5;
+// The larger a place is, the farther its people walk to the fields, and the more houses live from other work. So a smaller part farms.
+const FEWER = 0.3;
+const farms = (people) => (VILLAGE / people) ** FEWER;
+// Who lives from fields and fish gets half of this food from each. A place with fields has room for the food of a whole year.
 const LIVES = {
-  'Farming and trade': { fields: 0.5, days: 400 },
-  'Fishing and farming': { fields: 0.25, days: 400 },
+  'Farming and trade': { fields: 1, days: 400 },
+  'Fishing and farming': { fields: 0.5, days: 400 },
   Fishing: { fields: 0, days: 150 },
 };
-const MORE = 4 / 3;
 // Each house of 5 sends one person, and the guards come too.
-const [HOUSE, GUARDS, COINS] = [5, 0.02, 10];
+const [HOUSE, GUARDS, COINS] = [5, 0.02, 5];
 export const NEW = 'New towns and cities of ';
 
 // The towns and cities on the globe that have a size and a way to live from the lists above.
@@ -31,7 +34,7 @@ export const sized = Object.values(PLACE).filter(({ k, l }) => PEOPLE[k] && LIVE
 export function numbersOf({ n: place, k, l: [life] }) {
   const people = PEOPLE[k], { fields, days } = LIVES[life], guards = people * GUARDS;
   return {
-    place, people, fighters_in_a_war: people / HOUSE + guards, always_ready: guards, own_fields_in_hectares: people * fields,
+    place, people, fighters_in_a_war: people / HOUSE + guards, always_ready: guards, own_fields_in_hectares: Math.round(people * farms(people) * HECTARES * fields / 10) * 10,
     food_store_in_days: days, coins_in_grams_of_astrel: people * COINS,
   };
 }
@@ -44,9 +47,8 @@ export function foodOf(rows) {
   return Object.entries(regions).map(([region, own]) => {
     const total = (what) => own.reduce((all, row) => all + +row[what], 0), round = (tons) => Math.round(tons / 100) * 100;
     const people = total('people'), needed = round(people * EATS), grain = round(total('own_fields_in_hectares') * perHectare);
-    // Fish and the wood give what the fields do not.
-    const other = round(own.reduce((all, row) => all + Math.max(0, row.people * EATS * (row.own_fields_in_hectares ? MORE : 1) - row.own_fields_in_hectares * perHectare), 0));
-    return { where: name(region), people, grain_after_seed_and_losses_in_tons: grain, other_food_as_tons_of_grain: other, bought_in_tons: 0, needed_in_tons: needed, sold_in_tons: 0, left_in_tons: grain + other - needed };
+    const other = round(own.reduce((all, { people }) => all + people * farms(people) * HECTARES * perHectare, 0)) - grain;
+    return { where: name(region), people, grain_after_seed_and_losses_in_tons: grain, other_food_as_tons_of_grain: other, bought_in_tons: needed - grain - other, needed_in_tons: needed, sold_in_tons: 0, left_in_tons: 0 };
   });
 }
 

@@ -26,7 +26,7 @@ The 508 [new towns and cities](names-of-new-places.md) are in these numbers. The
 Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. A large farm city has about 10,000 people, and [Solvano](solvano.md) about 15,000.
 
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only about one part in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
-- **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the older cities and the caravans. The new towns and cities feed themselves, from their own fields and from fish. Those with fields grow about a third more than they eat, and they have room for the food of a whole year, so one bad harvest does not bring hunger.
+- **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the older cities and the caravans. The new towns and cities grow most of their food and [buy the rest](#why-a-town-buys-grain).
 - **Grain for the [Mere](the-mere.md):** One person pulls about 250 kg and walks 130 days, so about half of the grain is eaten on the way. The way back is not in this number. The caravans feed about one of 60 people in Tranelle, most of all in the towns on the water and at the mines, which have no fields. This needs about 70 carts each day on all roads together.
 - **War:** Each house sends one person, but a village more than 300 km from its duke sends only half of them. So a duke has 4,000 to 6,500 fighters. A battle of two dukes has 8,500 to 12,000 people, which is huge in this world. Each fighter carries food for about 60 days, and a caravan brings more food and the weapons. The longer the way, the more people must pull carts, and they cannot fight. So most wars are close to home and short.
 - **Knights:** There is one knight of the orders for about 3,000 people. So a visit is an event.
@@ -42,8 +42,8 @@ One person who works in the fields can keep about one hectare, a square of 100 m
 | A farm village of 500 people | 250 hectares: a strip along the river, 500 m wide and 5 km long |
 | A duke with 4,000 houses in 40 villages | 100 km² |
 | All 2,912 farm villages | About 7,200 km², of 7,600,000 km² of good soil |
-| A new town of 1,500 people that has no fish | 750 hectares |
-| All new towns and cities | About 3,700 km² |
+| A new town of 1,500 people that has no fish | 540 hectares |
+| All new towns and cities | About 2,500 km² |
 
 The food of one village in a year:
 
@@ -52,6 +52,31 @@ The food of one village in a year:
 - A person eats about 280 kg in a year of 400 days, so the village eats 140 tons.
 - About 45 tons are left. They feed 160 other people.
 
-So the farm villages, with 1.4 million people, feed about 1.9 million. The new towns and cities, with 0.8 million, feed themselves. The others live from fish, hunting, the forest and the fields of the Sorenai.
+So the farm villages, with 1.4 million people, feed about 1.9 million. The new towns and cities, with 0.8 million, grow most of their food. The others live from fish, hunting, the forest and the fields of the Sorenai.
 
 **The tired soil:** The farmers of Varagne worked the resting third too. This gave half as much grain again, until the soil was tired.
+
+## Why a town buys grain
+
+(proposal)
+
+In a village, every house farms. In a town, some houses forge, build, bake, keep an inn or pull carts, so fewer hands are left for the fields. The larger the place, the longer the walk to the last field: the strip of a new town is about 11 km long, and the strip of a great city would be almost 40 km. So people do not leave good fields empty. They have no hands for more.
+
+| New place | Houses that farm | Food that it grows | Grain that it buys in a year |
+| --- | --- | --- | --- |
+| Town of 1,500 | 7 of 10 | almost all | 20 tons, the spare grain of half a village |
+| City of 4,000 | 5 of 10 | 7 of 10 parts | 320 tons, the spare grain of 7 villages |
+| Great city of 9,000 | 4 of 10 | 6 of 10 parts | 1,100 tons, the spare grain of 25 villages |
+
+A place that fishes gets half of this food from the water. Two new cities stand on stilts and live only from fish. A place with fields has room for the food of a whole year, and buys after a good harvest, when grain costs little.
+
+All new places together buy about 20,000 tons in a normal year. The lands have about 21,000 tons to spare, but not in the right place:
+
+| Where | The new places buy | The land has to spare |
+| --- | --- | --- |
+| [Neresol](neresol-the-villages.md) | 7,600 tons | 14,200 tons |
+| [Varagne](varagne-the-villages.md) | 8,500 tons | 6,300 tons |
+| [Tranelle](tranelle-the-towns-on-the-water.md) | 3,500 tons | 300 tons |
+| [Medrenne](medrenne.md) | 500 tons | 100 tons |
+
+So the grain of Neresol must go on the road, and one bad harvest makes bread dear in many places.
