@@ -84,7 +84,7 @@ These places stand on the globe. The first words say what the site was when peop
 
 ## New cities around Solvano
 
-These four cities do not stand on the globe yet. Their names, first words and founding times are a (proposal).
+These four cities stand on the globe. Their names, first words and founding times are a (proposal).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ These four cities do not stand on the globe yet. Their names, first words and fo
 
 ## New towns
 
-The 500 new towns do not stand on the globe yet. Their names, first words and founding times are a (proposal).
+The 499 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
@@ -226,7 +226,7 @@ The 500 new towns do not stand on the globe yet. Their names, first words and fo
 
 ### New towns of Varagne
 
-195 towns of [Varagne](varagne-the-villages.md).
+194 towns of [Varagne](varagne-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -308,7 +308,6 @@ The 500 new towns do not stand on the globe yet. Their names, first words and fo
 | Momela | 3.1° S, 178.8° E | molle mela | soft apple | 20,000 |
 | Mufoce | 31.3° S, 65.1° W | muta foce | silent river mouth | 20,000 |
 | Muropri | 38.5° S, 111.9° W | muro primo | first wall | 3,600 |
-| Mutofa | 8.0° N, 155.4° W | muto fango | silent silt | 20,000 |
 | Mutripa | 8.2° S, 172.2° E | muta ripa | silent steep bank | 20,000 |
 | Neponte | 25.6° S, 91.2° W | nero ponte | black bridge | 20,000 |
 | Nernodo | 18.7° S, 166.5° E | nero nodo | black knot | 20,000 |
