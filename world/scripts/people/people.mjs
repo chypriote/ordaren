@@ -3,6 +3,7 @@ import { personName, withChance } from '../../../names/names.mjs';
 import { copied, firstDay } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { teacherOf, trainingOf } from '../war/training.mjs';
+import { OP, play, tune } from './rust.mjs';
 
 export const STATS = ['ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
 export const ADULT = 18;
@@ -80,8 +81,11 @@ export const firstPeople = copied(() => {
 export const isAlive = (one) => Boolean(one) && !one.dead;
 export const age = (folk, one) => folk.year - one.born;
 // How much somebody wants more, and how easily somebody breaks a promise, from 0 to 1. Most people do neither.
-export const wantsMore = ({ ambition }) => more(ambition, 7.5, 5);
-export const isFalse = ({ loyalty }) => less(loyalty, 3.5, 5);
+// Where "enough" is, and how fast the change is.
+const WANTS_MORE = [7.5, 5], IS_FALSE = [3.5, 5];
+// world/rust/people has these two too, and isAdult, childrenOf, seatsOf, change, kin and marry.
+export const wantsMore = ({ ambition }) => more(ambition, ...WANTS_MORE);
+export const isFalse = ({ loyalty }) => less(loyalty, ...IS_FALSE);
 export const isAdult = (folk, one) => isAlive(one) && age(folk, one) >= ADULT;
 // The oldest one first.
 export const childrenOf = (folk, id) => (folk.all[id]?.children ?? []).map((child) => folk.all[child]).filter(Boolean);
@@ -101,46 +105,22 @@ export function change(folk, one, stat, by, why) {
 // A child gets a small part from the parents, and chance gives the rest.
 const FROM_THE_PARENTS = 0.3;
 
-function hasName(folk, name, group) {
-  for (const id in folk.all) {
-    const one = folk.all[id];
-    if (one.name === name && one.group === group && isAlive(one)) return true;
-  }
-  return false;
-}
+tune('people', { numbers: () => [ADULT, FROM_THE_PARENTS, ...WANTS_MORE, ...IS_FALSE], namePlace, fullName });
 
-function neighborOf(folk, home) {
-  for (const id in folk.all) {
-    const one = folk.all[id];
-    if (one.home === home && one.faith) return one;
-  }
-}
-
+// world/rust/people makes the new person. Fields that it does not know go to the person as they are.
 // Rule: people 3.
-export function newPerson(folk, luck, { home, years = 0, parents = [], people = parents[0]?.people ?? 'Ondavan', woman = luck.happens(0.5), group = home, family = parents[0]?.family ?? '', faith, ...more }) {
-  let { name } = more;
-  if (!name) do name = withChance(luck.next, () => personName({ place: namePlace(home), people: people.toLowerCase(), who: woman ? 'women' : 'men' }));
-  while (hasName(folk, name, group) && luck.happens(0.95));
-  const id = String(folk.next++);
-  const stats = {};
-  for (const stat of STATS) {
-    const own = luck.near(1.5, 8.5);
-    const theirs = parents.length ? parents.reduce((all, one) => all + one[stat], 0) / parents.length : own;
-    stats[stat] = limit(Math.round(own * (1 - FROM_THE_PARENTS) + theirs * FROM_THE_PARENTS));
-  }
-  for (const parent of parents) parent.children.push(id);
-  const neighbor = neighborOf(folk, home);
-  const one = { id, name, family, woman, born: folk.year - years, people, faith: faith ?? parents[0]?.faith ?? neighbor?.faith ?? 'None', home, group, parents: parents.map((one) => one.id), spouse: null, children: [], sword: '', life: [], ...stats, ...more };
-  if (one.sword) {
-    const teachers = [];
-    for (const id in folk.all) {
-      const other = folk.all[id];
-      if (isAlive(other) && other.sword && other.order === one.order) teachers.push(other);
-    }
-    one.teacher = teacherOf(one, teachers);
-  }
-  one.training = trainingOf(one, years);
-  return (folk.all[id] = one);
+export function newPerson(folk, luck, { home, years = 0, parents = [], people, woman, group, family, faith, ...more }) {
+  return play(OP.newPerson, folk, {
+    luck, more, others: parents,
+    args: (put, word, places) => {
+      // A null is like a missing one, except for these two.
+      [home, people, group, family, faith, more.name, more.order, more.is, more.sword, more.job].forEach((text, i) => put(i < 6 || Object.hasOwn(more, ['order', 'is', 'sword', 'job'][i - 6]) ? word(text) : -3));
+      put(years); put(woman === undefined ? -1 : woman ? 1 : 0); put(more.fled ?? NaN);
+      STATS.forEach((stat) => put(more[stat] ?? NaN));
+      put(places.length);
+      places.forEach(put);
+    },
+  });
 }
 
 // Also when only a mother knows it: she does not let two children of one father marry.
@@ -158,11 +138,7 @@ export function marry(folk, one, two) {
   [one.spouse, two.spouse] = [two.id, one.id];
 }
 
-// A new ruler of 35 already has a family.
+// A new ruler of 35 already has a family. world/rust/people makes it.
 export function household(folk, one, luck) {
-  const years = age(folk, one);
-  if (one.spouse || years < ADULT + 2 || !luck.happens(0.85)) return;
-  marry(folk, one, newPerson(folk, luck, { home: one.home, group: one.group, people: one.people, woman: !one.woman, years: Math.max(ADULT, Math.round(years + luck.near(-5, 5))) }));
-  // Of the children who were born, these are still alive.
-  for (let child = years - 20; child > 0; child -= Math.round(luck.near(3, 10))) newPerson(folk, luck, { home: one.home, group: one.group, parents: [one, folk.all[one.spouse]], years: child });
+  play(OP.household, folk, { luck, others: [one], args: (put, word, [place]) => put(place) });
 }

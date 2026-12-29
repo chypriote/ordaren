@@ -3,6 +3,7 @@
 //! The result must be the same to the last bit for the same seed. So do not change the order of a sum or a product, do not use mul_add,
 //! and do not change when a number is taken from the chance.
 
+#[path = "../../shared/chance.rs"]
 mod chance;
 mod duel;
 mod rules;
