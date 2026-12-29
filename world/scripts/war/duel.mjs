@@ -99,15 +99,17 @@ export const weaker = ([one, two], luck) => (one.force === two.force ? luck.pick
 const MOVES = [QUICK, STRONG, PARRY, CLEAN, FORCED, FORWARD, surge(STRONG), surge(PARRY)];
 // The names of the same moves for a habit.
 const NAMES = ['quick', 'strong', 'parry', 'clean step', 'forced step', 'forward step', 'surge strong', 'surge parry'];
+const MOVE_INDEX = new Map(MOVES.map((move, index) => [move, index]));
 const COUNTS = 7, LATER = 0.99, ROUNDS = 100, TRIES = 4, LEVELS = [8, 40, 95];
 const level = (training) => LEVELS.reduce((best, one) => (Math.abs(one - training) < Math.abs(best - training) ? one : best));
 // How old a stance is for the sword: new, too old, or one exchange older. In thought nobody counts to ten, so such a stance is too old in one of ten cases.
 const NEW = 0, OLD = 1, OLDER = 2, AGES = 3;
 const index = (between, mine, theirs, age, ageEnemy) => (((between * (COUNTS + 1) + mine) * (COUNTS + 1) + theirs) * AGES + age) * AGES + ageEnemy;
-function share(all, can) {
+function share(all, can, result = new Array(all.length)) {
   let total = 0, free = 0;
   for (let i = 0; i < all.length; i++) { total += all[i]; free += can[i] ? 1 : 0; }
-  return all.map((one, i) => (total > 0 ? one / total : can[i] ? 1 / free : 0));
+  for (let i = 0; i < all.length; i++) result[i] = total > 0 ? all[i] / total : can[i] ? 1 / free : 0;
+  return result;
 }
 // What an exchange costs a fighter, in force. A wound weighs a little more, because the fighter can give up after it.
 const WORSE = 0.3;
@@ -140,7 +142,7 @@ function solve(living, great, trainings) {
     }
   }
   const worth = new Float64Array(index(5, 0, 0, NEW, NEW));
-  const sure = every.map(() => new Float64Array(all + 1)), rows = new Float64Array(all), columns = new Float64Array(all);
+  const sure = every.map(() => new Float64Array(all + 1)), rows = new Float64Array(all), columns = new Float64Array(all), mineShares = new Float64Array(all), theirsShares = new Float64Array(all);
   for (let round = 1; round <= ROUNDS; round++) {
     for (const state of states) {
       const { can, cells, regrets, sums } = state;
@@ -155,7 +157,9 @@ function solve(living, great, trainings) {
       // This part runs millions of times, so it uses plain loops.
       for (let i = 0; i < TRIES; i++) {
         rows.fill(0); columns.fill(0);
-        const mine = share(regrets[0], can[0]), theirs = share(regrets[1], can[1]);
+        share(regrets[0], can[0], mineShares);
+        share(regrets[1], can[1], theirsShares);
+        const mine = mineShares, theirs = theirsShares;
         let value = 0;
         for (let a = 0; a < all; a++) {
           for (let b = 0; b < all; b++) { rows[a] += pays[a][b] * theirs[b]; columns[b] += pays[a][b] * mine[a]; }
@@ -180,7 +184,7 @@ function solve(living, great, trainings) {
   return new Map(states.map(({ at, can, sums, pays }) => [at, { can, pays, often: sums.map((one, side) => share(one, can[side])) }]));
 }
 
-const known = {};
+const known = {}, freeMoves = new WeakMap();
 // What a fighter plans, and the best answer when the fighter sees what comes.
 function thinks(me, enemy) {
   const [level1, level2] = [me, enemy].map(({ who }) => level(who.training));
@@ -191,13 +195,20 @@ function thinks(me, enemy) {
   const [mine, theirs] = [one, two].map(({ living, momentum }) => (living ? Math.min(COUNTS, momentum) : 0));
   const [age, ageEnemy] = [one, two].map(({ living, stays }) => (living && stays >= TOO_LONG ? OLD : NEW));
   const { can, pays, often } = (known[[one.living, two.living, one.great, two.great, trainings].join(' ')] ??= solve([one.living, two.living], [one.great, two.great], trainings)).get(index((two.stance - one.stance + 5) % 5, mine, theirs, age, ageEnemy));
-  const free = MOVES.map((_, i) => i).filter((i) => can[side][i]);
+  const allowed = can[side];
+  let free = freeMoves.get(allowed);
+  if (!free) freeMoves.set(allowed, free = MOVES.map((_, i) => i).filter((i) => allowed[i]));
   const brave = (me.who.courage + 5) / 10.5;
   return {
     plan: (luck) => MOVES[luck.pick(free, (i) => often[side][i] * (MOVES[i].kind === 'strong' ? brave : 1))],
     answer: (comes) => {
-      const value = (i) => (turned ? -pays[MOVES.indexOf(comes)][i] : pays[i][MOVES.indexOf(comes)]);
-      return MOVES[free.reduce((best, i) => (value(i) > value(best) ? i : best))];
+      const at = MOVE_INDEX.get(comes);
+      let best = free[0], bestValue = turned ? -pays[at][best] : pays[best][at];
+      for (let i = 1; i < free.length; i++) {
+        const value = turned ? -pays[at][free[i]] : pays[free[i]][at];
+        if (value > bestValue) { best = free[i]; bestValue = value; }
+      }
+      return MOVES[best];
     },
   };
 }

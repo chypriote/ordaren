@@ -66,11 +66,12 @@ const ENOUGH = 1.01;
 
 const cloneState = (value, seen = new WeakMap()) => {
   if (value === null || typeof value !== 'object') return value;
-  if (seen.has(value)) return seen.get(value);
+  const known = seen.get(value);
+  if (known) return known;
   if (Array.isArray(value)) {
     const result = new Array(value.length);
     seen.set(value, result);
-    for (const [key, child] of Object.entries(value)) result[key] = cloneState(child, seen);
+    for (const key of Object.keys(value)) result[key] = cloneState(value[key], seen);
     return result;
   }
   const prototype = Object.getPrototypeOf(value);
@@ -81,7 +82,7 @@ const cloneState = (value, seen = new WeakMap()) => {
   }
   const result = Object.create(prototype);
   seen.set(value, result);
-  for (const [key, child] of Object.entries(value)) result[key] = cloneState(child, seen);
+  for (const key of Object.keys(value)) result[key] = cloneState(value[key], seen);
   return result;
 };
 
