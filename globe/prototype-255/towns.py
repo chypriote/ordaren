@@ -22,8 +22,8 @@ safe=(c.nearest(u,L.danger,60.)>=30)&(c.nearest(u,L.fresh,60.)<=45)   # the tier
 q,u=q[safe],u[safe]
 look=[]
 for i in range(0,len(q),4000):look+=L.look(q[i:i+4000],others=list(cities.values()))
-score=np.array([f['score_10'] for f in look]);fields=np.array([f['fields'] for f in look])
-apart=360-210*np.clip((fields-100)/350,0,1)   # km to the next place: 12 days on poor land, 5 on rich land
+score=np.array([f['score_10'] for f in look]);food=np.array([f['fields']+10*f['fish'] for f in look])   # fields and fish feed people
+apart=360-210*np.clip((food-100)/350,0,1)   # km to the next place: 12 days on poor land, 5 on rich land
 here=c.xyz(list(cities.values())+list(keeps.values()))
 taken=list(here);tree=cKDTree(here);fresh=[];towns=[]
 for i in np.argsort(-score):
