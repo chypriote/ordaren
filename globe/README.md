@@ -153,3 +153,5 @@ The globe shows the dots by the zoom levels of issue 253: great cities from the 
 Version 39 (2026-12-29): no new town deep in the great forest. Run `python3 v39.py` once on the files of version 38. 15 new towns go away, each more than 90 km (3 days of walking) inside the forest that the Olmiri hold. Ameza and Buegiaro become guard houses of Galbrond on Brascalon and of Luctarond on Orshon. The old places stay.
 
 Version 40 (2026-12-29): Tabrace and Sordaun go away. Run `python3 v40.py` once on the files of version 39.
+
+Version 41 (2026-12-29): eleven towns that stood far from water move to it. Run `python3 v41.py` once on the files of version 40. MOVED in the script gives each town its new spot. Roads, villages and paths stay where they are.
