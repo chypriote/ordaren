@@ -7,7 +7,7 @@
     python globe/check.py roads                 all roads, and roads that lie on top of each other
     python globe/check.py villages              all villages and camps: road, path, water, food
     python globe/check.py paths                 all footpaths
-    python globe/check.py site Maigel           the best spots for a city within 150 km, by the land only
+    python globe/check.py site Maigel           the best spots (up to 5) for a city within 150 km, by the land only
     python globe/check.py site 5.8N 92.3W       the same around a point
 
 It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, scipy and Pillow.
@@ -621,9 +621,9 @@ class Land:
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
                  wide=self.wide.query(u)[0] <= 12)
-        # fields count up to 600 km of bank, fish up to 30 km of shore. Water counts in full at 7 km, and not at all at 20
-        f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 150) + np.minimum(2, f['fish'] / 15) +
-                      2 * np.clip((20 - f['water']) / 13, 0, 1) + f['meet'] + f['mouth'] + f['shore'] + f['wide'])
+        # fields count up to 500 km of bank, fish up to 60 km of shore. Water counts in full at 7 km, and not at all at 20
+        f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 30) +
+                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'])
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
 
     def site(self, at, others):
@@ -653,6 +653,11 @@ class Land:
         return self.look([at])[0], [(tuple(points[i]), far[i], has[i]) for i in spots]
 
 
+def other_towns(g, at, name=None):
+    """each town but the one that stands at this point"""
+    return [g.at(n) for n, p in g.places.items() if p['t'] in TOWNS and n != name and km(g.at(n), at) > 5]
+
+
 def describe(has):
     what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
@@ -669,9 +674,7 @@ def show_site(args):
         name, at = args[0], g.at(args[0])
     else:
         sys.exit(__doc__)
-    # each town but the one that stands here
-    others = [g.at(n) for n, p in g.places.items() if p['t'] in TOWNS and n != name and km(g.at(n), at) > 5]
-    today, spots = Land(g).site(at, others)
+    today, spots = Land(g).site(at, other_towns(g, at, name))
     print(f"{name or 'The point'}, {coord(at)}: {describe(today)}")
     print(f'The best spots within {AROUND_SITE} km, by the land only:')
     for i, (point, far, has) in enumerate(spots, 1):
