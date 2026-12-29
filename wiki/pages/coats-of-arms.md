@@ -108,6 +108,64 @@ All have the broken sand bar of the kings on top.
 | [Gadolz](gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
 | [Fierpel](fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
 
+## New cities
+
+These cities have no page yet. Their coats have no mark: the broken bar is only for the [old cities of Estevarre](ruins-of-estevarre.md).
+
+### New cities of Tranelle
+
+| Ilena | Bosmez | Focemo | Tettozo |  |  |
+| --- | --- | --- | --- | --- | --- |
+| ![Coat of arms of Ilena](../pictures/08-all-places/ilena.webp) | ![Coat of arms of Bosmez](../pictures/08-all-places/bosmez.webp) | ![Coat of arms of Focemo](../pictures/08-all-places/focemo.webp) | ![Coat of arms of Tettozo](../pictures/08-all-places/tettozo.webp) |  |  |
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| Ilena | Green tree on white | The wood island |
+| Bosmez | Sand [Morvena](morvena.md) on brown | The animal of the [Mere](the-mere.md), over the mud |
+| Focemo | Brown [Lunomb](lunomb.md) on white | Fishing crews follow this animal |
+| Tettozo | Edge of orange flames on black | The burnt woodland near it |
+
+### New cities of Neresol
+
+| Bilarga | Grafolt | Dubraz | Gamner | Valbien | Brabas |
+| --- | --- | --- | --- | --- | --- |
+| ![Coat of arms of Bilarga](../pictures/08-all-places/bilarga.webp) | ![Coat of arms of Grafolt](../pictures/08-all-places/grafolt.webp) | ![Coat of arms of Dubraz](../pictures/08-all-places/dubraz.webp) | ![Coat of arms of Gamner](../pictures/08-all-places/gamner.webp) | ![Coat of arms of Valbien](../pictures/08-all-places/valbien.webp) | ![Coat of arms of Brabas](../pictures/08-all-places/brabas.webp) |
+| **Fongiar** | **Quebar** |  |  |  |  |
+| ![Coat of arms of Fongiar](../pictures/08-all-places/fongiar.webp) | ![Coat of arms of Quebar](../pictures/08-all-places/quebar.webp) |  |  |  |  |
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| Bilarga | Orange rising sun on dark blue | The wide flat plain |
+| Grafolt | Sand and green arcs | The river bends around it |
+| Dubraz | White wedge on red | Two arms of water meet |
+| Gamner | Sand and black checks | Fields on black ground |
+| Valbien | Sand [Sparvin](sparvin.md) on wine red | Grass and steppe around the valley |
+| Brabas | Green over brown | Meadow over wet ground |
+| Fongiar | Sky blue drop on sand | The clear spring |
+| Quebar | Orange and black halves | Two equal waters |
+
+### New cities of Varagne
+
+| Fopesco | Tergrassa | Bolag | Posasso | Piangra | Gudopi |
+| --- | --- | --- | --- | --- | --- |
+| ![Coat of arms of Fopesco](../pictures/08-all-places/fopesco.webp) | ![Coat of arms of Tergrassa](../pictures/08-all-places/tergrassa.webp) | ![Coat of arms of Bolag](../pictures/08-all-places/bolag.webp) | ![Coat of arms of Posasso](../pictures/08-all-places/posasso.webp) | ![Coat of arms of Piangra](../pictures/08-all-places/piangra.webp) | ![Coat of arms of Gudopi](../pictures/08-all-places/gudopi.webp) |
+| **Vallun** | **Borsera** | **Coteode** | **Mepersa** | **Semias** |  |
+| ![Coat of arms of Vallun](../pictures/08-all-places/vallun.webp) | ![Coat of arms of Borsera](../pictures/08-all-places/borsera.webp) | ![Coat of arms of Coteode](../pictures/08-all-places/coteode.webp) | ![Coat of arms of Mepersa](../pictures/08-all-places/mepersa.webp) | ![Coat of arms of Semias](../pictures/08-all-places/semias.webp) |  |
+
+| Owner | Coat | Reason |
+| --- | --- | --- |
+| Fopesco | Silver grey fish scales on purple | The fishing mouth |
+| Tergrassa | Sand leaf on brown | The fat soil |
+| Bolag | White key on sky blue | It holds the mouth of the lake |
+| Posasso | Silver grey wall edge under brown | The stone gate in the old rock |
+| Piangra | Sand branch on purple | The fat plain |
+| Gudopi | Sand and red stripes across | The double ford |
+| Vallun | Silver grey upright band on green | The long valley |
+| Borsera | Dark blue and white halves | The colors of [Solvano](solvano.md) |
+| Coteode | Dark blue ear of grain on white | Grain for Solvano, in its colors |
+| Mepersa | Sand and dark blue waves | The river in the mud |
+| Semias | Dark blue ring of thorns on sand | The sour sowing |
+
 ## Knight orders
 
 Only the orders have a helmet and a crest above the shield.
