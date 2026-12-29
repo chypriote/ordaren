@@ -1,10 +1,10 @@
 # Ordaren
 
-This repository is a fantasy world, written in Markdown, and the source of truth for it. [README.md](README.md) says what each folder is and who may read it. Nico owns the world and decides what is true in it.
+This repository contains the Ordaren world. The implemented world in code is the source of truth; the wiki describes it. [README.md](README.md) says what each folder is and who may read it. Nico owns the world and decides what is true in it.
 
 ## Before you write
 
-- **Anything about the world:** read [Nico's working rules](wiki/pages/working-rules-with-nico.md) and the [status marks](wiki/pages/status-marks.md). Then read the page of your subject and every page that links to it.
+- **Anything about the world:** read [Nico's working rules](wiki/pages/working-rules-with-nico.md) and the [status marks](wiki/pages/status-marks.md). Then read the page of your subject and every page that links to it. When wiki text conflicts with world code, follow the code and correct the wiki. When a wiki fact has no matching world code, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world.
 - **A new idea:** check the [rejected ideas](wiki/pages/rejected-by-nico-do-not-propose-again.md) and the [open points](wiki/pages/open-points.md). Mark it `(proposal)` until Nico accepts it.
 - **A name:** follow the [rules for names](wiki/pages/rules-for-names.md), and search the wiki for names that sound close to it.
 - **The compendium:** follow "How to write for the compendium" in [README.md](README.md).
@@ -12,7 +12,7 @@ This repository is a fantasy world, written in Markdown, and the source of truth
 
 ## When a fact changes
 
-1. Change its page in `wiki/`, then every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
+1. Change the world code first. Then change the page in `wiki/` and every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
 2. Change the compendium if an ordinary person there would notice.
 3. Tell Nico if the globe or the parchment map now shows something else.
 4. Check that every link and picture in the changed files leads to a file, and every `#part` to a heading. Run `python site/build.py` to see that the wiki still becomes a website.

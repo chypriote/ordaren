@@ -9,7 +9,7 @@ aliases: ["Files"]
 
 [Chapter 19: Sources, files and pictures](../chapters/19-sources-files-and-pictures.md)
 
-GitHub is the source of truth: [this wiki](../README.md), the compendium for players, the globe (`globe/`) and the parchment map (`maps/`). The table shows the older sources, which are not on GitHub. All its paths start at `/mnt/project-files/`.
+The code in GitHub is the source of truth for the implemented world. The repository also holds [this wiki](../README.md), the compendium for players, the globe (`globe/`) and the parchment map (`maps/`). The table shows the older sources, which are not on GitHub. All its paths start at `/mnt/project-files/`.
 
 | Path | What it holds |
 | --- | --- |

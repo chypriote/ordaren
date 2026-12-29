@@ -1,6 +1,6 @@
 # The wiki of Ordaren, for the DM
 
-This folder is the source of truth. It holds every decided fact about the world, with all its secrets, so it is not for players. State: 27 December 2026.
+This folder describes the world, with all its secrets, so it is not for players. The implemented world in code is the source of truth. When this wiki and the code disagree, follow the code and correct this description. Ask Nico before treating a fact found only here as approved for implementation or change. State: 27 December 2026.
 
 It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordaren/wiki/, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
 

@@ -4,7 +4,7 @@
 
 These lists hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
 
-How the world changes after this day stands outside the wiki, in the folder [`world/`](https://github.com/chypriote/ordaren/tree/main/world): the rules, the kinds of events, and the rates of births, deaths, harvests and losses in war.
+The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) defines how the living world changes after this day: its rules, kinds of events, and rates of births, deaths, harvests and losses in war. The wiki describes the world. The code remains authoritative when they disagree.
 
 ## Lists
 

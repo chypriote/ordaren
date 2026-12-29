@@ -2,7 +2,7 @@
 
 The living world of Ordaren will be a small 3D world in the browser that changes by itself from the first day, in the year 1,041. This folder holds what makes it change. The page with the 3D world is not built yet. [The plan](https://github.com/chypriote/ordaren/issues/18) says what the world will look like and in which order it gets built.
 
-**The [wiki](../wiki/README.md) says what is true on the first day. This folder says how the world changes after that.** So no event that happens in the living world goes into the wiki.
+**This folder and its code define how the living world works. The [wiki](../wiki/README.md) describes the world, including its first day.** When the wiki and the code disagree, the code is authoritative and the wiki must be corrected. Ask Nico before treating a fact found only in the wiki as approved for implementation or change. Events that happen in the living world still do not go into the wiki; it describes the world and its rules, not its later history.
 
 | File | What it holds |
 | --- | --- |
@@ -150,15 +150,15 @@ A battle goes on hour by hour, until one side loses its courage and runs. Seven 
 
 | It says | It goes |
 | --- | --- |
-| What is true today, or what happened before today | Into the wiki |
+| A description of what the implemented world is like today, or what happened before today | Into the wiki, after checking it against the code |
 | What can happen, how often, or why | Into this folder, as a rule with a script and a test |
-| How the ground, the magic or the huge beasts work | Into the wiki, because no event can change it. The rules here only use it |
+| A description of how the ground, magic or huge beasts work | Into the wiki, after checking the implemented world; ask Nico before adding a wiki-only fact to the world code |
 
 ## Time and the page
 
 - One year takes 8.4 hours of our time, and a century about 5 weeks. The world goes on when nobody watches.
 - **A trial comes first,** to see what is boring and what comes too often. Its events are thrown away. The real history begins when Nico says so, and Nico chooses the seed, the start number that all chance comes from.
-- **When the wiki changes:** what no event can change follows the wiki from then on. Everything else in the wiki counts only for the first day, at the next new start.
+- **When the wiki changes:** the code remains authoritative. Update the world code only after Nico confirms a wiki-only fact or approves a change. Use the wiki to describe the approved world; it does not change the world by itself.
 - **When a rule or a rate changes,** it counts from the next half year that is not written yet. A half year is saved only when it is complete. The past stays as it happened.
 - **The saved event holds more than the line of the chronicle:** the exact numbers, the place, the time, the road, who takes part, and which events led to it.
 - **The world keeps for each person** the name, people, birth, parents, marriage, children, seat, home, faith, stats, hates, promises and known secrets. It keeps no looks. Nico can add any person whom you see from near.
