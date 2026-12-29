@@ -1,4 +1,6 @@
 // Says how a harvest goes: the weather of each region, and what the fields give with and without stones.
+// The soil and grain rules are in world/rust/food, which the border rust.mjs loads.
+import { soil, grain } from './rust.mjs';
 
 const REGIONS = ['Tranelle', 'Varagne', 'Neresol', 'Medrenne'];
 // Of 100 harvests in one region, so many are good (20 of 100 more grain), bad (30 of 100 less, in the first 10 years 15) or very bad
@@ -6,11 +8,6 @@ const REGIONS = ['Tranelle', 'Varagne', 'Neresol', 'Medrenne'];
 const [GOOD, BAD, VERY_BAD] = [20, 12, 0.5].map((part) => part / 100);
 // So many villages have the weather of their whole region. The others have a harvest of their own.
 const SAME = 60 / 100;
-// Kg of grain from a hectare in Varagne at each harvest, with enough stones and without. Without them, a village feeds only two thirds
-// of its own people.
-const [WITH, WITHOUT] = [750, 400];
-// The part of the harvest that a war takes, in the villages that it touches.
-const WAR = 25 / 100;
 const CALM_YEARS = 10;
 
 // 1 is a normal harvest. The first 10 years are mild.
@@ -28,9 +25,4 @@ export function weathers(year, luck) {
   return { ...all, of: (region, name) => { const own = luck.at(year, region, name); return region in all ? (own.happens(SAME) ? all[region] : weather(year, own)) : 1; } };
 }
 
-// The part of a normal harvest that tired soil gives. "stones" is the part of its need that it gets.
-export const soil = (stones) => (WITHOUT + (WITH - WITHOUT) * Math.min(1, stones)) / WITH;
-
-// hands: the people of today for each person of the first day. More people break new ground, but slowly.
-// Rule: food 2.
-export const grain = ({ fields, stones = 1, hands = 1, war = false }, sky) => fields * soil(stones) * sky * Math.min(1.12, hands) * (war ? 1 - WAR : 1);
+export { soil, grain };
