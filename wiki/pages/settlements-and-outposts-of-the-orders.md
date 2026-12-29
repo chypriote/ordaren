@@ -20,3 +20,6 @@ aliases: ["Settlements and outposts of the orders"]
 - [Zafred](zafred.md): Guard house of Galbrond
 - [Crovi](crovi.md): Guard house of Tessalorn
 - [Mescor](mescor.md): Guard house of Luctarond
+- [Taglab](taglab.md): Town of Ambrast
+
+These towns belong to an order too, and have no page: Toarte (Luctarond), Coror (Severast), Mufoce (Nagarast), Dendiqui and Casmi (Tessalorn). A town of an order stands at the edge of the danger that its knights guard. Behind it, the road goes on without guards.

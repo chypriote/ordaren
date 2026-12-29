@@ -23,7 +23,7 @@ const VOLCANOES = ['Orshon', 'Zengalz', 'Brascalon'];
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 
 // These two are one road inside the crevices. A caravan that comes there can hire the knights of either order.
-const ONE_ROAD = { 'Rancasson Donselva Luscet': 'the road in the north', 'Nova Shon Montrem Benarve': 'the road in the north' };
+const ONE_ROAD = { 'Rancasson Donselva Taglab': 'the road in the north', 'Nova Shon Montrem Taglab': 'the road in the north' };
 
 // The parts of the roads that an order guards today. "holds" says which part of the caravans finds the
 // knights of an order at the start, because two orders can stand on one road, and "tolls" what each order asks, as a part of its usual toll. Roads of one group lead to the same markets, so a caravan can choose.
@@ -35,7 +35,7 @@ export function firstRoads() {
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,
     lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0,
   }));
-  return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Campouvre', 'Sarshon Dobeve Campouvre'], from: 'Rocaud', to: 'Campouvre', group: 'crevices', holds: { Luctarond: 1 }, tolls: {} }];
+  return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Toarte', 'Sarshon Dobeve Toarte'], from: 'Rocaud', to: 'Toarte', group: 'crevices', holds: { Luctarond: 1 }, tolls: {} }];
 }
 
 // Where a ruler put soldiers, the road is not empty, but no order gets the toll.

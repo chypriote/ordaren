@@ -209,6 +209,14 @@ Version 45 (2026-12-29): more roads through the crevices. Run `python3 v45.py` o
 - New roads go from Falsariva, from Secorshon and from Rocaud to Mescor, from Dobeve to Rocaud, from Trepass and Cambarca to Coror, from Salcassen to Mufoce, and from Luscet to Oraude. The rope path from Rocaud to Salpian starts at Mescor now.
 - Where a new road starts beside an old one, it uses the same points until the two part.
 
+Version 46 (2026-12-29): towns and crossroads come together. Run `python3 v46.py` once on the files of version 45. It takes about a minute.
+
+- A crossroad up to 100 km by road from a town goes together with it, or up to 115 km when four roads meet there. A plain town moves to the spot near the crossroad where it has the same kind of water. Cities, strongholds, towns with a page of their own, and Maresto stay, and the roads come to them.
+- The crossroad stays when the roads would run side by side for more than 25 km, or when three roads already meet in the town and the crossroad is more than 45 km away.
+- 106 places move. About 200 crossroads without a town are left. In version 45 there were 386.
+- The part of a road that an order guards ends at a town of an order, at the edge of the danger. Behind it, the same road goes on without an order. The new town Taglab stands where Rancasson and Nova Shon part. Toarte, Coror, Mufoce, Dendiqui and Casmi are towns of the orders now.
+- The guard house where Sarshon and Pashon Shon met, and the outpost at 21.3° N, 74.6° W, go away.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.

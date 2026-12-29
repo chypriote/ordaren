@@ -20,28 +20,28 @@ At the end of the hot afternoon, everybody lies down in the shade. In the evenin
 
 ## Through the crevices
 
-You hire the knights of one order at the start, and they walk with you to the other side. You pay only them. Each order has its own price, so ask at more than one gate.
+You hire the knights of one order at the start, and they walk with you to the other side. You pay only them. They leave you in the first town behind the crevices. From there, you walk on without them. Each order has its own price, so ask at more than one gate.
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern. Nova Shon joins it on the way |
-| Nova Shon | [Montrem](tessalorn.md#montrem) to Benarve or [Salpian](belisond.md#salpian) | In the crevices, it is one road with Rancasson |
-| Secorshon | [Torlamp](belisond.md#torlamp) to [Salpian](belisond.md#salpian) and Benarve | The shortest road. Ropes, bridges and bandits |
+| Rancasson | [Donselva](ambrast.md#donselva) to [Taglab](ambrast.md#taglab), then without knights to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern. Nova Shon joins it on the way |
+| Nova Shon | [Montrem](tessalorn.md#montrem) to Taglab, then without knights to Benarve. An arm goes to [Salpian](belisond.md#salpian) | In the crevices, it is one road with Rancasson |
+| Secorshon | [Torlamp](belisond.md#torlamp) to [Salpian](belisond.md#salpian), then without knights to Benarve | The shortest road. Ropes, bridges and bandits |
 | Ladrashon | From the middle of Secorshon up to [Falsariva](luctarond.md#falsariva) | Less to climb with a heavy load |
-| Pashon Shon | Falsariva past [Rocaud](luctarond.md#rocaud) to [Campouvre](varagne.md#campouvre) | A warm bed in the middle. The name says that you pay |
-| Sarshon | [Dobeve](galbrond.md#dobeve) to [Cambarca](galbrond.md#cambarca) and Campouvre | The longest road, partly on a raft |
+| Pashon Shon | Falsariva past [Rocaud](luctarond.md#rocaud) to [Toarte](luctarond.md#toarte), then without knights to [Campouvre](varagne.md#campouvre) | A warm bed in the middle. The name says that you pay |
+| Sarshon | [Dobeve](galbrond.md#dobeve) past [Cambarca](galbrond.md#cambarca) to Toarte, then without knights to Campouvre | The longest road, partly on a raft |
 | Ducashon | [Trepass](severast.md#trepass) or [Nocant](severast.md#nocant) to [Catrovie](severast.md#catrovie) | Busy. Two loads fit side by side |
 | Vasolson | [Passavent](quintavorn.md#passavent) to Catrovie | Safe and empty |
 | Salcassen | [Soffisal](nagarast.md#soffisal) to Catrovie or Mufoce | Dangerous. Few wells and no inns |
 
-Some roads have no name yet. From Falsariva and from Rocaud, you can go to the guard house Mescor on the west edge. From Dobeve, a road goes straight to Rocaud. From Trepass and from Cambarca, one goes to the town Coror. They are shorter than the old roads, but nobody built an inn there. Carry all your food.
+Some roads have no name yet. From Falsariva and from Rocaud, you can go to the guard house Mescor on the west edge. From Dobeve, a road goes straight to Rocaud. From Trepass and from Cambarca, one goes to Coror, a town of [Severast](severast.md) on the west edge. They are shorter than the old roads, but nobody built an inn there. Carry all your food.
 
 ## At the volcanoes
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Zengalz | Bandur by Dendiqui to Casmi, or north to [Mondorm](tessalorn.md#mondorm) | Earthquakes, ash and repairs. Wait in Dendiqui until the pass is open |
-| Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. Rest at [Zafred](galbrond.md#zafred) before the lava. The toll is low, but there is no inn on the pass |
+| Zengalz | Bandur by Dendiqui to Casmi, or north to [Mondorm](tessalorn.md#mondorm). The knights start at Dendiqui | Earthquakes, ash and repairs. Wait in Dendiqui until the pass is open |
+| Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. Rest at [Zafred](galbrond.md#zafred) before the lava. The knights start there. The toll is low, but there is no inn on the pass |
 | Orshon | [Colsass](luctarond.md#colsass) to [Lacaten](luctarond.md#lacaten) | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 
 ## The other roads

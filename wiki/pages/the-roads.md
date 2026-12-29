@@ -21,30 +21,30 @@ aliases: ["The roads"]
 
 | Road | First words and meaning | Guarded part | Length | Guards it today | Key |
 | --- | --- | --- | --- | --- | --- |
-| Rancasson | “Rami calsone”, then Ramcalson: road of the branches, along the great forest | [Donselva](donselva.md) to [Luscet](luscet.md) | 2,360 km | [Ambrast](ambrast.md) and Tessalorn together | `Virshon` |
-| Nova Shon | “Nova shon”: new road. The youngest one | [Montrem](montrem.md) to [Benarve](benarve.md), with an arm to Salpian | 2,190 km, and the arm 960 km | [Tessalorn](tessalorn.md) and Ambrast together | `Nershon` |
-| Secorshon | “Sette corde calsone”, then Secorcalson: road of seven ropes, the first bridges | [Torlamp](torlamp.md) to [Salpian](salpian.md) and Benarve | 1,490 km | [Belisond](belisond.md) | `Lumshon` |
-| Pashon Shon | “Paga calsone”, then Pagashon and Pashon: pay road. The word is in it two times | [Falsariva](falsariva.md) to [Rocaud](rocaud.md) and [Campouvre](campouvre.md) | 2,690 km | [Luctarond](luctarond.md) | `Marshon` |
+| Rancasson | “Rami calsone”, then Ramcalson: road of the branches, along the great forest | [Donselva](donselva.md) to [Taglab](taglab.md). It goes on to [Luscet](luscet.md) | 1,760 km, and 600 km to Luscet | [Ambrast](ambrast.md) and Tessalorn together | `Virshon` |
+| Nova Shon | “Nova shon”: new road. The youngest one | [Montrem](montrem.md) to Taglab, with an arm to Salpian. It goes on to [Benarve](benarve.md) | 1,780 km, and 240 km to Benarve. The arm has 960 km | [Tessalorn](tessalorn.md) and Ambrast together | `Nershon` |
+| Secorshon | “Sette corde calsone”, then Secorcalson: road of seven ropes, the first bridges | [Torlamp](torlamp.md) to [Salpian](salpian.md). It goes on to Benarve | 1,190 km, and 300 km to Benarve | [Belisond](belisond.md) | `Lumshon` |
+| Pashon Shon | “Paga calsone”, then Pagashon and Pashon: pay road. The word is in it two times | [Falsariva](falsariva.md) by [Rocaud](rocaud.md) to Toarte. It goes on to [Campouvre](campouvre.md) | 1,120 km, and 1,530 km to Campouvre | [Luctarond](luctarond.md) | `Marshon` |
 | Ladrashon | “Ladra calsone”, then Ladracalson: thief road. People in Torlamp say that it steals their caravans | Leaves Secorshon after 840 km from Salpian, and goes up to Falsariva, which stands 1,300 m lower than Torlamp | 460 km | Luctarond | `Ladrashon` |
-| Sarshon | “Sarn calsone”, then Sarncalson: road of the river Sarn | [Dobeve](dobeve.md) to [Cambarca](cambarca.md) and Campouvre | 3,030 km | [Galbrond](galbrond.md) | `Pelshon` |
-| Ducashon | “Due carri calsone”, then Ducarcalson and Ducarshon: road of two carts, side by side | [Trepass](trepass.md) and [Nocant](nocant.md) to [Catrovie](catrovie.md), two ways | 2,040 km from Trepass, 1,750 km from Nocant | [Severast](severast.md) | `Fonshon` |
-| Vasolson | “Va solo calsone”, then Vasolshon: go-alone road, because it is safe | [Passavent](passavent.md) to Catrovie | 1,790 km | [Quintavorn](quintavorn.md) | `Fershon` |
-| Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie, with an arm to the town Mufoce | 1,960 km, and the arm 520 km | [Nagarast](nagarast.md) | `Salshon` |
+| Sarshon | “Sarn calsone”, then Sarncalson: road of the river Sarn | [Dobeve](dobeve.md) by [Cambarca](cambarca.md) to Toarte. It goes on to Campouvre | 1,490 km, and 1,530 km to Campouvre | [Galbrond](galbrond.md) | `Pelshon` |
+| Ducashon | “Due carri calsone”, then Ducarcalson and Ducarshon: road of two carts, side by side | [Trepass](trepass.md) and [Nocant](nocant.md) to [Catrovie](catrovie.md), two ways | 1,640 km from Trepass, 1,360 km from Nocant | [Severast](severast.md) | `Fonshon` |
+| Vasolson | “Va solo calsone”, then Vasolshon: go-alone road, because it is safe | [Passavent](passavent.md) to Catrovie | 1,410 km | [Quintavorn](quintavorn.md) | `Fershon` |
+| Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie, with an arm to the town Mufoce | 1,570 km, and the arm 490 km | [Nagarast](nagarast.md) | `Salshon` |
 | Lorcal Shon | “L’orlo calsone”, then Lorlcalson and Lorcal: road on the edge. People forgot that -cal is already “road” | Nobody guards it. It is not a road, but small paths that join all strongholds, from north to south | 4,300 km | No order | `Vorshon` |
 | Orshon | “Orzo calsone”, then Orzcalson: barley road. The name stays | [Colsass](colsass.md) to [Lacaten](lacaten.md), over the young lava | 1,020 km | Luctarond | `Orshon` |
-| Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to Dendiqui and over the volcanoes to Casmi, with earthquakes and eruptions. An arm goes from Dendiqui to [Mondorm](mondorm.md) | 1,710 km, and the arm 880 km | Tessalorn | `Cinshon` |
-| Brascalon | “Brace calsone”, then Brascalson: road of embers, on hot ground | [Zommar](zommar.md) to [Picendre](picendre.md), over the lava and the volcanoes | 2,110 km | Galbrond | `Brashon` |
-| Grancausse | “Gran calsone”, then Grancauson: great road, in the accent of the west | Nobody guards it. The old road of the kings: Benarve, [Maigel](maigel.md), [Vauquet](vauquet.md), [Solvano](solvano.md) | 5,630 km | No order | `Granshon` |
-| Cornacau | “Corona calsone”, then Coronacalson: road of the crown, because Estevar had [Campouvre](campouvre.md) built larger for his army | Nobody guards it. Benarve, Campouvre, Catrovie | 2,740 km | No order | |
-| Nevegal | “Neve calsone”, then Nevecalson: snow road, up to the high pass | No order guards it. Solvano, [Borsera and Basboca](#the-lake-road), [Cadorle](cadorle.md) | 4,350 km | No order | |
-| Mandrason | “Mandria calsone”, then Mandracalson: road of the herds | Nobody guards it. Cadorle, [Bevvig](bevvig.md), [Bandur](bandur.md) | 5,400 km | No order | |
-| Farnalzon | “Farina calsone”, then Farnagalzon: road of the flour | Nobody guards it. Bandur, [Galzot](galzot.md), [Zommar](zommar.md), [Vannot](vannot.md) | 3,760 km | No order | |
-| Bianzon | “Bianca calsone”, then Biancalzon: white road, because of the salt at [Gadolz](gadolz.md) | Nobody guards it. Gadolz, [Ruvalda](ruvalda.md), Zommar | 4,010 km | No order | |
-| Ogalson | “Oca calsone”, then Ocagalson: road of the geese, along the rivers and the long lakes | Nobody guards it. [Girest](girest.md), [Mezzau](mezzau.md), Ruvalda, with an arm from Mezzau to Galzot | 3,230 km, and the arm 770 km | No order | |
+| Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | Dendiqui over the volcanoes to Casmi, with earthquakes and eruptions. An arm goes from Dendiqui to [Mondorm](mondorm.md). The road starts at [Bandur](bandur.md) | 580 km, and the arm 880 km. From Bandur to Dendiqui 1,240 km | Tessalorn | `Cinshon` |
+| Brascalon | “Brace calsone”, then Brascalson: road of embers, on hot ground | [Zafred](zafred.md) to [Picendre](picendre.md), over the lava and the volcanoes. The road starts at [Zommar](zommar.md) | 1,250 km. From Zommar to Zafred 860 km | Galbrond | `Brashon` |
+| Grancausse | “Gran calsone”, then Grancauson: great road, in the accent of the west | Nobody guards it. The old road of the kings: Benarve, [Maigel](maigel.md), [Vauquet](vauquet.md), [Solvano](solvano.md) | 5,700 km | No order | `Granshon` |
+| Cornacau | “Corona calsone”, then Coronacalson: road of the crown, because Estevar had [Campouvre](campouvre.md) built larger for his army | Nobody guards it. Benarve, Campouvre, Catrovie | 3,140 km | No order | |
+| Nevegal | “Neve calsone”, then Nevecalson: snow road, up to the high pass | No order guards it. Solvano, [Borsera and Basboca](#the-lake-road), [Cadorle](cadorle.md) | 4,400 km | No order | |
+| Mandrason | “Mandria calsone”, then Mandracalson: road of the herds | Nobody guards it. Cadorle, [Bevvig](bevvig.md), [Bandur](bandur.md) | 5,550 km | No order | |
+| Farnalzon | “Farina calsone”, then Farnagalzon: road of the flour | Nobody guards it. Bandur, [Galzot](galzot.md), [Zommar](zommar.md), [Vannot](vannot.md) | 3,780 km | No order | |
+| Bianzon | “Bianca calsone”, then Biancalzon: white road, because of the salt at [Gadolz](gadolz.md) | Nobody guards it. Gadolz, [Ruvalda](ruvalda.md), Zommar | 4,000 km | No order | |
+| Ogalson | “Oca calsone”, then Ocagalson: road of the geese, along the rivers and the long lakes | Nobody guards it. [Girest](girest.md), [Mezzau](mezzau.md), Ruvalda, with an arm from Mezzau to Galzot | 3,280 km, and the arm 770 km | No order | |
 
-A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
+A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part. This part ends at a town or a stronghold of an order, at the edge of the danger. Behind it, the road goes on without guards. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
-**One road in the north.** Rancasson and Nova Shon meet inside the crevices, at 50.9° W, 27.9° N, 360 km from Donselva and 380 km from Montrem. From there they are one road to Crovi and [Seccaca](names-of-new-places.md), 1,510 km. After 590 km of it, at 61.6° W, 27.7° N, an arm of Nova Shon turns south to Salpian. [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md) both guard all of this. A caravan from Donselva or Luscet most often hires Ambrast, and one from Montrem or Benarve hires Tessalorn. It can also take the cheaper one.
+**One road in the north.** Rancasson and Nova Shon meet inside the crevices, at 50.9° W, 27.9° N, 360 km from Donselva and 380 km from Montrem. From there they are one road by [Crovi](crovi.md) to [Taglab](taglab.md), 1,400 km. After 590 km of it, at 61.6° W, 27.7° N, an arm of Nova Shon turns south to Salpian. [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md) both guard all of this. At Taglab, at the west edge, the two roads part, and the guarded part ends. Rancasson goes by [Seccaca](names-of-new-places.md) to Luscet, and Nova Shon goes to Benarve. A caravan from Donselva or Luscet most often hires Ambrast, and one from Montrem or Benarve hires Tessalorn. It can also take the cheaper one.
 
 **Roads through the crevices without a name.** An order guards each of them, as it guards its other roads. They have no inns and no outposts yet, so a caravan must carry all its food.
 
@@ -52,10 +52,10 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 | --- | --- | --- | --- |
 | [Falsariva](falsariva.md) to [Mescor](mescor.md) | 1,220 km | [Luctarond](luctarond.md) | It is 730 km shorter than the old way. It leaves Ladrashon near Falsariva |
 | Secorshon to the road from Falsariva to Mescor | 260 km | Luctarond | Carts from [Torlamp](torlamp.md) come to Mescor this way |
-| [Rocaud](rocaud.md) to Mescor | 640 km | Luctarond | Carts from Pashon Shon and from Dobeve go straight to the west |
-| [Dobeve](dobeve.md) to Rocaud | 970 km | [Galbrond](galbrond.md) | It is 230 km shorter than the way by Sarshon and Pashon Shon |
-| [Trepass](trepass.md) to the town Coror | 1,550 km | [Severast](severast.md) | It goes through the middle, between Sarshon and Ducashon, where no road was |
-| [Cambarca](cambarca.md) to Coror | 1,250 km | Severast | It meets the road from Trepass after 280 km |
+| [Rocaud](rocaud.md) to Mescor | 690 km | Luctarond | Carts from Pashon Shon and from Dobeve go straight to the west |
+| [Dobeve](dobeve.md) to Rocaud | 900 km | [Galbrond](galbrond.md) | By Rocaud, the way to Toarte is 150 km shorter than on Sarshon |
+| [Trepass](trepass.md) to the town Coror | 1,390 km | [Severast](severast.md) | It goes through the middle, between Sarshon and Ducashon, where no road was |
+| [Cambarca](cambarca.md) to Coror | 1,070 km | Severast | It meets the road from Trepass after 280 km |
 
 **Who gets the toll.** A caravan hires the knights of one order where it starts. They walk with it to the other side, and it pays only them. So the orders want more [guard houses](special-buildings.md) and more of each road:
 
@@ -64,11 +64,11 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - A clever leader knows better which toll brings the most coins, and an ambitious one wants it sooner. [Severast](severast.md) and Luctarond ask much, and Tessalorn asks little.
 - Most often, two knights fight a duel for a guard house. Only orders that hate each other send more people.
 
-**The contested guard house.** Sarshon and Pashon Shon meet at the west edge of the crevices, 61.9° W, 4.4° S. From there they are one road to Campouvre, 1,550 km. A guard house stands at the meeting, and its guards take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today.
+**The contested town.** Sarshon and Pashon Shon meet in the town Toarte, at the west edge of the crevices, 62.0° W, 4.4° S. From there they are one road to Campouvre, 1,530 km. The guards of the town take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today.
 
-**The west ends.** The orders also have guard houses where the roads end, to protect the grain caravans and to take the toll. Ambrast has one at Luscet, Tessalorn and Belisond at Benarve, Luctarond and Galbrond at Campouvre, and Quintavorn and Nagarast at Catrovie. Belisond and Severast are rich, so they also built Salpian and Catrovie. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
+**The west ends.** Each guarded road ends at a town of an order at the west edge of the crevices, where the danger stops. The knights take the toll there, and the caravans rest. Ambrast has [Taglab](taglab.md), Belisond has [Salpian](salpian.md), Luctarond has [Mescor](mescor.md) and Toarte, Severast has Coror and Catrovie, and Nagarast has Mufoce. Tessalorn, Galbrond and Quintavorn have no town here, so their caravans rest in the town of another order and pay for the beds. The orders also have guard houses in the farm cities, to find caravans to protect: Ambrast at Luscet, Tessalorn and Belisond at Benarve, and Luctarond and Galbrond at Campouvre. No order has a stronghold in the farm valleys. The farm cities do not permit it, and they can close their markets, because the orders must buy their grain there.
 
-**On the lava roads.** [Galbrond](galbrond.md) has a guard house at [Ameza](names-of-new-places.md#places-that-have-no-page-yet) on Brascalon, and [Luctarond](luctarond.md) one at [Buegiaro](names-of-new-places.md#places-that-have-no-page-yet) on Orshon.
+**At the volcanoes.** The guarded parts end at [Zafred](zafred.md) on Brascalon, at [Colsass](colsass.md) on Orshon, and at Dendiqui and Casmi on Zengalz. [Galbrond](galbrond.md) has a guard house at [Ameza](names-of-new-places.md#places-that-have-no-page-yet) on Brascalon, and [Luctarond](luctarond.md) one at [Buegiaro](names-of-new-places.md#places-that-have-no-page-yet) on Orshon.
 
 **The line of a road.** A road follows a river where it can, because people and carts need water, and the villages there sell food. It stays on the dry ground beside the wet banks, so it turns with the river. It is straight only where the first watch built it from stone, or where there is no water and nothing to buy. From each village, people walk straight to the road, and neighbours share the same path. Where nobody lives, the road follows the land: along the foot of a mountain, down a valley, or along the edge of a forest.
 
@@ -80,17 +80,17 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **East of the strongholds.** The land between the crevices and the Mere is safer than the crevices, so no order guards the roads there. Caravans hire fighters.
 
-- Rancasson goes from Donselva along the edge of the great forest to Bivigra, 810 km. At the town Mesalce, 360 km farther, Nova Shon and Secorshon come to it. From there all three are one road by Dalun to the bridge of [Foscar](foscar.md), 800 km. Nova Shon has 700 km from Montrem to Mesalce, and Secorshon 880 km from Torlamp.
-- A road without a name goes from Foscar over Betulve to [Vassarn](vassarn.md), 650 km. It is not the shortest way to the Mere, but it has water and food.
+- Rancasson goes from Donselva along the edge of the great forest to Bivigra, 870 km. At the town Mesalce, 360 km farther, Nova Shon and Secorshon come to it. From there all three are one road by Dalun to the bridge of [Foscar](foscar.md), 820 km. Nova Shon has 700 km from Montrem to Mesalce, and Secorshon 880 km from Torlamp.
+- A road without a name goes from Foscar over Betulve to [Vassarn](vassarn.md), 660 km. It is not the shortest way to the Mere, but it has water and food.
 - The river Sarn is a water way from Vassarn to Foscar, 890 km. Boats go down in about 15 days. People pull them back up from the bank, and this takes twice as long.
 - Pashon Shon goes from Falsariva to Foscar, 1,480 km. It stays north of the Sarn until it meets Sarshon.
 - Sarshon goes from Dobeve to Foscar, 1,250 km. It crosses the Sarn on a wooden bridge, 360 km from Dobeve, and meets Pashon Shon 30 km farther. From there they are one road by Poteod, 860 km.
 - Ducashon goes from Trepass, 830 km, and from Nocant, 630 km, to Valmor. Then it goes over Picavo and the crater rim to [Tendelo](tendelo.md) at the Mere, 1,200 km from Valmor. Two long ridges stand west of Valmor. An old river cut a valley through both of them, and then the ground rose and the river turned away. The floor of the valley is dry and flat, so all three roads from the west go through it.
-- The river Brunn works like a road for [Caldrun](caldrun.md). People dug it wider and deeper for 300 km, and boats go up and down every day. From Caldrun, Brascalon goes up beside it for 230 km, and then turns east to [Coflens](coflens.md), 1,720 km in all. From there it goes on to Picendre, 1,000 km.
+- The river Brunn works like a road for [Caldrun](caldrun.md). People dug it wider and deeper for 300 km, and boats go up and down every day. From Caldrun, Brascalon goes up beside it for 230 km, and then turns east to [Coflens](coflens.md), 1,770 km in all. From there it goes on to Picendre, 1,000 km.
 - The river Lorn is a water way from [Lirost](lirost.md) past Coflens to its mouth at [Piassut](piassut.md). The lakes at its start fill it all year, and it falls slowly. From Lirost to Coflens it is 2,210 km: boats and rafts go down in about 37 days. From there to Piassut it is 840 km, about 14 days. People pull the empty boats back up from the bank, and this takes twice as long.
-- From Foscar, Secorshon goes on to the mines of [Rialta](rialta.md), 720 km. Charcoal and grain go there, and ore comes back. Then it goes beside the river to [Malfan](malfan.md), 190 km, and along the dry ground behind the mud of the shore to [Selmarc](selmarc.md), 370 km. So from Foscar to Selmarc it is 1,280 km.
+- From Foscar, Secorshon goes on to the mines of [Rialta](rialta.md), 720 km. Charcoal and grain go there, and ore comes back. Then it goes beside the river to [Malfan](malfan.md), 190 km, and along the dry ground behind the mud of the shore to [Selmarc](selmarc.md), 380 km. So from Foscar to Selmarc it is 1,290 km.
 - A second way goes north of it, by a road without a name. It goes from Foscar to the gap of [Vosperse](vosperse.md), 1,140 km, and down to [Bomola](bomola.md) at the Mere, 190 km. The wooden road goes on to Selmarc, 1,530 km in all. It is longer, but no ore carts fill it.
-- Vasolson goes from Passavent by Nocant and the same dry valley to Valmor, 1,040 km, and on to Ferrun, 820 km. From there it goes south of the old low range to [Bonripos](bonripos.md), 1,000 km, and then by the towns Riccacen, Mesper and Molver to [Narmay](narmay.md), 1,400 km. From Narmay, a last part goes on to [Ovarim](ovarim.md), 1,080 km.
+- Vasolson goes from Passavent by Nocant and the same dry valley to Valmor, 1,020 km, and on to Ferrun, 820 km. From there it goes south of the old low range to [Bonripos](bonripos.md), 1,000 km, and then by the towns Riccacen, Mesper and Molver to [Narmay](narmay.md), 1,400 km. From Narmay, a last part goes on to [Ovarim](ovarim.md), 1,080 km.
 - A road without a name goes from Bonripos over the old low range to [Ulonda](ulonda.md) at the Mere, 460 km. It crosses a low pass, 1,080 m high, near the monastery of [Mescena](temples-and-monasteries.md#molpane). Grain goes down to the rafts, and fish and metal come back.
 
 **The two paved roads.** West of the guard house of [Colsass](colsass.md), Orshon is made of stone for 336 km, with bridges over the deep cracks of the young lava. The [first watch](the-beasts.md#five-orders-keep-the-watch) built it, to reach the volcanoes fast. All heavy carts of grain use it, so the toll is high. Orshon starts at the wells of [Vannot](vannot.md), 260 km of dry grass east of Colsass. No order guards that part.
@@ -99,15 +99,15 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 
 **The great roads.** Seven great roads join the farm cities. No order guards them. In old times, people called all of them Grancausse. When towns grew along the way, each part got a name of its own, from the things that people saw or carried there. The name Grancausse stayed on the oldest part.
 
-- **Grancausse** goes from Benarve to Vauquet, 2,140 km, and from there to Solvano, 3,490 km. On the old shield, fighters of [Permol](permol.md) live in the ruin [Vensenc](vensenc.md), three days north of the road. They come down and take a toll.
-- **Cornacau** goes from Benarve to Campouvre, 1,750 km, and to Catrovie, 990 km.
+- **Grancausse** goes from Benarve to Vauquet, 2,140 km, and from there to Solvano, 3,560 km. On the old shield, fighters of [Permol](permol.md) live in the ruin [Vensenc](vensenc.md), three days north of the road. They come down and take a toll.
+- **Cornacau** goes from Benarve to Campouvre, 1,750 km, and to Catrovie, 1,390 km.
 - **Nevegal** goes from Solvano over [the lake road](#the-lake-road) and around the south of the great lake, and then up to the high pass of Cadorle. It passes [Cantermon](cantermon.md), 45 km away.
-- **Mandrason** goes from Cadorle down to Bevvig, 2,950 km, and on to Bandur, 2,450 km. It passes 50 km south of [Girest](girest.md), and a side road goes to its stone bridge. From Girest to Bandur it is 1,750 km.
-- **Farnalzon** goes from Bandur to Galzot, 1,400 km, and to Zommar, 1,380 km. From Zommar, it goes down to Vannot, 980 km.
-- **Bianzon** goes from Gadolz to Ruvalda, 2,310 km, and to Zommar, 1,700 km.
-- **Ogalson** goes from Girest to Mezzau, 1,070 km, and to Ruvalda, 2,160 km. An arm of 770 km goes from Mezzau to Galzot.
+- **Mandrason** goes from Cadorle down to Bevvig, 2,940 km, and on to Bandur, 2,610 km. It passes 50 km south of [Girest](girest.md), and a side road goes to its stone bridge. From Girest to Bandur it is 1,800 km.
+- **Farnalzon** goes from Bandur to Galzot, 1,420 km, and to Zommar, 1,380 km. From Zommar, it goes down to Vannot, 980 km.
+- **Bianzon** goes from Gadolz to Ruvalda, 2,330 km, and to Zommar, 1,660 km.
+- **Ogalson** goes from Girest to Mezzau, 1,070 km, and to Ruvalda, 2,210 km. An arm of 770 km goes from Mezzau to Galzot.
 
-A quiet road goes over the low pass of the far range, past [Attenport](attenport.md) and Murvec, to Gadolz. Nobody guards it, and there is little water at the pass. From Cantermon to Attenport it is 1,730 km, and from there to Gadolz 1,630 km.
+A quiet road goes over the low pass of the far range, past [Attenport](attenport.md) and Murvec, to Gadolz. Nobody guards it, and there is little water at the pass. From Cantermon to Attenport it is 1,780 km, and from there to Gadolz 1,610 km.
 
 ## The lake road
 
@@ -122,23 +122,23 @@ Solvano has another way to the west: its boats go straight over the great lake t
 
 ## Other roads and ways
 
-**The two passes at the volcanoes.** Zengalz parts at the town Dendiqui, beside a small lake. Most carts go west there, over a pass 2,600 m high, and come down to the town Casmi after 580 km. The only house on this way is the stronghold [Teferm](teferm.md), at the top. So caravans wait in Dendiqui until the pass has no ash and no snow. The other arm goes north to the pass of Mondorm, 880 km. No cart road goes on from Mondorm, only a small path. Tessalorn guards both arms. From Casmi, one road goes to the town Biancogu, 460 km through a corner of the great forest. An inn stands where it crosses the small path from Mondorm to Larsolco. The other road goes to [Graddon](graddon.md), 1,010 km, then to [Lirost](lirost.md), 340 km, and to [Caldrun](caldrun.md), 2,090 km. No order guards that part.
+**The two passes at the volcanoes.** Zengalz parts at the town Dendiqui, beside a small lake. Most carts go west there, over a pass 2,600 m high, and come down to the town Casmi after 580 km. The only house on this way is the stronghold [Teferm](teferm.md), at the top. So caravans wait in Dendiqui until the pass has no ash and no snow. The other arm goes north to the pass of Mondorm, 880 km. No cart road goes on from Mondorm, only a small path. Tessalorn guards both arms. From Casmi, one road goes to the town Biancogu, 480 km through a corner of the great forest. An inn stands where it crosses the small path from Mondorm to Larsolco. The other road goes to [Graddon](graddon.md), 1,010 km, then to [Lirost](lirost.md), 340 km, and to [Caldrun](caldrun.md), 2,090 km. No order guards that part.
 
 **Roads between towns.** Each town of the mainland has a cart road to the next towns. Only [Porsenza](porsenza.md), [Grassaut](grassaut.md) and Scurono have none. Most of these roads have no name, and no order guards them. The most important ones are:
 
 - [Maigel](maigel.md) to Luscet, 1,210 km. The grain of the deep valley goes to the miners.
-- Bandur to Mezzau, 1,460 km. The caravans from the long lakes do not go through Girest.
+- Bandur to Mezzau, 1,480 km. The caravans from the long lakes do not go through Girest.
 - Galzot to Ruvalda, 1,750 km.
-- Bandur to Zommar, 2,380 km. It is 400 km shorter than Farnalzon, but it does not pass Galzot.
-- Vauquet to [Centelay](centelay.md), 1,780 km. It brings linen to the city.
-- Vauquet to Campouvre, 1,870 km, and to [Tabui](tabui.md), 2,480 km.
-- [Durrive](durrive.md) to Tabui, 1,850 km, to [Ridouce](ridouce.md), 2,210 km, and to Campouvre by Centelay, 4,080 km.
+- Bandur to Zommar, 2,450 km. It is 350 km shorter than Farnalzon, but it does not pass Galzot.
+- Vauquet to [Centelay](centelay.md), 1,800 km. It brings linen to the city.
+- Vauquet to Campouvre, 1,890 km, and to [Tabui](tabui.md), 2,440 km.
+- [Durrive](durrive.md) to Tabui, 1,850 km, to [Ridouce](ridouce.md), 2,200 km, and to Campouvre by Centelay, 4,110 km.
 - Basboca to Ridouce, 320 km, and to [Labrig](labrig.md), 610 km.
 - [Piassut](piassut.md) to [Vorbort](vorbort.md), 790 km. Dried fish goes up, and grain from the store houses comes down.
-- [Lacaten](lacaten.md) to Piassut by [Timpoz](timpoz.md), 1,050 km.
+- [Lacaten](lacaten.md) to Piassut by [Timpoz](timpoz.md), 1,030 km.
 - Narmay to [Bostre](bostre.md), 480 km.
 - Donselva along the lakes to Nova Shon, 620 km. Rancasson uses its first part.
-- Luscet to the town Oraude, 1,110 km. From there, a road goes on to Voupro in the west. This way is 630 km shorter than the way through the south.
+- Luscet to the town Oraude, 1,080 km. From there, a road goes on to Voupro in the west. This way is 630 km shorter than the way through the south.
 - Foscar to [Valmor](valmor.md), 1,740 km.
 - Benarve to Solvano by Luscet and Permol, 6,210 km.
 - Solvano to Permol by [Fierpel](fierpel.md), 3,810 km. From Fierpel, one road goes to [Barlegne](barlegne.md), 1,080 km, and one to [Fincrev](fincrev.md), 1,080 km. A footpath joins Barlegne and Fincrev, 820 km.
