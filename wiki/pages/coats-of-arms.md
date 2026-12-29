@@ -37,28 +37,28 @@ The corner square has the color of the protector.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Selmarc](selmarc.md) | White [Lunomb](lunomb.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
-| [Malfan](malfan.md) | White [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
-| [Tendelo](tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
-| [Bostre](bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
-| [Caldrun](caldrun.md) | Dark blue upright cross on white, orange square | Two roads meet the water |
-| [Tagnova](tagnova.md) | Two crossed white axes on green, orange square | A young town of wood cutters |
+| ![Coat of arms of Selmarc](../pictures/08-all-places/selmarc.webp) [Selmarc](selmarc.md) | White [Lunomb](lunomb.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
+| ![Coat of arms of Malfan](../pictures/08-all-places/malfan.webp) [Malfan](malfan.md) | White [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
+| ![Coat of arms of Tendelo](../pictures/08-all-places/tendelo.webp) [Tendelo](tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
+| ![Coat of arms of Bostre](../pictures/08-all-places/bostre.webp) [Bostre](bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
+| ![Coat of arms of Caldrun](../pictures/08-all-places/caldrun.webp) [Caldrun](caldrun.md) | Dark blue upright cross on white, orange square | Two roads meet the water |
+| ![Coat of arms of Tagnova](../pictures/08-all-places/tagnova.webp) [Tagnova](tagnova.md) | Two crossed white axes on green, orange square | A young town of wood cutters |
 
 ## Duchies and counties
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Valmor](valmor.md) | Two crossed white bands on purple | Many roads meet in the town |
-| [Vassarn](vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
-| [Foscar](foscar.md) | Black [Bruerba](bruerba.md) on sand | It carries fire over the dry grass of the burnt woodland |
-| [Ferrun](ferrun.md) | Silver grey steel fist on red | The duke holds the ore |
-| [Narmay](narmay.md) | White upright band on sky blue | The Vell between its two banks |
-| [Coflens](coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |
-| [Boccalt](boccalt.md) | Black cave on orange | The water comes out of the ring hills |
-| [Lirost](lirost.md) | White tower on dark blue | The old fortress of Lirovast |
-| [Graddon](graddon.md) | Black and red stripes across | The steps of old lava |
-| [Vetroner](vetroner.md) | Three black blades of glass on red, black border | Black glass, and a younger branch of Graddon |
-| [Timpoz](timpoz.md) | Wine red peak on orange | The red hills behind the last wells |
+| ![Coat of arms of Valmor](../pictures/08-all-places/valmor.webp) [Valmor](valmor.md) | Two crossed white bands on purple | Many roads meet in the town |
+| ![Coat of arms of Vassarn](../pictures/08-all-places/vassarn.webp) [Vassarn](vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
+| ![Coat of arms of Foscar](../pictures/08-all-places/foscar.webp) [Foscar](foscar.md) | Black [Bruerba](bruerba.md) on sand | It carries fire over the dry grass of the burnt woodland |
+| ![Coat of arms of Ferrun](../pictures/08-all-places/ferrun.webp) [Ferrun](ferrun.md) | Silver grey steel fist on red | The duke holds the ore |
+| ![Coat of arms of Narmay](../pictures/08-all-places/narmay.webp) [Narmay](narmay.md) | White upright band on sky blue | The Vell between its two banks |
+| ![Coat of arms of Coflens](../pictures/08-all-places/coflens.webp) [Coflens](coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |
+| ![Coat of arms of Boccalt](../pictures/08-all-places/boccalt.webp) [Boccalt](boccalt.md) | Black cave on orange | The water comes out of the ring hills |
+| ![Coat of arms of Lirost](../pictures/08-all-places/lirost.webp) [Lirost](lirost.md) | White tower on dark blue | The old fortress of Lirovast |
+| ![Coat of arms of Graddon](../pictures/08-all-places/graddon.webp) [Graddon](graddon.md) | Black and red stripes across | The steps of old lava |
+| ![Coat of arms of Vetroner](../pictures/08-all-places/vetroner.webp) [Vetroner](vetroner.md) | Three black blades of glass on red, black border | Black glass, and a younger branch of Graddon |
+| ![Coat of arms of Timpoz](../pictures/08-all-places/timpoz.webp) [Timpoz](timpoz.md) | Wine red peak on orange | The red hills behind the last wells |
 
 ## Companies of Mirova
 
@@ -66,10 +66,10 @@ They have banners.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| Senzasa | White [Morvalba](morvalba.md) on sky blue and green | The colors of the two dukes who did not pay |
-| Scannari | Green and sand upright stripes | The reeds |
-| Dolaqua | Orange drop on wine red | Their wells, in the colors of Timpoz |
-| Malisti | Silver grey hook on black | Their fights on the rafts |
+| ![Banner of Senzasa](../pictures/07-the-regions-of-the-ondavan/arms-senzasa.webp) Senzasa | White [Morvalba](morvalba.md) on sky blue and green | The colors of the two dukes who did not pay |
+| ![Banner of Scannari](../pictures/07-the-regions-of-the-ondavan/arms-scannari.webp) Scannari | Green and sand upright stripes | The reeds |
+| ![Banner of Dolaqua](../pictures/07-the-regions-of-the-ondavan/arms-dolaqua.webp) Dolaqua | Orange drop on wine red | Their wells, in the colors of Timpoz |
+| ![Banner of Malisti](../pictures/07-the-regions-of-the-ondavan/arms-malisti.webp) Malisti | Silver grey hook on black | Their fights on the rafts |
 
 ## Cities of Varagne
 
@@ -77,36 +77,36 @@ All have the broken sand bar of the kings on top.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Solvano](solvano.md) | Dark blue and white rays | Many rivers run into one lake |
-| [Durrive](durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
-| [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | Estevar married into the old family of the valley |
-| [Labrig](labrig.md) | Black lightning on sky blue | The storms of the great lake |
-| [Campouvre](campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
-| [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
-| [Maigel](maigel.md) | White band like a V, on green | The deep valley |
-| [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The way out of the crevices |
+| ![Coat of arms of Solvano](../pictures/08-all-places/solvano.webp) [Solvano](solvano.md) | Dark blue and white rays | Many rivers run into one lake |
+| ![Coat of arms of Durrive](../pictures/08-all-places/durrive.webp) [Durrive](durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
+| ![Coat of arms of Vauquet](../pictures/08-all-places/vauquet.webp) [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | Estevar married into the old family of the valley |
+| ![Coat of arms of Labrig](../pictures/08-all-places/labrig.webp) [Labrig](labrig.md) | Black lightning on sky blue | The storms of the great lake |
+| ![Coat of arms of Campouvre](../pictures/08-all-places/campouvre.webp) [Campouvre](campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
+| ![Coat of arms of Benarve](../pictures/08-all-places/benarve.webp) [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
+| ![Coat of arms of Maigel](../pictures/08-all-places/maigel.webp) [Maigel](maigel.md) | White band like a V, on green | The deep valley |
+| ![Coat of arms of Luscet](../pictures/08-all-places/luscet.webp) [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The way out of the crevices |
 
 ## Cities of Neresol
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Bandur](bandur.md) | Orange low giant on brown | The giant stands very low here |
-| [Galzot](galzot.md) | Sky blue [Orzina](orzina.md) on black | Grain on old black soil |
-| [Zommar](zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
-| [Girest](girest.md) | White volcano with a drop, on green | Dead cones that hold water |
-| [Mezzau](mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |
-| [Ruvalda](ruvalda.md) | White ear of grain on orange | The harvest of the river |
-| [Bevvig](bevvig.md) | Sky blue and white arcs | The strong springs |
+| ![Coat of arms of Bandur](../pictures/08-all-places/bandur.webp) [Bandur](bandur.md) | Orange low giant on brown | The giant stands very low here |
+| ![Coat of arms of Galzot](../pictures/08-all-places/galzot.webp) [Galzot](galzot.md) | Sky blue [Orzina](orzina.md) on black | Grain on old black soil |
+| ![Coat of arms of Zommar](../pictures/08-all-places/zommar.webp) [Zommar](zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
+| ![Coat of arms of Girest](../pictures/08-all-places/girest.webp) [Girest](girest.md) | White volcano with a drop, on green | Dead cones that hold water |
+| ![Coat of arms of Mezzau](../pictures/08-all-places/mezzau.webp) [Mezzau](mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |
+| ![Coat of arms of Ruvalda](../pictures/08-all-places/ruvalda.webp) [Ruvalda](ruvalda.md) | White ear of grain on orange | The harvest of the river |
+| ![Coat of arms of Bevvig](../pictures/08-all-places/bevvig.webp) [Bevvig](bevvig.md) | Sky blue and white arcs | The strong springs |
 
 ## Families of small towns, and Fierpel
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| [Permol](permol.md) | Red slanted band on silver grey | The vein of metal in the old rock |
-| [Cadorle](cadorle.md) | Two white mountains on black | The main pass |
-| [Bangald](bangald.md) | Black head of the [Caldorso](caldorso.md) on orange | An animal that feels heat, on warm ground |
-| [Gadolz](gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
-| [Fierpel](fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
+| ![Coat of arms of Permol](../pictures/08-all-places/permol.webp) [Permol](permol.md) | Red slanted band on silver grey | The vein of metal in the old rock |
+| ![Coat of arms of Cadorle](../pictures/08-all-places/cadorle.webp) [Cadorle](cadorle.md) | Two white mountains on black | The main pass |
+| ![Coat of arms of Bangald](../pictures/08-all-places/bangald.webp) [Bangald](bangald.md) | Black head of the [Caldorso](caldorso.md) on orange | An animal that feels heat, on warm ground |
+| ![Coat of arms of Gadolz](../pictures/08-all-places/gadolz.webp) [Gadolz](gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
+| ![Coat of arms of Fierpel](../pictures/08-all-places/fierpel.webp) [Fierpel](fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
 
 ## New cities
 
@@ -172,14 +172,14 @@ Only the orders have a helmet and a crest above the shield.
 
 | Order | Shield | Crest |
 | --- | --- | --- |
-| [Severast](severast.md) | Left half of a sand star on red | Sword with the whole star |
-| [Nagarast](nagarast.md) | Right half of a silver grey star on black | The same sword, dull |
-| [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
-| [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
-| [Tessalorn](tessalorn.md) | Black hammer on silver grey | The same hammer |
-| [Ambrast](ambrast.md) | White star with four rays on dark blue | Lantern |
-| [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
-| [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |
+| ![Coat of arms of Severast](../pictures/09-the-knight-orders-and-the-roads/severast-arms.webp) [Severast](severast.md) | Left half of a sand star on red | Sword with the whole star |
+| ![Coat of arms of Nagarast](../pictures/09-the-knight-orders-and-the-roads/nagarast-arms.webp) [Nagarast](nagarast.md) | Right half of a silver grey star on black | The same sword, dull |
+| ![Coat of arms of Luctarond](../pictures/09-the-knight-orders-and-the-roads/luctarond-arms.webp) [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
+| ![Coat of arms of Belisond](../pictures/09-the-knight-orders-and-the-roads/belisond-arms.webp) [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
+| ![Coat of arms of Tessalorn](../pictures/09-the-knight-orders-and-the-roads/tessalorn-arms.webp) [Tessalorn](tessalorn.md) | Black hammer on silver grey | The same hammer |
+| ![Coat of arms of Ambrast](../pictures/09-the-knight-orders-and-the-roads/ambrast-arms.webp) [Ambrast](ambrast.md) | White star with four rays on dark blue | Lantern |
+| ![Coat of arms of Galbrond](../pictures/09-the-knight-orders-and-the-roads/galbrond-arms.webp) [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
+| ![Coat of arms of Quintavorn](../pictures/09-the-knight-orders-and-the-roads/quintavorn-arms.webp) [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |
 
 ## The five first orders
 
@@ -187,8 +187,8 @@ They are gone. Their crest shows the same sign as the shield, but the crest of A
 
 | Order | Shield |
 | --- | --- |
-| Arborun | Sand tree on green |
-| Ignarun | Orange flame on wine red |
-| Terradur | Sand mountain in three layers, on brown |
-| Ferrudan | Black sword on silver grey |
-| Waturun | Sky blue wave on black |
+| ![Coat of arms of Arborun](../pictures/11-great-swords-schools-and-duels/arborun-arms.webp) Arborun | Sand tree on green |
+| ![Coat of arms of Ignarun](../pictures/11-great-swords-schools-and-duels/ignarun-arms.webp) Ignarun | Orange flame on wine red |
+| ![Coat of arms of Terradur](../pictures/11-great-swords-schools-and-duels/terradur-arms.webp) Terradur | Sand mountain in three layers, on brown |
+| ![Coat of arms of Ferrudan](../pictures/11-great-swords-schools-and-duels/ferrudan-arms.webp) Ferrudan | Black sword on silver grey |
+| ![Coat of arms of Waturun](../pictures/11-great-swords-schools-and-duels/waturun-arms.webp) Waturun | Sky blue wave on black |
