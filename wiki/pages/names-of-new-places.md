@@ -82,6 +82,17 @@ These places stand on the globe. The first words say what the site was when peop
 | Selriv | selva ripida | steep wood | 1,600 |
 | Crovi | croce vie | crossing ways | 1,000 |
 
+## New cities around Solvano
+
+These four cities do not stand on the globe yet. Their names, first words and founding times are a (proposal).
+
+| Name | Position | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- | --- |
+| Verseca | 2.2° S, 156.8° W | verde secca | green shoal | 20,000 |
+| Mepersa | 8.0° N, 155.4° W | melma persa | lost mud | 20,000 |
+| Grassari | 1.8° S, 150.8° W | grassa ripa | rich steep bank | 20,000 |
+| Semias | 3.0° N, 154.9° W | semina aspra | sour sowing | 20,000 |
+
 ## New towns
 
 The 500 new towns do not stand on the globe yet. Their names, first words and founding times are a (proposal).
