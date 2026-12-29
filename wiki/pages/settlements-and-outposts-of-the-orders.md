@@ -21,5 +21,7 @@ aliases: ["Settlements and outposts of the orders"]
 - [Crovi](crovi.md): Guard house of Tessalorn
 - [Mescor](mescor.md): Guard house of Luctarond
 - [Taglab](taglab.md): Town of Quintavorn
+- [Toarte](toarte.md): Town of Luctarond (proposal)
+- [Mufoce](mufoce.md): Town of Nagarast (proposal)
 
-These towns belong to an order too, and have no page: Toarte (Luctarond), Coror (Severast), Mufoce (Nagarast), Dendiqui and Casmi (Tessalorn). A town of an order stands at the edge of the danger that its knights guard. Behind it, the road goes on without guards.
+These towns belong to an order too, and have no page: Coror (Severast), Dendiqui and Casmi (Tessalorn). A town of an order stands at the edge of the danger that its knights guard. Behind it, the road goes on without guards.
