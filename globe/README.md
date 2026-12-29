@@ -14,6 +14,7 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 | `python check.py roads` | All cart roads, and roads that lie on top of each other | 1 minute |
 | `python check.py villages` | All villages and camps | seconds |
 | `python check.py paths` | All footpaths | seconds |
+| `python check.py site Maigel` or `site 5.8N 92.3W` | The best spots for a city within 150 km, up to five | seconds |
 
 - `!` means that a better line exists, or that two facts of the globe do not agree. `?` means that the position is unusual and needs a reason. Read the pages of the wiki before you change something: some roads are long and empty on purpose.
 - **A place** gets a finding when it stands in a lake, when a city is far from water, when a farm city has no villages, when no cart road comes to it, when its order guards no road there, when knights stand far from the crevices and the volcanoes, or when no direct road goes from a stronghold to a farm city.
@@ -22,6 +23,7 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 - **A road is missing** when two towns are at most 1,900 km from each other, a good line exists between them, and the way of today is 1.4 times as long or longer. A line is not good when it crosses water, a ridge or the crevices, or when it has 300 km without a village.
 - **A village** gets a finding when it stands less than 8 km from a cart road, when no path comes to it, when it is more than 400 km from a road, or when it has no water or no food. Food is good soil or river mud for a farm village, the shore for a shore village, trees for a wood village, and hills for a hill village. The script does not judge the wells and the paths of the Sorenai, because they hide them.
 - **A path** gets a finding when it copies a road or another path, when it runs beside a road or crosses it, when it has no link to a road, when it ends in the wild, when it goes over open water, or when it goes around too much. The Sorenai cross a cart road where nobody sees them, so the script permits it.
+- **A new city.** `site` reads only the land, no road and no wiki page. It counts good ground and river banks for fields within 50 km, fish, water at the city, rivers that meet, a river mouth, a shore and a wide river. A river bend around the city adds a small bonus. A spot does not come much closer to another town than the start does. The list is a reason to look: Nico's choice is not always the first spot. The globe shows no springs and no ore, so `site` cannot count them. The score is tuned on the cities of the globe and on the spots that Nico chose. `test_check.py` holds them.
 - The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
 - The script does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge the lines of small paths, wooden roads and water ways.
 
