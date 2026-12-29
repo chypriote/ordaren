@@ -14,6 +14,9 @@ import { chance } from './chance.mjs';
 
 export const many = Array.from({ length: 1000 }, (_, i) => i + 1);
 
+// Keeps the answers of a test function, so a test that asks two times plays its worlds only once.
+export const once = (make) => { const known = {}; return (...about) => known[JSON.stringify(about)] ??= make(...about); };
+
 export const halfway = (one, two) => [one, two].map((name) => army(name, distance(one, two) / 2));
 
 export const years = (seed, count, wars) => {

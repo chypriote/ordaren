@@ -33,7 +33,8 @@ test('food 23: a proud ruler builds a hall that falls, once in a city', () => {
     const land = landIn(food, 'Benarve');
     land.ruler = { ...land.ruler, ambition };
   }, Array.from({ length: 2000 }, (_, i) => i + 1)).filter(({ land }) => land === 'Benarve');
-  assert.ok(falls(10).length > 2 * falls(5).length, `${falls(10).length} and ${falls(5).length}`);
-  assert.ok(falls(10).every(({ dead, gone }) => dead > 0 && gone >= dead));
+  const proud = falls(10), usual = falls(5).length;
+  assert.ok(proud.length > 2 * usual, `${proud.length} and ${usual}`);
+  assert.ok(proud.every(({ dead, gone }) => dead > 0 && gone >= dead));
   assert.equal(falls(10, ['Benarve']).length, 0);
 });

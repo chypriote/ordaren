@@ -66,8 +66,9 @@ test('animals 4: an order that loses half of its knights has a more dangerous ro
 test('animals 5: farmers kill the heat hunters after a bad summer, and years later a village is under lava', () => {
   const bad = [{ what: 'bad harvest', region: 'Neresol' }];
   const killers = (cleverness) => all(bad, cleverness).filter(({ what }) => what === 'the heat hunters are killed');
-  assert.ok(killers(3).length > killers(9).length, `${killers(3).length} and ${killers(9).length}`);
-  assert.ok(killers(3).every(({ land }) => ['Bandur', 'Zommar', 'Galzot'].includes(land)));
+  const stupid = killers(3), clever = killers(9);
+  assert.ok(stupid.length > clever.length, `${stupid.length} and ${clever.length}`);
+  assert.ok(stupid.every(({ land }) => ['Bandur', 'Zommar', 'Galzot'].includes(land)));
   assert.equal(all([]).filter(({ what }) => what === 'the heat hunters are killed').length, 0);
   const { food } = comes(many.find((seed) => comes(seed, bad).food.lands.some(({ quiet }) => quiet)), bad);
   const land = food.lands.find(({ quiet }) => quiet), before = land.people, events = [];

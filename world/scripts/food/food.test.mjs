@@ -9,7 +9,7 @@ import { firstFood, harvest } from './food.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { grain, soil } from './harvest.mjs';
 import { attacked, help, raid, rises } from './hunger.mjs';
-import { centuries, many } from '../shared/runs.mjs';
+import { centuries, many, once } from '../shared/runs.mjs';
 
 // A hungry town, and one change in it or in the others.
 const hungry = (name, change = {}, others = {}) => {
@@ -52,14 +52,14 @@ test('food 8: a loyal neighbor sends grain, an ambitious one keeps it, and an en
   const comes = (ruler) => many.slice(0, 200).reduce((sum, seed) => { const { food, land, lands } = hungry('Valmor', {}, { ruler }); return sum + help(food, land, lands, 300, chance(seed)).arrives; }, 0);
   assert.ok(comes({ loyalty: 9, ambition: 3 }) > 2 * comes({ loyalty: 2, ambition: 9 }));
   const { food, land, lands } = hungry('Graddon');
-  const asked = (name) => many.slice(0, 200).filter((seed) => help(structuredClone(food), structuredClone(land), structuredClone(lands), 1e6, chance(seed)).events.some((one) => one.land === name)).length;
+  const asked = once((name) => many.slice(0, 200).filter((seed) => help(structuredClone(food), structuredClone(land), structuredClone(lands), 1e6, chance(seed)).events.some((one) => one.land === name)).length);
   assert.ok(asked('Lirost') < 20, `${asked('Lirost')}`);
   const times = lands.filter(({ name, ruler }) => ruler && !['Graddon', 'Lirost'].includes(name)).map(({ name }) => ({ km: way(name, 'Graddon').km, times: asked(name) })).sort((one, two) => one.km - two.km);
   assert.ok(times[0].times > 5 * times.at(-1).times, JSON.stringify(times));
 });
 
 test('food 10: people rise more often when they do not love their ruler', () => {
-  const times = (obeys) => { const { land } = hungry('Durrive', { obeys }); return many.filter((seed) => rises(land, 0.3, chance(seed))).length; };
+  const times = once((obeys) => { const { land } = hungry('Durrive', { obeys }); return many.filter((seed) => rises(land, 0.3, chance(seed))).length; });
   assert.ok(times(2) > 2 * times(4.5));
   assert.ok(times(4.5) > 4 * times(7), `${times(4.5)} and ${times(7)}`);
 });

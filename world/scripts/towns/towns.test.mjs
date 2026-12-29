@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { army } from '../war/army.mjs';
 import { chance } from '../shared/chance.mjs';
 import { firstFood } from '../food/food.mjs';
+import { once } from '../shared/runs.mjs';
 import { will } from '../realms/coalition.mjs';
 import { chances, judge } from './judge.mjs';
 import { newChief } from '../orders/brigands.mjs';
@@ -113,11 +114,11 @@ test('towns 10: loyalty falls when a rich person goes free or a poor one hangs, 
 });
 
 test('towns 11: a death in public makes people afraid, or it starts the next revolt', () => {
-  const revolts = (obeys) => judged('Solvano', { rich: false, how: 'hangs' }, { obeys }).filter(({ events, land, food }) => {
+  const revolts = once((obeys) => judged('Solvano', { rich: false, how: 'hangs' }, { obeys }).filter(({ events, land, food }) => {
     const rises = events.some(({ what, hanged }) => what === 'rising' && hanged);
     assert.equal(rises, !(land.afraid > food.year));
     return rises;
-  }).length;
+  }).length);
   assert.ok(revolts(2) > 60 && revolts(2) > 10 * revolts(8), `${revolts(2)} and ${revolts(8)}`);
 });
 

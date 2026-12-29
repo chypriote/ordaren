@@ -6,7 +6,7 @@ import { firstFood } from '../food/food.mjs';
 import { feel, fightFor, friendship, quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
 import { way } from '../shared/roads.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 import { protectionYear, wards } from './protection.mjs';
 
 const landIn = (food, town) => food.lands.find(({ name }) => name === town);
@@ -53,11 +53,11 @@ test('protection 2: a protected town sends grain to its protector, or coins when
 });
 
 test('protection 3: protected towns come to help when their protector is attacked, a friend more often', () => {
-  const comes = (much) => many.slice(0, 300).reduce((sum, seed) => {
+  const comes = once((much) => many.slice(0, 300).reduce((sum, seed) => {
     const food = day();
     feel(food, 'Selmarc', 'Foscar', much);
     return sum + wards(food, food.lands, ['Lirost', 'Foscar'], [], chance(seed)).helps.filter(({ name }) => name === 'Selmarc').length;
-  }, 0);
+  }, 0));
   assert.ok(comes(-5) > 3 * comes(6), `${comes(-5)} and ${comes(6)}`);
   const food = day();
   assert.equal(wards(food, food.lands, ['Lirost', 'Selmarc'], [], chance(1)).helps.length, 0);

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { quarrel } from '../food/hunger.mjs';
 import { chance } from '../shared/chance.mjs';
-import { centuries, day as first, many } from '../shared/runs.mjs';
+import { centuries, day as first, many, once } from '../shared/runs.mjs';
 import { pactsYear, plan } from '../war/pacts.mjs';
 import { depends, earns, paid, tradeYear } from './trade.mjs';
 
@@ -36,7 +36,7 @@ test('trade 1: who has a short way to the city and a long way to the Mere depend
 });
 
 test('trade 2: an ambitious ruler lowers the price, sooner when bread is dear, and the sellers get less and hate the city', () => {
-  const lows = (ambition, bread = 1) => count(worlds(day({ Solvano: { ambition } }, (food) => { food.bread = bread; })), 'a low price');
+  const lows = once((ambition, bread = 1) => count(worlds(day({ Solvano: { ambition } }, (food) => { food.bread = bread; })), 'a low price'));
   assert.ok(lows(9) > 2 * lows(6) && lows(9) > 10, `${lows(9)} and ${lows(6)}`);
   assert.ok(lows(6, 3) > lows(6));
   const before = day(), low = day({ Solvano: { ambition: 10 } }, isLow), gets = (food, town) => earns(food, landIn(food, town));
@@ -84,8 +84,9 @@ test('trade 5: a clever ruler opens a market, and it lives when enough others co
 const thin = (how, doubt = 0) => (food) => Object.assign(food.trade.coin, { thin: how, doubt, since: doubt ? 15 : null });
 test('trade 6: the thinner the coins are, the sooner it comes out, and then the fields of Varagne get fewer stones', () => {
   const found = (how) => worlds(day({}, thin(how))).filter(({ events }) => events.some(({ what }) => what === 'the thin coins'));
-  assert.ok(found(0.3).length > 3 * found(0.08).length, `${found(0.3).length} and ${found(0.08).length}`);
-  for (const { food, events } of found(0.3)) {
+  const thinnest = found(0.3), few = found(0.08).length;
+  assert.ok(thinnest.length > 3 * few, `${thinnest.length} and ${few}`);
+  for (const { food, events } of thinnest) {
     const { pays, who } = events.find(({ what }) => what === 'the thin coins');
     assert.ok(food.trade.coin.doubt > 0.5 && earns(food, landIn(food, 'Benarve')) < 0.95);
     assert.ok(pays ? !food.trade.coin.cheats : food.folk.all[who].fled);
@@ -97,7 +98,7 @@ test('trade 6: the thinner the coins are, the sooner it comes out, and then the 
 });
 
 test('trade 7: a city takes the mine only while nobody trusts the coin, and it does not keep it for ever', () => {
-  const takes = (doubt, ambition) => count(worlds(day({ Solvano: { ambition }, Vauquet: { ambition } }, thin(0.05, doubt)), 300), 'a town takes the mine');
+  const takes = once((doubt, ambition) => count(worlds(day({ Solvano: { ambition }, Vauquet: { ambition } }, thin(0.05, doubt)), 300), 'a town takes the mine'));
   assert.ok(takes(0.8, 9) > 2 * takes(0.8, 5) && takes(0.8, 9) > 5, `${takes(0.8, 9)} and ${takes(0.8, 5)}`);
   assert.equal(takes(0, 9), 0);
   const held = day({}, (food) => { food.trade.coin.taken = { by: 'Solvano', since: 10, until: 22 }; });
