@@ -63,6 +63,13 @@ the width.
 | `stripes` | `color`, `count`, `vertical` |
 | `checks` | `color`, `cols`, `rows` |
 | `cross` | `color`, `width` |
+| `upright_band` | `color`, `width`, `cx` |
+
+Two coats side by side, as after a wedding, use `halves` instead of
+`field`: `left` and `right` are each a coat of their own, clipped to
+their half, and a symbol there is sized at 7% ink by default,
+capped in width so wide signs keep clear padding.
+Coflens stands in `arms/specs/examples.json`.
 
 `marks` go over the pattern and under the symbol: `corner` (the
 protector square, a quarter of the width, `color`, `size`, `side`) and
