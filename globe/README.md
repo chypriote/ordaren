@@ -43,7 +43,12 @@ The heights are not in the repository, because the same land always gives the sa
 - The cost of a river grows with its width. It is lower beside a town or a crossroad, where people keep a ferry or a ford.
 - A road goes into a lake only where its line already lies in it.
 
-The page still reads height.png, so players download nothing more.
+The page shows these heights at its closest zoom, where the ground pictures begin to look soft:
+
+- `build/relief.py` writes what the page needs: 32 pictures `page/t/h_X_Y.webp` with the hills and valleys (5 MB for the whole world), and `page/rivers.bin` with the lines of the rivers (0.2 MB). Run it in `build` after each change that makes new heights. It takes about half a minute.
+- The page loads them only at the closest zoom, and only for the land in view.
+- The graphics card draws the light on the hills, and makes the shores sharp. Hills of less than 4 km come from chance, so that the ground is not flat between the real ones. They mean nothing for the roads.
+- The page measures the first views. When a computer needs more than 50 ms for a view three times, or more than 200 ms one time, it draws the plain pictures again. The rivers stay sharp.
 
 ## City score
 

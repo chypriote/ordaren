@@ -14,23 +14,63 @@ const smin=()=>flat?Math.min(vw/5.55,vh/2.8):Math.min(vw,vh)*(phone()?.455:.45),
 const fix=()=>{cam.s=cl(cam.s,smin(),SMAX);cam.x=wr(cam.x);if(flat){const h=Math.max(0,1.3173-vh/2/cam.s);const Y=eeY(cam.y);if(Math.abs(Y)>h)cam.y=invY(cl(Y,-h,h))}else cam.y=cl(cam.y,-89.5*D,89.5*D);dirty=true};
 const size=()=>{const w=!vw||cam.s<=smin()*1.02;vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);for(const c of[gc,lc]){c.width=vw*dpr;c.height=vh*dpr}if(w)cam.s=smin();fix()};
 // ---- ground pictures. Level L has 2^L x 2^(L-1) pictures of 2048 px
-let P,U={},buf,cnt;const N=32,T=new Map();
-if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};P=gl.createProgram();
-gl.attachShader(P,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec2 a;uniform vec4 box;uniform vec2 cam,sc;uniform float flat_,y0,shift;varying vec2 uv,ll;varying float z,dl;
+let P,near=null,cnt;const N=32,T=new Map();
+const VERT=`precision highp float;attribute vec2 a;uniform vec4 box;uniform vec2 cam,sc;uniform float flat_,y0,shift;varying vec2 uv,ll;varying float z,dl;
 void main(){uv=a;float d=mix(box.x,box.y,a.x)+shift,p=mix(box.z,box.w,a.y);ll=vec2(mix(box.x,box.y,a.x)/6.2831853+.5,.5-p/3.1415927);vec2 q;if(flat_>.5){float t=asin(.8660254*sin(p)),u=t*t,r=u*u*u;q=vec2(d*cos(t)/(.8660254*(1.340264-.243318*u+r*(.006251+.034164*u))),t*(1.340264-.081106*u+r*(.000893+.003796*u))-y0);z=1.;}
-else{float c=cos(p),s=sin(p),k=cos(d);q=vec2(c*sin(d),cos(cam.y)*s-sin(cam.y)*c*k);z=sin(cam.y)*s+cos(cam.y)*c*k;}dl=d;gl_Position=vec4(q*sc,0.,1.);}`));
-gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t,held;uniform float flat_,rim,held_;varying vec2 uv,ll;varying float z,dl;void main(){if(z<0.||(flat_>.5&&abs(dl)>3.14159))discard;vec3 c=texture2D(t,uv).rgb;if(held_>.5){vec4 h=texture2D(held,ll);c=mix(c,h.rgb,h.a);}float k=smoothstep(0.,.75,z);c=mix(c,c*mix(vec3(.34,.42,.5),vec3(1.04),k),rim);gl_FragColor=vec4(c,1.);}`));
-gl.linkProgram(P);gl.useProgram(P);for(const n of['box','cam','sc','flat_','y0','shift','rim','held','held_'])U[n]=gl.getUniformLocation(P,n);gl.uniform1i(U.held,1);
-const v=[],ix=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)v.push(i/N,j/N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i;ix.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1)}cnt=ix.length;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)}
+else{float c=cos(p),s=sin(p),k=cos(d);q=vec2(c*sin(d),cos(cam.y)*s-sin(cam.y)*c*k);z=sin(cam.y)*s+cos(cam.y)*c*k;}dl=d;gl_Position=vec4(q*sc,0.,1.);}`,
+FRAG=`precision highp float;uniform sampler2D t,held;uniform float flat_,rim,held_;varying vec2 uv,ll;varying float z,dl;void main(){if(z<0.||(flat_>.5&&abs(dl)>3.14159))discard;vec3 c=texture2D(t,uv).rgb;if(held_>.5){vec4 h=texture2D(held,ll);c=mix(c,h.rgb,h.a);}float k=smoothstep(0.,.75,z);c=mix(c,c*mix(vec3(.34,.42,.5),vec3(1.04),k),rim);gl_FragColor=vec4(c,1.);}`,
+// The closest zoom. hi holds the hills and valleys that the fine heights add to height.png (build/relief.py), and steep says how steep the land is.
+// Smaller hills than those of hi are drawn by chance, so that the ground is not flat between them. The light comes from the north-west.
+// The pictures are too coarse for a sharp shore here. So water starts at a line, and each side takes its color from a little farther away.
+FRAG_NEAR=`precision highp float;uniform sampler2D t,held,hi,steep;uniform float flat_,held_,px,much;varying vec2 uv,ll;varying float z,dl;
+vec4 soft(sampler2D s,vec2 q,float n){q=q*n-.5;vec2 f=fract(q),i=q-f,g=1.-f,w0=g*g*g/6.,w3=f*f*f/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w2=1.-w0-w1-w3,a=w0+w1,b=w2+w3,l=(i-.5+w1/a)/n,h=(i+1.5+w3/b)/n;return mix(mix(texture2D(s,h,-9.),texture2D(s,vec2(l.x,h.y),-9.),a.x),mix(texture2D(s,vec2(h.x,l.y),-9.),texture2D(s,l,-9.),a.x),a.y);}
+float hill(vec2 q){float s=(soft(hi,(q*1024.+2.)/1028.,1028.).r*255.-128.)/5.5;return s*abs(s);}
+vec3 hash(vec3 p){p=mod(p,1024.);vec3 q=fract(p*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx)*2.-1.;}
+float wave(vec3 p){vec3 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);vec2 o=vec2(0,1);
+return mix(mix(mix(dot(hash(i),f),dot(hash(i+o.yxx),f-o.yxx),u.x),mix(dot(hash(i+o.xyx),f-o.xyx),dot(hash(i+o.yyx),f-o.yyx),u.x),u.y),mix(mix(dot(hash(i+o.xxy),f-o.xxy),dot(hash(i+o.yxy),f-o.yxy),u.x),mix(dot(hash(i+o.xyy),f-o.xyy),dot(hash(i+o.yyy),f-o.yyy),u.x),u.y),u.z)*1.4;}
+float small(vec3 p){return wave(p)+.42*wave(p*2.03+7.1)+.18*wave(p*4.1+3.7);}
+float blue(vec2 q){vec3 c=soft(t,q,2048.).rgb;return c.b-c.r;}
+void main(){if(z<0.||(flat_>.5&&abs(dl)>3.14159))discard;float la=(.5-ll.y)*3.1415927,e=1./2048.,m=blue(uv);
+vec2 g=vec2(blue(uv+vec2(e,0))-blue(uv-vec2(e,0)),blue(uv+vec2(0,e))-blue(uv-vec2(0,e)))*.5;float s=length(g),shore=smoothstep(.006,.02,s)*smoothstep(-.12,-.04,m),w=smoothstep(-1.,1.,(m-.047)/(max(s,.004)*px*2.));vec2 d=g/max(s,.0001)*e*1.3*shore*much;
+vec3 c=mix(soft(t,uv-d,2048.).rgb,soft(t,uv+d,2048.).rgb,w);
+if(w<1.){vec2 k=vec2(2500.*cos(la),2500.),o=vec2(.0005,0);float lo=ll.x*6.2831853;vec3 p=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la))*860.,east=vec3(-sin(lo),cos(lo),0),south=vec3(sin(la)*cos(lo),sin(la)*sin(lo),-cos(la));float h=hill(uv),A=2.+texture2D(steep,ll).r*55.,i=max(px*1.2,.18),n=small(p);
+vec2 v=vec2(hill(uv+o.xy)-h,hill(uv+o.yx)-h)/(o.x*k)+vec2(small(p+east*i*.27)-n,small(p+south*i*.27)-n)*A/i;v*=.001;
+c*=mix(1.,clamp((.72+(v.x+v.y)*5.4)/sqrt(1.+dot(v,v)*44.)/.72,.45,1.5),much*(1.-w));}
+if(held_>.5){vec4 h=texture2D(held,ll);c=mix(c,h.rgb,h.a);}gl_FragColor=vec4(c,1.);}`;
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const program=(frag,names)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,frag));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);const U={};for(const n of['box','cam','sc','flat_','y0','shift','held','held_',...names])U[n]=gl.getUniformLocation(p,n);gl.uniform1i(U.held,1);return{p,U}};
+P=program(FRAG,['rim']);
+// an old graphics card that cannot run the second program keeps the pictures
+try{near=program(FRAG_NEAR,['hi','steep','px','much']);gl.uniform1i(near.U.hi,2);gl.uniform1i(near.U.steep,3)}catch{near=null}
+const v=[],ix=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)v.push(i/N,j/N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i;ix.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1)}cnt=ix.length;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
 // fetched first, so that the page may read the pixels in every browser
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.blob()}),pic=(i,u)=>get(u).then(b=>{i.src=URL.createObjectURL(b)}).catch(()=>{});
 let frame=0,busy=0;function tile(L,x,y){const k=L+'_'+x+'_'+y;let t=T.get(k);if(!t){t={L,x,y,k};T.set(k,t)}t.used=frame;if(!t.im&&busy<3){busy++;t.im=1;get('t/'+k+'.webp').then(createImageBitmap).then(i=>{busy--;const g=t.tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,g);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);i.close();dirty=true}).catch(()=>{busy--;t.bad=1;dirty=true})}return t}
+// the hills of a picture of level 3. They come after the picture itself
+function hills(t){if(!t.h&&busy<3){busy++;t.h=1;get('t/h_'+t.x+'_'+t.y+'.webp').then(b=>createImageBitmap(b,{colorSpaceConversion:'none'})).then(i=>{busy--;const g=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,g);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,i);plain();gl.activeTexture(gl.TEXTURE0);i.close();t.hi=g;t.since=performance.now();dirty=true}).catch(()=>{busy--;t.h=2;dirty=true})}return t.hi}
+const plain=()=>{gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
+let slope=null;function steepness(){if(slope||!HT)return slope;const w=HT.w,h=HT.h,d=HT.d,H=k=>d[k*4]*256+d[k*4+1],px=new Uint8Array(w*h);for(let y=1;y<h-1;y++)for(let x=0;x<w;x++){const k=y*w;px[k+x]=Math.min(255,Math.hypot(H(k+(x+1)%w)-H(k+(x+w-1)%w),H(k+w+x)-H(k-w+x))/2)}
+ slope=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,slope);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,px);plain();gl.activeTexture(gl.TEXTURE0);return slope}
+// SHARP is the zoom where the pictures of level 3 begin to look soft. SLOW: a computer that needs so many ms for a view keeps the pictures
+const SHARP=2607,SLOW=50;let slow=0,timed=0;
 function ground(){frame++;gl.viewport(0,0,gc.width,gc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const want=cam.s*dpr*.72;let L=0;while(L<3&&326*2**L<want)L++;
  const S=new Map();S.set('0',tile(0,0,0));const n=14;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const p=un(vw*i/n,vh*j/n);if(!p)continue;for(let l=1;l<=L;l++){const w=2**l,h=w/2,x=Math.min(w-1,(p[0]+PI)/2/PI*w|0),y=Math.min(h-1,(PI/2-p[1])/PI*h|0),k=l+'_'+x+'_'+y;if(!S.has(k))S.set(k,tile(l,x,y))}}
- gl.uniform2f(U.cam,cam.x,cam.y);gl.uniform2f(U.sc,cam.s*2/vw,cam.s*2/vh);gl.uniform1f(U.flat_,flat?1:0);gl.uniform1f(U.y0,eeY(cam.y));gl.uniform1f(U.rim,flat?0:cl(1.6-cam.s/smin()*.35,0,1));const lay=laid[tint];if(lay){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lay);gl.activeTexture(gl.TEXTURE0)}gl.uniform1f(U.held_,lay?1:0);
- let wait=false;for(const t of[...S.values()].sort((a,b)=>a.L-b.L)){if(!t.tx){if(!t.bad)wait=true;continue}const w=2**t.L,h=Math.max(1,w/2),dx=2*PI/w,x=-PI+t.x*dx,dy=PI/h,y=PI/2-t.y*dy,mid=x+dx/2,o=t.L?wr(mid-cam.x)-mid:-cam.x;gl.bindTexture(gl.TEXTURE_2D,t.tx);gl.uniform4f(U.box,x,x+dx,y,y-dy);for(const q of flat?[0,2*PI,-2*PI]:[0]){const a=x+o+q,b=a+dx;if(flat&&(b<-PI||a>PI))continue;gl.uniform1f(U.shift,o+q);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_SHORT,0)}}
- if(T.size>(phone()?16:30))for(const t of[...T.values()].filter(t=>t.tx&&t.L>1&&t.used<frame-2).sort((a,b)=>a.used-b.used).slice(0,4)){gl.deleteTexture(t.tx);T.delete(t.k)}
- return wait}
+ const lay=laid[tint];if(lay){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lay);gl.activeTexture(gl.TEXTURE0)}
+ const use=({p,U})=>{gl.useProgram(p);gl.uniform2f(U.cam,cam.x,cam.y);gl.uniform2f(U.sc,cam.s*2/vw,cam.s*2/vh);gl.uniform1f(U.flat_,flat?1:0);gl.uniform1f(U.y0,eeY(cam.y));gl.uniform1f(U.held_,lay?1:0);return U};
+ let now=use(P),wait=false,close=0;gl.uniform1f(now.rim,flat?0:cl(1.6-cam.s/smin()*.35,0,1));
+ const much=near&&slow<3?cl((cam.s*dpr/SHARP-1)/.7,0,1):0;let drawn=P;
+ for(const t of[...S.values()].sort((a,b)=>a.L-b.L)){if(!t.tx){if(!t.bad)wait=true;continue}const w=2**t.L,h=Math.max(1,w/2),dx=2*PI/w,x=-PI+t.x*dx,dy=PI/h,y=PI/2-t.y*dy,mid=x+dx/2,o=t.L?wr(mid-cam.x)-mid:-cam.x;
+  let fine=t.L==3&&much>0&&steepness();if(fine){fine=hills(t);if(!fine&&t.h!=2)wait=true}const go=fine?near:P;if(go!=drawn){now=use(go);drawn=go}
+  if(fine){const grown=cl((performance.now()-t.since)/300,0,1);if(grown<1)close=1;gl.uniform1f(now.much,much*grown);gl.uniform1f(now.px,R/cam.s/dpr);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,fine);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,slope);gl.activeTexture(gl.TEXTURE0)}
+  gl.bindTexture(gl.TEXTURE_2D,t.tx);gl.uniform4f(now.box,x,x+dx,y,y-dy);for(const q of flat?[0,2*PI,-2*PI]:[0]){const a=x+o+q,b=a+dx;if(flat&&(b<-PI||a>PI))continue;gl.uniform1f(now.shift,o+q);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_SHORT,0)}}
+ // readPixels waits until the picture is ready, so the first views can be measured
+ if(drawn==near&&!wait&&!close&&timed<4){const a=performance.now();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));const ms=performance.now()-a;if(timed++&&ms>SLOW)slow+=ms>4*SLOW?3:1;if(timed<4||slow>2)close=1}
+ if(T.size>(phone()?16:30))for(const t of[...T.values()].filter(t=>t.tx&&t.L>1&&t.used<frame-2).sort((a,b)=>a.used-b.used).slice(0,4)){gl.deleteTexture(t.tx);if(t.hi)gl.deleteTexture(t.hi);T.delete(t.k)}
+ if(close)more=true;return wait}
+let more=false; // draw one view more
+// ---- the rivers of the pictures as sharp lines, for the closest zoom (build/relief.py). Pieces of 40 points, so that only those in view are drawn
+let STREAMS=null;function streams(){if(STREAMS)return STREAMS;STREAMS=[];fetch('rivers.bin').then(r=>{if(!r.ok)throw Error(r.url);return r.arrayBuffer()}).then(b=>{const v=new DataView(b),u=2*PI/131072;for(let o=0;o<b.byteLength;){const[n,w0,w1,x0,y0]=[0,4,8,12,16].map(k=>v.getInt32(o+k,true));o+=20;let x=x0,y=y0,q=[[x*u-PI,PI/2-y*u]];
+ for(let i=1;i<n;i++,o+=2){x+=v.getInt8(o);y+=v.getInt8(o+1);q.push([x*u-PI,PI/2-y*u]);if(q.length==40||i==n-1){STREAMS.push({q,m:q[q.length>>1],w:(w0+(w1-w0)*i/n)/100*2*PI/16384});q=[q[q.length-1]]}}}dirty=true}).catch(()=>{});return STREAMS}
 // ---- held land: each holder has a color, which fills to where the next one starts, at most REACH km from a village
 // around the Mere, the list of the lords. In Varagne and Neresol the nearest city, in Medrenne the nearest named clan
 const REACH=200,FAR=450,PROTECTOR={Selmarc:'Foscar',Malfan:'Foscar',Tendelo:'Ferrun',Bostre:'Narmay',Ulonda:'Bonripos',Caldrun:'Boccalt',Tagnova:'Boccalt'};
@@ -101,6 +141,7 @@ const KEY=[['City or town',g=>psign(g,{t:'farm'},20,14)],['Stronghold',g=>psign(
  ...[['Village',1],['Inn',0],['Dead harbour',3],['Watch house',13],['Stone bridge',12],['Wooden bridge',17],['Guard house',18]].map(([l,k])=>[l,g=>vsign(g,k,20,14,3)])];
 function marks(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,vw,vh);hits=[];box=[];const z=cam.s/smin(),K=cam.s,small=phone();
  if(!flat&&K<Math.hypot(vw,vh)){const g=cx.createRadialGradient(vw/2,vh/2,K,vw/2,vh/2,K*1.07);g.addColorStop(0,'rgba(150,196,206,.5)');g.addColorStop(.35,'rgba(120,170,186,.16)');g.addColorStop(1,'rgba(120,170,186,0)');cx.fillStyle=g;cx.beginPath();cx.arc(vw/2,vh/2,K*1.07,0,2*PI);cx.moveTo(vw/2+K-.5,vh/2);cx.arc(vw/2,vh/2,K-.5,0,2*PI,true);cx.fill()}
+ const clear=cl((K*dpr/SHARP-1)/.7,0,1);if(gl&&clear){cx.lineJoin=cx.lineCap='round';cx.strokeStyle=`rgba(62,112,124,${.95*clear})`;for(const s of streams()){const a=proj(...s.m);if(a[2]<.1||a[0]<-700||a[0]>vw+700||a[1]<-700||a[1]>vh+700)continue;path(s.q);cx.lineWidth=Math.max(1,s.w*K);cx.stroke()}}
  // lines of longitude and latitude
  const st=K<700?30:K<2200?10:5;cx.lineWidth=1;const w=vw/K,la0=Math.max(-90,Math.floor((cam.y-w*2)/D/st)*st),seg=st/6;cx.strokeStyle='rgba(236,229,211,.17)';for(let lo=-180;lo<180;lo+=st){const q=[];for(let la=-90+(lo%90?st:0);la<=90-(lo%90?st:0);la+=seg)q.push([lo*D,la*D]);path(q);cx.stroke()}for(let la=-90+st;la<90;la+=st){const q=[];for(let k=-60;k<=60;k++)q.push([cam.x+k*3*D*.9999,la*D]);cx.strokeStyle=la?'rgba(236,229,211,.17)':'rgba(236,229,211,.42)';path(q);cx.stroke()}
  // the border between the near face and the far face
@@ -128,7 +169,7 @@ function marks(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,vw,vh);hits=[
  // scale and position
  const a=un(vw/2-40,vh/2),b=un(vw/2+40,vh/2);if(a&&b){const per=km(a,b)/80;let n=10**Math.floor(Math.log10(per*150));for(const m of[5,2])if(n*m/per<=150){n*=m;break}$('bt').textContent=num(n)+' km';$('bar').style.width=n/per+'px'}
  const h=at(cam.x,cam.y);$('pos').textContent=co(cam.x,cam.y)+(h&&!small?`, ${name(h)}`:'')}
-function loop(now){if(anim)step(now);if(vel){turn(vel[0],vel[1]);vel=[vel[0]*.93,vel[1]*.93];if(Math.hypot(...vel)<.3)vel=null}if(dirty){dirty=false;if(gl&&ground()&&busy<3)dirty=true;marks()}requestAnimationFrame(loop)}
+function loop(now){if(anim)step(now);if(vel){turn(vel[0],vel[1]);vel=[vel[0]*.93,vel[1]*.93];if(Math.hypot(...vel)<.3)vel=null}if(dirty){dirty=false;if(gl&&ground()&&busy<3)dirty=true;marks();if(more){more=false;dirty=true}}requestAnimationFrame(loop)}
 // ---- move
 const turn=(dx,dy)=>{if(flat){cam.x-=dx/cam.s/eeK(cam.y);cam.y=invY(eeY(cam.y)+dy/cam.s)}else{cam.x-=dx/cam.s/Math.max(.25,Math.cos(cam.y));cam.y+=dy/cam.s}fix()};
 const zoomAt=(k,x=vw/2,y=vh/2)=>{const a=un(x,y);cam.s=cl(cam.s*k,smin(),SMAX);fix();const b=a&&un(x,y);if(b&&cam.s>smin()*1.01){cam.x+=wr(a[0]-b[0]);cam.y+=a[1]-b[1]}fix()};
