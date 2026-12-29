@@ -1,155 +1,215 @@
-//! The rounds of solve() in world/scripts/war/duel.mjs. JavaScript prepares the states and gives all numbers: no dueling rule and no rate is here.
-//! The result must be the same as in JavaScript to the last bit. So do not change the order of a sum or a product, and do not use mul_add.
+//! The duels of world/scripts/war/duel.mjs: the dueling rules, the tables of the fighters and the exchanges.
+//! JavaScript gives all numbers one time, so no rate of the world is here, and it writes all text.
+//! The result must be the same to the last bit for the same seed. So do not change the order of a sum or a product, do not use mul_add,
+//! and do not change when a number is taken from the chance.
 
-use std::cell::RefCell;
-use std::slice::{from_raw_parts, from_raw_parts_mut};
+mod chance;
+mod duel;
+mod rules;
+mod setup;
+mod table;
 
-/// The moves that a fighter can take.
-const MOVES: usize = 8;
-/// The same moves and "nothing", for a move that fails.
-const ALL: usize = MOVES + 1;
-/// How old a stance is, as in duel.mjs.
-const NEW: usize = 0;
-const OLD: usize = 1;
-const OLDER: usize = 2;
-const AGES: usize = 3;
+use std::cell::Cell;
+
+use rules::{Move, Result};
+use setup::{Setup, setup};
+
+/// The place where JavaScript and Rust write numbers for each other.
+const PLACES: usize = 256;
 
 thread_local! {
-    /// The memory that JavaScript writes into and reads from. It is a list of u64, so that each f64 in it is aligned.
-    static ROOM: RefCell<Vec<u64>> = const { RefCell::new(Vec::new()) };
+    static BOARD: [Cell<f64>; PLACES] = const { [const { Cell::new(0.0) }; PLACES] };
 }
 
-/// Makes room for so many bytes and gives their address. The memory can grow here, so JavaScript makes its views after this call.
-#[unsafe(no_mangle)]
-pub extern "C" fn room(bytes: usize) -> *mut u8 {
-    ROOM.with_borrow_mut(|room| {
-        room.clear();
-        room.resize(bytes.div_ceil(8), 0);
-        room.as_mut_ptr().cast()
-    })
+fn read<const N: usize>(from: usize) -> [f64; N] {
+    BOARD.with(|board| std::array::from_fn(|i| board[from + i].get()))
 }
 
-/// Each move gets the part of its regret. When no move has a regret, each allowed move gets the same part.
-fn share(all: &[f64; MOVES], can: &[u8]) -> [f64; MOVES] {
-    let (mut total, mut free) = (0.0, 0.0);
-    for i in 0..MOVES {
-        total += all[i];
-        free += if can[i] != 0 { 1.0 } else { 0.0 };
-    }
-    std::array::from_fn(|i| {
-        if total > 0.0 {
-            all[i] / total
-        } else if can[i] != 0 {
-            1.0 / free
-        } else {
-            0.0
+fn write(from: usize, values: &[f64]) {
+    BOARD.with(|board| {
+        for (place, &value) in board[from..].iter().zip(values) {
+            place.set(value);
         }
-    })
+    });
 }
 
-/// Math.max(0, value) of JavaScript, also for -0.
-fn above_zero(value: f64) -> f64 {
-    if value > 0.0 { value } else { 0.0 }
-}
-
-/// Runs the rounds. For each state, in the same order in each list:
-/// `at` is its place in `worth`, `can` the allowed moves of both sides, `now` and `next` the cells of each pair of moves.
-/// It writes `pays` of the last round (MOVES * MOVES for each state) and `sums` (2 * MOVES for each state).
-///
-/// # Safety
-/// Each pointer must point to a list of this length in the room.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn solve(
-    states: usize,
-    length: usize,
-    f: f64,
-    g: f64,
-    later: f64,
-    rounds: u32,
-    tries: u32,
-    too_long: f64,
-    at: *const u32,
-    can: *const u8,
-    now: *const f64,
-    next: *const u32,
-    pays: *mut f64,
-    sums: *mut f64,
-) {
-    let (at, can, now, next, pays, sums) = unsafe {
-        (
-            from_raw_parts(at, states),
-            from_raw_parts(can.cast::<[u8; 2 * MOVES]>(), states),
-            from_raw_parts(now.cast::<[f64; ALL * ALL]>(), states),
-            from_raw_parts(next.cast::<[u32; ALL * ALL]>(), states),
-            from_raw_parts_mut(pays.cast::<[[f64; MOVES]; MOVES]>(), states),
-            from_raw_parts_mut(sums.cast::<[[f64; MOVES]; 2]>(), states),
-        )
+pub extern "C" fn board() -> *const f64 {
+    BOARD.with(|board| board.as_ptr().cast())
+}
+
+/// Reads the numbers, the levels of training and the moves from the board. False when JavaScript wrote another count of numbers than Rust reads.
+#[unsafe(no_mangle)]
+pub extern "C" fn start(count: usize) -> bool {
+    if count != Setup::COUNT || count > PLACES {
+        return false;
+    }
+    Setup::keep(&read::<{ Setup::COUNT }>(0));
+    true
+}
+
+// The rules one by one, for the functions that duel.mjs exports.
+
+/// The result of `rules::meets` as bits, and how often it hurts at place 0 of the board.
+#[allow(clippy::too_many_arguments)]
+#[unsafe(no_mangle)]
+pub extern "C" fn meets(
+    stance: u32,
+    kind: i32,
+    surge: bool,
+    quick: f64,
+    strong: f64,
+    surged: f64,
+    enemy_stance: u32,
+    enemy_own: i32,
+    comes_kind: i32,
+    comes_surge: bool,
+) -> u32 {
+    let mine = Move {
+        kind,
+        surge,
+        costs: 0.0,
+        to: 0,
+        caught: [quick, strong, surged],
     };
-    let mut worth = vec![0.0; length];
-    let mut regrets = vec![[[0.0; MOVES]; 2]; states];
-    let mut values = vec![0.0; states];
-    sums.fill([[0.0; MOVES]; 2]);
-    for round in 1..=rounds {
-        let weight = f64::from(round);
-        for s in 0..states {
-            let (can, now, next, pays, regrets, sums) = (
-                &can[s],
-                &now[s],
-                &next[s],
-                &mut pays[s],
-                &mut regrets[s],
-                &mut sums[s],
-            );
-            let sure: [f64; ALL * ALL] =
-                std::array::from_fn(|cell| now[cell] + later * worth[next[cell] as usize]);
-            for a in 0..MOVES {
-                for b in 0..MOVES {
-                    pays[a][b] = (1.0 - f)
-                        * ((1.0 - g) * sure[a * ALL + b] + g * sure[a * ALL + MOVES])
-                        + f * ((1.0 - g) * sure[MOVES * ALL + b] + g * sure[MOVES * ALL + MOVES]);
-                }
-            }
-            for _ in 0..tries {
-                let (mine, theirs) = (
-                    share(&regrets[0], &can[..MOVES]),
-                    share(&regrets[1], &can[MOVES..]),
-                );
-                let (mut rows, mut columns) = ([0.0; MOVES], [0.0; MOVES]);
-                let mut value = 0.0;
-                for a in 0..MOVES {
-                    for b in 0..MOVES {
-                        rows[a] += pays[a][b] * theirs[b];
-                        columns[b] += pays[a][b] * mine[a];
-                    }
-                    value += rows[a] * mine[a];
-                }
-                for k in 0..MOVES {
-                    if can[k] != 0 {
-                        regrets[0][k] = above_zero(regrets[0][k] + rows[k] - value);
-                    }
-                    if can[MOVES + k] != 0 {
-                        regrets[1][k] = above_zero(regrets[1][k] - columns[k] + value);
-                    }
-                    sums[0][k] += weight * mine[k];
-                    sums[1][k] += weight * theirs[k];
-                }
-                values[s] = value;
-            }
-        }
-        // The worth changes only after all states of a round are done.
-        for (&at, &value) in at.iter().zip(&values) {
-            worth[at as usize] = value;
-        }
-        let between = |one: f64, two: f64| one + (two - one) / too_long;
-        for at in (0..worth.len()).step_by(AGES * AGES) {
-            for age in [NEW, OLD] {
-                worth[at + age * AGES + OLDER] =
-                    between(worth[at + age * AGES + NEW], worth[at + age * AGES + OLD]);
-            }
-            for age in [NEW, OLD, OLDER] {
-                worth[at + OLDER * AGES + age] =
-                    between(worth[at + NEW * AGES + age], worth[at + OLD * AGES + age]);
-            }
-        }
-    }
+    let comes = Move {
+        kind: comes_kind,
+        surge: comes_surge,
+        costs: 0.0,
+        to: 0,
+        caught: [0.0; 3],
+    };
+    let result = rules::meets(setup(), stance, &mine, enemy_stance, enemy_own, &comes);
+    let Result {
+        reaches,
+        answers,
+        struck,
+        heavy,
+        pushed,
+        hurt,
+    } = result;
+    write(0, &[hurt.unwrap_or(0.0)]);
+    [reaches, answers, struck, heavy, pushed, hurt.is_some()]
+        .iter()
+        .enumerate()
+        .map(|(i, &yes)| u32::from(yes) << i)
+        .sum()
+}
+
+#[allow(clippy::too_many_arguments)]
+#[unsafe(no_mangle)]
+pub extern "C" fn counted(
+    momentum: f64,
+    kind: i32,
+    surge: bool,
+    costs: f64,
+    reaches: bool,
+    answers: bool,
+    struck: bool,
+    most: f64,
+) -> f64 {
+    let done = Move {
+        kind,
+        surge,
+        costs,
+        to: 0,
+        caught: [0.0; 3],
+    };
+    rules::counted(
+        setup(),
+        momentum,
+        &done,
+        &Result {
+            reaches,
+            answers,
+            struck,
+            ..Result::default()
+        },
+        most,
+    )
+}
+
+/// If a fighter can take the move with this place in the list of moves.
+#[unsafe(no_mangle)]
+pub extern "C" fn may(place: usize, living: bool, momentum: f64) -> bool {
+    let setup = setup();
+    rules::may(setup, &setup.moves[place], living, momentum)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn is_new(reaches: bool, to: u32) -> bool {
+    rules::is_new(setup(), reaches, to)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn hides(stance: u32, kind: i32, surge: bool) -> bool {
+    rules::hides(setup(), stance, kind, surge)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn breaks_in(kind: i32, comes_kind: i32, comes_surge: bool) -> bool {
+    rules::breaks_in(kind, comes_kind, comes_surge)
+}
+
+/// 0 or 1 for the fighter with less force, and -1 when chance decides.
+#[unsafe(no_mangle)]
+pub extern "C" fn weaker(one: f64, two: f64) -> i32 {
+    rules::weaker(one, two).map_or(-1, |side| side as i32)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn late(fails: f64, training: f64, great: bool, force: f64) -> f64 {
+    rules::late(setup(), fails, training, great, force)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn reads(cleverness: f64, training: f64) -> f64 {
+    rules::reads(setup(), cleverness, training)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wants_to_stop(force: f64, courage: f64) -> f64 {
+    rules::wants_to_stop(setup(), force, courage)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn tired_by_a_surge(strength: f64) -> f64 {
+    rules::tired_by_a_surge(setup(), strength)
+}
+
+/// The table of two fighters, as `duel` uses it: its states, one after the other. The levels are places in the list of levels.
+#[unsafe(no_mangle)]
+pub extern "C" fn table(
+    living: bool,
+    enemy_living: bool,
+    great: bool,
+    enemy_great: bool,
+    level: usize,
+    enemy_level: usize,
+) -> *const table::State {
+    table::known(
+        [living, enemy_living],
+        [great, enemy_great],
+        [level, enemy_level],
+    )
+    .states
+    .as_ptr()
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn table_length(
+    living: bool,
+    enemy_living: bool,
+    great: bool,
+    enemy_great: bool,
+    level: usize,
+    enemy_level: usize,
+) -> usize {
+    table::known(
+        [living, enemy_living],
+        [great, enemy_great],
+        [level, enemy_level],
+    )
+    .states
+    .len()
 }
