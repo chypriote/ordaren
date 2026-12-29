@@ -176,7 +176,7 @@ export function league(food, luck, tell) {
   for (const one of ours) one.toll = HIGH_TOLL;
   // They act together now, and not one against the other.
   for (const name of now.members) orders.all[name].tired = Math.max(orders.all[name].tired, year + 1);
-  const grain = (list) => list.reduce((all, one) => all + (one.group === 'south' ? 0 : one.grain ?? 0), 0);
+  const grain = (list) => list.reduce((all, one) => all + (one.grain ?? 0), 0);
   food.passes *= 1 - STAYS_AT_HOME * grain(ours) / grain(food.roads);
   const free = now.towns.filter(({ until }) => year >= until);
   now.towns = now.towns.filter((one) => !free.includes(one));
