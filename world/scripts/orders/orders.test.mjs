@@ -124,8 +124,12 @@ test('orders 12: brigands live only where no order stands, and the ones in Soffi
   }
   // A small group soon goes away.
   assert.ok(sizes.filter((many) => many < 30).length < sizes.length / 10, `${sizes.filter((many) => many < 30).length} of ${sizes.length}`);
-  const robbed = centuries().flatMap(({ events }) => events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
-  assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2);
+  // Nagarast seldom ends by itself, so the test takes it away.
+  const robbed = many.slice(0, 60).flatMap((seed) => alone(seed, 20, ({ orders }) => {
+    orders.all.Nagarast.posts = [];
+    orders.dead.push({ place: 'Soffisal' });
+  }, [rulers, brigands]).events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
+  assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2, `${robbed.filter(({ land }) => land === 'Valmor').length} of ${robbed.length}`);
 });
 
 test('orders 20, orders 21: a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights', () => {
