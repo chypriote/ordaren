@@ -15,18 +15,98 @@ node names/names.mjs Campouvre ondavan -900
 
 The old words of each place stand behind its name. Some towns are real ones that the wiki has, such as Tagnova (tagliata nova).
 
-In code: `personName({ place: 'Campouvre', people: 'ondavan', who: 'women' })`, or `longitude` and `latitude` instead of `place`. Add `born: -900` for a year. For a place: `placeName({ kind: 'river', place: 'Tranelle', people: 'ondavan' })`, with `year: -900` for a year. The kind is `town` (also a village or a grove), `river` or `mountain`.
+## In code
+
+```js
+import { personName, placeName, batchPlaceNames } from './names.mjs';
+
+// A person's name
+personName({ place: 'Campouvre', people: 'ondavan', who: 'women' });
+personName({ longitude: -81.8, latitude: -9.6, people: 'ondavan', who: 'men', born: -900 });
+
+// A place name
+placeName({ kind: 'town', place: 'Tranelle', people: 'ondavan' });
+placeName({ kind: 'river', place: 'Tranelle', people: 'ondavan', year: -900 });
+
+// With a seed for reproducible results (uses the world's chance generator)
+placeName({ place: 'Tranelle', seed: 42 });
+
+// Batch generation: N unique names at once
+batchPlaceNames({ count: 50, seed: 1, place: 'Tranelle' });
+
+// With a category for semantically appropriate words
+placeName({ place: 'Tranelle', category: 'water' });  // water-related words
+placeName({ place: 'Tranelle', category: 'stone' });  // stone/earth words
+
+// With constraints
+placeName({ place: 'Tranelle', syllables: [2, 3], maxLength: 8 });
+placeName({ place: 'Tranelle', avoid: ['Tagnova', 'Campouvre'] });
+```
+
+### Options for `placeName` and `batchPlaceNames`
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `kind` | `'town'` \| `'river'` \| `'mountain'` | What kind of place (default: `'town'`) |
+| `place` | string | A place name or region name |
+| `longitude`, `latitude` | number | Position on the globe (alternative to `place`) |
+| `people` | `'ondavan'` \| `'olmiri'` \| `'sorenai'` | Which people names it (default: `'ondavan'`) |
+| `year` | number | Year counted from the first book (default: today = 1041) |
+| `seed` | number | Seed for the world's chance generator, for reproducible results |
+| `category` | string | Word category from `CATEGORIES`: `water`, `stone`, `color`, `size`, `quality`, `shape`, `light`, `life` |
+| `syllables` | `[min, max]` | Constrain the number of syllables in the result |
+| `maxLength` | number | Maximum character length of the result |
+| `avoid` | string[] | Names to exclude from generation |
+| `count` | number | Number of names to generate (only for `batchPlaceNames`) |
+
+### Looking up existing names
+
+```js
+import { formsOf, explainName, findByName, canGenerate } from './names.mjs';
+
+// All possible modern forms of an old phrase (deterministic)
+formsOf('tagliata nova', 'tranelle');  // → ['Tagnova', 'Tagnova', ...]
+
+// Look up a known place: its old words, region, and all possible forms
+explainName('Tagnova');
+// → { name: 'Tagnova', oldWords: 'tagliata nova', region: 'tranelle',
+//     forms: ['Tagnova', ...], reachable: true, ... }
+
+// Reverse lookup: which known towns' old words could produce this name?
+findByName('Tagnova');
+// → [{ name: 'Tagnova', oldWords: 'tagliata nova', region: 'tranelle' }]
+
+// Can the generator produce a specific name at a place? (tries 3000 times by default)
+canGenerate('Tagnova', { place: 'Tranelle' });  // → true
+```
+
+## Categories
+
+The `CATEGORIES` export in `old-words.mjs` holds word pools organized by meaning, with variants for each people:
+
+- **water** — rivers, seas, ports, waves
+- **stone** — rocks, earth, mountains, sand
+- **color** — colors and shades
+- **size** — large, small, long, short, etc.
+- **quality** — good, bad, strong, weak, etc.
+- **shape** — round, pointed, curved, etc.
+- **light** — bright, dark, hot, cold, etc.
+- **life** — living, dying, growing, sleeping, etc.
+
+## File overview
 
 | File | What it holds |
 | --- | --- |
 | `big-names.mjs` | The names that most people give, in their old form, the most common first |
 | `sounds.mjs` | How a name changes in each region, and when |
 | `regions.mjs` | Finds the position of a place, the region of a position and the old words of the towns, from the wiki |
-| `old-words.mjs` | What the first people said about rivers and mountains |
+| `old-words.mjs` | What the first people said about rivers and mountains, plus categorical word pools |
 | `places.mjs` | How the old words of a place become its name |
-| `names.mjs` | Picks a name, or mixes two |
+| `names.mjs` | Picks a name, mixes two, batch-generates with seeds and constraints, looks up existing names |
 | `test.mjs` | Checks the names against the wiki: `node --test names/test.mjs` |
 
 When you change a name or an old word, change it in `big-names.mjs` or `old-words.mjs`, and on the wiki page.
 
 The idea of one set of sounds for each language, and of a list where the first words come most often, is from [naming-language](https://github.com/mewo2/naming-language) by Martin O'Leary.
+
+Seeded randomness uses the world's chance generator at `world/scripts/shared/chance.mjs`, so the same seed gives the same names across the whole world simulation.
