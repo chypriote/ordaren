@@ -10,13 +10,14 @@
     python globe/check.py site Maigel           the best spots (up to 5) for a city within 150 km, by the land only
     python globe/check.py site 5.8N 92.3W       the same around a point
 
-It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, scipy and Pillow.
+It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, numba, scipy and Pillow.
 A finding is a reason to look at the map and the wiki, not a decision: Nico decides what is true."""
 import heapq, json, math, re, sys
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
+from numba import njit
 from PIL import Image
 from scipy import ndimage
 from scipy.sparse import csr_matrix
@@ -40,6 +41,160 @@ DRY = [LAND[n] for n in ('steppe', 'badlands', 'old shield', 'salt basin', 'lava
 DRY_SEVERITY = {LAND['steppe']: .3, LAND['badlands']: .7, LAND['old shield']: .4, LAND['salt basin']: 1.0,
                 LAND['lava tableland']: .5, LAND['rift highland']: .5, LAND['volcanoes']: .5,
                 LAND['sand desert']: 1.0, LAND['ash waste']: 1.0}
+
+
+def packed_neighbors(neighbors):
+    """Pack cKDTree's per-point index lists for a compiled reduction."""
+    offsets = np.empty(len(neighbors) + 1, np.int64)
+    offsets[0] = 0
+    for i, near in enumerate(neighbors):
+        offsets[i + 1] = offsets[i] + len(near)
+    indices = np.concatenate(neighbors).astype(np.int64, copy=False) if offsets[-1] else np.empty(0, np.int64)
+    return indices, offsets
+
+
+def packed_groups(groups):
+    """Pack sets of group IDs for compiled intersection checks."""
+    offsets = np.empty(len(groups) + 1, np.int64)
+    offsets[0] = 0
+    for i, group in enumerate(groups):
+        offsets[i + 1] = offsets[i] + len(group)
+    indices = np.fromiter((value for group in groups for value in group), np.int64, offsets[-1])
+    return indices, offsets
+
+
+@njit(cache=True)
+def _neighbor_unique_count(values, indices, offsets):
+    out = np.zeros(len(offsets) - 1)
+    for i in range(len(out)):
+        count = 0
+        for j in range(offsets[i], offsets[i + 1]):
+            first = True
+            for k in range(offsets[i], j):
+                if values[indices[k]] == values[indices[j]]:
+                    first = False
+                    break
+            count += first
+        out[i] = count
+    return out
+
+
+@njit(cache=True)
+def _neighbor_mean(values, indices, offsets, limit):
+    out = np.zeros(len(offsets) - 1)
+    for i in range(len(out)):
+        total, count = 0., 0
+        for j in range(offsets[i], offsets[i + 1]):
+            value = values[indices[j]]
+            if value < limit:
+                total += value
+                count += 1
+        if count:
+            out[i] = total / count
+    return out
+
+
+@njit(cache=True)
+def _neighbor_sum(values, indices, offsets):
+    out = np.zeros(len(offsets) - 1)
+    for i in range(len(out)):
+        total = 0.
+        for j in range(offsets[i], offsets[i + 1]):
+            total += values[indices[j]]
+        out[i] = total
+    return out
+
+
+@njit(cache=True)
+def _neighbor_std(values, indices, offsets):
+    out = np.zeros(len(offsets) - 1)
+    for i in range(len(out)):
+        start, end = offsets[i], offsets[i + 1]
+        if end > start:
+            out[i] = np.std(values[indices[start:end]])
+    return out
+
+
+@njit(cache=True)
+def _water_defense(points, moat, indices, offsets):
+    out = np.zeros(len(points))
+    for i in range(len(points)):
+        start, end = offsets[i], offsets[i + 1]
+        if end - start < 2:
+            continue
+        point = points[i]
+        norm = np.sqrt(np.dot(point, point))
+        up = point / norm
+        east = np.array([up[1], -up[0], 0.])
+        east /= np.sqrt(np.dot(east, east))
+        north = np.cross(up, east)
+        angles = np.empty(end - start)
+        for j in range(start, end):
+            delta = moat[indices[j]] - point
+            angles[j - start] = np.degrees(np.arctan2(np.dot(delta, north), np.dot(delta, east)))
+        angles.sort()
+        gap = angles[0] + 360 - angles[-1]
+        for j in range(1, len(angles)):
+            gap = max(gap, angles[j] - angles[j - 1])
+        out[i] = max(0., (180 - gap) / 180)
+    return out
+
+
+@njit(cache=True)
+def _field_values(soil, ground, indices, offsets, excluded):
+    values = np.empty(len(indices), soil.dtype)
+    packed = np.empty(len(offsets), np.int64)
+    packed[0] = 0
+    for i in range(len(offsets) - 1):
+        packed[i + 1] = packed[i]
+        for j in range(offsets[i], offsets[i + 1]):
+            cell = indices[j]
+            if not excluded[ground[cell]]:
+                values[packed[i + 1]] = soil[cell]
+                packed[i + 1] += 1
+    return values[:packed[-1]], packed
+
+
+@njit(cache=True)
+def _terrain_defense_values(points, cells, heights, indices, offsets):
+    out = np.zeros(len(points))
+    for i in range(len(points)):
+        start, end = offsets[i], offsets[i + 1]
+        if end > start:
+            center, nearest = start, np.inf
+            for j in range(start, end):
+                cell = indices[j]
+                dx = cells[cell, 0] - points[i, 0]
+                dy = cells[cell, 1] - points[i, 1]
+                dz = cells[cell, 2] - points[i, 2]
+                distance = np.sqrt(dx * dx + dy * dy + dz * dz)
+                if distance < nearest:
+                    center, nearest = j, distance
+            ground = heights[indices[start:end]]
+            out[i] = max(0., heights[indices[center]] - np.median(ground))
+    return out
+
+
+@njit(cache=True)
+def _trade_counts(points, towns, point_ids, point_offsets, town_ids, town_offsets, apart):
+    out = np.zeros(len(points), np.int64)
+    for i in range(len(points)):
+        for t in range(len(towns)):
+            delta = towns[t] - points[i]
+            if np.sqrt(np.dot(delta, delta)) <= apart:
+                continue
+            shared = False
+            for a in range(point_offsets[i], point_offsets[i + 1]):
+                for b in range(town_offsets[t], town_offsets[t + 1]):
+                    if point_ids[a] == town_ids[b]:
+                        shared = True
+                        break
+                if shared:
+                    break
+            out[i] += shared
+    return out
+
+
 BARE = [LAND[n] for n in ('lava', 'ice', 'ash waste', 'sand desert')]
 # what feeds each kind of village: the ground, the water, and how to say it
 FEEDS = {1: (['good soil'], True, 'no good soil and no river mud for fields'),
@@ -700,17 +855,6 @@ class Land:
         return [set(self.sail_group[a].tolist()) | set(self.still_group[b].tolist())
                 for a, b in zip(self.sails.query_ball_point(u, 10), self.stills.query_ball_point(u, 15))]
 
-    def defense(self, u, near):
-        """how much water closes the circle around this point: 0 for a straight river, about .5 in a bend, 1 on an island"""
-        if len(near) < 2:
-            return 0.
-        up = u / np.linalg.norm(u)
-        east = np.cross(up, (0., 0., 1.))
-        east /= np.linalg.norm(east)
-        d = self.moat.data[near] - u
-        a = np.sort(np.degrees(np.arctan2(d @ np.cross(up, east), d @ east)))
-        return max(0., (180 - np.diff(np.r_[a, a[0] + 360]).max()) / 180)
-
     def at_cells(self, y, x):
         return xyz(np.stack([(x + .5) * 360 / self.g.W - 180, 90 - (y + .5) * 180 / self.g.H], 1))
 
@@ -726,6 +870,7 @@ class Land:
         within = lambda tree, far: tree.query_ball_point(u, far)
         towns = xyz(others or [self.g.at(n) for n, p in self.g.places.items() if p['t'] in TOWNS])
         docks = self.waters(towns)
+        dock_ids, dock_offsets = packed_groups(docks)
         # precompute hardness array for terrain accessibility
         if not hasattr(self, '_hard'):
             self._hard = HARD[self.g.land.ravel()]
@@ -736,29 +881,43 @@ class Land:
         # dryness severity: 0 = not dry, 1 = extremely dry
         lands_at_points = self.g.ground(np.asarray(points, float))
         dry = np.array([DRY_SEVERITY.get(l, 0) for l in lands_at_points])
-        f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
-                 fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
-                 fish=sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell,
+        river_i, river_o = packed_neighbors(within(self.rivers, 10))
+        soil_i, soil_o = packed_neighbors(within(self.cells, 50))
+        bank_i, bank_o = packed_neighbors(within(self.banks, 50))
+        access_i, access_o = packed_neighbors(within(self.cells, ACCESS_RADIUS))
+        gradient_i, gradient_o = packed_neighbors(within(self.cells, GRADIENT_RADIUS))
+        moat_i, moat_o = packed_neighbors(within(self.moat, MOAT))
+        field_i, field_o = packed_neighbors(within(self.cells, FIELD_RADIUS))
+        field_values, field_offsets = _field_values(
+            self.soil, self.g.land.ravel(), field_i, field_o,
+            np.isin(np.arange(len(LAND) + 9), WATER + DANGER + [LAND['ice']]))
+        field_cap = np.array([field_values[field_offsets[i]:field_offsets[i + 1]].sum() * self.cell
+                              for i in range(len(u))])
+        terrain_i, terrain_o = packed_neighbors(within(self.cells, 20))
+        terrain_def = _terrain_defense_values(u, self.cells.data, self.g.h.ravel(), terrain_i, terrain_o)
+        point_ids, point_offsets = packed_groups(self.waters(u))
+        fish = sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell
+        f = dict(soil=_neighbor_mean(self.soil, soil_i, soil_o, np.inf),
+                 fields=_neighbor_sum(self.bank, bank_i, bank_o),
+                 fish=fish,
                  water=self.fresh.query(u)[0],
-                 meet=np.array([len(set(self.river[c])) > 1 for c in within(self.rivers, 10)]),
+                 meet=_neighbor_unique_count(self.river, river_i, river_o) > 1,
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
                  wide=self.wide.query(u)[0] <= 12,
-                 defense=np.array([self.defense(p, near) for p, near in zip(u, within(self.moat, MOAT))]),
-                 trade=np.array([sum(bool(w & o) and np.linalg.norm(t - p) > APART for t, o in zip(towns, docks))
-                                 for p, w in zip(u, self.waters(u))]),
+                 defense=_water_defense(u, self.moat.data, moat_i, moat_o),
+                 trade=_trade_counts(u, towns, point_ids, point_offsets, dock_ids, dock_offsets, APART),
                  dry=dry,
                  # NEW: terrain accessibility — average HARD within 50 km, excluding water (lower is better)
-                 access=np.array([hard_values[c][hard_values[c] < 40].mean() if (hard_values[c] < 40).any() else 0
-                                  for c in within(self.cells, ACCESS_RADIUS)]),
+                 access=_neighbor_mean(hard_values, access_i, access_o, 40),
                  # NEW: elevation gradient — height std dev within 30 km (lower is flatter)
-                 gradient=np.array([self._height_std(c) for c in within(self.cells, GRADIENT_RADIUS)]),
+                 gradient=_neighbor_std(self.g.h.ravel(), gradient_i, gradient_o),
                  # NEW: water quality — distance to fresh water (rivers+lakes)
                  fresh_dist=self._fresh.query(u)[0],
                  # NEW: terrain defense — elevation above surroundings within 20 km
-                 terrain_def=np.array([self._terrain_defense(p, c) for p, c in zip(u, within(self.cells, 20))]),
+                 terrain_def=terrain_def,
                  # NEW: field potential — soil quality × usable land area within 50 km
-                 field_cap=np.array([self._field_capacity(c) for c in within(self.cells, FIELD_RADIUS)]),
+                 field_cap=field_cap,
                  # elevation of the candidate points
                  elevation=self.g.height(np.asarray(points, float)),
                  # river gradient: distance to source vs mouth (for cities on rivers)
@@ -799,39 +958,6 @@ class Land:
         # normalize to 0-10 scale (raw range is approximately -3 to 18)
         f['score_10'] = np.clip((f['score'] + 3) / 21 * 10, 0, 10)
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
-
-    def _height_std(self, near):
-        """standard deviation of height for nearby cell indices"""
-        if not near:
-            return 0.
-        y, x = np.unravel_index(near, (self.g.H, self.g.W))
-        return float(np.std(self.g.h[y, x]))
-
-    def _terrain_defense(self, u, near):
-        """how much higher is the point than its surroundings within 20 km"""
-        if not near:
-            return 0.
-        # find the cell closest to u
-        cells_3d = self.cells.data[near]
-        dists = np.linalg.norm(cells_3d - u, axis=1)
-        center_idx = near[np.argmin(dists)]
-        y, x = np.unravel_index(near, (self.g.H, self.g.W))
-        h_near = self.g.h[y, x]
-        cy, cx = np.unravel_index(center_idx, (self.g.H, self.g.W))
-        h_center = self.g.h[cy, cx]
-        return max(0., h_center - np.median(h_near))
-
-    def _field_capacity(self, near):
-        """soil quality × usable land area for nearby cell indices"""
-        if not near:
-            return 0.
-        soil_vals = self.soil[near]
-        y, x = np.unravel_index(near, (self.g.H, self.g.W))
-        lands = self.g.land[y, x]
-        usable = ~np.isin(lands, WATER + DANGER + [LAND['ice']])
-        if not usable.any():
-            return 0.
-        return float(soil_vals[usable].sum() * self.cell)
 
     def site(self, at, others):
         """the point at, and the best spots around it: (today, [(point, km, what it has)]).

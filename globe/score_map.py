@@ -3,7 +3,7 @@
     python globe/score_map.py
 
 The score is Land.look in check.py. Run this again when the score, the ground, a river or a place changes.
-It takes about three minutes on four cores. It needs numpy, scipy and Pillow."""
+It takes about three minutes on four cores. It needs numpy, numba, scipy and Pillow."""
 import json
 from multiprocessing import Pool
 
