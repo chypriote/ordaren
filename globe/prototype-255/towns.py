@@ -30,6 +30,7 @@ for i in np.argsort(-score):
     if score[i]<LEAST:break
     if tree.query(u[i])[0]<apart[i] or (fresh and np.linalg.norm(np.array(fresh)-u[i],axis=1).min()<apart[i]):continue
     fresh.append(u[i]);towns.append(tuple(map(float,q[i])))
+(HERE/'towns.csv').write_text('lon,lat\n'+''.join('%.1f,%.1f\n'%t for t in towns))
 print(len(towns),'new towns with a score of',LEAST,'or more')
 # how much good land is still far from each place
 all_=cKDTree(np.concatenate([here,np.array(fresh)]))
