@@ -8,6 +8,7 @@ sys.path.insert(0,'..');import check as c,town_numbers as t
 
 RICH,POOR=150,300                       # km between two beds: 5 and 10 days of 30 km
 QUIET,BUSY,SLOWER=500,5000,.4           # carts in a year, and how much longer the way is on a quiet road
+STRETCH=1.3                             # how much longer a way may be when it ends at the inn of a crossroad
 WINDOW=1/6                              # the part of that way by which an inn may move to find better water
 DRY_GROUND=c.DRY+[c.LAND[n] for n in('lava','Dry Sea')]     # an inn needs water within DRY_KM here
 DRY_KM=15
@@ -18,6 +19,11 @@ SARN,BIMAGRO=[-38.55,8.83],[-31.6,-29.3]
 G=c.Globe('..')
 data=open('../page/data.js').read()
 V=json.loads(re.search(r'const VILLAGES=(.*?);\n',data,re.S)[1])
+# two cart roads without a name that only ran beside another road go away
+DOUBLED=([[96.8,17.7],[95.71,18.02]],[[103.2,-16.3],[104.08,-18.08]])
+kept=[r for r in G.roads if not (not r['n'] and not r['o'] and [list(r['p'][0]),list(r['p'][-1])] in DOUBLED)]
+assert len(G.roads)-len(kept)==len(DOUBLED);G.roads=kept
+data,n=re.subn('const ROADS=.*?;\n',lambda m:'const ROADS='+json.dumps(kept,ensure_ascii=False,separators=(',',':'))+';\n',data,flags=re.S);assert n==1
 
 # the cart roads and the wooden roads as a net of points, 5 km apart
 node,pos,adj={},[],collections.defaultdict(dict)
@@ -36,17 +42,25 @@ for r in G.roads:
         if a!=b:adj[a][b]=adj[b][a]=float(c.km(x,y))
     lines.append((r,ids))
 X=c.xyz(pos);tree=cKDTree(X)
+by=tree.query_ball_point(X,8)
 for a,b in tree.query_pairs(8):
     d=float(np.linalg.norm(X[a]-X[b]))+.5;adj[a].setdefault(b,d);adj[b].setdefault(a,d)
 
-# crossroads: the points where three or more arms meet
-cross,seen=[],set()
-ends={j for _,ids in lines for j in(ids[0],ids[-1])}
-for j in sorted(ends):
-    if j in seen:continue
-    near=tree.query_ball_point(X[j],5);seen.update(near)
-    arms=sum((1 if ids[0] in near or ids[-1] in near else 2) for _,ids in lines if set(ids)&set(near))
-    if arms>=3:cross.append((arms,j))
+# crossroads: the points where three or more arms leave, also where two roads cross far from any town
+def arms(j):
+    near=[i for i in tree.query_ball_point(X[j],25) if np.linalg.norm(X[i]-X[j])>15]
+    if not near:return 0
+    q=np.array([pos[i] for i in near])
+    bearing=np.sort(np.degrees(np.arctan2(((q[:,0]-pos[j][0]+180)%360-180)*np.cos(np.radians(pos[j][1])),q[:,1]-pos[j][1])))
+    return int((np.diff(np.r_[bearing,bearing[0]+360])>30).sum())
+count=np.array([arms(j) for j in range(len(pos))])
+cross,taken=[],np.zeros(len(pos),bool)
+for j in np.argsort(-count,kind='stable'):
+    if count[j]<3:break
+    if taken[j]:continue
+    group=[i for i in tree.query_ball_point(X[j],30) if count[i]==count[j]]
+    mid=int(min(group,key=lambda i:np.linalg.norm(X[i]-X[group].mean(0))))
+    cross.append((int(count[j]),mid));taken[tree.query_ball_point(X[mid],40)]=True
 
 # how rich the land is, and how busy the road
 L=c.Land(G)
@@ -77,13 +91,17 @@ def part(road,a,b,first=None):
 can[part('Brascalon','Zafred','Picendre')+part('Salcassen','Soffisal',None,640)]=False
 
 d=np.full(len(pos),1e9)
+beds=set()
 def bed(j):
-    d[j]=0;todo=[(0,j)]
+    beds.add(j);d[j]=0;todo=[(0,j)]
     while todo:
         x,a=heapq.heappop(todo)
         if x>d[a]:continue
         for b,w in adj[a].items():
             if x+w<d[b]:d[b]=x+w;heapq.heappush(todo,(x+w,b))
+def measure():
+    all_=list(beds);d[:]=1e9
+    for j in all_:bed(j)
 def bed_at(q):
     far,j=tree.query(c.xyz([q])[0])
     if far<20:bed(int(j))
@@ -92,27 +110,80 @@ for p in G.places.values():
 for x,y,k in V:
     if k in(0,11,18):bed_at((x/20,y/20))
 
-new=[]
-def inn(j):new.append(j);bed(j)
-inn(int(tree.query(c.xyz([SARN])[0])[1]))
-# crossroads first: the more arms meet, the nearer to another bed an inn can stand
-for arms,j in sorted(cross,reverse=True):
-    if can[j] and gap[j]/2/(arms-1)<d[j]<1e9:inn(j)
-crossed=len(new)-1
-# then the point that is farthest from a bed, for as long as a way is too long
-open_=d<1e9
-while True:
-    s=np.where(open_,d/(gap/2),0);k=int(np.argmax(s))
-    if s[k]<=1:break
-    # the best water near that point
-    seen,todo={k:0},[(0,k)]
+def around(j,far):
+    """the points up to far km from j along the roads"""
+    seen,todo={j:0},[(0,j)]
     while todo:
         x,a=heapq.heappop(todo)
         for b,w in adj[a].items():
-            if x+w<=gap[k]*WINDOW and x+w<seen.get(b,1e9):seen[b]=x+w;heapq.heappush(todo,(x+w,b))
-    ok=[j for j in seen if can[j] and d[j]>gap[j]/4]
-    if ok:inn(min(ok,key=lambda j:(water[j]>3,seen[j])))
-    else:open_[list(seen)]=False
+            if x+w<=far and x+w<seen.get(b,1e9):seen[b]=x+w;heapq.heappush(todo,(x+w,b))
+    return seen
+def best(j,far):
+    """the point near j with the best water, where an inn can stand"""
+    ok=[(water[i]>3,x,i) for i,x in around(j,far).items() if can[i] and i not in beds]
+    return min(ok)[2] if ok else None
+
+fixed,moving=[],[]
+def inn(j,to):to.append(j);bed(j)
+inn(int(tree.query(c.xyz([SARN])[0])[1]),fixed)
+# crossroads first: the more arms leave, the nearer to another bed an inn can stand
+for n,j in sorted(cross,key=lambda x:(-x[0],-traffic[x[1]])):
+    if can[j] and gap[j]/n<d[j]<1e9:inn(j,fixed)
+crossed=len(fixed)-1
+reached=d<1e9
+
+def fill():
+    """an inn at the point that is farthest from a bed, for as long as a way is too long"""
+    open_=reached.copy()
+    while True:
+        s=np.where(open_,d/(gap/2),0);k=int(np.argmax(s))
+        if s[k]<=1:return
+        j=best(k,gap[k]*WINDOW)
+        if j is not None and d[j]>gap[j]/4:inn(j,moving)
+        else:open_[list(around(k,gap[k]*WINDOW))]=False
+
+def neighbours(j):
+    """the next beds from j, with the way to each one"""
+    far,back,todo,out={j:0},{},[(0,j)],[]
+    while todo:
+        x,a=heapq.heappop(todo)
+        if x>far[a]:continue
+        # a bed also stands for the points beside it, or the way goes around it
+        met=next((i for i in [a,*by[a]] if i in beds and i!=j),None)
+        if met is not None:
+            path=[a]
+            while path[-1]!=j:path.append(back[path[-1]])
+            if met not in(p[-1] for _,p in out):out.append((x,path[::-1]+[met]*(met!=a)))
+            continue
+        if x>2*POOR*(1+SLOWER):continue
+        for b,w in adj[a].items():
+            if x+w<far.get(b,1e9):far[b]=x+w;back[b]=a;heapq.heappush(todo,(x+w,b))
+    return sorted(out,reverse=True)
+
+def settle():
+    """takes away each inn that nobody needs, and moves the others to the middle between their neighbours"""
+    for j in list(moving):
+        near=neighbours(j)
+        if len(near)<2:continue
+        longest=near[0][0]+near[1][0]
+        crossing={p[-1] for _,p in near[:2]}&set(fixed)     # an inn on a crossroad serves a longer way
+        along=np.mean(gap[near[0][1]+near[1][1]])     # the land of the whole way counts, not only of the inn
+        if longest<=along*(STRETCH if crossing else 1):moving.remove(j);beds.discard(j);continue
+        if len(near)>2:continue    # a move here would make another way too long
+        shift=(near[0][0]-near[-1][0])/2
+        if shift<10:continue
+        path,gone=near[0][1],0
+        for a,b in zip(path,path[1:]):
+            if gone>=shift:break
+            gone+=adj[a].get(b,0)
+        else:b=path[-1]
+        beds.discard(j);k=best(b,gap[j]*WINDOW/2)
+        moving[moving.index(j)]=j if k is None else k;beds.add(j if k is None else k)
+
+fill()
+for _ in range(8):settle()
+measure()
+new=fixed+moving
 
 inns=[[round(pos[j][0]*20),round(pos[j][1]*20),0] for j in new]
 inns.append([round(BIMAGRO[0]*20),round(BIMAGRO[1]*20),0])
