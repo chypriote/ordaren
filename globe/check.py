@@ -88,8 +88,8 @@ FARM_SOIL = .3          # a farm city needs this much good ground on average wit
 ORE_LAND = [LAND[n] for n in ('high range', 'volcanoes', 'rift highland', 'lava tableland')]
 WOOD_LAND = [LAND[n] for n in ('great forest', 'burnt woodland')]
 KEYWORDS = [('spring', 'water'), ('harbour', 'shore'), ('port', 'shore'), ('forge', 'ore'), ('smith', 'ore'),
-            ('mine', 'ore'), ('ore', 'ore'), ('forest', 'wood'), ('wood', 'wood'), ('farm', 'soil'),
-            ('field', 'soil'), ('grain', 'soil'), ('fishing', 'fish'), ('fish', 'fish')]
+            ('mine', 'ore'), ('ore', 'ore'), ('forest', 'wood'), ('wood', 'wood'),
+            ('fishing', 'fish'), ('fish', 'fish')]
 # new scoring parameters for Land.look
 ACCESS_RADIUS = 50      # km radius for terrain accessibility measurement
 GRADIENT_RADIUS = 30    # km radius for elevation gradient measurement
@@ -375,17 +375,19 @@ def judge_place(g, name):
         out.append((True, f'It stands in {list(LAND)[ground]}'))
     if wet > CITY_WATER and re.search('city|duchy|stilt', p['k'], re.I):
         out.append((False, f'The nearest water on the globe is {wet:.0f} km away. The people need wells or a spring'))
-    # elevation sanity: farm/town cities high up, mines low down
-    if kind in ('farm', 'town') and p['h'] > HIGH_CITY:
-        out.append((False, f'At {p["h"]} m, this {kind} city is high. Farming and trade need low, flat ground'))
+    # elevation sanity: farm cities high up, mines low down (towns can be at passes)
+    if kind == 'farm' and p['h'] > HIGH_CITY:
+        out.append((False, f'At {p["h"]} m, this farm city is high. Farming needs low, flat ground'))
     if kind == 'mine' and p['h'] < LOW_MINE:
         out.append((False, f'At {p["h"]} m, this mine is low. Ore lies in the high range, the volcanoes or the rift'))
     # farm cities need good soil, not just villages
     if kind == 'farm':
         soil_values = np.array([SOIL.get(n, 0) for n in LAND] + [0] * 9)
-        # sample a grid of points within FIELDS km (about 0.9 degrees)
-        step = FIELDS / 111 / 5  # 5 samples per radius
-        lat, lon = np.mgrid[-FIELDS/111: FIELDS/111: step, -FIELDS/111: FIELDS/111: step]
+        # sample a grid of points within FIELDS km. Game world: 20000 km / 360 degrees
+        deg_per_km = 360 / 20000
+        radius_deg = FIELDS * deg_per_km
+        step = radius_deg / 5  # 5 samples per radius
+        lat, lon = np.mgrid[-radius_deg: radius_deg: step, -radius_deg: radius_deg: step]
         pts = np.stack([(g.at(name)[0] + lon.ravel() / max(.1, math.cos(math.radians(g.at(name)[1]))) + 180) % 360 - 180,
                         g.at(name)[1] + lat.ravel()], 1)
         lands = g.ground(pts)
@@ -395,7 +397,7 @@ def judge_place(g, name):
     # cross-check the wiki text against the globe
     text = ' '.join(p.get('l', [])).lower()
     for word, need in KEYWORDS:
-        if word in text:
+        if re.search(rf'\b{re.escape(word)}\b', text):
             if need == 'water' and wet > CITY_WATER:
                 out.append((False, f'The text mentions a "{word}", but the nearest water is {wet:.0f} km away'))
             elif need == 'shore' and kind not in ('shore', 'stilt') and wet > 15:
@@ -753,7 +755,7 @@ class Land:
                  # NEW: water quality — distance to fresh water (rivers+lakes)
                  fresh_dist=self._fresh.query(u)[0],
                  # NEW: terrain defense — elevation above surroundings within 20 km
-                 terrain_def=np.array([self._terrain_defense(c) for c in within(self.cells, 20)]),
+                 terrain_def=np.array([self._terrain_defense(p, c) for p, c in zip(u, within(self.cells, 20))]),
                  # NEW: field potential — soil quality × usable land area within 50 km
                  field_cap=np.array([self._field_capacity(c) for c in within(self.cells, FIELD_RADIUS)]),
                  # elevation of the candidate points
@@ -766,7 +768,7 @@ class Land:
         on_river = f['water'] <= 15  # within 15km of water
         flow_strength = np.where(f['wide'], 1.0, 0.5)  # wide rivers = stronger flow
         f['river_grad'] = np.where(on_river,
-                                    np.clip((f['river_mouth_dist'] - f['river_source_dist']) / 100, -1, 1) * flow_strength,
+                                    np.clip((f['river_source_dist'] - f['river_mouth_dist']) / 100, -1, 1) * flow_strength,
                                     0)
         # fields count up to 500 km of bank, fish up to 30 km of shore, trade up to 3 towns. Water counts in full at 7 km,
         # and not at all at 20. Dry ground is penalized. New parameters add nuance.
@@ -804,14 +806,18 @@ class Land:
         y, x = np.unravel_index(near, (self.g.H, self.g.W))
         return float(np.std(self.g.h[y, x]))
 
-    def _terrain_defense(self, near):
-        """how much higher is the center cell than its surroundings"""
+    def _terrain_defense(self, u, near):
+        """how much higher is the point than its surroundings within 20 km"""
         if not near:
             return 0.
+        # find the cell closest to u
+        cells_3d = self.cells.data[near]
+        dists = np.linalg.norm(cells_3d - u, axis=1)
+        center_idx = near[np.argmin(dists)]
         y, x = np.unravel_index(near, (self.g.H, self.g.W))
         h_near = self.g.h[y, x]
-        # the center cell is the first in the list (closest to u)
-        h_center = h_near[0] if len(h_near) else 0
+        cy, cx = np.unravel_index(center_idx, (self.g.H, self.g.W))
+        h_center = self.g.h[cy, cx]
         return max(0., h_center - np.median(h_near))
 
     def _field_capacity(self, near):
