@@ -9,7 +9,7 @@ aliases: ["How many people live there"]
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-About 2.25 million people live on Ordaren, and two of three live in the farm valleys. All numbers here are estimates, made from the villages on the globe. A normal village has about 500 people.
+About 2.25 million people live on Ordaren, and two of three live in the farm valleys. All numbers here are estimates, made from the 4,160 villages and camps that stood on the globe before the new roads. A normal village has about 500 people.
 
 | Where | Villages | People |
 | --- | --- | --- |
