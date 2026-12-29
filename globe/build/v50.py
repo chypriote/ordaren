@@ -9,6 +9,7 @@ sys.path.insert(0,'..');import check as c,town_numbers as t
 RICH,POOR=150,300                       # km between two beds: 5 and 10 days of 30 km
 QUIET,BUSY,SLOWER=500,5000,.4           # carts in a year, and how much longer the way is on a quiet road
 STRETCH=1.3                             # how much longer a way may be when it ends at the inn of a crossroad
+SNAP=60                                 # km: an inn this close to a crossroad stands on it
 WINDOW=1/6                              # the part of that way by which an inn may move to find better water
 DRY_GROUND=c.DRY+[c.LAND[n] for n in('lava','Dry Sea')]     # an inn needs water within DRY_KM here
 DRY_KM=15
@@ -46,21 +47,27 @@ by=tree.query_ball_point(X,8)
 for a,b in tree.query_pairs(8):
     d=float(np.linalg.norm(X[a]-X[b]))+.5;adj[a].setdefault(b,d);adj[b].setdefault(a,d)
 
-# crossroads: the points where three or more arms leave, also where two roads cross far from any town
-def arms(j):
-    near=[i for i in tree.query_ball_point(X[j],25) if np.linalg.norm(X[i]-X[j])>15]
-    if not near:return 0
-    q=np.array([pos[i] for i in near])
-    bearing=np.sort(np.degrees(np.arctan2(((q[:,0]-pos[j][0]+180)%360-180)*np.cos(np.radians(pos[j][1])),q[:,1]-pos[j][1])))
-    return int((np.diff(np.r_[bearing,bearing[0]+360])>30).sum())
-count=np.array([arms(j) for j in range(len(pos))])
-cross,taken=[],np.zeros(len(pos),bool)
-for j in np.argsort(-count,kind='stable'):
-    if count[j]<3:break
+# crossroads: the points of the road lines where three or more arms leave, and the points where two roads cross
+arm,seg=collections.defaultdict(set),[]
+for r,_ in lines:
+    p=[tuple(q) for q in r['p']]
+    for a,b in zip(p,p[1:]):
+        if a!=b and b not in arm[a]:arm[a].add(b);arm[b].add(a);seg.append((a,b))
+points=[(len(n),q) for q,n in arm.items() if len(n)>2]
+near=cKDTree(c.xyz([a for a,_ in seg]))
+for i,found in enumerate(near.query_ball_point(near.data,120)):
+    for k in found:
+        (a,b),(e,f)=seg[i],seg[k]
+        if k<=i or {a,b}&{e,f} or abs(a[0]-b[0])>180:continue
+        u,v,w=np.subtract(b,a),np.subtract(f,e),np.subtract(e,a);z=u[0]*v[1]-u[1]*v[0]
+        if not z:continue
+        x,y=(w[0]*v[1]-w[1]*v[0])/z,(w[0]*u[1]-w[1]*u[0])/z
+        if 0<=x<=1 and 0<=y<=1:points.append((4,tuple(np.add(a,x*u).tolist())))
+cross,exact,taken=[],{},np.zeros(len(pos),bool)
+for n,q in sorted(points,key=lambda x:(-x[0],x[1])):
+    j=int(tree.query(c.xyz([q])[0])[1])
     if taken[j]:continue
-    group=[i for i in tree.query_ball_point(X[j],30) if count[i]==count[j]]
-    mid=int(min(group,key=lambda i:np.linalg.norm(X[i]-X[group].mean(0))))
-    cross.append((int(count[j]),mid));taken[tree.query_ball_point(X[mid],40)]=True
+    cross.append((n,j));exact[j]=q;taken[tree.query_ball_point(X[j],40)]=True
 
 # how rich the land is, and how busy the road
 L=c.Land(G)
@@ -183,9 +190,15 @@ def settle():
 fill()
 for _ in range(8):settle()
 measure()
-new=fixed+moving
+# no inn stands next to a crossroad: it stands on it
+on={j for j in fixed[1:]}
+for i,j in enumerate(moving):
+    close=[k for _,k in cross if can[k] and np.linalg.norm(X[j]-X[k])<SNAP]
+    if close:
+        moving[i]=min(close,key=lambda k:np.linalg.norm(X[j]-X[k]));on.add(moving[i])
+new=list(dict.fromkeys(fixed+moving))
 
-inns=[[round(pos[j][0]*20),round(pos[j][1]*20),0] for j in new]
+inns=[[round(q[0]*20),round(q[1]*20),0] for q in(exact[j] if j in on else pos[j] for j in new)]
 inns.append([round(BIMAGRO[0]*20),round(BIMAGRO[1]*20),0])
 have={tuple(v) for v in V}
 V+= [v for v in map(list,dict.fromkeys(map(tuple,inns))) if tuple(v) not in have]
