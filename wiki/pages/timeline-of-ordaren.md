@@ -70,7 +70,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 
 | No. | When | Who or what | Event | In short |
 | --- | --- | --- | --- | --- |
-| 26 | 900 years ago | Wizards and beasts | [The last beast crosses the lands of people](the-long-peace.md#the-last-beast-crosses-the-lands-of-people) | About 820 years ago, the last people who saw it are dead. The orders leave the watch and fight for the roads. |
+| 26 | 900 years ago | Wizards and beasts | [The last beast that people see](the-long-peace.md#the-last-beast-that-people-see) | About 820 years ago, the last people who saw it are dead. The orders leave the watch and fight for the roads. |
 | 27 | 800 years ago | Sorenai | [The Umiranshi walk back to Mirova](the-long-peace.md#the-umiranshi-walk-back-to-mirova) | The clan builds [Modorumi](modorumi.md) on the salt shore. |
 | 28 | 700 years ago | Sorenai | [A clan dies, and nobody says its name](the-long-peace.md#a-clan-dies-and-nobody-says-its-name) | It showed the slave hunters the way to other clans. |
 | 29 | 600 years ago | Knight orders | [The last war of the orders](the-long-peace.md#the-last-war-of-the-orders) | All lines of watch are empty, and no beast comes. Nobody wins. The knights hang their best swords on the wall, and the peace begins. |

@@ -21,7 +21,7 @@ The strongest orders had one part at the crevices and one part at the volcanoes,
 
 The orders acted together only one time. About 1,900 years ago, the farm valleys of the west became one kingdom, Estevarre, and later it wanted its own gates and its own metal. All orders closed their roads to it. The west has no hard metal, so Estevarre broke, about 1,600 years ago.
 
-The last beast crossed the lands of people about 900 years ago. Some 80 years later, nobody was alive who had seen it. The watch brought no money, and the tolls did. So each order took more and more knights away from the watch, to fight for the roads, and for 200 years these wars became larger. In the last one, about 600 years ago, all the lines of watch were empty for the first time, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. This is how the long peace began.
+The last beast that people saw crossed their lands about 900 years ago. Some 80 years later, nobody was alive who had seen it. The watch brought no money, and the tolls did. So each order took more and more knights away from the watch, to fight for the roads, and for 200 years these wars became larger. In the last one, about 600 years ago, all the lines of watch were empty for the first time, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. This is how the long peace began.
 
 In the past, [Olmiri](olmiri.md) and [Sorenai](sorenai.md) lived together with the [Ondavan](ondavan.md), most of all around the [Mere](the-mere.md), and they became knights too. This ended when the stones became a great business. The Sorenai found the strongest stones, so people hunted them as slaves, and no order wanted a knight from a people of slaves. The Olmiri left by themselves, because the wood cutters came for their forest. Today, people have forgotten that other peoples were ever knights.
 
@@ -72,7 +72,7 @@ Each event leads to its full story. The [timeline](timeline-of-ordaren.md) shows
 | 1,200 years ago | [The last Sorenai knight walks home](tolls-and-kings.md#the-last-sorenai-knight-walks-home) |
 | 1,100 years ago | [The last Olmiri knights leave](tolls-and-kings.md#the-last-olmiri-knights-leave) |
 | 1,000 years ago | [The first book of the orders](tolls-and-kings.md#the-first-book-of-the-orders) |
-| 900 years ago | [The last beast crosses the lands of people](the-long-peace.md#the-last-beast-crosses-the-lands-of-people) |
+| 900 years ago | [The last beast that people see](the-long-peace.md#the-last-beast-that-people-see) |
 | 600 years ago | [The last war of the orders](the-long-peace.md#the-last-war-of-the-orders) |
 | 300 years ago | [The first dead sword](the-long-peace.md#the-first-dead-sword) |
 | 300 years ago | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) |
