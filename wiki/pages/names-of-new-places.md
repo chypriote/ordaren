@@ -25,6 +25,13 @@ A place begins as plain words that the first people said, as the [rules for name
 
 Choose a name whose old words fit the land: "porto" needs water.
 
+## Proposed histories of new towns
+
+- [Tranelle](history-of-the-new-towns-tranelle.md)
+- [Varagne](history-of-the-new-towns-varagne.md)
+- [Neresol](history-of-the-new-towns-neresol.md)
+- [Medrenne](history-of-the-new-towns-medrenne.md)
+
 ## Towns, villages and groves
 
 The old words come from the pages of the places that have a name today. Most new places get the first word of one and the last word of another. "Riva mola" can become Rivamol.
