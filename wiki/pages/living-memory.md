@@ -71,13 +71,13 @@ The cities of Varagne tried to buy stones together. Each time, one city made its
 
 Grain from far away became expensive at the [Mere](the-mere.md). Before, the lords fought for a bridge or an insult. Now they fight for fields, with all their farmers, and sell their prisoners to pay for the next war: the nobles back to their families, and many farmers to slave caravans that go west to the crevices.
 
-## The caravans leave Quintavorn
+## The caravans leave Vasolson
 
 *100 to 30 years ago · knight orders*
 
-Severast opened its second way through the south of the crevices. It goes to the same town as Vasolson and is closer to the Mere. In ten years, almost no caravan paid [Quintavorn](quintavorn.md) anymore. Now its knights appear at festivals for money.
+Severast opened its second way through the south of the crevices. It goes to the same town as Vasolson and is closer to the Mere. In ten years, almost no caravan paid [Nagarast](nagarast.md) on Vasolson anymore. Now its knights at [Passavent](passavent.md) appear at festivals for money.
 
-The order also stopped paying for [Bonripos](bonripos.md), its place for wounded knights. The family that kept the grain there fed the people and took the rule. The villages in the valley followed it, because no other lord reached them. The order has only one house left in the town.
+Nagarast also stopped paying for [Bonripos](bonripos.md), its place for wounded knights. The family that kept the grain there fed the people and took the rule. The villages in the valley followed it, because no other lord reached them. The order has only one house left in the town.
 
 ## The Dolaqua leave Timpoz
 
@@ -113,7 +113,7 @@ The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all the
 
 *Today · the whole world*
 
-Eight orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [Sorenai](sorenai.md) as slaves, and the wood cutters come nearer to the [Olmiri](olmiri.md). Six things press on this world:
+Seven orders guard the dangerous roads, and three of them are rich. Dukes and counts fight for the land around the Mere. Companies rule the shore of Mirova. Varagne has halls that are too large, Neresol has elections, and Medrenne has clans with old quarrels. Hunters catch the [Sorenai](sorenai.md) as slaves, and the wood cutters come nearer to the [Olmiri](olmiri.md). Six things press on this world:
 
 - **Fewer strong stones.** The Sorenai hide better each year, so fewer of them hang on the ropes in the crevices. The work does not stop, because sold farmers, criminals and free miners take their places, and anybody can find a stone. But nobody else sees so well which stones are the strongest, so fewer of those come up.
 - **Less grain.** The fields of Varagne need stones for each harvest, and the stones become expensive.

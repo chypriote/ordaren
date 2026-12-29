@@ -39,13 +39,13 @@ The orders do not fight in the open. They use money, bribes, duels of two knight
 | [Belisond](belisond.md) | Luctarond | Ladrashon, the "thief road", takes its caravans |
 | Belisond | [Tessalorn](tessalorn.md) | Their roads lead to the same city, [Benarve](benarve.md) |
 | [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren. Its outpost [Rocaud](rocaud.md) has warm beds, so travellers leave Sarshon for Pashon Shon there. Where the two roads become one, both orders want the town [Toarte](the-roads.md), because its guards take the toll of both. Luctarond holds it today. At the volcanoes, Luctarond takes the rich toll of Orshon, and Galbrond has only the steep road past [Picendre](picendre.md) |
-| [Quintavorn](quintavorn.md) | Severast | The second way of Severast took all its caravans |
-| [Nagarast](nagarast.md), Quintavorn | Severast | Their roads end in [Catrovie](catrovie.md), which belongs to Severast. They pay there for water and beds |
+| [Nagarast](nagarast.md) | Severast | The second way of Severast took all the caravans of Vasolson |
+| [Nagarast](nagarast.md) | Severast | Its roads end in [Catrovie](catrovie.md), which belongs to Severast. Its knights pay there for water and beds |
 | [Picendre](picendre.md), [Mondorm](mondorm.md) | Their own main strongholds, [Dobeve](dobeve.md) and [Montrem](montrem.md) | All the money goes west |
 | Nagarast | [Timpoz](timpoz.md) | The slave hunters waited on its road, and the salt trade ended. The order never became rich again |
-| [Ambrast](ambrast.md) | Tessalorn | Tessalorn built Montrem only 450 km from [Donselva](donselva.md). Since then, both buy food from the same few villages |
+| [Quintavorn](quintavorn.md) | Tessalorn | Montrem stands only 450 km from [Donselva](donselva.md), so both buy food from the same few villages |
 | Belisond | Galbrond | Knights of Galbrond carry letters for money. A letter of Belisond was read in [Falsariva](falsariva.md) before it arrived in [Torlamp](torlamp.md) |
-| Belisond, Tessalorn, Ambrast | [Fincrev](fincrev.md) | Miners sell white stones there and give none to the orders |
+| Belisond, Tessalorn, Quintavorn | [Fincrev](fincrev.md) | Miners sell white stones there and give none to the orders |
 | [Vorbort](vorbort.md) | Luctarond | The town lives from trade that does not pay the toll of Lacaten. The knights search its store houses, and call each full one a theft |
 
 ## Varagne
@@ -61,7 +61,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | Benarve | [Luscet](luscet.md) | Robbers live in the ruin [Mespont](mespont.md) and attack the caravans of Benarve, but never those of Luscet. Benarve says that Luscet pays them, and hanged two traders of Luscet for it |
 | Villages near [Durrive](durrive.md) | Their mill families | The tired soil gives less each year, but the mill takes the same part. In three villages, people killed the family and broke the mill |
 | Mill families | The next mill on the same river | A mill that holds the water back stops all mills below it. In a dry season, villages break the dams of others at night, and guards wait for them |
-| Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Ambrast for stones |
+| Benarve, Campouvre, Maigel | Luscet | Luscet broke the last league. It made its own deal with Quintavorn for stones |
 | Vauquet | Solvano | The first seat of the kings and the last one. Estevar married into the old family of Vauquet. Each city says that the empty seat in the council hall of Solvano is for its own families |
 | Durrive | Solvano | Durrive sells its grain to Solvano, and Solvano makes the price |
 | Solvano | Permol | Permol digs Venross, the metal of the coins. When the coins became thin, Solvano said that Permol kept some of it |

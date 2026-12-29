@@ -14,7 +14,7 @@ aliases: ["Varagne: west valleys"]
 - [Benarve](benarve.md): Farm city
 - [Campouvre](campouvre.md): Farm city
 - [Vauquet](vauquet.md): Farm city, last seat of the kings
-- [Luscet](luscet.md): Farm city at the north door of the crevices
+- [Luscet](luscet.md): Farm city at the west end of Rancasson
 - [Maigel](maigel.md): Farm city in the deep valley
 - [Erbaut](erbaut.md): Town
 - [Fopesco](fopesco.md): Farm city

@@ -66,7 +66,7 @@ The palace of Estevar and of all the kings after him stands here, in a valley be
 
 ![The arms of Luscet](../pictures/06-the-places/luscet.webp "right small")
 
-The city at the north door of the crevices, next to the last good soil. The road comes out between two cliffs, through one gate with a heavy bar, and the cliffs are the wall of the city. Miners come out here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones. The road [Rancasson](the-roads.md) starts here.
+The city at the west end of [Rancasson](the-roads.md), next to the last good soil. Carts start on the road through one gate with a heavy bar. Miners come here with a small bag, and they hold it very tightly. The people farm, keep inns and trade grain for stones.
 
 ### Maigel
 

@@ -217,6 +217,8 @@ Version 46 (2026-12-29): towns and crossroads come together. Run `python3 v46.py
 - The part of a road that an order guards ends at a town of an order, at the edge of the danger. Behind it, the same road goes on without an order. The new town Taglab stands where Rancasson and Nova Shon part. Toarte, Coror, Mufoce, Dendiqui and Casmi are towns of the orders now.
 - The guard house where Sarshon and Pashon Shon met, and the outpost at 21.3° N, 74.6° W, go away.
 
+Version 47 (2026-12-29): seven knight orders. Run `python3 v47.py` once on the files of version 46. Quintavorn holds Donselva, Taglab and Rancasson. Nagarast holds Passavent and Vasolson.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.

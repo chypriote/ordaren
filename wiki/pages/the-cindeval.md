@@ -16,7 +16,7 @@ Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place
 | Severo | [Ondavan](ondavan.md) | Wood | Severo | [Severast](severast.md) |
 | Nagare | [Sorenai](sorenai.md) | Fire | Nagaro | [Nagarast](nagarast.md) |
 | Belisa | Ondavan | Earth | Belisa | [Belisond](belisond.md) |
-| Ambarui | [Olmiri](olmiri.md) | Metal | Ambra | [Ambrast](ambrast.md) |
+| Ambarui | [Olmiri](olmiri.md) | Metal | Ambra | Ambrast (dead) |
 | Galbren | Ondavan | Water | Galbren | [Galbrond](galbrond.md) |
 
 The element of a hero says nothing about the people or the order. They killed the Weight ([Orgomur](orgomur.md)).

@@ -13,11 +13,11 @@ All stand in one long line in the highland east of the crevices, about 90 to 230
 
 ## In this part
 
-- [Donselva](donselva.md): Main stronghold of Ambrast
+- [Donselva](donselva.md): Main stronghold of Quintavorn
 - [Montrem](montrem.md): Main stronghold of Tessalorn
 - [Torlamp](torlamp.md): Main stronghold of Belisond
 - [Falsariva](falsariva.md): Main stronghold of Luctarond
 - [Dobeve](dobeve.md): Main stronghold of Galbrond
 - [Trepass](trepass.md): Main stronghold of Severast
-- [Passavent](passavent.md): Main stronghold of Quintavorn
+- [Passavent](passavent.md): Stronghold of Nagarast
 - [Soffisal](soffisal.md): Main stronghold of Nagarast

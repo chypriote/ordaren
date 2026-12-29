@@ -8,7 +8,6 @@ export const ORDERS = {
   tessalorn: { name: 'Tessalorn', cloak: 0x3c4b58, steel: 0x777673, wear: 0.55 },
   galbrond: { name: 'Galbrond', cloak: 0x0f4d3e, steel: 0x7d7b76, wear: 0.42 },
   quintavorn: { name: 'Quintavorn', cloak: 0x1d3f9e, steel: 0xb4b8c0, wear: 0 },
-  ambrast: { name: 'Ambrast', cloak: 0x14264c, steel: 0x878b93, wear: 0.2 },
   nagarast: { name: 'Nagarast', cloak: 0x25211e, steel: 0x5f574f, wear: 0.6 },
 };
 const HAIR = [0x2b1d14, 0x5a3a20, 0x15110f, 0x6e4a28], SETS = {}; let BODY, MANES, VEST;

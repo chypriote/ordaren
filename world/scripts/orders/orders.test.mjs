@@ -113,7 +113,7 @@ test('orders 5, orders 6: orders open ways of their own, and break roads that ot
 
 test('orders 15: each second stronghold can break away, but no outpost', () => {
   const places = seconds(firstFood()).map(({ place }) => place).sort();
-  assert.deepEqual(places, ['Catrovie', 'Lacaten', 'Mondorm', 'Nocant', 'Picendre', 'Salpian']);
+  assert.deepEqual(places, ['Catrovie', 'Lacaten', 'Mondorm', 'Nocant', 'Passavent', 'Picendre', 'Salpian']);
 });
 
 test('orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often', () => {
@@ -132,7 +132,7 @@ test('orders 20, orders 21: a league makes bread dear, and ends with the lords, 
   const ways = new Set(), names = new Set();
   for (const seed of many.slice(0, 200)) {
     const food = { ...structuredClone(day), year: 20, passes: 1 }, events = [], luck = chance(seed);
-    const members = ['Severast', 'Tessalorn', 'Ambrast'];
+    const members = ['Severast', 'Tessalorn', 'Quintavorn'];
     food.orders.league = { name: 'the league of the orders', members, since: 18, first: 'Severast', who: food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder, against: 'Ferrun', wars: 0, towns: [], realm: null };
     league(food, luck, (event) => events.push(event));
     assert.ok(food.passes < 1);

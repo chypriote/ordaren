@@ -1,11 +1,11 @@
 ---
 title: "The knights"
-subtitle: "Eight orders, a thousand people in armor"
+subtitle: "Seven orders, a thousand people in armor"
 ---
 
 ![A knight stands on guard with both hands on the sword](../pictures/drawings/severast-guard.webp "beside")
 
-The visit of a knight is an event. People hear about it days before and come from villages far away. There are eight orders of knights, and all eight together have about a thousand people. They guard the dangerous roads and take a toll for it. Officially, they serve the greater peace of the world.
+The visit of a knight is an event. People hear about it days before and come from villages far away. There are seven orders of knights, and all seven together have about a thousand people. They guard the dangerous roads and take a toll for it. Officially, they serve the greater peace of the world.
 
 A knight wears narrow bands of metal on a thick vest of rushes. The sign of the order is on a long cloth in front. The bearer of a living sword has a breastplate, and only the leader of an order wears full plate. Such a suit costs what a farmer earns in almost twenty years. Old armor goes from a dead knight to a new one.
 
@@ -24,7 +24,7 @@ The orders do not join the wars of the lords. They say that they are above this.
 
 ## Where they live
 
-All eight main strongholds stand in one long line in the high land east of the crevices. Almost all of them close a narrow place on a road. The houses climb the side of a mountain in three rows, and a tower looks down from the cliff. You come in through one gate, pay, and go out through the other one. If there is danger, a guard cuts a rope, and a heavy grid falls into each gate. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.
+All seven main strongholds stand in one long line in the high land east of the crevices. Almost all of them close a narrow place on a road. The houses climb the side of a mountain in three rows, and a tower looks down from the cliff. You come in through one gate, pay, and go out through the other one. If there is danger, a guard cuts a rope, and a heavy grid falls into each gate. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.
 
 The farm cities in the west allow no stronghold. The orders have only guard houses there, where the roads end.
 
@@ -57,7 +57,7 @@ Most new knights went to a school first. Its strange rules seem to help.
 - In some halls, nobody may wear a ring or a chain.
 - Ask for the reason, and they say: tradition.
 
-## The eight orders
+## The seven orders
 
 ### Severast
 
@@ -105,15 +105,7 @@ Most new knights went to a school first. Its strange rules seem to help.
 
 *"The weight is ours"*
 
-[Quintavorn](quintavorn.md) guards a quiet road that few caravans use. Towns pay it to come to their festivals.
-
-### Ambrast
-
-![The arms of Ambrast](../pictures/07-the-knights-and-the-roads/ambrast-arms.webp "left small")
-
-*"Leave a light behind you"*
-
-[Ambrast](ambrast.md) guards the dark road in the north.
+[Quintavorn](quintavorn.md) guards the dark road in the north.
 
 ### Nagarast
 
@@ -121,4 +113,4 @@ Most new knights went to a school first. Its strange rules seem to help.
 
 *"Stand in their place"*
 
-[Nagarast](nagarast.md) guards the road to the salt. It also says that it is the true heir of the five heroes.
+[Nagarast](nagarast.md) guards the road to the salt and a quiet road in the south. It also says that it is the true heir of the five heroes.

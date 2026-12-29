@@ -109,8 +109,8 @@ test('days 4: knights and clans are ready before villages, and brigands before a
     const out = made.journeys.filter(({ what, home }) => what === 'army' && !home);
     return out.reduce((all, one) => all + one.leave - at.get(one.event), 0) / out.length;
   };
-  assert.equal(kindOf({ who: 'Ambrast', from: 'Luscet' }, before.orders.all), 'knights and clans');
-  const [villages, knights, brigands] = [ready('Graddon', 'Graddon'), ready('Ambrast', 'Luscet'), ready('the brigands of Nocant', 'Nocant')];
+  assert.equal(kindOf({ who: 'Quintavorn', from: 'Luscet' }, before.orders.all), 'knights and clans');
+  const [villages, knights, brigands] = [ready('Graddon', 'Graddon'), ready('Quintavorn', 'Luscet'), ready('the brigands of Nocant', 'Nocant')];
   assert.ok(villages > knights && knights > brigands, `${villages}, ${knights}, ${brigands}`);
 });
 

@@ -1,5 +1,5 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
-Rancasson,Donselva,Taglab,Crovi,Ambrast,860,740,370,3,4,22
+Rancasson,Donselva,Taglab,Crovi,Quintavorn,860,740,370,3,4,22
 Rancasson,Taglab,Luscet,Seccaca,,860,740,370,0,0,8
 Rancasson,Donselva,Foscar,Mesalce and Dalun,,0,1400,700,0,0,10
 Nova Shon,Montrem,Taglab,Crovi,Tessalorn,930,820,400,4,5,22
@@ -22,7 +22,7 @@ Ducashon,Nocant,Catrovie,,Severast,3700,5000,2300,5.5,7,20
 Ducashon,Trepass,Valmor,,,5200,6000,3000,0,0,8
 Ducashon,Nocant,Valmor,,,3200,4100,2400,0,0,8
 Ducashon,Valmor,Tendelo,Picavo,,7000,8500,4900,0,0,8
-Vasolson,Passavent,Catrovie,,Quintavorn,230,470,640,2.5,4,8
+Vasolson,Passavent,Catrovie,,Nagarast,230,470,640,2.5,4,8
 Vasolson,Passavent,Narmay,Nocant and Valmor and Ferrun and Bonripos,,280,1900,2600,0,0,8
 Vasolson,Narmay,Ovarim,,,0,390,470,0,0,40
 Salcassen,Soffisal,Catrovie,,Nagarast,0,200,330,3.5,3.5,60

@@ -16,7 +16,7 @@ A sea died, a forest burned, huge beasts walked south, and the roads that watche
 The name of an event leads to its full story. Ages are years of Ordaren, counted back from today. The page [How people count the years](how-people-count-the-years.md) tells which year that is in the world. All dates and events are decided.
 
 - [The whole chain](the-whole-chain.md) tells how one age caused the next one.
-- [History of the knight orders](history-of-the-knight-orders.md) follows the orders from the first five to the eight of today.
+- [History of the knight orders](history-of-the-knight-orders.md) follows the orders from the first five to the seven of today.
 
 ## [The first peoples](the-first-peoples.md)
 
@@ -62,7 +62,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 22 | 1,300 years ago | Sorenai | [The first slave hunters go south](tolls-and-kings.md#the-first-slave-hunters-go-south) | The stones become a great business, and the Sorenai find the strongest ones. |
 | 23 | 1,200 years ago | Sorenai | [The last Sorenai knight walks home](tolls-and-kings.md#the-last-sorenai-knight-walks-home) | The Mirage eats the knight, together with the sword of Nagare. |
 | 24 | 1,100 years ago | Olmiri | [The last Olmiri knights leave](tolls-and-kings.md#the-last-olmiri-knights-leave) | The wood cutters go into the great forest, and the orders do not stop them. |
-| 25 | 1,000 years ago | Knight orders | [The first book of the orders](tolls-and-kings.md#the-first-book-of-the-orders) | Lirovast breaks into [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md), the names stop changing, and the priests change two names. The book gives the rules of the knights, but not the reason. |
+| 25 | 1,000 years ago | Knight orders | [The first book of the orders](tolls-and-kings.md#the-first-book-of-the-orders) | Ambrast, a half of the old order Lirovast, dies out, the names stop changing, and the priests change two names. The book gives the rules of the knights, but not the reason. |
 
 ## [The long peace](the-long-peace.md)
 
@@ -95,7 +95,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 41 | 100 to 30 years ago | Varagne | [The coins become thin](living-memory.md#the-coins-become-thin) | Stones cost more, so people cut their Venross coins thinner. |
 | 42 | 100 to 30 years ago | Varagne | [The leagues break](living-memory.md#the-leagues-break) | Each time, one city makes its own deal with an order. |
 | 43 | 100 to 30 years ago | Tranelle | [The small wars become huge](living-memory.md#the-small-wars-become-huge) | Grain is expensive at the [Mere](the-mere.md), so the lords fight for fields. |
-| 44 | 100 to 30 years ago | Knight orders | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) | [Severast](severast.md) opens a shorter way to the same town. |
+| 44 | 100 to 30 years ago | Knight orders | [The caravans leave Vasolson](living-memory.md#the-caravans-leave-vasolson) | [Severast](severast.md) opens a shorter way to the same town. |
 | 45 | 100 to 30 years ago | Tranelle | [The Dolaqua leave Timpoz](living-memory.md#the-dolaqua-leave-timpoz) | Old families do not want to live with the slave hunters. |
 | 46 | The last 30 years | Tranelle | [The wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers) | [Narmay](narmay.md) and [Coflens](coflens.md) fight three wars, and soldiers without pay become the Senzasa. |
 | 47 | The last 30 years | Sorenai | [The hunters go too far](living-memory.md#the-hunters-go-too-far) | They go deeper into the Dry Sea, and some do not come back. |

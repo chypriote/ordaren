@@ -6,7 +6,7 @@
 
 - [Knights today](../pages/knights-today.md)
 - [History of the knight orders](../pages/history-of-the-knight-orders.md): ten thousand years of orders, with the family tree
-- [The eight orders at a glance](../pages/the-eight-orders-at-a-glance.md)
+- [The seven orders at a glance](../pages/the-seven-orders-at-a-glance.md)
 - [Becoming a knight, ranks and aims](../pages/becoming-a-knight-ranks-and-aims.md)
 - [What all orders share](../pages/what-all-orders-share.md)
 - [The orders one by one](../pages/the-orders-one-by-one.md)
@@ -16,7 +16,6 @@
   - [Tessalorn](../pages/tessalorn.md)
   - [Galbrond](../pages/galbrond.md)
   - [Quintavorn](../pages/quintavorn.md)
-  - [Ambrast](../pages/ambrast.md)
   - [Nagarast](../pages/nagarast.md)
 - [Arms, symbols and mottos](../pages/arms-symbols-and-mottos.md)
 - [Names of the orders](../pages/names-of-the-orders.md)

@@ -13,15 +13,15 @@ aliases: ["Quintavorn"]
 
 *“The weight is ours”*
 
-Quintavorn guards Vasolson, a quiet road through the south of the crevices. Ducashon goes to the same town and is closer to the [Mere](the-mere.md), so few caravans come here. There is little noise, so [few hunters](hunters-on-the-roads.md#in-the-crevices-a-group-is-loud) come too, and the road is safe. Nobody needs these knights, and nobody likes to pay them.
+Quintavorn guards the northernmost road through the crevices. Its stronghold stands at the edge of the great forest. Shorter roads go to the farmlands, so few people come this way.
 
 - **The motto:** The knights carried the danger, so that other people could live as light as a feather. Today few caravans take their road, and they carry nothing.
-- **The knights:** Few caravans come, so there is almost nothing to guard, and most of them have never been in a real battle. But the visit of a knight is an event, so towns pay them to come to their festivals in full armor, with [crest and cape](what-fighters-wear.md#the-armor-of-an-order).
+- **The knights:** It is dark at the bottom of the crevices, and after rain the streams cover parts of the road. So they lead the few travellers with a lantern, sometimes through the water. They live next to the [Olmiri](olmiri.md), the forest people, and meet them more often than other knights do.
 - **The arms:** Four quarters, wine red and sky blue. Three great feathers in the same colors stand above the helmet.
-- **The roads that it guards today:** Vasolson goes from [Passavent](passavent.md) through the crevices to [Catrovie](catrovie.md), which belongs to [Severast](severast.md). To the east, the road goes on through [Nocant](nocant.md), [Valmor](valmor.md), [Ferrun](ferrun.md) and [Bonripos](bonripos.md) to the river city [Narmay](narmay.md). That part is safer than the crevices, so no order guards it.
-- **The house in Bonripos:** The order started [Bonripos](bonripos.md) for its wounded knights. Today a count rules the town. The order keeps one house there, where old knights live and young ones train.
-- **The hall in Valmor:** About three knights live in the [hall](special-buildings.md#hall-of-an-order-in-a-town) at the end of the north-east street of Valmor. It is the only hall of the order.
-- **Where it comes from:** Two older orders, Gorvadun and Rosmadur, merged 2,100 years ago.
+- **The roads that it guards today:** Rancasson goes from [Donselva](donselva.md) through the north of the crevices to [Taglab](taglab.md), a town of the order on the west edge. After 360 km, Nova Shon joins it. From there to Taglab they are [one road](the-roads.md), and [Tessalorn](tessalorn.md) guards it too. A caravan hires one of the two orders and pays only this one, so Quintavorn asks a low toll. From Taglab, Rancasson goes on without guards to the market town [Luscet](luscet.md). East of Donselva, it goes along the edge of the great forest to the town Mesalce, where Nova Shon and Secorshon come to it, and then to the bridge of [Foscar](foscar.md). A small path crosses the mountain and meets Rancasson again at the town Bivigra. Nobody guards that side.
+- **The half hall:** At Foscar, a wall divides the old [hall of Lirovast](special-buildings.md#hall-of-an-order-in-a-town). Quintavorn has the half of Ambrast, and Tessalorn has the other.
+- **The hall in Valmor:** About three knights live in the [hall](special-buildings.md#hall-of-an-order-in-a-town) at the end of the north-east street of Valmor.
+- **Where it comes from:** Two older orders, Gorvadun and Rosmadur, merged 2,100 years ago. About 1,000 years ago, brigands took Donselva from Ambrast, a half of the order Lirovast, and Ambrast died. Quintavorn came north from [Passavent](passavent.md) and took the stronghold.
 
 ## More pictures
 
