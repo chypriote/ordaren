@@ -113,13 +113,58 @@ const holderOf = (part, not) => Object.entries(part.holds).filter(([name]) => na
 // One stretch at a time changes its order. The guard house where two roads meet is taken as a whole.
 const sliceOf = (part) => (part.house ? 1 : 1 / part.stretches);
 function move(part, from, to) {
-  const share = Math.min(sliceOf(part), from ? part.holds[from] : emptyPart(part));
+  const share = Math.min(sliceOf(part), from ? part.holds[from] : emptyPart(part) - (part.brigands?.share ?? 0));
   if (from) part.holds[from] -= share;
   if (from && part.holds[from] < sliceOf(part) / 2) delete part.holds[from];
   // A new order on a road asks what the others ask there.
   if (!part.holds[to]) part.tolls[to] = from ? part.tolls[from] ?? 1 : 1;
   part.holds[to] = (part.holds[to] ?? 0) + share;
 }
+// Brigands take a stretch where nobody stands, and more often one of an order with few coins or few knights. They take the toll there.
+const SEIZE = 0.15, BAND = [80, 200], GROWS = 0.1, MOST_MEN = 600, FEW_COINS = 1, THIN = 0.8, ROCKS = 5;
+const weak = ({ coins, cost, knights, first }) => less(coins / cost, FEW_COINS, 4) + less(knights / first, THIN, 12);
+// Rule: orders 29.
+export function robberRoads(food, luck, tell) {
+  for (const part of food.roads) {
+    if (part.house || part.king) continue;
+    // More hungry people come to a band that nobody drives away.
+    if (part.brigands) part.brigands.many = Math.min(MOST_MEN, part.brigands.many * (1 + GROWS));
+    const slice = sliceOf(part);
+    const free = emptyPart(part) - (part.brigands?.share ?? 0);
+    const holder = free >= slice / 2 ? null : holderOf(part);
+    const order = food.orders.all[holder];
+    if (holder && !order) continue;
+    if (!luck.happens(SEIZE * slice * (order ? weak(order) : 1))) continue;
+    const many = Math.round(luck.near(...BAND));
+    let share = Math.min(slice, free);
+    if (order) {
+      share = Math.min(slice, part.holds[order.name]);
+      part.holds[order.name] -= share;
+      if (part.holds[order.name] < slice / 2) delete part.holds[order.name];
+    }
+    part.brigands = { share: (part.brigands?.share ?? 0) + share, many: (part.brigands?.many ?? 0) + many };
+    tell({ what: 'brigands take a road', land: holder, many, ...about(part) });
+  }
+}
+
+// The knights drive the band away from one stretch.
+function freeRoad(food, order, part, luck) {
+  const share = Math.min(sliceOf(part), part.brigands.share);
+  const many = Math.round(part.brigands.many * share / part.brigands.share);
+  // They wait in the rocks above the road, so they fight as if behind walls.
+  const each = Math.round(many / 2);
+  const band = { name: 'the brigands', fighters: { farmers: each, soldiers: each }, days: 0, carts: 0, bearers: [], training: 5, loyalty: 4, hope: 6, walls: ROCKS };
+  const { won, dead } = fights(food, side(food, order.name, { share: SMALL }), band, luck);
+  const event = { what: 'an order frees a road', land: order.name, many, won, dead, ...about(part) };
+  if (won) {
+    part.brigands.share -= share;
+    part.brigands.many -= many;
+    if (part.brigands.share < sliceOf(part) / 2) delete part.brigands;
+    move(part, null, order.name);
+  } else part.brigands.many -= Math.min(part.brigands.many, dead[band.name]);
+  return event;
+}
+
 const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.house), from: part.from, to: part.to });
 
 // A small fight at a guard house, or two knights decide. The orders do not call it a war.
@@ -138,7 +183,8 @@ function takeRoad(food, order, gives, luck) {
     const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(gives.get(part.id) * sliceOf(part) / order.cost, IS_WORTH_IT);
     if (goes < 0.01) return null;
     const worth = goes * Math.sqrt(gives.get(part.id));
-    const holds = emptyPart(part) > sliceOf(part) / 2 ? null : holderOf(part, order.name);
+    const robbed = Boolean(part.brigands);
+    const holds = robbed || emptyPart(part) > sliceOf(part) / 2 ? null : holderOf(part, order.name);
     if (!holds) return { part, holds, goes, wish: 1.5 * worth };
     const ratio = compare(side(food, order.name, { share: SMALL }), side(food, holds, { share: SMALL }));
     return { part, holds, goes, wish: worth * ratio ** 2 / (1 + ratio ** 2) * (0.5 + quarrel(food, order.name, holds) / 5) };
@@ -147,6 +193,7 @@ function takeRoad(food, order, gives, luck) {
   const { part, holds, goes } = luck.pick(aims, ({ wish }) => wish);
   if (!luck.happens(goes)) return null;
   const event = { what: 'an order takes a road', land: order.name, other: holds, brings: gives.get(part.id), rests: Math.max(1, Math.round(RESTS * sliceOf(part))), ...about(part) };
+  if (part.brigands) return { ...freeRoad(food, order, part, luck), rests: event.rests };
   if (!holds) {
     move(part, null, order.name);
     return { ...event, won: true, empty: true };
@@ -481,6 +528,7 @@ export function ordersYear(food, luck, tell, events = []) {
   collects(food, own('stones'), tell);
   endings(food, own('endings'), tell);
   brigands(food, own('brigands'), tell);
+  robberRoads(food, own('road brigands'), tell);
   league(food, own('league'), tell);
   passes(food, own('passes'), tell);
   falseKnights(food, own('false knights'), tell);

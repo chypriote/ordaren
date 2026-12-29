@@ -390,3 +390,9 @@ test('orders 27: an old and large camp of brigands becomes a town, or an army bu
   assert.ok(old.length > 3 * camps(-1, 100).length, `${old.length}`);
   assert.ok(old.some(({ burned, dead }) => burned && dead > 0) && old.some(({ burned, dead }) => !burned && !dead));
 });
+
+test('orders 29: brigands take a stretch of a weak order, and an order fights to get it back', () => {
+  const events = centuries().flatMap(({ events }) => events);
+  const taken = events.filter(({ what }) => what === 'brigands take a road'), freed = events.filter(({ what }) => what === 'an order frees a road');
+  assert.ok(taken.some(({ land }) => land) && freed.some(({ won }) => won) && freed.some(({ won }) => !won), `${taken.length} taken, ${freed.filter(({ won }) => won).length} of ${freed.length} freed`);
+});
