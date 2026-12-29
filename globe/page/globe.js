@@ -115,7 +115,7 @@ function marks(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,vw,vh);hits=[
  // villages
  if(z>(small?3.4:2.6)){const r=cl(z*.32,1.1,2.6);for(const v of VILLAGES){const a=proj(v[0],v[1]);if(a[2]<.12||a[0]<0||a[0]>vw||a[1]<0||a[1]>vh)continue;vsign(cx,v[2],a[0],a[1],r);hits.push([[a[0]-9,a[1]-9,a[0]+9,a[1]+9],{v}])}}
  // places
- cx.textBaseline='alphabetic';const big=z>(small?2:1.5),see=[];for(const p of PLACES){const a=proj(p.X,p.Y);if(a[2]<.12||a[0]<-20||a[0]>vw+20||a[1]<-20||a[1]>vh+20)continue;const kn=p.n!='Catrovie'&&p.t=='knight'||p.t=='mine'||p.t=='post'||p.t=='monastery';if(!big&&(kn||p.t=='stilt'&&z<1.4))continue;see.push([p,a]);psign(cx,p,a[0],a[1],kn?3.2:4.2);hits.push([[a[0]-15,a[1]-15,a[0]+15,a[1]+15],{p}])}
+ cx.textBaseline='alphabetic';const big=z>(small?2:1.5),see=[];for(const p of PLACES){const a=proj(p.X,p.Y);if(a[2]<.12||a[0]<-20||a[0]>vw+20||a[1]<-20||a[1]>vh+20)continue;const from=p.z==0?0:p.z==1||p.t=='fort'?1.5:2.5;if(!(sel&&sel.r==p)&&(z<from||!flat&&from&&a[2]<.45))continue;const kn=p.n!='Catrovie'&&p.t=='knight'||p.t=='mine'||p.t=='post'||p.t=='monastery';if(!big&&(kn||p.t=='stilt'&&z<1.4))continue;see.push([p,a]);psign(cx,p,a[0],a[1],kn?3.2:4.2);hits.push([[a[0]-15,a[1]-15,a[0]+15,a[1]+15],{p}])}
  // shields: only when you are about two times closer than at the start
  const near=cl((z-1.6)*2.5,0,1);if(near)for(const[p,a]of see)if(p.im&&p.im.naturalWidth){const q=p.im,h=cl(14*Math.pow(z,.5),20,50)*(p.o?1.4:1)*(p.n=='Fierpel'?.6:p.t=='mine'||p.t=='knight'||p.t=='post'?.72:1),w=h*q.naturalWidth/q.naturalHeight,y=a[1]-8;cx.globalAlpha=near;cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=4;cx.drawImage(q,a[0]-w/2,y-h,w,h);cx.shadowBlur=0;cx.globalAlpha=1;box.push([a[0]-w/2,y-h,a[0]+w/2,y]);a.top=h+5}
  // lands

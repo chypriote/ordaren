@@ -145,3 +145,7 @@ Version 35 (2026-12-29): lakes where many rivers ended on dry ground. Run `pytho
 Version 36 (2026-12-29): 22 cities move to better land. Run `python3 v36.py` once on the files of version 35. MOVED in the script gives each city its new spot. A road keeps its line far from the city and takes the easiest way for the rest, and its stage lengths change with it. Villages, inns, bridges, footpaths and the pictures of the ground stay where they are, so `check.py villages` and `check.py paths` report what now stands alone.
 
 Version 37 (2026-12-29): the accepted places are on the globe. Run `python3 v37.py` once on the files of version 36. Boccalt moves to the shore, a new town (Focol) takes its old place, and 25 more places come. No road, village or path changes. A new place has no wiki page yet, so its entry has `"w": 0` and the globe shows no link for it.
+
+Version 38 (2026-12-29): the new towns and the four cities around Solvano. Run `python3 v38.py` once on the files of version 37. It reads their names and spots from the wiki page "Names of new places", so the globe has 4 cities and 499 towns more. No town stands where the city Mepersa stands. No road, village or path changes, and these places have no wiki page yet.
+
+The globe shows the dots by the zoom levels of issue 253: great cities from the start, cities and strongholds after one press on the plus button, and all other places after two. Near the edge of the globe, only great cities show. `v38.py` marks the great cities and cities with `z` in `data.js`.
