@@ -112,7 +112,7 @@ The land falls here in giant black steps of old lava. No cart can go down, so pe
 
 ![The arms of Boccalt](../pictures/06-the-places/boccalt.webp "left small")
 
-It stands at the edge of the old ring hills in the north-east, where the water comes out of them. The castle stands above the cave of the spring. The people farm below the hills and cut stone. The count protects two towns at the Mere, [Tagnova](towns-of-the-mere.md#tagnova) and [Caldrun](towns-of-the-mere.md#caldrun). Each of them is more than six long days away.
+It stands on the shore of the Mere in the north, where the road from Tagnova to Caldrun passes. The people fish and farm. The count protects two towns at the Mere, [Tagnova](towns-of-the-mere.md#tagnova) and [Caldrun](towns-of-the-mere.md#caldrun). Each of them is many days away.
 
 ### Timpoz
 

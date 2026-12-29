@@ -84,7 +84,7 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 
 **Other roads between towns.** These roads have no name, and no order guards them:
 
-- [Tagnova](tagnova.md) to [Caldrun](caldrun.md), 1,300 km, and to [Boccalt](boccalt.md), 940 km.
+- [Tagnova](tagnova.md) to [Caldrun](caldrun.md), 1,300 km, and to Focol at the edge of the ring hills, 940 km.
 - [Narmay](narmay.md) to [Bostre](bostre.md), 470 km.
 - [Donselva](donselva.md) along the lakes to Nova Shon, 610 km.
 - [Foscar](foscar.md) to [Valmor](valmor.md), 1,840 km.
