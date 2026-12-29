@@ -2,6 +2,7 @@
 # Run it once in globe/build, on the files of version 34: python3 v35.py
 # LAKES gives each lake a point in its hollow and its water level. OUT lists the rivers that leave a lake or go on to water.
 # A river ends at the shore of a lake. Villages, footpaths and the road go around the water. page/height.png holds the lakes.
+# The large lake covers the old spot of Bevvig, so the script takes Bevvig away. A later step gives the city a new spot.
 import heapq,json,math,re,sys
 import numpy as np
 from PIL import Image
@@ -10,14 +11,16 @@ from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter,gaussian_filter1d
 from scipy.spatial import cKDTree
 sys.path.insert(0,'..');import check as c
-LAKES=[((119.6,28.9),328),    # Neresol: the farm rivers of the north-east. Its water sinks into the old lava
+LAKES=[((119.6,28.9),462),    # Neresol: the farm rivers of the north-east. As large as their water makes it, with no way out
        ((-121.2,20.1),233),   # old shield: it runs over into the crevices
        ((-124.2,-10.2),505),  # a deep hollow, full to its sill
        ((-126.1,-3.7),430),   # a deep hollow with no way out
        ((-153.2,-15.1),-33)]  # a flat hollow near Quires
 OUT={1:None,2:None,'flat':(-93.3,17.4)}   # lake number: the river that leaves it. A point: rivers go on from there
 BESIDE=[4]                              # this lake ends east of the road Ridouce to Durrive, which stays where it is
-FAR=40                                  # km from Bevvig to the water of its lake, at least
+GONE=['Bevvig']                         # these towns stood where water is now
+# The ground under the large lake has straight edges, so its shore gets bays, capes and islands: (shift of the ground in pixels), (hills in m)
+SHAPE={0:(((5,3),(16,9),(48,22),(130,45)),((3,.6),(12,3),(45,14),(110,26)))}
 DEG=20000/360;LAKE=6
 im=np.array(Image.open('../page/height.png'));h=im[...,0]*256.+im[...,1]-4000;land=im[...,2]>>3;H,W=h.shape
 RV=json.load(open('rivers.json'))
@@ -32,23 +35,22 @@ def noise(shape,seed,*sg):
 # ---- the water
 data=open('../page/data.js').read()
 part=lambda n:json.loads(re.search(r'const %s=(.*?);\n'%n,data,re.S)[1])
-PL=part('PLACES')
+PL=[p for p in part('PLACES') if p['n'] not in GONE]
 masks=[]   # for each lake: the corner of its picture on the finest level, and the water in it
 for n,(seed,level) in enumerate(LAKES):
     lab=nd.label(h<level)[0];y,x=cell(seed);assert lab[y,x];ys,xs=np.nonzero(lab==lab[y,x])
-    x0=(int(xs.min()*D*360/W)-64)//8*8;x1=(int((xs.max()+1)*D*360/W)+71)//8*8;y0=(int(ys.min()*D*180/H)-64)//8*8;y1=(int((ys.max()+1)*D*180/H)+71)//8*8
+    pad=500 if n in SHAPE else 64   # room for the new shore
+    x0=(int(xs.min()*D*360/W)-pad)//8*8;x1=(int((xs.max()+1)*D*360/W)+pad+7)//8*8;y0=(int(ys.min()*D*180/H)-pad)//8*8;y1=(int((ys.max()+1)*D*180/H)+pad+7)//8*8
     sh=(y1-y0,x1-x0)
     Y,X=np.meshgrid(np.arange(y0,y1)+.5,np.arange(x0,x1)+.5,indexing='ij')
-    Y=(Y+noise(sh,n*7+1,(5,2.5),(16,4)))/(D*180/H)-.5;X=(X+noise(sh,n*7+2,(5,2.5),(16,4)))/(D*360/W)-.5
-    z=nd.map_coordinates(h,[Y,X],order=3,mode='nearest')+noise(sh,n*7+3,(3,.6),(12,1.2))
-    near=nd.map_coordinates(nd.binary_dilation(lab==lab[y,x],iterations=1).astype('f4'),[Y,X],order=1)>.4
+    wave,hill=SHAPE.get(n,(((5,2.5),(16,4),(48,8)),((3,.6),(12,1.2))))
+    Y=(Y+noise(sh,n*7+1,*wave))/(D*180/H)-.5;X=(X+noise(sh,n*7+2,*wave))/(D*360/W)-.5
+    z=nd.map_coordinates(h,[Y,X],order=3,mode='nearest')+noise(sh,n*7+3,*hill)
+    near=nd.map_coordinates(nd.binary_dilation(lab==lab[y,x],iterations=16 if n in SHAPE else 1).astype('f4'),[Y,X],order=1)>.4
     m=nd.binary_opening((z<level)&near,structure=np.hypot(*np.ogrid[-4:5,-4:5])<4.5)   # no thin arms
     for p in PL:   # a town stays dry
         u=(p['x']+180)*D-x0;v=(90-p['y'])*D-y0
         if -20<u<sh[1]+20 and -20<v<sh[0]+20: m[np.hypot(*np.ogrid[0-v:sh[0]-v,0-u:sh[1]-u])<9]=False
-    if n==0:   # the lake stays away from Bevvig, so the best spot by the land is still where the city stands
-        p=next(p for p in PL if p['n']=='Bevvig');u=(p['x']+180)*D-x0;v=(90-p['y'])*D-y0
-        m[np.hypot(*np.ogrid[0-v:sh[0]-v,0-u:sh[1]-u])<FAR*D/DEG]=False
     if n in BESIDE:
         road=np.ones(sh,bool)
         for r in part('ROADS'):
@@ -65,7 +67,7 @@ def wet(l):
         i=np.round(v-y0).astype(int);j=np.round(u-x0).astype(int);ok=(i>=0)&(i<m.shape[0])&(j>=0)&(j<m.shape[1]);out[ok]|=m[i[ok],j[ok]]
     return out
 # the coarse grid: a cell with most of its ground under water is lake, and no shore is below its lake
-was_land=land.copy();water=np.zeros(h.shape,bool)
+was_land=land.copy();water=np.zeros(h.shape,bool);h0=h.copy()
 for n,((seed,level),(x0,y0,m)) in enumerate(zip(LAKES,masks)):
     Y,X=np.meshgrid(np.arange(H),np.arange(W),indexing='ij')
     f=D*360/W;a=np.zeros((H,W))
@@ -75,6 +77,9 @@ for n,((seed,level),(x0,y0,m)) in enumerate(zip(LAKES,masks)):
     lake=(a>.5)&~np.isin(land,[4,5,6])
     rim=nd.binary_dilation(lake,structure=np.ones((3,3)))&~lake
     h[lake]=level;land[lake]=LAKE;h[rim]=np.maximum(h[rim],level+1);water|=lake
+    if n in SHAPE:   # low ground that the new shore leaves dry fills up, so no dry hollow stays below the lake
+        low=nd.label(h0<level)[0];dry=(low==low[cell(seed)])&~water&(h<=level);h[dry]=level+1
+        print('cells of low ground filled',int(dry.sum()))
     print('lake',n,'level',level,'area',int((np.cos(np.radians(90-(np.nonzero(lake)[0]+.5)*180/H))*(c.DEG*360/W)**2).sum()),'km2')
 v=(h+4000).astype(int);im[...,0]=v>>8;im[...,1]=v&255;im[...,2]=(im[...,2]&7)|(land<<3);Image.fromarray(im).save('../page/height.png',optimize=True)
 # ---- the rivers
@@ -178,20 +183,29 @@ for l,wd in NEW:   # the new rivers and the green ground beside them, as in vers
 # ---- villages, footpaths and roads go around the water
 G=c.Globe('..')
 for x0,y0,m in masks:   # for a new way: each cell that the water touches is lake
-    ys,xs=np.nonzero(nd.binary_dilation(m,iterations=7));f=D*360/W;G.land[((ys+y0)/f).astype(int),((xs+x0)/f).astype(int)%W]=LAKE
-dist=[nd.distance_transform_edt(~m,return_indices=True) for x0,y0,m in masks]
+    ys,xs=np.nonzero(nd.binary_dilation(nd.binary_fill_holes(m),iterations=7));f=D*360/W;G.land[((ys+y0)/f).astype(int),((xs+x0)/f).astype(int)%W]=LAKE
+full=[nd.binary_fill_holes(m) for x0,y0,m in masks]   # an island is no place to go
+away={}
 def shore(q,room=6):
     """the nearest dry point at least room pixels from a lake, or q itself"""
-    for (x0,y0,m),_ in zip(masks,dist):
+    for n,((x0,y0,_),m) in enumerate(zip(masks,full)):
         u=int(((q[0]+180)%360)*D)-x0;v=int((90-q[1])*D)-y0
         if not(-room<=u<m.shape[1]+room and -room<=v<m.shape[0]+room): continue
         u,v=min(max(u,0),m.shape[1]-1),min(max(v,0),m.shape[0]-1)
-        near=m[max(0,v-room):v+room+1,max(0,u-room):u+room+1]
-        if not near.any(): continue
-        ys,xs=np.nonzero(~nd.binary_dilation(m,iterations=room));i=np.argmin((ys-v)**2+(xs-u)**2)
+        if not m[max(0,v-room):v+room+1,max(0,u-room):u+room+1].any(): continue
+        if(n,room) not in away: away[n,room]=np.nonzero(~nd.binary_dilation(m,iterations=room))
+        ys,xs=away[n,room];i=np.argmin((ys-v)**2+(xs-u)**2)
         return ((xs[i]+x0+.5)/D-180,90-(ys[i]+y0+.5)/D)
     return tuple(q)
 def inside(l): return wet(np.array(l,float))
+def unloop(l,had):
+    """cuts the parts of a new way that go out and come back"""
+    s=np.r_[0,np.cumsum([c.km(a,b) for a,b in zip(l,l[1:])])];u=c.xyz(l);out=[];i=0
+    while i<len(l):
+        out.append(l[i]);d=np.linalg.norm(u-u[i],axis=1)
+        back=np.nonzero((d<25)&(s-s[i]>3*d+60)&(np.arange(len(l))>i))[0]
+        i=back.max() if len(back) and any(tuple(q) not in had for q in l[i:back.max()+1]) else i+1
+    return out
 def around(line,stops=()):
     """the line with each part in a lake replaced by the easiest way past it, through the towns in stops"""
     q=dense(np.array(line,float),.05);s=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))];q[:,0]=(q[:,0]+180)%360-180;w=inside(q)
@@ -206,14 +220,18 @@ def around(line,stops=()):
     pts=[shore(head[-1] if head else q[a]),*via,shore(tail[0] if tail else q[b])];way=[pts[0]]
     for x,y in zip(pts,pts[1:]): way+=[*[shore(p,3) for p in G.best(x,y)[1:-1]],y]
     return [*head[:-1],*way,*tail[1:]]
-BRIDGES=[(v_[0]/20,v_[1]/20) for v_ in part('VILLAGES') if v_[2] in(12,17)]
-R=part('ROADS');lost=[];NEWROAD=[]   # the points of the old roads that no road uses now
+BRIDGES=[(v_[0]/20,v_[1]/20) for v_ in part('VILLAGES') if v_[2] in(12,17) and shore((v_[0]/20,v_[1]/20),1)==(v_[0]/20,v_[1]/20)]
+R=part('ROADS')
+for r in R:
+    for x in GONE:
+        if x in r['v']: i=r['v'].index(x);r['v'].pop(i);r['s'][i:i+2]=[r['s'][i]+r['s'][i+1]]
+lost=[];NEWROAD=[]   # the points of the old roads that no road uses now
 for r in R:
     st=[(p['x'],p['y']) for x in r['v'] for p in PL if p['n']==x]
     br=[q for q in BRIDGES if min(c.km(q,x) for x in c.dense(r['p'],2.)[0])<4]   # the road stays on its bridges
     new=around(r['p'],st+br)
     if new is None: continue
-    l=np.array(new,float);had={tuple(q) for q in r['p']};at=[i for i,q in enumerate(new) if tuple(q) not in had]
+    had={tuple(q) for q in r['p']};new=unloop(new,had);l=np.array(new,float);at=[i for i,q in enumerate(new) if tuple(q) not in had]
     near_=sorted({j for i in at for j in range(i-6,i+7) if 0<j<len(l)-1 and tuple(new[j]) not in st+br})
     for _ in range(8):   # no sharp corner where the new part joins
         n_=l.copy()
@@ -231,19 +249,33 @@ for r in R:
 roads=np.concatenate([c.dense(r['p'],2.)[0] for r in R]);RT=cKDTree(c.xyz(roads));LT=cKDTree(c.xyz(lost))
 left=lambda q:LT.query(c.xyz([q])[0])[0]<6   # q was at a part of a road that is gone
 OLD=cKDTree(c.xyz(np.concatenate([c.dense(r['p'],1.)[0] for r in part('ROADS')])));NOW=cKDTree(c.xyz(np.concatenate([c.dense(r['p'],1.)[0] for r in R])))
-V=part('VILLAGES');nv=ni=0;moved=[]
+V=part('VILLAGES');nv=0;moved=[];inns=0;stay=[]
+ring=[]   # the dry ground just behind the shore
+for (x0,y0,_),m in zip(masks,full):
+    ys,xs=np.nonzero(nd.binary_dilation(m,iterations=8)&~nd.binary_dilation(m,iterations=7));ring+=list(zip((xs+x0+.5)/D-180,90-(ys+y0+.5)/D))
+ring=np.array(ring);RG=c.xyz(ring)
+taken=c.xyz([(v_[0]/20,v_[1]/20) for v_ in V if shore((v_[0]/20,v_[1]/20),1)==(v_[0]/20,v_[1]/20)])
 for v_ in V:
     q=(v_[0]/20,v_[1]/20);new=shore(q)
+    if v_[2] in(12,17) and shore(q,1)!=q: continue   # a bridge under water is gone
+    if v_[2]==0 and (new!=q or left(q)): inns+=1;continue   # an inn goes with its road
+    stay.append(v_)
+    if new!=q and c.km(q,new)>15:   # from far out in the lake: the nearest free spot on the shore
+        u=c.xyz([q])[0];free=cKDTree(taken).query(RG)[0]>=20;i=np.nonzero(free)[0][np.argmin(((RG[free]-u)**2).sum(1))];new=tuple(ring[i])
     d=float(c.nearest(c.xyz([new]),OLD)[0]),float(c.nearest(c.xyz([new]),NOW)[0])
     if v_[2] not in(0,11,12,17) and d[1]<8.5 and d[0]>=8 and d[0]-d[1]>.3:   # a village does not stand on a road
         near_=sorted(((new[0]+x*.02,new[1]+y*.02) for x in range(-12,13) for y in range(-12,13)),key=lambda q_:c.km(q_,new))
         new=next(q_ for q_ in near_ if c.nearest(c.xyz([q_]),NOW)[0]>=9.5 and shore(q_)==q_)
-    if v_[2]==0 and left(q): new=tuple(roads[RT.query(c.xyz([q])[0])[1]]);ni+=1   # an inn goes with its road
-    elif new!=q: nv+=1;moved.append(new)
     if new!=q:
-        v_[0],v_[1]=int(round(new[0]*20)),int(round(new[1]*20))
-        if new not in moved and v_[2]!=0: moved.append(new)
-print('villages moved to the shore',nv,'inns moved to the new road',ni)
+        v_[0],v_[1]=int(round(new[0]*20)),int(round(new[1]*20));nv+=1;moved.append(new);taken=np.concatenate([taken,c.xyz([new])])
+# the inns of the lost road stand on the new one: first where it meets a river, and well apart
+on_=np.concatenate([c.dense(n,2.)[0] for n in NEWROAD]);wetness=c.nearest(c.xyz(on_),G.rivers)
+put=[c.xyz([(v_[0]/20,v_[1]/20)])[0] for v_ in stay if v_[2]==0];new_inns=0
+for gap in(60,45,30):
+    for i in np.argsort(wetness):
+        if new_inns<inns and min(np.linalg.norm(p-c.xyz([on_[i]])[0]) for p in put)>gap: q=on_[i];stay.append([int(round(q[0]*20)),int(round(q[1]*20)),0]);put.append(c.xyz([q])[0]);new_inns+=1
+V=stay
+print('villages moved to the shore',nv,'inns lost',inns,'built on the new road',new_inns)
 VT=cKDTree(c.xyz([(v_[0]/20,v_[1]/20) for v_ in V]))
 # footpaths: a path through a lake goes away. Then each village and path end that it leaves alone gets the shortest new one
 PA=part('PATHS');lines=[np.array(p).reshape(-1,2).cumsum(0)/100 for p in PA]
@@ -287,7 +319,7 @@ def enc(l):
     n=np.round(np.array(l)*100).astype(int);d=np.diff(n,axis=0,prepend=[[0,0]]);d=d[np.r_[True,(d[1:]!=0).any(1)]];return d.ravel().tolist()
 out=[PA[i] for i in keep]+[enc(l) for l in added if len(enc(l))>2]
 print('footpaths taken away',len(drop),'new',len(added))
-for k,val in(('VILLAGES',V),('PATHS',out),('ROADS',R)):
+for k,val in(('PLACES',PL),('VILLAGES',V),('PATHS',out),('ROADS',R)):
     data,n=re.subn(r'const %s=.*?;\n'%k,lambda m:'const %s='%k+json.dumps(val,ensure_ascii=False,separators=(',',':'))+';\n',data,flags=re.S);assert n==1
 open('../page/data.js','w').write(data)
 print('points of roads and footpaths still in a lake',sum(int(wet(dense(np.array(r['p']),.02)).sum()) for r in R),sum(int(wet(dense(np.array(p).reshape(-1,2).cumsum(0)/100,.02)).sum()) for p in out))
