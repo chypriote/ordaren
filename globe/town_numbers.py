@@ -1,6 +1,6 @@
 """Gives each town and city its people, fields, food and money, and counts the carts on the roads.
 
-    python globe/town_numbers.py          writes wiki/numbers/places.csv, and the roads without a name in wiki/numbers/roads.csv
+    python globe/town_numbers.py          writes wiki/numbers/places.csv, the roads without a name in wiki/numbers/roads.csv, and the carts of each road in page/data.js
     python globe/town_numbers.py look     only shows the result
 
 Run it again when a town or a road moves, comes or goes. The land, the fish and the traffic decide how large a place is. Old villages do not
@@ -173,6 +173,26 @@ def towns(g, net=None):
     return out, food, people, net
 
 
+def write_carts(g, rows):
+    """gives each part of a cart road in page/data.js its carts in a year, so that the globe draws busy roads broader"""
+    f = c.HERE / 'page/data.js'
+    for r in g.roads:
+        if r['k'] != 'r':
+            continue
+        a, b = ends(r) if not r['n'] and not r['o'] else (r['a'], r['b'])
+        stops, r['c'] = [a, *r['v'], b], [0] * len(r['s'])
+        for x in rows:
+            if x['road'] != r['n'] or x['order'] != r['o'] or x['to'] not in stops or x['from'] not in stops and (r['n'] or a != 'the crossroad'):
+                continue
+            i, j = sorted((stops.index(x['from']) if x['from'] in stops else 0, stops.index(x['to'])))
+            n = int(x['grain_carts_toward_the_mere_in_a_year']) + int(x['other_carts_both_ways_in_a_year'])
+            r['c'][i:j] = [n] * (j - i)
+    s = f.read_text(encoding='utf-8')
+    i = s.index('const ROADS=') + len('const ROADS=')
+    _, k = json.JSONDecoder().raw_decode(s[i:])
+    f.write_text(s[:i] + json.dumps(g.roads, ensure_ascii=False, separators=(',', ':')) + s[i + k:], encoding='utf-8')
+
+
 def main(look=False):
     g = c.Globe()
     new, food, people, net = towns(g)
@@ -200,6 +220,7 @@ def main(look=False):
     if not look:
         write('places', rows)
         write('roads', roads)
+        write_carts(g, roads)
     return new, food, people, net
 
 
