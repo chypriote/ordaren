@@ -437,7 +437,7 @@ def dry_feet(lines,stops):
 def picture(file,box,lines,merged,pos,S=80,legend=True):
     k_=S/40;z=lambda v:round(v*k_)
     x0,x1,y0,y1=box;im=Image.new('RGB',(int((x1-x0)*S),int((y1-y0)*S)))
-    for tx in range(-1,9):
+    for tx in range(-5,14):
         for ty in range(4):
             gx,gy=tx*45-180,90-ty*45
             if gx<x1 and gx+45>x0 and gy>y0 and gy-45<y1:im.paste(Image.open(f'../page/t/3_{tx%8}_{ty}.webp').convert('RGB').resize((round(45*S),round(45*S)),Image.LANCZOS),(int((gx-x0)*S),int((y1-gy)*S)))
