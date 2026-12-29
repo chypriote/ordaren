@@ -47,96 +47,117 @@ def path(m,a,b):
     while back[k[-1]]>=0:k.append(int(back[k[-1]]))
     return k[::-1],far[b]
 def length(k):return sum(c.km(at(a),at(b)) for a,b in zip(k,k[1:]))
-NEARLY=float(sys.argv[3]) if len(sys.argv)>3 else 1.35   # a road goes away when the other roads give a way at most this much longer
-ways=[];cost=net.copy()
-for D,a,b in pairs:
-    A,B=int(cell(cities[a])),int(cell(cities[b]))
-    own,_=path(cost,A,B)
-    for i,j in zip(own,own[1:]):cost[i,j]=net[i,j]*.75;cost[j,i]=net[j,i]*.75
-    ways.append((D,a,b,A,B,own))
-kept=list(ways)
-ekm=lambda k:{(min(i,j),max(i,j)):c.km(at(i),at(j)) for i,j in zip(k,k[1:])}
-for road in sorted(ways,reverse=True,key=lambda r:r[0]):   # the longest road is asked first
-    rest={}
-    for other in kept:
-        if other is not road:rest.update(ekm(other[5]))
-    x,y=np.array(list(rest)).T;w=list(rest.values())
-    now=c.dijkstra(c.csr_matrix((w+w,(np.r_[x,y],np.r_[y,x])),shape=net.shape),indices=road[3])[road[4]]
-    if now<=NEARLY*length(road[5]):
-        kept.remove(road);print('no road',road[1],'-',road[2],': the others are',round(now/length(road[5]),2),'times as long')
-edges={e for r in kept for e in ekm(r[5])}
-kept=[r[:5] for r in kept]
-for i,_ in edges:at(i)
-for _,j in edges:at(j)
-# where two lines cross between cells, make a crossroad
-def cross(p,q,r,t):
-    d1,d2=q-p,t-r;den=d1[0]*d2[1]-d1[1]*d2[0]
-    if not den:return None
-    s=((r-p)[0]*d2[1]-(r-p)[1]*d2[0])/den;v=((r-p)[0]*d1[1]-(r-p)[1]*d1[0])/den
-    return p+s*d1 if 0<s<1 and 0<v<1 else None
-new=10**9
-todo=True
-while todo:
-    todo=False;E=list(edges)
-    for n,(a,b) in enumerate(E):
-        for a2,b2 in E[n+1:]:
-            if len({a,b,a2,b2})<4:continue
-            x=cross(pos[a],pos[b],pos[a2],pos[b2])
-            if x is None:continue
-            pos[new]=x
-            for i,j in((a,b),(a2,b2)):
-                edges.discard((i,j));edges|={(i,new),(j,new)}
-            new+=1;todo=True;break
-        if todo:break
-ids=sorted(pos);index={v:n for n,v in enumerate(ids)}
-nb={i:set() for i in ids}
-for i,j in edges:nb[i].add(j);nb[j].add(i)
-cityat={int(cell(q)):n for n,q in cities.items()}
-for _ in range(3):   # smooth, and keep cities and crossroads where they are
-    pos.update({i:(sum(pos[j] for j in nb[i])+2*pos[i])/4 for i in ids if len(nb[i])==2 and i not in cityat})
-x,y=np.array([(index[i],index[j]) for i,j in edges]).T;w=[c.km(pos[ids[i]],pos[ids[j]]) for i,j in zip(x,y)]
-graph=c.csr_matrix((w+w,(np.r_[x,y],np.r_[y,x])),shape=(len(ids),)*2)
-trade=[cities[n] for n in names]
-def scores(q):
-    land=G.ground(np.array(q))
-    return [None if l in BAD else r for r,l in zip(L.look(q,others=trade),land)]
-# towns on the crossroads first: the one with the most roads and the best land wins when two are near
-forks=[i for i in ids if len(nb[i])>2 and i not in cityat]
-look=scores([tuple(pos[i]) for i in forks]) if forks else []
-towns=[]
-for _,i in sorted(((len(nb[i])+f['score_10']/10,i) for i,f in zip(forks,look) if f),reverse=True):
-    if all(c.km(pos[i],t)>=LO for t in towns+list(cities.values())):towns.append(tuple(map(float,pos[i])))
-atforks=len(towns);roads=[]
-for D,a,b,A,B in kept:
-    k,_=path(graph,index[A],index[B])
-    q,t=c.dense([tuple(pos[ids[n]]) for n in k]);u=c.xyz(q)
-    here=c.xyz(towns+list(cities.values()))
-    on={0.:q[0],float(t[-1]):q[-1]}
-    for p in here:
-        dd=np.linalg.norm(u-p,axis=1);j=int(dd.argmin())
-        if dd[j]<30:on[float(t[j])]=q[j]
-    look=scores(q);far=c.nearest(u,here,400.)
-    fork=c.nearest(u,c.xyz([tuple(pos[i]) for i in forks]),400.) if forks else np.full(len(q),400.)
-    val=[.4*(f["score_10"]-6)+1.5*(fork[n]<12) if f and far[n]>=LO*.8 else None for n,f in enumerate(look)]   # a town likes a crossroad
-    fields=np.array([f['fields'] if f else 0 for f in look])
-    def price(x,y):   # a stage is shorter on rich land: about 6 days there, 8 on poor land
-        part=fields[(t>=x)&(t<=y)];rich=np.clip((part.mean()-150)/300,0,1) if len(part) else 0
-        out=max(0,LO-(y-x),(y-x)-HI)
-        return ((y-x-(250-70*rich))/60)**2+(out/20)**2
-    fixed=sorted(on);add=[]
-    for x,y in zip(fixed,fixed[1:]):
-        if y-x<=LO*1.8:continue
-        ks=[n for n in range(len(q)) if x<t[n]<y and val[n] is not None];best={}
-        for n in ks:
-            s,way=max([(-price(x,t[n]),[])]+[(best[j][0]-price(t[j],t[n]),best[j][1]) for j in best if t[n]-t[j]>=LO*.8],key=lambda o:o[0])
-            best[n]=(s+val[n],way+[n])
-        _,way=max([(best[n][0]-price(t[n],y),best[n][1]) for n in best]+[(-price(x,y),[])],key=lambda o:o[0])
-        add+=way
-    towns+=[tuple(map(float,q[n])) for n in add]
-    roads.append((a,b,[tuple(z) for z in q]))
-    stops=sorted(fixed+[float(t[n]) for n in add])
-    print(a,'-',b,'road',round(t[-1]),'km, days per stage',[round((y-x)/30) for x,y in zip(stops,stops[1:])])
-print(len(roads),'roads,',len(towns),'new towns,',atforks,'of them on crossroads')
+def build(vias):
+    """all roads and towns. vias: (cell of a town, the roads that go by it)"""
+    global pos
+    pos={}
+    NEARLY=float(sys.argv[3]) if len(sys.argv)>3 else 1.35   # a road goes away when the other roads give a way at most this much longer
+    ways=[];cost=net.copy()
+    for D,a,b in pairs:
+        A,B=int(cell(cities[a])),int(cell(cities[b]))
+        own,_=path(cost,A,B)
+        for M,passing in vias:
+            if (a,b) in passing:own=path(cost,A,M)[0]+path(cost,M,B)[0][1:]
+        for i,j in zip(own,own[1:]):cost[i,j]=net[i,j]*.75;cost[j,i]=net[j,i]*.75
+        ways.append((D,a,b,A,B,own))
+    kept=list(ways)
+    ekm=lambda k:{(min(i,j),max(i,j)):c.km(at(i),at(j)) for i,j in zip(k,k[1:])}
+    for road in sorted(ways,reverse=True,key=lambda r:r[0]):   # the longest road is asked first
+        rest={}
+        for other in kept:
+            if other is not road:rest.update(ekm(other[5]))
+        x,y=np.array(list(rest)).T;w=list(rest.values())
+        now=c.dijkstra(c.csr_matrix((w+w,(np.r_[x,y],np.r_[y,x])),shape=net.shape),indices=road[3])[road[4]]
+        if now<=NEARLY*length(road[5]) and not any((road[1],road[2]) in passing for _,passing in vias):   # a road to a merged town stays
+            kept.remove(road);print('no road',road[1],'-',road[2],': the others are',round(now/length(road[5]),2),'times as long')
+    edges={e for r in kept for e in ekm(r[5])}
+    kept=[r[:5] for r in kept]
+    for i,_ in edges:at(i)
+    for _,j in edges:at(j)
+    # where two lines cross between cells, make a crossroad
+    def cross(p,q,r,t):
+        d1,d2=q-p,t-r;den=d1[0]*d2[1]-d1[1]*d2[0]
+        if not den:return None
+        s=((r-p)[0]*d2[1]-(r-p)[1]*d2[0])/den;v=((r-p)[0]*d1[1]-(r-p)[1]*d1[0])/den
+        return p+s*d1 if 0<s<1 and 0<v<1 else None
+    new=10**9
+    todo=True
+    while todo:
+        todo=False;E=list(edges)
+        for n,(a,b) in enumerate(E):
+            for a2,b2 in E[n+1:]:
+                if len({a,b,a2,b2})<4:continue
+                x=cross(pos[a],pos[b],pos[a2],pos[b2])
+                if x is None:continue
+                pos[new]=x
+                for i,j in((a,b),(a2,b2)):
+                    edges.discard((i,j));edges|={(i,new),(j,new)}
+                new+=1;todo=True;break
+            if todo:break
+    ids=sorted(pos);index={v:n for n,v in enumerate(ids)}
+    nb={i:set() for i in ids}
+    for i,j in edges:nb[i].add(j);nb[j].add(i)
+    cityat={int(cell(q)):n for n,q in cities.items()}
+    for _ in range(3):   # smooth, and keep cities and crossroads where they are
+        pos.update({i:(sum(pos[j] for j in nb[i])+2*pos[i])/4 for i in ids if len(nb[i])==2 and i not in cityat})
+    x,y=np.array([(index[i],index[j]) for i,j in edges]).T;w=[c.km(pos[ids[i]],pos[ids[j]]) for i,j in zip(x,y)]
+    graph=c.csr_matrix((w+w,(np.r_[x,y],np.r_[y,x])),shape=(len(ids),)*2)
+    trade=[cities[n] for n in names]
+    def scores(q):
+        land=G.ground(np.array(q))
+        return [None if l in BAD else r for r,l in zip(L.look(q,others=trade),land)]
+    # towns on the crossroads first: the one with the most roads and the best land wins when two are near
+    forks=[i for i in ids if len(nb[i])>2 and i not in cityat]
+    look=scores([tuple(pos[i]) for i in forks]) if forks else []
+    towns=[tuple(map(float,at(M))) for M,_ in vias]
+    for _,i in sorted(((len(nb[i])+f['score_10']/10,i) for i,f in zip(forks,look) if f),reverse=True):
+        if all(c.km(pos[i],t)>=LO for t in towns+list(cities.values())):towns.append(tuple(map(float,pos[i])))
+    atforks=len(towns);roads=[]
+    for D,a,b,A,B in kept:
+        k,_=path(graph,index[A],index[B])
+        q,t=c.dense([tuple(pos[ids[n]]) for n in k]);u=c.xyz(q)
+        here=c.xyz(towns+list(cities.values()))
+        on={0.:q[0],float(t[-1]):q[-1]}
+        for p in here:
+            dd=np.linalg.norm(u-p,axis=1);j=int(dd.argmin())
+            if dd[j]<30:on[float(t[j])]=q[j]
+        look=scores(q);far=c.nearest(u,here,400.)
+        fork=c.nearest(u,c.xyz([tuple(pos[i]) for i in forks]),400.) if forks else np.full(len(q),400.)
+        val=[.4*(f["score_10"]-6)+1.5*(fork[n]<12) if f and far[n]>=LO*.8 else None for n,f in enumerate(look)]   # a town likes a crossroad
+        fields=np.array([f['fields'] if f else 0 for f in look])
+        def price(x,y):   # a stage is shorter on rich land: about 6 days there, 8 on poor land
+            part=fields[(t>=x)&(t<=y)];rich=np.clip((part.mean()-150)/300,0,1) if len(part) else 0
+            out=max(0,LO-(y-x),(y-x)-HI)
+            return ((y-x-(250-70*rich))/60)**2+(out/20)**2
+        fixed=sorted(on);add=[]
+        for x,y in zip(fixed,fixed[1:]):
+            if y-x<=LO*1.8:continue
+            ks=[n for n in range(len(q)) if x<t[n]<y and val[n] is not None];best={}
+            for n in ks:
+                s,way=max([(-price(x,t[n]),[])]+[(best[j][0]-price(t[j],t[n]),best[j][1]) for j in best if t[n]-t[j]>=LO*.8],key=lambda o:o[0])
+                best[n]=(s+val[n],way+[n])
+            _,way=max([(best[n][0]-price(t[n],y),best[n][1]) for n in best]+[(-price(x,y),[])],key=lambda o:o[0])
+            add+=way
+        towns+=[tuple(map(float,q[n])) for n in add]
+        roads.append((a,b,[tuple(z) for z in q]))
+        stops=sorted(fixed+[float(t[n]) for n in add])
+        print(a,'-',b,'road',round(t[-1]),'km, days per stage',[round((y-x)/30) for x,y in zip(stops,stops[1:])])
+    print(len(roads),'roads,',len(towns),'new towns,',atforks,'of them on crossroads')
+    return towns,roads,[tuple(pos[i]) for i in nb if len(nb[i])>2]
+towns,roads,forks=build([])
+# two new towns less than 5 days apart at one crossroad become one town, and the crossroad moves to it
+vias=[]
+for i,p in enumerate(towns):
+    for q in towns[i+1:]:
+        if c.km(p,q)<LO and any(c.km(p,k)<LO and c.km(q,k)<LO for k in forks):
+            mid=((p[0]+q[0])/2,(p[1]+q[1])/2)
+            near=[(mid[0]+x/c.DEG,mid[1]+y/c.DEG) for x in range(-40,41,10) for y in range(-40,41,10)]
+            look=L.look(near,others=[cities[n] for n in names]);ok=[n for n,l in enumerate(G.ground(np.array(near))) if l not in BAD]
+            M=near[max(ok,key=lambda n:look[n]['score_10'])]
+            passing={(a,b) for a,b,w in roads if min(c.nearest(c.xyz([p,q]),c.xyz(c.dense(w)[0])))<30}
+            vias.append((int(cell(M)),passing));print('one town for two at',np.round(M,2),'for',sorted(passing))
+if vias:
+    towns,roads,forks=build(vias)
 # picture
 S=2048/45;W,H=int((BOX[1]-BOX[0])*S),int((BOX[3]-BOX[2])*S)
 im=Image.new('RGB',(W,H))
