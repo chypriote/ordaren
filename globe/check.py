@@ -355,15 +355,24 @@ class Globe:
         v = lambda a, b: self.h[a, b % self.W]
         return (v(i, j) * (1 - e) + v(i, j + 1) * e) * (1 - f) + (v(i + 1, j) * (1 - e) + v(i + 1, j + 1) * e) * f
 
+    def valleys(self):
+        """the fine heights, and the search on them"""
+        if not hasattr(self, '_valleys'):
+            import ways    # it needs this file
+            self._valleys = ways.Land(self)
+        return self._valleys
+
     def measure(self, line):
+        import heights
+        height = lambda q: heights.sample(heights.fine(), q)
         q, t = dense(line)
-        u, h, land = xyz(q), self.height(q), self.ground(q)
+        u, h, land = xyz(q), height(q), self.ground(q)
         up, steep, i = ridge(h, t)
         a, b = q[max(0, i - 2)], q[min(len(q) - 1, i + 2)]
         flat = math.cos(math.radians(q[i, 1]))
         dx, dy = ((b[0] - a[0] + 540) % 360 - 180) * flat, b[1] - a[1]
         side = np.array([-dy / flat, dx]) / math.hypot(dx, dy) * 20 / DEG   # 20 km to the left of the road
-        crest = h[i] - self.height(np.array([q[i] + side, q[i] - side])).max() > CREST
+        crest = h[i] - height(np.array([q[i] + side, q[i] - side])).max() > CREST
         return dict(km=t[-1], hungry=longest(nearest(u, self.fed) > NEAR, t), dry=longest(nearest(u, self.water) > NEAR, t),
                     villages=int((nearest(self.homes, u, NEAR) < NEAR).sum()), ridge=up, steep=steep, crest=crest, where=t[i], summit=h[i], up=np.diff(h).clip(0).sum(), top=h.max(),
                     crevices=np.mean(land == LAND['crevices']), wet=np.isin(land[3:-3], WATER).sum() * 5)
@@ -416,7 +425,9 @@ class Globe:
         return out
 
     def best(self, a, b):
-        return self.ways(a, [b], km_straight(a, b) + 400)[0]
+        """the easiest way from a to b: first on the cells of height.png, then in the valleys near that line"""
+        line = self.ways(a, [b], km_straight(a, b) + 400)[0]
+        return self.valleys().way(line) or line
 
     def network(self, kinds='rwo'):
         """the points of all roads of these kinds, and which points a traveller can go to next. Roads join where they are within 8 km"""
@@ -485,11 +496,13 @@ def judge_road(g, line):
     if m['wet'] > 10:
         out.append((True, f"About {m['wet']} km of it lie in open water"))
     if m['crevices'] > .15:
-        say.append('It goes through the crevices. The map cells are too large (10 km) to look for a better line there')
+        say.append('It goes through the crevices. The map has one kind of ground for each 10 km, which is too coarse to look for a better line there')
         return say, out or None
     up, (empty, a, b) = m['ridge'], m['hungry']
     steep = climbs(m)
-    if empty < LONG and not steep:
+    # another line can have more villages only where villages stand near this road. The search for it takes long
+    around = int((nearest(g.homes, xyz(dense(line, 50.)[0]), 5000.) < .7 * m['km'] + NEAR).sum())
+    if (empty < LONG or around < MORE) and not steep:
         return say, out
     line = g.best(line[0], line[-1])
     n = g.measure(line)

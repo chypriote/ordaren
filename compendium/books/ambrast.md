@@ -45,7 +45,7 @@ But they sell them almost no metal. The Olmiri use no coins, and other buyers pa
 
 ## The road Rancasson
 
-Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva. Then it goes along the edge of the great forest to the town Mesalce, where two other roads come in, and on to the bridge of [Foscar](tranelle.md#foscar). No knight guards that part.
+Rancasson starts at [Luscet](varagne.md#luscet), a farm city at the north door of the crevices. It crosses the crevices to Donselva. Most of the way it is one road with Nova Shon, and the knights of [Tessalorn](tessalorn.md) stand there too. You hire one of the two orders and pay only this one. Then it goes along the edge of the great forest to the town Mesalce, where two other roads come in, and on to the bridge of [Foscar](tranelle.md#foscar). No knight guards that part.
 
 If you walk and carry little, you can climb over the mountain. The path comes down beside a river, under the trees, and leads to the same crossroad.
 

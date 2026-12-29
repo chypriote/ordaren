@@ -57,7 +57,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Vallun](../pages/vallun.md): Farm city
 - [Varagne: great lake](../pages/varagne-great-lake.md)
   - [Solvano](../pages/solvano.md): Farm city on the great lake
-  - [Durrive](../pages/durrive.md): Farm city between two rivers
+  - [Durrive](../pages/durrive.md): Town between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
   - [Ridouce](../pages/ridouce.md): Town at the north lake
   - [Quires](../pages/quires.md): Town on the long lake

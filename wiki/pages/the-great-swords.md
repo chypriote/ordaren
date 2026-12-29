@@ -18,7 +18,7 @@ A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (s
 - **The light:** In a fight, only the core shines, in the middle of the sword, and leaves a small trail when the sword moves. In a [surge](what-a-surge-looks-like.md#how-the-sword-shines), the blade shines too.
 - **The weight:** The joined stone, sacred wood and metal make the whole sword light. This is magic, but it needs no affinity: anybody can lift a great sword and fight with it in one hand. A fighter uses one or two hands, as the move needs. A copy of the same size in ordinary metal is much too heavy for this. A dead sword stays light, as it also stays sharp and never breaks. A normal sword can break on a great sword, living or dead. The page [How a sword fight works](how-a-sword-fight-works.md#three-kinds-of-sword) compares the three kinds.
 - **The element:** The core of the stone decides it. If the core has several colors, the largest one becomes the element, and the others make the sword more powerful. A white core holds all five and is the purest. It makes the most powerful swords, but chance decides the element, and nobody knows it before the sword is made.
-- **How many:** Before the long peace, about 600 years ago, the orders had about 400 living swords, several for each element. Today they have about 120. All come from the time of the wizards, and nobody makes them now.
+- **How many:** Before the long peace, about 600 years ago, the orders had about 400 living swords, several for each element. Today they have about 150. All come from the time of the wizards, and nobody makes them now.
 
 **Why it stays a secret**
 

@@ -4,13 +4,14 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 ## Money and roads
 
-- **orders 1. Money comes from the roads.** Caravans compare the toll, the danger and the walk, and change their road. Less grain from Varagne means less toll.
+- **orders 1. Money comes from the roads.** A caravan hires the knights of one order where it starts, and pays only them. Caravans compare the toll, the danger and the walk, and change their road or their knights. Less grain from Varagne means less toll.
 - **orders 2. When nobody guards a road,** bandits take three times as many carts.
-- **orders 3. No order holds a road for always.** It guards parts of several roads, wins and loses them. The nearer and the richer a road is, the more an order wants it. An order takes one guard house at a time, in a small fight or with a duel of two knights, so two orders can stand on one road and share its toll. Nobody takes a toll two times.
-- **orders 4. An order acts early when its money gets less.** It changes the toll, takes a guard house by force, takes a town, pays bandits to attack the caravans of another order, or sells white stones. The stats of the leader decide which one. A leader who collects white stones does not sell them.
+- **orders 3. No order holds a road for always.** It guards parts of several roads, wins and loses them. The nearer and the richer a road is, the more an order wants it. An order takes one guard house at a time, so two orders can stand on one road. Most often, two knights decide it in a duel. The more the two orders hate each other, the more often it is a small fight.
+- **orders 4. An order acts early when its money gets less.** It changes its tolls faster, takes a guard house, takes a town, pays bandits to attack the caravans of another order, or sells white stones. The stats of the leader decide which one. A leader who collects white stones does not sell them.
 - **orders 5. Each order wants a way of its own.** Rich or poor, it can look for a new way from its stronghold through the crevices to the same market. If the diggers find one, the old roads lose caravans. In about one of three cases, the ground takes the diggers and the coins are gone.
 - **orders 6. An order can break a road that others guard.** At night, a bridge or a ledge falls, and the caravans must take other roads, also those of the order that did it. The repair takes two years, or five when there are no coins. Often everybody blames the ground, and the truth comes out years later. When somebody sees it, the two orders become enemies.
 - **orders 7. The first years are calm.** No order breaks before the year 8, and no two orders fight in the open before the year 12.
+- **orders 28. Each order sets its own toll,** and moves it a little each year toward what brings the most coins after the pay of the knights. Where two orders guard one road, caravans go with the cheaper one, so both ask less. An order that has a road for itself asks more, and one that has all the crevices asks the most. A clever leader finds the best toll better, and an ambitious or poor one moves faster. No toll has a lowest or a highest value. On the first day, the tolls lie between a low one and the best one, as clever and ambitious as each leader is.
 
 ## Rich and poor
 
