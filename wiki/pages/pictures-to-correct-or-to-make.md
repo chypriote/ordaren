@@ -66,7 +66,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 
 ### The coats of Bonripos and Ulonda
 - **[Bonripos](bonripos.md) (proposal):** a silver grey mountain on wine red. It is the range with the pass that the count holds. Wine red is a color of [Quintavorn](quintavorn.md), which started the town.
-- **The orders:** `quintavorn-map.jpg` and `nagarast-map.jpg` show the old roads. The knight of [Quintavorn](quintavorn.md) now walks on the dark north road with a lantern. `roads-map.jpg` shows Ambrast.
+- **The orders:** `quintavorn-map.jpg` and `nagarast-map.jpg` show the old roads. The knight of [Quintavorn](quintavorn.md) now walks on the dark north road with a lantern. `roads-map.jpg` shows Ambrast. All road maps show the old colors of the orders.
 - **[Ulonda](ulonda.md) (proposal):** a sand ear of grain on dark blue, with a wine red square in the corner. Grain meets the rafts here, and the square is the color of its protector.
 - **Where:** on the page of each town. Write the prompt with the [rules for coats of arms](rules-for-coats-of-arms.md).
 
