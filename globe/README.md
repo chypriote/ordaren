@@ -27,6 +27,14 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 - The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
 - The script does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge the lines of small paths, wooden roads and water ways.
 
+## City score
+
+The "City score" button colors the land by the score that `check.py site` uses, and the cards show the score. The page reads `page/score.png` and `page/score.json`. Water, mud, and the land within 30 km of the crevices, the lava, the volcanoes and the ice have no color, because no city can stand there. Make the two files again when the score, the ground, a river or a place changes:
+
+    python score_map.py
+
+It takes about three minutes. It needs numpy, scipy and Pillow.
+
 ## Build it again
 
 `page/` is the published page. `build/` makes it (Python 3 with numpy, numba, scipy, Pillow; Node for places.js).
