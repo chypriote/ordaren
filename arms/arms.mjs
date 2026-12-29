@@ -108,7 +108,7 @@ export function patternSvg(pat) {
       return rect(pat.side === 'right' ? W - s : 0, 0, s, s, c);
     }
     case 'broken_bar': { // old cities of Estevarre
-      const y = H * (pat.at ?? 0.16), h = H * 0.045, gap = W * 0.08;
+      const y = H * (pat.at ?? 0.02), h = H * 0.045, gap = W * 0.08;
       return rect(0, y, W / 2 - gap / 2, h, c) + rect(W / 2 + gap / 2, y, W / 2 - gap / 2, h, c);
     }
     default: throw new Error(`unknown pattern kind ${kind}`);
@@ -182,12 +182,16 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
 // filter needs a converter that draws it: Inkscape does, rsvg does not.
 function convert(svg, file, format, size) {
   const [w, h] = size.split('x');
-  const tries = [
-    ['inkscape', ['--pipe', `--export-type=${format === 'jpg' ? 'png' : format}`,
-      `--export-filename=${file}`, `-w=${w}`, `-h=${h}`]],
-    ['rsvg-convert', ['-w', w, '-h', h, '-o', file]],
-    ['magick', ['svg:-', '-resize', size, file]],
-  ];
+  // JPEG is not an Inkscape or rsvg export type; only ImageMagick
+  // writes it here, so jpg never lands as PNG data in a .jpg file.
+  const tries = format === 'jpg'
+    ? [['magick', ['svg:-', '-resize', size, file]]]
+    : [
+        ['inkscape', ['--pipe', `--export-type=${format}`,
+          `--export-filename=${file}`, `-w=${w}`, `-h=${h}`]],
+        ['rsvg-convert', ['-w', w, '-h', h, '-o', file]],
+        ['magick', ['svg:-', '-resize', size, file]],
+      ];
   for (const [cmd, argv] of tries) {
     const r = spawnSync(cmd, argv, { input: svg });
     if (!r.error && r.status === 0) return true;

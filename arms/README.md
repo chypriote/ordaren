@@ -66,7 +66,7 @@ the width.
 
 `marks` go over the pattern and under the symbol: `corner` (the
 protector square, a quarter of the width, `color`, `size`, `side`) and
-`broken_bar` (old cities of Estevarre, `color`, `at`).
+`broken_bar` (old cities of Estevarre, along the top edge, `color`, `at`).
 
 ## Symbols
 
