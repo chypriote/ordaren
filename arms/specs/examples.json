@@ -86,5 +86,48 @@
    "file": "../symbols/tower.svg",
    "color": "white"
   }
+ },
+ {
+  "name": "coflens",
+  "halves": {
+   "left": {
+    "field": "green",
+    "symbol": {
+     "file": "../symbols/two-rivers-that-meet.svg",
+     "color": "white",
+     "cx": 0.25
+    }
+   },
+   "right": {
+    "field": "sky blue",
+    "pattern": {
+     "kind": "upright_band",
+     "color": "white",
+     "cx": 0.75,
+     "width": 0.17
+    }
+   }
+  }
+ },
+ {
+  "name": "gadolz",
+  "halves": {
+   "left": {
+    "field": "white",
+    "symbol": {
+     "file": "../symbols/ring.svg",
+     "color": "dark blue",
+     "cx": 0.25
+    }
+   },
+   "right": {
+    "field": "black",
+    "symbol": {
+     "file": "../symbols/mountain.svg",
+     "color": "white",
+     "cx": 0.75
+    }
+   }
+  }
  }
 ]
