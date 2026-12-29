@@ -9,7 +9,7 @@ aliases: ["The wild land of the farm valleys"]
 
 [Chapter 4: The lands and the waters](../chapters/04-the-lands-and-the-waters.md)
 
-People work only the good soil next to their villages, about one part in a thousand. There are too few hands for more, and a new field needs ditches, a mill and years of work. So the next farm village is usually 40 to 50 km away, more than a day of walking. A traveller sees a narrow strip of fields, then wild land for a day, then the next strip.
+People work only the good soil next to their villages, fewer than two parts in a thousand. There are too few hands for more, and a new field needs ditches, a mill and years of work. So the next farm village is usually about 25 km away, most of a day of walking. Villages stand in groups along the water, with long empty stretches between the groups. A traveller sees a narrow strip of fields, then wild land for hours, then the next strip.
 
 The water decides what grows there:
 
