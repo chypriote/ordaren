@@ -116,6 +116,7 @@ Each script decides one thing.
 | `animals/hunters.mjs` | When people kill the prey of the Levren, how many carts stay away, and how much grain the Pascol eats |
 | `towns/state.mjs` | How the people of a town are today: seven stats, which events move, and what they change |
 | `towns/judge.mjs` | What happens to a person who did a great crime, and what the people think about it |
+| `places/places.mjs` | Where people who walk found a new town, what it eats, which lord takes or destroys it, and what becomes of a ruin |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `days/days.mjs` | The day and the hour of each event of a half year, each journey on the roads and each walk of a huge beast. It changes nothing |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |

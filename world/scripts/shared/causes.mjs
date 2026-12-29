@@ -154,6 +154,12 @@ const CAUSES = {
   'villages leave a lord': (one, { last }) => last(WARS, one.land, 3),
   'bandits rob free villages': (one, { last }) => last('bandits', 'Tranelle', 10),
 
+  'a new town': (one, { last }) => last(['hunger', 'a town walks away', 'strangers stay one winter', 'somebody is blamed'], one.land, 1),
+  'hunger in a new town': (one, { last }) => last('a new town', one.name, Infinity),
+  'a lord takes a new town': (one, { last }) => last('a new town', one.name, Infinity),
+  'a ruler destroys a town': (one, { last }) => last('a new town', one.name, Infinity),
+  'people destroy their own town': (one, { last }) => last('a new town', one.name, Infinity),
+
   'a student comes back': (one, { last }) => last('an order burns a school', one.from, Infinity),
   'an open school': (one, { last }) => (one.again ? last('a student comes back', '', 0) : undefined),
   'an accident of a student': (one, { last }) => last('an open school', one.land, Infinity),
