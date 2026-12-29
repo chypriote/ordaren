@@ -19,6 +19,10 @@ The dead lie on the mud until only clean bones are left. Then the family sinks t
 
 A lord on the coast has walls, a harbour and no rafts. The people of the water have the rafts and no fields. So the lord pays them with grain and wood, and they carry the goods.
 
+At most harbours, the first child of the lord takes the seat after the lord. Some small lords are followed by the oldest of the family, and in other towns the heads of the houses choose a head for life.
+
+A lord who protects a town sends a keeper there. The keeper guards the town and collects what it owes, but does not rule it.
+
 The harbour is a wide floor on stilts, with the stores of the town behind it. The rafts load while the water is high. People walk inside large wheels, and the wheels lift the loads. When the water is away, the rafts lie on the mud far below the floor.
 
 All money meets here, and it counts by weight. Each harbour has one public scale and two keepers, one from the town and one from the water. Each of them has half of the weights, so nobody can weigh alone. The house of the scale is open at the sides, and everybody may watch.

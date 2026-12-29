@@ -31,6 +31,8 @@ They wear a cloak with a hood. On the back, one large scale has a picture cut in
 
 Everything in their life turns around water. They catch the morning mist, they grow white globes that hold water, and they eat the red shrimps that come when the ice melts. They work in the morning and in the evening. The afternoon is too hot and the deep night is too cold, so they spend both behind thick walls. A house is a vault of salt blocks, half in the ground, because there is no wood.
 
+The oldest of one family leads each clan. A keeper, chosen each year, divides the water.
+
 On soft salt they walk only from bare stone to bare stone. Something hunts [below the crust](animals-of-the-dry-sea.md#ashirane).
 
 People say that they have a [beast that digs for them](animals-of-the-dry-sea.md#dajimo) and follows one person all its life.
