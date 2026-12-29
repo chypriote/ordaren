@@ -81,6 +81,8 @@ These places stand on the globe. The first words say what the site was when peop
 | Mescor | mezza corda | half rope | 3,600 |
 | Selriv | selva ripida | steep wood | 1,600 |
 | Crovi | croce vie | crossing ways | 1,000 |
+| Ameza | aia mezza | half threshing floor | 20,000 |
+| Buegiaro | bue chiaro | clear ox | 3,600 |
 
 ## New cities around Solvano
 
@@ -97,7 +99,7 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 484 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 482 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
@@ -414,13 +416,12 @@ The 484 new towns stand on the globe. Their names, first words and founding time
 
 ### New towns of Neresol
 
-164 towns of [Neresol](neresol-the-villages.md).
+162 towns of [Neresol](neresol-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
 | Abera | 10.3° S, 131.1° E | alta pera | high pear | 20,000 |
 | Aldore | 36.5° N, 70.8° E | alta torre | high tower | 20,000 |
-| Ameza | 16.6° S, 62.7° E | aia mezza | half threshing floor | 20,000 |
 | Anazor | 32.9° N, 73.5° E | anatra sorda | deaf duck | 20,000 |
 | Anlunga | 6.5° N, 79.8° E | ansa lunga | long bend | 20,000 |
 | Babrat | 13.1° N, 91.2° E | basso prato | low meadow | 20,000 |
@@ -463,7 +464,6 @@ The 484 new towns stand on the globe. Their names, first words and founding time
 | Brimamel | 28.1° N, 93.9° E | prima mela | first apple | 20,000 |
 | Brimne | 17.2° S, 82.2° E | prima neve | first snow | 20,000 |
 | Budar | 28.1° N, 78.0° E | bue tardo | late ox | 20,000 |
-| Buegiaro | 22.9° S, 62.4° E | bue chiaro | clear ox | 3,600 |
 | Bulun | 24.5° N, 94.8° E | bue lungo | long ox | 20,000 |
 | Dabra | 12.1° S, 122.7° E | tardo prato | late meadow | 20,000 |
 | Daran | 22.3° S, 110.4° E | tarda rana | late frog | 20,000 |
