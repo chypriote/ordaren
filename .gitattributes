@@ -1,0 +1,2 @@
+# Unix line endings in every checkout: the scripts read the wiki and the lists line by line.
+* text=auto eol=lf
