@@ -11,7 +11,7 @@ aliases: ["The first day"]
 
 *Year 1,041, first half, long day 1*
 
-The living world starts on this day. This page and the pages that it names say what is true on it. What happens after it belongs to an alternate timeline, and no event from there stands in this wiki.
+The living world starts on this day. The code defines its implemented state; this page and the pages that it names describe that state. When a fact here has no matching world code, ask Nico to confirm it before treating it as approved for implementation or change. What happens after it belongs to an alternate timeline, and no event from there stands in this wiki.
 
 - **The day.** It is the [dark noon](the-dark-noon.md) between two halves of the year. The second harvest is just in, so the stores are full. No raft goes out on the [Mere](the-mere.md), and all its lords meet at the old law court of [Selmarc](selmarc.md).
 - **Wars.** No army is in the field. Three quarrels between lords can become a war after any harvest: [Ferrun](ferrun.md) and [Foscar](foscar.md), [Coflens](coflens.md) and [Narmay](narmay.md), [Lirost](lirost.md) and [Graddon](graddon.md). Smaller fights go on in every region. The page [Quarrels of today](quarrels-of-today.md) lists them all.

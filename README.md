@@ -1,10 +1,10 @@
 # Ordaren
 
-A grand and strange fantasy world, where the land explains its peoples, knights, beasts and magic. This repository is the source of truth.
+A grand and strange fantasy world, where the land explains its peoples, knights, beasts and magic. The implemented world in code is the source of truth; the wiki describes it.
 
 | Folder | What it is | For whom |
 | --- | --- | --- |
-| [`wiki/`](wiki/README.md) | Every decided fact, in plain Markdown | The DM only |
+| [`wiki/`](wiki/README.md) | A plain Markdown description of the world | The DM only |
 | [`compendium/`](compendium/README.md) | The illustrated book of the world, with a small website | Players |
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
 | [`maps/`](maps/README.md) | The parchment map | The DM only: it shows the huge beasts |
@@ -17,9 +17,9 @@ Each change on `main` goes online at https://chypriote.github.io/ordaren/, with 
 
 `site/build.py` makes the website, and tells how to try it on your own computer.
 
-## Which text wins
+## Which source wins
 
-The wiki decides what is true today, and `world/` decides how the world changes after that. When a fact in the wiki changes, change it in the compendium too if players can read it there, and check the globe and the map.
+The implemented world in code is the source of truth. The wiki describes that world. When the wiki and the world code disagree, follow the code and correct the wiki. When the wiki states a fact that the world code does not contain, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world. The DM should use the code to answer questions about how the world works. When a confirmed fact changes, update the wiki and the compendium if players can read it there, and check the globe and the map.
 
 ## How to write for the compendium
 
