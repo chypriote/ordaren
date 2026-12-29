@@ -9,13 +9,34 @@ const orders = firstDay('orders');
 const people = firstDay('people');
 const stats = firstDay('stats-that-are-not-5');
 
+const index = (rows, key) => {
+  const result = new Map();
+  for (const row of rows) {
+    const name = key(row);
+    if (!result.has(name)) result.set(name, row);
+  }
+  return result;
+};
+const orderByName = index(orders, ({ order }) => order);
+const placeByName = index(places, ({ place }) => place);
+const statByName = index(stats, ({ who, stat }) => `${who}\0${stat}`);
+const bearersByGroup = new Map(), leaderByGroup = new Map(), leaderRole = /^(Leader|duke|count|lord|Mayor|Rules|Head|Keeps the gate)\b/;
+for (const row of people) {
+  if (row.sword) {
+    const group = bearersByGroup.get(row.group) ?? [];
+    group.push(row);
+    bearersByGroup.set(row.group, group);
+  }
+  if (!leaderByGroup.has(row.group) && leaderRole.test(row.role)) leaderByGroup.set(row.group, row);
+}
+
 // A fighter carries food for this many days, for the way there and back.
 const CARRIES = FOOD * 60;
 // Each army has a caravan with its weapons, tents and tools: one cart for so many fighters.
 const FIGHTERS_FOR_A_CART = 50;
 
 const SEATS = Object.fromEntries(people.filter(({ role }) => role.startsWith('Leader of ')).map(({ group, lives_in }) => [group, lives_in]));
-export const seatOf = (name) => (orders.some(({ order }) => order === name) ? SEATS[name] : name);
+export const seatOf = (name) => (orderByName.has(name) ? SEATS[name] : name);
 export const distance = (one, two) => way(seatOf(one), seatOf(two)).km;
 
 // Rule: war 31.
@@ -37,12 +58,12 @@ export function pullers(days) {
 
 // "now" gives the state of the towns and orders in a later year, from towns/state.mjs. Without it, it is the first day.
 export function army(name, km, now = {}) {
-  const order = orders.find((row) => row.order === name);
-  const place = places.find((row) => row.place === seatOf(name));
+  const order = orderByName.get(name);
+  const place = placeByName.get(seatOf(name));
   if (!place) throw new Error(`No list has fighters for ${name}`);
-  const stat = (which, key) => now[name]?.[key] ?? +(stats.find((row) => row.who === name && row.stat === which)?.value ?? 5);
+  const stat = (which, key) => now[name]?.[key] ?? +(statByName.get(`${name}\0${which}`)?.value ?? 5);
 
-  const bearers = people.filter(({ group, sword }) => order && group === name && sword).map(person);
+  const bearers = order ? (bearersByGroup.get(name) ?? []).map(person) : [];
   // Who walks away leaves the guards at home.
   const fighters = { farmers: place.fighters_in_a_war - place.always_ready, soldiers: km ? 0 : +place.always_ready };
   if (order) Object.assign(fighters, { knights: order.knights - bearers.length, swords: bearers.length });
@@ -54,7 +75,7 @@ export function army(name, km, now = {}) {
   for (const kind of Object.keys(fighters)) if (kind !== 'swords') fighters[kind] = Math.round(fighters[kind] * (1 - pull));
   const carts = Math.round(everybody * pull);
 
-  const leads = people.find(({ group, role }) => group === name && /^(Leader|duke|count|lord|Mayor|Rules|Head|Keeps the gate)\b/.test(role));
+  const leads = leaderByGroup.get(name);
   return {
     name, fighters, days, carts, bearers,
     leader: leads && person(leads),
