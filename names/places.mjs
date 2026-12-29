@@ -1,5 +1,6 @@
 // How the plain words that the first people said about a place wear down to its name of today.
 import { ACCENT, rx } from './sounds.mjs';
+import { SUB_REGIONS } from './regions.mjs';
 
 // At first people said two words. Then they joined them, and later many mouths made them shorter.
 const JOINED = 3000;
@@ -8,10 +9,15 @@ export const SHORT = 1000;
 const starts = (word, ...patterns) => patterns.map((pattern) => word.match(rx(pattern))?.[0]).filter(Boolean);
 const inside = (count, least, most) => count >= least && count <= most;
 const capital = (name) => name[0].toUpperCase() + name.slice(1);
+// Maps a sub-region name to its parent region (e.g., 'medrenne-north' → 'medrenne').
+const parentOf = (region) => SUB_REGIONS[region]?.parent ?? region;
 // The names of the Olmiri and the Sorenai change slowly, so they stay longer.
-const isSlow = (region) => region === 'olmiri' || region === 'sorenai';
+const isSlow = (region) => {
+  const parent = parentOf(region);
+  return parent === 'olmiri' || parent === 'sorenai';
+};
 const accent = (name, region, yearsAgo) =>
-  ACCENT[region].filter(([since]) => since > yearsAgo).reduce((form, [, change]) => change(form), name);
+  (ACCENT[region] ?? []).filter(([since]) => since > yearsAgo).reduce((form, [, change]) => change(form), name);
 
 // The names of today have fewer sounds than the old words.
 const spell = (word) => word
@@ -41,11 +47,12 @@ const canSay = (name) => name.match(rx('C+'))
 // All names that the old words can have after so many years. Chance picks one of them.
 export function placeForms(words, region, yearsAgo) {
   if (yearsAgo >= JOINED) return [capital(words)];
+  const parent = parentOf(region);
   // In Medrenne, a sound became soft between two vowels before the last vowel went.
-  const [early, late] = region === 'medrenne' ? [accent, (name) => name] : [(word) => word, accent];
+  const [early, late] = parent === 'medrenne' ? [accent, (name) => name] : [(word) => word, accent];
   const all = words.split(' ');
   // The Sorenai keep their small words, such as "no". The others lose them.
-  const [first, last] = (region === 'sorenai' ? [all.slice(0, -1).join(''), all.at(-1)] : [all[0], all.at(-1)].map(spell))
+  const [first, last] = (parent === 'sorenai' ? [all.slice(0, -1).join(''), all.at(-1)] : [all[0], all.at(-1)].map(spell))
     .map((word) => early(word, region, yearsAgo));
   if (yearsAgo >= SHORT) {
     const joined = [first.replace(rx('(?<=V.*)V$'), ''), first].map((start) => late(join(start, last), region, yearsAgo));

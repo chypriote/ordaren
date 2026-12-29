@@ -74,8 +74,9 @@ JOINED = 3         # km from the end of a path to the thing that it goes to
 BROOK, STREAM = 15, 65     # km from a village to a river or a lake: on dry ground, and on ground where small brooks are not on the map
 FOOD = 15          # km from a village to the ground that feeds it
 AROUND_SITE, APART, SPOTS = 150, 30, 5      # km that a city may move, km between two spots of the list, and spots in the list
+MOAT, BOATS = 15, 1.3   # km around a city where water protects it, and the width in rivers.json of a river that carries boats
 # how much of a cell of ground can be a field. Each other ground feeds nobody
-SOIL = {'good soil': 1, 'open plain': .5, 'fold hills': .4, 'steppe': .3, 'great forest': .2, 'burnt woodland': .2,
+SOIL = {'good soil': 1, 'open plain': .5, 'fold hills': .4, 'steppe': .3, 'great forest': .2, 'burnt woodland': .5,
         'rift highland': .2, 'old shield': .2, 'salt basin': .2, 'badlands': .1}
 
 
@@ -577,8 +578,9 @@ class Land:
         y, x = np.mgrid[0:g.H, 0:g.W]
         self.cells = cKDTree(xyz(np.stack([(x.ravel() + .5) * 360 / g.W - 180, 90 - (y.ravel() + .5) * 180 / g.H], 1)))
         self.soil = soil[g.land.ravel()]
+        rows = [r for r in json.loads((HERE / 'build/rivers.json').read_text()) if len(r[0]) > 1]
         lines = [np.stack([(q[:, 0] + .5) * 360 / 4096 - 180, 90 - (q[:, 1] + .5) * 180 / 2048], 1)
-                 for q in (np.array(r[0], float) for r in json.loads((HERE / 'build/rivers.json').read_text())) if len(q) > 1]
+                 for q in (np.array(r[0], float) for r in rows)]
         lines = [dense(q)[0] for q in lines]
         points = np.concatenate(lines)
         self.river = np.repeat(np.arange(len(lines)), [len(q) for q in lines])
@@ -599,17 +601,44 @@ class Land:
         self.mouths = cKDTree(ends[still.query(ends)[0] <= 25])
         self.wide = cKDTree(np.concatenate([xyz(q) for _, q in g.wide]))
         self.danger = cKDTree(g.cells(DANGER + [LAND['ice']]))
+        still = np.isin(g.land, WATER + [LAND['mud flats']])
+        self.moat = cKDTree(np.concatenate([xyz(points), self.at_cells(*np.where(still))]))
+        self.boats([q[np.linspace(*r[1], len(q)) >= BOATS] for q, r in zip(lines, rows)])
 
-    def bend(self, u, near):
-        """True when the river around this point leaves no side of more than 135 degrees open, as in a bend"""
+    def boats(self, rivers):
+        """join the waters that a boat can cross: the wide enough rivers, and each still water that they reach"""
+        rivers = [q for q in rivers if len(q) > 1]
+        points = xyz(np.concatenate(rivers))
+        of = np.repeat(np.arange(len(rivers)), [len(q) for q in rivers])
+        self.sails = cKDTree(points)
+        label = ndimage.label(self.g.land == LAND['a lake'])[0]
+        label[np.isin(self.g.land, [LAND['the Mere'], LAND['mud flats']])] = label.max() + 1
+        label[self.g.land == LAND['Mirova']] = label.max() + 1
+        y, x = np.nonzero(label)
+        self.stills, still = cKDTree(self.at_cells(y, x)), len(rivers) + label[y, x]
+        ends = xyz(np.array([q[e] for q in rivers for e in (0, -1)]))
+        links = [(i // 2, of[j]) for i, near in enumerate(self.sails.query_ball_point(ends, 10)) for j in near]
+        links += [(i, still[j]) for i, near in zip(of, self.stills.query_ball_point(points, 15)) for j in near]
+        a, b = np.array(links).T
+        size = len(rivers) + label.max() + 1
+        group = connected_components(csr_matrix((np.ones(len(a)), (a, b)), shape=(size, size)), directed=False)[1]
+        self.sail_group, self.still_group = group[of], group[still]
+
+    def waters(self, u):
+        """for each point, the waters that a boat can leave from there"""
+        return [set(self.sail_group[a].tolist()) | set(self.still_group[b].tolist())
+                for a, b in zip(self.sails.query_ball_point(u, 10), self.stills.query_ball_point(u, 15))]
+
+    def defense(self, u, near):
+        """how much water closes the circle around this point: 0 for a straight river, about .5 in a bend, 1 on an island"""
         if len(near) < 2:
-            return False
+            return 0.
         up = u / np.linalg.norm(u)
         east = np.cross(up, (0., 0., 1.))
         east /= np.linalg.norm(east)
-        d = self.rivers.data[near] - u
+        d = self.moat.data[near] - u
         a = np.sort(np.degrees(np.arctan2(d @ np.cross(up, east), d @ east)))
-        return np.diff(np.r_[a, a[0] + 360]).max() <= 135
+        return max(0., (180 - np.diff(np.r_[a, a[0] + 360]).max()) / 180)
 
     def at_cells(self, y, x):
         return xyz(np.stack([(x + .5) * 360 / self.g.W - 180, 90 - (y + .5) * 180 / self.g.H], 1))
@@ -620,10 +649,12 @@ class Land:
         y, x = np.where(ndimage.binary_dilation(water) & ~water if outside else water & ndimage.binary_dilation(~water))
         return self.at_cells(y, x), y, x
 
-    def look(self, points):
-        """what each point has, and its score"""
+    def look(self, points, others=None):
+        """what each point has, and its score. others: the towns to trade with by boat, by default each town"""
         u = xyz(points)
         within = lambda tree, far: tree.query_ball_point(u, far)
+        towns = xyz(others or [self.g.at(n) for n, p in self.g.places.items() if p['t'] in TOWNS])
+        docks = self.waters(towns)
         f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
                  fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
                  fish=sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell,
@@ -632,11 +663,14 @@ class Land:
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
                  wide=self.wide.query(u)[0] <= 12,
-                 bend=np.array([self.bend(p, near) for p, near in zip(u, within(self.rivers, 12))]))
-        # fields count up to 500 km of bank, fish up to 60 km of shore. Water counts in full at 7 km, and not at all at 20
-        f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 30) +
-                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'] +
-                      .5 * f['bend'])
+                 defense=np.array([self.defense(p, near) for p, near in zip(u, within(self.moat, MOAT))]),
+                 trade=np.array([sum(bool(w & o) and np.linalg.norm(t - p) > APART for t, o in zip(towns, docks))
+                                 for p, w in zip(u, self.waters(u))]))
+        # fields count up to 500 km of bank, fish up to 30 km of shore, trade up to 3 towns. Water counts in full at 7 km,
+        # and not at all at 20
+        f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 15) +
+                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + .5 * f['wide'] +
+                      f['defense'] + np.minimum(3, f['trade']) / 6)
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
 
     def site(self, at, others):
@@ -657,13 +691,13 @@ class Land:
             keep = min(AROUND_SITE, .85 * arc(towns.query(here)[0])[0])
             ok &= arc(towns.query(u)[0]) >= keep
         points, u, far = points[ok], u[ok], far[ok]
-        has, spots = self.look(points), []
+        has, spots = self.look(points, others), []
         for i in sorted(range(len(has)), key=lambda i: (-round(has[i]['score'], 1), far[i])):
             if all(np.linalg.norm(u[i] - u[j]) >= APART for j in spots):
                 spots.append(i)
             if len(spots) == SPOTS:
                 break
-        return self.look([at])[0], [(tuple(points[i]), far[i], has[i]) for i in spots]
+        return self.look([at], others)[0], [(tuple(points[i]), far[i], has[i]) for i in spots]
 
 
 def other_towns(g, at, name=None):
@@ -674,7 +708,8 @@ def other_towns(g, at, name=None):
 def describe(has):
     what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
-    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'] + ['river bend'] * has['bend'])
+    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide']
+                                                        + ['water around it'] * (has['defense'] > 0) + [f"boats to {has['trade']} towns"] * (has['trade'] > 0))
 
 
 def show_site(args):
