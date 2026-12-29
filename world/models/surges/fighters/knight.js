@@ -8,7 +8,6 @@ export const ORDERS = {
   tessalorn: { name: 'Tessalorn', cloak: 0x3c4b58, plume: 0x55636f, steel: 0x777673, wear: .55, tear: .5, sign: 0x9fb0bd },
   galbrond: { name: 'Galbrond', cloak: 0x0f4d3e, plume: 0x2c6b55, steel: 0x7d7b76, wear: .42, tear: .6, sign: 0x1a8a68 },
   quintavorn: { name: 'Quintavorn', cloak: 0x1d3f9e, plume: 0xe4e4e8, grand: 1, steel: 0xb4b8c0, wear: 0, tear: 0, sign: 0x3a63e0 },
-  ambrast: { name: 'Ambrast', cloak: 0x14264c, plume: 0x14264c, hood: 1, steel: 0x878b93, wear: .2, tear: .08, sign: 0xd9d9dc },
   nagarast: { name: 'Nagarast', cloak: 0x25211e, plume: 0x3a2c22, steel: 0x5f574f, wear: 1, tear: .85, sign: 0x16110f },
 };
 let PARTS, BODY; const signs = {};

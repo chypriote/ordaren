@@ -47,7 +47,7 @@ Only one group ever killed a beast, the [Cindeval](the-cindeval.md). It was the 
 
 Three of them were [Ondavan](ondavan.md): Severo, Belisa and Galbren. Ambarui was an Olmiri, and Nagare was a [Sorenai](sorenai.md). They happened to have swords of all five elements, so they had all five schools: Severo wood, Nagare fire, Belisa earth, Ambarui metal and Galbren water.
 
-They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [Valmor](valmor.md). It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies whole below the market, and nobody knows it. Later, five orders took the names of the heroes. They are [Severast](severast.md), Belisond, [Galbrond](galbrond.md), [Ambrast](ambrast.md) and [Nagarast](nagarast.md).
+They killed the beast on the land west of the Mere, on its way from the crevices. People came to see the place, and a town grew around it: [Valmor](valmor.md). It stands in a wide, round hollow that the beast pressed into the ground. The body sank and lies whole below the market, and nobody knows it. Later, five orders took the names of the heroes. Four are left: [Severast](severast.md), Belisond, [Galbrond](galbrond.md) and [Nagarast](nagarast.md). The fifth one, Ambrast, is dead.
 
 **What the priests hide:** The priests know that the group had all five elements. They do not know why this was important.
 

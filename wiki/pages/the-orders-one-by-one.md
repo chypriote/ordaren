@@ -19,5 +19,4 @@ The order of this list has no meaning.
 - [Tessalorn](tessalorn.md)
 - [Galbrond](galbrond.md)
 - [Quintavorn](quintavorn.md)
-- [Ambrast](ambrast.md)
 - [Nagarast](nagarast.md)

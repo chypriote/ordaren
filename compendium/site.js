@@ -4,7 +4,7 @@ const GROUPS = {
   'The world': ['ordaren', 'the-world', 'the-lands', 'history'],
   'The peoples': ['ondavan', 'olmiri', 'sorenai'],
   'The regions': ['tranelle', 'towns-of-the-mere', 'mirova', 'varagne', 'neresol', 'medrenne'],
-  'The knights': ['the-knights', 'severast', 'luctarond', 'belisond', 'tessalorn', 'galbrond', 'quintavorn', 'ambrast', 'nagarast', 'the-roads'],
+  'The knights': ['the-knights', 'severast', 'luctarond', 'belisond', 'tessalorn', 'galbrond', 'quintavorn', 'nagarast', 'the-roads'],
   'Magic and customs': ['stones-and-magic', 'swords-and-schools', 'faith-and-customs', 'stories-for-children'],
   'Plants and animals': ['plants-and-food', 'animals', 'animals-of-the-mere', 'animals-of-the-great-forest', 'animals-of-the-grass', 'animals-of-the-farm-valleys', 'animals-of-the-high-range', 'animals-of-the-volcanoes', 'animals-of-the-ash-waste', 'animals-of-the-crevices', 'animals-of-the-rivers', 'animals-of-the-dry-sea'],
 };

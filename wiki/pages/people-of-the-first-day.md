@@ -49,7 +49,7 @@ The [living world](the-first-day.md) follows 589 people by name from its first d
 
 **The cabal.** Eleven priests of the [schools](the-schools.md) are in it: four in [Campouvre](campouvre.md), three in [Valmor](valmor.md), two in [Ferrun](ferrun.md) and two in [Foscar](foscar.md). So all of them live west and south-west of the [Mere](the-mere.md) or on the road to it, and they can send each other people and letters. All of them have a high ambition. One of them, Tommasso, teaches the children of the count of Valmor, so the cabal hears what the court plans.
 
-**The knight with Dardembra** is Alreta, 30, from [Valmor](valmor.md). She serves [Ambrast](ambrast.md) at [Donselva](donselva.md) and does not know what she carries.
+**The knight with Dardembra** is Alreta, 30, from [Valmor](valmor.md). She serves [Quintavorn](quintavorn.md) at [Donselva](donselva.md) and does not know what she carries.
 
 **The last of the [Oruneshi](oruneshi.md)** is Shinobue, 52. She was born in the mines of the crevices and still works there. She has the ring of her clan. The clans do not know that she lives.
 
@@ -104,8 +104,7 @@ The [living world](the-first-day.md) follows 589 people by name from its first d
 | [Belisond](belisond.md) | Lugriza, woman, 49 | [Bevvig](bevvig.md) | 26 |
 | [Tessalorn](tessalorn.md) | Mirigo, man, 60 | [Timpoz](timpoz.md) | 19 |
 | [Galbrond](galbrond.md) | Meralda, woman, 54 | [Tendelo](tendelo.md) | 18 |
-| [Quintavorn](quintavorn.md) | Oddavia, woman, 51 | [Mezzau](mezzau.md) | 12 |
-| [Ambrast](ambrast.md) | Gaderisa, woman, 46 | [Lirost](lirost.md) | 12 |
-| [Nagarast](nagarast.md) | Ouveran, man, 66 | [Maigel](maigel.md) | 4 |
+| [Quintavorn](quintavorn.md) | Gaderisa, woman, 46 | [Lirost](lirost.md) | 12 |
+| [Nagarast](nagarast.md) | Ouveran, man, 66 | [Maigel](maigel.md) | 16 |
 
 The list also has the keepers of the four offices in each city of [Varagne](varagne-the-cities.md), the noble families of Neresol, the commanders in the east, the companies of Mirova, the [clans of Medrenne](medrenne-the-clans.md), the Tassur of each grove and the water keepers of eight [Sorenai](sorenai.md) clans.

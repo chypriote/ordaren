@@ -109,13 +109,13 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Tarras](../pages/tarras.md): Temple of Molpane in a ruin of Estevarre
   - [Vensenc](../pages/vensenc.md): Ruin of Estevarre, the fallen kingdom
 - [Main strongholds of the orders, from north to south](../pages/main-strongholds-of-the-orders-from-north-to-south.md)
-  - [Donselva](../pages/donselva.md): Main stronghold of Ambrast
+  - [Donselva](../pages/donselva.md): Main stronghold of Quintavorn
   - [Montrem](../pages/montrem.md): Main stronghold of Tessalorn
   - [Torlamp](../pages/torlamp.md): Main stronghold of Belisond
   - [Falsariva](../pages/falsariva.md): Main stronghold of Luctarond
   - [Dobeve](../pages/dobeve.md): Main stronghold of Galbrond
   - [Trepass](../pages/trepass.md): Main stronghold of Severast
-  - [Passavent](../pages/passavent.md): Main stronghold of Quintavorn
+  - [Passavent](../pages/passavent.md): Stronghold of Nagarast
   - [Soffisal](../pages/soffisal.md): Main stronghold of Nagarast
 - [Strongholds at the volcanoes](../pages/strongholds-at-the-volcanoes.md)
   - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
@@ -132,7 +132,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Zafred](../pages/zafred.md): Guard house of Galbrond
   - [Crovi](../pages/crovi.md): Guard house of Tessalorn
   - [Mescor](../pages/mescor.md): Guard house of Luctarond
-  - [Taglab](../pages/taglab.md): Town of Ambrast
+  - [Taglab](../pages/taglab.md): Town of Quintavorn
 - [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri

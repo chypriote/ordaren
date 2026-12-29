@@ -29,7 +29,7 @@ The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to desi
 | About 40 years ago | [Gadolz](gadolz.md) | A wedding with the house of Orella in [Cadorle](cadorle.md) |
 | The last 30 years | [Senzasa](tranelle-the-companies-of-mirova.md) | Soldiers of Narmay and Coflens left without pay, and kept both colors |
 
-The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. [Ambrast](ambrast.md) and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The quarters of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
+The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. The dead order Ambrast and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The quarters of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
 
 ## The shore of the Mere
 
@@ -177,7 +177,6 @@ Only the orders have a helmet and a crest above the shield.
 | ![Coat of arms of Luctarond](../pictures/09-the-knight-orders-and-the-roads/luctarond-arms.webp) [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
 | ![Coat of arms of Belisond](../pictures/09-the-knight-orders-and-the-roads/belisond-arms.webp) [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
 | ![Coat of arms of Tessalorn](../pictures/09-the-knight-orders-and-the-roads/tessalorn-arms.webp) [Tessalorn](tessalorn.md) | Black hammer on silver grey | The same hammer |
-| ![Coat of arms of Ambrast](../pictures/09-the-knight-orders-and-the-roads/ambrast-arms.webp) [Ambrast](ambrast.md) | White star with four rays on dark blue | Lantern |
 | ![Coat of arms of Galbrond](../pictures/09-the-knight-orders-and-the-roads/galbrond-arms.webp) [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
 | ![Coat of arms of Quintavorn](../pictures/09-the-knight-orders-and-the-roads/quintavorn-arms.webp) [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |
 
@@ -192,3 +191,7 @@ They are gone. Their crest shows the same sign as the shield, but the crest of A
 | ![Coat of arms of Terradur](../pictures/11-great-swords-schools-and-duels/terradur-arms.webp) Terradur | Sand mountain in three layers, on brown |
 | ![Coat of arms of Ferrudan](../pictures/11-great-swords-schools-and-duels/ferrudan-arms.webp) Ferrudan | Black sword on silver grey |
 | ![Coat of arms of Waturun](../pictures/11-great-swords-schools-and-duels/waturun-arms.webp) Waturun | Sky blue wave on black |
+
+Ambrast died 1,000 years ago. Its shield was a white star with four rays on dark blue, and a lantern stood on the helmet.
+
+![Coat of arms of Ambrast](../pictures/09-the-knight-orders-and-the-roads/ambrast-arms.webp)

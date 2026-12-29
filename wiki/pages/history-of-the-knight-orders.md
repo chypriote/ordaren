@@ -9,9 +9,9 @@ aliases: ["History of the knight orders", "Family tree of the orders"]
 
 [Chapter 9: The knight orders and the roads](../chapters/09-the-knight-orders-and-the-roads.md)
 
-![Family tree from the five first orders, ten thousand years ago, to the eight orders of today](../pictures/09-the-knight-orders-and-the-roads/family-tree-of-the-orders.svg)
+![Family tree from the five first orders, ten thousand years ago, to the seven orders of today](../pictures/09-the-knight-orders-and-the-roads/family-tree-of-the-orders.svg)
 
-*Family tree from the five first orders, ten thousand years ago, to the eight orders of today*
+*Family tree from the five first orders, ten thousand years ago, to the seven orders of today*
 
 ## Ten thousand years of orders
 
@@ -25,7 +25,7 @@ The last beast that people saw crossed their lands about 900 years ago. Some 80 
 
 In the past, [Olmiri](olmiri.md) and [Sorenai](sorenai.md) lived together with the [Ondavan](ondavan.md), most of all around the [Mere](the-mere.md), and they became knights too. This ended when the stones became a great business. The Sorenai found the strongest stones, so people hunted them as slaves, and no order wanted a knight from a people of slaves. The Olmiri left by themselves, because the wood cutters came for their forest. Today, people have forgotten that other peoples were ever knights.
 
-The names of the orders sound old. Five of them carry the name of one of the [Cindeval](the-cindeval.md), the five knights who killed a huge beast. Cities and orders got their names thousands of years ago, from the same old language of the [Ondavan](ondavan.md). People say the names of the cities each day, so they wore down: [Benarve](benarve.md) was once Benarvat, “well arrived” after the crevices. The orders pass on their names by tradition, and about 1,000 years ago they stopped changing them. So the orders kept the old form. The page [Names of the orders](names-of-the-orders.md) gives each name.
+The names of the orders sound old. Four of them carry the name of one of the [Cindeval](the-cindeval.md), the five knights who killed a huge beast. Cities and orders got their names thousands of years ago, from the same old language of the [Ondavan](ondavan.md). People say the names of the cities each day, so they wore down: [Benarve](benarve.md) was once Benarvat, “well arrived” after the crevices. The orders pass on their names by tradition, and about 1,000 years ago they stopped changing them. So the orders kept the old form. The page [Names of the orders](names-of-the-orders.md) gives each name.
 
 ## The five first orders
 
@@ -38,19 +38,20 @@ The names of the orders sound old. Five of them carry the name of one of the [Ci
 | Years ago | What happened | Orders then |
 | --- | --- | --- |
 | 10,000 | Arborun, Ignarun, Terradur, Ferrudan and Waturun begin | 5 |
-| 9,400 | Olverun splits from Arborun | 6 |
+| 9,400 | Arborun breaks into Olverun and Cimper | 6 |
 | 8,700 | Ferrudan breaks into Rosmadur and Tarvudan | 7 |
 | 7,700 | Olverun and Ignarun merge into Moravun | 6 |
 | 7,000 | Waturun breaks into Nerodan and Sulvarun | 7 |
-| 6,100 | Gorvadun splits from Terradur | 8 |
-| 5,400 | Arborun dies out | 7 |
+| 6,100 | Terradur breaks into Gorvadun and Moncal | 8 |
+| 5,400 | Cimper dies out | 7 |
 | 4,900 | Moravun breaks into Lirovast and Valmorast | 8 |
 | 4,000 | Sulvarun breaks into [Luctarond](luctarond.md) and [Belisond](belisond.md) | 9 |
 | 3,300 | Valmorast breaks into [Severast](severast.md) and [Nagarast](nagarast.md) | 10 |
-| 2,700 | Terradur, the last of the first five, dies out | 9 |
+| 2,700 | Moncal dies out | 9 |
 | 2,100 | Gorvadun and Rosmadur merge into [Quintavorn](quintavorn.md) | 8 |
 | 1,600 | Tarvudan and Nerodan merge into [Galbrond](galbrond.md) | 7 |
-| 1,000 | Lirovast breaks into [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md) | 8 |
+| 1,100 | Lirovast breaks into Ambrast and [Tessalorn](tessalorn.md) | 8 |
+| 1,000 | Brigands take [Donselva](donselva.md), and Ambrast dies out. [Quintavorn](quintavorn.md) moves there, and [Nagarast](nagarast.md) takes [Passavent](passavent.md) | 7 |
 
 Valmorast was an ordinary order. The Cindeval happened to come from it. Do not write that the order killed the beast.
 
@@ -77,5 +78,5 @@ Each event leads to its full story. The [timeline](timeline-of-ordaren.md) shows
 | 300 years ago | [The first dead sword](the-long-peace.md#the-first-dead-sword) |
 | 300 years ago | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) |
 | 300 to 230 years ago | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) |
-| 100 to 30 years ago | [The caravans leave Quintavorn](living-memory.md#the-caravans-leave-quintavorn) |
+| 100 to 30 years ago | [The caravans leave Vasolson](living-memory.md#the-caravans-leave-vasolson) |
 | The last 30 years | [The east asks questions](living-memory.md#the-east-asks-questions) |

@@ -1,8 +1,8 @@
 // The colors and the sign of each order, painted on cloth and metal. The shapes come from the drawings that Nico chose.
 import * as T from '../lib/three.min.js';
 const INK = '#1b1713', half = 'M0,-50 L-12,-21 L-43,-25 L-24,0 L-43,25 L-12,21 L0,50 Z';
-export const COLORS = { severast: ['#a3202a', '#dfc58c'], luctarond: ['#d8b878', '#17603f'], belisond: ['#a3202a', '#ece3cc', '#26221f'], tessalorn: ['#b4b8ba', '#201d1b'], galbrond: ['#0f6142', '#f0ebdd'], quintavorn: ['#6d1f30', '#5b9ccb'], ambrast: ['#1b376b', '#f3efe4'], nagarast: ['#2a2826', '#a9adb1'] };
-const SIGN = { severast: (b) => `<path d="${half}" fill="${b}"/>`, nagarast: (b) => `<g transform="scale(-1 1)"><path d="${half}" fill="${b}"/></g>`, ambrast: (b) => `<path d="M0,-50 Q6,-8 42,0 Q6,8 0,50 Q-6,8 -42,0 Q-6,-8 0,-50Z" fill="${b}"/>`,
+export const COLORS = { severast: ['#a3202a', '#dfc58c'], luctarond: ['#d8b878', '#17603f'], belisond: ['#a3202a', '#ece3cc', '#26221f'], tessalorn: ['#b4b8ba', '#201d1b'], galbrond: ['#0f6142', '#f0ebdd'], quintavorn: ['#6d1f30', '#5b9ccb'], nagarast: ['#2a2826', '#a9adb1'] };
+const SIGN = { severast: (b) => `<path d="${half}" fill="${b}"/>`, nagarast: (b) => `<g transform="scale(-1 1)"><path d="${half}" fill="${b}"/></g>`,
   galbrond: (b) => [[0, -22], [-20, 13], [20, 13]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${INK}" stroke-width="10"/><circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${b}" stroke-width="7.5"/>`).join(''),
   luctarond: (b) => `<g fill="${b}"><path fill-rule="evenodd" d="M0,-52 C26,-52 26,-14 5,-13 L5,48 L-5,48 L-5,-13 C-26,-14 -26,-52 0,-52Z M0,-42 C-12,-42 -12,-24 0,-24 C12,-24 12,-42 0,-42Z"/><path d="M5,20 L22,20 L22,29 L13,29 L13,36 L22,36 L22,45 L5,45Z"/></g>`,
   tessalorn: (b) => `<g fill="${b}"><path d="M-5,-26 L6,-26 L7,50 L-6,50Z"/><path d="M-22,-50 L26,-50 L26,-25 L-22,-25 L-34,-33Z"/></g>` };

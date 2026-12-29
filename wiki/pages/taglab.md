@@ -9,6 +9,6 @@ aliases: ["Taglab"]
 
 [Chapter 8: All places](../chapters/08-all-places.md) › [Settlements and outposts of the orders](settlements-and-outposts-of-the-orders.md)
 
-*Town of Ambrast*
+*Town of Quintavorn*
 
-Town of [Ambrast](ambrast.md), 74.6° W, 21.2° N. *Guarding the road.* It stands at the west edge of the crevices. The road that Rancasson and Nova Shon share parts here. Rancasson goes on by the town Seccaca to [Luscet](luscet.md), and Nova Shon goes to [Benarve](benarve.md). The knights guard the road through the crevices, and caravans rest here. Nobody guards the two roads to the west. (proposal) Name: from “Taglia buio”, then Taglabu: cut the dark, because the light starts again here.
+Town of [Quintavorn](quintavorn.md), 74.6° W, 21.2° N. *Guarding the road.* It stands at the west edge of the crevices. The road that Rancasson and Nova Shon share parts here. Rancasson goes on by the town Seccaca to [Luscet](luscet.md), and Nova Shon goes to [Benarve](benarve.md). The knights guard the road through the crevices, and caravans rest here. Nobody guards the two roads to the west. (proposal) Name: from “Taglia buio”, then Taglabu: cut the dark, because the light starts again here.

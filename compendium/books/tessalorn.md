@@ -37,11 +37,11 @@ Zengalz goes from [Bandur](neresol.md#bandur) around the lava fields to the town
 
 ## The youngest order
 
-Tessalorn was the east part of an older order, Lirovast, which broke in two about a thousand years ago. It came west and built Montrem near the stronghold of its sister, [Ambrast](ambrast.md). Each of them has half of the old motto.
+Tessalorn was the east part of an older order, Lirovast, which broke in two about 1,100 years ago. It came west and built Montrem near the stronghold of its sister, Ambrast, which is dead today. Each of them has half of the old motto.
 
 ## The road Nova Shon
 
-A road through the crevices, from Montrem to [Taglab](ambrast.md#taglab), and on without knights to [Benarve](varagne.md#benarve). Most of the way it is one road with Rancasson, and the knights of [Ambrast](ambrast.md) stand there too. Ask both for their price. An arm goes south to [Salpian](belisond.md#salpian). The road of [Belisond](belisond.md) ends in the same city and is shorter. So the two orders fight for the caravans.
+A road through the crevices, from Montrem to [Taglab](quintavorn.md#taglab), and on without knights to [Benarve](varagne.md#benarve). Most of the way it is one road with Rancasson, and the knights of [Quintavorn](quintavorn.md) stand there too. Ask both for their price. An arm goes south to [Salpian](belisond.md#salpian). The road of [Belisond](belisond.md) ends in the same city and is shorter. So the two orders fight for the caravans.
 
 ## The places of the order
 

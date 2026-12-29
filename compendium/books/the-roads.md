@@ -24,14 +24,14 @@ You hire the knights of one order at the start, and they walk with you to the ot
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Rancasson | [Donselva](ambrast.md#donselva) to [Taglab](ambrast.md#taglab), then without knights to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern. Nova Shon joins it on the way |
+| Rancasson | [Donselva](quintavorn.md#donselva) to [Taglab](quintavorn.md#taglab), then without knights to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern. Nova Shon joins it on the way |
 | Nova Shon | [Montrem](tessalorn.md#montrem) to Taglab, then without knights to Benarve. An arm goes to [Salpian](belisond.md#salpian) | In the crevices, it is one road with Rancasson |
 | Secorshon | [Torlamp](belisond.md#torlamp) to [Salpian](belisond.md#salpian), then without knights to Benarve | The shortest road. Ropes, bridges and bandits |
 | Ladrashon | From the middle of Secorshon up to [Falsariva](luctarond.md#falsariva) | Less to climb with a heavy load |
 | Pashon Shon | Falsariva past [Rocaud](luctarond.md#rocaud) to [Toarte](luctarond.md#toarte), then without knights to [Campouvre](varagne.md#campouvre) | A warm bed in the middle. The name says that you pay |
 | Sarshon | [Dobeve](galbrond.md#dobeve) past [Cambarca](galbrond.md#cambarca) to Toarte, then without knights to Campouvre | The longest road, partly on a raft |
 | Ducashon | [Trepass](severast.md#trepass) or [Nocant](severast.md#nocant) to [Catrovie](severast.md#catrovie) | Busy. Two loads fit side by side |
-| Vasolson | [Passavent](quintavorn.md#passavent) to Catrovie | Safe and empty |
+| Vasolson | [Passavent](nagarast.md#passavent) to Catrovie | Safe and empty |
 | Salcassen | [Soffisal](nagarast.md#soffisal) to Catrovie or Mufoce | Dangerous. Few wells and no inns |
 
 Some roads have no name yet. From Falsariva and from Rocaud, you can go to the guard house Mescor on the west edge. From Dobeve, a road goes straight to Rocaud. From Trepass and from Cambarca, one goes to Coror, a town of [Severast](severast.md) on the west edge. They are shorter than the old roads, but nobody built an inn there. Carry all your food.
