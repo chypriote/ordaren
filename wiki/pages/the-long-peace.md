@@ -13,11 +13,11 @@ aliases: ["The long peace"]
 
 The [timeline](timeline-of-ordaren.md) shows all ages and events.
 
-## The last beast crosses the lands of people
+## The last beast that people see
 
 *900 years ago · wizards and beasts*
 
-About 900 years ago, one beast still crossed the lands of people. The knights followed the old rules and let it pass, and nobody fought it. No beast came after it. The grandchildren of these knights kept the rules and forgot the reason. This is why knights still bury their swords before a storm.
+About 900 years ago, one beast still crossed the lands of people. The knights followed the old rules and let it pass, and nobody fought it. After it, people saw no beast in their lands. The [Tremor](domurdom.md) still walks between the volcanoes of [Neresol](neresol-the-villages.md), but people think that its steps are earthquakes. The grandchildren of these knights kept the rules and forgot the reason. This is why knights still bury their swords before a storm.
 
 About 820 years ago, the last people who had seen a beast were dead. Two more rules had no reason now: always carry your sword, and never leave the line of watch empty. The watch brought no money, and the tolls did. So each order took more and more knights away from the watch, to fight for the roads. For 200 years, these wars became larger.
 
