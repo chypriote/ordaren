@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
-import { batchPlaceNames, borderNames, canGenerate, explainName, findByName, formsOf, mix, placeName } from './names.mjs';
+import { batchPlaceNames, borderNames, canGenerate, explainName, findByName, formsOf, mix, placeName, personName } from './names.mjs';
 import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms } from './places.mjs';
 import { nearestRegions, nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
@@ -47,6 +47,11 @@ test('a place has the position from its wiki page', () => {
   assert.deepEqual(positionOf('Campouvre'), { longitude: -81.8, latitude: -9.6 });
   assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
   assert.throws(() => positionOf('Severast'), /no place/);
+});
+
+test('an Olmiri or a Sorenai at a place without a wiki page has a name, and an Ondavan needs the page', () => {
+  for (const people of ['olmiri', 'sorenai']) assert.ok(personName({ place: 'Hidden well near Anganato', people, seed: 1 }));
+  assert.throws(() => personName({ place: 'Severast', people: 'ondavan', who: 'men' }), /no place/);
 });
 
 test('old words wear down to the towns of today', () => {

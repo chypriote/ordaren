@@ -90,16 +90,26 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
   }
 }
 
+// An Olmiri or a Sorenai can live at a place without a wiki page, such as a hidden well. Then no name comes from abroad.
+function personPosition(place, people) {
+  try {
+    return positionOf(place, random);
+  } catch (error) {
+    if (people === 'ondavan') throw error;
+    return null;
+  }
+}
+
 function personNameInner({ place, longitude, latitude, people, who, born = TODAY }) {
   const bornYearsAgo = TODAY - born;
-  const position = place ? positionOf(place, random) : { longitude, latitude };
-  const allSubRegions = nearestSubRegions(position);
+  const position = place ? personPosition(place, people) : { longitude, latitude };
+  const allSubRegions = position ? nearestSubRegions(position) : [];
   // The home sub-region is the nearest one of the same parent as the people.
   // This ensures a Tranelle town speaks mostly Tranelle, with Olmiri/Sorenai only as small
   // "from abroad" influences via borderNames (trade), not as the dominant accent.
   const homeParents = PARENTS_OF_PEOPLE[people] ?? [people];
   const homeSubRegions = allSubRegions.filter((r) => homeParents.includes(r.parent));
-  const home = homeSubRegions.length ? speechAt(homeSubRegions) : allSubRegions[0];
+  const home = homeSubRegions.length ? speechAt(homeSubRegions) : allSubRegions[0] ?? { region: people };
   const fromAbroad = borderNames(home, allSubRegions, bornYearsAgo);
   const big = (region, whose) => {
     const parent = parentOf(region);
