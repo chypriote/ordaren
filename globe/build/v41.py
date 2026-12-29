@@ -9,11 +9,14 @@ from PIL import Image,ImageDraw,ImageFont
 from scipy.ndimage import binary_dilation,label
 from scipy.spatial import cKDTree
 sys.path.insert(0,'..');import check as c
-RIVER,TOWN,SHARED,FORD=.55,.55,.6,30     # a river, a town and a road that stands make a step easier; a wide river costs as much as 30 km of plain
+WATER,TOWN,SHARED,FORD=.45,.85,.6,30     # a river or a lake, a town and a road that stands make a step easier; a wide river costs as much as 30 km of plain
+EDGE,DEEP=1.15,3                         # a step in the great forest, at its edge and 100 km inside
+# These numbers choose the 12 lines that Nico chose from pictures (2026-12-29): the way with water beside it wins, also when it is longer
 WATCH=1.4                                # a new road must save this much on the roads that stand
 CITIES,TOWNS,ORDER=1900,600,1500         # km in a straight line between two cities, two towns, and two places of one order
 ONTHEWAY,SHORT,BESIDE,SHORE=1.15,50,30,60   # detour by a place on the way; km between two crossroads that become one; km from a crossroad to a town that takes it; km from a town to a wooden road
 WALL=2000
+CHOSEN=("Coror Toarte","Trepass Colbe","Cadorle Pecorpe","Girest Bevvig","Mutripa Reclis","Ponteri Cazac","Gargin Liedabe","Selriv Pranunzi","Coflens Fogra","Aldore Mondorm","Cadopia Firoto","Faulti Calod")   # the 12 roads of the pictures come first, so that no other road takes their place
 GUARDS=("Ameza","Buegiaro")              # guard posts follow the road and do not pull it
 FAR=("Porsenza","Grassaut","Scurono")   # no cart road: Porsenza is a village at the Dry Sea, travellers think that Grassaut is dead, and Scurono stands behind the crevices, 2,900 km from a road
 DIRS=np.array([(0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)])
@@ -62,9 +65,9 @@ def ground(stops):
         if r['n'] in('Orshon','Brascalon'):
             q=c.dense(r['p'])[0];q=q[G.ground(q)==c.LAND['lava']]
             for k in map(cell,q):cost[k]=1
-    f=land==c.LAND['great forest'];x=np.where(f)[0];cost[x]*=np.interp(c.nearest(U[x],U[~f],200.),[0,100],[1,3])
+    f=land==c.LAND['great forest'];x=np.where(f)[0];cost[x]*=np.interp(c.nearest(U[x],U[~f],200.),[0,100],[EDGE,DEEP])
     near=lambda q:np.minimum(cKDTree(q).query(U,distance_upper_bound=60.,workers=-1)[0],60.)
-    cost=cost*np.interp(near(c.xyz([G.at(n) for n in stops])),[15,45],[TOWN,1])*np.interp(near(G.rivers),[12,40],[RIVER,1])
+    cost=cost*np.interp(near(c.xyz([G.at(n) for n in stops])),[15,45],[TOWN,1])*np.interp(near(G.water),[16,60],[WATER,1])
     y,x=np.divmod(np.arange(N),W);A,B,K=(np.full((8,N),np.inf) for _ in range(3))
     homes=cKDTree(c.xyz([G.at(n) for n in P]));shore=binary_dilation(np.isin(land,c.WATER).reshape(NY,W),np.ones((5,5))).ravel()
     for n,(i,j) in enumerate(DIRS):
@@ -216,6 +219,8 @@ def build(inside,log=print):
             if len(k)>1:links.append(k);net.legs.append((next(n for n in stops if cell(G.at(n))==k[-1]),(r['n'] or r['a'])+' %.1f %.1f'%tuple(q),'crevices'))
     net.A=A
     for k in links:net.lay(k)
+    for p in CHOSEN:
+        if set(p.split())<=set(stops):net.join(*p.split(),'chosen')
     # 2. the places of one order. 3. the cities. 4. the towns
     order=[n for n in stops if P[n]['o']]
     for _,a,b in sorted((c.km_straight(G.at(a),G.at(b)),a,b) for i,a in enumerate(order) for b in order[i+1:] if P[a]['o']==P[b]['o']):
@@ -415,16 +420,11 @@ def merge(pos,lines,homes,fixed,turn=0):
         if l[3]=='r':l[2]=smooth(l[2])
     return pos,lines,[k for k in dict.fromkeys(count) if any(k in(l[0],l[1]) for l in lines)]
 
-SECOND=(("Coror","Toarte"),("Rospendo","Girest"))   # the other of two good lines, chosen from a picture: it has water halfway
-def again(lines,stops):
-    """the lines of SECOND take their other way, and a line that crosses one wide river too often looks for a way on one bank"""
+def dry_feet(lines,stops):
+    """a line that crosses one wide river too often looks for a way on one bank"""
     A,B,K=ground(stops);S=np.zeros((8,N),bool)
     def way(l,A,B):
         g=np.zeros(N,bool);g[cell(l[-1])]=True;k,_=walk(cell(l[0]),g,A,B,S,K,False,W,N,np.inf);return smooth([l[0]]+[PT[x] for x in k[1:-1]]+[l[-1]])
-    for a,b in SECOND:
-        ends=c.xyz([G.at(a),G.at(b)]);l=min((l for l in lines if l[3]=='r' and length(l[2])>250),key=lambda l:min(sum(np.linalg.norm(c.xyz([l[2][x]])[0]-e) for x,e in zip(o,ends)) for o in((0,-1),(-1,0))))
-        q=c.xyz(c.dense([tuple(o) for o in l[2]],8.)[0]);hit=np.where(c.nearest(U,q,30.)<30)[0];hit=hit[c.nearest(U[hit],q[[0,-1]],99.)>40]
-        Z=A.copy();Z[:,hit]*=1.6;l[2]=way(l[2],Z,B);print('second line',a,b,round(length(l[2])))
     banks=B.copy()
     hit=np.zeros((8,N),np.bool_);_fords(SEG,hit,W,NY,G.H,r0);banks[hit]+=6*FORD
     for l in lines:
@@ -492,7 +492,7 @@ if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: pytho
     net=build(lambda q:True);pickle.dump((*chains(net),net.legs,net.stops),open(sys.argv[2],'wb'))
 elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v41.py merge raw.pickle lines.pickle
     import pickle,types
-    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);lines=again(lines,stops);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
+    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);lines=dry_feet(lines,stops);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
     pickle.dump((pos,lines,homes,merged,legs,stops),open(sys.argv[3],'wb'))
 elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v41.py picture lines.pickle picture.jpg west east south north
     import pickle
