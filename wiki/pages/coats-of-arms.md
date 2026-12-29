@@ -172,13 +172,13 @@ Only the orders have a helmet and a crest above the shield.
 
 | Order | Shield | Crest |
 | --- | --- | --- |
-| ![Coat of arms of Severast](../pictures/09-the-knight-orders-and-the-roads/severast-arms.webp) [Severast](severast.md) | Left half of a sand star on red | Sword with the whole star |
-| ![Coat of arms of Nagarast](../pictures/09-the-knight-orders-and-the-roads/nagarast-arms.webp) [Nagarast](nagarast.md) | Right half of a silver grey star on black | The same sword, dull |
-| ![Coat of arms of Luctarond](../pictures/09-the-knight-orders-and-the-roads/luctarond-arms.webp) [Luctarond](luctarond.md) | Green key on sand | Tower with a key |
-| ![Coat of arms of Belisond](../pictures/09-the-knight-orders-and-the-roads/belisond-arms.webp) [Belisond](belisond.md) | White bridge under a red sky, over a black crevice | Broken tower with a red pennant |
-| ![Coat of arms of Tessalorn](../pictures/09-the-knight-orders-and-the-roads/tessalorn-arms.webp) [Tessalorn](tessalorn.md) | Black hammer on silver grey | The same hammer |
-| ![Coat of arms of Galbrond](../pictures/09-the-knight-orders-and-the-roads/galbrond-arms.webp) [Galbrond](galbrond.md) | Three joined white rings on green | The same rings |
-| ![Coat of arms of Quintavorn](../pictures/09-the-knight-orders-and-the-roads/quintavorn-arms.webp) [Quintavorn](quintavorn.md) | Four quarters, wine red and sky blue | Three feathers |
+| ![Coat of arms of Severast](../pictures/09-the-knight-orders-and-the-roads/severast-arms.webp) [Severast](severast.md) | Sand half star on red, black band at the foot | Sword with the whole star |
+| ![Coat of arms of Nagarast](../pictures/09-the-knight-orders-and-the-roads/nagarast-arms.webp) [Nagarast](nagarast.md) | Silver grey half star on black, red band at the foot | The same sword, dull |
+| ![Coat of arms of Luctarond](../pictures/09-the-knight-orders-and-the-roads/luctarond-arms.webp) [Luctarond](luctarond.md) | White star with four rays on dark blue | Tower with a key |
+| ![Coat of arms of Belisond](../pictures/09-the-knight-orders-and-the-roads/belisond-arms.webp) [Belisond](belisond.md) | Black bridge on white, over a sky blue arc | Broken tower with a red pennant |
+| ![Coat of arms of Tessalorn](../pictures/09-the-knight-orders-and-the-roads/tessalorn-arms.webp) [Tessalorn](tessalorn.md) | Sand feathers on green, over a sand peak | The same hammer |
+| ![Coat of arms of Galbrond](../pictures/09-the-knight-orders-and-the-roads/galbrond-arms.webp) [Galbrond](galbrond.md) | Three joined purple rings on lilac, purple border | The same rings |
+| ![Coat of arms of Quintavorn](../pictures/09-the-knight-orders-and-the-roads/quintavorn-arms.webp) [Quintavorn](quintavorn.md) | Black hammer on slanted halves, sand and wine red | Three feathers |
 
 ## The five first orders
 
@@ -186,11 +186,11 @@ They are gone. Their crest shows the same sign as the shield, but the crest of A
 
 | Order | Shield |
 | --- | --- |
-| ![Coat of arms of Arborun](../pictures/11-great-swords-schools-and-duels/arborun-arms.webp) Arborun | Sand tree on green |
-| ![Coat of arms of Ignarun](../pictures/11-great-swords-schools-and-duels/ignarun-arms.webp) Ignarun | Orange flame on wine red |
-| ![Coat of arms of Terradur](../pictures/11-great-swords-schools-and-duels/terradur-arms.webp) Terradur | Sand mountain in three layers, on brown |
-| ![Coat of arms of Ferrudan](../pictures/11-great-swords-schools-and-duels/ferrudan-arms.webp) Ferrudan | Black sword on silver grey |
-| ![Coat of arms of Waturun](../pictures/11-great-swords-schools-and-duels/waturun-arms.webp) Waturun | Sky blue wave on black |
+| ![Coat of arms of Arborun](../pictures/11-great-swords-schools-and-duels/arborun-arms.webp) Arborun | Green tree on sand, brown band at the foot |
+| ![Coat of arms of Ignarun](../pictures/11-great-swords-schools-and-duels/ignarun-arms.webp) Ignarun | Orange flame in a black disc on wine red |
+| ![Coat of arms of Terradur](../pictures/11-great-swords-schools-and-duels/terradur-arms.webp) Terradur | Sand mountain on brown, three layers at the foot |
+| ![Coat of arms of Ferrudan](../pictures/11-great-swords-schools-and-duels/ferrudan-arms.webp) Ferrudan | Black sword on silver grey, red edges |
+| ![Coat of arms of Waturun](../pictures/11-great-swords-schools-and-duels/waturun-arms.webp) Waturun | White wave on dark blue, sky blue wave at the foot |
 
 Ambrast died 1,000 years ago. Its shield was a white star with four rays on dark blue, and a lantern stood on the helmet.
 
