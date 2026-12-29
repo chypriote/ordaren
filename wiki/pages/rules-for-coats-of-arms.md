@@ -15,8 +15,22 @@ The page [Coats of arms](coats-of-arms.md) lists the design of each coat.
 
 ## Colors
 
-- **Light:** white, silver grey, sand, lilac.
-- **Dark:** black, dark blue, sky blue, green, red, wine red, purple, orange, brown.
+These are all the colors.
+
+**Light**
+
+| White | Silver grey | Sand | Lilac |  |
+| --- | --- | --- | --- | --- |
+| ![White](../pictures/19-sources-files-and-pictures/heraldry/color-white.png) | ![Silver grey](../pictures/19-sources-files-and-pictures/heraldry/color-silver-grey.png) | ![Sand](../pictures/19-sources-files-and-pictures/heraldry/color-sand.png) | ![Lilac](../pictures/19-sources-files-and-pictures/heraldry/color-lilac.png) |  |
+
+**Dark**
+
+| Black | Dark blue | Sky blue | Green | Red |
+| --- | --- | --- | --- | --- |
+| ![Black](../pictures/19-sources-files-and-pictures/heraldry/color-black.png) | ![Dark blue](../pictures/19-sources-files-and-pictures/heraldry/color-dark-blue.png) | ![Sky blue](../pictures/19-sources-files-and-pictures/heraldry/color-sky-blue.png) | ![Green](../pictures/19-sources-files-and-pictures/heraldry/color-green.png) | ![Red](../pictures/19-sources-files-and-pictures/heraldry/color-red.png) |
+| **Wine red** | **Purple** | **Orange** | **Brown** |  |
+| ![Wine red](../pictures/19-sources-files-and-pictures/heraldry/color-wine-red.png) | ![Purple](../pictures/19-sources-files-and-pictures/heraldry/color-purple.png) | ![Orange](../pictures/19-sources-files-and-pictures/heraldry/color-orange.png) | ![Brown](../pictures/19-sources-files-and-pictures/heraldry/color-brown.png) |  |
+
 - **Contrast:** the sign must be clear from far away. A light and a dark color always work. Two dark colors also work when one is brighter, such as red on black or orange on wine red. Never put sky blue on dark blue, or dark blue on sky blue: nobody can read it.
 - **White and sand:** do not use them too often. They fit snow, salt or dry grass.
 
@@ -35,6 +49,24 @@ Two coats can have the same colors or the same pattern, most of all when the own
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 
 A company of [Mirova](mirova.md) has a banner and no shield. All others have no mark.
+
+## Patterns
+
+Everybody can use these patterns, in any colors that have contrast. A coat can be a pattern with no sign. The drawings are white on dark blue only to show the shapes.
+
+| Plain | Upright stripes | Stripes across | Slanted stripes | Angles | Zigzag |
+| --- | --- | --- | --- | --- | --- |
+| ![Plain](../pictures/19-sources-files-and-pictures/heraldry/pattern-plain.png) | ![Upright stripes](../pictures/19-sources-files-and-pictures/heraldry/pattern-upright-stripes.png) | ![Stripes across](../pictures/19-sources-files-and-pictures/heraldry/pattern-stripes-across.png) | ![Slanted stripes](../pictures/19-sources-files-and-pictures/heraldry/pattern-slanted-stripes.png) | ![Angles](../pictures/19-sources-files-and-pictures/heraldry/pattern-angles.png) | ![Zigzag](../pictures/19-sources-files-and-pictures/heraldry/pattern-zigzag.png) |
+| **Waves** | **Checks** | **Diamonds** | **Rays** | **Arcs** | **Half circles** |
+| ![Waves](../pictures/19-sources-files-and-pictures/heraldry/pattern-waves.png) | ![Checks](../pictures/19-sources-files-and-pictures/heraldry/pattern-checks.png) | ![Diamonds](../pictures/19-sources-files-and-pictures/heraldry/pattern-diamonds.png) | ![Rays](../pictures/19-sources-files-and-pictures/heraldry/pattern-rays.png) | ![Arcs](../pictures/19-sources-files-and-pictures/heraldry/pattern-arcs.png) | ![Half circles](../pictures/19-sources-files-and-pictures/heraldry/pattern-half-circles.png) |
+| **Four quarters** | **Small signs in rows** | **Two halves upright** | **Two halves across** | **Slanted halves** | **Peak** |
+| ![Four quarters](../pictures/19-sources-files-and-pictures/heraldry/pattern-four-quarters.png) | ![Small signs in rows](../pictures/19-sources-files-and-pictures/heraldry/pattern-small-signs-in-rows.png) | ![Two halves upright](../pictures/19-sources-files-and-pictures/heraldry/pattern-two-halves-upright.png) | ![Two halves across](../pictures/19-sources-files-and-pictures/heraldry/pattern-two-halves-across.png) | ![Slanted halves](../pictures/19-sources-files-and-pictures/heraldry/pattern-slanted-halves.png) | ![Peak](../pictures/19-sources-files-and-pictures/heraldry/pattern-peak.png) |
+| **Four corners** | **Three parts** | **One band across** | **One upright band** | **One slanted band** | **Two crossed bands** |
+| ![Four corners](../pictures/19-sources-files-and-pictures/heraldry/pattern-four-corners.png) | ![Three parts](../pictures/19-sources-files-and-pictures/heraldry/pattern-three-parts.png) | ![One band across](../pictures/19-sources-files-and-pictures/heraldry/pattern-one-band-across.png) | ![One upright band](../pictures/19-sources-files-and-pictures/heraldry/pattern-one-upright-band.png) | ![One slanted band](../pictures/19-sources-files-and-pictures/heraldry/pattern-one-slanted-band.png) | ![Two crossed bands](../pictures/19-sources-files-and-pictures/heraldry/pattern-two-crossed-bands.png) |
+| **Wedge** | **Edge of flames** | **Edge of a wall** | **Fish scales** | **Upright cross** |  |
+| ![Wedge](../pictures/19-sources-files-and-pictures/heraldry/pattern-wedge.png) | ![Edge of flames](../pictures/19-sources-files-and-pictures/heraldry/pattern-edge-of-flames.png) | ![Edge of a wall](../pictures/19-sources-files-and-pictures/heraldry/pattern-edge-of-a-wall.png) | ![Fish scales](../pictures/19-sources-files-and-pictures/heraldry/pattern-fish-scales.png) | ![Upright cross](../pictures/19-sources-files-and-pictures/heraldry/pattern-upright-cross.png) |  |
+
+Do not use bricks, fine edges (cloud, dovetail, fir tree), thin veins or furs of animals of Earth (ermine, vair): they are too fine or they do not fit this world.
 
 ## Signs
 
@@ -126,13 +158,13 @@ No animal of Earth and no huge beast. Only the animals in this table have a sign
 
 Attach two pictures, in this order:
 
-1. The drawing of the sign, from the tables above. It gives the shape.
+1. The drawing of the sign or of the pattern, from the tables above. It gives the shape.
 2. [The coat of Ruvalda](../pictures/08-all-places/ruvalda.webp). It gives only the style.
 
 Then fill in the square brackets.
 
 ```
-The first attached picture is a drawing of a sign. Copy the shape of the sign exactly, but not its colors. The second attached picture gives only the style: colored pencil and gouache on off-white paper, a thin dark outline around each shape, flat colors with visible grain. Do not copy anything that it shows.
+The first attached picture is a drawing of a sign or of a pattern. Copy its shapes exactly, but not its colors. The second attached picture gives only the style: colored pencil and gouache on off-white paper, a thin dark outline around each shape, flat colors with visible grain. Do not copy anything that it shows.
 One shield from the front, with a straight top and a pointed bottom. The whole outline is visible.
 Field: [main color], [plain, or with one pattern].
 In the middle, very large: [the sign], in [color].
