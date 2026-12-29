@@ -21,6 +21,8 @@ const SURGE_FINDS = { parry: 0.65, strong: 0.2, breaks: 0.45, answer: 0.2 };
 export const BREAKS_OUT = 0.4;
 // In the stance of the own sword, a surge is stronger. A court knight has only a breastplate and a helmet.
 export const OWN_STANCE = 1.25, LESS_ARMOR = 1.5;
+// A strong blow against a strong blow wounds less often from the stance that beats the other one.
+const FROM_THE_BETTER_STANCE = 0.5;
 // Some heavy hits end the duel at once.
 export const DEEP = 0.05;
 export const TIRED_BY_A_PARRY = 0.5;
@@ -85,7 +87,7 @@ const NUMBERS = () => ({
   breaks: BREAKS, fightsOnWithout: FIGHTS_ON_WITHOUT, brokenKeeps: BROKEN_KEEPS, dies: DIES, worse: WORSE,
   heavySword: HEAVY_SWORD, tiredBodyBelow: TIRED_BODY_BELOW, tiredBody: TIRED_BODY, reads: READS, readsUntrained: READS_UNTRAINED,
   stops: STOPS, stopsCourage: STOPS_COURAGE, stopsPart: STOPS_PART, braveMore: BRAVE_MORE, bravePart: BRAVE_PART,
-  counts: COUNTS, later: LATER, rounds: ROUNDS, tries: TRIES, metal: CIRCLE.indexOf('metal'), cleanTo: CLEAN.to,
+  counts: COUNTS, later: LATER, rounds: ROUNDS, tries: TRIES, metal: CIRCLE.indexOf('metal'), cleanTo: CLEAN.to, fromTheBetterStance: FROM_THE_BETTER_STANCE,
 });
 const numbersOfMove = ({ kind, surge, costs = 0, to = 0, caught }) => [KINDS.indexOf(kind), surge ? 1 : 0, costs, to, caught?.quick ?? 0, caught?.strong ?? 0, caught?.surge ?? 0];
 

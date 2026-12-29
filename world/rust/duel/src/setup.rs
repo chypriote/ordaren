@@ -58,6 +58,7 @@ pub struct Numbers {
     pub metal: f64,
     /// Where a clean step goes.
     pub clean_to: f64,
+    pub from_the_better_stance: f64,
 }
 
 const NUMBERS: usize = size_of::<Numbers>() / size_of::<f64>();

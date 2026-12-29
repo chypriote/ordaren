@@ -110,7 +110,7 @@ pub fn meets(
                             n.surge_strong
                         } else {
                             n.both_strong
-                        }) * (if wins { 0.5 } else { 1.0 }),
+                        }) * (if wins { n.from_the_better_stance } else { 1.0 }),
                     )
                 }
             }
