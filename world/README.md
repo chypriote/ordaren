@@ -155,6 +155,7 @@ The part of the scripts that takes the most time is written in Rust and compiled
 | --- | --- | --- |
 | [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The dueling rules, the tables that say how often a fighter takes each move, and the exchanges of a duel |
 | [rust/people/](rust/people/) | `scripts/people/people.wasm` | A year of the people: births, marriages, deaths, love and revenge, the secrets of a court, and who follows on a seat |
+| [rust/food/](rust/food/) | `scripts/food/food.wasm` | The harvest, mines and village rules: the soil, the grain, the stones and the reserve |
 
 [rust/shared/chance.rs](rust/shared/chance.rs) does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels and the same history to the last bit, so do not change the order of a sum or a product.
 
@@ -169,11 +170,14 @@ A larger rule of the people changes in `rust/people/`. A number of the rules cha
 | `people/heart.mjs` | `homesApart`, `wrongs` |
 | `war/training.mjs` | `trainingOf`, `teacherOf` |
 
+In `rust/food/`, Rust only calculates. A number of these rules changes in `harvest.mjs`, `mines.mjs` or `village.mjs`, which give their numbers to Rust.
+
 After a change in the source, build the compiled file and commit both. You need [rustup](https://rustup.rs), which reads the version of Rust from `rust-toolchain.toml`:
 
 ```
 sh world/rust/duel/build.sh
 sh world/rust/people/build.sh
+sh world/rust/food/build.sh
 ```
 
 ## Where does a new thing go?

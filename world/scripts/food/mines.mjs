@@ -1,4 +1,6 @@
 // Counts the people in the crevices and the stones that they find, year by year.
+// The calculations dig(), stones() and need() are in world/rust/food, which the border rust.mjs loads.
+import { minesRules } from './rust.mjs';
 
 // The people in the crevices: 5,000 Sorenai slaves, 2,300 free miners in 120 camps, and 700 war prisoners and criminals. Most prisoners
 // are farmers of the losing side, from the wars around the Mere. About one of five is a criminal.
@@ -17,21 +19,11 @@ const [SOLD, MORE_SOLD] = [70, 1 + 9 / 100];
 const HARDER = 1 - 0.5 / 100;
 // The lords do not sell more and more people for ever.
 const MOST_SOLD = 4 * SOLD;
+// Only the Sorenai see the strong stones well. A strong stone does the work of several weak ones, so without them a field needs this much more.
+const MORE_NEED = 70 / 100;
 
 export const firstMines = () => ({ sorenai: SORENAI, prisoners: PRISONERS, caught: CAUGHT, sold: SOLD, easy: 1 });
 
-// One year later. Free miners take the empty places, so the number of workers stays the same.
+// dig(mines): one year later. Free miners take the empty places, so the number of workers stays the same.
 // Rule: food 3.
-export function dig(mines) {
-  return {
-    sorenai: mines.sorenai * (1 - 1 / LIVES) + mines.caught,
-    prisoners: mines.prisoners * (1 - 1 / PRISONER_LIVES) + mines.sold,
-    caught: mines.caught * FEWER_CAUGHT,
-    sold: Math.min(MOST_SOLD, mines.sold * MORE_SOLD),
-    easy: mines.easy * HARDER,
-  };
-}
-
-export const stones = ({ easy }) => WORKERS * FINDS * easy;
-// Only the Sorenai see the strong stones well. A strong stone does the work of several weak ones, so without them a field needs more.
-export const need = ({ sorenai }) => 1 + 70 / 100 * Math.max(0, 1 - sorenai / SORENAI);
+export const { dig, stones, need } = minesRules([WORKERS, SORENAI, LIVES, PRISONER_LIVES, FINDS, FEWER_CAUGHT, MORE_SOLD, MOST_SOLD, HARDER, MORE_NEED]);
