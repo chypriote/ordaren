@@ -16,7 +16,7 @@ WATCH=1.4                                # a new road must save this much on the
 CITIES,TOWNS,ORDER=1900,600,1500         # km in a straight line between two cities, two towns, and two places of one order
 ONTHEWAY,SHORT,BESIDE,SHORE=1.15,50,30,60   # detour by a place on the way; km between two crossroads that become one; km from a crossroad to a town that takes it; km from a town to a wooden road
 WALL=2000
-CHOSEN=("Coror Toarte","Trepass Colbe","Cadorle Pecorpe","Girest Bevvig","Mutripa Reclis","Ponteri Cazac","Gargin Liedabe","Selriv Pranunzi","Coflens Fogra","Aldore Mondorm","Cadopia Firoto","Faulti Calod")   # the 12 roads of the pictures come first, so that no other road takes their place
+CHOSEN=("Coror Toarte","Trepass Colbe","Cadorle Pecorpe","Girest Bevvig","Mutripa Reclis","Ponteri Cazac","Gargin Liedabe","Selriv Pranunzi","Coflens Fogra","Aldore Mondorm","Cadopia Firoto","Faulti Calod","Picendre Coflens")   # the 12 roads of the pictures and the road of Brascalon come first, so that no other road takes their place
 GUARDS=("Ameza","Buegiaro")              # guard posts follow the road and do not pull it
 FAR=("Porsenza","Grassaut","Scurono")   # no cart road: Porsenza is a village at the Dry Sea, travellers think that Grassaut is dead, and Scurono stands behind the crevices, 2,900 km from a road
 DIRS=np.array([(0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)])
@@ -487,6 +487,161 @@ def report(net,lines,merged,homes):
     print('no road:',[n for n in net.stops if t.query(c.xyz([G.at(n)])[0])[0]>12])
     for k in('order','crevices','shore','alone'):print(k,[x[:2] for x in net.legs if x[2]==k])
 
+# the names that Nico put back (2026-12-29): name, order that guards it, the places on it. Two names can use one road for a part
+NAMES=[("Rancasson","Ambrast","Donselva","Luscet"),("Rancasson","","Donselva","Foscar"),("Nova Shon","Tessalorn","Montrem","Benarve"),("Nova Shon","","Montrem","Foscar"),
+ ("Secorshon","Belisond","Torlamp","Salpian","Benarve"),("Secorshon","","Torlamp","Foscar"),("Secorshon","","Foscar","Selmarc"),("Ladrashon","Luctarond","Salpian","Falsariva"),
+ ("Pashon Shon","Luctarond","Falsariva","Campouvre"),("Pashon Shon","","Falsariva","Foscar"),("Sarshon","Galbrond","Dobeve","Campouvre"),("Sarshon","","Dobeve","Foscar"),
+ ("Ducashon","Severast","Trepass","Catrovie"),("Ducashon","Severast","Nocant","Catrovie"),("Ducashon","","Trepass","Valmor"),("Ducashon","","Nocant","Valmor"),("Ducashon","","Valmor","Ferrun","Tendelo"),
+ ("Vasolson","Quintavorn","Passavent","Catrovie"),("Vasolson","","Passavent","Valmor","Ferrun","Bonripos","Narmay"),("Vasolson","","Narmay","Ovarim"),("Salcassen","Nagarast","Soffisal","Catrovie"),
+ ("Orshon","Luctarond","Vannot","Colsass","Lacaten"),("Orshon","","Lacaten","Coflens"),("Orshon","","Coflens","Narmay"),("Zengalz","Tessalorn","Bandur","Bangald","Mondorm"),
+ ("Brascalon","Galbrond","Picendre","Zafred","Zommar"),("Brascalon","","Caldrun","Coflens","Picendre"),
+ ("Grancausse","","Benarve","Vauquet"),("Grancausse","","Vauquet","Solvano"),("Grancausse","","Solvano","Ridouce","Cantermon","Cadorle"),("Grancausse","","Cadorle","Bevvig","Girest"),("Grancausse","","Girest","Bandur"),
+ ("Grancausse","","Benarve","Campouvre"),("Grancausse","","Campouvre","Catrovie"),("Grancausse","","Gadolz","Ruvalda"),("Grancausse","","Ruvalda","Zommar"),("Grancausse","","Zommar","Vannot"),
+ ("Grancausse","","Bandur","Galzot","Zommar"),("Grancausse","","Girest","Mezzau","Ruvalda"),("Grancausse","","Benarve","Maigel","Campouvre"),("Grancausse","","Solvano","Ridouce","Labrig"),("Grancausse","","Mezzau","Galzot")]
+STONE=("Foscar","Coflens","Narmay","Bandur","Girest","Bevvig");NEAR_CITY=60;SARN=(-38.45,9.0)
+CROSS="the crossroad"
+
+class Lines:
+    """the finished lines as a net: nodes are towns and crossroads"""
+    def __init__(self,pos,lines,stops):
+        import networkx as nx
+        self.nx=nx;self.g=nx.MultiGraph();r=lambda q:(round(float(wrap(q[0])),2),round(float(q[1]),2));self.at={}
+        for n in stops:self.at[n]=r(G.at(n))
+        near=cKDTree(c.xyz([G.at(n) for n in stops]));self.town={}
+        for i,(a,b,l,kind) in enumerate(lines):
+            p=[]
+            for q in map(r,l):
+                if not p or q!=p[-1]:p.append(q)
+            for k,q in((a,l[0]),(b,l[-1])):
+                d,j=near.query(c.xyz([q])[0])
+                if d<12 and k not in self.town and stops[j] not in self.town.values():self.town[k]=stops[j]
+            self.g.add_edge(a,b,i,km=max(1,length([np.array(q) for q in p])),p=p,kind=kind)
+        self.node={n:k for k,n in self.town.items()}
+        for a,b,i,d in self.g.edges(keys=True,data=True):     # a line starts and ends exactly in its town, and lines that meet have the same point there
+            d['from']=lines[i][0]
+    def way(self,a,b):
+        """the edges of the shortest way, each with its direction"""
+        w=lambda u,v,e:min(x['km'] for x in e.values());p=self.nx.dijkstra_path(self.g,a,b,w);return [(u,v,min(self.g[u][v],key=lambda i:self.g[u][v][i]['km'])) for u,v in zip(p,p[1:])]
+    def line(self,u,v,i):
+        d=self.g[u][v][i];return d['p'] if d['from']==u else d['p'][::-1]
+def road(net,edges,n='',o='',d=None,also=()):
+    """one road of data.js from edges that follow each other. Its stops are the places on it"""
+    p=list(net.line(*edges[0]));marks=[(0,edges[0][0])]
+    for e in edges[1:]:marks.append((len(p)-1,e[0]));p+=net.line(*e)[1:]
+    marks.append((len(p)-1,edges[-1][1]));name=lambda k:net.town.get(k,CROSS)
+    stop=[(i,name(k)) for j,(i,k) in enumerate(marks) if j in(0,len(marks)-1) or k in net.town or k in also]
+    for m,q in P.items():      # an outpost or a guard post is no town, but travellers sleep there
+        if (q['t']=='post' or m in GUARDS) and m not in [x for _,x in stop]:
+            t=kmv(np.array(p),np.array(G.at(m))[None])
+            if t.min()<4:stop.append((int(t.argmin()),m))
+    stop.sort();return finish(p,stop,n,o,d)
+def finish(p,stop,n,o,d,k='r'):
+    t=np.r_[0,np.cumsum(kmv(np.array(p[:-1]),np.array(p[1:])))]
+    s=[float(max(10,round((t[j]-t[i])/10)*10)) for (i,_),(j,_) in zip(stop,stop[1:])]
+    r=dict(n=n,o=o,k=k,km=sum(s),a=stop[0][1],b=stop[-1][1],v=[x for _,x in stop[1:-1]],s=s,p=[list(map(float,q)) for q in p])
+    if d:r['d']=d
+    return r
+def straight_on(net,free):
+    """the lines without a name as roads from town to town. At a crossroad, a road goes straight on"""
+    ends=defaultdict(list)
+    for e in free:
+        u,v,i=e
+        for k in(u,v):ends[k].append(e)
+    def out(k,e):l=net.line(*(e if e[0]==k else(e[1],e[0],e[2])));q=l[min(len(l)-1,4)];return np.array([wrap(q[0]-l[0][0])*math.cos(math.radians(l[0][1])),q[1]-l[0][1]])
+    go={}
+    for k,v in ends.items():
+        if k in net.town:continue
+        turn=[]
+        for x in range(len(v)):
+            for y in range(x):
+                if v[x] is v[y]:continue
+                a,b=out(k,v[x]),out(k,v[y]);turn.append((float(a@b/np.hypot(*a)/np.hypot(*b)),x,y))
+        used=set()
+        for cos,x,y in sorted(turn):
+            if cos<-.5 and not {x,y}&used:used|={x,y};go[k,v[x]]=v[y];go[k,v[y]]=v[x]
+    seen=set();out_=[]
+    def follow(k,e):
+        w=[]
+        while True:
+            u,v,i=e;to=v if u==k else u;w.append((k,to,i));seen.add(e);n=go.get((to,e))
+            if n is None or n in seen:return w
+            k,e=to,n
+    for e in free:
+        if e in seen:continue
+        for k in e[:2]:
+            if (k,e) not in go:out_.append(follow(k,e));break
+    for e in free:
+        if e not in seen:out_.append(follow(e[0],e))
+    return out_
+def meetings(net,roads):
+    """roads.mjs finds the crossroad of two roads by itself, but not when they also have a town in common. Gives these crossroads: number of the road that must name it -> nodes"""
+    nodes=[[e[0] for e in r]+[r[-1][1]] for r in roads];by=defaultdict(list);out=defaultdict(set)
+    for i,ns in enumerate(nodes):
+        for k in dict.fromkeys(ns):by[k].append(i)
+    towns=[{k for k in ns if k in net.town} for ns in nodes]
+    for k,v in by.items():
+        if k in net.town or len(v)<2 or any(k in(nodes[i][0],nodes[i][-1]) for i in v):continue
+        known={i for i in v for j in v if i!=j and not towns[i]&towns[j] and k in[[x for x in nodes[i] if x in nodes[j]][m] for m in(0,-1)]}
+        if len(known)<len(v):out[max(v,key=lambda i:(i,))].add(k)
+    return out
+def wet_point(line,near,low=0,high=None):
+    """the point of the line that is nearest to a place and has water"""
+    q=c.dense([tuple(o) for o in line],2.)[0];u=c.xyz(q);d=np.linalg.norm(u-c.xyz([near])[0],axis=1);w=c.nearest(u,G.water,99.);h=np.where(w<12)[0]
+    return q[h[d[h].argmin()]],float(d[h].min()),float(w[h[d[h].argmin()]])
+def write(result,names=NAMES,file='../page/data.js'):
+    import pickle,re
+    pos,lines,homes,merged,legs,stops=result;net=Lines(pos,lines,stops);data=open('../page/data.js').read();get=lambda n:json.loads(re.search('const %s=(.*?);\n'%n,data,re.S)[1])
+    OLD,VIL,PL=get('ROADS'),get('VILLAGES'),get('PLACES');lines_of={}
+    text={r['n']:r['d'] for r in OLD if r.get('d') and r['n']}
+    # the guard posts go with their road to the nearest point that has water
+    for g,(a,b) in {'Ameza':('Picendre','Zafred'),'Buegiaro':('Colsass','Lacaten')}.items():
+        way=[q for e in net.way(net.node[a],net.node[b]) for q in net.line(*e)];q,d,w=wet_point(way,G.at(g));i=int(kmv(np.array(way),np.array(q)[None]).argmin());q=way[i]
+        for p in PL:
+            if p['n']==g:p['x'],p['y']=float(q[0]),float(q[1])
+        P[g]['x'],P[g]['y']=float(q[0]),float(q[1]);print(g,'moves',round(d),'km to',q,'water at',round(w),'km')
+    R=[];used=set();ways_=[]
+    for n,o,*via in names:
+        edges=[]
+        for a,b in zip(via,via[1:]):edges+=net.way(net.node[a],net.node[b])
+        used|={i for *_,i in edges}
+        if n=='Ladrashon':      # it has the first part in common with Secorshon, and its line is only its own part
+            own=next(r for r in OLD if r['n']==n)['p'][0];near=lambda e:min(float(c.km_straight(own,q)) for q in(net.line(*e)[0],))
+            j=int(np.argmin([near(e) for e in edges]));r=road(net,edges[j:],n,o,text.get(n));first=sum(net.g[u][v][i]['km'] for u,v,i in edges[:j]);first=float(round(first/10)*10)
+            r.update(a=via[0],v=['the fork']+r['v'],s=[first]+r['s'],km=first+r['km']);R.append(r);continue
+        ways_.append((edges,n,o,text.get(n) if o else None))
+    free=[(u,v,i) for u,v,i,d in net.g.edges(keys=True,data=True) if d['kind']!='w' and i not in used]
+    plain=[(e,'','',None) for e in straight_on(net,free)];ways_+=plain;also=meetings(net,[w[0] for w in ways_]);made=[road(net,*w,also=also.get(i,())) for i,w in enumerate(ways_)]
+    R=made[:len(ways_)-len(plain)]+R;plain=made[len(ways_)-len(plain):];plain.sort(key=lambda r:(r['a']==CROSS,r['a'],r['b']));R+=plain
+    stay=[r for r in OLD if r['k']!='r']
+    cart=np.array([q for r in R for q in r['p']])
+    for r in stay:             # a path that ended on a cart road ends on the new one
+        if r['b']==CROSS:
+            q=np.array(r['p']);t=cKDTree(c.xyz(cart));d=t.query(c.xyz(q))[0];i=next((i for i in range(len(q)//2,len(q)) if d[i]<8),len(q)-1);j=int(t.query(c.xyz(q[i:i+1]))[1][0]);end=[float(x) for x in cart[j]]
+            r['p']=r['p'][:i]+[end];l=length([np.array(x) for x in r['p']]);print('path',r['a'],'ends at',end,'was',r['km'],'km, the last step is',round(float(d[i])),'km');r['km']=float(round(l/10)*10);r['s']=[r['km']]
+    # the bridges
+    VIL=[v for v in VIL if v[2] not in(12,17)];roads=[r['p'] for r in R]
+    for city in STONE:
+        best=None
+        for p in roads:
+            for i,n in over(np.array(p),SEG):
+                x=cross_point(p,i,n);d=float(c.km_straight(x,G.at(city)))
+                if d<NEAR_CITY and (best is None or d<best[0]):best=(d,x)
+        print('stone bridge',city,best and (round(best[0]),'km away',[round(z,2) for z in best[1]]) or 'NO ROAD CROSSES A LARGE RIVER NEAR IT')
+        if best:VIL.append([round(best[1][0]*20),round(best[1][1]*20),12])
+    best=min((float(c.km_straight(cross_point(p,i,n),SARN)),cross_point(p,i,n)) for p in roads for i,n in over(np.array(p),SEG));print('nearest crossing to the wooden bridge',best)
+    if best[0]<NEAR_CITY:VIL.append([round(best[1][0]*20),round(best[1][1]*20),17])
+    for k,v in dict(PLACES=PL,ROADS=R+stay,VILLAGES=VIL).items():
+        data,n=re.subn('const %s=.*?;\n'%k,lambda m:'const %s='%k+json.dumps(v,ensure_ascii=False,separators=(',',':'))+';\n',data,flags=re.S);assert n==1
+    open(file,'w').write(data);print('roads',len(R),'named',len(names),'| from town to town',sum(r['a']!=CROSS and r['b']!=CROSS for r in plain),'| km',round(sum(r['km'] for r in plain)));return R
+def cross_point(p,i,n):
+    a,b=np.array(p[i]),np.array(p[i+1]);b=a+[wrap(b[0]-a[0]),b[1]-a[1]]
+    for _,x,y,z,w in SEG[SEG[:,0]==n]:
+        o=wrap(x-a[0])+a[0]-x;C,D=np.array([x+o,y]),np.array([z+o,w]);u,v=b-a,D-C;den=u[0]*v[1]-u[1]*v[0]
+        if den:
+            t=((C-a)[0]*v[1]-(C-a)[1]*v[0])/den;s=((C-a)[0]*u[1]-(C-a)[1]*u[0])/den
+            if 0<=t<=1 and 0<=s<=1:q=a+u*t;return float(wrap(q[0])),float(q[1])
+    return tuple(p[i])
+
 if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: python3 v41.py build lines.pickle
     import pickle
     net=build(lambda q:True);pickle.dump((*chains(net),net.legs,net.stops),open(sys.argv[2],'wb'))
@@ -497,6 +652,9 @@ elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v41.py merge
 elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v41.py picture lines.pickle picture.jpg west east south north
     import pickle
     pos,lines,homes,merged,_,_=pickle.load(open(sys.argv[2],'rb'));picture(sys.argv[3],tuple(map(float,sys.argv[4:8])),lines,merged,pos)
+elif __name__=='__main__' and sys.argv[1:2]==['write']:     # python3 v41.py write lines.pickle
+    import pickle
+    write(pickle.load(open(sys.argv[2],'rb')),file=sys.argv[3] if len(sys.argv)>3 else '../page/data.js')
 elif __name__=='__main__' and len(sys.argv)>5:
     box=tuple(map(float,sys.argv[2:6]));net=build(lambda q:box[0]<q[0]<box[1] and box[2]<q[1]<box[3])
     pos,lines,homes,fixed=chains(net);pos,lines,merged=merge(pos,lines,homes,fixed);report(net,lines,merged,homes);picture(sys.argv[1],box,lines,merged,pos)
