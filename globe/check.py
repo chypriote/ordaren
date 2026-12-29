@@ -36,6 +36,10 @@ DANGER = [LAND[n] for n in ('lava', 'crevices', 'volcanoes')]
 HOMES = [1, 2, 4, 5, 6, 8, 9, 10, 14, 15, 16]   # kinds in VILLAGES, see VK in globe.js. No inns and no outposts: they stand where the road is
 VILLAGE = 'Inn,Farm village,Shore village,Dead harbour,Wood village,Hill village,Hunter camp,Miner camp,Stilt village,Village of the Sorenai,Shore village of the Sorenai,Outpost,Stone bridge,Empty watch house,Mining village,Melting place,Wood landing,Wooden bridge,Guard house'.split(',')
 DRY = [LAND[n] for n in ('steppe', 'badlands', 'old shield', 'salt basin', 'lava tableland', 'rift highland', 'volcanoes', 'sand desert', 'ash waste')]
+# dryness severity: 0 = not dry, 1 = extremely dry
+DRY_SEVERITY = {LAND['steppe']: .3, LAND['badlands']: .7, LAND['old shield']: .4, LAND['salt basin']: 1.0,
+                LAND['lava tableland']: .5, LAND['rift highland']: .5, LAND['volcanoes']: .5,
+                LAND['sand desert']: 1.0, LAND['ash waste']: 1.0}
 BARE = [LAND[n] for n in ('lava', 'ice', 'ash waste', 'sand desert')]
 # what feeds each kind of village: the ground, the water, and how to say it
 FEEDS = {1: (['good soil'], True, 'no good soil and no river mud for fields'),
@@ -78,6 +82,20 @@ MOAT, BOATS = 15, 1.3   # km around a city where water protects it, and the widt
 # how much of a cell of ground can be a field. Each other ground feeds nobody
 SOIL = {'good soil': 1, 'open plain': .5, 'fold hills': .4, 'steppe': .3, 'great forest': .2, 'burnt woodland': .5,
         'rift highland': .2, 'old shield': .2, 'salt basin': .2, 'badlands': .1}
+# city checks: elevation limits, soil quality for farm cities, and keywords in the wiki text
+HIGH_CITY, LOW_MINE = 1500, 200     # m: a farm or town city above this, or a mine below this, needs a reason
+FARM_SOIL = .3          # a farm city needs this much good ground on average within FIELDS
+ORE_LAND = [LAND[n] for n in ('high range', 'volcanoes', 'rift highland', 'lava tableland')]
+WOOD_LAND = [LAND[n] for n in ('great forest', 'burnt woodland')]
+KEYWORDS = [('spring', 'water'), ('harbour', 'shore'), ('port', 'shore'), ('forge', 'ore'), ('smith', 'ore'),
+            ('mine', 'ore'), ('ore', 'ore'), ('forest', 'wood'), ('wood', 'wood'),
+            ('fishing', 'fish'), ('fish', 'fish')]
+# new scoring parameters for Land.look
+ACCESS_RADIUS = 50      # km radius for terrain accessibility measurement
+GRADIENT_RADIUS = 30    # km radius for elevation gradient measurement
+FIELD_RADIUS = 50       # km radius for field potential capacity
+SALT_WATER = [LAND[n] for n in ('the Mere', 'Mirova')]
+DEFENSE_ELEV = 200      # m above surroundings to count as defensible high ground
 
 
 def xyz(q):
@@ -158,6 +176,8 @@ class Globe:
         self.wide = [(n, point(q)) for n, (q, w) in enumerate(zip(lines, json.loads((Path(root) / 'build/rivers.json').read_text())))
                      for q in [q[np.linspace(*w[1], len(q)) > WIDE]] if len(q) > 1]
         self.rivers = xyz(point(np.concatenate(lines)))
+        sources = np.array([line[0] for line in lines if len(line) > 1])
+        self.river_sources = cKDTree(xyz(point(sources))) if len(sources) else None
         self.water = np.concatenate([self.rivers, self.cells([LAND['a lake']])])
         self.shore = np.concatenate([self.water, self.cells(WATER + [LAND['mud flats']])])
 
@@ -355,6 +375,57 @@ def judge_place(g, name):
         out.append((True, f'It stands in {list(LAND)[ground]}'))
     if wet > CITY_WATER and re.search('city|duchy|stilt', p['k'], re.I):
         out.append((False, f'The nearest water on the globe is {wet:.0f} km away. The people need wells or a spring'))
+    # elevation sanity: farm cities high up, mines low down (towns can be at passes)
+    if kind == 'farm' and p['h'] > HIGH_CITY:
+        out.append((False, f'At {p["h"]} m, this farm city is high. Farming needs low, flat ground'))
+    if kind == 'mine' and p['h'] < LOW_MINE:
+        out.append((False, f'At {p["h"]} m, this mine is low. Ore lies in the high range, the volcanoes or the rift'))
+    # farm cities need good soil, not just villages
+    if kind == 'farm':
+        soil_values = np.array([SOIL.get(n, 0) for n in LAND] + [0] * 9)
+        # sample a grid of points within FIELDS km. Game world: 20000 km / 360 degrees
+        deg_per_km = 360 / 20000
+        radius_deg = FIELDS * deg_per_km
+        step = radius_deg / 5  # 5 samples per radius
+        lat, lon = np.mgrid[-radius_deg: radius_deg: step, -radius_deg: radius_deg: step]
+        pts = np.stack([(g.at(name)[0] + lon.ravel() / max(.1, math.cos(math.radians(g.at(name)[1]))) + 180) % 360 - 180,
+                        g.at(name)[1] + lat.ravel()], 1)
+        lands = g.ground(pts)
+        avg_soil = soil_values[lands].mean()
+        if avg_soil < FARM_SOIL:
+            out.append((True, f'Only {avg_soil:.0%} good ground within {FIELDS} km. A farm city needs fields'))
+    # cross-check the wiki text against the globe
+    text = ' '.join(p.get('l', [])).lower()
+    for word, need in KEYWORDS:
+        if re.search(rf'\b{re.escape(word)}s?\b', text):
+            if need == 'water' and wet > CITY_WATER:
+                out.append((False, f'The text mentions a "{word}", but the nearest water is {wet:.0f} km away'))
+            elif need == 'shore' and kind not in ('shore', 'stilt') and wet > 15:
+                out.append((False, f'The text mentions a "{word}", but this is not a shore city'))
+            elif need == 'ore' and nearest(u, g.cells(ORE_LAND), 200.)[0] > 200:
+                out.append((False, f'The text mentions "{word}", but no high range, volcano or rift is within 200 km'))
+            elif need == 'wood' and nearest(u, g.cells(WOOD_LAND), 100.)[0] > 100:
+                out.append((False, f'The text mentions "{word}", but no forest is within 100 km'))
+            elif need == 'fish' and kind not in ('shore', 'stilt') and wet > 25:
+                out.append((False, f'The text mentions "{word}", but the nearest water is {wet:.0f} km away'))
+    # river flow: a city on a wide river should not stand at its source
+    if kind in ('town', 'farm', 'shore') and wet <= 15 and hasattr(g, 'river_sources') and g.river_sources is not None:
+        if g.river_sources.query(u)[0] <= 15:
+            out.append((False, 'This city stands at the source of a river. Cities usually grow downstream'))
+    # historical cause validation: cross-check text descriptions against globe
+    text_lower = ' '.join(p.get('l', [])).lower()
+    if 'old harbour' in text_lower or 'old harbor' in text_lower:
+        if wet >= 50:
+            out.append((False, 'The text mentions an "old harbour", but the nearest water is 50 km or more away'))
+    if 'sea died' in text_lower or 'dry sea' in text_lower:
+        dry_sea = g.cells([LAND['Dry Sea']])
+        if len(dry_sea) and nearest(u, dry_sea, 200.)[0] > 200:
+            out.append((False, 'The text mentions the Dry Sea, but it is more than 200 km away'))
+    if 'old lava' in text_lower or 'edge of the lava' in text_lower:
+        # "old lava" means weathered lava: burnt woodland, lava tableland, or good soil
+        weathered_cells = g.cells([LAND['burnt woodland'], LAND['lava tableland'], LAND['good soil']])
+        if len(weathered_cells) and nearest(u, weathered_cells, 100.)[0] >= 100:
+            out.append((False, 'The text mentions "old lava", but no weathered lava is within 100 km'))
     if kind == 'farm' and not homes:
         out.append((True, f'A farm city without a village within {FIELDS} km'))
     if not here and kind != 'stilt':
@@ -655,6 +726,16 @@ class Land:
         within = lambda tree, far: tree.query_ball_point(u, far)
         towns = xyz(others or [self.g.at(n) for n, p in self.g.places.items() if p['t'] in TOWNS])
         docks = self.waters(towns)
+        # precompute hardness array for terrain accessibility
+        if not hasattr(self, '_hard'):
+            self._hard = HARD[self.g.land.ravel()]
+            # fresh water: rivers + lakes (not the Mere or Mirova which are salt)
+            self._fresh = cKDTree(np.concatenate([self.g.rivers, self.g.cells([LAND['a lake']])]))
+            self._salt = cKDTree(np.concatenate([self.g.cells(SALT_WATER)]))
+        hard_values = self._hard
+        # dryness severity: 0 = not dry, 1 = extremely dry
+        lands_at_points = self.g.ground(np.asarray(points, float))
+        dry = np.array([DRY_SEVERITY.get(l, 0) for l in lands_at_points])
         f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
                  fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
                  fish=sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell,
@@ -665,13 +746,92 @@ class Land:
                  wide=self.wide.query(u)[0] <= 12,
                  defense=np.array([self.defense(p, near) for p, near in zip(u, within(self.moat, MOAT))]),
                  trade=np.array([sum(bool(w & o) and np.linalg.norm(t - p) > APART for t, o in zip(towns, docks))
-                                 for p, w in zip(u, self.waters(u))]))
+                                 for p, w in zip(u, self.waters(u))]),
+                 dry=dry,
+                 # NEW: terrain accessibility — average HARD within 50 km, excluding water (lower is better)
+                 access=np.array([hard_values[c][hard_values[c] < 40].mean() if (hard_values[c] < 40).any() else 0
+                                  for c in within(self.cells, ACCESS_RADIUS)]),
+                 # NEW: elevation gradient — height std dev within 30 km (lower is flatter)
+                 gradient=np.array([self._height_std(c) for c in within(self.cells, GRADIENT_RADIUS)]),
+                 # NEW: water quality — distance to fresh water (rivers+lakes)
+                 fresh_dist=self._fresh.query(u)[0],
+                 # NEW: terrain defense — elevation above surroundings within 20 km
+                 terrain_def=np.array([self._terrain_defense(p, c) for p, c in zip(u, within(self.cells, 20))]),
+                 # NEW: field potential — soil quality × usable land area within 50 km
+                 field_cap=np.array([self._field_capacity(c) for c in within(self.cells, FIELD_RADIUS)]),
+                 # elevation of the candidate points
+                 elevation=self.g.height(np.asarray(points, float)),
+                 # river gradient: distance to source vs mouth (for cities on rivers)
+                 river_source_dist=self.g.river_sources.query(u)[0] if self.g.river_sources is not None else np.full(len(u), 9999),
+                 river_mouth_dist=self.mouths.query(u)[0])
+        # river gradient: -1 (upstream/source) to +1 (downstream/mouth). Only applies to cities on rivers.
+        # Flow strength: wide rivers have stronger flow, so the effect is larger.
+        on_river = f['water'] <= 15  # within 15km of water
+        flow_strength = np.where(f['wide'], 1.0, 0.5)  # wide rivers = stronger flow
+        f['river_grad'] = np.where(on_river,
+                                    np.clip((f['river_source_dist'] - f['river_mouth_dist']) / 100, -1, 1) * flow_strength,
+                                    0)
         # fields count up to 500 km of bank, fish up to 30 km of shore, trade up to 3 towns. Water counts in full at 7 km,
-        # and not at all at 20
+        # and not at all at 20. Dry ground is penalized. New parameters add nuance.
         f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 15) +
                       np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + .5 * f['wide'] +
-                      f['defense'] + np.minimum(3, f['trade']) / 6)
+                      f['defense'] + np.minimum(3, f['trade']) / 6 - .5 * f['dry'] +
+                      # BONUS: terrain accessibility: easier terrain = higher score (0 to 1)
+                      1.0 * np.clip((3 - f['access']) / 2, 0, 1) +
+                      # BONUS: elevation gradient: flatter is better (0 to 1)
+                      .5 * np.clip(1 - f['gradient'] / 200, 0, 1) +
+                      # BONUS: terrain defense: elevated positions (0 to 1)
+                      .5 * np.clip(f['terrain_def'] / DEFENSE_ELEV, 0, 1) +
+                      # BONUS: field potential: soil × area, normalized (0 to 1)
+                      .5 * np.clip(f['field_cap'] / 1000, 0, 1) +
+                      # BONUS/PENALTY: river gradient: downstream = bonus, upstream = penalty (scaled by flow strength)
+                      .2 * f['river_grad'] +
+                      # PENALTY: steep terrain (gradient > 100m)
+                      -.5 * np.clip((f['gradient'] - 100) / 100, 0, 1) +
+                      # PENALTY: hard terrain (access > 2.0)
+                      -.5 * np.clip((f['access'] - 2) / 1, 0, 1) +
+                      # PENALTY: far from fresh water (> 50 km)
+                      -.5 * np.clip((f['fresh_dist'] - 50) / 50, 0, 1) +
+                      # PENALTY: poor soil (< 0.3 average)
+                      -.5 * np.clip((0.3 - f['soil']) / 0.3, 0, 1) +
+                      # PENALTY: extreme elevation (> 1500m for non-mine/fort cities)
+                      -.5 * np.clip((f['elevation'] - 1500) / 500, 0, 1))
+        # normalize to 0-10 scale (raw range is approximately -3 to 18)
+        f['score_10'] = np.clip((f['score'] + 3) / 21 * 10, 0, 10)
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
+
+    def _height_std(self, near):
+        """standard deviation of height for nearby cell indices"""
+        if not near:
+            return 0.
+        y, x = np.unravel_index(near, (self.g.H, self.g.W))
+        return float(np.std(self.g.h[y, x]))
+
+    def _terrain_defense(self, u, near):
+        """how much higher is the point than its surroundings within 20 km"""
+        if not near:
+            return 0.
+        # find the cell closest to u
+        cells_3d = self.cells.data[near]
+        dists = np.linalg.norm(cells_3d - u, axis=1)
+        center_idx = near[np.argmin(dists)]
+        y, x = np.unravel_index(near, (self.g.H, self.g.W))
+        h_near = self.g.h[y, x]
+        cy, cx = np.unravel_index(center_idx, (self.g.H, self.g.W))
+        h_center = self.g.h[cy, cx]
+        return max(0., h_center - np.median(h_near))
+
+    def _field_capacity(self, near):
+        """soil quality × usable land area for nearby cell indices"""
+        if not near:
+            return 0.
+        soil_vals = self.soil[near]
+        y, x = np.unravel_index(near, (self.g.H, self.g.W))
+        lands = self.g.land[y, x]
+        usable = ~np.isin(lands, WATER + DANGER + [LAND['ice']])
+        if not usable.any():
+            return 0.
+        return float(soil_vals[usable].sum() * self.cell)
 
     def site(self, at, others):
         """the point at, and the best spots around it: (today, [(point, km, what it has)]).
@@ -692,7 +852,7 @@ class Land:
             ok &= arc(towns.query(u)[0]) >= keep
         points, u, far = points[ok], u[ok], far[ok]
         has, spots = self.look(points, others), []
-        for i in sorted(range(len(has)), key=lambda i: (-round(has[i]['score'], 1), far[i])):
+        for i in sorted(range(len(has)), key=lambda i: (-round(has[i]['score_10'], 1), far[i])):
             if all(np.linalg.norm(u[i] - u[j]) >= APART for j in spots):
                 spots.append(i)
             if len(spots) == SPOTS:
@@ -708,8 +868,19 @@ def other_towns(g, at, name=None):
 def describe(has):
     what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
-    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide']
-                                                        + ['water around it'] * (has['defense'] > 0) + [f"boats to {has['trade']} towns"] * (has['trade'] > 0))
+    extra = ['shore'] * has['shore'] + ['wide river'] * has['wide'] + ['water around it'] * (has['defense'] > 0)
+    extra += [f"boats to {has['trade']} towns"] * (has['trade'] > 0)
+    extra += ['dry'] * (0 < has['dry'] <= .3) + ['very dry'] * (.3 < has['dry'] <= .7) + ['extremely dry'] * (has['dry'] > .7)
+    extra += ['easy going'] * (has['access'] < 1.5) + ['flat'] * (has['gradient'] < 50)
+    extra += ['high ground'] * (has['terrain_def'] > DEFENSE_ELEV) + ['rich fields'] * (has['field_cap'] > 500)
+    extra += ['fresh water'] * (has['fresh_dist'] < 10)
+    # penalties
+    extra += ['steep'] * (has['gradient'] > 100) + ['hard going'] * (has['access'] > 2)
+    extra += ['far from fresh water'] * (has['fresh_dist'] > 50) + ['poor soil'] * (has['soil'] < 0.3)
+    extra += ['too high'] * (has['elevation'] > 1500)
+    # river gradient
+    extra += ['downstream'] * (has['river_grad'] > 0.3) + ['upstream'] * (has['river_grad'] < -0.3)
+    return f"score {has['score_10']:.1f}/10: " + ', '.join(what + extra)
 
 
 def show_site(args):

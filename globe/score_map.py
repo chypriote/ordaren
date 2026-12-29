@@ -17,7 +17,7 @@ land = check.Land(g)
 
 
 def score(points):
-    return [round(has['score'], 1) for has in land.look(points)]
+    return [round(has['score_10'], 1) for has in land.look(points)]
 
 
 def main():
@@ -29,9 +29,9 @@ def main():
     y, x, points = y[safe], x[safe], points[safe]
     with Pool() as pool:
         scores = np.concatenate(pool.map(score, np.array_split(points, 200), chunksize=1))
-    # a pixel is ten times the score, plus 1. 0 is where no city can stand
+    # a pixel is 25 times the 0-10 score, plus 1. 0 is where no city can stand
     pixels = np.zeros((H, W), np.uint8)
-    pixels[y, x] = np.round(scores * 10) + 1
+    pixels[y, x] = np.clip(np.round(scores * 25) + 1, 1, 255)
     Image.fromarray(pixels).save(check.HERE / 'page/score.png', optimize=True)
     places = dict(zip(g.places, score(np.array([g.at(n) for n in g.places], float))))
     (check.HERE / 'page/score.json').write_text(json.dumps(places, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')

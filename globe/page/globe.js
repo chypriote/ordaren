@@ -65,8 +65,8 @@ let SCORE=null;
 const heat=v=>{const t=cl(v/TOP,0,1),i=RAMP.findIndex(r=>r[0]>=t)||1,[a,x]=RAMP[i-1],[b,y]=RAMP[i],to=rgb(y);return rgb(x).map((c,k)=>c+(to[k]-c)*(t-a)/(b-a))};
 async function paintScore(){const[places,im]=await Promise.all([get('score.json').then(b=>b.text()),get('score.png').then(createImageBitmap)]),c=document.createElement('canvas');c.width=im.width;c.height=im.height;
  const q=c.getContext('2d');q.drawImage(im,0,0);const d=q.getImageData(0,0,c.width,c.height),px=new Uint8Array(d.data.length);SCORE={w:c.width,h:c.height,d:d.data,places:JSON.parse(places)};
- for(let k=0;k<px.length;k+=4)if(d.data[k])px.set([...heat((d.data[k]-1)/10),210],k);return texture(px,c.width,c.height)}
-const scoreOf=p=>{if(tint!='score'||!SCORE)return'';const{w,h,d}=SCORE,v=d[(cl((PI/2-p[1])/PI*h|0,0,h-1)*w+Math.min(w-1,(wr(p[0])+PI)/2/PI*w|0))*4];return v?((v-1)/10).toFixed(1):''};
+ for(let k=0;k<px.length;k+=4)if(d.data[k])px.set([...heat((d.data[k]-1)/25),210],k);return texture(px,c.width,c.height)}
+const scoreOf=p=>{if(tint!='score'||!SCORE)return'';const{w,h,d}=SCORE,v=d[(cl((PI/2-p[1])/PI*h|0,0,h-1)*w+Math.min(w-1,(wr(p[0])+PI)/2/PI*w|0))*4];return v?((v-1)/25).toFixed(1):''};
 $('scale').querySelector('i').style.background=`linear-gradient(90deg,${RAMP.map(([t,c])=>c+' '+t*100+'%')})`;
 // ---- heights: one 16-bit value for each 14.6 km
 let HT=null;{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(i,0,0);HT={w:i.width,h:i.height,d:q.getImageData(0,0,i.width,i.height).data};dirty=true};pic(i,'height.png')}
