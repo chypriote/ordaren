@@ -415,6 +415,25 @@ def merge(pos,lines,homes,fixed,turn=0):
         if l[3]=='r':l[2]=smooth(l[2])
     return pos,lines,[k for k in dict.fromkeys(count) if any(k in(l[0],l[1]) for l in lines)]
 
+SECOND=(("Coror","Toarte"),("Rospendo","Girest"))   # the other of two good lines, chosen from a picture: it has water halfway
+def again(lines,stops):
+    """the lines of SECOND take their other way, and a line that crosses one wide river too often looks for a way on one bank"""
+    A,B,K=ground(stops);S=np.zeros((8,N),bool)
+    def way(l,A,B):
+        g=np.zeros(N,bool);g[cell(l[-1])]=True;k,_=walk(cell(l[0]),g,A,B,S,K,False,W,N,np.inf);return smooth([l[0]]+[PT[x] for x in k[1:-1]]+[l[-1]])
+    for a,b in SECOND:
+        ends=c.xyz([G.at(a),G.at(b)]);l=min((l for l in lines if l[3]=='r' and length(l[2])>250),key=lambda l:min(sum(np.linalg.norm(c.xyz([l[2][x]])[0]-e) for x,e in zip(o,ends)) for o in((0,-1),(-1,0))))
+        q=c.xyz(c.dense([tuple(o) for o in l[2]],8.)[0]);hit=np.where(c.nearest(U,q,30.)<30)[0];hit=hit[c.nearest(U[hit],q[[0,-1]],99.)>40]
+        Z=A.copy();Z[:,hit]*=1.6;l[2]=way(l[2],Z,B);print('second line',a,b,round(length(l[2])))
+    banks=B.copy()
+    hit=np.zeros((8,N),np.bool_);_fords(SEG,hit,W,NY,G.H,r0);banks[hit]+=6*FORD
+    for l in lines:
+        if l[3]!='r' or not twice(l[2]):continue
+        m=way(l[2],A,banks)
+        if twice(m)>=twice(l[2]) or length(m)>1.2*length(l[2]) or wet(m):continue
+        q,d=c.dense([tuple(o) for o in m],5.);t=c.xyz(np.concatenate([c.dense([tuple(o) for o in x[2]],5.)[0] for x in lines if x is not l]))
+        if c.longest(c.nearest(c.xyz(q),t,99.)<10,d)[0]<50:l[2]=m      # not beside another road
+    return lines
 def picture(file,box,lines,merged,pos,S=80,legend=True):
     k_=S/40;z=lambda v:round(v*k_)
     x0,x1,y0,y1=box;im=Image.new('RGB',(int((x1-x0)*S),int((y1-y0)*S)))
@@ -473,7 +492,7 @@ if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: pytho
     net=build(lambda q:True);pickle.dump((*chains(net),net.legs,net.stops),open(sys.argv[2],'wb'))
 elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v41.py merge raw.pickle lines.pickle
     import pickle,types
-    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
+    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);lines=again(lines,stops);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
     pickle.dump((pos,lines,homes,merged,legs,stops),open(sys.argv[3],'wb'))
 elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v41.py picture lines.pickle picture.jpg west east south north
     import pickle
