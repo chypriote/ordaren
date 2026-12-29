@@ -39,22 +39,36 @@ const forks = roads.flatMap(({ line, stops }) => stops.filter(({ name }) => !PLA
   stop.name = `${spot.longitude} ${spot.latitude}`;
   return { ...stop, ...spot };
 }));
+// One degree of latitude is more than 55 km. So two spots with latitudes farther apart than this are never within so many km. This test is
+// much quicker than the distance, and the roads have many thousands of spots.
+const isLevel = (a, b, km) => Math.abs(a.latitude - b.latitude) < km / 55;
+for (const road of roads) {
+  const latitudes = road.line.map(({ latitude }) => latitude);
+  [road.low, road.high] = [Math.min(...latitudes), Math.max(...latitudes)];
+}
+const isBeside = ({ low, high }, { latitude }, km) => latitude > low - km / 55 && latitude < high + km / 55;
 // Two roads with no stop in common can still run together. They meet where they come together and where they part.
 roads.forEach((one, i) => roads.slice(i + 1).forEach((two) => {
   if (one.stops.some(({ name }) => two.stops.some((stop) => stop.name === name))) return;
-  // The latitude is a quick first test: one degree is more than 55 km.
-  const both = one.line.filter((a) => two.line.some((b) => Math.abs(a.latitude - b.latitude) < TOGETHER / 55 && kilometers(a, b) < TOGETHER));
+  const both = one.line.filter((a) => isBeside(two, a, TOGETHER) && two.line.some((b) => isLevel(a, b, TOGETHER) && kilometers(a, b) < TOGETHER));
   for (const spot of both.length ? [both[0], both.at(-1)] : []) forks.push({ ...spot, name: `${spot.longitude} ${spot.latitude}` });
 }));
-for (const { line, stops } of roads) {
-  for (const fork of forks.filter(({ name }) => !stops.some((stop) => stop.name === name))) {
-    const spot = nearest(line, (one) => kilometers(one, fork));
-    if (kilometers(spot, fork) < FORK_IS_NEAR) stops.push({ name: fork.name, km: spot.km });
+for (const road of roads) {
+  const { line, stops } = road;
+  for (const fork of forks.filter((one) => isBeside(road, one, FORK_IS_NEAR) && !stops.some((stop) => stop.name === one.name))) {
+    const level = line.filter((one) => isLevel(one, fork, FORK_IS_NEAR));
+    const spot = level.length && nearest(level, (one) => kilometers(one, fork));
+    if (spot && kilometers(spot, fork) < FORK_IS_NEAR) stops.push({ name: fork.name, km: spot.km });
   }
   stops.sort((one, two) => one.km - two.km).slice(1).forEach(({ name, km }, i) => link(stops[i].name, name, km - stops[i].km));
 }
 function nearest(spots, far) {
-  return spots.reduce((best, spot) => (far(spot) < far(best) ? spot : best));
+  let best, least = Infinity;
+  for (const spot of spots) {
+    const now = far(spot);
+    if (now < least) [best, least] = [spot, now];
+  }
+  return best;
 }
 // A line that does not come to its place ends on another road, as one more fork.
 function stopOn(line, name) {
