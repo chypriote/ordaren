@@ -69,7 +69,6 @@ They are castles as on the page [Special buildings](special-buildings.md#castle-
 | [Foscar](foscar.md) | Beside the stone bridge. The road goes through its yard | The toll of the bridge and of the boats |
 | [Narmay](narmay.md) | Two small castles, one on each bank, with the bridge between them | The duke rules both banks, and an enemy could take one of them |
 | [Coflens](coflens.md) | On the point of land where the waters meet | The water protects two sides, so only one side needs a high wall |
-| [Boccalt](boccalt.md) | Above the cave where the water comes out of the hills | Who holds the water holds the farms below |
 | [Graddon](graddon.md) | On the highest of the lava steps. The town lies on the steps below, one row of roofs above the other | No cart can go up, so an army cannot bring its food up |
 | [Timpoz](timpoz.md) | A plain wall around the wells. The home of the count is a part of it | It is the last good water, so the wall protects the wells and not the family |
 | [Bonripos](bonripos.md) | A small castle beside the larger house of the old knights | The family of the count only kept the grain, until the order had no more money |

@@ -17,6 +17,6 @@ old: tranelle-counties-and-vetroner-which-is-free
 - [Timpoz](timpoz.md): County at the red hills
 - [Lirost](lirost.md): County on the river Lorn
 - [Graddon](graddon.md): County on the lava steps
-- [Boccalt](boccalt.md): County at the edge of the ring hills
+- [Boccalt](boccalt.md): County on the shore of the Mere
 - [Vetroner](vetroner.md): County in the old lava
 - [Bonripos](bonripos.md): County under the pass of the old low range
