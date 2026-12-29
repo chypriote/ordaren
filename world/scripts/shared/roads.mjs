@@ -9,6 +9,8 @@ export const PLACE = Object.fromEntries(PLACES.map((place) => [place.n, place]))
 const NO_ROAD = 1.3;
 // Two roads meet where a fork of one lies so near to the other one, in km.
 const FORK_IS_NEAR = 25;
+// Two lines lie on one road when they are so near to each other, in km. globe/check.py uses the same value.
+const TOGETHER = 8;
 
 const links = {};
 const link = (one, two, km) => { (links[one] ??= []).push([two, km]); (links[two] ??= []).push([one, km]); };
@@ -20,6 +22,8 @@ const point = ([x, y]) => ({ longitude: x, latitude: y });
 const roads = ROADS.filter(({ k }) => k !== 's').map(({ a, v, b, s, p }) => {
   const line = [{ km: 0, ...point(p[0]) }];
   p.slice(1).forEach((next, i) => line.push({ km: line[i].km + kilometers(point(p[i]), point(next)), ...point(next) }));
+  // A road that starts with 'the fork' shares a part with another road. Its line is only its own part.
+  if (v[0] === 'the fork') return { line, stops: [{ name: 'the fork', km: 0 }, ...[...v.slice(1), b].map((name) => stopOn(line, name))] };
   const whole = s.reduce((sum, km) => sum + km, 0), scale = whole / line.at(-1).km;
   for (const spot of line) spot.km *= scale;
   let km = 0;
@@ -31,6 +35,13 @@ const forks = roads.flatMap(({ line, stops }) => stops.filter(({ name }) => !PLA
   stop.name = `${spot.longitude} ${spot.latitude}`;
   return { ...stop, ...spot };
 }));
+// Two roads with no stop in common can still run together. They meet where they come together and where they part.
+roads.forEach((one, i) => roads.slice(i + 1).forEach((two) => {
+  if (one.stops.some(({ name }) => two.stops.some((stop) => stop.name === name))) return;
+  // The latitude is a quick first test: one degree is more than 55 km.
+  const both = one.line.filter((a) => two.line.some((b) => Math.abs(a.latitude - b.latitude) < TOGETHER / 55 && kilometers(a, b) < TOGETHER));
+  for (const spot of both.length ? [both[0], both.at(-1)] : []) forks.push({ ...spot, name: `${spot.longitude} ${spot.latitude}` });
+}));
 for (const { line, stops } of roads) {
   for (const fork of forks.filter(({ name }) => !stops.some((stop) => stop.name === name))) {
     const spot = nearest(line, (one) => kilometers(one, fork));
@@ -40,6 +51,11 @@ for (const { line, stops } of roads) {
 }
 function nearest(spots, far) {
   return spots.reduce((best, spot) => (far(spot) < far(best) ? spot : best));
+}
+// A line that does not come to its place ends on another road, as one more fork.
+function stopOn(line, name) {
+  const spot = nearest(line, (one) => kilometers(one, at(PLACE[name])));
+  return kilometers(spot, at(PLACE[name])) < FORK_IS_NEAR ? { name, km: spot.km } : { name: 'the fork', km: line.at(-1).km };
 }
 
 // Islands, groves and the Sorenai have no road to the others. They reach the two nearest places that have one.
