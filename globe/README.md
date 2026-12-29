@@ -262,6 +262,8 @@ Version 53 (2026-12-29): the footpaths come back. Run `python3 v53.py` once in `
 - A path ends where it meets another path, so no two go side by side. Where it goes along a cart road, the road is the path.
 - The villages near a town get their path first. The paths of the Sorenai stay as they are. Camps and outposts get no new path.
 
+Version 54 (2026-12-29): long footpaths. Run `python3 v54.py` once in `build/`, on the files of version 53. It takes about a minute. A village without a path gets one to a road, a town, an inn or a path up to 90 km long. 7 villages get one. A village farther from everything, or on an island, lives on its own.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
