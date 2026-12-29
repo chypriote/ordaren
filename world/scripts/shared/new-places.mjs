@@ -16,7 +16,7 @@ const PEOPLE = { Town: 1500, City: 4000, 'Great city': 9000 };
 // A village of this size lives only from its fields: every house farms, and a house of 5 keeps 2.5 hectares.
 const VILLAGE = 500, HECTARES = 0.5;
 // The larger a place is, the farther its people walk to the fields, and the more houses live from other work. So a smaller part farms.
-const FEWER = 0.3;
+const FEWER = 0.27;
 const farms = (people) => (VILLAGE / people) ** FEWER;
 // Who lives from fields and fish gets half of this food from each. A place with fields has room for the food of a whole year.
 const LIVES = {

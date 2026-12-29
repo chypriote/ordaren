@@ -42,8 +42,8 @@ One person who works in the fields can keep about one hectare, a square of 100 m
 | A farm village of 500 people | 250 hectares: a strip along the river, 500 m wide and 5 km long |
 | A duke with 4,000 houses in 40 villages | 100 km² |
 | All 2,912 farm villages | About 7,200 km², of 7,600,000 km² of good soil |
-| A new town of 1,500 people that has no fish | 540 hectares |
-| All new towns and cities | About 2,500 km² |
+| A new town of 1,500 people that has no fish | 560 hectares |
+| All new towns and cities | About 2,600 km² |
 
 The food of one village in a year:
 
@@ -60,23 +60,23 @@ So the farm villages, with 1.4 million people, feed about 1.9 million. The new t
 
 (proposal)
 
-In a village, every house farms. In a town, some houses forge, build, bake, keep an inn or pull carts, so fewer hands are left for the fields. The larger the place, the longer the walk to the last field: the strip of a new town is about 11 km long, and the strip of a great city would be almost 40 km. So people do not leave good fields empty. They have no hands for more.
+In a village, every house farms. In a town, some houses forge, build, bake, keep an inn or pull carts, so fewer hands are left for the fields. The larger the place, the longer the walk to the last field: the strip of a new town is about 11 km long, and the strip of a great city would be about 40 km. So people do not leave good fields empty. They have no hands for more.
 
 | New place | Houses that farm | Food that it grows | Grain that it buys in a year |
 | --- | --- | --- | --- |
-| Town of 1,500 | 7 of 10 | almost all | 20 tons, the spare grain of half a village |
-| City of 4,000 | 5 of 10 | 7 of 10 parts | 320 tons, the spare grain of 7 villages |
-| Great city of 9,000 | 4 of 10 | 6 of 10 parts | 1,100 tons, the spare grain of 25 villages |
+| Town of 1,500 | 7 of 10 | almost all | 10 tons, the spare grain of 20 houses in a village |
+| City of 4,000 | 6 of 10 | 8 of 10 parts | 280 tons, the spare grain of 6 villages |
+| Great city of 9,000 | 5 of 10 | 6 of 10 parts | 1,000 tons, the spare grain of 22 villages |
 
 A place that fishes gets half of this food from the water. Two new cities stand on stilts and live only from fish. A place with fields has room for the food of a whole year, and buys after a good harvest, when grain costs little.
 
-All new places together buy about 20,000 tons in a normal year. The lands have about 21,000 tons to spare, but not in the right place:
+All new places together buy about 12,000 tons in a normal year. The table shows what each land has to spare after the caravans of today have left. Varagne sends 10,200 tons to the Mere, as before.
 
 | Where | The new places buy | The land has to spare |
 | --- | --- | --- |
-| [Neresol](neresol-the-villages.md) | 7,600 tons | 14,200 tons |
-| [Varagne](varagne-the-villages.md) | 8,500 tons | 6,300 tons |
-| [Tranelle](tranelle-the-towns-on-the-water.md) | 3,500 tons | 300 tons |
-| [Medrenne](medrenne.md) | 500 tons | 100 tons |
+| [Varagne](varagne-the-villages.md) | 5,200 tons | 6,300 tons |
+| [Neresol](neresol-the-villages.md) | 4,900 tons | 14,200 tons |
+| [Tranelle](tranelle-the-towns-on-the-water.md) | 1,900 tons | 300 tons |
+| [Medrenne](medrenne.md) | 200 tons | 100 tons |
 
-So the grain of Neresol must go on the road, and one bad harvest makes bread dear in many places.
+So little is left in Varagne. After one bad harvest, its new towns and the Mere want the same grain, and bread becomes dear in both. The new places of Tranelle need about 1,600 tons more from the caravans. Neresol has enough, but the way to Varagne is too long for its grain.
