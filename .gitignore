@@ -6,3 +6,5 @@ globe/build/*.npz
 globe/build/*.log
 __pycache__/
 _site/
+# files that the Rust build makes
+world/rust/**/target/

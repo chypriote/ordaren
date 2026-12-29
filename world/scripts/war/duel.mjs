@@ -1,6 +1,7 @@
 // Decides a duel, move by move, with the dueling rules in wiki/pages/rules-of-an-exchange.md. Tests compare the numbers here with the tables there.
 //
 //   node world/scripts/war/duel.mjs Orora Carisa
+import { readFileSync } from 'node:fs';
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
@@ -138,50 +139,52 @@ function solve(living, great, trainings) {
         const tires = TIRED_BY_STAYING * ((thenEnemy === OLD) - (then === OLD));
         return { now: now + tires, next: index(next, counted(mine, one, first, most[0]), counted(theirs, two, second, most[1]), then, thenEnemy) };
       }));
-      states.push({ at: index(between, mine, theirs, age, ageEnemy), can, cells, regrets: [MOVES.map(() => 0), MOVES.map(() => 0)], sums: [MOVES.map(() => 0), MOVES.map(() => 0)] });
+      states.push({ at: index(between, mine, theirs, age, ageEnemy), can, cells });
     }
   }
-  const worth = new Float64Array(index(5, 0, 0, NEW, NEW));
-  const sure = every.map(() => new Float64Array(all + 1)), rows = new Float64Array(all), columns = new Float64Array(all), mineShares = new Float64Array(all), theirsShares = new Float64Array(all);
-  for (let round = 1; round <= ROUNDS; round++) {
-    for (const state of states) {
-      const { can, cells, regrets, sums } = state;
-      for (let a = 0; a <= all; a++) for (let b = 0; b <= all; b++) {
-        const { now, next } = cells[a][b];
-        sure[a][b] = now + LATER * worth[next];
-      }
-      const pays = state.pays ??= MOVES.map(() => new Float64Array(all));
-      for (let a = 0; a < all; a++) for (let b = 0; b < all; b++) {
-        pays[a][b] = (1 - f) * ((1 - g) * sure[a][b] + g * sure[a][all]) + f * ((1 - g) * sure[all][b] + g * sure[all][all]);
-      }
-      // This part runs millions of times, so it uses plain loops.
-      for (let i = 0; i < TRIES; i++) {
-        rows.fill(0); columns.fill(0);
-        share(regrets[0], can[0], mineShares);
-        share(regrets[1], can[1], theirsShares);
-        const mine = mineShares, theirs = theirsShares;
-        let value = 0;
-        for (let a = 0; a < all; a++) {
-          for (let b = 0; b < all; b++) { rows[a] += pays[a][b] * theirs[b]; columns[b] += pays[a][b] * mine[a]; }
-          value += rows[a] * mine[a];
-        }
-        for (let k = 0; k < all; k++) {
-          if (can[0][k]) regrets[0][k] = Math.max(0, regrets[0][k] + rows[k] - value);
-          if (can[1][k]) regrets[1][k] = Math.max(0, regrets[1][k] - columns[k] + value);
-          sums[0][k] += round * mine[k];
-          sums[1][k] += round * theirs[k];
-        }
-        state.value = value;
-      }
-    }
-    for (const { at, value } of states) worth[at] = value;
-    const between = (one, two) => one + (two - one) / TOO_LONG;
-    for (let at = 0; at < worth.length; at += AGES * AGES) {
-      for (const age of [NEW, OLD]) worth[at + age * AGES + OLDER] = between(worth[at + age * AGES + NEW], worth[at + age * AGES + OLD]);
-      for (const age of [NEW, OLD, OLDER]) worth[at + OLDER * AGES + age] = between(worth[at + NEW * AGES + age], worth[at + OLD * AGES + age]);
-    }
-  }
-  return new Map(states.map(({ at, can, sums, pays }) => [at, { can, pays, often: sums.map((one, side) => share(one, can[side])) }]));
+  const { pays, sums } = rounds(states, index(5, 0, 0, NEW, NEW), f, g);
+  return new Map(states.map(({ at, can }, i) => [at, {
+    can,
+    pays: MOVES.map((_, a) => pays.subarray((i * all + a) * all, (i * all + a + 1) * all)),
+    often: can.map((free, side) => share(sums.subarray((2 * i + side) * all, (2 * i + side + 1) * all), free)),
+  }]));
+}
+
+// The rounds run in Rust, because they take almost all of the time of a table. The source is in world/rust/duel.
+// A browser can load the file in another way here.
+let wasm;
+const rust = () => (wasm ??= new WebAssembly.Instance(new WebAssembly.Module(readFileSync(new URL('./duel.wasm', import.meta.url)))).exports);
+
+// Writes the states into the memory of Rust and lets the rounds run there. Gives back "pays" and "sums" of all states, each in one list.
+function rounds(states, length, f, g) {
+  const { memory, room, solve } = rust();
+  const count = states.length, all = MOVES.length, cells = (all + 1) ** 2;
+  // Each list: its type and how many numbers it has for one state. The lists of f64 come first, so that each list is aligned.
+  const lists = { now: [Float64Array, cells], pays: [Float64Array, all * all], sums: [Float64Array, 2 * all], next: [Uint32Array, cells], at: [Uint32Array, 1], can: [Uint8Array, 2 * all] };
+  let bytes = 0;
+  const places = Object.entries(lists).map(([name, [type, each]]) => {
+    const place = { name, type, from: bytes, size: count * each };
+    bytes += place.size * type.BYTES_PER_ELEMENT;
+    return place;
+  });
+  const start = room(bytes);
+  // The memory can grow and then loses its old buffer. So the views are made again after each call.
+  const views = () => Object.fromEntries(places.map(({ name, type, from, size }) => [name, new type(memory.buffer, start + from, size)]));
+  const { now, next, at, can } = views();
+  states.forEach((state, i) => {
+    at[i] = state.at;
+    state.can.forEach((side, s) => side.forEach((free, k) => { can[(2 * i + s) * all + k] = free ? 1 : 0; }));
+    state.cells.forEach((row, a) => row.forEach((cell, b) => {
+      const to = i * cells + a * (all + 1) + b;
+      now[to] = cell.now;
+      next[to] = cell.next;
+    }));
+  });
+  const address = Object.fromEntries(places.map(({ name, from }) => [name, start + from]));
+  solve(count, length, f, g, LATER, ROUNDS, TRIES, TOO_LONG, address.at, address.can, address.now, address.next, address.pays, address.sums);
+  const { pays, sums } = views();
+  // A copy of "pays", because the next table writes over this memory.
+  return { pays: pays.slice(), sums };
 }
 
 const known = {}, freeMoves = new WeakMap();

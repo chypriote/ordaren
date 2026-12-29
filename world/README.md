@@ -146,6 +146,22 @@ node world/scripts/century/century.mjs                       a hundred years of 
 
 A battle goes on hour by hour, until one side loses its courage and runs. Seven things count: the number of fighters, their weapons, their training, the leader, the walls, the way that they walked, and how the day goes. Two people with a living sword can meet in a duel, and a brave leader can fall.
 
+## Rust
+
+The part of the scripts that takes the most time is written in Rust and compiled to WebAssembly. The scripts stay JavaScript and call it. You need only Node.js to run them, because the compiled file is in the repository.
+
+| Source | Compiled file | What it does |
+| --- | --- | --- |
+| [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The rounds that work out how often a fighter takes each move |
+
+Rust gets all numbers from JavaScript. So a rule or a number changes in the script, not in Rust. The same seed must give the same duels to the last bit, so do not change the order of a sum or a product in the Rust source.
+
+After a change in the source, build the compiled file and commit both. You need [rustup](https://rustup.rs), which reads the version of Rust from `rust-toolchain.toml`:
+
+```
+sh world/rust/duel/build.sh
+```
+
 ## Where does a new thing go?
 
 | It says | It goes |
