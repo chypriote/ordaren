@@ -3,7 +3,7 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 
 ## Check roads, places, villages and paths
 
-`check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, scipy and Pillow. Run it before and after you move a road, a town or a village.
+`check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, numba, scipy and Pillow. Run it before and after you move a road, a town or a village.
 
 | Command | What it checks | Time |
 |---|---|---|

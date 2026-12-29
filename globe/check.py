@@ -912,32 +912,6 @@ class Land:
         y, x = np.unravel_index(near, (self.g.H, self.g.W))
         return float(np.std(self.g.h[y, x]))
 
-    def _terrain_defense(self, u, near):
-        """how much higher is the point than its surroundings within 20 km"""
-        if not near:
-            return 0.
-        # find the cell closest to u
-        cells_3d = self.cells.data[near]
-        dists = np.linalg.norm(cells_3d - u, axis=1)
-        center_idx = near[np.argmin(dists)]
-        y, x = np.unravel_index(near, (self.g.H, self.g.W))
-        h_near = self.g.h[y, x]
-        cy, cx = np.unravel_index(center_idx, (self.g.H, self.g.W))
-        h_center = self.g.h[cy, cx]
-        return max(0., h_center - np.median(h_near))
-
-    def _field_capacity(self, near):
-        """soil quality × usable land area for nearby cell indices"""
-        if not near:
-            return 0.
-        soil_vals = self.soil[near]
-        y, x = np.unravel_index(near, (self.g.H, self.g.W))
-        lands = self.g.land[y, x]
-        usable = ~np.isin(lands, WATER + DANGER + [LAND['ice']])
-        if not usable.any():
-            return 0.
-        return float(soil_vals[usable].sum() * self.cell)
-
     def site(self, at, others):
         """the point at, and the best spots around it: (today, [(point, km, what it has)]).
         A spot does not come much closer to another town than at does"""
