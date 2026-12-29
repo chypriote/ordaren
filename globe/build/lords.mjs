@@ -16,7 +16,7 @@ const KINDS = { 1: 'farm village', 2: 'shore village', 4: 'wood village', 5: 'hi
 const OF_CALDRUN = [14, 15, 16];
 
 const data = readFileSync(new URL('../page/data.js', import.meta.url), 'utf8');
-const { PLACES, VILLAGES } = new Function(`${data};return { PLACES, VILLAGES }`)();
+const { PLACES, VILLAGES, OLD_VILLAGES } = new Function(`${data};return { PLACES, VILLAGES, OLD_VILLAGES }`)();
 
 const rad = Math.PI / 180;
 function km(a, b) {
@@ -28,7 +28,7 @@ const powers = [REACH, FREE].flatMap((list) => Object.entries(list).flatMap(([re
   names.map((name) => ({ name, reach: +reach, free: list === FREE, place: PLACES.find(({ n }) => n === name) }))));
 
 const rows = [];
-for (const [x, y, kind] of VILLAGES) {
+for (const [x, y, kind] of [...VILLAGES, ...OLD_VILLAGES]) {
   const village = { x: x / 20, y: y / 20 };
   if (!KINDS[kind] || nearestRegions({ longitude: village.x, latitude: village.y })[0].region !== 'tranelle') continue;
   const [near] = powers

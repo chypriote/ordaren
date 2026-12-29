@@ -165,3 +165,10 @@ Version 42 (2026-12-29): all cart roads again, from the towns of today. It needs
 - LAKE is the road over the water between Borsera and Basboca. Basboca and Poroto move, and the town Maresto is new.
 - JOINTS makes a town of each of the two crossroads at the pass over the volcanoes: Dendiqui is new, and Casmi moves 110 km. The small path from Mondorm ends at Larsolco, and the part from Vetroner to Picendre is a path of its own.
 - `wishes()` puts the stronghold Teferm at the top of the pass, takes Praersi and its road away, and leads the road from Casmi straight to Biancogu. An inn stands where this road crosses the path from Mondorm.
+
+Version 43 (2026-12-29): the villages, inns, camps and footpaths go away, because they stood for the old roads. Run `python3 v43.py` once on the files of version 42.
+
+- These stay: the Sorenai villages and their paths, the outposts in the crevices, the bridges, the guard house, the watch house, the dead harbours, the mining villages, melting places and wood landing of Caldrun, and the inn on the road from Casmi to Biancogu.
+- OLD_VILLAGES in `data.js` keeps the old positions of the villages and camps. The page does not draw them. The "Held land" button, the card of empty land, `lords.mjs` and `world/scripts/villages/free.mjs` read them. Take OLD_VILLAGES away when new villages stand on the globe.
+- The fields of the old villages are still in the pictures in `page/t`.
+- `check.py` finds no village near the roads and the farm cities until then.
