@@ -748,8 +748,9 @@ class Land:
                  trade=np.array([sum(bool(w & o) and np.linalg.norm(t - p) > APART for t, o in zip(towns, docks))
                                  for p, w in zip(u, self.waters(u))]),
                  dry=dry,
-                 # NEW: terrain accessibility — average HARD within 50 km (lower is better)
-                 access=np.array([hard_values[c].mean() for c in within(self.cells, ACCESS_RADIUS)]),
+                 # NEW: terrain accessibility — average HARD within 50 km, excluding water (lower is better)
+                 access=np.array([hard_values[c][hard_values[c] < 40].mean() if (hard_values[c] < 40).any() else 0
+                                  for c in within(self.cells, ACCESS_RADIUS)]),
                  # NEW: elevation gradient — height std dev within 30 km (lower is flatter)
                  gradient=np.array([self._height_std(c) for c in within(self.cells, GRADIENT_RADIUS)]),
                  # NEW: water quality — distance to fresh water (rivers+lakes)
