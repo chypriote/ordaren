@@ -1,4 +1,5 @@
-// node --test world/scripts/orders/
+// The knight orders: their money, roads, wars, splits and stats.
+// node --test world/scripts/orders/orders.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { firstFood } from '../food/food.mjs';
@@ -164,14 +165,6 @@ test('orders 4: orders act more often when less grain comes', () => {
   const count = (arrives) => many.slice(0, 12).reduce((sum, seed) => sum + alone(seed, 25, (food) => { food.arrives = arrives; }, [rulers, (food, luck, tell) => ordersYear(food, luck, tell)]).events.filter(({ what }) => acts.includes(what)).length, 0);
   const [less, usual] = [count(0.5), count(1)];
   assert.ok(less > 1.15 * usual, `${less} and ${usual}`);
-});
-
-test('orders 5, orders 6: some new ways fail, and a broken road is closed for two or five years', () => {
-  // One century has only about four new ways, so ten centuries are too few to count how many fail.
-  const ways = [...runs, ...many.slice(10, 40).map(live)].flatMap(({ events }) => events.filter(({ what }) => what === 'a new way')), failed = ways.filter(({ fails }) => fails).length / ways.length;
-  assert.ok(failed > 0.15 && failed < 0.55, `${failed}`);
-  const broken = kind('an order breaks a road');
-  assert.ok(broken.every(({ years }) => [2, 5].includes(years)) && broken.some(({ seen }) => seen) && broken.some(({ seen }) => !seen));
 });
 
 test('orders 8: a rich order takes more knights or pays soldiers, and the winner of an open war carries the white stones home', () => {

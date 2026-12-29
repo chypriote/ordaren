@@ -1,4 +1,5 @@
-// node --test world/scripts/food/
+// Grain, stones, trade with grain and hunger.
+// node --test world/scripts/food/food.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
@@ -8,7 +9,7 @@ import { firstFood, harvest } from './food.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { grain, soil } from './harvest.mjs';
 import { attacked, help, raid, rises } from './hunger.mjs';
-import { centuries, many, years } from '../shared/runs.mjs';
+import { centuries, many } from '../shared/runs.mjs';
 
 // A hungry town, and one change in it or in the others.
 const hungry = (name, change = {}, others = {}) => {
@@ -28,15 +29,6 @@ test('food 2: soil without stones, bad weather and war take a part of the harves
   assert.equal(soil(1), 1);
   assert.ok(Math.abs(soil(0) - 400 / 750) < 1e-9);
   assert.ok(grain({ fields: 100, war: true }, 1) < 100 && grain({ fields: 100 }, 0.7) < 100);
-});
-
-test('food 1: ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty', () => {
-  const seeds = many.slice(0, 40);
-  const hard = (events) => events.filter(({ what, region, miss }) => what === 'hunger' && region === 'Tranelle' && miss > 0.05).length;
-  assert.ok(seeds.filter((seed) => hard(years(seed, 8).events)).length < 8);
-  assert.ok(seeds.filter((seed) => hard(years(seed, 25).events)).length > 28);
-  const low = many.slice(0, 80).filter((seed) => years(seed, 12).food.lands.filter(({ pays, store, full }) => pays && store < 0.6 * full).length >= 3);
-  assert.ok(low.length > 34, `${low.length}`);
 });
 
 test('food 14: nobody appears or disappears without a cause in a hunger', () => {

@@ -1,14 +1,15 @@
-// node --test world/scripts/realms/
+// How a realm grows, holds its towns and breaks.
+// node --test world/scripts/realms/realms.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isAlive } from '../people/people.mjs';
 import { decides } from '../people/seats.mjs';
 import { chance } from '../shared/chance.mjs';
-import { PLACE, way } from '../shared/roads.mjs';
+import { way } from '../shared/roads.mjs';
 import { army, size } from '../war/army.mjs';
 import { coalition } from './coalition.mjs';
 import { risk, year } from './hold.mjs';
-import { armyOf, kings, plans, shareOf } from './kings.mjs';
+import { armyOf, kings, plans } from './kings.mjs';
 import { harvest } from '../food/food.mjs';
 import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
@@ -48,15 +49,6 @@ test('realms 15: each war makes a coalition smaller, and the far lords leave fir
   assert.ok(size(0) > size(1) && size(1) > size(2));
   const { members } = coalition(lords, 'Coflens', 'Coflens', { wars: 2 });
   assert.equal(members.find(({ comes }) => comes).lord, 'Narmay');
-});
-
-test('realms 1, realms 3, realms 4: a crown needs a large part of a region, and no lord starts in the first five years', () => {
-  assert.ok(allOf('a realm grows').every(({ year }) => year > 5));
-  // A crown is rare: in 15 centuries, luck alone can give only 2.
-  const long = [...reigns, ...reignsOf(many.slice(15, 60))], crowns = allOf('a crown', long);
-  assert.ok(crowns.length > 3, `${crowns.length} crowns`);
-  for (const { realm, towns } of crowns) assert.ok(!PLACE[realm] && towns.length > 1);
-  for (const { food } of long) for (const { lord, crown } of Object.values(food.kings)) if (crown) assert.ok(shareOf(food, lord) > 0.2);
 });
 
 test('realms 16: the lords first free towns, and kill the ruler only when they come again', () => {

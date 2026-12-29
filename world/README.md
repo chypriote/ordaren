@@ -46,11 +46,11 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node world/scripts/all-tests.mjs              all tests, in about ten minutes
-node --test world/scripts/war/war.test.mjs    the tests of one subject
+node world/scripts/all-tests.mjs                all tests, in about 15 minutes on 4 processors
+node --test "world/scripts/war/*.test.mjs"      the tests of one subject
 ```
 
-`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them.
+`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. It runs one test file on each processor. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
