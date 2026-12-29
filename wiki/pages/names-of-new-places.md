@@ -97,17 +97,16 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 499 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 484 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
-120 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
+105 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
 | Betulve | 20.9° N, 27.3° W | betulla verde | green birch | 30,000 |
 | Biancogu | 34.1° N, 52.5° E | bianco guado | white ford | 30,000 |
-| Bifor | 31.7° N, 14.4° W | bianca forca | white fork | 30,000 |
 | Bivigra | 22.1° N, 39.6° W | bivio grasso | rich parting | 30,000 |
 | Bobalda | 5.8° S, 8.7° W | borgo Baldassero | hamlet of the founder Baldassero | 3,600 |
 | Bocar | 9.8° N, 15.6° W | borgo Carmosino | hamlet of the founder Carmosino | 30,000 |
@@ -117,15 +116,12 @@ The 499 new towns stand on the globe. Their names, first words and founding time
 | Bracese | 0.7° S, 22.8° E | brace secca | dry ember | 30,000 |
 | Bratorta | 18.4° S, 13.5° W | brace torta | crooked ember | 30,000 |
 | Cabar | 15.5° N, 21.6° W | cava barca | hollow ferry | 30,000 |
-| Cacost | 32.3° N, 27.9° W | campo Costantino | field of the founder Costantino | 3,600 |
 | Calamut | 25.6° S, 39.0° E | cala muta | silent cove | 30,000 |
 | Calazo | 7.6° S, 11.7° W | cala zoppa | lame cove | 30,000 |
 | Calfoce | 1.3° S, 15.6° E | calda foce | warm river mouth | 30,000 |
 | Caliet | 5.0° N, 8.1° E | cala lieta | glad cove | 3,600 |
 | Camal | 11.0° N, 31.8° E | campo Almira | field of the founder Almira | 30,000 |
 | Camarsi | 29.0° N, 40.2° W | campo Marsilia | field of the founder Marsilia | 3,600 |
-| Camle | 37.7° N, 23.7° E | campo Leandrio | field of the founder Leandrio | 30,000 |
-| Casdana | 33.5° N, 1.5° W | casa Danaella | house of the founder Danaella | 30,000 |
 | Caserma | 20.0° N, 38.4° E | casa Ermanaro | house of the founder Ermanaro | 30,000 |
 | Casla | 27.5° N, 45.6° E | casa Landolfo | house of the founder Landolfo | 30,000 |
 | Casmi | 31.7° N, 58.8° E | casa Miravella | house of the founder Miravella | 3,600 |
@@ -134,7 +130,6 @@ The 499 new towns stand on the globe. Their names, first words and founding time
 | Coeve | 1.4° N, 16.5° E | colle Everardo | hill of the founder Everardo | 30,000 |
 | Colbe | 6.7° S, 33.6° W | colle Benedora | hill of the founder Benedora | 30,000 |
 | Colgisa | 17.6° N, 5.7° E | colle Gisalta | hill of the founder Gisalta | 30,000 |
-| Corci | 37.1° N, 8.1° W | corvo cieco | blind crow | 3,600 |
 | Coteofi | 3.1° S, 21.3° W | colle Teofilo | hill of the founder Teofilo | 30,000 |
 | Dalun | 17.0° N, 28.5° W | danza lunga | long dance | 30,000 |
 | Fatar | 0.2° N, 17.1° W | fango tardo | late silt | 30,000 |
@@ -154,12 +149,10 @@ The 499 new towns stand on the globe. Their names, first words and founding time
 | Larsolco | 26.3° N, 55.2° E | largo solco | wide furrow | 30,000 |
 | Lefredo | 7.9° S, 0.9° E | letto freddo | cold bed | 3,600 |
 | Lenmole | 6.2° N, 26.1° E | legno molle | soft timber | 30,000 |
-| Leros | 23.6° N, 12.0° E | lepre rossa | red hare | 30,000 |
 | Lidoca | 6.7° S, 6.0° E | lido caldo | warm beach | 3,600 |
 | Luguado | 28.3° S, 54.9° E | lungo guado | long ford | 30,000 |
 | Lunasse | 8.6° N, 24.9° W | lungo assedio | long siege | 30,000 |
 | Mamel | 35.0° N, 48.3° E | magra melma | thin mud | 30,000 |
-| Melmaner | 38.6° N, 45.3° E | melma nera | black mud | 30,000 |
 | Mesalce | 18.2° N, 36.6° W | mezzo salice | half willow | 30,000 |
 | Mesper | 19.9° S, 8.7° E | messe persa | lost harvest | 30,000 |
 | Molgobo | 3.2° N, 18.3° W | molo gobbo | humped pier | 30,000 |
@@ -171,7 +164,6 @@ The 499 new towns stand on the globe. Their names, first words and founding time
 | Odelna | 19.1° N, 58.2° E | orto Odelina | garden of the founder Odelina | 30,000 |
 | Opere | 18.2° N, 5.7° W | orto Perenella | garden of the founder Perenella | 30,000 |
 | Orota | 27.8° N, 28.5° E | orto Otavena | garden of the founder Otavena | 3,600 |
-| Ortet | 32.0° N, 9.9° E | orto Ettore | garden of the founder Ettore | 30,000 |
 | Ovilma | 32.8° S, 45.0° E | ovile matto | mad fold | 3,600 |
 | Panudo | 12.1° S, 6.9° W | pantano nudo | bare marsh | 30,000 |
 | Parub | 9.2° N, 3.6° E | pane rubato | stolen bread | 3,600 |
@@ -185,43 +177,36 @@ The 499 new towns stand on the globe. Their names, first words and founding time
 | Praenri | 1.3° S, 31.5° E | prato Enrigo | meadow of the founder Enrigo | 30,000 |
 | Praersi | 37.7° N, 48.6° E | prato Ersilia | meadow of the founder Ersilia | 30,000 |
 | Pramadro | 26.6° N, 41.4° E | prato Amadoro | meadow of the founder Amadoro | 30,000 |
-| Prameli | 24.2° N, 5.1° E | prato Melisenda | meadow of the founder Melisenda | 3,600 |
 | Praza | 20.9° N, 44.7° E | prato Zanobia | meadow of the founder Zanobia | 30,000 |
 | Primogi | 4.7° N, 11.4° W | primo giunco | first rush | 3,600 |
 | Pritor | 24.4° S, 15.0° E | prima torre | first tower | 30,000 |
 | Produr | 12.8° N, 57.9° E | prova dura | hard trial | 30,000 |
-| Ranaro | 39.8° N, 41.1° E | rana rossa | red frog | 30,000 |
 | Ranpien | 15.8° N, 10.2° E | rana piena | full frog | 30,000 |
 | Resmut | 11.8° S, 3.6° W | resa muta | silent surrender | 30,000 |
 | Riccacen | 19.9° S, 4.5° E | ricca cenere | wealthy ash | 30,000 |
 | Rismato | 1.3° S, 33.6° W | riso matto | mad laughter | 30,000 |
-| Salpa | 38.0° N, 53.4° E | sale pagato | paid salt | 30,000 |
 | Santono | 27.8° N, 20.7° E | santo nodo | holy knot | 30,000 |
 | Seccogu | 29.3° N, 51.9° E | secco guado | dry ford | 30,000 |
 | Solcose | 31.0° S, 36.3° E | solco secco | dry furrow | 3,600 |
 | Songra | 29.0° N, 38.1° E | sonno grave | heavy sleep | 30,000 |
 | Sordato | 15.5° N, 30.9° E | sorda torre | deaf tower | 30,000 |
 | Sordaun | 38.6° N, 41.7° W | sorda unione | deaf joining | 3,600 |
-| Spoco | 36.8° N, 33.6° W | sposa contesa | disputed bride | 3,600 |
 | Tabrace | 38.9° N, 25.2° W | alta brace | high ember | 3,600 |
 | Tardopi | 32.6° N, 49.8° E | tardo pioppo | late poplar | 30,000 |
 | Tocla | 4.3° S, 48.3° W | torre Clarissa | tower of the founder Clarissa | 30,000 |
 | Toersi | 4.1° N, 15.6° W | torre Ersilia | tower of the founder Ersilia | 30,000 |
 | Tomar | 20.6° N, 45.3° W | torre Marcovino | tower of the founder Marcovino | 3,600 |
 | Topasca | 19.9° S, 25.5° E | orto Pasquale | garden of the founder Pasquale | 30,000 |
-| Toram | 26.3° N, 6.3° W | torre Amedaro | tower of the founder Amedaro | 30,000 |
 | Tormeli | 0.8° N, 6.9° E | torre Melisenda | tower of the founder Melisenda | 3,600 |
 | Torova | 33.5° N, 33.3° E | torre nuova | new tower | 30,000 |
 | Tortabar | 10.1° N, 24.9° E | torta barca | crooked ferry | 30,000 |
 | Tosim | 6.8° N, 16.2° E | torre Simonetta | tower of the founder Simonetta | 30,000 |
 | Tosol | 11.5° S, 6.3° E | torre Solenara | tower of the founder Solenara | 30,000 |
-| Tragobo | 26.3° N, 21.0° W | traghetto gobbo | humped crossing | 3,600 |
 | Unbona | 6.2° N, 35.4° E | unione buona | good joining | 30,000 |
 | Vecia | 16.4° N, 9.6° W | vecchia anatra | old duck | 30,000 |
 | Vileva | 19.1° N, 1.5° W | villa Evaristo | farm of the founder Evaristo | 30,000 |
 | Vilmate | 21.2° N, 17.1° W | villa Matelda | farm of the founder Matelda | 30,000 |
 | Viuli | 16.3° S, 30.9° E | villa Ulivero | farm of the founder Ulivero | 30,000 |
-| Volci | 36.8° N, 38.1° E | volpe cieca | blind fox | 30,000 |
 | Zoppamo | 18.1° S, 10.5° W | zoppa mola | lame millstone | 30,000 |
 | Zoppiet | 21.8° N, 51.9° E | zoppa pietra | lame stone | 30,000 |
 | Zordofo | 9.1° S, 18.9° E | sordo fuoco | deaf fire | 30,000 |
