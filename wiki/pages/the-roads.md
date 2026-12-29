@@ -62,7 +62,8 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 - Each order sets its own toll. With a low toll, more caravans come. With a high one, each caravan pays more.
 - Two orders on one road take caravans from each other, so both ask less. An order that has a road for itself asks more.
 - A clever leader knows better which toll brings the most coins, and an ambitious one wants it sooner. [Severast](severast.md) and Luctarond ask much, and Tessalorn asks little.
-- Most often, two knights fight a duel for a guard house. Only orders that hate each other send more people.
+- An order wins or loses one stretch of a road at a time: from one outpost or guard house to the next. A road without them has one stretch for about 200 km. A short stretch costs little to lose, so the orders often fight for it.
+- Most often, two knights fight a duel for a stretch. Only orders that hate each other send more people.
 
 **The contested guard house.** Sarshon and Pashon Shon meet at the west edge of the crevices, 61.9° W, 4.4° S. From there they are one road to Campouvre, 1,550 km. A guard house stands at the meeting, and its guards take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today.
 

@@ -6,7 +6,7 @@ import { kilometers } from '../../../names/regions.mjs';
 // with inns. A raft has the wind or a river.
 export const FOOT = 30, ARMY = 20, NEWS = 50, RAFT = 60;
 
-const { PLACES, ROADS } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { PLACES, ROADS };`)();
+export const { PLACES, ROADS, VILLAGES } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { PLACES, ROADS, VILLAGES };`)();
 export const PLACE = Object.fromEntries(PLACES.map((place) => [place.n, place]));
 
 // A boat or a small path is never straight.

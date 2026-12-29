@@ -18,7 +18,7 @@ import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, marchOf, plots, startOf, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
-import { betterToll, emptyPart, firstRoads, isBroken, money, together, tolls, tollsOf, traffic } from './tolls.mjs';
+import { betterToll, byLength, emptyPart, firstRoads, isBroken, money, together, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
 import { rule } from '../war/war.mjs';
 import { firstOrderState, orderStates } from './state.mjs';
@@ -110,12 +110,12 @@ const NEAR = 1000;
 const reach = (order, place) => Math.min(...order.posts.map((post) => km(post, place)));
 // Who holds the largest share of a road besides this order.
 const holderOf = (part, not) => Object.entries(part.holds).filter(([name]) => name !== not).sort((one, two) => two[1] - one[1])[0]?.[0];
-// One guard house at a time changes its order. The one where two roads meet is taken as a whole.
-const SLICE = 0.3;
+// One stretch at a time changes its order. The guard house where two roads meet is taken as a whole.
+const sliceOf = (part) => (part.house ? 1 : 1 / part.stretches);
 function move(part, from, to) {
-  const share = part.house ? 1 : Math.min(SLICE, from ? part.holds[from] : emptyPart(part));
+  const share = Math.min(sliceOf(part), from ? part.holds[from] : emptyPart(part));
   if (from) part.holds[from] -= share;
-  if (from && part.holds[from] < 0.05) delete part.holds[from];
+  if (from && part.holds[from] < sliceOf(part) / 2) delete part.holds[from];
   // A new order on a road asks what the others ask there.
   if (!part.holds[to]) part.tolls[to] = from ? part.tolls[from] ?? 1 : 1;
   part.holds[to] = (part.holds[to] ?? 0) + share;
@@ -124,17 +124,21 @@ const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.hou
 
 // A small fight at a guard house, or two knights decide. The orders do not call it a war.
 // Two knights are enough, unless the two orders hate each other. Then nobody trusts the end of a duel.
-const TOO_MUCH_HATE = 14, SMALL = 0.25, EMPTY = 0.1;
-// A road is worth a fight when one guard house brings such a part of what the order pays, and when the order does not hold most of it.
-const IS_WORTH_IT = 0.03, MOST_OF_IT = 0.7;
+const TOO_MUCH_HATE = 14, SMALL = 0.25;
+// A road is worth a fight when one stretch brings such a part of what the order pays, and when the order does not hold most of it.
+const IS_WORTH_IT = 0.01, MOST_OF_IT = 0.7;
+// After a fight for a road, an order rests so many years for each whole road that it fought for. A short stretch costs little to lose.
+const RESTS = 15;
+// Stretches are cheap, so a leader thinks of a road more often than of the other ways to coins.
+const EAGER = 3;
 // Rule: orders 3.
 function takeRoad(food, order, gives, luck) {
   const { roads } = food;
   const aims = roads.filter((part) => !part.king).map((part) => {
-    const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(gives.get(part.id) * SLICE / order.cost, IS_WORTH_IT);
+    const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(gives.get(part.id) * sliceOf(part) / order.cost, IS_WORTH_IT);
     if (goes < 0.01) return null;
     const worth = goes * Math.sqrt(gives.get(part.id));
-    const holds = emptyPart(part) > EMPTY ? null : holderOf(part, order.name);
+    const holds = emptyPart(part) > sliceOf(part) / 2 ? null : holderOf(part, order.name);
     if (!holds) return { part, holds, goes, wish: 1.5 * worth };
     const ratio = compare(side(food, order.name, { share: SMALL }), side(food, holds, { share: SMALL }));
     return { part, holds, goes, wish: worth * ratio ** 2 / (1 + ratio ** 2) * (0.5 + quarrel(food, order.name, holds) / 5) };
@@ -142,7 +146,7 @@ function takeRoad(food, order, gives, luck) {
   if (!aims.length) return null;
   const { part, holds, goes } = luck.pick(aims, ({ wish }) => wish);
   if (!luck.happens(goes)) return null;
-  const event = { what: 'an order takes a road', land: order.name, other: holds, brings: gives.get(part.id), ...about(part) };
+  const event = { what: 'an order takes a road', land: order.name, other: holds, brings: gives.get(part.id), rests: Math.max(1, Math.round(RESTS * sliceOf(part))), ...about(part) };
   if (!holds) {
     move(part, null, order.name);
     return { ...event, won: true, empty: true };
@@ -162,7 +166,7 @@ function takeRoad(food, order, gives, luck) {
 }
 
 // Two rich orders fight in the open. The winner takes most of the best road that it can reach, and all white stones of the main stronghold.
-const HATE_FOR_A_WAR = 5, REST = 8, A_LARGE_ORDER = 40, DARES_A_WAR = 0.8;
+const TAKES_IN_A_WAR = 0.6, HATE_FOR_A_WAR = 5, REST = 8, A_LARGE_ORDER = 40, DARES_A_WAR = 0.8;
 // Rule: orders 8.
 function openWar(food, order, gives, luck, tell) {
   const { roads, orders } = food;
@@ -178,7 +182,7 @@ function openWar(food, order, gives, luck, tell) {
   const [winner, loser] = won ? [order, enemy] : [enemy, order];
   const worth = (part) => gives.get(part.id) * part.holds[loser.name] * less(reach(winner, part.from), NEAR, 8);
   const [best] = roads.filter((part) => part.holds[loser.name]).sort((one, two) => worth(two) - worth(one));
-  if (best) for (let i = 0; i < 2 && best.holds[loser.name]; i++) move(best, loser.name, winner.name);
+  if (best) for (let i = 0; i < Math.ceil(TAKES_IN_A_WAR / sliceOf(best)) && best.holds[loser.name]; i++) move(best, loser.name, winner.name);
   winner.white += loser.white;
   loser.white = 0;
   for (const one of [order, enemy]) one.tired = food.year + REST;
@@ -244,7 +248,7 @@ function newWay(food, order, gives, luck) {
   if (!rival || !luck.happens(near(rival))) return null;
   order.coins -= Math.min(order.coins, NEW_WAY_COSTS);
   if (luck.happens(WAY_FAILS)) return { what: 'a new way', land: order.name, from: seat, to: rival.to, fails: true };
-  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, tolls: {}, one: undefined, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
+  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, stretches: byLength(km(seat, rival.to)), tolls: {}, one: undefined, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
   for (const what of ['grain', 'other']) rival[what] *= 0.6;
   // Who has a way of its own, hopes again, and does not ask to be taken in.
   order.asks = null;
@@ -388,7 +392,7 @@ function acts(food, order, gives, luck, tell) {
   if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.1 * wantsMore(leader) * (order.foot ? 2 : 1))) return;
   const calm = food.year < FIRST_CALM;
   const wishes = [
-    [calm ? 0 : courage / (order.poor ? 1 : 2), () => takeRoad(food, order, gives, luck)],
+    [calm ? 0 : EAGER * courage / (order.poor ? 1 : 2), () => takeRoad(food, order, gives, luck)],
     [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7) * (order.foot ? 3 : 1), () => takeTown(food, order, luck)],
     [order.poor || calm ? 0 : ambition * more(order.coins / order.cost, 1, 8) * more(order.foot, INFANTRY, 8), () => takeTown(food, order, luck, true)],
     [calm || order.coins < (order.poor ? 3000 : NEW_WAY_COSTS) ? 0 : order.poor ? cleverness / 3 : (ambition + cleverness) / 8, () => newWay(food, order, gives, luck)],
@@ -404,7 +408,7 @@ function acts(food, order, gives, luck, tell) {
     const next = luck.pick(wishes, ([wish]) => wish);
     const event = next[1]();
     if (event) {
-      order.tired = Math.max(order.tired, food.year + 5);
+      order.tired = Math.max(order.tired, food.year + (event.rests ?? 5));
       if (event !== true) tell({ who: leader.id, ...event });
       if (event.won === false) change(food.folk, leader, 'courage', -1, 'Lost a fight for the order');
       return;
