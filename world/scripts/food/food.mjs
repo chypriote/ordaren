@@ -116,7 +116,7 @@ function firstLands() {
 }
 
 const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name]) => [region, +bands.find((row) => row.name === name).fighters]));
-export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, memory: {}, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), arrives: 1, passes: 1 }; };
+export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, memory: {}, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), arrives: 1, passes: 1 }; };
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.
@@ -269,7 +269,7 @@ export function harvest(before, seed, wars = before.wars) {
   let missing = 0, needed = 0;
   const short = new Map(lands.map((land) => {
     const { rest, eats } = left.get(land);
-    const store = land.store * (1 - ROTS) + rest + land.buys / 2 * arrives * (food.closed && onWater(land.name) ? 0 : 1) * open(food, land.name) * carts(land, year);
+    const store = land.store * (1 - ROTS) + rest + land.buys / 2 * arrives * (food.closed && onWater(land.name) ? 0 : 1) * (land.toll > year ? 0.9 : 1) * open(food, land.name) * carts(land, year);
     if (land.region === 'Tranelle') [missing, needed] = [missing + Math.max(0, -store), needed + eats];
     land.store = Math.min(room(land), Math.max(0, store));
     return [land, Math.max(0, -store)];

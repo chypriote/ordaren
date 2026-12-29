@@ -17,6 +17,7 @@ const LOSES = {
   'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
   revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
   'a paid murder': (one) => (one.killed ? [one.before] : []),
+  'a trap at the peace meeting': (one) => (one.drinks ? [one.with] : []),
 };
 // Who killed somebody in each kind of event. The children of the dead do not forget it.
 const inAFight = (one) => (one.end === 'dies' ? [one.loser === one.who ? one.holds : one.who] : []);
@@ -28,6 +29,7 @@ const KILLS = {
   revenge: (one) => (one.end === 'kills' ? [one.who] : one.end === 'dies' ? [one.holds] : []),
   'a paid murder': (one) => (one.killed && one.known ? [one.who] : []),
   'a paid murder comes out': (one) => [one.who],
+  'a trap at the peace meeting': (one) => (one.drinks ? [one.who] : []),
 };
 const ofTheKiller = (one, { killed }) => killed(one.holds);
 const follows = (one, { person }) => person(one.before, 1);
@@ -224,6 +226,7 @@ const CAUSES = {
 
   'a murder comes out': (one, { last }) => last('a murder', one.land),
   'a peace at Selmarc': (one, { fought }) => fought(one.land, one.other),
+  'a trap at the peace meeting': (one, { fought }) => fought(one.land, one.other),
   'a company leaves': (one, { fought }) => fought(one.land, one.other),
   'a threat': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
   'a paid murder': (one, { against, killed }) => (one.of ? killed(one.before) : against(one.land, one.other)),

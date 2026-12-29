@@ -49,6 +49,33 @@ test('people 31: fighters without pay leave with a captain, and the roads have m
   assert.equal(told(companies, 'a company leaves', () => {}).length, 0);
 });
 
+test('people 41: with a great hate, the side with little loyalty lays a trap, and then rulers seldom meet', () => {
+  const hate = (loyalty) => (food) => {
+    war('Coflens', { loyalty: 9, cleverness: 9, ambition: 5 })(food);
+    set(food, 'Narmay', { loyalty, cleverness: 5, ambition: 9 });
+    food.feelings['Coflens and Narmay'] = 8;
+  };
+  const traps = told(peaces, 'a trap at the peace meeting', hate(1), [], 1000);
+  assert.ok(traps.length > 0 && traps.some(({ drinks }) => drinks) && traps.some(({ drinks }) => !drinks));
+  for (const { land, other, with: guest, drinks, food } of traps) {
+    assert.deepEqual([land, other], ['Narmay', 'Coflens']);
+    assert.equal(Boolean(food.folk.all[guest].dead), drinks);
+    assert.equal(food.wary, food.year + 50);
+  }
+  assert.ok(traps.length > 3 * told(peaces, 'a trap at the peace meeting', hate(9), [], 1000).length);
+  const meets = (wary) => told(peaces, 'a peace at Selmarc', (food) => { war('Coflens', { loyalty: 9, cleverness: 9 })(food); food.wary = wary; }, [], 1000).filter(({ comes }) => comes).length;
+  assert.ok(meets(0) > 2 * meets(99));
+});
+
+test('people 42: a company that wins can take the seat or a bridge', () => {
+  const lost = [{ what: 'a ransom', land: 'Coflens', other: 'Narmay' }];
+  const left = told(companies, 'a company leaves', (food) => set(food, 'Coflens', { loyalty: 2 }), lost, 2000);
+  const took = left.filter(({ end }) => end === 'the town'), bridge = left.filter(({ end }) => end === 'a bridge');
+  assert.ok(took.length > 0 && bridge.length > 0 && left.every(({ wins, end }) => wins || !end));
+  assert.ok(took.every(({ who, food }) => seatOfTown(food.folk, 'Coflens').holder === who));
+  assert.ok(bridge.every(({ food }) => landOf(food, 'Coflens').toll === food.year + 5));
+});
+
 test('people 32: about 1 of 4 finders hides a white stone, and the knights execute half of them', () => {
   const total = (food, what) => Object.values(food.orders.all).reduce((sum, one) => sum + one[what], 0);
   const before = yearWith(1, [], () => {}).food;

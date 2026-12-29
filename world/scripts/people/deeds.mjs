@@ -11,7 +11,7 @@ import { poverty } from '../war/prisoners.mjs';
 import { comesOut } from './court.mjs';
 import { homesApart, wrongs } from './heart.mjs';
 import { age, change, childrenOf, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
-import { dies, heirs, seatOfTown } from './seats.mjs';
+import { dies, flees, heirs, seatOfTown, sit, WEAK_YEARS } from './seats.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
@@ -29,6 +29,21 @@ const COURT = 'Selmarc', FAR_FROM_THE_COURT = 5000;
 const FRESH = 2, HATES = 5, TIRED_OF_IT = 3, CALLS = 0.15;
 // A peace takes most of an old quarrel away, and a meeting that fails adds to it. Like all feelings, both fade over the years.
 const PEACE = -4, FAILED = 1, RESTS = 3;
+// After a trap, rulers come only with fighters for two generations, and most meetings do not happen.
+const TRAP = 0.6, BETRAYED = 6, WARY_YEARS = 50, WARY = 0.3;
+// One side poisons the wine of the other. A clever guest does not drink.
+// Rule: people 41.
+function trap(food, traitor, guest, own, tell) {
+  const drinks = !own.happens(guest.one.cleverness / 20);
+  if (drinks) {
+    dies(food.folk, guest.one, 'murder');
+    wrongs(food.folk, traitor.one, guest.one);
+  }
+  feel(food, traitor.town, guest.town, BETRAYED);
+  food.wary = food.year + WARY_YEARS;
+  tell({ what: 'a trap at the peace meeting', land: traitor.town, other: guest.town, who: traitor.one.id, with: guest.one.id, drinks });
+}
+
 // Rule: people 30.
 export function peaces(food, luck, tell) {
   const host = seatOfTown(food.folk, COURT);
@@ -42,7 +57,13 @@ export function peaces(food, luck, tell) {
     const tired = more(food.year - war.since + 1, TIRED_OF_IT);
     if (!own.happens(CALLS * (first.one.loyalty + first.one.cleverness) / 10 * tired * more(hate, HATES) * less(km(first.town, COURT), FAR_FROM_THE_COURT))) continue;
     // Who comes to the court mostly wants an end. Only a great hate keeps a ruler at home, or stops the last point.
-    const comes = own.happens((6 + second.one.loyalty * 0.4) / 10 * less(hate, 14));
+    const comes = own.happens((6 + second.one.loyalty * 0.4) / 10 * less(hate, 14) * (food.year < food.wary ? WARY : 1));
+    // The one of the two with less loyalty can lay a trap.
+    const [traitor, guest] = [first, second].sort((a, b) => a.one.loyalty - b.one.loyalty);
+    if (comes && own.happens(TRAP * less(traitor.one.loyalty, 5) * more(traitor.one.ambition, 6) * more(hate, HATES))) {
+      trap(food, traitor, guest, own, tell);
+      continue;
+    }
     const signs = comes && own.happens((first.one.cleverness + second.one.cleverness) / 12 * less(hate, 14));
     feel(food, first.town, second.town, signs ? PEACE : FAILED);
     if (signs) for (const town of towns) { const land = landOf(food, town); land.tired = Math.max(land.tired, food.year + RESTS); }
@@ -54,6 +75,23 @@ const places = Object.fromEntries(firstDay('places').map((row) => [row.place, +r
 const LEAVES = 0.2, PART = [0.1, 0.3];
 // Hired fighters seldom go without their pay. In a fight, so many of them fall, and as many of the town. Winners take so much grain.
 const GO_IN_PEACE = 0.025, FALL = [0.1, 0.3], TAKEN = 0.15;
+// A company that wins can stay: its captain takes the seat, or it holds a bridge and takes a toll from the carts.
+const TAKES = 0.1, BRIDGE = 0.25, TOLL_YEARS = 5;
+// Rule: people 42.
+function after(food, land, captain, own) {
+  if (own.happens(TAKES * captain.ambition / 8)) {
+    const seat = seatOfTown(food.folk, land.name);
+    flees(food.folk, food.folk.all[seat.holder], seat);
+    sit(food.folk, seat, captain);
+    seat.weak = food.folk.year + WEAK_YEARS;
+    land.obeys = 3;
+    return 'the town';
+  }
+  if (!own.happens(BRIDGE)) return null;
+  land.toll = food.year + TOLL_YEARS;
+  return 'a bridge';
+}
+
 const lostBy = ({ what, land, other, who, won }) => {
   if (what === 'a ransom') return [land, other];
   if (what === 'attack') return won ? [land, who] : [who, land];
@@ -76,7 +114,8 @@ export function companies(food, luck, tell) {
     land.people -= fighters + dead;
     food.bandits[land.region] += many;
     if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
-    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many, dead, fights, wins });
+    const end = wins ? after(food, land, one, own) : null;
+    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many, dead, fights, wins, end });
   }
 }
 
