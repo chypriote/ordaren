@@ -240,6 +240,8 @@ Version 50 (2026-12-29): the inns stand on the roads again. Run `python3 v50.py`
 - Two cart roads without a name that only ran beside another road go away: east of Bilarga, and one of the two between Giuzadar and Bordod. Run `python3 globe/town_numbers.py` after it.
 - On dry ground, an inn stands only near a river or a lake. No inn stands on the pass and the lava of Brascalon, or on the first 640 km of Salcassen west of Soffisal.
 
+Version 51 (2026-12-29): smaller dots, a ring of one thin line round a great city, and the coats of 23 new cities (the `i` field in `data.js`).
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
