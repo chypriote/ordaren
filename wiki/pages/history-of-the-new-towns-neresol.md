@@ -9,47 +9,46 @@ aliases: ["History of the new towns of Neresol"]
 
 [Chapter 5: History](../chapters/05-history.md) · [Neresol](neresol-the-villages.md)
 
-These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe.
+These histories connect the towns to the land and to decided events. The town stories and assignments below are proposals.
 
-## 20,000 years ago: Southern lava rivers
+## 20,000 years ago: Farms beside the volcano roads
 
-The first families followed rivers across old lava. Dark soil beside the water gave them fields, while harder ground beyond stayed open. (proposal)
+Old lava and river water made farm land at the pass and on the southern approach. Families settled by this ground, and the routes later joined farms to the volcano crossings. (proposal)
 
-Abera; Bedrot; Bider; Biedrame; Bienabar; Bodon; Borbert; Brabru; Bradarsi; Bradordo; Dabra; Deldagal; Dervegia; Febrat; Fermoara; Fugle; Gabramo; Gabrima; Gadolfi; Gifal; Giroda; Gobbaga; Gomalc; Gorba; Gordadag; Gordest; Goros; Guadolar; Gusor; Liunione; Maddobi; Madrot; Margisor; Melis; Mezouz; Novono; Nudabe; Ordoi; Orgobo; Ribros; Rizoba; Scurbon; Uniquet; Vaggave; Verdebi; Zelvo; Zezemin; Zonodo.
+[Bandur](bandur.md); [Zommar](zommar.md); [Galzot](galzot.md); [Brabas](brabas.md); [Bangald](bangald.md); [Vannot](vannot.md); [Vorbort](vorbort.md).
 
-## 20,000 years ago: Small southern tributaries
+## 20,000 years ago: Southern rivers and fields
 
-A few small river valleys held enough water for a settlement but little room for fields. Families kept close to the stream and shared workable soil. (proposal)
+River banks and watered ground made farms possible in the southern valleys. Families settled where they could work soil close to water. (proposal)
 
-Dobbiofi; Dorga.
+[Fongiar](fongiar.md); [Gamner](gamner.md); [Dubraz](dubraz.md); [Valbien](valbien.md).
 
-## 20,000 years ago: Northern river valleys
+## 20,000 years ago: Eastern rivers, lakes and spring
 
-Families moved past the volcanoes and settled along northern rivers. Water joined separate patches of dark soil into a route between fields. (proposal)
+Rivers and long lakes held water through dry ground in the eastern valleys. At Gadolz, the only sweet spring made a settlement possible inside the salt basin. (proposal)
 
-Aldore; Anazor; Anlunga; Babrat; Benores; Besor; Bienan; Bienvado; Bizan; Bobal; Bofalm; Bogero; Boggama; Borbela; Bordagi; Bozava; Bradoba; Bradodib; Bradogis; Brimamel; Budar; Bulun; Dobar; Donber; Dordana; Dorluc; Dorregos; Dreggo; Forzoba; Frespan; Gagas; Gambogra; Gambul; Gamnovo; Gamot; Gannu; Gasadeof; Gasadom; Gasae; Giusaber; Giusci; Goerme; Gorgola; Laron; Mabue; Magrome; Molone; Molsola; Ogori; Ordonic; Remoas; Roddobi; Rospendo; Sansemi; Sedelu; Senera; Uldioli; Vazorda; Verdebor; Zanbozo; Zobbozal.
+[Girest](girest.md); [Ruvalda](ruvalda.md); [Mezzau](mezzau.md); [Bevvig](bevvig.md); [Bilarga](bilarga.md); [Grafolt](grafolt.md); [Quebar](quebar.md); [Gadolz](gadolz.md).
 
-## 20,000 years ago: Warm southern banks
+## 1,900 to 1,600 years ago: The volcano crossings carry grain
 
-River banks in the southern valleys offered water and workable ground. The first homes stayed near the stream because the rest was harder to farm. (proposal)
+Neresol became independent because armies could not carry food over the far-range passes and traders bought grain behind the volcanoes. Towns on the pass roads and at the volcano crossings served that grain route. (proposal)
 
-Bascur; Biangobu; Bibian; Bogagla; Bogos; Bordobe; Bordod; Borode; Bovin; Bozil; Brabedro; Bradoal; Brimne; Daran; Dedol; Dobiango; Domira; Donre; Dorrari; Dorzal; Drozega; Fienbi; Fresmol; Galdaga; Gamboe; Gargin; Garodo; Gibera; Gifieno; Giuzadar; Gordar; Gugal; Liedabe; Liscigre; Luboner; Maddogo; Melgiaro; Mestera; Nomole; Olibas; Unional; Viamro; Zalberzo; Zasmudo.
+[Bandur](bandur.md); [Zommar](zommar.md); [Bangald](bangald.md); [Vannot](vannot.md); [Vorbort](vorbort.md).
 
-## 3,600 years ago: The northern pass road
+## 1,900 to 1,600 years ago: River grain reaches the eastern valleys
 
-Zengalz splits at Dendiqui. Caravans wait here for safe weather before they choose a route over the volcanoes or north toward Mondorm. (proposal)
+The eastern river and lake towns could move farm produce between valleys as Neresol became independent. Their water and fields supported the grain trade that made the region less dependent on the west. (proposal)
 
-Dendiqui.
+[Fongiar](fongiar.md); [Gamner](gamner.md); [Girest](girest.md); [Ruvalda](ruvalda.md); [Mezzau](mezzau.md); [Bevvig](bevvig.md); [Bilarga](bilarga.md); [Dubraz](dubraz.md); [Grafolt](grafolt.md); [Quebar](quebar.md); [Valbien](valbien.md).
 
-## 3,600 years ago: Sosgo by the river
+## 1,900 to 1,600 years ago: Salt for grain
 
-Sosgo stands on a river. The bank gave farmers water and traders a route through the valley. (proposal)
+The sweet spring let Gadolz remain a settlement in a basin where the other water was salty. Salt from the basin could be exchanged for grain from the farm valleys during Neresol’s independence. (proposal)
 
-Sosgo.
+[Gadolz](gadolz.md).
 
-## 3,600 years ago: Warm river and lake ground
+## 120 years ago: Lava covers villages near the old flows
 
-These sites stood by water in warm southern valleys. Families could fish or farm without relying on one small field. (proposal)
+The great shaking moved the ground for days and lava covered many Neresol villages. People fled from the lava villages to the nearby farm cities, where some settled beyond the old walls. (proposal)
 
-Doluge; Giarze; Negavla; Nodros; Rizolo; Roregi.
-
+[Bandur](bandur.md); [Zommar](zommar.md); [Galzot](galzot.md); [Brabas](brabas.md).
