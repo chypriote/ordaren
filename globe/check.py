@@ -855,17 +855,6 @@ class Land:
         return [set(self.sail_group[a].tolist()) | set(self.still_group[b].tolist())
                 for a, b in zip(self.sails.query_ball_point(u, 10), self.stills.query_ball_point(u, 15))]
 
-    def defense(self, u, near):
-        """how much water closes the circle around this point: 0 for a straight river, about .5 in a bend, 1 on an island"""
-        if len(near) < 2:
-            return 0.
-        up = u / np.linalg.norm(u)
-        east = np.cross(up, (0., 0., 1.))
-        east /= np.linalg.norm(east)
-        d = self.moat.data[near] - u
-        a = np.sort(np.degrees(np.arctan2(d @ np.cross(up, east), d @ east)))
-        return max(0., (180 - np.diff(np.r_[a, a[0] + 360]).max()) / 180)
-
     def at_cells(self, y, x):
         return xyz(np.stack([(x + .5) * 360 / self.g.W - 180, 90 - (y + .5) * 180 / self.g.H], 1))
 
