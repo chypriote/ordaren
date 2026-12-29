@@ -1,5 +1,5 @@
-//! The harvest, mines and village rules of world/scripts/food. JavaScript gives all numbers
-//! one time. The rates of the world stay in the scripts of their subject.
+//! The harvest, mines and village rules of world/scripts/food. Rust only calculates. Each script gives its numbers one time,
+//! so no number of the world is here.
 //! The result must be the same to the last bit for the same seed. So do not change the order of a sum or a product,
 //! and do not use mul_add.
 
@@ -18,6 +18,46 @@ thread_local! {
 
 fn read<const N: usize>(from: usize) -> [f64; N] {
     BOARD.with(|board| std::array::from_fn(|i| board[from + i].get()))
+}
+
+// The places of the numbers on the board, the same as in world/scripts/food/rust.mjs.
+const HARVEST: usize = 100;
+const MINES: usize = 110;
+const VILLAGE: usize = 130;
+
+fn harvest_numbers() -> harvest::Numbers {
+    let [with, without, most_hands, war] = read(HARVEST);
+    harvest::Numbers {
+        with,
+        without,
+        most_hands,
+        war,
+    }
+}
+
+fn mines_numbers() -> mines::Numbers {
+    let [workers, sorenai, lives, prisoner_lives, finds, fewer_caught, more_sold, most_sold, harder, more_need] = read(MINES);
+    mines::Numbers {
+        workers,
+        sorenai,
+        lives,
+        prisoner_lives,
+        finds,
+        fewer_caught,
+        more_sold,
+        most_sold,
+        harder,
+        more_need,
+    }
+}
+
+fn village_numbers() -> village::Numbers {
+    let [days, until_harvest, eats] = read(VILLAGE);
+    village::Numbers {
+        days,
+        until_harvest,
+        eats,
+    }
 }
 
 fn write(from: usize, values: &[f64]) {
@@ -39,7 +79,7 @@ pub extern "C" fn board() -> *const f64 {
 /// Input: stones (0 to 1). Output: the soil factor.
 #[unsafe(no_mangle)]
 pub extern "C" fn soil(stones: f64) -> f64 {
-    harvest::soil(stones)
+    harvest::soil(stones, &harvest_numbers())
 }
 
 /// `grain({fields, stones, hands, war}, sky)`: what the fields give.
@@ -55,6 +95,7 @@ pub extern "C" fn grain(fields: f64, stones: f64, hands: f64, war: bool, sky: f6
             war,
         },
         sky,
+        &harvest_numbers(),
     )
 }
 
@@ -72,7 +113,7 @@ pub extern "C" fn dig() -> bool {
         sold,
         easy,
     };
-    let next = mines::dig(mines);
+    let next = mines::dig(mines, &mines_numbers());
     write(10, &[next.sorenai, next.prisoners, next.caught, next.sold, next.easy]);
     true
 }
@@ -82,13 +123,7 @@ pub extern "C" fn dig() -> bool {
 #[unsafe(no_mangle)]
 pub extern "C" fn stones() -> f64 {
     let [easy] = read::<1>(0);
-    let result = mines::stones(&mines::Mines {
-        sorenai: 0.0,
-        prisoners: 0.0,
-        caught: 0.0,
-        sold: 0.0,
-        easy,
-    });
+    let result = mines::stones(easy, &mines_numbers());
     write(20, &[result]);
     result
 }
@@ -98,13 +133,7 @@ pub extern "C" fn stones() -> f64 {
 #[unsafe(no_mangle)]
 pub extern "C" fn need() -> f64 {
     let [sorenai] = read::<1>(0);
-    let result = mines::need(&mines::Mines {
-        sorenai,
-        prisoners: 0.0,
-        caught: 0.0,
-        sold: 0.0,
-        easy: 1.0,
-    });
+    let result = mines::need(sorenai, &mines_numbers());
     write(21, &[result]);
     result
 }
@@ -114,7 +143,7 @@ pub extern "C" fn need() -> f64 {
 #[unsafe(no_mangle)]
 pub extern "C" fn reserve() -> f64 {
     let [days, people, fields] = read::<3>(0);
-    let result = village::reserve(days, people, fields);
+    let result = village::reserve(days, people, fields, &village_numbers());
     write(30, &[result]);
     result
 }

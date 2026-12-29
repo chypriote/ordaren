@@ -1,7 +1,7 @@
 // What a village of each kind has on the first day: people, fields and a store, in tons of grain.
 // The reserve rule is in world/rust/food, which the border rust.mjs loads.
 import { firstDay } from '../shared/lists.mjs';
-import { reserve } from './rust.mjs';
+import { villageRules } from './rust.mjs';
 
 // What a person eats in a day, in kg of grain: 280 kg in a year.
 export const FOOD = 0.7;
@@ -25,4 +25,6 @@ const farm = farmVillage('Tranelle');
 // The harvest of a hectare around the Mere, for a whole year.
 export const perHectare = (farm.people * EATS + +farm.grain_left_in_tons) / farm.fields_in_hectares;
 
-export { reserve };
+// A store right after a harvest. Who lives from fields eats a part of it until the next harvest, 200 days later. The rest is a reserve.
+// Fish and carts come all the time. "fields" is the part of the food that comes from fields.
+export const { reserve } = villageRules([DAYS, DAYS / 2, EATS]);

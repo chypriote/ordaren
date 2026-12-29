@@ -1,5 +1,5 @@
 // The border to world/rust/food, which holds the harvest, mines and village rules.
-// JavaScript gives all numbers one time. The rates of the world stay in the scripts of their subject.
+// Each script gives its numbers one time, so no number of the world is in Rust. They stay on the board.
 import { readFileSync } from 'node:fs';
 
 // A browser can load the file in another way here.
@@ -35,47 +35,46 @@ function read(place, length) {
   return Array.from(board.subarray(place, place + length));
 }
 
-// --- Harvest rules (world/scripts/food/harvest.mjs) ---
+// The places of the numbers on the board, the same as in world/rust/food/src/lib.rs. A call uses the places below 100.
+const HARVEST = 100, MINES = 110, VILLAGE = 130;
 
-// The part of a normal harvest that tired soil gives. "stones" is the part of its need that it gets.
-export function soil(stones) {
-  return getWasm().soil(stones);
+// numbers: with, without, most hands, war.
+export function harvestRules(numbers) {
+  write(numbers, HARVEST);
+  return {
+    soil: (stones) => getWasm().soil(stones),
+    grain: ({ fields, stones = 1, hands = 1, war = false }, sky) => getWasm().grain(fields, stones, hands, war ? 1 : 0, sky),
+  };
 }
 
-// hands: the people of today for each person of the first day. More people break new ground, but slowly.
-export function grain({ fields, stones = 1, hands = 1, war = false }, sky) {
-  return getWasm().grain(fields, stones, hands, war ? 1 : 0, sky);
+// numbers: workers, sorenai, lives, prisoner lives, finds, fewer caught, more sold, most sold, harder, more need.
+export function minesRules(numbers) {
+  write(numbers, MINES);
+  return {
+    dig(mines) {
+      write([mines.sorenai, mines.prisoners, mines.caught, mines.sold, mines.easy]);
+      getWasm().dig();
+      const [sorenai, prisoners, caught, sold, easy] = read(10, 5);
+      return { sorenai, prisoners, caught, sold, easy };
+    },
+    stones(mines) {
+      write([mines.easy]);
+      return getWasm().stones();
+    },
+    need(mines) {
+      write([mines.sorenai]);
+      return getWasm().need();
+    },
+  };
 }
 
-// --- Mines rules (world/scripts/food/mines.mjs) ---
-
-// One year later. Free miners take the empty places, so the number of workers stays the same.
-export function dig(mines) {
-  const w = getWasm();
-  write([mines.sorenai, mines.prisoners, mines.caught, mines.sold, mines.easy], 0);
-  w.dig();
-  const [sorenai, prisoners, caught, sold, easy] = read(10, 5);
-  return { sorenai, prisoners, caught, sold, easy };
-}
-
-export function stones(mines) {
-  const w = getWasm();
-  write([mines.easy], 0);
-  return w.stones();
-}
-
-// Only the Sorenai see the strong stones well. A strong stone does the work of several weak ones, so without them a field needs more.
-export function need(mines) {
-  const w = getWasm();
-  write([mines.sorenai], 0);
-  return w.need();
-}
-
-// --- Village rules (world/scripts/food/village.mjs) ---
-
-// A store right after a harvest. Who lives from fields eats a part of it until the next harvest, 200 days later. The rest is a reserve.
-export function reserve(days, people, fields = 1) {
-  const w = getWasm();
-  write([days, people, fields], 0);
-  return w.reserve();
+// numbers: days, days until the next harvest, eats.
+export function villageRules(numbers) {
+  write(numbers, VILLAGE);
+  return {
+    reserve(days, people, fields = 1) {
+      write([days, people, fields]);
+      return getWasm().reserve();
+    },
+  };
 }

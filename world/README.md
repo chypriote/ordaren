@@ -168,8 +168,8 @@ A larger rule of the people changes in `rust/people/`. A number of the rules cha
 | `people/seats.mjs` | `heirs`, `sit`, `flees`, `dies`, `seatOfTown`, `decides` |
 | `people/heart.mjs` | `homesApart`, `wrongs` |
 | `war/training.mjs` | `trainingOf`, `teacherOf` |
-| `food/harvest.mjs` | `weather`, `weathers` |
-| `food/mines.mjs` | `firstMines` |
+
+In `rust/food/`, Rust only calculates. A number of these rules changes in `harvest.mjs`, `mines.mjs` or `village.mjs`, which give their numbers to Rust.
 
 After a change in the source, build the compiled file and commit both. You need [rustup](https://rustup.rs), which reads the version of Rust from `rust-toolchain.toml`:
 

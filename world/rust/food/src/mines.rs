@@ -1,23 +1,17 @@
-//! The mines rules of world/scripts/food/mines.mjs.
+//! The mines rules of world/scripts/food/mines.mjs, which gives the numbers.
 
-// The people in the crevices: 5,000 Sorenai slaves, 2,300 free miners in 120 camps, and 700 war prisoners and criminals.
-const WORKERS: f64 = 8000.0;
-
-// Years that a Sorenai slave lives in the crevices, and a prisoner in the mines.
-const LIVES: f64 = 15.0;
-const PRISONER_LIVES: f64 = 10.0;
-
-// Colored stones that one worker finds in a year.
-const FINDS: f64 = 6.25;
-
-// Prisoners and criminals that go to slave caravans in a normal year.
-const MORE_SOLD: f64 = 1.09;
-
-// The miners go deeper, and the easy stones become less.
-const HARDER: f64 = 1.0 - 0.005;
-
-// The lords do not sell more and more people for ever.
-const MOST_SOLD: f64 = 4.0 * 70.0;
+pub struct Numbers {
+    pub workers: f64,
+    pub sorenai: f64,
+    pub lives: f64,
+    pub prisoner_lives: f64,
+    pub finds: f64,
+    pub fewer_caught: f64,
+    pub more_sold: f64,
+    pub most_sold: f64,
+    pub harder: f64,
+    pub more_need: f64,
+}
 
 pub struct Mines {
     pub sorenai: f64,
@@ -29,21 +23,21 @@ pub struct Mines {
 
 /// One year later. Free miners take the empty places, so the number of workers stays the same.
 /// Rule: food 3.
-pub fn dig(mines: Mines) -> Mines {
+pub fn dig(mines: Mines, n: &Numbers) -> Mines {
     Mines {
-        sorenai: mines.sorenai * (1.0 - 1.0 / LIVES) + mines.caught,
-        prisoners: mines.prisoners * (1.0 - 1.0 / PRISONER_LIVES) + mines.sold,
-        caught: mines.caught * (1.0 - 0.03),
-        sold: (mines.sold * MORE_SOLD).min(MOST_SOLD),
-        easy: mines.easy * HARDER,
+        sorenai: mines.sorenai * (1.0 - 1.0 / n.lives) + mines.caught,
+        prisoners: mines.prisoners * (1.0 - 1.0 / n.prisoner_lives) + mines.sold,
+        caught: mines.caught * n.fewer_caught,
+        sold: (mines.sold * n.more_sold).min(n.most_sold),
+        easy: mines.easy * n.harder,
     }
 }
 
-pub fn stones(mines: &Mines) -> f64 {
-    WORKERS * FINDS * mines.easy
+pub fn stones(easy: f64, n: &Numbers) -> f64 {
+    n.workers * n.finds * easy
 }
 
 /// Only the Sorenai see the strong stones well. A strong stone does the work of several weak ones, so without them a field needs more.
-pub fn need(mines: &Mines) -> f64 {
-    1.0 + 0.70 * (1.0 - mines.sorenai / 5000.0).max(0.0)
+pub fn need(sorenai: f64, n: &Numbers) -> f64 {
+    1.0 + n.more_need * (1.0 - sorenai / n.sorenai).max(0.0)
 }
