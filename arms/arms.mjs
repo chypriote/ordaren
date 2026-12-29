@@ -9,6 +9,7 @@
 //
 // A spec is one coat or a list of coats. See README.md.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { dirname, basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -175,6 +176,25 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
     `<path d="${SHIELD}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
 }
 
+
+// Raster formats go through an external SVG converter when one is
+// installed; the generator itself stays dependency-free. The grain
+// filter needs a converter that draws it: Inkscape does, rsvg does not.
+function convert(svg, file, format, size) {
+  const [w, h] = size.split('x');
+  const tries = [
+    ['inkscape', ['--pipe', `--export-type=${format === 'jpg' ? 'png' : format}`,
+      `--export-filename=${file}`, `-w=${w}`, `-h=${h}`]],
+    ['rsvg-convert', ['-w', w, '-h', h, '-o', file]],
+    ['magick', ['svg:-', '-resize', size, file]],
+  ];
+  for (const [cmd, argv] of tries) {
+    const r = spawnSync(cmd, argv, { input: svg });
+    if (!r.error && r.status === 0) return true;
+  }
+  return false;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const specPath = args.find(a => !a.startsWith('--'));
@@ -182,14 +202,26 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const grain = !args.includes('--no-grain');
   const paper = !args.includes('--transparent');
   if (!specPath) {
-    console.error('usage: node arms/arms.mjs SPEC.json [--out DIR] [--no-grain] [--transparent]');
+    console.error('usage: node arms/arms.mjs SPEC.json [--out DIR] [--format svg|png|webp|jpg] [--size 350x440] [--no-grain] [--transparent]');
     process.exit(1);
   }
+  const format = args.includes('--format') ? args[args.indexOf('--format') + 1] : 'svg';
+  if (!['svg', 'png', 'webp', 'jpg'].includes(format)) {
+    console.error(`unknown format ${format}; use svg, png, webp or jpg`);
+    process.exit(1);
+  }
+  const size = args.includes('--size') ? args[args.indexOf('--size') + 1] : '350x440';
   const specs = JSON.parse(readFileSync(specPath, 'utf8'));
   mkdirSync(out, { recursive: true });
   for (const spec of Array.isArray(specs) ? specs : [specs]) {
-    const file = join(out, `${spec.name}-arms.svg`);
-    writeFileSync(file, armsSvg(spec, dirname(resolve(specPath)), { grain, paper }));
+    const svg = armsSvg(spec, dirname(resolve(specPath)), { grain, paper });
+    const file = join(out, `${spec.name}-arms.${format}`);
+    if (format === 'svg') {
+      writeFileSync(file, svg);
+    } else if (!convert(svg, file, format, size)) {
+      console.error('no SVG converter found; install rsvg-convert, inkscape or ImageMagick, or use --format svg');
+      process.exit(1);
+    }
     console.log(`${spec.name}: ${file}`);
   }
 }

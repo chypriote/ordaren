@@ -13,11 +13,14 @@ node arms/arms.mjs arms/specs/orders.json --out /tmp/arms
 node arms/arms.mjs arms/specs/examples.json --out /tmp/arms
 ```
 
-Each coat comes out as `<name>-arms.svg`, 700x880. The coats in the
-wiki are 350x440 WebP; convert the SVG at that size with a tool that
-draws the grain filter, such as a browser or Inkscape.
-`--no-grain` gives flat colors, `--transparent` leaves the outside of
-the shield clear instead of paper.
+Each coat comes out as `<name>-arms.svg`. `--format png`, `webp` or
+`jpg` gives a picture instead, at `--size 350x440` by default, the
+wiki size. Raster formats go through an external SVG converter when
+one is installed (Inkscape, rsvg-convert, ImageMagick); the generator
+itself needs nothing. The grain filter needs a converter that draws
+it: Inkscape does, rsvg does not. `--no-grain` gives flat colors,
+`--transparent` leaves the outside of the shield clear instead of
+paper.
 
 ## The spec
 
