@@ -28,10 +28,10 @@ Two coats can have the same colors or the same pattern, most of all when the own
 
 | Mark | Who has it | Line for the prompt |
 | --- | --- | --- |
-| Broken bar | An old city of [Estevarre](ruins-of-estevarre.md), in [Varagne](varagne-the-cities.md) | `Along the whole top edge, a sand bar with a broken gap in the middle.` |
-| Corner square | A town of the coast. It has the color of its protector | `In the top left corner, one plain [color] square, a quarter of the width.` |
+| Broken bar ![Broken bar](../pictures/19-sources-files-and-pictures/heraldry/mark-broken-bar.png) | An old city of [Estevarre](ruins-of-estevarre.md), in [Varagne](varagne-the-cities.md) | `Along the whole top edge, a sand bar with a broken gap in the middle.` |
+| Corner square ![Corner square](../pictures/19-sources-files-and-pictures/heraldry/mark-corner-square.png) | A town of the coast. It has the color of its protector | `In the top left corner, one plain [color] square, a quarter of the width.` |
 | Two coats side by side | A family after a wedding with another noble family. Cities and towns seldom have it. [Campouvre](campouvre.md) has it because a king built the city larger | `The shield is divided down the middle. Left half: [the first coat]. Right half: [the second coat].` |
-| Border | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
+| Border ![Border](../pictures/19-sources-files-and-pictures/heraldry/mark-border.png) | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 
 A company of [Mirova](mirova.md) has a banner and no shield. All others have no mark.
@@ -44,16 +44,59 @@ A company of [Mirova](mirova.md) has a banner and no shield. All others have no 
 - **Do not use** a lily, a crown, a crescent moon, a star with six rays, a horseshoe, a gear wheel, an anchor, or parts of the human body.
 - **The name of a place** can give an idea for the sign, but it does not decide the sign.
 
-These signs are free for new coats of arms:
+These signs are free for new coats of arms. The drawings are white on dark blue only to show the shapes.
 
-| Kind | Signs |
-| --- | --- |
-| War | sword, two crossed swords, two crossed axes, lance, steel fist, helmet, horn |
-| Buildings and power | tower, gate with a bar, bridge, wall, key, chain, ring, two joined rings |
-| Land and water | mountain, volcano, cave, two rivers that meet, high wave, drop, flame, black glass, magical stone |
-| Sky | rising sun, dark noon, star with four rays, lightning |
-| Plants | [Orzina](orzina.md), ear of grain, tree, leaf, curled leaf, branch, ring of thorns, mushroom |
-| Work, only for cities and companies | hammer, anvil, hook, bell, book |
+### War
+
+| Sword | Two crossed swords | Two crossed axes | Lance | Steel fist | Helmet |
+| --- | --- | --- | --- | --- | --- |
+| ![Sword](../pictures/19-sources-files-and-pictures/heraldry/sword.png) | ![Two crossed swords](../pictures/19-sources-files-and-pictures/heraldry/two-crossed-swords.png) | ![Two crossed axes](../pictures/19-sources-files-and-pictures/heraldry/two-crossed-axes.png) | ![Lance](../pictures/19-sources-files-and-pictures/heraldry/lance.png) | ![Steel fist](../pictures/19-sources-files-and-pictures/heraldry/steel-fist.png) | ![Helmet](../pictures/19-sources-files-and-pictures/heraldry/helmet.png) |
+| **Horn** |  |  |  |  |  |
+| ![Horn](../pictures/19-sources-files-and-pictures/heraldry/horn.png) |  |  |  |  |  |
+
+### Buildings and power
+
+| Tower | Gate with a bar | Bridge | Wall | Key | Chain |
+| --- | --- | --- | --- | --- | --- |
+| ![Tower](../pictures/19-sources-files-and-pictures/heraldry/tower.png) | ![Gate with a bar](../pictures/19-sources-files-and-pictures/heraldry/gate-with-a-bar.png) | ![Bridge](../pictures/19-sources-files-and-pictures/heraldry/bridge.png) | ![Wall](../pictures/19-sources-files-and-pictures/heraldry/wall.png) | ![Key](../pictures/19-sources-files-and-pictures/heraldry/key.png) | ![Chain](../pictures/19-sources-files-and-pictures/heraldry/chain.png) |
+| **Ring** | **Two joined rings** |  |  |  |  |
+| ![Ring](../pictures/19-sources-files-and-pictures/heraldry/ring.png) | ![Two joined rings](../pictures/19-sources-files-and-pictures/heraldry/two-joined-rings.png) |  |  |  |  |
+
+### Land and water
+
+| Mountain | Volcano | Cave | Two rivers that meet | High wave | Drop |
+| --- | --- | --- | --- | --- | --- |
+| ![Mountain](../pictures/19-sources-files-and-pictures/heraldry/mountain.png) | ![Volcano](../pictures/19-sources-files-and-pictures/heraldry/volcano.png) | ![Cave](../pictures/19-sources-files-and-pictures/heraldry/cave.png) | ![Two rivers that meet](../pictures/19-sources-files-and-pictures/heraldry/two-rivers-that-meet.png) | ![High wave](../pictures/19-sources-files-and-pictures/heraldry/high-wave.png) | ![Drop](../pictures/19-sources-files-and-pictures/heraldry/drop.png) |
+| **Flame** | **Black glass** | **Magical stone** |  |  |  |
+| ![Flame](../pictures/19-sources-files-and-pictures/heraldry/flame.png) | ![Black glass](../pictures/19-sources-files-and-pictures/heraldry/black-glass.png) | ![Magical stone](../pictures/19-sources-files-and-pictures/heraldry/magical-stone.png) |  |  |  |
+
+### Sky
+
+| Rising sun | Dark noon | Star with four rays | Lightning |  |  |
+| --- | --- | --- | --- | --- | --- |
+| ![Rising sun](../pictures/19-sources-files-and-pictures/heraldry/rising-sun.png) | ![Dark noon](../pictures/19-sources-files-and-pictures/heraldry/dark-noon.png) | ![Star with four rays](../pictures/19-sources-files-and-pictures/heraldry/star-with-four-rays.png) | ![Lightning](../pictures/19-sources-files-and-pictures/heraldry/lightning.png) |  |  |
+
+### Plants
+
+| Orzina | Ear of grain | Tree | Leaf | Curled leaf | Branch |
+| --- | --- | --- | --- | --- | --- |
+| ![Orzina](../pictures/19-sources-files-and-pictures/heraldry/orzina.png) | ![Ear of grain](../pictures/19-sources-files-and-pictures/heraldry/ear-of-grain.png) | ![Tree](../pictures/19-sources-files-and-pictures/heraldry/tree.png) | ![Leaf](../pictures/19-sources-files-and-pictures/heraldry/leaf.png) | ![Curled leaf](../pictures/19-sources-files-and-pictures/heraldry/curled-leaf.png) | ![Branch](../pictures/19-sources-files-and-pictures/heraldry/branch.png) |
+| **Ring of thorns** | **Mushroom** |  |  |  |  |
+| ![Ring of thorns](../pictures/19-sources-files-and-pictures/heraldry/ring-of-thorns.png) | ![Mushroom](../pictures/19-sources-files-and-pictures/heraldry/mushroom.png) |  |  |  |  |
+
+### Work, only for cities and companies
+
+| Hammer | Anvil | Hook | Bell | Book |  |
+| --- | --- | --- | --- | --- | --- |
+| ![Hammer](../pictures/19-sources-files-and-pictures/heraldry/hammer.png) | ![Anvil](../pictures/19-sources-files-and-pictures/heraldry/anvil.png) | ![Hook](../pictures/19-sources-files-and-pictures/heraldry/hook.png) | ![Bell](../pictures/19-sources-files-and-pictures/heraldry/bell.png) | ![Book](../pictures/19-sources-files-and-pictures/heraldry/book.png) |  |
+
+### The giant
+
+| Four bands | Slanted bands | Low giant | Giant and second moon |
+| --- | --- | --- | --- |
+| ![Four bands](../pictures/19-sources-files-and-pictures/heraldry/giant-four-bands.png) | ![Slanted bands](../pictures/19-sources-files-and-pictures/heraldry/giant-slanted-bands.png) | ![Low giant](../pictures/19-sources-files-and-pictures/heraldry/giant-low.png) | ![Giant and second moon](../pictures/19-sources-files-and-pictures/heraldry/giant-and-second-moon.png) |
+
+The drawings of the tower and of the two joined rings come from [game-icons.net](https://game-icons.net) (CC BY 3.0).
 
 ## Animals
 
@@ -67,6 +110,12 @@ No animal of Earth and no huge beast. Only the animals in this table have a sign
 | High range | [Altavel](altavel.md), [Valangor](valangor.md) |
 | Volcanoes | head of the [Caldorso](caldorso.md), foot of the [Pedrasso](pedrasso.md) |
 
+| Morvena | Lunomb | Morvalba | Sparvin | Bruerba |
+| --- | --- | --- | --- | --- |
+| ![Morvena](../pictures/19-sources-files-and-pictures/heraldry/morvena.png) | ![Lunomb](../pictures/19-sources-files-and-pictures/heraldry/lunomb.png) | ![Morvalba](../pictures/19-sources-files-and-pictures/heraldry/morvalba.png) | ![Sparvin](../pictures/19-sources-files-and-pictures/heraldry/sparvin.png) | ![Bruerba](../pictures/19-sources-files-and-pictures/heraldry/bruerba.png) |
+| **Rompasso skull** | **Altavel** | **Valangor** | **Caldorso head** | **Pedrasso foot** |
+| ![Rompasso skull](../pictures/19-sources-files-and-pictures/heraldry/rompasso-skull.png) | ![Altavel](../pictures/19-sources-files-and-pictures/heraldry/altavel.png) | ![Valangor](../pictures/19-sources-files-and-pictures/heraldry/valangor.png) | ![Caldorso head](../pictures/19-sources-files-and-pictures/heraldry/caldorso-head.png) | ![Pedrasso foot](../pictures/19-sources-files-and-pictures/heraldry/pedrasso-foot.png) |
+
 ## The design
 
 1. **Ask what the owner holds.** It can be a pass, a spring, a river or good soil. The page of the place gives the answer. The sign shows it as power over something.
@@ -75,12 +124,18 @@ No animal of Earth and no huge beast. Only the animals in this table have a sign
 
 ## The prompt
 
-Attach [this picture](../pictures/19-sources-files-and-pictures/arms-style.png) for the style. Then fill in the square brackets.
+Attach two pictures, in this order:
+
+1. The drawing of the sign, from the tables above. It gives the shape.
+2. [The coat of Ruvalda](../pictures/08-all-places/ruvalda.webp). It gives only the style.
+
+Then fill in the square brackets.
 
 ```
-Coat of arms in exactly the style of the attached picture: colored pencil and gouache on off-white paper, thin dark outline, flat colors with visible grain. One shield from the front, with a straight top and a pointed bottom. The whole outline is visible.
+The first attached picture is a drawing of a sign. Copy the shape of the sign exactly, but not its colors. The second attached picture gives only the style: colored pencil and gouache on off-white paper, a thin dark outline around each shape, flat colors with visible grain. Do not copy anything that it shows.
+One shield from the front, with a straight top and a pointed bottom. The whole outline is visible.
 Field: [main color], [plain, or with one pattern].
-In the middle, very large: [the sign], as one solid, simple shape in [color].
+In the middle, very large: [the sign], in [color].
 [A second, small sign and its place, or nothing.]
 [The line of the mark, or: No square in the corner and no bar along the top edge.]
 Only these colors: [two, three at most].
