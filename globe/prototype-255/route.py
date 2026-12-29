@@ -14,13 +14,15 @@ PL=P('PLACES')
 md=Path('/mnt/project-files/tiers/places.md').read_text()
 old={l.split('|')[1].strip() for part in md.split('\n## ')[1:] if part.startswith(('Great city','City')) for l in part.split('\n') if l.startswith('| ')}
 cities={p['n']:(p['x'],p['y']) for p in PL if p['n'] in old or p['k'] in('City','Great city')}
-BOX=tuple(map(float,sys.argv[3:7])) if len(sys.argv)>6 else (78,122,3,32)   # west, east, south, north
+BOX=tuple(map(float,sys.argv[3:7])) if len(sys.argv)>6 else (-180,180,-42,42)   # west, east, south, north; by default the whole band of land
 OUT=sys.argv[7] if len(sys.argv)>7 else 'route.jpg'
-REACH=float(sys.argv[8]) if len(sys.argv)>8 else c.REACH
+REACH=float(sys.argv[8]) if len(sys.argv)>8 else 3000
 inbox=lambda q:BOX[0]<q[0]<BOX[1] and BOX[2]<q[1]<BOX[3]
-keeps={p['n']:(p['x'],p['y']) for p in PL if p['t'] in('fort','knight') and p['n'] not in cities}   # places of the knights are stops too
+towns0={l.split('|')[1].strip() for part in md.split('\n## ')[1:] if part.startswith('Town') for l in part.split('\n') if l.startswith('| ')}
+keeps={p['n']:(p['x'],p['y']) for p in PL if (p['t'] in('fort','knight') or p['n'] in towns0 or p['k']=='Town') and p['n'] not in cities}   # places of the knights are stops too
 BAD=c.WATER+c.DANGER+[c.LAND['mud flats'],c.LAND['ice']]
-def line(a,b,n):return np.array([[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n] for i in range(n+1)])
+def wrap(d):return (d+180)%360-180
+def line(a,b,n):return np.array([[a[0]+wrap(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n] for i in range(n+1)])
 def makes_sense(a,b):
     A,B=cities[a],cities[b];D=c.km(A,B)
     if D>REACH:return False
@@ -33,12 +35,30 @@ pairs=sorted((c.km(cities[a],cities[b]),a,b) for i,a in enumerate(names) for b i
 # The roads are all drawn on one net of 10 km cells, so roads that join share the same cells.
 # Villages of today do not pull a road. Rivers pull a little more than in check.py, and a road that stands pulls too.
 G.fed=c.xyz([G.at(n) for n in cities])
-mid=((BOX[0]+BOX[1])/2,(BOX[2]+BOX[3])/2)
-net,cell,points=G.region(mid,c.km(mid,(BOX[1],BOX[3]))+300)
+W,H=G.W,G.H
+y0,y1=int((90-42)*H/180),int((90+42)*H/180);NY=y1-y0
+I=np.arange(NY*W).reshape(NY,W)
+def cell(q):return int(I[min(max(int((90-q[1])*H/180)-y0,0),NY-1),int((q[0]+180)*W/360)%W])
+def points(k):
+    y,x=np.divmod(np.arange(NY*W)[k],W)
+    return np.stack([(x+.5)*360/W-180,90-(y+y0+.5)*180/H],1)
+def netbuild():
+    u=c.xyz(points(slice(None)))
+    cost=c.HARD[G.land[y0:y1]].ravel()*np.interp(c.nearest(u,G.fed,60.),[15,45],[.55,1])*np.interp(c.nearest(u,G.rivers,60.),[12,40],[.7,1])
+    # in the crevices, carts go only on the ways that are there today. No road of today counts anywhere else
+    today=np.concatenate([c.xyz(c.dense(r['p'])[0]) for r in P('ROADS') if r['k']=='r'])
+    cost=np.where((G.land[y0:y1].ravel()==c.LAND['crevices'])&(c.nearest(u,today,20.)>=12),cost*6,cost)
+    h=G.h[y0:y1].ravel();wide=np.cos(np.radians(90-(np.arange(y0,y1)+.5)*180/H))
+    src,dst,val=[],[],[]
+    for i,j in [(i,j) for i in range(-2,3) for j in range(-2,3) if math.gcd(i,j)==1]:
+        rows=I[max(0,-i):NY-max(0,i)]
+        l=c.DEG*np.hypot(i*180/H,j*360/W*np.repeat(wide[max(0,-i):NY-max(0,i)],W))
+        a=rows.ravel();b=np.roll(I,-j,1)[max(0,i):NY-max(0,-i)].ravel()
+        src.append(a);dst.append(b);val.append(l*(cost[a]+cost[b])/2+np.abs(h[a]-h[b])/12)
+    return c.csr_matrix((np.concatenate(val),(np.concatenate(src),np.concatenate(dst))),shape=(NY*W,)*2)
+net=netbuild()
 u=c.xyz(points(slice(None)))
 f=np.interp(c.nearest(u,G.rivers,60.),[12,40],[.55,1])/np.interp(c.nearest(u,G.rivers,60.),[12,40],[.7,1])
-today=np.concatenate([c.xyz(c.dense(r['p'])[0]) for r in P('ROADS') if r['k']=='r'])
-f=f*np.where(c.nearest(u,today,20.)<12,.75,1)   # and the roads of today pull: they were checked one by one
 net=net.tocoo();net.data=net.data*(f[net.row]+f[net.col])/2;net=net.tocsr()
 pos={}
 def at(i):
@@ -81,7 +101,7 @@ def build(vias):
     for _,j in edges:at(j)
     # where two lines cross between cells, make a crossroad
     def cross(p,q,r,t):
-        d1,d2=q-p,t-r;den=d1[0]*d2[1]-d1[1]*d2[0]
+        q,r,t=[p+[wrap((z-p)[0]),(z-p)[1]] for z in(q,r,t)];d1,d2=q-p,t-r;den=d1[0]*d2[1]-d1[1]*d2[0]
         if not den:return None
         s=((r-p)[0]*d2[1]-(r-p)[1]*d2[0])/den;v=((r-p)[0]*d1[1]-(r-p)[1]*d1[0])/den
         return p+s*d1 if 0<s<1 and 0<v<1 else None
@@ -89,21 +109,21 @@ def build(vias):
     todo=True
     while todo:
         todo=False;E=list(edges)
-        for n,m in cKDTree([(pos[a]+pos[b])/2 for a,b in E]).query_pairs(.6):
+        for n,m in cKDTree([(pos[a]+pos[b])/2 for a,b in E]).query_pairs(.45):
             (a,b),(a2,b2)=E[n],E[m]
-            if len({a,b,a2,b2})<4:continue
+            if len({a,b,a2,b2})<4 or E[n] not in edges or E[m] not in edges:continue
             x=cross(pos[a],pos[b],pos[a2],pos[b2])
             if x is None:continue
             pos[new]=x
             for i,j in((a,b),(a2,b2)):
                 edges.discard((i,j));edges|={(i,new),(j,new)}
-            new+=1;todo=True;break
+            new+=1;todo=True
     ids=sorted(pos);index={v:n for n,v in enumerate(ids)}
     nb={i:set() for i in ids}
     for i,j in edges:nb[i].add(j);nb[j].add(i)
     cityat={int(cell(q)):n for n,q in list(cities.items())+list(keeps.items())}
     for _ in range(3):   # smooth, and keep cities and crossroads where they are
-        pos.update({i:(sum(pos[j] for j in nb[i])+2*pos[i])/4 for i in ids if len(nb[i])==2 and i not in cityat})
+        pos.update({i:pos[i]+sum(np.array([wrap(pos[j][0]-pos[i][0]),pos[j][1]-pos[i][1]]) for j in nb[i])/4 for i in ids if len(nb[i])==2 and i not in cityat})
     x,y=np.array([(index[i],index[j]) for i,j in edges]).T;w=[c.km(pos[ids[i]],pos[ids[j]]) for i,j in zip(x,y)]
     graph=c.csr_matrix((w+w,(np.r_[x,y],np.r_[y,x])),shape=(len(ids),)*2)
     trade=[cities[n] for n in names]
@@ -154,7 +174,7 @@ vias=[]
 for i,p in enumerate(towns):
     for q in towns[i+1:]:
         if c.km(p,q)<LO and any(c.km(p,k)<LO and c.km(q,k)<LO for k in forks):
-            mid=((p[0]+q[0])/2,(p[1]+q[1])/2)
+            mid=(p[0]+wrap(q[0]-p[0])/2,(p[1]+q[1])/2)
             near=[(mid[0]+x/c.DEG,mid[1]+y/c.DEG) for x in range(-40,41,10) for y in range(-40,41,10)]
             look=L.look(near,others=[cities[n] for n in names]);ok=[n for n,l in enumerate(G.ground(np.array(near))) if l not in BAD]
             M=near[max(ok,key=lambda n:look[n]['score_10'])]
@@ -185,42 +205,42 @@ for _,r,q,t,inside in sorted(crevice,key=lambda x:-x[0]):
             houses.append(tuple(map(float,q[near[wet[near].argmin()]])))
     print(r['n'] or 'road',r['a'],'-',r['b'],'crevices',round(last-first),'km,',len(houses)-n0,'new guard houses')
 # picture
-S=2048/45;W,H=int((BOX[1]-BOX[0])*S),int((BOX[3]-BOX[2])*S)
-im=Image.new('RGB',(W,H))
+S=32;top=38
+im=Image.new('RGB',(360*S,2*top*S))
 for tx in range(8):
     for ty in range(4):
-        lon,lat=-180+45*tx,90-45*ty
-        if lon<BOX[1] and lon+45>BOX[0] and lat>BOX[2] and lat-45<BOX[3]:
-            im.paste(Image.open(Gd/('page/t/3_%d_%d.webp'%(tx,ty))).convert('RGB'),(int((lon-BOX[0])*S),int((BOX[3]-lat)*S)))
-xy=lambda q:((q[0]-BOX[0])*S,(BOX[3]-q[1])*S)
+        im.paste(Image.open(Gd/('page/t/3_%d_%d.webp'%(tx,ty))).convert('RGB').resize((45*S,45*S)),(45*tx*S,(45*ty-90+top)*S))
+xy=lambda q:((q[0]+180)*S,(top-q[1])*S)
 D=ImageDraw.Draw(im,'RGBA')
+def stroke(line,**kw):
+    for p,q in zip(line,line[1:]):
+        if abs(p[0]-q[0])<180:D.line([xy(p),xy(q)],**kw)
 for r in json.loads((Gd/'build/rivers.json').read_text()):
     if len(r[0])>1:
         q=np.array(r[0],float);q=np.stack([(q[:,0]+.5)*360/4096-180,90-(q[:,1]+.5)*180/2048],1)
-        if inbox(q[0]) or inbox(q[-1]):D.line([xy(p) for p in q],fill=(50,110,190),width=4)
+        stroke(q,fill=(50,110,190),width=2)
 for r in P('ROADS'):
-    if r['k']=='r':
-        for p,q in zip(r['p'],r['p'][1:]):
-            if abs(p[0]-q[0])<180:D.line([xy(p),xy(q)],fill=(240,200,40),width=4)   # the roads of today
-for _,_,way in roads:
-    for w,col in((10,(255,255,255,220)),(4,(90,50,30))):D.line([xy(p) for p in way],fill=col,width=w)
+    if r['k']=='r':stroke(r['p'],fill=(240,200,40),width=3)
+for way in [w for _,_,w in roads]+[[tuple(x) for x in q] for _,r,q,t,inside in crevice]:
+    for w,col in((7,(255,255,255,220)),(3,(90,50,30))):stroke(way,fill=col,width=w)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
-for _,r,q,t,inside in crevice:
-    for w,col in((10,(255,255,255,220)),(4,(90,50,30))):D.line([xy(p) for p in q],fill=col,width=w)
+def dot(q,r,fill,shape='o',name=None):
+    x,y=xy(q)
+    if shape=='o':D.ellipse([x-r,y-r,x+r,y+r],fill=fill,outline='white',width=2)
+    elif shape=='s':D.rectangle([x-r,y-r,x+r,y+r],fill=fill,outline='white',width=2)
+    else:D.polygon([(x,y-r),(x-r,y+r),(x+r,y+r)],fill=fill,outline='black',width=2)
+    if name:D.text((x+r+4,y-r-4),name,font=F(24),fill='white',stroke_width=4,stroke_fill='black')
 for v in rest:
-    if inbox(v[:2]) and any(min(c.nearest(c.xyz(v[:2]),c.xyz(x[2])))<30 for x in crevice):
-        x,y=xy(v[:2]);D.ellipse([x-6,y-6,x+6,y+6],fill='white',outline=(40,40,40),width=2)
-for h in houses:
-    x,y=xy(h);D.polygon([(x,y-19),(x-18,y+13),(x+18,y+13)],fill=(240,200,40),outline='black',width=3)
-for t in towns:
-    x,y=xy(t);D.ellipse([x-13,y-13,x+13,y+13],fill=(200,35,35),outline='white',width=3)
+    if any(min(c.nearest(c.xyz(v[:2]),c.xyz(x[2])))<30 for x in crevice):dot(v[:2],4,'white')
+for h in houses:dot(h,13,(240,200,40),'t')
+for t in towns:dot(t,8,(200,35,35))
 for n,q in keeps.items():
-    if inbox(q):
-        x,y=xy(q);D.rectangle([x-14,y-14,x+14,y+14],fill=(30,60,160),outline='white',width=3)
-        D.text((x+20,y-14),n,font=F(28),fill='white',stroke_width=4,stroke_fill='black')
-for n,q in cities.items():
-    if inbox(q):
-        x,y=xy(q);D.ellipse([x-18,y-18,x+18,y+18],fill=(20,20,20),outline='white',width=4)
-        D.text((x+24,y-20),n,font=F(34),fill='white',stroke_width=5,stroke_fill='black')
-D.line([(40,H-50),(40+300/c.DEG*S,H-50)],fill='white',width=8);D.text((40,H-100),'300 km = 10 days',font=F(32),fill='white',stroke_width=4,stroke_fill='black')
-im.save(HERE/OUT,quality=88);print(im.size)
+    p=G.places[n]
+    dot(q,10,(30,60,160) if p['t'] in('fort','knight') else (150,80,200),'s',n)
+for n,q in cities.items():dot(q,13,(20,20,20),name=n)
+D.line([(40,2*top*S-50),(40+300/c.DEG*S,2*top*S-50)],fill='white',width=8);D.text((40,2*top*S-100),'300 km = 10 days',font=F(32),fill='white',stroke_width=4,stroke_fill='black')
+im.resize((3600,760)).save(HERE/'globe.jpg',quality=88)
+for n in range(6):im.crop((n*60*S,0,(n+1)*60*S,2*top*S)).save(HERE/('globe-%d.jpg'%(n+1)),quality=85)
+used=np.concatenate([c.xyz(c.dense(w)[0]) for _,_,w in roads]+[c.xyz(q) for _,_,q,_,_ in crevice])
+alone=[n for n,q in keeps.items() if c.nearest(c.xyz(q),used,400.)[0]>30]
+print('accepted places with no road:',len(alone),alone)
