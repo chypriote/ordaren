@@ -108,5 +108,26 @@
     }
    }
   }
+ },
+ {
+  "name": "gadolz",
+  "halves": {
+   "left": {
+    "field": "white",
+    "symbol": {
+     "file": "../symbols/ring.svg",
+     "color": "dark blue",
+     "cx": 0.25
+    }
+   },
+   "right": {
+    "field": "black",
+    "symbol": {
+     "file": "../symbols/mountain.svg",
+     "color": "white",
+     "cx": 0.75
+    }
+   }
+  }
  }
 ]
