@@ -22,7 +22,7 @@ def makes_sense(a,b):
     if D>c.REACH:return False
     if any(c.km(A,C)+c.km(C,B)<=1.15*D for n,C in cities.items() if n not in(a,b)):return False   # go by way of that city
     land=G.ground(line(A,B,int(D//10)+1))
-    return np.isin(land,c.WATER).mean()<.1 and np.isin(land,c.DANGER).mean()<.05
+    return np.isin(land,[c.LAND['the Mere'],c.LAND['Mirova']]).mean()<.1 and np.isin(land,c.DANGER).mean()<.05   # a road goes round a lake
 names=sorted(cities)
 pairs=sorted((c.km(cities[a],cities[b]),a,b) for i,a in enumerate(names) for b in names[i+1:]
              if inbox(cities[a]) and inbox(cities[b]) and makes_sense(a,b))
