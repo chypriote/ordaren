@@ -58,8 +58,6 @@ So the farm villages, with 1.4 million people, feed about 1.9 million. The new t
 
 ## Why a town buys grain
 
-(proposal)
-
 In a village, every house farms. In a town, some houses forge, build, bake, keep an inn or pull carts, so fewer hands are left for the fields. The larger the place, the longer the walk to the last field: the strip of a new town is about 11 km long, and the strip of a great city would be about 40 km. So people do not leave good fields empty. They have no hands for more.
 
 | New place | Houses that farm | Food that it grows | Grain that it buys in a year |
