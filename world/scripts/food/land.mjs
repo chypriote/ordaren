@@ -1,4 +1,5 @@
-// Decides what happens to a town and its land: its people walk away, strangers ask for one winter, and a great building falls.
+// Decides what happens to a town and its land: its people walk away, strangers ask for one winter, the guards of a caravan rob it, and a
+// great building falls.
 import { feel } from './hunger.mjs';
 import { CITIES } from '../shared/lists.mjs';
 import { newPerson } from '../people/people.mjs';
@@ -54,7 +55,7 @@ const STRANGERS = 0.008, LEAVES = 4, AFRAID_OF_THEM = 5;
 function strangers(food, lands, events, luck, tell, mood) {
   for (const { land: town, to: name, leave, bandits } of events.filter(({ what, to }) => what === 'hunger' && to)) {
     const to = landOf(lands, name), from = landOf(lands, town), own = luck.at('strangers', town, name);
-    if (!to?.ruler?.id || !own.happens(STRANGERS)) continue;
+    if (!to?.ruler?.id || to.shut > food.year || !own.happens(STRANGERS)) continue;
     const many = leave - bandits, ruler = to.ruler;
     let end = own.pick(['leave', 'stay', 'asks back'], (one) => ({ leave: LEAVES, stay: to.welcome, 'asks back': 10 - to.welcome })[one]);
     if (end === 'stay') to.obeys = Math.min(10, to.obeys + 1.5);
@@ -86,10 +87,26 @@ function buildings(food, lands, luck, tell) {
   }
 }
 
+const GUARDS = 0.19, SHUT = 10, CARGO = 3;
+// A hired fighter and a bandit look the same, and nobody asks at the gate. The town that loses a caravan gives strangers no work.
+// Rule: food 25.
+function guards(food, lands, luck, tell) {
+  const bandits = food.bandits['the crevices'] / food.firstBandits['the crevices'];
+  if (!luck.happens(GUARDS * more(bandits, 1, 2))) return;
+  const land = luck.pick(lands.filter(({ ruler, buys }) => ruler && buys > 0));
+  const warns = luck.happens(0.3);
+  if (!warns) land.store = Math.max(0, land.store - CARGO);
+  land.shut = food.year + SHUT;
+  tell({ what: 'the guards are the bandits', land: land.name, warns });
+}
+
 export function landYear(food, lands, events, luck, tell, mood) {
   const now = [...events];
   walk(food, lands, now, luck, tell);
   strangers(food, lands, now, luck, tell, mood);
   // Once in a year.
-  if (food.half === 1) buildings(food, lands, luck, tell);
+  if (food.half === 1) {
+    buildings(food, lands, luck, tell);
+    guards(food, lands, luck.at('guards'), tell);
+  }
 }

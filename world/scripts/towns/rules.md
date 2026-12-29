@@ -50,3 +50,8 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 ## The mayor and the council
 
 - **towns 14. The council can take the seat away.** A mayor with much ambition and little loyalty breaks a rule of the council. The mayor goes, and the city elects somebody else. Or the mayor closes the hall with fighters, and the seat stays in the family.
+
+## Small things
+
+- **towns 15. Small things happen all the time.** They change nothing, and most are forgotten after a year. Two villages both want to pay for a wedding, more often with full stores. A champion loses to a cook, more often in a town that trains. Twins take turns as one guard. A well is sweet again. Three villages call a very old person their own, more often in a town with hope. A bandit brings a cart back, more often when there are many bandits. A Levren waits at a road, more often after a bad harvest. After a judgement, a judge can say that it was wrong.
+- **towns 16. A village stops work** because of one new rule that is stupid, more often with a ruler of little cleverness. The ruler takes the rule away, more often with much loyalty, and the town obeys a little more. Or three people hang, and the town obeys less.

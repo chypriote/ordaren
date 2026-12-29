@@ -17,6 +17,7 @@ const LOSES = {
   'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
   revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
   'a paid murder': (one) => (one.killed ? [one.before] : []),
+  'a trap at the peace meeting': (one) => (one.drinks ? [one.with] : []),
 };
 // Who killed somebody in each kind of event. The children of the dead do not forget it.
 const inAFight = (one) => (one.end === 'dies' ? [one.loser === one.who ? one.holds : one.who] : []);
@@ -28,6 +29,7 @@ const KILLS = {
   revenge: (one) => (one.end === 'kills' ? [one.who] : one.end === 'dies' ? [one.holds] : []),
   'a paid murder': (one) => (one.killed && one.known ? [one.who] : []),
   'a paid murder comes out': (one) => [one.who],
+  'a trap at the peace meeting': (one) => (one.drinks ? [one.who] : []),
 };
 const ofTheKiller = (one, { killed }) => killed(one.holds);
 const follows = (one, { person }) => person(one.before, 1);
@@ -37,7 +39,11 @@ const first = (...causes) => causes.find(Boolean);
 // between two who are now enemies, "friends" between two friends, "fought" their last war.
 const CAUSES = {
   'bad harvest': () => 'chance',
+  'a judge says that the judgement was wrong': (one, { last }) => last('a judgement', one.land, 0),
+  'a Levren waits at the road': (one, { last }) => last(HARVEST, one.region, 0),
   'very bad harvest': () => 'chance',
+  'the Mere opens again': (one, { last }) => last('the fishing families close the Mere', ''),
+  'an old ruler settles a feud': (one, { against }) => against(one.land, one.other),
   // The harvest of a town can be bad while that of its region is not. Then no line tells it, and it is chance alone.
   hunger(one, { last }) {
     if (!one.why.startsWith('a bad harvest')) return one.why === 'the war' ? last(WARS, one.land, 1) : undefined;
@@ -49,6 +55,7 @@ const CAUSES = {
   raid: (one, { last }) => last('bandits', one.region, 10),
   rising: (one, { last }) => (one.hanged ? last('a judgement', one.land, 0) : last('hunger', one.land, 0)),
   attack(one, { last, seat, against }) {
+    if (one.wish) return last(one.wish, one.land, 0);
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
     if (one.small) return last('a small quarrel', one.small, 0);
@@ -219,6 +226,7 @@ const CAUSES = {
 
   'a murder comes out': (one, { last }) => last('a murder', one.land),
   'a peace at Selmarc': (one, { fought }) => fought(one.land, one.other),
+  'a trap at the peace meeting': (one, { fought }) => fought(one.land, one.other),
   'a company leaves': (one, { fought }) => fought(one.land, one.other),
   'a threat': (one, { last }) => ({ murder: () => last('a murder', one.land, Infinity), paid: () => last('a paid murder', one.land, Infinity) })[one.about]?.(),
   'a paid murder': (one, { against, killed }) => (one.of ? killed(one.before) : against(one.land, one.other)),

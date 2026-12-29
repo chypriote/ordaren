@@ -51,3 +51,11 @@ test('food 23: a proud ruler builds a hall that falls, once in a city', () => {
   assert.ok(falls(10).every(({ dead, gone }) => dead > 0 && gone >= dead));
   assert.equal(falls(10, ['Benarve']).length, 0);
 });
+
+test('food 25: the guards of a caravan rob it, and the town then takes no strangers', () => {
+  const robbed = seen('the guards are the bandits', [], undefined, many);
+  assert.ok(robbed.length > 0 && robbed.some(({ warns }) => warns) && robbed.some(({ warns }) => !warns));
+  for (const { land, food } of robbed) assert.ok(landIn(food, land).shut > food.year);
+  const events = [{ what: 'hunger', land: 'Ferrun', to: 'Foscar', leave: 3000, bandits: 100 }];
+  assert.equal(seen('strangers stay one winter', events, (food) => { landIn(food, 'Foscar').shut = 40; }, many).length, 0);
+});
