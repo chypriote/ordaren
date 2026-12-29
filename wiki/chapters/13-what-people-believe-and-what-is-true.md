@@ -6,7 +6,7 @@ Use this table when a character speaks. The middle column is what people say.
 
 | Subject | People believe | The truth |
 | --- | --- | --- |
-| Why the orders exist | They serve the greater peace of the world and protect the roads | They were made to stop the huge beasts, and most of these were at the crevices. This is why the main strongholds stand there. No beast came for centuries, so the knights forgot. Today no order protects anyone from the beasts |
+| Why the orders exist | They serve the greater peace of the world and protect the roads | They were made to stop the huge beasts, and most of these were at the crevices. This is why the main strongholds stand there. No knight has seen a beast on the lines of watch for centuries, so the knights forgot. Today no order protects anyone from the beasts |
 | [Torlamp](../pages/torlamp.md), [Trepass](../pages/trepass.md), [Montrem](../pages/montrem.md), [Falsariva](../pages/falsariva.md), [Passavent](../pages/passavent.md), [Dobeve](../pages/dobeve.md) and [Nocant](../pages/nocant.md) | They are names of strongholds and settlements | Each name comes from the huge beasts. Six of them hide one beast. Dobeve tells only that beasts drank at the river, not which ones. The knights forgot it |
 | The knights bury their swords before a storm | It is an old ceremony | It is a rule to survive the Storm carrier |
 | The knights practise hand signals | It is an old ceremony | It is a rule to survive the Silence, which eats every sound |

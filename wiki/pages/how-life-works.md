@@ -101,7 +101,7 @@ People follow the same rhythm. They sleep two times in a long day: a short sleep
 
 ## The year
 
-Ordaren leans a little, so the north and the south are warm at different times.
+Ordaren leans far to one side, about 45°, so the north and the south are warm in opposite halves of the year. The page [Seasons](seasons.md) tells more.
 
 | Half of the year | North: ash waste, high range, forest | Middle: [Mere](the-mere.md), farmlands, volcanoes, rift lakes | South: grassland, small sea, Dry Sea |
 | --- | --- | --- | --- |
