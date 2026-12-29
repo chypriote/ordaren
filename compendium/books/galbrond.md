@@ -37,7 +37,7 @@ They took the name of the hero Galbren. His sword belongs to [Luctarond](luctaro
 
 ## The road Sarshon
 
-Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. At the west edge of the crevices, the road joins Pashon Shon, the road of [Luctarond](luctarond.md), and goes on to [Campouvre](varagne.md#campouvre). A guard house stands where they meet. The knights of Luctarond are in it today, and the knights of Galbrond say that it is theirs. On the other side of Dobeve, it goes on to [Foscar](tranelle.md#foscar). No other road through the crevices is so long.
+Sarshon follows the river Sarn down into the dark. At the first lake, travellers change to a raft. At the west edge of the crevices, in the town [Toarte](luctarond.md#toarte), the road joins Pashon Shon, the road of [Luctarond](luctarond.md). The two go on without knights to [Campouvre](varagne.md#campouvre). The knights of Luctarond hold the town today, and the knights of Galbrond say that it is theirs. On the other side of Dobeve, it goes on to [Foscar](tranelle.md#foscar). No other road through the crevices is so long.
 
 ## The places of the order
 
@@ -51,7 +51,7 @@ An outpost at the first lake, deep in the crevices. A few raft people and guards
 
 ### Zafred
 
-A guard house east of the black lava, on the road from [Zommar](neresol.md#zommar). Caravans rest here before they cross to Picendre.
+A guard house east of the black lava, on the road from [Zommar](neresol.md#zommar). Caravans rest here before they cross to Picendre. The knights walk with you from here, not before.
 
 ### Picendre
 

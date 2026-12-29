@@ -10,7 +10,7 @@ Belisond guards the shortest road through the [crevices](the-lands.md#the-crevic
 | At a glance | |
 | --- | --- |
 | Stronghold | [Torlamp](#torlamp) |
-| Road today | Secorshon, from Torlamp to Benarve |
+| Road today | Secorshon, from Torlamp to Salpian |
 | Arms | A white bridge over a black crevice, under a red sky |
 | Named after | Belisa, one of the [five heroes](history.md#the-five-heroes) |
 
@@ -37,7 +37,7 @@ The shield shows a white bridge over a black crevice, under a red sky. Above the
 
 ## The road Secorshon
 
-The name comes from the seven ropes of the first bridges. The road goes down from Torlamp, over bridges that move, and up again to Salpian. It ends at [Benarve](varagne.md#benarve), where the road of [Tessalorn](tessalorn.md) ends too, and the two orders fight for the same caravans.
+The name comes from the seven ropes of the first bridges. The road goes down from Torlamp, over bridges that move, and up again to Salpian. From there it goes on without knights to [Benarve](varagne.md#benarve), where the road of [Tessalorn](tessalorn.md) ends too, and the two orders fight for the same caravans.
 
 In the middle of the crevices, Ladrashon leaves the road and goes to the gate of [Luctarond](luctarond.md). Those caravans use the bridges of Belisond and pay somebody else at the end. In Torlamp, people call it the thief road.
 

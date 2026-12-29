@@ -132,6 +132,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Zafred](../pages/zafred.md): Guard house of Galbrond
   - [Crovi](../pages/crovi.md): Guard house of Tessalorn
   - [Mescor](../pages/mescor.md): Guard house of Luctarond
+  - [Taglab](../pages/taglab.md): Town of Ambrast
 - [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri

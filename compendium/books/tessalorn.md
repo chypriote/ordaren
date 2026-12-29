@@ -41,7 +41,7 @@ Tessalorn was the east part of an older order, Lirovast, which broke in two abou
 
 ## The road Nova Shon
 
-A road through the crevices, from Montrem to [Benarve](varagne.md#benarve). Most of the way it is one road with Rancasson, and the knights of [Ambrast](ambrast.md) stand there too. Ask both for their price. An arm goes south to [Salpian](belisond.md#salpian). The road of [Belisond](belisond.md) ends in the same city and is shorter. So the two orders fight for the caravans.
+A road through the crevices, from Montrem to [Taglab](ambrast.md#taglab), and on without knights to [Benarve](varagne.md#benarve). Most of the way it is one road with Rancasson, and the knights of [Ambrast](ambrast.md) stand there too. Ask both for their price. An arm goes south to [Salpian](belisond.md#salpian). The road of [Belisond](belisond.md) ends in the same city and is shorter. So the two orders fight for the caravans.
 
 ## The places of the order
 
@@ -55,4 +55,4 @@ The stronghold at the northern pass, with snow on one side and a smoking mountai
 
 ### Teferm
 
-The stronghold at the top of the pass of Zengalz, between Dendiqui and Casmi. The knights built it after the great earthquake, to clear the road from the middle. It is the only roof on the pass, so everybody sleeps there. Bread costs more here, because each sack of flour comes up on a cart.
+The stronghold at the top of the pass of Zengalz, between Dendiqui and Casmi, two towns of the order. The knights built it after the great earthquake, to clear the road from the middle. It is the only roof on the pass, so everybody sleeps there. Bread costs more here, because each sack of flour comes up on a cart.

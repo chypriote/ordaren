@@ -37,8 +37,8 @@ The orders do not fight in the open. They use money, bribes, duels of two knight
 | Who | Against whom | Why, and what happens |
 | --- | --- | --- |
 | [Belisond](belisond.md) | Luctarond | Ladrashon, the "thief road", takes its caravans |
-| Belisond | [Tessalorn](tessalorn.md) | Their roads end in the same city, [Benarve](benarve.md) |
-| [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren. Its outpost [Rocaud](rocaud.md) has warm beds, so travellers leave Sarshon for Pashon Shon there. Where the two roads become one, both orders want the [guard house](the-roads.md), because it takes the toll of both. Luctarond holds it today. At the volcanoes, Luctarond takes the rich toll of Orshon, and Galbrond has only the steep road past [Picendre](picendre.md) |
+| Belisond | [Tessalorn](tessalorn.md) | Their roads lead to the same city, [Benarve](benarve.md) |
+| [Galbrond](galbrond.md) | Luctarond | Luctarond has the sword of Galbren. Its outpost [Rocaud](rocaud.md) has warm beds, so travellers leave Sarshon for Pashon Shon there. Where the two roads become one, both orders want the town [Toarte](the-roads.md), because its guards take the toll of both. Luctarond holds it today. At the volcanoes, Luctarond takes the rich toll of Orshon, and Galbrond has only the steep road past [Picendre](picendre.md) |
 | [Quintavorn](quintavorn.md) | Severast | The second way of Severast took all its caravans |
 | [Nagarast](nagarast.md), Quintavorn | Severast | Their roads end in [Catrovie](catrovie.md), which belongs to Severast. They pay there for water and beds |
 | [Picendre](picendre.md), [Mondorm](mondorm.md) | Their own main strongholds, [Dobeve](dobeve.md) and [Montrem](montrem.md) | All the money goes west |
@@ -75,7 +75,7 @@ The valleys lie weeks apart, so no large army marches. Hired fighters, armed set
 | The family Vengenba of Zommar | The family Venferrun of Zommar | Five years ago, a man of the Vengenba who wanted to be mayor was found dead in his grain store. His family names the Venferrun aloud, but [it was another family](people-of-the-first-day.md#private-secrets). The next election is this year |
 | [Mezzau](mezzau.md) | [Girest](girest.md), 770 km away | Girest leads water from its two rivers to its fields. So in dry years, less water comes down to the lakes in the land of Mezzau, and they shrink. They fought two small wars for the villages at the river between them |
 | Villages at the lava | Their partner villages | At the last eruption, some partner villages did not let them in, and people died in the ash. Their families still take revenge |
-| [Bangald](bangald.md) | Tessalorn | The ruler of Bangald and the knights both take a toll on Zengalz. Last winter, a knight and nine people of the town died at a bridge |
+| [Bangald](bangald.md) | Tessalorn | The ruler of Bangald takes a toll on Zengalz, and the knights take one too, from Dendiqui on. The caravans can pay only one of them well. Last winter, a knight and nine people of the town died at a bridge |
 | [Gadolz](gadolz.md) | [Attenport](attenport.md) | West of the low pass, all water in the salt basin is salty, except the spring of Gadolz. Its ruler sells it dear. A caravan of Attenport could not pay and died of thirst one day from the town. Now the people of Attenport attack the salt carts |
 | [Cadorle](cadorle.md) | Attenport | Two towns on two passes. The house of Orella wants all caravans on the high pass, so its people throw dead animals into the wells of the low one |
 | Bourgeois of Neresol | Nobles of Neresol | The nobles kept their grain after the great shaking |

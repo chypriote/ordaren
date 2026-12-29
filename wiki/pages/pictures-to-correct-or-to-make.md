@@ -98,12 +98,13 @@ Each picture goes on the page of its subject. Show the land or water that gives 
 - **[Valbien](valbien.md):** Show a farm city at 119.8° E, 10.9° S. The farm valleys of the south-east give much food. Put it on the page of Valbien.
 - **[Piangra](piangra.md):** Show a farm city at 171.7° W, 1° S. The land west of the great lake is good. Put it on the page of Piangra.
 - **[Gudopi](gudopi.md):** Show a farm city at 85.4° W, 21.5° S. Much land beside two rivers had no city. Put it on the page of Gudopi.
-- **[Vallun](vallun.md):** Show a farm city at 72.9° W, 0.8° S. The farm valleys are good. Put it on the page of Vallun.
+- **[Vallun](vallun.md):** Show a farm city at 72.6° W, 0.7° S. The farm valleys are good. Put it on the page of Vallun.
 - **[Brabas](brabas.md):** Show a farm city at 81.5° E, 8.9° N. There is much good land. Put it on the page of Brabas.
 - **[Fongiar](fongiar.md):** Show a farm city at 76.9° E, 20.9° S. The land is good and water is near. Put it on the page of Fongiar.
 - **[Quebar](quebar.md):** Show a farm city at 114.5° E, 17.2° N. Two rivers give much good land. Put it on the page of Quebar.
 - **[Mescor](mescor.md):** Show a guard house at 67.9° W, 4.2° N. It stands about halfway on the rope path from Rocaud to Salpian, near water. Put it on the page of Mescor.
 - **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, on the road that Rancasson and Nova Shon share. Put it on the page of Crovi.
+- **[Taglab](taglab.md):** Show a small town at 74.6° W, 21.2° N, at the west edge of the crevices. One road comes up out of the crevices and parts in two in the town. Put it on the page of Taglab.
 
 ## Optional
 
