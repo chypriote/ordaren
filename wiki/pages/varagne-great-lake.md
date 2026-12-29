@@ -11,6 +11,16 @@ aliases: ["Varagne: great lake"]
 
 ## In this part
 
+- [Anova](anova.md): Town (proposal)
+- [Barcamat](barcamat.md): Town (proposal)
+- [Basboca](basboca.md): City (proposal)
+- [Borsera](borsera.md): City (proposal)
+- [Copas](copas.md): Town (proposal)
+- [Coteode](coteode.md): City (proposal)
+- [Maresto](maresto.md): Boat town of Solvano (proposal)
+- [Mepersa](mepersa.md): City (proposal)
+- [Semias](semias.md): City (proposal)
+
 - [Solvano](solvano.md): Farm city on the great lake
 - [Durrive](durrive.md): Town between two rivers
 - [Labrig](labrig.md): Farm city on the south lake
