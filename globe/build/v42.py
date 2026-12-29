@@ -623,6 +623,19 @@ def joints(lines,stops):
             lines[i]=(a,b,[tuple(map(float,o)) for o in l],kind)
         print(n,'has',k,'roads')
 
+# Nico (2026-12-29): Praersi goes away, the road from Casmi goes straight to Biancogu, and Tessalorn has a stronghold at the top of the second pass
+TEFERM=dict(n='Teferm',t='fort',k='Stronghold of Tessalorn at the pass',o='Tessalorn',x=64.38,y=30.37,h=2596,l=["Guarding and repair","It stands at the top of the pass, between Dendiqui and Casmi. After the great earthquake 120 years ago, the knights built it to clear the road from the middle.","The knights guard Zengalz and clear away rocks, ash and snow. Caravans sleep here. All grain comes up by cart."],m=400,i="09-the-knight-orders-and-the-roads/tessalorn-symbol.svg")
+INN=[1126,635,0]                         # where the road from Casmi crosses the small path from Mondorm to Larsolco. An inn and no village: this is 130 km inside the great forest
+def wishes(lines,stops):
+    P['Teferm']=TEFERM;P.pop('Praersi');stops.remove('Praersi');end=lambda q,n:c.km_straight(q,n)<5
+    lines[:]=[l for l in lines if not any(end(q,(48.6,37.7)) for q in(l[2][0],l[2][-1]))]
+    for i,(a,b,l,k) in enumerate(lines):
+        if end(l[0],(51.94,33.49)) and end(l[-1],(58.8,31.7)):
+            to=G.at('Biancogu');m=[tuple(map(float,q)) for q in l[::-1] if q[0]>55.9];p,q=m[-1],to
+            node=next(x[j] for x in lines for j,o in((0,0),(1,-1)) if end(x[2][o],to))
+            lines[i]=(b,node,smooth(m+[(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t) for t in np.linspace(0,1,10)[1:]]),k);return
+    raise SystemExit('no road from Casmi')
+
 class Lines:
     """the finished lines as a net: nodes are towns and crossroads"""
     def __init__(self,pos,lines,stops):
@@ -653,7 +666,7 @@ def road(net,edges,n='',o='',d=None,also=()):
     marks.append((len(p)-1,edges[-1][1]));name=lambda k:net.town.get(k,CROSS)
     stop=[(i,name(k)) for j,(i,k) in enumerate(marks) if j in(0,len(marks)-1) or k in net.town or k in also]
     for m,q in P.items():      # an outpost or a guard post is no town, but travellers sleep there
-        if (q['t']=='post' or m in GUARDS) and m not in [x for _,x in stop]:
+        if (q['t']=='post' or m in GUARDS or m=='Teferm') and m not in [x for _,x in stop]:
             t=kmv(np.array(p),np.array(G.at(m))[None])
             if t.min()<4:stop.append((int(t.argmin()),m))
     stop.sort();return finish(p,stop,n,o,d)
@@ -712,7 +725,7 @@ def wet_point(line,near,low=0,high=None):
     return q[h[d[h].argmin()]],float(d[h].min()),float(w[h[d[h].argmin()]])
 def write(result,names=NAMES,file='../page/data.js'):
     import pickle,re
-    pos,lines,homes,merged,legs,stops=result;joints(lines,stops);net=Lines(pos,lines,stops);data=open('../page/data.js').read();get=lambda n:json.loads(re.search('const %s=(.*?);\n'%n,data,re.S)[1])
+    pos,lines,homes,merged,legs,stops=result;wishes(lines,stops);joints(lines,stops);net=Lines(pos,lines,stops);data=open('../page/data.js').read();get=lambda n:json.loads(re.search('const %s=(.*?);\n'%n,data,re.S)[1])
     OLD,VIL,PL=get('ROADS'),get('VILLAGES'),get('PLACES');lines_of={}
     text={r['n']:r['d'] for r in OLD if r.get('d') and r['n']}
     # the guard posts go with their road to the nearest point that has water
@@ -750,8 +763,8 @@ def write(result,names=NAMES,file='../page/data.js'):
     # the bridges
     for p in PL:
         if p['n'] in('Basboca','Poroto'):p.update(BASBOCA if p['n']=='Basboca' else POROTO)
-    PL+=[MARESTO,DENDIQUI];next(p for p in PL if p['n']=='Casmi').update(CASMI)
-    VIL=[v for v in VIL if v[2] not in(12,17) and v not in([-3161,-64,1],[-3262,64,1])];roads=[r['p'] for r in R]
+    PL=[p for p in PL if p['n']!='Praersi']+[MARESTO,DENDIQUI,TEFERM];next(p for p in PL if p['n']=='Casmi').update(CASMI)
+    VIL=[v for v in VIL if v[2] not in(12,17) and v not in([-3161,-64,1],[-3262,64,1])]+[INN];roads=[r['p'] for r in R]
     for city in STONE:
         best=None
         for p in roads:

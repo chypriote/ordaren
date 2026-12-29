@@ -99,11 +99,11 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 482 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 481 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
-103 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
+102 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -177,7 +177,6 @@ The 482 new towns stand on the globe. Their names, first words and founding time
 | Povegi | 8.5° S, 30.9° E | povera ginestra | poor broom | 30,000 |
 | Praeme | 4.4° N, 14.4° E | prato Emeralda | meadow of the founder Emeralda | 30,000 |
 | Praenri | 1.3° S, 31.5° E | prato Enrigo | meadow of the founder Enrigo | 30,000 |
-| Praersi | 37.7° N, 48.6° E | prato Ersilia | meadow of the founder Ersilia | 30,000 |
 | Pramadro | 26.6° N, 41.4° E | prato Amadoro | meadow of the founder Amadoro | 30,000 |
 | Praza | 20.9° N, 44.7° E | prato Zanobia | meadow of the founder Zanobia | 30,000 |
 | Primogi | 4.7° N, 11.4° W | primo giunco | first rush | 3,600 |

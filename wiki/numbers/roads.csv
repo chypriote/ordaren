@@ -23,7 +23,7 @@ Salcassen,Soffisal,Catrovie,,Nagarast,0,40,60,1,1,60
 Orshon,Vannot,Lacaten,Colsass and Buegiaro,Luctarond,9400,14000,3600,5,6,10
 Orshon,Lacaten,Coflens,Vorbort,,7500,11300,3200,0,0,8
 Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
-Zengalz,Bandur,Casmi,Dendiqui,Tessalorn,2500,3700,1800,3,4,13
+Zengalz,Bandur,Casmi,Dendiqui and Teferm,Tessalorn,2500,3700,1800,3,4,13
 Zengalz,Dendiqui,Mondorm,,Tessalorn,100,300,250,2,2,8
 Brascalon,Zommar,Picendre,Zafred and Ameza,Galbrond,500,4800,3100,2,2,16
 Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
@@ -193,7 +193,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Casgemi,The crossroad at 75.2° W 18.0° S,,,40,200,100,0,0,10
 ,Casla,Borcora,,,70,350,200,0,0,7
 ,Casla,Graddon,,,100,550,350,0,0,7
-,Casmi,The crossroad at 51.9° E 33.5° N,,,40,200,100,0,0,10
+,Casmi,Biancogu,,,40,200,100,0,0,9
 ,Cateb,Orvesp,,,40,200,100,0,0,11
 ,Caube,The crossroad at 176.8° W 2.7° S,,,70,350,200,0,0,7
 ,Cavido,Cosav,,,400,2000,1300,0,0,15
@@ -371,7 +371,6 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Magrome,Gamnovo,,,60,300,200,0,0,7
 ,Maigel,Litant,,,100,600,350,0,0,9
 ,Maigel,Pramoro,,,200,900,550,0,0,7
-,Mamel,Praersi,,,70,350,200,0,0,6
 ,Maresto,Poroto,,,70,350,200,0,0,6
 ,Margisor,Deldagal,,,60,300,200,0,0,7
 ,Margisor,Dervegia,,,40,200,100,0,0,10

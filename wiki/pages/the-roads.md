@@ -102,7 +102,7 @@ Solvano has another way to the west: its boats go straight over the great lake t
 
 ## Other roads and ways
 
-**The two passes at the volcanoes.** Zengalz parts at the town Dendiqui, beside a small lake. Most carts go west there, over a pass 2,600 m high, and come down to the town Casmi after 570 km. Nobody lives on this way, so caravans wait in Dendiqui until the pass has no ash and no snow. The other arm goes north to the pass of Mondorm, 840 km. No cart road goes on from Mondorm, only a small path. Tessalorn guards both arms. From Casmi, the road goes on to [Graddon](graddon.md), 990 km, then to [Lirost](lirost.md), 320 km, and to [Caldrun](caldrun.md), 2,070 km. No order guards that part.
+**The two passes at the volcanoes.** Zengalz parts at the town Dendiqui, beside a small lake. Most carts go west there, over a pass 2,600 m high, and come down to the town Casmi after 570 km. The only house on this way is the stronghold [Teferm](teferm.md), at the top. So caravans wait in Dendiqui until the pass has no ash and no snow. The other arm goes north to the pass of Mondorm, 840 km. No cart road goes on from Mondorm, only a small path. Tessalorn guards both arms. From Casmi, one road goes to the town Biancogu, 430 km through a corner of the great forest. An inn stands where it crosses the small path from Mondorm to Larsolco. The other road goes to [Graddon](graddon.md), 990 km, then to [Lirost](lirost.md), 320 km, and to [Caldrun](caldrun.md), 2,070 km. No order guards that part.
 
 **Roads between towns.** Each town of the mainland has a cart road to the next towns. Only [Porsenza](porsenza.md), [Grassaut](grassaut.md) and Scurono have none. Most of these roads have no name, and no order guards them. The most important ones are:
 

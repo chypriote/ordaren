@@ -9,7 +9,7 @@ Tessalorn guards parts of two roads that are very far apart. One goes through th
 
 | At a glance | |
 | --- | --- |
-| Stronghold | [Montrem](#montrem), and [Mondorm](#mondorm) in the east |
+| Stronghold | [Montrem](#montrem), and [Mondorm](#mondorm) and [Teferm](#teferm) in the east |
 | Roads today | Nova Shon and Zengalz |
 | Arms | A black hammer on silver grey |
 | Known for | They repair the road, and you pay for the repair |
@@ -33,7 +33,7 @@ The shield shows a black hammer on silver grey. The same hammer stands above the
 
 ![Knights at work next to a hot lake with colored rings](../pictures/12-plants-and-food/zengalz-postcard.webp "wide")
 
-Zengalz goes from [Bandur](neresol.md#bandur) around the lava fields to the town Dendiqui. There it parts: one arm goes over the volcanoes to the town Casmi, and one goes north to Mondorm. It rains ash there, and the ground shakes. About 120 years ago, a great earthquake closed it for years. The order spent its money on stones and ropes, and it never became rich again.
+Zengalz goes from [Bandur](neresol.md#bandur) around the lava fields to the town Dendiqui. There it parts: one arm goes over the volcanoes, past [Teferm](#teferm), to the town Casmi, and one goes north to Mondorm. It rains ash there, and the ground shakes. About 120 years ago, a great earthquake closed it for years. The order spent its money on stones and ropes, and it never became rich again.
 
 ## The youngest order
 
@@ -52,3 +52,7 @@ The main stronghold stands on a hill that shakes a little, above a river. The pe
 ### Mondorm
 
 The stronghold at the northern pass, with snow on one side and a smoking mountain on the other. The people farm, keep inns and help the caravans.
+
+### Teferm
+
+The stronghold at the top of the pass of Zengalz, between Dendiqui and Casmi. The knights built it after the great earthquake, to clear the road from the middle. It is the only roof on the pass, so everybody sleeps there. Bread costs more here, because each sack of flour comes up on a cart.
