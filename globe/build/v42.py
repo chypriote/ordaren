@@ -53,8 +53,13 @@ D0,D1=DIRS[:,0].copy(),DIRS[:,1].copy()
 
 G=c.Globe('..');P=G.places;W=G.W
 # Nico (2026-12-29): Basboca is larger and stands on the shore, in the place of a village. It holds the road at the narrow water together with Borsera
-BASBOCA=dict(t='farm',k='City',x=-158.05,y=-3.2,z=1,l=["Fishing and trade","It stands on the south shore of the great lake, beside the narrow water that goes to the next lake. Each road round the great lake has to go past this water.","People farm, fish and trade with the travellers."])
+BASBOCA=dict(t='farm',k='City',h=-21,x=-158.05,y=-3.2,z=1,l=["Fishing and trade","It stands on the south shore of the great lake, beside the narrow water that goes to the next lake. Each road round the great lake has to go past this water.","People farm, fish and trade with the travellers."])
 P['Basboca'].update(BASBOCA)
+# Nico: Solvano reaches the west with boats, and holds a town where they land, in the place of a village. Poroto makes room for it
+POROTO=dict(x=-165.5,y=4.3,h=-171);P['Poroto'].update(POROTO)
+MARESTO=dict(n='Maresto',t='town',k='Boat town of Solvano',o='',x=-163.1,y=3.2,h=-38,l=["Boats and trade","Borsera and Basboca hold the road south of the great lake. So the boats of Solvano go straight over the water and land here, on the other shore.","People load boats and carts, fish and farm. Fighters of Solvano guard the landing place."],w=0);P['Maresto']=dict(MARESTO)
+# the lake road, from the shore of Borsera to the shore of Basboca: paved stone dams in the shallow water at both ends, tied tree trunks in the middle. It is kept like a crevice road
+LAKE=(dict(n='',a='Borsera',b='Basboca'),[(-157.3,-2.85),(-157.33,-2.95),(-157.37,-3.05),(-157.42,-3.14),(-157.49,-3.22),(-157.56,-3.29),(-157.64,-3.34),(-157.72,-3.38),(-157.82,-3.4)])
 r0,r1=int((90-56)*G.H/180),int((90+56)*G.H/180);NY=r1-r0;N=NY*W
 PT=np.stack([(np.tile(np.arange(W),NY)+.5)*360/W-180,90-(np.repeat(np.arange(r0,r1),W)+.5)*180/G.H],1);U=c.xyz(PT)
 cell=lambda q:(int((90-q[1])*G.H/180)-r0)*W+int((q[0]+180)*W/360)%W
@@ -148,7 +153,7 @@ def crevice_parts():
             if q[0] is not r and 0<len(r['p'])-1-b<=14:
                 d=c.nearest(c.xyz(np.array(q[1])),c.xyz([r['p'][-1]]),99.)
                 if d.min()<25:o[1]=r['p'][o[2]:]+[q[1][int(d.argmin())]]
-    return [(r,p) for r,p,_,_ in out]
+    return [(r,p) for r,p,_,_ in out]+[LAKE]
 
 class Net:
     """the roads that stand"""
@@ -597,7 +602,7 @@ NAMES=[("Rancasson","Ambrast","Donselva","Luscet"),("Rancasson","","Donselva","F
  ("Vasolson","Quintavorn","Passavent","Catrovie"),("Vasolson","","Passavent","Valmor","Ferrun","Bonripos","Narmay"),("Vasolson","","Narmay","Ovarim"),("Salcassen","Nagarast","Soffisal","Catrovie"),
  ("Orshon","Luctarond","Vannot","Colsass","Lacaten"),("Orshon","","Lacaten","Coflens"),("Orshon","","Coflens","Narmay"),("Zengalz","Tessalorn","Bandur","Bangald","Mondorm"),
  ("Brascalon","Galbrond","Picendre","Zafred","Zommar"),("Brascalon","","Caldrun","Coflens","Picendre"),
- ("Grancausse","","Benarve","Vauquet","Solvano"),("Cornacau","","Benarve","Campouvre","Catrovie"),("Nevegal","","Solvano","Ridouce","Cantermon","Cadorle"),("Mandrason","","Cadorle","Bevvig","Girest","Bandur"),
+ ("Grancausse","","Benarve","Vauquet","Solvano"),("Cornacau","","Benarve","Campouvre","Catrovie"),("Nevegal","","Solvano","Borsera","Basboca","Cantermon","Cadorle"),("Mandrason","","Cadorle","Bevvig","Girest","Bandur"),
  ("Farnalzon","","Bandur","Galzot","Zommar","Vannot"),("Bianzon","","Gadolz","Ruvalda","Zommar"),("Ogalson","","Girest","Mezzau","Ruvalda"),("Ogalson","","Mezzau","Galzot")]
 STONE=("Foscar","Coflens","Narmay","Bandur","Girest","Bevvig");NEAR_CITY=60;SARN=(-38.45,9.0)
 CROSS="the crossroad"
@@ -724,8 +729,9 @@ def write(result,names=NAMES,file='../page/data.js'):
             r['p']=r['p'][:i]+[end];l=length([np.array(x) for x in r['p']]);print('path',r['a'],'ends at',end,'was',r['km'],'km, the last step is',round(float(d[i])),'km');r['km']=float(round(l/10)*10);r['s']=[r['km']]
     # the bridges
     for p in PL:
-        if p['n']=='Basboca':p.update(BASBOCA)
-    VIL=[v for v in VIL if v[2] not in(12,17) and v!=[-3161,-64,1]];roads=[r['p'] for r in R]
+        if p['n'] in('Basboca','Poroto'):p.update(BASBOCA if p['n']=='Basboca' else POROTO)
+    PL.append(MARESTO)
+    VIL=[v for v in VIL if v[2] not in(12,17) and v not in([-3161,-64,1],[-3262,64,1])];roads=[r['p'] for r in R]
     for city in STONE:
         best=None
         for p in roads:
