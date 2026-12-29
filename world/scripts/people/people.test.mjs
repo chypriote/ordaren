@@ -28,7 +28,7 @@ test('people 1, people 10: for a hundred years, somebody lives on each seat, the
       const alive = Object.values(folk.all).filter(isAlive);
       assert.ok(alive.length > 400 && alive.length < 1100, `${alive.length} in the year ${folk.year}`);
       assert.ok(alive.every(({ spouse, id }) => !spouse || folk.all[spouse].spouse === id));
-      assert.equal(alive.filter(({ sword }) => sword).length, 122);
+      assert.equal(alive.filter(({ sword }) => sword).length, 150);
     }
   }
 });

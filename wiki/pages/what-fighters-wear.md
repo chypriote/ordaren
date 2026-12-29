@@ -39,7 +39,7 @@ A suit of plate needs about 25 kg of metal and costs a farmer about 7,500 days o
 - **At a parade:** every knight also wears a cape with the large sign on the back, and the [crest](coats-of-arms.md) of the order on the helmet. In a fight, nobody wears them.
 - **Old armor:** it goes from a dead knight to a new one, and the smith changes it to fit.
 
-The orders have only about 1,000 knights, they buy the ore of the rims, and the smiths live next to their strongholds. So they still wear more metal than anybody else, and this is one more reason why the visit of a knight is an event.
+The orders have only about 1,240 knights, they buy the ore of the rims, and the smiths live next to their strongholds. So they still wear more metal than anybody else, and this is one more reason why the visit of a knight is an event.
 
 ## Each land has its own armor
 

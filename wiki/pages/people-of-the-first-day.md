@@ -11,7 +11,7 @@ aliases: ["People of the first day"]
 
 *The year 1,041*
 
-The [living world](the-first-day.md) follows 561 people by name from its first day on: rulers and heads with their close families, the bearers of all living swords, and people with a secret. The list [People](../numbers/people.csv) holds all of them, and this page tells the most important ones. The number after a name is the age.
+The [living world](the-first-day.md) follows 589 people by name from its first day on: rulers and heads with their close families, the bearers of all living swords, and people with a secret. The list [People](../numbers/people.csv) holds all of them, and this page tells the most important ones. The number after a name is the age.
 
 - **Stats.** Each person has five: ambition, courage, loyalty, cleverness and strength, from 1 to 10. Chance gave each one a number near 5. Then what the person did in the last years moved it by 1 or 2. The list says why.
 - **Women and men** rule equally often. Only in the island towns, the heads are the oldest women.
@@ -95,17 +95,17 @@ The [living world](the-first-day.md) follows 561 people by name from its first d
 | [Gadolz](gadolz.md) | Bedroza Vembevig, woman, 64 | Zandella, 39 |
 | [Cadorle](cadorle.md) | Guiscard of Orella, man, 59 | Isar, 39 |
 
-**The orders.** The last number counts the living swords. All together, there are 122.
+**The orders.** The last number counts the living swords. All together, there are 150.
 
 | Order | Leader | Comes from | Living swords |
 | --- | --- | --- | --- |
-| [Severast](severast.md) | Vider, man, 57 | [Fierpel](fierpel.md) | 26 |
-| [Luctarond](luctarond.md) | Mivella, woman, 63 | [Graddon](graddon.md) | 22 |
-| [Belisond](belisond.md) | Lugriza, woman, 49 | [Bevvig](bevvig.md) | 21 |
-| [Tessalorn](tessalorn.md) | Mirigo, man, 60 | [Timpoz](timpoz.md) | 14 |
-| [Galbrond](galbrond.md) | Meralda, woman, 54 | [Tendelo](tendelo.md) | 14 |
-| [Quintavorn](quintavorn.md) | Oddavia, woman, 51 | [Mezzau](mezzau.md) | 10 |
-| [Ambrast](ambrast.md) | Gaderisa, woman, 46 | [Lirost](lirost.md) | 11 |
+| [Severast](severast.md) | Vider, man, 57 | [Fierpel](fierpel.md) | 31 |
+| [Luctarond](luctarond.md) | Mivella, woman, 63 | [Graddon](graddon.md) | 28 |
+| [Belisond](belisond.md) | Lugriza, woman, 49 | [Bevvig](bevvig.md) | 26 |
+| [Tessalorn](tessalorn.md) | Mirigo, man, 60 | [Timpoz](timpoz.md) | 19 |
+| [Galbrond](galbrond.md) | Meralda, woman, 54 | [Tendelo](tendelo.md) | 18 |
+| [Quintavorn](quintavorn.md) | Oddavia, woman, 51 | [Mezzau](mezzau.md) | 12 |
+| [Ambrast](ambrast.md) | Gaderisa, woman, 46 | [Lirost](lirost.md) | 12 |
 | [Nagarast](nagarast.md) | Ouveran, man, 66 | [Maigel](maigel.md) | 4 |
 
 The list also has the keepers of the four offices in each city of [Varagne](varagne-the-cities.md), the noble families of Neresol, the commanders in the east, the companies of Mirova, the [clans of Medrenne](medrenne-the-clans.md), the Tassur of each grove and the water keepers of eight [Sorenai](sorenai.md) clans.

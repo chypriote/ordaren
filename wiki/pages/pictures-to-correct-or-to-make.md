@@ -103,7 +103,7 @@ Each picture goes on the page of its subject. Show the land or water that gives 
 - **[Fongiar](fongiar.md):** Show a farm city at 76.9° E, 20.9° S. The land is good and water is near. Put it on the page of Fongiar.
 - **[Quebar](quebar.md):** Show a farm city at 114.5° E, 17.2° N. Two rivers give much good land. Put it on the page of Quebar.
 - **[Mescor](mescor.md):** Show a guard house at 67.9° W, 4.2° N. It stands about halfway on the rope path from Rocaud to Salpian, near water. Put it on the page of Mescor.
-- **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, on the road Nova Shon. Put it on the page of Crovi.
+- **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, on the road that Rancasson and Nova Shon share. Put it on the page of Crovi.
 
 ## Optional
 

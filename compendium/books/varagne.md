@@ -98,7 +98,7 @@ The city where the kings started. All rivers of the west bring their grain here 
 
 ![The arms of Durrive](../pictures/drawings/durrive-arms.webp "left small")
 
-Two rivers come close together here, and the city lies between them and over both. The mud makes the best fields of the region. The people cut reeds for their roofs and send their grain to Solvano.
+Two rivers come close together here, and the town lies between them and over both. The people farm the mud on the banks, cut reeds for their roofs and send their grain to Solvano.
 
 ### Labrig
 

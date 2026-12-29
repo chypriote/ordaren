@@ -202,3 +202,13 @@ Version 44 (2026-12-29): the cart roads go into the nearest valleys of the fine 
 - The roads through the crevices, the lake road and all ways that are not cart roads keep their lines.
 - 33 of the 1,205 parts move more than 20 km, and the largest move is 42 km. The roads climb less, and they cross a river 1,253 times. In version 42 it was 2,182 times.
 - The roads are 2% longer, because they follow the rivers more closely. The lengths in `data.js` and in the wiki are new.
+
+Version 45 (2026-12-29): more roads through the crevices. Run `python3 v45.py` once on the files of version 44. It takes about ten seconds.
+
+- Rancasson and Nova Shon are one road from a crossroad in the east of the crevices to Crovi and Seccaca. An arm of Nova Shon goes to Salpian. Their old lines go away, and their 11 outposts move to the new road, each to water beside it.
+- New roads go from Falsariva, from Secorshon and from Rocaud to Mescor, from Dobeve to Rocaud, from Trepass and Cambarca to Coror, from Salcassen to Mufoce, and from Luscet to Oraude. The rope path from Rocaud to Salpian starts at Mescor now.
+- Where a new road starts beside an old one, it uses the same points until the two part.
+
+## The numbers of the towns
+
+`python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
