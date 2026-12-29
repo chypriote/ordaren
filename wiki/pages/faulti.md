@@ -7,10 +7,10 @@ aliases: ["Faulti"]
 
 # Faulti
 
-[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md)
+[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md) · [Founding event](history-of-the-new-towns-medrenne.md#1600-years-ago-lake-shores-and-river-valleys)
 
 *Town · proposed history*
 
 Town, 25.1° N, 145.2° W. The first words were “fango ultimo”, meaning “last silt” (proposal).
 
-The last stretch of soft silt made this ground hard to cross in wet weather (proposal). After Estevarre fell, people who remained built on the firmer edge (proposal).
+Fine silt reaches the lake edge and leaves soft ground underfoot. (proposal) People could fish from shore, but had to build on firmer ground above the mud. (proposal)

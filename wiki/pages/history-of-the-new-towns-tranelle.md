@@ -7,25 +7,49 @@ aliases: ["History of the new towns of Tranelle"]
 
 # History of the new towns of Tranelle
 
-[Chapter 5: History](../chapters/05-history.md) · [Tranelle](../pages/tranelle-the-towns-on-the-water.md)
+[Chapter 5: History](../chapters/05-history.md) · [Tranelle](tranelle-the-towns-on-the-water.md)
 
-All town links and founding stories on this page are proposals. Their dates come from [Names of new places](names-of-new-places.md).
+These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe.
 
-## 30,000 years ago
+## 30,000 years ago: Western river branches
 
-The coast people had reached the Mere by this time, during the long war that later burned the forest (proposal).
+Families walking north followed rivers into open ground. They stayed where a bend gave drinking water and a dry bank for a house. (proposal)
 
-Betulve; Biancogu; Bivigra; Bocar; Borcora; Bracese; Bratorta; Cabar; Calamut; Calazo; Calfoce; Camal; Caserma; Casla; Casorsa; Ciecopor; Coeve; Colbe; Colgisa; Coteofi; Dalun; Fatar; Fiper; Fobon; Fococa; Fofresca; Fogoba; Fogra; Giuncofe; Guadofer; Lamag; Larfel; Largalon; Larsolco; Lenmole; Luguado; Lunasse; Mamel; Mesalce; Mesper; Molgobo; Molver; Mutono; Nomanc; Noprimo; Nudapi; Odelna; Opere; Panudo; Picavo; Pietrali; Pofanti; Poteod; Potere; Povegi; Praeme; Praenri; Pramadro; Praza; Pritor; Produr; Ranpien; Resmut; Riccacen; Rismato; Santono; Seccogu; Songra; Sordato; Tardopi; Tocla; Toersi; Topasca; Torova; Tortabar; Tosim; Tosol; Unbona; Vecia; Vileva; Vilmate; Viuli; Zoppamo; Zoppiet; Zordofo.
+Betulve; Bivigra; Bocar; Cabar; Calazo; Colbe; Coteofi; Dalun; Fatar; Fiper; Fofresca; Guadofer; Lamag; Lunasse; Mesalce; Molgobo; Opere; Picavo; Poteod; Rismato; Tocla; Toersi; Vecia; Vileva; Vilmate.
 
-## 300 years ago
+## 30,000 years ago: Sheltered southern coves
 
-These places are proposed as settlements during the rush for white stones and the extra colored stones sent to Varagne’s fields (proposal).
+The coves gave coast families places to land between long trips. They could keep boats close while they found food along the shore. (proposal)
+
+Calamut; Casorsa; Fobon; Fogra; Larfel; Luguado; Mutono; Pietrali; Potere; Povegi; Praenri; Pritor; Topasca; Viuli.
+
+## 30,000 years ago: Meadow fords
+
+Shallow fords let families cross without losing the river that fed them. Meadows beside those crossings gave room for huts and small fields. (proposal)
+
+Biancogu; Borcora; Camal; Caserma; Casla; Fococa; Largalon; Larsolco; Mamel; Nomanc; Nudapi; Odelna; Pramadro; Praza; Produr; Santono; Seccogu; Songra; Sordato; Tardopi; Torova; Tortabar; Unbona; Zoppiet.
+
+## 30,000 years ago: River mouths
+
+At river mouths, people could move from inland water to the larger shore. Fishers and families who worked the nearby ground met at these landings. (proposal)
+
+Bracese; Bratorta; Calfoce; Ciecopor; Coeve; Colgisa; Fogoba; Giuncofe; Lenmole; Mesper; Molver; Noprimo; Panudo; Pofanti; Praeme; Ranpien; Resmut; Riccacen; Tosim; Tosol; Zoppamo; Zordofo.
+
+## 3,600 years ago: Mere shore and streams
+
+The shore towns kept fish close, while nearby river sites gave water for fields. These settlements grew around feeding people beside the Mere. (proposal)
+
+Bobalda; Bonabar; Caliet; Camarsi; Gobbopor; Largaol; Lefredo; Lidoca; Ovilma; Parub; Primogi; Solcose; Tomar; Tormeli.
+
+## 3,600 years ago: Ash ground and gardens
+
+These inland sites had ash and garden ground rather than open shore. A small plot and a river route linked each home to other settlements. (proposal)
+
+Bonce; Casmi; Orota.
+
+## 300 years ago: The gate in the crevices
+
+A road comes through one gate in the rock and divides toward the farm valleys. A town at that junction could guard the passage and serve caravans. (proposal)
 
 [Taglab](taglab.md).
-
-## 3,600 years ago
-
-These settlements took shape after the wizards stopped their magic and the old schools closed (proposal).
-
-Bobalda; Bonabar; Bonce; Caliet; Camarsi; Casmi; Gobbopor; Largaol; Lefredo; Lidoca; Orota; Ovilma; Parub; Primogi; Solcose; Tomar; Tormeli.
 

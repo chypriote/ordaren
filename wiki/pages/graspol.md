@@ -7,10 +7,10 @@ aliases: ["Graspol"]
 
 # Graspol
 
-[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md)
+[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md) · [Founding event](history-of-the-new-towns-medrenne.md#1600-years-ago-lake-shores-and-river-valleys)
 
 *Town · proposed history*
 
 Town, 33.5° N, 160.2° W. The first words were “grassa polvere”, meaning “rich dust” (proposal).
 
-A deep layer of fertile dust made a rare patch for crops in Medrenne (proposal). Diggers who stayed after Estevarre fell worked this soil with their households (proposal).
+Rich river soil makes this one of the few places fit for a wider field. (proposal) A field here could support more people than a hunting camp in the cold land. (proposal)

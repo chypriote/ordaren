@@ -7,25 +7,49 @@ aliases: ["History of the new towns of Varagne"]
 
 # History of the new towns of Varagne
 
-[Chapter 5: History](../chapters/05-history.md) · [Varagne](../pages/varagne-the-villages.md)
+[Chapter 5: History](../chapters/05-history.md) · [Varagne](varagne-the-villages.md)
 
-All town links and founding stories on this page are proposals. Their dates come from [Names of new places](names-of-new-places.md).
+These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe.
 
-## 1,400 years ago
+## 20,000 years ago: Southern river flats
 
-The listed date places these towns after the fall of Estevarre, among the settlements that grew without a new kingdom (proposal).
+Families crossed into the west and settled on southern rivers. Water and dark soil let them keep fields close to home. (proposal)
+
+Anova; Atrot; Barcamat; Basboca; Batore; Caconte; Cadopia; Carina; Cateb; Caube; Coisa; Copas; Coprospe; Coraud; Cotomass; Coute; Danlu; Datruca; Dipri; Dufugi; Fangoas; Ferboca; Fesmes; Fienlun; Firoto; Giuncoca; Grava; Linodo; Mesorda; Mudop; Nodoro; Nofauce; Nogobo; Orvesp; Ouverde; Pantalar; Perase; Popove; Porama; Porca; Porgrise; Poroto; Posava; Poviti; Prafal; Pralargo; Rapove; Rentorta; Riccogra; Rivata; Rofan; Rospor; Seccato; Seprat; Soprato; Soubo; Tocataud; Tores; Toval; Traton; Veciape; Viuclem; Zoqueta.
+
+## 20,000 years ago: Far river bends
+
+These bends offered another route into the farm valleys. Families could reach water, build fields, and stay near the way they crossed. (proposal)
+
+Carosmi; Caudo; Cazac; Famne; Fresauce; Frescapi; Lavanas; Melato; Momela; Mutripa; Nernodo; Nobas; Orcrisa; Pioppoma; Piquet; Ponteri; Pranunzi; Sozop; Tobraci; Toroc; Troner; Uciusa; Veciol; Vesauce.
+
+## 20,000 years ago: Southwestern field rivers
+
+A river gave each small group water for its first crops. Settlements followed separate bends instead of spreading over dry ground. (proposal)
+
+Arapri; Asper; Baspi; Bassare; Bober; Botancre; Capeugro; Casgemi; Cololi; Coror; Cortar; Docampo; Frezol; Gobbobue; Guper; Liscimu; Meumli; Mufoce; Neponte; Nogras; Ogeno; Orneri; Oveci; Panci; Pigras; Pocass; Pralot; Salibas; Sasdol; Saugra; Selun; Serica; Solorto; Sorme; Spigno; Toarte; Tocori; Tondalo; Totavia; Totorta; Votroto.
+
+## 20,000 years ago: Northwestern meadow streams
+
+Meadows and stream banks made a chain of small places in the northwestern valleys. Families settled where they could reach both a field and moving water. (proposal)
+
+Banto; Bodeuta; Boembe; Boliet; Borsauv; Bosab; Burosso; Casclem; Cavido; Coademro; Cosav; Doper; Faner; Fienca; Forcascu; Gavin; Litant; Lunana; Melolu; Metor; Meurosso; Mezopa; Olivli; Oraude; Persazo; Poverbi; Pramoro; Praoti; Prasav; Rossabo; Sanovo; Scurono; Scurot; Seccaca; Selunga; Timame; Tolazan; Tontan; Unionmol; Veglava; Vifiord; Viupa; Voupro; Zoppono.
+
+## 3,600 years ago: Western river farms
+
+These villages stood on rivers, where water could reach fields. Their later founding is proposed as settlement of the same narrow soil after the schools closed. (proposal)
+
+Aslepre; Bogrise; Camila; Canera; Corel; Corla; Lepregra; Lucerno; Oliso; Pasul; Pognu; Porlor; Porne; Ricole; Saufermo; Saugo; Torpan; Viurat.
+
+## 3,600 years ago: Eastern shore and stream farms
+
+Families settled beside lakes and rivers in the eastern valleys. Fish and field water gave them two ways to feed a household on little land. (proposal)
+
+Casgu; Nucardo; Pecorpe; Reclis.
+
+## 1,400 years ago: The lake crossing after the kings
+
+After Estevarre fell, boats could carry people and goods across the great lake without using held roads. The landing became a place to meet and trade between shores. (proposal)
 
 Maresto.
-
-## 3,600 years ago
-
-These settlements took shape after the wizards stopped their magic and the old schools closed (proposal).
-
-Aslepre; Bogrise; Camila; Canera; Casgu; Corel; Corla; Lepregra; Lucerno; Nucardo; Oliso; Pasul; Pecorpe; Pognu; Porlor; Porne; Reclis; Ricole; Saufermo; Saugo; Torpan; Viurat.
-
-## 20,000 years ago
-
-Families crossed the crevices and settled by the western rivers, where dust and springs made dark soil (proposal).
-
-Anova; Arapri; Asper; Atrot; Banto; Barcamat; Basboca; Baspi; Bassare; Batore; Bober; Bodeuta; Boembe; Boliet; Borsauv; Bosab; Botancre; Burosso; Caconte; Cadopia; Capeugro; Carina; Carosmi; Casclem; Casgemi; Cateb; Caube; Caudo; Cavido; Cazac; Coademro; Coisa; Cololi; Copas; Coprospe; Coraud; Coror; Cortar; Cosav; Cotomass; Coute; Danlu; Datruca; Dipri; Docampo; Doper; Dufugi; Famne; Faner; Fangoas; Ferboca; Fesmes; Fienca; Fienlun; Firoto; Forcascu; Fresauce; Frescapi; Frezol; Gavin; Giuncoca; Gobbobue; Grava; Guper; Lavanas; Linodo; Liscimu; Litant; Lunana; Melato; Melolu; Mesorda; Metor; Meumli; Meurosso; Mezopa; Momela; Mudop; Mufoce; Mutripa; Neponte; Nernodo; Nobas; Nodoro; Nofauce; Nogobo; Nogras; Ogeno; Olivli; Oraude; Orcrisa; Orneri; Orvesp; Ouverde; Oveci; Panci; Pantalar; Perase; Persazo; Pigras; Pioppoma; Piquet; Pocass; Ponteri; Popove; Porama; Porca; Porgrise; Poroto; Posava; Poverbi; Poviti; Prafal; Pralargo; Pralot; Pramoro; Pranunzi; Praoti; Prasav; Rapove; Rentorta; Riccogra; Rivata; Rofan; Rospor; Rossabo; Salibas; Sanovo; Sasdol; Saugra; Scurono; Scurot; Seccaca; Seccato; Selun; Selunga; Seprat; Serica; Solorto; Soprato; Sorme; Soubo; Sozop; Spigno; Timame; Toarte; Tobraci; Tocataud; Tocori; Tolazan; Tondalo; Tontan; Tores; Toroc; Totavia; Totorta; Toval; Traton; Troner; Uciusa; Unionmol; Veciape; Veciol; Veglava; Vesauce; Vifiord; Viuclem; Viupa; Votroto; Voupro; Zoppono; Zoqueta.
 

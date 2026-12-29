@@ -7,19 +7,43 @@ aliases: ["History of the new towns of Neresol"]
 
 # History of the new towns of Neresol
 
-[Chapter 5: History](../chapters/05-history.md) · [Neresol](../pages/neresol-the-villages.md)
+[Chapter 5: History](../chapters/05-history.md) · [Neresol](neresol-the-villages.md)
 
-All town links and founding stories on this page are proposals. Their dates come from [Names of new places](names-of-new-places.md).
+These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe.
 
-## 3,600 years ago
+## 20,000 years ago: Southern lava rivers
 
-These settlements took shape after the wizards stopped their magic and the old schools closed (proposal).
+The first families followed rivers across old lava. Dark soil beside the water gave them fields, while harder ground beyond stayed open. (proposal)
 
-Dendiqui; Doluge; Giarze; Negavla; Nodros; Rizolo; Roregi; Sosgo.
+Abera; Bedrot; Bider; Biedrame; Bienabar; Bodon; Borbert; Brabru; Bradarsi; Bradordo; Dabra; Deldagal; Dervegia; Febrat; Fermoara; Fugle; Gabramo; Gabrima; Gadolfi; Gifal; Giroda; Gobbaga; Gomalc; Gorba; Gordadag; Gordest; Goros; Guadolar; Gusor; Liunione; Maddobi; Madrot; Margisor; Melis; Mezouz; Novono; Nudabe; Ordoi; Orgobo; Ribros; Rizoba; Scurbon; Uniquet; Vaggave; Verdebi; Zelvo; Zezemin; Zonodo.
 
-## 20,000 years ago
+## 20,000 years ago: Small southern tributaries
 
-Families crossed the volcanoes and settled by old lava, where dark soil held water (proposal).
+A few small river valleys held enough water for a settlement but little room for fields. Families kept close to the stream and shared workable soil. (proposal)
 
-Abera; Aldore; Anazor; Anlunga; Babrat; Bascur; Bedrot; Benores; Besor; Biangobu; Bibian; Bider; Biedrame; Bienabar; Bienan; Bienvado; Bizan; Bobal; Bodon; Bofalm; Bogagla; Bogero; Boggama; Bogos; Borbela; Borbert; Bordagi; Bordobe; Bordod; Borode; Bovin; Bozava; Bozil; Brabedro; Brabru; Bradarsi; Bradoal; Bradoba; Bradodib; Bradogis; Bradordo; Brimamel; Brimne; Budar; Bulun; Dabra; Daran; Dedol; Deldagal; Dervegia; Dobar; Dobbiofi; Dobiango; Domira; Donber; Donre; Dordana; Dorga; Dorluc; Dorrari; Dorregos; Dorzal; Dreggo; Drozega; Febrat; Fermoara; Fienbi; Forzoba; Fresmol; Frespan; Fugle; Gabramo; Gabrima; Gadolfi; Gagas; Galdaga; Gamboe; Gambogra; Gambul; Gamnovo; Gamot; Gannu; Gargin; Garodo; Gasadeof; Gasadom; Gasae; Gibera; Gifal; Gifieno; Giroda; Giusaber; Giusci; Giuzadar; Gobbaga; Goerme; Gomalc; Gorba; Gordadag; Gordar; Gordest; Gorgola; Goros; Guadolar; Gugal; Gusor; Laron; Liedabe; Liscigre; Liunione; Luboner; Mabue; Maddobi; Maddogo; Madrot; Magrome; Margisor; Melgiaro; Melis; Mestera; Mezouz; Molone; Molsola; Nomole; Novono; Nudabe; Ogori; Olibas; Ordoi; Ordonic; Orgobo; Remoas; Ribros; Rizoba; Roddobi; Rospendo; Sansemi; Scurbon; Sedelu; Senera; Uldioli; Unional; Uniquet; Vaggave; Vazorda; Verdebi; Verdebor; Viamro; Zalberzo; Zanbozo; Zasmudo; Zelvo; Zezemin; Zobbozal; Zonodo.
+Dobbiofi; Dorga.
+
+## 20,000 years ago: Northern river valleys
+
+Families moved past the volcanoes and settled along northern rivers. Water joined separate patches of dark soil into a route between fields. (proposal)
+
+Aldore; Anazor; Anlunga; Babrat; Benores; Besor; Bienan; Bienvado; Bizan; Bobal; Bofalm; Bogero; Boggama; Borbela; Bordagi; Bozava; Bradoba; Bradodib; Bradogis; Brimamel; Budar; Bulun; Dobar; Donber; Dordana; Dorluc; Dorregos; Dreggo; Forzoba; Frespan; Gagas; Gambogra; Gambul; Gamnovo; Gamot; Gannu; Gasadeof; Gasadom; Gasae; Giusaber; Giusci; Goerme; Gorgola; Laron; Mabue; Magrome; Molone; Molsola; Ogori; Ordonic; Remoas; Roddobi; Rospendo; Sansemi; Sedelu; Senera; Uldioli; Vazorda; Verdebor; Zanbozo; Zobbozal.
+
+## 20,000 years ago: Warm southern banks
+
+River banks in the southern valleys offered water and workable ground. The first homes stayed near the stream because the rest was harder to farm. (proposal)
+
+Bascur; Biangobu; Bibian; Bogagla; Bogos; Bordobe; Bordod; Borode; Bovin; Bozil; Brabedro; Bradoal; Brimne; Daran; Dedol; Dobiango; Domira; Donre; Dorrari; Dorzal; Drozega; Fienbi; Fresmol; Galdaga; Gamboe; Gargin; Garodo; Gibera; Gifieno; Giuzadar; Gordar; Gugal; Liedabe; Liscigre; Luboner; Maddogo; Melgiaro; Mestera; Nomole; Olibas; Unional; Viamro; Zalberzo; Zasmudo.
+
+## 3,600 years ago: The northern pass road
+
+The pass road split here, so caravans had to wait for safe weather before they chose a route. A settlement could feed carriers and keep them near water. (proposal)
+
+Dendiqui; Sosgo.
+
+## 3,600 years ago: Warm river and lake ground
+
+These sites stood by water in warm southern valleys. Families could fish or farm without relying on one small field. (proposal)
+
+Doluge; Giarze; Negavla; Nodros; Rizolo; Roregi.
 

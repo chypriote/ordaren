@@ -7,10 +7,10 @@ aliases: ["Toizador"]
 
 # Toizador
 
-[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md)
+[Chapter 8: All places](../chapters/08-all-places.md) · [Medrenne](medrenne-2.md) · [Founding event](history-of-the-new-towns-medrenne.md#1600-years-ago-far-eastern-river-farms)
 
 *Town · proposed history*
 
 Town, 36.0° N, 175.6° E. The first words were “torre Isadore”, meaning “tower of the founder Isadore” (proposal).
 
-Isadore’s tower watched the river crossing and the fields around it (proposal). After Estevarre fell, people who stayed built homes close to its shelter (proposal).
+The river waters nearby fields and carries goods through the valley (proposal). A household could farm and trade without leaving the water route (proposal).
