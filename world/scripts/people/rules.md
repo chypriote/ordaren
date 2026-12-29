@@ -5,7 +5,7 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 ## Lives
 
 - **people 1. The world follows about 500 people:** rulers and heads, their close family, the bearers of living swords, people with a secret, and everybody who does something that history remembers. All others live on without a name.
-- **people 2. Nobody is protected.** A duke can die of a fever in the first year. People die as often as the [rates](../../rates.csv) say.
+- **people 2. Nobody is protected.** A duke can die of a fever in the first year. Of 100 children, 30 die before the age of 5, and the usual age at death of an adult is 45.
 - **people 3. Five stats from 1 to 10:** ambition, courage, loyalty, cleverness and strength. Chance gives them, with a small part from the parents.
 - **people 4. Life changes the stats, and each change has a reason.** After 10 and 20 years in a seat, a ruler is cleverer. From 42 on, old age takes strength, and after 60 also cleverness. A won fight for a seat gives courage. A lost seat takes loyalty and gives ambition.
 - **people 5. Most people marry soon after 18.** Nearly half of the ruling families' children marry into another family with a seat, most often a near one, and somebody of nearly the same age. An old enemy is seldom chosen, but such a marriage makes the quarrel smaller. Marriages between two peoples stay very rare.

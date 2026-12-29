@@ -3,7 +3,7 @@
 import { kilometers, positionOf } from '../../../names/regions.mjs';
 import { army, march } from '../war/army.mjs';
 import { side } from '../orders/knights.mjs';
-import { CITIES, rate } from '../shared/lists.mjs';
+import { CITIES } from '../shared/lists.mjs';
 import { isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
@@ -197,7 +197,7 @@ function smells(food, luck, tell) {
 }
 
 // Domurdom wakes about once in a hundred years and walks to a different volcano.
-const NOT_BEFORE = 10, WAKES = rate('Domurdom walks') / 100, RESTS = 100, NEW_SOIL = 50;
+const NOT_BEFORE = 10, WAKES = 3 / 100, RESTS = 100, NEW_SOIL = 50;
 const NEXT_TO_LAVA = CITIES.Neresol;
 // Rule: magic 20.
 export function drum(food, luck, tell) {

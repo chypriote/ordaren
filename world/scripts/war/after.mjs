@@ -3,11 +3,9 @@ import { risk } from '../realms/hold.mjs';
 import { feel, fightFor, quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
 import { isAdult, isAlive } from '../people/people.mjs';
-import { rate } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { way } from '../shared/roads.mjs';
+import { NEWS, way } from '../shared/roads.mjs';
 
-const NEWS = rate('News');
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const landOf = (lands, town) => lands.find(({ name }) => name === town);
 const isFree = (land) => Boolean(land?.ruler?.id) && !land.holder;

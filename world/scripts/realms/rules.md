@@ -18,7 +18,7 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 
 - **realms 8. When the ruler dies,** the heir goes on, or the realm breaks. It breaks more easily when it is large and when nobody fears the heir. The strongest other town then takes the towns near it.
 - **realms 9. Hunger and distance take towns away,** one after the other.
-- **realms 10. Distance.** The farther a town is from the seat of its ruler, the harder it is to rule. News and orders [travel slowly](../../rates.csv), and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
+- **realms 10. Distance.** The farther a town is from the seat of its ruler, the harder it is to rule. News and orders travel 50 km in a day, and when the town rises, help arrives late. For an order, the distance counts from its strongholds, and a guard house at a well is not one.
 - **realms 11. A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its loyalty and its neighbors decide.
 - **realms 12. The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They burn the rafts and the grain of a realm, more often when it is large.
 - **realms 13. Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.

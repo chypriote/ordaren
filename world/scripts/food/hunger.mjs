@@ -1,7 +1,7 @@
 // Decides what people do when a town and its villages have too little grain: who helps, who attacks, who rises, and what bandits take.
-import { rate } from '../shared/lists.mjs';
+import { LOAD, PULLER_EATS } from './village.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { way } from '../shared/roads.mjs';
+import { FOOT, way } from '../shared/roads.mjs';
 import { change, fullName } from '../people/people.mjs';
 import { withNames } from '../people/generations.mjs';
 import { leads, overthrow } from '../people/seats.mjs';
@@ -15,7 +15,6 @@ import { army, march, protectorOf, seatOf, size } from '../war/army.mjs';
 import { marchOf } from '../orders/splits.mjs';
 import { wards } from '../protection/protection.mjs';
 
-const [KM_IN_A_DAY, LOAD, PULLER_EATS] = [rate('Travel on foot, with or without a cart'), rate('Load of a cart'), rate('Food of a person who pulls a cart')];
 // A hungry town asks a neighbor. It asks seldom when the way is longer than this, when the store is emptier, or when the quarrel is larger.
 const FAR = 1200, A_FULL_STORE = 0.4, NOT_AN_ENEMY = 4;
 // Such a quarrel is old enough for an attack.
@@ -41,7 +40,7 @@ export function help(food, land, lands, missing, luck) {
     const hate = quarrel(food, one.name, land.name), km = near(one, land);
     if (!luck.happens(less(km, FAR) * more(one.store / one.full, A_FULL_STORE) * less(hate, NOT_AN_ENEMY, 6))) continue;
     // The people who pull the carts eat a part of the grain on the way.
-    const eaten = 2 * km / KM_IN_A_DAY * PULLER_EATS / LOAD;
+    const eaten = 2 * km / FOOT * PULLER_EATS / LOAD;
     if (eaten >= 1) continue;
     const { loyalty, ambition } = one.ruler;
     if (!luck.happens(Math.max(0.05, 0.08 * loyalty + 0.04 * (one.trust - 5) - 0.04 * (ambition - 5) - 0.1 * hate))) {

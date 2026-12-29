@@ -2,6 +2,10 @@
 import { readFileSync } from 'node:fs';
 import { kilometers } from '../../../names/regions.mjs';
 
+// How far a walker, an army, news and a raft come in 24 hours, with the rest and the sleep, in km. News is this fast only along a road
+// with inns. A raft has the wind or a river.
+export const FOOT = 30, ARMY = 20, NEWS = 50, RAFT = 60;
+
 const { PLACES, ROADS } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { PLACES, ROADS };`)();
 export const PLACE = Object.fromEntries(PLACES.map((place) => [place.n, place]));
 

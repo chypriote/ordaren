@@ -11,7 +11,6 @@ import { pathToFileURL } from 'node:url';
 import { army, distance, part } from './army.mjs';
 import { chance } from '../shared/chance.mjs';
 import { duel } from './duel.mjs';
-import { rate } from '../shared/lists.mjs';
 
 // How much one fighter counts in a fight. A farmer has a spear and a wooden shield.
 const WORTH = { farmers: 1, soldiers: 2, knights: 6, swords: 20 };
@@ -24,7 +23,7 @@ const DEAD_IN_AN_HOUR = 0.04;
 // The part of its carts that a beaten army can bring home when everybody lives. With fewer survivors, it is less.
 // Rule: war 9.
 const BRINGS_HOME = { inOrder: 0.4, runs: 0.15 };
-const PRISONERS = rate('Prisoners in a battle') / 100;
+const PRISONERS = 5 / 100;
 
 const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0);
 const times = (fighters, lives) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * lives(kind)]));

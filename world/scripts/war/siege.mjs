@@ -5,11 +5,11 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { arrives, defence, size } from './army.mjs';
 import { chance } from '../shared/chance.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
-import { PLACE, way } from '../shared/roads.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { FOOD, LOAD, PULLER_EATS } from '../food/village.mjs';
+import { FOOT, PLACE, way } from '../shared/roads.mjs';
 
 const places = firstDay('places');
-const [EATS, PULLER_EATS, LOAD, CART_KM] = [rate('Food of one person'), rate('Food of a person who pulls a cart'), rate('Load of a cart'), rate('Travel on foot, with or without a cart')];
 const STEP = 10;
 // The farmers go home for the next harvest. There are two in a year of 400 days, and the war starts after one.
 const UNTIL_HARVEST = 180;
@@ -18,9 +18,9 @@ const OWN_FIGHTERS = 0.2;
 
 // Carts must bring food to the camp all the time. This is the part of the army that pulls them.
 export function supply(km) {
-  const days = 2 * km / CART_KM;
+  const days = 2 * km / FOOT;
   const left = LOAD - PULLER_EATS * days;
-  return left <= 0 ? 1 : EATS * days / (EATS * days + left);
+  return left <= 0 ? 1 : FOOD * days / (FOOD * days + left);
 }
 
 // Rule: war 21.

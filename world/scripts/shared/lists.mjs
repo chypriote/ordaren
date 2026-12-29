@@ -1,4 +1,4 @@
-// Reads the lists of numbers: the first day from the wiki, and the rates from this folder.
+// Reads the lists of numbers of the first day, from the wiki.
 import { readFileSync } from 'node:fs';
 
 // A road without a name starts with an empty cell, so each line gets a comma in front.
@@ -16,10 +16,3 @@ export const CITIES = {
 };
 
 export const firstDay = (file) => read(`../../../wiki/numbers/${file}.csv`);
-
-const rates = read('../../rates.csv');
-export function rate(what) {
-  const row = rates.find((one) => one.what === what);
-  if (!row) throw new Error(`rates.csv has no line "${what}"`);
-  return +Object.values(row)[1];
-}

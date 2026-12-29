@@ -13,7 +13,7 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 
 - **war 5. A caravan with food and weapons walks with the army.** On a long way, more people must pull carts, and they do not fight.
 - **war 6. The number of fighters is only one part of a battle.** Weapons, training, the leader, walls, hope, tired legs and chance count too, so the smaller side can win.
-- **war 7. Many people die,** as the [rates](../../rates.csv) say, so it is hard to keep a war going.
+- **war 7. Many people die,** about 40 of 100 of the losers and 20 of 100 of the winners, so it is hard to keep a war going.
 - **war 8. A leader can fall,** and then the others lose courage.
 - **war 9. The winner takes most of the caravan.** A beaten army brings a small part home, and more when more people live.
 - **war 10. After a won battle for villages,** the winner often goes on to the town at once.
@@ -35,7 +35,7 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 
 Training is a number from 0 to 100. It says how well a person fights, and it changes each year. A master is above 90.
 
-- **war 17. Where a person trains decides how fast it grows.** The [rates](../../rates.csv) give the points for each place. An order and a [school](../../../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
+- **war 17. Where a person trains decides how fast it grows.** Each place gives its points in a year. An order and a [school](../../../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
 - **war 18. Children learn faster,** and who knows more learns less each year, so nobody reaches 100. A clever person learns faster.
 - **war 19. A teacher makes a pupil up to twice as fast.** It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones. Every other land has its own teachers, for courts, guards and rich children. With the same skill they help less, because they never fight with a living sword or against one.
 - **war 20. Each duel teaches something.** Without training, the number falls slowly to 60 of 100 of its best.

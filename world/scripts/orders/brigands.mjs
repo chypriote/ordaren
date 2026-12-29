@@ -4,14 +4,13 @@ import { army } from '../war/army.mjs';
 import { battle, compare } from '../war/battle.mjs';
 import { fights, side } from './knights.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { firstDay, rate } from '../shared/lists.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { age, isAlive, newPerson } from '../people/people.mjs';
-import { PLACE, way } from '../shared/roads.mjs';
+import { ARMY, PLACE, way } from '../shared/roads.mjs';
 import { today } from '../towns/state.mjs';
 import { dies, flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { marchOf } from './splits.mjs';
 
-const MARCH = rate('Army on the march');
 const places = firstDay('places');
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 
@@ -42,7 +41,7 @@ export function newChief(food, luck, place) {
 // Half of them were farmers, and half of them know how to fight. They pull no carts, because they rob their food on the way.
 function band(food, nest, { share = 1, far = 0, walls = 0 } = {}) {
   const each = Math.round(nest.many * share / 2);
-  return { name: nest.name, fighters: { farmers: each, soldiers: each }, days: far / MARCH, carts: 0, bearers: [], leader: food.folk.all[nest.who], training: 5, loyalty: 4, hope: 6, walls };
+  return { name: nest.name, fighters: { farmers: each, soldiers: each }, days: far / ARMY, carts: 0, bearers: [], leader: food.folk.all[nest.who], training: 5, loyalty: 4, hope: 6, walls };
 }
 
 // Rule: orders 12.

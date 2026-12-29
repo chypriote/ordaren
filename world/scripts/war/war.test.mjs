@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { firstPeople } from '../people/people.mjs';
 import { chance } from '../shared/chance.mjs';
-import { rate } from '../shared/lists.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
@@ -27,11 +26,11 @@ test('century 1: the same seed gives the same battle', () => {
   assert.deepEqual(battle(one, two, chance(7)), battle(one, two, chance(7)));
 });
 
-test('war 7: between lords of the Mere, as many people die as the rates say', () => {
+test('war 7: between lords of the Mere, about 40 of 100 losers and 20 of 100 winners die', () => {
   const ends = EVEN.flatMap(([one, two]) => many.map((seed) => battle(...halfway(one, two), chance(seed))));
   const dead = (which) => ends.reduce((all, end) => { const side = end.sides.find(({ name }) => name === end[which]); return all + side.dead / side.came; }, 0) / ends.length * 100;
-  assert.ok(Math.abs(dead('loser') - rate('Dead in a battle, losers')) < 4, `${dead('loser')} of 100 losers`);
-  assert.ok(Math.abs(dead('winner') - rate('Dead in a battle, winners')) < 4, `${dead('winner')} of 100 winners`);
+  assert.ok(Math.abs(dead('loser') - 40) < 4, `${dead('loser')} of 100 losers`);
+  assert.ok(Math.abs(dead('winner') - 20) < 4, `${dead('winner')} of 100 winners`);
 });
 
 test('war 6: each part of an army changes how often it wins', () => {

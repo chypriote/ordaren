@@ -1,11 +1,16 @@
 // Says how a harvest goes: the weather of each region, and what the fields give with and without stones.
-import { rate } from '../shared/lists.mjs';
 
 const REGIONS = ['Tranelle', 'Varagne', 'Neresol', 'Medrenne'];
-const [GOOD, BAD, VERY_BAD] = [rate('Good harvest'), rate('Bad harvest'), rate('Very bad harvest')].map((part) => part / 100);
-const SAME = rate('Villages that have the weather of their whole region') / 100;
-const [WITH, WITHOUT] = [rate('Grain in Varagne with enough stones'), rate('Grain in Varagne without stones')];
-const WAR = rate('Harvest lost near a war') / 100;
+// Of 100 harvests in one region, so many are good (20 of 100 more grain), bad (30 of 100 less, in the first 10 years 15) or very bad
+// (60 of 100 less, never in the first 10 years).
+const [GOOD, BAD, VERY_BAD] = [20, 12, 0.5].map((part) => part / 100);
+// So many villages have the weather of their whole region. The others have a harvest of their own.
+const SAME = 60 / 100;
+// Kg of grain from a hectare in Varagne at each harvest, with enough stones and without. Without them, a village feeds only two thirds
+// of its own people.
+const [WITH, WITHOUT] = [750, 400];
+// The part of the harvest that a war takes, in the villages that it touches.
+const WAR = 25 / 100;
 const CALM_YEARS = 10;
 
 // 1 is a normal harvest. The first 10 years are mild.
