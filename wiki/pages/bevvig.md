@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Bevvig"]
 ---
@@ -19,4 +19,4 @@ Farm city at the last springs, 118.9° E, 28.4° N. *Farming and trade.* Strong 
 
 ## History
 
-Strong springs beside a wide river make a stopping place in the dry land beyond the north-east lake. Families settled by this water about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-eastern-rivers-lakes-and-spring)). During Neresol’s independence ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-river-grain-reaches-the-eastern-valleys)), the springs and bridge helped caravans cross the dry stretch with food and water. The open channels still carry spring water through the city. (proposal)
+Strong springs beside a wide river make a stopping place in the dry land beyond the north-east lake. Families settled by this water about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), the springs and bridge helped caravans cross the dry stretch with food and water. The open channels still carry spring water through the city. (proposal)

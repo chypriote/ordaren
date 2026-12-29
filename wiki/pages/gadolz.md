@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Gadolz"]
 ---
@@ -19,4 +19,4 @@ Town in the salt basin, 142° E, 5° S. *Salt and farming.* The basin lies on th
 
 ## History
 
-The salt basin has no river out, so people settled at its only sweet spring. They could farm by the spring and cut salt from the dry basin about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-eastern-rivers-lakes-and-spring)). During Neresol’s independence ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-salt-for-grain)), salt from this basin could be traded for grain from the farm valleys. The spring remains the town’s source of water. (proposal)
+The salt basin has no river out, so people settled at its only sweet spring. They could farm by the spring and cut salt from the dry basin about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), salt from this basin could be traded for grain from the farm valleys. The spring remains the town’s source of water. (proposal)

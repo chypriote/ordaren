@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Vorbort"]
 ---
@@ -15,4 +15,4 @@ Town before the gate, 48.3° E, 15.4° S. *Trade.* Traders did not want to pay t
 
 ## History
 
-The town stands before Lacaten’s gate, where traders can store grain before they pay its toll. Families settled at this dry approach about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-farms-beside-the-volcano-roads)), with the road and gate giving the place its use. When Neresol became independent from 1,900 to 1,600 years ago ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-the-volcano-crossings-carry-grain)), the route carried grain through the volcano gate. The store houses still stand outside the gate. (proposal)
+The far-range approach gave families a place to settle before they crossed the pass. A village grew there about 20,000 years ago ([the founding event](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). When Neresol became independent ([the event](tolls-and-kings.md#neresol-becomes-independent)), traders built store houses before Lacaten so they paid its toll once. The closed row of stores still marks the approach. (proposal)

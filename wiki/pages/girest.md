@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Girest"]
 ---
@@ -21,4 +21,4 @@ Farm city, 103.7° E, 27.1° N. *Farming.* Two large rivers meet here, and a sma
 
 ## History
 
-Three rivers meet on dry ground here, with good soil on the old cones nearby. Families from the western valleys settled at this crossing about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-eastern-rivers-lakes-and-spring)). When Neresol became independent from 1,900 to 1,600 years ago ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-river-grain-reaches-the-eastern-valleys)), the river meeting helped carry grain and goods through the eastern valleys. The stone bridge and water gate still serve that crossing. (proposal)
+Three rivers meet on dry ground here, with good soil on the old cones nearby. Families from the western valleys settled at this crossing about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys)). When Neresol became independent from 1,900 to 1,600 years ago ([the event](tolls-and-kings.md#neresol-becomes-independent)), the river meeting helped carry grain and goods through the eastern valleys. The stone bridge and water gate still serve that crossing. (proposal)

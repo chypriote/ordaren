@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Bandur"]
 ---
@@ -19,4 +19,4 @@ Farm city, 82° E, 22° N. *Farming and trade.* The first settlers who crossed t
 
 ## History
 
-At the edge of old lava, the river and black soil made a farm settlement possible beside the pass. Families settled there about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-farms-beside-the-volcano-roads)) and kept fields where the lava had broken down. From 1,900 to 1,600 years ago ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-the-volcano-crossings-carry-grain)), grain trade helped Neresol stand apart from the west, and Bandur’s pass road made the city a place to gather that trade. The [great shaking](history-of-the-new-towns-neresol.md#120-years-ago-lava-covers-villages-near-the-old-flows) 120 years ago ([the great shaking](history-of-the-new-towns-neresol.md#120-years-ago-lava-covers-villages-near-the-old-flows)) sent more families from nearby lava villages to the ground outside its wall. (proposal)
+At the edge of old lava, the river and black soil made a farm settlement possible beside the pass. Families settled there about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-southern-lava-rivers)) and kept fields where the lava had broken down. From 1,900 to 1,600 years ago ([the event](tolls-and-kings.md#neresol-becomes-independent)), grain trade helped Neresol stand apart from the west, and Bandur’s pass road made the city a place to gather that trade. Lava flows 120 years ago ([the great shaking](living-memory.md#the-great-shaking)) sent more families from nearby lava villages to the ground outside its wall. (proposal)

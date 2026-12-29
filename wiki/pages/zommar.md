@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Zommar"]
 ---
@@ -19,4 +19,4 @@ Farm city, 83.3° E, 14.5° S. *Farming and trade.* It lies between the farm riv
 
 ## History
 
-The rivers between the lava fields gave settlers water and soil, while the paved ways made a crossing possible. Families settled there about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-farms-beside-the-volcano-roads)), where the eastern valleys meet the roads over the lava. During Neresol’s independence ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-the-volcano-crossings-carry-grain)), grain and caravans made this junction more useful. After the [great shaking](history-of-the-new-towns-neresol.md#120-years-ago-lava-covers-villages-near-the-old-flows) 120 years ago, people from covered villages came here; their homes between the walls remain today. (proposal)
+The rivers among the lava fields gave early families water and soil for farms. Families settled by this ground about 20,000 years ago ([the founding event](history-of-the-new-towns-neresol.md#20000-years-ago-southern-lava-rivers)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), caravans crossed the lava and the river farms supplied grain along the routes. After the lava covered villages 120 years ago ([the great shaking](living-memory.md#the-great-shaking)), families came here; their homes between the walls remain today. (proposal)

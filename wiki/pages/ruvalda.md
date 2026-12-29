@@ -1,6 +1,6 @@
 ---
 kind: place
-status: proposal
+status: decided
 tags: [place, neresol]
 aliases: ["Ruvalda"]
 ---
@@ -19,4 +19,4 @@ Farm city, 110.9° E, 17.9° S. *Farming.* The river from [Zommar](zommar.md) en
 
 ## History
 
-The river from Zommar brings mud to its high banks before it ends in a lake. Raft families settled above the seasonal floods about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-eastern-rivers-lakes-and-spring)). As Neresol became independent ([Neresol’s independence](history-of-the-new-towns-neresol.md#1900-to-1600-years-ago-river-grain-reaches-the-eastern-valleys)), the river carried harvests from the south toward the other valleys. The high bank and landing places still keep the city above the flood water. (proposal)
+The river from Zommar brings mud to its high banks before it ends in a lake. Raft families settled above the seasonal floods about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). As Neresol became independent ([the event](tolls-and-kings.md#neresol-becomes-independent)), the river carried harvests from the south toward the other valleys. The high bank and landing places still keep the city above the flood water. (proposal)
