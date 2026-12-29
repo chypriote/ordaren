@@ -11,4 +11,4 @@ aliases: ["Nocant"]
 
 *Settlement of Severast*
 
-Settlement of [Severast](severast.md), 39.3° W, 15.6° S. *Inns and farming.* It stands at a river in the highland, where the roads from [Trepass](trepass.md), [Valmor](valmor.md) and the crevices meet. Travellers always stopped here. The knights take travellers through the crevices. People farm and keep inns. Name: from “Non cantare”, then Nocantar: do not sing, because of the silence. Key: `Sordant`.
+Settlement of [Severast](severast.md), 39.3° W, 15.6° S. *Inns and farming.* It stands at a river in the highland, where the road from [Valmor](valmor.md) goes down into the crevices. Only the small path of Lorcal Shon goes to [Trepass](trepass.md) and to [Passavent](passavent.md). Travellers always stopped here. The knights take travellers through the crevices. People farm and keep inns. Name: from “Non cantare”, then Nocantar: do not sing, because of the silence. Key: `Sordant`.

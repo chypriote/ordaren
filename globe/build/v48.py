@@ -5,6 +5,7 @@ import numpy as np
 from scipy.sparse.csgraph import dijkstra
 sys.path.insert(0,'..');import check as c,ways
 NOCANT=(-39.29,-15.56)                    # where the road from Trepass meets the one from Nocant
+MEET=(-35.6,-17.3)                         # where Vasolson meets Ducashon
 GONE=[('Donselva','the crossroad'),('Montrem','the crossroad'),('Falsariva','Dobeve'),('Torlamp','Falsariva'),('Tomar','Torlamp'),('Tocla','Trepass'),('Passavent','Soffisal')]
 TWIN=22.                                  # km between two paths that are one path
 data=open('../page/data.js').read();get=lambda n:json.JSONDecoder().raw_decode(data[data.index('const %s='%n)+len('const %s='%n):])[0]
@@ -27,6 +28,9 @@ def new(a,b,start=None,end=None):
     p=coarse(a,b);s,p=leave(p,start);e,p=leave(p[::-1],end);p=p[::-1]
     q=L.way([list(z) for z in p]) or p
     return s[:-1]+[s[-1],*map(tuple,q[1:-1]),e[-1]]+e[::-1][1:]
+def own(p,cart):
+    """the easiest way near a line, not beside a cart road"""
+    return [tuple(q) for q in L.way([list(q) for q in p],others=c.xyz(c.dense(cart,3.)[0]),reach=70)]
 def line(r,p,a=None,b=None,v=None):
     """gives the road r the line p, and counts its stops and its length again"""
     p=[[round(float(x),3),round(float(y),3)] for x,y in p];p=[q for q,z in zip(p,[None]+p) if q!=z]
@@ -52,15 +56,20 @@ for n,a,b in(('Rancasson','Taglab','Luscet'),('Rancasson','Donselva','Foscar'),(
 # Nocant
 old=at('Nocant');P['Nocant'].update(x=NOCANT[0],y=NOCANT[1],h=round(float(G.height(np.array([NOCANT]))[0])))
 r=road('Ducashon','Nocant','Valmor');i=near(r['p'],NOCANT);up=r['p'][:i+1];line(r,r['p'][i:])
-r=road('Ducashon','Nocant','Catrovie');v=spots(r);line(r,up[::-1]+r['p'][1:],v=[('the crossroad',old),*v])
-r=road('Ducashon','Trepass','Valmor');line(r,r['p'],v=['Nocant'])
-r=road('Vasolson','Passavent','Narmay');v=[(n,q) for n,q in spots(r) if n not in('Nocant','the crossroad')];line(r,r['p'],v=[('the crossroad',old),'Nocant',*v])
+r=road('Ducashon','Nocant','Catrovie');v=[(n,q) for n,q in spots(r)];line(r,up[::-1]+r['p'][1:],v=v)
+ROADS.remove(road('Ducashon','Trepass','Valmor'))      # Trepass and Nocant are strongholds and their settlements: only Lorcal Shon joins them
+# Vasolson goes over the highland to Ducashon, and no longer through Nocant
+r=road('Vasolson','Passavent','Narmay');v=[(n,q) for n,q in spots(r) if n not in('Nocant','the crossroad')];i=near(r['p'],MEET);m=tuple(r['p'][i])
+line(r,new(at('Passavent'),m)+[tuple(q) for q in r['p'][i+1:]],v=[('the crossroad',m),*v])
 r=road('Lorcal Shon','Trepass','Nocant','m');line(r,new(at('Trepass'),NOCANT,start=r['p']))
 r=road('Lorcal Shon','Nocant','Passavent','m');line(r,new(NOCANT,at('Passavent'),end=r['p'][::-1]))
 
-# Donselva: the two paths begin on Rancasson
+# Donselva: the path through the forest begins at Camarsi
 r=road('Rancasson','Donselva','Foscar');v=[z for z in spots(r) if z[0]!='the crossroad'];i=near(r['p'],(-46.59,32.61));line(r,[at('Donselva'),*r['p'][i:]],v=v);cart=r['p']
-r=road('Lorcal Shon','Donselva','Montrem','m');i=near(cart,(-45.29,32.01));j=near(r['p'],(-45.3,31.38));line(r,cart[:i+1]+r['p'][j+1:])
+# Lorcal Shon comes to Montrem from the south and leaves it to the north, with its own way into Donselva
+r=road('Lorcal Shon','Donselva','Montrem','m');i=near(r['p'],(-45.31,31.18));k=near(r['p'],(-46.21,25.45))
+line(r,own([at('Donselva'),(-46.5,32.0),tuple(r['p'][i])],cart)+[tuple(q) for q in r['p'][i+1:k+1]]+[tuple(q) for q in own([r['p'][k],at('Montrem')],cart)[1:]])
+r=road('Lorcal Shon','Montrem','Torlamp','m');i=near(r['p'],(-46.97,23.53));line(r,own([at('Montrem'),r['p'][i]],cart)+[tuple(q) for q in r['p'][i+1:]])
 r=road('','Donselva','the crossroad','m');j=near(r['p'],(-40.11,29.01));line(r,[at('Camarsi'),*r['p'][j:]],a='Camarsi',b='Bivigra')
 
 # Maigel to Meurosso
