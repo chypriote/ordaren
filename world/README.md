@@ -46,11 +46,11 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node world/scripts/all-tests.mjs                all tests, in about 15 minutes on 4 processors
-node --test "world/scripts/war/*.test.mjs"      the tests of one subject
+node world/scripts/all-tests.mjs           all tests, in about 15 minutes on 4 processors
+node world/scripts/all-tests.mjs war       the tests of one subject
 ```
 
-`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
+`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `wiki/` or `globe/page/data.js` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
@@ -126,7 +126,8 @@ Each script decides one thing.
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |
 | `shared/runs.mjs` | Nothing: it runs years and centuries for the tests |
 | `shared/progress.mjs` | Nothing: it counts the finished tests for the progress bar |
-| `all-tests.mjs` | Nothing: it plays the whole centuries of the tests one time, and runs all tests |
+| `shared/preplay.mjs` | Nothing: it plays the whole centuries of the tests one time, and keeps them in a cache folder |
+| `all-tests.mjs` | Nothing: it runs all tests, or the tests of one subject |
 
 ```
 node world/scripts/war/battle.mjs Ferrun Foscar          Ferrun attacks Foscar, which stands behind its walls
