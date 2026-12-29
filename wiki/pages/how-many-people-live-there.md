@@ -9,16 +9,16 @@ aliases: ["How many people live there"]
 
 [Chapter 6: The three peoples](../chapters/06-the-three-peoples.md)
 
-About 3.9 million people live on Ordaren, and three of four live in the farm valleys. All numbers here are estimates, made from the towns and cities on the globe and from the 5,560 villages and camps on it. A normal village has about 500 people, a normal town 1,500, a normal city 4,000 and a normal great city 9,000. A place with more good land, more fish and more traders has more people, so a town has 750 to 2,750, a city 2,300 to 6,500 and a great city 6,000 to 12,850.
+About 3.9 million people live on Ordaren, and three of four live in the farm valleys. All numbers here are estimates, made from the towns and cities on the globe and from the 5,570 villages and camps on it. A normal village has about 500 people, a normal town 1,500, a normal city 4,000 and a normal great city 9,000. A place with more good land, more fish and more traders has more people, so a town has 750 to 2,750, a city 2,300 to 6,500 and a great city 6,000 to 12,850.
 
 | Where | Villages | People |
 | --- | --- | --- |
 | [Neresol](neresol-the-villages.md) | 2,110 | 1,510,000 |
-| [Varagne](varagne-the-villages.md) | 1,960 | 1,380,000 |
-| [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 1,030 | 750,000 |
+| [Varagne](varagne-the-villages.md) | 1,980 | 1,390,000 |
+| [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 1,020 | 740,000 |
 | Strongholds and the edge of the crevices | 130 | 80,000 |
 | [Sorenai](sorenai.md) | 119 | 70,000, of these about 5,000 slaves |
-| [Medrenne](medrenne.md) | 130 | 80,000 |
+| [Medrenne](medrenne.md) | 120 | 75,000 |
 | [Olmiri](olmiri.md) | 6 groves | 9,000 |
 
 The 505 [new towns and cities](names-of-new-places.md) are in these numbers. They have 864,000 people: 357,000 in Varagne, 331,000 in Neresol, 149,000 in Tranelle and 28,000 in Medrenne.
@@ -28,7 +28,7 @@ Camps of hunters and miners are not in the table: about 2,300 free miners, and 7
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only fewer than two parts in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
 - **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the older cities and the caravans. The new towns and cities grow most of their food and [buy the rest](#why-a-town-buys-grain).
 - **Grain for the [Mere](the-mere.md):** One person pulls about 250 kg and walks 130 days, so about half of the grain is eaten on the way. The way back is not in this number. The caravans feed about one of 60 people in Tranelle, most of all in the towns on the water and at the mines, which have no fields. This needs about 70 carts each day on all roads together.
-- **War:** Each house sends one person, but a village more than 300 km from its duke sends only half of them. So a duke has 4,000 to 8,500 fighters. A battle of two dukes has 8,500 to 15,000 people, which is huge in this world. Each fighter carries food for about 60 days, and a caravan brings more food and the weapons. The longer the way, the more people must pull carts, and they cannot fight. So most wars are close to home and short.
+- **War:** Each house sends one person, but a village more than 300 km from its duke sends only half of them. So a duke has 3,500 to 8,000 fighters. A battle of two dukes has 7,000 to 15,000 people, which is huge in this world. Each fighter carries food for about 60 days, and a caravan brings more food and the weapons. The longer the way, the more people must pull carts, and they cannot fight. So most wars are close to home and short.
 - **Knights:** There is one knight of the orders for about 2,500 people. So a visit is an event.
 
 ## How much land people work
@@ -77,4 +77,4 @@ The new places together buy about 32,000 tons in a normal year. Some of them hav
 | [Tranelle](tranelle-the-towns-on-the-water.md) | 1,100 tons | 300 tons |
 | [Medrenne](medrenne.md) | 700 tons | 100 tons |
 
-About 1,500 of the farm villages grow the grain that the towns and cities cannot grow: about 53,000 tons. They stand within 10 days of their town, where there is room. The other farm villages feed the older cities, the strongholds and the Mere. A town on water with fish needs fewer of them.
+The globe has about 1,500 more farm villages than before the new towns. They grow the grain that the towns and cities cannot grow: about 53,000 tons. A town on water with fish needs less of it. The other farm villages feed the older cities, the strongholds and the Mere.

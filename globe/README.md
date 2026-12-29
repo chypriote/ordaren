@@ -243,7 +243,8 @@ Version 51 (2026-12-29): smaller dots, a ring of one thin line round a great cit
 Version 52 (2026-12-29): the villages and camps stand on the globe again. Run `python3 v52.py` once in `build/`, on the files of version 51. It takes about two minutes.
 
 - Each place is chosen by the city score of `check.py`. It comes in groups, at least 10 km from a cart road, and farm villages are rarer far from a town.
-- Each town gets the farm villages within 10 days that sell it the grain that it cannot grow. Fish counts for each town on fish water. In each land, as many more farm villages stand as before, for the older cities and the caravans.
+- First, each town with a farm life gets 3 to 6 farm villages within 50 km.
+- Then each town gets the farm villages within 10 days that sell it the grain that it cannot grow. Fish counts for each town on fish water. In each land, as many more farm villages stand as before, for the older cities and the caravans.
 - Timpoz, Vassarn and Valmor have villages around them, on poorer ground too.
 - The other villages and camps are as many as before. Miner camps stand on the ways through the crevices.
 - Footpaths are not placed yet, so `check.py villages` reports that no path comes to most villages.

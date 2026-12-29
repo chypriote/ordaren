@@ -87,6 +87,16 @@ def main():
     value=np.where(kinds[FARM],chance*market,0)
     around={n:np.array(tree.query_ball_point(T[town.index(n)],CART),int) for n in need}
     far={n:np.exp(-np.linalg.norm(X[around[n]]-T[town.index(n)],axis=1)/90) for n in need}
+    # each town with good fields first gets a few villages within a day or two of walking
+    first={}
+    for n in town:
+        if G.places[n]['t'] not in('town','farm'):continue
+        i=town.index(n);ids=np.array(tree.query_ball_point(T[i],50),int)
+        for _ in range(int(rs.integers(3,7))):
+            w=value[ids]*free[ids]
+            if not len(ids) or not w.any():break
+            add(ids[np.argmax(w)],FARM);first[str(food[n]['region'])]=first.get(str(food[n]['region']),0)+1
+    print('near the towns',first)
     short=dict.fromkeys(SPARE,0)
     while any(need.values()):
         for n in sorted(need,key=lambda n:-need[n]):
@@ -115,7 +125,7 @@ def main():
     # as many in each region as before, so that each land still feeds what it fed
     before=t.regions([[v[0]/20,v[1]/20] for v in old if v[2]==FARM]);land=np.array([food[n]['region'] for n in town])[mi]
     for r in np.unique(before):
-        fill(FARM,np.where(land==r,value,0),int((before==r).sum())+short.get(str(r),0),r)
+        fill(FARM,np.where(land==r,value,0),int((before==r).sum())+short.get(str(r),0)-first.get(str(r),0),r)
     space=rs.uniform(18,45,len(X))
     for kind in(STILT,SHORE,WOOD,HILL):
         fill(kind,np.where(kinds[kind],chance*market,0),was[kind])
