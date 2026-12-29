@@ -25,4 +25,9 @@ export function weathers(year, luck) {
   return { ...all, of: (region, name) => { const own = luck.at(year, region, name); return region in all ? (own.happens(SAME) ? all[region] : weather(year, own)) : 1; } };
 }
 
-export { soil, grain };
+// The part of a normal harvest that tired soil gives. "stones" is the part of its need that it gets.
+export { soil };
+
+// hands: the people of today for each person of the first day. More people break new ground, but slowly.
+// Rule: food 2.
+export { grain };

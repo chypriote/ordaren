@@ -1,10 +1,8 @@
-//! The harvest, mines and village rules of world/scripts/food. JavaScript gives all numbers,
-//! so no rate of the world is here, and it writes all text.
+//! The harvest, mines and village rules of world/scripts/food. JavaScript gives all numbers
+//! one time. The rates of the world stay in the scripts of their subject.
 //! The result must be the same to the last bit for the same seed. So do not change the order of a sum or a product,
 //! and do not use mul_add.
 
-#[path = "../../shared/chance.rs"]
-mod chance;
 mod harvest;
 mod mines;
 mod village;
@@ -37,25 +35,6 @@ pub extern "C" fn board() -> *const f64 {
 
 // The rules one by one, for the functions that the food scripts export.
 
-/// `weather(year, luck)`: 1 is a normal harvest. The first 10 years are mild.
-/// Rule: food 1.
-/// Input: year, seed. Output: the weather value (0.4, 0.7, 0.85, 1, or 1.2).
-#[unsafe(no_mangle)]
-pub extern "C" fn weather(year: f64, seed: u32) -> f64 {
-    let calm = year <= village::CALM_YEARS;
-    let mut luck = chance::Chance(seed);
-    if !calm && luck.happens(harvest::VERY_BAD) {
-        return 0.4;
-    }
-    if luck.happens(harvest::BAD) {
-        return if calm { 0.85 } else { 0.7 };
-    }
-    if luck.happens(harvest::GOOD) {
-        return 1.2;
-    }
-    1.0
-}
-
 /// `soil(stones)`: the part of a normal harvest that tired soil gives.
 /// Input: stones (0 to 1). Output: the soil factor.
 #[unsafe(no_mangle)]
@@ -77,14 +56,6 @@ pub extern "C" fn grain(fields: f64, stones: f64, hands: f64, war: bool, sky: f6
         },
         sky,
     )
-}
-
-/// `firstMines()`: the mines at the first day.
-/// Output: writes 5 numbers to the board: sorenai, prisoners, caught, sold, easy.
-#[unsafe(no_mangle)]
-pub extern "C" fn first_mines() {
-    let m = mines::first_mines();
-    write(0, &[m.sorenai, m.prisoners, m.caught, m.sold, m.easy]);
 }
 
 /// `dig(mines)`: one year later for the mines.
