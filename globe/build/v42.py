@@ -1,5 +1,5 @@
-# Version 41: all cart roads again, from the towns of today (2026-12-29).
-# A test of one region writes only a picture: python3 v41.py picture.jpg west east south north
+# Version 42: all cart roads again, from the towns of today (2026-12-29).
+# A test of one region writes only a picture: python3 v42.py picture.jpg west east south north
 # README.md says what makes a road. The numbers at the top are the ones that Nico accepted.
 import heapq,json,math,sys
 from collections import defaultdict
@@ -16,6 +16,7 @@ WATCH=1.4                                # a new road must save this much on the
 CITIES,TOWNS,ORDER=1900,600,1500         # km in a straight line between two cities, two towns, and two places of one order
 ONTHEWAY,SHORT,BESIDE,SHORE=1.15,50,30,60   # detour by a place on the way; km between two crossroads that become one; km from a crossroad to a town that takes it; km from a town to a wooden road
 WALL=2000
+SHARP,NARROW,STEM=95,40,40               # degrees between two roads: at a town with two roads, and at each other town or crossroad. A smaller angle gets a fork, at least so many km away
 CHOSEN=("Coror Toarte","Trepass Colbe","Cadorle Pecorpe","Girest Bevvig","Mutripa Reclis","Ponteri Cazac","Gargin Liedabe","Selriv Pranunzi","Coflens Fogra","Aldore Mondorm","Cadopia Firoto","Faulti Calod","Picendre Coflens")   # the 12 roads of the pictures and the road of Brascalon come first, so that no other road takes their place
 GUARDS=("Ameza","Buegiaro")              # guard posts follow the road and do not pull it
 FAR=("Porsenza","Grassaut","Scurono")   # no cart road: Porsenza is a village at the Dry Sea, travellers think that Grassaut is dead, and Scurono stands behind the crevices, 2,900 km from a road
@@ -51,6 +52,9 @@ def walk(a,goals,A,B,S,K,only,W,N,limit):
 D0,D1=DIRS[:,0].copy(),DIRS[:,1].copy()
 
 G=c.Globe('..');P=G.places;W=G.W
+# Nico (2026-12-29): Basboca is larger and stands on the shore, in the place of a village. It holds the road at the narrow water together with Borsera
+BASBOCA=dict(t='farm',k='City',x=-158.05,y=-3.2,z=1,l=["Fishing and trade","It stands on the south shore of the great lake, beside the narrow water that goes to the next lake. Each road round the great lake has to go past this water.","People farm, fish and trade with the travellers."])
+P['Basboca'].update(BASBOCA)
 r0,r1=int((90-56)*G.H/180),int((90+56)*G.H/180);NY=r1-r0;N=NY*W
 PT=np.stack([(np.tile(np.arange(W),NY)+.5)*360/W-180,90-(np.repeat(np.arange(r0,r1),W)+.5)*180/G.H],1);U=c.xyz(PT)
 cell=lambda q:(int((90-q[1])*G.H/180)-r0)*W+int((q[0]+180)*W/360)%W
@@ -434,6 +438,78 @@ def dry_feet(lines,stops):
         q,d=c.dense([tuple(o) for o in m],5.);t=c.xyz(np.concatenate([c.dense([tuple(o) for o in x[2]],5.)[0] for x in lines if x is not l]))
         if c.longest(c.nearest(c.xyz(q),t,99.)<10,d)[0]<50:l[2]=m      # not beside another road
     return lines
+@njit(cache=True)
+def _reach(a,A,B,W,N,limit):
+    """the cost from the cell a to each cell, and the way back"""
+    far=np.full(N,np.inf);back=np.full(N,-1,np.int64);H=N//W;far[a]=0;todo=[(0.,a)]
+    while todo:
+        d,k=heapq.heappop(todo)
+        if d>far[k]:continue
+        if d>limit:break
+        y,x=k//W,k%W
+        for n in range(8):
+            for s in(1,-1):
+                i,j=y+s*D0[n],(x+s*D1[n])%W
+                if i<0 or i>=H:continue
+                m=i*W+j;e=k if s==1 else m;v=d+A[n,e]+B[n,e]
+                if v<far[m]:far[m]=v;back[m]=k;heapq.heappush(todo,(v,m))
+    return far,back
+def flat(l):p=np.array(l,float);p[:,0]=p[0,0]+np.r_[0,np.cumsum(wrap(np.diff(p[:,0])))];return p
+def leaves(l,step=60.):
+    """the direction in which a line leaves its first point"""
+    p=flat(l);t=np.r_[0,np.cumsum(kmv(p[:-1],p[1:]))];s=min(step,t[-1]);return np.array([(np.interp(s,t,p[:,0])-p[0,0])*math.cos(math.radians(p[0,1])),np.interp(s,t,p[:,1])-p[0,1]])
+angle=lambda u,v:math.degrees(math.acos(max(-1,min(1,float(u@v/(np.hypot(*u)*np.hypot(*v)+1e-12))))))
+def busy(pos,lines,homes):
+    """the corners of the busiest ways, from a city to the next cities: (node, line, line)"""
+    import networkx as nx
+    g=nx.MultiGraph()
+    for i,l in enumerate(lines):g.add_edge(l[0],l[1],i,km=length(l[2]))
+    near=cKDTree(c.xyz([pos[k] for k in homes]));hs=list(homes);city=[n for n,p in P.items() if p.get('z') is not None];w=lambda u,v,e:min(x['km'] for x in e.values());at={}
+    for n in city:
+        d,j=near.query(c.xyz([G.at(n)])[0])
+        if d<12 and hs[j] in g:at[n]=hs[j]
+    out={}
+    for _,a,b in pairs(list(at),CITIES):
+        try:q=nx.dijkstra_path(g,at[a],at[b],w)
+        except nx.NetworkXNoPath:continue
+        e=[lines[min(g[u][v],key=lambda i:g[u][v][i]['km'])] for u,v in zip(q,q[1:])]
+        for k,x,y in zip(q[1:],e,e[1:]):out[k,frozenset((id(x),id(y)))]=k,x,y
+    return list(out.values())
+def corners(pos,lines,homes):
+    """the pairs of cart roads that make a sharp angle: (angle, node, line, line, busy)"""
+    at=defaultdict(list);main={(k,frozenset((id(x),id(y)))) for k,x,y in busy(pos,lines,homes)}
+    for l in lines:
+        for k,p in((l[0],l[2]),(l[1],l[2][::-1])):at[k].append((l,leaves(p)))
+    out=[]
+    for k,v in at.items():
+        for i,(x,u) in enumerate(v):
+            for y,w in v[:i]:
+                m=(k,frozenset((id(x),id(y)))) in main
+                if x is not y and x[3]==y[3]=='r' and (d:=angle(u,w))<(SHARP if len(v)==2 or m else NARROW):out.append((d,k,x,y,m))
+    return sorted(out,key=lambda o:(not o[4],o[0]))
+def forks(pos,lines,homes,fixed,stops,log=print):
+    """Roads without sharp angles. At a place, two roads that leave it with a sharp angle become one road, which forks farther on. A crossroad without a town moves. The land chooses the point: the easiest ways to all ends, and a way that is busy counts two times. Where the land gives no better point, the angle stays"""
+    A,B,_=ground(stops);no=set();new=0
+    while True:
+        o=next((o for o in corners(pos,lines,homes) if (o[1],id(o[2]),id(o[3])) not in no),None)
+        if o is None:break
+        d,k,x,y,m=o;no.add((k,id(x),id(y)));here=[l for l in lines if k in(l[0],l[1])]
+        move=k not in homes and k not in fixed and len(here)==3 and all(l[3]=='r' and l[0]!=l[1] for l in here)
+        arms=[x,y]+([l for l in here if l is not x and l is not y] if move else [])
+        old=[l[2] if l[0]==k else l[2][::-1] for l in arms];ends=[l[1] if l[0]==k else l[0] for l in arms]
+        if len(set(ends))<len(ends) or k in ends:continue
+        goal=[q[-1] for q in old]+([] if move else [pos[k]]);names=ends+([] if move else [k]);far=[_reach(cell(z),A,B,W,N,2.*sum(map(length,old))) for z in goal]
+        f=int(((1+m)*(far[0][0]+far[1][0])+far[2][0]).argmin())
+        def back(i):
+            w=[f]
+            while far[i][1][w[-1]]>=0:w.append(int(far[i][1][w[-1]]))
+            return [PT[z].copy() for z in w[:-1]]+[np.array(goal[i],float)]
+        w=[back(i) for i in range(3)]
+        if min(map(len,w))<3:continue
+        w=[smooth(z) for z in w]
+        if min(map(length,w))<STEM or any(wet(z) for z in w) or angle(leaves(w[0]),leaves(w[1]))<max(d+15,60) or sum(map(twice,w))>sum(map(twice,old)):continue
+        new+=1;e=('fork',new);pos[e]=PT[f].copy();lines=[l for l in lines if not any(l is a for a in arms)]+[[e,z,v,'r'] for z,v in zip(names,w)]
+    left=corners(pos,lines,homes);log('new forks',new,'| sharp angles that stay',len(left),'of them on busy ways',sum(o[4] for o in left));return pos,lines
 def picture(file,box,lines,merged,pos,S=80,legend=True):
     k_=S/40;z=lambda v:round(v*k_)
     x0,x1,y0,y1=box;im=Image.new('RGB',(int((x1-x0)*S),int((y1-y0)*S)))
@@ -619,7 +695,9 @@ def write(result,names=NAMES,file='../page/data.js'):
             q=np.array(r['p']);t=cKDTree(c.xyz(cart));d=t.query(c.xyz(q))[0];i=next((i for i in range(len(q)//2,len(q)) if d[i]<8),len(q)-1);j=int(t.query(c.xyz(q[i:i+1]))[1][0]);end=[float(x) for x in cart[j]]
             r['p']=r['p'][:i]+[end];l=length([np.array(x) for x in r['p']]);print('path',r['a'],'ends at',end,'was',r['km'],'km, the last step is',round(float(d[i])),'km');r['km']=float(round(l/10)*10);r['s']=[r['km']]
     # the bridges
-    VIL=[v for v in VIL if v[2] not in(12,17)];roads=[r['p'] for r in R]
+    for p in PL:
+        if p['n']=='Basboca':p.update(BASBOCA)
+    VIL=[v for v in VIL if v[2] not in(12,17) and v!=[-3161,-64,1]];roads=[r['p'] for r in R]
     for city in STONE:
         best=None
         for p in roads:
@@ -642,17 +720,19 @@ def cross_point(p,i,n):
             if 0<=t<=1 and 0<=s<=1:q=a+u*t;return float(wrap(q[0])),float(q[1])
     return tuple(p[i])
 
-if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: python3 v41.py build lines.pickle
+if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: python3 v42.py build lines.pickle
     import pickle
     net=build(lambda q:True);pickle.dump((*chains(net),net.legs,net.stops),open(sys.argv[2],'wb'))
-elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v41.py merge raw.pickle lines.pickle
+elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v42.py merge raw.pickle lines.pickle
     import pickle,types
-    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);lines=dry_feet(lines,stops);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
+    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);
+    for _ in range(2):pos,lines=forks(pos,lines,homes,fixed,stops);pos,lines,more=merge(pos,lines,homes,fixed);merged+=more
+    lines=dry_feet(lines,stops);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
     pickle.dump((pos,lines,homes,merged,legs,stops),open(sys.argv[3],'wb'))
-elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v41.py picture lines.pickle picture.jpg west east south north
+elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v42.py picture lines.pickle picture.jpg west east south north
     import pickle
     pos,lines,homes,merged,_,_=pickle.load(open(sys.argv[2],'rb'));picture(sys.argv[3],tuple(map(float,sys.argv[4:8])),lines,merged,pos)
-elif __name__=='__main__' and sys.argv[1:2]==['write']:     # python3 v41.py write lines.pickle
+elif __name__=='__main__' and sys.argv[1:2]==['write']:     # python3 v42.py write lines.pickle
     import pickle
     write(pickle.load(open(sys.argv[2],'rb')),file=sys.argv[3] if len(sys.argv)>3 else '../page/data.js')
 elif __name__=='__main__' and len(sys.argv)>5:
