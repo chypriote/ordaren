@@ -12,9 +12,10 @@ import { armyOf, kings, plans, shareOf } from './kings.mjs';
 import { harvest } from '../food/food.mjs';
 import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
-const reigns = many.slice(0, 15).map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
+const reignsOf = (seeds) => seeds.map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
+const reigns = reignsOf(many.slice(0, 15));
 
-const allOf = (kind) => reigns.flatMap(({ events }) => events.filter(({ what }) => what === kind));
+const allOf = (kind, runs = reigns) => runs.flatMap(({ events }) => events.filter(({ what }) => what === kind));
 
 // Bonripos holds four towns, and the others look at it for one year.
 const against = (seed, freed, wars = 0) => {
@@ -51,10 +52,11 @@ test('realms 15: each war makes a coalition smaller, and the far lords leave fir
 
 test('realms 1, realms 3, realms 4: a crown needs a large part of a region, and no lord starts in the first five years', () => {
   assert.ok(allOf('a realm grows').every(({ year }) => year > 5));
-  const crowns = allOf('a crown');
+  // A crown is rare: in 15 centuries, luck alone can give only 2.
+  const long = [...reigns, ...reignsOf(many.slice(15, 60))], crowns = allOf('a crown', long);
   assert.ok(crowns.length > 3, `${crowns.length} crowns`);
   for (const { realm, towns } of crowns) assert.ok(!PLACE[realm] && towns.length > 1);
-  for (const { food } of reigns) for (const { lord, crown } of Object.values(food.kings)) if (crown) assert.ok(shareOf(food, lord) > 0.2);
+  for (const { food } of long) for (const { lord, crown } of Object.values(food.kings)) if (crown) assert.ok(shareOf(food, lord) > 0.2);
 });
 
 test('realms 16: the lords first free towns, and kill the ruler only when they come again', () => {
