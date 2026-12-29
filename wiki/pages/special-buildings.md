@@ -65,7 +65,7 @@ Traders choose the order that they pay by what they see. So the order spends its
 
 | Town | Orders | Why there |
 | --- | --- | --- |
-| [Valmor](valmor.md) | [Severast](severast.md), [Nagarast](nagarast.md), [Quintavorn](quintavorn.md) | The roads from Nocant and Passavent meet here. The hall of Nagarast is from better times |
+| [Valmor](valmor.md) | [Severast](severast.md), [Nagarast](nagarast.md), [Quintavorn](quintavorn.md) | The roads from Trepass, Nocant and Passavent meet here. The hall of Nagarast is from better times |
 | [Foscar](foscar.md) | [Belisond](belisond.md), [Luctarond](luctarond.md), [Quintavorn](quintavorn.md), [Tessalorn](tessalorn.md) | Their four roads come to its bridge. Belisond and Luctarond want the same caravans, so their halls stand opposite each other. Quintavorn and Tessalorn have one half each of the old hall of [Lirovast](history-of-the-knight-orders.md) |
 | [Coflens](coflens.md) (proposal) | Luctarond, [Galbrond](galbrond.md) | Grain from Lacaten and letters from Picendre arrive here |
 | [Narmay](narmay.md) (proposal) | Luctarond | The road from Lacaten ends here, and the duke pays for grain |

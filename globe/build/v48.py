@@ -57,7 +57,11 @@ for n,a,b in(('Rancasson','Taglab','Luscet'),('Rancasson','Donselva','Foscar'),(
 old=at('Nocant');P['Nocant'].update(x=NOCANT[0],y=NOCANT[1],h=round(float(G.height(np.array([NOCANT]))[0])))
 r=road('Ducashon','Nocant','Valmor');i=near(r['p'],NOCANT);up=r['p'][:i+1];line(r,r['p'][i:])
 r=road('Ducashon','Nocant','Catrovie');v=[(n,q) for n,q in spots(r)];line(r,up[::-1]+r['p'][1:],v=v)
-ROADS.remove(road('Ducashon','Trepass','Valmor'))      # Trepass and Nocant are strongholds and their settlements: only Lorcal Shon joins them
+# only Lorcal Shon joins Trepass and Nocant. The north road of Valmor goes through Colbe, and Ducashon has its own way from Trepass to Valmor
+r=road('','Valmor','Rismato');o=road('','Colbe','the crossroad');x=o['p'][-1];i=near(r['p'],x);ROADS.remove(o);valmor=at('Valmor')
+line(r,[tuple(q) for q in o['p']]+[tuple(q) for q in r['p'][i+1:]],a='Colbe')
+north=new(valmor,at('Colbe'));z=dict(r,p=[],v=[],s=[],a='Valmor',b='Colbe');line(z,north);ROADS.append(z)
+r=road('Ducashon','Trepass','Valmor');line(r,new(at('Trepass'),valmor,end=north),v=[])
 # Vasolson goes over the highland to Ducashon, and no longer through Nocant
 r=road('Vasolson','Passavent','Narmay');v=[(n,q) for n,q in spots(r) if n not in('Nocant','the crossroad')];i=near(r['p'],MEET);m=tuple(r['p'][i])
 line(r,new(at('Passavent'),m)+[tuple(q) for q in r['p'][i+1:]],v=[('the crossroad',m),*v])
