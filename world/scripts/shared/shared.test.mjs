@@ -2,8 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { firstDay } from './lists.mjs';
-import { foodOf, NEW, numbersOf, sized } from './new-places.mjs';
-import { way } from './roads.mjs';
+import { PLACE, way } from './roads.mjs';
 
 test('roads meet at a fork, and nobody walks through a grove', () => {
   assert.equal(way('Donselva', 'Montrem').km, 530);
@@ -22,10 +21,9 @@ test('two roads that run together meet there, also with no stop in common', () =
   assert.ok(way('Picendre', 'Zafred').km < 1300);
 });
 
-// When this fails, run new-places.mjs again.
+// When this fails, run globe/town_numbers.py again.
 test('each town and city on the globe has its numbers', () => {
-  const text = (row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, `${value}`]));
   const places = Object.fromEntries(firstDay('places').map((row) => [row.place, row]));
-  for (const place of sized) assert.deepEqual(places[place.n], text(numbersOf(place)));
-  assert.deepEqual(firstDay('food-by-region').filter(({ where }) => where.startsWith(NEW)), foodOf(sized.map(numbersOf)).map(text));
+  const none = Object.values(PLACE).filter(({ n, t }) => ['farm', 'town', 'shore', 'stilt', 'mine'].includes(t) && !(+places[n]?.people > 0));
+  assert.deepEqual(none.map(({ n }) => n), []);
 });

@@ -16,11 +16,14 @@ const VOLCANOES = ['Orshon', 'Zengalz', 'Brascalon'];
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 
+// Two orders that guard a road together, as in "Tessalorn and Ambrast", get the same share.
+const shares = (orders) => Object.fromEntries(orders.split(' and ').map((order, _, all) => [order, 1 / all.length]));
+
 // The parts of the roads that an order guards today. "holds" says who takes which share of the toll, because two orders can stand on
 // one road. Roads of one group lead to the same markets, so a caravan can choose.
 export function firstRoads() {
   const parts = firstDay('roads').filter(({ order }) => order).map((row) => ({
-    id: `${row.road} ${row.from} ${row.to}`, road: row.road, from: row.from, to: row.to, holds: { [row.order]: 1 },
+    id: `${row.road} ${row.from} ${row.to}`, road: row.road, from: row.from, to: row.to, holds: shares(row.order),
     group: VOLCANOES.includes(row.road) ? 'volcanoes' : 'crevices',
     grain: +row.grain_carts_toward_the_mere_in_a_year, other: +row.other_carts_both_ways_in_a_year,
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,

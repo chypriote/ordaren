@@ -47,7 +47,7 @@ Most new knights went to a school first. Its strange rules seem to help.
 
 - **Recruits** learn to fight with a normal long sword. They also learn the five [dances](swords-and-schools.md#the-five-dances) and the rules of the order.
 - **Knights** guard the roads and the gates. They carry a sword that stays sharp and has no glow, or a plain one.
-- **Sword bearers** carry a living great sword. Only about one knight in seven does.
+- **Sword bearers** carry a living great sword. Only about one knight in ten does.
 - **The leader** rules for life. When the leader dies, the sword bearers fight for the place, one against one, until somebody gives up.
 
 ## Customs that nobody explains
