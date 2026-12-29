@@ -1,9 +1,10 @@
 // Shows the five houses of one land, the four models of one house, or all mixed in one village.
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { P, M, C, build, vary, box, cyl, rod, person, stilts, reseed, rnd } from './kit.js';
+import { P, M, C, build, box, cyl, rod, person, stilts, reseed, rnd } from './kit.js';
 import { lands, F } from './houses.js';
 import { more } from './models.js';
+import { createHouse } from '../../../houses/engine.mjs';
 
 const $ = i => document.getElementById(i), view = $('view');
 const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -13,9 +14,7 @@ ctl.enableDamping = true; ctl.maxPolarAngle = P * .97; ctl.minDistance = 12; ctl
 let S, land = lands[0], mode = 'five', cls = 0, tags = [], dirty = true;
 const N = 4; // models of each class
 const kind = (l, i, q) => { const o = l.v[i]; if (!q) return o; const { s, m, l: L, r, b, f } = more[l.k][i][q - 1]; return { ...o, w: (o.w + L + r) * s[0], d: (o.d + b + f) * s[2], dx: (L - r) / 2 * s[0] * (m ? -1 : 1), dz: (b - f) / 2 * s[2] } };
-const models = {}, model = (l, i, t = 0, q = 0) => models[[l.k, i, t, q]] ??= (() => {
-  reseed(11 + i + q * 31); if (!q) return build(() => l.v[i].f(t)); const x = more[l.k][i][q - 1], o = kind(l, i, q);
-  return vary(build(() => { x.n || l.v[i].f(t); x.e() }), x.s, x.m, o.dx, o.dz) })();
+const models = {}, model = (l, i, t = 0, q = 0) => models[[l.k, i, t, q]] ??= createHouse({ land: l.k, house: i, floorVariant: t, variant: q });
 
 // the same house in a slightly older or newer color
 const tints = new Map();
