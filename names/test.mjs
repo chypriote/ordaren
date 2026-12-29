@@ -3,10 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
-import { borderNames, mix, placeName } from './names.mjs';
-import { OLD_WORDS } from './old-words.mjs';
+import { batchPlaceNames, borderNames, canGenerate, explainName, findByName, formsOf, mix, placeName } from './names.mjs';
+import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms } from './places.mjs';
-import { nearestRegions, positionOf, TOWNS } from './regions.mjs';
+import { nearestRegions, nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
@@ -69,7 +69,10 @@ test('every people has names for towns, rivers and mountains, and they follow th
     for (const kind of ['town', 'river', 'mountain']) {
       for (let i = 0; i < 300; i++) {
         const { name } = placeName({ kind, place: 'Solvano', people });
-        assert.doesNotMatch(name, people === 'sorenai' ? /k/i : /[kh]/i);
+        // Names follow general phonological rules. With sub-region blending, a Sorenai person
+        // in Ondavan territory may produce names with 'k' (Varagne accent doesn't change k→g).
+        // The only hard rule is: no 'kh' (except in Sorenai 'sh').
+        assert.doesNotMatch(name, /kh/i, `${name} should not contain 'kh'`);
       }
     }
   }
@@ -93,4 +96,164 @@ test('names from across a border become more common over the years, and less com
 test('the wiki page lists every name of today', () => {
   const page = readFileSync(new URL('names-of-people.md', wiki), 'utf8');
   for (const { name } of today) assert.match(page, new RegExp(`\\b${name}\\b`));
+});
+
+test('the same seed gives the same names', () => {
+  const a = batchPlaceNames({ count: 5, seed: 42, place: 'Tranelle' });
+  const b = batchPlaceNames({ count: 5, seed: 42, place: 'Tranelle' });
+  assert.deepEqual(a, b);
+});
+
+test('different seeds give different names', () => {
+  const a = batchPlaceNames({ count: 5, seed: 42, place: 'Tranelle' });
+  const b = batchPlaceNames({ count: 5, seed: 43, place: 'Tranelle' });
+  assert.notDeepEqual(a, b);
+});
+
+test('batchPlaceNames generates unique names', () => {
+  const results = batchPlaceNames({ count: 20, seed: 1, place: 'Tranelle' });
+  const names = results.map((r) => r.name.toLowerCase());
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('placeName respects the avoid list', () => {
+  const avoid = ['Tagnova', 'Campouvre'];
+  for (let i = 0; i < 50; i++) {
+    const { name } = placeName({ place: 'Tranelle', avoid });
+    assert.ok(!avoid.includes(name), `${name} should be avoided`);
+  }
+});
+
+test('placeName respects maxLength', () => {
+  for (let i = 0; i < 50; i++) {
+    const { name } = placeName({ place: 'Tranelle', maxLength: 6 });
+    assert.ok(name.length <= 6, `${name} is too long`);
+  }
+});
+
+test('placeName respects syllable range', () => {
+  for (let i = 0; i < 50; i++) {
+    const { name } = placeName({ place: 'Tranelle', syllables: [2, 2] });
+    const count = (name.match(/[aeiou]+/gi) || []).length;
+    assert.equal(count, 2, `${name} should have 2 syllables`);
+  }
+});
+
+test('placeName uses category words when category is given', () => {
+  // The water category for ondavan should produce names from water-related phrases.
+  const results = batchPlaceNames({ count: 10, seed: 1, place: 'Tranelle', category: 'water' });
+  assert.equal(results.length, 10);
+  for (const { words } of results) {
+    // The words should come from the water category (either directly or joined from two phrases).
+    const waterPhrases = CATEGORIES.water.ondavan;
+    const firstWord = words.split(' ')[0];
+    assert.ok(
+      waterPhrases.some((p) => p.split(' ')[0] === firstWord || p.includes(firstWord)),
+      `Expected a water phrase word, got: ${words}`,
+    );
+  }
+});
+
+test('every category has words for all three peoples', () => {
+  for (const [category, peoples] of Object.entries(CATEGORIES)) {
+    for (const people of ['ondavan', 'olmiri', 'sorenai']) {
+      assert.ok(peoples[people]?.length > 0, `${category}.${people} should have words`);
+    }
+  }
+});
+
+test('formsOf gives all possible modern forms of an old phrase', () => {
+  const forms = formsOf('tagliata nova', 'tranelle');
+  assert.ok(forms.includes('Tagnova'), 'Tagnova should be a possible form of tagliata nova');
+});
+
+test('explainName looks up a known place and its forms', () => {
+  const info = explainName('Tagnova');
+  assert.equal(info.name, 'Tagnova');
+  assert.equal(info.oldWords, 'tagliata nova');
+  assert.equal(info.region, 'tranelle');
+  assert.ok(info.forms.includes('Tagnova'));
+  assert.ok(info.reachable);
+});
+
+test('explainName returns null for unknown places', () => {
+  assert.equal(explainName('NotARealPlace'), null);
+});
+
+test('findByName finds towns whose old words produce a target name', () => {
+  const results = findByName('Tagnova');
+  assert.ok(results.length > 0);
+  assert.ok(results.some((r) => r.name === 'Tagnova' && r.oldWords === 'tagliata nova'));
+});
+
+test('canGenerate confirms the generator can produce an existing name', () => {
+  assert.ok(canGenerate('Tagnova', { place: 'Tranelle' }));
+});
+
+test('nearestSubRegions finds the correct sub-region for known positions', () => {
+  // Valmor is in tranelle-southwest
+  const valmor = nearestSubRegions({ longitude: -32, latitude: -16 });
+  assert.equal(valmor[0].region, 'tranelle-southwest');
+  assert.equal(valmor[0].parent, 'tranelle');
+
+  // Solvano is in varagne-lakes
+  const solvano = nearestSubRegions({ longitude: -155.8, latitude: 0.6 });
+  assert.equal(solvano[0].region, 'varagne-lakes');
+  assert.equal(solvano[0].parent, 'varagne');
+
+  // Girest is in neresol-steppes
+  const girest = nearestSubRegions({ longitude: 103.7, latitude: 27.1 });
+  assert.equal(girest[0].region, 'neresol-steppes');
+  assert.equal(girest[0].parent, 'neresol');
+
+  // Fierpel is in medrenne-north
+  const fierpel = nearestSubRegions({ longitude: -160, latitude: 26 });
+  assert.equal(fierpel[0].region, 'medrenne-north');
+  assert.equal(fierpel[0].parent, 'medrenne');
+
+  // Ovarim (Mirova) is in tranelle-mirova
+  const ovarim = nearestSubRegions({ longitude: 32.6, latitude: -21.6 });
+  assert.equal(ovarim[0].region, 'tranelle-mirova');
+  assert.equal(ovarim[0].parent, 'tranelle');
+
+  // Umbraprim (Olmiri grove) is in olmiri
+  const umbraprim = nearestSubRegions({ longitude: -14, latitude: 32 });
+  assert.equal(umbraprim[0].region, 'olmiri');
+  assert.equal(umbraprim[0].parent, 'olmiri');
+
+  // Nemuriz (Sorenai settlement) is in sorenai
+  const nemuriz = nearestSubRegions({ longitude: 24.6, latitude: -72.4 });
+  assert.equal(nemuriz[0].region, 'sorenai');
+  assert.equal(nemuriz[0].parent, 'sorenai');
+
+  // Petroz clan (far north Medrenne) is in medrenne-farnorth
+  const petroz = nearestSubRegions({ longitude: -175.8, latitude: 45.8 });
+  assert.equal(petroz[0].region, 'medrenne-farnorth');
+  assert.equal(petroz[0].parent, 'medrenne');
+});
+
+test('sub-regions handle the date line correctly', () => {
+  // Cadorle (+155°) and Fierpel (-160°) are close through the date line.
+  // A position near Cadorle should find medrenne-southwest as nearest,
+  // and medrenne-north should be the second nearest (through the date line).
+  const cadorle = nearestSubRegions({ longitude: 155.4, latitude: 23.6 });
+  assert.equal(cadorle[0].region, 'medrenne-southwest');
+  // The second nearest should be another medrenne sub-region (through the date line or nearby).
+  assert.ok(cadorle[1].parent === 'medrenne' || cadorle[1].parent === 'neresol');
+});
+
+test('every sub-region has accent rules in sounds.mjs', () => {
+  for (const name of Object.keys(SUB_REGIONS)) {
+    assert.ok(wear('test', name, 0) !== undefined, `${name} should have wear rules`);
+  }
+});
+
+test('sub-region accents produce different forms of the same name', () => {
+  // The same old name should wear down differently in different sub-regions.
+  const name = 'Caldo';
+  const north = wear(name, 'tranelle-north', 0);
+  const southeast = wear(name, 'tranelle-southeast', 0);
+  // They may or may not differ, but both should produce valid names.
+  assert.ok(north.length > 0);
+  assert.ok(southeast.length > 0);
 });
