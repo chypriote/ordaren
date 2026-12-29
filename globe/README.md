@@ -229,6 +229,8 @@ Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` onc
 - Paths go from Grassaut to Scurono, Saugo, Porlor and the road between Voupro and Boliet, and from Scurono to Luscet and Saugo.
 - `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `wiki/numbers/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
 
+Version 49 (2026-12-29): tiers and road ranks, a change of `globe.js` only. A place shows its tier: village, town, city, great city, and for the orders guard house, town and stronghold. A road shows its rank: great road (it has a name) wide, road thin, path dashed, footpath dotted. The zoom has four steps: the whole world, cities, towns, villages.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
