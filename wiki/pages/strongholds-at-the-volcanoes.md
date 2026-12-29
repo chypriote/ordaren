@@ -12,5 +12,6 @@ aliases: ["Strongholds at the volcanoes"]
 ## In this part
 
 - [Mondorm](mondorm.md): East stronghold of Tessalorn
+- [Teferm](teferm.md): Stronghold of Tessalorn at the pass
 - [Picendre](picendre.md): East stronghold of Galbrond
 - [Lacaten](lacaten.md): East stronghold of Luctarond

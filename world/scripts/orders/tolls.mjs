@@ -21,7 +21,7 @@ const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 export function firstRoads() {
   const parts = firstDay('roads').filter(({ order }) => order).map((row) => ({
     id: `${row.road} ${row.from} ${row.to}`, road: row.road, from: row.from, to: row.to, holds: { [row.order]: 1 },
-    group: VOLCANOES.includes(row.road) ? 'volcanoes' : row.to === 'Bimagro' ? 'south' : 'crevices',
+    group: VOLCANOES.includes(row.road) ? 'volcanoes' : 'crevices',
     grain: +row.grain_carts_toward_the_mere_in_a_year, other: +row.other_carts_both_ways_in_a_year,
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,
     lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0,

@@ -5,7 +5,7 @@ subtitle: "Thirty long days to the next market"
 
 ![Knights on the road between the volcanoes and the high range](../pictures/12-plants-and-food/zengalz-postcard.webp "opener")
 
-Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. From the Mere through the crevices to [Benarve](varagne.md#benarve) is more than thirty long days on foot. Past the volcanoes to [Bandur](neresol.md#bandur) or [Zommar](neresol.md#zommar) is more than forty. Nobody goes the whole way with the same load. You sell it in one market, and somebody else carries it on.
+Grain goes to the [Mere](the-lands.md#the-mere), and metal and stones go back. From the Mere through the crevices to [Benarve](varagne.md#benarve) is more than thirty long days on foot. From the Mere past the volcanoes to [Bandur](neresol.md#bandur) or [Zommar](neresol.md#zommar) is about forty. Nobody goes the whole way with the same load. You sell it in one market, and somebody else carries it on.
 
 > "Ask how far it is to the next water. Do not ask how far it is to the next inn."
 > — a carrier from Vannot
@@ -36,21 +36,38 @@ At the end of the hot afternoon, everybody lies down in the shade. In the evenin
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Zengalz | [Mondorm](tessalorn.md#mondorm) to Bandur | Earthquakes, ash and repairs |
+| Zengalz | Bandur by Dendiqui to Casmi, or north to [Mondorm](tessalorn.md#mondorm) | Earthquakes, ash and repairs. Wait in Dendiqui until the pass is open |
 | Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. Rest at [Zafred](galbrond.md#zafred) before the lava. The toll is low, but there is no inn on the pass |
 | Orshon | [Colsass](luctarond.md#colsass) to [Lacaten](luctarond.md#lacaten) | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 
 ## The other roads
 
-East of the strongholds, the land is safer and nobody asks for a toll. From Donselva, Montrem and Torlamp, three roads come down to one crossroad and go on together to the bridge of [Foscar](tranelle.md#foscar). On the way, a road turns north to [Vassarn](tranelle.md#vassarn), at the edge of the great forest. The road from Dobeve follows the river Sarn to Foscar. The road from Falsariva comes down a side river, crosses the Sarn on a wooden bridge and joins it. From there, you walk 30 days to the city, from village to village. If you do not like to walk, boats go down the Sarn from Vassarn to Foscar in 15 days. From Foscar to [Selmarc](towns-of-the-mere.md#selmarc) you have a choice. Go south past the mines of Rialta and take the wooden road along the shore, or go north beside a river, where the villages sell food. The river road also leads to [Vosperse](tranelle.md#vosperse), at the edge of the great forest, and to [Bomola](towns-of-the-mere.md#bomola). From Passavent, it goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, fifteen days on foot. Vasolson follows the rivers from Ferrun past Bonripos to [Narmay](tranelle.md#narmay), so you find water and villages on the way.
+East of the strongholds, the land is safer and nobody asks for a toll. From Donselva, Montrem and Torlamp, three roads come down to the town Mesalce and go on together to the bridge of [Foscar](tranelle.md#foscar). Before Foscar, a road turns north to [Vassarn](tranelle.md#vassarn), at the edge of the great forest. The road from Dobeve crosses the Sarn on a wooden bridge and meets the road from Falsariva. From there, you walk about seven long days to the city. If you do not like to walk, boats go down the Sarn from Vassarn to Foscar in 15 days. From Foscar to [Selmarc](towns-of-the-mere.md#selmarc) you have a choice. Go south on Secorshon, past the mines of Rialta and along the shore with the ore carts. Or go the longer way in the north, by [Vosperse](tranelle.md#vosperse), at the edge of the great forest, and [Bomola](towns-of-the-mere.md#bomola). From Passavent, Vasolson goes to [Valmor](tranelle.md#valmor), then to [Ferrun](tranelle.md#ferrun) and [Bonripos](tranelle.md#bonripos). From there, a road goes over the old hills to [Ulonda](towns-of-the-mere.md#ulonda) on the shore, fifteen days on foot. Vasolson goes on from Bonripos to [Narmay](tranelle.md#narmay), from town to town.
 
-Famashon starts near [Soffisal](nagarast.md#soffisal) and goes to Valmor, Ferrun and [Bonripos](tranelle.md#bonripos). The name means hunger road. There are few villages and few inns, so nobody gives you bread.
+No cart road goes east from [Soffisal](nagarast.md#soffisal). Only a small path goes on into the dry land.
 
 Lorcal Shon has the name of a road, but it is only small paths. They go through the high land along the crevices, from stronghold to stronghold. Few people walk there, and no caravan can.
 
-Grancausse is the great road of the farm valleys. It goes from Benarve past Vauquet and Solvano, over the high pass of [Cadorle](varagne.md#cadorle), and on to Girest, Bandur and Zommar. No knights guard it, so caravans pay fighters in the towns. Only at the old house [Vensenc](varagne.md#vensenc), fighters of Permol stop each caravan and take a toll. A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), and then down a river to a lake. Do not drink from the lake. The next sweet water is thirteen days away, at [Gadolz](neresol.md#gadolz).
+Seven great roads join the farm cities. No knights guard them, so caravans pay fighters in the towns. In old times, all seven were one name, Grancausse.
 
-Grancausse goes from river to river. So the way is longer than a bird flies, but you find water, bread and a bed. From [Ruvalda](neresol.md#ruvalda) to Zommar there is a second road, along the north rivers. It is a little longer, and it has no inn. If you meet a cart there, do not ask what is in it.
+| Road | Way | What to expect |
+| --- | --- | --- |
+| Grancausse | Benarve by [Vauquet](varagne.md#vauquet) to [Solvano](varagne.md#solvano) | The old road of the kings. Below the old house [Vensenc](varagne.md#vensenc), fighters of Permol take a toll |
+| Cornacau | Benarve by Campouvre to Catrovie | Flat and busy |
+| Nevegal | Solvano over the lake road to [Cadorle](varagne.md#cadorle) | Water first, snow at the end |
+| Mandrason | Cadorle by [Bevvig](neresol.md#bevvig) to Bandur | Long, with herds and few people |
+| Farnalzon | Bandur by [Galzot](neresol.md#galzot) and Zommar to [Vannot](neresol.md#vannot) | Grain carts, one behind the other |
+| Bianzon | [Gadolz](neresol.md#gadolz) by [Ruvalda](neresol.md#ruvalda) to Zommar | Salt carts, white with dust |
+| Ogalson | [Girest](neresol.md#girest) by [Mezzau](neresol.md#mezzau) to Ruvalda | Lakes, and birds that shout at you |
+
+The lake road is a part of Nevegal. The cities Borsera and Basboca stand on the two sides of a narrow water. A paved dam goes out from each shore, and between the dams you walk on tree trunks that lie on the water. The two cities take one toll, and you pay it only once. Solvano does not like this toll. So its boats go over the great lake to the small town Maresto, and take carts too.
+
+> "In the middle, do not look down. The trunks move, and the lake does not."
+> — a carter of Basboca
+
+A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), to Gadolz. There is little water on the way. Do not drink from the salt lake before Gadolz.
+
+From Ruvalda to Zommar there is a second way, along the north rivers. It is longer, and most caravans do not take it. If you meet a cart there, do not ask what is in it.
 
 You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort). Another one goes from Donselva along the lakes to Nova Shon.
 
@@ -62,15 +79,15 @@ You can go from [Lirost](tranelle.md#lirost) to [Coflens](tranelle.md#coflens) i
 
 ## Over the rivers
 
-A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur, Girest and [Bevvig](neresol.md#bevvig). The bridge on the road from Falsariva is only wood, and the people of the inn near it repair it. In other places, you look for a ford or wait for the ferry. The bridge of Foscar is so low that no boat goes below it. Each boat must unload there, and the duke takes a toll.
+A stone bridge costs more than a village owns. So you find one only near a city, where the road is busy: at Foscar, [Coflens](tranelle.md#coflens), [Narmay](tranelle.md#narmay), Campouvre, Bandur, Girest and [Bevvig](neresol.md#bevvig). The bridge on the road from Dobeve is only wood, and the people of the inn near it repair it. In other places, you look for a ford or wait for the ferry. The bridge of Foscar is so low that no boat goes below it. Each boat must unload there, and the duke takes a toll.
 
 ## The small paths
 
 A few paths go through the crevices without a guard, a toll or a good bridge. They have ropes and stairs. Miners, smugglers and people who run away use them.
 
-One small path goes over the ridges from [Maigel](varagne.md#maigel) to [Vauquet](varagne.md#vauquet). It is much shorter than the great road, but no cart can use it.
+One small path goes over the ridges from [Maigel](varagne.md#maigel) to [Vauquet](varagne.md#vauquet). It is a little shorter than the great road, but no cart can use it.
 
-Another small path goes from [Vannot](neresol.md#vannot) along a river and from village to village to [Zafred](galbrond.md#zafred). It is shorter than the way by the large roads, but no cart can use it.
+Another small path goes from [Vannot](neresol.md#vannot) along a river and from village to village to [Zafred](galbrond.md#zafred). The way by the large roads is as long, but this one has fewer people.
 
 Footpaths join the villages with the nearest inn. No village stands on a large road, because bandits use the road too.
 

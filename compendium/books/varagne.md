@@ -108,17 +108,17 @@ A city on a smaller lake in the south. Its shore is quiet when the great lake ha
 
 ### Ridouce
 
-A town at a small lake with sweet water, where all the roads of the south meet. Solvano wants the toll of these roads and sends hired fighters after each harvest. So far, the people of Ridouce have thrown all of them out. The people keep inns, fish and farm the shore.
+A town at a small lake with sweet water. The great road went past its inns once. Now most travellers take the [lake road](the-roads.md) of Borsera and Basboca, and few come here. Ridouce wants a part of the toll, or the road closed. Solvano wants the road for itself, and sends hired fighters to Ridouce after each harvest. So far, the people have thrown all of them out. The people keep inns, fish and farm the shore.
 
 ### Quires
 
-A town at a long lake in dry land, on the road from [Durrive](#durrive) to Ridouce. Caravans rest here and fill their water. The people keep inns, farm the shore and fish.
+A town at a long lake in dry land, where the roads from [Durrive](#durrive), Labrig and Ridouce meet. Caravans rest here and fill their water. The people keep inns, farm the shore and fish.
 
 ### Permol
 
 ![The arms of Permol](../pictures/06-the-places/permol.webp "left small")
 
-A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Their houses stand on the steps of the oldest quarry, out of the wind. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan there for a toll.
+A town on flat, grey, very hard rock. The people cut mill stones and dig a little Venross, the metal of the coins. Their houses stand on the steps of the oldest quarry, out of the wind. Almost nothing grows, so they trade both for food. One family owns the veins and rules the town. Its fighters also hold the old house [Vensenc](#vensenc), and stop each caravan on the road below it for a toll.
 
 ### Cantermon
 
@@ -147,7 +147,7 @@ A king started a bridge over the crevices, to march to the east without the help
 
 ### Mirasol
 
-The first palace of King Estevar, across the lake from Solvano. He left it after some years. The farm cities burned it when the kingdom fell. Farmers have taken its stones for their walls ever since. So walls all around the lake have a piece with a carved flower in them.
+The first palace of King Estevar, across the lake from Solvano. He left it after some years. The farm cities burned it when the kingdom fell. Farmers have taken its stones for their walls ever since. So walls all around the lake have a piece with a carved flower in them, and the dams of the [lake road](the-roads.md) have many.
 
 ### Tarras
 
@@ -155,4 +155,4 @@ A rich city that stayed with the last king. The other cities burned it and put s
 
 ### Vensenc
 
-A large house on the bare rock of the [old shield](the-lands.md#the-old-shield), far from everything. Soldiers and messengers of the kings slept here. Now fighters of Permol sit in it, on the great road, and stop each caravan.
+A large house on the bare rock of the [old shield](the-lands.md#the-old-shield), far from everything. Soldiers and messengers of the kings slept here. Now fighters of Permol sit in it. They come down to the great road and stop each caravan.

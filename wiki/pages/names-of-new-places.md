@@ -99,11 +99,11 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 480 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 481 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
-103 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
+102 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Camarsi | 29.0° N, 40.2° W | campo Marsilia | field of the founder Marsilia | 3,600 |
 | Caserma | 20.0° N, 38.4° E | casa Ermanaro | house of the founder Ermanaro | 30,000 |
 | Casla | 27.5° N, 45.6° E | casa Landolfo | house of the founder Landolfo | 30,000 |
-| Casmi | 31.7° N, 58.8° E | casa Miravella | house of the founder Miravella | 3,600 |
+| Casmi | 30.8° N, 60.5° E | casa Miravella | house of the founder Miravella | 3,600 |
 | Casorsa | 26.5° S, 23.7° E | casa Orsante | house of the founder Orsante | 30,000 |
 | Ciecopor | 12.8° N, 12.6° E | cieco porto | blind harbour | 30,000 |
 | Coeve | 1.4° N, 16.5° E | colle Everardo | hill of the founder Everardo | 30,000 |
@@ -177,7 +177,6 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Povegi | 8.5° S, 30.9° E | povera ginestra | poor broom | 30,000 |
 | Praeme | 4.4° N, 14.4° E | prato Emeralda | meadow of the founder Emeralda | 30,000 |
 | Praenri | 1.3° S, 31.5° E | prato Enrigo | meadow of the founder Enrigo | 30,000 |
-| Praersi | 37.7° N, 48.6° E | prato Ersilia | meadow of the founder Ersilia | 30,000 |
 | Pramadro | 26.6° N, 41.4° E | prato Amadoro | meadow of the founder Amadoro | 30,000 |
 | Praza | 20.9° N, 44.7° E | prato Zanobia | meadow of the founder Zanobia | 30,000 |
 | Primogi | 4.7° N, 11.4° W | primo giunco | first rush | 3,600 |
@@ -213,7 +212,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 
 ### New towns of Varagne
 
-194 towns of [Varagne](varagne-the-villages.md).
+195 towns of [Varagne](varagne-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -224,7 +223,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Atrot | 17.5° S, 165.0° W | aspra trota | sour trout | 20,000 |
 | Banto | 14.0° N, 120.0° W | bando tolto | lifted ban | 20,000 |
 | Barcamat | 12.2° N, 171.6° W | barca matta | mad ferry | 20,000 |
-| Basboca | 4.0° S, 157.2° W | bassa bocca | low mouth | 20,000 |
+| Basboca | 3.2° S, 158.1° W | bassa bocca | low mouth | 20,000 |
 | Baspi | 25.0° S, 80.7° W | basso pioppo | low poplar | 20,000 |
 | Bassare | 4.0° S, 79.5° W | bassa rena | low sand | 20,000 |
 | Batore | 1.4° N, 150.3° W | bassa torre | low tower | 20,000 |
@@ -295,6 +294,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Litant | 0.5° N, 86.4° W | lite antica | old quarrel | 20,000 |
 | Lucerno | 8.6° N, 141.6° W | lucertola nuova | new lizard | 3,600 |
 | Lunana | 9.5° N, 96.0° W | lunga anatra | long duck | 20,000 |
+| Maresto | 3.2° N, 163.1° W | mai resto | I never stay | 1,400 |
 | Melato | 9.2° N, 168.9° E | mela tonda | round apple | 20,000 |
 | Melolu | 17.0° N, 81.0° W | melo lungo | long apple tree | 20,000 |
 | Mesorda | 13.2° S, 168.0° W | mela sorda | deaf apple | 20,000 |
@@ -341,7 +341,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Porgrise | 3.5° N, 136.5° W | porto Griselda | landing of the founder Griselda | 20,000 |
 | Porlor | 23.3° N, 114.3° W | porto Lorenza | landing of the founder Lorenza | 3,600 |
 | Porne | 12.4° S, 113.4° W | porto Nerisse | landing of the founder Nerisse | 3,600 |
-| Poroto | 3.8° N, 165.0° W | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
+| Poroto | 4.3° N, 165.5° W | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
 | Posava | 9.8° N, 167.1° W | porto Savarino | landing of the founder Savarino | 20,000 |
 | Poverbi | 8.0° N, 116.4° W | povero bivio | poor parting | 20,000 |
 | Poviti | 24.4° S, 139.5° W | porto Vitigeso | landing of the founder Vitigeso | 20,000 |
@@ -414,7 +414,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 
 ### New towns of Neresol
 
-162 towns of [Neresol](neresol-the-villages.md).
+163 towns of [Neresol](neresol-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -467,6 +467,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Daran | 22.3° S, 110.4° E | tarda rana | late frog | 20,000 |
 | Dedol | 19.6° S, 74.1° E | decima tolta | tithe taken | 20,000 |
 | Deldagal | 2.9° N, 113.1° E | delta caldo | warm delta | 20,000 |
+| Dendiqui | 33.9° N, 70.3° E | attendi qui | wait here | 3,600 |
 | Dervegia | 8.5° S, 114.6° E | terra vecchia | old soil | 20,000 |
 | Dobar | 33.8° N, 96.3° E | orto Bartolano | garden of the founder Bartolano | 20,000 |
 | Dobbiofi | 14.8° S, 54.6° E | doppio fieno | double hay | 20,000 |

@@ -27,6 +27,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Eolur](eolur.md):** the picture is there. Still different: the legs have only one bend each, the crooked legs, tubes and stalks are missing, and the organs do not show in the clear sac.
 - **[Levren](levren.md):** the picture is there. Still different: the eyes are small and dark, and in truth they are amber and glow in the dark.
 
+- **[The roads](the-roads.md):** the two pictures, `roads-map.jpg` and `all-roads-map.webp`, show the old lines outside the crevices. The seven great roads and the lake road are missing, and Famashon is not a road today. The maps on the pages of the eight orders have the same old lines. The globe shows the lines of today.
 - **[Valmor](valmor.md):** the plan of the town is there. Still different: it shows two halls of the orders. The third one, of [Quintavorn](quintavorn.md), stands at the end of the north-east street.
 
 ## To make
@@ -34,6 +35,10 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 ### The special buildings
 - **What it shows:** a stronghold on the flank of a mountain, a castle, a hall of an order, an inn of each land, a school with its round yard, and a harbour of the [Mere](the-mere.md) at low and at high water, with the house of the scale and the horn. Also a mill of Varagne with its pond, a bridge of a city, a village oven with its ring of seats, a council house of Neresol, a trading post of Medrenne at market time, and a tank of the Sorenai, cut open. The page [Special buildings](special-buildings.md) describes each one.
 - **Where:** on that page.
+
+### The lake road
+- **What it shows:** the road over the narrow water between Borsera and Basboca, 27 km long. A paved dam of old palace stones goes out from each shore, and some stones have a carved flower. In the middle, tree trunks lie on the water, tied together, and a line of carts goes over them. One city stands small on each shore. (proposal)
+- **Where:** 157.4° W, 3.1° S. Put it on the page of [the roads](the-roads.md#the-lake-road).
 
 ### The bridge of the kings
 - **What it shows:** the bridge of [Campouvre](campouvre.md): two floors with shops in the arches, knights of stone along the way, the broken legs of a giant king over it, and his head in the river.
@@ -98,7 +103,7 @@ Each picture goes on the page of its subject. Show the land or water that gives 
 - **[Fongiar](fongiar.md):** Show a farm city at 76.9° E, 20.9° S. The land is good and water is near. Put it on the page of Fongiar.
 - **[Quebar](quebar.md):** Show a farm city at 114.5° E, 17.2° N. Two rivers give much good land. Put it on the page of Quebar.
 - **[Mescor](mescor.md):** Show a guard house at 67.9° W, 4.2° N. It stands about halfway on the rope path from Rocaud to Salpian, near water. Put it on the page of Mescor.
-- **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, where the roads Rancasson and Nova Shon meet. Put it on the page of Crovi.
+- **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, on the road Nova Shon. Put it on the page of Crovi.
 
 ## Optional
 

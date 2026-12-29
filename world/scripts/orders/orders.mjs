@@ -455,7 +455,7 @@ export function ordersYear(food, luck, tell, events = []) {
   falseKnights(food, own('false knights'), tell);
   watch(food, own('watch'), tell);
   // Fewer knights on the roads, or a broken road and a detour, and more carts are lost.
-  const grain = food.roads.filter(({ house, group }) => !house && group !== 'south');
+  const grain = food.roads.filter(({ house }) => !house);
   const empty = sum(grain, (part) => part.grain * (isBroken(part, food.year) ? 1 : emptyPart(part))) / sum(grain, (part) => part.grain);
   food.passes *= 1 - 0.15 * empty;
 }

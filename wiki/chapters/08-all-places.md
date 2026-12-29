@@ -60,7 +60,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Durrive](../pages/durrive.md): Farm city between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
   - [Ridouce](../pages/ridouce.md): Town at the north lake
-  - [Quires](../pages/quires.md): Town on the long lake, on the road to Durrive
+  - [Quires](../pages/quires.md): Town on the long lake
   - [Asola](../pages/asola.md): Town
   - [Bolag](../pages/bolag.md): Shore town
   - [Piangra](../pages/piangra.md): Farm city
@@ -119,6 +119,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Soffisal](../pages/soffisal.md): Main stronghold of Nagarast
 - [Strongholds at the volcanoes](../pages/strongholds-at-the-volcanoes.md)
   - [Mondorm](../pages/mondorm.md): East stronghold of Tessalorn
+  - [Teferm](../pages/teferm.md): Stronghold of Tessalorn at the pass
   - [Picendre](../pages/picendre.md): East stronghold of Galbrond
   - [Lacaten](../pages/lacaten.md): East stronghold of Luctarond
 - [Settlements and outposts of the orders](../pages/settlements-and-outposts-of-the-orders.md)

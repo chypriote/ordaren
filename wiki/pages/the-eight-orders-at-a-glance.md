@@ -14,7 +14,7 @@ aliases: ["The eight orders at a glance"]
 | [Severast](severast.md) | Rich | [Trepass](trepass.md) | None | [Nocant](nocant.md), [Catrovie](catrovie.md) | Ducashon | #a11d22 |
 | [Luctarond](luctarond.md) | Rich | [Falsariva](falsariva.md) | [Lacaten](lacaten.md) | [Rocaud](rocaud.md) (outpost), [Colsass](colsass.md) (guard house) | Orshon, Pashon Shon, Ladrashon | #e0a526, edge #0b4a3d |
 | [Belisond](belisond.md) | Rich | [Torlamp](torlamp.md) | None | [Salpian](salpian.md) | Secorshon | #f3e6c4, edge #7a2413 |
-| [Tessalorn](tessalorn.md) | Gets by | [Montrem](montrem.md) | [Mondorm](mondorm.md) | None | Nova Shon, Zengalz | #4a5d6b |
+| [Tessalorn](tessalorn.md) | Gets by | [Montrem](montrem.md) | [Mondorm](mondorm.md), [Teferm](teferm.md) | None | Nova Shon, Zengalz | #4a5d6b |
 | [Galbrond](galbrond.md) | Gets by | [Dobeve](dobeve.md) | [Picendre](picendre.md) | [Cambarca](cambarca.md) (outpost), [Zafred](zafred.md) (guard house) | Sarshon, Brascalon | #00664f |
 | [Quintavorn](quintavorn.md) | Little used | [Passavent](passavent.md) | None | None | Vasolson | #2450c4 |
 | [Ambrast](ambrast.md) | Little used | [Donselva](donselva.md) | None | None | Rancasson | #132c56 |

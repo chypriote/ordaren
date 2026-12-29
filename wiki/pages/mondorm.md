@@ -11,4 +11,4 @@ aliases: ["Mondorm"]
 
 *East stronghold of Tessalorn*
 
-East stronghold of [Tessalorn](tessalorn.md), 61° E, 44° N. *Farming and inns.* It stands at the northern pass, between the volcanoes and the high range. It was the watch of Lirovast in the east, before the order broke. The knights watch the pass. People farm, keep inns and help the caravans. Name: from “Monte dorme”, then Mondorme: the mountain sleeps. Key: `Norvant`.
+East stronghold of [Tessalorn](tessalorn.md), 61° E, 44° N. *Farming and inns.* It stands at the northern pass, between the volcanoes and the high range. It was the watch of Lirovast in the east, before the order broke. The knights watch this pass. In turns, they also go to [Teferm](teferm.md), at the pass 750 km south, where most carts cross the volcanoes on Zengalz. People farm, keep inns and help the caravans. Name: from “Monte dorme”, then Mondorme: the mountain sleeps. Key: `Norvant`.

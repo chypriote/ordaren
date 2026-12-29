@@ -63,7 +63,7 @@ Name: from "sasso bagnato", then Sasbagnat: wet stone.
 
 | Name | Where | Why there, and what the monks do | Name from |
 | --- | --- | --- | --- |
-| Bimagro | 31.6° W, 29.3° S, where Famashon leaves Salcassen | No village can live there, but people who eat little can. They give travellers water and a roof. An inn stands at the same crossing | "bivio magro", thin crossing |
+| Bimagro | 31.6° W, 29.3° S, on the small path from [Soffisal](soffisal.md) to [Porsenza](porsenza.md) | No village can live there, but people who eat little can. They give travellers water and a roof. An inn stands beside them | "bivio magro", thin crossing |
 | Timlume | 100.1° W, 7.7° N, on the small path over the ridges between [Maigel](maigel.md) and [Vauquet](vauquet.md) | It is the last house of the faith toward the west. Behind it, the giant is only a story of travellers | "ultimo lume", last light |
 | Sempers | 92.7° W, 11.5° N, in [the king's ditches](the-wild-land-of-the-farm-valleys.md#the-kings-ditches) | The monks eat the wild grain that grows between the trees | "semi persi", lost seeds |
 | Monost | 79.5° W, 12.5° S, south of [Campouvre](campouvre.md) | It is a mill. In a hungry year, the mill family gave it away. The monks keep a much smaller part of the flour than a mill family does | "mola nostra", our mill |
@@ -85,7 +85,7 @@ Name: from "sasso bagnato", then Sasbagnat: wet stone.
 | --- | --- | --- | --- |
 | Zenzon | 87° E, 4.2° S, at the lava between [Galzot](galzot.md) and [Zommar](zommar.md) | The monks watch the [Zafum](zafum.md) (steam jumpers) on the slopes all night. When these leave, the monks warn the villages | "senza sonno", without sleep |
 | Vagiorn | 75.6° E, 28.4° S, near [Vannot](vannot.md). The pilgrims walk west from there to the paved part of Orshon | Everybody else crosses the lava at night, when the stones are cold. The pilgrims go by day | "va di giorno", go by day |
-| Binudi | 76.4° E, 36.6° N, on Zengalz north of [Bangald](bangald.md) | People pay before the dangerous pass. They walk the last part to it barefoot | "piedi nudi", bare feet |
+| Binudi | 76.4° E, 36.6° N, a week from Zengalz, north of [Bangald](bangald.md) | People pay before the dangerous pass. They walk the last part to it barefoot | "piedi nudi", bare feet |
 | Guscita | 13.5° W, 13.4° N, on the shore between [Selmarc](selmarc.md) and [Bomola](bomola.md) | The tide throws sharp shells on this shore, so no raft can land there and no village wanted it. People who go out on the water or into the forest walk slowly over the shells first. A cut is a mark, so a person with a cut must come again | "gusci taglienti", sharp shells |
 | Palento | 27.3° W, 5.7° S, on the road between [Foscar](foscar.md) and [Valmor](valmor.md) | It is the highest and coldest point of the road. [No lord reaches so far](tranelle-the-duchies-and-counties.md), so nobody protects the travellers. They walk the last part of the way up barefoot, to pay the giant for a safe journey | "passo lento", slow step |
 
