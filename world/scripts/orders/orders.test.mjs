@@ -118,17 +118,17 @@ test('orders 15: each second stronghold can break away, but no outpost', () => {
 
 test('orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often', () => {
   const sizes = [];
-  for (const { states } of centuries()) for (const { orders } of states) {
+  const look = ({ orders }) => {
     const held = Object.values(orders.all).flatMap(({ posts }) => posts);
     for (const { place, many } of orders.nests) { assert.ok(!held.includes(place) && many <= 1200, place); sizes.push(many); }
-  }
-  // A small group soon goes away.
-  assert.ok(sizes.filter((many) => many < 30).length < sizes.length / 10, `${sizes.filter((many) => many < 30).length} of ${sizes.length}`);
+  };
   // Nagarast seldom ends by itself, so the test takes it away.
   const robbed = many.slice(0, 60).flatMap((seed) => alone(seed, 20, ({ orders }) => {
     orders.all.Nagarast.posts = [];
     orders.dead.push({ place: 'Soffisal' });
-  }, [rulers, brigands]).events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
+  }, [rulers, brigands, look]).events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
+  // A small group soon goes away.
+  assert.ok(sizes.filter((many) => many < 30).length < sizes.length / 10, `${sizes.filter((many) => many < 30).length} of ${sizes.length}`);
   assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2, `${robbed.filter(({ land }) => land === 'Valmor').length} of ${robbed.length}`);
 });
 
