@@ -229,6 +229,8 @@ Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` onc
 - Paths go from Grassaut to Scurono, Saugo, Porlor and the road between Voupro and Boliet, and from Scurono to Luscet and Saugo.
 - `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `wiki/numbers/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
 
+Version 49 (2026-12-29): tiers and road ranks, a change of `globe.js` only. A place shows its tier: village, town, city, great city, and for the orders guard house, town and stronghold. A road shows its rank: great road (it has a name) wide, road thin, path dashed, footpath dotted. The zoom has four steps: the whole world, cities, towns, villages.
+
 Version 50 (2026-12-29): the inns stand on the roads again. Run `python3 v50.py` once in `build/`. It takes about a minute.
 
 - The longest way between two beds grows with a smooth scale from 5 days on rich land to 10 on poor land, and up to 1.4 times more on a quiet road. A day is 30 km. Towns, strongholds, monasteries, outposts and guard houses count as a bed.
