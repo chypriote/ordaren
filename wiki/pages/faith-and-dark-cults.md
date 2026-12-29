@@ -9,7 +9,7 @@ aliases: ["Faith and dark cults", "Molpane", "Rommola", "Pelmora"]
 
 [Chapter 7: The regions of the Ondavan](../chapters/07-the-regions-of-the-ondavan.md)
 
-A "school" teaches. A "faith" is religion. Do not mix them, and do not use the word "church". The priests lead the schools. A faith has [monks and abbots](temples-and-monasteries.md#who-lives-there).
+A "school" teaches. A "faith" is religion. Do not mix them, and do not use the word "church". The priests lead the schools. A faith has [monks and head monks](temples-and-monasteries.md#who-lives-there).
 
 ## The three faiths
 

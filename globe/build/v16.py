@@ -117,7 +117,7 @@ def flood(good,net,q):
                 a=y+i;b=(x+j)%W
                 if 0<=a<H and net[a,b] and not good[a,b]: good[a,b]=1;Q.append(a*W+b)
 cs=np.cos(np.radians(90-(np.arange(H)+.5)*180/H));buf=np.zeros(H*W),np.zeros(H*W,np.int64),np.zeros(H*W,np.uint8)
-live=[(v[0],v[1]) for v in VIL if v[2] not in(0,3,8,11,12,13)]+[(p['x'],p['y']) for p in Z['places'] if p['t'] in('abbey','temple','clan','town','farm','ruin','mine')]
+live=[(v[0],v[1]) for v in VIL if v[2] not in(0,3,8,11,12,13)]+[(p['x'],p['y']) for p in Z['places'] if p['t'] in('monastery','temple','clan','town','farm','ruin','mine')]
 def start(roads,fp):
     big=dots(r for r in roads);net=big|dots(fp);l,_=label(net,np.ones((3,3)));l=l.astype('i4');k=np.zeros(l.max()+1,bool);k[np.unique(l[big])]=1;k[0]=0;return big,net,k[l]
 at=lambda g,v:(lambda c:bool(g[max(0,c[0]-1):c[0]+2,np.arange(c[1]-1,c[1]+2)%W].any()))(cell(v))

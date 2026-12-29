@@ -2,7 +2,7 @@
 kind: section
 status: decided
 tags: [the-regions-of-the-ondavan]
-aliases: ["Temples and monasteries", "Abbots", "Monks"]
+aliases: ["Temples and monasteries", "Head monks", "Monks"]
 ---
 
 # Temples and monasteries
@@ -18,7 +18,7 @@ Each of the [three faiths](faith-and-dark-cults.md) has one large temple. Each a
 
 - **Monks** are women and men. Some are old pilgrims who became clean and stayed until their death. Some lost their family or their home. Others come from the towns and villages around, and gave up their old life. Do not call them priests: priests lead the [schools](the-schools.md).
 - **Missionaries** come from the temples. They walk the roads and bring a faith to new villages. Many ended up in a monastery, became its head and took charge of it over time.
-- **The abbot** leads a monastery, and can be a woman or a man. The temple of the faith sends a new abbot when one dies. But the news needs months to reach the temple, and the new abbot needs months for the way, so another monk leads in the meantime. When the new abbot arrives, one of the two gives up, or they fight. Sometimes the abbot goes to a different monastery or back to the temple. Very seldom, the abbot leaves and starts a new monastery somewhere.
+- **The head monk** leads a monastery, and can be a woman or a man. The temple of the faith sends a new head monk when one dies. But the news needs months to reach the temple, and the new head monk needs months for the way, so another monk leads in the meantime. When the new head monk arrives, one of the two gives up, or they fight. Sometimes the head monk goes to a different monastery or back to the temple. Very seldom, the head monk leaves and starts a new monastery somewhere.
 
 ## What power they have
 

@@ -80,7 +80,7 @@ def grow(live,lines,reach):
         lay(p);fp.append(p);D=np.minimum(D,cKDTree(uv(thick(p,3.))).query(U)[0])
     print('places',len(live),'paths',len(fp),'km',round(sum(map(L,fp))),'starts of a group, or alone',len(alone));return fp
 at=lambda *k:[(p['x'],p['y']) for p in Z['places'] if p['t'] in k]
-OND=[v for v in VIL if v[2] in(1,2,4,5,14,15,16)]+at('abbey','temple','town','farm','fort')+[v for v in [v for v in VIL if v[2] in(6,7,8)]+at('mine','stilt') if walked(v)]
+OND=[v for v in VIL if v[2] in(1,2,4,5,14,15,16)]+at('monastery','temple','town','farm','fort')+[v for v in [v for v in VIL if v[2] in(6,7,8)]+at('mine','stilt') if walked(v)]
 SOR=[v for v in VIL if v[2] in(9,10)]+[q for q in at('clan','soren','ruin') if walked(q)]
 fp=grow(OND,[r['p'] for r in R if r['k'] in 'rwomcfp'],1500.);so=grow(SOR,[r['p'] for r in R if r['k'] in 'sp'],600.);print('footpaths',len(Z['fp']),'->',len(fp)+len(so));fp+=so;Z['fp']=fp
 json.dump(Z,open('places.json','w'),ensure_ascii=False)
