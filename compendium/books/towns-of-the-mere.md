@@ -32,7 +32,7 @@ Black rocks to the north-west break the waves, so rafts are safe here at high ti
 
 ### Porzate
 
-Porzate lies between the deep water and the east shore, beside a small island. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore. If you do not like rafts, a floating path also goes to Caldrun, 16 days on foot.
+Porzate stands on the mud beside a large island with a lake, between the deep water and the east shore. Families stopped here on their way and stayed. The people build rafts, repair rafts and carry goods to the shore. If you do not like rafts, a floating path also goes to Caldrun, 11 days on foot.
 
 ## On the shore
 
