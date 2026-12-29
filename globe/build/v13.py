@@ -14,7 +14,7 @@ for r in csv.DictReader(open(W/'numbers/places.csv',encoding='utf-8-sig')):
     if r['place'] in P: P[r['place']]['m']=int(r['people'])
 # i: the own picture of a place, below wiki/pictures. r: its region.
 for n,p in P.items():
-    if p['t'] in('temple','abbey'): continue
+    if p['t'] in('temple','monastery'): continue
     page=W/f'pages/{n.lower()}.md';tags=re.search(r'^tags: \[(.*)\]',page.read_text(encoding='utf-8'),re.M)[1].split(', ') if page.exists() else ['medrenne']
     order=re.search(r'Ambrast|Belisond|Galbrond|Luctarond|Nagarast|Quintavorn|Severast|Tessalorn',p['k']);clan=[n] if n=='Doloneshi' else p.get('c',[])
     pic=f'09-the-knight-orders-and-the-roads/{order[0].lower()}-symbol.svg' if order else f'06-the-three-peoples/{clan[0].lower()}.webp' if len(clan)==1 else f'08-all-places/{n.lower()}.webp'

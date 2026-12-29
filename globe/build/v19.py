@@ -251,7 +251,7 @@ KEEP=[v[:2] for v in VIL if v[2] in(3,6,7,8,9,10)]+[(p['x'],p['y']) for p in Z['
 pt=[thick(p,3.) for p in Z['fp']];rt=cKDTree(uv([q for r in R for q in thick(r['p'],2.)]));e=uv([q for p in Z['fp'] for q in(p[0],p[-1])]);a=np.minimum(all_.query(e)[0],rt.query(e)[0]).reshape(-1,2)<3;b=(kt.query(e)[0]<3).reshape(-1,2)
 cart=cKDTree(uv([q for r in R if r['k']!='s' for q in thick(r['p'],2.)]));fp=[p for p,x,y,q in zip(Z['fp'],a,b,pt) if x.all() and y.any() and (cart.query(uv(q))[0]<6).mean()<.55];print('old footpaths that stay',len(fp),'of',len(Z['fp']))
 sor=cKDTree(uv([v[:2] for v in VIL if v[2] in(9,10)]+[(p['x'],p['y']) for p in Z['places'] if p['t']=='clan']));own=[p for p in fp if min(sor.query(uv([p[0],p[-1]]))[0])<3]
-LIVE=[tuple(v[:2]) for v in VIL if v[2] in(1,2,4,5,14,15,16)]+[(p['x'],p['y']) for p in Z['places'] if p['t'] in('abbey','temple','town','farm','fort')]
+LIVE=[tuple(v[:2]) for v in VIL if v[2] in(1,2,4,5,14,15,16)]+[(p['x'],p['y']) for p in Z['places'] if p['t'] in('monastery','temple','town','farm','fort')]
 t=cKDTree(uv([q for p in LOST for q in thick(p)]));LIVE+=[tuple(v[:2]) for v in VIL if v[2] in(6,7) and t.query(uv(v[:2]))[0][0]<25]
 LU=uv(LIVE);D=rt.query(LU)[0];left=np.ones(len(LIVE),bool);old=[p for p in fp if p not in own];OD=np.full(len(LIVE),1e9);n=far=0
 while left.any():

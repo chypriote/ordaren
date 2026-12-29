@@ -11,7 +11,7 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const FAITHS = ['Molpane', 'Rommola', 'Pelmora'];
 const NO_MAGIC = 'the faith without magic', SILENCE = 'the faith of the silence';
-const HOUSES = Object.values(PLACE).filter(({ n, t }) => t === 'abbey' || t === 'temple' || n === 'Tarras').map(({ n, t, k }) => ({ name: n, temple: t !== 'abbey', faiths: FAITHS.filter((faith) => k.includes(faith) || k.includes('all three')) }));
+const HOUSES = Object.values(PLACE).filter(({ n, t }) => t === 'monastery' || t === 'temple' || n === 'Tarras').map(({ n, t, k }) => ({ name: n, temple: t !== 'monastery', faiths: FAITHS.filter((faith) => k.includes(faith) || k.includes('all three')) }));
 
 // The part of the people who believe, on the first day. A monastery on the road brings more of its own faith.
 const HOME = {
@@ -185,15 +185,15 @@ function arrives(food, luck, tell) {
   }
 }
 
-const NAMES_AN_ABBOT = 0.004;
-function namesAnAbbot(food, luck, tell) {
+const NAMES_A_HEAD_MONK = 0.004;
+function namesAHeadMonk(food, luck, tell) {
   for (const land of food.lands) {
-    if (!land.ruler?.id || !luck.happens(NAMES_AN_ABBOT * more(land.ruler.ambition, 7, 10))) continue;
+    if (!land.ruler?.id || !luck.happens(NAMES_A_HEAD_MONK * more(land.ruler.ambition, 7, 10))) continue;
     const house = nearest(land.name);
     if (house.temple || house.faiths.length > 1 || !luck.happens(less(house.far, NEAR_A_HOUSE, 8))) continue;
     const accept = luck.happens(0.5);
     if (!accept) obey(land, -1);
-    tell({ what: 'a ruler names the abbot', land: land.name, who: land.ruler.id, place: house.name, faith: house.faiths[0], accept });
+    tell({ what: 'a ruler names the head monk', land: land.name, who: land.ruler.id, place: house.name, faith: house.faiths[0], accept });
   }
 }
 
@@ -248,5 +248,5 @@ function cults(food, luck, tell) {
 
 export function faithYear(food, luck, tell) {
   moves(food);
-  for (const one of [speaks, believersRule, walk, byForce, judgement, arrives, namesAnAbbot, newFaith, cults]) one(food, luck.at(food.year, one.name), tell);
+  for (const one of [speaks, believersRule, walk, byForce, judgement, arrives, namesAHeadMonk, newFaith, cults]) one(food, luck.at(food.year, one.name), tell);
 }
