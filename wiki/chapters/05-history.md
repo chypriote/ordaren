@@ -15,3 +15,7 @@
 - [People of the first day](../pages/people-of-the-first-day.md): rulers, private secrets and people who hide
 - [Quarrels of today](../pages/quarrels-of-today.md)
 - [History of the knight orders](../pages/history-of-the-knight-orders.md)
+- [History of the new towns of Tranelle](../pages/history-of-the-new-towns-tranelle.md) (proposal)
+- [History of the new towns of Varagne](../pages/history-of-the-new-towns-varagne.md) (proposal)
+- [History of the new towns of Neresol](../pages/history-of-the-new-towns-neresol.md) (proposal)
+- [History of the new towns of Medrenne](../pages/history-of-the-new-towns-medrenne.md) (proposal)
