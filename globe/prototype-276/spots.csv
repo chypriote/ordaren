@@ -1,0 +1,118 @@
+lon,lat,city,walking days,tie,relation (proposal)
+-157.2,-4.0,A,3,shore,protectorate
+-161.1,-2.5,A,8,shore,alliance
+-157.8,11.3,B,8,river,alliance
+-151.2,7.7,B,8,river,alliance
+-159.6,8.6,B,8,no water tie,free
+81.6,25.7,Bandur,7,river,alliance
+81.0,17.6,Bandur,8,no water tie,free
+84.9,17.6,Bandur,10,no water tie,free
+-76.2,14.0,Benarve,6,no water tie,free
+121.2,26.6,Bevvig,5,shore,protectorate
+117.0,25.7,Bevvig,6,river,protectorate
+117.3,31.7,Bevvig,7,shore,protectorate
+99.3,16.1,Bilarga,5,shore,protectorate
+99.0,19.7,Bilarga,6,no water tie,free
+93.9,20.6,Bilarga,7,river,alliance
+93.0,15.2,Bilarga,8,no water tie,free
+-162.3,6.8,Bolag,6,shore,protectorate
+-168.3,6.8,Bolag,6,no water tie,free
+-167.1,9.8,Bolag,6,no water tie,free
+-165.0,3.8,Bolag,7,shore,alliance
+-164.1,12.5,Bolag,9,shore,alliance
+-9.6,16.4,Bomola,8,no water tie,free
+14.1,-5.2,Bostre,6,no water tie,free
+78.9,9.8,Brabas,6,no water tie,free
+79.8,6.5,Brabas,6,no water tie,free
+81.9,12.2,Brabas,6,river,protectorate
+-151.2,-3.7,C,4,river,protectorate
+-148.2,-1.6,C,5,river,protectorate
+-150.3,1.4,C,7,river,protectorate
+-149.4,-5.8,C,8,no water tie,free
+16.5,1.4,Caldrun,8,no water tie,free
+16.2,6.8,Caldrun,8,no water tie,free
+-83.7,-11.8,Campouvre,5,river,protectorate
+-78.6,-6.7,Campouvre,8,river,alliance
+-86.4,-8.5,Campouvre,9,river,alliance
+-80.7,-14.2,Campouvre,9,river,alliance
+102.0,-5.2,Dubraz,5,no water tie,free
+102.0,0.5,Dubraz,7,river,alliance
+-21.0,-10.6,Ferrun,8,no water tie,free
+-6.9,-12.1,Focemo,6,no water tie,free
+-11.7,-7.6,Focemo,9,no water tie,free
+76.2,-23.8,Fongiar,5,no water tie,free
+74.1,-19.6,Fongiar,6,no water tie,free
+78.6,-17.2,Fongiar,8,no water tie,free
+-99.3,-2.2,Fopesco,6,river,protectorate
+-97.5,0.2,Fopesco,7,no water tie,free
+-28.5,17.0,Foscar,9,no water tie,free
+96.3,2.9,Galzot,7,river,protectorate
+96.0,9.5,Galzot,8,river,alliance
+91.2,-4.9,Gamner,7,river,protectorate
+83.4,-4.0,Gamner,8,river,alliance
+105.3,24.5,Girest,5,river,protectorate
+102.9,29.9,Girest,6,river,protectorate
+105.3,31.7,Girest,10,river,alliance
+45.6,27.5,Graddon,6,river,protectorate
+44.7,20.9,Graddon,8,river,alliance
+47.7,29.6,Graddon,10,river,alliance
+117.9,4.7,Grafolt,6,no water tie,free
+113.1,2.9,Grafolt,7,river,alliance
+117.6,-1.6,Grafolt,7,no water tie,free
+112.8,-0.7,Grafolt,9,no water tie,free
+120.9,4.1,Grafolt,9,river,alliance
+121.8,1.4,Grafolt,10,river,alliance
+-87.6,-23.8,Gudopi,5,river,protectorate
+-86.1,-18.7,Gudopi,6,no water tie,free
+-81.9,-20.8,Gudopi,7,no water tie,free
+-164.7,-14.8,Labrig,7,shore,protectorate
+-167.4,-10.6,Labrig,7,shore,protectorate
+-165.9,-7.6,Labrig,9,no water tie,free
+38.4,20.0,Lirost,8,river,alliance
+41.4,26.6,Lirost,8,no water tie,free
+-79.5,23.9,Luscet,9,no water tie,free
+-80.1,21.2,Luscet,9,no water tie,free
+-89.4,6.5,Maigel,6,river,protectorate
+-93.6,2.6,Maigel,6,river,protectorate
+105.9,13.7,Mezzau,6,river,protectorate
+103.8,10.1,Mezzau,7,no water tie,free
+99.6,11.9,Mezzau,8,no water tie,free
+104.4,17.0,Mezzau,9,no water tie,free
+-174.3,-0.1,Piangra,6,no water tie,free
+-174.0,-3.7,Piangra,7,no water tie,free
+-169.8,2.6,Piangra,8,no water tie,free
+-169.5,-4.6,Piangra,8,no water tie,free
+-167.1,-2.2,Piangra,9,no water tie,free
+14.4,4.4,Porzate,8,no water tie,free
+-121.8,5.9,Posasso,10,no water tie,free
+111.6,16.4,Quebar,6,no water tie,free
+118.5,14.6,Quebar,9,no water tie,free
+110.4,19.7,Quebar,10,river,alliance
+116.1,12.2,Quebar,10,no water tie,free
+-153.9,-15.4,Quires,6,no water tie,free
+-157.8,-20.5,Quires,6,shore,protectorate
+-158.4,-7.0,Ridouce,7,no water tie,free
+108.0,-17.8,Ruvalda,5,no water tie,free
+112.2,-15.4,Ruvalda,6,no water tie,free
+114.9,-16.3,Ruvalda,8,shore,alliance
+108.3,-14.2,Ruvalda,9,no water tie,free
+110.4,-22.3,Ruvalda,9,no water tie,free
+-15.6,9.8,Selmarc,5,no water tie,free
+-157.8,5.6,Solvano,10,shore,alliance
+-14.7,-5.5,Tendelo,5,no water tie,free
+-17.1,0.2,Tendelo,7,no water tie,free
+-89.7,15.2,Tergrassa,6,river,protectorate
+-93.6,17.6,Tergrassa,9,no water tie,free
+-96.0,9.5,Tergrassa,10,no water tie,free
+122.7,-12.1,Valbien,6,no water tie,free
+117.0,-13.6,Valbien,7,no water tie,free
+119.7,-7.0,Valbien,7,river,alliance
+121.8,-14.8,Valbien,9,no water tie,free
+-71.4,-3.1,Vallun,5,shore,protectorate
+-70.8,1.7,Vallun,6,no water tie,free
+-76.5,-0.7,Vallun,7,no water tie,free
+-75.3,2.3,Vallun,7,no water tie,free
+82.2,-17.2,Zommar,6,river,protectorate
+84.3,-10.3,Zommar,8,river,alliance
+87.6,-17.2,Zommar,10,no water tie,free
+81.3,-10.0,Zommar,10,no water tie,free
