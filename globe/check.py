@@ -600,6 +600,17 @@ class Land:
         self.wide = cKDTree(np.concatenate([xyz(q) for _, q in g.wide]))
         self.danger = cKDTree(g.cells(DANGER + [LAND['ice']]))
 
+    def bend(self, u, near):
+        """True when the river around this point leaves no side of more than 135 degrees open, as in a bend"""
+        if len(near) < 2:
+            return False
+        up = u / np.linalg.norm(u)
+        east = np.cross(up, (0., 0., 1.))
+        east /= np.linalg.norm(east)
+        d = self.rivers.data[near] - u
+        a = np.sort(np.degrees(np.arctan2(d @ np.cross(up, east), d @ east)))
+        return np.diff(np.r_[a, a[0] + 360]).max() <= 135
+
     def at_cells(self, y, x):
         return xyz(np.stack([(x + .5) * 360 / self.g.W - 180, 90 - (y + .5) * 180 / self.g.H], 1))
 
@@ -620,10 +631,12 @@ class Land:
                  meet=np.array([len(set(self.river[c])) > 1 for c in within(self.rivers, 10)]),
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
-                 wide=self.wide.query(u)[0] <= 12)
+                 wide=self.wide.query(u)[0] <= 12,
+                 bend=np.array([self.bend(p, near) for p, near in zip(u, within(self.rivers, 12))]))
         # fields count up to 500 km of bank, fish up to 60 km of shore. Water counts in full at 7 km, and not at all at 20
         f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 30) +
-                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'])
+                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'] +
+                      .5 * f['bend'])
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
 
     def site(self, at, others):
@@ -661,7 +674,7 @@ def other_towns(g, at, name=None):
 def describe(has):
     what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
-    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'])
+    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'] + ['river bend'] * has['bend'])
 
 
 def show_site(args):
