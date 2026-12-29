@@ -184,8 +184,14 @@ test('orders 2: without knights, three times as many carts are lost', () => {
   assert.ok(Math.abs(danger({ ...part, holds: {} }) / danger(part) - 3) < 1e-9);
 });
 
-test('orders 3: an order takes one guard house at a time, in a small fight or with a duel', () => {
+test('orders 3: an order takes one stretch at a time, in a small fight or with a duel, and rests less after a short one', () => {
+  const roads = firstRoads(), of = (name) => roads.find((part) => part.road === name);
+  // Ten outposts cut Rancasson. No outpost stands on the way from Trepass to Coror, so its length counts.
+  assert.equal(of('Rancasson').stretches, 11);
+  assert.equal(of('the road from Trepass to Coror').stretches, 8);
   const taken = kind('an order takes a road');
+  const rests = (name) => taken.filter(({ road }) => road === name).map((event) => event.rests);
+  assert.ok(Math.max(...rests('Rancasson')) < Math.min(...rests('Pashon Shon')));
   assert.ok(taken.some(({ duel }) => duel) && taken.some(({ duel, empty }) => !duel && !empty) && taken.some(({ won }) => !won));
 });
 
