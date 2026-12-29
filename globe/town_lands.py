@@ -1,6 +1,6 @@
 """Says which villages feed each town that has no old land, and which city it obeys on the first day.
 
-    python globe/town_lands.py          writes wiki/numbers/villages-of-the-towns.csv and wiki/numbers/ties.csv
+    python globe/town_lands.py          writes base/first-day/villages-of-the-towns.csv and base/first-day/ties.csv
 
 Run it again after town_numbers.py, build/lords.mjs, or when a town or a village moves. It needs numpy, numba, scipy and Pillow.
 

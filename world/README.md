@@ -2,7 +2,7 @@
 
 The living world of Ordaren will be a small 3D world in the browser that changes by itself from the first day, in the year 1,041. This folder holds what makes it change. The page with the 3D world is not built yet. [The plan](https://github.com/chypriote/ordaren/issues/18) says what the world will look like and in which order it gets built.
 
-**This folder and its code define how the living world works. The [wiki](../wiki/README.md) describes the world, including its first day.** When the wiki and the code disagree, the code is authoritative and the wiki must be corrected. Ask Nico before treating a fact found only in the wiki as approved for implementation or change. Events that happen in the living world still do not go into the wiki; it describes the world and its rules, not its later history.
+**This folder and its code define how the living world works. It takes its values from the [base](../base/README.md), and never changes them. The [wiki](../wiki/README.md) describes the world, including its first day.** When the wiki and the code disagree, the code is authoritative and the wiki must be corrected. Ask Nico before treating a fact found only in the wiki as approved for implementation or change. Events that happen in the living world still do not go into the wiki; it describes the world and its rules, not its later history.
 
 | File | What it holds |
 | --- | --- |
@@ -13,7 +13,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 
 The living world also reads two other places:
 
-- **The first day:** the page [The first day](../wiki/pages/the-first-day.md) and the lists in [Numbers for the living world](../wiki/chapters/20-numbers-for-the-living-world.md), with the people, places, prices, roads, orders and quarrels of today.
+- **The first day:** the lists in the [base](../base/README.md), with the people, places, prices, roads, orders and quarrels of today.
 - **New names:** the [name generator](../names/README.md).
 
 Almost everything can change: each ruler, border, order, company, clan, town, custom and secret. Nothing is protected, also not the town that you see from near. A grove can disappear, and even a whole people, but this is very improbable. Four things stay: the big shapes of the land, how magic works, the past, and the number of peoples, because nobody knows a way for a fourth one to appear.
@@ -50,11 +50,11 @@ node world/scripts/all-tests.mjs           all tests, in about 15 minutes on 4 p
 node world/scripts/all-tests.mjs war       the tests of one subject
 ```
 
-`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `wiki/` or `globe/page/data.js` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
+`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `base/`, `wiki/` or `globe/page/data.js` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
-- `world/scripts/`, `names/`, `globe/page/data.js` or `wiki/numbers/`
+- `world/scripts/`, `names/`, `globe/page/data.js` or `base/`
 - the wiki pages [All places](../wiki/chapters/08-all-places.md), [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md) and [Rules of an exchange](../wiki/pages/rules-of-an-exchange.md)
 - the position on the page of a place
 - the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page
@@ -187,6 +187,7 @@ sh world/rust/food/build.sh
 | It says | It goes |
 | --- | --- |
 | A description of what the implemented world is like today, or what happened before today | Into the wiki, after checking it against the code |
+| A value of the first day, such as a price or a number of people | Into the [base](../base/README.md), when Nico decided it |
 | What can happen, how often, or why | Into this folder, as a rule with a script and a test |
 | A description of how the ground, magic or huge beasts work | Into the wiki, after checking the implemented world; ask Nico before adding a wiki-only fact to the world code |
 

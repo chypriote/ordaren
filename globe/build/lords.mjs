@@ -40,7 +40,7 @@ for (const [x, y, kind] of VILLAGES) {
 }
 rows.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1] || a[2] - b[2]);
 
-const file = new URL('../../wiki/numbers/villages-of-the-lords.csv', import.meta.url);
+const file = new URL('../../base/first-day/villages-of-the-lords.csv', import.meta.url);
 writeFileSync(file, `${['lord,longitude,latitude,kind', ...rows.map((row) => row.join())].join('\n')}\n`);
 const count = {};
 for (const [lord] of rows) count[lord] = (count[lord] ?? 0) + 1;

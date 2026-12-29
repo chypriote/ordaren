@@ -1,5 +1,5 @@
 // Runs the tests, one test file on each processor, and shows a progress bar. It plays the whole centuries of the tests one time, and each test file reads them.
-// The played centuries are cached, so they are played again only when world/scripts/, names/, wiki/ or globe/page/data.js change.
+// The played centuries are cached, so they are played again only when world/scripts/, names/, base/, wiki/ or globe/page/data.js change.
 //
 //   node world/scripts/all-tests.mjs           all tests
 //   node world/scripts/all-tests.mjs war       the tests of one subject

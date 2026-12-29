@@ -142,7 +142,7 @@ Version 22 (2026-12-27): no road beside another one. Run `python3 v22.py` once o
 
 Version 23 (2026-12-27): the arms of the owner above each place. No data changes. globe.js takes the picture `i` of each place from the map of the wiki and draws it as a small shield. The shields grow when you zoom in. An order shows its shield with the crest. Rialta shows the arms of Foscar, its owner. Fierpel has arms but no owner, so its shield is small. A place without arms has no shield. Bonripos and Ulonda get one when their pictures exist and `v13.py` runs again.
 
-Version 24 (2026-12-27): less crowded. The shields have no poles, and show only from about 3.5 times closer than the start, which is two presses of the plus button. The names of places show by the number of people, larger and brighter for large cities: from the start for cities from 7,000 people, after one press for places from 2,000 people, and after two presses for all others. TIER in globe.js holds the steps. `v13.py` now also gives each place its people `m` from `wiki/numbers/places.csv`, so run it again when these numbers change.
+Version 24 (2026-12-27): less crowded. The shields have no poles, and show only from about 3.5 times closer than the start, which is two presses of the plus button. The names of places show by the number of people, larger and brighter for large cities: from the start for cities from 7,000 people, after one press for places from 2,000 people, and after two presses for all others. TIER in globe.js holds the steps. `v13.py` now also gives each place its people `m` from `base/first-day/places.csv`, so run it again when these numbers change.
 
 Version 25 (2026-12-27): the shields one zoom step earlier. No data changes. They show from about 2 times closer than the start, which is one press of the plus button, and are 20 pixels high there. When there is no room beside a place, its name stands above its shield.
 
@@ -150,11 +150,11 @@ Version 26 (2026-12-27): two hidden paths from Grassaut, to Permol and to Luscet
 
 Version 27 (2026-12-27): a small river at Solvano, 125 km long. Run `python3 v27.py` once on the files of version 26. WAY in the script holds the line. It starts in the wooded hills in the south-east, and the ground falls along it to the lake. It gives water to the farm village at 155.2° W, 0.5° N, which was 95 km from a river. It changes only rivers.json and the pictures in `page/t`.
 
-Version 33 (2026-12-28): the "Held land" switch. No data changes. globe.js colors the land around the villages: around the Mere from `wiki/numbers/villages-of-the-lords.csv`, in Varagne and Neresol by the nearest city, and in Medrenne by the nearest named clan. A protected town has a shade of its protector's color. The list is on the website, so the switch does not work with a web server in `page/` only.
+Version 33 (2026-12-28): the "Held land" switch. No data changes. globe.js colors the land around the villages: around the Mere from `base/first-day/villages-of-the-lords.csv`, in Varagne and Neresol by the nearest city, and in Medrenne by the nearest named clan. A protected town has a shade of its protector's color. The list is on the website, so the switch does not work with a web server in `page/` only.
 
-The same version brings more from the living world page: a temple is three pillars and a monastery one standing stone; cards show the signs of faiths, groves and Medrenne clans, the government of a town, its ruler and its protector, and each town name as a link with its arms; a click on a road picks one stage; road distances are in long days; a road has its name only under the pointer or when it is chosen; the "?" button lists the signs. The rulers come from `wiki/numbers/people.csv`, so they also need the website.
+The same version brings more from the living world page: a temple is three pillars and a monastery one standing stone; cards show the signs of faiths, groves and Medrenne clans, the government of a town, its ruler and its protector, and each town name as a link with its arms; a click on a road picks one stage; road distances are in long days; a road has its name only under the pointer or when it is chosen; the "?" button lists the signs. The rulers come from `base/first-day/people.csv`, so they also need the website.
 
-Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `wiki/numbers/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
+Villages of the lords (2026-12-26): `node globe/build/lords.mjs` gives each farm village around the Mere to its nearest lord and writes `base/first-day/villages-of-the-lords.csv`. Run it again when villages or towns move, then correct the counts on the wiki page "The first day".
 
 Version 28 (2026-12-28): five strongholds move to water. Run `python3 v28.py` once on the files of version 27. Each place goes along one of its roads: Falsariva 76 km to the head of a stream, Lacaten 87 km into a gap between two mountains, Montrem 74 km and Nocant 84 km down to a river, and Dobeve 150 km to where a side river meets the Sarn. Three lines of Dobeve went over its old hill, so they take their own valley now: the path to Falsariva, the path to Trepass and Sarshon to Cambarca. The inns, the footpaths and one shore village there follow. The pictures in `page/t` do not change, because no fields stand at the old places.
 
@@ -230,7 +230,7 @@ Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` onc
 - Rancasson and Vasolson have no order on their free parts again.
 - The path through the great forest starts at Camarsi. The path from Maigel ends at Meurosso.
 - Paths go from Grassaut to Scurono, Saugo, Porlor and the road between Voupro and Boliet, and from Scurono to Luscet and Saugo.
-- `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `wiki/numbers/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
+- `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `base/first-day/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
 
 Version 49 (2026-12-29): tiers and road ranks, a change of `globe.js` only. A place shows its tier: village, town, city, great city, and for the orders guard house, town and stronghold. A road shows its rank: great road (it has a name) wide, road thin, path dashed, footpath dotted. The zoom has four steps: the whole world, cities, towns, villages.
 
@@ -266,6 +266,6 @@ Version 54 (2026-12-29): long footpaths. Run `python3 v54.py` once in `build/`, 
 
 ## The numbers of the towns
 
-`python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
+`python globe/town_numbers.py` gives each town and city its people, fields, food and money in `base/first-day/places.csv`, and counts the carts on the roads without a name in `base/first-day/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
 
-Then run `python3 globe/town_lands.py`. It decides which farm village feeds which town (`wiki/numbers/villages-of-the-towns.csv`), and which town and city have a tie on the first day (`wiki/numbers/ties.csv`). It takes about 30 seconds.
+Then run `python3 globe/town_lands.py`. It decides which farm village feeds which town (`base/first-day/villages-of-the-towns.csv`), and which town and city have a tie on the first day (`base/first-day/ties.csv`). It takes about 30 seconds.

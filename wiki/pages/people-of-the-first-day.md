@@ -11,7 +11,7 @@ aliases: ["People of the first day"]
 
 *The year 1,041*
 
-The [living world](the-first-day.md) follows about 1,000 people by name from its first day on: rulers and heads with their close families, the bearers of all living swords, and people with a secret. The list [People](../numbers/people.csv) holds 589 of them. The others are the rulers of the newer cities with their families, and the scripts give them their names. This page tells the most important ones of the list. The number after a name is the age.
+The [living world](the-first-day.md) follows about 1,000 people by name from its first day on: rulers and heads with their close families, the bearers of all living swords, and people with a secret. The list [People](../../base/first-day/people.csv) holds 589 of them. The others are the rulers of the newer cities with their families, and the scripts give them their names. This page tells the most important ones of the list. The number after a name is the age.
 
 - **Stats.** Each person has five: ambition, courage, loyalty, cleverness and strength, from 1 to 10. Chance gave each one a number near 5. Then what the person did in the last years moved it by 1 or 2. The list says why.
 - **Women and men** rule equally often. Only in the island towns, the heads are the oldest women.

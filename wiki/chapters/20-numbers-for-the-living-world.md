@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-These lists hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
+These lists stand in the [base](https://github.com/chypriote/ordaren/tree/main/base), and this page only shows them. They hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
 
 The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) defines how the living world changes after this day: its rules, kinds of events, and rates of births, deaths, harvests and losses in war. The wiki describes the world. The code remains authoritative when they disagree.
 
@@ -10,21 +10,21 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 
 | List | What it holds |
 | --- | --- |
-| [Coins](../numbers/coins.csv) | The worth of each coin in Astrel |
-| [Prices](../numbers/prices.csv) | What things cost, in the money of each place |
-| [Food by region](../numbers/food-by-region.csv) | What each region grows, buys, eats and sells in a year |
-| [Villages by kind](../numbers/villages-by-kind.csv) | People, fields, food and coins of a normal village |
-| [Villages of the lords](../numbers/villages-of-the-lords.csv) | Which village belongs to which lord |
-| [Villages of the towns](../numbers/villages-of-the-towns.csv) | Which farm village feeds which town. `globe/town_lands.py` calculates it |
-| [Ties](../numbers/ties.csv) | Which town has a protector, and which town and city defend each other. `globe/town_lands.py` calculates it |
-| [Places](../numbers/places.csv) | People, fighters, fields, food and coins of each place. The land, the fish and the traffic decide how large a town or a city is. `globe/town_numbers.py` calculates it |
-| [Roads](../numbers/roads.csv) | Carts, travellers, tolls and danger on each road |
-| [Orders](../numbers/orders.csv) | Knights, money and white stones |
-| [Companies, clans and bandits](../numbers/companies-clans-and-bandits.csv) | People, fighters and coins |
-| [Quarrels](../numbers/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
-| [Stats that are not 5](../numbers/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
-| [People](../numbers/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |
-| [Family names](../numbers/family-names.csv) | Where each family came from, and when |
+| [Coins](../../base/first-day/coins.csv) | The worth of each coin in Astrel |
+| [Prices](../../base/first-day/prices.csv) | What things cost, in the money of each place |
+| [Food by region](../../base/first-day/food-by-region.csv) | What each region grows, buys, eats and sells in a year |
+| [Villages by kind](../../base/first-day/villages-by-kind.csv) | People, fields, food and coins of a normal village |
+| [Villages of the lords](../../base/first-day/villages-of-the-lords.csv) | Which village belongs to which lord |
+| [Villages of the towns](../../base/first-day/villages-of-the-towns.csv) | Which farm village feeds which town. `globe/town_lands.py` calculates it |
+| [Ties](../../base/first-day/ties.csv) | Which town has a protector, and which town and city defend each other. `globe/town_lands.py` calculates it |
+| [Places](../../base/first-day/places.csv) | People, fighters, fields, food and coins of each place. The land, the fish and the traffic decide how large a town or a city is. `globe/town_numbers.py` calculates it |
+| [Roads](../../base/first-day/roads.csv) | Carts, travellers, tolls and danger on each road |
+| [Orders](../../base/first-day/orders.csv) | Knights, money and white stones |
+| [Companies, clans and bandits](../../base/first-day/companies-clans-and-bandits.csv) | People, fighters and coins |
+| [Quarrels](../../base/first-day/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
+| [Stats that are not 5](../../base/first-day/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
+| [People](../../base/first-day/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |
+| [Family names](../../base/first-day/family-names.csv) | Where each family came from, and when |
 
 **A range of people:** where a list says "300 to 500", chance gives each clan its number on the first day.
 
@@ -37,3 +37,21 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 - **Neresol has grain left,** about 14,000 tons in a normal year. It does not help the hungry. The shortest walk to a duke around the Mere takes 110 days, and the shortest one to Solvano 200 days. So a trader goes to Solvano only when grain costs six times as much there as today. Only the towns at the far range are near enough.
 - **Workers and strong stones.** About 8,000 people work in the crevices, and this number stays almost the same. When fewer Sorenai come, war prisoners, criminals and free miners take their places, and the number of stones does not fall. Only the strong stones become fewer, because the Sorenai see them best.
 - **Calm, then hunger.** The villages have food for 300 days, and the first 10 years have mild weather. So the cities of Varagne open their stores after about 10 years, and hunger comes to the Mere after about 20. For this, the fields must need a little more stones each year: a strong stone does the work of several weak ones, so when strong stones become fewer, a field needs more of them.
+
+## The short lists
+
+### Coins
+
+[Coins](../../base/first-day/coins.csv)
+
+### Orders
+
+[Orders](../../base/first-day/orders.csv)
+
+### Food by region
+
+[Food by region](../../base/first-day/food-by-region.csv)
+
+### Villages by kind
+
+[Villages by kind](../../base/first-day/villages-by-kind.csv)

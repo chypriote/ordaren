@@ -1,6 +1,6 @@
 """Gives each town and city its people, fields, food and money, and counts the carts on the roads.
 
-    python globe/town_numbers.py          writes wiki/numbers/places.csv, the roads without a name in wiki/numbers/roads.csv, and the carts of each road in page/data.js
+    python globe/town_numbers.py          writes base/first-day/places.csv, the roads without a name in base/first-day/roads.csv, and the carts of each road in page/data.js
     python globe/town_numbers.py look     only shows the result
 
 Run it again when a town or a road moves, comes or goes. The land, the fish and the traffic decide how large a place is. Old villages do not
@@ -14,7 +14,7 @@ from scipy.stats import norm, rankdata
 import check as c
 
 ROOT = c.HERE.parent
-LISTS = ROOT / 'wiki/numbers'
+LISTS = ROOT / 'base/first-day'
 PEOPLE = {0: 9000, 1: 4000}                   # a normal great city and a normal city. The size stands in "z" of a place
 TOWN = 1500
 SPREAD = {1500: .33, 4000: .26, 9000: .23}    # how far the places of one size are from the normal one

@@ -25,7 +25,7 @@ Most people have only one name. When two people have the same one, others add th
 
 - **Families with a family name.** They own something in a town, and must prove it for generations: the noble families of the [cities of Neresol](neresol-the-cities.md), the families with an office in the [cities of Varagne](varagne-the-cities.md), and the families who rule a [small town](living-memory.md#who-holds-the-land-today), such as the house of Orella in [Cadorle](cadorle.md).
 - **What it comes from.** The place that the family left. The people who came from Valmorast said “venuto da Valmorasta”, came from Valmorast. First “venuto da” became “ven”. Then it grew together with the place into one word, and nobody says it alone anymore.
-- **How it changes.** It follows the name that the place has today, and takes the [accent](the-accents.md) of the new home. In the west, the weak start often goes too, so only an “n”, an “m” or a “v” stays. Most people do not hear a place in it. The list [Family names](../numbers/family-names.csv) has all 64 of today.
+- **How it changes.** It follows the name that the place has today, and takes the [accent](the-accents.md) of the new home. In the west, the weak start often goes too, so only an “n”, an “m” or a “v” stays. Most people do not hear a place in it. The list [Family names](../../base/first-day/family-names.csv) has all 64 of today.
 - **At a wedding,** the one who moves in takes the family name of the house.
 - **The house of Orella** in Cadorle has the name of its founder.
 - **Who needs none.** For a lord around the [Mere](the-mere.md), "of Ferrun" says enough. The [Sorenai](sorenai.md) say their clan, and the [Olmiri](olmiri.md) their grove.
