@@ -35,7 +35,7 @@ Five orders of knights were made to stop the beasts: Arborun, Ignarun, Terradur,
 
 The roads of today began as lines of watch. From a high tower, a guard could see a beast days before it came. Along each line stood shelters with a fire, to pass the warning on. Narrow mountain paths joined the fortresses, so that messengers never needed the open land. The strongest orders also built strongholds at the volcanoes, on the other side of the [Mere](the-mere.md). To reach them fast, they built two paved roads over the young lava, with stone bridges over the deep cracks. One is 336 km long, and today it is a part of [Orshon](the-roads.md). The other one is 330 km long and leads to [Picendre](picendre.md). Today it is a part of Brascalon.
 
-**Still there today:** The old shelters with good water are inns now. The others are ruins, so on empty land the next inn can be ten days away.
+**Still there today:** The old shelters with good water are inns now. The others are ruins, so on empty land the next inn can be two weeks away.
 
 **All the orders:** The [history of the knight orders](history-of-the-knight-orders.md) shows which order came from which, over 10,000 years.
 

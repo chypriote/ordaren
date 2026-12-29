@@ -231,6 +231,15 @@ Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` onc
 
 Version 49 (2026-12-29): tiers and road ranks, a change of `globe.js` only. A place shows its tier: village, town, city, great city, and for the orders guard house, town and stronghold. A road shows its rank: great road (it has a name) wide, road thin, path dashed, footpath dotted. The zoom has four steps: the whole world, cities, towns, villages.
 
+Version 50 (2026-12-29): the inns stand on the roads again. Run `python3 v50.py` once in `build/`. It takes about a minute.
+
+- The longest way between two beds grows with a smooth scale from 5 days on rich land to 10 on poor land, and up to 1.4 times more on a quiet road. A day is 30 km. Towns, strongholds, monasteries, outposts and guard houses count as a bed.
+- A crossroad gets its inn first, also where two roads cross far from any town. The more arms leave, the nearer to another bed the inn can stand, and a way that ends at this inn can be 1.3 times longer.
+- An inn within 60 km of a crossroad stands on it.
+- After that, an inn that nobody needs goes away, and an inn on a plain stretch moves toward the middle between its two neighbours.
+- Two cart roads without a name that only ran beside another road go away: east of Bilarga, and one of the two between Giuzadar and Bordod. Run `python3 globe/town_numbers.py` after it.
+- On dry ground, an inn stands only near a river or a lake. No inn stands on the pass and the lava of Brascalon, or on the first 640 km of Salcassen west of Soffisal.
+
 Version 51 (2026-12-29): smaller dots, a ring of one thin line round a great city, and the coats of 23 new cities (the `i` field in `data.js`).
 
 ## The numbers of the towns

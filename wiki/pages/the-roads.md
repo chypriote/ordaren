@@ -46,7 +46,7 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **One road in the north.** Rancasson and Nova Shon meet inside the crevices, at 50.9° W, 27.9° N, 360 km from Donselva and 380 km from Montrem. From there they are one road by [Crovi](crovi.md) to [Taglab](taglab.md), 1,400 km. After 590 km of it, at 61.6° W, 27.7° N, an arm of Nova Shon turns south to Salpian. [Quintavorn](quintavorn.md) and [Tessalorn](tessalorn.md) both guard all of this. At Taglab, at the west edge, the two roads part, and the guarded part ends. Rancasson goes by [Seccaca](names-of-new-places.md) to Luscet, and Nova Shon goes to Benarve. A caravan from Donselva or Luscet most often hires Quintavorn, and one from Montrem or Benarve hires Tessalorn. It can also take the cheaper one.
 
-**Roads through the crevices without a name.** An order guards each of them, as it guards its other roads. They have no inns and no outposts yet, so a caravan must carry all its food.
+**Roads through the crevices without a name.** An order guards each of them, as it guards its other roads. They have inns, but no outposts yet.
 
 | Way | Length | Guards it | Why carts take it |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 
 **The line of a road.** A road follows a river where it can, because people and carts need water, and the villages there sell food. It stays on the dry ground beside the wet banks, so it turns with the river. It is straight only where the first watch built it from stone, or where there is no water and nothing to buy. From each village, people walk straight to the road, and neighbours share the same path. Where nobody lives, the road follows the land: along the foot of a mountain, down a valley, or along the edge of a forest.
 
-**The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Past the volcanoes, it is about 155 days from the Mere to Zommar and about 165 days to Bandur. In the farm valleys, the next inn is three to five days away. On the small path to [Porsenza](porsenza.md) there is none, for 55 days. West of Soffisal, Salcassen also has no inn for 640 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
+**The long way.** A traveller on foot makes about 30 km in 24 of our hours, and the days in this part are also ours. Benarve is about 130 days from the [Mere](the-mere.md), through the crevices. Past the volcanoes, it is about 155 days from the Mere to Zommar and about 165 days to Bandur. On rich land, the next town or inn is most often no more than five days away. On poor land it can be ten days, and on a quiet road two weeks. Where roads meet, there is often an inn. On the small path to [Porsenza](porsenza.md) there is none, for 55 days. West of Soffisal, Salcassen also has no inn for 640 km. Halfway, at a lake, stands an empty watch house of Nagarast, with a roof and water but no food.
 
 **A long day on the road.** Travellers keep the [rhythm of the towns](how-life-works.md#the-long-day). They rest for about 8 of our hours in the heat at the end of the afternoon. They walk again in the evening and in the first half of the deep night, and then they sleep around a fire. On the two paved roads over the lava, they walk in the dark, when the stones are cold, and sleep by day.
 

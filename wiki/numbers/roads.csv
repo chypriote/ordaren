@@ -140,8 +140,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Bienan,The crossroad at 83.1° E 1.1° N,,,140,690,410,0,0,8
 ,Bienvado,Molsola,,,30,160,100,0,0,8
 ,Bilarga,Remoas,,,470,2300,1400,0,0,8
-,Bilarga,The crossroad at 95.7° E 18.0° N,,,900,4500,2700,0,0,6
-,Bizan,Vazorda,,,740,3700,2200,0,0,7
+,Bizan,Vazorda,,,730,3700,2200,0,0,7
 ,Boabe,Spigabi,,,550,2800,1700,0,0,9
 ,Boabe,Troner,,,490,2500,1500,0,0,10
 ,Bobal,Senera,,,50,230,140,0,0,9
@@ -234,9 +233,9 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Daran,Luboner,,,140,710,430,0,0,8
 ,Daran,Nomole,,,160,780,470,0,0,8
 ,Datruca,Ridouce,,,430,2100,1300,0,0,7
-,Deldagal,Grafolt,,,730,3700,2200,0,0,7
-,Dervegia,Melis,,,340,1700,1000,0,0,7
-,Dervegia,Vaggave,,,260,1300,790,0,0,8
+,Deldagal,Grafolt,,,730,3600,2200,0,0,7
+,Dervegia,Melis,,,350,1700,1000,0,0,7
+,Dervegia,Vaggave,,,270,1400,810,0,0,8
 ,Dipri,Barcamat,,,340,1700,1000,0,0,7
 ,Dipri,Selriv,,,290,1400,860,0,0,9
 ,Dobar,Gasadom,,,270,1300,800,0,0,7
@@ -246,7 +245,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Donber,Gamot,,,250,1300,750,0,0,8
 ,Dordana,Bulun,,,310,1600,940,0,0,7
 ,Dorrari,Maddogo,,,220,1100,650,0,0,7
-,Dorrari,The crossroad at 103.1° E 7.1° S,,,340,1700,1000,0,0,7
+,Dorrari,The crossroad at 103.1° E 7.1° S,,,310,1600,940,0,0,7
 ,Dorregos,Grafolt,,,670,3300,2000,0,0,13
 ,Dorzal,Brabedro,,,430,2200,1300,0,0,8
 ,Dreggo,Bizan,,,330,1600,990,0,0,8
@@ -313,8 +312,8 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Giuncoca,Ouverde,,,110,540,320,0,0,7
 ,Giuncofe,Bonce,,,20,110,70,0,0,10
 ,Giusaber,Sosgo,,,130,650,390,0,0,8
-,Giuzadar,Drozega,,,250,1200,750,0,0,7
-,Giuzadar,Liscigre,,,170,840,500,0,0,8
+,Giuzadar,Drozega,,,220,1100,660,0,0,7
+,Giuzadar,Liscigre,,,190,970,580,0,0,8
 ,Gobbaga,Bodon,,,330,1700,1000,0,0,7
 ,Gobbobue,Baspi,,,380,1900,1100,0,0,7
 ,Gobbobue,Orneri,,,90,430,260,0,0,11
@@ -359,17 +358,17 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Lunasse,The crossroad at 22.6° W 4.7° N,,,90,430,260,0,0,8
 ,Luscet,Cavido,,,270,1300,800,0,0,15
 ,Mabue,Dorregos,,,660,3300,2000,0,0,7
-,Maddobi,Bibian,,,320,1600,950,0,0,7
+,Maddobi,Bibian,,,310,1600,930,0,0,7
 ,Magrome,Bevvig,,,490,2400,1500,0,0,7
 ,Magrome,Gamnovo,,,240,1200,720,0,0,7
 ,Maigel,Litant,,,350,1700,1000,0,0,9
 ,Maigel,Pramoro,,,450,2200,1300,0,0,7
 ,Maresto,Poroto,,,250,1200,750,0,0,6
-,Margisor,Deldagal,,,410,2000,1200,0,0,7
+,Margisor,Deldagal,,,400,2000,1200,0,0,7
 ,Margisor,Dervegia,,,240,1200,730,0,0,10
-,Margisor,Maddobi,,,250,1200,750,0,0,9
+,Margisor,Maddobi,,,240,1200,730,0,0,9
 ,Melato,Caudo,,,500,2500,1500,0,0,25
-,Melis,Liscigre,,,340,1700,1000,0,0,8
+,Melis,Liscigre,,,350,1800,1100,0,0,8
 ,Melolu,Coademro,,,220,1100,660,0,0,7
 ,Mepersa,Giuncoca,,,350,1700,1000,0,0,8
 ,Meprimo,Bianon,,,230,1100,690,0,0,9
@@ -432,7 +431,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Ouverde,Meprimo,,,180,920,550,0,0,12
 ,Ovarim,Piassut,,,450,2300,1400,0,0,8
 ,Oveci,Persazo,,,200,1000,610,0,0,8
-,Oveci,Vallun,,,470,2400,1400,0,0,7
+,Oveci,Vallun,,,470,2300,1400,0,0,7
 ,Oveci,The crossroad at 67.2° W 1.5° S,,,80,420,250,0,0,8
 ,Panci,Asper,,,320,1600,960,0,0,9
 ,Pasul,Porne,,,290,1500,880,0,0,8
@@ -545,7 +544,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Topasca,The crossroad at 30.5° E 20.3° S,,,380,1900,1100,0,0,8
 ,Torpan,Rivata,,,50,230,140,0,0,10
 ,Tortabar,Noprimo,,,400,2000,1200,0,0,10
-,Tortabar,Sordato,,,280,1400,840,0,0,10
+,Tortabar,Sordato,,,280,1400,830,0,0,10
 ,Tortabar,Unbona,,,150,770,460,0,0,11
 ,Tosol,The crossroad at 11.9° E 16.1° S,,,20,120,70,0,0,9
 ,Totavia,The crossroad at 90.1° W 26.1° S,,,250,1300,760,0,0,7
@@ -554,7 +553,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Toval,Soubo,,,160,820,490,0,0,15
 ,Traton,Cortar,,,60,300,180,0,0,10
 ,Traton,Mudop,,,450,2300,1400,0,0,8
-,Trepass,Colbe,,,180,910,550,0,0,10
+,Trepass,Colbe,,,180,920,550,0,0,10
 ,Troner,Orcrisa,,,460,2300,1400,0,0,8
 ,Uciusa,Boabe,,,40,180,110,0,0,11
 ,Uciusa,Lavanas,,,350,1800,1100,0,0,10
@@ -590,7 +589,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Voupro,Permol,,,40,200,120,0,0,8
 ,Zalberzo,The crossroad at 84.9° E 8.7° S,,,360,1800,1100,0,0,8
 ,Zasmudo,Anlunga,,,270,1300,800,0,0,8
-,Zelvo,Grafolt,,,600,3000,1800,0,0,7
+,Zelvo,Grafolt,,,610,3000,1800,0,0,7
 ,Zobbozal,Zanbozo,,,150,770,460,0,0,7
 ,Zollari,Barcamat,,,290,1400,860,0,0,7
 ,Zollari,The crossroad at 172.9° W 23.6° N,,,280,1400,840,0,0,11
@@ -623,7 +622,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 15.8° E 1.8° N,Coeve,,,260,1300,780,0,0,6
 ,The crossroad at 5.9° E 17.1° N,Colgisa,,,120,610,370,0,0,5
 ,The crossroad at 143.9° W 23.5° S,Coraud,,,80,410,240,0,0,10
-,The crossroad at 18.9° W 4.7° S,Coteofi,,,150,760,460,0,0,7
+,The crossroad at 18.9° W 4.7° S,Coteofi,,,150,760,450,0,0,7
 ,The crossroad at 94.5° E 18.2° N,Dordana,,,670,3400,2000,0,0,6
 ,The crossroad at 99.4° E 1.9° N,Dubraz,,,280,1400,830,0,0,5
 ,The crossroad at 16.1° E 17.1° S,Fobon,,,500,2500,1500,0,0,6
@@ -678,7 +677,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 79.7° W 3.8° N,Rossabo,,,30,160,90,0,0,7
 ,The crossroad at 109.4° E 20.3° S,Ruvalda,,,70,370,220,0,0,6
 ,The crossroad at 21.5° E 23.8° N,Santono,,,90,460,280,0,0,7
-,The crossroad at 103.8° E 1.5° N,Scurbon,,,560,2800,1700,0,0,7
+,The crossroad at 103.8° E 1.5° N,Scurbon,,,570,2800,1700,0,0,7
 ,The crossroad at 126.0° W 8.7° N,Scurot,,,270,1400,820,0,0,8
 ,The crossroad at 93.8° W 4.5° S,Serica,,,140,690,410,0,0,9
 ,The crossroad at 151.4° W 7.8° S,Soprato,,,200,1000,600,0,0,10
@@ -692,11 +691,11 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 15.7° E 6.5° N,Tosim,,,300,1500,900,0,0,5
 ,The crossroad at 6.4° E 10.7° S,Tosol,,,90,470,280,0,0,6
 ,The crossroad at 136.5° W 28.2° S,Traton,,,370,1800,1100,0,0,8
-,The crossroad at 123.5° E 2.7° S,Vaggave,,,390,1900,1200,0,0,8
+,The crossroad at 123.5° E 2.7° S,Vaggave,,,390,2000,1200,0,0,8
 ,The crossroad at 9.0° W 16.1° N,Vecia,,,30,130,80,0,0,5
 ,The crossroad at 1.5° W 18.3° N,Vileva,,,110,550,330,0,0,5
 ,The crossroad at 16.3° W 18.5° N,Vilmate,,,100,520,310,0,0,6
-,The crossroad at 120.2° E 5.5° S,Zelvo,,,340,1700,1000,0,0,8
+,The crossroad at 120.2° E 5.5° S,Zelvo,,,350,1700,1000,0,0,8
 ,The crossroad at 16.8° E 10.8° S,Zordofo,,,350,1800,1100,0,0,6
 ,The crossroad at 23.3° W 14.2° N,The crossroad at 23.1° W 9.1° N,,,120,610,360,0,0,8
 ,The crossroad at 138.8° W 5.0° S,The crossroad at 136.5° W 2.4° S,,,520,2600,1600,0,0,7
@@ -725,7 +724,6 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Gabramo,Dabra,,,260,1300,770,0,0,8
 ,Gargin,Dobiango,,,210,1000,620,0,0,8
 ,Gasadom,Verdebor,,,170,850,510,0,0,8
-,Giuzadar,Bordod,,,320,1600,970,0,0,8
 ,Guper,Sponsol,,,20,120,70,0,0,8
 ,Lepregra,Cortar,,,30,150,90,0,0,8
 ,Linodo,Ferboca,,,80,380,230,0,0,8
@@ -761,13 +759,13 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Porgrise,Caconte,,,200,1000,600,0,0,8
 ,Caconte,Carina,,,130,630,380,0,0,8
 ,Bogrise,Coaverto,,,110,530,320,0,0,8
-,Dorrari,Drozega,,,240,1200,730,0,0,8
+,Dorrari,Drozega,,,220,1100,650,0,0,8
 ,Nobas,Famne,,,120,600,360,0,0,8
 ,Bevvig,Frespan,,,410,2000,1200,0,0,8
 ,Donre,Gibera,,,410,2100,1200,0,0,8
 ,Deldagal,Gifal,,,340,1700,1000,0,0,8
 ,Gambul,Giusci,,,990,5000,3000,0,0,8
-,Bordod,Giuzadar,,,110,560,330,0,0,8
+,Bordod,Giuzadar,,,410,2000,1200,0,0,8
 ,Coprospe,Grava,,,300,1500,910,0,0,8
 ,Durrive,Lepregra,,,40,220,130,0,0,8
 ,Bianon,Lidomol,,,490,2400,1500,0,0,8
@@ -809,4 +807,4 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 128.8° W 17.0° N,Rivata,,,40,210,120,0,0,8
 ,The crossroad at 131.9° W 15.2° N,Permol,,,30,130,80,0,0,8
 ,Colbe,Rismato,,,240,1200,730,0,0,8
-,Valmor,Colbe,,,150,740,450,0,0,8
+,Valmor,Colbe,,,150,750,450,0,0,8
