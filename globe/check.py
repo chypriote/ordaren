@@ -581,13 +581,6 @@ class Land:
                  for q in (np.array(r[0], float) for r in json.loads((HERE / 'build/rivers.json').read_text())) if len(q) > 1]
         lines = [dense(q)[0] for q in lines]
         points = np.concatenate(lines)
-        # where a river turns 70 degrees or more, 40 km before to 40 km after. A city there has water on two sides
-        bends = []
-        for u in (xyz(q) for q in lines if len(q) > 16):
-            a, b = u[8:-8] - u[:-16], u[16:] - u[8:-8]
-            cos = (a * b).sum(1) / np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-9)
-            bends.append(u[8:-8][cos <= math.cos(math.radians(70))])
-        self.bends = cKDTree(np.concatenate(bends))
         self.river = np.repeat(np.arange(len(lines)), [len(q) for q in lines])
         self.rivers = cKDTree(xyz(points))
         # the banks where fields can lie: km of river and of lake shore, less on poor ground
@@ -627,12 +620,10 @@ class Land:
                  meet=np.array([len(set(self.river[c])) > 1 for c in within(self.rivers, 10)]),
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
-                 wide=self.wide.query(u)[0] <= 12,
-                 bend=self.bends.query(u)[0] <= 3)
+                 wide=self.wide.query(u)[0] <= 12)
         # fields count up to 500 km of bank, fish up to 60 km of shore. Water counts in full at 7 km, and not at all at 20
         f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 30) +
-                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'] +
-                      2.5 * f['bend'])
+                      np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + f['wide'])
         return [{k: v[i].item() for k, v in f.items()} for i in range(len(u))]
 
     def site(self, at, others):
@@ -670,7 +661,7 @@ def other_towns(g, at, name=None):
 def describe(has):
     what = [f"water {has['water']:.0f} km", f"fields {has['fields']:.0f} km of bank", f"good ground {has['soil']:.0%}"]
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
-    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'] + ['river bend'] * has['bend'])
+    return f"score {has['score']:.1f}: " + ', '.join(what + ['shore'] * has['shore'] + ['wide river'] * has['wide'])
 
 
 def show_site(args):
