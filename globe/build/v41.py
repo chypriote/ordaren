@@ -6,7 +6,7 @@ from collections import defaultdict
 import numpy as np
 from numba import njit
 from PIL import Image,ImageDraw,ImageFont
-from scipy.ndimage import binary_dilation
+from scipy.ndimage import binary_dilation,label
 from scipy.spatial import cKDTree
 sys.path.insert(0,'..');import check as c
 RIVER,TOWN,SHARED,FORD=.55,.55,.6,30     # a river, a town and a road that stands make a step easier; a wide river costs as much as 30 km of plain
@@ -14,7 +14,8 @@ WATCH=1.4                                # a new road must save this much on the
 CITIES,TOWNS,ORDER=1900,600,1500         # km in a straight line between two cities, two towns, and two places of one order
 ONTHEWAY,SHORT,BESIDE,SHORE=1.15,50,30,60   # detour by a place on the way; km between two crossroads that become one; km from a crossroad to a town that takes it; km from a town to a wooden road
 WALL=2000
-GUARDS=('Ameza','Buegiaro')              # guard posts follow the road and do not pull it
+GUARDS=("Ameza","Buegiaro")              # guard posts follow the road and do not pull it
+FAR=("Porsenza","Grassaut","Scurono")   # no cart road: Porsenza is a village at the Dry Sea, travellers think that Grassaut is dead, and Scurono stands behind the crevices, 2,900 km from a road
 DIRS=np.array([(0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)])
 
 @njit(cache=True)
@@ -55,7 +56,7 @@ kmv=lambda a,b:c.DEG*np.hypot(wrap(a[...,0]-b[...,0])*np.cos(np.radians((a[...,1
 
 def ground(stops):
     """the cost of each step between two cells: A counts less on a road that stands, B is height, rivers and lakes; K is km"""
-    land=G.land[r0:r1].ravel();h=G.h[r0:r1].ravel();hard=c.HARD.copy();hard[c.WATER]=WALL/10
+    land=G.land[r0:r1].ravel();h=G.h[r0:r1].ravel();hard=c.HARD.copy();hard[c.WATER]=WALL/10;hard[c.LAND['crevices']]*=6   # in the crevices, carts go only on the roads of today
     cost=hard[land]
     for r in G.roads:   # the stones of the first watch are still there
         if r['n'] in('Orshon','Brascalon'):
@@ -97,9 +98,10 @@ def _fords(seg,hit,W,NY,H,r0):
 def over(p,seg):
     """how often each step of the line p crosses each wide river that it crosses: rows of (step, river)"""
     out=[(0,0) for _ in range(0)]
+    low,high=p[:,1].min()-3,p[:,1].max()+3;near=[t for t in range(len(seg)) if low<seg[t,2]<high and min(abs((seg[t,1]-p[0,0]+540)%360-180),abs((seg[t,1]-p[-1,0]+540)%360-180))<len(p)*.5+3]
     for i in range(len(p)-1):
         ax,ay=p[i];bx,by=ax+(p[i+1,0]-ax+540)%360-180,p[i+1,1]
-        for t in range(len(seg)):
+        for t in near:
             n,cx,cy,dx,dy=seg[t];o=(cx-ax+540)%360-180+ax-cx
             if abs(cx+o-ax)<3 and abs(cy-ay)<3 and meet(ax,ay,bx,by,cx+o,cy,dx+o,dy):out.append((i,int(n)))
     return out
@@ -121,8 +123,25 @@ def crevice_parts():
         if r['k']!='r':continue
         inside=np.where(G.ground(r['p'])==c.LAND['crevices'])[0]
         for part in np.split(inside,np.where(np.diff(inside)>8)[0]+1) if len(inside) else ():   # a strip of other ground up to 80 km wide does not end the part
-            if len(part)>3:out.append((r,r['p'][part[0]:part[-1]+1]))
-    return out
+            if len(part)>3:out.append([r,part[0],part[-1]])
+    # a part goes on to the point where two crevice roads meet, when this is near
+    ways=[r for r,_,_ in out];count=defaultdict(int);joint=set()
+    for r in {id(r):r for r in ways}.values():
+        for q in r['p']:count[tuple(q)]+=1
+    for o in out:
+        p=o[0]['p'];both=[count[tuple(q)]>1 for q in p]
+        meet=[i for i in range(1,len(p)-1) if both[i]!=both[i-1] or both[i]!=both[i+1]]+[i for i in(0,len(p)-1) if both[i]]
+        for i in meet:
+            if 0<o[1]-i<=14:o[1]=i
+            if 0<i-o[2]<=14:o[2]=i
+    out=[[r,r['p'][a:b+1],a,b] for r,a,b in out]
+    for o in out:   # a road that ends on another crevice road keeps its end, with the nearest point of that road
+        r,p,_,b=o
+        for q in out:
+            if q[0] is not r and 0<len(r['p'])-1-b<=14:
+                d=c.nearest(c.xyz(np.array(q[1])),c.xyz([r['p'][-1]]),99.)
+                if d.min()<25:o[1]=r['p'][o[2]:]+[q[1][int(d.argmin())]]
+    return [(r,p) for r,p,_,_ in out]
 
 class Net:
     """the roads that stand"""
@@ -160,33 +179,57 @@ def pairs(names,reach):
                 if m.min()>ONTHEWAY*D[i,j]:out.append((D[i,j],names[i],names[j]))
     return sorted(out)
 
+def mainland():
+    """is this place on the mainland? A cart does not cross water or mud"""
+    dry=~np.isin(G.land,c.WATER+[c.LAND['mud flats']]);l=label(np.tile(dry,(1,2)))[0];big=np.bincount(l[l>0]).argmax();m=(l==big);m=m[:,:G.W]|m[:,G.W:]
+    y,x=np.where(m);t=cKDTree(c.xyz(np.stack([(x+.5)*360/G.W-180,90-(y+.5)*180/G.H],1)))
+    return lambda n:t.query(c.xyz([G.at(n)])[0])[0]<SHORE
 def build(inside,log=print):
-    stops=[n for n,p in P.items() if p['t'] in c.TOWNS and n not in GUARDS and inside(G.at(n))]
+    main=mainland()
+    stops=[n for n,p in P.items() if p['t'] in c.TOWNS and n not in GUARDS+FAR and inside(G.at(n)) and main(n)]
+    log('on an island:',[n for n,p in P.items() if p['t'] in c.TOWNS and inside(G.at(n)) and not main(n)])
     city=[n for n in stops if P[n].get('z') is not None];great={n for n in city if P[n]['z']==0};net=Net(stops);log('stops',len(stops),'cities',len(city),'great',len(great))
     # 1. the roads that stay
     for r in G.roads:
         if r['k']=='w':net.lay(steps(r['p']),'w',r['p'])
     wood=np.unique([x for r in G.roads if r['k']=='w' for x in steps(r['p'])]);kept=crevice_parts()
     for _,p in kept:net.lay(steps(p),'c',p)
+    # a town near a wooden road goes straight to it, over the mud. So no cart road runs along the shore
+    A=net.A.copy();mud=G.land[r0:r1].ravel()==c.LAND['mud flats'];net.A[:,mud]=np.minimum(net.K,net.A)[:,mud];shore=set(n for n in stops if cell(G.at(n)) in set(wood.tolist()));links=[]
     for n in stops:
-        if c.nearest(c.xyz([G.at(n)]),U[wood],900.)[0]<SHORE:
+        if n not in shore and c.nearest(c.xyz([G.at(n)]),U[wood],900.)[0]<SHORE:
             k,v=net.way(cell(G.at(n)),wood)
-            if len(k)>1 and v<1000:net.lay(k);net.legs.append((n,'the wooden road','shore'))
-    homes=[cell(G.at(n)) for n in stops]
-    ends=defaultdict(int)
-    for _,p in kept:
-        for q in(p[0],p[-1]):ends[cell(q)]+=1
-    for e in ends:   # a crevice road goes on to the easiest town
-        if not inside(PT[e]):continue
-        k,_=net.way(e,homes);
-        if len(k)>1:net.lay(k);net.legs.append((next(n for n in stops if cell(G.at(n))==k[-1]),'the crevices %.1f %.1f'%tuple(PT[e]),'crevices'))
+            if len(k)>1 and v<1000:links.append(k);shore.add(n);net.legs.append((n,'the wooden road','shore'))
+    net.A=A
+    for k in links:net.lay(k)
+    # a crevice road goes on to the knights at its end, or else to the easiest town
+    homes=[cell(G.at(n)) for n in stops];A=net.A.copy()
+    for e in net.old:
+        if net.old[e]=='c':net.A[e]=np.inf
+    links=[];every=[steps(p) for _,p in kept]
+    for (r,p),own in zip(kept,every):
+        for q,n in((p[0],r['a']),(p[-1],r['b'])):
+            e=cell(q)
+            if not inside(PT[e]) or any(e in o[1:-1] for o in every):continue
+            goal=[cell(G.at(n))] if n in stops and P[n]['o'] and c.km_straight(q,G.at(n))<TOWNS else homes
+            k,_=net.way(e,goal)
+            if len(k)>1:links.append(k);net.legs.append((next(n for n in stops if cell(G.at(n))==k[-1]),(r['n'] or r['a'])+' %.1f %.1f'%tuple(q),'crevices'))
+    net.A=A
+    for k in links:net.lay(k)
     # 2. the places of one order. 3. the cities. 4. the towns
     order=[n for n in stops if P[n]['o']]
     for _,a,b in sorted((c.km_straight(G.at(a),G.at(b)),a,b) for i,a in enumerate(order) for b in order[i+1:] if P[a]['o']==P[b]['o']):
         if c.km_straight(G.at(a),G.at(b))<ORDER:net.join(a,b,'order')
     todo=sorted(pairs(city,CITIES),key=lambda x:(-(x[1] in great)-(x[2] in great),x[0]))
-    log('city pairs',len(todo),'new roads',sum(net.join(a,b,'city') for _,a,b in todo))
-    todo=pairs(stops,TOWNS);log('town pairs',len(todo),'new roads',sum(net.join(a,b,'town') for _,a,b in todo))
+    log('city pairs',len(todo),'new roads',sum(net.join(a,b,'city') for _,a,b in todo if not {a,b}<=shore))
+    todo=pairs(stops,TOWNS);log('town pairs',len(todo),'new roads',sum(net.join(a,b,'town') for _,a,b in todo if not {a,b}<=shore))
+    # a town that has no road yet, but can have one, takes the easiest way to the roads
+    roads=np.unique([x for n,e in np.argwhere(net.S) for x in(e,(e//W+D0[n])*W+(e%W+D1[n])%W)])
+    for n in stops:
+        k=cell(G.at(n))
+        if k in roads:continue
+        k,v=net.way(k,roads)
+        if len(k)>1 and not net.wet(k):net.lay(k);net.legs.append((n,'the next road %.0f km'%net.km(k),'alone'));roads=np.union1d(roads,k)
     net.wood,net.kept=wood,kept
     return net
 
@@ -230,7 +273,12 @@ def chains(net):
                     lines.append([w[i],w[j],l[i:j+1],nb[w[i]][w[i+1]]]);i=j
     return pos,lines,homes,fixed
 
-length=lambda l:float(kmv(np.array(l[:-1]),np.array(l[1:])).sum())
+_km={}
+def length(l):
+    k=id(l)
+    if k not in _km or _km[k][0] is not l:_km[k]=l,_length(l)
+    return _km[k][1]
+_length=lambda l:float(kmv(np.array(l[:-1]),np.array(l[1:])).sum())
 _homes=cKDTree(c.xyz([G.at(n) for n in P]))
 def wet(l):
     q=c.dense([tuple(x) for x in l],3.)[0];q=q[np.isin(G.ground(q),c.WATER)]
@@ -260,7 +308,57 @@ def smooth(l,turns=4):
             m=l[:i+1]+l[i+2:]
             if twice(m)<=twice(l) and not(wet(m) and not wet(l)):l=m;again=True;break
     return l
-def merge(pos,lines,homes,fixed):
+def together(pos,lines,homes,fixed):
+    """two lines that leave a crossroad side by side become one, up to the point where they part"""
+    at=defaultdict(dict);new=0
+    def add(l):
+        for k in(l[0],l[1]):at[k][id(l)]=l
+    def drop(l):
+        for k in(l[0],l[1]):at[k].pop(id(l),None)
+    for l in lines:add(l)
+    todo=list(at)
+    def pair(k):
+        """changes one pair of lines at the crossroad k. False when there is none"""
+        nonlocal new
+        v=[(l,l[2] if l[0]==k else l[2][::-1],l[1] if l[0]==k else l[0]) for l in at[k].values() if l[3]=='r' and l[0]!=l[1] and len(l[2])>1]
+        for x,p,xe in v:
+            for y,q,ye in v:
+                if x is y or c.nearest(c.xyz([p[1]]),c.xyz(np.array(q[:9])),99.)[0]>16:continue
+                d=c.nearest(c.xyz(np.array(p)),c.xyz(c.dense([tuple(o) for o in q],3.)[0]),99.);n=0
+                while n+1<len(p) and d[n+1]<10:n+=1
+                if n==0 or length(p[:n+1])<30:continue
+                if xe==ye:
+                    if n==len(p)-1:drop(y if length(q)>=length(p) else x);return True
+                    continue
+                rest=q[int(np.argmin(kmv(np.array(q),p[n][None])))+1:]
+                if not rest:continue
+                if n==len(p)-1:e=xe;keep=[]
+                else:new+=1;e=('part',new,len(lines));pos[e]=np.array(p[n]);keep=[[k,e,p[:n+1],'r'],[e,xe,p[n:],'r']]
+                z=[pos[e].copy()]+rest
+                if wet(z) or length(z)>length(q)-20:continue
+                drop(y)
+                if keep:drop(x)
+                for l in keep+[[e,ye,z,'r']]:add(l)
+                todo.append(e);return True
+        return False
+    while todo:
+        k=todo.pop()
+        while pair(k):pass
+    return pos,list({i:l for v in at.values() for i,l in v.items()}.values())
+def needed(lines):
+    """without the lines that save less than a fifth of the way, now that the crossroads have moved"""
+    import networkx as nx
+    g=nx.MultiGraph()
+    for i,l in enumerate(lines):g.add_edge(l[0],l[1],i,km=length(l[2]))
+    for i in sorted(range(len(lines)),key=lambda i:-length(lines[i][2])):
+        a,b,l,kind=lines[i]
+        if kind!='r':continue
+        d=length(l);g.remove_edge(a,b,i)
+        try:ok=a==b or nx.dijkstra_path_length(g,a,b,lambda u,v,e:min(x['km'] for x in e.values()))<=1.2*d
+        except nx.NetworkXNoPath:ok=False
+        if not ok:g.add_edge(a,b,i,km=d)
+    keep={i for *_,i in g.edges(keys=True)};return [l for i,l in enumerate(lines) if i in keep]
+def merge(pos,lines,homes,fixed,turn=0):
     count=[];no=set();lines=[list(l) for l in lines]
     def ways(k):return sum((l[0]==k)+(l[1]==k) for l in lines)
     while True:
@@ -302,6 +400,9 @@ def merge(pos,lines,homes,fixed):
             for y in lines:
                 if x is not y and {x[0],x[1]}=={y[0],y[1]} and length(x[2])>=length(y[2]):
                     if c.nearest(c.xyz(c.dense([tuple(q) for q in x[2]])[0]),c.xyz(c.dense([tuple(q) for q in y[2]])[0]),99.).max()<25:lines=[z for z in lines if z is not x];break
+    if turn<3:   # lines side by side can make new crossroads near each other
+        n=len(lines);pos,lines=together(pos,lines,homes,fixed);pos,lines,more=merge(pos,lines,homes,fixed,turn+1);return pos,lines,[k for k in dict.fromkeys(count+more) if any(k in(l[0],l[1]) for l in lines)]
+    lines=needed(lines)
     # a crossroad with two ways is no crossroad
     while True:
         at=defaultdict(list)
@@ -314,13 +415,13 @@ def merge(pos,lines,homes,fixed):
         if l[3]=='r':l[2]=smooth(l[2])
     return pos,lines,[k for k in dict.fromkeys(count) if any(k in(l[0],l[1]) for l in lines)]
 
-def picture(file,box,lines,merged,pos,S=80):
+def picture(file,box,lines,merged,pos,S=80,legend=True):
     k_=S/40;z=lambda v:round(v*k_)
     x0,x1,y0,y1=box;im=Image.new('RGB',(int((x1-x0)*S),int((y1-y0)*S)))
     for tx in range(-1,9):
         for ty in range(4):
             gx,gy=tx*45-180,90-ty*45
-            if gx<x1 and gx+45>x0 and gy>y0 and gy-45<y1:im.paste(Image.open(f'../page/t/3_{tx%8}_{ty}.webp').convert('RGB').resize((45*S,45*S),Image.LANCZOS),(int((gx-x0)*S),int((y1-gy)*S)))
+            if gx<x1 and gx+45>x0 and gy>y0 and gy-45<y1:im.paste(Image.open(f'../page/t/3_{tx%8}_{ty}.webp').convert('RGB').resize((round(45*S),round(45*S)),Image.LANCZOS),(int((gx-x0)*S),int((y1-gy)*S)))
     D=ImageDraw.Draw(im);mid=(x0+x1)/2;xy=lambda q:((wrap(q[0]-mid)+mid-x0)*S,(y1-q[1])*S)
     def draw(p,**k):
         p=[xy(q) for q in p];run=[p[0]]
@@ -335,7 +436,7 @@ def picture(file,box,lines,merged,pos,S=80):
     for r in G.roads:
         if r['k']=='r':draw(r['p'],fill=(250,210,40),width=z(4))
     for col,w in(('white',8),(None,4)):
-        for l in lines:draw(l[2],fill=col or {'r':(110,40,20),'c':(210,60,170),'w':(20,170,190)}[l[3]],width=z(w))
+        for l in lines:draw(l[2],fill=col or {'r':(110,40,20),'c':(210,60,170),'w':(20,170,190),'x':(0,200,255)}[l[3]],width=z(w))
     F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
     for k in merged:x,y=xy(pos[k]);D.ellipse([x-z(9),y-z(9),x+z(9),y+z(9)],outline=(255,140,0),width=z(4))
     for n,p in P.items():
@@ -344,19 +445,39 @@ def picture(file,box,lines,merged,pos,S=80):
         D.ellipse([x-r,y-r,x+r,y+r],fill=f,outline='white',width=z(2))
         if (big or p['o']) and 0<x<im.width and 0<y<im.height:D.text((x+z(12),y-z(12)),n,fill='white',stroke_width=z(3),stroke_fill='black',font=F(z(24)))
     y=im.height-z(30)
-    for t,col in (('yellow: roads of today',(250,210,40)),('brown: new roads',(190,90,50)),('pink: crevice roads that stay',(210,60,170)),('blue-green: wooden roads',(20,170,190)),('orange ring: merged crossroad',(255,140,0))):
+    for t,col in (('yellow: roads of today',(250,210,40)),('brown: new roads',(190,90,50)),('pink: crevice roads that stay',(210,60,170)),('blue-green: wooden roads',(20,170,190)),('orange ring: merged crossroad',(255,140,0))) if legend else ():
         D.text((z(14),y),t,fill=col,stroke_width=z(3),stroke_fill='black',font=F(z(22)));y-=z(30)
     im.save(file,quality=88)
 
+def side(lines):
+    """pairs of lines that lie less than 10 km from each other for 50 km"""
+    d=[c.dense([tuple(o) for o in l[2]],5.) for l in lines];u=[c.xyz(q) for q,_ in d];t=[cKDTree(x) for x in u];mid=cKDTree(np.array([x.mean(0) for x in u]));r=[np.linalg.norm(x-x.mean(0),axis=1).max() for x in u];out=[]
+    for i in range(len(u)):
+        for j in mid.query_ball_point(u[i].mean(0),r[i]+max(r)):
+            if j<i and np.linalg.norm(u[i].mean(0)-u[j].mean(0))<r[i]+r[j]:
+                l,a,b=c.longest(c.nearest(u[i],t[j],99.)<10,d[i][1])
+                if l>50:out.append((round(l),tuple(np.round(d[i][0][len(d[i][0])//2],1).tolist())))
+    return out
 def report(net,lines,merged,homes):
     deg=defaultdict(int)
     for l in lines:deg[l[0]]+=1;deg[l[1]]+=1
     d=[v for k,v in deg.items() if v>2];new=[l for l in lines if l[3]=='r'];q=np.concatenate([c.dense([tuple(x) for x in l[2]])[0] for l in lines]);t=cKDTree(c.xyz(q))
     print('km of new road',round(sum(length(l[2]) for l in new)),'lines',len(new),'| crossroads merged',len(merged),'| ways at a crossroad (3, 4, 5 ...)',np.bincount(d)[3:],'| in a lake',[l[:2] for l in new if wet(l[2])])
     print('lines that cross one wide river two times',sum(twice(l[2])>0 for l in new))
+    print('lines side by side',side(new))
     print('no road:',[n for n in net.stops if t.query(c.xyz([G.at(n)])[0])[0]>12])
-    for k in('order','crevices','shore'):print(k,[x[:2] for x in net.legs if x[2]==k])
+    for k in('order','crevices','shore','alone'):print(k,[x[:2] for x in net.legs if x[2]==k])
 
-if __name__=='__main__' and len(sys.argv)>5:
+if __name__=='__main__' and sys.argv[1:2]==['build']:   # the whole globe: python3 v41.py build lines.pickle
+    import pickle
+    net=build(lambda q:True);pickle.dump((*chains(net),net.legs,net.stops),open(sys.argv[2],'wb'))
+elif __name__=='__main__' and sys.argv[1:2]==['merge']:   # python3 v41.py merge raw.pickle lines.pickle
+    import pickle,types
+    pos,lines,homes,fixed,legs,stops=pickle.load(open(sys.argv[2],'rb'));pos,lines,merged=merge(pos,lines,homes,fixed);report(types.SimpleNamespace(legs=legs,stops=stops),lines,merged,homes)
+    pickle.dump((pos,lines,homes,merged,legs,stops),open(sys.argv[3],'wb'))
+elif __name__=='__main__' and sys.argv[1:2]==['picture']:   # python3 v41.py picture lines.pickle picture.jpg west east south north
+    import pickle
+    pos,lines,homes,merged,_,_=pickle.load(open(sys.argv[2],'rb'));picture(sys.argv[3],tuple(map(float,sys.argv[4:8])),lines,merged,pos)
+elif __name__=='__main__' and len(sys.argv)>5:
     box=tuple(map(float,sys.argv[2:6]));net=build(lambda q:box[0]<q[0]<box[1] and box[2]<q[1]<box[3])
     pos,lines,homes,fixed=chains(net);pos,lines,merged=merge(pos,lines,homes,fixed);report(net,lines,merged,homes);picture(sys.argv[1],box,lines,merged,pos)
