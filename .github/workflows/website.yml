@@ -4,7 +4,7 @@ name: Publish the website
 on:
   push:
     branches: [main]
-    paths: [wiki/**, compendium/**, globe/page/**, maps/**, site/**, .github/workflows/website.yml]
+    paths: [base/**, wiki/**, compendium/**, globe/page/**, maps/**, site/**, .github/workflows/website.yml]
   workflow_dispatch:
 
 permissions:

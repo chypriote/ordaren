@@ -13,7 +13,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 
 ## The state of the people
 
-- **towns 5. Seven stats from 1 to 10** show the state of the people today. The [first day](../../../wiki/numbers/stats-that-are-not-5.csv) gives them, and 5 is normal. They are never a fixed habit, because no town has a type of character.
+- **towns 5. Seven stats from 1 to 10** show the state of the people today. The [first day](../../../base/first-day/stats-that-are-not-5.csv) gives them, and 5 is normal. They are never a fixed habit, because no town has a type of character.
 - **towns 6. Events move the stats:**
 
 | Stat | Goes up | Goes down |

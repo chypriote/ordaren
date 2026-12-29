@@ -1,6 +1,6 @@
 // Plays the centuries of the tests (world/scripts/shared/runs.mjs) once and keeps them in a cache folder,
 // so the test processes read the same files instead of playing the centuries themselves.
-// The cache key is a hash of what the centuries read: world/scripts/, names/, the text files of wiki/ and globe/page/data.js.
+// The cache key is a hash of what the centuries read: world/scripts/, names/, base/, the text files of wiki/ and globe/page/data.js.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
@@ -21,7 +21,7 @@ const key = () => {
   const fold = (folder) => {
     for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) if (entry.isFile() && !PICTURE.test(entry.name)) files.push(join(entry.parentPath, entry.name));
   };
-  for (const folder of ['world/scripts', 'names', 'wiki']) fold(join(root, folder));
+  for (const folder of ['world/scripts', 'names', 'base', 'wiki']) fold(join(root, folder));
   files.push(join(root, 'globe/page/data.js'));
   const hash = createHash('sha256');
   for (const file of files.sort()) { hash.update(relative(root, file)); hash.update(readFileSync(file)); }

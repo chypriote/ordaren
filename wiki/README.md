@@ -1,6 +1,6 @@
 # The wiki of Ordaren, for the DM
 
-This folder describes the world, with all its secrets, so it is not for players. The implemented world in code is the source of truth. When this wiki and the code disagree, follow the code and correct this description. Ask Nico before treating a fact found only here as approved for implementation or change. State: 27 December 2026.
+This folder describes the world, with all its secrets, so it is not for players. The implemented world in code is the source of truth: the values in [`base/`](https://github.com/chypriote/ordaren/tree/main/base) and the scripts in [`world/`](https://github.com/chypriote/ordaren/tree/main/world). This wiki takes its facts from them, and a change here never changes them. When this wiki and the code disagree, follow the code and correct this description. Ask Nico before treating a fact found only here as approved for implementation or change. State: 27 December 2026.
 
 It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordaren/wiki/, or open this folder as a vault in Obsidian, which also gives search and the list of pages that link to a page.
 
@@ -42,12 +42,12 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 | `chapters/` | One file for each chapter, with a short introduction and the list of its pages |
 | `pages/` | One file for each subject |
 | `pictures/` | One folder for each chapter |
-| `numbers/` | Amounts on the first day of the living world, as plain CSV files |
 
 ## How to change a page
 
 - **Edit** the file and save it. When a fact changes, change every page that states it.
 - **Link** to another page with `[Mere](the-mere.md)`. In a chapter file, write `[Mere](../pages/the-mere.md)`.
+- **Show a list of the [base](https://github.com/chypriote/ordaren/tree/main/base):** write the link to it alone on its line, such as `[Coins](../../base/first-day/coins.csv)`. The website puts the whole list there as a table. GitHub shows only the link. Do not copy the numbers into the page.
 - **Add a page:** make a file in `pages/`, then add it to the list of its chapter, or to "In this part" on the page above it.
 - **Add a picture:** put the file in the folder of the chapter, then write `![What it shows](../pictures/08-all-places/lumera.webp)` in the page.
 - **Do not rename a file** without changing the links to it. Then write the old file name in the lines at the top, such as `old: vednar`. The old web address then leads to the new page.

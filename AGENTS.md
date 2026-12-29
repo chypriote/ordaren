@@ -1,6 +1,6 @@
 # Ordaren
 
-This repository contains the Ordaren world. The implemented world in code is the source of truth; the wiki describes it. [README.md](README.md) says what each folder is and who may read it. Nico owns the world and decides what is true in it.
+This repository contains the Ordaren world. The implemented world in code is the source of truth; the wiki describes it. Information goes one way: `base/` (values), then `world/` and `names/` (scripts), then `wiki/` (for the DM), then `compendium/` (for players). [README.md](README.md) says what each folder is, who may read it, and how the layers work. Nico owns the world and decides what is true in it.
 
 ## Before you write
 
@@ -12,7 +12,7 @@ This repository contains the Ordaren world. The implemented world in code is the
 
 ## When a fact changes
 
-1. Change the world code first. Then change the page in `wiki/` and every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
+1. Change the lowest layer that holds the fact first: a value in `base/`, or a rule in `world/`. A change never goes down: do not change a value because a script or a page says something else. Then change the page in `wiki/` and every other page that states it. Search for the fact in other words too, because most pages do not link to it. You are done when no page says the old fact.
 2. Change the compendium if an ordinary person there would notice.
 3. Tell Nico if the globe or the parchment map now shows something else.
 4. Check that every link and picture in the changed files leads to a file, and every `#part` to a heading. Run `python site/build.py` to see that the wiki still becomes a website.
