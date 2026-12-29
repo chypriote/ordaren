@@ -152,9 +152,9 @@ The part of the scripts that takes the most time is written in Rust and compiled
 
 | Source | Compiled file | What it does |
 | --- | --- | --- |
-| [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The rounds that work out how often a fighter takes each move |
+| [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The dueling rules, the tables that say how often a fighter takes each move, and the exchanges of a duel |
 
-Rust gets all numbers from JavaScript. So a rule or a number changes in the script, not in Rust. The same seed must give the same duels to the last bit, so do not change the order of a sum or a product in the Rust source.
+A dueling rule changes in the Rust source, in `src/rules.rs`. A number of the rules changes in `duel.mjs`, which gives all numbers to Rust, and `duel.mjs` also writes all text. `src/chance.rs` does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels to the last bit, so do not change the order of a sum or a product.
 
 After a change in the source, build the compiled file and commit both. You need [rustup](https://rustup.rs), which reads the version of Rust from `rust-toolchain.toml`:
 
