@@ -4,6 +4,7 @@ import re,json,sys,math
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
+from scipy.spatial import cKDTree
 HERE=Path(__file__).parent;Gd=HERE.parent;sys.path.insert(0,str(Gd));import check as c
 LO,HI=map(float,sys.argv[1:3])
 G=c.Globe(str(Gd));L=c.Land(G)
@@ -13,23 +14,27 @@ PL=P('PLACES')
 md=Path('/mnt/project-files/tiers/places.md').read_text()
 old={l.split('|')[1].strip() for part in md.split('\n## ')[1:] if part.startswith(('Great city','City')) for l in part.split('\n') if l.startswith('| ')}
 cities={p['n']:(p['x'],p['y']) for p in PL if p['n'] in old or p['k'] in('City','Great city')}
-BOX=(78,122,3,32)
+BOX=tuple(map(float,sys.argv[3:7])) if len(sys.argv)>6 else (78,122,3,32)   # west, east, south, north
+OUT=sys.argv[7] if len(sys.argv)>7 else 'route.jpg'
+REACH=float(sys.argv[8]) if len(sys.argv)>8 else c.REACH
 inbox=lambda q:BOX[0]<q[0]<BOX[1] and BOX[2]<q[1]<BOX[3]
+keeps={p['n']:(p['x'],p['y']) for p in PL if p['t'] in('fort','knight') and p['n'] not in cities}   # places of the knights are stops too
 BAD=c.WATER+c.DANGER+[c.LAND['mud flats'],c.LAND['ice']]
 def line(a,b,n):return np.array([[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n] for i in range(n+1)])
 def makes_sense(a,b):
     A,B=cities[a],cities[b];D=c.km(A,B)
-    if D>c.REACH:return False
+    if D>REACH:return False
     if any(c.km(A,C)+c.km(C,B)<=1.15*D for n,C in cities.items() if n not in(a,b)):return False   # go by way of that city
     land=G.ground(line(A,B,int(D//10)+1))
-    return np.isin(land,[c.LAND['the Mere'],c.LAND['Mirova']]).mean()<.1 and np.isin(land,c.DANGER).mean()<.05   # a road goes round a lake
+    return np.isin(land,[c.LAND['the Mere'],c.LAND['Mirova']]).mean()<.1 and np.isin(land,[c.LAND['lava'],c.LAND['volcanoes']]).mean()<.05   # a road goes round a lake, and knights hold ways through the crevices
 names=sorted(cities)
 pairs=sorted((c.km(cities[a],cities[b]),a,b) for i,a in enumerate(names) for b in names[i+1:]
              if inbox(cities[a]) and inbox(cities[b]) and makes_sense(a,b))
 # The roads are all drawn on one net of 10 km cells, so roads that join share the same cells.
 # Villages of today do not pull a road. Rivers pull a little more than in check.py, and a road that stands pulls too.
 G.fed=c.xyz([G.at(n) for n in cities])
-net,cell,points=G.region((100.,17.),2200)
+mid=((BOX[0]+BOX[1])/2,(BOX[2]+BOX[3])/2)
+net,cell,points=G.region(mid,c.km(mid,(BOX[1],BOX[3]))+300)
 u=c.xyz(points(slice(None)))
 f=np.interp(c.nearest(u,G.rivers,60.),[12,40],[.55,1])/np.interp(c.nearest(u,G.rivers,60.),[12,40],[.7,1])
 today=np.concatenate([c.xyz(c.dense(r['p'])[0]) for r in P('ROADS') if r['k']=='r'])
@@ -51,7 +56,7 @@ def build(vias):
     """all roads and towns. vias: (cell of a town, the roads that go by it)"""
     global pos
     pos={}
-    NEARLY=float(sys.argv[3]) if len(sys.argv)>3 else 1.35   # a road goes away when the other roads give a way at most this much longer
+    NEARLY=1.35   # a road goes away when the other roads give a way at most this much longer
     ways=[];cost=net.copy()
     for D,a,b in pairs:
         A,B=int(cell(cities[a])),int(cell(cities[b]))
@@ -84,20 +89,19 @@ def build(vias):
     todo=True
     while todo:
         todo=False;E=list(edges)
-        for n,(a,b) in enumerate(E):
-            for a2,b2 in E[n+1:]:
-                if len({a,b,a2,b2})<4:continue
-                x=cross(pos[a],pos[b],pos[a2],pos[b2])
-                if x is None:continue
-                pos[new]=x
-                for i,j in((a,b),(a2,b2)):
-                    edges.discard((i,j));edges|={(i,new),(j,new)}
-                new+=1;todo=True;break
-            if todo:break
+        for n,m in cKDTree([(pos[a]+pos[b])/2 for a,b in E]).query_pairs(.6):
+            (a,b),(a2,b2)=E[n],E[m]
+            if len({a,b,a2,b2})<4:continue
+            x=cross(pos[a],pos[b],pos[a2],pos[b2])
+            if x is None:continue
+            pos[new]=x
+            for i,j in((a,b),(a2,b2)):
+                edges.discard((i,j));edges|={(i,new),(j,new)}
+            new+=1;todo=True;break
     ids=sorted(pos);index={v:n for n,v in enumerate(ids)}
     nb={i:set() for i in ids}
     for i,j in edges:nb[i].add(j);nb[j].add(i)
-    cityat={int(cell(q)):n for n,q in cities.items()}
+    cityat={int(cell(q)):n for n,q in list(cities.items())+list(keeps.items())}
     for _ in range(3):   # smooth, and keep cities and crossroads where they are
         pos.update({i:(sum(pos[j] for j in nb[i])+2*pos[i])/4 for i in ids if len(nb[i])==2 and i not in cityat})
     x,y=np.array([(index[i],index[j]) for i,j in edges]).T;w=[c.km(pos[ids[i]],pos[ids[j]]) for i,j in zip(x,y)]
@@ -111,12 +115,12 @@ def build(vias):
     look=scores([tuple(pos[i]) for i in forks]) if forks else []
     towns=[tuple(map(float,at(M))) for M,_ in vias]
     for _,i in sorted(((len(nb[i])+f['score_10']/10,i) for i,f in zip(forks,look) if f),reverse=True):
-        if all(c.km(pos[i],t)>=LO for t in towns+list(cities.values())):towns.append(tuple(map(float,pos[i])))
+        if all(c.km(pos[i],t)>=LO for t in towns+list(cities.values())+list(keeps.values())):towns.append(tuple(map(float,pos[i])))
     atforks=len(towns);roads=[]
     for D,a,b,A,B in kept:
         k,_=path(graph,index[A],index[B])
         q,t=c.dense([tuple(pos[ids[n]]) for n in k]);u=c.xyz(q)
-        here=c.xyz(towns+list(cities.values()))
+        here=c.xyz(towns+list(cities.values())+list(keeps.values()))
         on={0.:q[0],float(t[-1]):q[-1]}
         for p in here:
             dd=np.linalg.norm(u-p,axis=1);j=int(dd.argmin())
@@ -173,15 +177,21 @@ for r in json.loads((Gd/'build/rivers.json').read_text()):
         q=np.array(r[0],float);q=np.stack([(q[:,0]+.5)*360/4096-180,90-(q[:,1]+.5)*180/2048],1)
         if inbox(q[0]) or inbox(q[-1]):D.line([xy(p) for p in q],fill=(50,110,190),width=4)
 for r in P('ROADS'):
-    if r['k']=='r':D.line([xy(p) for p in r['p']],fill=(240,200,40),width=4)   # the roads of today
+    if r['k']=='r':
+        for p,q in zip(r['p'],r['p'][1:]):
+            if abs(p[0]-q[0])<180:D.line([xy(p),xy(q)],fill=(240,200,40),width=4)   # the roads of today
 for _,_,way in roads:
     for w,col in((10,(255,255,255,220)),(4,(90,50,30))):D.line([xy(p) for p in way],fill=col,width=w)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 for t in towns:
     x,y=xy(t);D.ellipse([x-13,y-13,x+13,y+13],fill=(200,35,35),outline='white',width=3)
+for n,q in keeps.items():
+    if inbox(q):
+        x,y=xy(q);D.rectangle([x-14,y-14,x+14,y+14],fill=(30,60,160),outline='white',width=3)
+        D.text((x+20,y-14),n,font=F(28),fill='white',stroke_width=4,stroke_fill='black')
 for n,q in cities.items():
     if inbox(q):
         x,y=xy(q);D.ellipse([x-18,y-18,x+18,y+18],fill=(20,20,20),outline='white',width=4)
         D.text((x+24,y-20),n,font=F(34),fill='white',stroke_width=5,stroke_fill='black')
 D.line([(40,H-50),(40+300/c.DEG*S,H-50)],fill='white',width=8);D.text((40,H-100),'300 km = 10 days',font=F(32),fill='white',stroke_width=4,stroke_fill='black')
-im.save(HERE/('route.jpg'),quality=88);print(im.size)
+im.save(HERE/OUT,quality=88);print(im.size)
