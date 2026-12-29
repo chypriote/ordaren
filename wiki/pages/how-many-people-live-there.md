@@ -14,14 +14,14 @@ About 3.1 million people live on Ordaren, and two of three live in the farm vall
 | Where | Villages | People |
 | --- | --- | --- |
 | [Neresol](neresol-the-villages.md) | 1,350 | 1,080,000 |
-| [Varagne](varagne-the-villages.md) | 1,240 | 1,050,000 |
+| [Varagne](varagne-the-villages.md) | 1,240 | 1,040,000 |
 | [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 880 | 740,000 |
 | Strongholds and the edge of the crevices | 130 | 80,000 |
 | [Sorenai](sorenai.md) | 119 | 70,000, of these about 5,000 slaves |
 | [Medrenne](medrenne.md) | 100 | 75,000 |
 | [Olmiri](olmiri.md) | 6 groves | 9,000 |
 
-The 508 [new towns and cities](names-of-new-places.md) are in these numbers. They have 834,500 people: 346,000 in Varagne, 282,000 in Neresol, 172,000 in Tranelle and 34,500 in Medrenne.
+The 505 [new towns and cities](names-of-new-places.md) are in these numbers. They have 830,000 people: 344,500 in Varagne, 282,000 in Neresol, 169,000 in Tranelle and 34,500 in Medrenne.
 
 Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. A large farm city has about 10,000 people, and [Solvano](solvano.md) about 15,000.
 
@@ -72,9 +72,9 @@ All new places together buy about 12,000 tons in a normal year. The table shows 
 
 | Where | The new places buy | The land has to spare |
 | --- | --- | --- |
-| [Varagne](varagne-the-villages.md) | 5,200 tons | 6,300 tons |
+| [Varagne](varagne-the-villages.md) | 5,300 tons | 6,300 tons |
 | [Neresol](neresol-the-villages.md) | 4,900 tons | 14,200 tons |
-| [Tranelle](tranelle-the-towns-on-the-water.md) | 1,900 tons | 300 tons |
+| [Tranelle](tranelle-the-towns-on-the-water.md) | 1,800 tons | 300 tons |
 | [Medrenne](medrenne.md) | 200 tons | 100 tons |
 
-So little is left in Varagne. After one bad harvest, its new towns and the Mere want the same grain, and bread becomes dear in both. The new places of Tranelle need about 1,600 tons more from the caravans. Neresol has enough, but the way to Varagne is too long for its grain.
+So little is left in Varagne. After one bad harvest, its new towns and the Mere want the same grain, and bread becomes dear in both. The new places of Tranelle need about 1,500 tons more from the caravans. Neresol has enough, but the way to Varagne is too long for its grain.
