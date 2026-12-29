@@ -52,7 +52,6 @@ const QUICK = { kind: 'quick' }, STRONG = { kind: 'strong' }, PARRY = { kind: 'p
 export const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
 export const FORWARD = { ...FORCED, to: 1 };
 const surge = (move) => ({ ...move, surge: true });
-const price = ({ kind, costs = 0, surge }) => (!surge ? costs : kind === 'parry' ? DEFENSE_COSTS : SURGE_COSTS);
 
 // How often a fighter sees a sign: READS * cleverness * (READS_UNTRAINED + training / 100). Training and cleverness help.
 const READS = 0.03, READS_UNTRAINED = 0.5;
