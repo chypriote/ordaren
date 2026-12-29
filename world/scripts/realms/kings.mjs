@@ -64,7 +64,7 @@ const free = (food, realm, list) => {
 
 // Who begins such a thing needs time to end it, and a lot of ambition.
 const OLD = 42, VERY_AMBITIOUS = 8.3;
-const NOT_BEFORE = 6, WANTS_MORE = 0.05, ASKS_FIRST = 0.01, NEXT = 1, WINS = 0.8;
+const NOT_BEFORE = 6, WANTS_MORE = 0.05, ASKS_FIRST = 0.01, NEXT = 1.25, WINS = 0.8;
 // A town that has no hope opens its gate, and its lord bends the knee. Such a town obeys longer.
 const NO_HOPE = 1.7, OPENS = 0.6;
 // Estevar made the cities obey with the price of bread. A hungry town does the same for a ruler with full stores.
