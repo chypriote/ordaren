@@ -37,9 +37,15 @@ Bascur; Biangobu; Bibian; Bogagla; Bogos; Bordobe; Bordod; Borode; Bovin; Bozil;
 
 ## 3,600 years ago: The northern pass road
 
-The pass road split here, so caravans had to wait for safe weather before they chose a route. A settlement could feed carriers and keep them near water. (proposal)
+Zengalz splits at Dendiqui. Caravans wait here for safe weather before they choose a route over the volcanoes or north toward Mondorm. (proposal)
 
-Dendiqui; Sosgo.
+Dendiqui.
+
+## 3,600 years ago: Sosgo by the river
+
+Sosgo stands on a river. The bank gave farmers water and traders a route through the valley. (proposal)
+
+Sosgo.
 
 ## 3,600 years ago: Warm river and lake ground
 

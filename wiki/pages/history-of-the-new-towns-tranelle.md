@@ -17,11 +17,17 @@ Families walking north followed rivers into open ground. They stayed where a ben
 
 Betulve; Bivigra; Bocar; Cabar; Calazo; Colbe; Coteofi; Dalun; Fatar; Fiper; Fofresca; Guadofer; Lamag; Lunasse; Mesalce; Molgobo; Opere; Picavo; Poteod; Rismato; Tocla; Toersi; Vecia; Vileva; Vilmate.
 
-## 30,000 years ago: Sheltered southern coves
+## 30,000 years ago: Southern river routes
 
-The coves gave coast families places to land between long trips. They could keep boats close while they found food along the shore. (proposal)
+Most of these settlements stand on rivers, where people could find water and farm the banks. Their founders could follow the streams inland as the coast people moved north. (proposal)
 
-Calamut; Casorsa; Fobon; Fogra; Larfel; Luguado; Mutono; Pietrali; Potere; Povegi; Praenri; Pritor; Topasca; Viuli.
+Casorsa; Fobon; Fogra; Larfel; Luguado; Mutono; Pietrali; Potere; Povegi; Praenri; Pritor; Topasca; Viuli.
+
+## 30,000 years ago: Mirova shore
+
+Calamut stands on the shore of Mirova. Fish and water made it a place where coast families could stop during the northward walk. (proposal)
+
+Calamut.
 
 ## 30,000 years ago: Meadow fords
 
