@@ -151,6 +151,23 @@ test('days 6: most grain goes toward the Mere, and not all of it', () => {
   assert.ok(toTheMere > 0.65 && toTheMere < 0.95, toTheMere);
 });
 
+test('days 13: a large caravan has more fighters and more fights, and a small one goes faster', () => {
+  const [small, large] = [caravans.filter(({ carts }) => carts <= 8), caravans.filter(({ carts }) => carts >= 18)];
+  assert.ok(small.length > 100 && large.length > 100, `${small.length} small, ${large.length} large`);
+  assert.ok(Math.max(...small.map(({ fighters }) => fighters)) < Math.min(...large.map(({ fighters }) => fighters)));
+  const fights = (list) => list.filter(({ fought }) => fought !== undefined).length / list.length;
+  assert.ok(fights(large) > 3 * fights(small), `${fights(large)} and ${fights(small)}`);
+  assert.ok(caravans.every(({ fought, robbed, leave, arrive }) => fought === undefined || (robbed === undefined && fought >= leave && fought < arrive)));
+  // On the same way, the small ones need less time.
+  const time = (list) => list.reduce((all, { leave, arrive }) => all + arrive - leave, 0) / list.length;
+  let faster = 0, slower = 0;
+  for (const way of Map.groupBy(caravans, ({ from, to }) => `${from}|${to}`).values()) {
+    const [one, two] = [way.filter(({ carts }) => carts <= 8), way.filter(({ carts }) => carts >= 18)];
+    if (one.length && two.length) time(one) < time(two) ? faster++ : slower++;
+  }
+  assert.ok(faster > 5 * slower, `${faster} faster, ${slower} slower`);
+});
+
 test('days 7: a messenger asks for grain, and then the grain comes by cart', () => {
   const shared = timed.filter(({ event }) => event.what === 'shares');
   assert.ok(shared.length);

@@ -14,8 +14,11 @@ const BEAST = 10, BEAST_CLOSE = 40;
 // The hours of a walk on which the beast gets faster with each step, and of a walk back.
 const drawn = (km) => Math.ceil(km / (BEAST_CLOSE - BEAST) * Math.log(BEAST_CLOSE / BEAST) * 24);
 const slow = (km) => Math.ceil(km / BEAST * 24);
-// The carts of one caravan, and the tons on one cart.
-const CARTS = 12, LOAD = 0.25;
+// The tons on one cart.
+const LOAD = 0.25;
+// The usual caravan has so many carts and hired fighters. Traders wait at the gate until enough go the same way, so a caravan is up to
+// three times smaller or larger.
+const CARTS = 12, FIGHTERS = 3;
 
 // The hours of a long day in which somebody moves.
 export const WALK = [[0, 40], [48, 84]], LAVA = [[48, 96]], ALWAYS = [[0, 96]], HIGH_WATER = [[0, 24], [48, 72]];
@@ -183,6 +186,14 @@ function wanders(before, food, events, luck, journeys) {
   journeys.push({ what: 'beast', who: 'Ur', from: old.near, to: now.near, km: Math.round(km), leave, arrive: leave + drawn(km) });
 }
 
+// News of a large caravan goes far: more hired fighters come to it, and more bandits hear of it. A small one goes a little faster.
+// Rule: days 13.
+function company(luck, left) {
+  const carts = Math.round(Math.min(CARTS * 3 ** (2 * luck.next() - 1), left));
+  const large = carts / CARTS;
+  return { carts, large, fighters: Math.max(1, Math.round(FIGHTERS * large ** 1.5)), speed: FOOT * large ** -0.1 };
+}
+
 // Grain goes where somebody buys it: most of it toward the Mere, and more of it to a place where people are hungry.
 const TO_THE_MERE = 4, HUNGRY = 4;
 // Rule: days 6.
@@ -192,21 +203,27 @@ function caravans(food, { year, half }, seed, closed, journeys, hungry) {
     const luck = seed.at(year, half, 'caravans', road.id);
     // The Mere lies at 0° of longitude. The carts without grain go both ways.
     const [near, far] = [road.from, road.to].sort((one, two) => Math.abs(PLACE[one].x) - Math.abs(PLACE[two].x));
-    const lost = 1 - (1 - danger(road, { bandits, year }) / 1000) ** CARTS;
+    const meets = (carts) => 1 - (1 - danger(road, { bandits, year }) / 1000) ** carts;
     const [here, there] = [near, far].map((end) => (hungry.has(end) ? HUNGRY : 1));
     const toTheMere = TO_THE_MERE * here / (TO_THE_MERE * here + there);
     for (const [kind, ofThem] of [['grain', carts.grain], ['other', carts.other]]) {
-      for (let i = 0; i < Math.round(ofThem / 2 / CARTS); i++) {
+      // The last caravan takes the carts that are left.
+      for (let i = 0, left = ofThem / 2; left >= 2; i++) {
+        const { carts, large, fighters, speed } = company(luck, left);
+        left -= carts;
         const [from, to] = (kind === 'grain' ? luck.happens(toTheMere) : i % 2) ? [far, near] : [near, far];
         // On the near face, the days of the dark noon stand at the start of the half year.
         const first = Math.abs(PLACE[from].x) < 90 ? DARK_NOON : 0;
         let leave = setsOut(first + Math.floor(luck.next() * (HALF_YEAR - first)), from);
         const shut = (t) => closed.find((one) => one.place === to && t >= one.from && t < one.until);
         while (shut(leave)) leave = setsOut(shut(leave).until, from);
-        let arrive = arrival(leave, from, to, FOOT);
+        let arrive = arrival(leave, from, to, speed);
         while (shut(arrive)) arrive = shut(arrive).until;
-        const robbed = luck.happens(lost) ? leave + Math.floor(luck.next() * (arrive - leave)) : null;
-        journeys.push({ what: 'caravan', from, to, road: road.road, goods: kind, leave, arrive, ...(robbed === null ? {} : { robbed }) });
+        // For each cart, the loss is the same. The fighters of a large caravan drive off the bandits that its news brought.
+        const robbed = luck.happens(meets(carts));
+        const fought = !robbed && luck.happens(meets(carts * large));
+        const then = robbed || fought ? leave + Math.floor(luck.next() * (arrive - leave)) : null;
+        journeys.push({ what: 'caravan', from, to, road: road.road, goods: kind, carts, fighters, leave, arrive, ...(robbed ? { robbed: then } : {}), ...(fought ? { fought: then } : {}) });
       }
     }
   }
