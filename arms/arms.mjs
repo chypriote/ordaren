@@ -170,7 +170,7 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
     const parts = Object.entries(spec.halves).map(([side, sub]) => {
       const layers = rect(0, 0, W, H, color(sub.field)) +
         outline(patternSvg(sub.pattern) + (sub.marks ?? []).map(patternSvg).join('')) +
-        symbolSvg(sub.symbol, baseDir, 0.07);
+        symbolSvg(sub.symbol, baseDir, 0.05);
       return `<g clip-path="url(#h${side[0]})">${layers}</g>`;
     }).join('');
     const defs = `<clipPath id="hl"><rect width="${W / 2}" height="${H}"/></clipPath>` +
