@@ -50,7 +50,7 @@ The second hand and the shape of the sword show how a fighter likes to fight. Th
 
 - **A normal parry stops most kinds of blows,** and the [plate](what-fighters-wear.md) turns away most of the others. A blow wounds only when it finds a gap.
 - **A surge goes through a normal parry and through plate.** The answers to it are a surge for defense, a quick blow and a clean step. The normal blows and parries build up the [momentum](momentum-economy.md) for it.
-- **Every bearer of a living sword** can make surges often in a duel. Only about 120 of these swords exist, so most people never see one. [What a surge looks like](what-a-surge-looks-like.md) describes them.
+- **Every bearer of a living sword** can make surges often in a duel. Only about 150 of these swords exist, so most people never see one. [What a surge looks like](what-a-surge-looks-like.md) describes them.
 
 ## Three kinds of sword
 
