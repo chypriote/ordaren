@@ -23,6 +23,10 @@ export function chance(seed) {
   };
   return {
     next,
+    // Rust plays a part of the chance. It needs the seed and the state, and gives the new state back.
+    seed: seed >>> 0,
+    save: () => state,
+    load: (to) => { state = to >>> 0; },
     // The own rolls of a subject, such as at('weather', 40, 'Tranelle'). They depend only on the seed and the names, not on the rolls before.
     // The same names give the same rolls again, so the year must be one of them.
     // Rule: century 5.

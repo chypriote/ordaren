@@ -16,7 +16,7 @@ import { side } from './knights.mjs';
 import { endings, plots, seconds } from './splits.mjs';
 import { famous, orderStates } from './state.mjs';
 import { secretsYear } from './secrets.mjs';
-import { asks, betterToll, danger, emptyPart, firstRoads, money, tolls, tollsOf, traffic } from './tolls.mjs';
+import { asks, betterToll, byLength, danger, emptyPart, firstRoads, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { firstState, today } from '../towns/state.mjs';
 import { army } from '../war/army.mjs';
 import { alone, centuries, day, many, once, rulers, yearWith } from '../shared/runs.mjs';
@@ -184,8 +184,14 @@ test('orders 2: without knights, three times as many carts are lost', () => {
   assert.ok(Math.abs(danger({ ...part, holds: {} }) / danger(part) - 3) < 1e-9);
 });
 
-test('orders 3: an order takes one guard house at a time, in a small fight or with a duel', () => {
+test('orders 3: an order takes one stretch at a time, in a small fight or with a duel, and rests less after a short one', () => {
+  const roads = firstRoads(), of = (name) => roads.find((part) => part.road === name);
+  // More outposts cut Rancasson than Pashon Shon. A road without them counts its length.
+  assert.ok(of('Rancasson').stretches > of('Pashon Shon').stretches);
+  assert.deepEqual([50, 1550].map(byLength), [1, 8]);
   const taken = kind('an order takes a road');
+  const rests = (name) => taken.filter(({ road }) => road === name).map((event) => event.rests);
+  assert.ok(Math.max(...rests('Rancasson')) < Math.min(...rests('Pashon Shon')));
   assert.ok(taken.some(({ duel }) => duel) && taken.some(({ duel, empty }) => !duel && !empty) && taken.some(({ won }) => !won));
 });
 

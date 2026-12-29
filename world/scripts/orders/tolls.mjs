@@ -1,5 +1,7 @@
 // Counts the caravans on each road that an order guards, and what the order gets and pays in a year.
+import { kilometers } from '../../../names/regions.mjs';
 import { firstDay } from '../shared/lists.mjs';
+import { PLACE, PLACES, ROADS, VILLAGES } from '../shared/roads.mjs';
 
 // Traders compare the roads: the walk, the toll, and the danger, which they fear more than the money that they lose.
 const WALK = 12, FEAR = 0.5, COMPARES = 5;
@@ -25,12 +27,38 @@ const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 // These two are one road inside the crevices. A caravan that comes there can hire the knights of either order.
 const ONE_ROAD = { 'Rancasson Donselva Taglab': 'the road in the north', 'Nova Shon Montrem Taglab': 'the road in the north' };
 
+// An outpost or a guard house stands on a road when it is so near to its line, in km.
+const BESIDE = 25;
+// A road without them is cut about each so many km.
+const STRETCH = 200;
+// The kinds of the globe for an outpost and a guard house.
+const HOUSES = [...VILLAGES.filter(([, , kind]) => kind === 11 || kind === 18).map(([x, y]) => ({ longitude: x / 20, latitude: y / 20 })),
+  ...PLACES.filter(({ t, k }) => t === 'post' || k.startsWith('Guard house')).map(({ x, y }) => ({ longitude: x, latitude: y }))];
+export const byLength = (km) => Math.max(1, Math.round(km / STRETCH));
+// A stretch goes from one outpost or guard house to the next. One at an end of the road cuts nothing.
+export function stretchesOf({ road, from, to }) {
+  const near = (house, spot) => kilometers(house, spot) < BESIDE;
+  const named = ROADS.filter(({ n }) => n === road).map((one) => ({ ...one, line: one.p.map(([longitude, latitude]) => ({ longitude, latitude })) }));
+  // The spot of the line at a place, or -1 when the line does not pass it.
+  const at = (line, name) => {
+    const far = line.map((spot) => kilometers({ longitude: PLACE[name].x, latitude: PLACE[name].y }, spot)), least = Math.min(...far);
+    return least < BESIDE ? far.indexOf(least) : -1;
+  };
+  const same = named.filter(({ b }) => b === to || b === from);
+  // A guarded part can end before its road on the globe does.
+  const { line: whole, km } = same.find(({ a }) => a === from || a === to) ?? same.find(({ a }) => a === 'the crossroad') ?? named.find(({ line }) => at(line, from) >= 0 && at(line, to) >= 0);
+  const [start, end] = [at(whole, from), at(whole, to)];
+  const line = start >= 0 && end >= 0 ? whole.slice(Math.min(start, end), Math.max(start, end) + 1) : whole;
+  const between = HOUSES.filter((house) => !near(house, line[0]) && !near(house, line.at(-1)) && line.some((spot) => near(house, spot))).length;
+  return between ? between + 1 : byLength(km * line.length / whole.length);
+}
+
 // The parts of the roads that an order guards today. "holds" says which part of the caravans finds the
 // knights of an order at the start, because two orders can stand on one road, and "tolls" what each order asks, as a part of its usual toll. Roads of one group lead to the same markets, so a caravan can choose.
 export function firstRoads() {
   const parts = firstDay('roads').filter(({ order }) => order).map((row) => ({
     id: `${row.road} ${row.from} ${row.to}`, road: row.road || `the road from ${row.from} to ${row.to}`, from: row.from, to: row.to, holds: { [row.order]: 1 }, tolls: {}, one: ONE_ROAD[`${row.road} ${row.from} ${row.to}`],
-    group: VOLCANOES.includes(row.road) ? 'volcanoes' : 'crevices',
+    stretches: stretchesOf(row), group: VOLCANOES.includes(row.road) ? 'volcanoes' : 'crevices',
     grain: +row.grain_carts_toward_the_mere_in_a_year, other: +row.other_carts_both_ways_in_a_year,
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,
     lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0,

@@ -153,13 +153,26 @@ The part of the scripts that takes the most time is written in Rust and compiled
 | Source | Compiled file | What it does |
 | --- | --- | --- |
 | [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The dueling rules, the tables that say how often a fighter takes each move, and the exchanges of a duel |
+| [rust/people/](rust/people/) | `scripts/people/people.wasm` | A year of the people: births, marriages, deaths, love and revenge, the secrets of a court, and who follows on a seat |
 
-A dueling rule changes in the Rust source, in `src/rules.rs`. A number of the rules changes in `duel.mjs`, which gives all numbers to Rust, and `duel.mjs` also writes all text. `src/chance.rs` does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels to the last bit, so do not change the order of a sum or a product.
+[rust/shared/chance.rs](rust/shared/chance.rs) does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels and the same history to the last bit, so do not change the order of a sum or a product.
+
+A dueling rule changes in the Rust source, in `rust/duel/src/rules.rs`. A number of the rules changes in `duel.mjs`, which gives all numbers to Rust, and `duel.mjs` also writes all text.
+
+A larger rule of the people changes in `rust/people/`. A number of the rules changes in the script of its subject, which gives it to Rust, and `people/rust.mjs` writes all text. `deeds.mjs` is JavaScript only. Until the other modules move, these short functions exist in JavaScript and in Rust, so change both together:
+
+| In JavaScript | Functions |
+| --- | --- |
+| `people/people.mjs` | `wantsMore`, `isFalse`, `isAdult`, `childrenOf`, `seatsOf`, `change`, `kin`, `marry` |
+| `people/seats.mjs` | `heirs`, `sit`, `flees`, `dies`, `seatOfTown`, `decides` |
+| `people/heart.mjs` | `homesApart`, `wrongs` |
+| `war/training.mjs` | `trainingOf`, `teacherOf` |
 
 After a change in the source, build the compiled file and commit both. You need [rustup](https://rustup.rs), which reads the version of Rust from `rust-toolchain.toml`:
 
 ```
 sh world/rust/duel/build.sh
+sh world/rust/people/build.sh
 ```
 
 ## Where does a new thing go?

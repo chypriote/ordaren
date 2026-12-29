@@ -1,5 +1,6 @@
 // How well a person can fight, from 0 to 100: where they trained, for how many years, with which teacher, and how many duels they lived through.
 // A master is above 90, a knight of an order is near 40 at the age of 20, and nobody reaches 100.
+import { tune } from '../people/rust.mjs';
 
 // Points in a year, from 0 to 100, for a beginner; who knows more learns less. At home with a wooden sword, at a school (from about 10,
 // each day with one aim), in an order of knights, as a court knight, and as a guard or a brigand.
@@ -53,6 +54,9 @@ export function trainingOf(one, age) {
 // The teacher in a land without an order: an old knight of a court.
 const OLD_KNIGHT = { cleverness: 5, ambition: 5, loyalty: 6, is: 'court', teacher: null };
 OLD_KNIGHT.training = trainingOf(OLD_KNIGHT, 50);
+
+// world/rust/people has practice(), trainingOf() and teacherOf() too. A change goes to both.
+tune('training', { numbers: () => [HOME, SCHOOL, ORDER, COURT, GUARD, DUEL, CHILD, STAYS, KNOWS_NO_LIVING_SWORD, FIRST_SWORD, SCHOOL_AGE, ADULT, PUPIL, RULES, OLD_KNIGHT.training, OLD_KNIGHT.cleverness, OLD_KNIGHT.loyalty] });
 
 // In an order, the best older knight with a living sword teaches the young ones.
 // Rule: war 19.
