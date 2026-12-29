@@ -1,0 +1,125 @@
+"""The easiest way near a line, on the fine heights (2.4 km) of heights.py. check.py and build/v44.py use it.
+
+A search over the whole globe on the fine heights takes too long. So check.py first looks for a way on the cells of
+height.png, and this search then finds the valleys near that way."""
+import heapq,math
+import numpy as np
+from numba import njit
+from scipy.spatial import cKDTree
+import check as c,heights
+
+REACH,PULL=40,.5                          # km that a road may move, and how much harder a step is at this distance
+WATER,TOWN=.6,.85                         # water beside a road and a town on the way make a step easier. For water it is less than in v42.py, or the road follows each small bend
+EDGE,DEEP=1.15,3                          # a step in the great forest, at its edge and 100 km inside
+FORD,BROOK=30,4                           # km of plain that the way over the widest rivers and over the smallest ones costs. Between them, the cost grows with the width
+NARROW,BROAD,FERRY=.8,2.4,.35             # the widths in rivers.json where this begins and ends, and the share of the cost beside a town or a crossroad, where people keep a ferry or a ford
+BANK,WETLAND=1.5,1.8                      # km from a river where the ground is wet, and how much harder it is there
+BESIDE,CROWD=10,2.5                       # km from another road, and how much harder a step is there. Two roads side by side make no sense
+WALL,WET,CLIMB=2000,30,12                 # a step in water, a step in water where the road of today already lies in it, and m of height that cost as much as 1 km
+W,H,DEG=heights.W,heights.H,heights.DEG
+DIRS=np.array([(i,j) for i in range(-2,3) for j in range(-2,3) if math.gcd(i,j)==1])
+wrap=lambda d:(d+540)%360-180
+kmv=lambda a,b:DEG*np.hypot(wrap(a[...,0]-b[...,0])*np.cos(np.radians((a[...,1]+b[...,1])/2)),a[...,1]-b[...,1])
+length=lambda l:float(kmv(np.array(l[:-1],float),np.array(l[1:],float)).sum())
+
+@njit(cache=True)
+def meet(ax,ay,bx,by,cx,cy,dx,dy):
+    s=lambda px,py,qx,qy,zx,zy:(qx-px)*(zy-py)-(qy-py)*(zx-px)
+    return s(ax,ay,bx,by,cx,cy)*s(ax,ay,bx,by,dx,dy)<=0 and s(cx,cy,dx,dy,ax,ay)*s(cx,cy,dx,dy,bx,by)<=0
+@njit(cache=True)
+def fords(seg,NY,NX,D):
+    """what each step costs for the rivers that it crosses. seg is in cells of the window"""
+    out=np.zeros((NY,NX,len(D)),np.float32)
+    for t in range(len(seg)):
+        ax,ay,bx,by,v=seg[t]
+        for y in range(max(0,int(min(ay,by))-3),min(NY-1,int(max(ay,by))+3)+1):
+            for x in range(max(0,int(min(ax,bx))-3),min(NX-1,int(max(ax,bx))+3)+1):
+                for n in range(len(D)):
+                    if meet(x,y,x+D[n,1],y+D[n,0],ax,ay,bx,by):out[y,x,n]=max(out[y,x,n],v)
+    return out
+@njit(cache=True)
+def walk(a,b,cost,h,ford,flat,D,km,climb):
+    NY,NX=cost.shape;N=NY*NX;far=np.full(N,np.inf);back=np.full(N,-1,np.int64);done=np.zeros(N,np.bool_);far[a]=0;todo=[(0.,a)]
+    while todo:
+        d,k=heapq.heappop(todo)
+        if done[k]:continue
+        done[k]=True
+        if k==b:break
+        y,x=k//NX,k%NX
+        for n in range(len(D)):
+            i,j=y+D[n,0],x+D[n,1]
+            if i<0 or i>=NY or j<0 or j>=NX or cost[i,j]>=1e6:continue
+            # a long step passes between two cells. It may not go over the corner of a lake
+            if abs(D[n,0])==2:over=max(cost[y+D[n,0]//2,x],cost[y+D[n,0]//2,j])
+            elif abs(D[n,1])==2:over=max(cost[y,x+D[n,1]//2],cost[i,x+D[n,1]//2])
+            else:over=0.
+            if over>=1e6 or over<WALL:over=0.
+            m=i*NX+j;v=d+km*math.hypot(D[n,0],D[n,1]*flat[y])*(cost[y,x]+cost[i,j])/2+abs(h[y,x]-h[i,j])/climb+ford[y,x,n]+km*over
+            if v<far[m]:far[m]=v;back[m]=k;heapq.heappush(todo,(v,m))
+    out=[b]
+    while back[out[-1]]>=0:out.append(back[out[-1]])
+    return np.array(out[::-1])
+
+class Land:
+    def __init__(self,G):
+        self.G=G;self.h=heights.fine();lines=heights.rivers()
+        self.seg=np.concatenate([np.column_stack([p[:-1],p[0:-1]+np.column_stack([wrap(p[1:,0]-p[:-1,0]),p[1:,1]-p[:-1,1]]),np.interp(w[1:],[NARROW,BROAD],[BROOK,FORD])]) for p,w in lines])
+        self.water=cKDTree(c.xyz(np.concatenate([p for p,_ in lines])));land=G.land
+        y,x=np.mgrid[0:G.H,0:G.W];pt=np.stack([(x.ravel()+.5)*360/G.W-180,90-(y.ravel()+.5)*180/G.H],1);band=np.abs(pt[:,1])<62;u=c.xyz(pt[band])
+        near=lambda q:np.minimum(cKDTree(q).query(u,distance_upper_bound=60.,workers=-1)[0],60.)
+        f=land.ravel()[band]==c.LAND['great forest'];cost=c.HARD.copy();cost[c.WATER]=WALL;cost=cost[land.ravel()[band]];cost[f]*=np.interp(c.nearest(u[f],u[~f],200.),[0,100],[EDGE,DEEP])
+        for r in G.roads:   # the stones of the first watch are still there
+            if r['n'] in('Orshon','Brascalon'):
+                t=cKDTree(c.xyz(c.dense(r['p'])[0]));lava=land.ravel()[band]==c.LAND['lava'];cost[lava&(t.query(u,distance_upper_bound=9.)[0]<9)]=1
+        stops=c.xyz([G.at(n) for n,p in G.places.items() if p['t'] in c.TOWNS]);cost*=np.interp(near(stops),[15,45],[TOWN,1])*np.interp(near(G.water),[16,60],[WATER,1])
+        self.cost=np.full(G.H*G.W,9.);self.cost[band]=cost;self.cost=self.cost.reshape(G.H,G.W)
+    def way(self,line,others=None,reach=REACH):
+        """the easiest way near a line, between its two ends"""
+        G=self.G;q=c.dense(line,3.)[0];lon=q[0,0]+np.r_[0,np.cumsum(wrap(np.diff(q[:,0])))];mid=math.cos(math.radians(np.abs(q[:,1]).max()));px,py=360/W,180/H
+        m=reach/DEG+.1;x0=math.floor((lon.min()-m/mid+180)/px);x1=math.ceil((lon.max()+m/mid+180)/px);y0=max(0,math.floor((90-q[:,1].max()-m)/py));y1=min(H,math.ceil((90-q[:,1].min()+m)/py));NY,NX=y1-y0,x1-x0
+        y,x=np.mgrid[y0:y1,x0:x1];pt=np.stack([(x.ravel()+.5)*px-180,90-(y.ravel()+.5)*py],1);u=c.xyz(pt);d=cKDTree(c.xyz(q)).query(u,distance_upper_bound=reach,workers=-1)[0]
+        ok=d<reach;cost=np.full(NY*NX,1e9);k=W//G.W;cy,cx=y.ravel()[ok]//k,x.ravel()[ok]%W//k;wet=np.isin(G.land[cy,cx],c.WATER);cost[ok]=np.where(wet,np.where(d[ok]<3,WET,WALL),self.cost[cy,cx]*(1+PULL*d[ok]/reach))
+        s=self.water.query(u[ok],distance_upper_bound=BANK,workers=-1)[0]<BANK;cost[np.where(ok)[0][s]]*=WETLAND
+        if others is not None and len(others):
+            s=cKDTree(others).query(u[ok],distance_upper_bound=BESIDE,workers=-1)[0]<BESIDE;ends=np.min([np.linalg.norm(u[ok]-e,axis=1) for e in c.xyz([line[0],line[-1]])],0)>25;cost[np.where(ok)[0][s&ends]]*=CROWD
+        cost=cost.reshape(NY,NX);cell=lambda o,z:(int((90-o[1])/py)-y0,int((z+180)/px)-x0);a,b=cell(q[0],lon[0]),cell(q[-1],lon[-1])
+        g=self.seg;ox=wrap(g[:,0]-lon.mean())+lon.mean()-g[:,0];sx=np.stack([(g[:,0]+ox+180)/px-.5-x0,(90-g[:,1])/py-.5-y0,(g[:,2]+ox+180)/px-.5-x0,(90-g[:,3])/py-.5-y0,g[:,4]],1)
+        sx=sx[(sx[:,0]>-5)&(sx[:,0]<NX+5)&(sx[:,1]>-5)&(sx[:,1]<NY+5)];h=np.asarray(self.h[y0:y1][:,np.arange(x0,x1)%W],np.float64)
+        flat=np.cos(np.radians(90-(np.arange(y0,y1)+.5)*py));ford=fords(sx,NY,NX,DIRS)
+        for i,j in(a,b):ford[max(0,i-5):i+6,max(0,j-6):j+7]*=FERRY
+        w=walk(a[0]*NX+a[1],b[0]*NX+b[1],cost,h,ford,flat,DIRS,py*DEG,CLIMB)
+        if len(w)<2:return None
+        out=pt[w].copy();out[0]=line[0][0]+wrap(out[0,0]-line[0][0])*0,line[0][1];out[-1]=lon[-1],line[-1][1]
+        return self.smooth(out,sx,lambda p:np.stack([(p[:,0]+180)/px-.5-x0,(90-p[:,1])/py-.5-y0],1))
+    def smooth(self,p,seg,cells):
+        """without the corners of the cells. The line crosses no more rivers than before, and has no more water"""
+        def over(p):
+            z=cells(p);n=0
+            return sum(_over(z,seg))
+        lake=lambda p:int(np.isin(self.G.ground(c.dense(p,1.)[0]),c.WATER).sum())
+        was,had=over(p),lake(p);out=p
+        for _ in range(3):
+            m=out.copy();m[1:-1]=(out[:-2]+2*out[1:-1]+out[2:])/4
+            if over(m)>was or lake(m)>had:break
+            out=m
+        for far in(1,.6,.35,.2):
+            q=np.round(thin(out,far),2)
+            if over(q)<=was and lake(q)<=had:break
+        q[:,0]=np.round(wrap(q[:,0]),2);return [[float(a),float(b)] for a,b in q]
+def thin(p,far):
+    """without the points that lie less than so many km from the line of their neighbours"""
+    keep=np.zeros(len(p),bool);keep[[0,-1]]=True;todo=[(0,len(p)-1)];f=math.cos(math.radians(p[:,1].mean()))
+    while todo:
+        a,b=todo.pop()
+        if b-a<2:continue
+        v=(p[b]-p[a])*[f,1];e=(p[a+1:b]-p[a])*[f,1];t=np.clip((e@v)/(v@v+1e-12),0,1);d=np.hypot(*(e-t[:,None]*v).T)*DEG;i=int(d.argmax())
+        if d[i]>far:i+=a+1;keep[i]=True;todo+=[(a,i),(i,b)]
+    return p[keep]
+@njit(cache=True)
+def _over(z,seg):
+    out=np.zeros(len(z),np.int64)
+    for i in range(len(z)-1):
+        ax,ay=z[i];bx,by=z[i+1]
+        for t in range(len(seg)):
+            if min(seg[t,0],seg[t,2])<=max(ax,bx) and max(seg[t,0],seg[t,2])>=min(ax,bx) and min(seg[t,1],seg[t,3])<=max(ay,by) and max(seg[t,1],seg[t,3])>=min(ay,by) and meet(ax,ay,bx,by,seg[t,0],seg[t,1],seg[t,2],seg[t,3]):out[i]+=1
+    return out
