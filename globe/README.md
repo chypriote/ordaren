@@ -192,9 +192,7 @@ Version 42 (2026-12-29): all cart roads again, from the towns of today. It needs
 Version 43 (2026-12-29): the villages, inns, camps and footpaths go away, because they stood for the old roads. Run `python3 v43.py` once on the files of version 42.
 
 - These stay: the Sorenai villages and their paths, the outposts in the crevices, the bridges, the guard house, the watch house, the dead harbours, the mining villages, melting places and wood landing of Caldrun, and the inn on the road from Casmi to Biancogu.
-- OLD_VILLAGES in `data.js` keeps the old positions of the villages and camps. The page does not draw them. The "Held land" button, the card of empty land, `lords.mjs` and `world/scripts/villages/free.mjs` read them. Take OLD_VILLAGES away when new villages stand on the globe.
 - The fields of the old villages are still in the pictures in `page/t`.
-- `check.py` finds no village near the roads and the farm cities until then.
 
 Version 44 (2026-12-29): the cart roads go into the nearest valleys of the fine heights. Run `python3 v44.py` once on the files of version 43. It takes about a minute.
 
@@ -241,6 +239,16 @@ Version 50 (2026-12-29): the inns stand on the roads again. Run `python3 v50.py`
 - On dry ground, an inn stands only near a river or a lake. No inn stands on the pass and the lava of Brascalon, or on the first 640 km of Salcassen west of Soffisal.
 
 Version 51 (2026-12-29): smaller dots, a ring of one thin line round a great city, and the coats of 23 new cities (the `i` field in `data.js`).
+
+Version 52 (2026-12-29): the villages and camps stand on the globe again. Run `python3 v52.py` once in `build/`, on the files of version 51. It takes about two minutes.
+
+- Each place is chosen by the city score of `check.py`. It comes in groups, at least 10 km from a cart road, and farm villages are rarer far from a town.
+- First, each town with a farm life gets 3 to 6 farm villages within 50 km.
+- Then each town gets the farm villages within 10 days that sell it the grain that it cannot grow. Fish counts for each town on fish water. In each land, as many more farm villages stand as before, for the older cities and the caravans.
+- Timpoz, Vassarn and Valmor have villages around them, on poorer ground too.
+- The other villages and camps are as many as before. Miner camps stand on the ways through the crevices.
+- Footpaths are not placed yet, so `check.py villages` reports that no path comes to most villages.
+- Run `node build/lords.mjs` after it.
 
 ## The numbers of the towns
 

@@ -9,7 +9,7 @@ aliases: ["Where nobody lives, and why"]
 
 [Chapter 4: The lands and the waters](../chapters/04-the-lands-and-the-waters.md)
 
-A village needs five things: water in all seasons, food or work, safety, neighbors, and a market that people can reach. Nobody lives on a farm alone, because [large animals take people who are alone](hunters-on-the-roads.md). So villages stand in groups, along a valley, a shore or the edge of a wood. Between the groups there is nothing. Almost a quarter of the dry land is more than 300 km from any house. Hunters camp at small waters in the empty grass and move with the animals, and miners rest along the paths through the crevices.
+A village needs five things: water in all seasons, food or work, safety, neighbors, and a market that people can reach. Nobody lives on a farm alone, because [large animals take people who are alone](hunters-on-the-roads.md). So villages stand in groups, along a valley, a shore or the edge of a wood. Between the groups there is nothing. More than a quarter of the dry land is more than 300 km from any house. Hunters camp at small waters in the empty grass and move with the animals, and miners rest along the paths through the crevices.
 
 - **Coast along the Dry Sea:** The wind brings salt. It kills the fields and makes the wells bitter.
 - **Grass far from the large rivers:** The small rivers run only in the melt season, so there is no water for the rest of the year.

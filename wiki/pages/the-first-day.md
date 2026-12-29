@@ -26,9 +26,9 @@ Around the Mere, a village belongs to the nearest lord who can reach it. A duke 
 
 | Lord | Reach | Villages |
 | --- | --- | --- |
-| Dukes | 600 km, 20 days on foot | [Ferrun](ferrun.md) 53, [Foscar](foscar.md) 59, [Coflens](coflens.md) 38, [Narmay](narmay.md) 40 |
-| Counts | 300 km, 10 days | [Lirost](lirost.md) 28, [Boccalt](boccalt.md) 22, [Bonripos](bonripos.md) 21, [Graddon](graddon.md) 21, [Vassarn](vassarn.md) 13, [Valmor](valmor.md) 12, [Timpoz](timpoz.md) 11, [Vetroner](vetroner.md) 3 |
-| Lords of the coast | 150 km, 5 days | [Caldrun](caldrun.md) 24, [Malfan](malfan.md) 16, [Bostre](bostre.md) 12, [Tagnova](tagnova.md) 14, [Selmarc](selmarc.md) 13, [Ulonda](ulonda.md) 12, [Tendelo](tendelo.md) 9 |
+| Dukes | 600 km, 20 days on foot | [Ferrun](ferrun.md) 62, [Foscar](foscar.md) 90, [Coflens](coflens.md) 38, [Narmay](narmay.md) 77 |
+| Counts | 300 km, 10 days | [Lirost](lirost.md) 32, [Boccalt](boccalt.md) 20, [Bonripos](bonripos.md) 15, [Graddon](graddon.md) 40, [Vassarn](vassarn.md) 12, [Valmor](valmor.md) 10, [Timpoz](timpoz.md) 9, [Vetroner](vetroner.md) 7 |
+| Lords of the coast | 150 km, 5 days | [Caldrun](caldrun.md) 23, [Malfan](malfan.md) 14, [Bostre](bostre.md) 12, [Tagnova](tagnova.md) 5, [Selmarc](selmarc.md) 3, [Ulonda](ulonda.md) 4, [Tendelo](tendelo.md) 3 |
 
 Where two lords reach the same village, it belongs to the one who needs the smaller part of the reach. The mines, the melting places and the wood landing up the river Brunn are seven of the villages of Caldrun. Some lie past its reach, but boats go there every day. Any other village out of reach is free. The villages near [Lumera](lumera.md), [Madrel](madrel.md), [Porzate](porzate.md), [Bomola](bomola.md), [Ovarim](ovarim.md) and [Piassut](piassut.md) are free too, because no lord rules there. [This list](../numbers/villages-of-the-lords.csv) gives each village with its lord and its position on the globe.
 
