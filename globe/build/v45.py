@@ -8,6 +8,7 @@ from scipy.sparse.csgraph import dijkstra
 sys.path.insert(0,'..');import check as c,ways
 km=ways.kmv;length=ways.length
 FORK=(-50.9,27.9);ARM=(-61.6,27.7)        # where Rancasson and Nova Shon meet, and where the arm to Salpian leaves
+SOUTH=(-60.2,-30.8)                       # the arm to Mufoce goes around the south of a small lake here
 TWIN=22.                                  # km between two lines that are one road
 
 def main(write=True):
@@ -58,7 +59,7 @@ def main(write=True):
     tr=line('Tocla','Trepass','Trepass');cc=new(at('Trepass'),at('Coror'),start=tr,end=line('Toarte','Coror','Coror'))
     i=near(cc,(-49.7,-6.2));ca=split(sar,at('Cambarca'))[1];ce=new(cc[i],ca[0],end=ca)
     j=near(a,(-55.3,9.8));k=near(sec,ladra[-1]);l1=new(sec[k],a[j],start=ladra[::-1])
-    sal=line('Soffisal','Catrovie','Soffisal');m=near(sal,(-56.8,-27.69));l2=new(sal[m],at('Mufoce'),end=line('Orneri','Mufoce','Mufoce'))
+    sal=line('Soffisal','Catrovie','Soffisal');m=near(sal,(-56.8,-27.69));l2=new(sal[m],at('Mufoce'),draft=coarse(sal[m],SOUTH)[:-1]+coarse(SOUTH,at('Mufoce')),end=line('Orneri','Mufoce','Mufoce'))
     lo=new(at('Luscet'),at('Oraude'),start=line('Luscet','Cavido','Luscet'),end=line('Erbaut','Oraude','Oraude'))
     out+=[('','Luctarond','Falsariva','Mescor',[(X,a[j])],a),('','Luctarond',X,'Mescor',[(X,a[j])],cat(l1,a[j:])),('','Luctarond','Rocaud','Mescor',[],rm),('','Galbrond','Dobeve','Rocaud',[],d),
           ('','Severast','Trepass','Coror',[(X,cc[i])],cc),('','Severast','Cambarca','Coror',[(X,cc[i])],cat(ce[::-1],cc[i:])),
@@ -74,6 +75,9 @@ def main(write=True):
         R.append(ps if z<0 else made[z])
         if z==1:R.append(made[2])
     R+=made[3:]
+    # two rope paths start on the new roads now, and not beside them
+    for a,b,name,twin in(('Rocaud','Cambarca','Rocaud',d[::-1]),('Cambarca','Catrovie','Cambarca',cat(ce[::-1],cc[i:]))):
+        r=road(a,b,'c');p=line(a,b,name,'c');s,rest=leave(p,twin);R[next(k for k,z in enumerate(R) if z is r)]=record('','',a,b,[],s[:-1]+list(rest),'c')
     for r in made+[ps]:
         q=c.dense(r['p'])[0];g=G.ground(q);h=G.height(q);print(f"{r['n']:10} {r['a']:14} {r['b']:9} {r['km']:6.0f} km {r['v']} {r['s']} | crevices {(g==c.LAND['crevices']).mean()*r['km']:.0f} km, water {(np.isin(g,c.WATER)).mean()*r['km']:.0f} km, highest {h.max():.0f} m")
     # the outposts of the two old lines move to the new road, each to the nearest water beside it
