@@ -257,8 +257,8 @@ The 481 new towns stand on the globe. Their names, first words and founding time
 | Copas | 33.1° S, 154.8° W | colle Pasquale | hill of the founder Pasquale | 20,000 |
 | Coprospe | 4.6° S, 169.5° W | colle Prospero | hill of the founder Prospero | 20,000 |
 | Coraud | 31.0° S, 145.8° W | corte Aldegonda | yard of the founder Aldegonda | 20,000 |
-| Corel | 26.5° S, 101.7° W | corte Orella | yard of the founder Orella | 3,600 |
-| Corla | 14.2° S, 133.2° W | corte Orella | yard of the founder Orella | 3,600 |
+| Corel | 26.5° S, 101.7° W | corte leale | loyal yard | 3,600 |
+| Corla | 14.2° S, 133.2° W | corte larga | wide yard | 3,600 |
 | Coror | 12.4° S, 64.5° W | corte Orella | yard of the founder Orella | 20,000 |
 | Cortar | 30.7° S, 127.2° W | corvo tardo | slow crow | 20,000 |
 | Cosav | 15.2° N, 89.7° W | colle Saverino | hill of the founder Saverino | 20,000 |
@@ -271,7 +271,7 @@ The 481 new towns stand on the globe. Their names, first words and founding time
 | Doper | 0.2° N, 97.5° W | doppia pera | double pear | 20,000 |
 | Dufugi | 5.2° S, 164.1° W | duca fuggito | fled duke | 20,000 |
 | Famne | 3.7° S, 162.9° E | fame nera | black hunger | 20,000 |
-| Faner | 5.3° N, 81.0° W | fame nera | black hunger | 20,000 |
+| Faner | 5.3° N, 81.0° W | fango nero | black mud | 20,000 |
 | Fangoas | 1.9° S, 164.1° W | fango aspro | sour silt | 20,000 |
 | Ferboca | 15.4° S, 153.9° W | ferma bocca | still mouth | 20,000 |
 | Fesmes | 2.6° N, 169.8° W | festa mesta | sad feast | 20,000 |
