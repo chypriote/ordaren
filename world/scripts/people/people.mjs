@@ -100,22 +100,45 @@ export function change(folk, one, stat, by, why) {
 
 // A child gets a small part from the parents, and chance gives the rest.
 const FROM_THE_PARENTS = 0.3;
+
+function hasName(folk, name, group) {
+  for (const id in folk.all) {
+    const one = folk.all[id];
+    if (one.name === name && one.group === group && isAlive(one)) return true;
+  }
+  return false;
+}
+
+function neighborOf(folk, home) {
+  for (const id in folk.all) {
+    const one = folk.all[id];
+    if (one.home === home && one.faith) return one;
+  }
+}
+
 // Rule: people 3.
 export function newPerson(folk, luck, { home, years = 0, parents = [], people = parents[0]?.people ?? 'Ondavan', woman = luck.happens(0.5), group = home, family = parents[0]?.family ?? '', faith, ...more }) {
-  const everybody = Object.values(folk.all);
   let { name } = more;
   if (!name) do name = withChance(luck.next, () => personName({ place: namePlace(home), people: people.toLowerCase(), who: woman ? 'women' : 'men' }));
-  while (everybody.some((one) => one.name === name && one.group === group && isAlive(one)) && luck.happens(0.95));
+  while (hasName(folk, name, group) && luck.happens(0.95));
   const id = String(folk.next++);
-  const stats = Object.fromEntries(STATS.map((stat) => {
+  const stats = {};
+  for (const stat of STATS) {
     const own = luck.near(1.5, 8.5);
     const theirs = parents.length ? parents.reduce((all, one) => all + one[stat], 0) / parents.length : own;
-    return [stat, limit(Math.round(own * (1 - FROM_THE_PARENTS) + theirs * FROM_THE_PARENTS))];
-  }));
+    stats[stat] = limit(Math.round(own * (1 - FROM_THE_PARENTS) + theirs * FROM_THE_PARENTS));
+  }
   for (const parent of parents) parent.children.push(id);
-  const neighbor = everybody.find((one) => one.home === home && one.faith);
+  const neighbor = neighborOf(folk, home);
   const one = { id, name, family, woman, born: folk.year - years, people, faith: faith ?? parents[0]?.faith ?? neighbor?.faith ?? 'None', home, group, parents: parents.map((one) => one.id), spouse: null, children: [], sword: '', life: [], ...stats, ...more };
-  if (one.sword) one.teacher = teacherOf(one, everybody.filter((other) => isAlive(other) && other.sword && other.order === one.order));
+  if (one.sword) {
+    const teachers = [];
+    for (const id in folk.all) {
+      const other = folk.all[id];
+      if (isAlive(other) && other.sword && other.order === one.order) teachers.push(other);
+    }
+    one.teacher = teacherOf(one, teachers);
+  }
   one.training = trainingOf(one, years);
   return (folk.all[id] = one);
 }
