@@ -17,7 +17,7 @@ Severast guards Ducashon today, two ways through the south of the crevices. Both
 
 - **The motto:** The first half of the motto of Valmorast: “Name the dead, and stand in their place.” Recruits still learn the names of the heroes, but the order forgot the second half.
 - **The knights:** They walk with groups of traders through the crevices, from one settlement to the next. The tolls pay for good armor. Each recruit learns the names of the Cindeval: Severo, Belisa, Galbren, Ambra and Nagaro. Two of the names sound a little strange, and nobody asks why.
-- **The arms:** The left half of a sand star on red. Above the helmet, a bright sword carries the whole star, with its six rays.
+- **The arms:** The left half of a sand star on red, with a black band at the foot. Above the helmet, a bright sword carries the whole star, with its six rays.
 - **The roads that it guards today:** The two ways of Ducashon start at [Trepass](trepass.md) and at [Nocant](nocant.md), and meet at [Catrovie](catrovie.md) on the west edge. A third road goes from Trepass to Coror, a town of the order on the west edge, with an arm from [Cambarca](cambarca.md). Catrovie belongs to Severast, but [Nagarast](nagarast.md) also needs it. East of the Mere, Severast has nothing.
 - **Where it comes from:** Valmorast, the legendary order, broke in two 3,300 years ago. Severast is one half, and Nagarast is the other. Its name comes from Severo, one of the Cindeval. The order keeps Argorsev, the sword of Severo, and this draws many knights.
 

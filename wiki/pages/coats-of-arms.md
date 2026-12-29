@@ -29,7 +29,7 @@ The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to desi
 | About 40 years ago | [Gadolz](gadolz.md) | A wedding with the house of Orella in [Cadorle](cadorle.md) |
 | The last 30 years | [Senzasa](tranelle-the-companies-of-mirova.md) | Soldiers of Narmay and Coflens left without pay, and kept both colors |
 
-The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. The dead order Ambrast and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The quarters of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
+The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. The dead order Ambrast and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The two halves of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
 
 ## The shore of the Mere
 
