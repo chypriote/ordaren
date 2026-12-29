@@ -47,6 +47,8 @@ test('a place has the position from its wiki page', () => {
   assert.deepEqual(positionOf('Campouvre'), { longitude: -81.8, latitude: -9.6 });
   assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
   assert.throws(() => positionOf('Severast'), /no place/);
+  // A town of the globe without a wiki page.
+  assert.deepEqual(positionOf('Toarte'), { longitude: -61.95, latitude: -4.4 });
 });
 
 test('an Olmiri or a Sorenai at a place without a wiki page has a name, and an Ondavan needs the page', () => {

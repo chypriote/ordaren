@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const wiki = (file) => readFileSync(new URL(`../wiki/${file}`, import.meta.url), 'utf8');
 
-// The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin.
+// The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin. A place without a page has its position on the globe.
 // The name of a region gives the position of one of its towns. random gives numbers from 0 to 1, and decides which town.
 export function positionOf(place, random) {
   if (REGIONS.includes(place.toLowerCase())) {
@@ -22,9 +22,16 @@ const known = new Map();
 function readPosition(page) {
   const file = `pages/${page}.md`;
   const found = existsSync(new URL(`../wiki/${file}`, import.meta.url)) && wiki(file).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
-  if (!found) return null;
+  if (!found) return onTheGlobe(page);
   const [, x, eastWest, y, northSouth] = found;
   return { longitude: eastWest === 'W' ? -x : +x, latitude: northSouth === 'S' ? -y : +y };
+}
+
+let places;
+function onTheGlobe(name) {
+  places ??= new Function(`${readFileSync(new URL('../globe/page/data.js', import.meta.url), 'utf8')}; return PLACES;`)();
+  const place = places.find(({ n }) => n.toLowerCase() === name);
+  return place ? { longitude: place.x, latitude: place.y } : null;
 }
 
 const REGIONS = ['tranelle', 'varagne', 'neresol', 'medrenne'];
