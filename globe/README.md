@@ -3,7 +3,7 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 
 ## Check roads, places, villages and paths
 
-`check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, numba, scipy and Pillow. Run it before and after you move a road, a town or a village.
+`check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, numba, scipy and Pillow. It reads the kinds of ground from height.png and the heights of a road from the [fine heights](#fine-heights). Run it before and after you move a road, a town or a village.
 
 | Command | What it checks | Time |
 |---|---|---|
@@ -25,7 +25,25 @@ To look at it, start a web server in `page/`, for example `python -m http.server
 - **A path** gets a finding when it copies a road or another path, when it runs beside a road or crosses it, when it has no link to a road, when it ends in the wild, when it goes over open water, or when it goes around too much. The Sorenai cross a cart road where nobody sees them, so the script permits it.
 - **A new city.** `site` reads only the land, no road and no wiki page. It counts good ground and river banks for fields within 50 km, fish from the Mere, Mirova and the lakes, water at the city, rivers that meet, a river mouth, a shore and a wide river. Water that closes more than half of the circle around the city protects it. Other towns on the same water that carries boats are trade partners. Easy walking, flat ground, ground higher than the land around it and a place far down a river add to the score. Dry ground, steep ground, hard walking, fresh water more than 50 km away, poor soil, a height above 1,500 m and a place near the source of a river lower it. The score goes from 0 to 10. It counts no terrace and no fish from a river. A spot does not come much closer to another town than the start does. The list is a reason to look: Nico's choice is not always the first spot. The globe shows no springs and no ore, so `site` cannot count them. The score is tuned on the cities of the globe and on the spots that Nico chose. `test_check.py` holds them.
 - The limits stand at the top of the script. They come from the roads and places that Nico corrected or accepted.
-- The script does not judge the way through the crevices, because the cells of height.png are 10 km wide. It also does not judge the lines of small paths, wooden roads and water ways.
+- The script does not judge the way through the crevices, because the map has one kind of ground for each 10 km. It also does not judge the lines of small paths, wooden roads and water ways.
+
+## Fine heights
+
+height.png has one height for each 10 km, so most valleys are missing in it. `heights.py` puts them back, with one height for each 2.4 km:
+
+- Each river has a valley, and its bed never climbs on its way down.
+- Between the rivers stand low hills, and the rain cuts side valleys into them. Steep land has higher hills and deeper valleys than flat land.
+- The rivers, the lakes, the towns and the kinds of ground stay as they are. Lakes are flat, and no hill stands in a town.
+
+The heights are not in the repository, because the same land always gives the same heights. The first use takes about half a minute and puts a copy into the folder for temporary files. A change of height.png, rivers.json, a town or the script makes new ones. `python heights.py` measures the result.
+
+`ways.py` looks for the easiest way near a line on these heights, at most 40 km to each side. `check.py` uses it to find a better line for a road.
+
+- Water beside the road and a town on the way make a step easier. A climb, a wet bank, the deep forest and another road beside this one make it harder.
+- The cost of a river grows with its width. It is lower beside a town or a crossroad, where people keep a ferry or a ford.
+- A road goes into a lake only where its line already lies in it.
+
+The page still reads height.png, so players download nothing more.
 
 ## City score
 
@@ -172,3 +190,10 @@ Version 43 (2026-12-29): the villages, inns, camps and footpaths go away, becaus
 - OLD_VILLAGES in `data.js` keeps the old positions of the villages and camps. The page does not draw them. The "Held land" button, the card of empty land, `lords.mjs` and `world/scripts/villages/free.mjs` read them. Take OLD_VILLAGES away when new villages stand on the globe.
 - The fields of the old villages are still in the pictures in `page/t`.
 - `check.py` finds no village near the roads and the farm cities until then.
+
+Version 44 (2026-12-29): the cart roads go into the nearest valleys of the fine heights. Run `python3 v44.py` once on the files of version 43. It takes about a minute.
+
+- Each part of a road between two fixed points looks for an easier way with `ways.py`. Fixed are the towns, the crossroads, the bridges, the inns, the guard posts, and the points where another kind of way ends. So each road keeps its towns and its links.
+- The roads through the crevices, the lake road and all ways that are not cart roads keep their lines.
+- 33 of the 1,205 parts move more than 20 km, and the largest move is 42 km. The roads climb less, and they cross a river 1,253 times. In version 42 it was 2,182 times.
+- The roads are 2% longer, because they follow the rivers more closely. The lengths in `data.js` and in the wiki are new.
