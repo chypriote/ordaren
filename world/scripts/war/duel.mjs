@@ -140,14 +140,22 @@ function solve(living, great, trainings) {
     }
   }
   const worth = new Float64Array(index(5, 0, 0, NEW, NEW));
+  const sure = every.map(() => new Float64Array(all + 1)), rows = new Float64Array(all), columns = new Float64Array(all);
   for (let round = 1; round <= ROUNDS; round++) {
     for (const state of states) {
       const { can, cells, regrets, sums } = state;
-      const sure = cells.map((row) => row.map(({ now, next }) => now + LATER * worth[next]));
-      const pays = state.pays = MOVES.map((_, a) => MOVES.map((_, b) => (1 - f) * ((1 - g) * sure[a][b] + g * sure[a][all]) + f * ((1 - g) * sure[all][b] + g * sure[all][all])));
+      for (let a = 0; a <= all; a++) for (let b = 0; b <= all; b++) {
+        const { now, next } = cells[a][b];
+        sure[a][b] = now + LATER * worth[next];
+      }
+      const pays = state.pays ??= MOVES.map(() => new Float64Array(all));
+      for (let a = 0; a < all; a++) for (let b = 0; b < all; b++) {
+        pays[a][b] = (1 - f) * ((1 - g) * sure[a][b] + g * sure[a][all]) + f * ((1 - g) * sure[all][b] + g * sure[all][all]);
+      }
       // This part runs millions of times, so it uses plain loops.
       for (let i = 0; i < TRIES; i++) {
-        const mine = share(regrets[0], can[0]), theirs = share(regrets[1], can[1]), rows = new Float64Array(all), columns = new Float64Array(all);
+        rows.fill(0); columns.fill(0);
+        const mine = share(regrets[0], can[0]), theirs = share(regrets[1], can[1]);
         let value = 0;
         for (let a = 0; a < all; a++) {
           for (let b = 0; b < all; b++) { rows[a] += pays[a][b] * theirs[b]; columns[b] += pays[a][b] * mine[a]; }
