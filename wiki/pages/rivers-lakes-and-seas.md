@@ -20,6 +20,7 @@ aliases: ["Rivers, lakes and seas"]
 - **The lake country:** about 120 lakes below the high range, where the Lorn starts. Two are huge, a few are big, and many are small. Old ice dug them, and short rivers join them.
 - **The young lava:** no river crosses it. Rain sinks into the cracks and comes out at the edge in strong springs. A river that reaches it sinks in too. The farm rivers of [Neresol](neresol-the-villages.md) start there.
 - **The crevices:** some rivers end there. The water falls in.
+- **The lake west of [Bevvig](bevvig.md):** many farm rivers of the north-east end in a shallow lake, about 10,000 km². No river leaves it. Its water sinks into the old lava below, so it stays fresh. (proposal)
 - **The rift lakes:** many separate lakes, all over the land of the crevices. They are not a chain. Their water drains away through the cracks, so it stays fresh.
 - **The great lake:** the lowest ground of the far face, where the rivers of the west end. [Solvano](solvano.md) stands on it. No river leaves it. Its water sinks into an old rift, so it stays fresh.
 - **Rivers from the south ice:** they run only in the melt season and end in the Dry Sea.
