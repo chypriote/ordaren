@@ -32,7 +32,7 @@ These quarrels exist on [the first day](the-first-day.md). Each one has a cause 
 
 ## The orders
 
-The orders do not fight in the open. They use money, bribes and small fights.
+The orders do not fight in the open. They use money, bribes, duels of two knights, and sometimes a small fight.
 
 | Who | Against whom | Why, and what happens |
 | --- | --- | --- |

@@ -2,7 +2,13 @@
 import { firstDay } from '../shared/lists.mjs';
 
 // Traders compare the roads: the walk, the toll, and the danger, which they fear more than the money that they lose.
-const WALK = 12, FEAR = 0.5, COMPARES = 4;
+const WALK = 12, FEAR = 0.5, COMPARES = 5;
+// A trader feels the coins in the hand more than the days on the road.
+const COINS_HURT = 2;
+// Where two orders guard one road, only the toll differs, so a caravan compares it more.
+const SAME_ROAD = 3;
+// What the knights who walk with one cart eat and wear out, in grams of Astrel.
+const KNIGHTS_COST = 2;
 // When all roads become dear or dangerous, some caravans stay at home.
 const STAYS_AT_HOME = 0.3;
 // Without knights, bandits take more carts.
@@ -16,20 +22,20 @@ const VOLCANOES = ['Orshon', 'Zengalz', 'Brascalon'];
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 
-// Two orders that guard a road together, as in "Tessalorn and Ambrast", get the same share.
-const shares = (orders) => Object.fromEntries(orders.split(' and ').map((order, _, all) => [order, 1 / all.length]));
+// These two are one road inside the crevices. A caravan that comes there can hire the knights of either order.
+const ONE_ROAD = { 'Rancasson Donselva Luscet': 'the road in the north', 'Nova Shon Montrem Benarve': 'the road in the north' };
 
-// The parts of the roads that an order guards today. "holds" says who takes which share of the toll, because two orders can stand on
-// one road. Roads of one group lead to the same markets, so a caravan can choose.
+// The parts of the roads that an order guards today. "holds" says which part of the caravans finds the
+// knights of an order at the start, because two orders can stand on one road, and "tolls" what each order asks, as a part of its usual toll. Roads of one group lead to the same markets, so a caravan can choose.
 export function firstRoads() {
   const parts = firstDay('roads').filter(({ order }) => order).map((row) => ({
-    id: `${row.road} ${row.from} ${row.to}`, road: row.road || `the road from ${row.from} to ${row.to}`, from: row.from, to: row.to, holds: shares(row.order),
+    id: `${row.road} ${row.from} ${row.to}`, road: row.road || `the road from ${row.from} to ${row.to}`, from: row.from, to: row.to, holds: { [row.order]: 1 }, tolls: {}, one: ONE_ROAD[`${row.road} ${row.from} ${row.to}`],
     group: VOLCANOES.includes(row.road) ? 'volcanoes' : 'crevices',
     grain: +row.grain_carts_toward_the_mere_in_a_year, other: +row.other_carts_both_ways_in_a_year,
     grainToll: +row.toll_for_a_grain_cart_in_grams_of_astrel, otherToll: +row.toll_for_another_cart_in_grams_of_astrel,
     lost: +row.lost_of_1000_carts, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0,
   }));
-  return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Campouvre', 'Sarshon Dobeve Campouvre'], from: 'Rocaud', to: 'Campouvre', group: 'crevices', holds: { Luctarond: 1 } }];
+  return [...parts, { id: 'the guard house', house: ['Pashon Shon Falsariva Campouvre', 'Sarshon Dobeve Campouvre'], from: 'Rocaud', to: 'Campouvre', group: 'crevices', holds: { Luctarond: 1 }, tolls: {} }];
 }
 
 // Where a ruler put soldiers, the road is not empty, but no order gets the toll.
@@ -41,38 +47,83 @@ const alone = (part) => emptyPart(part) + (1 - emptyPart(part)) * NO_KNIGHTS * (
 export const danger = (part, { bandits = 1, year = 0 } = {}) => part.lost * Math.sqrt(bandits) * noise(part) * (1 + (NOBODY_GUARDS - 1) * alone(part)) * (year < part.robbedUntil ? ROBBED : 1);
 // After a bridge or a ledge falls, all caravans take other roads until it is repaired.
 export const isBroken = (part, year) => year < part.brokenUntil;
-const cost = (part, toll, lost) => WALK + toll * (part.grainToll + part.otherToll) / 2 + FEAR * lost;
+const cost = (part, toll, lost) => WALK + COINS_HURT * toll * (part.grainToll + part.otherToll) / 2 + FEAR * lost;
+// What an order asks on a road, as a part of the usual toll there. A league or a ruler changes the toll of the whole road.
+export const asks = (part, name) => part.toll * (part.tolls?.[name] ?? 1);
+const usual = (part) => part.grain + part.other;
 
-// The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell.
-// Rule: orders 1.
+// Who a caravan can hire on a road, and how many do it. Where nobody stands, nobody takes a toll.
+function hired(part) {
+  const all = Object.entries(part.holds).map(([name, share]) => ({ part, name, toll: asks(part, name), wish: usual(part) * share * asks(part, name) ** -SAME_ROAD }));
+  const empty = part.king ? 1 : emptyPart(part);
+  return empty > 0.001 ? [...all, { part, name: null, toll: part.king ? part.toll : 1, wish: usual(part) * empty }] : all;
+}
+
+// The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell. "by" says how many of them each order guards, as a part of all.
+// Rules: orders 1, orders 28.
 export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
   const carts = new Map();
   for (const parts of Object.values(Object.groupBy(roads.filter(({ house }) => !house), ({ group }) => group))) {
-    const usual = (part) => part.grain + part.other;
-    const wish = new Map(parts.map((part) => [part, isBroken(part, year) ? 0 : usual(part) * (cost(part, part.toll, danger(part, { bandits, year })) / cost(part, 1, part.lost)) ** -COMPARES]));
-    const [all, wants] = [sum(parts, usual), sum(parts, (part) => wish.get(part))];
-    const go = (wants / all) ** STAYS_AT_HOME;
-    for (const part of parts) {
-      const share = usual(part) && wants ? go * all * wish.get(part) / wants / usual(part) * (1 - part.closed) : 0;
-      carts.set(part, { grain: part.grain * share * arrives, other: part.other * share * (0.6 + 0.4 * arrives) });
+    // The caravans first choose a road, and then the knights who go with them.
+    const ways = Object.values(Object.groupBy(parts, ({ id, one }) => one ?? id)).map((same) => {
+      const open = same.filter((part) => usual(part) && !isBroken(part, year)), all = open.flatMap(hired), wishes = sum(all, ({ wish }) => wish);
+      const toll = wishes ? sum(all, (one) => one.wish * one.toll) / wishes : 1;
+      return { all, wishes, wish: sum(open, (part) => usual(part) * (cost(part, toll, danger(part, { bandits, year })) / cost(part, 1, part.lost)) ** -COMPARES) };
+    });
+    const [all, wants] = [sum(parts, usual), sum(ways, ({ wish }) => wish)];
+    const go = wants ? (wants / all) ** STAYS_AT_HOME : 0;
+    for (const part of parts) carts.set(part, { grain: 0, other: 0, by: {} });
+    for (const way of ways) for (const { part, name, wish } of way.all) {
+      const share = go * all * way.wish / wants * wish / way.wishes / usual(part) * (1 - part.closed);
+      const here = carts.get(part);
+      here.grain += part.grain * share * arrives;
+      here.other += part.other * share * (0.6 + 0.4 * arrives);
+      if (name) here.by[name] = share;
     }
   }
   return carts;
 }
 
-// What each part brings in a year, when it is guarded from one end to the other.
-export function tolls(roads, about) {
-  const carts = traffic(roads, about);
-  const gives = new Map([...carts].map(([part, { grain, other }]) => [part.id, part.toll * (grain * part.grainToll + other * part.otherToll)]));
-  for (const { id, house } of roads) if (house) gives.set(id, HOUSE_TAKES * sum(house, (part) => gives.get(part) ?? 0));
+const taken = (part, name) => `${part.id}, ${name}`;
+// What each part brings in a year, and what each order takes there. A caravan pays only the order that it hired.
+export function tolls(roads, about = {}) {
+  const gives = new Map(), { arrives = 1 } = about;
+  for (const [part, { by }] of traffic(roads, about)) {
+    const full = part.grain * arrives * part.grainToll + part.other * (0.6 + 0.4 * arrives) * part.otherToll;
+    for (const [name, share] of Object.entries(by)) gives.set(taken(part, name), share * full * asks(part, name));
+    gives.set(part.id, sum(Object.entries(by), ([name]) => gives.get(taken(part, name))));
+  }
+  for (const part of roads) if (part.house) {
+    gives.set(part.id, HOUSE_TAKES * sum(part.house, (id) => gives.get(id) ?? 0));
+    for (const [name, share] of Object.entries(part.holds)) gives.set(taken(part, name), gives.get(part.id) * share);
+  }
   return gives;
 }
 
-export const tollsOf = (roads, gives, order) => sum(roads.filter(({ holds }) => holds[order]), ({ id, holds }) => gives.get(id) * holds[order]);
+export const tollsOf = (roads, gives, order) => sum(roads.filter(({ holds }) => holds[order]), (part) => gives.get(taken(part, order)) ?? 0);
 
 // Letters, duels, festivals and bribes bring the rest of the money. Fewer knights bring less of it.
 // Belisond keeps only a part of its tolls, because its bridges cost much.
 export function money(order, roads, gives) {
   const income = tollsOf(roads, gives, order.name) * order.keeps + order.gifts * (0.5 + 0.5 * order.knights / order.first) + sum(order.towns, ({ dues }) => dues);
   return { income, cost: order.knights * order.pays + order.foot * FOOT_COSTS };
+}
+
+// Which way the toll of an order brings more on a road: above 0 when a higher one does, and below 0 when a lower one does.
+// The order looks at all its roads, because a caravan that leaves one of them can come to another one.
+const A_BIT = 0.05;
+// Where one order holds both arms of a road, it asks the same on both.
+export const together = (roads, part, name) => (part.one ? roads.filter(({ one, holds }) => one === part.one && holds[name]) : [part]);
+export function betterToll(roads, part, name, about) {
+  const now = part.tolls[name] ?? 1, both = together(roads, part, name);
+  const set = (toll) => both.forEach((one) => { one.tolls[name] = toll; });
+  const brings = (toll) => {
+    set(toll);
+    const carts = traffic(roads, about), gives = tolls(roads, about);
+    return tollsOf(roads, gives, name) - KNIGHTS_COST * sum([...carts], ([one, { by }]) => (by[name] ?? 0) * usual(one));
+  };
+  const [more, less] = [brings(now * (1 + A_BIT)), brings(now / (1 + A_BIT))];
+  set(now);
+  const gives = tolls(roads, about), here = sum(both, (one) => gives.get(taken(one, name)) ?? 0);
+  return here ? Math.tanh((more - less) / (2 * A_BIT * here)) : 0;
 }

@@ -1,39 +1,39 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
-Rancasson,Donselva,Luscet,Seccaca,Tessalorn and Ambrast,260,60,140,3,4,20
+Rancasson,Donselva,Luscet,Crovi and Seccaca,Ambrast,860,740,370,3,4,22
 Rancasson,Donselva,Foscar,Mesalce and Dalun,,0,1400,700,0,0,10
-Nova Shon,Montrem,Benarve,Crovi and Seccaca,Tessalorn and Ambrast,1200,1200,630,4,5,22
-Nova Shon,Montrem,Salpian,,Tessalorn and Ambrast,0,70,40,4,5,22
+Nova Shon,Montrem,Benarve,Crovi and Seccaca,Tessalorn,930,820,400,4,5,22
+Nova Shon,Montrem,Salpian,,Tessalorn,0,90,40,4,5,22
 Nova Shon,Montrem,Foscar,Mesalce and Dalun,,1100,1700,700,0,0,8
-Secorshon,Torlamp,Benarve,Salpian,Belisond,7300,8200,2700,5,6,20
+Secorshon,Torlamp,Benarve,Salpian,Belisond,7700,8800,2700,5.5,6.5,20
 Secorshon,Torlamp,Foscar,Mesalce and Dalun,,3400,5000,2400,0,0,8
 Secorshon,Foscar,Selmarc,Rialta and Malfan,,2100,4200,2700,0,0,8
-Ladrashon,Salpian,Falsariva,,Luctarond,3400,3700,1200,4,5,12
-Pashon Shon,Falsariva,Campouvre,Rocaud,Luctarond,1500,1800,820,4,5,23
+Ladrashon,Salpian,Falsariva,,Luctarond,3200,3500,1200,4.5,6,12
+Pashon Shon,Falsariva,Campouvre,Rocaud,Luctarond,1400,1700,820,5,6,23
 Pashon Shon,Falsariva,Foscar,Poteod,,3500,3900,1900,0,0,8
-Sarshon,Dobeve,Campouvre,Cambarca,Galbrond,1100,1400,1100,4,5,22
+Sarshon,Dobeve,Campouvre,Cambarca,Galbrond,1100,1400,1100,4.5,6,22
 Sarshon,Dobeve,Foscar,Poteod,,700,1400,1500,0,0,8
-Ducashon,Trepass,Catrovie,,Severast,5500,6800,3500,5,6,20
-Ducashon,Nocant,Catrovie,,Severast,3800,5000,2300,5,6,20
+Ducashon,Trepass,Catrovie,,Severast,5400,6800,3500,5.5,7,20
+Ducashon,Nocant,Catrovie,,Severast,3700,5000,2300,5.5,7,20
 Ducashon,Trepass,Valmor,,,5200,6000,3000,0,0,8
 Ducashon,Nocant,Valmor,,,3200,4100,2400,0,0,8
 Ducashon,Valmor,Tendelo,Picavo,,7000,8500,4900,0,0,8
-Vasolson,Passavent,Catrovie,,Quintavorn,260,540,640,2,3,8
+Vasolson,Passavent,Catrovie,,Quintavorn,230,470,640,2.5,4,8
 Vasolson,Passavent,Narmay,Nocant and Valmor and Ferrun and Bonripos,,280,1900,2600,0,0,8
 Vasolson,Narmay,Ovarim,,,0,390,470,0,0,40
-Salcassen,Soffisal,Catrovie,,Nagarast,0,220,330,2,2,60
-Salcassen,Soffisal,Mufoce,,Nagarast,0,40,30,2,2,60
-,Falsariva,Mescor,,Luctarond,650,1100,400,4,5,25
-,Torlamp,Mescor,,Luctarond,210,360,140,4,5,25
-,Rocaud,Mescor,,Luctarond,80,140,70,4,5,25
-,Dobeve,Rocaud,,Galbrond,130,220,100,4,5,25
-,Trepass,Coror,,Severast,270,450,180,4,5,25
-,Cambarca,Coror,,Severast,120,200,90,4,5,25
-Orshon,Vannot,Lacaten,Colsass and Buegiaro,Luctarond,13200,15100,4400,6,7,10
+Salcassen,Soffisal,Catrovie,,Nagarast,0,200,330,3.5,3.5,60
+Salcassen,Soffisal,Mufoce,,Nagarast,0,40,30,3.5,3.5,60
+,Falsariva,Mescor,,Luctarond,560,950,400,5,6.5,25
+,Torlamp,Mescor,,Luctarond,180,310,140,5,6.5,25
+,Rocaud,Mescor,,Luctarond,70,120,70,5,6.5,25
+,Dobeve,Rocaud,,Galbrond,130,220,100,4.5,6,25
+,Trepass,Coror,,Severast,220,360,180,5.5,6.5,25
+,Cambarca,Coror,,Severast,100,160,90,5.5,6.5,25
+Orshon,Vannot,Lacaten,Colsass and Buegiaro,Luctarond,12400,14300,4400,7,8.5,10
 Orshon,Lacaten,Coflens,Vorbort,,10500,10900,3600,0,0,8
 Orshon,Coflens,Narmay,,,5600,5500,3300,0,0,8
-Zengalz,Bandur,Casmi,Dendiqui and Teferm,Tessalorn,3500,5900,2700,4,5,13
-Zengalz,Dendiqui,Mondorm,,Tessalorn,140,520,410,3,3,8
-Brascalon,Zommar,Picendre,Zafred and Ameza,Galbrond,700,5600,3700,3,3,16
+Zengalz,Bandur,Casmi,Dendiqui and Teferm,Tessalorn,4500,7600,2700,4,5.5,13
+Zengalz,Dendiqui,Mondorm,,Tessalorn,160,590,410,3.5,3.5,8
+Brascalon,Zommar,Picendre,Zafred and Ameza,Galbrond,570,4600,3700,4.5,4.5,16
 Brascalon,Caldrun,Coflens,,,3500,4400,1800,0,0,8
 Brascalon,Coflens,Picendre,,,700,4700,3200,0,0,10
 Grancausse,Benarve,Vauquet,Maigel,,2100,3300,2000,0,0,10
