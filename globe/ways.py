@@ -135,7 +135,8 @@ class Land:
         o=roadspace[np.linalg.norm(roadspace-c.xyz([v])[0],axis=1)<FAR+10]
         def search(*sets):
             goals=[q for s in sets for q in s.near(v,FAR)]
-            return self.way([list(v),[v[0]+.02,v[1]]],others=o,reach=75,goals=goals) if goals else None
+            r=self.way([list(v),[v[0]+.02,v[1]]],others=o,reach=75,goals=goals) if goals else None
+            return r if r and r[1]<WALL else None          # nobody walks over open water
         A=search(towns,townward) if near else search(towns,inns,paths)
         B=search(towns,inns,paths,roads)
         if A is None or B is None:return (A or B or (None,))[0]

@@ -93,7 +93,7 @@ One small path goes over the ridges from [Maigel](varagne.md#maigel) to the town
 
 Another small path goes from [Vannot](neresol.md#vannot) along a river and from village to village to [Zafred](galbrond.md#zafred). The way by the large roads is as long, but this one has fewer people.
 
-Footpaths join the villages with the nearest inn. No village stands on a large road, because bandits use the road too.
+Footpaths join the villages with their town, with each other and with the road. No village stands on a large road, because bandits use the road too.
 
 ## Good advice
 
