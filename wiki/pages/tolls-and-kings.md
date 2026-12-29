@@ -21,7 +21,7 @@ The beasts came less and less. The towers and the shelters along the lines of wa
 
 From now on, danger was worth money. Where a road was busy and still dangerous, an order became rich. Where the danger was gone, an order had nothing to sell. The orders with busy roads grew, and weak ones died or joined.
 
-**Still there today:** Villages do not stand on the road, because bandits use the road too. They stand farther away, near their fields, their water or their wood, and footpaths join them to the nearest inn.
+**Still there today:** Villages do not stand on the road, because bandits use the road too. They stand farther away, near their fields, their water or their wood, and footpaths join them to their town, their neighbours or the road.
 
 ## Valmorast breaks in two
 

@@ -250,6 +250,13 @@ Version 52 (2026-12-29): the villages and camps stand on the globe again. Run `p
 - Footpaths are not placed yet, so `check.py villages` reports that no path comes to most villages.
 - Run `node build/lords.mjs` after it.
 
+Version 53 (2026-12-29): the footpaths come back. Run `python3 v53.py` once in `build/`, on the files of version 52. It takes about half an hour. `Land.footpath` in `ways.py` holds the rule, and Nico accepted it on a test region:
+
+- A village within 30 km of a town goes to the town, or to a path that leads there. Farther out, it also goes to an inn or to any path. It takes the cart road when that is much easier.
+- A river costs a walker much more than a cart, and is cheap only where a cart road crosses it. The path with fewer rivers wins.
+- A path ends where it meets another path, so no two go side by side. Where it goes along a cart road, the road is the path.
+- The villages near a town get their path first. The paths of the Sorenai stay as they are. Camps and outposts get no new path.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
