@@ -20,6 +20,8 @@ At the end of the hot afternoon, everybody lies down in the shade. In the evenin
 
 ## Through the crevices
 
+You hire the knights of one order at the start, and they walk with you to the other side. You pay only them. Each order has its own price, so ask at more than one gate.
+
 | Road | Way | What to expect |
 | --- | --- | --- |
 | Rancasson | [Donselva](ambrast.md#donselva) to [Luscet](varagne.md#luscet) | Dark and wet. A knight with a lantern. Nova Shon joins it on the way |

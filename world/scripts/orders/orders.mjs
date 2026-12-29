@@ -18,7 +18,7 @@ import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { bearersOf, councilActs, endings, falseKnights, leaderOf, marchOf, plots, startOf, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
-import { emptyPart, firstRoads, isBroken, money, tolls, tollsOf, traffic } from './tolls.mjs';
+import { betterToll, emptyPart, firstRoads, isBroken, money, together, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
 import { rule } from '../war/war.mjs';
 import { firstOrderState, orderStates } from './state.mjs';
@@ -116,12 +116,15 @@ function move(part, from, to) {
   const share = part.house ? 1 : Math.min(SLICE, from ? part.holds[from] : emptyPart(part));
   if (from) part.holds[from] -= share;
   if (from && part.holds[from] < 0.05) delete part.holds[from];
+  // A new order on a road asks what the others ask there.
+  if (!part.holds[to]) part.tolls[to] = from ? part.tolls[from] ?? 1 : 1;
   part.holds[to] = (part.holds[to] ?? 0) + share;
 }
 const about = (part) => ({ road: part.name ?? part.road, house: Boolean(part.house), from: part.from, to: part.to });
 
 // A small fight at a guard house, or two knights decide. The orders do not call it a war.
-const BY_DUEL = 0.4, SMALL = 0.25, EMPTY = 0.1;
+// Two knights are enough, unless the two orders hate each other. Then nobody trusts the end of a duel.
+const TOO_MUCH_HATE = 14, SMALL = 0.25, EMPTY = 0.1;
 // A road is worth a fight when one guard house brings such a part of what the order pays, and when the order does not hold most of it.
 const IS_WORTH_IT = 0.03, MOST_OF_IT = 0.7;
 // Rule: orders 3.
@@ -145,7 +148,7 @@ function takeRoad(food, order, gives, luck) {
     return { ...event, won: true, empty: true };
   }
   feel(food, order.name, holds, 1);
-  if (luck.happens(BY_DUEL)) {
+  if (luck.happens(less(quarrel(food, order.name, holds), TOO_MUCH_HATE))) {
     const [one, two] = [order.name, holds].map((name) => luck.pick(bearersOf(food, name)));
     const won = duel({ ...one, name: 'one' }, { ...two, name: 'two' }, luck).winner === 'one';
     learn(one, two);
@@ -241,7 +244,7 @@ function newWay(food, order, gives, luck) {
   if (!rival || !luck.happens(near(rival))) return null;
   order.coins -= Math.min(order.coins, NEW_WAY_COSTS);
   if (luck.happens(WAY_FAILS)) return { what: 'a new way', land: order.name, from: seat, to: rival.to, fails: true };
-  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
+  const part = { ...rival, id: `${name} ${year}`, name, from: seat, holds: { [order.name]: 1 }, tolls: {}, one: undefined, grain: rival.grain * 0.4, other: rival.other * 0.4, toll: 1, robbedUntil: 0, brokenUntil: 0, closed: 0 };
   for (const what of ['grain', 'other']) rival[what] *= 0.6;
   // Who has a way of its own, hopes again, and does not ask to be taken in.
   order.asks = null;
@@ -345,6 +348,30 @@ function collects(food, luck, tell) {
   }
 }
 
+// Each year an order changes its tolls a little, toward the ones that bring the most coins. A clever leader sees the way better, and an ambitious or poor one goes faster.
+const EACH_YEAR = 0.12, WRONG = 0.06, OF_USE = 5, PEOPLE_TALK = 0.25;
+// Rule: orders 28.
+function newTolls(food, luck, tell) {
+  const { roads, orders, year } = food;
+  if (orders.league) return;
+  const about = { arrives: food.arrives, bandits: food.bandits['the crevices'] / food.firstBandits['the crevices'], year };
+  const next = [];
+  for (const part of roads) if (!part.house && !part.king && !isBroken(part, year)) for (const name of Object.keys(part.holds)) {
+    const leader = leaderOf(food, name);
+    if (!isAlive(leader) || together(roads, part, name)[0] !== part) continue;
+    const sees = more(leader.cleverness, OF_USE), wants = more(leader.ambition, OF_USE) + (orders.all[name].poor ? 0.5 : 0);
+    next.push([part, name, leader, Math.exp(EACH_YEAR * (0.5 + wants) * 2 * sees * betterToll(roads, part, name, about) + WRONG * (1 - sees) * luck.near(-1, 1))]);
+  }
+  for (const [part, name, leader, change] of next) {
+    const toll = (part.tolls[name] ?? 1) * change;
+    for (const one of together(roads, part, name)) one.tolls[name] = toll;
+    const told = (part.told ??= {})[name] ?? 1;
+    if (Math.abs(Math.log(part.tolls[name] / told)) < PEOPLE_TALK) continue;
+    part.told[name] = part.tolls[name];
+    tell({ what: 'a new toll', land: name, who: leader.id, up: part.tolls[name] > told, road: part.name ?? part.road, from: part.from, to: part.to });
+  }
+}
+
 const FIRST_CALM = 7, NO_WAR_BEFORE = 12;
 // What a leader calls much money: so many times of what the order pays in a year.
 const MUCH_MONEY = 1.5, FEW_KNIGHTS = 0.65;
@@ -361,7 +388,6 @@ function acts(food, order, gives, luck, tell) {
   if (!luck.happens(order.poor ? empty * (0.03 + 0.012 * ambition) : 0.1 * wantsMore(leader) * (order.foot ? 2 : 1))) return;
   const calm = food.year < FIRST_CALM;
   const wishes = [
-    [order.poor ? 2 * less(order.first / order.knights, 1.5, 8) : 0, () => { const up = luck.happens(less(cleverness, 4.5, 8)); for (const part of food.roads) if (holderOf(part) === order.name && !part.house) part.toll = Math.min(2, Math.max(0.6, part.toll * (up ? 1.25 : 0.85))); return { what: 'a new toll', land: order.name, who: leader.id, up }; }],
     [calm ? 0 : courage / (order.poor ? 1 : 2), () => takeRoad(food, order, gives, luck)],
     [calm ? 0 : ambition / (food.orders.rulesATown ? 5 : 7) * (order.foot ? 3 : 1), () => takeTown(food, order, luck)],
     [order.poor || calm ? 0 : ambition * more(order.coins / order.cost, 1, 8) * more(order.foot, INFANTRY, 8), () => takeTown(food, order, luck, true)],
@@ -446,6 +472,7 @@ export function ordersYear(food, luck, tell, events = []) {
   plots(food, own('plots'), tell);
   heldTowns(food, own('towns'), tell);
   closedRoads(food, own('roads'), tell);
+  newTolls(food, own('new tolls'), tell);
   for (const order of Object.values(food.orders.all)) if (food.orders.all[order.name]) acts(food, order, gives, own(order.name), tell);
   collects(food, own('stones'), tell);
   endings(food, own('endings'), tell);

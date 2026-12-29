@@ -44,7 +44,7 @@ aliases: ["The roads"]
 
 A trade road goes in stages of up to about 3,500 km, and the orders guard only the dangerous part between two markets. Each order has parts of several roads. It wins and loses them, and two orders can stand on the same road. These are the parts that they guard today.
 
-**One road in the north.** Rancasson and Nova Shon meet inside the crevices, at 50.9° W, 27.9° N, 360 km from Donselva and 380 km from Montrem. From there they are one road to Crovi and [Seccaca](names-of-new-places.md), 1,510 km. After 590 km of it, at 61.6° W, 27.7° N, an arm of Nova Shon turns south to Salpian. [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md) guard all of this together, and each one gets half of the toll.
+**One road in the north.** Rancasson and Nova Shon meet inside the crevices, at 50.9° W, 27.9° N, 360 km from Donselva and 380 km from Montrem. From there they are one road to Crovi and [Seccaca](names-of-new-places.md), 1,510 km. After 590 km of it, at 61.6° W, 27.7° N, an arm of Nova Shon turns south to Salpian. [Ambrast](ambrast.md) and [Tessalorn](tessalorn.md) both guard all of this. A caravan from Donselva or Luscet most often hires Ambrast, and one from Montrem or Benarve hires Tessalorn. It can also take the cheaper one.
 
 **Roads through the crevices without a name.** An order guards each of them, as it guards its other roads. They have no inns and no outposts yet, so a caravan must carry all its food.
 
@@ -56,6 +56,13 @@ A trade road goes in stages of up to about 3,500 km, and the orders guard only t
 | [Dobeve](dobeve.md) to Rocaud | 970 km | [Galbrond](galbrond.md) | It is 230 km shorter than the way by Sarshon and Pashon Shon |
 | [Trepass](trepass.md) to the town Coror | 1,550 km | [Severast](severast.md) | It goes through the middle, between Sarshon and Ducashon, where no road was |
 | [Cambarca](cambarca.md) to Coror | 1,250 km | Severast | It meets the road from Trepass after 280 km |
+
+**Who gets the toll.** A caravan hires the knights of one order where it starts. They walk with it to the other side, and it pays only them. So the orders want more [guard houses](special-buildings.md) and more of each road:
+
+- Each order sets its own toll. With a low toll, more caravans come. With a high one, each caravan pays more.
+- Two orders on one road take caravans from each other, so both ask less. An order that has a road for itself asks more.
+- A clever leader knows better which toll brings the most coins, and an ambitious one wants it sooner. [Severast](severast.md) and Luctarond ask much, and Tessalorn asks little.
+- Most often, two knights fight a duel for a guard house. Only orders that hate each other send more people.
 
 **The contested guard house.** Sarshon and Pashon Shon meet at the west edge of the crevices, 61.9° W, 4.4° S. From there they are one road to Campouvre, 1,550 km. A guard house stands at the meeting, and its guards take the toll of both roads. So [Luctarond](luctarond.md) and [Galbrond](galbrond.md) both want it. Luctarond holds it today.
 

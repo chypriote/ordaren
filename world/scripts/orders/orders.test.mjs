@@ -16,7 +16,7 @@ import { side } from './knights.mjs';
 import { endings, plots, seconds } from './splits.mjs';
 import { famous, orderStates } from './state.mjs';
 import { secretsYear } from './secrets.mjs';
-import { danger, emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
+import { asks, betterToll, danger, emptyPart, firstRoads, money, tolls, tollsOf, traffic } from './tolls.mjs';
 import { firstState, today } from '../towns/state.mjs';
 import { army } from '../war/army.mjs';
 import { alone, centuries, day, many, once, rulers, yearWith } from '../shared/runs.mjs';
@@ -44,6 +44,35 @@ test('orders 1: caravans leave a dear or a dangerous road, and take another one'
     const [less, more] = carts(change);
     assert.ok(less < usual[0] * 0.8 && more > usual[1], JSON.stringify(change));
   }
+});
+
+// Each order looks for its best toll for 40 years, and nothing else happens.
+const settled = once((who) => {
+  const roads = firstRoads();
+  for (const part of roads) if (part.road === 'Ducashon' || who.all && !part.house && part.group === 'crevices') part.holds = { ...who.holds };
+  for (let year = 0; year < 40; year++) for (const part of roads) if (!part.house) for (const name of Object.keys(part.holds)) part.tolls[name] = (part.tolls[name] ?? 1) * Math.exp(0.15 * betterToll(roads, part, name));
+  return { roads, ducashon: roads.find(({ road }) => road === 'Ducashon') };
+});
+
+test('orders 1: a caravan pays only the order that it hired, and more caravans hire the cheaper one', () => {
+  const roads = firstRoads(), part = roads.find(({ road }) => road === 'Ducashon');
+  Object.assign(part, { holds: { Severast: 0.5, Belisond: 0.5 }, tolls: { Belisond: 0.7 } });
+  const { by } = traffic(roads).get(part), gives = tolls(roads);
+  assert.ok(by.Belisond > 1.5 * by.Severast);
+  const paid = ['Severast', 'Belisond'].map((name) => gives.get(`${part.id}, ${name}`));
+  assert.ok(Math.abs(paid[0] + paid[1] - gives.get(part.id)) < 1 && paid.every((coins) => coins > 0));
+  assert.ok(tollsOf(roads, gives, 'Belisond') > paid[1]);
+});
+
+test('orders 28: two orders on one road ask less than one, and an order with all the crevices asks the most', () => {
+  const [two, one, all] = [{ holds: { Severast: 0.6, Luctarond: 0.4 } }, { holds: { Severast: 1 } }, { holds: { Severast: 1 }, all: true }].map((who) => asks(settled(who).ducashon, 'Severast'));
+  assert.ok(two < 0.9 * one && one < 0.7 * all, [two, one, all].join(' '));
+});
+
+test('orders 28: over a hundred years, the tolls move, but no order works for nothing', () => {
+  const every = centuries().flatMap(({ states }) => states.flatMap(({ roads }) => roads.filter(({ house }) => !house).flatMap(({ tolls: ask }) => Object.values(ask))));
+  assert.ok(every.some((toll) => toll > 1.1) && every.some((toll) => toll < 0.9));
+  assert.ok(every.every((toll) => toll > 0.2 && toll < 30), `${Math.min(...every)} ${Math.max(...every)}`);
 });
 
 test('orders 3: for a hundred years, no toll is taken two times, and each order has a leader and living swords', () => {
