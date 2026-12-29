@@ -74,9 +74,9 @@ const afterBrokenPromise = (duel, ...sides) => sides.map((side) => (duel?.loser 
 const towns = firstDay('places');
 
 // How long the taken town obeys. After 100 years, nobody remembers another ruler.
-export function rule(aim, km, luck) {
+export function rule(aim, km, luck, now = {}) {
   const people = +towns.find(({ place }) => place === aim.town).people;
-  let held = { km, people, guard: Math.round(people * 0.03), loyalty: Math.min(4, defence(aim.town).loyalty), years: 0, byForce: true, wanted: protectorOf(aim.town) ? 6 : 2 };
+  let held = { km, people, guard: Math.round(people * 0.03), loyalty: Math.min(4, defence(aim.town, now).loyalty), years: 0, byForce: true, wanted: protectorOf(aim.town, now) ? 6 : 2 };
   while (held.years < YEARS) {
     held = year(held, luck);
     if (held.event !== 'obeys') return held;

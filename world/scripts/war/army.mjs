@@ -99,9 +99,11 @@ export function join(name, armies) {
   };
 }
 
-// The order that holds a place or an outpost, or the lord who promised to protect it.
+// The order that holds a place or an outpost, or the lord who protects it.
 const protectors = {};
-export const protectorOf = (place) => (place in protectors ? protectors[place] : protectors[place] = readProtector(place));
+const atFirst = (place) => (place in protectors ? protectors[place] : protectors[place] = readProtector(place));
+// "now" gives the protector in a later year, because protection can end or start.
+export const protectorOf = (place, now = {}) => (now[place] && 'protector' in now[place] ? now[place].protector : atFirst(place));
 function readProtector(place) {
   const lord = people.find(({ promised }) => promised.split('; ').some((promise) => promise.startsWith('To protect ') && promise.includes(place)));
   const post = PLACE[place]?.t === 'post' && people.find(({ lives_in, sword }) => lives_in === place && sword);
@@ -111,7 +113,7 @@ function readProtector(place) {
 // Everybody who stands behind the walls of a place: its own people, and the ones who come to help.
 // Rule: war 4.
 export function defence(place, now = {}) {
-  const protector = protectorOf(place);
+  const protector = protectorOf(place, now);
   if (!protector) return army(place, 0, now);
   if (seatOf(protector) === place) return army(protector, 0, now);
   return join(place, [army(place, 0, now), army(protector, distance(protector, place), now)]);

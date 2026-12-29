@@ -47,12 +47,12 @@ export function rate(aim) {
 // Rules: war 3, war 4.
 export function targets(who, holds = [], now = {}) {
   const seat = seatOf(who);
-  const homes = [seat, ...holds, ...towns.filter((town) => protectorOf(town) === who)];
+  const homes = [seat, ...holds, ...towns.filter((town) => protectorOf(town, now) === who)];
   const forTowns = towns.filter((town) => !homes.includes(town)).map((town) => {
     const { km, through } = homes.map((home) => way(home, town)).reduce((best, one) => (one.km < best.km ? one : best));
     const comes = arrives(who, town, km, holds, now);
     const ratio = compare(comes, defence(town, now));
-    const hate = Math.max(grudge(who, town), grudge(who, protectorOf(town)));
+    const hate = Math.max(grudge(who, town), grudge(who, protectorOf(town, now)));
     const onTheWay = through.filter((place) => towns.includes(place) && !homes.includes(place));
     return rate({ town, km, ratio, hate, onTheWay });
   });

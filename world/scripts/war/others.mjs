@@ -1,5 +1,5 @@
 // Decides what the other towns do while two of them fight: who comes to help one side, and who takes a town whose fighters are away.
-import { arrives, part, protectorOf, pullers } from './army.mjs';
+import { arrives, part, pullers } from './army.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { fightFor, friendship, quarrel } from '../food/hunger.mjs';
 import { keepsWord } from './pacts.mjs';
@@ -11,7 +11,7 @@ const HELPS = 2000, NEAR = 1500;
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 // Who can send an army at all. The protector of a town already stands behind its walls, and does not take it.
 const free = (food, lands, fighting) => lands.filter((one) => one.ruler?.id && !one.hungry && !one.holder && food.year >= one.tired
-  && !fighting.some((name) => name === one.name || protectorOf(name) === one.name || lands.find((land) => land.name === name)?.ruler === one.ruler));
+  && !fighting.some((name) => name === one.name || lands.find((land) => land.name === name)?.protector === one.name || lands.find((land) => land.name === name)?.ruler === one.ruler));
 
 // An old quarrel with one of the two brings help to the other one, and so does a friendship. A brave ruler goes against an enemy, and a loyal one goes for a friend.
 const HATES = 4, LIKES = 1.5, CLEARLY = 2, AGAINST_AN_ENEMY = 0.036, FOR_A_FRIEND = 0.055, SENDS = 0.6;

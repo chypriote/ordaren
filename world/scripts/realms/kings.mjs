@@ -165,7 +165,7 @@ function goes(food, realm, luck, tell, planned) {
   if (plan && end.won && land) { home.store += TAKES * land.store; land.store *= 1 - TAKES; }
   // A town that obeys for bread sees no army. The defenders walk only when there is a fight.
   const names = (list = []) => list.map(({ name }) => name);
-  const protector = protectorOf(aim.town);
+  const protector = protectorOf(aim.town, today(food));
   const guards = !protector || protector === lord || seatOf(protector) === aim.town ? [] : (food.orders.all[protector] ? marchOf(food, aim.town, protector) : march(aim.town, protector));
   const owner = food.kings[before] ? [before, ...heldBy(food, before)].filter((town) => town !== aim.town) : [];
   const armies = end.how === 'bread' ? undefined : [...march(aim.town, lord, ...holds, ...names(helps[lord])), ...(byForce ? [...guards, ...march(aim.town, ...owner, ...names(helps[aim.town]))] : [])];

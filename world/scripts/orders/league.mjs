@@ -130,7 +130,7 @@ function invades(food, luck, tell) {
   const { league } = orders;
   const seats = league.members.map((name) => seatOfOrder(food, name));
   const held = [...league.towns.map(({ town }) => town), ...Object.values(orders.all).flatMap((one) => [...one.posts, ...one.towns.map(({ town }) => town)])];
-  const aims = lands.map(({ name }) => name).filter((town) => towns.includes(town) && inReach(town) && !held.includes(town) && !protectorOf(town)).map((town) => {
+  const aims = lands.map(({ name }) => name).filter((town) => towns.includes(town) && inReach(town) && !held.includes(town) && !protectorOf(town, today(food))).map((town) => {
     const far = Math.min(...seats.map((seat) => km(seat, town)));
     const near = less(far, FAR, 8);
     if (near < 0.01) return null;

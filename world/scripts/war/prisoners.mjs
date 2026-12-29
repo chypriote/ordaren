@@ -29,14 +29,17 @@ export function fought(food, one, two) {
   food.fought[pair(one, two)] = { since: war && food.year - war.last <= PEACE ? war.since : food.year, last: food.year };
 }
 
+// The coins of one town. "coins" of a land counts what it paid to a protector, or got from the towns that it protects.
+export const coinsOf = ({ name, people, atFirst, coins = 0 }) => Math.max(0, (towns[name]?.coins ?? 0) * people / atFirst + coins);
 // The coins of a town and of all towns that obey it. Fewer people pay less, and hungry people pay for bread first.
 const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === town || holder === town)
-  .reduce((all, { name, people, atFirst, hungry }) => all + (towns[name]?.coins ?? 0) * people / atFirst * (hungry ? HUNGRY : 1), 0);
+  .reduce((all, land) => all + coinsOf(land) * (land.hungry ? HUNGRY : 1), 0);
 
 // How much a town needs money, from 0 to 1: it has few coins for many fighters, or it is hungry.
 export function poverty(food, town) {
-  const { coins = 0, fighters = 1 } = towns[town] ?? {};
-  const hungry = food.lands.find(({ name }) => name === town)?.hungry;
+  const { coins: first = 0, fighters = 1 } = towns[town] ?? {};
+  const land = food.lands.find(({ name }) => name === town);
+  const coins = Math.max(0, first + (land?.coins ?? 0)), hungry = land?.hungry;
   return 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0);
 }
 

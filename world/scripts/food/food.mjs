@@ -36,6 +36,8 @@ import { firstFree, freeEat, freeYear } from '../villages/free.mjs';
 import { judgements } from '../towns/judge.mjs';
 import { despair, firstState, stateYear } from '../towns/state.mjs';
 import { deedsYear } from '../people/deeds.mjs';
+import { protectionYear } from '../protection/protection.mjs';
+import { protectorOf } from '../war/army.mjs';
 import { numbered } from '../shared/causes.mjs';
 
 const FIRST_YEAR = 1041;
@@ -106,7 +108,7 @@ function firstLands() {
   return [...mere, ...west, crevices].map((land) => ({
     ...land, atFirst: land.people, work: 1, full: land.store * 1.05 + land.people * EATS * 0.03,
     hungry: 0, tired: 0, ...(land.sells ? { forSale: 0 } : {}),
-    ...(land.name === 'the crevices' ? {} : { ruler: COUNCIL, ...firstState(land.name) }),
+    ...(land.name === 'the crevices' ? {} : { ruler: COUNCIL, ...firstState(land.name), protector: protectorOf(land.name) ?? null }),
   }));
 }
 
@@ -331,6 +333,7 @@ export function harvest(before, seed, wars = before.wars) {
     fights(attack && { ...attack, ally: war.ally, price: war.price, villages: war.price ? 0 : attack.villages });
   }
   for (const attack of afterWars(food, lands, events, own('after the wars'), tellFolk)) fights(attack);
+  if (half === 2) for (const attack of protectionYear(food, lands, own('protection'), tellFolk)) fights(attack);
   crowdsYear(food, lands, events, own('crowds'), tellFolk, tell);
   landYear(food, lands, events, own('land'), tellFolk, mood);
   if (half === 1) council(food, lands, own('councils'), tellFolk);
