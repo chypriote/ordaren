@@ -15,19 +15,25 @@ These founding events and their town assignments are proposals. They use the dat
 
 The first families followed rivers across old lava. Dark soil beside the water gave them fields, while harder ground beyond stayed open. (proposal)
 
-Abera; Bedrot; Bider; Biedrame; Bienabar; Bodon; Borbert; Brabru; Bradarsi; Bradordo; Dabra; Deldagal; Dervegia; Febrat; Fermoara; Fugle; Gabramo; Gabrima; Gadolfi; Gifal; Giroda; Gobbaga; Gomalc; Gorba; Gordadag; Gordest; Goros; Guadolar; Gusor; Liunione; Maddobi; Madrot; Margisor; Melis; Mezouz; Novono; Nudabe; Ordoi; Orgobo; Ribros; Rizoba; Scurbon; Uniquet; Vaggave; Verdebi; Zelvo; Zezemin; Zonodo; [Bandur](bandur.md); [Zommar](zommar.md); [Galzot](galzot.md); [Brabas](brabas.md).
+Abera; Bedrot; Bider; Biedrame; Bienabar; Bodon; Borbert; Brabru; Bradarsi; Bradordo; Dabra; Deldagal; Dervegia; Febrat; Fermoara; Fugle; Gabramo; Gabrima; Gadolfi; Gifal; Giroda; Gobbaga; Gomalc; Gorba; Gordadag; Gordest; Goros; Guadolar; Gusor; Liunione; Maddobi; Madrot; Margisor; Melis; Mezouz; Novono; Nudabe; Ordoi; Orgobo; Ribros; Rizoba; Scurbon; Uniquet; Vaggave; Verdebi; Zelvo; Zezemin; Zonodo; [Zommar](zommar.md); [Galzot](galzot.md); [Brabas](brabas.md).
 
 ## 20,000 years ago: Small southern tributaries
 
 A few small river valleys held enough water for a settlement but little room for fields. Families kept close to the stream and shared workable soil. (proposal)
 
-Dobbiofi; Dorga; [Fongiar](fongiar.md); [Vannot](vannot.md).
+Dobbiofi; Dorga; [Fongiar](fongiar.md).
+
+## 20,000 years ago: Wells before the young lava
+
+Wells gave water in dry ground, so families could stay where no river runs. (proposal)
+
+[Vannot](vannot.md).
 
 ## 20,000 years ago: Northern river valleys
 
 Families moved past the volcanoes and settled along northern rivers. Water joined separate patches of dark soil into a route between fields. (proposal)
 
-Aldore; Anazor; Anlunga; Babrat; Benores; Besor; Bienan; Bienvado; Bizan; Bobal; Bofalm; Bogero; Boggama; Borbela; Bordagi; Bozava; Bradoba; Bradodib; Bradogis; Brimamel; Budar; Bulun; Dobar; Donber; Dordana; Dorluc; Dorregos; Dreggo; Forzoba; Frespan; Gagas; Gambogra; Gambul; Gamnovo; Gamot; Gannu; Gasadeof; Gasadom; Gasae; Giusaber; Giusci; Goerme; Gorgola; Laron; Mabue; Magrome; Molone; Molsola; Ogori; Ordonic; Remoas; Roddobi; Rospendo; Sansemi; Sedelu; Senera; Uldioli; Vazorda; Verdebor; Zanbozo; Zobbozal; [Bangald](bangald.md); [Bevvig](bevvig.md); [Bilarga](bilarga.md); [Girest](girest.md); [Mezzau](mezzau.md); [Quebar](quebar.md); [Grafolt](grafolt.md).
+Aldore; Anazor; Anlunga; Babrat; Benores; Besor; Bienan; Bienvado; Bizan; Bobal; Bofalm; Bogero; Boggama; Borbela; Bordagi; Bozava; Bradoba; Bradodib; Bradogis; Brimamel; Budar; Bulun; Dobar; Donber; Dordana; Dorluc; Dorregos; Dreggo; Forzoba; Frespan; Gagas; Gambogra; Gambul; Gamnovo; Gamot; Gannu; Gasadeof; Gasadom; Gasae; Giusaber; Giusci; Goerme; Gorgola; Laron; Mabue; Magrome; Molone; Molsola; Ogori; Ordonic; Remoas; Roddobi; Rospendo; Sansemi; Sedelu; Senera; Uldioli; Vazorda; Verdebor; Zanbozo; Zobbozal; [Bangald](bangald.md); [Bevvig](bevvig.md); [Bilarga](bilarga.md); [Girest](girest.md); [Mezzau](mezzau.md); [Quebar](quebar.md); [Grafolt](grafolt.md); [Bandur](bandur.md).
 
 ## 20,000 years ago: Warm southern banks
 

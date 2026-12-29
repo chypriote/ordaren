@@ -15,4 +15,4 @@ Town at the wells, 76.3° E, 28° S. *Water and inns.* It has wells. Caravans fi
 
 ## History
 
-Wells make a stop possible in the dry ground before the young lava. Families settled where they could draw water about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-small-southern-tributaries)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), caravans still needed this water on the long route toward the western guard house. The wells and inns remain beside the road. (proposal)
+Wells make a stop possible in the dry ground before the young lava. Families settled where they could draw water about 20,000 years ago (the [wells before the young lava](history-of-the-new-towns-neresol.md#20000-years-ago-wells-before-the-young-lava) group). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), caravans still needed this water on the long route toward the western guard house. The wells and inns remain beside the road. (proposal)

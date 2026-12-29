@@ -15,4 +15,4 @@ Town before the gate, 48.3° E, 15.4° S. *Trade.* Traders did not want to pay t
 
 ## History
 
-The far-range approach gave families a place to settle before they crossed the pass. A village grew there about 20,000 years ago ([the founding event](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). When Neresol became independent ([the event](tolls-and-kings.md#neresol-becomes-independent)), traders built store houses before Lacaten so they paid its toll once. The closed row of stores still marks the approach. (proposal)
+The approach to Lacaten gave families a place to settle before the volcano gate. A village grew there about 20,000 years ago ([its group](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). When Neresol became independent ([the event](tolls-and-kings.md#neresol-becomes-independent)), traders built store houses before Lacaten so they paid its toll once. The closed row of stores still marks the approach. (proposal)

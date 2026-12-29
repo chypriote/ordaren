@@ -19,4 +19,4 @@ Farm city on the long lakes, 102.6° E, 13.3° N. *Farming and fishing.* The lon
 
 ## History
 
-The long lakes hold water through dry seasons, so people could farm their shores and fish. Families from Girest and Ruvalda met here about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), the lakeside settlement linked the northern and southern valleys. Old landings now lie on dry mud where the lakes have shrunk. (proposal)
+The long lakes hold water through dry seasons, so people could farm their shores and fish. Families from Girest and Ruvalda met here about 20,000 years ago (the [northern river valleys](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys) group). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), the lakeside settlement linked the northern and southern valleys. Old landings now lie on dry mud where the lakes have shrunk. (proposal)

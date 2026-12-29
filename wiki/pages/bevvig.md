@@ -19,4 +19,4 @@ Farm city at the last springs, 118.9° E, 28.4° N. *Farming and trade.* Strong 
 
 ## History
 
-Strong springs beside a wide river make a stopping place in the dry land beyond the north-east lake. Families settled by this water about 20,000 years ago (the [eastern river and lake settlements](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys)). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), the springs and bridge helped caravans cross the dry stretch with food and water. The open channels still carry spring water through the city. (proposal)
+Strong springs beside a wide river make a stopping place in the dry land beyond the north-east lake. Families settled by this water about 20,000 years ago (the [northern river valleys](history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys) group). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), the springs and bridge helped caravans cross the dry stretch with food and water. The open channels still carry spring water through the city. (proposal)

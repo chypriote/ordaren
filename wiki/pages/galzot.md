@@ -19,4 +19,4 @@ Farm city on old, cold lava ground, 94.8° E, 6.1° N. *Farming and trade.* The 
 
 ## History
 
-Old lava cooled here and broke into dark soil, so families could farm while deep wells gave warm water. They settled by this ground about 20,000 years ago (the [settlements by the volcanoes](history-of-the-new-towns-neresol.md#20000-years-ago-southern-lava-rivers)). The [great shaking](history-of-the-new-towns-neresol.md#20000-years-ago-southern-lava-rivers) 120 years ago buried nearby villages, and people who fled built on the bare lava beside the old fields. Their houses still mark the edge of the farm land. (proposal)
+Old lava cooled here and broke into dark soil, so families could farm while deep wells gave warm water. They settled by this ground about 20,000 years ago (the [southern lava rivers](history-of-the-new-towns-neresol.md#20000-years-ago-southern-lava-rivers) group). The [great shaking](living-memory.md#the-great-shaking) 120 years ago buried nearby villages, and people who fled built on the bare lava beside the old fields. Their houses still mark the edge of the farm land. (proposal)
