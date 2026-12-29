@@ -11,6 +11,8 @@ aliases: ["What moves on the roads"]
 
 No land has everything, so goods move all the time. Almost no trader goes the whole way. Goods change hands at each market city. People pull the carts, because no animal here can do it.
 
+A stranger who dies on the road gets the custom of the place.
+
 | Goods | From | To | Why they need it |
 | --- | --- | --- | --- |
 | Grain, oil, dried fruit, linen | Farmlands | [The Mere](the-mere.md), the rims, the river cities | Mud and stilts give no fields |

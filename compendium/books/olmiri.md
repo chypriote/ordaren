@@ -34,6 +34,8 @@ Their clothes are short and light, with plates of bark on the chest and the arms
 
 All groves share one way of life, and a guest from another grove feels at home at once. Everyone works for the whole grove from a young age. Some gather food in the trees. Others make cloth, rope, bows and armor. Nobody gets a coin for it.
 
+The Olmiri lay their dead on the forest floor, far from the houses. A [Fossari](animals-of-the-great-forest.md#fossari) sinks the body into the soft ground, and the grove plants a young tree above it.
+
 A house is round, of bark and fallen wood, and tied to the tree with ropes. Nobody cuts the living tree for it. The houses and the stores stand on the roots and the trunk, and in the trees around. Nobody lives in the shining crown. People climb up on rope ladders and nets, and a basket on a rope lifts loads and old people. The workshops and the cooking fires are on the ground, between the roots.
 
 The main food is the fruit of the [Olmari](plants-and-food.md#olmari), the giant tree, which falls all year. The Olmiri eat no meat, because it is toxic, and no fish.

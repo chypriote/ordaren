@@ -11,6 +11,8 @@ aliases: ["Varagne and the far range: smaller towns"]
 
 [Cantermon](cantermon.md), [Cadorle](cadorle.md) and [Attenport](attenport.md) stand at the border of [Medrenne](medrenne.md). [Grassaut](grassaut.md) stands on the west arm of the crevices, and belongs to no region.
 
+Each small town of the farm valleys and the far range buries its dead as the villages around it do.
+
 ## In this part
 
 - [Permol](permol.md): Town on the old shield
