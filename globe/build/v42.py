@@ -600,12 +600,28 @@ NAMES=[("Rancasson","Ambrast","Donselva","Luscet"),("Rancasson","","Donselva","F
  ("Pashon Shon","Luctarond","Falsariva","Campouvre"),("Pashon Shon","","Falsariva","Foscar"),("Sarshon","Galbrond","Dobeve","Campouvre"),("Sarshon","","Dobeve","Foscar"),
  ("Ducashon","Severast","Trepass","Catrovie"),("Ducashon","Severast","Nocant","Catrovie"),("Ducashon","","Trepass","Valmor"),("Ducashon","","Nocant","Valmor"),("Ducashon","","Valmor","Ferrun","Tendelo"),
  ("Vasolson","Quintavorn","Passavent","Catrovie"),("Vasolson","","Passavent","Valmor","Ferrun","Bonripos","Narmay"),("Vasolson","","Narmay","Ovarim"),("Salcassen","Nagarast","Soffisal","Catrovie"),
- ("Orshon","Luctarond","Vannot","Colsass","Lacaten"),("Orshon","","Lacaten","Coflens"),("Orshon","","Coflens","Narmay"),("Zengalz","Tessalorn","Bandur","Bangald","Mondorm"),
+ ("Orshon","Luctarond","Vannot","Colsass","Lacaten"),("Orshon","","Lacaten","Coflens"),("Orshon","","Coflens","Narmay"),("Zengalz","Tessalorn","Bandur","Dendiqui","Casmi"),("Zengalz","Tessalorn","Dendiqui","Mondorm"),
  ("Brascalon","Galbrond","Picendre","Zafred","Zommar"),("Brascalon","","Caldrun","Coflens","Picendre"),
  ("Grancausse","","Benarve","Vauquet","Solvano"),("Cornacau","","Benarve","Campouvre","Catrovie"),("Nevegal","","Solvano","Borsera","Basboca","Cantermon","Cadorle"),("Mandrason","","Cadorle","Bevvig","Girest","Bandur"),
  ("Farnalzon","","Bandur","Galzot","Zommar","Vannot"),("Bianzon","","Gadolz","Ruvalda","Zommar"),("Ogalson","","Girest","Mezzau","Ruvalda"),("Ogalson","","Mezzau","Galzot")]
 STONE=("Foscar","Coflens","Narmay","Bandur","Girest","Bevvig");NEAR_CITY=60;SARN=(-38.45,9.0)
 CROSS="the crossroad"
+# two crossroads of the pass over the volcanoes that become towns: place, the crossroad, its new spot at the water
+DENDIQUI=dict(n='Dendiqui',t='town',k='Town before the pass',o='',x=70.27,y=33.93,h=504,l=["Inns and carrying","Zengalz parts here: one arm goes over the volcanoes to the west, and one goes north to Mondorm. Caravans wait here until the pass has no ash and no snow.","People keep inns, carry loads over the pass, fish in the small lake and farm."],w=0)
+CASMI=dict(x=60.53,y=30.83,h=909,l=["Inns and farming","The pass over the volcanoes comes down to a river here, and the road parts to the north-west and to the south-west.","People farm beside the river and keep inns. Caravans from the east rest here after the pass."])
+JOINTS=[("Dendiqui",DENDIQUI,(70.58,33.66)),("Casmi",CASMI,(60.56,30.67))]
+def joints(lines,stops):
+    """moves the end of each line at such a crossroad to the town, and bends its last 80 km"""
+    for n,p,q in JOINTS:
+        P.setdefault(n,{}).update(p);stops+=[n]*(n not in stops);to=np.array([p['x'],p['y']]);k=0
+        for i,(a,b,l,kind) in enumerate(lines):
+            l=np.array(l,float)
+            for flip in(1,-1):
+                m=l[::flip].copy()
+                if c.km_straight(m[0],q)<3:
+                    t=np.r_[0,np.cumsum(kmv(m[:-1],m[1:]))];m+=np.clip(1-t/80,0,1)[:,None]*(to-m[0]);l=m[::flip];k+=1
+            lines[i]=(a,b,[tuple(map(float,o)) for o in l],kind)
+        print(n,'has',k,'roads')
 
 class Lines:
     """the finished lines as a net: nodes are towns and crossroads"""
@@ -696,7 +712,7 @@ def wet_point(line,near,low=0,high=None):
     return q[h[d[h].argmin()]],float(d[h].min()),float(w[h[d[h].argmin()]])
 def write(result,names=NAMES,file='../page/data.js'):
     import pickle,re
-    pos,lines,homes,merged,legs,stops=result;net=Lines(pos,lines,stops);data=open('../page/data.js').read();get=lambda n:json.loads(re.search('const %s=(.*?);\n'%n,data,re.S)[1])
+    pos,lines,homes,merged,legs,stops=result;joints(lines,stops);net=Lines(pos,lines,stops);data=open('../page/data.js').read();get=lambda n:json.loads(re.search('const %s=(.*?);\n'%n,data,re.S)[1])
     OLD,VIL,PL=get('ROADS'),get('VILLAGES'),get('PLACES');lines_of={}
     text={r['n']:r['d'] for r in OLD if r.get('d') and r['n']}
     # the guard posts go with their road to the nearest point that has water
@@ -727,10 +743,14 @@ def write(result,names=NAMES,file='../page/data.js'):
         if r['b']==CROSS:
             q=np.array(r['p']);t=cKDTree(c.xyz(cart));d=t.query(c.xyz(q))[0];i=next((i for i in range(len(q)//2,len(q)) if d[i]<8),len(q)-1);j=int(t.query(c.xyz(q[i:i+1]))[1][0]);end=[float(x) for x in cart[j]]
             r['p']=r['p'][:i]+[end];l=length([np.array(x) for x in r['p']]);print('path',r['a'],'ends at',end,'was',r['km'],'km, the last step is',round(float(d[i])),'km');r['km']=float(round(l/10)*10);r['s']=[r['km']]
+    # the path from Mondorm ends at Larsolco, because the cart road goes on beside it to Vetroner. From there, the path goes on to Picendre
+    m=next(r for r in stay if r['a']=='Mondorm');stay.remove(m);q=m['p'];i=next(i for i,o in enumerate(q) if o[1]<28);j=int(kmv(np.array(q),np.array(G.at('Vetroner'))[None]).argmin())
+    for a,b,p in(('Mondorm','Larsolco',q[:i]+[[float(x) for x in G.at('Larsolco')]]),('Vetroner','Picendre',q[j:])):
+        stay.append(dict(m,a=a,b=b,v=[],s=[(l:=float(round(length([np.array(x) for x in p])/10)*10))],km=l,p=p));print('path',a,b,l)
     # the bridges
     for p in PL:
         if p['n'] in('Basboca','Poroto'):p.update(BASBOCA if p['n']=='Basboca' else POROTO)
-    PL.append(MARESTO)
+    PL+=[MARESTO,DENDIQUI];next(p for p in PL if p['n']=='Casmi').update(CASMI)
     VIL=[v for v in VIL if v[2] not in(12,17) and v not in([-3161,-64,1],[-3262,64,1])];roads=[r['p'] for r in R]
     for city in STONE:
         best=None

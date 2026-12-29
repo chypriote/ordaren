@@ -99,7 +99,7 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 481 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 482 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
@@ -126,7 +126,7 @@ The 481 new towns stand on the globe. Their names, first words and founding time
 | Camarsi | 29.0° N, 40.2° W | campo Marsilia | field of the founder Marsilia | 3,600 |
 | Caserma | 20.0° N, 38.4° E | casa Ermanaro | house of the founder Ermanaro | 30,000 |
 | Casla | 27.5° N, 45.6° E | casa Landolfo | house of the founder Landolfo | 30,000 |
-| Casmi | 31.7° N, 58.8° E | casa Miravella | house of the founder Miravella | 3,600 |
+| Casmi | 30.8° N, 60.5° E | casa Miravella | house of the founder Miravella | 3,600 |
 | Casorsa | 26.5° S, 23.7° E | casa Orsante | house of the founder Orsante | 30,000 |
 | Ciecopor | 12.8° N, 12.6° E | cieco porto | blind harbour | 30,000 |
 | Coeve | 1.4° N, 16.5° E | colle Everardo | hill of the founder Everardo | 30,000 |
@@ -415,7 +415,7 @@ The 481 new towns stand on the globe. Their names, first words and founding time
 
 ### New towns of Neresol
 
-162 towns of [Neresol](neresol-the-villages.md).
+163 towns of [Neresol](neresol-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -468,6 +468,7 @@ The 481 new towns stand on the globe. Their names, first words and founding time
 | Daran | 22.3° S, 110.4° E | tarda rana | late frog | 20,000 |
 | Dedol | 19.6° S, 74.1° E | decima tolta | tithe taken | 20,000 |
 | Deldagal | 2.9° N, 113.1° E | delta caldo | warm delta | 20,000 |
+| Dendiqui | 33.9° N, 70.3° E | attendi qui | wait here | 3,600 |
 | Dervegia | 8.5° S, 114.6° E | terra vecchia | old soil | 20,000 |
 | Dobar | 33.8° N, 96.3° E | orto Bartolano | garden of the founder Bartolano | 20,000 |
 | Dobbiofi | 14.8° S, 54.6° E | doppio fieno | double hay | 20,000 |

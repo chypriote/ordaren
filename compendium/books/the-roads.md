@@ -36,7 +36,7 @@ At the end of the hot afternoon, everybody lies down in the shade. In the evenin
 
 | Road | Way | What to expect |
 | --- | --- | --- |
-| Zengalz | [Mondorm](tessalorn.md#mondorm) to Bandur | Earthquakes, ash and repairs |
+| Zengalz | Bandur by Dendiqui to Casmi, or north to [Mondorm](tessalorn.md#mondorm) | Earthquakes, ash and repairs. Wait in Dendiqui until the pass is open |
 | Brascalon | [Zommar](neresol.md#zommar) to [Picendre](galbrond.md#picendre) | An old paved road over the lava, then a high, cold pass. Rest at [Zafred](galbrond.md#zafred) before the lava. The toll is low, but there is no inn on the pass |
 | Orshon | [Colsass](luctarond.md#colsass) to [Lacaten](luctarond.md#lacaten) | The way of the grain. A paved road over sharp lava, with stone bridges. Go at night, when the stones are cold |
 

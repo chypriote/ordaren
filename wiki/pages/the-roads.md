@@ -32,7 +32,7 @@ aliases: ["The roads"]
 | Salcassen | “Sale calsone”, then Salcalson: salt road | [Soffisal](soffisal.md) to Catrovie | 1,950 km | [Nagarast](nagarast.md) | `Salshon` |
 | Lorcal Shon | “L’orlo calsone”, then Lorlcalson and Lorcal: road on the edge. People forgot that -cal is already “road” | Nobody guards it. It is not a road, but small paths that join all strongholds, from north to south | 4,300 km | No order | `Vorshon` |
 | Orshon | “Orzo calsone”, then Orzcalson: barley road. The name stays | [Colsass](colsass.md) to [Lacaten](lacaten.md), over the young lava | 1,000 km | Luctarond | `Orshon` |
-| Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to [Mondorm](mondorm.md), with earthquakes and eruptions | 1,900 km | Tessalorn | `Cinshon` |
+| Zengalz | “Cenere calsone”, then Zengalzon: ash road, in the accent of the lava side | [Bandur](bandur.md) to Dendiqui and over the volcanoes to Casmi, with earthquakes and eruptions. An arm goes from Dendiqui to [Mondorm](mondorm.md) | 1,640 km, and the arm 840 km | Tessalorn | `Cinshon` |
 | Brascalon | “Brace calsone”, then Brascalson: road of embers, on hot ground | [Zommar](zommar.md) to [Picendre](picendre.md), over the lava and the volcanoes | 2,080 km | Galbrond | `Brashon` |
 | Grancausse | “Gran calsone”, then Grancauson: great road, in the accent of the west | Nobody guards it. The old road of the kings: Benarve, [Maigel](maigel.md), [Vauquet](vauquet.md), [Solvano](solvano.md) | 5,520 km | No order | `Granshon` |
 | Cornacau | “Corona calsone”, then Coronacalson: road of the crown, because Estevar had [Campouvre](campouvre.md) built larger for his army | Nobody guards it. Benarve, Campouvre, Catrovie | 2,710 km | No order | |
@@ -102,7 +102,7 @@ Solvano has another way to the west: its boats go straight over the great lake t
 
 ## Other roads and ways
 
-**The second pass at the volcanoes.** Zengalz ends at Mondorm, and no cart road goes on to the west from there. Carts to the west leave Zengalz 160 km before Aldore. They go over a pass, 2,600 m high, and by the town Casmi to [Graddon](graddon.md), 1,630 km. For almost 600 km, no village stands on this way. From Graddon, the road goes on to [Lirost](lirost.md), 320 km, and to [Caldrun](caldrun.md), 2,070 km.
+**The two passes at the volcanoes.** Zengalz parts at the town Dendiqui, beside a small lake. Most carts go west there, over a pass 2,600 m high, and come down to the town Casmi after 570 km. Nobody lives on this way, so caravans wait in Dendiqui until the pass has no ash and no snow. The other arm goes north to the pass of Mondorm, 840 km. No cart road goes on from Mondorm, only a small path. Tessalorn guards both arms. From Casmi, the road goes on to [Graddon](graddon.md), 990 km, then to [Lirost](lirost.md), 320 km, and to [Caldrun](caldrun.md), 2,070 km. No order guards that part.
 
 **Roads between towns.** Each town of the mainland has a cart road to the next towns. Only [Porsenza](porsenza.md), [Grassaut](grassaut.md) and Scurono have none. Most of these roads have no name, and no order guards them. The most important ones are:
 
@@ -138,7 +138,7 @@ Solvano has another way to the west: its boats go straight over the great lake t
 - Two small paths are left of the old salt road. One goes from Soffisal by the inn and the monastery of [Bimagro](temples-and-monasteries.md#molpane), 400 km, to Porsenza, 1,650 km farther. The other one goes from there to the ruins of [Sorenamai](sorenamai.md), 1,710 km. Almost nobody takes them.
 - A small path of 800 km goes over the ridges between Maigel and [Vauquet](vauquet.md). Carts go around the ridges on Grancausse, 930 km.
 - A small path goes from [Vannot](vannot.md) to [Zafred](zafred.md), 780 km. It goes along a river and then from village to village. Carts go by Domira, Fongiar and Dedol, 750 km.
-- Two mountain paths are left at the volcanoes. One goes from Mondorm to Picendre. The other one goes from Picendre to [Lacaten](lacaten.md), 1,060 km. It is also called Brascalon, and it has no inn.
+- Three mountain paths are left at the volcanoes. One goes from Mondorm down to the town Larsolco, 1,040 km. One goes from [Vetroner](vetroner.md) to Picendre, 850 km. The third one goes from Picendre to [Lacaten](lacaten.md), 1,060 km. It is also called Brascalon, and it has no inn.
 - Wooden roads stand on stilts above the mud and join the towns of the Mere. They follow the shore, and they never cross deep water. At high tide, people walk on them and pull rafts of goods with ropes.
 - Floating paths join islands of the Mere that are near each other and often visited. They are tree trunks, tied together. Ropes and stones hold them, so they rise and fall with the tide. Fish swim under them, and one part opens to let rafts pass. One goes from [Porzate](porzate.md) to [Caldrun](caldrun.md), 15 km of it on the water. One goes from [Madrel](madrel.md) to the island beside it, 15 km on the water. Two go from [Tendelo](tendelo.md) to the islands off its shore, 65 and 95 km on the water.
 - The shore path of [Mirova](mirova.md) goes around the small sea at the water, about 1,300 km. Everybody needs it, and nobody owns it.

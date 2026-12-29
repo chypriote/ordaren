@@ -163,3 +163,4 @@ Version 42 (2026-12-29): all cart roads again, from the towns of today. It needs
 - The roads through the crevices keep their lines. So do the small paths, the wooden roads, the floating paths, the water ways, the villages, the inns and the footpaths. Only the stone bridges, the bridge on the Sarn and the guard houses Ameza and Buegiaro move with their roads.
 - NAMES in the script gives each named road its stops. Famashon goes away. Grancausse is seven roads now.
 - LAKE is the road over the water between Borsera and Basboca. Basboca and Poroto move, and the town Maresto is new.
+- JOINTS makes a town of each of the two crossroads at the pass over the volcanoes: Dendiqui is new, and Casmi moves 110 km. The small path from Mondorm ends at Larsolco, and the part from Vetroner to Picendre is a path of its own.

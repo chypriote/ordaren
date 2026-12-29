@@ -1,36 +1,37 @@
 road,from,to,through,order,grain_carts_toward_the_mere_in_a_year,other_carts_both_ways_in_a_year,travellers_on_foot_in_a_year,toll_for_a_grain_cart_in_grams_of_astrel,toll_for_another_cart_in_grams_of_astrel,lost_of_1000_carts
-Rancasson,Donselva,Luscet,Seccaca,Ambrast,200,600,300,2,3,20
+Rancasson,Donselva,Luscet,Seccaca,Ambrast,200,500,300,2,3,20
 Rancasson,Donselva,Foscar,Mesalce and Dalun,,0,1000,500,0,0,10
-Nova Shon,Montrem,Benarve,Crovi and Seccaca,Tessalorn,1200,1800,800,3,4,20
-Nova Shon,Montrem,Foscar,Mesalce and Dalun,,1000,1500,700,0,0,8
-Secorshon,Torlamp,Benarve,Salpian,Belisond,6800,10200,3000,4,5,20
-Secorshon,Torlamp,Foscar,Mesalce and Dalun,,3000,5500,2500,0,0,8
-Secorshon,Foscar,Selmarc,Rialta and Malfan,,1700,5700,3200,0,0,8
-Ladrashon,Salpian,Falsariva,,Luctarond,2400,3600,1000,3,4,12
-Pashon Shon,Falsariva,Campouvre,Rocaud,Luctarond,1200,1800,800,3,4,20
+Nova Shon,Montrem,Benarve,Crovi and Seccaca,Tessalorn,900,1400,600,3,4,22
+Nova Shon,Montrem,Foscar,Mesalce and Dalun,,800,1200,500,0,0,8
+Secorshon,Torlamp,Benarve,Salpian,Belisond,5500,8300,2400,4,5,20
+Secorshon,Torlamp,Foscar,Mesalce and Dalun,,2400,4500,2000,0,0,8
+Secorshon,Foscar,Selmarc,Rialta and Malfan,,1500,5200,2900,0,0,8
+Ladrashon,Salpian,Falsariva,,Luctarond,2600,3900,1100,3,4,12
+Pashon Shon,Falsariva,Campouvre,Rocaud,Luctarond,1100,1700,700,3,4,23
 Pashon Shon,Falsariva,Foscar,Poteod,,2500,3800,1600,0,0,8
-Sarshon,Dobeve,Campouvre,Cambarca,Galbrond,800,1200,900,3,4,20
+Sarshon,Dobeve,Campouvre,Cambarca,Galbrond,800,1100,800,3,4,22
 Sarshon,Dobeve,Foscar,Poteod,,500,1200,1200,0,0,8
-Ducashon,Trepass,Catrovie,,Severast,3400,5100,2500,4,5,20
-Ducashon,Nocant,Catrovie,,Severast,2200,3300,1500,4,5,20
-Ducashon,Trepass,Valmor,,,3000,4500,2000,0,0,8
-Ducashon,Nocant,Valmor,,,1800,2800,1500,0,0,8
-Ducashon,Valmor,Tendelo,Picavo,,4000,7000,3500,0,0,8
+Ducashon,Trepass,Catrovie,,Severast,4200,6300,3000,4,5,20
+Ducashon,Nocant,Catrovie,,Severast,2900,4300,1900,4,5,20
+Ducashon,Trepass,Valmor,,,3700,5600,2500,0,0,8
+Ducashon,Nocant,Valmor,,,2300,3600,1900,0,0,8
+Ducashon,Valmor,Tendelo,Picavo,,5000,8800,4400,0,0,8
 Vasolson,Passavent,Catrovie,,Quintavorn,200,300,400,1,2,8
 Vasolson,Passavent,Narmay,Nocant and Valmor and Ferrun and Bonripos,,200,1500,2000,0,0,8
 Vasolson,Narmay,Ovarim,,,0,500,600,0,0,40
 Salcassen,Soffisal,Catrovie,,Nagarast,0,40,60,1,1,60
-Orshon,Vannot,Lacaten,Colsass and Buegiaro,Luctarond,10000,15000,4000,5,6,10
-Orshon,Lacaten,Coflens,Vorbort,,8000,12000,3500,0,0,8
+Orshon,Vannot,Lacaten,Colsass and Buegiaro,Luctarond,9400,14000,3600,5,6,10
+Orshon,Lacaten,Coflens,Vorbort,,7500,11300,3200,0,0,8
 Orshon,Coflens,Narmay,,,4000,6000,3000,0,0,8
-Zengalz,Bandur,Mondorm,,Tessalorn,2000,3000,1500,3,4,15
-Brascalon,Zommar,Picendre,Zafred and Ameza,Galbrond,500,4500,3000,2,2,15
+Zengalz,Bandur,Casmi,Dendiqui,Tessalorn,2500,3700,1800,3,4,13
+Zengalz,Dendiqui,Mondorm,,Tessalorn,100,300,250,2,2,8
+Brascalon,Zommar,Picendre,Zafred and Ameza,Galbrond,500,4800,3100,2,2,16
 Brascalon,Caldrun,Coflens,,,2500,4000,1500,0,0,8
 Brascalon,Coflens,Picendre,,,500,4500,3000,0,0,10
 Grancausse,Benarve,Vauquet,Maigel,,1500,4000,2000,0,0,10
 Grancausse,Vauquet,Solvano,,,500,2500,1000,0,0,15
 Cornacau,Benarve,Campouvre,,,1500,3000,2000,0,0,10
-Cornacau,Campouvre,Catrovie,,,3500,4500,2000,0,0,8
+Cornacau,Campouvre,Catrovie,,,4500,5700,2500,0,0,8
 Nevegal,Solvano,Basboca,Borsera,,1800,5500,3500,0,0,15
 Nevegal,Basboca,Cadorle,,,0,1500,800,0,0,10
 Mandrason,Cadorle,Bevvig,,,0,1200,900,0,0,5
@@ -57,7 +58,6 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Grassaut,Luscet,,,0,0,10,0,0,80
 ,Barlegne,Fincrev,,,0,50,300,0,0,30
 ,Cambarca,Catrovie,,,0,0,80,0,0,80
-,Mondorm,Picendre,Vetroner,,0,50,150,0,0,40
 ,Ovarim,Ovarim,Piassut and Modorumi,,0,300,1200,0,0,50
 ,Modorumi,Anganato,Sorenamai,,0,0,100,0,0,20
 ,Anganato,Baitegan,Mamenoga and Nunosemi,,0,0,300,0,0,10
@@ -78,6 +78,8 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Donselva,The crossroad of Rancasson and Nova Shon,The river in the forest,,0,0,100,0,0,20
 ,Porsenza,Sorenamai,,,0,0,10,0,0,60
 ,Vassarn,Foscar,The river Sarn,,300,1500,900,0,0,5
+,Mondorm,Larsolco,,,0,50,150,0,0,40
+,Vetroner,Picendre,,,0,50,150,0,0,40
 ,Soffisal,Porsenza,Bimagro,,0,0,100,0,0,40
 ,Abera,Bienabar,,,40,200,150,0,0,9
 ,Anlunga,Gagas,,,60,300,200,0,0,7
@@ -186,12 +188,12 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Casclem,Gavin,,,40,200,100,0,0,10
 ,Casclem,Porlor,,,300,1500,900,0,0,15
 ,Casclem,The crossroad at 121.0° W 17.5° N,,,300,1500,900,0,0,15
-,Caserma,The crossroad at 41.8° E 21.2° N,,,1000,2500,1200,0,0,10
+,Caserma,The crossroad at 41.8° E 21.2° N,,,1300,2800,1400,0,0,10
 ,Casgemi,The crossroad at 65.7° W 19.6° S,,,50,250,150,0,0,8
 ,Casgemi,The crossroad at 75.2° W 18.0° S,,,40,200,100,0,0,10
 ,Casla,Borcora,,,70,350,200,0,0,7
 ,Casla,Graddon,,,100,550,350,0,0,7
-,Casmi,The crossroad at 70.6° E 33.7° N,,,1500,2200,1200,0,0,10
+,Casmi,The crossroad at 51.9° E 33.5° N,,,40,200,100,0,0,10
 ,Cateb,Orvesp,,,40,200,100,0,0,11
 ,Caube,The crossroad at 176.8° W 2.7° S,,,70,350,200,0,0,7
 ,Cavido,Cosav,,,400,2000,1300,0,0,15
@@ -328,7 +330,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Gordar,Bradoal,,,60,300,200,0,0,7
 ,Gordar,The crossroad at 86.6° E 10.5° S,,,60,300,150,0,0,7
 ,Goros,The crossroad at 108.0° E 9.4° N,,,90,450,250,0,0,6
-,Graddon,Seccogu,,,1500,2200,1200,0,0,10
+,Graddon,Seccogu,,,1900,2700,1400,0,0,10
 ,Graddon,Zoppiet,,,70,350,300,0,0,10
 ,Graspol,Barlegne,,,20,100,70,0,0,9
 ,Gratra,The crossroad at 166.9° W 36.5° N,,,50,300,500,0,0,20
@@ -345,8 +347,8 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Larfel,Povegi,,,40,200,150,0,0,9
 ,Largalon,Vetroner,,,50,250,150,0,0,10
 ,Largalon,The crossroad at 41.0° E 12.0° N,,,50,250,150,0,0,8
-,Larsolco,Seccogu,,,60,300,150,0,0,7
-,Larsolco,The crossroad at 60.6° E 30.7° N,,,50,250,150,0,0,9
+,Larsolco,Casmi,,,1900,2700,1400,0,0,10
+,Larsolco,Seccogu,,,1900,2700,1400,0,0,10
 ,Lavanas,Cazac,,,60,300,150,0,0,7
 ,Lenmole,Potere,,,50,250,150,0,0,8
 ,Lepregra,The crossroad at 128.4° W 31.2° S,,,40,200,100,0,0,10
@@ -532,7 +534,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Scurbon,The crossroad at 112.8° E 2.4° N,,,50,250,150,0,0,8
 ,Seccaca,Unionmol,,,60,300,200,0,0,7
 ,Seccato,Asola,,,50,250,150,0,0,9
-,Seccogu,Biancogu,,,1500,2200,1200,0,0,10
+,Seccogu,Biancogu,,,50,250,150,0,0,8
 ,Selriv,Uciusa,,,50,250,150,0,0,8
 ,Selriv,The crossroad at 173.8° E 9.8° N,,,40,200,100,0,0,9
 ,Selun,The crossroad at 92.7° W 17.8° S,,,50,250,150,0,0,9
@@ -549,7 +551,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Soprato,Ferboca,,,70,350,200,0,0,7
 ,Soprato,Linodo,,,1000,2000,1200,0,0,10
 ,Sordato,Camal,,,50,250,150,0,0,8
-,Sordato,Nudapi,,,1000,2500,1200,0,0,10
+,Sordato,Nudapi,,,1300,2800,1400,0,0,10
 ,Sozop,Orcrisa,,,50,250,150,0,0,8
 ,Sozop,The crossroad at 156.0° E 23.3° N,,,50,250,150,0,0,9
 ,Spigno,Selun,,,70,350,200,0,0,7
@@ -579,8 +581,8 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,Topasca,The crossroad at 30.5° E 20.3° S,,,90,450,250,0,0,8
 ,Torlamp,Falsariva,,,150,700,400,0,0,9
 ,Torpan,Rivata,,,40,200,100,0,0,10
-,Tortabar,Noprimo,,,1000,2500,1200,0,0,10
-,Tortabar,Sordato,,,1000,2500,1200,0,0,10
+,Tortabar,Noprimo,,,1300,2800,1400,0,0,10
+,Tortabar,Sordato,,,1300,2800,1400,0,0,10
 ,Tortabar,Unbona,,,30,150,100,0,0,11
 ,Tosim,The crossroad at 20.6° E 5.2° N,,,50,250,150,0,0,8
 ,Tosol,The crossroad at 11.9° E 16.1° S,,,40,200,150,0,0,9
@@ -667,10 +669,9 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 111.0° W 27.9° S,Camila,,,30,150,100,0,0,11
 ,The crossroad at 173.8° E 4.3° N,Cantermon,,,150,650,400,0,0,6
 ,The crossroad at 136.8° W 0.4° S,Carina,,,50,250,150,0,0,8
-,The crossroad at 35.4° E 21.2° N,Caserma,,,1000,2500,1200,0,0,10
+,The crossroad at 35.4° E 21.2° N,Caserma,,,1300,2800,1400,0,0,10
 ,The crossroad at 65.5° W 12.0° S,Casgemi,,,60,300,200,0,0,7
 ,The crossroad at 146.2° E 36.0° N,Casgu,,,60,300,200,0,0,7
-,The crossroad at 51.9° E 33.5° N,Casmi,,,1500,2200,1200,0,0,10
 ,The crossroad at 24.4° E 20.3° S,Casorsa,,,50,250,150,0,0,9
 ,The crossroad at 116.5° W 15.4° S,Centelay,,,1500,2000,900,0,0,8
 ,The crossroad at 12.1° E 12.5° N,Ciecopor,,,90,450,250,0,0,5
@@ -703,7 +704,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 74.4° W 20.8° S,Gobbobue,,,60,300,150,0,0,7
 ,The crossroad at 111.9° E 9.8° N,Goros,,,80,400,250,0,0,6
 ,The crossroad at 108.9° E 10.3° N,Goros,,,90,450,250,0,0,6
-,The crossroad at 42.1° E 24.2° N,Graddon,,,1500,2200,1200,0,0,10
+,The crossroad at 42.1° E 24.2° N,Graddon,,,1900,2700,1400,0,0,10
 ,The crossroad at 167.4° W 26.8° N,Gratra,,,70,350,500,0,0,20
 ,The crossroad at 169.2° W 3.1° S,Grava,,,50,250,150,0,0,8
 ,The crossroad at 14.1° W 5.3° S,Guadofer,,,90,450,250,0,0,5
@@ -713,7 +714,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 29.1° E 8.7° N,Lenmole,,,60,300,150,0,0,7
 ,The crossroad at 137.2° W 33.1° S,Lepregra,,,80,400,250,0,0,8
 ,The crossroad at 150.0° W 20.5° N,Lidomol,,,300,900,500,0,0,12
-,The crossroad at 42.1° E 24.2° N,Lirost,,,1500,2200,1200,0,0,10
+,The crossroad at 42.1° E 24.2° N,Lirost,,,1900,2700,1400,0,0,10
 ,The crossroad at 104.2° E 3.6° N,Liunione,,,90,450,250,0,0,6
 ,The crossroad at 107.1° E 8.2° N,Liunione,,,50,250,150,0,0,8
 ,The crossroad at 143.7° W 9.9° N,Lucerno,,,70,350,200,0,0,7
@@ -726,7 +727,7 @@ Brascalon,Picendre,Lacaten,,,0,0,400,0,0,20
 ,The crossroad at 18.1° W 3.0° N,Molgobo,,,90,450,250,0,0,5
 ,The crossroad at 176.2° E 10.5° S,Mutripa,,,50,250,150,0,0,8
 ,The crossroad at 42.5° E 14.5° N,Nomanc,,,90,450,250,0,0,6
-,The crossroad at 20.6° E 5.2° N,Noprimo,,,1000,2500,1200,0,0,10
+,The crossroad at 20.6° E 5.2° N,Noprimo,,,1300,2800,1400,0,0,10
 ,The crossroad at 129.8° E 19.1° S,Novono,,,40,200,150,0,0,9
 ,The crossroad at 5.9° W 17.5° N,Opere,,,90,450,250,0,0,5
 ,The crossroad at 163.2° E 32.8° N,Orcrisa,,,80,400,250,0,0,6

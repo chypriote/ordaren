@@ -33,7 +33,7 @@ The shield shows a black hammer on silver grey. The same hammer stands above the
 
 ![Knights at work next to a hot lake with colored rings](../pictures/12-plants-and-food/zengalz-postcard.webp "wide")
 
-Zengalz goes from Mondorm around the lava fields to [Bandur](neresol.md#bandur). It rains ash there, and the ground shakes. About 120 years ago, a great earthquake closed it for years. The order spent its money on stones and ropes, and it never became rich again.
+Zengalz goes from [Bandur](neresol.md#bandur) around the lava fields to the town Dendiqui. There it parts: one arm goes over the volcanoes to the town Casmi, and one goes north to Mondorm. It rains ash there, and the ground shakes. About 120 years ago, a great earthquake closed it for years. The order spent its money on stones and ropes, and it never became rich again.
 
 ## The youngest order
 
@@ -51,4 +51,4 @@ The main stronghold stands on a hill that shakes a little, above a river. The pe
 
 ### Mondorm
 
-The stronghold at the only pass in the north, with snow on one side and a smoking mountain on the other. The people farm, keep inns and help the caravans.
+The stronghold at the northern pass, with snow on one side and a smoking mountain on the other. The people farm, keep inns and help the caravans.
