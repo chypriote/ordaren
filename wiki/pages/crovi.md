@@ -1,0 +1,14 @@
+---
+kind: place
+status: decided
+tags: [place]
+aliases: ["Crovi"]
+---
+
+# Crovi
+
+[Chapter 8: All places](../chapters/08-all-places.md) › [Settlements and outposts of the orders](settlements-and-outposts-of-the-orders.md)
+
+*Guard house · guarding the road*
+
+Guard house, 71.2° W, 25° N. It stands near water, where the roads Rancasson and Nova Shon meet. The knights guard the road. Caravans rest here.

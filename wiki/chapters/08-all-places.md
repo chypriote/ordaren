@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-Each entry gives the kind of place, the position, the main work, why people settled there, what they do today, and where the name comes from. No town has a special skill.
+Each entry gives the kind of place, its position, its work, and why people settled there. Many also tell what people do today and where the name comes from. No town has a special skill.
 
 ## Pages
 
@@ -10,6 +10,8 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Lumera](../pages/lumera.md): Stilt town on an island of the Mere
   - [Madrel](../pages/madrel.md): Stilt town on an island of the Mere
   - [Porzate](../pages/porzate.md): Stilt town on an island of the Mere
+  - [Ilena](../pages/ilena.md): Stilt town
+  - [Bosmez](../pages/bosmez.md): Stilt town
 - [Tranelle: the coast of the Mere](../pages/tranelle-the-coast-of-the-mere.md)
   - [Selmarc](../pages/selmarc.md): City on the shore of the Mere
   - [Malfan](../pages/malfan.md): Stilt town on the shore of the Mere
@@ -20,6 +22,10 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Ulonda](../pages/ulonda.md): Town at the south end of the Mere
   - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
   - [Vosperse](../pages/vosperse.md): Small town in a gap of the hills
+  - [Focemo](../pages/focemo.md): Shore town
+- [Tranelle: inland towns](../pages/tranelle-inland-towns.md)
+  - [Focol](../pages/focol.md): Town at the edge of the ring hills
+  - [Tettozo](../pages/tettozo.md): Farm city
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
@@ -32,7 +38,7 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Timpoz](../pages/timpoz.md): County at the red hills
   - [Lirost](../pages/lirost.md): County on the river Lorn
   - [Graddon](../pages/graddon.md): County on the lava steps
-  - [Boccalt](../pages/boccalt.md): County at the edge of the ring hills
+  - [Boccalt](../pages/boccalt.md): County on the shore of the Mere
   - [Vetroner](../pages/vetroner.md): County in the old lava
   - [Bonripos](../pages/bonripos.md): County under the pass of the old low range
 - [Mirova](../pages/mirova-2.md)
@@ -44,29 +50,47 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Vauquet](../pages/vauquet.md): Farm city, last seat of the kings
   - [Luscet](../pages/luscet.md): Farm city at the north door of the crevices
   - [Maigel](../pages/maigel.md): Farm city in the deep valley
+  - [Erbaut](../pages/erbaut.md): Town
+  - [Fopesco](../pages/fopesco.md): Farm city
+  - [Gudopi](../pages/gudopi.md): Farm city
+  - [Tergrassa](../pages/tergrassa.md): Farm city
+  - [Vallun](../pages/vallun.md): Farm city
 - [Varagne: great lake](../pages/varagne-great-lake.md)
   - [Solvano](../pages/solvano.md): Farm city on the great lake
   - [Durrive](../pages/durrive.md): Farm city between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
   - [Ridouce](../pages/ridouce.md): Town at the north lake
   - [Quires](../pages/quires.md): Town on the long lake, on the road to Durrive
+  - [Asola](../pages/asola.md): Town
+  - [Bolag](../pages/bolag.md): Shore town
+  - [Piangra](../pages/piangra.md): Farm city
+  - [Sponsol](../pages/sponsol.md): Town
 - [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
   - [Permol](../pages/permol.md): Town on the old shield
   - [Centelay](../pages/centelay.md): Town in the fold hills
   - [Tabui](../pages/tabui.md): Town at the west forest
-  - [Grassaut](../pages/grassaut.md): Hidden town at the great falls
+  - [Grassaut](../pages/grassaut.md): Lost town at the great falls
   - [Cantermon](../pages/cantermon.md): Town at the far range
   - [Cadorle](../pages/cadorle.md): Town at the main pass
   - [Attenport](../pages/attenport.md): Town at the low pass
+  - [Posasso](../pages/posasso.md): Shore town
 - [Neresol: volcano side](../pages/neresol-volcano-side.md)
   - [Bandur](../pages/bandur.md): Farm city
   - [Zommar](../pages/zommar.md): Farm city
   - [Galzot](../pages/galzot.md): Farm city on old, cold lava ground
+  - [Brabas](../pages/brabas.md): Farm city
+  - [Fongiar](../pages/fongiar.md): Farm city
+  - [Gamner](../pages/gamner.md): Farm city
 - [Neresol: east valleys](../pages/neresol-east-valleys.md)
   - [Girest](../pages/girest.md): Farm city
   - [Ruvalda](../pages/ruvalda.md): Farm city
   - [Mezzau](../pages/mezzau.md): Farm city on the long lakes
   - [Bevvig](../pages/bevvig.md): Farm city at the last springs
+  - [Bilarga](../pages/bilarga.md): Farm city
+  - [Dubraz](../pages/dubraz.md): Farm city
+  - [Grafolt](../pages/grafolt.md): Farm city
+  - [Quebar](../pages/quebar.md): Farm city
+  - [Valbien](../pages/valbien.md): Farm city
 - [Neresol: smaller towns](../pages/neresol-smaller-towns.md)
   - [Bangald](../pages/bangald.md): Town below the volcanoes
   - [Vannot](../pages/vannot.md): Town at the wells
@@ -76,12 +100,13 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Fierpel](../pages/fierpel.md): Market town
   - [Barlegne](../pages/barlegne.md): Fortified trading outpost where two rivers meet
   - [Fincrev](../pages/fincrev.md): Fortified trading outpost at the west end of the crevices
+  - [Selriv](../pages/selriv.md): Town
 - [Ruins of Estevarre](../pages/ruins-of-estevarre.md)
   - [Mirasol](../pages/mirasol.md): Ruin of Estevarre, the fallen kingdom
   - [Murvec](../pages/murvec.md): Ruin of Estevarre, the fallen kingdom
   - [Mespont](../pages/mespont.md): Ruin of Estevarre, the fallen kingdom
   - [Nienfer](../pages/nienfer.md): Ruin of Estevarre, the fallen kingdom
-  - [Tarras](../pages/tarras.md): Ruin of Estevarre, the fallen kingdom
+  - [Tarras](../pages/tarras.md): Temple of Molpane in a ruin of Estevarre
   - [Vensenc](../pages/vensenc.md): Ruin of Estevarre, the fallen kingdom
 - [Main strongholds of the orders, from north to south](../pages/main-strongholds-of-the-orders-from-north-to-south.md)
   - [Donselva](../pages/donselva.md): Main stronghold of Ambrast
@@ -104,6 +129,8 @@ Each entry gives the kind of place, the position, the main work, why people sett
   - [Cambarca](../pages/cambarca.md): Outpost of Galbrond at the first rift lake
   - [Colsass](../pages/colsass.md): Guard house of Luctarond
   - [Zafred](../pages/zafred.md): Guard house of Galbrond
+  - [Crovi](../pages/crovi.md): Guard house of Tessalorn
+  - [Mescor](../pages/mescor.md): Guard house of Luctarond
 - [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri

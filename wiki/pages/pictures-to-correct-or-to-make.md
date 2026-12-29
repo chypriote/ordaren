@@ -69,6 +69,37 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **Where:** in the sky of the near face only. In a picture of the far face, there is no giant and no second moon.
 - **Use:** no picture of its own is necessary. Add it when you make a new landscape of the near face.
 
+### The new towns and guard houses
+
+Each picture goes on the page of its subject. Show the land or water that gives the place its stated cause. Do not add a custom or a special building that the page does not name.
+
+- **[Focol](focol.md):** Show a town at 16.25° E, 18.65° N. It stands at the edge of the ring hills, where the water of the hills comes out. Put it on the page of Focol.
+- **[Ilena](ilena.md):** Show a stilt town at 3° E, 12.5° N. A great island in the Mere has wood for stilts, and fish on all sides. Put it on the page of Ilena.
+- **[Bosmez](bosmez.md):** Show a stilt town at 8.5° E, 1.4° S. A great island with a forest has fish on all sides. Put it on the page of Bosmez.
+- **[Focemo](focemo.md):** Show a shore town at 9.1° W, 10° S. The shore gives fish and some fields. Put it on the page of Focemo.
+- **[Bilarga](bilarga.md):** Show a farm city at 96.8° E, 17.7° N. There is much land beside the river. Put it on the page of Bilarga.
+- **[Fopesco](fopesco.md):** Show a farm city at 96.6° W, 3.4° S. There is much land beside the river. Put it on the page of Fopesco.
+- **[Tergrassa](tergrassa.md):** Show a farm city at 92° W, 13.3° N. There is much land beside the river. Put it on the page of Tergrassa.
+- **[Dubraz](dubraz.md):** Show a farm city at 100.7° E, 2.6° S. Two rivers protect much good land. Put it on the page of Dubraz.
+- **[Bolag](bolag.md):** Show a shore town at 165.4° W, 7.6° N. The great lake gives fish, and the soil is good. Put it on the page of Bolag.
+- **[Posasso](posasso.md):** Show a shore town at 125.8° W, 9.7° N. Two rivers and a lake meet at the way into the old shield. Put it on the page of Posasso.
+- **[Sponsol](sponsol.md):** Show a town at 124.5° W, 13.6° S. The south shore of the lake has fish. Put it on the page of Sponsol.
+- **[Erbaut](erbaut.md):** Show a town at 103.2° W, 15.8° N. There is some land to farm. Put it on the page of Erbaut.
+- **[Grafolt](grafolt.md):** Show a farm city at 116.8° E, 2.1° N. No other place gives as much food. Put it on the page of Grafolt.
+- **[Selriv](selriv.md):** Show a town at 178.7° E, 15.7° N. A forest grows on steep, poor ground. Put it on the page of Selriv.
+- **[Asola](asola.md):** Show a town at 174.1° W, 20° S. The river gives some land in the steppe. Put it on the page of Asola.
+- **[Gamner](gamner.md):** Show a farm city at 87.5° E, 4.6° S. There is much land beside the river. Put it on the page of Gamner.
+- **[Tettozo](tettozo.md):** Show a farm city at 41.7° E, 7.04° N. No other place is near. Put it on the page of Tettozo.
+- **[Valbien](valbien.md):** Show a farm city at 119.8° E, 10.9° S. The farm valleys of the south-east give much food. Put it on the page of Valbien.
+- **[Piangra](piangra.md):** Show a farm city at 171.7° W, 1° S. The land west of the great lake is good. Put it on the page of Piangra.
+- **[Gudopi](gudopi.md):** Show a farm city at 85.4° W, 21.5° S. Much land beside two rivers had no city. Put it on the page of Gudopi.
+- **[Vallun](vallun.md):** Show a farm city at 72.9° W, 0.8° S. The farm valleys are good. Put it on the page of Vallun.
+- **[Brabas](brabas.md):** Show a farm city at 81.5° E, 8.9° N. There is much good land. Put it on the page of Brabas.
+- **[Fongiar](fongiar.md):** Show a farm city at 76.9° E, 20.9° S. The land is good and water is near. Put it on the page of Fongiar.
+- **[Quebar](quebar.md):** Show a farm city at 114.5° E, 17.2° N. Two rivers give much good land. Put it on the page of Quebar.
+- **[Mescor](mescor.md):** Show a guard house at 67.9° W, 4.2° N. It stands about halfway on the rope path from Rocaud to Salpian, near water. Put it on the page of Mescor.
+- **[Crovi](crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, where the roads Rancasson and Nova Shon meet. Put it on the page of Crovi.
+
 ## Optional
 
 - **Knights of the orders:** the drawings show full plate and a cloak. This fits the leader of an order at a parade, but a normal knight has [metal bands on rushes](what-fighters-wear.md#the-armor-of-an-order) and no cape.

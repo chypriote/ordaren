@@ -1,7 +1,7 @@
 # Version 37: the places that Nico accepted, on the globe (2026-12-29).
 # Run it once in globe/build, on the files of version 36: python3 v37.py
 # Boccalt moves to the shore and a new town takes its old place. The roads, villages and paths stay where they are.
-# The names come from names/names.mjs. A new place has no wiki page yet ("w": 0), so the globe shows no link.
+# The names come from names/names.mjs. Each accepted place has a page in the wiki.
 import json,re,sys
 import numpy as np
 sys.path.insert(0,'..');import check as c
@@ -51,7 +51,7 @@ for p in PL:
                 'People fish, farm and trade. The count protects Tagnova and Caldrun on the shore.']
 for n,t,tier,q,why in NEW:
     title,daily=WORK[t];knight=t=='knight'
-    PL.append(dict(n=n,t=t,k='Town of '+tier if knight else tier,o=tier if knight else '',x=q[0],y=q[1],h=h(q),l=[title,why,daily],w=0,
+    PL.append(dict(n=n,t=t,k='Town of '+tier if knight else tier,o=tier if knight else '',x=q[0],y=q[1],h=h(q),l=[title,why,daily],w=1,
                    **({'i':'09-the-knight-orders-and-the-roads/%s-symbol.svg'%tier.lower()} if knight else {})))
 for r in R:   # the road to the old place of Boccalt now ends at the new town
     for k in('a','b'):

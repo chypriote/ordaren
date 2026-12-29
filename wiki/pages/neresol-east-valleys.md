@@ -15,3 +15,8 @@ aliases: ["Neresol: east valleys"]
 - [Ruvalda](ruvalda.md): Farm city
 - [Mezzau](mezzau.md): Farm city on the long lakes
 - [Bevvig](bevvig.md): Farm city at the last springs
+- [Bilarga](bilarga.md): Farm city
+- [Dubraz](dubraz.md): Farm city
+- [Grafolt](grafolt.md): Farm city
+- [Quebar](quebar.md): Farm city
+- [Valbien](valbien.md): Farm city

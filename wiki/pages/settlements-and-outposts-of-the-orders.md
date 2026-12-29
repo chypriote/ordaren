@@ -18,3 +18,5 @@ aliases: ["Settlements and outposts of the orders"]
 - [Cambarca](cambarca.md): Outpost of Galbrond at the first rift lake
 - [Colsass](colsass.md): Guard house of Luctarond
 - [Zafred](zafred.md): Guard house of Galbrond
+- [Crovi](crovi.md): Guard house of Tessalorn
+- [Mescor](mescor.md): Guard house of Luctarond

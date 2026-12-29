@@ -16,3 +16,8 @@ aliases: ["Varagne: west valleys"]
 - [Vauquet](vauquet.md): Farm city, last seat of the kings
 - [Luscet](luscet.md): Farm city at the north door of the crevices
 - [Maigel](maigel.md): Farm city in the deep valley
+- [Erbaut](erbaut.md): Town
+- [Fopesco](fopesco.md): Farm city
+- [Gudopi](gudopi.md): Farm city
+- [Tergrassa](tergrassa.md): Farm city
+- [Vallun](vallun.md): Farm city
