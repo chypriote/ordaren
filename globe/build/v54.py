@@ -1,5 +1,5 @@
 # Version 54: a long footpath for the villages that version 53 left without one. Run it once in globe/build: python3 v54.py
-# Nico (2026-12-29): a path of up to 120 km is reasonable. A village farther from everything lives on its own.
+# Nico (2026-12-29): a path of up to 90 km is reasonable. A village farther from everything lives on its own.
 import json,re,sys
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,8 @@ from scipy.spatial import cKDTree
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent));import check as c,ways
 from v53 import WALKERS,off_roads
 
-LONG=120        # km: the farthest goal of such a path
+LONG=120        # km: the farthest goal that the search looks for
+MOST=90         # km: the longest such path
 
 
 def main():
@@ -32,9 +33,11 @@ def main():
             r=L.way([list(v),[v[0]+.02,v[1]]],others=X[np.linalg.norm(X-c.xyz([v])[0],axis=1)<LONG+10],reach=LONG+5,goals=there)
             if r and r[1]<ways.WALL and (best is None or r[1]<best[0]):best=(r[1],v,r[0])
         if best is None:break
-        left.remove(best[1]);out.append(best[2]);goals.add(c.dense(best[2],2.)[0])
+        left.remove(best[1])
+        if ways.length(best[2])>MOST:continue
+        out.append(best[2]);goals.add(c.dense(best[2],2.)[0])
     cut=[p for w in out for p in off_roads(w,tree)]
-    print('new paths',len(out),'still without',len(left),'longest',round(max(ways.length(p) for p in out)))
+    print('new paths',len(out),'still without',38-len(out),'longest',round(max(ways.length(p) for p in out)))
     flat=[]
     for p in cut:
         q=np.round(np.array(p)*100).astype(int);d=np.diff(q,axis=0);d=d[(d!=0).any(1)]
