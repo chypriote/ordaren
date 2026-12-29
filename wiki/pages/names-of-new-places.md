@@ -99,11 +99,11 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 482 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 480 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
-105 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
+103 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -192,8 +192,6 @@ The 482 new towns stand on the globe. Their names, first words and founding time
 | Solcose | 31.0° S, 36.3° E | solco secco | dry furrow | 3,600 |
 | Songra | 29.0° N, 38.1° E | sonno grave | heavy sleep | 30,000 |
 | Sordato | 15.5° N, 30.9° E | sorda torre | deaf tower | 30,000 |
-| Sordaun | 38.6° N, 41.7° W | sorda unione | deaf joining | 3,600 |
-| Tabrace | 38.9° N, 25.2° W | alta brace | high ember | 3,600 |
 | Tardopi | 32.6° N, 49.8° E | tardo pioppo | late poplar | 30,000 |
 | Tocla | 4.3° S, 48.3° W | torre Clarissa | tower of the founder Clarissa | 30,000 |
 | Toersi | 4.1° N, 15.6° W | torre Ersilia | tower of the founder Ersilia | 30,000 |
