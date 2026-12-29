@@ -129,7 +129,8 @@ test('orders 12: brigands live only where no order stands, and the ones in Soffi
   }, [rulers, brigands, look]).events).filter(({ what, place }) => what === 'brigands rob villages' && place === 'Soffisal');
   // A small group soon goes away.
   assert.ok(sizes.filter((many) => many < 30).length < sizes.length / 10, `${sizes.filter((many) => many < 30).length} of ${sizes.length}`);
-  assert.ok(robbed.filter(({ land }) => land === 'Valmor').length > robbed.length / 2, `${robbed.filter(({ land }) => land === 'Valmor').length} of ${robbed.length}`);
+  const often = Object.entries(Object.groupBy(robbed, ({ land }) => land)).map(([land, { length }]) => [land, length]).sort(([, one], [, two]) => two - one);
+  assert.ok(often[0][0] === 'Valmor' && often[0][1] > 2 * often[1][1], `${often.slice(0, 3)}`);
 });
 
 test('orders 20, orders 21: a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights', () => {

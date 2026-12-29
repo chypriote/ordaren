@@ -1,6 +1,6 @@
 // Decides what a person does beyond the own family and seat: a peace, a company without pay, secrets and murder for money, a ditch, a
 // statue, a gift of everything, the life of a priest, and a way out of the mines.
-import { feel, quarrel } from '../food/hunger.mjs';
+import { feel, foes, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { EATS } from '../food/village.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -237,12 +237,14 @@ export function killers(food, luck, tell) {
       return;
     }
   }
+  const hated = foes(food);
   for (const from of food.lands) {
     const payer = rulerOf(food, from.name);
     if (!payer) continue;
     const wants = PAYS * wantsMore(payer) * isFalse(payer) * (1 - poverty(food, from.name) / 2);
+    const hates = new Set(hated(from.name));
     for (const to of food.lands) {
-      const target = to !== from && rulerOf(food, to.name);
+      const target = hates.has(to.name) && to !== from && rulerOf(food, to.name);
       if (!target || target === payer) continue;
       const own = luck.at(from.name, to.name);
       if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER))) continue;

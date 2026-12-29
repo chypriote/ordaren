@@ -267,3 +267,5 @@ Version 54 (2026-12-29): long footpaths. Run `python3 v54.py` once in `build/`, 
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
+
+Then run `python3 globe/town_lands.py`. It decides which farm village feeds which town (`wiki/numbers/villages-of-the-towns.csv`), and which town and city have a tie on the first day (`wiki/numbers/ties.csv`). It takes about 30 seconds.

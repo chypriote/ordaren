@@ -88,8 +88,14 @@ export function election(folk, seat, luck, tell, mood = 5) {
 }
 
 // Who decides in a town: the regent of a child, the mayor, the keeper of the grain in Varagne, or the oldest woman of an island.
+const byTown = new WeakMap();
+function seatsIn({ seats }, town) {
+  let found = byTown.get(seats);
+  if (found?.many !== seats.length) byTown.set(seats, found = { many: seats.length, all: Map.groupBy(seats, ({ land }) => land) });
+  return found.all.get(town) ?? [];
+}
 export function seatOfTown(folk, town) {
-  const seats = folk.seats.filter(({ land, rules, title }) => land === town && (rules || title.startsWith('Keeps the grain')));
+  const seats = seatsIn(folk, town).filter(({ rules, title }) => rules || title.startsWith('Keeps the grain'));
   return seats.length < 2 ? seats[0] : seats.reduce((old, one) => (folk.all[one.holder].born < folk.all[old.holder].born ? one : old));
 }
 export const decides = (folk, town) => {
@@ -99,7 +105,7 @@ export const decides = (folk, town) => {
 
 // Who leads the fighters: the leader of an order, the keeper of the gate in Varagne, and everywhere else the one who decides.
 export const leads = (folk, name) => {
-  const seat = folk.seats.find(({ land, title }) => land === name && (title === `Leader of ${name}` || title.startsWith('Keeps the gate')));
+  const seat = seatsIn(folk, name).find(({ title }) => (title === `Leader of ${name}` || title.startsWith('Keeps the gate')));
   return seat ? folk.all[seat.holder] : decides(folk, name);
 };
 

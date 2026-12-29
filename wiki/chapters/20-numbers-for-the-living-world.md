@@ -15,6 +15,8 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | [Food by region](../numbers/food-by-region.csv) | What each region grows, buys, eats and sells in a year |
 | [Villages by kind](../numbers/villages-by-kind.csv) | People, fields, food and coins of a normal village |
 | [Villages of the lords](../numbers/villages-of-the-lords.csv) | Which village belongs to which lord |
+| [Villages of the towns](../numbers/villages-of-the-towns.csv) | Which farm village feeds which town. `globe/town_lands.py` calculates it |
+| [Ties](../numbers/ties.csv) | Which town has a protector, and which town and city defend each other. `globe/town_lands.py` calculates it |
 | [Places](../numbers/places.csv) | People, fighters, fields, food and coins of each place. The land, the fish and the traffic decide how large a town or a city is. `globe/town_numbers.py` calculates it |
 | [Roads](../numbers/roads.csv) | Carts, travellers, tolls and danger on each road |
 | [Orders](../numbers/orders.csv) | Knights, money and white stones |

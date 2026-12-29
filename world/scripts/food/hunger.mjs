@@ -1,11 +1,11 @@
 // Decides what people do when a town and its villages have too little grain: who helps, who attacks, who rises, and what bandits take.
 import { LOAD, PULLER_EATS } from './village.mjs';
 import { less, more } from '../shared/scales.mjs';
-import { FOOT, way } from '../shared/roads.mjs';
+import { FOOT, PLACES, way } from '../shared/roads.mjs';
 import { change, fullName } from '../people/people.mjs';
 import { withNames } from '../people/generations.mjs';
 import { leads, overthrow } from '../people/seats.mjs';
-import { grudge, OLD_QUARREL, targets } from '../war/target.mjs';
+import { grudge, grudgesOf, OLD_QUARREL, targets } from '../war/target.mjs';
 import { course, rule, war } from '../war/war.mjs';
 import { dares, letsIn, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
@@ -16,25 +16,35 @@ import { marchOf } from '../orders/splits.mjs';
 import { wards } from '../protection/protection.mjs';
 
 // A hungry town asks a neighbor. It asks seldom when the way is longer than this, when the store is emptier, or when the quarrel is larger.
-const FAR = 1200, A_FULL_STORE = 0.4, NOT_AN_ENEMY = 4;
+const FAR = 1200, NOBODY_ASKS = 4 * FAR, A_FULL_STORE = 0.4, NOT_AN_ENEMY = 4;
 // Such a quarrel is old enough for an attack.
 const HATES = 5;
 
-const pair = (one, two) => [one, two].sort().join(' and ');
+const pair = (one, two) => (one < two ? `${one} and ${two}` : `${two} and ${one}`);
 // The quarrel between two towns, from 0 to 10: the one of the first day, with what happened since then.
 export const quarrel = (food, one, two) => Math.min(10, Math.max(0, grudge(one, two) + (food.feelings[pair(one, two)] ?? 0)));
 // How much two towns like each other, from 0 to 10: they gave grain or help, or their families married. An old quarrel must be gone first.
 export const friendship = (food, one, two) => Math.min(10, Math.max(0, -grudge(one, two) - (food.feelings[pair(one, two)] ?? 0)));
 export const feel = (food, one, two, change) => { food.feelings[pair(one, two)] = (food.feelings[pair(one, two)] ?? 0) + change; };
+// Gives a function that says with whom a town has a quarrel. Most towns have none, so this is much shorter than to ask all of them.
+export function foes(food) {
+  const found = new Map(), add = (one, two) => (found.get(one) ?? found.set(one, new Set(grudgesOf(one))).get(one)).add(two);
+  for (const [both, much] of Object.entries(food.feelings)) if (much > 0) { const [one, two] = both.split(' and '); add(one, two); add(two, one); }
+  return (town) => [...found.get(town) ?? grudgesOf(town)].filter((other) => quarrel(food, town, other) > 0);
+}
 const near = (one, two) => way(one.name, two.name)?.km ?? Infinity;
 
+// The towns that a hungry town can ask, the nearest first.
+const asked = {};
+const nearest = (town) => asked[town] ??= new Map(PLACES.filter(({ n, t }) => n !== town && t !== 'soren').map(({ n }) => [n, way(n, town).km]).filter(([, km]) => km < NOBODY_ASKS)
+  .sort((one, two) => one[1] - two[1]).map(([name], i) => [name, i]));
 // Neighbors with full stores give grain to a hungry town. "missing" is in tons. A loyal ruler gives more, and an ambitious one keeps it.
 // Rule: food 8.
 export function help(food, land, lands, missing, luck) {
   const events = [];
   let left = missing;
-  const others = lands.filter((one) => one !== land && one.ruler && !one.hungry)
-    .sort((one, two) => near(one, land) - near(two, land));
+  const order = nearest(land.name), others = lands.filter((one) => one !== land && one.ruler && !one.hungry && order.has(one.name))
+    .sort((one, two) => order.get(one.name) - order.get(two.name));
   for (const one of others) {
     if (left <= 0) break;
     const hate = quarrel(food, one.name, land.name), km = near(one, land);

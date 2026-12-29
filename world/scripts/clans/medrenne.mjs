@@ -3,7 +3,7 @@
 import { band, leaderOf, meet, noSeat, seatOfClan, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
-import { BIRTHS, DEATHS, DIE, FOOD, LEAVE } from '../food/village.mjs';
+import { BIRTHS, DEATHS, DIE, EATS, FOOD, LEAVE } from '../food/village.mjs';
 import { isAlive, isFalse } from '../people/people.mjs';
 import { dies, flees, follow, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { way } from '../shared/roads.mjs';
@@ -162,7 +162,7 @@ function walksAway(food, luck, tell) {
 }
 
 // Hunger in all of the land, for years, does what no leader ever could: the clans walk together.
-const TOGETHER = 0.3, ALL_LEAN = 1.3, HOW_MANY = [0.3, 0.7], EACH_1000 = 0.06, BRAVE = 1, ALL_THE_WAY_BACK = 0.35;
+const TOGETHER = 0.3, ALL_LEAN = 1.3, HOW_MANY = [0.3, 0.7], EACH_1000 = 0.06, BRAVE = 1, ALL_THE_WAY_BACK = 0.35, FEEDS_THEM = 5;
 // Rule: clans 6.
 function allWalk(food, luck, tell) {
   const { medrenne } = food.clans, { others, clans } = medrenne, own = luck.at('all walk'), { folk, year } = food;
@@ -173,9 +173,10 @@ function allWalk(food, luck, tell) {
   others.people -= go;
   others.store *= 1 - share;
   others.lean = 0;
-  // Nobody has a home behind them, so they do not run easily. They want land with fields. The way is long, so the nearest weak town is the best one.
+  // Nobody has a home behind them, so they do not run easily. They want land with fields, so they leave Medrenne. The way is long, so the nearest weak town that can feed
+  // them is the best one.
   const comes = (far) => band(food, { name: OTHERS, people: go * (1 - EACH_1000 * far / 1000) }, FIGHTERS, far, { leader: lead, loyalty: 9, hope: 8 });
-  const aim = food.lands.filter(({ ruler }) => ruler?.id).map(({ name }) => { const far = km('Fierpel', name); return rateAim({ town: name, km: far, ratio: compare(comes(far), defence(name, now)), hate: 0, onTheWay: [] }); }).toSorted((one, two) => two.wish - one.wish)[0];
+  const aim = food.lands.filter(({ ruler, region }) => ruler?.id && region !== 'Medrenne').map(({ name, fields }) => { const far = km('Fierpel', name), aim = rateAim({ town: name, km: far, ratio: compare(comes(far), defence(name, now)), hate: 0, onTheWay: [] }); return { ...aim, wish: aim.wish * more(fields / EATS / go, FEEDS_THEM) }; }).toSorted((one, two) => two.wish - one.wish)[0];
   const land = landOf(food, aim.town), arrive = go * (1 - EACH_1000 * aim.km / 1000), before = land.ruler.id;
   const about = { what: 'a whole people walks', armies: [{ who: OTHERS, from: 'Fierpel', to: land.name }], land: land.name, who: lead.id, before, went: Math.round(go) };
   // A town with room, and a ruler who breaks no promise, gives them land. They serve there.

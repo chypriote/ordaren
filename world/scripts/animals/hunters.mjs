@@ -4,7 +4,7 @@ import { farmVillage } from '../food/village.mjs';
 import { less } from '../shared/scales.mjs';
 
 // So many of all people walk 1,000 km alone in a year. Then about 250 die in the farm valleys, as the wiki says.
-const ALONE = 0.0083;
+const ALONE = 0.0043;
 // Of 1,000 people who walk alone for 1,000 km in the wild land, so many are killed by an animal. A group of ten or more loses almost
 // nobody. Where people killed too much of the prey, a hungry hunter comes closer to roads and fields, and kills 3 times as many.
 const KILLED = 20 / 1000, HUNGRY = 3;

@@ -19,7 +19,12 @@ export function firstState(name) {
 }
 
 // The state of all towns and orders, for the scripts of war.
-export const today = ({ lands, orders }) => Object.fromEntries([...lands, ...Object.values(orders?.all ?? {})].map((one) => [one.name, one]));
+const named = new WeakMap();
+export function today({ lands, orders }) {
+  let towns = named.get(lands);
+  if (towns?.many !== lands.length) named.set(lands, towns = { many: lands.length, all: Object.fromEntries(lands.map((one) => [one.name, one])) });
+  return orders ? { ...towns.all, ...Object.fromEntries(Object.values(orders.all).map((one) => [one.name, one])) } : towns.all;
+}
 
 const [WINS, LOSES] = [{ fame: 1, hope: 0.3, training: 0.5, trust: -0.3 }, { fame: -0.5, hope: -0.7, training: 0.5, trust: -0.5 }];
 const NEAR_A_BEAST = 1500;
