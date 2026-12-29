@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 import { decides } from '../people/seats.mjs';
 import { firstFood } from './food.mjs';
 import { landYear } from './land.mjs';
@@ -30,7 +30,8 @@ const seen = (what, events, change, seeds = many.slice(0, 300)) => seeds.flatMap
 test('food 22: strangers stay, leave or go, and only a town that obeys little hangs who said yes', () => {
   const events = [{ what: 'hunger', land: 'Ferrun', to: 'Foscar', leave: 3000, bandits: 100 }];
   const came = (obeys) => seen('strangers stay one winter', events, (food) => { Object.assign(landIn(food, 'Foscar'), { obeys, welcome: 2 }); }, many);
-  const hanged = (obeys) => came(obeys).filter(({ end }) => end === 'hanged').length;
-  assert.ok(came(5).length > 0 && came(5).every(({ land, other }) => land === 'Foscar' && other === 'Ferrun'));
+  const hanged = once((obeys) => came(obeys).filter(({ end }) => end === 'hanged').length);
+  const some = came(5);
+  assert.ok(some.length > 0 && some.every(({ land, other }) => land === 'Foscar' && other === 'Ferrun'));
   assert.ok(hanged(2) > hanged(9), `${hanged(2)} and ${hanged(9)}`);
 });

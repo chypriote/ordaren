@@ -15,7 +15,7 @@ import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
 import { trainingOf } from './training.mjs';
 import { war } from './war.mjs';
-import { centuries, halfway, many, years } from '../shared/runs.mjs';
+import { centuries, halfway, many, once, years } from '../shared/runs.mjs';
 
 const wins = (attacker, defender) => many.filter((seed) => battle(attacker, defender, chance(seed)).winner === attacker.name).length;
 
@@ -393,7 +393,7 @@ test('war 15: each surge gives a sign, in each stance', () => {
 
 test('war 15: in a duel, a clever enemy sees each quick blow that comes, but not in the stance of metal', () => {
   const some = { strength: 5, courage: 5, cleverness: 5, training: 40 };
-  const wins = (sword) => many.slice(0, 500).filter((seed) => duel({ ...some, training: 95, sword, name: 'one', habit: () => 'quick' }, { ...some, cleverness: 100, training: 8, name: 'two' }, chance(seed)).winner === 'one').length / 500;
+  const wins = once((sword) => many.slice(0, 500).filter((seed) => duel({ ...some, training: 95, sword, name: 'one', habit: () => 'quick' }, { ...some, cleverness: 100, training: 8, name: 'two' }, chance(seed)).winner === 'one').length / 500);
   assert.ok(wins('metal') > wins('fire') + 0.1, `${wins('metal')}, ${wins('fire')}`);
 });
 

@@ -8,7 +8,7 @@ import { faithYear } from './faith.mjs';
 import { hardTime, sickness, sicknessYear } from './sickness.mjs';
 import { firstFood } from '../food/food.mjs';
 import { decides } from '../people/seats.mjs';
-import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
+import { alone, centuries, day, many, once, rulers, yearWith } from '../shared/runs.mjs';
 
 test('customs 1: a new way begins only where the old one failed, and only in its own region', () => {
   const begins = (news) => many.slice(0, 100).flatMap((seed) => yearWith(seed, news, customsYear).events.filter(({ what, custom }) => what === 'a new custom' && custom === 'elections'));
@@ -159,7 +159,7 @@ test('customs 18: a rich order with soldiers that rules a town can make knights 
   assert.equal(starts(rich), 0);
   assert.equal(starts((food) => { rules(food); food.orders.all.Severast.poor = true; }), 0);
   assert.equal(starts((food) => { rules(food); food.orders.all.Severast.foot = 0; }), 0);
-  const loyal = (loyalty) => starts((food) => { rules(food); food.folk.all[food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder].loyalty = loyalty; });
+  const loyal = once((loyalty) => starts((food) => { rules(food); food.folk.all[food.folk.seats.find(({ title }) => title === 'Leader of Severast').holder].loyalty = loyalty; }));
   assert.ok(loyal(2) > 5 * loyal(9), `${loyal(2)} and ${loyal(9)}`);
   const { food } = yearWith(1, [], customsYear, (one) => { rich(one); one.customs.has['knights without affinity'] = { Severast: 10 }; });
   const order = food.orders.all.Severast;

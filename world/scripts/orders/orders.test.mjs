@@ -19,7 +19,7 @@ import { secretsYear } from './secrets.mjs';
 import { danger, emptyPart, firstRoads, money, tolls, traffic } from './tolls.mjs';
 import { firstState, today } from '../towns/state.mjs';
 import { army } from '../war/army.mjs';
-import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
+import { alone, centuries, day, many, once, rulers, yearWith } from '../shared/runs.mjs';
 
 test('orders 1: in the first year, each order gets and pays what the list says', () => {
   const roads = firstRoads();
@@ -234,7 +234,7 @@ test('orders 19: all roads close against a ruler, and less grain comes', () => {
   const closed = [...kind('all roads close'), ...kind('a ruler takes a pass').filter(({ closed }) => closed)];
   assert.ok(kind('the roads open again').length <= closed.length);
   // An ambitious ruler wants a part of the tolls more often.
-  const wants = (ambition) => many.slice(0, 200).filter((seed) => yearWith(seed, [], ordersYear, ({ lands }) => { for (const { ruler } of lands) if (ruler) ruler.ambition = ambition; }).events.some(({ what }) => what === 'all roads close')).length;
+  const wants = once((ambition) => many.slice(0, 200).filter((seed) => yearWith(seed, [], ordersYear, ({ lands }) => { for (const { ruler } of lands) if (ruler) ruler.ambition = ambition; }).events.some(({ what }) => what === 'all roads close')).length);
   assert.ok(wants(10) > 3 * wants(6), `${wants(10)} and ${wants(6)}`);
   const food = structuredClone(day);
   food.orders.closed = { land: 'Ferrun', who: '1', since: 5 };

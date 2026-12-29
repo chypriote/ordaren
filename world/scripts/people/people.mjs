@@ -1,6 +1,6 @@
 // The people with a name: who they are on the first day, how a new one appears, and how life changes them.
 import { personName, withChance } from '../../../names/names.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { copied, firstDay } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { teacherOf, trainingOf } from '../war/training.mjs';
 
@@ -40,7 +40,7 @@ const NAMES_OF = { Mirova: 'Piassut' };
 const isOndavanClan = new Set(firstDay('people').filter(({ role }) => role.startsWith('Leader of the clan')).map(({ group }) => group));
 const namePlace = (home) => NAMES_OF[home] ?? (isOndavanClan.has(home) ? 'Barlegne' : home);
 
-export function firstPeople() {
+export const firstPeople = copied(() => {
   const all = {}, seats = [];
   for (const row of firstDay('people')) {
     const age = 1041 - row.born;
@@ -75,7 +75,7 @@ export function firstPeople() {
   }
   for (const [one, two, why] of PROMISED) [all[one].promised, all[two].promised] = [{ to: two, why }, { to: one, why }];
   return { year: 1041, all, seats, next: 1000, claims: [], lost: [], secrets: SECRETS.map((secret) => ({ ...secret })) };
-}
+});
 
 export const isAlive = (one) => Boolean(one) && !one.dead;
 export const age = (folk, one) => folk.year - one.born;

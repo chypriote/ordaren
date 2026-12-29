@@ -7,7 +7,7 @@ import { customsYear, firstCustoms } from '../customs/customs.mjs';
 import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
 import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
-import { CITIES, firstDay } from '../shared/lists.mjs';
+import { CITIES, copied, firstDay } from '../shared/lists.mjs';
 import { kings, saves } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
@@ -139,7 +139,7 @@ function firstLands() {
 }
 
 const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name]) => [region, +bands.find((row) => row.name === name).fighters]));
-export const firstFood = () => { const lands = firstLands(); return { year: 1, half: 1, memory: {}, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), arrives: 1, passes: 1 }; };
+export const firstFood = copied(() => { const lands = firstLands(); return { year: 1, half: 1, memory: {}, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, bread: 1, feelings: {}, pacts: [], fought: {}, wars: [], folk: firstPeople(), roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), arrives: 1, passes: 1 }; });
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.

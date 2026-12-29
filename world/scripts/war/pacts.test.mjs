@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
 import { attacked, fightFor } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
-import { day as first, many } from '../shared/runs.mjs';
+import { day as first, many, once } from '../shared/runs.mjs';
 import { stateYear } from '../towns/state.mjs';
 import { breaks, called, pactsYear, plan, term } from './pacts.mjs';
 
@@ -29,7 +29,7 @@ test('war 27: neighbors swear to defend each other because of a danger, and seld
   const usual = sworn();
   assert.ok(usual.length > 5);
   const takes = (count) => (food) => { for (const town of ['Tendelo', 'Selmarc', 'Malfan', 'Caldrun'].slice(0, count)) landIn(food, town).holder = 'Ferrun'; };
-  const afraid = (count) => sworn(takes(count)).filter(({ why, against }) => why === 'a realm' && against === 'Ferrun').length;
+  const afraid = once((count) => sworn(takes(count)).filter(({ why, against }) => why === 'a realm' && against === 'Ferrun').length);
   assert.equal(usual.filter(({ why }) => why === 'a realm').length, 0);
   // The more towns a ruler takes, the more the others fear it.
   assert.ok(afraid(4) > 1.3 * afraid(2) && afraid(2) > 0, `${afraid(2)} and ${afraid(4)}`);
@@ -107,14 +107,14 @@ test('war 30: a pact ends with a new ruler, a quarrel, a lost town or years with
   const heir = (food) => { food.pacts[0].rulers[1] = 'the old one'; };
   assert.ok(count(ends(heir, { loyalty: 2 }), 'a new ruler') > count(ends(heir, { loyalty: 9 }), 'a new ruler'));
   // The larger the quarrel, the sooner it ends the pact.
-  const angry = (quarrel) => count(ends((food) => { food.feelings['Ferrun and Valmor'] = quarrel; }), 'a quarrel');
+  const angry = once((quarrel) => count(ends((food) => { food.feelings['Ferrun and Valmor'] = quarrel; }), 'a quarrel'));
   assert.ok(angry(2) < angry(4) && angry(4) < angry(6), `${angry(2)}, ${angry(4)} and ${angry(6)}`);
   assert.equal(count(ends((food) => { landIn(food, 'Valmor').holder = 'Foscar'; }), 'gone'), seeds.length);
   assert.ok(count(ends((food) => { food.year = 30; }), 'no danger') > 10);
 });
 
 test('war 27: a council swears less often than a lord', () => {
-  const count = (elects) => { const food = day(); if (elects) for (const seat of food.folk.seats) if (['Ferrun', 'Valmor'].includes(seat.land) && seat.rules) seat.how = 'election'; enemies(food); food.feelings['Ferrun and Valmor'] = -5; return pairs(inWorlds(1000, food)).filter((pair) => pair === 'Ferrun and Valmor').length; };
+  const count = once((elects) => { const food = day(); if (elects) for (const seat of food.folk.seats) if (['Ferrun', 'Valmor'].includes(seat.land) && seat.rules) seat.how = 'election'; enemies(food); food.feelings['Ferrun and Valmor'] = -5; return pairs(inWorlds(1000, food)).filter((pair) => pair === 'Ferrun and Valmor').length; });
   assert.ok(count(true) < 0.8 * count(false), `${count(true)} and ${count(false)}`);
 });
 

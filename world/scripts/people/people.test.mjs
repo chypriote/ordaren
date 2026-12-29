@@ -9,7 +9,7 @@ import { aYear, CHILD, danger, USUAL, YOUNG } from './generations.mjs';
 import { heart, wrongs } from './heart.mjs';
 import { firstPeople, isAlive, STATS } from './people.mjs';
 import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 
 test('people 2: people die as often as the numbers of the script say', () => {
   const alive = (from, to) => Array.from({ length: to - from }, (_, i) => 1 - danger(from + i)).reduce((all, part) => all * part, 1);
@@ -134,13 +134,13 @@ test('people 9: after the death of a leader, a bearer of the order leads, and so
 });
 
 test('people 11, people 12: an ambitious regent keeps the seat, and an ambitious relative fights the heir', () => {
-  const fights = (ambition, loyalty) => many.slice(0, 80).filter((seed) => {
+  const fights = once((ambition, loyalty) => many.slice(0, 80).filter((seed) => {
     const folk = firstPeople(), events = [], seat = seatOfTown(folk, 'Ferrun');
     for (const one of heirs(folk, seat).slice(1)) Object.assign(one, { ambition, loyalty });
     dies(folk, folk.all[seat.holder], 'a sickness');
     follow(folk, seat, chance(seed), (event) => event && events.push(event));
     return events.some(({ what }) => what === 'heirs fight');
-  }).length;
+  }).length);
   assert.ok(fights(10, 1) > 40 && fights(3, 9) < fights(10, 1) / 4, `${fights(10, 1)} and ${fights(3, 9)}`);
   const stays = kind('the regent does not leave');
   assert.ok(stays.length && stays.length < kind('a child follows').length);
@@ -236,12 +236,12 @@ test('people 24: a large quarrel between the families ends a marriage, and an am
   const [large, small] = [ends(9), ends(1)];
   assert.ok(large.length > 10 * Math.max(1, small.length), `${large.length} and ${small.length}`);
   assert.ok(large.every(({ who, folk, quarrel }) => folk.all[who].home === 'Foscar' && !folk.all[who].spouse && quarrel[2] > 0));
-  const childless = (ambition) => ends(0, (folk, one) => { for (const id of one.children) folk.all[id].dead = 1; Object.assign(one, { ambition, born: folk.year - 40 }); }).filter(({ why }) => why === 'no child').length;
+  const childless = once((ambition) => ends(0, (folk, one) => { for (const id of one.children) folk.all[id].dead = 1; Object.assign(one, { ambition, born: folk.year - 40 }); }).filter(({ why }) => why === 'no child').length);
   assert.ok(childless(10) > 3 && childless(10) > 3 * childless(3), `${childless(10)} and ${childless(3)}`);
 });
 
 test('people 25: two loyal rulers who live near each other become friends, but not two enemies', () => {
-  const made = (loyalty, hate) => count(hearts(60, everyRuler({ loyalty, born: 1000 }), { years: 5, quarrel: () => hate }), 'two rulers become friends');
+  const made = once((loyalty, hate) => count(hearts(60, everyRuler({ loyalty, born: 1000 }), { years: 5, quarrel: () => hate }), 'two rulers become friends'));
   assert.ok(made(9, 0) > 3 * made(2, 0), `${made(9, 0)} and ${made(2, 0)}`);
   assert.ok(made(9, 0) > 10 * made(9, 6));
 });
@@ -269,7 +269,7 @@ const killed = (change = () => {}, years = 15) => hearts(80, (folk, ruler) => {
 }, { years });
 
 test('people 27: a brave child takes revenge for the dead, and the children of the next dead hate too', () => {
-  const by = (courage) => count(killed((child) => Object.assign(child, { courage, loyalty: 3 })), 'revenge', ({ of }) => of);
+  const by = once((courage) => count(killed((child) => Object.assign(child, { courage, loyalty: 3 })), 'revenge', ({ of }) => of));
   assert.ok(by(9) > 2 * by(2), `${by(9)} and ${by(2)}`);
   const all = killed((child) => Object.assign(child, { courage: 10, strength: 10, cleverness: 10 }), 40).filter(({ what }) => what === 'revenge');
   assert.ok(all.every(({ years, end }) => years >= 0 && ['kills', 'dies', 'caught'].includes(end)));
@@ -289,8 +289,8 @@ test('people 28, people 29: a loyal killer takes in the small child of the dead,
     wrongs(folk, by, victim);
     dies(folk, victim, 'a duel');
   }, { years }).filter(({ who, folk }) => folk.all[who].born === 1031);
-  const stays = (loyalty) => count(orphan(loyalty, 1), 'a child of the dead', (one) => one.stays);
+  const stays = once((loyalty) => count(orphan(loyalty, 1), 'a child of the dead', (one) => one.stays));
   assert.ok(stays(9) > 3 * stays(2), `${stays(9)} and ${stays(2)}`);
-  const forgives = (loyalty) => count(orphan(loyalty, 25), 'somebody forgives');
+  const forgives = once((loyalty) => count(orphan(loyalty, 25), 'somebody forgives'));
   assert.ok(forgives(9) > 1.3 * forgives(1), `${forgives(9)} and ${forgives(1)}`);
 });

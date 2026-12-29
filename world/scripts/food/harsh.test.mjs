@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
-import { many } from '../shared/runs.mjs';
+import { many, once } from '../shared/runs.mjs';
 import { decides } from '../people/seats.mjs';
 import { firstFood } from './food.mjs';
 import { crowdsYear } from './crowds.mjs';
@@ -30,13 +30,13 @@ const rising = (land, how, more = {}) => ({ what: 'rising', land, how, region: '
 
 test('food 19: rulers who came by a rising become hard, more often with little loyalty', () => {
   const came = (food) => crowdsYear(food, food.lands, [rising('Ferrun', 'falls', { next: {} })], chance(1), () => {}, () => {});
-  const hard = (loyalty) => seen('the new rulers become hard', [], (food) => {
+  const hard = once((loyalty) => seen('the new rulers become hard', [], (food) => {
     const land = landIn(food, 'Ferrun');
     land.ruler = { ...land.ruler, loyalty };
     came(food);
     food.upstarts[0].year = 0;
-  }, many);
-  assert.ok(hard(2).length > 2 * hard(9).length, `${hard(2).length} and ${hard(9).length}`);
+  }, many).length);
+  assert.ok(hard(2) > 2 * hard(9), `${hard(2)} and ${hard(9)}`);
   const food = day();
   came(food);
   assert.equal(food.upstarts.length, 1);

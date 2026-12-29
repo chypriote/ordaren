@@ -15,4 +15,7 @@ export const CITIES = {
   Neresol: ['Bandur', 'Zommar', 'Galzot', 'Girest', 'Ruvalda', 'Mezzau', 'Bevvig'],
 };
 
+// Reading the first day from the lists takes much longer than copying it, so it is made one time and each world gets its own copy.
+export const copied = (make) => { let first; return () => structuredClone(first ??= make()); };
+
 export const firstDay = (file) => read(`../../../wiki/numbers/${file}.csv`);
