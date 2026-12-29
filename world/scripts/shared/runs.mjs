@@ -24,6 +24,14 @@ export const years = (seed, count, wars) => {
   return { food, events };
 };
 
+// A state of a century, with only the parts the tests read: lands, orders, roads, magic, faith, customs and trade whole
+// (food 12, magic 15, orders 3, orders 10, orders 12, trade 2, customs 4, customs 5, customs 8 and customs 13), and in folk
+// only the seats and, for each person, id, sword, order and dead (magic 15, orders 3). The states are large, so the other parts are left out.
+const state = ({ lands, orders, roads, magic, faith, customs, trade, folk }) => ({
+  lands, orders, roads, magic, faith, customs, trade,
+  folk: { seats: folk.seats, all: Object.fromEntries(Object.entries(folk.all).map(([id, one]) => [id, { id: one.id, sword: one.sword, order: one.order, dead: one.dead }])) },
+});
+
 // A century of the orders, with the events and the state after each year.
 const century = (seed) => {
   const luck = chance(seed), events = [], states = [];
@@ -32,7 +40,7 @@ const century = (seed) => {
     const end = harvest(food, luck);
     food = end.food;
     events.push(...end.events);
-    if (i % 2) states.push(food);
+    if (i % 2) states.push(state(food));
   }
   return { events, states };
 };
