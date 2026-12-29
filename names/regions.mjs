@@ -10,9 +10,19 @@ export function positionOf(place, random) {
     const towns = TOWNS.filter(({ region }) => region === place.toLowerCase());
     return towns[Math.floor(random() * towns.length)];
   }
-  const page = `pages/${place.toLowerCase()}.md`;
-  const found = existsSync(new URL(`../wiki/${page}`, import.meta.url)) && wiki(page).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
-  if (!found) throw new Error(`The wiki has no place with the name ${place}`);
+  const page = place.toLowerCase();
+  if (!known.has(page)) known.set(page, readPosition(page));
+  const position = known.get(page);
+  if (!position) throw new Error(`The wiki has no place with the name ${place}`);
+  return position;
+}
+
+// Each new person needs the position of a place, so a page is read only one time. Nobody changes a position.
+const known = new Map();
+function readPosition(page) {
+  const file = `pages/${page}.md`;
+  const found = existsSync(new URL(`../wiki/${file}`, import.meta.url)) && wiki(file).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
+  if (!found) return null;
   const [, x, eastWest, y, northSouth] = found;
   return { longitude: eastWest === 'W' ? -x : +x, latitude: northSouth === 'S' ? -y : +y };
 }
