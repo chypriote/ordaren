@@ -9,7 +9,7 @@ aliases: ["Rules for coats of arms"]
 
 [Chapter 19: Sources, files and pictures](../chapters/19-sources-files-and-pictures.md)
 
-Nico makes the pictures. This page tells how to write a prompt that works the first time. The page [What a writer must know about the regions](what-a-writer-must-know-about-the-regions.md) says who has a coat of arms.
+Nico makes the pictures. A coat can also be built in layers with the generator in `arms/` (see `arms/README.md`): one fixed shield, a field, a pattern, marks, and the sign on top, in the style below. This page tells how to write a prompt that works the first time. The page [What a writer must know about the regions](what-a-writer-must-know-about-the-regions.md) says who has a coat of arms.
 
 The page [Coats of arms](coats-of-arms.md) lists the design of each coat.
 

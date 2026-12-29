@@ -1,0 +1,195 @@
+// Coat of arms generator. Builds arms the heraldry way, in layers:
+// one fixed shield, a field, a pattern on the field, marks, and the
+// symbol on top. Last step, the style: colored pencil and gouache on
+// off-white paper, a thin dark outline around each shape, flat colors
+// with visible grain. Symbol shapes come from the colorless symbol
+// SVGs, exact, so no failed lines. You need Node.js, nothing else.
+//
+//   node arms/arms.mjs arms/specs/orders.json --out /tmp/arms
+//
+// A spec is one coat or a list of coats. See README.md.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, basename, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const W = 700, H = 880; // canvas; coats in the wiki are 350x440
+const SHIELD = 'M12 10 H688 V505 C688 685 545 802 350 870 C155 802 12 685 12 505 Z';
+const BORDER = 'M44 42 H656 V500 C656 655 535 762 350 828 C165 762 44 655 44 500 Z';
+const SHIELD_AREA = 512842; // measured on the canvas
+const OUTLINE = '#2b2620';
+const PAPER = '#ece4d0';
+
+// Heraldry colors from the wiki rules page, values as in the order arms.
+export const PALETTE = {
+  white: '#efe8d6', 'silver grey': '#c9ccd1', sand: '#e8d9a8',
+  lilac: '#b8a9d9', black: '#161616', 'dark blue': '#16283f',
+  'sky blue': '#7fb3d5', green: '#24382e', red: '#8e2323',
+  'wine red': '#6e1423', purple: '#4a2c6d', orange: '#ff7f11',
+  brown: '#5a3d24',
+  // working shades used by the accepted arms
+  'deep blue': '#0f3b57', 'tree green': '#2e6b3e', 'gold sand': '#c9a227',
+  earth: '#6b4a2f', 'earth light': '#8a623f', 'earth lighter': '#a67c52',
+  'earth lightest': '#c49a6c',
+};
+
+export function color(value) {
+  if (value == null) throw new Error('missing color');
+  const v = String(value).trim().toLowerCase();
+  if (v.startsWith('#')) return v;
+  if (PALETTE[v]) return PALETTE[v];
+  throw new Error(`unknown color ${value}; use a palette name or #hex`);
+}
+
+const rect = (x, y, w, h, c) =>
+  `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${c}"/>`;
+
+// Pattern layer, drawn over the field and clipped to the shield later.
+// Proportions agreed 2026-12-29: bands, layers and wave cover about a
+// third of the shield; edges and cross are 0.26 of the width.
+export function patternSvg(pat) {
+  if (!pat) return '';
+  const kind = pat.kind ?? 'plain';
+  const c = pat.color ? color(pat.color) : null;
+  switch (kind) {
+    case 'plain': return '';
+    case 'band': { const y = H * (pat.at ?? 0.58); return rect(0, y, W, H - y, c); }
+    case 'chief': return rect(0, 0, W, H * (pat.at ?? 1 / 3), c);
+    case 'halves': return pat.vertical ? rect(W / 2, 0, W / 2, H, c) : rect(0, H / 2, W, H / 2, c);
+    case 'quarters': return rect(W / 2, 0, W / 2, H / 2, c) + rect(0, H / 2, W / 2, H / 2, c);
+    case 'slanted': {
+      const d = pat.flip ? `M0 0 L${W} ${H} L0 ${H} Z` : `M0 ${H} L${W} 0 L${W} ${H} Z`;
+      return `<path d="${d}" fill="${c}"/>`;
+    }
+    case 'arc': {
+      const top = H * (pat.top ?? 0.55), rise = H * (pat.rise ?? 0.22);
+      return `<path d="M0 ${H} V${top.toFixed(0)} Q ${W / 2} ${(top - rise).toFixed(0)} ${W} ${top.toFixed(0)} V${H} Z" fill="${c}"/>`;
+    }
+    case 'peak': {
+      const top = H * (pat.top ?? 0.50);
+      return `<path d="M-40 ${H} L${W / 2} ${top.toFixed(0)} L${W + 40} ${H} Z" fill="${c}"/>`;
+    }
+    case 'disc':
+      return `<circle cx="${(W * (pat.cx ?? 0.5)).toFixed(0)}" cy="${(H * (pat.cy ?? 0.47)).toFixed(0)}" r="${(W * (pat.r ?? 0.37)).toFixed(0)}" fill="${c}"/>`;
+    case 'border':
+      return `<path d="${BORDER}" fill="none" stroke="${c}" stroke-width="${(W * (pat.width ?? 0.03)).toFixed(0)}"/>`;
+    case 'edges': { const w = W * (pat.width ?? 0.26); return rect(0, 0, w, H, c) + rect(W - w, 0, w, H, c); }
+    case 'layers': {
+      const colors = pat.colors.map(color);
+      const top = H * (pat.at ?? 0.58), step = (H - top) / colors.length;
+      return colors.map((col, i) => rect(0, top + i * step, W, step + 1, col)).join('');
+    }
+    case 'wave': {
+      const y = H * (pat.at ?? 0.58);
+      return `<path d="M0 ${y + 40} Q ${W / 4} ${y - 55} ${W / 2} ${y + 40} T ${W} ${y + 40} V${H} H0 Z" fill="${c}"/>`;
+    }
+    case 'stripes': {
+      const n = pat.count ?? 3;
+      if (pat.vertical ?? true) {
+        const w = W / (2 * n - 1);
+        return Array.from({ length: n }, (_, i) => rect(2 * i * w, 0, w, H, c)).join('');
+      }
+      const h = H / (2 * n - 1);
+      return Array.from({ length: n }, (_, i) => rect(0, 2 * i * h, W, h, c)).join('');
+    }
+    case 'checks': {
+      const cols = pat.cols ?? 4, rows = pat.rows ?? 5;
+      let out = '';
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
+        if ((i + j) % 2) out += rect(i * W / cols, j * H / rows, W / cols + 1, H / rows + 1, c);
+      return out;
+    }
+    case 'cross': {
+      const w = W * (pat.width ?? 0.26);
+      return rect((W - w) / 2, 0, w, H, c) + rect(0, (H - w) / 2, W, w, c);
+    }
+    case 'corner': { // protector square, a quarter of the width
+      const s = W * (pat.size ?? 0.25);
+      return rect(pat.side === 'right' ? W - s : 0, 0, s, s, c);
+    }
+    case 'broken_bar': { // old cities of Estevarre
+      const y = H * (pat.at ?? 0.16), h = H * 0.045, gap = W * 0.08;
+      return rect(0, y, W / 2 - gap / 2, h, c) + rect(W / 2 + gap / 2, y, W / 2 - gap / 2, h, c);
+    }
+    default: throw new Error(`unknown pattern kind ${kind}`);
+  }
+}
+
+const here = dirname(fileURLToPath(import.meta.url));
+const SYMBOLS = JSON.parse(readFileSync(join(here, 'symbols.json'), 'utf8'));
+
+// Symbol layer, on top of everything. Sized by ink by default: scaled
+// so its ink covers 20% of the shield, capped so it keeps clear
+// padding. Sparse signs grow, solid signs shrink. Giving max_w/max_h
+// instead fits the symbol into that box, as the orders spec does.
+// Ink area and ink box per symbol file are measured in symbols.json.
+export function symbolSvg(sym, baseDir) {
+  if (!sym) return '';
+  const path = resolve(baseDir, sym.file);
+  const svg = readFileSync(path, 'utf8');
+  const col = color(sym.color);
+  const paths = svg.match(/<path[^>]*\/>/g) ?? [];
+  if (!paths.length) throw new Error(`no <path> in symbol file ${path}`);
+  let body = paths.map(p => p.includes('fill=')
+    ? p.replace(/fill="[^"]*"/, `fill="${col}"`)
+    : p.replace('<path', `<path fill="${col}"`)).join('');
+  const meta = SYMBOLS[basename(path)];
+  const vb = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const [gx, gy, gw, gh] = meta?.bbox ?? vb;
+  const stretch = sym.stretch_x ?? 1;
+  let scale;
+  if (sym.max_w != null || sym.max_h != null) {
+    scale = Math.min(W * (sym.max_w ?? 0.62) / gw, H * (sym.max_h ?? 0.60) / gh);
+  } else {
+    if (!meta) throw new Error(`no measured ink for ${basename(path)}; add it to symbols.json or give max_w/max_h`);
+    scale = Math.sqrt((sym.ink ?? 0.20) * SHIELD_AREA / meta.ink);
+    scale = Math.min(scale, W * 0.78 / gw, H * 0.80 / gh);
+  }
+  // Thin dark outline around the sign, constant width on the canvas.
+  body = body.replaceAll(`fill="${col}"`,
+    `fill="${col}" stroke="${OUTLINE}" stroke-width="${(3 / scale).toFixed(2)}" stroke-linejoin="round"`);
+  const cx = W * (sym.cx ?? 0.5), cy = H * (sym.cy ?? 0.48);
+  const tx = cx - (gx + gw / 2) * scale * stretch;
+  const ty = cy - (gy + gh / 2) * scale;
+  return `<g transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${(scale * stretch).toFixed(4)},${scale.toFixed(4)})">${body}</g>`;
+}
+
+const outline = svg => svg.replace(/(<(?:rect|path|circle) [^>]*?)(\/>)/g,
+  `$1 stroke="${OUTLINE}" stroke-width="3" stroke-linejoin="round"$2`);
+
+// One coat as an SVG string. Options: grain (default true), paper
+// (default true; false leaves the outside of the shield clear).
+export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {}) {
+  const field = rect(0, 0, W, H, color(spec.field));
+  const pat = outline(patternSvg(spec.pattern) +
+    (spec.marks ?? []).map(patternSvg).join(''));
+  const layers = field + pat + symbolSvg(spec.symbol, baseDir);
+  const grainLayer = grain
+    ? `<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7"/>` +
+      `<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0.9 0.9 0 -0.9"/></filter>` +
+      `<rect width="${W}" height="${H}" filter="url(#g)" opacity="0.30" clip-path="url(#s)"/>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+    `<defs><clipPath id="s"><path d="${SHIELD}"/></clipPath></defs>` +
+    (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
+    `<g clip-path="url(#s)">${layers}</g>${grainLayer}` +
+    `<path d="${SHIELD}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const specPath = args.find(a => !a.startsWith('--'));
+  const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : '.';
+  const grain = !args.includes('--no-grain');
+  const paper = !args.includes('--transparent');
+  if (!specPath) {
+    console.error('usage: node arms/arms.mjs SPEC.json [--out DIR] [--no-grain] [--transparent]');
+    process.exit(1);
+  }
+  const specs = JSON.parse(readFileSync(specPath, 'utf8'));
+  mkdirSync(out, { recursive: true });
+  for (const spec of Array.isArray(specs) ? specs : [specs]) {
+    const file = join(out, `${spec.name}-arms.svg`);
+    writeFileSync(file, armsSvg(spec, dirname(resolve(specPath)), { grain, paper }));
+    console.log(`${spec.name}: ${file}`);
+  }
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "field": "red",
+  "name": "severast",
+  "pattern": {
+   "color": "black",
+   "kind": "band"
+  },
+  "symbol": {
+   "color": "sand",
+   "cx": 0.443,
+   "cy": 0.418,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/severast-symbol.svg",
+   "max_h": 0.659,
+   "max_w": 0.743
+  }
+ },
+ {
+  "field": "black",
+  "name": "nagarast",
+  "pattern": {
+   "color": "red",
+   "kind": "band"
+  },
+  "symbol": {
+   "color": "silver grey",
+   "cx": 0.557,
+   "cy": 0.418,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/nagarast-symbol.svg",
+   "max_h": 0.659,
+   "max_w": 0.743
+  }
+ },
+ {
+  "field": "dark blue",
+  "name": "luctarond",
+  "symbol": {
+   "color": "white",
+   "cx": 0.5,
+   "cy": 0.477,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/luctarond-symbol.svg",
+   "max_h": 0.636,
+   "max_w": 0.771
+  }
+ },
+ {
+  "field": "white",
+  "name": "belisond",
+  "pattern": {
+   "color": "sky blue",
+   "kind": "arc",
+   "rise": 0.25,
+   "top": 0.608
+  },
+  "symbol": {
+   "color": "#141414",
+   "cx": 0.5,
+   "cy": 0.364,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/belisond-symbol.svg",
+   "max_h": 0.455,
+   "max_w": 0.729
+  }
+ },
+ {
+  "field": "green",
+  "name": "tessalorn",
+  "pattern": {
+   "color": "gold sand",
+   "kind": "peak",
+   "top": 0.574
+  },
+  "symbol": {
+   "color": "sand",
+   "cx": 0.5,
+   "cy": 0.375,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/tessalorn-symbol.svg",
+   "max_h": 0.523,
+   "max_w": 0.614
+  }
+ },
+ {
+  "field": "lilac",
+  "name": "galbrond",
+  "pattern": {
+   "color": "purple",
+   "kind": "border",
+   "width": 0.029
+  },
+  "symbol": {
+   "color": "purple",
+   "cx": 0.5,
+   "cy": 0.472,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/galbrond-symbol.svg",
+   "max_h": 0.477,
+   "max_w": 0.614
+  }
+ },
+ {
+  "field": "sand",
+  "name": "quintavorn",
+  "pattern": {
+   "color": "wine red",
+   "kind": "slanted"
+  },
+  "symbol": {
+   "color": "#141414",
+   "cx": 0.5,
+   "cy": 0.466,
+   "file": "../../wiki/pictures/09-the-knight-orders-and-the-roads/quintavorn-symbol.svg",
+   "max_h": 0.636,
+   "max_w": 0.471
+  }
+ },
+ {
+  "field": "sand",
+  "name": "arborun",
+  "pattern": {
+   "color": "brown",
+   "kind": "band"
+  },
+  "symbol": {
+   "color": "tree green",
+   "cx": 0.5,
+   "cy": 0.449,
+   "file": "../../wiki/pictures/11-great-swords-schools-and-duels/arborun-symbol.svg",
+   "max_h": 0.705,
+   "max_w": 0.629
+  }
+ },
+ {
+  "field": "wine red",
+  "name": "ignarun",
+  "pattern": {
+   "color": "#141414",
+   "cy": 0.472,
+   "kind": "disc",
+   "r": 0.369
+  },
+  "symbol": {
+   "color": "orange",
+   "cx": 0.5,
+   "cy": 0.472,
+   "file": "../../wiki/pictures/11-great-swords-schools-and-duels/ignarun-symbol.svg",
+   "max_h": 0.455,
+   "max_w": 0.514
+  }
+ },
+ {
+  "field": "earth",
+  "name": "terradur",
+  "pattern": {
+   "colors": [
+    "earth light",
+    "earth lighter",
+    "earth lightest"
+   ],
+   "kind": "layers"
+  },
+  "symbol": {
+   "color": "sand",
+   "cx": 0.5,
+   "cy": 0.398,
+   "file": "../../wiki/pictures/11-great-swords-schools-and-duels/terradur-symbol.svg",
+   "max_h": 0.489,
+   "max_w": 0.779
+  }
+ },
+ {
+  "field": "silver grey",
+  "name": "ferrudan",
+  "pattern": {
+   "color": "red",
+   "kind": "edges",
+   "width": 0.26
+  },
+  "symbol": {
+   "color": "#141414",
+   "cx": 0.5,
+   "cy": 0.477,
+   "file": "../../wiki/pictures/11-great-swords-schools-and-duels/ferrudan-symbol.svg",
+   "max_h": 0.75,
+   "max_w": 0.623,
+   "stretch_x": 1.1
+  }
+ },
+ {
+  "field": "deep blue",
+  "name": "waturun",
+  "pattern": {
+   "color": "sky blue",
+   "kind": "wave"
+  },
+  "symbol": {
+   "color": "white",
+   "cx": 0.5,
+   "cy": 0.42,
+   "file": "../../wiki/pictures/11-great-swords-schools-and-duels/waturun-symbol.svg",
+   "max_h": 0.489,
+   "max_w": 0.686
+  }
+ }
+]
