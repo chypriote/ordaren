@@ -45,7 +45,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 ## The state of an order
 
-- **orders 23. An order has the same [seven stats](../towns/rules.md) as a town.** They show its knights in this year, never a type of character. The [first day](../../../wiki/numbers/stats-that-are-not-5.csv) gives them. A new order begins with much hope and loyalty, because its knights believe in the new leader. They fight as well as before, but few people know the new name.
+- **orders 23. An order has the same [seven stats](../towns/rules.md) as a town.** They show its knights in this year, never a type of character. The [first day](../../../base/first-day/stats-that-are-not-5.csv) gives them. A new order begins with much hope and loyalty, because its knights believe in the new leader. They fight as well as before, but few people know the new name.
 - **orders 24. Events move the stats:**
 
 | Stat | Goes up | Goes down |

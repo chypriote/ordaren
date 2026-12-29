@@ -6,7 +6,7 @@
 
 The wiki stays plain Markdown. This script only makes web pages from it.
 """
-import html, json, os, re, shutil
+import csv, html, json, os, re, shutil
 from pathlib import Path
 import markdown
 
@@ -15,7 +15,7 @@ OUT = ROOT / "_site"
 WIKI = ROOT / "wiki"
 
 # Address on the website -> folder in the repository.
-COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "wiki/numbers": "wiki/numbers"}
+COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day"}
 
 
 def read(path):
@@ -32,7 +32,18 @@ def web(link):
     return re.sub(r"README\.html", "index.html", re.sub(r"\.md(?=#|$)", ".html", link))
 
 
+def table(link):
+    """A list of the base as a table, in place of a link to it that stands alone on its line."""
+    with open(ROOT / "base" / link[2], encoding="utf-8", newline="") as f:
+        head, *rows = csv.reader(f)
+    row = lambda cells, tag: "<tr>" + "".join(f"<{tag}>{html.escape(cell)}</{tag}>" for cell in cells) + "</tr>"
+    names = [name[:1].upper() + name[1:].replace("_", " ") for name in head]
+    return (f'<table><thead>{row(names, "th")}</thead><tbody>{"".join(row(cells, "td") for cells in rows)}</tbody></table>\n\n'
+            f'<p><a href="{link[1]}">This list as a file</a></p>')
+
+
 def to_html(text):
+    text = re.sub(r"^\[[^\]]*\]\(((?:\.\./)+base/([\w/-]+\.csv))\)$", table, text, flags=re.M)
     # Python-Markdown needs an empty line before a list that follows a paragraph.
     text = re.sub(r"^(?![-|#]|\* |\d+\. |\s)(.+)\n(?=- |\d+\. )", r"\1\n\n", text, flags=re.M)
     out = markdown.markdown(text, extensions=["tables", "sane_lists", "toc", "fenced_code"], tab_length=2)

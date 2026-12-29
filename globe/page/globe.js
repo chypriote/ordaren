@@ -75,7 +75,7 @@ let STREAMS=null;function streams(){if(STREAMS)return STREAMS;STREAMS=[];fetch('
 // around the Mere, the list of the lords. In Varagne and Neresol the nearest city, in Medrenne the nearest named clan
 const REACH=200,FAR=450,PROTECTOR={Selmarc:'Foscar',Malfan:'Foscar',Tendelo:'Ferrun',Bostre:'Narmay',Ulonda:'Bonripos',Caldrun:'Boccalt',Tagnova:'Boccalt'};
 let tint='',again=null;const laid={};
-async function holdings(){const r=await fetch('../wiki/numbers/villages-of-the-lords.csv');if(!r.ok)throw Error(r.url);
+async function holdings(){const r=await fetch('../base/first-day/villages-of-the-lords.csv');if(!r.ok)throw Error(r.url);
  const land=(await r.text()).trim().split('\n').slice(1).map(l=>l.split(',')).map(c=>[c[1]*D,c[2]*D,c[0]]),lived=PLACES.filter(p=>p.r),
   seats=lived.filter(p=>p.r=='medrenne'?p.t=='clan':p.r!='tranelle'&&(p.t=='farm'||p.t=='town')&&p.n!='Grassaut'),near=(a,list)=>list.reduce((b,p)=>{const d=km(a,[p.X,p.Y]);return d<b[1]?[p,d]:b},[null,1e9]);
  for(const v of VILLAGES){if(![1,2,4,5,8].includes(v[2]))continue;const reg=near(v,lived)[0].r;if(reg=='tranelle')continue;const[p,d]=near(v,seats.filter(q=>q.r==reg));if(d<FAR)land.push([v[0],v[1],p.n])}return land}
@@ -242,7 +242,7 @@ const dl=a=>'<dl>'+a.filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1]
 // how each town is ruled, from the wiki page "Living memory". The names of the rulers come from the list of people of the wiki
 const GOV={};for(const[g,list]of[['Duchy','Ferrun Foscar Coflens Narmay'],['County','Valmor Vassarn Timpoz Lirost Graddon Boccalt Bonripos Vetroner'],['Lordship','Selmarc Malfan Tendelo Bostre Caldrun Tagnova Ulonda'],['Council of the oldest women','Lumera Madrel Porzate'],['Elected council and mayor','Bandur Zommar Galzot Girest Ruvalda Mezzau Bevvig'],['Council of the office families','Benarve Campouvre Vauquet Luscet Maigel Solvano Durrive Labrig'],['One noble family','Permol Cadorle Bangald Gadolz'],['A few families','Centelay Cantermon Vorbort'],['All houses together','Tabui Attenport Ridouce Quires Vannot'],['No real leader','Fierpel']])for(const n of list.split(' '))GOV[n]=g;
 const RULER={},cells=l=>[...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map(m=>m[1].replace(/^"|"$/g,''));
-fetch('../wiki/numbers/people.csv').then(r=>r.ok?r.text():'').then(t=>{for(const l of t.split('\n')){const c=cells(l);if(/^(duke|count|lord|mayor) of |^rules /i.test(c[9]))RULER[c[6]]??=(c[1]+' '+c[2]).trim()}if(sel&&sel.r)show({p:sel.r})},()=>{});
+fetch('../base/first-day/people.csv').then(r=>r.ok?r.text():'').then(t=>{for(const l of t.split('\n')){const c=cells(l);if(/^(duke|count|lord|mayor) of |^rules /i.test(c[9]))RULER[c[6]]??=(c[1]+' '+c[2]).trim()}if(sel&&sel.r)show({p:sel.r})},()=>{});
 // in a card, each name of a town is a link, with the arms in front
 const NAMES=RegExp('(?<!\\p{L})('+PLACES.map(p=>p.n).sort((a,b)=>b.length-a.length).join('|')+')(?!\\p{L})','u');
 function links(root,not){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];while(walk.nextNode()){const t=walk.currentNode;if(!t.parentElement.closest('h2,h3,button,a')&&NAMES.test(t.data))list.push(t)}

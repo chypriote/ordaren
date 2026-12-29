@@ -1,4 +1,4 @@
-// Reads the lists of numbers of the first day, from the wiki.
+// Reads the lists of numbers of the first day, from the base.
 import { readFileSync } from 'node:fs';
 
 // A road without a name starts with an empty cell, so each line gets a comma in front.
@@ -18,4 +18,4 @@ export const CITIES = {
 // Reading the first day from the lists takes much longer than copying it, so it is made one time and each world gets its own copy.
 export const copied = (make) => { let first; return () => structuredClone(first ??= make()); };
 
-export const firstDay = (file) => read(`../../../wiki/numbers/${file}.csv`);
+export const firstDay = (file) => read(`../../../base/first-day/${file}.csv`);
