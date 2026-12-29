@@ -1,7 +1,7 @@
 // Counts the caravans on each road that an order guards, and what the order gets and pays in a year.
 import { kilometers } from '../../../names/regions.mjs';
 import { firstDay } from '../shared/lists.mjs';
-import { PLACES, ROADS, VILLAGES } from '../shared/roads.mjs';
+import { PLACE, PLACES, ROADS, VILLAGES } from '../shared/roads.mjs';
 
 // Traders compare the roads: the walk, the toll, and the danger, which they fear more than the money that they lose.
 const WALK = 12, FEAR = 0.5, COMPARES = 5;
@@ -37,12 +37,20 @@ const HOUSES = [...VILLAGES.filter(([, , kind]) => kind === 11 || kind === 18).m
 export const byLength = (km) => Math.max(1, Math.round(km / STRETCH));
 // A stretch goes from one outpost or guard house to the next. One at an end of the road cuts nothing.
 export function stretchesOf({ road, from, to }) {
-  const same = ROADS.filter(({ n, b }) => n === road && (b === to || b === from));
-  const { p, km } = same.find(({ a }) => a === from || a === to) ?? same.find(({ a }) => a === 'the crossroad');
-  const line = p.map(([longitude, latitude]) => ({ longitude, latitude }));
   const near = (house, spot) => kilometers(house, spot) < BESIDE;
+  const named = ROADS.filter(({ n }) => n === road).map((one) => ({ ...one, line: one.p.map(([longitude, latitude]) => ({ longitude, latitude })) }));
+  // The spot of the line at a place, or -1 when the line does not pass it.
+  const at = (line, name) => {
+    const far = line.map((spot) => kilometers({ longitude: PLACE[name].x, latitude: PLACE[name].y }, spot)), least = Math.min(...far);
+    return least < BESIDE ? far.indexOf(least) : -1;
+  };
+  const same = named.filter(({ b }) => b === to || b === from);
+  // A guarded part can end before its road on the globe does.
+  const { line: whole, km } = same.find(({ a }) => a === from || a === to) ?? same.find(({ a }) => a === 'the crossroad') ?? named.find(({ line }) => at(line, from) >= 0 && at(line, to) >= 0);
+  const [start, end] = [at(whole, from), at(whole, to)];
+  const line = start >= 0 && end >= 0 ? whole.slice(Math.min(start, end), Math.max(start, end) + 1) : whole;
   const between = HOUSES.filter((house) => !near(house, line[0]) && !near(house, line.at(-1)) && line.some((spot) => near(house, spot))).length;
-  return between ? between + 1 : byLength(km);
+  return between ? between + 1 : byLength(km * line.length / whole.length);
 }
 
 // The parts of the roads that an order guards today. "holds" says which part of the caravans finds the
