@@ -95,8 +95,7 @@
     "symbol": {
      "file": "../symbols/two-rivers-that-meet.svg",
      "color": "white",
-     "cx": 0.25,
-     "ink": 0.1
+     "cx": 0.25
     }
    },
    "right": {

@@ -127,7 +127,7 @@ const SYMBOLS = JSON.parse(readFileSync(join(here, 'symbols.json'), 'utf8'));
 // padding. Sparse signs grow, solid signs shrink. Giving max_w/max_h
 // instead fits the symbol into that box, as the orders spec does.
 // Ink area and ink box per symbol file are measured in symbols.json.
-export function symbolSvg(sym, baseDir) {
+export function symbolSvg(sym, baseDir, defaultInk = 0.20) {
   if (!sym) return '';
   const path = resolve(baseDir, sym.file);
   const svg = readFileSync(path, 'utf8');
@@ -146,7 +146,7 @@ export function symbolSvg(sym, baseDir) {
     scale = Math.min(W * (sym.max_w ?? 0.62) / gw, H * (sym.max_h ?? 0.60) / gh);
   } else {
     if (!meta) throw new Error(`no measured ink for ${basename(path)}; add it to symbols.json or give max_w/max_h`);
-    scale = Math.sqrt((sym.ink ?? 0.20) * SHIELD_AREA / meta.ink);
+    scale = Math.sqrt((sym.ink ?? defaultInk) * SHIELD_AREA / meta.ink);
     scale = Math.min(scale, W * 0.78 / gw, H * 0.80 / gh);
   }
   // Thin dark outline around the sign, constant width on the canvas.
@@ -170,7 +170,7 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
     const parts = Object.entries(spec.halves).map(([side, sub]) => {
       const layers = rect(0, 0, W, H, color(sub.field)) +
         outline(patternSvg(sub.pattern) + (sub.marks ?? []).map(patternSvg).join('')) +
-        symbolSvg(sub.symbol, baseDir);
+        symbolSvg(sub.symbol, baseDir, 0.07);
       return `<g clip-path="url(#h${side[0]})">${layers}</g>`;
     }).join('');
     const defs = `<clipPath id="hl"><rect width="${W / 2}" height="${H}"/></clipPath>` +

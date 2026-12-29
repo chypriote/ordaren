@@ -67,7 +67,8 @@ the width.
 
 Two coats side by side, as after a wedding, use `halves` instead of
 `field`: `left` and `right` are each a coat of their own, clipped to
-their half. Coflens stands in `arms/specs/examples.json`.
+their half, and a symbol there is sized at 7% ink by default.
+Coflens stands in `arms/specs/examples.json`.
 
 `marks` go over the pattern and under the symbol: `corner` (the
 protector square, a quarter of the width, `color`, `size`, `side`) and
