@@ -73,7 +73,7 @@ A quiet road goes over the low pass, past [Attenport](varagne.md#attenport), to 
 
 From Ruvalda to Zommar there is a second way, along the north rivers. It is longer, and most caravans do not take it. If you meet a cart there, do not ask what is in it.
 
-You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort). Another one goes from Donselva along the lakes to Nova Shon.
+You do not always have to go through the next big city. Roads without a name go from [Maigel](varagne.md#maigel) to Luscet, from Bandur to [Mezzau](neresol.md#mezzau), from [Galzot](neresol.md#galzot) to Ruvalda, from Vauquet to [Centelay](varagne.md#centelay), and from [Piassut](mirova.md#piassut) to [Vorbort](neresol.md#vorbort).
 
 On the Mere, wooden roads on stilts join the towns along the shore. At high tide, people walk on them and pull rafts with ropes. Some islands have a floating path: tree trunks, tied together, that rise and fall with the tide. It is easy to walk on, and the fish swim under your feet. Around [Mirova](mirova.md) there is one path. Everybody needs it, and nobody owns it.
 
@@ -89,7 +89,7 @@ A stone bridge costs more than a village owns. So you find one only near a city,
 
 A few paths go through the crevices without a guard, a toll or a good bridge. They have ropes and stairs. Miners, smugglers and people who run away use them.
 
-One small path goes over the ridges from [Maigel](varagne.md#maigel) to [Vauquet](varagne.md#vauquet). It is a little shorter than the great road, but no cart can use it.
+One small path goes over the ridges from [Maigel](varagne.md#maigel) to the town Meurosso. It is shorter than the great road, but no cart can use it.
 
 Another small path goes from [Vannot](neresol.md#vannot) along a river and from village to village to [Zafred](galbrond.md#zafred). The way by the large roads is as long, but this one has fewer people.
 

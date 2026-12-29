@@ -219,6 +219,15 @@ Version 46 (2026-12-29): towns and crossroads come together. Run `python3 v46.py
 
 Version 47 (2026-12-29): seven knight orders. Run `python3 v47.py` once on the files of version 46. Quintavorn holds Donselva, Taglab and Rancasson. Nagarast holds Passavent and Vasolson.
 
+Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` once on the files of version 47, and then `python3 globe/town_numbers.py`. Together they take about two minutes.
+
+- Nocant moves 150 km up the road, to the crossroad where the road from Trepass comes in.
+- 7 cart roads that only joined strongholds go away. Lorcal Shon joins them.
+- Rancasson and Vasolson have no order on their free parts again.
+- The path through the great forest starts at Camarsi. The path from Maigel ends at Meurosso.
+- Paths go from Grassaut to Scurono, Saugo, Porlor and the road between Voupro and Boliet, and from Scurono to Luscet and Saugo.
+- `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `wiki/numbers/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.

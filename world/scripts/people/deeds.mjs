@@ -124,7 +124,7 @@ const PRICE = +firstDay('prices').find(({ what }) => what === 'White stone, sold
 const HIDES = 0.25, CAUGHT = 0.5, TALKED = 0.02;
 // No order stands in these towns, so a white stone can be sold there. Only its own paths lead to Grassaut, with these km.
 const MARKETS = ['Campouvre', 'Barlegne', 'Grassaut'];
-const PATHS = { Grassaut: { Fincrev: 1290, Permol: 1680, Luscet: 2340 } };
+const PATHS = { Grassaut: { Fincrev: 1290, Scurono: 1240, Voupro: 1440, Saugo: 1480, Porlor: 1500 } };
 const FAR_WITH_A_STONE = 3000, MANY_GUARDS = 2;
 // How well a market is reached: a short way counts, and each guard house of an order on it makes it worse.
 export function reach(food, from, to) {

@@ -47,7 +47,7 @@ The main stronghold, in a river valley of the high land east of the crevices. Th
 
 ### Nocant
 
-A settlement where the road goes down to a river, on the way into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
+A settlement at a river in the high land, where the roads from Trepass and Valmor meet, on the way into the crevices. It has the last beds before the stairs. Nobody sings in this town, and nobody knows why.
 
 > "It is just not done. I asked, and they said that it was always so."
 > — a carrier, about the songs of Nocant
