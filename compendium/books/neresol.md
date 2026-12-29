@@ -99,7 +99,7 @@ Long lakes lie here in the middle of drier land. Families from Girest and famili
 
 ![The arms of Bevvig](../pictures/06-the-places/bevvig.webp "left small")
 
-Strong springs push out of the ground, and behind the last house the dry land starts. The water runs through all streets in open channels. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
+Strong springs push out of the ground beside a wide river, close to a great sheet of water that you cannot see across. The water runs through all streets in open channels. Caravans fill everything that they have. A stone bridge crosses the river, and the city repairs it.
 
 ### Gadolz
 
