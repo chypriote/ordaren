@@ -60,7 +60,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Durrive](../pages/durrive.md): Farm city between two rivers
   - [Labrig](../pages/labrig.md): Farm city on the south lake
   - [Ridouce](../pages/ridouce.md): Town at the north lake
-  - [Quires](../pages/quires.md): Town on the long lake, on the road to Durrive
+  - [Quires](../pages/quires.md): Town on the long lake
   - [Asola](../pages/asola.md): Town
   - [Bolag](../pages/bolag.md): Shore town
   - [Piangra](../pages/piangra.md): Farm city

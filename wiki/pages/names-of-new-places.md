@@ -99,7 +99,7 @@ These four cities stand on the globe. Their names, first words and founding time
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 480 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The 481 new towns stand on the globe. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
@@ -213,7 +213,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 
 ### New towns of Varagne
 
-194 towns of [Varagne](varagne-the-villages.md).
+195 towns of [Varagne](varagne-the-villages.md).
 
 | Name | Position | First words | Meaning | Founded, years ago |
 | --- | --- | --- | --- | --- |
@@ -224,7 +224,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Atrot | 17.5° S, 165.0° W | aspra trota | sour trout | 20,000 |
 | Banto | 14.0° N, 120.0° W | bando tolto | lifted ban | 20,000 |
 | Barcamat | 12.2° N, 171.6° W | barca matta | mad ferry | 20,000 |
-| Basboca | 4.0° S, 157.2° W | bassa bocca | low mouth | 20,000 |
+| Basboca | 3.2° S, 158.1° W | bassa bocca | low mouth | 20,000 |
 | Baspi | 25.0° S, 80.7° W | basso pioppo | low poplar | 20,000 |
 | Bassare | 4.0° S, 79.5° W | bassa rena | low sand | 20,000 |
 | Batore | 1.4° N, 150.3° W | bassa torre | low tower | 20,000 |
@@ -295,6 +295,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Litant | 0.5° N, 86.4° W | lite antica | old quarrel | 20,000 |
 | Lucerno | 8.6° N, 141.6° W | lucertola nuova | new lizard | 3,600 |
 | Lunana | 9.5° N, 96.0° W | lunga anatra | long duck | 20,000 |
+| Maresto | 3.2° N, 163.1° W | mai resto | I never stay | 1,400 |
 | Melato | 9.2° N, 168.9° E | mela tonda | round apple | 20,000 |
 | Melolu | 17.0° N, 81.0° W | melo lungo | long apple tree | 20,000 |
 | Mesorda | 13.2° S, 168.0° W | mela sorda | deaf apple | 20,000 |
@@ -341,7 +342,7 @@ The 480 new towns stand on the globe. Their names, first words and founding time
 | Porgrise | 3.5° N, 136.5° W | porto Griselda | landing of the founder Griselda | 20,000 |
 | Porlor | 23.3° N, 114.3° W | porto Lorenza | landing of the founder Lorenza | 3,600 |
 | Porne | 12.4° S, 113.4° W | porto Nerisse | landing of the founder Nerisse | 3,600 |
-| Poroto | 3.8° N, 165.0° W | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
+| Poroto | 4.3° N, 165.5° W | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
 | Posava | 9.8° N, 167.1° W | porto Savarino | landing of the founder Savarino | 20,000 |
 | Poverbi | 8.0° N, 116.4° W | povero bivio | poor parting | 20,000 |
 | Poviti | 24.4° S, 139.5° W | porto Vitigeso | landing of the founder Vitigeso | 20,000 |

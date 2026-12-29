@@ -155,3 +155,11 @@ Version 39 (2026-12-29): no new town deep in the great forest. Run `python3 v39.
 Version 40 (2026-12-29): Tabrace and Sordaun go away. Run `python3 v40.py` once on the files of version 39.
 
 Version 41 (2026-12-29): eleven towns that stood far from water move to it. Run `python3 v41.py` once on the files of version 40. MOVED in the script gives each town its new spot. Roads, villages and paths stay where they are.
+
+Version 42 (2026-12-29): all cart roads again, from the towns of today. It needs the files of version 41. In `build/`, run `python3 v42.py build raw.pickle` (20 seconds), `python3 v42.py merge raw.pickle lines.pickle` (two minutes) and `python3 v42.py write lines.pickle` (20 seconds), each one once. `python3 v42.py picture lines.pickle map.jpg west east south north` draws a part of the globe.
+
+- A road goes from town to town on the easiest way over the land. Water beside it and a town on the way make a step easier. A ridge, a wide river, the great forest and the lava make it harder. No old road pulls it. The numbers at the top of the script choose the 12 lines that Nico chose from pictures.
+- Two crossroads near each other become one, and a crossroad near a town moves into it. Where a road leaves a town or a crossroad at a sharp angle, it leaves the other road later, at a crossroad of its own.
+- The roads through the crevices keep their lines. So do the small paths, the wooden roads, the floating paths, the water ways, the villages, the inns and the footpaths. Only the stone bridges, the bridge on the Sarn and the guard houses Ameza and Buegiaro move with their roads.
+- NAMES in the script gives each named road its stops. Famashon goes away. Grancausse is seven roads now.
+- LAKE is the road over the water between Borsera and Basboca. Basboca and Poroto move, and the town Maresto is new.

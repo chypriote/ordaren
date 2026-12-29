@@ -11,4 +11,4 @@ aliases: ["Passavent"]
 
 *Main stronghold of Quintavorn*
 
-Main stronghold of [Quintavorn](quintavorn.md), 39.9° W, 22.4° S. *Farming and trade.* A watch post in a deep river valley of the highland, from the time when beasts came up from the south. The knights guard Vasolson, which few caravans use. To the east, the road goes to [Valmor](valmor.md) and [Ferrun](ferrun.md). People farm and trade. Name: from “Passa il vento”, then Passavento: the wind goes past, a quiet word for the drifter. Key: `Dervand`.
+Main stronghold of [Quintavorn](quintavorn.md), 39.9° W, 22.4° S. *Farming and trade.* A watch post in a deep river valley of the highland, from the time when beasts came up from the south. The knights guard Vasolson, which few caravans use. To the east, the road goes by [Nocant](nocant.md) to [Valmor](valmor.md) and [Ferrun](ferrun.md). People farm and trade. Name: from “Passa il vento”, then Passavento: the wind goes past, a quiet word for the drifter. Key: `Dervand`.

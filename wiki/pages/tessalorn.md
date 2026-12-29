@@ -18,7 +18,7 @@ Tessalorn guards parts of two roads that are very far apart: Nova Shon through t
 - **The motto:** The work was a gift to the people who come later. Today each repair is a reason for a toll. [Ambrast](ambrast.md) has the other half: both come from Lirovast.
 - **The knights:** After each earthquake, they clear the rocks and repair the road, so they carry a hammer and ropes next to the sword. The repairs cost much of the toll money. This is why the order only gets by.
 - **The arms:** A black hammer on silver grey. The same hammer stands above the helmet.
-- **The roads that it guards today:** Nova Shon goes from [Montrem](montrem.md) through the crevices to [Benarve](benarve.md), where Secorshon also ends. Zengalz goes from [Mondorm](mondorm.md), the only northern pass, around the lava fields to [Bandur](bandur.md).
+- **The roads that it guards today:** Nova Shon goes from [Montrem](montrem.md) through the crevices to [Benarve](benarve.md), where Secorshon also ends. Zengalz goes from [Mondorm](mondorm.md), at the northern pass, around the lava fields to [Bandur](bandur.md). Carts to the west use another pass, 700 km farther south.
 - **The half hall:** At [Foscar](foscar.md), a wall divides the old [hall of Lirovast](special-buildings.md#hall-of-an-order-in-a-town). Tessalorn has one half, and Ambrast has the other.
 - **Where it comes from:** It was the east part of the order Lirovast, at Mondorm. It broke away 1,000 years ago, came west and built Montrem close to [Donselva](donselva.md), the stronghold of Ambrast. They are the two youngest orders.
 

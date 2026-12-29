@@ -81,7 +81,7 @@ Store houses in front of the gate of [Lacaten](luctarond.md#lacaten). Traders di
 
 ![The arms of Girest](../pictures/06-the-places/girest.webp "right small")
 
-Two large rivers and a small one meet here, and the city stands on all their shores. Three great roads meet at the bridge. Rafts load at the harbour, and each raft from up the valley pays at the water gate. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. A real stair goes up the nearest one, with water running down beside it. The soil is the best that there is.
+Two large rivers and a small one meet here, and the city stands on all their shores. The roads from Bevvig, Bandur and Mezzau meet at the bridge. Rafts load at the harbour, and each raft from up the valley pays at the water gate. Old volcanoes stand around the city, round, green and cold. Terraces go up their sides like stairs, and the old craters hold the water for them. A real stair goes up the nearest one, with water running down beside it. The soil is the best that there is.
 
 ### Ruvalda
 
