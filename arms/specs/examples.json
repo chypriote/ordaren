@@ -1,0 +1,90 @@
+[
+ {
+  "name": "selmarc",
+  "field": "dark blue",
+  "symbol": {
+   "file": "../symbols/lunomb.svg",
+   "color": "white"
+  },
+  "marks": [
+   {
+    "color": "sand",
+    "kind": "corner"
+   }
+  ]
+ },
+ {
+  "name": "malfan",
+  "field": "brown",
+  "symbol": {
+   "file": "../symbols/morvena.svg",
+   "color": "white"
+  },
+  "marks": [
+   {
+    "color": "sand",
+    "kind": "corner"
+   }
+  ]
+ },
+ {
+  "name": "caldrun",
+  "field": "white",
+  "pattern": {
+   "color": "dark blue",
+   "kind": "cross"
+  },
+  "marks": [
+   {
+    "kind": "corner",
+    "color": "orange"
+   }
+  ]
+ },
+ {
+  "name": "tagnova",
+  "field": "green",
+  "symbol": {
+   "file": "../symbols/two-crossed-axes.svg",
+   "color": "white"
+  },
+  "marks": [
+   {
+    "color": "orange",
+    "kind": "corner"
+   }
+  ]
+ },
+ {
+  "name": "foscar",
+  "field": "sand",
+  "symbol": {
+   "file": "../symbols/bruerba.svg",
+   "color": "black"
+  }
+ },
+ {
+  "name": "ferrun",
+  "field": "red",
+  "symbol": {
+   "file": "../symbols/steel-fist.svg",
+   "color": "silver grey"
+  }
+ },
+ {
+  "name": "boccalt",
+  "field": "orange",
+  "symbol": {
+   "file": "../symbols/cave.svg",
+   "color": "black"
+  }
+ },
+ {
+  "name": "lirost",
+  "field": "dark blue",
+  "symbol": {
+   "file": "../symbols/tower.svg",
+   "color": "white"
+  }
+ }
+]
