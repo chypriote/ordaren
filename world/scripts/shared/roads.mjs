@@ -9,6 +9,8 @@ export const PLACE = Object.fromEntries(PLACES.map((place) => [place.n, place]))
 const NO_ROAD = 1.3;
 // Two roads meet where a fork of one lies so near to the other one, in km.
 const FORK_IS_NEAR = 25;
+// Two lines lie on one road when they are so near to each other, in km. globe/check.py uses the same value.
+const TOGETHER = 8;
 
 const links = {};
 const link = (one, two, km) => { (links[one] ??= []).push([two, km]); (links[two] ??= []).push([one, km]); };
@@ -32,6 +34,13 @@ const forks = roads.flatMap(({ line, stops }) => stops.filter(({ name }) => !PLA
   const spot = nearest(line, ({ km }) => Math.abs(km - stop.km));
   stop.name = `${spot.longitude} ${spot.latitude}`;
   return { ...stop, ...spot };
+}));
+// Two roads with no stop in common can still run together. They meet where they come together and where they part.
+roads.forEach((one, i) => roads.slice(i + 1).forEach((two) => {
+  if (one.stops.some(({ name }) => two.stops.some((stop) => stop.name === name))) return;
+  // The latitude is a quick first test: one degree is more than 55 km.
+  const both = one.line.filter((a) => two.line.some((b) => Math.abs(a.latitude - b.latitude) < TOGETHER / 55 && kilometers(a, b) < TOGETHER));
+  for (const spot of both.length ? [both[0], both.at(-1)] : []) forks.push({ ...spot, name: `${spot.longitude} ${spot.latitude}` });
 }));
 for (const { line, stops } of roads) {
   for (const fork of forks.filter(({ name }) => !stops.some((stop) => stop.name === name))) {

@@ -15,3 +15,7 @@ test('a road that shares its first part with another road leaves it at the fork'
   assert.deepEqual(way('Boccalt', 'Caldrun').through, []);
   assert.ok(way('Boccalt', 'Caldrun').km < 1100);
 });
+
+test('two roads that run together meet there, also with no stop in common', () => {
+  assert.ok(way('Picendre', 'Zafred').km < 1300);
+});

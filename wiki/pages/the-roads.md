@@ -108,7 +108,7 @@ The same watch built a second paved road for its stronghold at Picendre. It cros
 - Two hidden paths go from Grassaut through the crevices, one to Permol, 1,680 km, and one to Luscet, 2,340 km. Only the people of Grassaut know them.
 - A small path goes from Donselva, beside Rancasson at first, over the mountain, at 2,500 m, and then along a river out of the great forest. After 850 km, it meets Rancasson again, and both go down to the crossroad, 200 km farther. The path is a little longer than the road and too steep for carts. But it has a river beside it on most of the way, and two villages in the forest sell food.
 - Two small paths are left of the old salt road. One goes from Bimagro to Porsenza, 1,650 km. The other one goes from there to the ruins of [Sorenamai](sorenamai.md), 1,710 km. Almost nobody takes them.
-- A small path of 800 km goes over the ridges between Maigel and [Vauquet](vauquet.md). Carts go around the ridges, 2,280 km.
+- A small path of 800 km goes over the ridges between Maigel and [Vauquet](vauquet.md). Carts go around the ridges, 1,640 km.
 - A small path goes from [Vannot](vannot.md) to [Zafred](zafred.md), 780 km. It leaves Grancausse, goes along a river and then from village to village, and meets Brascalon at an inn. Carts go around, 1,160 km.
 - Two mountain paths are left at the volcanoes. One goes from Mondorm to Picendre. The other one goes from Picendre to [Lacaten](lacaten.md), 1,060 km. It is also called Brascalon, and it has no inn.
 - Wooden roads stand on stilts above the mud and join the towns of the Mere. They follow the shore, and they never cross deep water. At high tide, people walk on them and pull rafts of goods with ropes.
