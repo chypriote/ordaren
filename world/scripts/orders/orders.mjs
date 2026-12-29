@@ -120,9 +120,9 @@ function move(part, from, to) {
   if (!part.holds[to]) part.tolls[to] = from ? part.tolls[from] ?? 1 : 1;
   part.holds[to] = (part.holds[to] ?? 0) + share;
 }
-// Brigands take a stretch where nobody stands, and more often one of an order with few coins or few knights. They take the toll there.
-const SEIZE = 0.15, BAND = [80, 200], GROWS = 0.1, MOST_MEN = 600, FEW_COINS = 1, THIN = 0.8, ROCKS = 5;
-const weak = ({ coins, cost, knights, first }) => less(coins / cost, FEW_COINS, 4) + less(knights / first, THIN, 12);
+// A chief of brigands can attack any stretch. An ambitious and brave one dares it more often. A clever one comes only when the band is stronger than the knights.
+const COMES = 0.3, BOLD = 14, BAND = [150, 600], GROWS = 0.1, MOST_MEN = 600, FREES = 0.5;
+const bandOf = (many) => ({ name: 'the brigands', fighters: { farmers: Math.round(many / 2), soldiers: Math.round(many / 2) }, days: 0, carts: 0, bearers: [], training: 5, loyalty: 4, hope: 6, walls: 0 });
 // Rule: orders 29.
 export function robberRoads(food, luck, tell) {
   for (const part of food.roads) {
@@ -130,20 +130,28 @@ export function robberRoads(food, luck, tell) {
     // More hungry people come to a band that nobody drives away.
     if (part.brigands) part.brigands.many = Math.min(MOST_MEN, part.brigands.many * (1 + GROWS));
     const slice = sliceOf(part);
+    if (!luck.happens(COMES * slice)) continue;
+    const [ambition, courage, cleverness] = [1, 2, 3].map(() => luck.near(1, 10));
+    if (!luck.happens(more(ambition + courage, BOLD, 8))) continue;
     const free = emptyPart(part) - (part.brigands?.share ?? 0);
     const holder = free >= slice / 2 ? null : holderOf(part);
     const order = food.orders.all[holder];
     if (holder && !order) continue;
-    if (!luck.happens(SEIZE * slice * (order ? weak(order) : 1))) continue;
     const many = Math.round(luck.near(...BAND));
-    let share = Math.min(slice, free);
+    let share = Math.min(slice, free), dead, won = true;
     if (order) {
-      share = Math.min(slice, part.holds[order.name]);
-      part.holds[order.name] -= share;
-      if (part.holds[order.name] < slice / 2) delete part.holds[order.name];
+      const band = bandOf(many), knights = side(food, holder, { share: SMALL });
+      if (compare(band, knights) < 1 && luck.happens(cleverness / 10)) continue;
+      ({ won, dead } = fights(food, band, knights, luck));
+      share = Math.min(slice, part.holds[holder]);
+    }
+    tell({ what: 'brigands attack a road', land: holder, many, won, dead, ...about(part) });
+    if (!won) continue;
+    if (order) {
+      part.holds[holder] -= share;
+      if (part.holds[holder] < slice / 2) delete part.holds[holder];
     }
     part.brigands = { share: (part.brigands?.share ?? 0) + share, many: (part.brigands?.many ?? 0) + many };
-    tell({ what: 'brigands take a road', land: holder, many, ...about(part) });
   }
 }
 
@@ -152,9 +160,9 @@ function freeRoad(food, order, part, luck) {
   const share = Math.min(sliceOf(part), part.brigands.share);
   const many = Math.round(part.brigands.many * share / part.brigands.share);
   // They wait in the rocks above the road, so they fight as if behind walls.
-  const each = Math.round(many / 2);
-  const band = { name: 'the brigands', fighters: { farmers: each, soldiers: each }, days: 0, carts: 0, bearers: [], training: 5, loyalty: 4, hope: 6, walls: ROCKS };
-  const { won, dead } = fights(food, side(food, order.name, { share: SMALL }), band, luck);
+  const band = bandOf(many);
+  // The order sends more knights than it sends against another order.
+  const { won, dead } = fights(food, side(food, order.name, { share: FREES }), band, luck);
   const event = { what: 'an order frees a road', land: order.name, many, won, dead, ...about(part) };
   if (won) {
     part.brigands.share -= share;
@@ -180,12 +188,15 @@ const EAGER = 3;
 function takeRoad(food, order, gives, luck) {
   const { roads } = food;
   const aims = roads.filter((part) => !part.king).map((part) => {
-    const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(gives.get(part.id) * sliceOf(part) / order.cost, IS_WORTH_IT);
+    // Where brigands sit, no order gets the toll, so the leader counts what all the carts of the road would bring.
+    const brings = part.brigands ? part.grain * part.grainToll + part.other * part.otherToll : gives.get(part.id);
+    const goes = less(reach(order, part.from), NEAR, 8) * less(part.holds[order.name] ?? 0, MOST_OF_IT, 8) * more(brings * sliceOf(part) / order.cost, IS_WORTH_IT);
     if (goes < 0.01) return null;
-    const worth = goes * Math.sqrt(gives.get(part.id));
+    const worth = goes * Math.sqrt(brings);
     const robbed = Boolean(part.brigands);
     const holds = robbed || emptyPart(part) > sliceOf(part) / 2 ? null : holderOf(part, order.name);
-    if (!holds) return { part, holds, goes, wish: 1.5 * worth };
+    // Nobody likes to see brigands on a road, so a leader thinks of them first.
+    if (!holds) return { part, holds, goes, wish: (robbed ? 5 : 1.5) * worth };
     const ratio = compare(side(food, order.name, { share: SMALL }), side(food, holds, { share: SMALL }));
     return { part, holds, goes, wish: worth * ratio ** 2 / (1 + ratio ** 2) * (0.5 + quarrel(food, order.name, holds) / 5) };
   }).filter(Boolean);

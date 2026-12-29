@@ -27,7 +27,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 - **orders 14. An order can drive the brigands out,** and sometimes it keeps the stronghold. The more the brigands rob and the nearer the order is, the sooner it comes.
 - **orders 27. A camp of brigands can become a town with laws.** The older and larger the camp, the sooner it happens. Traders thank it for the safe road, or an army burns it.
 
-- **orders 29. Brigands take stretches of road.** A band takes a stretch where nobody stands, and more often one of an order with few coins or few knights. It takes the toll there. An order must fight to get the stretch back.
+- **orders 29. Brigands attack stretches of road.** A band can attack any stretch. An ambitious and brave chief dares it more often, and a clever one comes only when the band is stronger than the knights. A band that wins takes the toll there, and more people join it. An order must fight to get the stretch back.
 
 ## When an order breaks
 
