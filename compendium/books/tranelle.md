@@ -61,7 +61,7 @@ The duchy in the burnt land. An old war burned the forest, and the open ground w
 
 ### Vosperse
 
-A small town in a narrow gap between the hills, on the way from Foscar to [Bomola](towns-of-the-mere.md#bomola). Nobody can go around it, so everybody stops here. The people keep inns and collect dead wood. The forest behind the houses repeats your words.
+A small town in a narrow gap between the hills, on the way from Foscar to [Bomola](towns-of-the-mere.md#bomola). Nobody can go around it, so everybody stops here. The people keep inns and collect dead wood. The forest behind the houses repeats your words. No single person leads the town. The oldest people decide together.
 
 ### Rialta
 
