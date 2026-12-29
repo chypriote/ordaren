@@ -649,11 +649,11 @@ class Land:
         y, x = np.where(ndimage.binary_dilation(water) & ~water if outside else water & ndimage.binary_dilation(~water))
         return self.at_cells(y, x), y, x
 
-    def look(self, points, others):
-        """what each point has, and its score. others: the other towns, to trade with by boat"""
+    def look(self, points, others=None):
+        """what each point has, and its score. others: the towns to trade with by boat, by default each town"""
         u = xyz(points)
         within = lambda tree, far: tree.query_ball_point(u, far)
-        towns = xyz(others)
+        towns = xyz(others or [self.g.at(n) for n, p in self.g.places.items() if p['t'] in TOWNS])
         docks = self.waters(towns)
         f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
                  fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
