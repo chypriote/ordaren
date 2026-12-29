@@ -9,7 +9,7 @@ aliases: ["Momentum economy"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-Momentum is the magic that collects in a living sword while its bearer moves with the circle. The [dueling rules](rules-of-an-exchange.md) tell how much each move gains and costs. This page tells why.
+Momentum is the magic that collects in a living sword while its bearer moves with the circle. The [dueling rules](../../base/rules/rules-of-an-exchange.md) tell how much each move gains and costs. This page tells why.
 
 - **Only a strong blow that moves on and a parry that answers gain momentum.** The blow moves with the road of the magic, and the parry takes the force of the enemy. A step without a blow gains nothing, so nobody can collect momentum with a dance alone.
 - **A surge spends it.** Its blow or parry can gain momentum in the same exchange.
@@ -20,7 +20,7 @@ Momentum is the magic that collects in a living sword while its bearer moves wit
 
 ## The ultimate, in the old time
 
-Nobody alive can do this, so these lines change nothing in a duel of today. How an enemy could stop an ultimate is in the [dueling rules](rules-of-an-exchange.md#the-ultimate-in-the-old-time).
+Nobody alive can do this, so these lines change nothing in a duel of today. How an enemy could stop an ultimate is in the [dueling rules](../../base/rules/rules-of-an-exchange.md#the-ultimate-in-the-old-time).
 
 - The ultimate unlocks at 10 momentum, two full circles, in any stance, and takes all of it. A fighter who only saves needs at least ten exchanges, and each surge for attack costs two more.
 - The release puts the fighter back to neutral, and the next move must go into the style after the element of the sword.

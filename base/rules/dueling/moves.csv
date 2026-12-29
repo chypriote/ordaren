@@ -1,0 +1,14 @@
+you,the_enemy,what_happens,you_do,the_enemy_does,you_are_wounded,the_enemy_is_wounded
+Quick blow,Quick blow,"The blades meet, but each blow can slip through","Stay, 0","Stay, 0",1.2 light,1.2 light
+Quick blow,Strong blow,You hit first and stop it,"Stay, 0","Stay, 0",–,4.8 light
+Quick blow,Strong blow that beats you,It breaks your stance. You can still touch,"Stay, 0","Move on, +1",24 heavy,1.2 light
+Quick blow,Parry,It stops you and answers,"Stay, 0","Stay, +1",4.8 light,–
+Strong blow,Strong blow,Both blows go through,"Move on, +1","Move on, +1",3.6 heavy,3.6 heavy
+Strong blow,Strong blow that you beat,You break the stance. It can still touch,"Move on, +1","Stay, 0",1.8 heavy,24 heavy
+Strong blow,Parry,"It holds, but you push it back","Move on, +1","Stay, 0",–,–
+Strong blow,Parry that you feed,It stops you and answers,"Stay, 0","Stay, +1",4.8 light,–
+Strong blow,Parry that you beat,You break the stance,"Move on, +1","Stay, 0",–,24 heavy
+Parry,Parry,You look at each other,"Stay, 0","Stay, 0",–,–
+Quick blow,Move that fails,You hit,"Stay, 0","Stay, 0",–,12 light
+Strong blow,Move that fails,You hit,"Move on, +1","Stay, 0",–,12 heavy
+Parry,Move that fails,Nothing,"Stay, 0","Stay, 0",–,–
