@@ -33,7 +33,7 @@ The "City score" button colors the land by the score that `check.py site` uses, 
 
     python score_map.py
 
-It takes about three minutes. It needs numpy, scipy and Pillow.
+It takes about three minutes. It needs numpy, numba, scipy and Pillow.
 
 ## Build it again
 

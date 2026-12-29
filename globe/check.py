@@ -10,13 +10,14 @@
     python globe/check.py site Maigel           the best spots (up to 5) for a city within 150 km, by the land only
     python globe/check.py site 5.8N 92.3W       the same around a point
 
-It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, scipy and Pillow.
+It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, numba, scipy and Pillow.
 A finding is a reason to look at the map and the wiki, not a decision: Nico decides what is true."""
 import heapq, json, math, re, sys
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
+from numba import njit
 from PIL import Image
 from scipy import ndimage
 from scipy.sparse import csr_matrix
@@ -40,6 +41,34 @@ DRY = [LAND[n] for n in ('steppe', 'badlands', 'old shield', 'salt basin', 'lava
 DRY_SEVERITY = {LAND['steppe']: .3, LAND['badlands']: .7, LAND['old shield']: .4, LAND['salt basin']: 1.0,
                 LAND['lava tableland']: .5, LAND['rift highland']: .5, LAND['volcanoes']: .5,
                 LAND['sand desert']: 1.0, LAND['ash waste']: 1.0}
+
+
+def packed_neighbors(neighbors):
+    """Pack cKDTree's per-point index lists for a compiled reduction."""
+    offsets = np.empty(len(neighbors) + 1, np.int64)
+    offsets[0] = 0
+    for i, near in enumerate(neighbors):
+        offsets[i + 1] = offsets[i] + len(near)
+    indices = np.concatenate(neighbors).astype(np.int64, copy=False) if offsets[-1] else np.empty(0, np.int64)
+    return indices, offsets
+
+
+@njit(cache=True)
+def _neighbor_unique_count(values, indices, offsets):
+    out = np.zeros(len(offsets) - 1)
+    for i in range(len(out)):
+        count = 0
+        for j in range(offsets[i], offsets[i + 1]):
+            first = True
+            for k in range(offsets[i], j):
+                if values[indices[k]] == values[indices[j]]:
+                    first = False
+                    break
+            count += first
+        out[i] = count
+    return out
+
+
 BARE = [LAND[n] for n in ('lava', 'ice', 'ash waste', 'sand desert')]
 # what feeds each kind of village: the ground, the water, and how to say it
 FEEDS = {1: (['good soil'], True, 'no good soil and no river mud for fields'),
@@ -736,11 +765,13 @@ class Land:
         # dryness severity: 0 = not dry, 1 = extremely dry
         lands_at_points = self.g.ground(np.asarray(points, float))
         dry = np.array([DRY_SEVERITY.get(l, 0) for l in lands_at_points])
+        river_i, river_o = packed_neighbors(within(self.rivers, 10))
+        fish = sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell
         f = dict(soil=np.array([self.soil[c].mean() for c in within(self.cells, 50)]),
                  fields=np.array([self.bank[c].sum() for c in within(self.banks, 50)]),
-                 fish=sum(w * np.array([len(c) for c in within(tree, 25)]) for tree, w in self.fish) * self.cell,
+                 fish=fish,
                  water=self.fresh.query(u)[0],
-                 meet=np.array([len(set(self.river[c])) > 1 for c in within(self.rivers, 10)]),
+                 meet=_neighbor_unique_count(self.river, river_i, river_o) > 1,
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
                  wide=self.wide.query(u)[0] <= 12,
