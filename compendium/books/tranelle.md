@@ -13,7 +13,7 @@ Life in the [towns on stilts](towns-of-the-mere.md) follows the tide. The good f
 
 After work, somebody looks at your back and your legs for the red line of the [Setara](animals-of-the-mere.md#setara). To ask a person to look for the red line for life is to ask for marriage.
 
-The dead lie on the mud until only clean bones are left. Then the family sinks the bones at its fishing place, and everybody knows whose place it is.
+At high tide, a family lowers its dead from a raft at its fishing place, in a reed mat with stones in it. Everybody knows whose place it is.
 
 ## On the coast
 
@@ -34,7 +34,7 @@ At low tide, there is a market on the open mud. When the horn blows, everybody p
 
 ## At the duke's
 
-On firm ground, dukes and counts own the land. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war.
+On firm ground, dukes and counts own the land. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war. Away from the water, people bury their dead in ground that nobody farms. After a battle, the winner burns the dead, or buries them where there is no wood.
 
 A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. The lord must pay and feed the farmers who fight, or they go home. A noble who is caught goes home for a ransom of Astrel. The winner sets the price, and hate and a long war make it dear. A farmer has no fixed ransom. Sometimes the other lord buys the farmers back. If not, they work for the winner for some harvests, or a slave caravan takes them west to the crevices.
 

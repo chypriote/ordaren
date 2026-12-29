@@ -12,7 +12,7 @@ Medrenne lies between the great lake, the end of the crevices and the far range.
 
 ## A clan
 
-A clan is as many people as the land can feed. It chooses its leader for life. About 25 of them share one long house of logs, with grass on its roof. They build it together, and all food goes into equal parts. When somebody does not come home, the others go out and search, also in the snow.
+A clan is as many people as the land can feed. It chooses its leader for life. About 25 of them share one long house of logs, with grass on its roof. They build it together, and all food goes into equal parts. When somebody does not come home, the others go out and search, also in the snow. The dead come home and burn, because the winter ground is frozen. A leader gets a gravestone. The towns do the same.
 
 A person who is too old or too badly hurt to hunt learns a craft or teaches the children. A stranger who works with a clan through one winter belongs to it, and nobody asks what was before.
 

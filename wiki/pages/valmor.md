@@ -61,7 +61,7 @@ County, 31.2° W, 15.4° S. *Farming and trade.* [The Cindeval](the-cindeval.md)
 
 **The dark noon.** In the next five long days, the market is closed, no caravan leaves, and few people go out. On the evening after the last dark noon, the market opens again, and everybody eats the first bread of the new grain together in the street, with lamps. The next morning the first caravans leave, and the believers of [Pelmora](faith-and-dark-cults.md#the-three-festivals) walk barefoot with them to the edge of the hollow.
 
-**The dead.** People carry them up out of the hollow and bury them in the burnt woodland. The fields are needed, and the wet ground does not hold a grave. The counts lie below the castle.
+**The dead.** People carry them up out of the hollow and bury them in the burnt woodland. The wet ground does not hold a grave. The counts lie below the castle.
 
 ## What the town shows
 

@@ -22,6 +22,8 @@ No order owns a road. Each one guards parts of several roads, and the orders win
 
 The orders do not join the wars of the lords. They say that they are above this. But a lord can pay for one knight, who fights a [duel](tranelle.md#at-the-dukes) in the place of the lord. They sell metal to everybody who can pay.
 
+A knight who dies near a stronghold is carried there and burnt. A knight who dies far away is burnt on the spot, and a guarded caravan brings the ashes, the armor and the sword home. Brigands try to take it. A knight who dies alone does not come home. The other people of a stronghold town share one large grave for their ashes.
+
 ## Where they live
 
 All seven main strongholds stand in one long line in the high land east of the crevices. Almost all of them close a narrow place on a road. The houses climb the side of a mountain in three rows, and a tower looks down from the cliff. You come in through one gate, pay, and go out through the other one. If there is danger, a guard cuts a rope, and a heavy grid falls into each gate. A small town lies at the foot of each one, with smiths, bakers and children who play knight. Its grey stone houses stand wall to wall, because the wind is cold. Some orders have a second stronghold at the volcanoes.

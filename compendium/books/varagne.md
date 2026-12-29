@@ -17,7 +17,7 @@ The houses have thick walls of pressed earth and stand around a yard. The trees 
 
 The borders of the fields are very old. Once a year, people walk along them with their children and show them each stone. It takes a whole day.
 
-Each child gets a small [colored stone](stones-and-magic.md#for-luck) and wears it for life. After the death, the family grinds the stone and gives it to the field, and the grain there grows better. People say that the dead person helps.
+Each child gets a splinter of a [colored stone](stones-and-magic.md#for-luck) and wears it for life. After the death, the body goes to the edge of the family fields. The family grinds the splinter and gives it to the field, and the grain there grows a little better. People say that the dead person helps.
 
 > "Mine is green. One day it will be bread."
 > — a miller's daughter from near Labrig

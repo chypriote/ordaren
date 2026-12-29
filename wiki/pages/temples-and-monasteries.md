@@ -76,7 +76,7 @@ Name: from "sasso bagnato", then Sasbagnat: wet stone.
 | Torfred | 45.6° W, 4° S, above [Cambarca](cambarca.md) | It is an old watch tower. The monks feed miners who found nothing | "torre fredda", cold tower |
 | Tifort | 66.4° W, 3.9° N, on the rope path between [Rocaud](rocaud.md) and [Salpian](salpian.md) | No order guards this path, so nobody pays for its ropes. The monks repair them | "tieni forte", hold tight |
 | Barcom | 43.9° E, 23.8° N, at the ferry between [Lirost](lirost.md) and [Graddon](graddon.md) | The two counts fight, and neither lets the other own the ferry. So the monks row everybody | "barca comune", everybody's boat |
-| Camrot | 28.6° E, 10.8° S, on the road between [Narmay](narmay.md) and [Coflens](coflens.md) | It stands between the armies of [three wars](living-memory.md#the-wars-for-the-two-rivers). The monks bury the dead and take in the orphans | "campo rotto", broken field |
+| Camrot | 28.6° E, 10.8° S, on the road between [Narmay](narmay.md) and [Coflens](coflens.md) | It stands between the armies of [three wars](living-memory.md#the-wars-for-the-two-rivers). The monks bury the dead that the armies leave behind and take in the orphans | "campo rotto", broken field |
 | Levot | In [Vassarn](vassarn.md) | No boats come at low water, and an inn stood empty for a large part of the year. The monks took it, and poor people sleep there for nothing | "letto vuoto", empty bed |
 
 ### Pelmora

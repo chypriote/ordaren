@@ -25,6 +25,7 @@ aliases: ["Medrenne: the clans"]
 
 - **The leader.** The clan chooses its leader for life.
 - **Nobody is left behind.** In this land, a clan needs each person. When somebody does not come back, the others go out to search.
+- **The dead.** A clan carries its dead home and burns them, because the ground freezes in winter and there is wood. A leader gets a gravestone. The towns of Medrenne do the same.
 - **The old and the injured.** People who can no longer hunt or fight learn a craft, an art or the knowledge of the clan. So they still do their part.
 - **Equal parts.** All food of the clan is divided equally.
 - **The long house.** About 25 people share one long [house of logs](how-people-build-their-houses.md). They build it together, and share the bread in it. Some houses hold only 12 people, and a house that took in strangers can hold 45.

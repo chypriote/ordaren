@@ -22,7 +22,7 @@ At the harvest, half of the people cut reeds and the other half stand next to th
 
 ## The companies
 
-A company moves around the sea. It lives in huts of reed mats and takes them along on its rafts. It is not a family. The leader is the one who won the last fight with the leader. A fighter who does not like the new one leaves at night and joins another company. On the water, they fight with hooks and ropes and pull each other off the rafts. The [Morvalba](animals-of-the-rivers.md#morvalba) waits below.
+A company moves around the sea. It lives in huts of reed mats and takes them along on its rafts. It is not a family. The leader is the one who won the last fight with the leader. A fighter who does not like the new one leaves at night and joins another company. The companies sink their dead in the sea. On the water, they fight with hooks and ropes and pull each other off the rafts. The [Morvalba](animals-of-the-rivers.md#morvalba) waits below.
 
 ### Senzasa
 

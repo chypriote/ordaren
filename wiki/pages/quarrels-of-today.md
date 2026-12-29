@@ -13,6 +13,8 @@ aliases: ["Quarrels of today"]
 
 These quarrels exist on [the first day](the-first-day.md). Each one has a cause in the land, the water or the [history](living-memory.md). No army is in the field on this day, but in many of these quarrels people die each year. New quarrels start, and old ones end.
 
+After a battle, the winner burns the dead, or buries them where there is no wood.
+
 ## Around the Mere
 
 | Who | Against whom | Why, and what happens |

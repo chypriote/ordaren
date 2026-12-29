@@ -15,7 +15,9 @@ There is little wood, so a village has one oven, with a ring of stone seats arou
 
 The fields belong to all. Each family gets some for a few years, and then the village divides them again. The ground moves here, and a fence does not last. There is no lord. Each house has one seat at the oven, and one voice.
 
-Before the harvest, the village empties its store and eats the old grain, with the neighbours and with everybody who walks past. The dead go to the field without a stone, and the field rests for one harvest.
+Before the harvest, the village empties its store and eats the old grain, with the neighbours and with everybody who walks past.
+
+The dead go to the field without a stone. The family bakes a loaf, each house eats a piece at the oven, and the last piece goes into the grave. Where people see the giant, the head points west, toward it.
 
 > "It is the best time to walk past."
 > — a farmer from near Ruvalda, about the empty store
@@ -33,6 +35,8 @@ The walls are lava stone and stay behind. The roof is flat, with straw on loose 
 Around the cities the ground is quiet, so the first families kept their fields and became the nobles. They have a family name, and most other people have only one name. They set their border stones a little farther into the fields of the villages each year, and the villagers pull them out at night. The others own the ovens, the oil presses, the glass and the carts, and they have the money. Each side needs the other, and they marry each other.
 
 The houses have two or three floors, and those of the proudest noble families have four. They have light plaster on the black stone, and roofs of tiles.
+
+Each city has a cemetery outside it. A rich family has its own tomb, with its names on it. All others share large tombs of lava stone, without names.
 
 Every five years, each city elects a council and a mayor. An alliance of a city is sworn for some years, and a new mayor does not end it early. Each person who owns a house has one vote and says it aloud. They do this in the open, because after the [great shaking](history.md#the-great-shaking) nobody wanted a high roof over so many people. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 
