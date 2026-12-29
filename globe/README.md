@@ -229,6 +229,12 @@ Version 48 (2026-12-29): Nocant, strongholds and paths. Run `python3 v48.py` onc
 - Paths go from Grassaut to Scurono, Saugo, Porlor and the road between Voupro and Boliet, and from Scurono to Luscet and Saugo.
 - `c` of a cart road holds the carts in a year on each of its parts. `town_numbers.py` writes it from `wiki/numbers/roads.csv`, and the page draws a road with more carts broader. Roads that no order guards are plain grey lines.
 
+Version 50 (2026-12-29): the inns stand on the roads again. Run `python3 v50.py` once in `build/`. It takes about a minute.
+
+- The longest way between two beds grows with a smooth scale from 5 days on rich land to 10 on poor land, and up to 1.4 times more on a quiet road. A day is 30 km. Towns, strongholds, monasteries, outposts and guard houses count as a bed.
+- A crossroad gets its inn first. The more arms meet there, the nearer to another bed the inn can stand.
+- On dry ground, an inn stands only near a river or a lake. No inn stands on the pass and the lava of Brascalon, or on the first 640 km of Salcassen west of Soffisal.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `wiki/numbers/places.csv`, and counts the carts on the roads without a name in `wiki/numbers/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
