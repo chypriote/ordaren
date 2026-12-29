@@ -2,7 +2,7 @@
 # Run it once in globe/build, on the files of version 34: python3 v35.py
 # LAKES gives each lake a point in its hollow and its water level. OUT lists the rivers that leave a lake or go on to water.
 # A river ends at the shore of a lake. Villages, footpaths and the road go around the water. page/height.png holds the lakes.
-# The large lake covers the old spot of Bevvig, so the script takes Bevvig away. A later step gives the city a new spot.
+# The large lake covers the old spot of Bevvig, so the city moves to the spot in MOVED, with its road and a new stone bridge.
 import heapq,json,math,re,sys
 import numpy as np
 from PIL import Image
@@ -18,7 +18,7 @@ LAKES=[((119.6,28.9),462),    # Neresol: the farm rivers of the north-east. As l
        ((-153.2,-15.1),-33)]  # a flat hollow near Quires
 OUT={1:None,2:None,'flat':(-93.3,17.4)}   # lake number: the river that leaves it. A point: rivers go on from there
 BESIDE=[4]                              # this lake ends east of the road Ridouce to Durrive, which stays where it is
-GONE=['Bevvig']                         # these towns stood where water is now
+MOVED={'Bevvig':(118.92,28.39)}         # its old spot is under water. The lake is drawn with no care for this spot
 # The ground under the large lake has straight edges, so its shore gets bays, capes and islands: (shift of the ground in pixels), (hills in m)
 SHAPE={0:(((5,3),(16,9),(48,22),(130,45)),((3,.6),(12,3),(45,14),(110,26)))}
 DEG=20000/360;LAKE=6
@@ -35,7 +35,11 @@ def noise(shape,seed,*sg):
 # ---- the water
 data=open('../page/data.js').read()
 part=lambda n:json.loads(re.search(r'const %s=(.*?);\n'%n,data,re.S)[1])
-PL=[p for p in part('PLACES') if p['n'] not in GONE]
+PL=part('PLACES')
+for p in PL:
+    if p['n'] in MOVED:
+        p['x'],p['y']=MOVED[p['n']];p['h']=int(round(h[cell(MOVED[p['n']])]))
+        p['l']=[x.replace('The land behind it is dry until the far range.','A wide river ends here in a lake.') for x in p['l']]
 masks=[]   # for each lake: the corner of its picture on the finest level, and the water in it
 for n,(seed,level) in enumerate(LAKES):
     lab=nd.label(h<level)[0];y,x=cell(seed);assert lab[y,x];ys,xs=np.nonzero(lab==lab[y,x])
@@ -48,7 +52,7 @@ for n,(seed,level) in enumerate(LAKES):
     z=nd.map_coordinates(h,[Y,X],order=3,mode='nearest')+noise(sh,n*7+3,*hill)
     near=nd.map_coordinates(nd.binary_dilation(lab==lab[y,x],iterations=16 if n in SHAPE else 1).astype('f4'),[Y,X],order=1)>.4
     m=nd.binary_opening((z<level)&near,structure=np.hypot(*np.ogrid[-4:5,-4:5])<4.5)   # no thin arms
-    for p in PL:   # a town stays dry
+    for p in(p for p in PL if p['n'] not in MOVED):   # a town stays dry
         u=(p['x']+180)*D-x0;v=(90-p['y'])*D-y0
         if -20<u<sh[1]+20 and -20<v<sh[0]+20: m[np.hypot(*np.ogrid[0-v:sh[0]-v,0-u:sh[1]-u])<9]=False
     if n in BESIDE:
@@ -222,9 +226,6 @@ def around(line,stops=()):
     return [*head[:-1],*way,*tail[1:]]
 BRIDGES=[(v_[0]/20,v_[1]/20) for v_ in part('VILLAGES') if v_[2] in(12,17) and shore((v_[0]/20,v_[1]/20),1)==(v_[0]/20,v_[1]/20)]
 R=part('ROADS')
-for r in R:
-    for x in GONE:
-        if x in r['v']: i=r['v'].index(x);r['v'].pop(i);r['s'][i:i+2]=[r['s'][i]+r['s'][i+1]]
 lost=[];NEWROAD=[]   # the points of the old roads that no road uses now
 for r in R:
     st=[(p['x'],p['y']) for x in r['v'] for p in PL if p['n']==x]
@@ -275,6 +276,10 @@ for gap in(60,45,30):
     for i in np.argsort(wetness):
         if new_inns<inns and min(np.linalg.norm(p-c.xyz([on_[i]])[0]) for p in put)>gap: q=on_[i];stay.append([int(round(q[0]*20)),int(round(q[1]*20)),0]);put.append(c.xyz([q])[0]);new_inns+=1
 V=stay
+for x,q in MOVED.items():   # the city builds a stone bridge where its road crosses the river
+    on_=np.concatenate([c.dense(r['p'],1.)[0] for r in R if x in r['v']]);on_=on_[c.nearest(c.xyz(on_),G.rivers)<2]
+    b=min(on_.tolist(),key=lambda p:c.km(p,q));print('bridge of',x,[round(v,2) for v in b],round(c.km(b,q)),'km from the town')
+    assert c.km(b,q)<40;V.append([int(round(b[0]*20)),int(round(b[1]*20)),12])
 print('villages moved to the shore',nv,'inns lost',inns,'built on the new road',new_inns)
 VT=cKDTree(c.xyz([(v_[0]/20,v_[1]/20) for v_ in V]))
 # footpaths: a path through a lake goes away. Then each village and path end that it leaves alone gets the shortest new one
