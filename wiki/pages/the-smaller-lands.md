@@ -14,6 +14,7 @@ aliases: ["The smaller lands"]
 | Ring hills | Two broken rings around the [Mere](the-mere.md), outside the rim | The great impact pushed them up | Old watch towers, small mines, people who gather herbs |
 | Burnt woodland | Between the rim and the hills | The long war. Groups of trees stand between open fields and dead roots | Charcoal burners, new farms, villages |
 | Steppe | Between the burnt woodland and the dry lands | Less rain with each step to the south | Families that move with the plants and live in [tents](the-houses-of-each-land.md#families-of-the-steppe) |
+| Lake of the north-east steppe | In the north-east farm valleys | Many farm rivers end here. Water sinks into the old lava below; no river leaves | — |
 | Lake country of the Lorn | North-east, below the high range | Old ice dug the ground, and meltwater fills about 120 lakes: two huge, a few big and many small. Short rivers join them | Raft people, reed cutters |
 | Lava tableland | Between the Lorn and the volcanoes | Very old lava floods, cut into giant steps | Few towns, on the steps where springs come out |
 | Badlands | South-east, near the old coast | The soft floor of an older, higher sea. Rain cuts it into red ridges | Slave hunters use the hidden valleys |

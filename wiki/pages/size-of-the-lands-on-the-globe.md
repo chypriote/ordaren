@@ -13,7 +13,7 @@ aliases: ["Size of the lands on the globe"]
 
 *Flat map of the whole world, with its towns, strongholds and roads*
 
-All numbers here come from the globe.
+All numbers here come from the globe. Its area totals are calculated in [pack.py](https://github.com/chypriote/ordaren/blob/main/globe/build/pack.py), and the place and village data are in [data.js](https://github.com/chypriote/ordaren/blob/main/globe/page/data.js).
 
 | Land | Number |
 | --- | --- |
@@ -26,4 +26,4 @@ All numbers here come from the globe.
 | Fields | About 7,200 km², one part in a thousand of the good soil. The [rest is wild](the-wild-land-of-the-farm-valleys.md) |
 | Dry Sea | 16,300,000 km², lowest point -3,160 m |
 | South ice | 2,800,000 km² |
-| Settlements | 100 named places, about 630 inns, 4,100 villages and camps. The page [How many people live there](how-many-people-live-there.md) gives the people |
+| Globe entries | 152 named places and groups, 623 inns, 4,160 villages and camps. The page [How many people live there](how-many-people-live-there.md) gives the people |
