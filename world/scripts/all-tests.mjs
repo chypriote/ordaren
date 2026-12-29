@@ -1,33 +1,37 @@
-// Runs all tests, one test file on each processor, and shows a progress bar. It plays the whole centuries of the tests one time, and each test file reads them.
+// Runs the tests, one test file on each processor, and shows a progress bar. It plays the whole centuries of the tests one time, and each test file reads them.
+// The played centuries are cached, so they are played again only when world/scripts/, names/, wiki/ or globe/page/data.js change.
 //
-//   node world/scripts/all-tests.mjs
-import { execFile, spawn } from 'node:child_process';
+//   node world/scripts/all-tests.mjs           all tests
+//   node world/scripts/all-tests.mjs war       the tests of one subject
+import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { env, execPath } from 'node:process';
+import { argv, env, execPath } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
-import { SEEDS } from './shared/runs.mjs';
+import { preplay } from './shared/preplay.mjs';
 
 const scripts = fileURLToPath(new URL('.', import.meta.url));
-const runs = join(scripts, 'shared/runs.mjs');
-const total = readdirSync(scripts, { recursive: true })
-  .filter((file) => file.endsWith('.test.mjs'))
-  .reduce((sum, file) => sum + (readFileSync(join(scripts, file), 'utf8').match(/^ *test\(/gm)?.length ?? 0), 0);
+const all = readdirSync(scripts, { recursive: true }).filter((file) => file.endsWith('.test.mjs'));
+const subjects = [...new Set(all.map((file) => file.split('/')[0]))].sort();
+const subject = argv[2];
+const files = subject ? all.filter((file) => file.startsWith(`${subject}/`)) : all;
+if (subject && !files.length) {
+  console.error(`No test in world/scripts/${subject}/. Subjects: ${subjects.join(', ')}`);
+  process.exit(1);
+}
+const total = files.reduce((sum, file) => sum + (readFileSync(join(scripts, file), 'utf8').match(/^ *test\(/gm)?.length ?? 0), 0);
 const bar = (done, all, what) => console.error(`${'▓'.repeat(Math.floor((10 * done) / all)).padEnd(10, '░')} ${done} of ${all} ${what}`);
 
-const folder = mkdtempSync(join(tmpdir(), 'ordaren-'));
+// The mark of the tests goes in a folder of its own: the folder of the centuries is a cache and stays.
+const scratch = mkdtempSync(join(tmpdir(), 'ordaren-'));
 try {
-  let played = 0;
-  await Promise.all(SEEDS.map(async (seed) => {
-    await promisify(execFile)(execPath, [runs, seed, folder]);
-    bar(++played, SEEDS.length, 'centuries for the tests');
-  }));
-  const done = join(folder, 'done');
+  const folder = await preplay((played, all) => bar(played, all, 'centuries for the tests'));
+  const done = join(scratch, 'done');
   writeFileSync(done, '');
-  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, '--test', `--test-concurrency=${availableParallelism()}`, 'world/scripts/**/*.test.mjs'], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done } });
+  const pattern = subject ? `world/scripts/${subject}/**/*.test.mjs` : 'world/scripts/**/*.test.mjs';
+  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, '--test', `--test-concurrency=${availableParallelism()}`, pattern], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done } });
   let shown = 0;
   const show = () => { const { size } = statSync(done); if (size > shown) bar((shown = size), Math.max(total, size), 'tests'); }; // a test in a loop counts once in total
   const timer = setInterval(show, 10_000);
@@ -36,5 +40,5 @@ try {
   show();
   process.exitCode = code ?? 1;
 } finally {
-  rmSync(folder, { recursive: true, force: true });
+  rmSync(scratch, { recursive: true, force: true });
 }
