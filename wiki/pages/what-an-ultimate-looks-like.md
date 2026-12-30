@@ -13,7 +13,7 @@ Nobody alive has seen an ultimate, and nobody can make one. This page tells what
 
 ## What all five share
 
-- **It changes the place.** A [surge](what-a-surge-looks-like.md) is gone after two seconds. An ultimate leaves a mark in the land for centuries. Only the ice of water thaws.
+- **It changes the place.** A [surge](what-a-surge-looks-like.md) is gone after two seconds. An ultimate leaves a mark in the land for centuries.
 - **It has one size,** also when the wielder has little affinity. It covers a circle about 40 to 50 m wide.
 - **Each one comes from another direction.** Wood closes in from all sides, fire goes up, earth comes from below, metal falls from the sky, and water spreads over the ground.
 - **It can hold the enemy.** A surge never does.
@@ -79,5 +79,5 @@ Each ultimate has four parts:
 
 - **The call:** The point draws a slow circle. The breath of both fighters becomes white. It becomes darker and bluer, and snow falls without wind.
 - **The release:** A ring of frost goes out from the wielder, not fast. Everything stops where it passes: the grass, the leaves in the air, the enemy, a river with its waves. Then one spike of clear ice, as high as a tree, comes up through the enemy with a single crack.
-- **What stays:** A round piece of winter. It thaws after about one year.
+- **What stays:** A round piece of winter. It never thaws.
 - **The price:** Frost climbs up the sword arm. The wide cut of wood opens buds on it, and they thaw it.
