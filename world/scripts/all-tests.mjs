@@ -1,8 +1,9 @@
 // Runs the tests, one test file on each processor, and shows a progress bar. It plays the whole centuries of the tests one time, and each test file reads them.
 // The played centuries are cached, so they are played again only when world/scripts/, names/, base/ or wiki/ change.
 //
-//   node world/scripts/all-tests.mjs           all tests
+//   node world/scripts/all-tests.mjs           all tests but the slow ones
 //   node world/scripts/all-tests.mjs war       the tests of one subject
+//   node world/scripts/all-tests.mjs --long    the slow tests too; also with a subject
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -15,13 +16,16 @@ import { preplay } from './shared/preplay.mjs';
 const scripts = fileURLToPath(new URL('.', import.meta.url));
 const all = readdirSync(scripts, { recursive: true }).filter((file) => file.endsWith('.test.mjs'));
 const subjects = [...new Set(all.map((file) => file.split('/')[0]))].sort();
-const subject = argv[2];
+const long = argv.includes('--long');
+const subject = argv.slice(2).find((arg) => arg !== '--long');
 const files = subject ? all.filter((file) => file.startsWith(`${subject}/`)) : all;
 if (subject && !files.length) {
   console.error(`No test in world/scripts/${subject}/. Subjects: ${subjects.join(', ')}`);
   process.exit(1);
 }
-const total = files.reduce((sum, file) => sum + (readFileSync(join(scripts, file), 'utf8').match(/^ *test\(/gm)?.length ?? 0), 0);
+// A skipped test adds no mark to the progress bar, so the slow ones do not count without --long.
+const tested = long ? /^ *test\(/gm : /^ *test\((?!.*, SLOW, )/gm;
+const total = files.reduce((sum, file) => sum + (readFileSync(join(scripts, file), 'utf8').match(tested)?.length ?? 0), 0);
 const bar = (done, all, what) => console.error(`${'▓'.repeat(Math.floor((10 * done) / all)).padEnd(10, '░')} ${done} of ${all} ${what}`);
 
 // The mark of the tests goes in a folder of its own: the folder of the centuries is a cache and stays.
@@ -31,7 +35,7 @@ try {
   const done = join(scratch, 'done');
   writeFileSync(done, '');
   const pattern = subject ? `world/scripts/${subject}/**/*.test.mjs` : 'world/scripts/**/*.test.mjs';
-  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, '--test', `--test-concurrency=${availableParallelism()}`, pattern], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done } });
+  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, '--test', `--test-concurrency=${availableParallelism()}`, pattern], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done, ...(long && { ORDAREN_LONG: '1' }) } });
   let shown = 0;
   const show = () => { const { size } = statSync(done); if (size > shown) bar((shown = size), Math.max(total, size), 'tests'); }; // a test in a loop counts once in total
   const timer = setInterval(show, 10_000);

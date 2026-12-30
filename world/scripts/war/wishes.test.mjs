@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
-import { many } from '../shared/runs.mjs';
+import { SLOW, many } from '../shared/runs.mjs';
 import { decides } from '../people/seats.mjs';
 import { firstFood } from '../food/food.mjs';
 import { wishes } from './wishes.mjs';
@@ -24,7 +24,7 @@ const rulers = (years) => (food) => {
   food.feelings = Object.fromEntries(food.lands.flatMap((one) => food.lands.filter(({ name }) => name > one.name).map((other) => [`${one.name} and ${other.name}`, 8])));
 };
 
-test('war 39: an old ruler with a great quarrel attacks the rival once, and a young one seldom does', () => {
+test('war 39: an old ruler with a great quarrel attacks the rival once, and a young one seldom does', SLOW, () => {
   const old = seen('an old ruler settles a feud', rulers(72));
   assert.ok(old.length > 0 && old.length > 10 * seen('an old ruler settles a feud', rulers(30)).length);
   for (const { land, other, food, fights } of old) {

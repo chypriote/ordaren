@@ -9,7 +9,7 @@ import { firstFood, harvest } from './food.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { grain, soil } from './harvest.mjs';
 import { attacked, help, raid, rises } from './hunger.mjs';
-import { centuries, many, once } from '../shared/runs.mjs';
+import { SLOW, centuries, many, once } from '../shared/runs.mjs';
 
 // A hungry town, and one change in it or in the others.
 const hungry = (name, change = {}, others = {}) => {
@@ -31,7 +31,7 @@ test('food 2: soil without stones, bad weather and war take a part of the harves
   assert.ok(grain({ fields: 100, war: true }, 1) < 100 && grain({ fields: 100 }, 0.7) < 100);
 });
 
-test('food 14: nobody appears or disappears without a cause in a hunger', () => {
+test('food 14: nobody appears or disappears without a cause in a hunger', SLOW, () => {
   const luck = chance(3);
   let food = firstFood();
   for (let i = 0; i < 200; i++) {
@@ -52,7 +52,9 @@ test('food 8: a loyal neighbor sends grain, an ambitious one keeps it, and an en
   const comes = (ruler) => many.slice(0, 200).reduce((sum, seed) => { const { food, land, lands } = hungry('Valmor', {}, { ruler }); return sum + help(food, land, lands, 300, chance(seed)).arrives; }, 0);
   assert.ok(comes({ loyalty: 9, ambition: 3 }) > 2 * comes({ loyalty: 2, ambition: 9 }));
   const { food, land, lands } = hungry('Graddon');
-  const asked = once((name) => many.slice(0, 200).filter((seed) => help(structuredClone(food), structuredClone(land), structuredClone(lands), 1e6, chance(seed)).events.some((one) => one.land === name)).length);
+  // Each world answers for all towns at once.
+  const answers = many.slice(0, 200).map((seed) => new Set(help(structuredClone(food), structuredClone(land), structuredClone(lands), 1e6, chance(seed)).events.map((one) => one.land)));
+  const asked = (name) => answers.filter((towns) => towns.has(name)).length;
   assert.ok(asked('Lirost') < 20, `${asked('Lirost')}`);
   const times = lands.filter(({ name, ruler }) => ruler && !['Graddon', 'Lirost'].includes(name)).map(({ name }) => ({ km: way(name, 'Graddon').km, times: asked(name) })).sort((one, two) => one.km - two.km);
   assert.ok(times[0].times > 5 * times.at(-1).times, JSON.stringify(times));

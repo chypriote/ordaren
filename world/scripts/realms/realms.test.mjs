@@ -11,7 +11,7 @@ import { coalition } from './coalition.mjs';
 import { risk, year } from './hold.mjs';
 import { armyOf, kings, plans } from './kings.mjs';
 import { harvest } from '../food/food.mjs';
-import { alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
+import { SLOW, alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
 const reignsOf = (seeds) => seeds.map((seed) => alone(seed, 100, ({ folk }) => { for (const { holder } of folk.seats) if (folk.all[holder]) folk.all[holder].ambition = 9; }, [rulers, kings]));
 const reigns = reignsOf(many.slice(0, 15));
@@ -139,7 +139,7 @@ test('realms 2: an army, a duel, an open gate or bread wins a town', () => {
   assert.ok(bread.length && bread.every(({ land, dead }) => land === 'Ferrun' && !dead));
 });
 
-test('realms 5: only a ruler with a crown goes to another region or to an order', () => {
+test('realms 5: only a ruler with a crown goes to another region or to an order', SLOW, () => {
   const crownedOn = (events, land, year) => events.some((one) => one.what === 'a crown' && one.land === land && one.year <= year);
   for (const { events } of reigns) for (const { what, land, other, abroad, year } of events) {
     if (what === 'a realm grows' && abroad) assert.ok(crownedOn(events, land, year), land);
@@ -213,7 +213,7 @@ test('realms 14: after a war against the others, a realm rests for at least thre
 });
 
 // Centuries without hunger have fewer crowns, so this counts them together with the four whole centuries.
-test('realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does', () => {
+test('realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does', SLOW, () => {
   const calm = many.slice(0, 16).map((seed) => alone(seed, 100, (food) => { food.news = []; }, [rulers, kings]));
   const all = [...calm, ...centuries()], crowns = all.filter(({ events }) => events.some(({ what, region }) => what === 'a crown' && region === 'Tranelle')).length;
   // Without hunger, about 15 of 100 centuries have a crown. In whole centuries, it is about 45 of 100.
