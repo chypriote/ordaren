@@ -410,7 +410,7 @@ function oneLeader(food, luck, tell) {
   tell({ what: 'the cities choose one leader', land: first.name, who: first.ruler.id, towns: joins.map(({ name }) => name), danger, king: king?.name, keeps });
 }
 
-const begins = ({ name, ruler }, year) => ({ lord: name, who: ruler.id, called: fullName(ruler), since: year, small: [], wars: 0, calm: 0, rest: 0, crown: null, name: null });
+const begins = ({ name, ruler }, year) => ({ lord: name, who: ruler.id, called: fullName(ruler), since: year, began: year, small: [], wars: 0, calm: 0, rest: 0, crown: null, name: null });
 
 function ends(food, realm, tell) {
   const { lord } = realm;

@@ -163,7 +163,7 @@ const MAGIC = {
   'a student comes back': (one) => `${one.names.who}, who escaped from the burned school of ${one.from} ${one.years} years ago, comes to ${one.land}. ${one.how === 'kills' ? `${one.names.holds}, who leads the order, dies in a locked room.${one.falls ? ` The knights catch ${one.names.who}.` : ' Nobody finds out how.'}` : `But not for revenge. ${one.names.who} teaches the knights what their swords can really do.`}`,
   'magic for everybody': (one) => `After ${one.years} years, the school of ${one.land} is too large to burn. Its students go home, and many towns have a wizard now. People ask what a knight is for.`,
   'all five flows': (one) => `In a fight that nobody else could win, ${one.names.who} of ${one.land} moves through all five styles without a stop, and the sword of ${one.element} breaks out as nobody alive has seen it. ${{ dies: 'Then the magic goes on through the knight, who dies.', silent: `${one.names.who} lives, and never speaks about it.`, teaches: `${one.names.who} lives, and wants to teach it.` }[one.end]}`,
-  'the art comes back': (one) => `After ${one.years} years, the knights of ${one.land} can do the last strike with ${one.flows === 5 ? 'swords of all five elements. For the first time in 900 years, somebody could kill a huge beast' : 'swords of three elements. Many who tried it are dead'}.`,
+  'the art comes back': (one) => one.flows === 5 ? `The knights of ${one.land} can do the last strike with swords of all five elements. For the first time in 900 years, somebody could kill a huge beast.` : `After ${one.years} years, the knights of ${one.land} can do the last strike with swords of three elements. Many who tried it are dead.`,
   'the art is lost again': (one) => one.years > 5 && `The last knight of ${one.land} who could do the last strike dies, and nobody has learned it.`,
   'a book about pears': (one) => `A priest from ${one.from} copied a forbidden book and gave it a boring title about pears. Now ${one.names.who} of ${one.land} has read it to the end, and can do magic.`,
   'the wrong books burn': (one) => `The secret circle of priests burns all books about fruit that it finds. The forbidden one is not among them.`,
@@ -181,6 +181,9 @@ const MAGIC = {
     : `Knights of ${one.land} cut the sacred tree of ${one.other}. ${one.works ? `A druid closes the wood around a white stone, with a knife at the throat. ${one.names.who} carries the first new great sword in 3,600 years.` : 'The druid does not help them and dies, and the tree gave its life for nothing.'}`),
   'the hunt for the druids': (one) => (one.makes ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, and gets a new great sword.` : one.caught ? `${one.land} catches ${one.names.who}, a druid of ${one.other}, who dies and says nothing.` : `Knights of ${one.land} go into the forest to catch a druid of ${one.other}. Few of them come out.`),
   'the schools break': (one) => `${one.names.who}, a priest from ${one.land}, says aloud what the secret circle hid from the other schools, and dies for it. The five branches meet in five towns, each one keeps a part of the books, and each order takes a side.`,
+  'the orders punish one of them': (one) => `${list(one.members)} do not want to pay for what ${one.other} did at the sacred tree of ${one.grove}. ${one.names.who} of ${one.land} leads them to ${one.place}. ${one.won ? `They win, and share the white stones of ${one.other}. ${one.killed ? `${one.names.holds}, who gave the order to cut the tree, dies in front of the gate. ` : ''}${one.back ? 'They bring the new sword back to the stump. ' : ''}Then all orders swear that nobody cuts a sacred tree again.` : `${one.other} holds the walls, and they go home.`} About ${round(one.dead)} people are dead.`,
+  'the orders hunt together': (one) => `${list(one.members)} want to know how a great sword is made, and no order found it alone. ${one.names.who} of ${one.land} leads them all into the great forest, to ${one.other}. ${one.won ? `They win. ${one.names.holds ? `${one.names.holds}, the druid, dies, and most` : 'Most'} houses of ${one.other} are empty since then. ${one.swords.length ? `${list(one.swords)} ${one.swords.length > 1 ? 'have new great swords' : 'has a new great sword'}, and each order thinks that another one hides the secret.` : 'Nobody gets a sword, and each order thinks that another one hides the secret.'}` : 'The bows of all groves wait between the trees, and the knights turn back.'} About ${round(one.dead)} people are dead.`,
+  'what stays': (one) => STAYS[one.how](one),
   'an order collects white stones': (one) => `${one.names.who} of ${one.land} wants a new great sword, and believes that only the number of white stones is missing. The order pays each digger for them, and the cellar gets full.`,
   'a beast walks': (one) => (one.land === 'Grassaut'
     ? `Nobody brings salt to the hidden town of Grassaut anymore, so its ground smells of old magic. ${one.beast}, the huge beast that eats sound, comes and eats all of it. The last people of the wizards flee to the towns with their books.`
@@ -402,6 +405,16 @@ const LAND = {
   'a far settlement learns to fight': (one) => `Slave hunters find a small settlement in the far south that never fought. ${{ win: 'Its people fight badly, and win.', stranger: 'Its people ask a dangerous stranger for help.', leave: 'Its people leave their houses.' }[one.how]}`,
 };
 // What the people of a town still tell about, and who did it.
+const STAYS = {
+  'a law': ({ land }) => `The tree is a stump, and the law of the orders stays: nobody cuts a sacred tree. No grove lets anybody from ${land} come near again, and the children there learn the name.`,
+  'an empty grove': ({ land, other }) => `Nobody goes back to ${other}. Trees grow through its houses. The other groves do not forget that it began with ${land}, and none of them lets its knights come near.`,
+  'a closed door': ({ land, other }) => `The stump at ${other} does not grow again. No grove lets anybody from ${land} come near anymore, and the children there learn the name.`,
+  'an oath': ({ other, lords }) => `The league of the orders is only a story now, but ${list(lords)} keep an oath from that time: when ${other} raises its hand, they stand together.`,
+  wizards: ({ land }) => `What began with one school in ${land} does not end anymore. Each region has its wizards, and children ask what they need the knights for.`,
+  'a gate': ({ land, other }) => `The ruin of the school in ${land} stays as it is. No knight of ${other} may come through the gate, and each child in the town can say why.`,
+  neighbors: ({ other, lords }) => `Nobody serves the old realm of ${other} anymore. But ${list(lords)} still tell their children about that time. They stand together when they hear the name, and they do not trust ${other} again.`,
+  'an empty road': ({ other }) => `Nobody builds at ${other} again. The caravans take a different road, and the old one is grass.`,
+};
 const OLD_WOUNDS = {
   'a trap at the peace meeting': (by) => `the wine that ${by} poisoned`,
   'a farmer escapes the mines': (by) => `the people whom ${by} sold to the mines`,

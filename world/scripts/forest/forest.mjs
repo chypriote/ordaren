@@ -1,6 +1,7 @@
 // Decides how near the wood cutters come to the six groves, when the Olmiri fight or close the forest, what a beam costs at the Mere, what happens to
 // the towns on stilts, how long the old roots for charcoal last, and if the young stay in a grove.
 import { band, leaderOf, meet, SKIRMISH } from '../clans/band.mjs';
+import { push } from '../century/story.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { firstDay, inGroup } from '../shared/lists.mjs';
 import { BIRTHS, DEATHS } from '../food/village.mjs';
@@ -107,7 +108,7 @@ function otherEdge(food, luck, tell) {
   }
 }
 
-const GATHERING = 7, EVERY = 10, TOO_MUCH = 2, LONG = 12, TRIES = 0.06, ALL_COME = 0.7, WAR = [0.4, 0.8], OPENS = 0.12;
+const GATHERING = 7, EVERY = 10, TOO_MUCH = 2, LONG = 12, TRIES = 0.06, ALL_COME = 0.7, WAR = [0.4, 0.8], OPENS = 0.12, AFTER_THE_LAW = 3;
 // Every ten years, all Tassur meet. They close the forest when cutters stand near several groves. When somebody cuts a sacred tree, nobody waits for a meeting. Roots close the paths then, and arrows do the rest.
 // Rule: forest 6.
 function gathering(food, luck, tell) {
@@ -122,6 +123,12 @@ function gathering(food, luck, tell) {
   tell({ what: 'the forest closes', land: worst.grove, other: worst.town, tree: Boolean(cut), who: leaderOf(food, worst.grove)?.id });
 }
 
+// All groves send bows to one place, but the way through the trees is long.
+export function bowsOf(food, grove) {
+  const farmers = Math.round(sum(food.forest.groves, ({ name, people }) => people * FIGHTERS * ALL_COME * (name === grove.name ? 1 : less(km(name, grove.name), 800, 2))));
+  return side(food, grove, 1, { fighters: { farmers } });
+}
+
 // Without beams, a lord sends an army, or gives his word where nobody will cut.
 // Rule: forest 7.
 function opens(food, luck, tell) {
@@ -130,10 +137,9 @@ function opens(food, luck, tell) {
   const end = () => { forest.closed = null; };
   for (const one of cutters) {
     const own = luck.at('war at the edge', one.town), land = landOf(food, one.town);
-    if (!land.ruler.id || land.hungry || land.holder || year < Math.max(land.tired, one.tired) || !own.happens(TRIES * forest.beam / 3 * 2 * wantsMore(land.ruler) + 0.01)) continue;
-    // All groves send bows to the edge, but the way through the trees is long.
-    const grove = all.find(({ name }) => name === one.grove), fighters = Math.round(sum(all, ({ name, people }) => people * FIGHTERS * ALL_COME * (name === grove.name ? 1 : less(km(name, grove.name), 800, 2))));
-    const { won, dead } = meet(food, [guards(food, one.town, grove.name, own.near(...WAR)), side(food, grove, 1, { fighters: { farmers: fighters } })], [], own.at('fight'));
+    if (!land.ruler.id || land.hungry || land.holder || year < Math.max(land.tired, one.tired) || !own.happens(TRIES * push(food, 'the tree') * forest.beam / 3 * 2 * wantsMore(land.ruler) + 0.01)) continue;
+    const grove = all.find(({ name }) => name === one.grove);
+    const { won, dead } = meet(food, [guards(food, one.town, grove.name, own.near(...WAR)), bowsOf(food, grove)], [], own.at('fight'));
     land.people -= dead[one.town];
     for (const each of all) each.people *= 1 - dead[grove.name] / sum(all, ({ people }) => people);
     one.tired = land.tired = year + REST;
@@ -144,7 +150,7 @@ function opens(food, luck, tell) {
   }
   const own = luck.at('a deal');
   const speaks = cutters.map(({ town }) => landOf(food, town).ruler).filter(({ id }) => id).toSorted((one, two) => two.loyalty + two.cleverness - one.loyalty - one.cleverness)[0];
-  if (!speaks || !own.happens(OPENS * more(year - forest.closed, LONG, 2) * 2 * more(speaks.loyalty, 5, 2))) return;
+  if (!speaks || !own.happens(OPENS * (food.magic.wood?.law ? AFTER_THE_LAW : 1) * more(year - forest.closed, LONG, 2) * 2 * more(speaks.loyalty, 5, 2))) return;
   const town = cutters.find((one) => landOf(food, one.town).ruler === speaks).town;
   tell({ what: 'the forest opens', land: town, who: speaks.id, years: year - forest.closed });
   for (const one of cutters) { one.near = Math.min(one.near, 0.1); feel(food, one.town, one.grove, -1); }

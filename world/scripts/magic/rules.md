@@ -18,6 +18,8 @@ What happens with wizards, schools, old books and swords, and when a huge beast 
 
 - **magic 10. A new great sword** needs an apprentice of the druids who tells how it is made, and one white stone. A leader who asks for the wood of the dying tree of [Umbraprim](../../../wiki/places/groves/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest.
 - **magic 11. After the first new sword, all orders hunt the druids.**
+- **magic 21. The other orders can punish the one that cut a sacred tree.** Loyal leaders want it, and more of them when there is an old quarrel. They pay soldiers, and go together to the stronghold of the guilty order. If they win, they share its white stones, and the leader who gave the order to cut the tree dies. They bring the new sword back to the stump, and swear that nobody cuts a sacred tree again. Then the hunts nearly stop, and the forest opens sooner. If they lose, the guilty order keeps everything.
+- **magic 22. Or the orders hunt the druids together.** Ambitious leaders want a sword too, and an order with a white stone wants it most. Most often, the order that cut the tree goes with them. The bows of all groves wait there. If the orders win, some of them get a new great sword, and the grove stays nearly empty for good. Each order thinks that another one hides the secret, so they hate each other more. They answer a cut tree one time, most often in the first six years.
 - **magic 12. A famous sword goes from hand to hand,** in a duel or at night.
 
 ## Huge beasts
