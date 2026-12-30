@@ -59,3 +59,8 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 ### Villages by kind
 
 [Villages by kind](../../base/first-day/villages-by-kind.csv)
+
+### Troubles and starting presets
+
+- [Troubles of the living world](../pages/troubles-of-the-living-world.md): the kinds, their numbers and how they end.
+- [Starting presets](../pages/starting-presets.md): the five presets and the hero switch.
