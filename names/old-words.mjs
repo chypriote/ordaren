@@ -1,4 +1,4 @@
-// What the first people said about rivers and mountains. The words for towns are on the pages of the wiki.
+// What the first people said about rivers and mountains. The words for towns stand in base/names/words-of-places.csv.
 export const OLD_WORDS = {
   rivers: {
     ondavan: [
