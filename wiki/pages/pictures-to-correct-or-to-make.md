@@ -20,7 +20,6 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
 - **[Tornasel](../places/groves/tornasel.md):** the postcard is there. Still different: the crown shines strongly, and in truth its light is faint.
-- **[The ultimate of wood](what-an-ultimate-looks-like.md#wood):** the postcard is there. Still different: roots hold the enemy against a rock, and in truth trunks close over the enemy from all sides.
 - **[The ultimate of water](what-an-ultimate-looks-like.md#water):** the postcard is there. Still different: many spikes of ice rise, and in truth one spike goes through the enemy.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm. Still different: the floors stand about 4 m above the mud, and in truth 12 m. Nico keeps the picture.

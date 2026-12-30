@@ -28,7 +28,7 @@ Each ultimate has four parts:
 
 ## Wood
 
-![In a narrow pass, roots pin a knight in plate to the rock. A knight in bark armor swings a long green blade, in a ring of green light](../pictures/11-great-swords-schools-and-duels/arborun-wood-ultimate.webp)
+![In a forest, a knight in bark armor swings a long green blade. Green light runs through the ground to a knight in plate, whom a twisting trunk lifts and crushes, while a ring of new trunks closes around them](../pictures/11-great-swords-schools-and-duels/arborun-wood-ultimate.webp)
 
 *The ultimate of wood*
 
