@@ -1,6 +1,6 @@
 ---
 kind: place
-status: decided
+status: proposal
 tags: [place]
 aliases: ["Fongiar"]
 ---
