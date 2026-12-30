@@ -11,7 +11,7 @@ aliases: ["Corla"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 14.2° S, 133.2° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 A wide yard opened beside the river at the forest edge (proposal).
 The clearing gave room for homes, and the river gave water (proposal).

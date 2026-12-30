@@ -11,7 +11,7 @@ aliases: ["Meprimo"]
 
 *Town · proposed history*
 
-Town, 15.2° N, 154.2° W. The first words were “melo primo”, meaning “first apple tree” (proposal).
+Town. The first words were “melo primo”, meaning “first apple tree” (proposal).
 
 The river gives the little fields water and carries their harvest to other settlements (proposal).
 In Medrenne, that combination is rare (proposal).

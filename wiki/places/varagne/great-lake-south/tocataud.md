@@ -11,7 +11,7 @@ aliases: ["Tocataud"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 20.8° S, 180.0° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 Cataldo’s garden stood beside the river at the edge of the date line (proposal).
 The bend continued across ±180°, so the landing was part of the same route as Frescapi (proposal).

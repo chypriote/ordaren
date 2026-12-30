@@ -11,7 +11,7 @@ aliases: ["Gratra"]
 
 *Town · proposed history*
 
-Town, 29.6° N, 168.3° W. The first words were “grasso traghetto”, meaning “rich crossing” (proposal).
+Town. The first words were “grasso traghetto”, meaning “rich crossing” (proposal).
 
 The river crossing made this a stopping place (proposal).
 A ferry could move goods over the water, and nearby fields could feed the people who kept it running (proposal).

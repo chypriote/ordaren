@@ -11,7 +11,7 @@ aliases: ["Basboca"]
 
 *City · Fishing and trade · proposed history*
 
-City, 3.2° S, 158.1° W. It stands on the south shore of the great lake, beside the narrow water that goes to the next lake. Each road round the great lake has to go past this water.
+City. It stands on the south shore of the great lake, beside the narrow water that goes to the next lake. Each road round the great lake has to go past this water.
 
 The low mouth stood where the great lake narrowed into the next water (proposal).
 Boats and roads both had to pass this shore, so the first landing grew beside the narrows (proposal).

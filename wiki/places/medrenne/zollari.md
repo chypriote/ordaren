@@ -11,7 +11,7 @@ aliases: ["Zollari"]
 
 *Town · proposed history*
 
-Town, 14.6° N, 169.5° W. The first words were “zolla ricca”, meaning “wealthy clod” (proposal).
+Town. The first words were “zolla ricca”, meaning “wealthy clod” (proposal).
 
 Rich soil has gathered on a small patch beside the river (proposal).
 Grain from that patch could be traded in a land with few fields (proposal).

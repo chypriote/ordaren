@@ -47,7 +47,8 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 
 - **Edit** the file and save it. When a fact changes, change every page that states it.
 - **Link** to another page with `[Mere](the-mere.md)`. In a chapter file, write `[Mere](../pages/the-mere.md)`.
-- **Show a list of the [base](https://github.com/chypriote/ordaren/tree/main/base):** write the link to it alone on its line, such as `[Coins](../../base/first-day/coins.csv)`. The website puts the whole list there as a table. GitHub shows only the link. Do not copy the numbers into the page.
+- **Show a list of the [base](https://github.com/chypriote/ordaren/tree/main/base):** write the link to it alone on its line, such as `[Coins](../../base/first-day/coins.csv)`. The website puts the whole list there as a table. To show a part of it, write `people.csv?role=duke&show=name,born` with the names of the columns: the rows whose role starts with "duke", and only these two columns. GitHub shows only the link. Do not copy the numbers into the page.
+- **Position and people of a place:** do not write them on its page. The website takes them from the base and shows them in a card at the top of the page. Write how the place looks, why it stands there and what happened.
 - **Add a page:** make a file in `pages/`, then add it to the list of its chapter, or to "In this part" on the page above it.
 - **Add a picture:** put the file in the folder of the chapter, then write `![What it shows](../pictures/08-all-places/lumera.webp)` in the page.
 - **Do not rename a file** without changing the links to it. Then write the old file name in the lines at the top, such as `old: vednar`. The old web address then leads to the new page.

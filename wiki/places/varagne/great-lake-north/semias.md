@@ -11,7 +11,7 @@ aliases: ["Semias"]
 
 *City · Farming and trade · proposed history*
 
-City, 3.0° N, 154.9° W. It stands on a river, with water for people and fields.
+City. It stands on a river, with water for people and fields.
 
 The first sowing failed on the sharp ground beside the river (proposal).
 Families moved their fields to the darker bank and tried again (proposal).

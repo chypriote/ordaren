@@ -15,4 +15,4 @@ aliases: ["Acolinoi"]
 
 ![Sign of Acolinoi](../../pictures/08-all-places/sign-acolinoi.webp)
 
-Grove of the [Olmiri](../../pages/olmiri.md), 18° E, 33° N. *Life of a grove.* People who fled from the burned south built it around a sacred tree that had no village. The jungle is thick here, so the houses are low and stand close together, with many bridges. People hunt, gather, make what they need, and care for the tree. The shade flowers here are crimson. Name: from “Accogli noi”: take us in, said by the people who fled. Key: `Zenri`.
+Grove of the [Olmiri](../../pages/olmiri.md). *Life of a grove.* People who fled from the burned south built it around a sacred tree that had no village. The jungle is thick here, so the houses are low and stand close together, with many bridges. People hunt, gather, make what they need, and care for the tree. The shade flowers here are crimson. Name: from “Accogli noi”: take us in, said by the people who fled. Key: `Zenri`.

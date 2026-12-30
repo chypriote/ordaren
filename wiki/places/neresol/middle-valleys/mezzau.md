@@ -15,7 +15,7 @@ aliases: ["Mezzau"]
 
 *Coat of arms*
 
-Farm city on the long lakes, 102.6° E, 13.3° N. *Farming and fishing.* The long lakes hold water in each season, in the middle of drier land. Families from [Girest](../northern-valleys/girest.md) and from [Ruvalda](../southern-valleys/ruvalda.md) met here, so the city has two old middles. The lakes shrink in dry years. The old landing places stand on dry mud, and new ones stand before them. People farm the shore, take water moss and trade between the north and the south. A road follows the river to [Galzot](../volcano-side/galzot.md), and another one goes to [Bandur](../volcano-side/bandur.md). Name: from “Mezza via”, then Mezzavi: half way between the north and the south valleys. Key: `Lagaro`.
+Farm city on the long lakes. *Farming and fishing.* The long lakes hold water in each season, in the middle of drier land. Families from [Girest](../northern-valleys/girest.md) and from [Ruvalda](../southern-valleys/ruvalda.md) met here, so the city has two old middles. The lakes shrink in dry years. The old landing places stand on dry mud, and new ones stand before them. People farm the shore, take water moss and trade between the north and the south. A road follows the river to [Galzot](../volcano-side/galzot.md), and another one goes to [Bandur](../volcano-side/bandur.md). Name: from “Mezza via”, then Mezzavi: half way between the north and the south valleys. Key: `Lagaro`.
 
 ## History
 

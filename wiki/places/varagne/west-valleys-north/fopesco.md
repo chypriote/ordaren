@@ -11,7 +11,7 @@ aliases: ["Fopesco"]
 
 *Farm city · farming and trade*
 
-Farm city, 96.6° W, 3.4° S. There is much land beside the river. People farm, store grain and trade.
+Farm city. There is much land beside the river. People farm, store grain and trade.
 
 ## Proposed history
 

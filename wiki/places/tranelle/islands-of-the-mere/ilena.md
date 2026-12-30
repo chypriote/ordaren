@@ -11,4 +11,4 @@ aliases: ["Ilena"]
 
 *Stilt town · fishing*
 
-Stilt town, 3° E, 12.5° N. A great island in the Mere has wood for stilts, and fish on all sides. People fish, repair the stilts and trade.
+Stilt town. A great island in the Mere has wood for stilts, and fish on all sides. People fish, repair the stilts and trade.

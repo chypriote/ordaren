@@ -11,7 +11,7 @@ aliases: ["Coteode"]
 
 *City · Farming and trade · proposed history*
 
-City, 1.8° S, 150.8° W. It stands on a river, with water for people and fields.
+City. It stands on a river, with water for people and fields.
 
 Teodessa’s households chose the river bank below the hill (proposal).
 The fields stayed low, while the houses looked over the water (proposal).

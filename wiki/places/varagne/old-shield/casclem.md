@@ -11,7 +11,7 @@ aliases: ["Casclem"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 20.0° N, 116.7° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 Clementa’s house stood on the old shield beside the lake (proposal).
 The rock gave little soil, so the landing supplied fish as well as water (proposal).

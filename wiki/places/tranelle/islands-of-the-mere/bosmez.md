@@ -11,4 +11,4 @@ aliases: ["Bosmez"]
 
 *Stilt town · fishing*
 
-Stilt town, 8.5° E, 1.4° S. A great island with a forest has fish on all sides. People fish, repair the stilts and trade.
+Stilt town. A great island with a forest has fish on all sides. People fish, repair the stilts and trade.

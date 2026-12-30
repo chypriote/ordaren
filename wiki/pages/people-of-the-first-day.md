@@ -28,7 +28,7 @@ The [living world](the-first-day.md) follows about 1,000 people by name from its
 7. Ouveran Vembevig, who comes from the house of Orella in [Cadorle](../places/varagne/far-range/cadorle.md) and is married to the ruler of [Gadolz](../places/neresol/far-range-foot/gadolz.md), tells traders of [Attenport](../places/varagne/far-range/attenport.md) which wells the people of Cadorle have poisoned.
 8. The ruler of [Permol](../places/varagne/old-shield/permol.md) really keeps a part of the Venross, as [Solvano](../places/varagne/great-lake-north/solvano.md) says.
 9. The keeper of the gate of [Luscet](../places/varagne/west-valleys-north/luscet.md) really pays the robbers of [Mespont](mespont.md). The other three families of the council do not know it.
-10. The leader of [Nagarast](nagarast.md) asks [Severast](severast.md) in secret letters to take in the last forty knights.
+10. The leader of [Nagarast](nagarast.md) asks [Severast](severast.md) in secret letters to take in the knights of Nagarast.
 11. The leader of the Senzasa is a child of the duke of Narmay, from outside the marriage. The duke knows it, and the leader does not.
 12. Madoro, the heir of [Boccalt](../places/tranelle/mere-north-east/boccalt.md), promised the harbour of [Caldrun](../places/tranelle/mere-north-east/caldrun.md) to Coflens, for a marriage with Salvandra.
 13. Vidrine Vemmouvez, the heir of the grain office of [Durrive](../places/varagne/southern-steppe/durrive.md), gives grain from the stores to hungry villages at night.
@@ -57,54 +57,14 @@ The [living world](the-first-day.md) follows about 1,000 people by name from its
 
 **Around the [Mere](the-mere.md).** The rulers of Coflens and Narmay are cousins. The wedding about 60 years ago was the one of the parents of the duke of Coflens. The two rulers of today started all three [wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers).
 
-| Who | Name | First child |
-| --- | --- | --- |
-| Duke of [Ferrun](ferrun.md) | Vidisa, woman, 47 | Leandrio, 19 |
-| Duke of [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md) | Lisandra, woman, 52 | Tancredo, 16 |
-| Duke of [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md) | Lariona, woman, 58 | Cosande, 27 |
-| Duke of [Narmay](../places/tranelle/mere-south-east/narmay.md) | Pellegro, man, 62 | Mivella, 36 |
-| Count of [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md) | Livero, man, 44 | Nidoro, 14 |
-| Count of [Vassarn](../places/tranelle/sarn-valley-and-west/vassarn.md) | Lazzaro, man, 39 | Melisenda, 7 |
-| Count of [Timpoz](../places/tranelle/mirova/timpoz.md) | Orella, woman, 55 | Nidoro, 25 |
-| Count of [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) | Marante, woman, 41 | Ersilia, 21 |
-| Count of [Graddon](../places/tranelle/lorn-valley-and-east/graddon.md) | Beliona, woman, 36 | Madoro, 6 |
-| Count of [Boccalt](../places/tranelle/mere-north-east/boccalt.md) | Severo, man, 50 | Madoro, 22 |
-| Count of [Vetroner](../places/tranelle/lorn-valley-and-east/vetroner.md) | Donego, man, 33 | Galbren, 4 |
-| Count of [Bonripos](../places/tranelle/mere-west/bonripos.md) | Baldovina, woman, 45 | Rogastro, 22 |
-| Lord of [Selmarc](../places/tranelle/mere-west/selmarc.md) | Zanora, woman, 49 | Alvane, 27 |
-| Lord of [Malfan](../places/tranelle/mere-west/malfan.md) | Aldovane, man, 30 | Geveva, 0 |
-| Lord of [Tendelo](../places/tranelle/mere-west/tendelo.md) | Simonetta, woman, 57 | Alvisio, 23 |
-| Lord of [Bostre](../places/tranelle/mere-south-east/bostre.md) | Vespalto, man, 45 | Alvane, 15 |
-| Lord of [Caldrun](../places/tranelle/mere-north-east/caldrun.md) | Barlano, man, 38 | No child |
-| Lord of [Tagnova](../places/tranelle/mere-north-east/tagnova.md) | Tavena, woman, 53 | Leandrio, 31 |
-| Lord of [Ulonda](../places/tranelle/mere-south-east/ulonda.md) | Margero, man, 40 | Gemisa, 11 |
+[Rulers around the Mere](../../base/first-day/people.csv?role=duke,count,lord&show=role,name,woman_or_man,born)
 
 **Small towns with one ruler, and mayors of [Neresol](neresol-the-cities.md).** The mayors of Zommar, Girest and Mezzau come from noble families, and the others are rich traders.
 
-| Town | Ruler or mayor | First child |
-| --- | --- | --- |
-| [Bandur](../places/neresol/volcano-side/bandur.md) | Vidrina, woman, 43 | Zilver, 5 |
-| [Zommar](../places/neresol/volcano-side/zommar.md) | Emberto Nolzolo, man, 37 | Derin, 6 |
-| [Galzot](../places/neresol/volcano-side/galzot.md) | Baolina, woman, 59 | Lugriza, 31 |
-| [Girest](../places/neresol/northern-valleys/girest.md) | Zalvador Vendestra, man, 37 | Salvestro, 12 |
-| [Ruvalda](../places/neresol/southern-valleys/ruvalda.md) | Basquina, woman, 45 | Zabadin, 16 |
-| [Mezzau](../places/neresol/middle-valleys/mezzau.md) | Gemisa Vengirest, woman, 58 | Gadin, 24 |
-| [Bevvig](../places/neresol/northern-valleys/bevvig.md) | Beliza, woman, 61 | Gostanza, 33 |
-| [Permol](../places/varagne/old-shield/permol.md) | Ottomar Vensouvan, man, 48 | Doufambra, 23 |
-| [Bangald](../places/neresol/volcano-side/bangald.md) | Zimin Vembonro, man, 43 | Meler, 13 |
-| [Gadolz](../places/neresol/far-range-foot/gadolz.md) | Bedroza Vembevig, woman, 64 | Zandella, 39 |
-| [Cadorle](../places/varagne/far-range/cadorle.md) | Guiscard of Orella, man, 59 | Isar, 39 |
+[Mayors and rulers](../../base/first-day/people.csv?role=Mayor,Rules&show=lives_in,role,name,family_name,woman_or_man,born)
 
-**The orders.** The last number counts the living swords. All together, there are 150.
+**The orders.** The leaders of the seven orders:
 
-| Order | Leader | Comes from | Living swords |
-| --- | --- | --- | --- |
-| [Severast](severast.md) | Vider, man, 57 | [Fierpel](../places/medrenne/fierpel.md) | 31 |
-| [Luctarond](luctarond.md) | Mivella, woman, 63 | [Graddon](../places/tranelle/lorn-valley-and-east/graddon.md) | 28 |
-| [Belisond](belisond.md) | Lugriza, woman, 49 | [Bevvig](../places/neresol/northern-valleys/bevvig.md) | 26 |
-| [Tessalorn](tessalorn.md) | Mirigo, man, 60 | [Timpoz](../places/tranelle/mirova/timpoz.md) | 19 |
-| [Galbrond](galbrond.md) | Meralda, woman, 54 | [Tendelo](../places/tranelle/mere-west/tendelo.md) | 18 |
-| [Quintavorn](quintavorn.md) | Gaderisa, woman, 46 | [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) | 12 |
-| [Nagarast](nagarast.md) | Ouveran, man, 66 | [Maigel](../places/varagne/west-valleys-north/maigel.md) | 16 |
+[Leaders of the orders](../../base/first-day/people.csv?role=Leader&group=Severast,Luctarond,Belisond,Tessalorn,Galbrond,Quintavorn,Nagarast&show=group,name,woman_or_man,born,comes_from)
 
-The list also has the keepers of the four offices in each city of [Varagne](varagne-the-cities.md), the noble families of Neresol, the commanders in the east, the companies of Mirova, the [clans of Medrenne](medrenne-the-clans.md), the Tassur of each grove and the water keepers of eight [Sorenai](sorenai.md) clans.
+The whole list also has the children of the rulers, the bearer of each living sword, the keepers of the four offices in each city of [Varagne](varagne-the-cities.md), the noble families of Neresol, the commanders in the east, the companies of Mirova, the [clans of Medrenne](medrenne-the-clans.md), the Tassur of each grove and the water keepers of eight [Sorenai](sorenai.md) clans.

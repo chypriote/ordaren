@@ -6,7 +6,8 @@
 
 The wiki stays plain Markdown. This script only makes web pages from it.
 """
-import csv, html, json, os, re, shutil
+import csv, html, io, json, os, re, shutil
+from urllib.parse import parse_qs
 from pathlib import Path
 import markdown
 
@@ -39,16 +40,39 @@ def link(path, folder):
 
 def table(link, folder):
     """A list of the base as a table, in place of a link to it that stands alone on its line."""
-    with open(folder / link[1], encoding="utf-8", newline="") as f:
-        head, *rows = csv.reader(f)
+    file, _, asked = link[1].partition("?")
+    text = (folder / file).read_text(encoding="utf-8")
+    head, *rows = road_rows(json.loads(text)) if file.endswith("/roads.json") else csv.reader(io.StringIO(text))
+    head, rows = part(head, rows, parse_qs(asked))
     row = lambda cells, tag: "<tr>" + "".join(f"<{tag}>{html.escape(cell)}</{tag}>" for cell in cells) + "</tr>"
     names = [name[:1].upper() + name[1:].replace("_", " ") for name in head]
     return (f'<table><thead>{row(names, "th")}</thead><tbody>{"".join(row(cells, "td") for cells in rows)}</tbody></table>\n\n'
-            f'<p><a href="{link[1]}">This list as a file</a></p>')
+            f'<p><a href="{file}">This list as a file</a></p>')
+
+
+def part(head, rows, asked):
+    """A part of a list. "role=duke,count" keeps the rows whose role starts with one of the two, and "show=name,role" keeps these columns."""
+    show = asked.pop("show", [",".join(head)])[0].split(",")
+    for column, starts in asked.items():
+        at = head.index(column)
+        rows = [cells for cells in rows if cells[at].startswith(tuple(starts[0].split(",")))]
+    keep = [head.index(column) for column in show]
+    return show, [[cells[at] for at in keep] for cells in rows]
+
+
+WAYS = {"r": "Road", "c": "Path through the crevices", "m": "Mountain path", "w": "Wooden road", "o": "Floating path", "b": "Water way", "f": "Path over open land", "p": "Path along the shore of Mirova", "s": "Path of the Sorenai"}
+
+
+def road_rows(roads):
+    """The roads and the ways as a list. A number behind a stop is the way from the stop before it."""
+    yield "road", "from", "to", "through", "length_in_km", "order", "kind"
+    for road in sorted(roads, key=lambda road: (not road.get("n"), road.get("n") or "", road["a"], road["b"])):
+        stops = ", ".join(f"{stop} {km:g}" for stop, km in zip(road.get("v") or [], road.get("s") or []))
+        yield road.get("n") or "", road["a"], road["b"], stops, f'{road["km"]:g}', road.get("o") or "", WAYS[road["k"]]
 
 
 def to_html(text, folder):
-    text = re.sub(r"^\[[^\]]*\]\(([\w./-]+\.csv)\)$", lambda link: table(link, folder), text, flags=re.M)
+    text = re.sub(r"^\[[^\]]*\]\(([\w./-]+(?:\.csv|/roads\.json)(?:\?[^)\s]*)?)\)$", lambda link: table(link, folder), text, flags=re.M)
     # Python-Markdown needs an empty line before a list that follows a paragraph.
     text = re.sub(r"^(?![-|#]|\* |\d+\. |\s)(.+)\n(?=- |\d+\. )", r"\1\n\n", text, flags=re.M)
     out = markdown.markdown(text, extensions=["tables", "sane_lists", "toc", "fenced_code"], tab_length=2)
@@ -72,6 +96,7 @@ def own_text(text):
 PROVINCES = ROOT / "base/land/provinces.csv"
 PEOPLE = ROOT / "base/first-day/places.csv"
 ROADS = ROOT / "base/first-day/roads.csv"
+PLACES = ROOT / "base/land/places.json"
 
 
 def city_lists():
@@ -85,6 +110,26 @@ def city_lists():
     return folder_of, people, roads
 
 
+def positions():
+    """The position of each place on the globe, as people write it: 81.8° W, 9.6° S."""
+    def degrees(value, plus, minus):
+        return f"{round(abs(value), 1):g}° {plus if value >= 0 else minus}"
+    return {p["n"]: f'{degrees(p["x"], "E", "W")}, {degrees(p["y"], "N", "S")}' for p in json.loads(PLACES.read_text(encoding="utf-8"))}
+
+
+def place_facts(name, position, people):
+    """The lines of a card that come from the base."""
+    return (f"<dt>Position</dt><dd>{position[name]}</dd>" if name in position else "") + (f"<dt>People</dt><dd>{int(people[name]):,}</dd>" if people.get(name, "").isdigit() else "")
+
+
+def place_card(name, text, position, people):
+    """The card of a place that is no city: a stronghold, a ruin or a mine."""
+    kind = re.search(r"^\*([^*\n]+)\*$", text, re.M)
+    return ('<aside class="card" aria-label="The place">'
+            + (f'<p class="kind">{html.escape(kind[1])}</p>' if kind else "")
+            + f"<dl>{place_facts(name, position, people)}</dl></aside>")
+
+
 def province_link(region, folder):
     """A province with a page of its own gets a link to it."""
     page = WIKI / "places" / region / "index.md"
@@ -93,7 +138,7 @@ def province_link(region, folder):
     return f'<a href="{web(link(page, folder))}">{html.escape(region.capitalize())}</a>'
 
 
-def city_parts(f, names, text, title, folder, lists, page_of):
+def city_parts(f, names, text, title, folder, lists, page_of, position):
     """The card at the top, the two boxes and the debug box of a city page."""
     folder_of, people, roads = lists
     name = title[f]
@@ -111,7 +156,7 @@ def city_parts(f, names, text, title, folder, lists, page_of):
             + (f"<dt>Also called</dt><dd>{html.escape(', '.join(other))}</dd>" if other else "")
             + f"<dt>Region</dt><dd>{html.escape(region.capitalize())}</dd>"
             + (f"<dt>Sub-region</dt><dd>{html.escape(sub.replace('-', ' ').capitalize())}</dd>" if sub else "")
-            + f"<dt>People</dt><dd>{html.escape(people.get(name, 'none'))}</dd>"
+            + place_facts(name, position, people)
             + (f"<dt>Tags</dt><dd>{html.escape(tags)}</dd>" if tags else "")
             + "<dt>Roads</dt><dd><ul>" + "".join(f"<li>{html.escape(road)} to {item(end)}</li>" for road, end in own) + "</ul></dd>"
             + "</dl></aside>")
@@ -131,6 +176,8 @@ def city_parts(f, names, text, title, folder, lists, page_of):
                        + "".join(f"<li>{html.escape(o)}</li>" for o in opens) + "</ul></div>")
     chapter = re.search(r"\[(Chapter \d+: [^\]]+)\]\([^)]*chapters/([\w-]+\.md)\)", text)
     refs = ["base/land/provinces.csv"]
+    if name in position:
+        refs.append("base/land/places.json")
     if name in people:
         refs.append("base/first-day/places.csv")
     if own:
@@ -153,7 +200,7 @@ def main():
     files = {link(p, WIKI): read(p) for p in [*sorted(WIKI.rglob("*.md")), *sorted((ROOT / "base/rules").glob("*.md"))]}
     title = {f: re.search(r"^# (.+)$", text, re.M)[1] for f, (_, text) in files.items()}
     chapters = [f for f in files if f.startswith("chapters/")]
-    lists = city_lists()
+    lists, position = city_lists(), positions()
     page_of = {title[f]: f for f in files if f.startswith("places/")}
 
     # Which pages mention a page?
@@ -178,8 +225,10 @@ def main():
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
         if f.startswith("places/"):
-            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of)
+            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of, position)
             body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
+        elif f.startswith("pages/") and names.get("kind") == "place" and title[f] in position:
+            body = body.replace("</h1>", "</h1>" + place_card(title[f], text, position, lists[1]), 1)
         if mentions[f]:
             body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
                 f'<a href="{web(link(WIKI / m, folder))}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"

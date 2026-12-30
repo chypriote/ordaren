@@ -11,4 +11,4 @@ aliases: ["Mescor"]
 
 *Guard house · guarding the road*
 
-Guard house, 67.9° W, 4.2° N. It stands near water, at the west edge of the crevices. The roads from [Falsariva](falsariva.md) and [Rocaud](rocaud.md) end here, and the rope path to [Salpian](salpian.md) begins. The knights guard the road. Caravans rest here.
+Guard house. It stands near water, at the west edge of the crevices. The roads from [Falsariva](falsariva.md) and [Rocaud](rocaud.md) end here, and the rope path to [Salpian](salpian.md) begins. The knights guard the road. Caravans rest here.

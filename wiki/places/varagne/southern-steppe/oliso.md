@@ -11,7 +11,7 @@ aliases: ["Oliso"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 33.7° S, 161.6° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 An olive tree stood beside the southern river (proposal).
 Its leaves were still, so the old phrase called it deaf (proposal).

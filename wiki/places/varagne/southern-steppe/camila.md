@@ -11,7 +11,7 @@ aliases: ["Camila"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 38.5° S, 111.9° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 Ilariona’s field lay beside a lake between the fold hills (proposal).
 The lake gave fish, and the valley gave a narrow field (proposal).

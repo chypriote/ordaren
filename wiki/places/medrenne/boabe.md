@@ -11,6 +11,6 @@ aliases: ["Boabe"]
 
 *Town · proposed history*
 
-Town, 27.5° N, 179.4° W. The first words were “buono abbeveratoio”, meaning “good trough” (proposal).
+Town. The first words were “buono abbeveratoio”, meaning “good trough” (proposal).
 
 Carriers could water animals at the river and refill their troughs before they crossed the cold land (proposal). A full trough made it possible to pause before the next river stretch (proposal).

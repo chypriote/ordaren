@@ -11,7 +11,7 @@ aliases: ["Bolag"]
 
 *Shore town · fishing and farming*
 
-Shore town, 165.4° W, 7.6° N. The great lake gives fish, and the soil is good. People fish, farm and trade.
+Shore town. The great lake gives fish, and the soil is good. People fish, farm and trade.
 
 ## Proposed history
 

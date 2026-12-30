@@ -11,7 +11,7 @@ aliases: ["Copas"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 33.1° S, 154.8° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 Pasquale’s hill stood above the southern river (proposal).
 The fields lay below it, close enough to reach the water (proposal).

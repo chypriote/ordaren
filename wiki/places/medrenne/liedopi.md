@@ -11,7 +11,7 @@ aliases: ["Liedopi"]
 
 *Town · proposed history*
 
-Town, 24.8° N, 169.7° W. The first words were “lieto pioppo”, meaning “glad poplar” (proposal).
+Town. The first words were “lieto pioppo”, meaning “glad poplar” (proposal).
 
 Poplars shelter the river bank from wind (proposal).
 The fields fit behind their line of trees, close to the water (proposal).

@@ -11,7 +11,7 @@ aliases: ["Viuclem"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 15.5° N, 142.2° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 Clementa’s farm stood beside a lake in the old shield (proposal).
 The thin rock gave little soil, so fishing joined the small field (proposal).

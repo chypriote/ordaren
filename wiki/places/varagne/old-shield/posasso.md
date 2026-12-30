@@ -11,7 +11,7 @@ aliases: ["Posasso"]
 
 *Shore town · fishing and farming*
 
-Shore town, 125.8° W, 9.7° N. Two rivers and a lake meet at the way into the old shield. People fish, farm and trade.
+Shore town. Two rivers and a lake meet at the way into the old shield. People fish, farm and trade.
 
 ## Proposed history
 

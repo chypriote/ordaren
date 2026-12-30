@@ -11,4 +11,4 @@ aliases: ["Selriv"]
 
 *Town · farming and trade*
 
-Town, 178.7° E, 15.7° N. A forest grows on steep, poor ground. People farm and trade.
+Town. A forest grows on steep, poor ground. People farm and trade.

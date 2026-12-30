@@ -11,4 +11,4 @@ aliases: ["Colsass"]
 
 *Guard house of Luctarond*
 
-Guard house of [Luctarond](luctarond.md), 71.1° E, 28.6° S. *Rest place.* It stands where the paved part of Orshon begins, at the east edge of the young lava, 260 km west of [Vannot](../places/neresol/volcano-side/vannot.md). The knights guard the road from here to Lacaten, and the caravans pay their toll in [Lacaten](lacaten.md). Caravans rest here and wait for the cool stones. Luctarond took over the road from the first watch. Name: from “Collo di sasso”, then Colsasso: neck of stone: the paved road over the lava. Key: `Dorand`.
+Guard house of [Luctarond](luctarond.md). *Rest place.* It stands where the paved part of Orshon begins, at the east edge of the young lava, 260 km west of [Vannot](../places/neresol/volcano-side/vannot.md). The knights guard the road from here to Lacaten, and the caravans pay their toll in [Lacaten](lacaten.md). Caravans rest here and wait for the cool stones. Luctarond took over the road from the first watch. Name: from “Collo di sasso”, then Colsasso: neck of stone: the paved road over the lava. Key: `Dorand`.

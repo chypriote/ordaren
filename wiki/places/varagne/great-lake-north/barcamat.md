@@ -11,7 +11,7 @@ aliases: ["Barcamat"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 12.2° N, 171.6° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 A ferry crossed the river here because the bends made the far bank hard to reach (proposal).
 The landing joined the fields on both sides without a bridge (proposal).

@@ -11,7 +11,7 @@ aliases: ["Mepersa"]
 
 *City · Fishing and farming · proposed history*
 
-City, 8.0° N, 155.4° W. It stands on the shore of a lake, with fish and water.
+City. It stands on the shore of a lake, with fish and water.
 
 Mud covered the first landing, so families worked from the firm lake shore (proposal).
 Fish and a little farmland gave them a reason to stay (proposal).
