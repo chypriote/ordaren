@@ -20,6 +20,6 @@ A village needs five things: water in all seasons, food or work, safety, neighbo
 - **Rift highland and tableland:** The rain runs away through the cracks in the rock.
 - **Crevices:** Hunters of the deep come up at night. Only miners stay.
 - **Old shield:** The soil is too thin for fields, and the small lakes freeze.
-- **Salt basin:** No sweet water, except the spring of [Gadolz](gadolz.md).
+- **Salt basin:** No sweet water, except the spring of [Gadolz](../places/neresol/far-range-foot/gadolz.md).
 - **Sand and badlands:** The sand covers the wells, and the soft ground slides away in the rain.
 - **Lava fields and volcanoes:** Young rock without soil and without rivers, bad air and earthquakes.

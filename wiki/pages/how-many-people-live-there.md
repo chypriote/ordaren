@@ -23,7 +23,7 @@ About 3.9 million people live on Ordaren, and three of four live in the farm val
 
 The 505 [new towns and cities](names-of-new-places.md) are in these numbers. They have 864,000 people: 357,000 in Varagne, 331,000 in Neresol, 149,000 in Tranelle and 28,000 in Medrenne.
 
-Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. The largest city is [Girest](girest.md), with about 12,850 people. [Solvano](solvano.md) has about 9,000.
+Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. The largest city is [Girest](../places/neresol/northern-valleys/girest.md), with about 12,850 people. [Solvano](../places/varagne/great-lake-north/solvano.md) has about 9,000.
 
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only fewer than two parts in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
 - **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the older cities and the caravans. The new towns and cities grow most of their food and [buy the rest](#why-a-town-buys-grain).

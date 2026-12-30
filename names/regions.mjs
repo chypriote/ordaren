@@ -43,7 +43,7 @@ function readTowns() {
   const towns = [];
   let region;
   for (const line of wiki('chapters/08-all-places.md').split('\n')) {
-    const [, indent, title, page] = line.match(/^( *)- \[(.+?)\]\(\.\.\/pages\/(.+?)\.md\)/) ?? [];
+    const [, indent, title, page] = line.match(/^( *)- \[(.+?)\]\(\.\.\/(?:pages|places\/[^)]*)\/(.+?)\.md\)/) ?? [];
     if (!title) continue;
     if (!indent) {
       region = title === 'Mirova' ? MIROVA_IS_IN : [...REGIONS, 'olmiri', 'sorenai'].find((name) => title.toLowerCase().includes(name));

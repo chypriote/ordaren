@@ -51,9 +51,9 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | --- | --- | --- | --- | --- |
 | 12 | From 3,600 years ago | Knight orders | [The watch becomes a toll](tolls-and-kings.md#the-watch-becomes-a-toll) | The beasts come less and less. Traders use the lines of watch, and the knights ask for money. |
 | 13 | 3,300 years ago | Knight orders | [Valmorast breaks in two](tolls-and-kings.md#valmorast-breaks-in-two) | The halves of the order of the Cindeval are [Severast](severast.md) and [Nagarast](nagarast.md). Each says that it is the true heir. |
-| 14 | 1,900 years ago | Varagne | [Estevar becomes the first king](tolls-and-kings.md#estevar-becomes-the-first-king) | [Solvano](solvano.md) makes the price of bread, and uses it to unite the west. The kingdom is Estevarre. |
+| 14 | 1,900 years ago | Varagne | [Estevar becomes the first king](tolls-and-kings.md#estevar-becomes-the-first-king) | [Solvano](../places/varagne/great-lake-north/solvano.md) makes the price of bread, and uses it to unite the west. The kingdom is Estevarre. |
 | 15 | 1,900 to 1,600 years ago | Neresol | [Neresol becomes independent](tolls-and-kings.md#neresol-becomes-independent) | No army can carry its food over the pass, and traders buy their grain behind the volcanoes. |
-| 16 | 1,880 years ago | Varagne | [Estevar moves his power east](tolls-and-kings.md#estevar-moves-his-power-east) | [Vauquet](vauquet.md) gets the palace, and [Campouvre](campouvre.md) gets the army. |
+| 16 | 1,880 years ago | Varagne | [Estevar moves his power east](tolls-and-kings.md#estevar-moves-his-power-east) | [Vauquet](../places/varagne/west-valleys-north/vauquet.md) gets the palace, and [Campouvre](../places/varagne/west-valleys-south/campouvre.md) gets the army. |
 | 17 | 1,700 to 1,600 years ago | Tranelle | [Tranelle gets its dukes](tolls-and-kings.md#tranelle-gets-its-dukes) | The knights leave to close the roads. The families who guard the villages keep the land. |
 | 18 | 1,600 years ago | Varagne | [The orders break Estevarre](tolls-and-kings.md#the-orders-break-estevarre) | All orders close their roads together. It is the only time that they ever acted together. |
 | 19 | 1,600 years ago | Knight orders | [Luctarond opens Ladrashon](tolls-and-kings.md#luctarond-opens-ladrashon) | The roads are open again, and heavy caravans need a lower way out of the crevices. |
@@ -77,7 +77,7 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 30 | 300 years ago | Knight orders | [The first dead sword](the-long-peace.md#the-first-dead-sword) | Belisond finds that the sword of its hero is dead, and tells it to the whole world. |
 | 31 | 300 years ago | Varagne | [The rush for white stones](the-long-peace.md#the-rush-for-white-stones) | For each white stone, hundreds of colored ones go to the fields of Varagne. Three orders become rich. |
 | 32 | 300 to 230 years ago | Sorenai | [The slave hunt becomes a trade](the-long-peace.md#the-slave-hunt-becomes-a-trade) | The orders want white stones, and the Sorenai see them best. |
-| 33 | 300 to 230 years ago | Knight orders | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) | The clans stop coming to [Porsenza](porsenza.md), because the slave hunters wait on the road. |
+| 33 | 300 to 230 years ago | Knight orders | [Nagarast loses its travellers](the-long-peace.md#nagarast-loses-its-travellers) | The clans stop coming to [Porsenza](../places/tranelle/mirova/porsenza.md), because the slave hunters wait on the road. |
 | 34 | 200 years ago | Sorenai | [The clans decide to hide](the-long-peace.md#the-clans-decide-to-hide) | From now on, the north sees only a few poor and frightened people. |
 | 35 | 170 years ago | Tranelle | [The closed Mere](the-long-peace.md#the-closed-mere) | The water and the coast fight for several years. Hunger kills more people than the fights. |
 
@@ -90,14 +90,14 @@ The name of an event leads to its full story. Ages are years of Ordaren, counted
 | 36 | 140 years ago | Sorenai | [A warlord takes the land of the Oruneshi](living-memory.md#a-warlord-takes-the-land-of-the-oruneshi) | A child of a lord, who gets no land at home, takes the lava field of the clan. |
 | 37 | 120 years ago | Neresol | [The great shaking](living-memory.md#the-great-shaking) | Lava covers the villages of Neresol. The cities get their elections. |
 | 38 | 170 to 100 years ago | Tranelle | [The reed cutters take weapons](living-memory.md#the-reed-cutters-take-weapons) | They guard the spice of [Mirova](mirova.md), and become the Scannari. |
-| 39 | 170 to 100 years ago | Medrenne | [Walls at the end of the crevices](living-memory.md#walls-at-the-end-of-the-crevices) | Traders in white stones build [Fincrev](fincrev.md), and later [Barlegne](barlegne.md). |
+| 39 | 170 to 100 years ago | Medrenne | [Walls at the end of the crevices](living-memory.md#walls-at-the-end-of-the-crevices) | Traders in white stones build [Fincrev](../places/medrenne/fincrev.md), and later [Barlegne](../places/medrenne/barlegne.md). |
 | 40 | 100 to 30 years ago | Varagne | [The soil of Varagne is tired](living-memory.md#the-soil-of-varagne-is-tired) | The fields give almost nothing without stones. |
 | 41 | 100 to 30 years ago | Varagne | [The coins become thin](living-memory.md#the-coins-become-thin) | Stones cost more, so people cut their Venross coins thinner. |
 | 42 | 100 to 30 years ago | Varagne | [The leagues break](living-memory.md#the-leagues-break) | Each time, one city makes its own deal with an order. |
 | 43 | 100 to 30 years ago | Tranelle | [The small wars become huge](living-memory.md#the-small-wars-become-huge) | Grain is expensive at the [Mere](the-mere.md), so the lords fight for fields. |
 | 44 | 100 to 30 years ago | Knight orders | [The caravans leave Vasolson](living-memory.md#the-caravans-leave-vasolson) | [Severast](severast.md) opens a shorter way to the same town. |
 | 45 | 100 to 30 years ago | Tranelle | [The Dolaqua leave Timpoz](living-memory.md#the-dolaqua-leave-timpoz) | Old families do not want to live with the slave hunters. |
-| 46 | The last 30 years | Tranelle | [The wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers) | [Narmay](narmay.md) and [Coflens](coflens.md) fight three wars, and soldiers without pay become the Senzasa. |
+| 46 | The last 30 years | Tranelle | [The wars for the two rivers](living-memory.md#the-wars-for-the-two-rivers) | [Narmay](../places/tranelle/mere-south-east/narmay.md) and [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md) fight three wars, and soldiers without pay become the Senzasa. |
 | 47 | The last 30 years | Sorenai | [The hunters go too far](living-memory.md#the-hunters-go-too-far) | They go deeper into the Dry Sea, and some do not come back. |
 | 48 | The last 30 years | Wizards and beasts | [The mines go too deep](living-memory.md#the-mines-go-too-deep) | More miners disappear, because the huge beasts are down there. |
 | 49 | The last 30 years | Knight orders | [The east asks questions](living-memory.md#the-east-asks-questions) | The knights at the volcanoes ask why their money goes to the west. |

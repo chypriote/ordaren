@@ -44,7 +44,7 @@ Two coats can have the same colors or the same pattern, most of all when the own
 | --- | --- | --- |
 | Broken bar ![Broken bar](../pictures/19-sources-files-and-pictures/heraldry/mark-broken-bar.png) | An old city of [Estevarre](ruins-of-estevarre.md), in [Varagne](varagne-the-cities.md) | `Along the whole top edge, a sand bar with a broken gap in the middle.` |
 | Corner square ![Corner square](../pictures/19-sources-files-and-pictures/heraldry/mark-corner-square.png) | A town of the coast. It has the color of its protector | `In the top left corner, one plain [color] square, a quarter of the width.` |
-| Two coats side by side | A family after a wedding with another noble family. Cities and towns seldom have it. [Campouvre](campouvre.md) has it because a king built the city larger | `The shield is divided down the middle. Left half: [the first coat]. Right half: [the second coat].` |
+| Two coats side by side | A family after a wedding with another noble family. Cities and towns seldom have it. [Campouvre](../places/varagne/west-valleys-south/campouvre.md) has it because a king built the city larger | `The shield is divided down the middle. Left half: [the first coat]. Right half: [the second coat].` |
 | Border ![Border](../pictures/19-sources-files-and-pictures/heraldry/mark-border.png) | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 

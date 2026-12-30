@@ -11,28 +11,28 @@ aliases: ["Medrenne"]
 
 ## In this part
 
-- [Fierpel](fierpel.md): Market town
-- [Barlegne](barlegne.md): Fortified trading outpost where two rivers meet
-- [Fincrev](fincrev.md): Fortified trading outpost at the west end of the crevices
-- [Selriv](selriv.md): Town
-- [Bavaca](bavaca.md): Town (proposal)
-- [Bianon](bianon.md): Town (proposal)
-- [Boabe](boabe.md): Town (proposal)
-- [Bobue](bobue.md): Town (proposal)
-- [Calod](calod.md): Town (proposal)
-- [Coaverto](coaverto.md): Town (proposal)
-- [Faulti](faulti.md): Town (proposal)
-- [Graspol](graspol.md): Town (proposal)
-- [Gratra](gratra.md): Town (proposal)
-- [Lidomol](lidomol.md): Town (proposal)
-- [Liedopi](liedopi.md): Town (proposal)
-- [Meprimo](meprimo.md): Town (proposal)
-- [Pobran](pobran.md): Town (proposal)
-- [Sanmolo](sanmolo.md): Town (proposal)
-- [Sofal](sofal.md): Town (proposal)
-- [Spigabi](spigabi.md): Town (proposal)
-- [Toama](toama.md): Town (proposal)
-- [Toizador](toizador.md): Town (proposal)
-- [Vilav](vilav.md): Town (proposal)
-- [Vitoma](vitoma.md): Town (proposal)
-- [Zollari](zollari.md): Town (proposal)
+- [Fierpel](../places/medrenne/fierpel.md): Market town
+- [Barlegne](../places/medrenne/barlegne.md): Fortified trading outpost where two rivers meet
+- [Fincrev](../places/medrenne/fincrev.md): Fortified trading outpost at the west end of the crevices
+- [Selriv](../places/medrenne/selriv.md): Town
+- [Bavaca](../places/medrenne/bavaca.md): Town (proposal)
+- [Bianon](../places/medrenne/bianon.md): Town (proposal)
+- [Boabe](../places/medrenne/boabe.md): Town (proposal)
+- [Bobue](../places/medrenne/bobue.md): Town (proposal)
+- [Calod](../places/medrenne/calod.md): Town (proposal)
+- [Coaverto](../places/medrenne/coaverto.md): Town (proposal)
+- [Faulti](../places/medrenne/faulti.md): Town (proposal)
+- [Graspol](../places/medrenne/graspol.md): Town (proposal)
+- [Gratra](../places/medrenne/gratra.md): Town (proposal)
+- [Lidomol](../places/medrenne/lidomol.md): Town (proposal)
+- [Liedopi](../places/medrenne/liedopi.md): Town (proposal)
+- [Meprimo](../places/medrenne/meprimo.md): Town (proposal)
+- [Pobran](../places/medrenne/pobran.md): Town (proposal)
+- [Sanmolo](../places/medrenne/sanmolo.md): Town (proposal)
+- [Sofal](../places/medrenne/sofal.md): Town (proposal)
+- [Spigabi](../places/medrenne/spigabi.md): Town (proposal)
+- [Toama](../places/medrenne/toama.md): Town (proposal)
+- [Toizador](../places/medrenne/toizador.md): Town (proposal)
+- [Vilav](../places/medrenne/vilav.md): Town (proposal)
+- [Vitoma](../places/medrenne/vitoma.md): Town (proposal)
+- [Zollari](../places/medrenne/zollari.md): Town (proposal)

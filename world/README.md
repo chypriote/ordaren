@@ -6,7 +6,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 
 | File | What it holds |
 | --- | --- |
-| [Scripts](scripts/) | One folder for each subject, with its rules, its scripts and their tests |
+| [Scripts](scripts) | One folder for each subject, with its rules, its scripts and their tests |
 | [Kinds of events](events.md) | The 117 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
 | [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
@@ -154,9 +154,9 @@ The part of the scripts that takes the most time is written in Rust and compiled
 
 | Source | Compiled file | What it does |
 | --- | --- | --- |
-| [rust/duel/](rust/duel/) | `scripts/war/duel.wasm` | The dueling rules, the tables that say how often a fighter takes each move, and the exchanges of a duel |
-| [rust/people/](rust/people/) | `scripts/people/people.wasm` | A year of the people: births, marriages, deaths, love and revenge, the secrets of a court, and who follows on a seat |
-| [rust/food/](rust/food/) | `scripts/food/food.wasm` | The harvest, mines and village rules: the soil, the grain, the stones and the reserve |
+| [rust/duel/](rust/duel) | `scripts/war/duel.wasm` | The dueling rules, the tables that say how often a fighter takes each move, and the exchanges of a duel |
+| [rust/people/](rust/people) | `scripts/people/people.wasm` | A year of the people: births, marriages, deaths, love and revenge, the secrets of a court, and who follows on a seat |
+| [rust/food/](rust/food) | `scripts/food/food.wasm` | The harvest, mines and village rules: the soil, the grain, the stones and the reserve |
 
 [rust/shared/chance.rs](rust/shared/chance.rs) does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels and the same history to the last bit, so do not change the order of a sum or a product.
 

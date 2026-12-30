@@ -36,4 +36,4 @@ How much grain each town has with its villages, who buys and sells it, and what 
 
 ## The Mere
 
-- **food 24. The fishing families close the Mere.** Only when they are friends with each other and hate the lords of the coast, so it is very rare. No grain and no wood come to the water, and the farmers of the coast harvest less. After some years, both sides meet at [Selmarc](../../../wiki/pages/selmarc.md), and most of the hate goes.
+- **food 24. The fishing families close the Mere.** Only when they are friends with each other and hate the lords of the coast, so it is very rare. No grain and no wood come to the water, and the farmers of the coast harvest less. After some years, both sides meet at [Selmarc](../../../wiki/places/tranelle/mere-west/selmarc.md), and most of the hate goes.

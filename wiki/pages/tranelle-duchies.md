@@ -12,7 +12,7 @@ aliases: ["Tranelle: duchies"]
 ## In this part
 
 - [Ferrun](ferrun.md): Duchy at the west rim
-- [Foscar](foscar.md): Duchy in the burnt woodland
+- [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md): Duchy in the burnt woodland
 - [Rialta](rialta.md): Mining town at the west rim
-- [Coflens](coflens.md): Duchy on the river Lorn
-- [Narmay](narmay.md): Duchy at the river Vell
+- [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md): Duchy on the river Lorn
+- [Narmay](../places/tranelle/mere-south-east/narmay.md): Duchy at the river Vell

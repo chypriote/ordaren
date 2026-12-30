@@ -13,7 +13,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 WIKI = ROOT / "wiki"
-PAGES = ("pages/", "../base/")
+PAGES = ("pages/", "places/", "../base/")
 
 # Address on the website -> folder in the repository.
 COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling"}
