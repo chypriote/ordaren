@@ -301,7 +301,9 @@ function newSword(food, luck, tell) {
     tell({ what: 'the oldest tree dies', land: 'Umbraprim' });
   }
   if (!magic.wood) {
-    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(push(food, 'the tree') * (id === LIORAME ? HER_LOVE : TALKS * 3.2 * less(loyalty, 5, 3))));
+    // An apprentice who keeps a secret feels the quiet years only half as much as a leader who wants a sword.
+    const talks = (1 + push(food, 'the tree')) / 2;
+    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(talks * (id === LIORAME ? HER_LOVE : TALKS * 3.2 * less(loyalty, 5, 3))));
     if (!one) return;
     const order = luck.pick(richest(food), ({ coins, white }) => (10000 + coins) * more(white, 100, 8));
     if (!order || !luck.happens(more(order.white, 100, 8))) return;
