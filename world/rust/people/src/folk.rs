@@ -157,7 +157,8 @@ pub mod field {
     pub const WIDOWED: u32 = 11;
     pub const DUELS: u32 = 12;
     pub const FROM: u32 = 13;
-    pub const FIRST_STAT: u32 = 14;
+    pub const ORDER: u32 = 14;
+    pub const FIRST_STAT: u32 = 15;
 }
 
 pub struct Person {
@@ -183,6 +184,7 @@ pub struct Person {
     pub fled: f64,
     pub duels: f64,
     pub widowed: bool,
+    pub hero: bool,
     pub teacher: Taught,
     pub from: Option<From>,
     pub promised: Option<Promised>,
@@ -216,7 +218,7 @@ impl Person {
         let born = read.number();
         let [people, faith, home, group, spouse, sword, order, is, job] = std::array::from_fn(|_| read.word());
         let stats = std::array::from_fn(|_| read.number());
-        let [training, dead, fled, widowed, duels] = std::array::from_fn(|_| read.number());
+        let [training, dead, fled, widowed, duels, hero] = std::array::from_fn(|_| read.number());
         let teacher = match read.count() {
             0 => Taught::Unset,
             1 => Taught::Nobody,
@@ -236,7 +238,7 @@ impl Person {
         let friends = read.words();
         Person {
             id, name, family, woman, born, people, faith, home, group, spouse, sword, order, is, job, stats, training, dead, fled, duels,
-            widowed: widowed != 0.0, teacher, from, promised, parents, children, life, grudges, friends,
+            widowed: widowed != 0.0, hero: hero != 0.0, teacher, from, promised, parents, children, life, grudges, friends,
         }
     }
 }

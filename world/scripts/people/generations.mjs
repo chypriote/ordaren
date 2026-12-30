@@ -31,12 +31,15 @@ const WITH_A_FAMILY = 0.45;
 const FAR_FOR_A_WEDDING = 3000, YEARS_BETWEEN = 13, TOO_OLD = 48, ENEMIES = 3.5;
 const BIRTH = 0.26, DIES_AT_BIRTH = 0.012;
 const WEAK = 42, OLD = 60;
+// A hero dies from age and sickness so much less than others, and takes a free living sword so often, up to this age.
+// Rules: heroes 3, heroes 4.
+export const HERO_DANGER = 0.3, HERO_SWORD = 0.5, HERO_SWORD_UNTIL = 35;
 
 tune('generations', {
   // Rust reads the danger of each age in whole years.
   numbers: () => [
     ...Array.from({ length: 201 }, (_, years) => danger(years)), FIRST_MARRIAGE, LAST_CHILD, KEEPS_A_PROMISE.love, KEEPS_A_PROMISE.deal, KEEPS_A_PROMISE.peace, MARRIES, MARRIES_AGAIN,
-    WITH_A_FAMILY, FAR_FOR_A_WEDDING, YEARS_BETWEEN, TOO_OLD, ENEMIES, BIRTH, DIES_AT_BIRTH, WEAK, OLD,
+    WITH_A_FAMILY, FAR_FOR_A_WEDDING, YEARS_BETWEEN, TOO_OLD, ENEMIES, BIRTH, DIES_AT_BIRTH, WEAK, OLD, HERO_DANGER, HERO_SWORD, HERO_SWORD_UNTIL,
   ],
 });
 

@@ -30,7 +30,7 @@ group!(Court {
     together young go fights_well farthest_news breaks near_the_new_land
 });
 group!(Generations {
-    first_marriage last_child keeps_love keeps_deal keeps_peace marries marries_again with_a_family far_for_a_wedding years_between too_old enemies birth dies_at_birth weak old
+    first_marriage last_child keeps_love keeps_deal keeps_peace marries marries_again with_a_family far_for_a_wedding years_between too_old enemies birth dies_at_birth weak old hero_danger hero_sword hero_sword_until
 });
 
 #[derive(Clone, Copy)]

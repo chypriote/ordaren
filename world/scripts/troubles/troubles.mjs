@@ -1,8 +1,10 @@
 // The dangers in one place that stay until somebody ends them, and the bands that go against them.
 import { rules } from '../shared/lists.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
-import { more } from '../shared/scales.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { seatOfOrder } from '../orders/splits.mjs';
+import { fullName, isAdult, seatsOf } from '../people/people.mjs';
+import { dies, seatOfTown } from '../people/seats.mjs';
 
 export const KINDS = rules('troubles').map((row) => ({ ...row, where: new RegExp(row.where), ...Object.fromEntries(['per_century', 'dead', 'grain', 'obeys', 'grows', 'locals', 'alone'].map((what) => [what, +row[what]])) }));
 
@@ -45,8 +47,39 @@ function harms(land, kind, { size }) {
 const LARGE = 3, NEARLY_ALONE = 5;
 const BAND_COMES = 0.12, KNOWN_AFTER = 2, ANSWERS = 3, FAR_FOR_A_BAND = 1500, EVEN = 2.5, KEEPS_TOGETHER = 20;
 
+// A hero goes to a danger, seldom to a far one, so often in a year for each step of its size, and counts for so many in a fight.
+const HERO_GOES = 0.3, WAY_OF_A_HERO = 3000, TOO_OLD = 50, HERO_WORTH = 3, DIES_LOST = 0.35, DIES_WON = 0.05;
+// Which ambition makes a hero take the rule of a town that the hero freed.
+const RULES = [7.5, 5];
+
 // The crevices are no one place, so the way goes to Nocant in them.
 const onRoad = (name) => (name === 'the crevices' ? 'Nocant' : name);
+// Rulers stay at home.
+const ready = (folk, one, place) => isAdult(folk, one) && !one.fled && folk.year - one.born <= TOO_OLD && !seatsOf(folk, one.id).length && PLACE[one.home] && way(one.home, onRoad(place));
+
+// A hero hears of a danger, more often when it is large. The hero takes the own band, joins a near one, or gathers a new one.
+// Rule: heroes 5.
+function heroComes(food, trouble, luck) {
+  if (!food.heroes) return null;
+  const { folk, troubles } = food;
+  const hero = Object.values(folk.all).find((one) => one.hero && ready(folk, one, trouble.place) && luck.happens(HERO_GOES * trouble.size * less(way(one.home, onRoad(trouble.place)).km, WAY_OF_A_HERO, 4)));
+  if (!hero) return null;
+  const own = troubles.bands.find((band) => band.hero === hero.id) ?? troubles.bands.find((band) => !band.hero && way(onRoad(band.from), hero.home)?.km < FAR_FOR_A_BAND);
+  return Object.assign(own ?? { from: hero.home, people: Math.round(luck.near(3, 6)), wins: 0, since: food.year }, { hero: hero.id });
+}
+
+// A town without a rightful ruler, or a hero who won twice: an ambitious hero takes the rule.
+// Rule: heroes 6.
+function takesSeat(food, trouble, hero, luck, tell) {
+  const { folk } = food;
+  const seat = seatOfTown(folk, trouble.place);
+  if (!seat || seatsOf(folk, hero.id).length || !luck.happens(more(hero.ambition, ...RULES))) return;
+  const before = folk.all[seat.holder];
+  Object.assign(seat, { holder: hero.id, since: folk.year, weak: 0 });
+  for (const what of ['regent', 'behind', 'with']) delete seat[what];
+  tell({ what: 'a hero takes a seat', land: trouble.place, who: hero.id, name: fullName(hero), before: fullName(before) });
+}
+
 // A band that is near goes to the next trouble. Or new people meet at it.
 // Rule: troubles 5.
 function comes(food, trouble, luck) {
@@ -60,14 +93,22 @@ function comes(food, trouble, luck) {
 // Rules: troubles 5, troubles 6.
 function fights(food, trouble, band, luck, tell) {
   const { bands } = food.troubles;
-  const won = luck.happens(more(band.people / trouble.size, EVEN, 2));
+  let hero = band.hero && food.folk.all[band.hero];
+  if (!hero || !ready(food.folk, hero, trouble.place)) hero = null;
+  const won = luck.happens(more((band.people + (hero ? HERO_WORTH : 0)) / trouble.size, EVEN, 2));
+  const fell = Boolean(hero) && luck.at('hero').happens(won ? DIES_WON : DIES_LOST);
+  if (fell) {
+    dies(food.folk, hero, 'a battle');
+    delete band.hero;
+  }
   const fallen = Math.min(band.people, Math.round(luck.near(0, won ? 1.4 : band.people)));
   band.people -= fallen;
   if (won) { band.wins++; band.since = food.year; } else trouble.size++;
   const at = bands.indexOf(band);
   if (at >= 0 && (band.people < 2 || band.wins > 1)) bands.splice(at, 1);
   else if (at < 0 && band.people >= 2 && won) bands.push(band);
-  tell({ what: won ? 'a band ends a trouble' : 'a band fails', land: trouble.place, kind: trouble.kind, from: band.from, people: band.people, fallen });
+  tell({ what: won ? 'a band ends a trouble' : 'a band fails', land: trouble.place, kind: trouble.kind, from: band.from, people: band.people, fallen, ...(hero && { who: hero.id, name: fullName(hero), fell }) });
+  if (won && hero && !fell && (trouble.kind === 'usurper' || band.wins > 1)) takesSeat(food, trouble, hero, luck.at('seat'), tell);
   if (won && band.wins > 1 && band.people >= 2) tell({ what: 'a band settles', land: trouble.place, from: band.from, as: luck.happens(0.5) ? 'a company' : 'a noble family' });
   return won;
 }
@@ -83,6 +124,9 @@ export function troublesYear(food, events, luck, tell) {
     const own = luck.at(year, trouble.kind, trouble.place, trouble.since);
     trouble.dead = (trouble.dead ?? 0) + harms(land, kind, trouble);
     const end = (how) => tell({ what: 'a trouble ends', land: land.name, kind: trouble.kind, how, dead: trouble.dead });
+    // A hero who hears of it comes before the town helps itself.
+    const led = heroComes(food, trouble, own.at('hero'));
+    if (led) return !fights(food, trouble, led, own.at('fight'), tell);
     if (own.happens(kind.locals / trouble.size ** 2)) { end('locals'); return false; }
     if (own.happens(kind.alone * more(year - trouble.since, NEARLY_ALONE, 3))) { end('alone'); return false; }
     const band = comes(food, trouble, own.at('band'));
@@ -117,7 +161,10 @@ export const TROUBLES_TOLD = {
   'a trouble starts': ({ land, kind }) => `${capital(TEXT[kind][0](land))}.`,
   'a trouble grows': ({ land, kind }) => `Nobody stops ${NAME(kind)} of ${land}, and it grows stronger.`,
   'a trouble ends': ({ land, kind, how }) => `${capital(TEXT[kind][how === 'locals' ? 1 : 2])}. ${capital(land)} is free of this trouble.`,
-  'a band ends a trouble': ({ land, kind, from, fallen }) => `A band from ${from} goes against ${NAME(kind)} of ${land}, and ends it.${fallen ? ' Not all of the band come back.' : ''}`,
-  'a band fails': ({ land, kind, from, people }) => `A band from ${from} goes against ${NAME(kind)} of ${land}, and fails. ${people < 2 ? 'Nearly nobody comes back.' : 'The rest of the band flee.'}`,
+  'a band ends a trouble': ({ land, kind, from, fallen, name, fell }) => (name
+    ? `${name} goes with a band from ${from} against ${NAME(kind)} of ${land}, and ends it.${fell ? ` ${name} dies there.` : ''}`
+    : `A band from ${from} goes against ${NAME(kind)} of ${land}, and ends it.${fallen ? ' Not all of the band come back.' : ''}`),
+  'a band fails': ({ land, kind, from, people, name, fell }) => `${name ? `${name} goes with a band from ${from}` : `A band from ${from} goes`} against ${NAME(kind)} of ${land}, and fails. ${fell ? `${name} dies there.` : people < 2 ? 'Nearly nobody comes back.' : 'The rest of the band flee.'}`,
+  'a hero takes a seat': ({ land, name, before }) => `${land} gives the rule to ${name}, who freed it. ${before} must step down.`,
   'a band settles': ({ from, as }) => `The band from ${from} won twice. It stays together as ${as}.`,
 };

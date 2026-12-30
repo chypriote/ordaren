@@ -48,6 +48,7 @@ import { asleep, cityRulers, touched, wakes } from '../people/rulers.mjs';
 import { townLands } from './towns.mjs';
 import { numbered } from '../shared/causes.mjs';
 import { firstTroubles, troublesYear } from '../troubles/troubles.mjs';
+import { heroesYear } from '../heroes/heroes.mjs';
 import { presetYear } from '../century/presets.mjs';
 
 const FIRST_YEAR = 1041;
@@ -188,6 +189,7 @@ export function harvest(before, seed, wars = before.wars) {
       if (event.what === 'a marriage' && event.peace) feel(food, event.land, event.other, -event.peace);
       felt(event);
     }
+    heroesYear(food, own('heroes'), tell);
     findRulers();
     ordersYear(food, own('orders'), tellFolk, events);
     secretsYear(food, own('secrets'), tellFolk);

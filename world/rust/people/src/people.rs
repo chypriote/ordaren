@@ -72,6 +72,10 @@ impl Folk {
         self.all[i].is = is;
         js::set_word(i, field::IS, is);
     }
+    pub fn set_order(&mut self, i: usize, order: Word) {
+        self.all[i].order = order;
+        js::set_word(i, field::ORDER, order);
+    }
     pub fn set_fled(&mut self, i: usize, year: f64) {
         self.all[i].fled = year;
         js::set(i, field::FLED, year);
@@ -156,7 +160,7 @@ impl Folk {
             id, name, family, woman: i32::from(woman), born: self.year - new.years, people, faith, home, group, spouse: NULL,
             sword: if new.sword == NO_FIELD { EMPTY } else { new.sword },
             order: kept(new.order), is: kept(new.is), job: kept(new.job), stats,
-            training: f64::NAN, dead: f64::NAN, fled: new.fled, duels: f64::NAN, widowed: false, teacher: Taught::Unset, from: None, promised: None,
+            training: f64::NAN, dead: f64::NAN, fled: new.fled, duels: f64::NAN, widowed: false, hero: false, teacher: Taught::Unset, from: None, promised: None,
             parents, children: Vec::new(), life: Vec::new(), grudges: Vec::new(), friends: Vec::new(),
         };
         // The new one is not in folk.all yet, so it does not teach itself.
