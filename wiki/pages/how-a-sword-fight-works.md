@@ -11,7 +11,7 @@ aliases: ["How a sword fight works", "Moves of the five schools"]
 
 Each of the [five schools](the-five-schools.md) has one stance and three moves: a quick blow, a strong blow and a parry. The page of each school describes them.
 
-This page tells why a duel works as it does. What happens in each case, with all numbers, is only on the page [Dueling rules](rules-of-an-exchange.md).
+This page tells why a duel works as it does. What happens in each case, with all numbers, is only on the page [Dueling rules](../../base/rules/rules-of-an-exchange.md).
 
 - **The circle is in the body:** Each strong blow ends in the stance of the next school. The arc of wood falls forward into the low stance of fire. The cut of fire stamps down into the wide stance of earth.
 - **Each strong blow breaks one stance:** the stance of the school that it beats. The reason is in the body, so it also works without magic.
@@ -89,7 +89,7 @@ The dances keep the steps, and the priests forgot what the steps are for. Knight
 - **A good teacher makes it faster.** It depends on how well the teacher fights, how clever both are, and how much the pupil wants it or how loyal the teacher is. A teacher helps less when the pupil is nearly as good.
 - **Every land has teachers.** Lands without an order have fighters and [schools](the-schools.md) too, and their old fighters teach the young ones. They teach less well than a sword bearer of an order, because they are not used to fighting with a living sword or against one.
 - **Without training,** a fighter loses a part of the skill, but never all of it.
-- **What it changes in a duel** is in the [dueling rules](rules-of-an-exchange.md).
+- **What it changes in a duel** is in the [dueling rules](../../base/rules/rules-of-an-exchange.md).
 
 ## How a duelist breaks the dance
 

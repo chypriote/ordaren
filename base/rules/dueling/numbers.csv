@@ -1,0 +1,50 @@
+name,number,what_it_is
+force,10,The force of each fighter at the start
+light,1,The force that a light wound or tired arms take
+heavy,2,The force that a heavy wound takes
+surgeCosts,2,The momentum that a surge for attack costs
+defenseCosts,1,The momentum that a surge for defense costs
+cleanStepCosts,2,The momentum that a clean step costs
+mostMomentum,10,The most momentum that a living sword holds
+bothQuick,0.012,Chance to wound when two quick blows meet
+answer,0.048,"Chance to wound with the answer of a parry, or with a quick blow that stops a strong one"
+bothStrong,0.036,Chance to wound when two strong blows meet
+breaksStance,0.24,Chance to wound with a strong blow that breaks a stance
+failed,0.12,Chance to wound a fighter whose move fails
+fromTheBetterStance,0.5,"Factor for a strong blow against a strong blow, when the fighter who is hit stands in the better stance"
+surgeParry,0.65,"Chance to wound with a surge that goes through a parry, or meets a move that fails"
+surgeStrong,0.2,Chance to wound with a surge that meets a strong blow or a surge
+surgeBreaks,0.45,Chance to wound with a surge that breaks a stance
+surgeAnswer,0.2,Chance to wound with the answer of a surge for defense
+breaksOut,0.4,Chance that a surge still breaks out when a quick blow hits first
+cleanStepQuick,0.02,Chance that a quick blow wounds a fighter who makes a clean step
+cleanStepStrong,0.04,The same for a strong blow
+cleanStepSurge,0.25,The same for a surge for attack
+otherStepQuick,0.07,Chance that a quick blow wounds a fighter who makes another step
+otherStepStrong,0.09,The same for a strong blow
+otherStepSurge,0.6,The same for a surge for attack
+ownStance,1.25,Factor for a surge in the stance of the own sword
+lessArmor,1.5,Factor for a wound through the armor of a court knight
+turnsUntrained,0.85,"Factor for a wound of a fighter with training 0. It is turnsUntrained × turnsTrained^(training ÷ 100)"
+turnsTrained,0.4,The part of this factor that is left at training 100
+deep,0.05,Chance that a heavy wound takes all force
+failsUntrained,0.4,"Chance that a move fails with training 0. It is failsUntrained × (1 ÷ failsLess)^(training ÷ 100)"
+failsLess,40,So many times less often a move fails at training 100
+heavySword,0.5,"How much more often a move with a normal sword fails, with training 0. At training 100, it is no more"
+tiredBodyBelow,5,"Below this force, a move fails more often"
+tiredBody,0.02,This much more often for each force below it
+reads,0.03,Chance to see a sign: reads × cleverness × (readsUntrained + training ÷ 100)
+readsUntrained,0.5,See reads
+tiredByAParry,0.5,"Chance that a strong blow tires the arms behind a parry, when both fighters are equally strong"
+surgeTiresBelow,15,Chance that an own surge tires the arms: (surgeTiresBelow − strength) ÷ surgeTiresPart
+surgeTiresPart,150,See surgeTiresBelow
+tooLong,10,"After so many exchanges in one style, a living sword begins to tire its bearer"
+tiredByStaying,0.1,Chance that it does so in an exchange
+breaks,0.04,Chance that a normal sword breaks
+fightsOnWithout,0.2,Chance to go on with a broken sword
+brokenKeeps,2,A fighter with a broken sword goes on with the force divided by this
+stops,0.01,Chance that a wounded fighter gives up: stops × lost force × (stopsCourage − courage) ÷ stopsPart
+stopsCourage,16,See stops
+stopsPart,4,See stops
+dies,0.8,Chance that the last heavy wound kills
+seconds,1.75,The seconds of one exchange

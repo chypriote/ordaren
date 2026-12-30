@@ -1,4 +1,4 @@
-//! The dueling rules of wiki/pages/rules-of-an-exchange.md, one function for each.
+//! The dueling rules of base/rules/rules-of-an-exchange.md, one function for each.
 
 use crate::setup::Setup;
 

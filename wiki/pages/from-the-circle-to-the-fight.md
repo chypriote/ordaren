@@ -9,7 +9,7 @@ aliases: ["From the circle to the fight"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-Magic lives while it moves. When it stops for too long, it fades, or it breaks out. All rules of the schools come from this. The rules themselves, with their numbers, are on the page [Dueling rules](rules-of-an-exchange.md).
+Magic lives while it moves. When it stops for too long, it fades, or it breaks out. All rules of the schools come from this. The rules themselves, with their numbers, are on the page [Dueling rules](../../base/rules/rules-of-an-exchange.md).
 
 - **Forward: momentum:** A fighter who goes from style to style in the order of the circle moves with the road of the magic. The [strong blow](how-a-sword-fight-works.md) of each school does this: it ends in the next style, and the sword collects momentum. A step without a blow collects nothing. A parry that answers also gives momentum, because it takes the force of the enemy.
 - **Backward: clumsy:** From fire back to wood, for example, the fighter moves against the road. The body resists, momentum is lost, and the enemy gets an opening.

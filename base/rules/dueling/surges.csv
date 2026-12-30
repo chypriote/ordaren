@@ -1,0 +1,16 @@
+you,the_enemy,what_happens,you_do,the_enemy_does,you_are_wounded,the_enemy_is_wounded
+Surge for attack,Parry,"You go through, against each stance","Move on, -1","Stay, -1",–,65 heavy
+Surge for attack,Quick blow,"It hits first and stops you. In 40 of 100 cases, the surge still breaks out. The number for the wound counts both chances","Stay, -2","Stay, 0",4.8 light,26 heavy
+Surge for attack,Quick blow that you beat,You break the stance. It can still touch,"Move on, -1","Stay, -1",1.2 light,45 heavy
+Surge for attack,Strong blow,Both blows go through,"Move on, -1","Move on, +1",3.6 heavy,20 heavy
+Surge for attack,Strong blow that you beat,You break the stance. It can still touch,"Move on, -1","Stay, -1",1.8 heavy,45 heavy
+Surge for attack,Strong blow that beats you,It breaks your stance. The surge can still touch,"Stay, -2","Move on, +1",24 heavy,10 heavy
+Surge for attack,Surge for attack,Both surges go through,"Move on, -1","Move on, -1",20 heavy,20 heavy
+Surge for attack,Surge for attack that you beat,You break the stance. It can still touch,"Move on, -1","Stay, -3",10 heavy,45 heavy
+Surge for attack,Surge for defense,It stops you and answers,"Stay, -2","Stay, -1",20 heavy,–
+Surge for attack,Surge for defense that you feed,It stops you and answers,"Stay, -2","Stay, 0",20 heavy,–
+Surge for attack,Surge for defense that you beat,You go through and break the stance,"Move on, -1","Stay, -2",–,45 heavy
+Surge for attack,Move that fails,You hit,"Move on, -1","Stay, -1",–,65 heavy
+Surge for defense,Quick blow,You stop it and answer,"Stay, 0","Stay, 0",–,4.8 light
+Surge for defense,Strong blow,"You stop it, also when it beats you","Stay, -1","Stay, 0",–,–
+Surge for defense,Strong blow that feeds you,You stop it,"Stay, 0","Stay, 0",–,–
