@@ -65,6 +65,10 @@ The first attack against the first defense:
 - **The swords:** The blades cross for a moment. The part near the guard of the parrying sword catches the front half of the other one, and carries its point past the body. Then the attacker steps back.
 - **Only the magic reaches the enemy.** The swords stay away from the armor, also when the attack goes through.
 
+## The animations of each school (proposal)
+
+The animations of the five schools are proposals. Nico has not accepted them yet. Each school has five attacks and five defenses, and each one grows from small to large. The full table of the 50 animations is on [Surge animation table](surge-animation-table.md). The open question is on [Open points](open-points.md). The code that draws them is in [world/models/surges](../../world/models/surges/).
+
 ## Wood
 
 - **The sign before:** Buds open along the blade.

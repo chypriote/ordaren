@@ -12,6 +12,8 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 - **[Map of the whole world](pages/size-of-the-lands-on-the-globe.md)**, and [all roads with their names](pages/the-roads.md).
 - **[The whole chain](pages/the-whole-chain.md):** the cause behind everything, from today back to the first wizards.
 
+- **[Research](pages/research.md):** islands and other notes that are not world facts yet.
+
 ## Chapters
 
 1. [How to use this wiki](chapters/01-how-to-use-this-file.md)

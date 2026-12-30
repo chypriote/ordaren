@@ -17,6 +17,7 @@ aliases: ["Open points"]
 
 **Animations to make later**
 - The list is on the page [Meetings of surges to make later](meetings-of-surges-to-make-later.md).
+- (open) Which of the 50 surge animations stay, and which must change? The list is on [What a surge looks like](what-a-surge-looks-like.md). Nico has not decided this yet.
 
 **Pages and format**
 - The parchment map waits: Nico still reviews the full map (2026-12-26).
