@@ -6,7 +6,8 @@
 
 The wiki stays plain Markdown. This script only makes web pages from it.
 """
-import csv, html, json, os, re, shutil
+import csv, html, io, json, os, re, shutil
+from urllib.parse import parse_qs
 from pathlib import Path
 import markdown
 
@@ -39,16 +40,39 @@ def link(path, folder):
 
 def table(link, folder):
     """A list of the base as a table, in place of a link to it that stands alone on its line."""
-    with open(folder / link[1], encoding="utf-8", newline="") as f:
-        head, *rows = csv.reader(f)
+    file, _, asked = link[1].partition("?")
+    text = (folder / file).read_text(encoding="utf-8")
+    head, *rows = road_rows(json.loads(text)) if file.endswith("/roads.json") else csv.reader(io.StringIO(text))
+    head, rows = part(head, rows, parse_qs(asked))
     row = lambda cells, tag: "<tr>" + "".join(f"<{tag}>{html.escape(cell)}</{tag}>" for cell in cells) + "</tr>"
     names = [name[:1].upper() + name[1:].replace("_", " ") for name in head]
     return (f'<table><thead>{row(names, "th")}</thead><tbody>{"".join(row(cells, "td") for cells in rows)}</tbody></table>\n\n'
-            f'<p><a href="{link[1]}">This list as a file</a></p>')
+            f'<p><a href="{file}">This list as a file</a></p>')
+
+
+def part(head, rows, asked):
+    """A part of a list. "role=duke,count" keeps the rows whose role starts with one of the two, and "show=name,role" keeps these columns."""
+    show = asked.pop("show", [",".join(head)])[0].split(",")
+    for column, starts in asked.items():
+        at = head.index(column)
+        rows = [cells for cells in rows if cells[at].startswith(tuple(starts[0].split(",")))]
+    keep = [head.index(column) for column in show]
+    return show, [[cells[at] for at in keep] for cells in rows]
+
+
+WAYS = {"r": "Road", "c": "Path through the crevices", "m": "Mountain path", "w": "Wooden road", "o": "Floating path", "b": "Water way", "f": "Path over open land", "p": "Path along the shore of Mirova", "s": "Path of the Sorenai"}
+
+
+def road_rows(roads):
+    """The roads and the ways as a list. A number behind a stop is the way from the stop before it."""
+    yield "road", "from", "to", "through", "length_in_km", "order", "kind"
+    for road in sorted(roads, key=lambda road: (not road.get("n"), road.get("n") or "", road["a"], road["b"])):
+        stops = ", ".join(f"{stop} {km:g}" for stop, km in zip(road.get("v") or [], road.get("s") or []))
+        yield road.get("n") or "", road["a"], road["b"], stops, f'{road["km"]:g}', road.get("o") or "", WAYS[road["k"]]
 
 
 def to_html(text, folder):
-    text = re.sub(r"^\[[^\]]*\]\(([\w./-]+\.csv)\)$", lambda link: table(link, folder), text, flags=re.M)
+    text = re.sub(r"^\[[^\]]*\]\(([\w./-]+(?:\.csv|/roads\.json)(?:\?[^)\s]*)?)\)$", lambda link: table(link, folder), text, flags=re.M)
     # Python-Markdown needs an empty line before a list that follows a paragraph.
     text = re.sub(r"^(?![-|#]|\* |\d+\. |\s)(.+)\n(?=- |\d+\. )", r"\1\n\n", text, flags=re.M)
     out = markdown.markdown(text, extensions=["tables", "sane_lists", "toc", "fenced_code"], tab_length=2)
