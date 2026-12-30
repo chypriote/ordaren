@@ -17,13 +17,13 @@ const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const at = ({ x, y }) => ({ longitude: x, latitude: y });
 const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
 
-// Each village that stands in no list of a lord. The ones that are nearest to the same town count together.
+// Each village that stands in no list of a lord or of a town. The ones that are nearest to the same town count together.
 const KINDS = { 1: 'Farm village', 2: 'Shore village', 4: 'Wood village', 5: 'Hill village', 8: 'Stilt village' };
 const rows = firstDay('villages-of-the-lords');
 const FREE_TOWNS = inGroup('free town');
 const towns = [...new Set(rows.map(({ lord }) => lord)), ...FREE_TOWNS];
 function firstVillages() {
-  const owned = new Set(rows.map(({ longitude, latitude }) => `${longitude} ${latitude}`));
+  const owned = new Set([...rows, ...firstDay('villages-of-the-towns')].map(({ longitude, latitude }) => `${longitude} ${latitude}`));
   const free = VILLAGES.filter(([, , kind]) => KINDS[kind]).map(([x, y, kind]) => ({ longitude: x / 20, latitude: y / 20, kind: inTranelle.find((row) => row.kind === KINDS[kind]) }))
     .filter((village) => !owned.has(`${village.longitude} ${village.latitude}`) && nearestRegions(village)[0].region === 'tranelle')
     .map((village) => {

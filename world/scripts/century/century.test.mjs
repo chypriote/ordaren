@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { CUSTOMS } from '../customs/customs.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
 import { personName, placeName, withChance } from '../../../names/names.mjs';
@@ -77,7 +78,7 @@ test('century 5: the world goes on from a saved year with only its seed', () => 
 });
 
 test('century 5: no script takes chance from another place', () => {
-  const scripts = globSync(new URL('../**/*.mjs', import.meta.url).pathname).filter((file) => !file.endsWith('.test.mjs'));
+  const scripts = globSync(fileURLToPath(new URL('..', import.meta.url)).replaceAll('\\', '/') + '**/*.mjs').filter((file) => !file.endsWith('.test.mjs'));
   assert.ok(scripts.length > 40);
   for (const file of scripts) assert.ok(!/Math\.random|Date\.now|new Date|randomUUID/.test(readFileSync(file, 'utf8')), file);
 });

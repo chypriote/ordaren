@@ -65,8 +65,8 @@ test('days 2: people walk at their hours, and news at all hours', () => {
   assert.ok(Math.abs(walked - km / FOOT * 24) < LONG_DAY, walked);
   assert.ok(within(walked - 1, WALK));
   assert.equal(arrival(0, 'Mamenoga', 'Baitegan', NEWS), km / NEWS * 24);
-  // Between Colsass and Lacaten, 336 km lie on lava, and people walk them in the dark.
-  assert.ok(within(arrival(0, 'Colsass', 'Lacaten', FOOT) - 1, LAVA));
+  // Two guard houses stand at the ends of the lava, Colsass on Orshon and Zafred on Brascalon. People come to them in the dark.
+  for (const [from, to] of [['Buegiaro', 'Colsass'], ['Ameza', 'Zafred']]) assert.ok(within(arrival(0, from, to, FOOT) - 1, LAVA), to);
   // The clans walk anywhere in the Dry Sea, more slowly than on their paths.
   assert.ok(arrival(0, 'Mamenoga', 'Baitegan', FOOT, 1, false) > walked);
 });

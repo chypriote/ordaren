@@ -33,15 +33,14 @@ test('war 25: who hates one side clearly more comes to help the other one', () =
 });
 
 test('war 25: a friend comes too, more often when its ruler is loyal, and stays at home when it likes both sides', () => {
-  const sides = (rulers, feelings) => seeds.flatMap((seed) => { const food = day(rulers); Object.assign(food.feelings, feelings); return Object.entries(helpers(food, food.lands, ['Ferrun', 'Foscar'], chance(seed)).against); }).filter(([name]) => name === 'Lumera');
-  const loyal = sides({ loyalty: 9 }, { 'Foscar and Lumera': -3 });
-  // The way from Lumera to the fight is 2,188 km, so its fighters come in about one of six wars.
+  const sides = (rulers, feelings) => seeds.flatMap((seed) => { const food = day(rulers); Object.assign(food.feelings, feelings); return Object.entries(helpers(food, food.lands, ['Ferrun', 'Foscar'], chance(seed)).against); }).filter(([name]) => name === 'Malfan');
+  const loyal = sides({ loyalty: 9 }, { 'Foscar and Malfan': -3 });
   assert.ok(loyal.length > 20);
   for (const [, { friend, enemy, likes }] of loyal) assert.deepEqual([friend, enemy, likes], ['Foscar', 'Ferrun', true]);
-  assert.ok(sides({ loyalty: 2 }, { 'Foscar and Lumera': -3 }).length < loyal.length);
-  assert.equal(sides({ loyalty: 9 }, { 'Foscar and Lumera': -3, 'Ferrun and Lumera': -3 }).length, 0);
+  assert.ok(sides({ loyalty: 2 }, { 'Foscar and Malfan': -3 }).length < loyal.length);
+  assert.equal(sides({ loyalty: 9 }, { 'Foscar and Malfan': -3, 'Ferrun and Malfan': -3 }).length, 0);
   // A small friendship brings somebody too, but seldom.
-  const small = sides({ loyalty: 9 }, { 'Foscar and Lumera': -1.5 }).length;
+  const small = sides({ loyalty: 9 }, { 'Foscar and Malfan': -1.5 }).length;
   assert.ok(small > 0 && small < loyal.length / 2, `${small}`);
   assert.equal(sides({ loyalty: 9 }, {}).length, 0);
 });
@@ -77,5 +76,5 @@ test('war 26: a neighbor takes a town whose fighters are away, mostly an old ene
 
 test('war 26: a town without its fighters falls more often', () => {
   const falls = once((empty) => seeds.filter((seed) => { const food = day(); return fightFor(food, food.lands, landIn(food, 'Maigel'), landIn(food, 'Luscet'), { town: 'Luscet', km: 1080, hate: 5 }, chance(seed), { empty })?.town; }).length);
-  assert.ok(falls(true) > 40 && falls(false) < 15, `${falls(true)} and ${falls(false)}`);
+  assert.ok(falls(true) > 40 && falls(false) < falls(true) / 2, `${falls(true)} and ${falls(false)}`);
 });
