@@ -196,6 +196,7 @@ export function league(food, luck, tell) {
   if (luck.happens(FALLS_OUT * (now.realm ? 0.5 : 1) * now.members.length / 3)) return ends(food, 'a quarrel', tell);
   if (!now.realm) {
     if (luck.happens(AGREE)) return ends(food, 'a promise', tell);
-    if (luck.happens(FOUNDS)) founds(food, luck, tell);
+    // The pressure of quiet years helps a realm of the knights only half as much as it helps other steps.
+    if (luck.happens(FOUNDS * (1 + push(food, 'the league')) / 2)) founds(food, luck, tell);
   } else if (luck.happens(INVADES)) invades(food, luck, tell);
 }

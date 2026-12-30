@@ -42,7 +42,7 @@ test('century 11: a story with many different steps is great, and one with a few
 
 test('century 12: the pressure rises in quiet years, and falls after a great story', () => {
   const at = (year, story = {}) => push({ story: { ...firstStory(), ...story }, year }, 'the tree');
-  assert.ok(at(5) < 1.1 && at(30) > 2 && at(60) > at(30) && at(1000) <= 5);
+  assert.ok(at(5) < 1.1 && at(30) > 2 && at(60) > at(30) && at(1000) <= 9);
   assert.ok(at(60, { since: 58 }) < 1.1);
 });
 

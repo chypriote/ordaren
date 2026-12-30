@@ -59,8 +59,8 @@ function neighbors(food, { land, lords, names }, how) {
 
 export const firstStory = () => ({ since: 0, now: [], told: {}, stays: [] });
 
-// After so many years without a great story, a step is up to five times as likely.
-const QUIET = 30, MOST = 4;
+// After so many years without a great story, a step is up to nine times as likely.
+const QUIET = 30, MOST = 8;
 // The same kind waits for about as long as people can remember it from their grandparents. Another one waits while one is running.
 const REMEMBERED = 80, WHILE_ANOTHER = 0.5;
 // How much more easily an open conflict takes its next step, or a new one begins.
@@ -78,12 +78,14 @@ const parties = ({ land, other, members = [], from, place }) => [land, other, pl
 const stepOf = ({ what, again }) => (again ? `${what} again` : what);
 
 // Which story an event belongs to.
-function follows(story, event) {
+function follows({ story, kings }, event) {
   for (const [kind, { begins, steps = [], also = [] }] of Object.entries(STORIES)) {
     const one = story.now.find((now) => now.kind === kind && (kind !== 'the crown' || [event.land, event.other].includes(now.land)));
     if (one && ([...begins, ...steps].includes(event.what) || (also.includes(event.what) && parties(event).some((name) => one.names.includes(name))))) add(one, event);
     else if (!one && begins.includes(event.what)) {
-      const first = { kind, land: event.land, place: event.place ?? null, since: event.year, last: event.year, cause: event.id, steps: [], names: [], lords: [], enemy: null };
+      // A crown begins with the first town that this family took.
+      const rise = kind === 'the crown' && kings[event.land]?.began;
+      const first = { kind, land: event.land, place: event.place ?? null, since: rise || event.year, last: event.year, cause: event.id, steps: rise ? ['a realm grows'] : [], names: [], lords: [], enemy: null };
       story.now.push(first);
       add(first, event);
     }
@@ -108,7 +110,7 @@ const known = (food, name) => Boolean(food.orders.all[name] || food.lands.some((
 // Rules: century 11, century 13.
 export function storyYear(food, events, luck, tell) {
   const { story, year, half } = food;
-  for (const event of events) follows(story, event);
+  for (const event of events) follows(food, event);
   if (half === 1) return;
   story.stays = story.stays.filter(({ one, two }) => known(food, one) && known(food, two));
   for (const { one, two, likes } of story.stays) {
@@ -116,7 +118,8 @@ export function storyYear(food, events, luck, tell) {
     if (now < STAYS) feel(food, one, two, (likes ? -1 : 1) * COMES_BACK * (STAYS - now));
   }
   for (const one of [...story.now]) {
-    if (STORIES[one.kind].lasts?.(food, one) || !luck.at(one.kind, one.land).happens(more(year - one.last, SILENT, 6))) continue;
+    if (STORIES[one.kind].lasts?.(food, one)) { one.last = year; continue; }
+    if (!luck.at(one.kind, one.land).happens(more(year - one.last, SILENT, 6))) continue;
     story.now = story.now.filter((other) => other !== one);
     if (!isGreat(one)) continue;
     const end = STORIES[one.kind].ends(food, one);
