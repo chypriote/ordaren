@@ -1,6 +1,7 @@
 // Decides what many people do together: a crowd at the gate, a rising that spreads, and whom they blame.
 import { feel, follows, quarrel, revolt } from './hunger.mjs';
 import { fullName } from '../people/people.mjs';
+import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
@@ -65,7 +66,7 @@ function newRulers(food, lands, events, luck, tell) {
   food.upstarts = food.upstarts.filter(({ town, year, family }) => {
     const land = landOf(lands, town), years = food.year - year;
     if (years > FORGOTTEN || familyOf(land) !== family) return false;
-    if (!luck.at('hard', town).happens(HARD * more(years, SETTLED) * less(land.ruler.loyalty, FEARS))) return true;
+    if (!luck.at('hard', town).happens(HARD * more(years, SETTLED) * less(land.ruler.loyalty, FEARS) * fresh(food, 'the new rulers become hard', town))) return true;
     land.obeys = Math.max(1, land.obeys - 2);
     tell({ what: 'the new rulers become hard', land: town, years, who: land.ruler.id });
     return false;
@@ -95,7 +96,7 @@ function blame(food, lands, events, luck, tell) {
     const land = landOf(lands, town), there = from && landOf(lands, from);
     if (done.has(town) || !land?.ruler || !there) continue;
     const own = luck.at('blame', town);
-    if (!own.happens(BLAME * less(land.trust, NO_TRUST) * (11 - land.ruler.loyalty) / 6)) continue;
+    if (!own.happens(BLAME * less(land.trust, NO_TRUST) * (11 - land.ruler.loyalty) / 6 * fresh(food, 'somebody is blamed', town))) continue;
     done.add(town);
     const many = Math.ceil(land.people * own.near(0.002, 0.01)), leave = own.happens(DRIVEN_OUT);
     land.people -= many;

@@ -3,7 +3,9 @@ import { risk } from '../realms/hold.mjs';
 import { feel, fightFor, quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
 import { isAdult, isAlive } from '../people/people.mjs';
+import { saysNo } from '../people/refuses.mjs';
 import { landIn as landOf } from '../shared/lists.mjs';
+import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { NEWS, way } from '../shared/roads.mjs';
 
@@ -43,12 +45,12 @@ function smallQuarrel(food, lands, luck, tell) {
   const attacks = [];
   // A small town can have only a council.
   for (const small of lands.filter(({ ruler, holder }) => ruler && !holder)) {
-    const protector = landOf(lands, small.protector);
+    const protector = landOf(lands, small.protector), isNew = fresh(food, 'a small quarrel', small.name);
     if (!isFree(protector) || protector.hungry || food.year < protector.tired) continue;
     for (const other of lands) {
       if (other === protector || other === small || !isFree(other) || other.hungry || food.year < other.tired) continue;
       const own = luck.at('small', small.name, other.name);
-      if (!own.happens(SMALL * (1 + quarrel(food, other.name, small.name)) * less(km(other.name, small.name), SHORT_WAY))) continue;
+      if (!own.happens(SMALL * (1 + quarrel(food, other.name, small.name)) * less(km(other.name, small.name), SHORT_WAY) * isNew)) continue;
       // The two large ones meet halfway, in the open.
       const aim = { town: protector.name, villages: true, km: Math.round(km(other.name, protector.name) / 2), hate: quarrel(food, other.name, protector.name) };
       const attack = fightFor(food, lands, other, protector, aim, own);
@@ -69,7 +71,7 @@ const [WANTS_IT, LOYAL] = [7, 5];
 // Rule: war 33.
 function helperStays(food, lands, event, luck, tell) {
   const land = CALLS[event.what] && (event.what === 'raid' || event.won) && landOf(lands, event.land);
-  if (!isFree(land) || !luck.at('calls', land.name).happens(CALLS[event.what])) return;
+  if (!isFree(land) || !luck.at('calls', land.name).happens(CALLS[event.what] * fresh(food, 'a helper stays', land.name))) return;
   const near = lands.filter((one) => one !== land && isFree(one) && !one.hungry && food.year >= one.tired);
   if (!near.length) return;
   const own = luck.at('helper', land.name);
@@ -88,7 +90,7 @@ function hardPeace(food, event, luck, tell) {
   if (event.what !== 'attack' || event.town || event.villages) return;
   const towns = [event.who, event.land], hate = quarrel(food, ...towns);
   const own = luck.at('peace', ...towns);
-  if (hate < 2 || food.peaces.some((peace) => towns.every((town) => peace.towns.includes(town))) || !own.happens(HARD_PEACE * more(sum(event.dead), MANY_DEAD, 2))) return;
+  if (hate < 2 || food.peaces.some((peace) => towns.every((town) => peace.towns.includes(town))) || !own.happens(HARD_PEACE * more(sum(event.dead), MANY_DEAD, 2) * fresh(food, 'a peace with one hard sentence', event.land))) return;
   food.peaces.push({ towns, since: food.year, wakes: food.year + Math.round(own.near(20, 40)) });
   // A quarrel stands at 10 at most, but the feelings below it can go higher.
   while (quarrel(food, ...towns) > 1) feel(food, ...towns, 1 - quarrel(food, ...towns));
@@ -112,7 +114,7 @@ function lateLetter(food, event, luck, tell) {
   const dead = who ? sum(event.dead) : 0;
   if (!who || won || !dead) return;
   const days = km(who, other) / NEWS;
-  if (!luck.at('letter', who, other).happens(TALKS * more(days, DAYS_TO_HEAR, 3))) return;
+  if (!luck.at('letter', who, other).happens(TALKS * more(days, DAYS_TO_HEAR, 3) * fresh(food, 'the peace comes too late', who))) return;
   feel(food, who, other, 1.5);
   tell({ what: 'the peace comes too late', land: who, other, dead });
 }
@@ -134,7 +136,7 @@ function lie(food, lands, luck, tell) {
     const fears = near.filter((one) => lands.some(({ holder }) => holder === one.name) || quarrel(food, one.name, small.name) >= 3);
     if (!fears.length || near.length < 2) continue;
     const { cleverness, loyalty } = small.ruler;
-    if (food.lies.some(({ by }) => by === small.name) || !own.happens(LIES * more(cleverness, CLEVER, 6) * less(loyalty, 6, 4) * 4)) continue;
+    if (food.lies.some(({ by }) => by === small.name) || !own.happens(LIES * more(cleverness, CLEVER, 6) * less(loyalty, 6, 4) * 4 * fresh(food, 'a lie sets two towns against each other', small.name))) continue;
     const one = own.pick(fears), two = own.pick(near.filter((other) => other !== one));
     feel(food, one.name, two.name, 4);
     food.lies.push({ by: small.name, towns: [one.name, two.name], since: food.year });
@@ -156,7 +158,6 @@ function opensTheGate(food, event, luck, tell) {
   tell({ what: 'a gate opens from inside', land: town, other: from, who: one.id, why: cause(one) });
 }
 
-// Gives the fights that a small quarrel starts.
 const DAM = 0.03, DEEP_HATE = 5;
 // The mills of Varagne live from dams. In a war between two of its cities, a dam can break, and the fields have no water again.
 // Rule: war 38.
@@ -171,9 +172,16 @@ function damsBreak(food, lands, events, luck, tell) {
   }
 }
 
+// The captain who should have changed sides kept the word of the town.
+function captains(food, { refused = [] }, luck, tell) {
+  for (const { name, to, enemy, loyalty } of refused) saysNo(food, luck.at('captain', name, to), tell, loyalty, { land: name, other: to, holds: landOf(food.lands, name).ruler?.id, to: enemy, about: 'the other side' });
+}
+
+// Gives the fights that a small quarrel starts.
 export function afterWars(food, lands, events, luck, tell) {
   damsBreak(food, lands, events, luck, tell);
   for (const event of [...events]) {
+    captains(food, event, luck, tell);
     opensTheGate(food, event, luck, tell);
     rising(food, lands, event, luck, tell);
     helperStays(food, lands, event, luck, tell);

@@ -4,6 +4,7 @@ import { arrives, part } from './army.mjs';
 import { today } from '../towns/state.mjs';
 import { samePrice } from '../trade/trade.mjs';
 import { feel, foes, friendship, quarrel } from '../food/hunger.mjs';
+import { refuses } from '../people/refuses.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfTown } from '../people/seats.mjs';
@@ -134,7 +135,7 @@ const SENDS = 0.8, COMES = 0.5, BETRAYS = 0.9;
 // Everybody who swore to help one of the two. Some come, some stay at home, and some take the other side.
 // Rule: war 29.
 export function called(food, lands, [who, land], luck) {
-  const helps = {}, against = {}, broken = [], now = today({ lands });
+  const helps = {}, against = {}, broken = [], refused = [], now = today({ lands });
   if (sworn(food, who, land)) broken.push({ name: who, to: land, how: 'attacks' });
   for (const [side, enemy] of [[land, who], [who, land]]) for (const { pact, name } of partners(food, side)) {
     // A pact to defend each other is no reason to attack somebody.
@@ -143,15 +144,17 @@ export function called(food, lands, [who, land], luck) {
     // Hungry or tired people cannot come, and who swore to help both sides stays at home. Nobody calls this a broken word.
     if (!keeps(one) || one.hungry || food.year < one.tired || sworn(food, name, enemy)) continue;
     const { loyalty, ambition } = one.ruler, own = luck.at(name);
-    const betrays = own.happens(BETRAYS * less(loyalty, 3, 3) * more(ambition, 7, 6));
-    if (!betrays && !own.happens(COMES + 0.06 * loyalty)) { broken.push({ name, to: side, how: 'stays' }); continue; }
+    const wants = own.happens(BETRAYS * less(loyalty, 3, 3) * more(ambition, 7, 6)), no = wants && refuses(own.at('captain')), betrays = wants && !no;
+    // The captain of the fighters does not change sides, and leads them to the partner.
+    if (no) refused.push({ name, to: side, enemy, loyalty: no });
+    if (!wants && !own.happens(COMES + 0.06 * loyalty)) { broken.push({ name, to: side, how: 'stays' }); continue; }
     if (betrays) broken.push({ name, to: side, how: 'betrays' });
     const [friend, other] = betrays ? [enemy, side] : [side, enemy];
     const comes = arrives(name, land, way(name, land).km, [], now);
     (helps[friend] ??= []).push({ ...comes, fighters: part(comes.fighters, SENDS) });
     against[name] = { friend, enemy: other, ...(betrays ? { betrays } : { sworn: true }) };
   }
-  return { helps, against, broken };
+  return { helps, against, broken, refused };
 }
 
 // A broken word ends the pact, and nobody forgets it soon.

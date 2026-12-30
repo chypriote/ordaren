@@ -150,7 +150,7 @@ function goes(food, realm, luck, tell, planned) {
     realm.plan = plan;
     return tell({ what: 'a war is planned', land: lord, other: aim.town, who: realm.who, realm: realm.name });
   }
-  const { helps, against, broken: words } = called(food, lands, [lord, aim.town], luck.at(year, 'pacts'));
+  const { helps, against, broken: words, refused } = called(food, lands, [lord, aim.town], luck.at(year, 'pacts'));
   if (helps[lord]) aim.comes = { ...join(lord, [aim.comes, ...helps[lord]]), leader: aim.comes.leader };
   const waits = waitsAt(food, aim.town, lord, helps[aim.town]);
   const end = aim.bread ? { how: 'bread', won: true } : luck.happens(OPENS * bows(home) * more(aim.ratio, NO_HOPE, 8) * (1 - 0.5 ** (2 * holds.length))) ? { how: 'opens', won: true } : attack(aim.comes, waits, aim.town, aim.km, luck);
@@ -200,7 +200,7 @@ function goes(food, realm, luck, tell, planned) {
   feel(food, lord, aim.town, 1);
   for (const { name, region } of lands) if (end.won && region === home.region && name !== lord) feel(food, lord, name, 0.3);
   // The scripts do not count the people of a small town, so its dead only stand in the story.
-  tell({ what: 'a realm grows', planned: Boolean(planned), armies, km: aim.km, course: course(end), uncounted: land ? 0 : lost[1], broke: end.duel?.kept === false ? end.duel.loser : undefined, land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: sum(lost, Number), helped: own, broken, from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
+  tell({ what: 'a realm grows', planned: Boolean(planned), armies, km: aim.km, course: course(end), uncounted: land ? 0 : lost[1], broke: end.duel?.kept === false ? end.duel.loser : undefined, land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: sum(lost, Number), helped: own, broken, refused: byForce ? refused : [], from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
   fought(food, lord, aim.town);
   if (end.fight) prisoners(food, caughtIn(end.fight), end.won, luck, tell);
   return end.won;

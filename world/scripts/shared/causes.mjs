@@ -252,6 +252,8 @@ const CAUSES = {
   'a peace with one hard sentence': (one, { fought }) => fought(one.land, one.other),
   'the old peace is read again': (one, { last }) => last('a peace with one hard sentence', one.land, Infinity),
   'the peace comes too late': (one, { fought }) => fought(one.land, one.other),
+  'an old wound opens': (one) => one.cause,
+  'somebody says no': (one, { last, against, fought, killed }) => ({ 'the wine': () => fought(one.land, one.other), 'a murder': () => (one.of ? killed(one.with) : against(one.land, one.other)), 'the other side': () => last(WARS, one.other, 0) })[one.about](),
   'a lie comes out': (one, { last }) => last('a lie sets two towns against each other', one.land, Infinity),
   'a gate opens from inside': (one, { fought }) => fought(one.land, one.other),
 
@@ -297,13 +299,16 @@ function reader(food, year) {
   };
 }
 
+// Only the ruler and the person who said no know what should have happened.
+const HIDDEN = ['somebody says no'];
+
 function remember(food, event) {
   const { memory } = food, { id, year, what } = event, found = [id, year];
   const names = FIELDS.flatMap((field) => event[field] ?? []).filter((name) => typeof name === 'string' && name);
   for (const name of ['', ...names]) memory[`${what}|${name}`] = found;
   const parties = names.filter((name) => !/^\d+$/.test(name));
   const how = FRIENDLY.includes(what) || event.signs ? 'friends' : 'against';
-  for (const [i, one] of parties.entries()) for (const two of parties.slice(i + 1)) {
+  if (!HIDDEN.includes(what)) for (const [i, one] of parties.entries()) for (const two of parties.slice(i + 1)) {
     memory[`${how}|${pair(one, two)}`] = found;
     if (WARS.includes(what)) memory[`fought|${pair(one, two)}`] = found;
   }

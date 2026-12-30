@@ -1,6 +1,7 @@
 // Decides when a ruler starts a war without a new cause: an old feud before death, or many good years.
 import { aimFor, feel, fightFor, quarrel } from '../food/hunger.mjs';
 import { age, isAlive } from '../people/people.mjs';
+import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
@@ -22,7 +23,7 @@ function oldFeud(food, lands, luck, tell) {
     if (!isAlive(ruler) || ruler.settled) continue;
     const rivals = lands.filter((one) => one !== land && one.ruler?.id && !one.holder && one.ruler !== land.ruler && km(land.name, one.name) <= NEAR);
     const rival = rivals.sort((a, b) => quarrel(food, land.name, b.name) - quarrel(food, land.name, a.name))[0];
-    if (!rival || !own.happens(OLD * more(age(food.folk, ruler), AGE, 10) * more(quarrel(food, land.name, rival.name), FEUD, 6) * land.ruler.ambition / 10)) continue;
+    if (!rival || !own.happens(OLD * more(age(food.folk, ruler), AGE, 10) * more(quarrel(food, land.name, rival.name), FEUD, 6) * land.ruler.ambition / 10 * fresh(food, 'an old ruler settles a feud', land.name))) continue;
     ruler.settled = food.year;
     const attack = wants(food, lands, land, rival, own);
     if (!attack) continue;
@@ -40,7 +41,7 @@ function goodYears(food, lands, luck, tell) {
     if (land.hungry || food.year < (land.tired ?? 0) || !land.ruler) land.troubled = food.year;
     if (!free(food, land)) continue;
     const own = luck.at('good years', land.name);
-    if (!own.happens(FEAST * more(food.year - (land.troubled ?? 0), CALM, 6) * more(land.store / land.full, FULL, 8) * land.ruler.ambition / 10)) continue;
+    if (!own.happens(FEAST * more(food.year - (land.troubled ?? 0), CALM, 6) * more(land.store / land.full, FULL, 8) * land.ruler.ambition / 10 * fresh(food, 'a feast starts a war', land.name))) continue;
     const near = lands.filter((one) => one !== land && one.ruler && !one.holder && one.ruler !== land.ruler).sort((a, b) => km(land.name, a.name) - km(land.name, b.name))[0];
     if (!near || km(land.name, near.name) > NEAR) continue;
     feel(food, land.name, near.name, 2);
