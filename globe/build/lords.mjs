@@ -10,7 +10,7 @@ const REACH = {
   150: ['Selmarc', 'Malfan', 'Tendelo', 'Bostre', 'Caldrun', 'Tagnova', 'Ulonda'],
 };
 // No lord rules here. The villages near these towns stay free.
-const FREE = { 150: ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'] };
+const FREE = { 150: ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut', 'Vorbort'] };
 const KINDS = { 1: 'farm village', 2: 'shore village', 4: 'wood village', 5: 'hill village', 8: 'stilt village', 14: 'mining village', 15: 'melting place', 16: 'wood landing' };
 // The seven places along the Brunn belong to Caldrun, also past its reach.
 const OF_CALDRUN = [14, 15, 16];
