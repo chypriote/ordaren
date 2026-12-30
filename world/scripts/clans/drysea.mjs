@@ -1,7 +1,7 @@
 // Decides how much water the clans of the Dry Sea have, what a thirsty clan does, how slave hunters find a hidden place, and how a clan dies or returns.
 import { band, leaderOf, meet, noSeat, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { AT_FIRST, firstDay } from '../shared/lists.mjs';
 import { DEATHS } from '../food/village.mjs';
 import { CAUGHT } from '../food/mines.mjs';
 import { isFalse, newPerson } from '../people/people.mjs';
@@ -18,22 +18,20 @@ const spot = ({ x, y }) => ({ longitude: x, latitude: y });
 const NOT_STRAIGHT = 1.3;
 const km = (one, two) => (one === two ? 0 : Math.round(kilometers(spot(PLACE[one]), spot(PLACE[two])) * NOT_STRAIGHT));
 
-// The clans with a name: where each one lives, and where its water comes from, as in the page Sorenai of the wiki.
-const CLANS = {
-  Nunareshi: ['Nunosemi', 'ice'], Tianoreshi: ['Mamenoga', 'mist'], Jinorashi: ['Baitegan', 'well'], Angareshi: ['Anganato', 'mist'],
-  Naerenshi: ['Oremul', 'ice'], Yanureshi: ['Shionate', 'well'], Doloneshi: ['Doloneshi', 'well'], Meoranshi: ['Mizubari', 'ice'],
-  Isulenshi: ['Anganato', 'mist'], Umiranshi: ['Modorumi', 'well'], Benorashi: ['Benisho', 'ice'], Sazaneshi: ['Meonangi', 'well'],
-};
+// The clans with a name: where each one lives, and where its water comes from.
+const CLANS = firstDay('clans-of-the-dry-sea');
 const DEAD = 'Oruneshi', OTHERS = 'the other clans of the Dry Sea', MIROVA = 'Modorumi';
-// All of them with their slaves, as in the page about how many people live there, and a clan of the usual size.
-const ALL = 65000, A_CLAN = 475, FIGHTERS = 120 / 475;
+// All of them with their slaves, and a clan of the usual size: the middle between the smallest and the largest one.
+const middle = (range) => range.split(' to ').reduce((all, one) => all + +one, 0) / 2;
+const usual = firstDay('companies-clans-and-bandits').find(({ name }) => name === 'Any clan of the Sorenai');
+const ALL = AT_FIRST.peopleOfTheDrySea, A_CLAN = middle(usual.people), FIGHTERS = middle(usual.fighters) / A_CLAN;
 const inPlace = Object.fromEntries(firstDay('places').map(({ place, people }) => [place, +people]));
 
 // Water is counted in years: what one person drinks in a year is 1. A tank of 550 cubic meters is enough for a village for about this part of a year.
 const FULL = 0.7;
 const first = (name, place, from, people) => ({ name, place, from, people, gets: people, atFirst: people, tank: FULL * people, dry: 0, tired: 0, lost: null });
 export const firstDrySea = () => {
-  const clans = Object.entries(CLANS).map(([name, [place, from]]) => first(name, place, from, Math.min(A_CLAN, inPlace[place] ?? A_CLAN)));
+  const clans = CLANS.map(({ clan, lives_in: place, water_from: from }) => first(clan, place, from, Math.min(A_CLAN, inPlace[place] ?? A_CLAN)));
   return { clans, others: first(OTHERS, 'Sorenamai', 'ice', ALL - sum(clans, ({ people }) => people)), wells: 1, silent: 0, known: 1, shore: null, ring: true };
 };
 

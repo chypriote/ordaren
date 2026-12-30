@@ -2,7 +2,7 @@
 // the towns on stilts, how long the old roots for charcoal last, and if the young stay in a grove.
 import { band, leaderOf, meet, SKIRMISH } from '../clans/band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, inGroup } from '../shared/lists.mjs';
 import { BIRTHS, DEATHS } from '../food/village.mjs';
 import { wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
@@ -20,15 +20,10 @@ const km = (one, two) => known[`${one} ${two}`] ??= Math.round(kilometers(spot(P
 const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
 
 const places = firstDay('places');
-const GROVES = ['Umbraprim', 'Pluvisem', 'Fermafoi', 'Acolinoi', 'Nebianova', 'Tornasel'];
+const GROVES = inGroup('grove');
 // Who sends cutters, the grove that they come near to, the part of the wood of the Mere that they bring, and how near they are: at 1, they stand at the houses.
-const CUTTERS = [
-  { town: 'Tagnova', grove: 'Fermafoi', brings: 0.4, near: 0.25 },
-  { town: 'Boccalt', grove: 'Acolinoi', brings: 0.3, near: 0.15 },
-  { town: 'Lirost', grove: 'Tornasel', brings: 0.2, near: 0.45 },
-  { town: 'Vassarn', grove: 'Pluvisem', brings: 0.1, near: 0.1 },
-];
-const ON_STILTS = ['Lumera', 'Madrel', 'Porzate', 'Malfan', 'Tendelo', 'Bostre'];
+const CUTTERS = firstDay('wood-cutters').map(({ town, grove, part_of_the_wood_of_the_mere: brings, how_near: near }) => ({ town, grove, brings: +brings, near: +near }));
+const ON_STILTS = inGroup('town on stilts');
 
 export const firstForest = () => ({
   groves: GROVES.map((name) => { const people = +places.find(({ place }) => place === name).people; return { name, people, atFirst: people, lost: 0, shares: false, told: null }; }),

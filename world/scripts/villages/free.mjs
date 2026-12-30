@@ -4,7 +4,7 @@ import { meet, SKIRMISH } from '../clans/band.mjs';
 import { goal } from '../food/hunger.mjs';
 import { BANDITS, BIRTHS, DEATHS, DIE, EATS, inTranelle, LEAVE, perHectare, reserve } from '../food/village.mjs';
 import { grain } from '../food/harvest.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, inGroup } from '../shared/lists.mjs';
 import { newPerson, wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { PLACE, VILLAGES } from '../shared/roads.mjs';
@@ -20,7 +20,7 @@ const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
 // Each village that stands in no list of a lord or of a town. The ones that are nearest to the same town count together.
 const KINDS = { 1: 'Farm village', 2: 'Shore village', 4: 'Wood village', 5: 'Hill village', 8: 'Stilt village' };
 const rows = firstDay('villages-of-the-lords');
-const FREE_TOWNS = ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'];
+const FREE_TOWNS = inGroup('free town');
 const towns = [...new Set(rows.map(({ lord }) => lord)), ...FREE_TOWNS];
 function firstVillages() {
   const owned = new Set([...rows, ...firstDay('villages-of-the-towns')].map(({ longitude, latitude }) => `${longitude} ${latitude}`));

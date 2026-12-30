@@ -6,7 +6,7 @@ The store of values of Ordaren. This is the lowest layer: it takes its facts fro
 | --- | --- |
 | [`first-day/`](first-day/) | The people, places, prices, roads, orders and quarrels on the first day of the living world, as plain CSV files. [Numbers for the living world](../wiki/chapters/20-numbers-for-the-living-world.md) explains each list |
 | [`land/`](land/) | The land of today, as JSON files with one thing on each line. The globe, the world scripts and the name generator read it |
-| [`rules/`](rules/) | Rules that never change by themselves. [Dueling rules](rules/rules-of-an-exchange.md) has the rules of a duel, and `dueling/` has their tables and numbers |
+| [`rules/`](rules/) | Rules that never change by themselves. [Dueling rules](rules/rules-of-an-exchange.md) has the rules of a duel, and `dueling/` has their tables and numbers. [numbers.csv](rules/numbers.csv) has single numbers, such as the days in a year |
 
 **How to change a value:** change it here first. Then run the tests of the [living world](../world/README.md), and correct each page of the wiki and the compendium that states it.
 
