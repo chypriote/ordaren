@@ -1,6 +1,6 @@
 ---
 kind: place
-status: decided
+status: proposal
 tags: [place]
 aliases: ["Valbien"]
 ---
@@ -12,3 +12,7 @@ aliases: ["Valbien"]
 *Farm city · farming and trade*
 
 Farm city, 119.8° E, 10.9° S. The farm valleys of the south-east give much food. People farm, store grain and trade.
+
+## History
+
+The south-east farm valleys give much food, with water and dark soil close together. Families settled there about 20,000 years ago (the [warm southern banks](history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks) group). During Neresol’s independence ([the event](tolls-and-kings.md#neresol-becomes-independent)), their harvests helped the region rely less on the west. The broad farm valleys still explain the city’s size. (proposal)
