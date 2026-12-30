@@ -2,12 +2,14 @@
 //
 //   node world/scripts/century/century.mjs       a hundred years
 //   node world/scripts/century/century.mjs 40    the same, from another seed
+//   node world/scripts/century/century.mjs 40 lean    with a preset from base/rules/presets.csv
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
 import { fullName } from '../people/people.mjs';
 import { isCity } from '../people/rulers.mjs';
+import { withPreset } from './presets.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const YEARS = 100, FIRST_YEAR = 1041;
@@ -449,7 +451,7 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
   const told = {};
   // A long hunger is told once in five years, and small raids once in twenty.
   const isNew = (what, year, years) => { const news = !(told[what] > year - years); if (news) told[what] = year; return news; };
-  let food = firstFood();
+  let food = withPreset(firstFood(), argv[3]);
   for (let year = 1; year <= YEARS; year++) {
     const [first, second] = [0, 1].map(() => { const end = harvest(food, luck); food = end.food; return end; });
     const events = [...first.events, ...second.events];

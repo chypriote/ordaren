@@ -191,7 +191,7 @@ function smells(food, luck, tell) {
   const all = stacks(food);
   for (const [name, { near, km, hides }] of Object.entries(beasts.live)) {
     if (beasts.walks || year < hides || km === null) continue;
-    const [first] = Object.keys(all).filter((place) => reaches(all[place]) > (place === near ? km : far(near, place) + km)).sort((one, two) => all[two] - all[one]);
+    const [first] = Object.keys(all).filter((place) => reaches(all[place]) * (food.preset?.beast_smell ?? 1) > (place === near ? km : far(near, place) + km)).sort((one, two) => all[two] - all[one]);
     if (first) comes(food, name, first, luck, tell);
   }
 }
