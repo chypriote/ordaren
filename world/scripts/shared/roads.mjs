@@ -89,19 +89,35 @@ for (const place of noRoad) {
 // The world thinks that Grassaut is dead, and only its own people know the paths to it.
 const ENDS = new Set([...noRoad.map(({ n }) => n), 'Grassaut']);
 const known = {};
+// The places that a search found, the nearest first.
+function put(heap, one) {
+  let i = heap.push(one) - 1;
+  for (let up; i && heap[up = (i - 1) >> 1][0] > one[0]; i = up) heap[i] = heap[up];
+  heap[i] = one;
+}
+function takeFirst(heap) {
+  const first = heap[0], one = heap.pop();
+  if (!heap.length) return first;
+  let i = 0;
+  for (let next; (next = 2 * i + 1) < heap.length; i = next) {
+    if (heap[next + 1]?.[0] < heap[next][0]) next += 1;
+    if (heap[next][0] >= one[0]) break;
+    heap[i] = heap[next];
+  }
+  heap[i] = one;
+  return first;
+}
 // All shortest ways that start at one place. Nobody travels through a place without a road.
 function waysFrom(start) {
   if (known[start]) return known[start];
-  const ways = { [start]: { km: 0, through: [] } };
-  const open = new Set([start]);
-  while (open.size) {
-    const here = [...open].reduce((best, place) => (ways[place].km < ways[best].km ? place : best));
-    open.delete(here);
-    if (here !== start && ENDS.has(here)) continue;
+  const ways = { [start]: { km: 0, last: null } }, open = [[0, start]];
+  while (open.length) {
+    const [far, here] = takeFirst(open);
+    if (far > ways[here].km || (here !== start && ENDS.has(here))) continue;
     for (const [next, km] of links[here]) {
-      if (ways[next]?.km <= ways[here].km + km) continue;
-      ways[next] = { km: ways[here].km + km, through: here === start ? [] : [...ways[here].through, here] };
-      open.add(next);
+      if (ways[next]?.km <= far + km) continue;
+      ways[next] = { km: far + km, last: here };
+      put(open, [far + km, next]);
     }
   }
   return (known[start] = ways);
@@ -110,10 +126,17 @@ function waysFrom(start) {
 // As a bird flies, for two places that no road connects.
 export const straight = (one, two) => kilometers(at(PLACE[one]), at(PLACE[two]));
 
+function throughOf(from, { last }) {
+  const through = [];
+  for (let place = last; place && place !== from; place = known[from][place].last) if (PLACE[place]) through.unshift(place);
+  return through;
+}
+
 export function way(from, to) {
   const found = waysFrom(from)[to];
   if (!found) throw new Error(`No way goes from ${from} to ${to}`);
-  return { km: Math.round(found.km), through: found.through.filter((place) => PLACE[place]) };
+  // Most callers want only the km.
+  return found.way ??= { km: Math.round(found.km), get through() { return found.through ??= throughOf(from, found); } };
 }
 
 // The paths that only the Sorenai know. Gives the km between two places on them, and Infinity when no path joins the two.

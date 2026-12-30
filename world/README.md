@@ -46,7 +46,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node world/scripts/all-tests.mjs           all tests, in about 15 minutes on 4 processors
+node world/scripts/all-tests.mjs           all tests, in about one hour on 4 processors
 node world/scripts/all-tests.mjs war       the tests of one subject
 ```
 
@@ -78,6 +78,7 @@ Each script decides one thing.
 | `food/mines.mjs` | How many stones the crevices give, and how many a field needs |
 | `food/food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger |
 | `food/hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
+| `food/towns.mjs` | What each town and city of the globe eats, and which farm villages feed it |
 | `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and which trading houses ruin each other |
 | `clans/medrenne.mjs` | If the clans of Medrenne have enough food, who fights for a field, who marries, who walks away, and when they stand together against a lord |
 | `clans/drysea.mjs` | How much water each clan of the Dry Sea has, who shares it, who fights or walks for it, whom the slave hunters find, and which clan dies or returns |
@@ -168,6 +169,7 @@ A larger rule of the people changes in `rust/people/`. A number of the rules cha
 | `people/people.mjs` | `wantsMore`, `isFalse`, `isAdult`, `childrenOf`, `seatsOf`, `change`, `kin`, `marry` |
 | `people/seats.mjs` | `heirs`, `sit`, `flees`, `dies`, `seatOfTown`, `decides` |
 | `people/heart.mjs` | `homesApart`, `wrongs` |
+| `people/rulers.mjs` | Who rules a town or city that the list of people does not name, and when the world starts to follow the family |
 | `war/training.mjs` | `trainingOf`, `teacherOf` |
 
 In `rust/food/`, Rust only calculates. A number of these rules changes in `harvest.mjs`, `mines.mjs` or `village.mjs`, which give their numbers to Rust.

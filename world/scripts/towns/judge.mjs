@@ -15,7 +15,7 @@ const A_YEAR = 0.012, RICH = 0.3;
 const LOST = 0.1;
 const GRAIN = ['burned a mill', 'broke a dam'];
 const onWater = (name) => PLACE[name].t === 'stilt' || PLACE[name].k.includes('on an island');
-const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[region] ? region : 'Tranelle');
+const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[region] || region === 'Medrenne' ? region : 'Tranelle');
 
 // How much people hate a ruler whom they do not love.
 const ANGRY = 5, LOVES_NOBODY = 3.5;
@@ -24,6 +24,7 @@ const OFTEN = {
   Tranelle: { works: 3, sold: 1, hangs: 2 },
   Varagne: { works: 3, hangs: 2 },
   Neresol: { works: 3, hangs: 2 },
+  Medrenne: { works: 3, hangs: 2 },
   'the water': { leaves: 5 },
 };
 

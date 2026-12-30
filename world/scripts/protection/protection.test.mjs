@@ -5,7 +5,8 @@ import { chance } from '../shared/chance.mjs';
 import { firstFood } from '../food/food.mjs';
 import { feel, fightFor, friendship, quarrel } from '../food/hunger.mjs';
 import { decides } from '../people/seats.mjs';
-import { way } from '../shared/roads.mjs';
+import { firstDay } from '../shared/lists.mjs';
+import { PLACE, way } from '../shared/roads.mjs';
 import { many, once } from '../shared/runs.mjs';
 import { protectionYear, wards } from './protection.mjs';
 
@@ -110,4 +111,15 @@ test('protection 9: a town that refuses loses food, and the protector marches ag
   assert.ok(refused.length > 0);
   for (const { food, attacks } of refused) assert.ok(landIn(food, 'Porzate').store < landIn(day(), 'Porzate').store && attacks.every((attack) => !attack.way || attack.land !== 'Porzate' || attack.who === 'Boccalt'));
   assert.ok(refused.some(({ attacks }) => attacks.some((attack) => attack.land === 'Porzate' && attack.who === 'Boccalt')));
+});
+
+test('protection 10: a town near a city on the same water obeys it on the first day, a farther one is an ally, and the others are free', () => {
+  const ties = firstDay('ties'), { lands, pacts } = first;
+  for (const { town, city, tie, days_on_foot: days } of ties) {
+    if (tie === 'protectorate') assert.equal(landIn(first, town).protector, city);
+    else assert.ok(pacts.some(({ towns }) => towns.includes(town) && towns.includes(city)), town);
+    assert.ok(tie !== 'protectorate' || days <= 7, town);
+  }
+  const tied = new Set(ties.map(({ town }) => town));
+  assert.ok(lands.filter(({ name, protector }) => PLACE[name]?.k === 'Town' && !tied.has(name) && !protector).length > 400);
 });

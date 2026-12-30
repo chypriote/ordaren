@@ -18,9 +18,9 @@ const reigns = reignsOf(many.slice(0, 15));
 
 const allOf = (kind, runs = reigns) => runs.flatMap(({ events }) => events.filter(({ what }) => what === kind));
 
-// Bonripos holds four towns, and the others look at it for one year.
+// Bonripos holds six towns, a third of the people of the Mere, and the others look at it for one year.
 const against = (seed, freed, wars = 0) => {
-  const food = structuredClone(day), towns = ['Coflens', 'Bostre', 'Narmay', 'Ulonda'], luck = chance(seed), events = [];
+  const food = structuredClone(day), towns = ['Coflens', 'Bostre', 'Narmay', 'Ulonda', 'Foscar', 'Ferrun'], luck = chance(seed), events = [];
   rulers(food, luck, () => {});
   food.year = 30;
   for (const { name, ruler } of food.lands) if (name === 'Bonripos') Object.assign(ruler, { ambition: 2 });
@@ -181,6 +181,13 @@ test('realms 8, realms 9: a realm goes on or breaks at a death, and distance and
   assert.ok(allOf('towns leave a realm').some(({ why }) => why === 'far'));
   const hungry = many.slice(0, 40).flatMap((seed) => yearWith(seed, [], kings, (food) => { for (const land of food.lands) if (['Coflens', 'Narmay'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60, hungry: 3 }); }).events);
   assert.ok(hungry.some(({ what, why }) => what === 'towns leave a realm' && why === 'hunger'));
+});
+
+test('realms 21: when a city falls, the near towns under its protection obey the winner more often than the far ones', () => {
+  const obeys = allOf('a realm grows').filter(({ won }) => won).flatMap(({ land, other, towns }) => day.lands.filter(({ name, protector }) => protector === other && name !== land).map(({ name }) => ({ km: way(name, other).km, yes: towns.includes(name) })));
+  const share = (list) => list.filter(({ yes }) => yes).length / list.length;
+  const [near, far] = [obeys.filter(({ km }) => km < 300), obeys.filter(({ km }) => km >= 300)];
+  assert.ok(far.length > 20 && share(near) > 2 * share(far), `${share(near)} of ${near.length} and ${share(far)} of ${far.length}`);
 });
 
 test('realms 12: the sea people burn the rafts of a large realm only', () => {
