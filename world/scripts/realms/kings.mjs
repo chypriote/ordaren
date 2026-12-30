@@ -217,7 +217,7 @@ function waitsAt(food, town, who, helps = []) {
 }
 
 // With so many of the people of a region, a crown comes in one of two years. In Neresol, the noble families of nearly all cities must say yes.
-const CROWN = 0.44, CROWN_IN_NERESOL = 0.65;
+const CROWN = 0.49, CROWN_IN_NERESOL = 0.7;
 export const shareOf = (food, lord) => {
   const region = food.lands.filter((land) => land.region === landOf(food, lord).region);
   return sum(region.filter(({ name, holder }) => name === lord || holder === lord), (land) => land.people) / sum(region, (land) => land.people);

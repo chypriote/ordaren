@@ -52,6 +52,7 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | --- | --- | --- |
 | A great story | One or two in nearly every century | century 11 |
 | A huge beast walks for a stack | In 2 to 3 of 100 centuries | magic 14 |
+| A crown | About 15 in 12 centuries, one in three of them in Neresol | realms 3 |
 | Somebody wears a crown at the Mere | In about 40 of 100 centuries | realms 7 |
 | A great sickness | About once in a century | customs 15 |
 | Tens of thousands of people walk to the giant | In about 4 of 100 centuries | customs 12 |

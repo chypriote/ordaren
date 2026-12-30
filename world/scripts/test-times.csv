@@ -7,30 +7,30 @@ animals/animals.test.mjs,980ef7c55407,3,animals 2: who leaves the prey alone los
 animals/animals.test.mjs,980ef7c55407,5,animals 2: a clever ruler more often leaves the prey alone
 animals/animals.test.mjs,980ef7c55407,6,animals 1: hunters come to the road only after a bad harvest, and only in that region
 animals/animals.test.mjs,980ef7c55407,7,animals 5: farmers kill the heat hunters after a bad summer, and years later a village is under lava
-century/century.test.mjs,566802f262a7,0,century 2: each line is a whole sentence, and nothing is missing in it
-century/century.test.mjs,566802f262a7,0,century 3: a line has one number at most
-century/century.test.mjs,566802f262a7,0,century 4: the chronicle has a text for the start and the end of each new way
-century/century.test.mjs,566802f262a7,0,century 5: each world has its own rolls, in each year
-century/century.test.mjs,566802f262a7,0,century 5: no script takes chance from another place
-century/century.test.mjs,566802f262a7,0,century 5: the rolls of a subject do not depend on the rolls before
-century/century.test.mjs,566802f262a7,0,century 5: the same rolls give the same name, also for a whole region
-century/century.test.mjs,566802f262a7,0,century 6: a scale goes step by step, and never jumps at a number
-century/century.test.mjs,566802f262a7,0,century 7: each event has a number, and its cause is an earlier event of the same history
-century/century.test.mjs,566802f262a7,13,century 5: the world goes on from a saved year with only its seed
-century/century.test.mjs,566802f262a7,14,century 1: the same seed gives the same history
-century/century.test.mjs,566802f262a7,14,century 1: the same seed gives the same new people, with the same names
-century/century.test.mjs,566802f262a7,53,century 5: a different fate of some towns does not change the weather
-century/presets.test.mjs,df5addbf7d94,0,century 10: a preset that does not exist is an error
-century/presets.test.mjs,df5addbf7d94,8,century 10: a preset changes people, harvests or stones, and a history keeps it
-century/scars.test.mjs,62fe40f0401d,0,century 8: after 20 to 60 years, an old war is a reason for hate again
-century/scars.test.mjs,62fe40f0401d,0,century 8: an ambitious ruler uses it more often, and a small wound heals
-century/scars.test.mjs,62fe40f0401d,0,century 9: a story that happened a short time ago comes less often, and an old one more often
-century/scars.test.mjs,62fe40f0401d,1,century 8: the chronicle can say which old event it was
-century/scars.test.mjs,62fe40f0401d,12,century 9: a hungry town builds a mill less often when another one was built last year
-century/story.test.mjs,b19d972c32a6,0,century 11: a story with many different steps is great, and one with a few steps is not
-century/story.test.mjs,b19d972c32a6,0,century 12: the pressure rises in quiet years, and falls after a great story
-century/story.test.mjs,b19d972c32a6,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
-century/story.test.mjs,b19d972c32a6,0,century 13: what a great story leaves behind does not fade
+century/century.test.mjs,80fb461faa03,0,century 2: each line is a whole sentence, and nothing is missing in it
+century/century.test.mjs,80fb461faa03,0,century 3: a line has one number at most
+century/century.test.mjs,80fb461faa03,0,century 4: the chronicle has a text for the start and the end of each new way
+century/century.test.mjs,80fb461faa03,0,century 5: each world has its own rolls, in each year
+century/century.test.mjs,80fb461faa03,0,century 5: no script takes chance from another place
+century/century.test.mjs,80fb461faa03,0,century 5: the rolls of a subject do not depend on the rolls before
+century/century.test.mjs,80fb461faa03,0,century 5: the same rolls give the same name, also for a whole region
+century/century.test.mjs,80fb461faa03,0,century 6: a scale goes step by step, and never jumps at a number
+century/century.test.mjs,80fb461faa03,0,century 7: each event has a number, and its cause is an earlier event of the same history
+century/century.test.mjs,80fb461faa03,12,century 1: the same seed gives the same history
+century/century.test.mjs,80fb461faa03,12,century 1: the same seed gives the same new people, with the same names
+century/century.test.mjs,80fb461faa03,12,century 5: the world goes on from a saved year with only its seed
+century/century.test.mjs,80fb461faa03,49,century 5: a different fate of some towns does not change the weather
+century/presets.test.mjs,f9265f27c21a,0,century 10: a preset that does not exist is an error
+century/presets.test.mjs,f9265f27c21a,8,century 10: a preset changes people, harvests or stones, and a history keeps it
+century/scars.test.mjs,adb80a674b81,0,century 8: after 20 to 60 years, an old war is a reason for hate again
+century/scars.test.mjs,adb80a674b81,0,century 8: an ambitious ruler uses it more often, and a small wound heals
+century/scars.test.mjs,adb80a674b81,0,century 9: a story that happened a short time ago comes less often, and an old one more often
+century/scars.test.mjs,adb80a674b81,1,century 8: the chronicle can say which old event it was
+century/scars.test.mjs,adb80a674b81,14,century 9: a hungry town builds a mill less often when another one was built last year
+century/story.test.mjs,8f85a7a3b26f,0,century 11: a story with many different steps is great, and one with a few steps is not
+century/story.test.mjs,8f85a7a3b26f,0,century 12: the pressure rises in quiet years, and falls after a great story
+century/story.test.mjs,8f85a7a3b26f,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
+century/story.test.mjs,8f85a7a3b26f,0,century 13: what a great story leaves behind does not fade
 clans/clans.test.mjs,5a68c2094147,0,clans 1: a cold summer empties the store, all eat equally, and only a clan without a store loses people
 clans/clans.test.mjs,5a68c2094147,0,clans 8: a cold summer at the ice empties a tank, thirst kills, and a clan that grows opens old wells
 clans/clans.test.mjs,5a68c2094147,12,clans 16: after a revolt that frees the slaves, the ring of the Oruneshi comes home
@@ -256,26 +256,26 @@ protection/protection.test.mjs,21bce915db21,36,protection 5: a town leaves more 
 protection/protection.test.mjs,21bce915db21,5,protection 3: protected towns come to help when their protector is attacked, a friend more often
 protection/protection.test.mjs,21bce915db21,58,protection 8: a protector offers protection or a pact to a town between two of its places, and not to a town far from them
 protection/protection.test.mjs,21bce915db21,63,protection 6: an ambitious protector marches against the town that left
-realms/crown.test.mjs,023dfbf41d90,1919,realms 1, realms 3, realms 4: a crown needs a large part of a region, and no lord starts in the first five years
-realms/realms.test.mjs,31be8fe705cf,173,realms 5: only a ruler with a crown goes to another region or to an order
-realms/realms.test.mjs,31be8fe705cf,269,realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does
-realms/realms.test.mjs,632f472cbdcb,0,realms 10, realms 11: a far town is harder to rule, but not always lost
-realms/realms.test.mjs,632f472cbdcb,0,realms 13: the army of a realm is smaller than the armies of its towns
-realms/realms.test.mjs,632f472cbdcb,0,realms 14: after a war against the others, a realm rests for at least three years
-realms/realms.test.mjs,632f472cbdcb,0,realms 15: each war makes a coalition smaller, and the far lords leave first
-realms/realms.test.mjs,632f472cbdcb,0,realms 21: when a city falls, the near towns under its protection obey the winner more often than the far ones
-realms/realms.test.mjs,632f472cbdcb,0,realms 3: a town has one ruler, and each ruler of towns has a realm
-realms/realms.test.mjs,632f472cbdcb,0,realms 3: an elected mayor with a crown ends the elections, and they come back when the crown is gone
-realms/realms.test.mjs,632f472cbdcb,1,realms 19: a ruler saves grain before a war too far to be home for the harvest
-realms/realms.test.mjs,632f472cbdcb,1,realms 2: an army, a duel, an open gate or bread wins a town
-realms/realms.test.mjs,632f472cbdcb,14,realms 12: the sea people burn the rafts of a large realm only
-realms/realms.test.mjs,632f472cbdcb,16,realms 6: the cities of Neresol choose one leader only in a danger
-realms/realms.test.mjs,632f472cbdcb,21,realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
-realms/realms.test.mjs,632f472cbdcb,27,realms 16: the lords first free towns, and kill the ruler only when they come again
-realms/realms.test.mjs,632f472cbdcb,3,realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it
-realms/realms.test.mjs,632f472cbdcb,4,realms 20: the army of a far war misses the harvest, and the winner takes grain
-realms/realms.test.mjs,632f472cbdcb,6,realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty
-realms/realms.test.mjs,632f472cbdcb,6,realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns
+realms/crown.test.mjs,cab5f8e5b737,2181,realms 1, realms 3, realms 4: a crown needs a large part of a region, and no lord starts in the first five years
+realms/realms.test.mjs,9fac921db72c,0,realms 10, realms 11: a far town is harder to rule, but not always lost
+realms/realms.test.mjs,9fac921db72c,0,realms 13: the army of a realm is smaller than the armies of its towns
+realms/realms.test.mjs,9fac921db72c,0,realms 14: after a war against the others, a realm rests for at least three years
+realms/realms.test.mjs,9fac921db72c,0,realms 15: each war makes a coalition smaller, and the far lords leave first
+realms/realms.test.mjs,9fac921db72c,0,realms 21: when a city falls, the near towns under its protection obey the winner more often than the far ones
+realms/realms.test.mjs,9fac921db72c,0,realms 3: a town has one ruler, and each ruler of towns has a realm
+realms/realms.test.mjs,9fac921db72c,0,realms 3: an elected mayor with a crown ends the elections, and they come back when the crown is gone
+realms/realms.test.mjs,9fac921db72c,1,realms 19: a ruler saves grain before a war too far to be home for the harvest
+realms/realms.test.mjs,9fac921db72c,1,realms 2: an army, a duel, an open gate or bread wins a town
+realms/realms.test.mjs,9fac921db72c,20,realms 12: the sea people burn the rafts of a large realm only
+realms/realms.test.mjs,9fac921db72c,241,realms 5: only a ruler with a crown goes to another region or to an order
+realms/realms.test.mjs,9fac921db72c,25,realms 6: the cities of Neresol choose one leader only in a danger
+realms/realms.test.mjs,9fac921db72c,3,realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it
+realms/realms.test.mjs,9fac921db72c,31,realms 16: the lords first free towns, and kill the ruler only when they come again
+realms/realms.test.mjs,9fac921db72c,35,realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
+realms/realms.test.mjs,9fac921db72c,442,realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does
+realms/realms.test.mjs,9fac921db72c,6,realms 20: the army of a far war misses the harvest, and the winner takes grain
+realms/realms.test.mjs,9fac921db72c,8,realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty
+realms/realms.test.mjs,9fac921db72c,9,realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns
 shared/rules.test.mjs,244bbccccdce,0,each rule has a script, and each script names a rule that exists
 shared/rules.test.mjs,244bbccccdce,0,each rule has a test, and each test names a rule that exists
 shared/rules.test.mjs,244bbccccdce,0,each rule has its own number, and stands in the folder of its name
