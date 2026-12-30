@@ -47,6 +47,7 @@ import { protectorOf } from '../war/army.mjs';
 import { asleep, cityRulers, touched, wakes } from '../people/rulers.mjs';
 import { townLands } from './towns.mjs';
 import { numbered } from '../shared/causes.mjs';
+import { presetYear } from '../century/presets.mjs';
 
 const FIRST_YEAR = 1041;
 const GROWS = 1 + (BIRTHS - DEATHS) / 1000;
@@ -159,7 +160,7 @@ export function harvest(before, seed, wars = before.wars) {
   const { year, half, folk } = food;
   // Each subject and each town has its own rolls in this half of the year.
   const own = (...names) => seed.at(year, half, ...names);
-  const sky = weathers(year, own('weather'));
+  const sky = weathers(year, own('weather'), food.preset?.bad_harvests);
   const events = [];
   const tell = (event) => event && events.push(numbered(food, { year, half, ...event }, events.length + 1));
   // The harvests come first, because hunger and hunters follow from them.
@@ -383,6 +384,7 @@ export function harvest(before, seed, wars = before.wars) {
   storyYear(food, [...events], own('story'), tellFolk);
   for (const event of events) for (const town of touched(event)) wakes(food, town, seed);
   findRulers();
+  presetYear(food);
   const bread = food.bread * 0.5 + 0.5 * Math.min(6, Math.max(0.7, Math.sqrt(1 / Math.max(0.1, arrives)) * (1 + 5 * missing / needed) * (sky.Tranelle < 1 ? 1.25 : sky.Tranelle > 1 ? 0.88 : 1)));
   return { food: { ...food, lands, bread, news: half === 1 ? events : [...food.news, ...events], year: half === 2 ? year + 1 : year, half: half === 2 ? 1 : 2, mines: half === 2 ? dig(food.mines) : food.mines }, events, supply, arrives };
 }

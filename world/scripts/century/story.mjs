@@ -7,10 +7,11 @@ const GROVES = ({ forest }) => forest.groves.map(({ name }) => name);
 const without = (names, not) => [...new Set(names)].filter((name) => name && name !== not);
 
 // "begins" starts a story, and "steps" are what can follow. "also" follows only when it names somebody of the story.
-// "ends" says who hates or likes whom from then on, for always.
-// Rules: century 10, century 12.
+// "lasts" says that it is not over yet. "ends" says who hates or likes whom from then on, for always.
+// Rules: century 11, century 13.
 export const STORIES = {
   'the tree': {
+    lasts: ({ forest }) => forest.closed,
     begins: ['an apprentice tells'],
     steps: ['a new great sword', 'the forest closes', 'the orders punish one of them', 'the orders hunt together', 'the hunt for the druids', 'a war at the edge of the forest', 'the forest opens', 'a town goes ashore'],
     also: ['two orders fight', 'an order breaks', 'an order dies'],
@@ -21,6 +22,7 @@ export const STORIES = {
     },
   },
   'the league': {
+    lasts: ({ orders }) => orders.league,
     begins: ['the orders make a league'],
     steps: ['the lords unite', 'the knights found a realm', 'the realm of the knights attacks', 'the league ends'],
     also: ['towns are free again', 'all roads close', 'two orders fight', 'an order breaks', 'an order dies', 'an order takes a town'],
@@ -36,6 +38,7 @@ export const STORIES = {
     },
   },
   'the crown': {
+    lasts: ({ kings }, { land }) => kings[land]?.crown,
     begins: ['the others unite', 'a crown'],
     also: ['a crown', 'the others unite', 'a lord leaves the coalition', 'the crown goes on', 'an order bends the knee', 'the sea people burn the rafts', 'towns leave a realm', 'a realm breaks at a death', 'a mayor gives towns back', 'the crown is gone', 'the cities choose one leader', 'all roads close', 'a held town rises', 'heirs fight', 'a murder', 'a ruler takes a pass', 'a trap at the peace meeting', 'a new custom'],
     ends: (food, story) => neighbors(food, story, 'neighbors'),
@@ -61,7 +64,7 @@ const QUIET = 30, MOST = 4;
 // The same kind waits for about as long as people can remember it from their grandparents. Another one waits while one is running.
 const REMEMBERED = 80, WHILE_ANOTHER = 0.5;
 // How much more easily an open conflict takes its next step, or a new one begins.
-// Rules: century 10, century 11.
+// Rules: century 11, century 12.
 export function push({ story, year }, kind) {
   const told = story.told[kind], running = story.now.find((one) => one.kind === kind), other = story.now.some((one) => one.kind !== kind && isGreat(one));
   return (running || told === undefined ? 1 : more(year - told, REMEMBERED)) * (other && !running ? WHILE_ANOTHER : 1) * (1 + MOST * more(year - story.since, QUIET, 3));
@@ -102,7 +105,7 @@ const SILENT = 12;
 // Each year, the two sides tell the story again, so their hate or their friendship comes back to this.
 const STAYS = 6, COMES_BACK = 0.2;
 const known = (food, name) => Boolean(food.orders.all[name] || food.lands.some((land) => land.name === name) || GROVES(food).includes(name));
-// Rules: century 10, century 12.
+// Rules: century 11, century 13.
 export function storyYear(food, events, luck, tell) {
   const { story, year, half } = food;
   for (const event of events) follows(story, event);
@@ -113,7 +116,7 @@ export function storyYear(food, events, luck, tell) {
     if (now < STAYS) feel(food, one, two, (likes ? -1 : 1) * COMES_BACK * (STAYS - now));
   }
   for (const one of [...story.now]) {
-    if (!luck.at(one.kind, one.land).happens(more(year - one.last, SILENT, 6))) continue;
+    if (STORIES[one.kind].lasts?.(food, one) || !luck.at(one.kind, one.land).happens(more(year - one.last, SILENT, 6))) continue;
     story.now = story.now.filter((other) => other !== one);
     if (!isGreat(one)) continue;
     const end = STORIES[one.kind].ends(food, one);

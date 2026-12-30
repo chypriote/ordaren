@@ -11,7 +11,7 @@ aliases: ["Vorbort"]
 
 *Town before the gate*
 
-Town before the gate. *Trade.* Traders did not want to pay the toll of [Lacaten](../../../pages/lacaten.md) two times, so they built store houses outside of the gate. The [stores](../../../pages/buildings-and-walls-of-the-towns.md#work-and-water) are a closed row of high walls without windows. People store grain, load carts, keep inns and trade. The families who own the store houses decide together. Name: from “Fuori porta”, then Vorborta: outside the gate, where nobody pays the toll two times. Key: `Dogana`.
+Town before the gate. *Trade.* Traders did not want to pay the toll of [Lacaten](../../../pages/lacaten.md) two times, so they built store houses outside of the gate. The [stores](../../../pages/buildings-and-walls-of-the-towns.md#work-and-water) are a closed row of high walls without windows. People store grain, load carts, keep inns and trade. The four families who own the store houses decide together. Two farm villages nearby bring their grain to the town. Name: from “Fuori porta”, then Vorborta: outside the gate, where nobody pays the toll two times. Key: `Dogana`.
 
 ## History
 

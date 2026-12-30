@@ -28,7 +28,7 @@ const play = (list, until, seed = 1) => {
   return { food, told };
 };
 
-test('century 10: a story with many different steps is great, and one with a few steps is not', () => {
+test('century 11: a story with many different steps is great, and one with a few steps is not', () => {
   const { told } = play(LEAGUE, 80);
   assert.equal(told.length, 1);
   const [{ kind, land, other, lords, steps, from }] = told;
@@ -40,13 +40,13 @@ test('century 10: a story with many different steps is great, and one with a few
   assert.ok(!isGreat({ steps: Array(8).fill('a step'), since: 30, last: 33, names: LORDS }));
 });
 
-test('century 11: the pressure rises in quiet years, and falls after a great story', () => {
+test('century 12: the pressure rises in quiet years, and falls after a great story', () => {
   const at = (year, story = {}) => push({ story: { ...firstStory(), ...story }, year }, 'the tree');
   assert.ok(at(5) < 1.1 && at(30) > 2 && at(60) > at(30) && at(1000) <= 5);
   assert.ok(at(60, { since: 58 }) < 1.1);
 });
 
-test('century 11: the same kind does not come again for about 80 years, and another kind waits while a great story runs', () => {
+test('century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs', () => {
   const same = (years) => push({ story: { ...firstStory(), since: 100, told: { 'the tree': 100 } }, year: 100 + years }, 'the tree');
   assert.ok(same(20) < 0.05 && same(80) > 1.5);
   const { food } = play(LEAGUE, 43);
@@ -54,7 +54,7 @@ test('century 11: the same kind does not come again for about 80 years, and anot
   assert.ok(push(food, 'the tree') < push(food, 'the league') && push(food, 'the tree') > 0);
 });
 
-test('century 12: what a great story leaves behind does not fade', () => {
+test('century 13: what a great story leaves behind does not fade', () => {
   const { food } = play(LEAGUE, 80);
   assert.equal(food.story.stays.length, 2 * LORDS.length - 1);
   // The hate of other years fades, and this one comes back each year.

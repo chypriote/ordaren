@@ -17,19 +17,19 @@ const MOST_HANDS = 1.12;
 const WAR = 25 / 100;
 const CALM_YEARS = 10;
 
-// 1 is a normal harvest. The first 10 years are mild.
+// 1 is a normal harvest. The first 10 years are mild. "often" makes bad harvests come more often, as a preset does.
 // Rule: food 1.
-export function weather(year, luck) {
+export function weather(year, luck, often = 1) {
   const calm = year <= CALM_YEARS;
-  if (!calm && luck.happens(VERY_BAD)) return 0.4;
-  if (luck.happens(BAD)) return calm ? 0.85 : 0.7;
+  if (!calm && luck.happens(VERY_BAD * often)) return 0.4;
+  if (luck.happens(calm ? BAD : BAD * often)) return calm ? 0.85 : 0.7;
   return luck.happens(GOOD) ? 1.2 : 1;
 }
 
-export function weathers(year, luck) {
-  const all = Object.fromEntries(REGIONS.map((region) => [region, weather(year, luck.at(year, region))]));
+export function weathers(year, luck, often) {
+  const all = Object.fromEntries(REGIONS.map((region) => [region, weather(year, luck.at(year, region), often)]));
   // A land has the weather of its region, or its own.
-  return { ...all, of: (region, name) => { const own = luck.at(year, region, name); return region in all ? (own.happens(SAME) ? all[region] : weather(year, own)) : 1; } };
+  return { ...all, of: (region, name) => { const own = luck.at(year, region, name); return region in all ? (own.happens(SAME) ? all[region] : weather(year, own, often)) : 1; } };
 }
 
 // soil(stones): the part of a normal harvest that tired soil gives. "stones" is the part of its need that it gets.
