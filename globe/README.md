@@ -1,5 +1,5 @@
 # Globe of Ordaren
-To look at it, start a web server in `page/`, for example `python -m http.server`, and open it in a browser. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
+The land that it shows stands in [`base/land/`](../base/README.md#the-land): the places, roads, villages, footpaths and great rivers. `page/` only draws it. To look at it, run `python site/build.py`, then `python -m http.server --directory _site` in the root of the repository, and open http://localhost:8000/globe/. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
 ## Check roads, places, villages and paths
 
@@ -62,6 +62,10 @@ The "City score" button colors the land by the score that `check.py site` uses, 
     python score_map.py
 
 It takes about three minutes. It needs numpy, numba, scipy and Pillow.
+
+## Change the land
+
+A script that changes the land imports `land.py` and works on the files in `base/land/`: `roads = land.read('roads')`, then `land.write('roads', roads)`. The names are `places`, `roads`, `villages`, `paths` and `rivers`. The scripts up to version 54 wrote `page/data.js`, which held the same lists before, so do not run them again on the land of today.
 
 ## Build it again
 

@@ -36,4 +36,10 @@ dd{white-space:pre-line}.nb{white-space:nowrap}.coat{height:1.3em;width:auto;ver
 <div id="zoom"><button class="z" id="in" aria-label="Zoom in">+</button><button class="z" id="out" aria-label="Zoom out">−</button><button class="z" id="key" aria-label="Signs" title="Signs" aria-expanded="false">?</button><button id="held" aria-pressed="false">Held land</button><button id="score" aria-pressed="false">City score</button><button id="all">Whole world</button></div>
 <div id="foot"><div id="scale" hidden>City score<i></i>0<span>10 or more</span></div><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
 <section id="card" class="pan" hidden aria-live="polite"></section><section id="list" class="pan" hidden></section>
-<script src="data.js"></script><script src="globe.js"></script></body></html>
+<script src="texts.js"></script><script>
+// The land and the people come from the base. globe.js needs them from its first line, so it starts after them.
+const load=async(file,as)=>{const r=await fetch(`../base/${file}`);if(!r.ok)throw Error(r.url);return r[as]()};
+Promise.all([...['places','roads','villages','paths','rivers'].map(n=>load(`land/${n}.json`,'json')),load('first-day/places.csv','text')]).then(([PLACES,ROADS,VILLAGES,PATHS,RIVERS,list])=>{
+ const people=new Map(list.trim().split('\n').slice(1).map(l=>l.split(',')));for(const p of PLACES)p.m=+(people.get(p.n)||0);
+ Object.assign(window,{PLACES,ROADS,VILLAGES,PATHS,RIVERS});const s=document.createElement('script');s.src='globe.js';document.body.append(s)});
+</script></body></html>

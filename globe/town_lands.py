@@ -15,7 +15,7 @@ from scipy import ndimage
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
-import check as c, town_numbers as t
+import check as c, land, town_numbers as t
 
 FARM = 1
 SPARE = dict(tranelle=45, varagne=34, neresol=30)      # tons of grain that one farm village can sell
@@ -33,11 +33,8 @@ def villages(g):
     new, food, people, _ = t.towns(g)
     lords = t.read('villages-of-the-lords')
     old = {*OLD, *(r['lord'] for r in lords)}
-    data = json.JSONDecoder()
-    s = (c.HERE / 'page/data.js').read_text(encoding='utf-8')
-    V = data.raw_decode(s[s.index('const VILLAGES=') + len('const VILLAGES='):])[0]
     taken = {(float(r['longitude']), float(r['latitude'])) for r in lords}
-    V = [(x / 20, y / 20) for x, y, k in V if k == FARM and (x / 20, y / 20) not in taken]
+    V = [(x / 20, y / 20) for x, y, k in land.read('villages') if k == FARM and (x / 20, y / 20) not in taken]
     names = [n for n in food if n not in old and n not in t.WATCH and food[n]['region'] in SPARE and g.places[n]['n'] != 'Grassaut']
     towns, at = c.xyz([g.at(n) for n in names]), c.xyz(V)
     free, tree, out = np.ones(len(V), bool), cKDTree(at), []

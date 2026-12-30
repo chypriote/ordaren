@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const wiki = (file) => readFileSync(new URL(`../wiki/${file}`, import.meta.url), 'utf8');
 
-// The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin. A place without a page has its position on the globe.
+// The position on the wiki page of a place: a city, a village, a stronghold, a grove or a ruin. A place without a page has its position in base/land/.
 // The name of a region gives the position of one of its towns. random gives numbers from 0 to 1, and decides which town.
 export function positionOf(place, random) {
   if (REGIONS.includes(place.toLowerCase())) {
@@ -29,7 +29,7 @@ function readPosition(page) {
 
 let places;
 function onTheGlobe(name) {
-  places ??= new Function(`${readFileSync(new URL('../globe/page/data.js', import.meta.url), 'utf8')}; return PLACES;`)();
+  places ??= JSON.parse(readFileSync(new URL('../base/land/places.json', import.meta.url), 'utf8'));
   const place = places.find(({ n }) => n.toLowerCase() === name);
   return place ? { longitude: place.x, latitude: place.y } : null;
 }

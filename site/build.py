@@ -16,7 +16,7 @@ WIKI = ROOT / "wiki"
 PAGES = ("pages/", "../base/")
 
 # Address on the website -> folder in the repository.
-COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling"}
+COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling", "base/land": "base/land"}
 
 
 def read(path):

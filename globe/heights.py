@@ -14,7 +14,6 @@ import hashlib
 import heapq
 import json
 import math
-import re
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -24,6 +23,8 @@ from numba import njit, prange
 from PIL import Image
 from scipy.ndimage import binary_dilation, distance_transform_edt, zoom
 from scipy.spatial import cKDTree
+
+from land import read
 
 HERE = Path(__file__).parent
 W, H = 8192, 4096
@@ -257,8 +258,7 @@ def build():
     # no hills in water and beside it, nor in a town
     wet = large(np.isin(land, WATER))
     calm = np.clip(1 - distance_transform_edt(~wet) / 3, 0, 1).astype('f4')
-    data = (HERE / 'page/data.js').read_text(encoding='utf-8')
-    towns = [(p['x'], p['y']) for p in json.loads(re.search(r'const PLACES=(.*?);\n', data, re.S)[1])]
+    towns = [(p['x'], p['y']) for p in read('places')]
     y, x = np.mgrid[-4:5, -12:13]
     for lo, la in towns:
         r, c = int((90 - la) * H / 180) + y, int((lo + 180) * W / 360) + x
@@ -304,7 +304,7 @@ def build():
 def fine():
     """the fine heights, from the copy in the folder for temporary files when the land is the same"""
     key = hashlib.sha256(b''.join((HERE / f).read_bytes() for f in ('heights.py', 'page/height.png', 'build/rivers.json')))
-    key.update(re.search(r'const PLACES=.*?;\n', (HERE / 'page/data.js').read_text(encoding='utf-8'), re.S)[0].encode())
+    key.update(json.dumps([(p['x'], p['y']) for p in read('places')]).encode())
     copy = Path(tempfile.gettempdir()) / f'ordaren-heights-{key.hexdigest()[:16]}.npy'
     if copy.exists():
         return np.load(copy, mmap_mode='r')
@@ -348,8 +348,7 @@ def measure():
     mean = np.asarray(f).reshape(h.shape[0], k, h.shape[1], k).mean((1, 3))
     print(f'lakes: the largest change of a cell away from the shore is {np.abs(mean - h)[inner].max():.1f} m')
     print(f'cells of 10 km: half of them change by less than {np.median(np.abs(mean - h)):.0f} m, 99% by less than {np.percentile(np.abs(mean - h), 99):.0f} m')
-    data = (HERE / 'page/data.js').read_text(encoding='utf-8')
-    towns = json.loads(re.search(r'const PLACES=(.*?);\n', data, re.S)[1])
+    towns = read('places')
     q = [(p['x'], p['y']) for p in towns]
     d = sample(f, q) - sample(h, q)
     print(f'{len(towns)} places: {(np.abs(d) < 10).mean():.0%} change by less than 10 m. The largest changes:',
