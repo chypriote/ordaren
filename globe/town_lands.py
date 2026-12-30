@@ -21,6 +21,8 @@ FARM = 1
 SPARE = {r: int(t.FARMS[r]['grain_left_in_tons']) for r in ('tranelle', 'varagne', 'neresol')}      # tons of grain that one farm village can sell
 FAR, CLOSE, FEW = 300, 50, 3                            # km to a village that sells its grain, km to the own villages of a town, and how many
 OLD = [*t.group('free town'), *t.group('farm city')]    # their land is counted with their region
+# The four families of Vorbort need grain for their store houses, so villages farther away also bring it there.
+CLOSE_TO = {'Vorbort': 100}
 GRID, WALK = .3, 30                                     # degrees of a cell, and km that a person walks in a day
 PROTECTS, ALLY, BESIDE = 7, 10, 30                      # days for each tie, and km to the water that two places share
 # The new cities around Solvano. Borsera and Basboca stand together against it.
@@ -50,7 +52,7 @@ def villages(g):
     for _ in range(FEW):
         for i, n in enumerate(names):
             if g.places[n]['t'] in ('town', 'farm'):
-                take(i, CLOSE)
+                take(i, CLOSE_TO.get(n, CLOSE))
     own = Counter(n for n, *_ in out)
     need = [int(np.ceil(max(0, food[n]['needs'] - food[n]['grows']) / SPARE[food[n]['region']])) - own[n] for n in names]
     short = 0
