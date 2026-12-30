@@ -11,7 +11,7 @@ aliases: ["Bavaca"]
 
 *Town · proposed history*
 
-Town, 19.1° N, 147.6° W. The first words were “bassa vacca”, meaning “low cow” (proposal).
+Town. The first words were “bassa vacca”, meaning “low cow” (proposal).
 
 The river waters low ground where cattle can graze beside fields (proposal).
 Pasture and crops could feed a household through a hard winter (proposal).

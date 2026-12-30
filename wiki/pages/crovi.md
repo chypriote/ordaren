@@ -11,4 +11,4 @@ aliases: ["Crovi"]
 
 *Guard house · guarding the road*
 
-Guard house, 71.2° W, 25° N. It stands near water, on the road that Rancasson and Nova Shon share. The knights guard the road. Caravans rest here. The road leaves the crevices 280 km farther, at [Taglab](taglab.md).
+Guard house. It stands near water, on the road that Rancasson and Nova Shon share. The knights guard the road. Caravans rest here. The road leaves the crevices 280 km farther, at [Taglab](taglab.md).

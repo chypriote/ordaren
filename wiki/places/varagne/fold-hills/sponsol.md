@@ -11,7 +11,7 @@ aliases: ["Sponsol"]
 
 *Town · farming and trade*
 
-Town, 124.5° W, 13.6° S. The south shore of the lake has fish. People farm and trade.
+Town. The south shore of the lake has fish. People farm and trade.
 
 ## Proposed history
 

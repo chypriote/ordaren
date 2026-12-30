@@ -11,7 +11,7 @@ aliases: ["Porlor"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 23.3° N, 114.3° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 Lorenza’s landing stood on a lake in the old shield (proposal).
 Fish supplied food while the thin soil supplied little grain (proposal).

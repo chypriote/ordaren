@@ -11,7 +11,7 @@ aliases: ["Bodeuta"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 17.6° N, 93.6° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 A delta spread the river water over the lake shore (proposal).
 Fish fed the households, and the wet soil fed a small garden (proposal).

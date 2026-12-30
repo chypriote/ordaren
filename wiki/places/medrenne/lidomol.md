@@ -11,7 +11,7 @@ aliases: ["Lidomol"]
 
 *Town · proposed history*
 
-Town, 23.0° N, 148.5° W. The first words were “lido molle”, meaning “soft beach” (proposal).
+Town. The first words were “lido molle”, meaning “soft beach” (proposal).
 
 The beach is soft, and the lake brings fish close to shore (proposal).
 Homes stood above the wet sand, where their gardens had firmer ground (proposal).

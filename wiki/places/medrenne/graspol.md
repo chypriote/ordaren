@@ -11,7 +11,7 @@ aliases: ["Graspol"]
 
 *Town · proposed history*
 
-Town, 33.5° N, 160.2° W. The first words were “grassa polvere”, meaning “rich dust” (proposal).
+Town. The first words were “grassa polvere”, meaning “rich dust” (proposal).
 
 A rare patch of rich river soil made a wider field possible here (proposal).
 That field gave stranded workers another way to feed themselves after Estevarre fell (proposal).

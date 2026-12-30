@@ -11,7 +11,7 @@ aliases: ["Scurono"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 39.8° N, 97.8° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 A dark walnut grew beside the northern river (proposal).
 The open ground around it gave room for a household and a field (proposal).

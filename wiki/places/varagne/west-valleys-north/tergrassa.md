@@ -11,7 +11,7 @@ aliases: ["Tergrassa"]
 
 *Farm city · farming and trade*
 
-Farm city, 92° W, 13.3° N. There is much land beside the river. People farm, store grain and trade.
+Farm city. There is much land beside the river. People farm, store grain and trade.
 
 ## Proposed history
 

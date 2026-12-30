@@ -11,7 +11,7 @@ aliases: ["Toama"]
 
 *Town · proposed history*
 
-Town, 12.5° N, 167.7° W. The first words were “orto Amarante”, meaning “garden of the founder Amarante” (proposal).
+Town. The first words were “orto Amarante”, meaning “garden of the founder Amarante” (proposal).
 
 The lake watered the garden ground (proposal).
 Fish could make up for crops lost to the narrow shore fields (proposal).

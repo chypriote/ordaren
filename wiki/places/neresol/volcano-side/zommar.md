@@ -15,7 +15,7 @@ aliases: ["Zommar"]
 
 *Coat of arms*
 
-Farm city, 83.3° E, 14.5° S. *Farming and trade.* It lies between the farm rivers and the two paved roads over the lava, so all roads from the east valleys meet here. Most people farm or work for the caravans. After the [great shaking](../../../pages/living-memory.md#the-great-shaking), many people fled here from the lava. Their families live in small houses between the old wall and a newer one, and people broke five more openings into the old wall for the carts. The [grain stores](../../../pages/buildings-and-walls-of-the-towns.md#work-and-water) are large round towers. Name: from “Someria”, then Sommar: the place of loads. Key: `Palumo`.
+Farm city. *Farming and trade.* It lies between the farm rivers and the two paved roads over the lava, so all roads from the east valleys meet here. Most people farm or work for the caravans. After the [great shaking](../../../pages/living-memory.md#the-great-shaking), many people fled here from the lava. Their families live in small houses between the old wall and a newer one, and people broke five more openings into the old wall for the carts. The [grain stores](../../../pages/buildings-and-walls-of-the-towns.md#work-and-water) are large round towers. Name: from “Someria”, then Sommar: the place of loads. Key: `Palumo`.
 
 ## History
 

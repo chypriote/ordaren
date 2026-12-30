@@ -11,7 +11,7 @@ aliases: ["Pasul"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 15.7° S, 118.2° W. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 The last pass between the fold hills came down to the river (proposal).
 A later household used the bank below the pass after the schools closed (proposal).

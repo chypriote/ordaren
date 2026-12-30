@@ -11,7 +11,7 @@ aliases: ["Momela"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 3.2° S, 178.8° E. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 A soft apple tree grew beside the river bank (proposal).
 Its shade marked the place where the first households stopped (proposal).

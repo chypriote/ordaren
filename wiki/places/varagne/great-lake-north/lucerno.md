@@ -11,7 +11,7 @@ aliases: ["Lucerno"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 8.6° N, 141.6° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 A new lizard was seen beside the lake on the old shield (proposal).
 The water gave fish, while the rock gave little field soil (proposal).

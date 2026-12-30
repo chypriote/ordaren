@@ -11,7 +11,7 @@ aliases: ["Spigabi"]
 
 *Town · proposed history*
 
-Town, 23.8° N, 174.8° W. The first words were “spiga bianca”, meaning “white ear of grain” (proposal).
+Town. The first words were “spiga bianca”, meaning “white ear of grain” (proposal).
 
 Grain grows beside the river, not across the whole valley (proposal).
 Nearby households kept the small harvest first (proposal).

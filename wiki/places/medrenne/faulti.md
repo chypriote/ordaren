@@ -11,7 +11,7 @@ aliases: ["Faulti"]
 
 *Town · proposed history*
 
-Town, 25.1° N, 145.2° W. The first words were “fango ultimo”, meaning “last silt” (proposal).
+Town. The first words were “fango ultimo”, meaning “last silt” (proposal).
 
 Silt makes this lake edge soft (proposal).
 People could fish from shore, but they had to build on firmer ground above the mud (proposal).

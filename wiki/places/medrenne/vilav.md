@@ -11,7 +11,7 @@ aliases: ["Vilav"]
 
 *Town · proposed history*
 
-Town, 17.0° N, 158.4° W. The first words were “villa Lavinella”, meaning “farm of the founder Lavinella” (proposal).
+Town. The first words were “villa Lavinella”, meaning “farm of the founder Lavinella” (proposal).
 
 The farm lies at the lake edge (proposal).
 Residents worked its fields and fished from shore during hard winters (proposal).

@@ -72,6 +72,7 @@ def own_text(text):
 PROVINCES = ROOT / "base/land/provinces.csv"
 PEOPLE = ROOT / "base/first-day/places.csv"
 ROADS = ROOT / "base/first-day/roads.csv"
+PLACES = ROOT / "base/land/places.json"
 
 
 def city_lists():
@@ -85,6 +86,26 @@ def city_lists():
     return folder_of, people, roads
 
 
+def positions():
+    """The position of each place on the globe, as people write it: 81.8° W, 9.6° S."""
+    def degrees(value, plus, minus):
+        return f"{round(abs(value), 1):g}° {plus if value >= 0 else minus}"
+    return {p["n"]: f'{degrees(p["x"], "E", "W")}, {degrees(p["y"], "N", "S")}' for p in json.loads(PLACES.read_text(encoding="utf-8"))}
+
+
+def place_facts(name, position, people):
+    """The lines of a card that come from the base."""
+    return (f"<dt>Position</dt><dd>{position[name]}</dd>" if name in position else "") + (f"<dt>People</dt><dd>{int(people[name]):,}</dd>" if people.get(name, "").isdigit() else "")
+
+
+def place_card(name, text, position, people):
+    """The card of a place that is no city: a stronghold, a ruin or a mine."""
+    kind = re.search(r"^\*([^*\n]+)\*$", text, re.M)
+    return ('<aside class="card" aria-label="The place">'
+            + (f'<p class="kind">{html.escape(kind[1])}</p>' if kind else "")
+            + f"<dl>{place_facts(name, position, people)}</dl></aside>")
+
+
 def province_link(region, folder):
     """A province with a page of its own gets a link to it."""
     page = WIKI / "places" / region / "index.md"
@@ -93,7 +114,7 @@ def province_link(region, folder):
     return f'<a href="{web(link(page, folder))}">{html.escape(region.capitalize())}</a>'
 
 
-def city_parts(f, names, text, title, folder, lists, page_of):
+def city_parts(f, names, text, title, folder, lists, page_of, position):
     """The card at the top, the two boxes and the debug box of a city page."""
     folder_of, people, roads = lists
     name = title[f]
@@ -111,7 +132,7 @@ def city_parts(f, names, text, title, folder, lists, page_of):
             + (f"<dt>Also called</dt><dd>{html.escape(', '.join(other))}</dd>" if other else "")
             + f"<dt>Region</dt><dd>{html.escape(region.capitalize())}</dd>"
             + (f"<dt>Sub-region</dt><dd>{html.escape(sub.replace('-', ' ').capitalize())}</dd>" if sub else "")
-            + f"<dt>People</dt><dd>{html.escape(people.get(name, 'none'))}</dd>"
+            + place_facts(name, position, people)
             + (f"<dt>Tags</dt><dd>{html.escape(tags)}</dd>" if tags else "")
             + "<dt>Roads</dt><dd><ul>" + "".join(f"<li>{html.escape(road)} to {item(end)}</li>" for road, end in own) + "</ul></dd>"
             + "</dl></aside>")
@@ -131,6 +152,8 @@ def city_parts(f, names, text, title, folder, lists, page_of):
                        + "".join(f"<li>{html.escape(o)}</li>" for o in opens) + "</ul></div>")
     chapter = re.search(r"\[(Chapter \d+: [^\]]+)\]\([^)]*chapters/([\w-]+\.md)\)", text)
     refs = ["base/land/provinces.csv"]
+    if name in position:
+        refs.append("base/land/places.json")
     if name in people:
         refs.append("base/first-day/places.csv")
     if own:
@@ -153,7 +176,7 @@ def main():
     files = {link(p, WIKI): read(p) for p in [*sorted(WIKI.rglob("*.md")), *sorted((ROOT / "base/rules").glob("*.md"))]}
     title = {f: re.search(r"^# (.+)$", text, re.M)[1] for f, (_, text) in files.items()}
     chapters = [f for f in files if f.startswith("chapters/")]
-    lists = city_lists()
+    lists, position = city_lists(), positions()
     page_of = {title[f]: f for f in files if f.startswith("places/")}
 
     # Which pages mention a page?
@@ -178,8 +201,10 @@ def main():
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
         if f.startswith("places/"):
-            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of)
+            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of, position)
             body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
+        elif f.startswith("pages/") and names.get("kind") == "place" and title[f] in position:
+            body = body.replace("</h1>", "</h1>" + place_card(title[f], text, position, lists[1]), 1)
         if mentions[f]:
             body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
                 f'<a href="{web(link(WIKI / m, folder))}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"

@@ -11,7 +11,7 @@ aliases: ["Bianon"]
 
 *Town · proposed history*
 
-Town, 20.6° N, 149.8° W. The first words were “bianca onda”, meaning “white wave” (proposal).
+Town. The first words were “bianca onda”, meaning “white wave” (proposal).
 
 Families who lost their pay after Estevarre fell could fish at the lake and farm its shore (proposal).
 The two foods helped them stay while they built homes (proposal).

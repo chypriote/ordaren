@@ -11,4 +11,4 @@ aliases: ["Cambarca"]
 
 *Outpost of Galbrond at the first rift lake*
 
-Outpost of [Galbrond](galbrond.md) at the first rift lake, 46.4° W, 3.2° S. *Rest place.* The river Sarn ends here, at the first rift lake. Travellers on Sarshon change to rafts. Some raft people and a few guards of Galbrond live here. Miners bring their stones to them. Those who found none get food in the monastery [Torfred](temples-and-monasteries.md#rommola), above the lake. Name: from “Cambia barca”: change boats: travellers go on by raft here. A young name. Key: `Pelora`.
+Outpost of [Galbrond](galbrond.md) at the first rift lake. *Rest place.* The river Sarn ends here, at the first rift lake. Travellers on Sarshon change to rafts. Some raft people and a few guards of Galbrond live here. Miners bring their stones to them. Those who found none get food in the monastery [Torfred](temples-and-monasteries.md#rommola), above the lake. Name: from “Cambia barca”: change boats: travellers go on by raft here. A young name. Key: `Pelora`.

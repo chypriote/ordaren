@@ -11,7 +11,7 @@ aliases: ["Vallun"]
 
 *Farm city · farming and trade*
 
-Farm city, 72.6° W, 0.7° S. The farm valleys are good. People farm, store grain and trade.
+Farm city. The farm valleys are good. People farm, store grain and trade.
 
 ## Proposed history
 

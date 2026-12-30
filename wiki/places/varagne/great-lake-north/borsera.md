@@ -11,7 +11,7 @@ aliases: ["Borsera"]
 
 *City · Fishing and farming · proposed history*
 
-City, 2.2° S, 156.8° W. It stands on the shore of a lake, with fish and water.
+City. It stands on the shore of a lake, with fish and water.
 
 Serafina’s hamlet stood on the lake shore, where boats could unload (proposal).
 The north shore of the narrow water later held one side of the lake road (proposal).

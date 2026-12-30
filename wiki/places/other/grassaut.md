@@ -13,7 +13,7 @@ aliases: ["Grassaut"]
 
 ![A waterfall at dusk between cliffs with glowing stones, next to a mining town with lit windows](../../pictures/08-all-places/grassaut-postcard.webp)
 
-Lost town at the great falls, 124.2° W, 43.4° N. *Magic.* The world thinks that this town is dead. Travellers say that a flood took it, and nobody goes there to look. About 300 people live there. They keep the old knowledge of magic, and they still practise it.
+Lost town at the great falls. *Magic.* The world thinks that this town is dead. Travellers say that a flood took it, and nobody goes there to look. The people who live there keep the old knowledge of magic, and they still practise it.
 
 - **The place:** A large river falls from the cold land into the crevices. The water opened the rock, so the stones are easy to reach. The town stands alone and belongs to no region.
 - **How it lives:** The people farm about 60 hectares above the falls, fish and hunt. This is enough, so they do not need a market.

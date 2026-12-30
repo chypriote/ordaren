@@ -11,7 +11,7 @@ aliases: ["Frescapi"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 7.6° S, 178.2° E. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 A cool stone marked the dry bank beside the river bend (proposal).
 The open plain gave room for homes, but the river gave the fields (proposal).
