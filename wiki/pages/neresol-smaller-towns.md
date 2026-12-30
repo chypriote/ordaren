@@ -11,7 +11,7 @@ aliases: ["Neresol: smaller towns"]
 
 ## In this part
 
-- [Bangald](bangald.md): Town below the volcanoes
-- [Vannot](vannot.md): Town at the wells
-- [Vorbort](vorbort.md): Town before the gate
-- [Gadolz](gadolz.md): Town in the salt basin
+- [Bangald](../places/neresol/volcano-side/bangald.md): Town below the volcanoes
+- [Vannot](../places/neresol/volcano-side/vannot.md): Town at the wells
+- [Vorbort](../places/tranelle/lorn-valley-and-east/vorbort.md): Town before the gate
+- [Gadolz](../places/neresol/far-range-foot/gadolz.md): Town in the salt basin

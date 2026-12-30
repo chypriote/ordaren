@@ -23,7 +23,7 @@ An Ondavan name is for a woman or for a man. The names of the Olmiri and the Sor
 
 Most people have only one name. When two people have the same one, others add the place: Severo of [Ferrun](ferrun.md). If both live in one house, the later one is "the younger".
 
-- **Families with a family name.** They own something in a town, and must prove it for generations: the noble families of the [cities of Neresol](neresol-the-cities.md), the families with an office in the [cities of Varagne](varagne-the-cities.md), and the families who rule a [small town](living-memory.md#who-holds-the-land-today), such as the house of Orella in [Cadorle](cadorle.md).
+- **Families with a family name.** They own something in a town, and must prove it for generations: the noble families of the [cities of Neresol](neresol-the-cities.md), the families with an office in the [cities of Varagne](varagne-the-cities.md), and the families who rule a [small town](living-memory.md#who-holds-the-land-today), such as the house of Orella in [Cadorle](../places/varagne/far-range/cadorle.md).
 - **What it comes from.** The place that the family left. The people who came from Valmorast said “venuto da Valmorasta”, came from Valmorast. First “venuto da” became “ven”. Then it grew together with the place into one word, and nobody says it alone anymore.
 - **How it changes.** It follows the name that the place has today, and takes the [accent](the-accents.md) of the new home. In the west, the weak start often goes too, so only an “n”, an “m” or a “v” stays. Most people do not hear a place in it. The list [Family names](../../base/first-day/family-names.csv) has all 64 of today.
 - **At a wedding,** the one who moves in takes the family name of the house.
@@ -32,10 +32,10 @@ Most people have only one name. When two people have the same one, others add th
 
 | Said at first | Family name today | Lives in |
 | --- | --- | --- |
-| ven Valmorasta ([Valmor](valmor.md)) | Vevaumor | [Luscet](luscet.md) |
-| ven Mirasolvano ([Mirasol](mirasol.md)) | Vemrasol | [Vauquet](vauquet.md) |
-| ven Quattrovia ([Catrovie](catrovie.md)) | Natrovie | [Campouvre](campouvre.md) |
-| ven Selvimarca ([Selmarc](selmarc.md)) | Venzelmar | [Zommar](zommar.md) |
+| ven Valmorasta ([Valmor](../places/tranelle/sarn-valley-and-west/valmor.md)) | Vevaumor | [Luscet](../places/varagne/west-valleys-north/luscet.md) |
+| ven Mirasolvano ([Mirasol](mirasol.md)) | Vemrasol | [Vauquet](../places/varagne/west-valleys-north/vauquet.md) |
+| ven Quattrovia ([Catrovie](catrovie.md)) | Natrovie | [Campouvre](../places/varagne/west-valleys-south/campouvre.md) |
+| ven Selvimarca ([Selmarc](../places/tranelle/mere-west/selmarc.md)) | Venzelmar | [Zommar](../places/neresol/volcano-side/zommar.md) |
 | ven colle solo (one single hill) | Nolzolo | Zommar |
 
 ## Where a person is born
@@ -44,7 +44,7 @@ A position on the globe belongs to the region of its nearest town: [Tranelle](tr
 
 ## How names cross a border
 
-Names began to cross the borders 3,600 years ago, when traders began to use the [lines of watch](tolls-and-kings.md#the-watch-becomes-a-toll) as roads. After the border, a name goes from one village to the next, about 1 km farther each year. So a name needs about 700 years from the border of Medrenne to [Solvano](solvano.md), and about 1,400 years from the border of Tranelle to [Campouvre](campouvre.md).
+Names began to cross the borders 3,600 years ago, when traders began to use the [lines of watch](tolls-and-kings.md#the-watch-becomes-a-toll) as roads. After the border, a name goes from one village to the next, about 1 km farther each year. So a name needs about 700 years from the border of Medrenne to [Solvano](../places/varagne/great-lake-north/solvano.md), and about 1,400 years from the border of Tranelle to [Campouvre](../places/varagne/west-valleys-south/campouvre.md).
 
 | Names from other regions | 2,000 years ago | 1,000 years ago | Today |
 | --- | --- | --- | --- |

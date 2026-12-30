@@ -7,100 +7,100 @@ Each entry gives the kind of place, its position, its work, and why people settl
 ## Pages
 
 - [Tranelle: islands of the Mere](../pages/tranelle-islands-of-the-mere.md)
-  - [Lumera](../pages/lumera.md): Stilt town on an island of the Mere
-  - [Madrel](../pages/madrel.md): Stilt town on an island of the Mere
-  - [Porzate](../pages/porzate.md): Stilt town on an island of the Mere
-  - [Ilena](../pages/ilena.md): Stilt town
-  - [Bosmez](../pages/bosmez.md): Stilt town
+  - [Lumera](../places/tranelle/islands-of-the-mere/lumera.md): Stilt town on an island of the Mere
+  - [Madrel](../places/tranelle/islands-of-the-mere/madrel.md): Stilt town on an island of the Mere
+  - [Porzate](../places/tranelle/islands-of-the-mere/porzate.md): Stilt town on an island of the Mere
+  - [Ilena](../places/tranelle/islands-of-the-mere/ilena.md): Stilt town
+  - [Bosmez](../places/tranelle/islands-of-the-mere/bosmez.md): Stilt town
 - [Tranelle: the coast of the Mere](../pages/tranelle-the-coast-of-the-mere.md)
-  - [Selmarc](../pages/selmarc.md): City on the shore of the Mere
-  - [Malfan](../pages/malfan.md): Stilt town on the shore of the Mere
-  - [Tendelo](../pages/tendelo.md): Stilt town on the shore of the Mere
-  - [Bostre](../pages/bostre.md): Stilt town on the shore of the Mere
-  - [Caldrun](../pages/caldrun.md): City at a river mouth on the Mere
-  - [Tagnova](../pages/tagnova.md): City on the shore of the Mere
-  - [Ulonda](../pages/ulonda.md): Town at the south end of the Mere
-  - [Bomola](../pages/bomola.md): Town at a river mouth on the Mere
-  - [Vosperse](../pages/vosperse.md): Small town in a gap of the hills
-  - [Focemo](../pages/focemo.md): Shore town
+  - [Selmarc](../places/tranelle/mere-west/selmarc.md): City on the shore of the Mere
+  - [Malfan](../places/tranelle/mere-west/malfan.md): Stilt town on the shore of the Mere
+  - [Tendelo](../places/tranelle/mere-west/tendelo.md): Stilt town on the shore of the Mere
+  - [Bostre](../places/tranelle/mere-south-east/bostre.md): Stilt town on the shore of the Mere
+  - [Caldrun](../places/tranelle/mere-north-east/caldrun.md): City at a river mouth on the Mere
+  - [Tagnova](../places/tranelle/mere-north-east/tagnova.md): City on the shore of the Mere
+  - [Ulonda](../places/tranelle/mere-south-east/ulonda.md): Town at the south end of the Mere
+  - [Bomola](../places/tranelle/mere-west/bomola.md): Town at a river mouth on the Mere
+  - [Vosperse](../places/tranelle/mere-west/vosperse.md): Small town in a gap of the hills
+  - [Focemo](../places/tranelle/mere-west/focemo.md): Shore town
 - [Tranelle: inland towns](../pages/tranelle-inland-towns.md)
-  - [Focol](../pages/focol.md): Town at the edge of the ring hills
-  - [Tettozo](../pages/tettozo.md): Farm city
+  - [Focol](../places/tranelle/mere-north-east/focol.md): Town at the edge of the ring hills
+  - [Tettozo](../places/tranelle/lorn-valley-and-east/tettozo.md): Farm city
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
-  - [Foscar](../pages/foscar.md): Duchy in the burnt woodland
+  - [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md): Duchy in the burnt woodland
   - [Rialta](../pages/rialta.md): Mining town at the west rim
-  - [Coflens](../pages/coflens.md): Duchy on the river Lorn
-  - [Narmay](../pages/narmay.md): Duchy at the river Vell
+  - [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md): Duchy on the river Lorn
+  - [Narmay](../places/tranelle/mere-south-east/narmay.md): Duchy at the river Vell
 - [Tranelle: counties](../pages/tranelle-counties.md)
-  - [Valmor](../pages/valmor.md): County
-  - [Vassarn](../pages/vassarn.md): County below the rapids of the river Sarn
-  - [Timpoz](../pages/timpoz.md): County at the red hills
-  - [Lirost](../pages/lirost.md): County on the river Lorn
-  - [Graddon](../pages/graddon.md): County on the lava steps
-  - [Boccalt](../pages/boccalt.md): County on the shore of the Mere
-  - [Vetroner](../pages/vetroner.md): County in the old lava
-  - [Bonripos](../pages/bonripos.md): County under the pass of the old low range
+  - [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md): County
+  - [Vassarn](../places/tranelle/sarn-valley-and-west/vassarn.md): County below the rapids of the river Sarn
+  - [Timpoz](../places/tranelle/mirova/timpoz.md): County at the red hills
+  - [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md): County on the river Lorn
+  - [Graddon](../places/tranelle/lorn-valley-and-east/graddon.md): County on the lava steps
+  - [Boccalt](../places/tranelle/mere-north-east/boccalt.md): County on the shore of the Mere
+  - [Vetroner](../places/tranelle/lorn-valley-and-east/vetroner.md): County in the old lava
+  - [Bonripos](../places/tranelle/mere-west/bonripos.md): County under the pass of the old low range
 - [Mirova](../pages/mirova-2.md)
-  - [Ovarim](../pages/ovarim.md): City on the shore of Mirova
-  - [Piassut](../pages/piassut.md): City on the shore of Mirova
+  - [Ovarim](../places/tranelle/mirova/ovarim.md): City on the shore of Mirova
+  - [Piassut](../places/tranelle/mirova/piassut.md): City on the shore of Mirova
 - [Varagne: west valleys](../pages/varagne-west-valleys.md)
-  - [Benarve](../pages/benarve.md): Farm city
-  - [Campouvre](../pages/campouvre.md): Farm city
-  - [Vauquet](../pages/vauquet.md): Farm city, last seat of the kings
-  - [Luscet](../pages/luscet.md): Farm city at the west end of Rancasson
-  - [Maigel](../pages/maigel.md): Farm city in the deep valley
-  - [Erbaut](../pages/erbaut.md): Town
-  - [Fopesco](../pages/fopesco.md): Farm city
-  - [Gudopi](../pages/gudopi.md): Farm city
-  - [Tergrassa](../pages/tergrassa.md): Farm city
-  - [Vallun](../pages/vallun.md): Farm city
+  - [Benarve](../places/varagne/west-valleys-north/benarve.md): Farm city
+  - [Campouvre](../places/varagne/west-valleys-south/campouvre.md): Farm city
+  - [Vauquet](../places/varagne/west-valleys-north/vauquet.md): Farm city, last seat of the kings
+  - [Luscet](../places/varagne/west-valleys-north/luscet.md): Farm city at the west end of Rancasson
+  - [Maigel](../places/varagne/west-valleys-north/maigel.md): Farm city in the deep valley
+  - [Erbaut](../places/varagne/west-valleys-north/erbaut.md): Town
+  - [Fopesco](../places/varagne/west-valleys-north/fopesco.md): Farm city
+  - [Gudopi](../places/varagne/west-valleys-south/gudopi.md): Farm city
+  - [Tergrassa](../places/varagne/west-valleys-north/tergrassa.md): Farm city
+  - [Vallun](../places/varagne/west-valleys-north/vallun.md): Farm city
 - [Varagne: great lake](../pages/varagne-great-lake.md)
-  - [Solvano](../pages/solvano.md): Farm city on the great lake
-  - [Durrive](../pages/durrive.md): Town between two rivers
-  - [Labrig](../pages/labrig.md): Farm city on the south lake
-  - [Ridouce](../pages/ridouce.md): Town at the north lake
-  - [Quires](../pages/quires.md): Town on the long lake
-  - [Asola](../pages/asola.md): Town
-  - [Bolag](../pages/bolag.md): Shore town
-  - [Piangra](../pages/piangra.md): Farm city
-  - [Sponsol](../pages/sponsol.md): Town
+  - [Solvano](../places/varagne/great-lake-north/solvano.md): Farm city on the great lake
+  - [Durrive](../places/varagne/southern-steppe/durrive.md): Town between two rivers
+  - [Labrig](../places/varagne/great-lake-south/labrig.md): Farm city on the south lake
+  - [Ridouce](../places/varagne/great-lake-south/ridouce.md): Town at the north lake
+  - [Quires](../places/varagne/great-lake-south/quires.md): Town on the long lake
+  - [Asola](../places/varagne/great-lake-south/asola.md): Town
+  - [Bolag](../places/varagne/great-lake-north/bolag.md): Shore town
+  - [Piangra](../places/varagne/great-lake-north/piangra.md): Farm city
+  - [Sponsol](../places/varagne/fold-hills/sponsol.md): Town
 - [Varagne and the far range: smaller towns](../pages/varagne-and-the-far-range-smaller-towns.md)
-  - [Permol](../pages/permol.md): Town on the old shield
-  - [Centelay](../pages/centelay.md): Town in the fold hills
-  - [Tabui](../pages/tabui.md): Town at the west forest
+  - [Permol](../places/varagne/old-shield/permol.md): Town on the old shield
+  - [Centelay](../places/varagne/fold-hills/centelay.md): Town in the fold hills
+  - [Tabui](../places/varagne/great-lake-south/tabui.md): Town at the west forest
   - [Grassaut](../pages/grassaut.md): Lost town at the great falls
-  - [Cantermon](../pages/cantermon.md): Town at the far range
-  - [Cadorle](../pages/cadorle.md): Town at the main pass
-  - [Attenport](../pages/attenport.md): Town at the low pass
-  - [Posasso](../pages/posasso.md): Shore town
+  - [Cantermon](../places/varagne/far-range/cantermon.md): Town at the far range
+  - [Cadorle](../places/varagne/far-range/cadorle.md): Town at the main pass
+  - [Attenport](../places/varagne/far-range/attenport.md): Town at the low pass
+  - [Posasso](../places/varagne/old-shield/posasso.md): Shore town
 - [Neresol: volcano side](../pages/neresol-volcano-side.md)
-  - [Bandur](../pages/bandur.md): Farm city
-  - [Zommar](../pages/zommar.md): Farm city
-  - [Galzot](../pages/galzot.md): Farm city on old, cold lava ground
-  - [Brabas](../pages/brabas.md): Farm city
-  - [Fongiar](../pages/fongiar.md): Farm city
-  - [Gamner](../pages/gamner.md): Farm city
+  - [Bandur](../places/neresol/volcano-side/bandur.md): Farm city
+  - [Zommar](../places/neresol/volcano-side/zommar.md): Farm city
+  - [Galzot](../places/neresol/volcano-side/galzot.md): Farm city on old, cold lava ground
+  - [Brabas](../places/neresol/volcano-side/brabas.md): Farm city
+  - [Fongiar](../places/neresol/volcano-side/fongiar.md): Farm city
+  - [Gamner](../places/neresol/volcano-side/gamner.md): Farm city
 - [Neresol: east valleys](../pages/neresol-east-valleys.md)
-  - [Girest](../pages/girest.md): Farm city
-  - [Ruvalda](../pages/ruvalda.md): Farm city
-  - [Mezzau](../pages/mezzau.md): Farm city on the long lakes
-  - [Bevvig](../pages/bevvig.md): Farm city at the last springs
-  - [Bilarga](../pages/bilarga.md): Farm city
-  - [Dubraz](../pages/dubraz.md): Farm city
-  - [Grafolt](../pages/grafolt.md): Farm city
-  - [Quebar](../pages/quebar.md): Farm city
-  - [Valbien](../pages/valbien.md): Farm city
+  - [Girest](../places/neresol/northern-valleys/girest.md): Farm city
+  - [Ruvalda](../places/neresol/southern-valleys/ruvalda.md): Farm city
+  - [Mezzau](../places/neresol/middle-valleys/mezzau.md): Farm city on the long lakes
+  - [Bevvig](../places/neresol/northern-valleys/bevvig.md): Farm city at the last springs
+  - [Bilarga](../places/neresol/middle-valleys/bilarga.md): Farm city
+  - [Dubraz](../places/neresol/middle-valleys/dubraz.md): Farm city
+  - [Grafolt](../places/neresol/middle-valleys/grafolt.md): Farm city
+  - [Quebar](../places/neresol/middle-valleys/quebar.md): Farm city
+  - [Valbien](../places/neresol/southern-valleys/valbien.md): Farm city
 - [Neresol: smaller towns](../pages/neresol-smaller-towns.md)
-  - [Bangald](../pages/bangald.md): Town below the volcanoes
-  - [Vannot](../pages/vannot.md): Town at the wells
-  - [Vorbort](../pages/vorbort.md): Town before the gate
-  - [Gadolz](../pages/gadolz.md): Town in the salt basin
+  - [Bangald](../places/neresol/volcano-side/bangald.md): Town below the volcanoes
+  - [Vannot](../places/neresol/volcano-side/vannot.md): Town at the wells
+  - [Vorbort](../places/tranelle/lorn-valley-and-east/vorbort.md): Town before the gate
+  - [Gadolz](../places/neresol/far-range-foot/gadolz.md): Town in the salt basin
 - [Medrenne](../pages/medrenne-2.md)
-  - [Fierpel](../pages/fierpel.md): Market town
-  - [Barlegne](../pages/barlegne.md): Fortified trading outpost where two rivers meet
-  - [Fincrev](../pages/fincrev.md): Fortified trading outpost at the west end of the crevices
-  - [Selriv](../pages/selriv.md): Town
+  - [Fierpel](../places/medrenne/fierpel.md): Market town
+  - [Barlegne](../places/medrenne/barlegne.md): Fortified trading outpost where two rivers meet
+  - [Fincrev](../places/medrenne/fincrev.md): Fortified trading outpost at the west end of the crevices
+  - [Selriv](../places/medrenne/selriv.md): Town
 - [Ruins of Estevarre](../pages/ruins-of-estevarre.md)
   - [Mirasol](../pages/mirasol.md): Ruin of Estevarre, the fallen kingdom
   - [Murvec](../pages/murvec.md): Ruin of Estevarre, the fallen kingdom
@@ -133,7 +133,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Crovi](../pages/crovi.md): Guard house of Tessalorn
   - [Mescor](../pages/mescor.md): Guard house of Luctarond
   - [Taglab](../pages/taglab.md): Town of Quintavorn
-- [Porsenza](../pages/porsenza.md): Old harbour at the Dry Sea
+- [Porsenza](../places/tranelle/mirova/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
   - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri
   - [Pluvisem](../pages/pluvisem.md): Grove of the Olmiri

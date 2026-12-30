@@ -22,7 +22,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 ## Brigands
 
-- **orders 12. Brigands move into a stronghold that no order holds,** most often [Soffisal](../../../wiki/pages/soffisal.md), after the end of [Nagarast](../../../wiki/pages/nagarast.md). From there, they rob the villages of [Valmor](../../../wiki/pages/valmor.md) again and again, because this is the closest county. Each year more hungry people join them.
+- **orders 12. Brigands move into a stronghold that no order holds,** most often [Soffisal](../../../wiki/pages/soffisal.md), after the end of [Nagarast](../../../wiki/pages/nagarast.md). From there, they rob the villages of [Valmor](../../../wiki/places/tranelle/sarn-valley-and-west/valmor.md) again and again, because this is the closest county. Each year more hungry people join them.
 - **orders 13. A chief of brigands wants to be a lord.** The more fighters there are, the sooner the chief attacks a town in Tranelle or Varagne. Who wins, takes the seat, and starts a new noble family.
 - **orders 14. An order can drive the brigands out,** and sometimes it keeps the stronghold. The more the brigands rob and the nearer the order is, the sooner it comes.
 - **orders 27. A camp of brigands can become a town with laws.** The older and larger the camp, the sooner it happens. Traders thank it for the safe road, or an army burns it.

@@ -6,10 +6,11 @@
 //   node names/names.mjs Campouvre ondavan -900     names of the year 900 before the Book
 //
 // Longitude and latitude are as on the globe. West and south are below zero.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { BIG_NAMES } from './big-names.mjs';
+import { pageNames } from './pages.mjs';
 import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms, SHORT } from './places.mjs';
 import { nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
@@ -40,7 +41,7 @@ export function withChance(next, make) {
 // A place, an animal or an order already has these names. The rivers have no page of their own.
 const pages = new URL('../wiki/pages/', import.meta.url);
 const rivers = readFileSync(new URL('rivers-lakes-and-seas.md', pages), 'utf8').matchAll(/^- \*\*(\w+)/gm);
-const TAKEN = new Set([...readdirSync(pages).map((file) => file.replace('.md', '')), ...[...rivers].map(([, name]) => name.toLowerCase())]);
+const TAKEN = new Set([...pageNames(), ...[...rivers].map(([, name]) => name.toLowerCase())]);
 
 // The first names of a list come much more often than the last ones.
 const pickBig = (list) => list[Math.floor(random() ** 2 * list.length)];

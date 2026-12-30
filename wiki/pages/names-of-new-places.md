@@ -15,11 +15,11 @@ A place begins as plain words that the first people said, as the [rules for name
 | --- | --- | --- |
 | More than 3,000 years ago | The words of the first people | Tagliata nova |
 | 3,000 to 1,000 years ago | The words together, as one name | Taglatanova |
-| Less than 1,000 years ago | A short name | [Tagnova](tagnova.md) |
+| Less than 1,000 years ago | A short name | [Tagnova](../places/tranelle/mere-north-east/tagnova.md) |
 
-- **The first word keeps its start.** "Tagliata" becomes "Tag". Its first vowel can go too, so "ultimi pozzi" is now [Timpoz](timpoz.md).
+- **The first word keeps its start.** "Tagliata" becomes "Tag". Its first vowel can go too, so "ultimi pozzi" is now [Timpoz](../places/tranelle/mirova/timpoz.md).
 - **The last word loses its last vowel, its middle or its end.** "Polvere" becomes "polvre" or "polv".
-- **The [accent](the-accents.md) changes the sounds.** "Caldo sotto" is [Galzot](galzot.md) in Neresol, and "campo polvere" is [Campouvre](campouvre.md) in Varagne.
+- **The [accent](the-accents.md) changes the sounds.** "Caldo sotto" is [Galzot](../places/neresol/volcano-side/galzot.md) in Neresol, and "campo polvere" is [Campouvre](../places/varagne/west-valleys-south/campouvre.md) in Varagne.
 - **Chance decides which short form stays.** So the same words can give different names, but one region uses old words for one town only.
 - **The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) change names slowly.** They keep three or four syllables, as in [Umbraprim](umbraprim.md) and [Mamenoga](mamenoga.md).
 

@@ -25,9 +25,9 @@ A great sword joins a magical stone with the wood of an [Olmalbi](olmalbi.md) (s
 - **The step that nobody can copy.** While the cut tree dies, its wood must close around the stone. The wizards did this with their magic. Today only a Tassur can make living wood grow. A stranger who hears all the steps still cannot make a sword.
 - **Nobody sees the wood.** It is inside the hilt, around the stone, and nobody opens a living sword. A dead sword never breaks either, so nobody can open its hilt.
 - **The orders do not know whom to ask.** The last Olmiri knights left 1,100 years ago, when the swords still lived and nobody needed a new one. When the orders started to search, 300 years ago, they had forgotten that Olmiri were ever knights. So they look in the books of the schools.
-- **Smiths who know it and do not know it.** Olmiri taught their way to make a sword to some people in the border towns, such as [Tagnova](tagnova.md). The smiths there still work in this way, but they do not know that it makes living swords. They use ordinary wood and no stone, and they have no Tassur, so their swords are ordinary.
+- **Smiths who know it and do not know it.** Olmiri taught their way to make a sword to some people in the border towns, such as [Tagnova](../places/tranelle/mere-north-east/tagnova.md). The smiths there still work in this way, but they do not know that it makes living swords. They use ordinary wood and no stone, and they have no Tassur, so their swords are ordinary.
 - **No law stops an apprentice.** But the tree is the center of a village, and everyone guards it. The stone comes from the crevices, and the Olmiri have almost no metal for a blade.
-- **The danger.** An apprentice can still tell the secret. The weak places are [Tagnova](tagnova.md) and [Fermafoi](fermafoi.md), where young Olmiri and young [Ondavan](ondavan.md) meet. If an order learns whom to ask, it will hunt the Tassur, as others hunt the Sorenai.
+- **The danger.** An apprentice can still tell the secret. The weak places are [Tagnova](../places/tranelle/mere-north-east/tagnova.md) and [Fermafoi](fermafoi.md), where young Olmiri and young [Ondavan](ondavan.md) meet. If an order learns whom to ask, it will hunt the Tassur, as others hunt the Sorenai.
 
 **The colors of the core**
 
