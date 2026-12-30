@@ -54,8 +54,10 @@ function begins(food, luck, tell) {
   const { orders, lands, year } = food;
   // After a league, nobody trusts the next one for a generation.
   const forgets = orders.leagueEnded ? more(year - orders.leagueEnded, FORGET, 8) : 1;
+  // Quiet years do not bring the trust back sooner.
+  const pressure = 1 + (push(food, 'the league') - 1) * forgets;
   const all = Object.values(orders.all).filter(({ name, two }) => !two && isAlive(leaderOf(food, name)));
-  const first = all.find(({ name }) => luck.happens(FORMS * push(food, 'the league') * forgets * wantsMore(leaderOf(food, name))));
+  const first = all.find(({ name }) => luck.happens(FORMS * forgets * pressure * wantsMore(leaderOf(food, name))));
   if (!first) return;
   const leader = leaderOf(food, first.name);
   const joins = all.filter((one) => one === first || luck.happens(((one.poor ? 0.6 : 0.3) + 0.03 * leader.cleverness) * (TRUSTS_NOBODY + 0.1 * one.trust) * less(quarrel(food, first.name, one.name), FRIENDS, 8)));
