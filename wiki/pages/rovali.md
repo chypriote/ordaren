@@ -13,7 +13,7 @@ aliases: ["Rovali"]
 
 ![Rovali](../pictures/14-plants-food-and-spices/rovali.jpg)
 
-*Bramble · Up to the waist.* `edge-bramble`. Green. It grows at the edge of the forest near the grove [Tornasel](tornasel.md), and is the first plant after a fire. Name: rovo, a bramble.
+*Bramble · Up to the waist.* `edge-bramble`. Green. It grows at the edge of the forest near the grove [Tornasel](../places/groves/tornasel.md), and is the first plant after a fire. Name: rovo, a bramble.
 
 - **Eaten by:** [Galunga](galunga.md), only the young shoots.
 - **People:** The [Olmiri](olmiri.md) of Tornasel use its poison against wood cutters, and grow it as a hedge around their grove.

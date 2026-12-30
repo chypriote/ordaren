@@ -28,7 +28,7 @@ The ground, the rain and the wood that people can get decide what a house is. Ea
 | Small towns on thin soil, such as [Permol](../places/varagne/old-shield/permol.md), [Cadorle](../places/varagne/far-range/cadorle.md) and [Gadolz](../places/neresol/far-range-foot/gadolz.md) | Stone from the place itself, below a roof of stone slabs | 11 × 10 m with the yard | There is no deep soil for earth walls, and too little grain for a roof of straw |
 | Families of the [steppe](the-smaller-lands.md) | Tents of skins on thin poles | 4 × 6 m | The families move with the plants and pull their carts themselves, so the house must be light |
 | Towns at the [strongholds](main-strongholds-of-the-orders-from-north-to-south.md) | Grey stone, two floors, wall to wall, with the workshop below | 5 × 9 m | A cold wind blows on the highland east of the crevices |
-| [Olmiri](olmiri.md) | A round house of bark and fallen wood, tied to the tree. At [Tornasel](tornasel.md#the-tree-and-the-ground), some stand on the ground until the new trees are large | 5 m wide | They do not cut the living tree |
+| [Olmiri](olmiri.md) | A round house of bark and fallen wood, tied to the tree. At [Tornasel](../places/groves/tornasel.md#the-tree-and-the-ground), some stand on the ground until the new trees are large | 5 m wide | They do not cut the living tree |
 | [Sorenai](sorenai.md) | A vault of salt blocks, half in the ground | 5 × 10 m | They have no wood, so the roof is of salt too. A low house is also [hard to see](how-the-sorenai-stay-hidden.md) |
 
 The sizes are those of a normal house. On the coast of the Mere, a town has both kinds: [stone above and stilts below](tranelle-the-coast.md).

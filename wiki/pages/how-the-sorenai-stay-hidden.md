@@ -17,7 +17,7 @@ From [Timpoz](../places/tranelle/mirova/timpoz.md), the last place with good wel
 
 ## What the clans do
 
-They decided this together at [Nemuriz](nemuriz.md), 200 years ago.
+They decided this together at [Nemuriz](../places/sorenai/nemuriz.md), 200 years ago.
 
 - **Covered wells.** A slab of salt closes the well. In a few days, the wind makes it look like the ground around it. The path marks lead past it.
 - **Low houses.** A [house](how-people-build-their-houses.md) is a vault of salt blocks with thick walls, half in the ground. From 1 km away, a village looks like broken salt.

@@ -13,4 +13,4 @@ aliases: ["Tianoreshi"]
 
 ![Tianoreshi](../pictures/06-the-three-peoples/tianoreshi.webp)
 
-(Field. 90,000 years). It lives from the morning mist at [Mamenoga](mamenoga.md), and sowed the first [Mamerai](mamerai.md). Warlords took its fields four times, and it took them back four times. Name: Chinese tian, field. Symbol: four curved leaves around a woven center.
+(Field. 90,000 years). It lives from the morning mist at [Mamenoga](../places/sorenai/mamenoga.md), and sowed the first [Mamerai](mamerai.md). Warlords took its fields four times, and it took them back four times. Name: Chinese tian, field. Symbol: four curved leaves around a woven center.

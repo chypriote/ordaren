@@ -69,7 +69,7 @@ The war ended because both sides were tired. The people from the coast had won. 
 
 **Still there today:** The open land around the Mere is the scar of this war. Under the grass, the roots of giant trees are still in the ground, and farmers hit them when they dig.
 
-**Two groves:** At [Fermafoi](fermafoi.md), a wet valley stopped the fire. [Tornasel](tornasel.md) stands alone in the grass, one day from the forest, because the trees around it are gone.
+**Two groves:** At [Fermafoi](../places/groves/fermafoi.md), a wet valley stopped the fire. [Tornasel](../places/groves/tornasel.md) stands alone in the grass, one day from the forest, because the trees around it are gone.
 
 ## Farmers find the dark soil
 

@@ -18,8 +18,8 @@ All of these are facts of the world today. The page [People of the first day](pe
 - The knights of [Picendre](picendre.md) and [Mondorm](mondorm.md) ask why all their money goes to the west. This is how orders broke before.
 - Miners go down to places where the huge beasts are, and disappear.
 - The clan [Oruneshi](oruneshi.md) is not dead: one woman still works in the crevices. All clans wait, and none of them knows it.
-- A large branch of the tree of [Umbraprim](umbraprim.md) has no leaves this year, because the tree dies of old age. A tree that dies anyway can give one last great sword, and nobody has to kill a tree for it.
+- A large branch of the tree of [Umbraprim](../places/groves/umbraprim.md) has no leaves this year, because the tree dies of old age. A tree that dies anyway can give one last great sword, and nobody has to kill a tree for it.
 - Smiths in the border towns, such as [Tagnova](../places/tranelle/mere-north-east/tagnova.md), make swords in the way of the Olmiri. They do not know that this way makes living swords.
-- The wood cutters of [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) come nearer to [Tornasel](tornasel.md) each year.
-- Somebody sold seeds of the shade spice from [Pluvisem](pluvisem.md) without permission.
+- The wood cutters of [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) come nearer to [Tornasel](../places/groves/tornasel.md) each year.
+- Somebody sold seeds of the shade spice from [Pluvisem](../places/groves/pluvisem.md) without permission.
 - The council hall of [Solvano](../places/varagne/great-lake-north/solvano.md) has one empty seat, and nobody agrees who may sit there.

@@ -19,7 +19,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Sorenai](sorenai.md):** the earholes are there. Still different: no scale on the back has the symbol of the clan.
 - **[Solfiora](solfiora.md):** the bee is gone. Still different: the [Vesparo](vesparo.md), with its six wings, is not on the flowers.
 - **[Olmari](olmari.md):** the tree is giant, with a small person at its foot.
-- **[Tornasel](tornasel.md):** the postcard is there. Still different: the crown shines strongly, and in truth its light is faint.
+- **[Tornasel](../places/groves/tornasel.md):** the postcard is there. Still different: the crown shines strongly, and in truth its light is faint.
 - **[Jaemire](jaemire.md):** dry, salty ground, and no sea.
 - **[The Mere](the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm. Still different: the floors stand about 4 m above the mud, and in truth 12 m. Nico keeps the picture.
 - **[The Dry Sea](the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.

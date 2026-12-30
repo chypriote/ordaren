@@ -13,4 +13,4 @@ aliases: ["Meoranshi"]
 
 ![Meoranshi](../pictures/06-the-three-peoples/meoranshi.webp)
 
-(Far. 52,000 years). At [Mizubari](mizubari.md), a small lake below the ice. It always goes farther than the others. Only eleven families are left, so every clan asks for news of them. Name: Korean meolda, far. Symbol: steps that become smaller.
+(Far. 52,000 years). At [Mizubari](../places/sorenai/mizubari.md), a small lake below the ice. It always goes farther than the others. Only eleven families are left, so every clan asks for news of them. Name: Korean meolda, far. Symbol: steps that become smaller.
