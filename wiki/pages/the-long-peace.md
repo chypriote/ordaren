@@ -25,7 +25,7 @@ About 820 years ago, the last people who had seen a beast were dead. Two more ru
 
 *800 years ago · [Sorenai](sorenai.md)*
 
-About 800 years ago, the clan [Umiranshi](umiranshi.md) walked back to [Mirova](mirova.md). For the Sorenai, it is the last water of the sea of their ancestors. They took the south-east shore, where the salt kills every field, because salt does not hurt their skin. There they built [Modorumi](modorumi.md).
+About 800 years ago, the clan [Umiranshi](umiranshi.md) walked back to [Mirova](mirova.md). For the Sorenai, it is the last water of the sea of their ancestors. They took the south-east shore, where the salt kills every field, because salt does not hurt their skin. There they built [Modorumi](../places/sorenai/modorumi.md).
 
 **Hidden path:** From the cities of the south, past [Sorenamai](sorenamai.md), a path goes to Modorumi. Small stones mark it, and only the Sorenai can read them.
 
@@ -83,7 +83,7 @@ Until then, some clans still came to [Porsenza](../places/tranelle/mirova/porsen
 
 *200 years ago · [Sorenai](sorenai.md)*
 
-About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to [Nemuriz](nemuriz.md), the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day, and the page [How the Sorenai stay hidden](how-the-sorenai-stay-hidden.md) tells how.
+About 200 years ago, the slave hunt was worse than ever. When the keepers of the clans brought their water to [Nemuriz](../places/sorenai/nemuriz.md), the main tank at the south ice, they decided one thing together. From now on, the north would see only a few poor and frightened people. They covered wells, moved the marks of the paths and left good places empty. It works to this day, and the page [How the Sorenai stay hidden](how-the-sorenai-stay-hidden.md) tells how.
 
 ## The closed Mere
 

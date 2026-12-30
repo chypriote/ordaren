@@ -135,22 +135,22 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Taglab](../pages/taglab.md): Town of Quintavorn
 - [Porsenza](../places/tranelle/mirova/porsenza.md): Old harbour at the Dry Sea
 - [Groves of the Olmiri](../pages/groves-of-the-olmiri.md)
-  - [Umbraprim](../pages/umbraprim.md): Grove of the Olmiri
-  - [Pluvisem](../pages/pluvisem.md): Grove of the Olmiri
-  - [Acolinoi](../pages/acolinoi.md): Grove of the Olmiri
-  - [Tornasel](../pages/tornasel.md): Grove of the Olmiri
-  - [Fermafoi](../pages/fermafoi.md): Grove of the Olmiri
-  - [Nebianova](../pages/nebianova.md): Grove of the Olmiri
+  - [Umbraprim](../places/groves/umbraprim.md): Grove of the Olmiri
+  - [Pluvisem](../places/groves/pluvisem.md): Grove of the Olmiri
+  - [Acolinoi](../places/groves/acolinoi.md): Grove of the Olmiri
+  - [Tornasel](../places/groves/tornasel.md): Grove of the Olmiri
+  - [Fermafoi](../places/groves/fermafoi.md): Grove of the Olmiri
+  - [Nebianova](../places/groves/nebianova.md): Grove of the Olmiri
 - [Places of the Sorenai](../pages/places-of-the-sorenai.md)
-  - [Nemuriz](../pages/nemuriz.md): Main tank of the Sorenai
+  - [Nemuriz](../places/sorenai/nemuriz.md): Main tank of the Sorenai
   - [Sorenamai](../pages/sorenamai.md): Ruined city
-  - [Mamenoga](../pages/mamenoga.md): Settlement of the Sorenai
-  - [Nunosemi](../pages/nunosemi.md): Settlement of the Sorenai
-  - [Baitegan](../pages/baitegan.md): Settlement of the Sorenai
-  - [Modorumi](../pages/modorumi.md): Town of the Sorenai at Mirova
-  - [Anganato](../pages/anganato.md): Small city of the Sorenai in a dead harbour
-  - [Shionate](../pages/shionate.md): Small city of the Sorenai at the salt flat
-  - [Oremul](../pages/oremul.md): Small city of the Sorenai on a meltwater river
-  - [Meonangi](../pages/meonangi.md): Village of the Sorenai at two salt lakes
-  - [Benisho](../pages/benisho.md): Village of the Sorenai on a meltwater river
-  - [Mizubari](../pages/mizubari.md): Village of the Sorenai below the south ice
+  - [Mamenoga](../places/sorenai/mamenoga.md): Settlement of the Sorenai
+  - [Nunosemi](../places/sorenai/nunosemi.md): Settlement of the Sorenai
+  - [Baitegan](../places/sorenai/baitegan.md): Settlement of the Sorenai
+  - [Modorumi](../places/sorenai/modorumi.md): Town of the Sorenai at Mirova
+  - [Anganato](../places/sorenai/anganato.md): Small city of the Sorenai in a dead harbour
+  - [Shionate](../places/sorenai/shionate.md): Small city of the Sorenai at the salt flat
+  - [Oremul](../places/sorenai/oremul.md): Small city of the Sorenai on a meltwater river
+  - [Meonangi](../places/sorenai/meonangi.md): Village of the Sorenai at two salt lakes
+  - [Benisho](../places/sorenai/benisho.md): Village of the Sorenai on a meltwater river
+  - [Mizubari](../places/sorenai/mizubari.md): Village of the Sorenai below the south ice

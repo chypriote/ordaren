@@ -221,5 +221,5 @@ A tank keeps the water of a [clan](sorenai.md#life-in-a-clan). It lies in the gr
 | --- | --- | --- |
 | One long vault | 25 × 5 m, 4.4 m deep | For one village. A vault of salt is never wider than 5 m, so the tank is long |
 | Three vaults beside each other | 20 × 12 m, 4 m deep | For a small city, where several clans share one water. Pillars of salt carry the vaults |
-| In a lava tube | 25 m long, 8 m wide | At an old volcano, such as [Nunosemi](nunosemi.md). A wall of salt closes the tube, and the water comes down from the crater |
+| In a lava tube | 25 m long, 8 m wide | At an old volcano, such as [Nunosemi](../places/sorenai/nunosemi.md). A wall of salt closes the tube, and the water comes down from the crater |
 | Small tank of a poor village | 4.6 m wide, 2.2 m deep | The clan [shows it to strangers](how-the-sorenai-stay-hidden.md), so slave hunters believe that this is all. The large tank is hidden somewhere else |

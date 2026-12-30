@@ -21,7 +21,7 @@ A place begins as plain words that the first people said, as the [rules for name
 - **The last word loses its last vowel, its middle or its end.** "Polvere" becomes "polvre" or "polv".
 - **The [accent](the-accents.md) changes the sounds.** "Caldo sotto" is [Galzot](../places/neresol/volcano-side/galzot.md) in Neresol, and "campo polvere" is [Campouvre](../places/varagne/west-valleys-south/campouvre.md) in Varagne.
 - **Chance decides which short form stays.** So the same words can give different names, but one region uses old words for one town only.
-- **The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) change names slowly.** They keep three or four syllables, as in [Umbraprim](umbraprim.md) and [Mamenoga](mamenoga.md).
+- **The [Olmiri](olmiri.md) and the [Sorenai](sorenai.md) change names slowly.** They keep three or four syllables, as in [Umbraprim](../places/groves/umbraprim.md) and [Mamenoga](../places/sorenai/mamenoga.md).
 
 Choose a name whose old words fit the land: "porto" needs water.
 

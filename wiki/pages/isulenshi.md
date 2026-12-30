@@ -13,4 +13,4 @@ aliases: ["Isulenshi"]
 
 ![Isulenshi](../pictures/06-the-three-peoples/isulenshi.webp)
 
-(Dew. 45,000 years). On the east quays of [Anganato](anganato.md). It has fought the [Angareshi](angareshi.md) for the best mist places for so long that nobody knows who started. Name: Korean isul, dew. Symbol: a net with drops of dew.
+(Dew. 45,000 years). On the east quays of [Anganato](../places/sorenai/anganato.md). It has fought the [Angareshi](angareshi.md) for the best mist places for so long that nobody knows who started. Name: Korean isul, dew. Symbol: a net with drops of dew.

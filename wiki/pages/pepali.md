@@ -13,7 +13,7 @@ aliases: ["Pepali"]
 
 ![Pepali](../pictures/14-plants-food-and-spices/pepali.jpg)
 
-*Water plant · 1 hand.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the [Olmari](olmari.md), near the grove [Pluvisem](pluvisem.md). Name: pepe, pepper.
+*Water plant · 1 hand.* `pool-pepper`. Small and green. It grows in the pools of rain in the leaves of the [Olmari](olmari.md), near the grove [Pluvisem](../places/groves/pluvisem.md). Name: pepe, pepper.
 
 - **Eaten by:** [Tessuli](tessuli.md).
 - **People:** The sharp seeds give taste to food. They do not make meat safe, so this is not one of the two spices.

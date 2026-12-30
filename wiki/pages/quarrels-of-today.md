@@ -104,9 +104,9 @@ The page [Medrenne: the clans](medrenne-the-clans.md) says where each clan lives
 | Senzasa | Narmay, Coflens | They fought for the dukes and got no pay |
 | Dolaqua | Timpoz | Their families left because of the slave hunters |
 | Scannari | Malisti | The Malisti have the best rafts. They come from the water and steal reed seeds in the harvest |
-| [Umiranshi](umiranshi.md) | Malisti | They live on the same south shore, where sweet water is rare. The Malisti attack the three wells of [Modorumi](modorumi.md) at night |
+| [Umiranshi](umiranshi.md) | Malisti | They live on the same south shore, where sweet water is rare. The Malisti attack the three wells of [Modorumi](../places/sorenai/modorumi.md) at night |
 | All [Sorenai](sorenai.md) | Timpoz and the slave hunters | About 300 people are taken each year |
-| [Angareshi](angareshi.md) | [Isulenshi](isulenshi.md) | The best mist places of [Anganato](anganato.md). Nobody knows who started |
+| [Angareshi](angareshi.md) | [Isulenshi](isulenshi.md) | The best mist places of [Anganato](../places/sorenai/anganato.md). Nobody knows who started |
 | [Tianoreshi](tianoreshi.md) | [Jinorashi](jinorashi.md) | The Jinorashi sold armor to both sides in the last skirmish for the bean fields |
-| [Tornasel](tornasel.md) | Lirost | The wood cutters come nearer each year |
-| [Pluvisem](pluvisem.md) | [Tagnova](../places/tranelle/mere-north-east/tagnova.md) | Seeds of the shade spice were sold without permission. The grove thinks that a trader of Tagnova paid for them |
+| [Tornasel](../places/groves/tornasel.md) | Lirost | The wood cutters come nearer each year |
+| [Pluvisem](../places/groves/pluvisem.md) | [Tagnova](../places/tranelle/mere-north-east/tagnova.md) | Seeds of the shade spice were sold without permission. The grove thinks that a trader of Tagnova paid for them |

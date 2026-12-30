@@ -16,7 +16,7 @@ What happens with wizards, schools, old books and swords, and when a huge beast 
 
 ## Great swords
 
-- **magic 10. A new great sword** needs an apprentice of the druids who tells how it is made, and one white stone. A leader who asks for the wood of the dying tree of [Umbraprim](../../../wiki/pages/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest.
+- **magic 10. A new great sword** needs an apprentice of the druids who tells how it is made, and one white stone. A leader who asks for the wood of the dying tree of [Umbraprim](../../../wiki/places/groves/umbraprim.md) harms nobody. A leader who cuts a tree closes the forest.
 - **magic 11. After the first new sword, all orders hunt the druids.**
 - **magic 12. A famous sword goes from hand to hand,** in a duel or at night.
 
