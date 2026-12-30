@@ -3,6 +3,7 @@
 import { feel, foes, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { EATS } from '../food/village.mjs';
+import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfOrder } from '../orders/splits.mjs';
@@ -11,6 +12,7 @@ import { poverty } from '../war/prisoners.mjs';
 import { comesOut } from './court.mjs';
 import { homesApart, wrongs } from './heart.mjs';
 import { age, change, childrenOf, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
+import { refuses, saysNo } from './refuses.mjs';
 import { dies, flees, heirs, seatOfTown, sit, WEAK_YEARS } from './seats.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -55,14 +57,15 @@ export function peaces(food, luck, tell) {
     const [first, second] = towns.map((town) => ({ town, one: rulerOf(food, town) })).sort((a, b) => b.one.loyalty + b.one.cleverness - a.one.loyalty - a.one.cleverness);
     const hate = quarrel(food, first.town, second.town);
     const tired = more(food.year - war.since + 1, TIRED_OF_IT);
-    if (!own.happens(CALLS * (first.one.loyalty + first.one.cleverness) / 10 * tired * more(hate, HATES) * less(km(first.town, COURT), FAR_FROM_THE_COURT))) continue;
+    if (!own.happens(CALLS * (first.one.loyalty + first.one.cleverness) / 10 * tired * more(hate, HATES) * less(km(first.town, COURT), FAR_FROM_THE_COURT) * fresh(food, 'a peace at Selmarc', first.town))) continue;
     // Who comes to the court mostly wants an end. Only a great hate keeps a ruler at home, or stops the last point.
     const comes = own.happens((6 + second.one.loyalty * 0.4) / 10 * less(hate, 14) * (food.year < food.wary ? WARY : 1));
     // The one of the two with less loyalty can lay a trap.
     const [traitor, guest] = [first, second].sort((a, b) => a.one.loyalty - b.one.loyalty);
     if (comes && own.happens(TRAP * less(traitor.one.loyalty, 5) * more(traitor.one.ambition, 6) * more(hate, HATES))) {
-      trap(food, traitor, guest, own, tell);
-      continue;
+      const loyalty = refuses(own.at('the wine'));
+      if (!loyalty) { trap(food, traitor, guest, own, tell); continue; }
+      saysNo(food, own.at('says no'), tell, loyalty, { land: traitor.town, other: guest.town, holds: traitor.one.id, with: guest.one.id, about: 'the wine' });
     }
     const signs = comes && own.happens((first.one.cleverness + second.one.cleverness) / 12 * less(hate, 14));
     feel(food, first.town, second.town, signs ? PEACE : FAILED);
@@ -103,7 +106,7 @@ export function companies(food, luck, tell) {
   for (const [town, winner] of lost) {
     const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
     // An empty chest pays nobody, and a loyal ruler pays the fighters first.
-    if (!ruler || !places[town] || !own.happens(LEAVES * poverty(food, town) * (11 - ruler.loyalty) / 5)) continue;
+    if (!ruler || !places[town] || !own.happens(LEAVES * poverty(food, town) * (11 - ruler.loyalty) / 5 * fresh(food, 'a company leaves', town))) continue;
     const one = newPerson(food.folk, own, { home: town, group: `the company of ${town}`, is: 'captain', years: Math.round(own.near(22, 40)), ambition: Math.round(own.near(6, 10)), courage: Math.round(own.near(6, 10)) });
     const fighters = Math.round(places[town] * land.people / land.atFirst * own.near(...PART));
     // A loyal ruler more often finds words that send them away in peace.
@@ -173,7 +176,7 @@ const THREATENS = 0.01, SELLS_IT = 0.01, AN_ENEMY = 4;
 // Rule: people 39.
 function sells(food, secret, seat, ruler, luck, tell) {
   const [enemy] = food.lands.filter(({ name }) => name !== seat.land && rulerOf(food, name)).map(({ name }) => [name, quarrel(food, seat.land, name)]).sort((one, two) => two[1] - one[1]);
-  if (!enemy || !luck.happens(SELLS_IT * more(enemy[1], AN_ENEMY, 6))) return false;
+  if (!enemy || !luck.happens(SELLS_IT * more(enemy[1], AN_ENEMY, 6) * fresh(food, 'a secret is sold', seat.land))) return false;
   const one = newPerson(food.folk, luck, { home: seat.place, group: seat.land, years: Math.round(luck.near(20, 55)), job: luck.pick(KNOWS), loyalty: Math.round(luck.near(1, 5)) });
   feel(food, seat.land, enemy[0], 2);
   tell({ what: 'a secret is sold', land: seat.land, other: enemy[0], who: one.id, holds: ruler.id, with: rulerOf(food, enemy[0]).id, job: one.job, about: secret.what });
@@ -188,7 +191,7 @@ export function threats(food, luck, tell) {
     const own = luck.at(secret.what, secret.who);
     if (!isAlive(ruler) || !isAlive(folk.all[secret.who])) continue;
     if (sells(food, secret, seat, ruler, own.at('sells'), tell)) continue;
-    if (!own.happens(THREATENS)) continue;
+    if (!own.happens(THREATENS * fresh(food, 'a threat', seat.land))) continue;
     const one = newPerson(folk, own, { home: seat.place, group: seat.land, years: Math.round(own.near(20, 55)), job: own.pick(KNOWS), ambition: Math.round(own.near(5, 10)), loyalty: Math.round(own.near(1, 5)) });
     // A clever ruler pays, a brave one says no, and one without loyalty has the person killed.
     const end = own.pick(['pays', 'refuses', 'kills'], (how) => ({ pays: ruler.cleverness, refuses: ruler.courage, kills: 11 - ruler.loyalty })[how]);
@@ -205,10 +208,11 @@ const FAR_FOR_A_KILLER = 2000, DEADLY = 7, PAYS = 0.08;
 // In a family feud, who does not dare to go pays somebody. An old hate moves less.
 const PAYS_IN_A_FEUD = 0.04, FORGETS = 25;
 const KILLS = 0.5, CAUGHT_AFTER = 0.3, CAUGHT_BEFORE = 0.7, TALKS = 0.6, KNOWN = 4;
-// One person takes the coins, and goes alone.
-function sends(food, own, payer, target, feud) {
+// One person takes the coins, and goes alone, or says no.
+function sends(food, own, payer, target, tell, feud) {
   const { folk } = food;
-  const from = payer.group, to = target.group;
+  const from = payer.group, to = target.group, no = refuses(own.at('the coins'));
+  if (no) return saysNo(food, own.at('says no'), tell, no, { land: from, other: to, holds: payer.id, with: target.id, about: 'a murder', ...feud });
   const killer = newPerson(folk, own, { home: payer.home, years: Math.round(own.near(20, 45)), courage: Math.round(own.near(6, 10)), loyalty: Math.round(own.near(1, 5)) });
   const killed = own.happens(KILLS);
   const known = own.happens(killed ? CAUGHT_AFTER : CAUGHT_BEFORE) && own.happens(TALKS);
@@ -217,7 +221,7 @@ function sends(food, own, payer, target, feud) {
   if (known && from !== to) feel(food, from, to, KNOWN);
   if (known) obeys(landOf(food, from), -1);
   else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to, from, since: folk.year, victim: target.name, of: target.id });
-  return { what: 'a paid murder', land: to, other: from, who: payer.id, with: killer.id, before: target.id, killed, known, ...feud };
+  tell({ what: 'a paid murder', land: to, other: from, who: payer.id, with: killer.id, before: target.id, killed, known, ...feud });
 }
 
 // Only who belongs to the family of a ruler has the coins for it.
@@ -233,7 +237,7 @@ export function killers(food, luck, tell) {
       const grown = folk.year - Math.max(hate.since, one.born + 18);
       if (!own.happens(PAYS_IN_A_FEUD * (11 - one.courage) / 5 * (11 - one.loyalty) / 5 * less(grown, FORGETS) * less(homesApart(one, target), FAR_FOR_A_KILLER))) continue;
       one.grudges = one.grudges.filter((other) => other !== hate);
-      tell(sends(food, own, one, target, { of: hate.of }));
+      sends(food, own, one, target, tell, { of: hate.of });
       return;
     }
   }
@@ -248,7 +252,7 @@ export function killers(food, luck, tell) {
       if (!target || target === payer) continue;
       const own = luck.at(from.name, to.name);
       if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER))) continue;
-      tell(sends(food, own, payer, target));
+      sends(food, own, payer, target, tell);
       return;
     }
   }
@@ -261,7 +265,7 @@ const hungryLastYear = ({ news }) => new Set(news.filter(({ what }) => what === 
 export function builders(food, luck, tell) {
   for (const town of hungryLastYear(food)) {
     const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
-    if (!ruler || !land.fields || !own.happens(BUILDS * ruler.cleverness / 5)) continue;
+    if (!ruler || !land.fields || !own.happens(BUILDS * ruler.cleverness / 5 * fresh(food, 'a new mill or ditch', town))) continue;
     land.fields *= MORE_FIELDS;
     tell({ what: 'a new mill or ditch', land: town, who: ruler.id, mill: land.region === 'Varagne' });
   }
@@ -273,7 +277,7 @@ export function statues(food, luck, tell) {
   const won = new Map(food.news.filter(({ what }) => what === 'attack').map(({ land, who, won }) => (won ? [who, land] : [land, who])));
   for (const [town, other] of won) {
     const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
-    if (!ruler || !own.happens(STATUE * ruler.ambition / 10)) continue;
+    if (!ruler || !own.happens(STATUE * ruler.ambition / 10 * fresh(food, 'a statue', town))) continue;
     land.fame = Math.min(10, land.fame + 1);
     const hungry = Boolean(land.hungry);
     // Stone and stone cutters cost grain.
@@ -288,7 +292,7 @@ const GIVES = 0.06, A_PART = 0.01, FOLLOW = 0.03;
 export function givers(food, luck, tell) {
   for (const town of hungryLastYear(food)) {
     const land = landOf(food, town), own = luck.at(town), share = food.faith.shares[town]?.Rommola ?? 0;
-    if (!rulerOf(food, town) || !own.happens(GIVES * share)) continue;
+    if (!rulerOf(food, town) || !own.happens(GIVES * share * fresh(food, 'somebody gives everything away', town))) continue;
     const one = newPerson(food.folk, own, { home: town, faith: 'Rommola', is: 'monk', years: Math.round(own.near(25, 60)), loyalty: Math.round(own.near(6, 10)) });
     const tons = land.people * EATS * A_PART;
     land.store += tons;
@@ -306,7 +310,7 @@ export function priests(food, luck, tell) {
     for (const one of childrenOf(folk, seat.holder)) {
       const years = age(folk, one);
       if (one === first || !isAlive(one) || one.fled || one.sword || one.is || one.spouse || one.promised || years < YOUNG[0] || years > YOUNG[1] || seatsOf(folk, one.id).length) continue;
-      if (!luck.at(one.id).happens(PRIEST * 2 * more(one.cleverness, CLEVER, 6))) continue;
+      if (!luck.at(one.id).happens(PRIEST * 2 * more(one.cleverness, CLEVER, 6) * fresh(food, 'a child becomes a priest', seat.land))) continue;
       one.is = 'priest';
       tell({ what: 'a child becomes a priest', land: seat.land, who: one.id, holds: seat.holder });
     }

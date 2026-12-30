@@ -37,6 +37,8 @@ export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, h
   if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(empty ? leaves(defence(aim.town, now)) : defence(aim.town, now)), aim.town, aim.km, luck) };
 
   const [comes, waits] = [led(army(who, aim.km, now)), weak(army(aim.town, aim.km, now))];
+  // So far from home, everybody pulls a cart with food, and nobody is left to fight.
+  if (!size(comes) || !size(waits)) return { aim, how: 'stays at home', won: false };
   const duel = challenge(comes, waits, luck);
   if (duel?.kept) return { aim, how: 'duel', duel, villages: VILLAGES, won: duel.winner === who };
   const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);

@@ -13,4 +13,4 @@ aliases: ["Naerenshi"]
 
 ![Naerenshi](../pictures/06-the-three-peoples/naerenshi.webp)
 
-(Stream. 71,000 years). At [Oremul](oremul.md), on the river from the ice. The river has changed its way eleven times, and the clan followed it each time. Name: Korean nae, stream. Symbol: streams that twist around each other.
+(Stream. 71,000 years). At [Oremul](../places/sorenai/oremul.md), on the river from the ice. The river has changed its way eleven times, and the clan followed it each time. Name: Korean nae, stream. Symbol: streams that twist around each other.

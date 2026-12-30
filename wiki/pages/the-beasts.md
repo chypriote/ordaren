@@ -67,7 +67,7 @@ The wizards needed a very long time to understand what called the beasts. When t
 
 They kept only the exercises and called them traditions, because the world still needed knights who were strong enough to fight the beasts that roamed. But they did not teach the knights everything. So the power of the knights stayed low, and it did not draw the great beasts.
 
-Only the most powerful wizards knew the reason, and they kept it jealously. Over time, the world lost it, and only [Grassaut](grassaut.md) still knows it. This one decision explains much of today:
+Only the most powerful wizards knew the reason, and they kept it jealously. Over time, the world lost it, and only [Grassaut](../places/other/grassaut.md) still knows it. This one decision explains much of today:
 
 - The schools opened again without magic. Priests lead them, and do not know what their traditions are for.
 - The wizards told their people only: "Give it up." They meant magic, but did not say it. Each group guessed something else, and so the three faiths of today began.

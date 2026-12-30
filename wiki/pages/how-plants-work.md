@@ -70,9 +70,9 @@ The seeds are always blue-black. The poison and the taste change with the color 
 
 | Color | Near | Poison | Taste |
 | --- | --- | --- | --- |
-| Deep blue | [Umbraprim](umbraprim.md) | Deep sleep | Bitter |
-| Copper | [Fermafoi](fermafoi.md) | Weak, it burns in a wound | Mild |
-| Crimson | [Acolinoi](acolinoi.md) | Blind for some hours | Hot |
+| Deep blue | [Umbraprim](../places/groves/umbraprim.md) | Deep sleep | Bitter |
+| Copper | [Fermafoi](../places/groves/fermafoi.md) | Weak, it burns in a wound | Mild |
+| Crimson | [Acolinoi](../places/groves/acolinoi.md) | Blind for some hours | Hot |
 
 ## Magic and poison
 

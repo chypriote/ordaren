@@ -4,7 +4,4 @@
 
 ## How a century looks
 
-- **An event leaves a scar,** such as an heir without land or a hated name. After 20 to 60 years, a new event looks for such a scar first, and only then for a new cause.
-- **One person can say no.** When a betrayal is ready, the loyalty of this person decides. If the person refuses, the chronicle tells it, too.
-- **No repeats.** The scripts choose what has not happened for a long time, and two great stories of one century are never the same.
-- **At least one great story** in each century, not always in the same place or of the same kind. It has many steps, and it changes the world for good. With it come 6 to 8 big turns and about 25 smaller stories.
+- **At least one great story** in each century, not always in the same place or of the same kind. It has many steps, and it changes the world for good. Two great stories of one century are never the same. With it come 6 to 8 big turns and about 25 smaller stories.

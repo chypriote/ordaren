@@ -6,6 +6,7 @@ import { newPerson } from '../people/people.mjs';
 import { dies, flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { fillSeats } from '../people/generations.mjs';
 import { letsIn } from '../towns/state.mjs';
+import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
@@ -55,7 +56,7 @@ const STRANGERS = 0.008, LEAVES = 4, AFRAID_OF_THEM = 5;
 function strangers(food, lands, events, luck, tell, mood) {
   for (const { land: town, to: name, leave, bandits } of events.filter(({ what, to }) => what === 'hunger' && to)) {
     const to = landOf(lands, name), from = landOf(lands, town), own = luck.at('strangers', town, name);
-    if (!to?.ruler?.id || to.shut > food.year || !own.happens(STRANGERS)) continue;
+    if (!to?.ruler?.id || to.shut > food.year || !own.happens(STRANGERS * fresh(food, 'strangers stay one winter', name))) continue;
     const many = leave - bandits, ruler = to.ruler;
     let end = own.pick(['leave', 'stay', 'asks back'], (one) => ({ leave: LEAVES, stay: to.welcome, 'asks back': 10 - to.welcome })[one]);
     if (end === 'stay') to.obeys = Math.min(10, to.obeys + 1.5);
@@ -78,7 +79,7 @@ const BUILDS = 0.025, PROUD = 8;
 function buildings(food, lands, luck, tell) {
   for (const name of CITIES.Varagne) {
     const land = landOf(lands, name), own = luck.at('hall', name);
-    if (!land?.ruler?.id || food.fallen.includes(name) || !own.happens(BUILDS * more(land.ruler.ambition, PROUD, 8))) continue;
+    if (!land?.ruler?.id || food.fallen.includes(name) || !own.happens(BUILDS * more(land.ruler.ambition, PROUD, 8) * fresh(food, 'a great building falls'))) continue;
     const dead = Math.round(own.near(30, 200));
     land.people -= dead;
     land.obeys = Math.max(1, land.obeys - 1);
@@ -92,7 +93,7 @@ const GUARDS = 0.19, SHUT = 10, CARGO = 3;
 // Rule: food 25.
 function guards(food, lands, luck, tell) {
   const bandits = food.bandits['the crevices'] / food.firstBandits['the crevices'];
-  if (!luck.happens(GUARDS * more(bandits, 1, 2))) return;
+  if (!luck.happens(GUARDS * more(bandits, 1, 2) * fresh(food, 'the guards are the bandits'))) return;
   const land = luck.pick(lands.filter(({ ruler, buys }) => ruler && buys > 0));
   const warns = luck.happens(0.3);
   if (!warns) land.store = Math.max(0, land.store - CARGO);

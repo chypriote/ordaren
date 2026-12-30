@@ -13,7 +13,7 @@ aliases: ["Febbrali"]
 
 ![Febbrali](../pictures/14-plants-food-and-spices/febbrali.jpg)
 
-*Fungus · 1 hand.* `fever-cap`. Pale. It grows on dead wood near the grove [Nebianova](nebianova.md), and needs no light. Name: febbre, a fever.
+*Fungus · 1 hand.* `fever-cap`. Pale. It grows on dead wood near the grove [Nebianova](../places/groves/nebianova.md), and needs no light. Name: febbre, a fever.
 
 - **Eaten by:** Nothing, because of the poison.
 - **People:** The [Olmiri](olmiri.md) of Nebianova use its poison.

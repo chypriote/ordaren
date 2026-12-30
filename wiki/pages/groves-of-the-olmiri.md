@@ -13,9 +13,9 @@ Chapter [6](../chapters/06-the-three-peoples.md) tells more about each grove.
 
 ## In this part
 
-- [Umbraprim](umbraprim.md): Grove of the Olmiri
-- [Pluvisem](pluvisem.md): Grove of the Olmiri
-- [Acolinoi](acolinoi.md): Grove of the Olmiri
-- [Tornasel](tornasel.md): Grove of the Olmiri
-- [Fermafoi](fermafoi.md): Grove of the Olmiri
-- [Nebianova](nebianova.md): Grove of the Olmiri
+- [Umbraprim](../places/groves/umbraprim.md): Grove of the Olmiri
+- [Pluvisem](../places/groves/pluvisem.md): Grove of the Olmiri
+- [Acolinoi](../places/groves/acolinoi.md): Grove of the Olmiri
+- [Tornasel](../places/groves/tornasel.md): Grove of the Olmiri
+- [Fermafoi](../places/groves/fermafoi.md): Grove of the Olmiri
+- [Nebianova](../places/groves/nebianova.md): Grove of the Olmiri

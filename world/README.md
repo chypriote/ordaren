@@ -73,6 +73,7 @@ Each script decides one thing.
 | `people/court.mjs` | What happens around a seat: secrets that come out, murders, lost heirs, old rulers, seats that are given away, and younger children who take land |
 | `people/people.mjs` | Who the people with a name are on the first day, and who a new person is |
 | `people/deeds.mjs` | What a person does beyond family and seat: a peace at Selmarc, a company without pay, a white stone sold in secret, a threat with a secret, a murder for money, a mill or a ditch, a statue, a gift of everything, a child who becomes a priest, and a farmer who escapes the mines |
+| `people/refuses.mjs` | Who says no when a ruler wants a betrayal, and what the ruler does then |
 | `food/harvest.mjs` | How good a harvest is: the weather, the tired soil, the stones and a war |
 | `food/village.mjs` | What a village of each kind has on the first day |
 | `food/mines.mjs` | How many stones the crevices give, and how many a field needs |
@@ -120,9 +121,11 @@ Each script decides one thing.
 | `places/places.mjs` | Where people who walk found a new town, what it eats, which lord takes or destroys it, and what becomes of a ruin |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `days/days.mjs` | The day and the hour of each event of a half year, each journey on the roads and each walk of a huge beast. It changes nothing |
+| `century/scars.mjs` | Which old wrongs a town remembers, and when a ruler uses one of them against the town that did it |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |
 | `shared/scales.mjs` | How a number makes something more or less likely, step by step, in place of a hard limit: `less(km, 1200)` |
+| `shared/fresh.mjs` | How much more seldom a story comes when it happened a short time ago |
 | `shared/causes.mjs` | Gives each event its number, and the number of the earlier event that caused it |
 | `shared/roads.mjs` | Nothing: it finds the way between two places on the roads of the globe, and on the paths of the Sorenai |
 | `shared/lists.mjs` | Nothing: it reads the lists of numbers |

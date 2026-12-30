@@ -13,4 +13,4 @@ aliases: ["Yanureshi"]
 
 ![Yanureshi](../pictures/06-the-three-peoples/yanureshi.webp)
 
-(Salt. 66,000 years). At the wells of [Shionate](shionate.md), on the edge of the salt flat. It first taught children to look into a block of salt. Name: Chinese yan, salt. Symbol: salt crystals around a clear center.
+(Salt. 66,000 years). At the wells of [Shionate](../places/sorenai/shionate.md), on the edge of the salt flat. It first taught children to look into a block of salt. Name: Chinese yan, salt. Symbol: salt crystals around a clear center.
