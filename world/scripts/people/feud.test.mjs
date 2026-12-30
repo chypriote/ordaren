@@ -2,7 +2,7 @@
 // node --test world/scripts/people/feud.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { many, yearWith } from '../shared/runs.mjs';
+import { SLOW, many, yearWith } from '../shared/runs.mjs';
 import { hides, peaces, reach, threats, whiteStones } from './deeds.mjs';
 import { seatOfTown } from './seats.mjs';
 
@@ -20,7 +20,7 @@ const war = (town, stats) => (food) => {
   for (const one of ['Coflens', 'Narmay']) set(food, one, stats);
 };
 
-test('people 41: with a great hate, the side with little loyalty lays a trap, and then rulers seldom meet', () => {
+test('people 41: with a great hate, the side with little loyalty lays a trap, and then rulers seldom meet', SLOW, () => {
   const hate = (loyalty) => (food) => {
     war('Coflens', { loyalty: 9, cleverness: 9, ambition: 5 })(food);
     set(food, 'Narmay', { loyalty, cleverness: 5, ambition: 9 });

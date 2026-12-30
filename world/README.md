@@ -46,11 +46,27 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node world/scripts/all-tests.mjs           all tests, in about 75 minutes on 4 processors
+node world/scripts/all-tests.mjs           all tests but the slow ones
 node world/scripts/all-tests.mjs war       the tests of one subject
+node world/scripts/all-tests.mjs --long    the slow tests too
 ```
 
 `all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `base/` or `wiki/` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
+
+**Slow tests.** A test that takes more than a minute has the option `SLOW` (from `shared/runs.mjs`). It is skipped unless you add `--long`, or set `ORDAREN_LONG=1` for `node --test`. Run `--long` after a large change to the rules, or when Nico asks.
+
+**Times of the tests.** Read [`scripts/test-times.csv`](scripts/test-times.csv) before you run tests only to learn how long they take. It has one row for each test:
+
+| Column | What it holds |
+| --- | --- |
+| `file` | The test file, from `world/scripts/` |
+| `hash` | A short mark of everything that the test loaded when it was measured: the test file, each script that it imports (also through other scripts), the `.wasm` and `.json` files beside them, and `base/`. All tests of one file have the same hash |
+| `seconds` | The time of the test, on 4 processors while 4 test files ran |
+| `test` | The name of the test. It is last, because it can have commas |
+
+**What the hash tells you.** If it is still the same, those files did not change, so you can trust the time. If it is different, the time is old: take it only as a rough guess. To find the old ones, run `node world/scripts/shared/times.mjs`. It takes a second and lists the test files whose times are old. The hash does not include `wiki/` or the Node.js version, and `seconds` does not include the work at the top of a test file.
+
+**Who writes it.** `all-tests.mjs` does: after a run, it writes a new time and hash for each test that passed and whose hash is different. Commit these rows with your change. Do not write them by hand. The slow tests get new rows only with `--long`. When two branches change the table, keep either row: the next run repairs it.
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 

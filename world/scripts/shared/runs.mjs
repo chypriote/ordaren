@@ -12,6 +12,9 @@ import { decides } from '../people/seats.mjs';
 import { army, distance } from '../war/army.mjs';
 import { chance } from './chance.mjs';
 
+// The options of a test that takes more than a minute. It runs only with: all-tests.mjs --long
+export const SLOW = { skip: !env.ORDAREN_LONG && 'slow: runs with --long' };
+
 export const many = Array.from({ length: 1000 }, (_, i) => i + 1);
 
 // Keeps the answers of a test function, so a test that asks two times plays its worlds only once.
@@ -24,7 +27,7 @@ export const years = (seed, count, wars) => {
   let food = firstFood();
   const events = [];
   for (let i = 0; i < 2 * count; i++) { const end = harvest(food, luck, wars); food = end.food; events.push(...end.events); }
-  return { food, events };
+  return { luck, food, events };
 };
 
 // A state of a century, with only the parts the tests read: lands, orders, roads, magic, faith, customs and trade whole

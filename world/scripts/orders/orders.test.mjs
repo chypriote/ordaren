@@ -153,9 +153,11 @@ test('orders 20, orders 21: a league makes bread dear, and ends with the lords, 
 });
 
 test('orders 22: a ruler with two towns can drive the knights out of a pass, and then no order gets its toll', () => {
+  // The ruler of each land is the same in each world, so the seats are searched one time only.
+  const holders = day.lands.map(({ name }) => day.folk.seats.find((seat) => seat.land === name && (seat.rules || seat.office))?.holder);
   const taken = many.slice(0, 400).map((seed) => {
     const food = { ...structuredClone(day), year: 20 }, luck = chance(seed);
-    for (const land of food.lands) if (land.ruler) land.ruler = Object.values(food.folk.all).find(({ id }) => id === food.folk.seats.find((seat) => seat.land === land.name && (seat.rules || seat.office))?.holder) ?? land.ruler;
+    food.lands.forEach((land, i) => { if (land.ruler) land.ruler = food.folk.all[holders[i]] ?? land.ruler; });
     assert.equal(realms(food.lands).length, 0);
     food.lands.find(({ name }) => name === 'Luscet').holder = 'Benarve';
     Object.assign(food.lands.find(({ name }) => name === 'Benarve').ruler, { ambition: 10, courage: 10 });
