@@ -165,7 +165,9 @@ function leaves(food, name, lord, luck) {
   food.folk.seats = food.folk.seats.filter((seat) => seat.land !== name);
   delete food.kings[name];
   for (const realm of Object.values(food.kings)) if (realm.plan && (realm.plan.town === name || name in realm.plan.need)) delete realm.plan;
-  delete food.faith.shares[name];
+  for (const what of ['shares', 'rules', 'cults']) delete food.faith[what][name];
+  food.lies = food.lies.filter(({ by, towns }) => ![by, ...towns].includes(name));
+  food.peaces = food.peaces.filter(({ towns }) => !towns.includes(name));
 }
 
 // The towns of the globe with the tier "town". A city and a great city are never destroyed.

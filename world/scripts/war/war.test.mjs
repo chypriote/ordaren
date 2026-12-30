@@ -58,6 +58,12 @@ test('war 5, war 6: the smaller side can win, and a far army is small', () => {
   assert.ok(army('Ferrun', 1500).carts > 0.3 * total(army('Ferrun', 0)));
 });
 
+test('war 5: two towns that are too far from each other do not fight for villages', () => {
+  const ends = (km) => many.slice(0, 50).map((seed) => war('Ferrun', [], chance(seed), { aim: { town: 'Foscar', villages: true, km, hate: 5 } }));
+  assert.ok(ends(4200).every(({ how, won, fight }) => how === 'stays at home' && !won && !fight));
+  assert.ok(ends(300).every(({ how }) => how !== 'stays at home'));
+});
+
 test('war 8: nobody who has fallen leads or fights on', () => {
   for (const seed of many) {
     const { sides, leader } = battle(...halfway('Belisond', 'Luctarond'), chance(seed));
