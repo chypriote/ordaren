@@ -80,3 +80,7 @@ pre { overflow-x: auto; background: var(--card); padding: 12px }
 .boxes h2{font-size:17px;margin:0 0 6px}
 .boxes ul{margin:0;padding-left:18px}
 .debug{clear:both;margin-top:24px;font:400 13px/1.4 monospace;color:var(--dim)}
+.open{margin-top:24px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
+.open h2{font-size:17px;margin:0 0 6px}
+.open ul{margin:0;padding-left:18px}
+.refs{margin-top:16px;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
