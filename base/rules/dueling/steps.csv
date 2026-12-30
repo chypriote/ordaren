@@ -1,0 +1,7 @@
+you,the_enemy,what_happens,you_do,the_enemy_does,you_are_wounded,the_enemy_is_wounded
+Quick blow,Clean step,"You strike, but cannot stop the step","Stay, 0","Arrive, -2",–,2 light
+Quick blow,Other step,"You strike, but cannot stop the step","Stay, 0","Arrive, 0",–,7 light
+Strong blow,Clean step,"You strike, but cannot stop the step","Move on, +1","Arrive, -2",–,4 heavy
+Strong blow,Other step,"You strike, but cannot stop the step","Move on, +1","Arrive, 0",–,9 heavy
+Surge for attack,Clean step,"You strike, but cannot stop the step","Move on, -1","Arrive, -2",–,25 heavy
+Surge for attack,Other step,"You strike, but cannot stop the step","Move on, -1","Arrive, 0",–,60 heavy

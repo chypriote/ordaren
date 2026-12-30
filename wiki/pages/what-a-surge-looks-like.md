@@ -9,7 +9,7 @@ aliases: ["What a surge looks like"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md) › [How a sword fight works](how-a-sword-fight-works.md)
 
-A surge is a strong blow or a parry with the magic let loose. Each [school](the-five-schools.md) has five surges for attack and five for defense. Each one goes from small to large, and has a special form at the very end. This page tells only what people see. The [dueling rules](rules-of-an-exchange.md#surges) tell what a surge does.
+A surge is a strong blow or a parry with the magic let loose. Each [school](the-five-schools.md) has five surges for attack and five for defense. Each one goes from small to large, and has a special form at the very end. This page tells only what people see. The [dueling rules](../../base/rules/rules-of-an-exchange.md#surges) tell what a surge does.
 
 ## What decides the look
 
@@ -41,7 +41,7 @@ The special forms stay below the [ultimates](what-an-ultimate-looks-like.md). An
 
 ## When two surges meet
 
-A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school.
+A surge for attack meets a surge for defense, and each material does what it does in nature. The [dueling rules](../../base/rules/rules-of-an-exchange.md#surges) say which one wins. The table shows the first attack and the first defense of each school.
 
 The other surges meet as the table shows when the same thing can happen to them. A flower or a tree drinks the frost as the net does, and a heap of stones leads lightning into the ground as the wall does.
 

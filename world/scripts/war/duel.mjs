@@ -1,64 +1,71 @@
-// Decides a duel, move by move, with the dueling rules in wiki/pages/rules-of-an-exchange.md. Tests compare the numbers here with the tables there.
+// Decides a duel, move by move, with the dueling rules in base/rules/rules-of-an-exchange.md. It reads their numbers from base/rules/dueling/numbers.csv.
 //
 //   node world/scripts/war/duel.mjs Orora Carisa
 import { readFileSync } from 'node:fs';
 import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
+import { rules } from '../shared/lists.mjs';
 import { firstPeople } from '../people/people.mjs';
 
 // Each element feeds the next one, and beats the one after that.
 const CIRCLE = ['wood', 'fire', 'earth', 'metal', 'water'];
 
-const SURGE_COSTS = 2, DEFENSE_COSTS = 1, MOST_MOMENTUM = 10;
+// The numbers of the dueling rules. A wrong name throws, so a missing number cannot count as nothing.
+const numbers = new Map(rules('dueling/numbers').map(({ name, number }) => [name, Number(number)]));
+const rule = (name) => { if (!Number.isFinite(numbers.get(name))) throw new Error(`base/rules/dueling/numbers.csv has no number ${name}`); return numbers.get(name); };
+
+const SURGE_COSTS = rule('surgeCosts'), DEFENSE_COSTS = rule('defenseCosts'), MOST_MOMENTUM = rule('mostMomentum');
 // A fighter has so much force. A light hit or tired arms take 1, a heavy hit takes 2.
-export const FORCE = 10, LIGHT = 1, HEAVY = 2;
+export const FORCE = rule('force'), LIGHT = rule('light'), HEAVY = rule('heavy');
 // How often a blow that lands finds a gap in the armor of an untrained body.
-const FINDS = { bothQuick: 0.012, answer: 0.048, bothStrong: 0.036, breaks: 0.24, failed: 0.12 };
+const FINDS = { bothQuick: rule('bothQuick'), answer: rule('answer'), bothStrong: rule('bothStrong'), breaks: rule('breaksStance'), failed: rule('failed') };
 // A surge goes through metal, so most of them wound: through a parry, or together with a strong blow, or when it breaks a stance. The answer of a surge for defense can wound too.
-const SURGE_FINDS = { parry: 0.65, strong: 0.2, breaks: 0.45, answer: 0.2 };
+const SURGE_FINDS = { parry: rule('surgeParry'), strong: rule('surgeStrong'), breaks: rule('surgeBreaks'), answer: rule('surgeAnswer') };
 // So often a surge still breaks out when a quick blow hits first.
-export const BREAKS_OUT = 0.4;
+export const BREAKS_OUT = rule('breaksOut');
 // In the stance of the own sword, a surge is stronger. A court knight has only a breastplate and a helmet.
-export const OWN_STANCE = 1.25, LESS_ARMOR = 1.5;
+export const OWN_STANCE = rule('ownStance'), LESS_ARMOR = rule('lessArmor');
 // A strong blow against a strong blow wounds less often from the stance that beats the other one.
-const FROM_THE_BETTER_STANCE = 0.5;
+const FROM_THE_BETTER_STANCE = rule('fromTheBetterStance');
 // Some heavy hits end the duel at once.
-export const DEEP = 0.05;
-export const TIRED_BY_A_PARRY = 0.5;
+export const DEEP = rule('deep');
+export const TIRED_BY_A_PARRY = rule('tiredByAParry');
 // How often an own surge tires the arms: (SURGE_TIRES_BELOW - strength) / SURGE_TIRES_PART.
-const SURGE_TIRES_BELOW = 15, SURGE_TIRES_PART = 150;
+const SURGE_TIRES_BELOW = rule('surgeTiresBelow'), SURGE_TIRES_PART = rule('surgeTiresPart');
 export const tiredByASurge = (strength) => rust().tired_by_a_surge(strength);
 // The strength that the fighters expect when they plan.
 const STRENGTH = 5.5;
 // Who stays longer than this in one style becomes tired, because the living sword turns on its bearer. Only a strong blow that moves on or a clean step ends this.
-export const TOO_LONG = 10, TIRED_BY_STAYING = 0.1;
-export const BREAKS = 0.04, FIGHTS_ON_WITHOUT = 0.2;
+export const TOO_LONG = rule('tooLong'), TIRED_BY_STAYING = rule('tiredByStaying');
+export const BREAKS = rule('breaks'), FIGHTS_ON_WITHOUT = rule('fightsOnWithout');
 // A fighter whose sword broke goes on with the force divided by this.
-const BROKEN_KEEPS = 2;
+const BROKEN_KEEPS = rule('brokenKeeps');
 // So often a last heavy hit kills, and not only ends the duel. About half of the duels between two armies end with a death.
-export const DIES = 0.8;
-export const SECONDS = 1.75;
+export const DIES = rule('dies');
+export const SECONDS = rule('seconds');
 const lasts = (blows) => { const minutes = Math.round(blows * SECONDS / 60); return minutes < 1 ? 'less than a minute' : minutes === 1 ? 'about a minute' : `about ${minutes} minutes`; };
 
 // How often a move fails.
-const fails = (training) => 0.4 * (1 / 40) ** (training / 100);
+const FAILS_UNTRAINED = rule('failsUntrained'), FAILS_LESS = rule('failsLess');
+const fails = (training) => FAILS_UNTRAINED * (1 / FAILS_LESS) ** (training / 100);
 // A slower fighter is too late more often. Training makes a body used to the weight of a normal sword. A tired body becomes slower with each force that it loses below half.
-const HEAVY_SWORD = 0.5, TIRED_BODY_BELOW = FORCE / 2, TIRED_BODY = 0.02;
+const HEAVY_SWORD = rule('heavySword'), TIRED_BODY_BELOW = rule('tiredBodyBelow'), TIRED_BODY = rule('tiredBody');
 export const late = ({ who, great, force }) => rust().late(fails(who.training), who.training, Boolean(great), force);
 // A trained body turns, so that the blow meets the metal.
-export const turns = (training) => 0.85 * 0.4 ** (training / 100);
+const TURNS_UNTRAINED = rule('turnsUntrained'), TURNS_TRAINED = rule('turnsTrained');
+export const turns = (training) => TURNS_UNTRAINED * TURNS_TRAINED ** (training / 100);
 
 const QUICK = { kind: 'quick' }, STRONG = { kind: 'strong' }, PARRY = { kind: 'parry' }, NOTHING = { kind: 'nothing' };
 // A change of stance without a blow. A clean step goes into the style that beats the old one and costs momentum, a forced one into the style that it beats.
-export const CLEAN = { kind: 'step', to: 3, costs: 2, caught: { quick: 0.02, strong: 0.04, surge: 0.25 } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: 0.07, strong: 0.09, surge: 0.6 } };
+export const CLEAN = { kind: 'step', to: 3, costs: rule('cleanStepCosts'), caught: { quick: rule('cleanStepQuick'), strong: rule('cleanStepStrong'), surge: rule('cleanStepSurge') } }, FORCED = { kind: 'step', to: 2, costs: 0, caught: { quick: rule('otherStepQuick'), strong: rule('otherStepStrong'), surge: rule('otherStepSurge') } };
 export const FORWARD = { ...FORCED, to: 1 };
 const surge = (move) => ({ ...move, surge: true });
 
 // How often a fighter sees a sign: READS * cleverness * (READS_UNTRAINED + training / 100). Training and cleverness help.
-const READS = 0.03, READS_UNTRAINED = 0.5;
+const READS = rule('reads'), READS_UNTRAINED = rule('readsUntrained');
 // How often a wounded fighter gives up: STOPS * lost force * (STOPS_COURAGE - courage) / STOPS_PART. Each lost force counts, and courage goes on.
-const STOPS = 0.01, STOPS_COURAGE = 16, STOPS_PART = 4;
+const STOPS = rule('stops'), STOPS_COURAGE = rule('stopsCourage'), STOPS_PART = rule('stopsPart');
 // How much more a brave fighter likes a strong blow: (courage + BRAVE_MORE) / BRAVE_PART.
 const BRAVE_MORE = 5, BRAVE_PART = 10.5;
 

@@ -8,6 +8,7 @@ import { PLACE, way } from '../shared/roads.mjs';
 import { army, arrives, defence, distance, protectorOf, size } from './army.mjs';
 import { battle } from './battle.mjs';
 import { challenge } from './challenge.mjs';
+import { rules as rulesOf } from '../shared/lists.mjs';
 import * as rules from './duel.mjs';
 import { breaksIn, counted, duel, hides, meets, weaker, isNew, late, reads, wantsToStop, CLEAN, FORCED, FORWARD } from './duel.mjs';
 import { courtKnight, life } from './duelist.mjs';
@@ -269,15 +270,15 @@ test('war 15: how often each blow finds a gap', () => {
   ]) assert.equal(Number((meets({ stance: me }, mine, { stance: enemy }, comes).hurt ?? 0).toFixed(3)), hurt, JSON.stringify([me, mine, enemy, comes]));
 });
 
-// The wiki page with the dueling rules is the source. These tests read its tables, so the script cannot say something else.
-const PAGE = readFileSync(new URL('../../../wiki/pages/rules-of-an-exchange.md', import.meta.url), 'utf8');
-const rowsOf = (first) => PAGE.split('\n\n').filter((part) => part.startsWith(`| ${first} |`)).flatMap((part) => part.split('\n').filter((line) => line.startsWith('|')).slice(2).map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim())));
+// The base holds the dueling rules, with their tables in lists. These tests read its tables, so the script cannot say something else.
+const PAGE = readFileSync(new URL('../../../base/rules/rules-of-an-exchange.md', import.meta.url), 'utf8');
+const rowsOf = (...lists) => lists.flatMap((list) => rulesOf(`dueling/${list}`).map((row) => Object.values(row)));
 
 test('war 15: the script decides each pair of moves as the tables of the dueling rules', () => {
   const kinds = { 'Quick blow': { kind: 'quick' }, 'Strong blow': { kind: 'strong' }, Parry: { kind: 'parry' }, 'Move that fails': { kind: 'nothing' }, 'Clean step': CLEAN, 'Other step': FORCED, 'Surge for attack': { kind: 'strong', surge: true }, 'Surge for defense': { kind: 'parry', surge: true } };
   // How far the enemy stands after me in the circle.
   const stances = { 'that you beat': 2, 'that beats you': 3, 'that you feed': 1, 'that feeds you': 4 };
-  const rows = rowsOf('You').map(([mine, comes, , me, enemy, meWounded, enemyWounded]) => {
+  const rows = rowsOf('moves', 'steps', 'surges').map(([mine, comes, , me, enemy, meWounded, enemyWounded]) => {
     const words = Object.keys(stances).find((end) => comes.endsWith(end));
     return { mine, comes: words ? comes.replace(` ${words}`, '') : comes, stance: stances[words], ends: [me, enemy].map((cell) => cell.replace(' (proposal)', '')), wounds: [meWounded, enemyWounded] };
   });
@@ -308,12 +309,13 @@ test('war 15: the script decides each pair of moves as the tables of the dueling
 });
 
 test('war 15: the script uses the numbers of the dueling rules', () => {
-  for (const [training, fails, heavy, wounds] of rowsOf('Training').map((row) => row.map(Number))) {
+  for (const [training, fails, heavy, wounds] of rowsOf('training').map((row) => row.map(Number))) {
     const who = { training };
     assert.deepEqual([Math.round(100 * late({ who, great: true, force: 10 })), Math.round(100 * late({ who, great: false, force: 10 })), Number(rules.turns(training).toFixed(2))], [fails, heavy, wounds], `training ${training}`);
   }
-  assert.equal(rowsOf('Training').length, 11);
-  // Each number of the text, as the script has it.
+  assert.equal(rowsOf('training').length, 11);
+  // Each number of the text and of the tables, as the script has it.
+  const said = [PAGE, ...rowsOf('surges').flat()].join('\n');
   const percent = (chance) => Number((100 * chance).toFixed(2)), { FORCE, OWN_STANCE, LESS_ARMOR } = rules;
   for (const text of [
     `**Force:** Each fighter has ${FORCE}.`,
@@ -329,7 +331,7 @@ test('war 15: the script uses the numbers of the dueling rules', () => {
     `the loser dies in ${percent(rules.DIES)} of 100 cases`,
     `This can happen in ${percent(rules.BREAKS)} of 100 cases`,
     `this fighter gives up in ${percent(1 - rules.FIGHTS_ON_WITHOUT)} of 100 cases`,
-  ]) assert.ok(PAGE.includes(text), text);
+  ]) assert.ok(said.includes(text), text);
   // The formulas of the text.
   const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a}, ${b}`);
   for (const strength of [1, 5, 10]) near(100 * rules.tiredByASurge(strength), (15 - strength) / 1.5);

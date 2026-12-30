@@ -4,7 +4,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 
 | Folder | What it is | For whom |
 | --- | --- | --- |
-| [`base/`](base/README.md) | The store of values: the lists of the first day | The DM only: it holds secrets |
+| [`base/`](base/README.md) | The store of values: the lists of the first day, and the dueling rules | The DM only: it holds secrets |
 | [`wiki/`](wiki/README.md) | A plain Markdown description of the world | The DM only |
 | [`compendium/`](compendium/README.md) | The illustrated book of the world, with a small website | Players |
 | [`globe/`](globe/README.md) | The globe that you can turn in a browser, and the scripts that make it | The DM only: it shows hidden places |
@@ -33,7 +33,7 @@ Information goes one way, from the lowest layer to the highest:
 - **A change never goes down.** Other words in the wiki do not change a script or a value. When two layers disagree, the lower one wins, and the higher one gets corrected.
 - **This is about facts, not links.** A script may name the wiki page that explains it.
 
-**Not all of it is true yet.** Some facts still stand in the wrong layer: `names/` reads positions and taken names from the wiki, a test reads the dueling rules there, the land stands in `globe/page/data.js`, and scripts of the globe calculate three lists of the base. They move to the base step by step.
+**Not all of it is true yet.** Some facts still stand in the wrong layer: `names/` reads positions and taken names from the wiki, the land stands in `globe/page/data.js`, and scripts of the globe calculate three lists of the base. They move to the base step by step.
 
 The implemented world in code, which is the base and the world scripts together, is the source of truth. When the wiki states a fact that the world code does not contain, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world. The DM should use the code to answer questions about how the world works. When a confirmed fact changes, update the wiki and the compendium if players can read it there, and check the globe and the map.
 

@@ -9,7 +9,7 @@ aliases: ["Moves from one flow to the next"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-The strong blow of each school makes the forward move by itself: see [How a sword fight works](how-a-sword-fight-works.md). This page tells what the body does. What a move costs is in the [dueling rules](rules-of-an-exchange.md#steps).
+The strong blow of each school makes the forward move by itself: see [How a sword fight works](how-a-sword-fight-works.md). This page tells what the body does. What a move costs is in the [dueling rules](../../base/rules/rules-of-an-exchange.md#steps).
 
 - **Wood to Fire:** branching arcs gather and collapse into one committed advance; feints become fuel.
 - **Fire to Earth:** the advance stamps down, exhale settles, blade plants or drags; momentum goes into the ground.

@@ -9,7 +9,7 @@ aliases: ["What an ultimate looks like"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md) › [What the magic does in a duel](duel-rules-in-detail.md)
 
-Nobody alive has seen an ultimate, and nobody can make one. This page tells what people saw in the old time. The [dueling rules](rules-of-an-exchange.md#the-ultimate-in-the-old-time) tell what it does in a duel.
+Nobody alive has seen an ultimate, and nobody can make one. This page tells what people saw in the old time. The [dueling rules](../../base/rules/rules-of-an-exchange.md#the-ultimate-in-the-old-time) tell what it does in a duel.
 
 ## What all five share
 

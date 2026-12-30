@@ -55,7 +55,7 @@ node world/scripts/all-tests.mjs war       the tests of one subject
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
 - `world/scripts/`, `names/`, `globe/page/data.js` or `base/`
-- the wiki pages [All places](../wiki/chapters/08-all-places.md), [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md) and [Rules of an exchange](../wiki/pages/rules-of-an-exchange.md)
+- the wiki pages [All places](../wiki/chapters/08-all-places.md) and [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md)
 - the position on the page of a place
 - the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page
 
@@ -88,7 +88,7 @@ Each script decides one thing.
 | `war/army.mjs` | Who comes to a battle, from the lists of the first day. A caravan with food and weapons walks with the army. On a long way, more people must pull carts, and they do not fight |
 | `war/target.mjs` | Which town a lord, a city or an order wants to attack: the easiest one, or one with a huge grudge |
 | `war/battle.mjs` | Who wins a battle, who dies, who is caught, and why |
-| `war/duel.mjs` | Who wins a duel, move by move, with the [dueling rules](../wiki/pages/rules-of-an-exchange.md) |
+| `war/duel.mjs` | Who wins a duel, move by move, with the [dueling rules](../base/rules/rules-of-an-exchange.md) |
 | `war/training.mjs` | How well a person fights, from 0 to 100: school, order, teacher and duels |
 | `war/challenge.mjs` | If two leaders let two people decide instead of the armies, and if the loser keeps the promise |
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
@@ -160,7 +160,7 @@ The part of the scripts that takes the most time is written in Rust and compiled
 
 [rust/shared/chance.rs](rust/shared/chance.rs) does the same as `shared/chance.mjs`, so change both together. The same seed must give the same duels and the same history to the last bit, so do not change the order of a sum or a product.
 
-A dueling rule changes in the Rust source, in `rust/duel/src/rules.rs`. A number of the rules changes in `duel.mjs`, which gives all numbers to Rust, and `duel.mjs` also writes all text.
+A dueling rule changes in the [base](../base/rules/rules-of-an-exchange.md) first, and then in the Rust source, in `rust/duel/src/rules.rs`. A number of the rules changes only in the base: `duel.mjs` reads it there and gives it to Rust. `duel.mjs` also writes all text, and holds the numbers that say how a fighter plans.
 
 A larger rule of the people changes in `rust/people/`. A number of the rules changes in the script of its subject, which gives it to Rust, and `people/rust.mjs` writes all text. `deeds.mjs` is JavaScript only. Until the other modules move, these short functions exist in JavaScript and in Rust, so change both together:
 
@@ -187,7 +187,7 @@ sh world/rust/food/build.sh
 | It says | It goes |
 | --- | --- |
 | A description of what the implemented world is like today, or what happened before today | Into the wiki, after checking it against the code |
-| A value of the first day, such as a price or a number of people | Into the [base](../base/README.md), when Nico decided it |
+| A value of the first day, such as a price or a number of people, or a dueling rule | Into the [base](../base/README.md), when Nico decided it |
 | What can happen, how often, or why | Into this folder, as a rule with a script and a test |
 | A description of how the ground, magic or huge beasts work | Into the wiki, after checking the implemented world; ask Nico before adding a wiki-only fact to the world code |
 

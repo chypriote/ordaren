@@ -5,6 +5,7 @@ The store of values of Ordaren. This is the lowest layer: it takes its facts fro
 | Folder | What it holds |
 | --- | --- |
 | [`first-day/`](first-day/) | The people, places, prices, roads, orders and quarrels on the first day of the living world, as plain CSV files. [Numbers for the living world](../wiki/chapters/20-numbers-for-the-living-world.md) explains each list |
+| [`rules/`](rules/) | Rules that never change by themselves. [Dueling rules](rules/rules-of-an-exchange.md) has the rules of a duel, and `dueling/` has their tables and numbers |
 
 **How to change a value:** change it here first. Then run the tests of the [living world](../world/README.md), and correct each page of the wiki and the compendium that states it.
 
