@@ -69,7 +69,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
   - [Permol](../places/varagne/old-shield/permol.md): Town on the old shield
   - [Centelay](../places/varagne/fold-hills/centelay.md): Town in the fold hills
   - [Tabui](../places/varagne/great-lake-south/tabui.md): Town at the west forest
-  - [Grassaut](../pages/grassaut.md): Lost town at the great falls
+  - [Grassaut](../places/other/grassaut.md): Lost town at the great falls
   - [Cantermon](../places/varagne/far-range/cantermon.md): Town at the far range
   - [Cadorle](../places/varagne/far-range/cadorle.md): Town at the main pass
   - [Attenport](../places/varagne/far-range/attenport.md): Town at the low pass

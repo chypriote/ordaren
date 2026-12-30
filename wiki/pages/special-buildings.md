@@ -117,7 +117,7 @@ The children walk and dance the old traditions around the altar, and nobody know
 
 The plan is the same in all lands, and the material is that of the land. On the Mere, the yard is a floor of planks on stilts, with few stones on the altar, because everything must be light. In Medrenne the logs are short, so the ring has twelve straight sides.
 
-One school is different: in the hidden town [Grassaut](grassaut.md), the people still cast magic in theirs. It stands in a round shaft in the rock.
+One school is different: in the hidden town [Grassaut](../places/other/grassaut.md), the people still cast magic in theirs. It stands in a round shaft in the rock.
 
 ## Harbour of the Mere
 

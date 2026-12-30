@@ -9,7 +9,7 @@ aliases: ["How magic builds up"]
 
 [Chapter 10: Magic, stones and elements](../chapters/10-magic-stones-and-elements.md)
 
-Each magical stone leaks a little of its magic, and only a huge beast can smell it. Nobody in the world knows these rules. Only the hidden town [Grassaut](grassaut.md) knows that magic calls the beasts, and that salt helps.
+Each magical stone leaks a little of its magic, and only a huge beast can smell it. Nobody in the world knows these rules. Only the hidden town [Grassaut](../places/other/grassaut.md) knows that magic calls the beasts, and that salt helps.
 
 1. **One stone:** The leak is too weak to do anything for a person. This is why an amulet does nothing.
 2. **A stack:** The leaks add up. A beast smells one stone from 10 m, and each stone in the same place adds 10 m. So 100 stones reach 1 km, and 5,000 stones reach 50 km.

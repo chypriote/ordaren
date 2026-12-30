@@ -37,7 +37,7 @@ The [living world](the-first-day.md) follows about 1,000 people by name from its
 
 ## People who hide
 
-**Wizards.** Seven hide among other people, one of them a pupil. The rest of the old knowledge is in [Grassaut](grassaut.md), and only Bertlan knows it. They learned magic in secret, and they do not know why the wizards stopped.
+**Wizards.** Seven hide among other people, one of them a pupil. The rest of the old knowledge is in [Grassaut](../places/other/grassaut.md), and only Bertlan knows it. They learned magic in secret, and they do not know why the wizards stopped.
 
 - [Tagnova](../places/tranelle/mere-north-east/tagnova.md): Nerisse, 69, a wood cutter at the edge of the forest
 - [Tagnova](../places/tranelle/mere-north-east/tagnova.md): Ambra, 21, pupil of Nerisse
