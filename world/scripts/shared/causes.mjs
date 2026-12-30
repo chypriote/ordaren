@@ -3,7 +3,7 @@
 // event of each kind. It never changes what happens.
 
 const HARVEST = ['bad harvest', 'very bad harvest'];
-const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine'];
+const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine', 'the orders punish one of them', 'the orders hunt together'];
 // These bring two together. All other events that name two set them against each other.
 const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'under protection', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
 // Who dies or loses the seat in each kind of event.
@@ -177,6 +177,9 @@ const CAUSES = {
   'a new great sword': (one, { last }) => last('an apprentice tells', one.land, Infinity),
   'the hunt for the druids': (one, { last }) => last('a new great sword', '', Infinity),
   'a wizard helps once': () => 'chance',
+  'the orders punish one of them': (one, { last }) => last('a new great sword', one.other, Infinity),
+  'the orders hunt together': (one, { last }) => last('a new great sword', '', Infinity),
+  'what stays': (one) => one.from,
 
   'a beast walks': (one, { last }) => last(['an order collects white stones', 'white stones are sold'], one.land),
   'people fight a beast': (one, { last }) => last('a beast walks', one.beast, 10),
