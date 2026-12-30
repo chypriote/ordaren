@@ -93,527 +93,527 @@ These places stand on the globe. The first words say what the site was when peop
 
 ## New cities around Solvano
 
-These four cities stand on the globe. Their names, first words and founding times are a (proposal).
+These four cities stand on the globe, with their positions. Their names, first words and founding times are a (proposal).
 
-| Name | Position | First words | Meaning | Founded, years ago |
-| --- | --- | --- | --- | --- |
-| Borsera | 2.2° S, 156.8° W | borgo Serafina | hamlet of the founder Serafina | 20,000 |
-| Coteode | 1.8° S, 150.8° W | colle Teodessa | hill of the founder Teodessa | 20,000 |
-| Mepersa | 8.0° N, 155.4° W | melma persa | lost mud | 20,000 |
-| Semias | 3.0° N, 154.9° W | semina aspra | sour sowing | 20,000 |
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Borsera | borgo Serafina | hamlet of the founder Serafina | 20,000 |
+| Coteode | colle Teodessa | hill of the founder Teodessa | 20,000 |
+| Mepersa | melma persa | lost mud | 20,000 |
+| Semias | semina aspra | sour sowing | 20,000 |
 
 ## New towns
 
 Among the new cities around Solvano and the new towns, about 3 of 10 have the name of a founder, 1 of 10 of an animal and 1 of 10 of an event. The others say what the land was like. (proposal)
 
-The 481 new towns stand on the globe. Their names, first words and founding times are a (proposal).
+The new towns stand on the globe, with their positions. Their names, first words and founding times are a (proposal).
 
 ### New towns of Tranelle
 
-102 towns of [Tranelle](tranelle-the-towns-on-the-water.md).
+These are towns of [Tranelle](tranelle-the-towns-on-the-water.md).
 
-| Name | Position | First words | Meaning | Founded, years ago |
-| --- | --- | --- | --- | --- |
-| Betulve | 20.3° N, 27.8° W | betulla verde | green birch | 30,000 |
-| Biancogu | 34.0° N, 51.8° E | bianco guado | white ford | 30,000 |
-| Bivigra | 22.1° N, 39.6° W | bivio grasso | rich parting | 30,000 |
-| Bobalda | 5.8° S, 8.7° W | borgo Baldassero | hamlet of the founder Baldassero | 3,600 |
-| Bocar | 9.0° N, 15.8° W | borgo Carmosino | hamlet of the founder Carmosino | 30,000 |
-| Bonabar | 0.5° N, 12.0° W | buona barca | good boat | 3,600 |
-| Bonce | 15.8° N, 21.6° E | buona cenere | good ash | 3,600 |
-| Borcora | 29.6° N, 47.7° E | borgo Corado | hamlet of the founder Corado | 30,000 |
-| Bracese | 0.7° S, 22.8° E | brace secca | dry ember | 30,000 |
-| Bratorta | 18.4° S, 13.5° W | brace torta | crooked ember | 30,000 |
-| Cabar | 15.5° N, 21.6° W | cava barca | hollow ferry | 30,000 |
-| Calamut | 25.0° S, 39.8° E | cala muta | silent cove | 30,000 |
-| Calazo | 7.6° S, 11.7° W | cala zoppa | lame cove | 30,000 |
-| Calfoce | 1.3° S, 15.6° E | calda foce | warm river mouth | 30,000 |
-| Caliet | 5.0° N, 8.1° E | cala lieta | glad cove | 3,600 |
-| Camal | 11.0° N, 31.8° E | campo Almira | field of the founder Almira | 30,000 |
-| Camarsi | 29.0° N, 40.7° W | campo Marsilia | field of the founder Marsilia | 3,600 |
-| Caserma | 20.0° N, 38.4° E | casa Ermanaro | house of the founder Ermanaro | 30,000 |
-| Casla | 27.5° N, 45.6° E | casa Landolfo | house of the founder Landolfo | 30,000 |
-| Casmi | 30.8° N, 60.5° E | casa Miravella | house of the founder Miravella | 3,600 |
-| Casorsa | 26.5° S, 23.7° E | casa Orsante | house of the founder Orsante | 30,000 |
-| Ciecopor | 12.8° N, 12.6° E | cieco porto | blind harbour | 30,000 |
-| Coeve | 1.4° N, 16.5° E | colle Everardo | hill of the founder Everardo | 30,000 |
-| Colbe | 6.7° S, 33.6° W | colle Benedora | hill of the founder Benedora | 30,000 |
-| Colgisa | 17.6° N, 5.7° E | colle Gisalta | hill of the founder Gisalta | 30,000 |
-| Coteofi | 3.1° S, 21.3° W | colle Teofilo | hill of the founder Teofilo | 30,000 |
-| Dalun | 18.4° N, 28.5° W | danza lunga | long dance | 30,000 |
-| Fatar | 0.2° N, 17.1° W | fango tardo | late silt | 30,000 |
-| Fiper | 1.4° N, 22.5° W | fiera persa | lost fair | 30,000 |
-| Fobon | 18.7° S, 16.8° E | fuoco buono | good fire | 30,000 |
-| Fococa | 21.8° N, 19.2° E | fuoco caldo | warm fire | 30,000 |
-| Fofresca | 16.4° N, 40.8° W | forca fresca | cool fork | 30,000 |
-| Fogoba | 9.7° S, 9.3° E | foce gobba | humped river mouth | 30,000 |
-| Fogra | 13.9° S, 26.1° E | fuoco grasso | rich fire | 30,000 |
-| Giuncofe | 9.5° N, 14.7° E | giunco fermo | still rush | 30,000 |
-| Gobbopor | 3.1° S, 12.9° W | gobbo porto | humped harbour | 3,600 |
-| Guadofer | 5.5° S, 14.7° W | guado fermo | still ford | 30,000 |
-| Lamag | 3.0° N, 33.2° W | lascito magro | thin inheritance | 30,000 |
-| Larfel | 6.1° S, 24.0° E | larga felce | wide fern | 30,000 |
-| Largalon | 9.8° N, 45.9° E | larga lontra | wide otter | 30,000 |
-| Largaol | 10.4° N, 39.9° W | larga oliva | wide olive | 3,600 |
-| Larsolco | 26.3° N, 55.2° E | largo solco | wide furrow | 30,000 |
-| Lefredo | 7.9° S, 0.9° E | letto freddo | cold bed | 3,600 |
-| Lenmole | 6.6° N, 25.4° E | legno molle | soft timber | 30,000 |
-| Lidoca | 6.7° S, 6.0° E | lido caldo | warm beach | 3,600 |
-| Luguado | 28.3° S, 54.9° E | lungo guado | long ford | 30,000 |
-| Lunasse | 8.6° N, 24.9° W | lungo assedio | long siege | 30,000 |
-| Mamel | 34.1° N, 49.8° E | magra melma | thin mud | 30,000 |
-| Mesalce | 18.2° N, 36.6° W | mezzo salice | half willow | 30,000 |
-| Mesper | 19.9° S, 8.7° E | messe persa | lost harvest | 30,000 |
-| Molgobo | 3.2° N, 18.3° W | molo gobbo | humped pier | 30,000 |
-| Molver | 17.2° S, 12.3° E | mola verde | green millstone | 30,000 |
-| Mutono | 4.3° S, 33.9° E | muto nodo | silent knot | 30,000 |
-| Nomanc | 14.8° N, 43.0° E | nozze mancate | missed wedding | 30,000 |
-| Noprimo | 5.3° N, 20.3° E | nodo primo | first knot | 30,000 |
-| Nudapi | 21.5° N, 31.8° E | nuda pietra | bare stone | 30,000 |
-| Odelna | 19.1° N, 58.2° E | orto Odelina | garden of the founder Odelina | 30,000 |
-| Opere | 18.2° N, 5.7° W | orto Perenella | garden of the founder Perenella | 30,000 |
-| Orota | 27.8° N, 28.5° E | orto Otavena | garden of the founder Otavena | 3,600 |
-| Ovilma | 32.8° S, 45.0° E | ovile matto | mad fold | 3,600 |
-| Panudo | 12.1° S, 7.0° W | pantano nudo | bare marsh | 30,000 |
-| Parub | 9.2° N, 3.6° E | pane rubato | stolen bread | 3,600 |
-| Picavo | 10.6° S, 21.0° W | pioppo cavo | hollow poplar | 30,000 |
-| Pietrali | 0.6° N, 40.9° E | pietra lieta | glad stone | 30,000 |
-| Pofanti | 5.2° S, 14.1° E | porto Fantino | landing of the founder Fantino | 30,000 |
-| Poteod | 7.4° N, 34.8° W | porto Teodolina | landing of the founder Teodolina | 30,000 |
-| Potere | 1.7° N, 26.7° E | porto Teresola | landing of the founder Teresola | 30,000 |
-| Povegi | 8.5° S, 30.9° E | povera ginestra | poor broom | 30,000 |
-| Praeme | 4.4° N, 14.4° E | prato Emeralda | meadow of the founder Emeralda | 30,000 |
-| Praenri | 1.3° S, 31.5° E | prato Enrigo | meadow of the founder Enrigo | 30,000 |
-| Pramadro | 26.6° N, 41.4° E | prato Amadoro | meadow of the founder Amadoro | 30,000 |
-| Praza | 20.9° N, 44.7° E | prato Zanobia | meadow of the founder Zanobia | 30,000 |
-| Primogi | 4.7° N, 11.4° W | primo giunco | first rush | 3,600 |
-| Pritor | 23.5° S, 17.0° E | prima torre | first tower | 30,000 |
-| Produr | 12.8° N, 57.9° E | prova dura | hard trial | 30,000 |
-| Ranpien | 15.8° N, 10.2° E | rana piena | full frog | 30,000 |
-| Resmut | 11.8° S, 3.6° W | resa muta | silent surrender | 30,000 |
-| Riccacen | 19.9° S, 4.5° E | ricca cenere | wealthy ash | 30,000 |
-| Rismato | 1.3° S, 33.6° W | riso matto | mad laughter | 30,000 |
-| Santono | 27.8° N, 20.7° E | santo nodo | holy knot | 30,000 |
-| Seccogu | 29.3° N, 51.9° E | secco guado | dry ford | 30,000 |
-| Solcose | 31.0° S, 36.3° E | solco secco | dry furrow | 3,600 |
-| Songra | 29.0° N, 38.1° E | sonno grave | heavy sleep | 30,000 |
-| Sordato | 15.5° N, 30.9° E | sorda torre | deaf tower | 30,000 |
-| Taglab | 21.2° N, 74.6° W | taglia buio | cut the dark | 300 |
-| Tardopi | 32.6° N, 49.8° E | tardo pioppo | late poplar | 30,000 |
-| Tocla | 4.3° S, 48.3° W | torre Clarissa | tower of the founder Clarissa | 30,000 |
-| Toersi | 4.1° N, 15.6° W | torre Ersilia | tower of the founder Ersilia | 30,000 |
-| Tomar | 21.2° N, 44.8° W | torre Marcovino | tower of the founder Marcovino | 3,600 |
-| Topasca | 19.9° S, 25.5° E | orto Pasquale | garden of the founder Pasquale | 30,000 |
-| Tormeli | 0.8° N, 6.9° E | torre Melisenda | tower of the founder Melisenda | 3,600 |
-| Torova | 32.8° N, 34.6° E | torre nuova | new tower | 30,000 |
-| Tortabar | 10.1° N, 24.9° E | torta barca | crooked ferry | 30,000 |
-| Tosim | 6.8° N, 16.2° E | torre Simonetta | tower of the founder Simonetta | 30,000 |
-| Tosol | 11.5° S, 6.3° E | torre Solenara | tower of the founder Solenara | 30,000 |
-| Unbona | 6.2° N, 35.4° E | unione buona | good joining | 30,000 |
-| Vecia | 16.4° N, 9.6° W | vecchia anatra | old duck | 30,000 |
-| Vileva | 19.1° N, 1.5° W | villa Evaristo | farm of the founder Evaristo | 30,000 |
-| Vilmate | 21.2° N, 17.1° W | villa Matelda | farm of the founder Matelda | 30,000 |
-| Viuli | 17.4° S, 31.0° E | villa Ulivero | farm of the founder Ulivero | 30,000 |
-| Zoppamo | 18.1° S, 10.5° W | zoppa mola | lame millstone | 30,000 |
-| Zoppiet | 21.8° N, 51.9° E | zoppa pietra | lame stone | 30,000 |
-| Zordofo | 9.1° S, 18.9° E | sordo fuoco | deaf fire | 30,000 |
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Betulve | betulla verde | green birch | 30,000 |
+| Biancogu | bianco guado | white ford | 30,000 |
+| Bivigra | bivio grasso | rich parting | 30,000 |
+| Bobalda | borgo Baldassero | hamlet of the founder Baldassero | 3,600 |
+| Bocar | borgo Carmosino | hamlet of the founder Carmosino | 30,000 |
+| Bonabar | buona barca | good boat | 3,600 |
+| Bonce | buona cenere | good ash | 3,600 |
+| Borcora | borgo Corado | hamlet of the founder Corado | 30,000 |
+| Bracese | brace secca | dry ember | 30,000 |
+| Bratorta | brace torta | crooked ember | 30,000 |
+| Cabar | cava barca | hollow ferry | 30,000 |
+| Calamut | cala muta | silent cove | 30,000 |
+| Calazo | cala zoppa | lame cove | 30,000 |
+| Calfoce | calda foce | warm river mouth | 30,000 |
+| Caliet | cala lieta | glad cove | 3,600 |
+| Camal | campo Almira | field of the founder Almira | 30,000 |
+| Camarsi | campo Marsilia | field of the founder Marsilia | 3,600 |
+| Caserma | casa Ermanaro | house of the founder Ermanaro | 30,000 |
+| Casla | casa Landolfo | house of the founder Landolfo | 30,000 |
+| Casmi | casa Miravella | house of the founder Miravella | 3,600 |
+| Casorsa | casa Orsante | house of the founder Orsante | 30,000 |
+| Ciecopor | cieco porto | blind harbour | 30,000 |
+| Coeve | colle Everardo | hill of the founder Everardo | 30,000 |
+| Colbe | colle Benedora | hill of the founder Benedora | 30,000 |
+| Colgisa | colle Gisalta | hill of the founder Gisalta | 30,000 |
+| Coteofi | colle Teofilo | hill of the founder Teofilo | 30,000 |
+| Dalun | danza lunga | long dance | 30,000 |
+| Fatar | fango tardo | late silt | 30,000 |
+| Fiper | fiera persa | lost fair | 30,000 |
+| Fobon | fuoco buono | good fire | 30,000 |
+| Fococa | fuoco caldo | warm fire | 30,000 |
+| Fofresca | forca fresca | cool fork | 30,000 |
+| Fogoba | foce gobba | humped river mouth | 30,000 |
+| Fogra | fuoco grasso | rich fire | 30,000 |
+| Giuncofe | giunco fermo | still rush | 30,000 |
+| Gobbopor | gobbo porto | humped harbour | 3,600 |
+| Guadofer | guado fermo | still ford | 30,000 |
+| Lamag | lascito magro | thin inheritance | 30,000 |
+| Larfel | larga felce | wide fern | 30,000 |
+| Largalon | larga lontra | wide otter | 30,000 |
+| Largaol | larga oliva | wide olive | 3,600 |
+| Larsolco | largo solco | wide furrow | 30,000 |
+| Lefredo | letto freddo | cold bed | 3,600 |
+| Lenmole | legno molle | soft timber | 30,000 |
+| Lidoca | lido caldo | warm beach | 3,600 |
+| Luguado | lungo guado | long ford | 30,000 |
+| Lunasse | lungo assedio | long siege | 30,000 |
+| Mamel | magra melma | thin mud | 30,000 |
+| Mesalce | mezzo salice | half willow | 30,000 |
+| Mesper | messe persa | lost harvest | 30,000 |
+| Molgobo | molo gobbo | humped pier | 30,000 |
+| Molver | mola verde | green millstone | 30,000 |
+| Mutono | muto nodo | silent knot | 30,000 |
+| Nomanc | nozze mancate | missed wedding | 30,000 |
+| Noprimo | nodo primo | first knot | 30,000 |
+| Nudapi | nuda pietra | bare stone | 30,000 |
+| Odelna | orto Odelina | garden of the founder Odelina | 30,000 |
+| Opere | orto Perenella | garden of the founder Perenella | 30,000 |
+| Orota | orto Otavena | garden of the founder Otavena | 3,600 |
+| Ovilma | ovile matto | mad fold | 3,600 |
+| Panudo | pantano nudo | bare marsh | 30,000 |
+| Parub | pane rubato | stolen bread | 3,600 |
+| Picavo | pioppo cavo | hollow poplar | 30,000 |
+| Pietrali | pietra lieta | glad stone | 30,000 |
+| Pofanti | porto Fantino | landing of the founder Fantino | 30,000 |
+| Poteod | porto Teodolina | landing of the founder Teodolina | 30,000 |
+| Potere | porto Teresola | landing of the founder Teresola | 30,000 |
+| Povegi | povera ginestra | poor broom | 30,000 |
+| Praeme | prato Emeralda | meadow of the founder Emeralda | 30,000 |
+| Praenri | prato Enrigo | meadow of the founder Enrigo | 30,000 |
+| Pramadro | prato Amadoro | meadow of the founder Amadoro | 30,000 |
+| Praza | prato Zanobia | meadow of the founder Zanobia | 30,000 |
+| Primogi | primo giunco | first rush | 3,600 |
+| Pritor | prima torre | first tower | 30,000 |
+| Produr | prova dura | hard trial | 30,000 |
+| Ranpien | rana piena | full frog | 30,000 |
+| Resmut | resa muta | silent surrender | 30,000 |
+| Riccacen | ricca cenere | wealthy ash | 30,000 |
+| Rismato | riso matto | mad laughter | 30,000 |
+| Santono | santo nodo | holy knot | 30,000 |
+| Seccogu | secco guado | dry ford | 30,000 |
+| Solcose | solco secco | dry furrow | 3,600 |
+| Songra | sonno grave | heavy sleep | 30,000 |
+| Sordato | sorda torre | deaf tower | 30,000 |
+| Taglab | taglia buio | cut the dark | 300 |
+| Tardopi | tardo pioppo | late poplar | 30,000 |
+| Tocla | torre Clarissa | tower of the founder Clarissa | 30,000 |
+| Toersi | torre Ersilia | tower of the founder Ersilia | 30,000 |
+| Tomar | torre Marcovino | tower of the founder Marcovino | 3,600 |
+| Topasca | orto Pasquale | garden of the founder Pasquale | 30,000 |
+| Tormeli | torre Melisenda | tower of the founder Melisenda | 3,600 |
+| Torova | torre nuova | new tower | 30,000 |
+| Tortabar | torta barca | crooked ferry | 30,000 |
+| Tosim | torre Simonetta | tower of the founder Simonetta | 30,000 |
+| Tosol | torre Solenara | tower of the founder Solenara | 30,000 |
+| Unbona | unione buona | good joining | 30,000 |
+| Vecia | vecchia anatra | old duck | 30,000 |
+| Vileva | villa Evaristo | farm of the founder Evaristo | 30,000 |
+| Vilmate | villa Matelda | farm of the founder Matelda | 30,000 |
+| Viuli | villa Ulivero | farm of the founder Ulivero | 30,000 |
+| Zoppamo | zoppa mola | lame millstone | 30,000 |
+| Zoppiet | zoppa pietra | lame stone | 30,000 |
+| Zordofo | sordo fuoco | deaf fire | 30,000 |
 
 ### New towns of Varagne
 
-195 towns of [Varagne](varagne-the-villages.md).
+These are towns of [Varagne](varagne-the-villages.md).
 
-| Name | Position | First words | Meaning | Founded, years ago |
-| --- | --- | --- | --- | --- |
-| Anova | 10.6° S, 167.4° W | anguilla nuova | new eel | 20,000 |
-| Arapri | 26.7° S, 87.6° W | aratro primo | first plough | 20,000 |
-| Aslepre | 39.1° S, 152.4° W | aspra lepre | sour hare | 3,600 |
-| Asper | 6.1° S, 73.2° W | aspra pera | sour pear | 20,000 |
-| Atrot | 17.5° S, 165.0° W | aspra trota | sour trout | 20,000 |
-| Banto | 13.9° N, 119.9° W | bando tolto | lifted ban | 20,000 |
-| Barcamat | 12.2° N, 171.6° W | barca matta | mad ferry | 20,000 |
-| Basboca | 3.2° S, 158.1° W | bassa bocca | low mouth | 20,000 |
-| Baspi | 25.0° S, 80.7° W | basso pioppo | low poplar | 20,000 |
-| Bassare | 3.9° S, 79.5° W | bassa rena | low sand | 20,000 |
-| Batore | 1.4° N, 150.3° W | bassa torre | low tower | 20,000 |
-| Bober | 30.2° S, 92.9° W | borgo Berenga | hamlet of the founder Berenga | 20,000 |
-| Bodeuta | 17.6° N, 93.6° W | buono delta | good delta | 20,000 |
-| Boembe | 6.4° S, 114.3° W | borgo Emberto | hamlet of the founder Emberto | 20,000 |
-| Bogrise | 20.0° N, 135.8° W | borgo Griselda | hamlet of the founder Griselda | 3,600 |
-| Boliet | 17.6° N, 121.1° W | bocca lieta | glad mouth | 20,000 |
-| Borsauv | 7.5° N, 75.2° W | borgo Salvatoro | hamlet of the founder Salvatoro | 20,000 |
-| Bosab | 5.8° N, 115.9° W | borgo Sabatino | hamlet of the founder Sabatino | 20,000 |
-| Botancre | 25.9° S, 109.2° W | borgo Tancredo | hamlet of the founder Tancredo | 20,000 |
-| Burosso | 1.7° N, 78.0° W | bue rosso | red ox | 20,000 |
-| Caconte | 0.1° S, 136.9° W | campo conteso | quarreled field | 20,000 |
-| Cadopia | 7.1° N, 177.9° W | quaglia doppia | double quail | 20,000 |
-| Camila | 38.5° S, 111.9° W | campo Ilariona | field of the founder Ilariona | 3,600 |
-| Canera | 1.5° S, 108.2° W | capra nera | black goat | 3,600 |
-| Capeugro | 8.5° S, 86.4° W | casa Pellegro | house of the founder Pellegro | 20,000 |
-| Carina | 0.5° N, 131.4° W | campo Rinaldo | field of the founder Rinaldo | 20,000 |
-| Carosmi | 4.4° N, 157.2° E | campo Rosmina | field of the founder Rosmina | 20,000 |
-| Casclem | 20.0° N, 116.7° W | casa Clementa | house of the founder Clementa | 20,000 |
-| Casgemi | 15.1° S, 67.5° W | casa Gemisa | house of the founder Gemisa | 20,000 |
-| Casgu | 39.2° N, 146.4° E | casa Guiscardo | house of the founder Guiscardo | 3,600 |
-| Cateb | 5.8° S, 133.8° W | campo Tebaldo | field of the founder Tebaldo | 20,000 |
-| Caube | 3.7° S, 174.0° W | casa Albereta | house of the founder Albereta | 20,000 |
-| Caudo | 5.3° N, 165.0° E | campo Aldovane | field of the founder Aldovane | 20,000 |
-| Cavido | 17.6° N, 87.3° W | campo Vidorina | field of the founder Vidorina | 20,000 |
-| Cazac | 18.5° N, 164.4° E | casa Zaccaro | house of the founder Zaccaro | 20,000 |
-| Coademro | 13.7° N, 82.8° W | colle Ademaro | hill of the founder Ademaro | 20,000 |
-| Coisa | 11.3° N, 143.1° W | colle Isabetta | hill of the founder Isabetta | 20,000 |
-| Cololi | 14.2° S, 80.7° W | colle Oliverano | hill of the founder Oliverano | 20,000 |
-| Copas | 33.1° S, 154.8° W | colle Pasquale | hill of the founder Pasquale | 20,000 |
-| Coprospe | 2.9° S, 169.1° W | colle Prospero | hill of the founder Prospero | 20,000 |
-| Coraud | 31.0° S, 145.8° W | corte Aldegonda | yard of the founder Aldegonda | 20,000 |
-| Corel | 26.6° S, 103.6° W | corte leale | loyal yard | 3,600 |
-| Corla | 14.2° S, 133.2° W | corte larga | wide yard | 3,600 |
-| Coror | 10.5° S, 62.9° W | corte Orella | yard of the founder Orella | 20,000 |
-| Cortar | 31.4° S, 128.2° W | corvo tardo | slow crow | 20,000 |
-| Cosav | 15.2° N, 89.7° W | colle Saverino | hill of the founder Saverino | 20,000 |
-| Cotomass | 20.2° S, 149.7° W | colle Tommasso | hill of the founder Tommasso | 20,000 |
-| Coute | 22.9° S, 144.9° W | colle Tecla | hill of the founder Tecla | 20,000 |
-| Danlu | 2.5° S, 161.1° W | danza lunga | long dance | 20,000 |
-| Datruca | 7.0° S, 158.4° W | dado truccato | loaded die | 20,000 |
-| Dipri | 12.5° N, 175.5° W | diga prima | first dam | 20,000 |
-| Docampo | 28.0° S, 78.0° W | doppio campo | double field | 20,000 |
-| Doper | 0.2° N, 97.5° W | doppia pera | double pear | 20,000 |
-| Dufugi | 5.2° S, 164.1° W | duca fuggito | fled duke | 20,000 |
-| Famne | 3.6° S, 162.2° E | fame nera | black hunger | 20,000 |
-| Faner | 5.3° N, 81.0° W | fango nero | black mud | 20,000 |
-| Fangoas | 2.8° S, 164.8° W | fango aspro | sour silt | 20,000 |
-| Ferboca | 15.0° S, 153.7° W | ferma bocca | still mouth | 20,000 |
-| Fesmes | 2.4° N, 168.8° W | festa mesta | sad feast | 20,000 |
-| Fienca | 14.0° N, 76.2° W | fieno cavo | hollow hay | 20,000 |
-| Fienlun | 2.3° N, 127.8° W | fieno lungo | long hay | 20,000 |
-| Firoto | 0.1° S, 174.3° W | fieno rotto | broken hay | 20,000 |
-| Forcascu | 21.5° N, 109.8° W | forca scura | dark fork | 20,000 |
-| Fresauce | 34.7° N, 140.4° E | fresco salice | cool willow | 20,000 |
-| Frescapi | 7.6° S, 178.2° E | fresca pietra | cool stone | 20,000 |
-| Frezol | 17.8° S, 92.0° W | fresca zolla | cool clod | 20,000 |
-| Gavin | 12.3° N, 114.9° W | gara vinta | won race | 20,000 |
-| Giuncoca | 8.6° N, 159.0° W | giunco caldo | warm rush | 20,000 |
-| Gobbobue | 21.7° S, 78.9° W | gobbo bue | humped ox | 20,000 |
-| Grava | 7.6° S, 165.9° W | grassa vacca | rich cow | 20,000 |
-| Guper | 20.8° S, 120.6° W | guado perso | lost ford | 20,000 |
-| Lavanas | 20.5° N, 167.0° E | lavandaia aspra | sour washer woman | 20,000 |
-| Lepregra | 37.9° S, 133.8° W | lepre grassa | rich hare | 3,600 |
-| Linodo | 15.4° S, 149.7° W | lieto nodo | glad knot | 20,000 |
-| Liscimu | 17.2° S, 79.2° W | liscio mulino | smooth mill | 20,000 |
-| Litant | 0.5° N, 86.4° W | lite antica | old quarrel | 20,000 |
-| Lucerno | 8.6° N, 141.6° W | lucertola nuova | new lizard | 3,600 |
-| Lunana | 9.4° N, 95.7° W | lunga anatra | long duck | 20,000 |
-| Maresto | 3.2° N, 163.1° W | mai resto | I never stay | 1,400 |
-| Melato | 9.2° N, 168.9° E | mela tonda | round apple | 20,000 |
-| Melolu | 17.0° N, 81.0° W | melo lungo | long apple tree | 20,000 |
-| Mesorda | 13.2° S, 168.0° W | mela sorda | deaf apple | 20,000 |
-| Metor | 2.3° N, 75.3° W | mezza torre | half tower | 20,000 |
-| Meumli | 5.7° S, 75.7° W | melma liscia | smooth mud | 20,000 |
-| Meurosso | 7.1° N, 98.4° W | melo rosso | red apple tree | 20,000 |
-| Mezopa | 3.2° N, 111.3° W | melma zoppa | lame mud | 20,000 |
-| Momela | 3.2° S, 178.8° E | molle mela | soft apple | 20,000 |
-| Mudop | 20.2° S, 127.2° W | multa doppia | double fine | 20,000 |
-| Mufoce | 31.3° S, 65.1° W | muta foce | silent river mouth | 20,000 |
-| Mutripa | 8.2° S, 172.2° E | muta ripa | silent steep bank | 20,000 |
-| Neponte | 25.6° S, 91.2° W | nero ponte | black bridge | 20,000 |
-| Nernodo | 18.7° S, 166.5° E | nero nodo | black knot | 20,000 |
-| Nobas | 0.9° N, 160.8° E | nodo basso | low knot | 20,000 |
-| Nodoro | 15.4° S, 174.9° W | nodo rosso | red knot | 20,000 |
-| Nofauce | 1.6° S, 148.2° W | nuova falce | new sickle | 20,000 |
-| Nogobo | 8.8° S, 119.7° W | nodo gobbo | humped knot | 20,000 |
-| Nogras | 16.3° S, 76.5° W | nodo grasso | rich knot | 20,000 |
-| Nucardo | 28.0° S, 170.7° E | nudo cardo | bare thistle | 3,600 |
-| Ogeno | 15.7° S, 93.3° W | orto Genoveva | garden of the founder Genoveva | 20,000 |
-| Oliso | 33.7° S, 161.6° W | oliva sorda | deaf olive | 3,600 |
-| Olivli | 4.9° S, 102.6° W | oliva liscia | smooth olive | 20,000 |
-| Oraude | 20.7° N, 103.5° W | orto Aldegonda | garden of the founder Aldegonda | 20,000 |
-| Orcrisa | 31.4° N, 165.3° E | orto Crisanto | garden of the founder Crisanto | 20,000 |
-| Orneri | 27.4° S, 69.6° W | orto Nerisse | garden of the founder Nerisse | 20,000 |
-| Orvesp | 9.4° S, 124.1° W | orto Vesperina | garden of the founder Vesperina | 20,000 |
-| Ouverde | 9.6° N, 157.5° W | oliva verde | green olive | 20,000 |
-| Oveci | 1.7° N, 70.8° W | oca vecchia | old goose | 20,000 |
-| Panci | 10.9° S, 67.8° W | pantano cieco | blind marsh | 20,000 |
-| Pantalar | 2.2° S, 167.1° W | pantano largo | wide marsh | 20,000 |
-| Pasul | 15.7° S, 118.2° W | passo ultimo | last pass | 3,600 |
-| Pecorpe | 33.2° N, 151.2° E | pecora persa | lost sheep | 3,600 |
-| Perase | 22.5° S, 162.2° W | pera secca | dry pear | 20,000 |
-| Persazo | 5.3° N, 74.4° W | persa zolla | lost clod | 20,000 |
-| Pigras | 12.1° S, 88.2° W | pioppo grasso | rich poplar | 20,000 |
-| Pioppoma | 12.1° S, 174.9° E | pioppo magro | thin poplar | 20,000 |
-| Piquet | 9.5° N, 150.3° E | pioppo quieto | quiet poplar | 20,000 |
-| Pocass | 20.8° S, 81.9° W | porto Cassandra | landing of the founder Cassandra | 20,000 |
-| Pognu | 18.4° S, 106.0° W | poggio nudo | bare knoll | 3,600 |
-| Ponteri | 12.8° N, 167.1° E | ponte ricco | wealthy bridge | 20,000 |
-| Popove | 3.7° S, 151.2° W | porto povero | poor harbour | 20,000 |
-| Porama | 14.8° S, 164.7° W | porto Amadoro | landing of the founder Amadoro | 20,000 |
-| Porca | 14.8° S, 146.8° W | porto Caterisa | landing of the founder Caterisa | 20,000 |
-| Porgrise | 3.1° N, 136.9° W | porto Griselda | landing of the founder Griselda | 20,000 |
-| Porlor | 23.3° N, 114.3° W | porto Lorenza | landing of the founder Lorenza | 3,600 |
-| Porne | 12.4° S, 113.4° W | porto Nerisse | landing of the founder Nerisse | 3,600 |
-| Poroto | 4.5° N, 165.6° W | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
-| Posava | 9.2° N, 167.3° W | porto Savarino | landing of the founder Savarino | 20,000 |
-| Poverbi | 8.0° N, 116.4° W | povero bivio | poor parting | 20,000 |
-| Poviti | 24.4° S, 139.5° W | porto Vitigeso | landing of the founder Vitigeso | 20,000 |
-| Prafal | 17.8° S, 144.0° W | prato Falcomaro | meadow of the founder Falcomaro | 20,000 |
-| Pralargo | 6.4° S, 145.2° W | prato largo | wide meadow | 20,000 |
-| Pralot | 19.6° S, 100.5° W | prato Lotario | meadow of the founder Lotario | 20,000 |
-| Pramoro | 2.6° N, 93.6° W | prato Morosino | meadow of the founder Morosino | 20,000 |
-| Pranunzi | 7.1° N, 176.0° E | prato Nunzietta | meadow of the founder Nunzietta | 20,000 |
-| Praoti | 0.1° S, 117.0° W | prato Otilia | meadow of the founder Otilia | 20,000 |
-| Prasav | 7.7° N, 70.5° W | prato Saverino | meadow of the founder Saverino | 20,000 |
-| Rapove | 0.9° N, 166.6° W | rana povera | poor frog | 20,000 |
-| Reclis | 12.4° S, 163.2° E | recinto liscio | smooth pen | 3,600 |
-| Rentorta | 6.8° N, 162.3° W | rena torta | crooked sand | 20,000 |
-| Riccogra | 2.8° S, 129.9° W | ricco granaio | wealthy barn | 20,000 |
-| Ricole | 13.3° S, 99.0° W | ricco colle | wealthy hill | 3,600 |
-| Rivata | 13.2° N, 132.9° W | riva tarda | late bank | 20,000 |
-| Rofan | 5.7° S, 149.1° W | rosso fango | red silt | 20,000 |
-| Rospor | 20.3° S, 158.4° W | rosso porto | red harbour | 20,000 |
-| Rossabo | 0.2° N, 81.6° W | rossa bocca | red mouth | 20,000 |
-| Salibas | 0.7° S, 76.5° W | salice basso | low willow | 20,000 |
-| Sanovo | 2.2° S, 99.3° W | sasso nuovo | new boulder | 20,000 |
-| Sasdol | 14.2° S, 90.9° W | sasso dolce | sweet boulder | 20,000 |
-| Saufermo | 15.9° N, 126.5° W | sale fermo | still salt | 3,600 |
-| Saugo | 24.2° N, 107.1° W | sale gobbo | humped salt | 3,600 |
-| Saugra | 4.9° S, 87.0° W | salice grasso | rich willow | 20,000 |
-| Scurono | 39.8° N, 97.8° W | scuro noce | dark walnut | 20,000 |
-| Scurot | 5.9° N, 121.8° W | scudo rotto | broken shield | 20,000 |
-| Seccaca | 22.1° N, 76.5° W | secca quaglia | dry quail | 20,000 |
-| Seccato | 19.0° S, 167.7° W | secca torre | dry tower | 20,000 |
-| Selun | 18.7° S, 86.1° W | sete lunga | long thirst | 20,000 |
-| Selunga | 13.1° N, 79.2° W | semina lunga | long sowing | 20,000 |
-| Seprat | 7.6° S, 171.3° W | secco prato | dry meadow | 20,000 |
-| Serica | 10.9° S, 93.0° W | semina ricca | wealthy sowing | 20,000 |
-| Solorto | 24.4° S, 95.7° W | solo orto | lone garden | 20,000 |
-| Soprato | 12.7° S, 153.0° W | sordo prato | deaf meadow | 20,000 |
-| Sorme | 2.8° S, 71.3° W | sorda melma | deaf mud | 20,000 |
-| Soubo | 5.5° N, 157.4° W | sola bocca | lone mouth | 20,000 |
-| Sozop | 26.6° N, 163.5° E | orso zoppo | lame bear | 20,000 |
-| Spigno | 16.6° S, 83.7° W | spiga nuova | new ear of grain | 20,000 |
-| Timame | 21.2° N, 80.1° W | ultima mela | last apple | 20,000 |
-| Toarte | 4.4° S, 62.0° W | orto Artemisa | garden of the founder Artemisa | 20,000 |
-| Tobraci | 24.5° N, 143.1° E | tondo braccio | round arm | 20,000 |
-| Tocataud | 20.8° S, 180.0° W | orto Cataldo | garden of the founder Cataldo | 20,000 |
-| Tocori | 6.7° S, 78.6° W | torre Corisande | tower of the founder Corisande | 20,000 |
-| Tolazan | 3.5° N, 84.6° W | torre Lazzano | tower of the founder Lazzano | 20,000 |
-| Tondalo | 11.4° S, 83.1° W | tonda lontra | round otter | 20,000 |
-| Tontan | 6.5° N, 89.4° W | torto ontano | crooked alder | 20,000 |
-| Tores | 3.5° S, 126.7° W | torto reso | wrong repaid | 20,000 |
-| Toroc | 39.8° N, 166.5° E | torre Rocastro | tower of the founder Rocastro | 20,000 |
-| Torpan | 5.9° N, 132.3° W | torre Pancrazio | tower of the founder Pancrazio | 3,600 |
-| Totavia | 23.8° S, 87.6° W | orto Ottavia | garden of the founder Ottavia | 20,000 |
-| Totorta | 10.9° S, 105.9° W | torre torta | crooked tower | 20,000 |
-| Toval | 7.7° N, 151.2° W | torre Valdemara | tower of the founder Valdemara | 20,000 |
-| Traton | 23.2° S, 132.0° W | traghetto tondo | round crossing | 20,000 |
-| Troner | 29.9° N, 171.6° E | trota nera | black trout | 20,000 |
-| Uciusa | 18.8° N, 174.9° E | ultima chiusa | last weir | 20,000 |
-| Unionmol | 23.9° N, 79.5° W | unione molle | soft joining | 20,000 |
-| Veciape | 8.0° N, 145.6° W | vecchia pera | old pear | 20,000 |
-| Veciol | 33.5° N, 159.6° E | vecchia oliva | old olive | 20,000 |
-| Veglava | 8.0° N, 86.4° W | veglia vana | vain watch | 20,000 |
-| Vesauce | 17.0° N, 142.8° E | vecchio salice | old willow | 20,000 |
-| Vifiord | 14.0° N, 99.0° W | villa Fiordesa | farm of the founder Fiordesa | 20,000 |
-| Viuclem | 15.5° N, 142.2° W | villa Clementa | farm of the founder Clementa | 20,000 |
-| Viupa | 12.5° N, 86.4° W | villa Pasquina | farm of the founder Pasquina | 20,000 |
-| Viurat | 33.4° S, 103.8° W | villa Ratiso | farm of the founder Ratiso | 3,600 |
-| Votroto | 28.9° S, 114.6° W | voto rotto | broken vow | 20,000 |
-| Voupro | 21.0° N, 127.0° W | volpe rossa | red fox | 20,000 |
-| Zoppono | 2.5° S, 86.2° W | zoppo noce | lame walnut | 20,000 |
-| Zoqueta | 6.8° N, 168.3° W | zolla quieta | quiet clod | 20,000 |
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Anova | anguilla nuova | new eel | 20,000 |
+| Arapri | aratro primo | first plough | 20,000 |
+| Aslepre | aspra lepre | sour hare | 3,600 |
+| Asper | aspra pera | sour pear | 20,000 |
+| Atrot | aspra trota | sour trout | 20,000 |
+| Banto | bando tolto | lifted ban | 20,000 |
+| Barcamat | barca matta | mad ferry | 20,000 |
+| Basboca | bassa bocca | low mouth | 20,000 |
+| Baspi | basso pioppo | low poplar | 20,000 |
+| Bassare | bassa rena | low sand | 20,000 |
+| Batore | bassa torre | low tower | 20,000 |
+| Bober | borgo Berenga | hamlet of the founder Berenga | 20,000 |
+| Bodeuta | buono delta | good delta | 20,000 |
+| Boembe | borgo Emberto | hamlet of the founder Emberto | 20,000 |
+| Bogrise | borgo Griselda | hamlet of the founder Griselda | 3,600 |
+| Boliet | bocca lieta | glad mouth | 20,000 |
+| Borsauv | borgo Salvatoro | hamlet of the founder Salvatoro | 20,000 |
+| Bosab | borgo Sabatino | hamlet of the founder Sabatino | 20,000 |
+| Botancre | borgo Tancredo | hamlet of the founder Tancredo | 20,000 |
+| Burosso | bue rosso | red ox | 20,000 |
+| Caconte | campo conteso | quarreled field | 20,000 |
+| Cadopia | quaglia doppia | double quail | 20,000 |
+| Camila | campo Ilariona | field of the founder Ilariona | 3,600 |
+| Canera | capra nera | black goat | 3,600 |
+| Capeugro | casa Pellegro | house of the founder Pellegro | 20,000 |
+| Carina | campo Rinaldo | field of the founder Rinaldo | 20,000 |
+| Carosmi | campo Rosmina | field of the founder Rosmina | 20,000 |
+| Casclem | casa Clementa | house of the founder Clementa | 20,000 |
+| Casgemi | casa Gemisa | house of the founder Gemisa | 20,000 |
+| Casgu | casa Guiscardo | house of the founder Guiscardo | 3,600 |
+| Cateb | campo Tebaldo | field of the founder Tebaldo | 20,000 |
+| Caube | casa Albereta | house of the founder Albereta | 20,000 |
+| Caudo | campo Aldovane | field of the founder Aldovane | 20,000 |
+| Cavido | campo Vidorina | field of the founder Vidorina | 20,000 |
+| Cazac | casa Zaccaro | house of the founder Zaccaro | 20,000 |
+| Coademro | colle Ademaro | hill of the founder Ademaro | 20,000 |
+| Coisa | colle Isabetta | hill of the founder Isabetta | 20,000 |
+| Cololi | colle Oliverano | hill of the founder Oliverano | 20,000 |
+| Copas | colle Pasquale | hill of the founder Pasquale | 20,000 |
+| Coprospe | colle Prospero | hill of the founder Prospero | 20,000 |
+| Coraud | corte Aldegonda | yard of the founder Aldegonda | 20,000 |
+| Corel | corte leale | loyal yard | 3,600 |
+| Corla | corte larga | wide yard | 3,600 |
+| Coror | corte Orella | yard of the founder Orella | 20,000 |
+| Cortar | corvo tardo | slow crow | 20,000 |
+| Cosav | colle Saverino | hill of the founder Saverino | 20,000 |
+| Cotomass | colle Tommasso | hill of the founder Tommasso | 20,000 |
+| Coute | colle Tecla | hill of the founder Tecla | 20,000 |
+| Danlu | danza lunga | long dance | 20,000 |
+| Datruca | dado truccato | loaded die | 20,000 |
+| Dipri | diga prima | first dam | 20,000 |
+| Docampo | doppio campo | double field | 20,000 |
+| Doper | doppia pera | double pear | 20,000 |
+| Dufugi | duca fuggito | fled duke | 20,000 |
+| Famne | fame nera | black hunger | 20,000 |
+| Faner | fango nero | black mud | 20,000 |
+| Fangoas | fango aspro | sour silt | 20,000 |
+| Ferboca | ferma bocca | still mouth | 20,000 |
+| Fesmes | festa mesta | sad feast | 20,000 |
+| Fienca | fieno cavo | hollow hay | 20,000 |
+| Fienlun | fieno lungo | long hay | 20,000 |
+| Firoto | fieno rotto | broken hay | 20,000 |
+| Forcascu | forca scura | dark fork | 20,000 |
+| Fresauce | fresco salice | cool willow | 20,000 |
+| Frescapi | fresca pietra | cool stone | 20,000 |
+| Frezol | fresca zolla | cool clod | 20,000 |
+| Gavin | gara vinta | won race | 20,000 |
+| Giuncoca | giunco caldo | warm rush | 20,000 |
+| Gobbobue | gobbo bue | humped ox | 20,000 |
+| Grava | grassa vacca | rich cow | 20,000 |
+| Guper | guado perso | lost ford | 20,000 |
+| Lavanas | lavandaia aspra | sour washer woman | 20,000 |
+| Lepregra | lepre grassa | rich hare | 3,600 |
+| Linodo | lieto nodo | glad knot | 20,000 |
+| Liscimu | liscio mulino | smooth mill | 20,000 |
+| Litant | lite antica | old quarrel | 20,000 |
+| Lucerno | lucertola nuova | new lizard | 3,600 |
+| Lunana | lunga anatra | long duck | 20,000 |
+| Maresto | mai resto | I never stay | 1,400 |
+| Melato | mela tonda | round apple | 20,000 |
+| Melolu | melo lungo | long apple tree | 20,000 |
+| Mesorda | mela sorda | deaf apple | 20,000 |
+| Metor | mezza torre | half tower | 20,000 |
+| Meumli | melma liscia | smooth mud | 20,000 |
+| Meurosso | melo rosso | red apple tree | 20,000 |
+| Mezopa | melma zoppa | lame mud | 20,000 |
+| Momela | molle mela | soft apple | 20,000 |
+| Mudop | multa doppia | double fine | 20,000 |
+| Mufoce | muta foce | silent river mouth | 20,000 |
+| Mutripa | muta ripa | silent steep bank | 20,000 |
+| Neponte | nero ponte | black bridge | 20,000 |
+| Nernodo | nero nodo | black knot | 20,000 |
+| Nobas | nodo basso | low knot | 20,000 |
+| Nodoro | nodo rosso | red knot | 20,000 |
+| Nofauce | nuova falce | new sickle | 20,000 |
+| Nogobo | nodo gobbo | humped knot | 20,000 |
+| Nogras | nodo grasso | rich knot | 20,000 |
+| Nucardo | nudo cardo | bare thistle | 3,600 |
+| Ogeno | orto Genoveva | garden of the founder Genoveva | 20,000 |
+| Oliso | oliva sorda | deaf olive | 3,600 |
+| Olivli | oliva liscia | smooth olive | 20,000 |
+| Oraude | orto Aldegonda | garden of the founder Aldegonda | 20,000 |
+| Orcrisa | orto Crisanto | garden of the founder Crisanto | 20,000 |
+| Orneri | orto Nerisse | garden of the founder Nerisse | 20,000 |
+| Orvesp | orto Vesperina | garden of the founder Vesperina | 20,000 |
+| Ouverde | oliva verde | green olive | 20,000 |
+| Oveci | oca vecchia | old goose | 20,000 |
+| Panci | pantano cieco | blind marsh | 20,000 |
+| Pantalar | pantano largo | wide marsh | 20,000 |
+| Pasul | passo ultimo | last pass | 3,600 |
+| Pecorpe | pecora persa | lost sheep | 3,600 |
+| Perase | pera secca | dry pear | 20,000 |
+| Persazo | persa zolla | lost clod | 20,000 |
+| Pigras | pioppo grasso | rich poplar | 20,000 |
+| Pioppoma | pioppo magro | thin poplar | 20,000 |
+| Piquet | pioppo quieto | quiet poplar | 20,000 |
+| Pocass | porto Cassandra | landing of the founder Cassandra | 20,000 |
+| Pognu | poggio nudo | bare knoll | 3,600 |
+| Ponteri | ponte ricco | wealthy bridge | 20,000 |
+| Popove | porto povero | poor harbour | 20,000 |
+| Porama | porto Amadoro | landing of the founder Amadoro | 20,000 |
+| Porca | porto Caterisa | landing of the founder Caterisa | 20,000 |
+| Porgrise | porto Griselda | landing of the founder Griselda | 20,000 |
+| Porlor | porto Lorenza | landing of the founder Lorenza | 3,600 |
+| Porne | porto Nerisse | landing of the founder Nerisse | 3,600 |
+| Poroto | porto Ottomaro | landing of the founder Ottomaro | 20,000 |
+| Posava | porto Savarino | landing of the founder Savarino | 20,000 |
+| Poverbi | povero bivio | poor parting | 20,000 |
+| Poviti | porto Vitigeso | landing of the founder Vitigeso | 20,000 |
+| Prafal | prato Falcomaro | meadow of the founder Falcomaro | 20,000 |
+| Pralargo | prato largo | wide meadow | 20,000 |
+| Pralot | prato Lotario | meadow of the founder Lotario | 20,000 |
+| Pramoro | prato Morosino | meadow of the founder Morosino | 20,000 |
+| Pranunzi | prato Nunzietta | meadow of the founder Nunzietta | 20,000 |
+| Praoti | prato Otilia | meadow of the founder Otilia | 20,000 |
+| Prasav | prato Saverino | meadow of the founder Saverino | 20,000 |
+| Rapove | rana povera | poor frog | 20,000 |
+| Reclis | recinto liscio | smooth pen | 3,600 |
+| Rentorta | rena torta | crooked sand | 20,000 |
+| Riccogra | ricco granaio | wealthy barn | 20,000 |
+| Ricole | ricco colle | wealthy hill | 3,600 |
+| Rivata | riva tarda | late bank | 20,000 |
+| Rofan | rosso fango | red silt | 20,000 |
+| Rospor | rosso porto | red harbour | 20,000 |
+| Rossabo | rossa bocca | red mouth | 20,000 |
+| Salibas | salice basso | low willow | 20,000 |
+| Sanovo | sasso nuovo | new boulder | 20,000 |
+| Sasdol | sasso dolce | sweet boulder | 20,000 |
+| Saufermo | sale fermo | still salt | 3,600 |
+| Saugo | sale gobbo | humped salt | 3,600 |
+| Saugra | salice grasso | rich willow | 20,000 |
+| Scurono | scuro noce | dark walnut | 20,000 |
+| Scurot | scudo rotto | broken shield | 20,000 |
+| Seccaca | secca quaglia | dry quail | 20,000 |
+| Seccato | secca torre | dry tower | 20,000 |
+| Selun | sete lunga | long thirst | 20,000 |
+| Selunga | semina lunga | long sowing | 20,000 |
+| Seprat | secco prato | dry meadow | 20,000 |
+| Serica | semina ricca | wealthy sowing | 20,000 |
+| Solorto | solo orto | lone garden | 20,000 |
+| Soprato | sordo prato | deaf meadow | 20,000 |
+| Sorme | sorda melma | deaf mud | 20,000 |
+| Soubo | sola bocca | lone mouth | 20,000 |
+| Sozop | orso zoppo | lame bear | 20,000 |
+| Spigno | spiga nuova | new ear of grain | 20,000 |
+| Timame | ultima mela | last apple | 20,000 |
+| Toarte | orto Artemisa | garden of the founder Artemisa | 20,000 |
+| Tobraci | tondo braccio | round arm | 20,000 |
+| Tocataud | orto Cataldo | garden of the founder Cataldo | 20,000 |
+| Tocori | torre Corisande | tower of the founder Corisande | 20,000 |
+| Tolazan | torre Lazzano | tower of the founder Lazzano | 20,000 |
+| Tondalo | tonda lontra | round otter | 20,000 |
+| Tontan | torto ontano | crooked alder | 20,000 |
+| Tores | torto reso | wrong repaid | 20,000 |
+| Toroc | torre Rocastro | tower of the founder Rocastro | 20,000 |
+| Torpan | torre Pancrazio | tower of the founder Pancrazio | 3,600 |
+| Totavia | orto Ottavia | garden of the founder Ottavia | 20,000 |
+| Totorta | torre torta | crooked tower | 20,000 |
+| Toval | torre Valdemara | tower of the founder Valdemara | 20,000 |
+| Traton | traghetto tondo | round crossing | 20,000 |
+| Troner | trota nera | black trout | 20,000 |
+| Uciusa | ultima chiusa | last weir | 20,000 |
+| Unionmol | unione molle | soft joining | 20,000 |
+| Veciape | vecchia pera | old pear | 20,000 |
+| Veciol | vecchia oliva | old olive | 20,000 |
+| Veglava | veglia vana | vain watch | 20,000 |
+| Vesauce | vecchio salice | old willow | 20,000 |
+| Vifiord | villa Fiordesa | farm of the founder Fiordesa | 20,000 |
+| Viuclem | villa Clementa | farm of the founder Clementa | 20,000 |
+| Viupa | villa Pasquina | farm of the founder Pasquina | 20,000 |
+| Viurat | villa Ratiso | farm of the founder Ratiso | 3,600 |
+| Votroto | voto rotto | broken vow | 20,000 |
+| Voupro | volpe rossa | red fox | 20,000 |
+| Zoppono | zoppo noce | lame walnut | 20,000 |
+| Zoqueta | zolla quieta | quiet clod | 20,000 |
 
 ### New towns of Neresol
 
-163 towns of [Neresol](neresol-the-villages.md).
+These are towns of [Neresol](neresol-the-villages.md).
 
-| Name | Position | First words | Meaning | Founded, years ago |
-| --- | --- | --- | --- | --- |
-| Abera | 10.3° S, 131.1° E | alta pera | high pear | 20,000 |
-| Aldore | 36.5° N, 70.8° E | alta torre | high tower | 20,000 |
-| Anazor | 32.9° N, 73.5° E | anatra sorda | deaf duck | 20,000 |
-| Anlunga | 6.5° N, 79.8° E | ansa lunga | long bend | 20,000 |
-| Babrat | 13.1° N, 91.2° E | basso prato | low meadow | 20,000 |
-| Bascur | 0.4° S, 84.0° E | barca scura | dark ferry | 20,000 |
-| Bedrot | 1.4° N, 121.8° E | persa trota | lost trout | 20,000 |
-| Benores | 26.3° N, 113.4° E | pegno reso | returned pledge | 20,000 |
-| Besor | 16.5° N, 112.0° E | pera sorda | deaf pear | 20,000 |
-| Biangobu | 8.5° S, 94.5° E | bianco bue | white ox | 20,000 |
-| Bibian | 8.2° S, 105.0° E | pioppo bianco | white poplar | 20,000 |
-| Bider | 16.9° S, 141.0° E | bianca terra | white soil | 20,000 |
-| Biedrame | 8.9° N, 130.8° E | pietra mezza | half stone | 20,000 |
-| Bienabar | 3.7° S, 128.1° E | piena barca | full ferry | 20,000 |
-| Bienan | 5.3° N, 86.7° E | piena ansa | full bend | 20,000 |
-| Bienvado | 21.2° N, 101.7° E | pieno vado | full wading place | 20,000 |
-| Bizan | 22.8° N, 90.1° E | pietra santa | holy stone | 20,000 |
-| Bobal | 32.3° N, 123.9° E | porto Baldovina | landing of the founder Baldovina | 20,000 |
-| Bodon | 16.3° S, 114.9° E | bocca tonda | round mouth | 20,000 |
-| Bofalm | 14.3° N, 79.5° E | borgo Falmira | hamlet of the founder Falmira | 20,000 |
-| Bogagla | 12.1° S, 93.3° E | buona quaglia | good quail | 20,000 |
-| Bogero | 26.0° N, 134.3° E | borgo Gerolamo | hamlet of the founder Gerolamo | 20,000 |
-| Boggama | 15.2° N, 93.0° E | bocca matta | mad mouth | 20,000 |
-| Bogos | 19.6° S, 98.4° E | borgo Costanza | hamlet of the founder Costanza | 20,000 |
-| Borbela | 29.9° N, 102.9° E | borgo Pelagora | hamlet of the founder Pelagora | 20,000 |
-| Borbert | 16.2° S, 112.6° E | borgo Bertolano | hamlet of the founder Bertolano | 20,000 |
-| Bordagi | 34.5° N, 105.4° E | porta chiusa | shut gate | 20,000 |
-| Bordobe | 10.3° S, 84.3° E | porto Benedora | landing of the founder Benedora | 20,000 |
-| Bordod | 18.1° S, 104.1° E | porto Odelina | landing of the founder Odelina | 20,000 |
-| Borode | 24.3° S, 84.4° E | borgo Oderisi | hamlet of the founder Oderisi | 20,000 |
-| Bovin | 6.1° S, 96.3° E | posta vinta | won bet | 20,000 |
-| Bozava | 12.8° N, 76.5° E | porto Savarino | landing of the founder Savarino | 20,000 |
-| Bozil | 0.4° S, 94.8° E | porto Silvestro | landing of the founder Silvestro | 20,000 |
-| Brabedro | 21.7° S, 83.7° E | prato Petrosa | meadow of the founder Petrosa | 20,000 |
-| Brabru | 7.7° N, 106.5° E | prato Brunessa | meadow of the founder Brunessa | 20,000 |
-| Bradarsi | 15.8° N, 123.9° E | prato Tarsilio | meadow of the founder Tarsilio | 20,000 |
-| Bradoal | 12.1° S, 88.5° E | prato Alisandra | meadow of the founder Alisandra | 20,000 |
-| Bradoba | 20.3° N, 107.1° E | prato Pancrazio | meadow of the founder Pancrazio | 20,000 |
-| Bradodib | 31.7° N, 105.3° E | prato Tibalto | meadow of the founder Tibalto | 20,000 |
-| Bradogis | 25.7° N, 81.6° E | prato Gisalta | meadow of the founder Gisalta | 20,000 |
-| Bradordo | 24.9° S, 133.2° E | prato torto | crooked meadow | 20,000 |
-| Brimamel | 28.1° N, 93.9° E | prima mela | first apple | 20,000 |
-| Brimne | 17.2° S, 82.2° E | prima neve | first snow | 20,000 |
-| Budar | 28.1° N, 78.0° E | bue tardo | late ox | 20,000 |
-| Bulun | 24.5° N, 94.8° E | bue lungo | long ox | 20,000 |
-| Dabra | 12.7° S, 121.5° E | tardo prato | late meadow | 20,000 |
-| Daran | 22.3° S, 110.4° E | tarda rana | late frog | 20,000 |
-| Dedol | 19.6° S, 74.1° E | decima tolta | tithe taken | 20,000 |
-| Deldagal | 2.4° N, 112.8° E | delta caldo | warm delta | 20,000 |
-| Dendiqui | 33.9° N, 70.3° E | attendi qui | wait here | 3,600 |
-| Dervegia | 8.5° S, 114.6° E | terra vecchia | old soil | 20,000 |
-| Dobar | 33.8° N, 96.3° E | orto Bartolano | garden of the founder Bartolano | 20,000 |
-| Dobbiofi | 14.8° S, 54.6° E | doppio fieno | double hay | 20,000 |
-| Dobiango | 30.1° S, 125.7° E | orto bianco | white garden | 20,000 |
-| Doluge | 10.3° S, 147.3° E | doppia lucertola | double lizard | 3,600 |
-| Domira | 23.8° S, 76.2° E | torre Miravella | tower of the founder Miravella | 20,000 |
-| Donber | 9.5° N, 96.0° E | tonda pera | round pear | 20,000 |
-| Donre | 0.5° N, 102.0° E | dono regio | royal gift | 20,000 |
-| Dordana | 21.8° N, 93.7° E | torre Danaella | tower of the founder Danaella | 20,000 |
-| Dorga | 16.3° S, 40.4° E | torta quaglia | crooked quail | 20,000 |
-| Dorluc | 36.8° N, 86.1° E | torre Lucrisa | tower of the founder Lucrisa | 20,000 |
-| Dorrari | 9.6° S, 101.2° E | torre Aripaldo | tower of the founder Aripaldo | 20,000 |
-| Dorregos | 13.1° N, 109.5° E | torre Cosimo | tower of the founder Cosimo | 20,000 |
-| Dorzal | 17.2° S, 87.6° E | torre Salvestro | tower of the founder Salvestro | 20,000 |
-| Dreggo | 17.9° N, 88.5° E | tregua corta | short truce | 20,000 |
-| Drozega | 13.6° S, 102.3° E | trota secca | dry trout | 20,000 |
-| Febrat | 5.9° N, 143.1° E | fermo prato | still meadow | 20,000 |
-| Fermoara | 10.1° N, 140.1° E | fermo aratro | still plough | 20,000 |
-| Fienbi | 17.5° S, 96.0° E | fieno pieno | full hay | 20,000 |
-| Forzoba | 12.3° N, 81.8° E | forca zoppa | lame fork | 20,000 |
-| Fresmol | 22.0° S, 91.2° E | fresca mola | cool millstone | 20,000 |
-| Frespan | 31.7° N, 117.3° E | fresco pantano | cool marsh | 20,000 |
-| Fugle | 11.3° N, 119.1° E | fuga lesta | quick flight | 20,000 |
-| Gabramo | 14.8° S, 121.8° E | capra morta | dead goat | 20,000 |
-| Gabrima | 12.2° N, 116.1° E | quaglia prima | first quail | 20,000 |
-| Gadolfi | 3.8° N, 139.2° E | campo Dolfina | field of the founder Dolfina | 20,000 |
-| Gagas | 10.5° N, 80.1° E | casa Gaspare | house of the founder Gaspare | 20,000 |
-| Galdaga | 24.7° S, 91.5° E | calda quaglia | warm quail | 20,000 |
-| Gamboe | 2.9° N, 89.4° E | campo Enrigo | field of the founder Enrigo | 20,000 |
-| Gambogra | 9.9° N, 103.2° E | campo grasso | rich field | 20,000 |
-| Gambul | 27.5° N, 86.4° E | campo ultimo | last field | 20,000 |
-| Gamnovo | 22.4° N, 116.4° E | campo nuovo | new field | 20,000 |
-| Gamot | 7.6° N, 101.4° E | campo Otavena | field of the founder Otavena | 20,000 |
-| Gannu | 26.6° N, 121.2° E | canneto nudo | bare reed bed | 20,000 |
-| Gargin | 29.5° S, 121.5° E | caldo argine | warm levee | 20,000 |
-| Garodo | 10.0° S, 81.3° E | carro rotto | broken cart | 20,000 |
-| Gasadeof | 29.9° N, 97.5° E | casa Teofilo | house of the founder Teofilo | 20,000 |
-| Gasadom | 37.1° N, 95.4° E | casa Domenego | house of the founder Domenego | 20,000 |
-| Gasae | 34.4° N, 120.9° E | casa Ermanaro | house of the founder Ermanaro | 20,000 |
-| Giarze | 16.6° S, 147.9° E | chiaro secchio | clear bucket | 3,600 |
-| Gibera | 2.9° N, 96.3° E | cieca pera | blind pear | 20,000 |
-| Gifal | 8.9° N, 114.0° E | giuro falso | false oath | 20,000 |
-| Gifieno | 5.2° S, 102.0° E | cieco fieno | blind hay | 20,000 |
-| Giroda | 13.6° S, 115.9° E | chiara ruota | clear wheel | 20,000 |
-| Giusaber | 33.5° N, 135.3° E | chiusa persa | lost weir | 20,000 |
-| Giusci | 28.4° N, 82.8° E | chiusa chiara | clear weir | 20,000 |
-| Giuzadar | 16.3° S, 103.2° E | chiusa tarda | late weir | 20,000 |
-| Gobbaga | 19.2° S, 116.8° E | gobba canna | humped reed | 20,000 |
-| Goerme | 38.3° N, 109.8° E | corte Ermelina | yard of the founder Ermelina | 20,000 |
-| Gomalc | 4.7° N, 132.6° E | corte Malcoro | yard of the founder Malcoro | 20,000 |
-| Gorba | 27.4° S, 131.4° E | corte Paolina | yard of the founder Paolina | 20,000 |
-| Gordadag | 27.4° S, 163.5° E | corda tagliata | cut rope | 20,000 |
-| Gordar | 10.0° S, 90.9° E | corte Aripaldo | yard of the founder Aripaldo | 20,000 |
-| Gordest | 13.9° S, 124.8° E | corte Estevaro | yard of the founder Estevaro | 20,000 |
-| Gorgola | 11.9° N, 99.6° E | gorgo largo | wide whirlpool | 20,000 |
-| Goros | 9.2° N, 109.8° E | corte Rosalipa | yard of the founder Rosalipa | 20,000 |
-| Guadolar | 4.3° S, 136.2° E | guado largo | wide ford | 20,000 |
-| Gugal | 17.8° S, 91.8° E | guado caldo | warm ford | 20,000 |
-| Gusor | 8.3° N, 122.1° E | guado sordo | deaf ford | 20,000 |
-| Laron | 19.7° N, 99.0° E | largo ontano | wide alder | 20,000 |
-| Liedabe | 29.6° S, 113.3° E | lieta pera | glad pear | 20,000 |
-| Liscigre | 14.2° S, 108.3° E | liscio greto | smooth gravel bed | 20,000 |
-| Liunione | 4.1° N, 105.3° E | lieta unione | glad joining | 20,000 |
-| Luboner | 17.9° S, 108.7° E | lupo nero | black wolf | 20,000 |
-| Mabue | 13.7° N, 105.9° E | magro bue | thin ox | 20,000 |
-| Maddobi | 6.1° S, 107.7° E | matto pioppo | mad poplar | 20,000 |
-| Maddogo | 11.5° S, 97.2° E | matto gorgo | mad whirlpool | 20,000 |
-| Madrot | 24.7° S, 152.1° E | magra trota | thin trout | 20,000 |
-| Magrome | 25.9° N, 116.6° E | magro melo | thin apple tree | 20,000 |
-| Margisor | 0.7° S, 112.8° E | marcia sorda | muffled march | 20,000 |
-| Melgiaro | 17.2° S, 78.6° E | melo chiaro | clear apple tree | 20,000 |
-| Melis | 12.7° S, 114.0° E | melo liscio | smooth apple tree | 20,000 |
-| Mestera | 21.4° S, 95.1° E | mezza terra | half soil | 20,000 |
-| Mezouz | 17.5° S, 126.9° E | messo ucciso | killed envoy | 20,000 |
-| Molone | 35.9° N, 124.2° E | molo nero | black pier | 20,000 |
-| Molsola | 17.0° N, 104.4° E | mola sola | lone millstone | 20,000 |
-| Negavla | 29.6° S, 155.2° E | nera cavalla | black mare | 3,600 |
-| Nodros | 2.2° N, 148.2° E | notte rossa | red night | 3,600 |
-| Nomole | 27.7° S, 107.1° E | nodo molle | soft knot | 20,000 |
-| Novono | 14.9° S, 135.6° E | nuovo nodo | new knot | 20,000 |
-| Nudabe | 4.7° N, 117.9° E | nuda pera | bare pear | 20,000 |
-| Ogori | 19.7° N, 110.4° E | orto Corisande | garden of the founder Corisande | 20,000 |
-| Olibas | 28.4° S, 99.3° E | oliva bassa | low olive | 20,000 |
-| Ordoi | 21.7° S, 120.3° E | orto Ippolito | garden of the founder Ippolito | 20,000 |
-| Ordonic | 24.5° N, 105.3° E | orto Nicodoro | garden of the founder Nicodoro | 20,000 |
-| Orgobo | 30.7° S, 135.9° E | orto gobbo | humped garden | 20,000 |
-| Remoas | 16.1° N, 99.3° E | remo aspro | sour oar | 20,000 |
-| Ribros | 17.0° N, 130.8° E | ripa rossa | red steep bank | 20,000 |
-| Rizoba | 10.3° S, 136.8° E | ripa zoppa | lame steep bank | 20,000 |
-| Rizolo | 10.9° S, 154.5° E | riccio solo | lone hedgehog | 3,600 |
-| Roddobi | 17.8° N, 85.2° E | rotto pioppo | broken poplar | 20,000 |
-| Roregi | 23.8° S, 142.5° E | rotto recinto | broken pen | 3,600 |
-| Rospendo | 31.1° N, 110.1° E | rogo spento | dead pyre | 20,000 |
-| Sansemi | 22.4° N, 120.3° E | santa semina | holy sowing | 20,000 |
-| Scurbon | 1.7° N, 107.4° E | scuro ponte | dark bridge | 20,000 |
-| Sedelu | 25.1° N, 127.2° E | sete lunga | long thirst | 20,000 |
-| Senera | 30.5° N, 132.6° E | secca nera | black shoal | 20,000 |
-| Sosgo | 38.3° N, 134.1° E | sosta gobba | humped halt | 3,600 |
-| Uldioli | 24.3° N, 122.9° E | ultima oliva | last olive | 20,000 |
-| Unional | 0.1° S, 90.9° E | unione alta | high joining | 20,000 |
-| Uniquet | 14.1° N, 118.2° E | unione quieta | quiet joining | 20,000 |
-| Vaggave | 7.0° S, 119.7° E | vacca vecchia | old cow | 20,000 |
-| Vazorda | 25.1° N, 89.1° E | vacca sorda | deaf cow | 20,000 |
-| Verdebi | 35.2° S, 149.7° E | verde pietra | green stone | 20,000 |
-| Verdebor | 39.1° N, 90.7° E | verde porto | green harbour | 20,000 |
-| Viamro | 4.9° S, 91.2° E | vino amaro | bitter wine | 20,000 |
-| Zalberzo | 4.0° S, 83.4° E | salice perso | lost willow | 20,000 |
-| Zanbozo | 16.7° N, 78.0° E | santo pozzo | holy well | 20,000 |
-| Zasmudo | 2.9° N, 81.9° E | sasso muto | silent boulder | 20,000 |
-| Zelvo | 0.2° N, 117.9° E | sella vuota | empty saddle | 20,000 |
-| Zezemin | 24.8° S, 122.2° E | secca semina | dry sowing | 20,000 |
-| Zobbozal | 17.2° N, 80.7° E | zoppo salice | lame willow | 20,000 |
-| Zonodo | 4.1° N, 120.9° E | zoppo nodo | lame knot | 20,000 |
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Abera | alta pera | high pear | 20,000 |
+| Aldore | alta torre | high tower | 20,000 |
+| Anazor | anatra sorda | deaf duck | 20,000 |
+| Anlunga | ansa lunga | long bend | 20,000 |
+| Babrat | basso prato | low meadow | 20,000 |
+| Bascur | barca scura | dark ferry | 20,000 |
+| Bedrot | persa trota | lost trout | 20,000 |
+| Benores | pegno reso | returned pledge | 20,000 |
+| Besor | pera sorda | deaf pear | 20,000 |
+| Biangobu | bianco bue | white ox | 20,000 |
+| Bibian | pioppo bianco | white poplar | 20,000 |
+| Bider | bianca terra | white soil | 20,000 |
+| Biedrame | pietra mezza | half stone | 20,000 |
+| Bienabar | piena barca | full ferry | 20,000 |
+| Bienan | piena ansa | full bend | 20,000 |
+| Bienvado | pieno vado | full wading place | 20,000 |
+| Bizan | pietra santa | holy stone | 20,000 |
+| Bobal | porto Baldovina | landing of the founder Baldovina | 20,000 |
+| Bodon | bocca tonda | round mouth | 20,000 |
+| Bofalm | borgo Falmira | hamlet of the founder Falmira | 20,000 |
+| Bogagla | buona quaglia | good quail | 20,000 |
+| Bogero | borgo Gerolamo | hamlet of the founder Gerolamo | 20,000 |
+| Boggama | bocca matta | mad mouth | 20,000 |
+| Bogos | borgo Costanza | hamlet of the founder Costanza | 20,000 |
+| Borbela | borgo Pelagora | hamlet of the founder Pelagora | 20,000 |
+| Borbert | borgo Bertolano | hamlet of the founder Bertolano | 20,000 |
+| Bordagi | porta chiusa | shut gate | 20,000 |
+| Bordobe | porto Benedora | landing of the founder Benedora | 20,000 |
+| Bordod | porto Odelina | landing of the founder Odelina | 20,000 |
+| Borode | borgo Oderisi | hamlet of the founder Oderisi | 20,000 |
+| Bovin | posta vinta | won bet | 20,000 |
+| Bozava | porto Savarino | landing of the founder Savarino | 20,000 |
+| Bozil | porto Silvestro | landing of the founder Silvestro | 20,000 |
+| Brabedro | prato Petrosa | meadow of the founder Petrosa | 20,000 |
+| Brabru | prato Brunessa | meadow of the founder Brunessa | 20,000 |
+| Bradarsi | prato Tarsilio | meadow of the founder Tarsilio | 20,000 |
+| Bradoal | prato Alisandra | meadow of the founder Alisandra | 20,000 |
+| Bradoba | prato Pancrazio | meadow of the founder Pancrazio | 20,000 |
+| Bradodib | prato Tibalto | meadow of the founder Tibalto | 20,000 |
+| Bradogis | prato Gisalta | meadow of the founder Gisalta | 20,000 |
+| Bradordo | prato torto | crooked meadow | 20,000 |
+| Brimamel | prima mela | first apple | 20,000 |
+| Brimne | prima neve | first snow | 20,000 |
+| Budar | bue tardo | late ox | 20,000 |
+| Bulun | bue lungo | long ox | 20,000 |
+| Dabra | tardo prato | late meadow | 20,000 |
+| Daran | tarda rana | late frog | 20,000 |
+| Dedol | decima tolta | tithe taken | 20,000 |
+| Deldagal | delta caldo | warm delta | 20,000 |
+| Dendiqui | attendi qui | wait here | 3,600 |
+| Dervegia | terra vecchia | old soil | 20,000 |
+| Dobar | orto Bartolano | garden of the founder Bartolano | 20,000 |
+| Dobbiofi | doppio fieno | double hay | 20,000 |
+| Dobiango | orto bianco | white garden | 20,000 |
+| Doluge | doppia lucertola | double lizard | 3,600 |
+| Domira | torre Miravella | tower of the founder Miravella | 20,000 |
+| Donber | tonda pera | round pear | 20,000 |
+| Donre | dono regio | royal gift | 20,000 |
+| Dordana | torre Danaella | tower of the founder Danaella | 20,000 |
+| Dorga | torta quaglia | crooked quail | 20,000 |
+| Dorluc | torre Lucrisa | tower of the founder Lucrisa | 20,000 |
+| Dorrari | torre Aripaldo | tower of the founder Aripaldo | 20,000 |
+| Dorregos | torre Cosimo | tower of the founder Cosimo | 20,000 |
+| Dorzal | torre Salvestro | tower of the founder Salvestro | 20,000 |
+| Dreggo | tregua corta | short truce | 20,000 |
+| Drozega | trota secca | dry trout | 20,000 |
+| Febrat | fermo prato | still meadow | 20,000 |
+| Fermoara | fermo aratro | still plough | 20,000 |
+| Fienbi | fieno pieno | full hay | 20,000 |
+| Forzoba | forca zoppa | lame fork | 20,000 |
+| Fresmol | fresca mola | cool millstone | 20,000 |
+| Frespan | fresco pantano | cool marsh | 20,000 |
+| Fugle | fuga lesta | quick flight | 20,000 |
+| Gabramo | capra morta | dead goat | 20,000 |
+| Gabrima | quaglia prima | first quail | 20,000 |
+| Gadolfi | campo Dolfina | field of the founder Dolfina | 20,000 |
+| Gagas | casa Gaspare | house of the founder Gaspare | 20,000 |
+| Galdaga | calda quaglia | warm quail | 20,000 |
+| Gamboe | campo Enrigo | field of the founder Enrigo | 20,000 |
+| Gambogra | campo grasso | rich field | 20,000 |
+| Gambul | campo ultimo | last field | 20,000 |
+| Gamnovo | campo nuovo | new field | 20,000 |
+| Gamot | campo Otavena | field of the founder Otavena | 20,000 |
+| Gannu | canneto nudo | bare reed bed | 20,000 |
+| Gargin | caldo argine | warm levee | 20,000 |
+| Garodo | carro rotto | broken cart | 20,000 |
+| Gasadeof | casa Teofilo | house of the founder Teofilo | 20,000 |
+| Gasadom | casa Domenego | house of the founder Domenego | 20,000 |
+| Gasae | casa Ermanaro | house of the founder Ermanaro | 20,000 |
+| Giarze | chiaro secchio | clear bucket | 3,600 |
+| Gibera | cieca pera | blind pear | 20,000 |
+| Gifal | giuro falso | false oath | 20,000 |
+| Gifieno | cieco fieno | blind hay | 20,000 |
+| Giroda | chiara ruota | clear wheel | 20,000 |
+| Giusaber | chiusa persa | lost weir | 20,000 |
+| Giusci | chiusa chiara | clear weir | 20,000 |
+| Giuzadar | chiusa tarda | late weir | 20,000 |
+| Gobbaga | gobba canna | humped reed | 20,000 |
+| Goerme | corte Ermelina | yard of the founder Ermelina | 20,000 |
+| Gomalc | corte Malcoro | yard of the founder Malcoro | 20,000 |
+| Gorba | corte Paolina | yard of the founder Paolina | 20,000 |
+| Gordadag | corda tagliata | cut rope | 20,000 |
+| Gordar | corte Aripaldo | yard of the founder Aripaldo | 20,000 |
+| Gordest | corte Estevaro | yard of the founder Estevaro | 20,000 |
+| Gorgola | gorgo largo | wide whirlpool | 20,000 |
+| Goros | corte Rosalipa | yard of the founder Rosalipa | 20,000 |
+| Guadolar | guado largo | wide ford | 20,000 |
+| Gugal | guado caldo | warm ford | 20,000 |
+| Gusor | guado sordo | deaf ford | 20,000 |
+| Laron | largo ontano | wide alder | 20,000 |
+| Liedabe | lieta pera | glad pear | 20,000 |
+| Liscigre | liscio greto | smooth gravel bed | 20,000 |
+| Liunione | lieta unione | glad joining | 20,000 |
+| Luboner | lupo nero | black wolf | 20,000 |
+| Mabue | magro bue | thin ox | 20,000 |
+| Maddobi | matto pioppo | mad poplar | 20,000 |
+| Maddogo | matto gorgo | mad whirlpool | 20,000 |
+| Madrot | magra trota | thin trout | 20,000 |
+| Magrome | magro melo | thin apple tree | 20,000 |
+| Margisor | marcia sorda | muffled march | 20,000 |
+| Melgiaro | melo chiaro | clear apple tree | 20,000 |
+| Melis | melo liscio | smooth apple tree | 20,000 |
+| Mestera | mezza terra | half soil | 20,000 |
+| Mezouz | messo ucciso | killed envoy | 20,000 |
+| Molone | molo nero | black pier | 20,000 |
+| Molsola | mola sola | lone millstone | 20,000 |
+| Negavla | nera cavalla | black mare | 3,600 |
+| Nodros | notte rossa | red night | 3,600 |
+| Nomole | nodo molle | soft knot | 20,000 |
+| Novono | nuovo nodo | new knot | 20,000 |
+| Nudabe | nuda pera | bare pear | 20,000 |
+| Ogori | orto Corisande | garden of the founder Corisande | 20,000 |
+| Olibas | oliva bassa | low olive | 20,000 |
+| Ordoi | orto Ippolito | garden of the founder Ippolito | 20,000 |
+| Ordonic | orto Nicodoro | garden of the founder Nicodoro | 20,000 |
+| Orgobo | orto gobbo | humped garden | 20,000 |
+| Remoas | remo aspro | sour oar | 20,000 |
+| Ribros | ripa rossa | red steep bank | 20,000 |
+| Rizoba | ripa zoppa | lame steep bank | 20,000 |
+| Rizolo | riccio solo | lone hedgehog | 3,600 |
+| Roddobi | rotto pioppo | broken poplar | 20,000 |
+| Roregi | rotto recinto | broken pen | 3,600 |
+| Rospendo | rogo spento | dead pyre | 20,000 |
+| Sansemi | santa semina | holy sowing | 20,000 |
+| Scurbon | scuro ponte | dark bridge | 20,000 |
+| Sedelu | sete lunga | long thirst | 20,000 |
+| Senera | secca nera | black shoal | 20,000 |
+| Sosgo | sosta gobba | humped halt | 3,600 |
+| Uldioli | ultima oliva | last olive | 20,000 |
+| Unional | unione alta | high joining | 20,000 |
+| Uniquet | unione quieta | quiet joining | 20,000 |
+| Vaggave | vacca vecchia | old cow | 20,000 |
+| Vazorda | vacca sorda | deaf cow | 20,000 |
+| Verdebi | verde pietra | green stone | 20,000 |
+| Verdebor | verde porto | green harbour | 20,000 |
+| Viamro | vino amaro | bitter wine | 20,000 |
+| Zalberzo | salice perso | lost willow | 20,000 |
+| Zanbozo | santo pozzo | holy well | 20,000 |
+| Zasmudo | sasso muto | silent boulder | 20,000 |
+| Zelvo | sella vuota | empty saddle | 20,000 |
+| Zezemin | secca semina | dry sowing | 20,000 |
+| Zobbozal | zoppo salice | lame willow | 20,000 |
+| Zonodo | zoppo nodo | lame knot | 20,000 |
 
 ### New towns of Medrenne
 
-21 towns of [Medrenne](medrenne.md).
+These are towns of [Medrenne](medrenne.md).
 
-| Name | Position | First words | Meaning | Founded, years ago |
-| --- | --- | --- | --- | --- |
-| Bavaca | 19.1° N, 147.6° W | bassa vacca | low cow | 1,600 |
-| Bianon | 20.6° N, 149.8° W | bianca onda | white wave | 1,600 |
-| Boabe | 27.5° N, 179.4° W | buono abbeveratoio | good trough | 1,600 |
-| Bobue | 16.4° N, 162.9° W | buono bue | good ox | 1,600 |
-| Calod | 32.6° N, 151.5° W | casa Lodovigo | house of the founder Lodovigo | 1,600 |
-| Coaverto | 29.1° N, 141.4° W | conto aperto | open debt | 1,600 |
-| Faulti | 25.1° N, 145.2° W | fango ultimo | last silt | 1,600 |
-| Graspol | 33.5° N, 160.2° W | grassa polvere | rich dust | 1,600 |
-| Gratra | 29.6° N, 168.3° W | grasso traghetto | rich crossing | 1,600 |
-| Lidomol | 23.0° N, 148.5° W | lido molle | soft beach | 1,600 |
-| Liedopi | 24.8° N, 169.7° W | lieto pioppo | glad poplar | 1,600 |
-| Meprimo | 15.2° N, 154.2° W | melo primo | first apple tree | 1,600 |
-| Pobran | 27.2° N, 155.4° W | porto Brandolo | landing of the founder Brandolo | 1,600 |
-| Sanmolo | 12.7° N, 164.3° W | santo molo | holy pier | 1,600 |
-| Sofal | 39.5° N, 151.5° W | soldo falso | false coin | 1,600 |
-| Spigabi | 23.8° N, 174.8° W | spiga bianca | white ear of grain | 1,600 |
-| Toama | 12.5° N, 167.7° W | orto Amarante | garden of the founder Amarante | 1,600 |
-| Toizador | 36.0° N, 175.6° E | torre Isadore | tower of the founder Isadore | 1,600 |
-| Vilav | 17.0° N, 158.4° W | villa Lavinella | farm of the founder Lavinella | 1,600 |
-| Vitoma | 39.5° N, 173.1° E | villa Tomasina | farm of the founder Tomasina | 1,600 |
-| Zollari | 14.6° N, 169.5° W | zolla ricca | wealthy clod | 1,600 |
+| Name | First words | Meaning | Founded, years ago |
+| --- | --- | --- | --- |
+| Bavaca | bassa vacca | low cow | 1,600 |
+| Bianon | bianca onda | white wave | 1,600 |
+| Boabe | buono abbeveratoio | good trough | 1,600 |
+| Bobue | buono bue | good ox | 1,600 |
+| Calod | casa Lodovigo | house of the founder Lodovigo | 1,600 |
+| Coaverto | conto aperto | open debt | 1,600 |
+| Faulti | fango ultimo | last silt | 1,600 |
+| Graspol | grassa polvere | rich dust | 1,600 |
+| Gratra | grasso traghetto | rich crossing | 1,600 |
+| Lidomol | lido molle | soft beach | 1,600 |
+| Liedopi | lieto pioppo | glad poplar | 1,600 |
+| Meprimo | melo primo | first apple tree | 1,600 |
+| Pobran | porto Brandolo | landing of the founder Brandolo | 1,600 |
+| Sanmolo | santo molo | holy pier | 1,600 |
+| Sofal | soldo falso | false coin | 1,600 |
+| Spigabi | spiga bianca | white ear of grain | 1,600 |
+| Toama | orto Amarante | garden of the founder Amarante | 1,600 |
+| Toizador | torre Isadore | tower of the founder Isadore | 1,600 |
+| Vilav | villa Lavinella | farm of the founder Lavinella | 1,600 |
+| Vitoma | villa Tomasina | farm of the founder Tomasina | 1,600 |
+| Zollari | zolla ricca | wealthy clod | 1,600 |
