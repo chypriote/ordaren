@@ -343,7 +343,7 @@ id,name,family_name,woman_or_man,born,people,lives_in,comes_from,group,role,fait
 342,Nunziedda,Velgaden,woman,1014,Ondavan,Vorbort,Vorbort,Vorbort,First child of the owner of store houses of Vorbort,None,171 341,,5,4,2,5,5,,,,,,
 343,Almira,Moggalt,woman,977,Ondavan,Vorbort,Vorbort,Vorbort,Married to the owner of store houses of Vorbort,None,,172,3,4,4,4,2,,,,,,
 344,Basqual,Moggalt,man,1003,Ondavan,Vorbort,Vorbort,Vorbort,First child of the owner of store houses of Vorbort,None,172 343,,5,4,4,4,5,,,,,,
-345,Vider,,man,984,Ondavan,Trepass,Fierpel,Severast,Leader of Severast,Rommola,,,7,7,3,5,5,metal,,To pay Ferrun the rest for the ore,Argorsev is dead,The leader of Nagarast asks Severast in secret letters to take in the last forty knights.,cleverness +1: Holds the busy roads; ambition +1: Thinks about soldiers without affinity; loyalty -1: Hides that Argorsev is dead
+345,Vider,,man,984,Ondavan,Trepass,Fierpel,Severast,Leader of Severast,Rommola,,,7,7,3,5,5,metal,,To pay Ferrun the rest for the ore,Argorsev is dead,The leader of Nagarast asks Severast in secret letters to take in the knights of Nagarast.,cleverness +1: Holds the busy roads; ambition +1: Thinks about soldiers without affinity; loyalty -1: Hides that Argorsev is dead
 346,Valdmara,,woman,991,Ondavan,Catrovie,Bangald,Severast,Sword bearer of Severast,None,,,5,5,4,3,8,earth,,,,,
 347,Zaccaro,,man,994,Ondavan,Trepass,Valmor,Severast,Sword bearer of Severast,None,,,6,4,3,6,5,water,,,,,
 348,Alandra,,woman,1018,Ondavan,Trepass,Lirost,Severast,Sword bearer of Severast,None,,,5,5,5,4,6,wood,,,,,
@@ -459,7 +459,7 @@ id,name,family_name,woman_or_man,born,people,lives_in,comes_from,group,role,fait
 458,Tancredo,,man,990,Ondavan,Donselva,Bostre,Quintavorn,Sword bearer of Quintavorn,Rommola,,,4,6,4,5,6,earth,,,,,
 459,Mirvella,,woman,1005,Ondavan,Donselva,Bandur,Quintavorn,Sword bearer of Quintavorn,Molpane,,,5,5,6,5,8,fire,,,,,
 460,Baolola,,woman,1009,Ondavan,Donselva,Bangald,Quintavorn,Sword bearer of Quintavorn,Rommola,,,3,5,3,4,6,fire,,,,,
-461,Ouveran,,man,975,Ondavan,Soffisal,Maigel,Nagarast,Leader of Nagarast,Rommola,,,4,5,5,5,2,fire,469 345,,,The leader of Nagarast asks Severast in secret letters to take in the last forty knights.,loyalty +1: Stays with a dying order; courage +1: Still walks the road alone
+461,Ouveran,,man,975,Ondavan,Soffisal,Maigel,Nagarast,Leader of Nagarast,Rommola,,,4,5,5,5,2,fire,469 345,,,The leader of Nagarast asks Severast in secret letters to take in the knights of Nagarast.,loyalty +1: Stays with a dying order; courage +1: Still walks the road alone
 462,Varisto,,man,984,Ondavan,Soffisal,Boccalt,Nagarast,Sword bearer of Nagarast,None,,,6,6,6,7,7,water,,,,,
 463,Falcomar,,man,1009,Ondavan,Soffisal,Vassarn,Nagarast,Sword bearer of Nagarast,Rommola,,,4,5,6,7,8,wood,,,,,
 464,Sevora,,woman,1013,Ondavan,Soffisal,Narmay,Nagarast,Sword bearer of Nagarast,Rommola,,,7,4,5,2,8,wood,,,,,

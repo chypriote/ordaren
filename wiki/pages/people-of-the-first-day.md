@@ -28,7 +28,7 @@ The [living world](the-first-day.md) follows about 1,000 people by name from its
 7. Ouveran Vembevig, who comes from the house of Orella in [Cadorle](../places/varagne/far-range/cadorle.md) and is married to the ruler of [Gadolz](../places/neresol/far-range-foot/gadolz.md), tells traders of [Attenport](../places/varagne/far-range/attenport.md) which wells the people of Cadorle have poisoned.
 8. The ruler of [Permol](../places/varagne/old-shield/permol.md) really keeps a part of the Venross, as [Solvano](../places/varagne/great-lake-north/solvano.md) says.
 9. The keeper of the gate of [Luscet](../places/varagne/west-valleys-north/luscet.md) really pays the robbers of [Mespont](mespont.md). The other three families of the council do not know it.
-10. The leader of [Nagarast](nagarast.md) asks [Severast](severast.md) in secret letters to take in the last forty knights.
+10. The leader of [Nagarast](nagarast.md) asks [Severast](severast.md) in secret letters to take in the knights of Nagarast.
 11. The leader of the Senzasa is a child of the duke of Narmay, from outside the marriage. The duke knows it, and the leader does not.
 12. Madoro, the heir of [Boccalt](../places/tranelle/mere-north-east/boccalt.md), promised the harbour of [Caldrun](../places/tranelle/mere-north-east/caldrun.md) to Coflens, for a marriage with Salvandra.
 13. Vidrine Vemmouvez, the heir of the grain office of [Durrive](../places/varagne/southern-steppe/durrive.md), gives grain from the stores to hungry villages at night.
