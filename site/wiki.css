@@ -69,3 +69,14 @@ code { background: var(--card); padding: 1px 5px; border-radius: 4px; font-size:
 pre { overflow-x: auto; background: var(--card); padding: 12px }
 .front { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px }
 .front h1 { font-size: clamp(56px, 11vw, 96px) }
+.card{float:right;width:250px;margin:4px 0 16px 24px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
+.card .kind{margin:0 0 6px;font-weight:700}
+.card dt{color:var(--dim);font-size:13px;margin-top:8px}
+.card dd{margin:0}
+.card ul{margin:0;padding-left:18px}
+.card img{width:100%;height:auto;margin-top:10px}
+.boxes{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
+.boxes > div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.boxes h2{font-size:17px;margin:0 0 6px}
+.boxes ul{margin:0;padding-left:18px}
+.debug{clear:both;margin-top:24px;font:400 13px/1.4 monospace;color:var(--dim)}
