@@ -27,9 +27,11 @@ export function positionOf(place, random) {
 const ACCENTS = linesOf('names/accents');
 const parentOf = (accent) => accent.split('-')[0];
 
-// The region of each town and city stands in the list of the provinces. The groves and the settlements of the Sorenai have only an accent.
-// A place that is not in the list of the provinces, or that speaks as another region, has it in the column other_region.
-const regions = new Map([...ACCENTS.map(({ accent, place }) => [place, parentOf(accent)]), ...linesOf('land/provinces').map(({ place, folder }) => [place, folder.split('/')[0]])]);
+// The region of each town and city stands in the list of the provinces. That list also has folders that are no region, such as "groves" and "sorenai".
+// The places of the Olmiri and the Sorenai belong to the people that their accent starts with.
+// A place that has no region in the list of the provinces, or that speaks as another region, has it in the column other_region.
+const provinces = linesOf('land/provinces').map(({ place, folder }) => [place, folder.split('/')[0]]).filter(([, region]) => REGIONS.includes(region));
+const regions = new Map([...ACCENTS.map(({ accent, place }) => [place, parentOf(accent)]), ...provinces]);
 
 // The towns of the Ondavan, the groves of the Olmiri and the settlements of the Sorenai that say which region a position belongs to.
 // Most of them have the first words of their name.

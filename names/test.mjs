@@ -58,6 +58,11 @@ test('an Olmiri or a Sorenai at a place that is not on the globe has a name, and
   assert.throws(() => personName({ place: 'Severast', people: 'ondavan', who: 'men' }), /no place/);
 });
 
+test('each place with first words belongs to a region or a people', () => {
+  for (const { name, region } of TOWNS) assert.ok(['tranelle', 'varagne', 'neresol', 'medrenne', 'olmiri', 'sorenai'].includes(region), `${name} belongs to ${region}`);
+  assert.equal(TOWNS.find(({ name }) => name === 'Umbraprim').region, 'olmiri');
+});
+
 test('the base has every name that has a page in the wiki', () => {
   const taken = new Set([...placeNames(), ...linesOf('names/taken-names').map(({ name }) => name.toLowerCase())]);
   // These pages have a plain word as their name.
