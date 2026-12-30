@@ -2,7 +2,7 @@
 import { execFileSync as X } from 'node:child_process'; import { mkdtempSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url';
 import { moveFor, MOVES, CIRCLE, next, film } from '../moves.js'; import { look } from './moves.mjs';
 const ref = process.argv[2] ?? 'HEAD', dir = mkdtempSync(join(tmpdir(), 'duel-')), root = X('git', ['rev-parse', '--show-toplevel']).toString().trim();
-X('sh', ['-c', `git -C "${root}" archive ${ref} base world wiki names | tar -x -C "${dir}"`]);
+X('sh', ['-c', `git -C "${root}" archive ${ref} base world wiki names globe/page/data.js | tar -x -C "${dir}"`]);
 const load = (file) => import(pathToFileURL(join(dir, file)));
 const { duel } = await load('world/scripts/war/duel.mjs'), { chance } = await load('world/scripts/shared/chance.mjs'), P = (name, training, o) => ({ name, strength: 6, courage: 6, cleverness: 6, training, ...o });
 const seen = {}, kinds = [[70, 'earth', 70, 'fire'], [95, 'metal', 90, 'water'], [30, 'wood', 60, 'earth'], [50, '', 50, ''], [60, '', 60, 'water']]; let n = 0, wrong = 0, example;
