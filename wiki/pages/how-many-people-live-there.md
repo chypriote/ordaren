@@ -11,19 +11,11 @@ aliases: ["How many people live there"]
 
 About 3.9 million people live on Ordaren, and three of four live in the farm valleys. All numbers here are estimates, made from the towns and cities on the globe and from the 5,570 villages and camps on it. A normal village has about 500 people, a normal town 1,500, a normal city 4,000 and a normal great city 9,000. A place with more good land, more fish and more traders has more people, so a town has 750 to 2,750, a city 2,300 to 6,500 and a great city 6,000 to 12,850.
 
-| Where | Villages | People |
-| --- | --- | --- |
-| [Neresol](neresol-the-villages.md) | 2,110 | 1,510,000 |
-| [Varagne](varagne-the-villages.md) | 1,980 | 1,390,000 |
-| [Tranelle](tranelle-the-towns-on-the-water.md), with [Mirova](mirova.md) | 1,020 | 740,000 |
-| Strongholds and the edge of the crevices | 130 | 80,000 |
-| [Sorenai](sorenai.md) | 119 | 70,000, of these about 5,000 slaves |
-| [Medrenne](medrenne.md) | 120 | 75,000 |
-| [Olmiri](olmiri.md) | 6 groves | 9,000 |
+[People and food of each region](../../base/first-day/food-by-region.csv)
 
-The 505 [new towns and cities](names-of-new-places.md) are in these numbers. They have 864,000 people: 357,000 in Varagne, 331,000 in Neresol, 149,000 in Tranelle and 28,000 in Medrenne.
+The [new towns and cities](names-of-new-places.md) have their own lines. The [Sorenai](sorenai.md), with about 70,000 people, and the Olmiri are not in this table. About 5,000 of the Sorenai are slaves. The [Olmiri](olmiri.md) live in six groves, with about 9,000 people.
 
-Camps of hunters and miners are not in the table: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. The largest city is [Girest](../places/neresol/northern-valleys/girest.md), with about 12,850 people. [Solvano](../places/varagne/great-lake-north/solvano.md) has about 9,000.
+Camps of hunters and miners are not in the table either: about 2,300 free miners, and 700 war prisoners and criminals whom a lord sold. The largest city is [Girest](../places/neresol/northern-valleys/girest.md).
 
 - **Fields:** No animal pulls a plough, so hands are the limit, not land. People work only fewer than two parts in a thousand of the good soil: strips along the water, next to a village and its mill. A new field needs ditches, a mill and years of work before it feeds anyone. So lords fight for fields that are ready, and for the farmers on them. Varagne cannot just leave its tired soil. The rest of the good soil is [wild](the-wild-land-of-the-farm-valleys.md).
 - **Food:** With two harvests, a farm village feeds itself and has about a third more. This feeds the older cities and the caravans. The new towns and cities grow most of their food and [buy the rest](#why-a-town-buys-grain).
