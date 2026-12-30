@@ -16,12 +16,12 @@ aliases: ["Medrenne: the clans"]
 
 | Clan | Where its main village stands | Why there |
 | --- | --- | --- |
-| **Petroz** | In the cold north, 175.8° W, 45.8° N, at the edge of the woods | Two rivers from the woods join just above it, so all the logs come past |
-| **Solnar** | In the north valley of [Barlegne](../places/medrenne/barlegne.md), 168.1° W, 39.6° N, 140 km from the town | The river leaves the hills here, and logs and boats must pass |
-| **Brandig** | In the east valley of Barlegne, 163.8° W, 39.5° N, 190 km from the town | There is wood along the river. The wide field lies between this valley and the one of the Solnar |
-| **Orsar** | In the hills near [Fincrev](../places/medrenne/fincrev.md), 147.6° W, 35.3° N, 200 km from the town | Most rain in these hills runs away into the crevices, but this stream does not dry out |
-| **Crizev** | In the south, 165.3° W, 17.6° N, north of the great lake | The last good soil north of the lake ends here |
-| **Sevin** | In the west, 176.8° E, 31.5° N, 30 days on foot from Barlegne | Several rivers join in this valley, so it has water, wood and game. It lies between the towns of Medrenne and the old mines of [Nienfer](nienfer.md) |
+| **Petroz** | In the cold north, at the edge of the woods | Two rivers from the woods join just above it, so all the logs come past |
+| **Solnar** | In the north valley of [Barlegne](../places/medrenne/barlegne.md), 140 km from the town | The river leaves the hills here, and logs and boats must pass |
+| **Brandig** | In the east valley of Barlegne, 190 km from the town | There is wood along the river. The wide field lies between this valley and the one of the Solnar |
+| **Orsar** | In the hills near [Fincrev](../places/medrenne/fincrev.md), 200 km from the town | Most rain in these hills runs away into the crevices, but this stream does not dry out |
+| **Crizev** | In the south, north of the great lake | The last good soil north of the lake ends here |
+| **Sevin** | In the west, 30 days on foot from Barlegne | Several rivers join in this valley, so it has water, wood and game. It lies between the towns of Medrenne and the old mines of [Nienfer](nienfer.md) |
 
 - **The leader.** The clan chooses its leader for life.
 - **Nobody is left behind.** In this land, a clan needs each person. When somebody does not come back, the others go out to search.

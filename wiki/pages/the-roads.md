@@ -155,7 +155,7 @@ Solvano has another way to the west: its boats go straight over the great lake t
 
 **The small ways.**
 
-- Lorcal Shon is small paths in the highland along the crevices. Between Dobeve and Passavent, they go through the mountains, from village to village. Near [Torlamp](torlamp.md), at 49.9° W, 16.1° N, the path passes a waterfall, where a river drops over a step of hard rock. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
+- Lorcal Shon is small paths in the highland along the crevices. Between Dobeve and Passavent, they go through the mountains, from village to village. Near [Torlamp](torlamp.md), the path passes a waterfall, where a river drops over a step of hard rock. They join all strongholds and come from the time of the watch. Few people walk there, and no caravans, so nobody needs to guard them.
 
 - Six more paths go through the crevices, with ropes, stairs and bridges. Nobody guards them, so they cost no toll. Miners, smugglers and people who run away use them. The monks of [Tifort](temples-and-monasteries.md#rommola) repair the ropes of the path between [Mescor](mescor.md) and [Salpian](salpian.md).
 - One of them goes from [Fincrev](../places/medrenne/fincrev.md) to [Grassaut](../places/other/grassaut.md). Only a few people who carry stones and salt take it.
