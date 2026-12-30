@@ -116,7 +116,22 @@ def city_parts(f, names, text, title, folder, lists, page_of):
     key = re.search(r"Key: `([^`]+)`", text)
     debug = ('<details class="debug"><summary>Debug</summary>'
              f"<p>Key: <code>{html.escape(key[1]) if key else 'none'}</code></p><p>Name: {html.escape(name)}</p></details>")
-    return card, boxes, debug
+    opens = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if "(open)" in line]
+    open_points = ""
+    if names.get("status") == "proposal" and opens:
+        open_points = ('<div class="open"><h2>Open points</h2><ul>'
+                       + "".join(f"<li>{html.escape(o)}</li>" for o in opens) + "</ul></div>")
+    chapter = re.search(r"\[(Chapter \d+: [^\]]+)\]\([^)]*chapters/([\w-]+\.md)\)", text)
+    refs = ["base/land/provinces.csv"]
+    if name in people:
+        refs.append("base/first-day/places.csv")
+    if own:
+        refs.append("base/first-day/roads.csv")
+    if chapter:
+        refs.insert(0, f"{chapter[1]} (wiki/chapters/{chapter[2]})")
+    references = ('<details class="refs"><summary>References</summary><ul>'
+                  + "".join(f"<li>{html.escape(r)}</li>" for r in refs) + "</ul></details>")
+    return card, boxes, open_points, references, debug
 
 
 def main():
@@ -155,8 +170,8 @@ def main():
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
         if f.startswith("places/"):
-            card, boxes, debug = city_parts(f, names, text, title, folder, lists, page_of)
-            body = body.replace("</h1>", "</h1>" + card, 1) + boxes + debug
+            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of)
+            body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
         if mentions[f]:
             body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
                 f'<a href="{web(link(WIKI / m, folder))}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"
