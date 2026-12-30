@@ -30,7 +30,7 @@ export const tune = (group, values) => { tuned[group] = values; };
 // Keep the order of world/rust/people/src/rules.rs.
 const GROUPS = ['people', 'training', 'seats', 'heart', 'court', 'generations'];
 
-const FIELDS = ['name', 'family', 'sword', 'home', 'group', 'spouse', 'is', 'why', 'dead', 'fled', 'training', 'widowed', 'duels', 'from', 'ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
+const FIELDS = ['name', 'family', 'sword', 'home', 'group', 'spouse', 'is', 'why', 'dead', 'fled', 'training', 'widowed', 'duels', 'from', 'order', 'ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
 const SEAT_FIELDS = ['title', 'how', 'holder', 'since', 'weak', 'regent', 'behind', 'with', 'wasLord', 'free'];
 const STATS = ['ambition', 'courage', 'loyalty', 'cleverness', 'strength'];
 const LISTS = ['claims', 'lost', 'secrets'];
@@ -46,7 +46,7 @@ function writePerson(one) {
   put(count(one.born));
   put(word(one.people)); put(word(one.faith)); put(word(one.home)); put(word(one.group)); put(word(one.spouse)); put(word(one.sword)); put(word(one.order)); put(word(one.is)); put(word(one.job));
   put(count(one.ambition)); put(count(one.courage)); put(count(one.loyalty)); put(count(one.cleverness)); put(count(one.strength));
-  put(count(one.training)); put(count(one.dead)); put(count(one.fled)); put(one.widowed ? 1 : 0); put(count(one.duels));
+  put(count(one.training)); put(count(one.dead)); put(count(one.fled)); put(one.widowed ? 1 : 0); put(count(one.duels)); put(one.hero ? 1 : 0);
   const { teacher, from, promised, grudges } = one;
   if (teacher) { put(2); put(teacher.training); put(teacher.cleverness); put(teacher.loyalty); } else put(teacher === null ? 1 : 0);
   if (!from) put(0);

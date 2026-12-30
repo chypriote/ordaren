@@ -17,7 +17,8 @@ impl Folk {
                 continue;
             }
             let age = self.age(i);
-            if !luck.happens(self.rules.danger[(age.max(0.0) as usize).min(self.rules.danger.len() - 1)]) {
+            let spared = if self.all[i].hero { self.rules.generations.hero_danger } else { 1.0 };
+            if !luck.happens(spared * self.rules.danger[(age.max(0.0) as usize).min(self.rules.danger.len() - 1)]) {
                 continue;
             }
             self.dies(i, if age > old { OLD_AGE_DEATH } else { A_SICKNESS });
@@ -41,12 +42,35 @@ impl Folk {
         let dead: Vec<usize> = self.order.iter().copied().filter(|&i| !self.all[i].alive() && truthy(self.all[i].sword)).collect();
         for i in dead {
             let (home, order, sword) = (self.all[i].home, self.all[i].order, self.all[i].sword);
+            if let Some(hero) = self.hero_for_a_sword(i, luck) {
+                self.set_order(hero, order);
+                self.set_sword(hero, sword);
+                self.set_is(hero, BEARER);
+                self.set_sword(i, EMPTY);
+                continue;
+            }
             let years = round(luck.near(22.0, 38.0));
             let mut stats = [None; 5];
             stats[STRENGTH] = Some(round(luck.near(4.0, 9.0)));
             self.new_person(luck, New { home, group: order, order, is: BEARER, sword, years, stats, ..New::default() });
             self.set_sword(i, EMPTY);
         }
+    }
+
+    /// A young hero without a seat takes the sword of a dead bearer more often than somebody new, most of all from a near order.
+    fn hero_for_a_sword(&mut self, dead: usize, luck: &mut Luck) -> Option<usize> {
+        let rules = self.rules.generations;
+        for i in self.order.clone() {
+            let one = &self.all[i];
+            if !one.hero || !one.alive() || one.fled() || truthy(one.sword) || truthy(one.is) || self.age(i) < rules.first_marriage || self.age(i) > rules.hero_sword_until {
+                continue;
+            }
+            let id = one.id;
+            if !self.seats.iter().any(|seat| seat.holder == id) && luck.happens(rules.hero_sword * less(self.homes_apart(i, dead), rules.far_for_a_wedding, 8.0)) {
+                return Some(i);
+            }
+        }
+        None
     }
 
     /// Somebody follows on each seat whose holder is dead or has fled.
@@ -293,7 +317,7 @@ impl Folk {
         }
         for &i in &self.order {
             let one = &self.all[i];
-            if one.alive() && (truthy(one.sword) || truthy(one.is) || one.promised.is_some() || !one.grudges.is_empty()) {
+            if one.alive() && (one.hero || truthy(one.sword) || truthy(one.is) || one.promised.is_some() || !one.grudges.is_empty()) {
                 stay(self, one.id);
                 for grudge in &one.grudges {
                     stay(self, grudge.who);
