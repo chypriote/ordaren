@@ -10,7 +10,7 @@
     python globe/check.py site Maigel           the best spots (up to 5) for a city within 150 km, by the land only
     python globe/check.py site 5.8N 92.3W       the same around a point
 
-It measures the globe in page/ and build/rivers.json, and changes nothing. It needs numpy, numba, scipy and Pillow.
+It measures the land in base/land/, the heights in page/ and build/rivers.json, and changes nothing. It needs numpy, numba, scipy and Pillow.
 A finding is a reason to look at the map and the wiki, not a decision: Nico decides what is true."""
 import heapq, json, math, re, sys
 from collections import Counter
@@ -23,6 +23,7 @@ from scipy import ndimage
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
+import land
 
 HERE = Path(__file__).parent
 R = 20000 / 2 / math.pi                       # radius of the world in km
@@ -314,14 +315,12 @@ def ridge(h, t):
 
 class Globe:
     def __init__(self, root=HERE):
-        text = (Path(root) / 'page/data.js').read_text(encoding='utf-8')
-        part = lambda k: json.loads(re.search(rf'const {k}=(.*?);\n', text, re.S)[1])
-        self.places = {p['n']: p for p in part('PLACES')}
-        self.roads, self.nets = part('ROADS'), {}
-        v = np.array(part('VILLAGES'), float)
+        self.places = {p['n']: p for p in land.read('places')}
+        self.roads, self.nets = land.read('roads'), {}
+        v = np.array(land.read('villages'), float)
         self.villages, self.kinds = v[:, :2] / 20, v[:, 2].astype(int)
         self.homes = xyz(self.villages[np.isin(self.kinds, HOMES)])
-        self.paths = [[tuple(q) for q in (np.array(p).reshape(-1, 2).cumsum(0) / 100).tolist()] for p in part('PATHS')]
+        self.paths = [[tuple(q) for q in (np.array(p).reshape(-1, 2).cumsum(0) / 100).tolist()] for p in land.read('paths')]
         self.fed = np.concatenate([self.homes, xyz([self.at(n) for n in self.places])])   # where a traveller can buy food
         im = np.asarray(Image.open(Path(root) / 'page/height.png')).astype(int)
         self.h, self.land = im[..., 0] * 256. + im[..., 1] - 4000, im[..., 2] >> 3

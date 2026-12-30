@@ -34,7 +34,7 @@ Every entry is a `(proposal)` until Nico accepts it. The ratings are planning es
 
 7. **Journey planner on the globe**  
    Pick two places and a traveller type — walker, messenger, army, caravan, boat — and get the fastest, shortest or safest route with stages, elapsed long days, rests, tide and lava waits, tolls, guards and bandit danger. It can also apply the same calculation to a saved journey.  
-   The road graph is in `globe/page/data.js`; routing and timing already exist in `shared/roads.mjs` and `days/days.mjs` (`arrival`, `FOOT`, `ARMY`, `NEWS`, `RAFT`, `WALK`, `LAVA`, `HIGH_WATER`), with tolls and danger in `orders/tolls.mjs`. Today a globe road card only describes that one road.
+   The road graph is in `base/land/roads.json`; routing and timing already exist in `shared/roads.mjs` and `days/days.mjs` (`arrival`, `FOOT`, `ARMY`, `NEWS`, `RAFT`, `WALK`, `LAVA`, `HIGH_WATER`), with tolls and danger in `orders/tolls.mjs`. Today a globe road card only describes that one road.
 
 8. **Travel-time reach lens**  
    Select a place, travel mode and time budget, and shade the roads and paths reachable in one, three or seven long days, including island tide waits, lava, and Dry Sea travel away from paths.  

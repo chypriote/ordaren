@@ -6,8 +6,7 @@ sys.path.insert(0,'../../../globe/build')
 from v8lib import fwd
 from world import volcanoes
 RM=20000/2/math.pi*1000;D=math.pi/180;HALF=320000.;N=512;M=96
-S=open('../../../globe/page/data.js').read();g=lambda n:json.JSONDecoder().raw_decode(S[S.index('const '+n+'=')+len(n)+7:])[0]
-P,R,V,Q=g('PLACES'),g('ROADS'),g('VILLAGES'),g('PATHS')
+P,R,V,Q=(json.load(open(f'../../../base/land/{n}.json',encoding='utf-8')) for n in ('places','roads','villages','paths'))
 im=np.asarray(Image.open('../../../globe/page/height.png').convert('RGB')).astype(int);h=(im[...,0]*256+im[...,1]-4000).astype('f4');c=im[...,2]>>3
 T=Image.new('RGB',(16384,8192))
 for x in range(8):

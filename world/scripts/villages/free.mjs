@@ -1,6 +1,5 @@
 // Decides how the villages around the Mere live that have no lord: what they eat, when they swear to a lord, when a lord takes them, when they
 // fight back, and when the villages of a hard lord become free.
-import { readFileSync } from 'node:fs';
 import { meet, SKIRMISH } from '../clans/band.mjs';
 import { goal } from '../food/hunger.mjs';
 import { BANDITS, BIRTHS, DEATHS, DIE, EATS, inTranelle, LEAVE, perHectare, reserve } from '../food/village.mjs';
@@ -8,7 +7,7 @@ import { grain } from '../food/harvest.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { newPerson, wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
-import { PLACE } from '../shared/roads.mjs';
+import { PLACE, VILLAGES } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { kilometers, nearestRegions } from '../../../names/regions.mjs';
 import { today } from '../towns/state.mjs';
@@ -24,7 +23,6 @@ const rows = firstDay('villages-of-the-lords');
 const FREE_TOWNS = ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'];
 const towns = [...new Set(rows.map(({ lord }) => lord)), ...FREE_TOWNS];
 function firstVillages() {
-  const { VILLAGES } = new Function(`${readFileSync(new URL('../../../globe/page/data.js', import.meta.url), 'utf8')}; return { VILLAGES };`)();
   const owned = new Set([...rows, ...firstDay('villages-of-the-towns')].map(({ longitude, latitude }) => `${longitude} ${latitude}`));
   const free = VILLAGES.filter(([, , kind]) => KINDS[kind]).map(([x, y, kind]) => ({ longitude: x / 20, latitude: y / 20, kind: inTranelle.find((row) => row.kind === KINDS[kind]) }))
     .filter((village) => !owned.has(`${village.longitude} ${village.latitude}`) && nearestRegions(village)[0].region === 'tranelle')
