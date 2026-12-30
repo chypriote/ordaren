@@ -11,12 +11,12 @@ aliases: ["Neresol: east valleys"]
 
 ## In this part
 
-- [Girest](girest.md): Farm city
-- [Ruvalda](ruvalda.md): Farm city
-- [Mezzau](mezzau.md): Farm city on the long lakes
-- [Bevvig](bevvig.md): Farm city at the last springs
-- [Bilarga](bilarga.md): Farm city
-- [Dubraz](dubraz.md): Farm city
-- [Grafolt](grafolt.md): Farm city
-- [Quebar](quebar.md): Farm city
-- [Valbien](valbien.md): Farm city
+- [Girest](../places/neresol/northern-valleys/girest.md): Farm city
+- [Ruvalda](../places/neresol/southern-valleys/ruvalda.md): Farm city
+- [Mezzau](../places/neresol/middle-valleys/mezzau.md): Farm city on the long lakes
+- [Bevvig](../places/neresol/northern-valleys/bevvig.md): Farm city at the last springs
+- [Bilarga](../places/neresol/middle-valleys/bilarga.md): Farm city
+- [Dubraz](../places/neresol/middle-valleys/dubraz.md): Farm city
+- [Grafolt](../places/neresol/middle-valleys/grafolt.md): Farm city
+- [Quebar](../places/neresol/middle-valleys/quebar.md): Farm city
+- [Valbien](../places/neresol/southern-valleys/valbien.md): Farm city

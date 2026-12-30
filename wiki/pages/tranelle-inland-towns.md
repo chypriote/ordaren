@@ -11,5 +11,5 @@ aliases: ["Tranelle: inland towns"]
 
 ## In this part
 
-- [Focol](focol.md): Town at the edge of the ring hills
-- [Tettozo](tettozo.md): Farm city
+- [Focol](../places/tranelle/mere-north-east/focol.md): Town at the edge of the ring hills
+- [Tettozo](../places/tranelle/lorn-valley-and-east/tettozo.md): Farm city

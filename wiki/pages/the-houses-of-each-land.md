@@ -135,7 +135,7 @@ Reed mats on bent poles.
 
 ## Small towns on thin soil
 
-Stone from the place itself, below a roof of stone slabs. Such towns are [Permol](permol.md), [Cadorle](cadorle.md) and [Gadolz](gadolz.md).
+Stone from the place itself, below a roof of stone slabs. Such towns are [Permol](../places/varagne/old-shield/permol.md), [Cadorle](../places/varagne/far-range/cadorle.md) and [Gadolz](../places/neresol/far-range-foot/gadolz.md).
 
 | House | Plan | Of 20 | Why |
 | --- | --- | --- | --- |

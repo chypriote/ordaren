@@ -11,5 +11,5 @@ aliases: ["Mirova"]
 
 ## In this part
 
-- [Ovarim](ovarim.md): City on the shore of Mirova
-- [Piassut](piassut.md): City on the shore of Mirova
+- [Ovarim](../places/tranelle/mirova/ovarim.md): City on the shore of Mirova
+- [Piassut](../places/tranelle/mirova/piassut.md): City on the shore of Mirova

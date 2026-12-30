@@ -1,5 +1,6 @@
 // Where a place is, and which region of the Ondavan a position belongs to: the one with the nearest town.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { pagePath } from './pages.mjs';
 
 const wiki = (file) => readFileSync(new URL(`../wiki/${file}`, import.meta.url), 'utf8');
 
@@ -20,8 +21,8 @@ export function positionOf(place, random) {
 // Each new person needs the position of a place, so a page is read only one time. Nobody changes a position.
 const known = new Map();
 function readPosition(page) {
-  const file = `pages/${page}.md`;
-  const found = existsSync(new URL(`../wiki/${file}`, import.meta.url)) && wiki(file).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
+  const file = pagePath(page);
+  const found = file && wiki(file).match(/([\d.]+)° ([EW]), ([\d.]+)° ([NS])/);
   if (!found) return onTheGlobe(page);
   const [, x, eastWest, y, northSouth] = found;
   return { longitude: eastWest === 'W' ? -x : +x, latitude: northSouth === 'S' ? -y : +y };
@@ -42,12 +43,12 @@ function readTowns() {
   const towns = [];
   let region;
   for (const line of wiki('chapters/08-all-places.md').split('\n')) {
-    const [, indent, title, page] = line.match(/^( *)- \[(.+?)\]\(\.\.\/pages\/(.+?)\.md\)/) ?? [];
+    const [, indent, title, page] = line.match(/^( *)- \[(.+?)\]\(\.\.\/(?:pages|places\/[^)]*)\/(.+?)\.md\)/) ?? [];
     if (!title) continue;
     if (!indent) {
       region = title === 'Mirova' ? MIROVA_IS_IN : [...REGIONS, 'olmiri', 'sorenai'].find((name) => title.toLowerCase().includes(name));
     } else if (region) {
-      const [, words] = wiki(`pages/${page}.md`).match(/Name: from ["“](.+? .+?)[,"”]*["”]/) ?? [];
+      const [, words] = wiki(pagePath(page)).match(/Name: from ["“](.+? .+?)[,"”]*["”]/) ?? [];
       towns.push({ region, name: title, words: words?.toLowerCase().replace(',', ''), ...positionOf(page) });
     }
   }

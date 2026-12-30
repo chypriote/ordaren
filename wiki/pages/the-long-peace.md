@@ -39,7 +39,7 @@ About 700 years ago, a clan died whose name nobody says. It had shown the slave 
 
 *600 years ago · knight orders*
 
-The last war of the orders was about 600 years ago. All of them fought for the crossroads in the west: [Benarve](benarve.md), [Campouvre](campouvre.md) and [Catrovie](catrovie.md). For the first time, all the lines of watch were empty, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. After it, they still took roads from each other, but with money, bribes and small fights. They hung their best swords on the wall, as an honor.
+The last war of the orders was about 600 years ago. All of them fought for the crossroads in the west: [Benarve](../places/varagne/west-valleys-north/benarve.md), [Campouvre](../places/varagne/west-valleys-south/campouvre.md) and [Catrovie](catrovie.md). For the first time, all the lines of watch were empty, and no beast came. So the old rules looked useless. Nobody won, and all had lost too many knights to fight again. After it, they still took roads from each other, but with money, bribes and small fights. They hung their best swords on the wall, as an honor.
 
 **What nobody knows:** The magic of a sword lives only while somebody uses it. The honor killed the swords. Without use, the magic is gone after 100 to 150 years, and it never wakes again.
 
@@ -69,13 +69,13 @@ For one white stone, miners bring up hundreds of colored ones. The orders sold t
 
 *300 to 230 years ago · [Sorenai](sorenai.md)*
 
-The orders wanted white stones, and nobody sees the strongest stones so well as a Sorenai. Before this, slave hunters were small groups. Now there were camps, prices and buyers, and [Timpoz](timpoz.md) became their base.
+The orders wanted white stones, and nobody sees the strongest stones so well as a Sorenai. Before this, slave hunters were small groups. Now there were camps, prices and buyers, and [Timpoz](../places/tranelle/mirova/timpoz.md) became their base.
 
 ## Nagarast loses its travellers
 
 *300 to 230 years ago · knight orders*
 
-Until then, some clans still came to [Porsenza](porsenza.md) to sell salt and their light metal, and [Nagarast](nagarast.md) guarded the road for them. The slave hunters waited on this road. Some knights fought them, and others took money to look away. The clans never came back to the road. The trade that made three orders rich ruined this one. Later the knights left Porsenza too, and only a few families stayed.
+Until then, some clans still came to [Porsenza](../places/tranelle/mirova/porsenza.md) to sell salt and their light metal, and [Nagarast](nagarast.md) guarded the road for them. The slave hunters waited on this road. Some knights fought them, and others took money to look away. The clans never came back to the road. The trade that made three orders rich ruined this one. Later the knights left Porsenza too, and only a few families stayed.
 
 **Still there today:** In the south, the old towers of Nagarast look at an empty road.
 
@@ -93,7 +93,7 @@ At the [Mere](the-mere.md), cheap grain from Varagne had fed the shores for two 
 
 About 170 years ago, the fishing families stopped their own quarrels and closed the lake. The lords stopped the grain and the wood. They fought for several years in a row. On the water people starved, and houses fell when nobody replaced the stilts. On the coast the farmers were in the war, so each harvest was smaller than the last one. In the end, people ate the seeds for the next year. Hunger killed more people than the fights.
 
-At a dark noon, when no raft and no army moves, the two sides met at the old law court of [Selmarc](selmarc.md) and made peace.
+At a dark noon, when no raft and no army moves, the two sides met at the old law court of [Selmarc](../places/tranelle/mere-west/selmarc.md) and made peace.
 
 **Still there today:** The water and the coast fight only small skirmishes, because both know what a full war costs.
 

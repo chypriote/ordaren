@@ -16,7 +16,7 @@ A stranger who dies on the road gets the custom of the place.
 | Goods | From | To | Why they need it |
 | --- | --- | --- | --- |
 | Grain, oil, dried fruit, linen | Farmlands | [The Mere](the-mere.md), the rims, the river cities | Mud and stilts give no fields |
-| Metal | Crater rims: [Ferrun](ferrun.md), [Rialta](rialta.md), [Caldrun](caldrun.md) | Everywhere. Almost none to the [Olmiri](olmiri.md), who cannot pay for it, and none to the [Sorenai](sorenai.md), whom no trader finds | Only the craters have hard metal |
+| Metal | Crater rims: [Ferrun](ferrun.md), [Rialta](rialta.md), [Caldrun](../places/tranelle/mere-north-east/caldrun.md) | Everywhere. Almost none to the [Olmiri](olmiri.md), who cannot pay for it, and none to the [Sorenai](sorenai.md), whom no trader finds | Only the craters have hard metal |
 | Wood | Great forest, by raft | The Mere, then the farmlands | Borers eat the stilts, and the farmlands have only small trees |
 | Charcoal | Burned land west of the Mere | The smiths on the rims | Dead roots burn hotter than fresh wood |
 | Stones | Crevices | Knights, schools, farm cities, the very rich | Swords, altars, fields, clean water, amulets, and to make meat safe |

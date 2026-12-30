@@ -11,6 +11,6 @@ aliases: ["Tranelle: islands of the Mere"]
 
 ## In this part
 
-- [Lumera](lumera.md): Stilt town on an island of the Mere
-- [Madrel](madrel.md): Stilt town on an island of the Mere
-- [Porzate](porzate.md): Stilt town on an island of the Mere
+- [Lumera](../places/tranelle/islands-of-the-mere/lumera.md): Stilt town on an island of the Mere
+- [Madrel](../places/tranelle/islands-of-the-mere/madrel.md): Stilt town on an island of the Mere
+- [Porzate](../places/tranelle/islands-of-the-mere/porzate.md): Stilt town on an island of the Mere

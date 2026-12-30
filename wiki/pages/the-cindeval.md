@@ -9,7 +9,7 @@ aliases: ["The Cindeval", "Cindeval"]
 
 [Chapter 11: Great swords, schools and duels](../chapters/11-great-swords-schools-and-duels.md)
 
-Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place that is now [Valmor](valmor.md). They happened to come from Valmorast, and they happened to have swords of all five elements. After they won, people called them "Cinque di Valmorast". This became Cindevalmor, and then Cindeval. Write "the Cindeval", never "the knights of Valmorast".
+Five knights killed a huge beast between 4,900 and 4,000 years ago, at the place that is now [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md). They happened to come from Valmorast, and they happened to have swords of all five elements. After they won, people called them "Cinque di Valmorast". This became Cindevalmor, and then Cindeval. Write "the Cindeval", never "the knights of Valmorast".
 
 | Hero | People | Element | Name in the book of the priests | Order that took the name |
 | --- | --- | --- | --- | --- |

@@ -27,8 +27,8 @@ No king rules today. [Estevarre broke](wiki/pages/tolls-and-kings.md#the-orders-
 | No lord; one voice for each house; a speaker in turn | [Villages of Neresol](wiki/pages/neresol-the-villages.md) |
 | A chosen clan leader | [Clans of Medrenne](wiki/pages/medrenne-the-clans.md) |
 | Fighters take the place of a dead leader | [Companies of Mirova](wiki/pages/tranelle-the-companies-of-mirova.md) |
-| One noble family rules a small town | For example [Cadorle](wiki/pages/cadorle.md) and [Permol](wiki/pages/permol.md) |
-| No ruler | [Piassut](wiki/pages/piassut.md). [Bomola](wiki/pages/bomola.md) has no lord, and families pay guards |
+| One noble family rules a small town | For example [Cadorle](wiki/places/varagne/far-range/cadorle.md) and [Permol](wiki/places/varagne/old-shield/permol.md) |
+| No ruler | [Piassut](wiki/places/tranelle/mirova/piassut.md). [Bomola](wiki/places/tranelle/mere-west/bomola.md) has no lord, and families pay guards |
 | A water keeper, chosen each year | [Sorenai clans](wiki/pages/sorenai.md#life-in-a-clan) |
 | A main druid, chosen by the other druids | [Groves of the Olmiri](wiki/pages/olmiri.md#life-in-a-grove) |
 

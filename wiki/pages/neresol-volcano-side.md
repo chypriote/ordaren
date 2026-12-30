@@ -11,9 +11,9 @@ aliases: ["Neresol: volcano side"]
 
 ## In this part
 
-- [Bandur](bandur.md): Farm city
-- [Zommar](zommar.md): Farm city
-- [Galzot](galzot.md): Farm city on old, cold lava ground
-- [Brabas](brabas.md): Farm city
-- [Fongiar](fongiar.md): Farm city
-- [Gamner](gamner.md): Farm city
+- [Bandur](../places/neresol/volcano-side/bandur.md): Farm city
+- [Zommar](../places/neresol/volcano-side/zommar.md): Farm city
+- [Galzot](../places/neresol/volcano-side/galzot.md): Farm city on old, cold lava ground
+- [Brabas](../places/neresol/volcano-side/brabas.md): Farm city
+- [Fongiar](../places/neresol/volcano-side/fongiar.md): Farm city
+- [Gamner](../places/neresol/volcano-side/gamner.md): Farm city

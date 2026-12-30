@@ -1,5 +1,5 @@
 // node --test names/test.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BIG_NAMES } from './big-names.mjs';
@@ -8,8 +8,10 @@ import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms } from './places.mjs';
 import { nearestRegions, nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
+import { pageNames } from './pages.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
+
 const today = Object.entries(BIG_NAMES).flatMap(([where, lists]) =>
   Object.values(lists).flat().map((old) => ({ where, name: wear(old, where, 0) })));
 
@@ -21,7 +23,7 @@ test('the names agree with the decided names of the past', () => {
 });
 
 test('the names of today follow the rules for names', () => {
-  const places = new Set(readdirSync(wiki).map((file) => file.replace('.md', '')));
+  const places = pageNames();
   for (const { where, name } of today) {
     assert.doesNotMatch(name, where === 'sorenai' ? /k/i : /[kh]/i);
     if (where !== 'sorenai') assert.ok(name.match(/[aeiou]+/gi).length <= 3, `${name} is too long`);

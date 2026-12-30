@@ -11,12 +11,12 @@ aliases: ["Tranelle: the coast of the Mere"]
 
 ## In this part
 
-- [Selmarc](selmarc.md): City on the shore of the Mere
-- [Malfan](malfan.md): Stilt town on the shore of the Mere
-- [Tendelo](tendelo.md): Stilt town on the shore of the Mere
-- [Bostre](bostre.md): Stilt town on the shore of the Mere
-- [Caldrun](caldrun.md): City at a river mouth on the Mere
-- [Tagnova](tagnova.md): City on the shore of the Mere
-- [Ulonda](ulonda.md): Town at the south end of the Mere
-- [Bomola](bomola.md): Town at a river mouth on the Mere
-- [Vosperse](vosperse.md): Small town in a gap of the hills
+- [Selmarc](../places/tranelle/mere-west/selmarc.md): City on the shore of the Mere
+- [Malfan](../places/tranelle/mere-west/malfan.md): Stilt town on the shore of the Mere
+- [Tendelo](../places/tranelle/mere-west/tendelo.md): Stilt town on the shore of the Mere
+- [Bostre](../places/tranelle/mere-south-east/bostre.md): Stilt town on the shore of the Mere
+- [Caldrun](../places/tranelle/mere-north-east/caldrun.md): City at a river mouth on the Mere
+- [Tagnova](../places/tranelle/mere-north-east/tagnova.md): City on the shore of the Mere
+- [Ulonda](../places/tranelle/mere-south-east/ulonda.md): Town at the south end of the Mere
+- [Bomola](../places/tranelle/mere-west/bomola.md): Town at a river mouth on the Mere
+- [Vosperse](../places/tranelle/mere-west/vosperse.md): Small town in a gap of the hills

@@ -23,7 +23,7 @@ The plants of a land give its cloth, its color and its shape. So a guard at a ga
 | Region | Clothes | Color | Why |
 | --- | --- | --- | --- |
 | [Tranelle](tranelle-the-towns-on-the-water.md), on the water | A short robe that leaves the legs bare. A cape and a pointed hat of dried [Canoria](canoria.md) reeds. Flat shoes of reed | Shining silver green, over brown | The reeds keep the spray off, and the flat shoes do not sink in the mud. People look for the red line of the [Setara](setara.md) on their legs |
-| Tranelle, on dry ground, also [Valmor](valmor.md) | A long robe, with the wrap on one shoulder. Hat and shoes of rushes and bark | Rust | The dye comes from the burnt roots of the woodland |
+| Tranelle, on dry ground, also [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md) | A long robe, with the wrap on one shoulder. Hat and shoes of rushes and bark | Rust | The dye comes from the burnt roots of the woodland |
 | [Varagne](varagne-the-villages.md) | A long robe with a long, open coat over it. A straw hat with a high top | Green | Linen grows here, so people use much of it. The dye comes from the leaves of the [Albela](albela.md) |
 | [Neresol](neresol-the-villages.md) | A robe to the knee over wide trousers that are tied at the ankle. The widest straw hat, with a cloth over the neck | Orange | People work on steep terraces in the sun. The dye comes from the [Iridella](iridella.md), the mats of the crater lakes |
 | [Medrenne](medrenne-the-clans.md) | A short, thick coat of animal skins over a short robe. Leg wraps, and a small hat of skin that is tied under the chin | The colors of the skins | It is cold, and there are many hunters and almost no fields |

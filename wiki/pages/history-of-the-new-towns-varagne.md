@@ -21,50 +21,50 @@ Fresauce; Vesauce; Tobraci; Piquet; Carosmi;
 Veciol; Nobas; Famne; Sozop; Cazac;
 Caudo; Orcrisa; Nernodo; Toroc; Lavanas;
 Ponteri; Melato; Troner; Mutripa; Uciusa;
-Pioppoma; Pranunzi; [Frescapi](frescapi.md); [Momela](momela.md); [Tocataud](tocataud.md);
-Cadopia; Dipri; Nodoro; Firoto; [Asola](asola.md);
+Pioppoma; Pranunzi; [Frescapi](../places/varagne/great-lake-south/frescapi.md); [Momela](../places/varagne/great-lake-south/momela.md); [Tocataud](../places/varagne/great-lake-south/tocataud.md);
+Cadopia; Dipri; Nodoro; Firoto; [Asola](../places/varagne/great-lake-south/asola.md);
 Caube
 
 ## 20,000 years ago: Great lake river flats and dark soil
 
 The great lake, its southern rivers and old-shield shores gave dark soil, fish and landing places (proposal). Its river banks shared the first farmers’ cause with the far-face bends (proposal).
 
-[Piangra](piangra.md); [Barcamat](barcamat.md); Seprat; Coprospe; Fesmes;
-Zoqueta; Mesorda; Seccato; [Anova](anova.md); Posava;
-Pantalar; Rapove; Grava; Poroto; [Bolag](bolag.md);
+[Piangra](../places/varagne/great-lake-north/piangra.md); [Barcamat](../places/varagne/great-lake-north/barcamat.md); Seprat; Coprospe; Fesmes;
+Zoqueta; Mesorda; Seccato; [Anova](../places/varagne/great-lake-south/anova.md); Posava;
+Pantalar; Rapove; Grava; Poroto; [Bolag](../places/varagne/great-lake-north/bolag.md);
 Atrot; Fangoas; Porama; Dufugi; Rentorta;
 Perase; Danlu; Giuncoca; Datruca; Rospor;
-[Basboca](basboca.md); Ouverde; Soubo; [Borsera](borsera.md); [Mepersa](mepersa.md);
-[Semias](semias.md); Popove; Toval; [Coteode](coteode.md); Batore;
+[Basboca](../places/varagne/great-lake-south/basboca.md); Ouverde; Soubo; [Borsera](../places/varagne/great-lake-north/borsera.md); [Mepersa](../places/varagne/great-lake-north/mepersa.md);
+[Semias](../places/varagne/great-lake-north/semias.md); Popove; Toval; [Coteode](../places/varagne/great-lake-north/coteode.md); Batore;
 Rofan; Nofauce; Veciape; Pralargo; Coisa;
-[Viuclem](viuclem.md)
+[Viuclem](../places/varagne/great-lake-north/viuclem.md)
 
 ## 20,000 years ago: Central rivers and old-shield lakes
 
 Central rivers and old-shield lakes gave water, fish and small fields (proposal). Where the soil was thin, fishing joined the fields (proposal).
 
-[Copas](copas.md); Ferboca; Soprato; Cotomass; Linodo;
+[Copas](../places/varagne/southern-steppe/copas.md); Ferboca; Soprato; Cotomass; Linodo;
 Porca; Coraud; Coute; Prafal; Poviti;
 Caconte; Porgrise; Cateb; Rivata; Traton;
 Carina; Riccogra; Cortar; Fienlun; Mudop;
-Voupro; Tores; [Posasso](posasso.md); [Sponsol](sponsol.md); Orvesp;
+Voupro; Tores; [Posasso](../places/varagne/old-shield/posasso.md); [Sponsol](../places/varagne/fold-hills/sponsol.md); Orvesp;
 Scurot; Boliet; Guper; Banto; Nogobo;
-Praoti; [Casclem](casclem.md); Poverbi; Bosab; Gavin;
+Praoti; [Casclem](../places/varagne/old-shield/casclem.md); Poverbi; Bosab; Gavin;
 Votroto; Boembe; Mezopa; Botancre
 
 ## 20,000 years ago: Central and northern western valleys
 
 The central and northern western valleys used meadow streams and dark soil (proposal). Their fields shared the first farmers’ cause with the southern valleys, but followed different streams (proposal).
 
-Forcascu; Totorta; Oraude; [Erbaut](erbaut.md); Olivli;
-Sanovo; Vifiord; Meurosso; [Scurono](scurono.md); Doper;
-[Fopesco](fopesco.md); Lunana; Pramoro; [Bodeuta](bodeuta.md); [Tergrassa](tergrassa.md);
+Forcascu; Totorta; Oraude; [Erbaut](../places/varagne/west-valleys-north/erbaut.md); Olivli;
+Sanovo; Vifiord; Meurosso; [Scurono](../places/varagne/west-valleys-north/scurono.md); Doper;
+[Fopesco](../places/varagne/west-valleys-north/fopesco.md); Lunana; Pramoro; [Bodeuta](../places/varagne/west-valleys-north/bodeuta.md); [Tergrassa](../places/varagne/west-valleys-north/tergrassa.md);
 Cosav; Tontan; Cavido; Saugra; Capeugro;
 Litant; Veglava; Viupa; Zoppono; Tolazan;
 Coademro; Rossabo; Faner; Melolu; Timame;
 Unionmol; Bassare; Selunga; Tocori; Burosso;
 Salibas; Seccaca; Fienca; Meumli; Metor;
-Borsauv; Persazo; Asper; [Vallun](vallun.md); Sorme;
+Borsauv; Persazo; Asper; [Vallun](../places/varagne/west-valleys-north/vallun.md); Sorme;
 Oveci; Prasav; Panci; Casgemi
 
 ## 20,000 years ago: Southern western fold-hill rivers
@@ -72,8 +72,8 @@ Oveci; Prasav; Panci; Casgemi
 The southern western rivers gave dark soil between the fold hills (proposal). These fields shared the first farmers’ cause with the central valleys, but followed different streams (proposal).
 
 Pralot; Solorto; Ogeno; Serica; Bober;
-Frezol; Neponte; Sasdol; Pigras; [Arapri](arapri.md);
-Totavia; Selun; [Gudopi](gudopi.md); Spigno; Tondalo;
+Frezol; Neponte; Sasdol; Pigras; [Arapri](../places/varagne/west-valleys-south/arapri.md);
+Totavia; Selun; [Gudopi](../places/varagne/west-valleys-south/gudopi.md); Spigno; Tondalo;
 Pocass; Baspi; Cololi; Liscimu; Gobbobue;
 Docampo; Nogras; Orneri
 
@@ -89,19 +89,19 @@ Far-face and southern river banks gave later households water for new fields (pr
 
 **Far-face and southern farms**
 
-[Casgu](casgu.md); Pecorpe; Reclis; Nucardo; [Oliso](oliso.md);
+[Casgu](../places/varagne/far-range/casgu.md); Pecorpe; Reclis; Nucardo; [Oliso](../places/varagne/southern-steppe/oliso.md);
 Aslepre; Lepregra
 
 Western old-shield lakes and fold-hill streams supplied later farms (proposal). The valleys gave fields; the rock gave water (proposal).
 
 **Western farms**
 
-[Lucerno](lucerno.md); Bogrise; [Corla](corla.md); Torpan; Saufermo;
-[Pasul](pasul.md); [Porlor](porlor.md); Porne; [Camila](camila.md); Canera;
-[Saugo](saugo.md); Pognu; Viurat; Corel; Ricole;
+[Lucerno](../places/varagne/great-lake-north/lucerno.md); Bogrise; [Corla](../places/varagne/fold-hills/corla.md); Torpan; Saufermo;
+[Pasul](../places/varagne/fold-hills/pasul.md); [Porlor](../places/varagne/old-shield/porlor.md); Porne; [Camila](../places/varagne/southern-steppe/camila.md); Canera;
+[Saugo](../places/varagne/old-shield/saugo.md); Pognu; Viurat; Corel; Ricole;
 
 ## 1,400 years ago: The lake crossing after the kings
 
 After Estevarre fell, Solvano’s boats could cross the great lake without the held roads (proposal). The landing kept the old family keys and served carts as well as boats (proposal).
 
-[Maresto](maresto.md)
+[Maresto](../places/varagne/great-lake-north/maresto.md)
