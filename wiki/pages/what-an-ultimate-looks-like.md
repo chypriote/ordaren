@@ -28,12 +28,20 @@ Each ultimate has four parts:
 
 ## Wood
 
+![In a narrow pass, roots pin a knight in plate to the rock. A knight in bark armor swings a long green blade, in a ring of green light](../pictures/11-great-swords-schools-and-duels/arborun-wood-ultimate.webp)
+
+*The ultimate of wood*
+
 - **The call:** Grass and roots lean toward the sword. Shoots run away from the feet of the wielder, in a ring that becomes wider.
 - **The release:** Roots come out of the ground and hold both feet of the enemy. Then trunks shoot up on all sides, grow inward ring after ring, and turn around each other. The last ones close over the enemy like a fist. All leaves open at the same moment, and green light falls through them.
 - **What stays:** A grove whose trees all turn toward the middle. The thickest one has the armor inside.
 - **The price:** Shoots come out between the plates of the sword arm. The cut of fire burns them away.
 
 ## Fire
+
+![Seen from high up, a pillar of white fire lifts a knight from a white circle. The knight with the burning sword stands on frosted grass](../pictures/11-great-swords-schools-and-duels/ignarun-fire-ultimate.webp)
+
+*The ultimate of fire*
 
 - **The call:** Every fire near the fighters flows into the sword and goes out. Frost covers the grass, because the sword eats all heat.
 - **The release:** A white circle opens under the enemy, and a pillar of white fire goes up through the clouds. The enemy burns from the feet up. Then the air rushes in from all sides and pulls everything toward the fire.
@@ -42,12 +50,20 @@ Each ultimate has four parts:
 
 ## Earth
 
+![A peak of rock carries a knight whose legs turn to stone. A crack runs from it to the huge knight with the wide sword](../pictures/11-great-swords-schools-and-duels/terradur-earth-ultimate.webp)
+
+*The ultimate of earth*
+
 - **The call:** The tip of the sword stands on the ground, and the wielder does not move. Loose stones roll toward the enemy.
 - **The release:** The sword goes into the ground. A crack opens far behind the enemy, runs around the enemy on both sides, and ends at the feet of the wielder, so there is no way back. A peak of rock comes up below the enemy, layer after layer, as high as a tower. The enemy turns to stone from the feet up while it still rises.
 - **What stays:** A sharp peak with a stone figure on top, beside a deep crack. The sword of the figure is still metal.
 - **The price:** The feet of the wielder are stone up to the ankle. The thrust of metal breaks it off.
 
 ## Metal
+
+![Under turning storm clouds, lightning comes down through a raised sword into a knight whose armor flies to pieces](../pictures/11-great-swords-schools-and-duels/ferrudan-metal-ultimate.webp)
+
+*The ultimate of metal*
 
 - **The call:** The sword goes up. All sound stops, and each piece of metal rings with the same note. Lightning climbs from the base of the sword into a globe of light at its tip, which grows. Small globes of light stand on all points near the fighters, and lightning strikes around them. The clouds turn around the place.
 - **The held breath:** The lightning stops, and only the globes shine.
@@ -56,6 +72,10 @@ Each ultimate has four parts:
 - **The price:** Small lightning runs over the breastplate toward the heart. The circle of water leads it into the ground.
 
 ## Water
+
+![At dusk, spikes of clear ice rise from frozen ground around a knight. The wielder draws a thin sword through the frost](../pictures/11-great-swords-schools-and-duels/waturun-water-ultimate.webp)
+
+*The ultimate of water*
 
 - **The call:** The point draws a slow circle. The breath of both fighters becomes white. It becomes darker and bluer, and snow falls without wind.
 - **The release:** A ring of frost goes out from the wielder, not fast. Everything stops where it passes: the grass, the leaves in the air, the enemy, a river with its waves. Then one spike of clear ice, as high as a tree, comes up through the enemy with a single crack.
