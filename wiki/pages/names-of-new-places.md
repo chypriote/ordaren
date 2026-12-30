@@ -34,7 +34,7 @@ Choose a name whose old words fit the land: "porto" needs water.
 
 ## Towns, villages and groves
 
-The old words come from the pages of the places that have a name today. Most new places get the first word of one and the last word of another. "Riva mola" can become Rivamol.
+The old words come from the places that have a name today, and stand in the list [first words of the places](https://github.com/chypriote/ordaren/blob/main/base/names/words-of-places.csv). Most new places get the first word of one and the last word of another. "Riva mola" can become Rivamol.
 
 ## Rivers
 

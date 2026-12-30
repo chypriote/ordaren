@@ -69,6 +69,79 @@ def own_text(text):
     return re.sub(r"\A# .*\n+(?:\[(?:Chapter|All chapters).*\n*)?", "", text)
 
 
+PROVINCES = ROOT / "base/land/provinces.csv"
+PEOPLE = ROOT / "base/first-day/places.csv"
+ROADS = ROOT / "base/first-day/roads.csv"
+
+
+def city_lists():
+    """The folder of each city, its people and its roads, from the base."""
+    with PROVINCES.open(encoding="utf-8", newline="") as f:
+        folder_of = {r["place"]: r["folder"] for r in csv.DictReader(f)}
+    with PEOPLE.open(encoding="utf-8", newline="") as f:
+        people = {r["place"]: r["people"] for r in csv.DictReader(f)}
+    with ROADS.open(encoding="utf-8", newline="") as f:
+        roads = list(csv.DictReader(f))
+    return folder_of, people, roads
+
+
+def province_link(region, folder):
+    """A province with a page of its own gets a link to it."""
+    page = WIKI / "places" / region / "index.md"
+    if not page.exists():
+        return html.escape(region.capitalize())
+    return f'<a href="{web(link(page, folder))}">{html.escape(region.capitalize())}</a>'
+
+
+def city_parts(f, names, text, title, folder, lists, page_of):
+    """The card at the top, the two boxes and the debug box of a city page."""
+    folder_of, people, roads = lists
+    name = title[f]
+    where = folder_of.get(name, "")
+    region, _, sub = where.partition("/")
+    kind = re.search(r"^\*([^*\n]+)\*$", text, re.M)
+    other = [a for a in re.findall(r'"([^"]+)"', names.get("aliases", "")) if a != name]
+    tags = ", ".join(t for t in re.findall(r"[\w-]+", names.get("tags", "").strip("[]")) if t != "place")
+    def item(n):
+        return f'<a href="{web(link(WIKI / page_of[n], folder))}">{html.escape(n)}</a>' if n in page_of else html.escape(n)
+    own = [(r["road"] or "Unnamed road", r["to"] if r["from"] == name else r["from"]) for r in roads if name in (r["from"], r["to"])]
+    card = ('<aside class="card" aria-label="The city">'
+            + (f'<p class="kind">{html.escape(kind[1])}</p>' if kind else "")
+            + '<dl>'
+            + (f"<dt>Also called</dt><dd>{html.escape(', '.join(other))}</dd>" if other else "")
+            + f"<dt>Region</dt><dd>{html.escape(region.capitalize())}</dd>"
+            + (f"<dt>Sub-region</dt><dd>{html.escape(sub.replace('-', ' ').capitalize())}</dd>" if sub else "")
+            + f"<dt>People</dt><dd>{html.escape(people.get(name, 'none'))}</dd>"
+            + (f"<dt>Tags</dt><dd>{html.escape(tags)}</dd>" if tags else "")
+            + "<dt>Roads</dt><dd><ul>" + "".join(f"<li>{html.escape(road)} to {item(end)}</li>" for road, end in own) + "</ul></dd>"
+            + "</dl></aside>")
+    same = sorted(n for n, fo in folder_of.items() if fo == where)
+    provinces = sorted({fo.split("/")[0] for fo in folder_of.values()})
+    boxes = ('<div class="boxes">'
+             f'<div><h2>{html.escape((sub or region).replace('-', ' ').capitalize())}</h2><ul>' + "".join(f"<li>{item(n)}</li>" for n in same) + "</ul></div>"
+             "<div><h2>Provinces</h2><ul>" + "".join(f"<li>{province_link(p, folder)}</li>" for p in provinces) + "</ul></div>"
+             "</div>")
+    key = re.search(r"Key: `([^`]+)`", text)
+    debug = ('<details class="debug"><summary>Debug</summary>'
+             f"<p>Key: <code>{html.escape(key[1]) if key else 'none'}</code></p><p>Name: {html.escape(name)}</p></details>")
+    opens = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines() if "(open)" in line]
+    open_points = ""
+    if names.get("status") == "proposal" and opens:
+        open_points = ('<div class="open"><h2>Open points</h2><ul>'
+                       + "".join(f"<li>{html.escape(o)}</li>" for o in opens) + "</ul></div>")
+    chapter = re.search(r"\[(Chapter \d+: [^\]]+)\]\([^)]*chapters/([\w-]+\.md)\)", text)
+    refs = ["base/land/provinces.csv"]
+    if name in people:
+        refs.append("base/first-day/places.csv")
+    if own:
+        refs.append("base/first-day/roads.csv")
+    if chapter:
+        refs.insert(0, f"{chapter[1]} (wiki/chapters/{chapter[2]})")
+    references = ('<details class="refs"><summary>References</summary><ul>'
+                  + "".join(f"<li>{html.escape(r)}</li>" for r in refs) + "</ul></details>")
+    return card, boxes, open_points, references, debug
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for address, folder in COPIES.items():
@@ -80,6 +153,8 @@ def main():
     files = {link(p, WIKI): read(p) for p in [*sorted(WIKI.rglob("*.md")), *sorted((ROOT / "base/rules").glob("*.md"))]}
     title = {f: re.search(r"^# (.+)$", text, re.M)[1] for f, (_, text) in files.items()}
     chapters = [f for f in files if f.startswith("chapters/")]
+    lists = city_lists()
+    page_of = {title[f]: f for f in files if f.startswith("places/")}
 
     # Which pages mention a page?
     mentions = {f: [] for f in files}
@@ -102,6 +177,9 @@ def main():
         body = to_html(text, folder)
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
+        if f.startswith("places/"):
+            card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of)
+            body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
         if mentions[f]:
             body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
                 f'<a href="{web(link(WIKI / m, folder))}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"

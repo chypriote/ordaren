@@ -6,14 +6,13 @@
 //   node names/names.mjs Campouvre ondavan -900     names of the year 900 before the Book
 //
 // Longitude and latitude are as on the globe. West and south are below zero.
-import { readFileSync } from 'node:fs';
 import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { BIG_NAMES } from './big-names.mjs';
-import { pageNames } from './pages.mjs';
+import { linesOf } from './base.mjs';
 import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms, SHORT } from './places.mjs';
-import { nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
+import { nearestSubRegions, placeNames, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 import { chance } from '../world/scripts/shared/chance.mjs';
 
@@ -38,10 +37,8 @@ export function withChance(next, make) {
   }
 }
 
-// A place, an animal or an order already has these names. The rivers have no page of their own.
-const pages = new URL('../wiki/pages/', import.meta.url);
-const rivers = readFileSync(new URL('rivers-lakes-and-seas.md', pages), 'utf8').matchAll(/^- \*\*(\w+)/gm);
-const TAKEN = new Set([...pageNames(), ...[...rivers].map(([, name]) => name.toLowerCase())]);
+// A place, an animal, a river or an order already has these names.
+const TAKEN = new Set([...placeNames(), ...linesOf('names/taken-names').map(({ name }) => name.toLowerCase())]);
 
 // The first names of a list come much more often than the last ones.
 const pickBig = (list) => list[Math.floor(random() ** 2 * list.length)];
@@ -91,7 +88,7 @@ export function personName({ place, longitude, latitude, people, who, born = TOD
   }
 }
 
-// An Olmiri or a Sorenai can live at a place without a wiki page, such as a hidden well. Then no name comes from abroad.
+// An Olmiri or a Sorenai can live at a place that is not on the globe, such as a hidden well. Then no name comes from abroad.
 function personPosition(place, people) {
   try {
     return positionOf(place, random);

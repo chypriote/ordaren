@@ -6,8 +6,9 @@ import { BIG_NAMES } from './big-names.mjs';
 import { batchPlaceNames, borderNames, canGenerate, explainName, findByName, formsOf, mix, placeName, personName } from './names.mjs';
 import { CATEGORIES, OLD_WORDS } from './old-words.mjs';
 import { placeForms, riverForms } from './places.mjs';
-import { nearestRegions, nearestSubRegions, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
+import { nearestRegions, nearestSubRegions, placeNames, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
+import { linesOf } from './base.mjs';
 import { pageNames } from './pages.mjs';
 
 const wiki = new URL('../wiki/pages/', import.meta.url);
@@ -45,17 +46,28 @@ test('a position belongs to the region of the nearest town, also across the line
   assert.equal(region(-160, 26), 'medrenne');
 });
 
-test('a place has the position from its wiki page', () => {
-  assert.deepEqual(positionOf('Campouvre'), { longitude: -81.8, latitude: -9.6 });
-  assert.deepEqual(positionOf('nunosemi'), { longitude: 63, latitude: -61 });
+test('a place has its position on the globe', () => {
+  assert.deepEqual(positionOf('Campouvre'), { longitude: -81.76, latitude: -9.6 });
+  assert.deepEqual(positionOf('nunosemi'), { longitude: 63.0, latitude: -61.0 });
   assert.throws(() => positionOf('Severast'), /no place/);
-  // A town of the globe without a wiki page.
   assert.deepEqual(positionOf('Toarte'), { longitude: -61.95, latitude: -4.4 });
 });
 
-test('an Olmiri or a Sorenai at a place without a wiki page has a name, and an Ondavan needs the page', () => {
+test('an Olmiri or a Sorenai at a place that is not on the globe has a name, and an Ondavan needs a place', () => {
   for (const people of ['olmiri', 'sorenai']) assert.ok(personName({ place: 'Hidden well near Anganato', people, seed: 1 }));
   assert.throws(() => personName({ place: 'Severast', people: 'ondavan', who: 'men' }), /no place/);
+});
+
+test('each place with first words belongs to a region or a people', () => {
+  for (const { name, region } of TOWNS) assert.ok(['tranelle', 'varagne', 'neresol', 'medrenne', 'olmiri', 'sorenai'].includes(region), `${name} belongs to ${region}`);
+  assert.equal(TOWNS.find(({ name }) => name === 'Umbraprim').region, 'olmiri');
+});
+
+test('the base has every name that has a page in the wiki', () => {
+  const taken = new Set([...placeNames(), ...linesOf('names/taken-names').map(({ name }) => name.toLowerCase())]);
+  // These pages have a plain word as their name.
+  const words = ['files', 'money', 'seasons'];
+  assert.deepEqual([...pageNames()].filter((name) => !name.includes('-') && !words.includes(name) && !taken.has(name)), []);
 });
 
 test('old words wear down to the towns of today', () => {

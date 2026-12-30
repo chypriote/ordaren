@@ -26,6 +26,7 @@ Each entry gives the kind of place, its position, its work, and why people settl
 - [Tranelle: inland towns](../pages/tranelle-inland-towns.md)
   - [Focol](../places/tranelle/mere-north-east/focol.md): Town at the edge of the ring hills
   - [Tettozo](../places/tranelle/lorn-valley-and-east/tettozo.md): Farm city
+  - [Vorbort](../places/tranelle/lorn-valley-and-east/vorbort.md): Town before the gate
 - [Tranelle: duchies](../pages/tranelle-duchies.md)
   - [Ferrun](../pages/ferrun.md): Duchy at the west rim
   - [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md): Duchy in the burnt woodland
@@ -94,7 +95,6 @@ Each entry gives the kind of place, its position, its work, and why people settl
 - [Neresol: smaller towns](../pages/neresol-smaller-towns.md)
   - [Bangald](../places/neresol/volcano-side/bangald.md): Town below the volcanoes
   - [Vannot](../places/neresol/volcano-side/vannot.md): Town at the wells
-  - [Vorbort](../places/tranelle/lorn-valley-and-east/vorbort.md): Town before the gate
   - [Gadolz](../places/neresol/far-range-foot/gadolz.md): Town in the salt basin
 - [Medrenne](../pages/medrenne-2.md)
   - [Fierpel](../places/medrenne/fierpel.md): Market town
