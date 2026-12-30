@@ -121,6 +121,12 @@ forest/forest.test.mjs,3ff201b9af85,6,forest 9: old stilts and dear beams send a
 forest/forest.test.mjs,3ff201b9af85,8,forest 6: the Tassur close the forest at a gathering when cutters are near many groves, or at once when somebody cuts a sacred tree
 forest/forest.test.mjs,3ff201b9af85,9,forest 5: frightened cutters and those of a loyal, clever lord go to another edge, and the old quarrel becomes smaller
 forest/forest.test.mjs,3ff201b9af85,9,forest 7: a closed forest opens after a won war of an ambitious lord, or after the promise of a loyal one
+heroes/heroes.test.mjs,e69b0f399f87,0,heroes 1: 3 to 5 heroes are born in a century, and none without the switch
+heroes/heroes.test.mjs,e69b0f399f87,0,heroes 2: a hero has better stats
+heroes/heroes.test.mjs,e69b0f399f87,1,heroes 3: a hero dies less from age and sickness
+heroes/heroes.test.mjs,e69b0f399f87,1,heroes 4: a hero takes a free living sword more often than others
+heroes/heroes.test.mjs,e69b0f399f87,4,heroes 6: an ambitious hero can take the seat of a freed town
+heroes/heroes.test.mjs,e69b0f399f87,7,heroes 5: a hero goes to a near trouble, more often to a large one, and can die there
 magic/magic.test.mjs,4e86edca69c3,0,magic 10, magic 11, magic 12: a leader asks or cuts, then the orders hunt the druids, and famous swords change their owner
 magic/magic.test.mjs,4e86edca69c3,0,magic 10: each new great sword costs one white stone and gives one more bearer
 magic/magic.test.mjs,4e86edca69c3,0,magic 13, magic 17: a beast comes for a stack only when the stack is large enough for the distance
