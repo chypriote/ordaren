@@ -5,9 +5,22 @@ The store of values of Ordaren. This is the lowest layer: it takes its facts fro
 | Folder | What it holds |
 | --- | --- |
 | [`first-day/`](first-day/) | The people, places, prices, roads, orders and quarrels on the first day of the living world, as plain CSV files. [Numbers for the living world](../wiki/chapters/20-numbers-for-the-living-world.md) explains each list |
+| [`land/`](land/) | The land of today, as JSON files with one thing on each line. The globe, the world scripts and the name generator read it |
 | [`rules/`](rules/) | Rules that never change by themselves. [Dueling rules](rules/rules-of-an-exchange.md) has the rules of a duel, and `dueling/` has their tables and numbers |
 
 **How to change a value:** change it here first. Then run the tests of the [living world](../world/README.md), and correct each page of the wiki and the compendium that states it.
+
+## The land
+
+| File | What a line holds |
+| --- | --- |
+| [places.json](land/places.json) | A place: its name `n`, its position in degrees `x` and `y`, its kind `t` and `k`, its height `h`, its order `o`, its region `r`, and the text `l` of its card on the globe. The number of people stands in [places.csv](first-day/places.csv) |
+| [roads.json](land/roads.json) | A road: its name `n`, its order `o`, its ends `a` and `b`, the stops between them `v`, the km between the stops `s`, its line `p` in degrees, and its carts in a year `c` |
+| [villages.json](land/villages.json) | A village, a camp or an inn: longitude and latitude, both times 20, and its kind |
+| [paths.json](land/paths.json) | A footpath: its first point in degrees times 100, then the step to each next point |
+| [rivers.json](land/rivers.json) | The line of a great river with a name |
+
+`globe/land.py` reads and writes these files. The heights and the kind of ground stand in `globe/page/height.png`, and the lines of all rivers in `globe/build/rivers.json`.
 
 ## Lists that a script calculates
 
@@ -17,4 +30,5 @@ Do not change these numbers by hand, because the next run of the script writes t
 | --- | --- | --- |
 | [places.csv](first-day/places.csv) | The people, fields, food and money of each town and city. Strongholds, islands, groves and the Sorenai keep the numbers that they have | `globe/town_numbers.py` |
 | [roads.csv](first-day/roads.csv) | The roads without a name | `globe/town_numbers.py` |
+| [roads.json](land/roads.json) | The carts `c` | `globe/town_numbers.py` |
 | [villages-of-the-lords.csv](first-day/villages-of-the-lords.csv) | The whole list | `globe/build/lords.mjs` |

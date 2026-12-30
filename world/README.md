@@ -13,7 +13,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 
 The living world also reads two other places:
 
-- **The first day:** the lists in the [base](../base/README.md), with the people, places, prices, roads, orders and quarrels of today.
+- **The first day:** the land and the lists in the [base](../base/README.md), with the people, places, prices, roads, orders and quarrels of today.
 - **New names:** the [name generator](../names/README.md).
 
 Almost everything can change: each ruler, border, order, company, clan, town, custom and secret. Nothing is protected, also not the town that you see from near. A grove can disappear, and even a whole people, but this is very improbable. Four things stay: the big shapes of the land, how magic works, the past, and the number of peoples, because nobody knows a way for a fourth one to appear.
@@ -50,11 +50,11 @@ node world/scripts/all-tests.mjs           all tests, in about 15 minutes on 4 p
 node world/scripts/all-tests.mjs war       the tests of one subject
 ```
 
-`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `base/`, `wiki/` or `globe/page/data.js` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
+`all-tests.mjs` plays the four whole centuries of the tests one time, and all test files read them. The played centuries are cached in the temporary folder, and played again only when `world/scripts/`, `names/`, `base/` or `wiki/` change. It runs one test file on each processor, and shows a progress bar. The tests in one file run one after the other, so give a test that takes many minutes, or a new group of slow tests, its own file.
 
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
-- `world/scripts/`, `names/`, `globe/page/data.js` or `base/`
+- `world/scripts/`, `names/` or `base/`
 - the wiki pages [All places](../wiki/chapters/08-all-places.md) and [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md)
 - the position on the page of a place
 - the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page

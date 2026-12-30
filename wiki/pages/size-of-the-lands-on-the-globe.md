@@ -13,7 +13,7 @@ aliases: ["Size of the lands on the globe"]
 
 *Flat map of the whole world, with its towns, strongholds and roads*
 
-All numbers here come from the globe. Its area totals are calculated in [pack.py](https://github.com/chypriote/ordaren/blob/main/globe/build/pack.py), and the place and village data are in [data.js](https://github.com/chypriote/ordaren/blob/main/globe/page/data.js).
+All numbers here come from the globe. Its area totals are calculated in [pack.py](https://github.com/chypriote/ordaren/blob/main/globe/build/pack.py), and the place and village data are in [base/land/](https://github.com/chypriote/ordaren/tree/main/base/land).
 
 | Land | Number |
 | --- | --- |

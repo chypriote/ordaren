@@ -15,8 +15,8 @@ const KINDS = { 1: 'farm village', 2: 'shore village', 4: 'wood village', 5: 'hi
 // The seven places along the Brunn belong to Caldrun, also past its reach.
 const OF_CALDRUN = [14, 15, 16];
 
-const data = readFileSync(new URL('../page/data.js', import.meta.url), 'utf8');
-const { PLACES, VILLAGES } = new Function(`${data};return { PLACES, VILLAGES }`)();
+const land = (name) => JSON.parse(readFileSync(new URL(`../../base/land/${name}.json`, import.meta.url), 'utf8'));
+const PLACES = land('places'), VILLAGES = land('villages');
 
 const rad = Math.PI / 180;
 function km(a, b) {
