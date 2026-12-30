@@ -4,4 +4,4 @@
 
 ## How a century looks
 
-- **At least one great story** in each century, not always in the same place or of the same kind. It has many steps, and it changes the world for good. Two great stories of one century are never the same. With it come 6 to 8 big turns and about 25 smaller stories.
+- **Fewer big turns.** With the [great story](scripts/century/rules.md) come 6 to 8 big turns and about 25 smaller stories. In the test centuries, there are 10 to 22 big turns, such as a crown, a closed forest or a war between two orders.

@@ -194,6 +194,6 @@ export function league(food, luck, tell) {
   if (luck.happens(FALLS_OUT * (now.realm ? 0.5 : 1) * now.members.length / 3)) return ends(food, 'a quarrel', tell);
   if (!now.realm) {
     if (luck.happens(AGREE)) return ends(food, 'a promise', tell);
-    if (luck.happens(FOUNDS * push(food, 'the league'))) founds(food, luck, tell);
+    if (luck.happens(FOUNDS)) founds(food, luck, tell);
   } else if (luck.happens(INVADES)) invades(food, luck, tell);
 }

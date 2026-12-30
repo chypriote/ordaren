@@ -59,7 +59,7 @@ function wizards(food, luck, tell) {
 }
 
 function openSchool(food, one, tell, again = false) {
-  food.magic.school = { place: one.home, who: one.id, since: food.year };
+  food.magic.school = { place: one.home, who: one.id, since: food.year, again: Boolean(again) };
   if (again) food.magic.again = food.year;
   tell({ what: 'an open school', land: one.home, who: one.id, again });
 }
@@ -75,7 +75,7 @@ function school(food, luck, tell) {
   if (!isAlive(folk.all[now.who])) now.who = wizard(food, luck, now.place).id;
   const teacher = folk.all[now.who];
   stays(food, now.place, CAST_IN_A_SCHOOL);
-  const about = { land: now.place, who: now.who, years };
+  const about = { land: now.place, who: now.who, years, again: now.again };
   if (luck.happens(ACCIDENT)) {
     const dead = Math.round(luck.near(5, 60));
     const closes = luck.happens(0.4);
@@ -116,7 +116,7 @@ function students(food, luck, tell) {
     const about = { what: 'a student comes back', who: one.id, land: one.hates, from: one.school, years: year - one.since };
     delete one.hates;
     if (!isAlive(leader)) continue;
-    const how = luck.pick(['kills', 'teaches', ...(magic.school || magic.open || magic.again ? [] : ['school'])], (what) => ({ kills: one.courage + 5 - one.loyalty / 2, teaches: one.loyalty / 2, school: one.ambition })[what]);
+    const how = luck.pick(['kills', 'teaches', ...(magic.school || magic.open || magic.again ? [] : ['school'])], (what) => ({ kills: one.courage + 5 - one.loyalty / 2, teaches: one.loyalty / 2, school: one.ambition * push(food, 'the school') })[what]);
     if (how === 'kills') {
       const falls = luck.happens(0.5);
       dies(folk, leader, 'murder');

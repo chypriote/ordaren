@@ -49,6 +49,7 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 
 | What | How often | Rule |
 | --- | --- | --- |
+| A great story | One or two in nearly every century | century 10 |
 | A huge beast walks for a stack | In 2 to 3 of 100 centuries | magic 14 |
 | Somebody wears a crown at the Mere | In about 40 of 100 centuries | realms 7 |
 | A great sickness | About once in a century | customs 15 |
@@ -56,4 +57,4 @@ A cause makes an event likely. Only weather, sickness, accidents and the movemen
 | Medrenne is hungry for years, and a whole people walks south | In about 6 of 100 centuries | clans 6 |
 | All clans of the Sorenai come out together | In about 3 of 100 centuries | clans 12 |
 | One clan of the Sorenai sells another | In about 4 of 100 centuries | clans 14 |
-| The Olmiri close the forest | In about 40 of 100 centuries | forest 6 |
+| The Olmiri close the forest | In about two of three centuries | forest 6, century 11 |

@@ -406,7 +406,7 @@ const STAYS = {
   'a closed door': ({ land, other }) => `The stump at ${other} does not grow again. No grove lets anybody from ${land} come near anymore, and the children there learn the name.`,
   'an oath': ({ other, lords }) => `The league of the orders is only a story now, but ${list(lords)} keep an oath from that time: when ${other} raises its hand, they stand together.`,
   wizards: ({ land }) => `What began with one school in ${land} does not end anymore. Each region has its wizards, and children ask what they need the knights for.`,
-  'a gate': ({ land, other }) => `The ruin of the school in ${land} stays as it is. No knight of ${other} may come through the gate, and nobody there remembers a time when it was different.`,
+  'a gate': ({ land, other }) => `The ruin of the school in ${land} stays as it is. No knight of ${other} may come through the gate, and each child in the town can say why.`,
   neighbors: ({ other, lords }) => `Nobody serves the old realm of ${other} anymore. But ${list(lords)} still tell their children about that time. They stand together when they hear the name, and they do not trust ${other} again.`,
   'an empty road': ({ other }) => `Nobody builds at ${other} again. The caravans take a different road, and the old one is grass.`,
 };
