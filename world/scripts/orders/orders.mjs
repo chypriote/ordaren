@@ -11,7 +11,7 @@ import { duel } from '../war/duel.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from './knights.mjs';
 import { league } from './league.mjs';
-import { CITIES, firstDay } from '../shared/lists.mjs';
+import { CITIES, firstDay, RULE } from '../shared/lists.mjs';
 import { passes } from './passes.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -36,7 +36,7 @@ const TRADITION = 4;
 const usualRecruits = ({ first }) => Math.max(first * LEAVE_OR_DIE, Math.min(TRADITION, first * LEAVE_OR_DIE));
 // An earthquake closes Zengalz for 3 to 9 months in so many years.
 const QUAKE = 15 / 100;
-const DAYS = 400, REPAIR = 6000;
+const DAYS = RULE.daysInAYear, REPAIR = 6000;
 // Also an empty road makes some noise: the smallest part of the usual carts that the animals hear.
 const QUIET = 0.3;
 // The pay of a knight of Nagarast, in grams of Astrel.
