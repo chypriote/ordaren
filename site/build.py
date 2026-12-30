@@ -85,6 +85,14 @@ def city_lists():
     return folder_of, people, roads
 
 
+def province_link(region, folder):
+    """A province with a page of its own gets a link to it."""
+    page = WIKI / "places" / region / "index.md"
+    if not page.exists():
+        return html.escape(region.capitalize())
+    return f'<a href="{web(link(page, folder))}">{html.escape(region.capitalize())}</a>'
+
+
 def city_parts(f, names, text, title, folder, lists, page_of):
     """The card at the top, the two boxes and the debug box of a city page."""
     folder_of, people, roads = lists
@@ -111,7 +119,7 @@ def city_parts(f, names, text, title, folder, lists, page_of):
     provinces = sorted({fo.split("/")[0] for fo in folder_of.values()})
     boxes = ('<div class="boxes">'
              f'<div><h2>{html.escape((sub or region).replace('-', ' ').capitalize())}</h2><ul>' + "".join(f"<li>{item(n)}</li>" for n in same) + "</ul></div>"
-             "<div><h2>Provinces</h2><ul>" + "".join(f"<li>{html.escape(p.capitalize())}</li>" for p in provinces) + "</ul></div>"
+             "<div><h2>Provinces</h2><ul>" + "".join(f"<li>{province_link(p, folder)}</li>" for p in provinces) + "</ul></div>"
              "</div>")
     key = re.search(r"Key: `([^`]+)`", text)
     debug = ('<details class="debug"><summary>Debug</summary>'
