@@ -106,7 +106,7 @@ test('trade 7: a city takes the mine only while nobody trusts the coin, and it d
 });
 
 test('trade 8: two houses begin to fight sooner when few carts come', () => {
-  const fights = (arrives) => worlds(day({}, (food) => { food.arrives = arrives; }), 400, 3).flatMap(({ events }) => events).filter(({ what }) => what === 'two houses fight');
+  const fights = (arrives) => worlds(day({}, (food) => { food.arrives = arrives; }), 1000, 8).flatMap(({ events }) => events).filter(({ what }) => what === 'two houses fight');
   const [few, usual] = [fights(0.3), fights(1)];
   assert.ok(few.length > 1.5 * usual.length && usual.length > 0, `${few.length} and ${usual.length}`);
   for (const { land, other, who, with: second } of few) assert.ok(land !== other && who !== second);

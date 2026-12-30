@@ -64,8 +64,8 @@ test('protection 3: protected towns come to help when their protector is attacke
   assert.equal(wards(food, food.lands, ['Lirost', 'Selmarc'], [], chance(1)).helps.length, 0);
   // They stand on the walls, and do not walk to a fight for villages.
   const fights = (villages) => many.slice(0, 100).some((seed) => {
-    const one = day(), end = fightFor(one, one.lands, landIn(one, 'Ferrun'), landIn(one, 'Bonripos'), { town: 'Bonripos', villages, km: way('Ferrun', 'Bonripos').km, hate: 8 }, chance(seed));
-    return Boolean(end?.against.Ulonda?.sworn);
+    const one = day(), end = fightFor(one, one.lands, landIn(one, 'Bonripos'), landIn(one, 'Ferrun'), { town: 'Ferrun', villages, km: way('Bonripos', 'Ferrun').km, hate: 8 }, chance(seed));
+    return Boolean(end?.against.Tendelo?.sworn);
   });
   assert.ok(fights(false) && !fights(true));
 });

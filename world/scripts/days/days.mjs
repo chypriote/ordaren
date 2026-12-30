@@ -23,7 +23,7 @@ const CARTS = 12, FIGHTERS = 3;
 // The hours of a long day in which somebody moves.
 export const WALK = [[0, 40], [48, 84]], LAVA = [[48, 96]], ALWAYS = [[0, 96]], HIGH_WATER = [[0, 24], [48, 72]];
 // The parts of the two paved roads that lie on lava, in km.
-const PAVED = { 'Colsass|Lacaten': 336, 'Picendre|Zommar': 330 };
+const PAVED = { 'Buegiaro|Colsass': 336, 'Ameza|Zafred': 330 };
 
 const hour = (t) => t % LONG_DAY;
 const within = (t, hours) => hours.some(([from, to]) => hour(t) >= from && hour(t) < to);

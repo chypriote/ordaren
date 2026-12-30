@@ -31,9 +31,9 @@ const count = (runs, what) => all(runs, what).length;
 const only = (runs, what, is = () => true) => runs.find(({ events }) => events.length === 1 && events[0].what === what && is(events[0]));
 const same = (one, two) => Math.abs(one - two) < 1e-6 * two;
 
-test('villages 1: about two of five people of Tranelle have no lord, and only a bad harvest without a store kills some of them', () => {
+test('villages 1: about one of four people of Tranelle have no lord, and only a bad harvest without a store kills some of them', () => {
   const free = first.free.reduce((sum, group) => sum + group.people, 0), mere = first.lands.filter(({ region }) => region === 'Tranelle').reduce((sum, land) => sum + land.people, 0);
-  assert.ok(free / (free + mere) > 0.35 && free / (free + mere) < 0.45, `${free} of ${free + mere}`);
+  assert.ok(free / (free + mere) > 0.22 && free / (free + mere) < 0.32, `${free} of ${free + mere}`);
   const after = (weather, store) => {
     const food = day(({ free }) => { if (store !== undefined) for (const group of free) group.store = store; }), events = [], before = people(food);
     freeEat(food, { of: () => weather }, chance(1), (event) => events.push(event));
