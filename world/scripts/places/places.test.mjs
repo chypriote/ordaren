@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chance } from '../shared/chance.mjs';
+import { harvest } from '../food/food.mjs';
 import { decides } from '../people/seats.mjs';
 import { day as first, many } from '../shared/runs.mjs';
 import { PLACE, PLACES } from '../shared/roads.mjs';
@@ -104,6 +105,21 @@ test('places 6: a great hate destroys more often, only a town is destroyed, and 
   }
   assert.deepEqual([...tiers], ['Town']);
   assert.ok(feelings.length > 0);
+});
+
+test('places 6: a destroyed town has no believers who rule, no lie and no old peace, and the years go on', () => {
+  let food = day();
+  // The nearest town of a lord.
+  const near = (lord) => { const one = { ...day(), places: { towns: [], ruins: [] } }; oldTown(one, landIn(one, lord), chance(1), () => {}); return one.places.ruins[0]?.name; };
+  const lord = food.lands.filter(({ name, ruler }) => ruler?.id && PLACE[name]).map(({ name }) => name).find((one) => landIn(food, near(one))), name = near(lord);
+  food.faith.rules[name] = { faith: 'Molpane', since: 1, who: '1' };
+  food.faith.cults[name] = { since: 1, dead: 0 };
+  food.lies.push({ by: name, towns: ['Ferrun', 'Foscar'], since: 1 });
+  food.peaces.push({ towns: ['Ferrun', name], since: 1, wakes: 21 });
+  oldTown(food, landIn(food, lord), chance(1), () => {});
+  assert.ok(!landIn(food, name) && !food.faith.rules[name] && !food.faith.cults[name] && !food.lies.length && !food.peaces.length);
+  for (let i = 0; i < 4; i++) food = harvest(food, chance(1), []).food;
+  assert.equal(food.year, 22);
 });
 
 test('places 7: only a town on the water is destroyed by its own people, the guards die, and the town is a ruin', () => {
