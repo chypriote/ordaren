@@ -2,7 +2,7 @@
 // they do when a lord from outside takes a town of their land.
 import { band, leaderOf, meet, noSeat, seatOfClan, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, RULE } from '../shared/lists.mjs';
 import { BIRTHS, DEATHS, DIE, EATS, FOOD, LEAVE } from '../food/village.mjs';
 import { isAlive, isFalse } from '../people/people.mjs';
 import { dies, flees, follow, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
@@ -26,7 +26,7 @@ const inTowns = sum(firstDay('places').filter(({ place }) => TOWNS.includes(plac
 const FIGHTERS = sum(rows, ({ fighters }) => +fighters) / sum(rows, ({ people }) => +people);
 
 // What a clan has is counted in years: the food that one person eats in a year is 1. A store holds what is left when the next harvest comes.
-const YEAR = 400, FULL = (village.food_store_in_days - YEAR / 2 * GRAIN) / YEAR;
+const YEAR = RULE.daysInAYear, FULL = (village.food_store_in_days - YEAR / 2 * GRAIN) / YEAR;
 const first = (name, people) => ({ name, people, field: people * GRAIN, wood: people * WOOD, atFirst: people, store: FULL * people, lean: 0, tired: 0 });
 export const firstMedrenne = () => ({
   clans: rows.map(({ name, people }) => first(name, +people)),

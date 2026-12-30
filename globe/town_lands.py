@@ -18,10 +18,9 @@ from scipy.spatial import cKDTree
 import check as c, land, town_numbers as t
 
 FARM = 1
-SPARE = dict(tranelle=45, varagne=34, neresol=30)      # tons of grain that one farm village can sell
+SPARE = {r: int(t.FARMS[r]['grain_left_in_tons']) for r in ('tranelle', 'varagne', 'neresol')}      # tons of grain that one farm village can sell
 FAR, CLOSE, FEW = 300, 50, 3                            # km to a village that sells its grain, km to the own villages of a town, and how many
-OLD = ('Lumera Madrel Porzate Bomola Ovarim Piassut Benarve Campouvre Vauquet Luscet Maigel Solvano Durrive Labrig Bandur Zommar Galzot '
-       'Girest Ruvalda Mezzau Bevvig').split()          # their land is counted with their region
+OLD = [*t.group('free town'), *t.group('farm city')]    # their land is counted with their region
 GRID, WALK = .3, 30                                     # degrees of a cell, and km that a person walks in a day
 PROTECTS, ALLY, BESIDE = 7, 10, 30                      # days for each tie, and km to the water that two places share
 # The new cities around Solvano. Borsera and Basboca stand together against it.

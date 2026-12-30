@@ -16,15 +16,30 @@ import land as land_files
 
 ROOT = c.HERE.parent
 LISTS = ROOT / 'base/first-day'
+
+
+def read(name):
+    with open(LISTS / f'{name}.csv', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def group(name):
+    """the names of the places in one group of groups-of-places.csv"""
+    return tuple(r['place'] for r in read('groups-of-places') if r['group'] == name)
+
+
+RULE = {r['name']: float(r['number']) for r in read('../rules/numbers')}
+FARMS = {r['where'].lower(): r for r in read('villages-by-kind') if r['kind'] == 'Farm village'}
 PEOPLE = {0: 9000, 1: 4000}                   # a normal great city and a normal city. The size stands in "z" of a place
 TOWN = 1500
 SPREAD = {1500: .33, 4000: .26, 9000: .23}    # how far the places of one size are from the normal one
 KIND = ('farm', 'town', 'shore', 'stilt', 'mine')
-WATCH = ('Crovi', 'Mescor', 'Taglab', 'Toarte', 'Coror', 'Mufoce', 'Dendiqui', 'Casmi')      # towns of the orders
+WATCH = group('town of an order')
 ALONE = ('Barlegne', 'Fincrev', 'Grassaut', 'Porsenza', 'Vosperse')      # their pages say how many people live there, and why
-EATS = .28                                    # tons of grain that a person needs in a year
+EATS = RULE['foodInADay'] * RULE['daysInAYear'] / 1000      # tons of grain that a person needs in a year
 VILLAGE, FEWER, HECTARES = 500, .27, .5       # in a village every house farms. The larger a place is, the smaller the part that farms
-GRAIN = dict(tranelle=.74, varagne=.696, neresol=.673, medrenne=.67)     # tons from a hectare, after seed and losses
+# Tons from a hectare, after seed and losses: what a farm village eats and has left. In Medrenne a village also eats from the wood.
+GRAIN = {r: round((int(v['people']) * EATS + int(v['grain_left_in_tons'])) / int(v['fields_in_hectares']), 3) for r, v in FARMS.items()} | dict(medrenne=.67)
 NEAR, FAR = 7, 20                             # km to the fields: all people walk the first, and nobody the second
 CATCH = 15                                    # tons of food from 1 km of shore within 25 km
 TRIPS, CLOSE = .155, 60                       # carts for one person in a year. Places nearer than 60 km count as 60 km away
@@ -106,11 +121,6 @@ def land(g, names):
         field.append(100 * (l.bank[b] * reach(l.banks, b)).sum() + (l.soil[s] * ~bad[s] * reach(l.cells, s)).sum() * l.cell ** 2)
         fish.append(CATCH * sum(w * len(t.query_ball_point(x, 25)) for t, w in l.fish) * l.cell)
     return np.array(field), np.array(fish)
-
-
-def read(name):
-    with open(LISTS / f'{name}.csv', encoding='utf-8') as f:
-        return list(csv.DictReader(f))
 
 
 def write(name, rows):
