@@ -11,21 +11,21 @@ aliases: ["Varagne: great lake"]
 
 ## In this part
 
-- [Anova](anova.md): Town (proposal)
-- [Barcamat](barcamat.md): Town (proposal)
-- [Basboca](basboca.md): City (proposal)
-- [Borsera](borsera.md): City (proposal)
-- [Copas](copas.md): Town (proposal)
-- [Coteode](coteode.md): City (proposal)
-- [Maresto](maresto.md): Boat town of Solvano (proposal)
-- [Mepersa](mepersa.md): City (proposal)
-- [Semias](semias.md): City (proposal)
-- [Solvano](solvano.md): Farm city on the great lake
-- [Durrive](durrive.md): Town between two rivers
-- [Labrig](labrig.md): Farm city on the south lake
-- [Ridouce](ridouce.md): Town at the north lake
-- [Quires](quires.md): Town on the long lake
-- [Asola](asola.md): Town
-- [Bolag](bolag.md): Shore town
-- [Piangra](piangra.md): Farm city
-- [Sponsol](sponsol.md): Town
+- [Anova](../places/varagne/great-lake-south/anova.md): Town (proposal)
+- [Barcamat](../places/varagne/great-lake-north/barcamat.md): Town (proposal)
+- [Basboca](../places/varagne/great-lake-south/basboca.md): City (proposal)
+- [Borsera](../places/varagne/great-lake-north/borsera.md): City (proposal)
+- [Copas](../places/varagne/southern-steppe/copas.md): Town (proposal)
+- [Coteode](../places/varagne/great-lake-north/coteode.md): City (proposal)
+- [Maresto](../places/varagne/great-lake-north/maresto.md): Boat town of Solvano (proposal)
+- [Mepersa](../places/varagne/great-lake-north/mepersa.md): City (proposal)
+- [Semias](../places/varagne/great-lake-north/semias.md): City (proposal)
+- [Solvano](../places/varagne/great-lake-north/solvano.md): Farm city on the great lake
+- [Durrive](../places/varagne/southern-steppe/durrive.md): Town between two rivers
+- [Labrig](../places/varagne/great-lake-south/labrig.md): Farm city on the south lake
+- [Ridouce](../places/varagne/great-lake-south/ridouce.md): Town at the north lake
+- [Quires](../places/varagne/great-lake-south/quires.md): Town on the long lake
+- [Asola](../places/varagne/great-lake-south/asola.md): Town
+- [Bolag](../places/varagne/great-lake-north/bolag.md): Shore town
+- [Piangra](../places/varagne/great-lake-north/piangra.md): Farm city
+- [Sponsol](../places/varagne/fold-hills/sponsol.md): Town

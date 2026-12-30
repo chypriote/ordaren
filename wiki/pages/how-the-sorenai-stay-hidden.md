@@ -13,7 +13,7 @@ The [Sorenai](sorenai.md) hide their water, not only their houses. A slave hunte
 
 ## The distance does most of the work
 
-From [Timpoz](timpoz.md), the last place with good wells, the first settlements of the [Dry Sea](the-dry-sea.md) are about 1,400 km away. This is a walk of 47 days. One person can pull about 250 kg of water, which is enough for about 60 days. So a hunter can carry the water to get there, but not the water to come back, and nothing for prisoners. Each hunt depends on the wells of the Sorenai.
+From [Timpoz](../places/tranelle/mirova/timpoz.md), the last place with good wells, the first settlements of the [Dry Sea](the-dry-sea.md) are about 1,400 km away. This is a walk of 47 days. One person can pull about 250 kg of water, which is enough for about 60 days. So a hunter can carry the water to get there, but not the water to come back, and nothing for prisoners. Each hunt depends on the wells of the Sorenai.
 
 ## What the clans do
 

@@ -17,19 +17,19 @@ The page [Rules for coats of arms](rules-for-coats-of-arms.md) tells how to desi
 
 | When | Who | What changed |
 | --- | --- | --- |
-| 1,900 years ago | The kings of Estevarre | Lord Estevar had the rays of [Solvano](solvano.md). As king, he put a whole sand bar over them. Each city that obeyed had to add the same bar. Dark blue was the color of the kings |
-| 1,880 years ago | [Vauquet](vauquet.md) | Estevar married the heir of the old family. The city has worn half of his coat since then |
-| 1,880 years ago | [Campouvre](campouvre.md) | Estevar built the city larger for his army. It has worn half of his coat since then, too |
+| 1,900 years ago | The kings of Estevarre | Lord Estevar had the rays of [Solvano](../places/varagne/great-lake-north/solvano.md). As king, he put a whole sand bar over them. Each city that obeyed had to add the same bar. Dark blue was the color of the kings |
+| 1,880 years ago | [Vauquet](../places/varagne/west-valleys-north/vauquet.md) | Estevar married the heir of the old family. The city has worn half of his coat since then |
+| 1,880 years ago | [Campouvre](../places/varagne/west-valleys-south/campouvre.md) | Estevar built the city larger for his army. It has worn half of his coat since then, too |
 | 1,600 years ago | The cities of [Varagne](varagne-the-cities.md) | The kingdom broke, so the cities broke the bar. They kept it |
 | 170 years ago | The lords of the [coast](tranelle-the-coast.md) | After the [closed Mere](the-long-peace.md#the-closed-mere), each lord added the square of the protector |
-| About 150 years ago | [Vetroner](vetroner.md) | A younger child of [Graddon](graddon.md) took the land. The border is the sign of a younger branch |
-| 120 years ago | [Zommar](zommar.md) | After the [great shaking](living-memory.md#the-great-shaking), the people chose their council. They kept the four corners of the nobles, but changed the purple to the black of the old lava |
-| 100 to 30 years ago | [Dolaqua](tranelle-the-companies-of-mirova.md) | They left [Timpoz](timpoz.md) and turned its colors around |
-| About 60 years ago | [Coflens](coflens.md) | A wedding with [Narmay](narmay.md). The half of Narmay is a claim to the fields between the rivers |
-| About 40 years ago | [Gadolz](gadolz.md) | A wedding with the house of Orella in [Cadorle](cadorle.md) |
+| About 150 years ago | [Vetroner](../places/tranelle/lorn-valley-and-east/vetroner.md) | A younger child of [Graddon](../places/tranelle/lorn-valley-and-east/graddon.md) took the land. The border is the sign of a younger branch |
+| 120 years ago | [Zommar](../places/neresol/volcano-side/zommar.md) | After the [great shaking](living-memory.md#the-great-shaking), the people chose their council. They kept the four corners of the nobles, but changed the purple to the black of the old lava |
+| 100 to 30 years ago | [Dolaqua](tranelle-the-companies-of-mirova.md) | They left [Timpoz](../places/tranelle/mirova/timpoz.md) and turned its colors around |
+| About 60 years ago | [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md) | A wedding with [Narmay](../places/tranelle/mere-south-east/narmay.md). The half of Narmay is a claim to the fields between the rivers |
+| About 40 years ago | [Gadolz](../places/neresol/far-range-foot/gadolz.md) | A wedding with the house of Orella in [Cadorle](../places/varagne/far-range/cadorle.md) |
 | The last 30 years | [Senzasa](tranelle-the-companies-of-mirova.md) | Soldiers of Narmay and Coflens left without pay, and kept both colors |
 
-The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. The dead order Ambrast and the city [Lirost](lirost.md) both kept the dark blue and white of Lirovast. The two halves of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
+The orders have an older history. [Severast](severast.md) and [Nagarast](nagarast.md) each have half of the star of Valmorast. The dead order Ambrast and the city [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) both kept the dark blue and white of Lirovast. The two halves of [Quintavorn](quintavorn.md) are the colors of Gorvadun and Rosmadur, the two orders that joined.
 
 ## The shore of the Mere
 
@@ -37,28 +37,28 @@ The corner square has the color of the protector.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| ![Coat of arms of Selmarc](../pictures/08-all-places/selmarc.webp) [Selmarc](selmarc.md) | White [Lunomb](lunomb.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
-| ![Coat of arms of Malfan](../pictures/08-all-places/malfan.webp) [Malfan](malfan.md) | White [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
-| ![Coat of arms of Tendelo](../pictures/08-all-places/tendelo.webp) [Tendelo](tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
-| ![Coat of arms of Bostre](../pictures/08-all-places/bostre.webp) [Bostre](bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
-| ![Coat of arms of Caldrun](../pictures/08-all-places/caldrun.webp) [Caldrun](caldrun.md) | Dark blue upright cross on white, orange square | Two roads meet the water |
-| ![Coat of arms of Tagnova](../pictures/08-all-places/tagnova.webp) [Tagnova](tagnova.md) | Two crossed white axes on green, orange square | A young town of wood cutters |
+| ![Coat of arms of Selmarc](../pictures/08-all-places/selmarc.webp) [Selmarc](../places/tranelle/mere-west/selmarc.md) | White [Lunomb](lunomb.md) on dark blue, sand square | Fishing crews follow this animal to the fish |
+| ![Coat of arms of Malfan](../pictures/08-all-places/malfan.webp) [Malfan](../places/tranelle/mere-west/malfan.md) | White [Morvena](morvena.md) on brown, sand square | It comes up the channels with the tide, over the mud |
+| ![Coat of arms of Tendelo](../pictures/08-all-places/tendelo.webp) [Tendelo](../places/tranelle/mere-west/tendelo.md) | White wave on sky blue, red square | Carriers waited here for the high tide |
+| ![Coat of arms of Bostre](../pictures/08-all-places/bostre.webp) [Bostre](../places/tranelle/mere-south-east/bostre.md) | Sky blue chain on brown, sky blue square | The narrow mouth of the Vell, and the toll |
+| ![Coat of arms of Caldrun](../pictures/08-all-places/caldrun.webp) [Caldrun](../places/tranelle/mere-north-east/caldrun.md) | Dark blue upright cross on white, orange square | Two roads meet the water |
+| ![Coat of arms of Tagnova](../pictures/08-all-places/tagnova.webp) [Tagnova](../places/tranelle/mere-north-east/tagnova.md) | Two crossed white axes on green, orange square | A young town of wood cutters |
 
 ## Duchies and counties
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| ![Coat of arms of Valmor](../pictures/08-all-places/valmor.webp) [Valmor](valmor.md) | Two crossed white bands on purple | Many roads meet in the town |
-| ![Coat of arms of Vassarn](../pictures/08-all-places/vassarn.webp) [Vassarn](vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
-| ![Coat of arms of Foscar](../pictures/08-all-places/foscar.webp) [Foscar](foscar.md) | Black [Bruerba](bruerba.md) on sand | It carries fire over the dry grass of the burnt woodland |
+| ![Coat of arms of Valmor](../pictures/08-all-places/valmor.webp) [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md) | Two crossed white bands on purple | Many roads meet in the town |
+| ![Coat of arms of Vassarn](../pictures/08-all-places/vassarn.webp) [Vassarn](../places/tranelle/sarn-valley-and-west/vassarn.md) | Waves of sky blue and brown | The ford of the Sarn |
+| ![Coat of arms of Foscar](../pictures/08-all-places/foscar.webp) [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md) | Black [Bruerba](bruerba.md) on sand | It carries fire over the dry grass of the burnt woodland |
 | ![Coat of arms of Ferrun](../pictures/08-all-places/ferrun.webp) [Ferrun](ferrun.md) | Silver grey steel fist on red | The duke holds the ore |
-| ![Coat of arms of Narmay](../pictures/08-all-places/narmay.webp) [Narmay](narmay.md) | White upright band on sky blue | The Vell between its two banks |
-| ![Coat of arms of Coflens](../pictures/08-all-places/coflens.webp) [Coflens](coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |
-| ![Coat of arms of Boccalt](../pictures/08-all-places/boccalt.webp) [Boccalt](boccalt.md) | Black cave on orange | The water comes out of the ring hills |
-| ![Coat of arms of Lirost](../pictures/08-all-places/lirost.webp) [Lirost](lirost.md) | White tower on dark blue | The old fortress of Lirovast |
-| ![Coat of arms of Graddon](../pictures/08-all-places/graddon.webp) [Graddon](graddon.md) | Black and red stripes across | The steps of old lava |
-| ![Coat of arms of Vetroner](../pictures/08-all-places/vetroner.webp) [Vetroner](vetroner.md) | Three black blades of glass on red, black border | Black glass, and a younger branch of Graddon |
-| ![Coat of arms of Timpoz](../pictures/08-all-places/timpoz.webp) [Timpoz](timpoz.md) | Wine red peak on orange | The red hills behind the last wells |
+| ![Coat of arms of Narmay](../pictures/08-all-places/narmay.webp) [Narmay](../places/tranelle/mere-south-east/narmay.md) | White upright band on sky blue | The Vell between its two banks |
+| ![Coat of arms of Coflens](../pictures/08-all-places/coflens.webp) [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md) | Half: two white rivers that meet, on green. Half: the coat of Narmay | The land, and a wedding |
+| ![Coat of arms of Boccalt](../pictures/08-all-places/boccalt.webp) [Boccalt](../places/tranelle/mere-north-east/boccalt.md) | Black cave on orange | The water comes out of the ring hills |
+| ![Coat of arms of Lirost](../pictures/08-all-places/lirost.webp) [Lirost](../places/tranelle/lorn-valley-and-east/lirost.md) | White tower on dark blue | The old fortress of Lirovast |
+| ![Coat of arms of Graddon](../pictures/08-all-places/graddon.webp) [Graddon](../places/tranelle/lorn-valley-and-east/graddon.md) | Black and red stripes across | The steps of old lava |
+| ![Coat of arms of Vetroner](../pictures/08-all-places/vetroner.webp) [Vetroner](../places/tranelle/lorn-valley-and-east/vetroner.md) | Three black blades of glass on red, black border | Black glass, and a younger branch of Graddon |
+| ![Coat of arms of Timpoz](../pictures/08-all-places/timpoz.webp) [Timpoz](../places/tranelle/mirova/timpoz.md) | Wine red peak on orange | The red hills behind the last wells |
 
 ## Companies of Mirova
 
@@ -77,36 +77,36 @@ All have the broken sand bar of the kings on top.
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| ![Coat of arms of Solvano](../pictures/08-all-places/solvano.webp) [Solvano](solvano.md) | Dark blue and white rays | Many rivers run into one lake |
-| ![Coat of arms of Durrive](../pictures/08-all-places/durrive.webp) [Durrive](durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
-| ![Coat of arms of Vauquet](../pictures/08-all-places/vauquet.webp) [Vauquet](vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | Estevar married into the old family of the valley |
-| ![Coat of arms of Labrig](../pictures/08-all-places/labrig.webp) [Labrig](labrig.md) | Black lightning on sky blue | The storms of the great lake |
-| ![Coat of arms of Campouvre](../pictures/08-all-places/campouvre.webp) [Campouvre](campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
-| ![Coat of arms of Benarve](../pictures/08-all-places/benarve.webp) [Benarve](benarve.md) | White branch on green | The first good soil after the crevices |
-| ![Coat of arms of Maigel](../pictures/08-all-places/maigel.webp) [Maigel](maigel.md) | White band like a V, on green | The deep valley |
-| ![Coat of arms of Luscet](../pictures/08-all-places/luscet.webp) [Luscet](luscet.md) | Dark blue gate with a bar, on orange | The gate where the carts start on Rancasson |
+| ![Coat of arms of Solvano](../pictures/08-all-places/solvano.webp) [Solvano](../places/varagne/great-lake-north/solvano.md) | Dark blue and white rays | Many rivers run into one lake |
+| ![Coat of arms of Durrive](../pictures/08-all-places/durrive.webp) [Durrive](../places/varagne/southern-steppe/durrive.md) | Two silver grey upright bands on dark blue | Two rivers come close together |
+| ![Coat of arms of Vauquet](../pictures/08-all-places/vauquet.webp) [Vauquet](../places/varagne/west-valleys-north/vauquet.md) | Half: the rays of Solvano. Half: purple and lilac slanted stripes | Estevar married into the old family of the valley |
+| ![Coat of arms of Labrig](../pictures/08-all-places/labrig.webp) [Labrig](../places/varagne/great-lake-south/labrig.md) | Black lightning on sky blue | The storms of the great lake |
+| ![Coat of arms of Campouvre](../pictures/08-all-places/campouvre.webp) [Campouvre](../places/varagne/west-valleys-south/campouvre.md) | Half: the rays of Solvano. Half: a black sword on red | Estevar built the city larger for his army |
+| ![Coat of arms of Benarve](../pictures/08-all-places/benarve.webp) [Benarve](../places/varagne/west-valleys-north/benarve.md) | White branch on green | The first good soil after the crevices |
+| ![Coat of arms of Maigel](../pictures/08-all-places/maigel.webp) [Maigel](../places/varagne/west-valleys-north/maigel.md) | White band like a V, on green | The deep valley |
+| ![Coat of arms of Luscet](../pictures/08-all-places/luscet.webp) [Luscet](../places/varagne/west-valleys-north/luscet.md) | Dark blue gate with a bar, on orange | The gate where the carts start on Rancasson |
 
 ## Cities of Neresol
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| ![Coat of arms of Bandur](../pictures/08-all-places/bandur.webp) [Bandur](bandur.md) | Orange low giant on brown | The giant stands very low here |
-| ![Coat of arms of Galzot](../pictures/08-all-places/galzot.webp) [Galzot](galzot.md) | Sky blue [Orzina](orzina.md) on black | Grain on old black soil |
-| ![Coat of arms of Zommar](../pictures/08-all-places/zommar.webp) [Zommar](zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
-| ![Coat of arms of Girest](../pictures/08-all-places/girest.webp) [Girest](girest.md) | White volcano with a drop, on green | Dead cones that hold water |
-| ![Coat of arms of Mezzau](../pictures/08-all-places/mezzau.webp) [Mezzau](mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |
-| ![Coat of arms of Ruvalda](../pictures/08-all-places/ruvalda.webp) [Ruvalda](ruvalda.md) | White ear of grain on orange | The harvest of the river |
-| ![Coat of arms of Bevvig](../pictures/08-all-places/bevvig.webp) [Bevvig](bevvig.md) | Sky blue and white arcs | The strong springs |
+| ![Coat of arms of Bandur](../pictures/08-all-places/bandur.webp) [Bandur](../places/neresol/volcano-side/bandur.md) | Orange low giant on brown | The giant stands very low here |
+| ![Coat of arms of Galzot](../pictures/08-all-places/galzot.webp) [Galzot](../places/neresol/volcano-side/galzot.md) | Sky blue [Orzina](orzina.md) on black | Grain on old black soil |
+| ![Coat of arms of Zommar](../pictures/08-all-places/zommar.webp) [Zommar](../places/neresol/volcano-side/zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
+| ![Coat of arms of Girest](../pictures/08-all-places/girest.webp) [Girest](../places/neresol/northern-valleys/girest.md) | White volcano with a drop, on green | Dead cones that hold water |
+| ![Coat of arms of Mezzau](../pictures/08-all-places/mezzau.webp) [Mezzau](../places/neresol/middle-valleys/mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |
+| ![Coat of arms of Ruvalda](../pictures/08-all-places/ruvalda.webp) [Ruvalda](../places/neresol/southern-valleys/ruvalda.md) | White ear of grain on orange | The harvest of the river |
+| ![Coat of arms of Bevvig](../pictures/08-all-places/bevvig.webp) [Bevvig](../places/neresol/northern-valleys/bevvig.md) | Sky blue and white arcs | The strong springs |
 
 ## Families of small towns, and Fierpel
 
 | Owner | Coat | Reason |
 | --- | --- | --- |
-| ![Coat of arms of Permol](../pictures/08-all-places/permol.webp) [Permol](permol.md) | Red slanted band on silver grey | The vein of metal in the old rock |
-| ![Coat of arms of Cadorle](../pictures/08-all-places/cadorle.webp) [Cadorle](cadorle.md) | Two white mountains on black | The main pass |
-| ![Coat of arms of Bangald](../pictures/08-all-places/bangald.webp) [Bangald](bangald.md) | Black head of the [Caldorso](caldorso.md) on orange | An animal that feels heat, on warm ground |
-| ![Coat of arms of Gadolz](../pictures/08-all-places/gadolz.webp) [Gadolz](gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
-| ![Coat of arms of Fierpel](../pictures/08-all-places/fierpel.webp) [Fierpel](fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
+| ![Coat of arms of Permol](../pictures/08-all-places/permol.webp) [Permol](../places/varagne/old-shield/permol.md) | Red slanted band on silver grey | The vein of metal in the old rock |
+| ![Coat of arms of Cadorle](../pictures/08-all-places/cadorle.webp) [Cadorle](../places/varagne/far-range/cadorle.md) | Two white mountains on black | The main pass |
+| ![Coat of arms of Bangald](../pictures/08-all-places/bangald.webp) [Bangald](../places/neresol/volcano-side/bangald.md) | Black head of the [Caldorso](caldorso.md) on orange | An animal that feels heat, on warm ground |
+| ![Coat of arms of Gadolz](../pictures/08-all-places/gadolz.webp) [Gadolz](../places/neresol/far-range-foot/gadolz.md) | Half: a dark blue ring on white. Half: the coat of Cadorle | The only sweet spring in the salt, and a wedding |
+| ![Coat of arms of Fierpel](../pictures/08-all-places/fierpel.webp) [Fierpel](../places/medrenne/fierpel.md) | Brown horn on lilac | The hunters who come down to sell skins |
 
 ## New cities
 
@@ -161,7 +161,7 @@ These cities have no page yet. Their coats have no mark: the broken bar is only 
 | Piangra | Sand branch on purple | The fat plain |
 | Gudopi | Sand and red stripes across | The double ford |
 | Vallun | Silver grey upright band on green | The long valley |
-| Borsera | Dark blue and white halves | The colors of [Solvano](solvano.md) |
+| Borsera | Dark blue and white halves | The colors of [Solvano](../places/varagne/great-lake-north/solvano.md) |
 | Coteode | Dark blue ear of grain on white | Grain for Solvano, in its colors |
 | Mepersa | Sand and dark blue waves | The river in the mud |
 | Semias | Dark blue ring of thorns on sand | The sour sowing |

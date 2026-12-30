@@ -13,7 +13,7 @@ Castles, strongholds, halls, inns, gates, kilns, schools, the harbours, scale ho
 
 ## Castle of a lord
 
-A castle is of cut stone. It is about 60 × 50 m, with one gate and one plain watch tower. The grain store is the largest building. Its walls are 2 m thick, and it has no low windows. The home of the lord leans on it. The wars of the lords are about grain and villages, so the wall protects the store first and the lord second. In [Valmor](valmor.md#the-town-and-the-hollow), the wall also goes around the houses of the nobles. In some towns, [the land decides where the castle stands](buildings-and-walls-of-the-towns.md#castles-that-the-land-shaped).
+A castle is of cut stone. It is about 60 × 50 m, with one gate and one plain watch tower. The grain store is the largest building. Its walls are 2 m thick, and it has no low windows. The home of the lord leans on it. The wars of the lords are about grain and villages, so the wall protects the store first and the lord second. In [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md#the-town-and-the-hollow), the wall also goes around the houses of the nobles. In some towns, [the land decides where the castle stands](buildings-and-walls-of-the-towns.md#castles-that-the-land-shaped).
 
 | Castle | Size | Why |
 | --- | --- | --- |
@@ -65,10 +65,10 @@ Traders choose the order that they pay by what they see. So the order spends its
 
 | Town | Orders | Why there |
 | --- | --- | --- |
-| [Valmor](valmor.md) | [Severast](severast.md), [Nagarast](nagarast.md), [Quintavorn](quintavorn.md) | The roads from Trepass, Nocant and Passavent meet here. The hall of Nagarast is from better times |
-| [Foscar](foscar.md) | [Belisond](belisond.md), [Luctarond](luctarond.md), [Quintavorn](quintavorn.md), [Tessalorn](tessalorn.md) | Their four roads come to its bridge. Belisond and Luctarond want the same caravans, so their halls stand opposite each other. Quintavorn and Tessalorn have one half each of the old hall of [Lirovast](history-of-the-knight-orders.md) |
-| [Coflens](coflens.md) (proposal) | Luctarond, [Galbrond](galbrond.md) | Grain from Lacaten and letters from Picendre arrive here |
-| [Narmay](narmay.md) (proposal) | Luctarond | The road from Lacaten ends here, and the duke pays for grain |
+| [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md) | [Severast](severast.md), [Nagarast](nagarast.md), [Quintavorn](quintavorn.md) | The roads from Trepass, Nocant and Passavent meet here. The hall of Nagarast is from better times |
+| [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md) | [Belisond](belisond.md), [Luctarond](luctarond.md), [Quintavorn](quintavorn.md), [Tessalorn](tessalorn.md) | Their four roads come to its bridge. Belisond and Luctarond want the same caravans, so their halls stand opposite each other. Quintavorn and Tessalorn have one half each of the old hall of [Lirovast](history-of-the-knight-orders.md) |
+| [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md) (proposal) | Luctarond, [Galbrond](galbrond.md) | Grain from Lacaten and letters from Picendre arrive here |
+| [Narmay](../places/tranelle/mere-south-east/narmay.md) (proposal) | Luctarond | The road from Lacaten ends here, and the duke pays for grain |
 
 **The divided hall.** Lirovast broke 1,000 years ago, and neither half gave up its hall at Foscar. So a wall goes through the middle of the room and out to the steps, and the great door in the middle is closed. Each order uses a small door on its own side.
 
@@ -97,7 +97,7 @@ An inn is one long house. Below is the main room, 18 × 7 m, where people meet, 
 
 ## Gate of a street
 
-Only in [Valmor](valmor.md), at the end of each of the six main streets. Two brick towers, about 7 m high, stand left and right of the road. Only a small bridge joins them above it. Next to them are a short wall and then wet ground, because a long wall would sink in the clay.
+Only in [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md), at the end of each of the six main streets. Two brick towers, about 7 m high, stand left and right of the road. Only a small bridge joins them above it. Next to them are a short wall and then wet ground, because a long wall would sink in the clay.
 
 The gates differ: two equal towers, a high and a low one, two round ones with a wooden bridge, or the last two houses of the street with the bridge between them.
 
@@ -134,7 +134,7 @@ A harbour is a floor of planks on stilts, about 12 m above the mud, as high as t
 | Three floors | 48 m long, at 12, 8 and 4 m, with stairs | The water needs many hours to come and to go. The lower floors load before and after the high water. At low water they are the stair to the market |
 | Small landing place | 20 × 20 m, one crane | Few rafts come. The wooden road of the shore goes across the floor |
 
-[Caldrun](caldrun.md) also has stone quays along its river, and [Tendelo](tendelo.md) has a slide for the ore. They are on the page [Buildings and walls of the towns](buildings-and-walls-of-the-towns.md#work-and-water).
+[Caldrun](../places/tranelle/mere-north-east/caldrun.md) also has stone quays along its river, and [Tendelo](../places/tranelle/mere-west/tendelo.md) has a slide for the ore. They are on the page [Buildings and walls of the towns](buildings-and-walls-of-the-towns.md#work-and-water).
 
 ## House of the public scale
 
@@ -169,17 +169,17 @@ The mill is the heart of a [village of Varagne](varagne-the-villages.md). It has
 | In the stream | 10 × 8 m, wheel 5.4 m high | The river is strong enough, so the wheel stands in it |
 | Below a pond | 10 × 8 m, dam 5 m high | The river is small in the dry season. A dam keeps the water back, and it falls on the wheel from above. The mills below stop, so [other villages break the dam](quarrels-of-today.md) at night |
 | Two wheels | 18 × 9 m, two floors | Three villages bring their grain here. A crane lifts the sacks to the upper floor |
-| Broken | Only the foot and some walls | Near [Durrive](durrive.md), where the people killed the mill family. They grind by hand now |
+| Broken | Only the foot and some walls | Near [Durrive](../places/varagne/southern-steppe/durrive.md), where the people killed the mill family. They grind by hand now |
 
 ## Bridge of a city
 
-A stone bridge is 6.4 m wide, so two carts can pass. Its feet are pointed against the water, because the melt brings high water and whole trees. A city pays only for what the carts need, so it has no statues. [The roads](the-roads.md) tells which cities have one. The [bridge of Campouvre](campouvre.md) is of another kind, because a king built it.
+A stone bridge is 6.4 m wide, so two carts can pass. Its feet are pointed against the water, because the melt brings high water and whole trees. A city pays only for what the carts need, so it has no statues. [The roads](the-roads.md) tells which cities have one. The [bridge of Campouvre](../places/varagne/west-valleys-south/campouvre.md) is of another kind, because a king built it.
 
 | Bridge | Size | Why |
 | --- | --- | --- |
-| Low and long | 164 m, nine arches | For a slow and wide river, such as the Vell at [Narmay](narmay.md). The high water spreads over the land |
-| High in the middle | 132 m, five arches | For a river with boats, such as the Lorn at [Coflens](coflens.md). A boat with a sail goes below the middle arch |
-| With a toll house | 148 m, eight low arches | At [Foscar](foscar.md). The arches are too low for boats, so each boat unloads here and the duke takes a toll. The gate at the end leads into the yard of his castle |
+| Low and long | 164 m, nine arches | For a slow and wide river, such as the Vell at [Narmay](../places/tranelle/mere-south-east/narmay.md). The high water spreads over the land |
+| High in the middle | 132 m, five arches | For a river with boats, such as the Lorn at [Coflens](../places/tranelle/lorn-valley-and-east/coflens.md). A boat with a sail goes below the middle arch |
+| With a toll house | 148 m, eight low arches | At [Foscar](../places/tranelle/sarn-valley-and-west/foscar.md). The arches are too low for boats, so each boat unloads here and the duke takes a toll. The gate at the end leads into the yard of his castle |
 | Mended with wood | 140 m, six arches | For a wild river in [Neresol](neresol-the-cities.md). A flood broke one arch. The city lays beams over the gap until it can pay for stone |
 
 ## Village oven
@@ -200,13 +200,13 @@ Each [city of Neresol](neresol-the-cities.md) has one. People vote aloud, so eve
 | Council house | Size | Why |
 | --- | --- | --- |
 | Yard with steps | Yard of 30 × 30 m, steps on three sides | On flat ground. The rooms close the fourth side |
-| On a slope | Half circle of 32 m, seven steps | At [Girest](girest.md), which stands above its rivers. The slope carries the steps, so they cost little |
+| On a slope | Half circle of 32 m, seven steps | At [Girest](../places/neresol/northern-valleys/girest.md), which stands above its rivers. The slope carries the steps, so they cost little |
 | At the market | Front of 36 m, stage 1.8 m high | The evening market is full of people already. Each family that wants the mayor speaks from the stage, and the crowd shows its strength |
-| Around the water | Yard of 28 × 28 m, with a pool | At [Bevvig](bevvig.md), where the land is dry. A channel of the spring house goes through the yard. People wait in the shade of the arches on all sides |
+| Around the water | Yard of 28 × 28 m, with a pool | At [Bevvig](../places/neresol/northern-valleys/bevvig.md), where the land is dry. A channel of the spring house goes through the yard. People wait in the shade of the arches on all sides |
 
 ## Trading post
 
-There are two, [Barlegne](barlegne.md) and [Fincrev](fincrev.md). Each one has a wall around 34 long houses of short logs, with grass on the roofs. One wide place in the middle is the market, with a gate at each end. The houses are full only at the [markets of the clans](medrenne-the-clans.md). After a market, people close most of them with boards.
+There are two, [Barlegne](../places/medrenne/barlegne.md) and [Fincrev](../places/medrenne/fincrev.md). Each one has a wall around 34 long houses of short logs, with grass on the roofs. One wide place in the middle is the market, with a gate at each end. The houses are full only at the [markets of the clans](medrenne-the-clans.md). After a market, people close most of them with boards.
 
 | Trading post | Size | Why |
 | --- | --- | --- |

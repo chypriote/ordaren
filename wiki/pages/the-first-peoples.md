@@ -53,7 +53,7 @@ Most of the others went north. Nobody planned this. It took thousands of years, 
 
 *The Mere at low tide. The coast people came here at the end of their long walk.*
 
-**Still there today:** The oldest towns of the [Ondavan](ondavan.md) stand on the way that they walked: [Ovarim](ovarim.md), [Narmay](narmay.md) and [Bostre](bostre.md).
+**Still there today:** The oldest towns of the [Ondavan](ondavan.md) stand on the way that they walked: [Ovarim](../places/tranelle/mirova/ovarim.md), [Narmay](../places/tranelle/mere-south-east/narmay.md) and [Bostre](../places/tranelle/mere-south-east/bostre.md).
 
 ## The long war burns the forest
 

@@ -20,4 +20,4 @@ aliases: ["Names of the seven living beasts and the slain eighth"]
 | Tremor | [Domurdom](domurdom.md) | A drum: DOM, ur, DOM |
 | Weight (slain eighth) | [Orgomur](orgomur.md) | |
 
-Seven huge beasts live today. Orgomur was the eighth, and the only one killed: the [Cindeval](the-cindeval.md) slew it at [Valmor](valmor.md).
+Seven huge beasts live today. Orgomur was the eighth, and the only one killed: the [Cindeval](the-cindeval.md) slew it at [Valmor](../places/tranelle/sarn-valley-and-west/valmor.md).

@@ -33,7 +33,7 @@ Valmorast, the order of the [Cindeval](the-cindeval.md), broke in two 3,300 year
 
 *1,900 years ago · [Varagne](varagne-the-villages.md)*
 
-The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at the great lake, made the price of bread. Its lord Estevar used this price to make the other cities of the west obey, one after the other. He became the first king, and the kingdom took his name. He put a sand bar over his [coat of arms](coats-of-arms.md), and each city that obeyed had to add it. For 300 years, Estevarre went from [Benarve](benarve.md) at the crevices to the great lake, with a guarded road to the far range.
+The farm valleys grew faster than all other lands, and [Solvano](../places/varagne/great-lake-north/solvano.md), at the great lake, made the price of bread. Its lord Estevar used this price to make the other cities of the west obey, one after the other. He became the first king, and the kingdom took his name. He put a sand bar over his [coat of arms](coats-of-arms.md), and each city that obeyed had to add it. For 300 years, Estevarre went from [Benarve](../places/varagne/west-valleys-north/benarve.md) at the crevices to the great lake, with a guarded road to the far range.
 
 **Still there today:** The council hall of Solvano is far too large for the council. One seat in it stays empty, and nobody agrees who may sit there.
 
@@ -43,15 +43,15 @@ The farm valleys grew faster than all other lands, and [Solvano](solvano.md), at
 
 *1,900 to 1,600 years ago · [Neresol](neresol-the-villages.md)*
 
-No army could carry its food over the passes of the far range, at [Cadorle](cadorle.md) and [Murvec](murvec.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
+No army could carry its food over the passes of the far range, at [Cadorle](../places/varagne/far-range/cadorle.md) and [Murvec](murvec.md), so the lava side stayed free. The king made high taxes, and more and more traders bought their grain behind the volcanoes. The cities there did not become really rich, but they did not need the west anymore. Their first families became the nobles. And because all this grain went through [Lacaten](lacaten.md), it became the richest gate of the world.
 
 ## Estevar moves his power east
 
 *1,880 years ago · [Varagne](varagne-the-villages.md)*
 
-The first palace of Estevar was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out. About 1,880 years ago, Estevar moved there. He married the heir of [Vauquet](vauquet.md), and ruled from a new palace there, in a safe valley between the ridges. Only the treasure and the old servants stayed in Mirasol.
+The first palace of Estevar was [Mirasol](mirasol.md), across the water from Solvano. But the power of the west was at the crevices, where the stones came out. About 1,880 years ago, Estevar moved there. He married the heir of [Vauquet](../places/varagne/west-valleys-north/vauquet.md), and ruled from a new palace there, in a safe valley between the ridges. Only the treasure and the old servants stayed in Mirasol.
 
-His army stood in [Campouvre](campouvre.md), where the roads from the southern crevices meet. It was a small market town. Estevar had it built much larger, with many big halls in a row and a huge bridge, so that his armies could walk on it. After him, his heirs wanted to march on to the east, and the quarrel with the orders began.
+His army stood in [Campouvre](../places/varagne/west-valleys-south/campouvre.md), where the roads from the southern crevices meet. It was a small market town. Estevar had it built much larger, with many big halls in a row and a huge bridge, so that his armies could walk on it. After him, his heirs wanted to march on to the east, and the quarrel with the orders began.
 
 | Solvano, the start | Vauquet, the palace | Campouvre, the army |
 | --- | --- | --- |

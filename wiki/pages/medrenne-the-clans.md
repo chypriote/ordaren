@@ -17,9 +17,9 @@ aliases: ["Medrenne: the clans"]
 | Clan | Where its main village stands | Why there |
 | --- | --- | --- |
 | **Petroz** | In the cold north, 175.8° W, 45.8° N, at the edge of the woods | Two rivers from the woods join just above it, so all the logs come past |
-| **Solnar** | In the north valley of [Barlegne](barlegne.md), 168.1° W, 39.6° N, 140 km from the town | The river leaves the hills here, and logs and boats must pass |
+| **Solnar** | In the north valley of [Barlegne](../places/medrenne/barlegne.md), 168.1° W, 39.6° N, 140 km from the town | The river leaves the hills here, and logs and boats must pass |
 | **Brandig** | In the east valley of Barlegne, 163.8° W, 39.5° N, 190 km from the town | There is wood along the river. The wide field lies between this valley and the one of the Solnar |
-| **Orsar** | In the hills near [Fincrev](fincrev.md), 147.6° W, 35.3° N, 200 km from the town | Most rain in these hills runs away into the crevices, but this stream does not dry out |
+| **Orsar** | In the hills near [Fincrev](../places/medrenne/fincrev.md), 147.6° W, 35.3° N, 200 km from the town | Most rain in these hills runs away into the crevices, but this stream does not dry out |
 | **Crizev** | In the south, 165.3° W, 17.6° N, north of the great lake | The last good soil north of the lake ends here |
 | **Sevin** | In the west, 176.8° E, 31.5° N, 30 days on foot from Barlegne | Several rivers join in this valley, so it has water, wood and game. It lies between the towns of Medrenne and the old mines of [Nienfer](nienfer.md) |
 
@@ -30,8 +30,8 @@ aliases: ["Medrenne: the clans"]
 - **Equal parts.** All food of the clan is divided equally.
 - **The long house.** About 25 people share one long [house of logs](how-people-build-their-houses.md). They build it together, and share the bread in it. Some houses hold only 12 people, and a house that took in strangers can hold 45.
 - **Open to strangers.** A clan is open to new people. A stranger who works with it through one winter belongs to it.
-- **Towns that wait.** [Barlegne](barlegne.md) and [Fincrev](fincrev.md) are [trading posts with walls](special-buildings.md#trading-post). They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
-- **Fierpel.** [Fierpel](fierpel.md) is closer to a normal town, where hunters sell their skins. The clans see it as a place for the weak.
+- **Towns that wait.** [Barlegne](../places/medrenne/barlegne.md) and [Fincrev](../places/medrenne/fincrev.md) are [trading posts with walls](special-buildings.md#trading-post). They have many houses, but most are empty, because people come with their wares and leave again. Several times a year, at times that everybody knows, the clans meet there and the houses are full.
+- **Fierpel.** [Fierpel](../places/medrenne/fierpel.md) is closer to a normal town, where hunters sell their skins. The clans see it as a place for the weak.
 
 ## Shields
 
