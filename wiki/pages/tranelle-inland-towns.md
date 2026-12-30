@@ -13,3 +13,4 @@ aliases: ["Tranelle: inland towns"]
 
 - [Focol](../places/tranelle/mere-north-east/focol.md): Town at the edge of the ring hills
 - [Tettozo](../places/tranelle/lorn-valley-and-east/tettozo.md): Farm city
+- [Vorbort](../places/tranelle/lorn-valley-and-east/vorbort.md): Town before the gate
