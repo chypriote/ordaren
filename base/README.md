@@ -19,7 +19,7 @@ The store of values of Ordaren. This is the lowest layer: it takes its facts fro
 | [villages.json](land/villages.json) | A village, a camp or an inn: longitude and latitude, both times 20, and its kind |
 | [paths.json](land/paths.json) | A footpath: its first point in degrees times 100, then the step to each next point |
 | [rivers.json](land/rivers.json) | The line of a great river with a name |
-| [provinces.csv](land/provinces.csv) | The folder of each town and city in the wiki, `wiki/places/<folder>/`: its region and, where there is one, its sub-region. Grassaut has no folder and stays in `wiki/pages/`. Accepted by Nico on 2026-12-30 |
+| [provinces.csv](land/provinces.csv) | The folder of each town and city in the wiki, `wiki/places/<folder>/`: its region and, where there is one, its sub-region. Grassaut is alone in `other/`. Accepted by Nico on 2026-12-30 |
 
 `globe/land.py` reads and writes these files. The heights and the kind of ground stand in `globe/page/height.png`, and the lines of all rivers in `globe/build/rivers.json`.
 

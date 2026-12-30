@@ -45,7 +45,7 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **Where:** on the page of Campouvre.
 
 ### The school of Grassaut
-- **What it shows:** the round shaft in the cliff beside the falls of [Grassaut](grassaut.md), with five galleries of wood, lit windows in the rock, and an altar in white salt at the bottom.
+- **What it shows:** the round shaft in the cliff beside the falls of [Grassaut](../places/other/grassaut.md), with five galleries of wood, lit windows in the rock, and an altar in white salt at the bottom.
 - **Where:** on the page of Grassaut. It is a secret, so it does not go into the compendium.
 
 ### The buildings of the towns
