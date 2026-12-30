@@ -16,7 +16,7 @@ import { siege } from './siege.mjs';
 import { rate as rateAim, targets } from './target.mjs';
 import { trainingOf } from './training.mjs';
 import { war } from './war.mjs';
-import { centuries, halfway, many, once, years } from '../shared/runs.mjs';
+import { SLOW, centuries, halfway, many, once, years } from '../shared/runs.mjs';
 
 const wins = (attacker, defender) => many.filter((seed) => battle(attacker, defender, chance(seed)).winner === attacker.name).length;
 
@@ -574,7 +574,7 @@ test('war 21: hunger never opens a town on stilts', () => {
 const MOVES = ['attack', 'the others unite', 'two orders fight', 'an order takes a town', 'brigands rob villages', 'brigands attack a town', 'an order hunts brigands', 'a ruler takes a pass', 'a war between brothers', 'the lords unite', 'the realm of the knights attacks', 'people fight a beast', 'younger children take land', 'somebody comes back', 'two clans fight for a field', 'a clan robs a town', 'a whole people walks', 'the clans stand together', 'two clans fight for water', 'a clan walks to Mirova', 'all clans come out', 'hunters find a hidden place', 'a grove fights the cutters', 'a war at the edge of the forest', 'free villages fight a lord', 'a town takes the mine', 'the sea people burn the rafts', 'an order bends the knee', 'an order burns a school', 'the hunt for the druids'];
 const moves = ({ what, how, dead }) => MOVES.includes(what) || (what === 'a realm grows' && how !== 'bread') || (what === 'an order takes a road' && dead !== undefined);
 
-test('war 31: no event with an army misses its start or its goal, and each lord has one', () => {
+test('war 31: no event with an army misses its start or its goal, and each lord has one', SLOW, () => {
   // In the world with the seed 6, the younger children of a house that is not a town take land in the year 77.
   for (const event of [...centuries(), years(6, 80)].flatMap(({ events }) => events).filter(moves)) {
     assert.ok(event.armies?.length, event.what);
