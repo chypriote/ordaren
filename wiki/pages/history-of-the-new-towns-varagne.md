@@ -9,47 +9,99 @@ aliases: ["History of the new towns of Varagne"]
 
 [Chapter 5: History](../chapters/05-history.md) · [Varagne](varagne-the-villages.md)
 
-These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe.
+These founding events and their town assignments are proposals. They use the dates in [Names of new places](names-of-new-places.md) and the water and land shown on the globe. A name without a page is only a proposed timeline assignment.
 
-## 20,000 years ago: Southern river flats
+The large events are decided: the [first farmers found the dark soil](the-first-peoples.md#farmers-find-the-dark-soil) 20,000 years ago, the [wizards closed the schools](the-beasts.md#the-wizards-stop-their-magic) 3,600 years ago, and [Estevarre fell](tolls-and-kings.md#the-orders-break-estevarre) 1,600 years ago. After the fall, the [families kept their keys](tolls-and-kings.md#the-families-keep-their-keys). The local variants below are proposals; they do not replace the decided first-farmer event.
 
-Families crossed into the west and settled on southern rivers. Water and dark soil let them keep fields close to home. (proposal)
+## 20,000 years ago: Date-line river bends and dark-soil banks
 
-Anova; Atrot; Barcamat; Basboca; Batore; Caconte; Cadopia; Carina; Cateb; Caube; Coisa; Copas; Coprospe; Coraud; Cotomass; Coute; Danlu; Datruca; Dipri; Dufugi; Fangoas; Ferboca; Fesmes; Fienlun; Firoto; Giuncoca; Grava; Linodo; Mesorda; Mudop; Nodoro; Nofauce; Nogobo; Orvesp; Ouverde; Pantalar; Perase; Popove; Porama; Porca; Porgrise; Poroto; Posava; Poviti; Prafal; Pralargo; Rapove; Rentorta; Riccogra; Rivata; Rofan; Rospor; Seccato; Seprat; Soprato; Soubo; Tocataud; Tores; Toval; Traton; Veciape; Viuclem; Zoqueta.
+River bends at the far face gave dry banks on open ground and dark-soil banks near the lake (proposal). The bends continue across ±180°, so neighboring towns share the same route (proposal).
 
-## 20,000 years ago: Far river bends
+Fresauce; Vesauce; Tobraci; Piquet; Carosmi;
+Veciol; Nobas; Famne; Sozop; Cazac;
+Caudo; Orcrisa; Nernodo; Toroc; Lavanas;
+Ponteri; Melato; Troner; Mutripa; Uciusa;
+Pioppoma; Pranunzi; [Frescapi](frescapi.md); [Momela](momela.md); [Tocataud](tocataud.md);
+Cadopia; Dipri; Nodoro; Firoto; [Asola](asola.md);
+Caube
 
-These bends offered another route into the farm valleys. Families could reach water, build fields, and stay near the way they crossed. (proposal)
+## 20,000 years ago: Great lake river flats and dark soil
 
-Carosmi; Caudo; Cazac; Famne; Fresauce; Frescapi; Lavanas; Melato; Momela; Mutripa; Nernodo; Nobas; Orcrisa; Pioppoma; Piquet; Ponteri; Pranunzi; Sozop; Tobraci; Toroc; Troner; Uciusa; Veciol; Vesauce.
+The great lake, its southern rivers and old-shield shores gave dark soil, fish and landing places (proposal). Its river banks shared the first farmers’ cause with the far-face bends (proposal).
 
-## 20,000 years ago: Southwestern field rivers
+[Piangra](piangra.md); [Barcamat](barcamat.md); Seprat; Coprospe; Fesmes;
+Zoqueta; Mesorda; Seccato; [Anova](anova.md); Posava;
+Pantalar; Rapove; Grava; Poroto; [Bolag](bolag.md);
+Atrot; Fangoas; Porama; Dufugi; Rentorta;
+Perase; Danlu; Giuncoca; Datruca; Rospor;
+[Basboca](basboca.md); Ouverde; Soubo; [Borsera](borsera.md); [Mepersa](mepersa.md);
+[Semias](semias.md); Popove; Toval; [Coteode](coteode.md); Batore;
+Rofan; Nofauce; Veciape; Pralargo; Coisa;
+[Viuclem](viuclem.md)
 
-A river gave each small group water for its first crops. Settlements followed separate bends instead of spreading over dry ground. (proposal)
+## 20,000 years ago: Central rivers and old-shield lakes
 
-Arapri; Asper; Baspi; Bassare; Bober; Botancre; Capeugro; Casgemi; Cololi; Coror; Cortar; Docampo; Frezol; Gobbobue; Guper; Liscimu; Meumli; Mufoce; Neponte; Nogras; Ogeno; Orneri; Oveci; Panci; Pigras; Pocass; Pralot; Salibas; Sasdol; Saugra; Selun; Serica; Solorto; Sorme; Spigno; Toarte; Tocori; Tondalo; Totavia; Totorta; Votroto.
+Central rivers and old-shield lakes gave water, fish and small fields (proposal). Where the soil was thin, fishing joined the fields (proposal).
 
-## 20,000 years ago: Northwestern meadow streams
+[Copas](copas.md); Ferboca; Soprato; Cotomass; Linodo;
+Porca; Coraud; Coute; Prafal; Poviti;
+Caconte; Porgrise; Cateb; Rivata; Traton;
+Carina; Riccogra; Cortar; Fienlun; Mudop;
+Voupro; Tores; [Posasso](posasso.md); [Sponsol](sponsol.md); Orvesp;
+Scurot; Boliet; Guper; Banto; Nogobo;
+Praoti; [Casclem](casclem.md); Poverbi; Bosab; Gavin;
+Votroto; Boembe; Mezopa; Botancre
 
-Meadows and stream banks made a chain of small places in the northwestern valleys. Families settled where they could reach both a field and moving water. (proposal)
+## 20,000 years ago: Central and northern western valleys
 
-Banto; Bodeuta; Boembe; Boliet; Borsauv; Bosab; Burosso; Casclem; Cavido; Coademro; Cosav; Doper; Faner; Fienca; Forcascu; Gavin; Litant; Lunana; Melolu; Metor; Meurosso; Mezopa; Olivli; Oraude; Persazo; Poverbi; Pramoro; Praoti; Prasav; Rossabo; Sanovo; Scurono; Scurot; Seccaca; Selunga; Timame; Tolazan; Tontan; Unionmol; Veglava; Vifiord; Viupa; Voupro; Zoppono.
+The central and northern western valleys used meadow streams and dark soil (proposal). Their fields shared the first farmers’ cause with the southern valleys, but followed different streams (proposal).
 
-## 3,600 years ago: Western river farms
+Forcascu; Totorta; Oraude; [Erbaut](erbaut.md); Olivli;
+Sanovo; Vifiord; Meurosso; [Scurono](scurono.md); Doper;
+[Fopesco](fopesco.md); Lunana; Pramoro; [Bodeuta](bodeuta.md); [Tergrassa](tergrassa.md);
+Cosav; Tontan; Cavido; Saugra; Capeugro;
+Litant; Veglava; Viupa; Zoppono; Tolazan;
+Coademro; Rossabo; Faner; Melolu; Timame;
+Unionmol; Bassare; Selunga; Tocori; Burosso;
+Salibas; Seccaca; Fienca; Meumli; Metor;
+Borsauv; Persazo; Asper; [Vallun](vallun.md); Sorme;
+Oveci; Prasav; Panci; Casgemi
 
-These villages stood on rivers, where water could reach fields. Their later founding is proposed as settlement of the same narrow soil after the schools closed. (proposal)
+## 20,000 years ago: Southern western fold-hill rivers
 
-Aslepre; Bogrise; Camila; Canera; Corel; Corla; Lepregra; Lucerno; Oliso; Pasul; Pognu; Porlor; Porne; Ricole; Saufermo; Saugo; Torpan; Viurat.
+The southern western rivers gave dark soil between the fold hills (proposal). These fields shared the first farmers’ cause with the central valleys, but followed different streams (proposal).
 
-## 3,600 years ago: Far western river farms
+Pralot; Solorto; Ogeno; Serica; Bober;
+Frezol; Neponte; Sasdol; Pigras; [Arapri](arapri.md);
+Totavia; Selun; [Gudopi](gudopi.md); Spigno; Tondalo;
+Pocass; Baspi; Cololi; Liscimu; Gobbobue;
+Docampo; Nogras; Orneri
 
-All four towns in this group stand on rivers. Their banks gave the new households water for fields and a route to nearby villages. (proposal)
+## 20,000 years ago: Crevice-edge road towns
 
-Casgu; Nucardo; Pecorpe; Reclis.
+These towns stood beside rivers and lakes at the west edge of the crevices (proposal). Their later roads and guards are separate from the farm-valley foundings (proposal).
+
+[Mufoce](mufoce.md); Coror; [Toarte](toarte.md)
+
+## 3,600 years ago: River farms after the schools closed
+
+Far-face and southern river banks gave later households water for new fields (proposal). These farms used the river rather than a school road (proposal).
+
+**Far-face and southern farms**
+
+[Casgu](casgu.md); Pecorpe; Reclis; Nucardo; [Oliso](oliso.md);
+Aslepre; Lepregra
+
+Western old-shield lakes and fold-hill streams supplied later farms (proposal). The valleys gave fields; the rock gave water (proposal).
+
+**Western farms**
+
+[Lucerno](lucerno.md); Bogrise; [Corla](corla.md); Torpan; Saufermo;
+[Pasul](pasul.md); [Porlor](porlor.md); Porne; [Camila](camila.md); Canera;
+[Saugo](saugo.md); Pognu; Viurat; Corel; Ricole;
 
 ## 1,400 years ago: The lake crossing after the kings
 
-After Estevarre fell, boats could carry people and goods across the great lake without using held roads. The landing became a place to meet and trade between shores. (proposal)
+After Estevarre fell, Solvano’s boats could cross the great lake without the held roads (proposal). The landing kept the old family keys and served carts as well as boats (proposal).
 
-Maresto.
-
+[Maresto](maresto.md)
