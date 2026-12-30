@@ -92,7 +92,9 @@ function ransom(food, { winner, loser }, luck, tell) {
   // The coins pay the next war of the winner, and are missing in the war of the loser.
   // Who cannot pay at once, pays for years.
   const grams = ransomOf(food, { winner, loser, title: seat.title });
-  const [gain, weight] = [winner, loser].map((town) => Math.min(1, grams / Math.max(1, wealth(food, town))));
+  const [part, whole] = [winner, loser].map((town) => grams / Math.max(1, wealth(food, town)));
+  // A ransom of more than the whole wealth makes the rest longer too, but each more coin counts less.
+  const gain = Math.min(1, part), weight = whole / (1 + whole / 2);
   const [soon, later] = [Math.max(1, Math.round(4 - 10 * gain)), Math.round(2 + 8 * weight)].map((rest) => year + rest);
   if (wins) wins.tired = Math.min(wins.tired, soon);
   loses.tired = Math.max(loses.tired, later);

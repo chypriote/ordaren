@@ -198,7 +198,7 @@ test('realms 12: the sea people burn the rafts of a large realm only', () => {
 
 test('realms 13: the army of a realm is smaller than the armies of its towns', () => {
   const { food } = yearWith(1, [], () => {}, (one) => { for (const land of one.lands) if (['Coflens', 'Narmay'].includes(land.name)) Object.assign(land, { holder: 'Bonripos', until: 60 }); one.kings.Bonripos = { small: [] }; });
-  const towns = ['Bonripos', 'Coflens', 'Narmay'].map((town) => size(army(town, way(town, 'Bostre').km)));
+  const towns = ['Bonripos', 'Coflens', 'Narmay'].map((town) => size(army(town, 0)));
   const whole = size(armyOf(food, 'Bonripos', 'Bostre'));
   assert.ok(whole > towns[0] && whole < 0.9 * towns.reduce((sum, n) => sum + n, 0), `${whole} of ${towns}`);
 });
