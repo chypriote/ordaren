@@ -1,13 +1,13 @@
 ---
 kind: place
 status: proposal
-tags: [place, neresol]
+tags: [place, tranelle]
 aliases: ["Vorbort"]
 ---
 
 # Vorbort
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Neresol: smaller towns](../../../pages/neresol-smaller-towns.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: inland towns](../../../pages/tranelle-inland-towns.md)
 
 *Town before the gate*
 
@@ -15,4 +15,4 @@ Town before the gate, 48.3° E, 15.4° S. *Trade.* Traders did not want to pay t
 
 ## History
 
-The approach to Lacaten gave families a place to settle before the volcano gate. A village grew there about 20,000 years ago ([its group](../../../pages/history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). When Neresol became independent ([the event](../../../pages/tolls-and-kings.md#neresol-becomes-independent)), traders built store houses before Lacaten so they paid its toll once. The closed row of stores still marks the approach. (proposal)
+The approach to Lacaten gave families a place to settle before its gate. A village grew there about 20,000 years ago ([its group](../../../pages/history-of-the-new-towns-neresol.md#20000-years-ago-warm-southern-banks)). When Neresol became independent ([the event](../../../pages/tolls-and-kings.md#neresol-becomes-independent)), traders built store houses before Lacaten so they paid its toll once. The closed row of stores still marks the approach. (proposal)
