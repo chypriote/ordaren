@@ -110,12 +110,13 @@ const TEXT = {
   'company without pay': [(land) => `Fighters whom nobody pays hold the harbour of ${land}`, 'The town pays them, and they leave', 'The fighters go home one by one'],
   'killer without a face': [(land) => `In ${land}, somebody kills the members of one family after the other, for an old secret`, 'A judge of the town finds the killer', 'The last one of the family dies, and the killing stops'],
 };
-const NAME = (kind) => (['usurper', 'wizard', 'cult'].includes(kind) ? `the ${kind}` : kind === 'caldorso' ? 'the Caldorso' : `the ${kind}`);
+const NAME = (kind) => `the ${kind === 'caldorso' ? 'Caldorso' : kind}`;
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 export const TROUBLES_TOLD = {
-  'a trouble starts': ({ land, kind }) => `${TEXT[kind][0](land)}.`,
+  'a trouble starts': ({ land, kind }) => `${capital(TEXT[kind][0](land))}.`,
   'a trouble grows': ({ land, kind }) => `Nobody stops ${NAME(kind)} of ${land}, and it grows stronger.`,
-  'a trouble ends': ({ land, kind, how }) => `${TEXT[kind][how === 'locals' ? 1 : 2]}. ${land} is free of this trouble.`,
+  'a trouble ends': ({ land, kind, how }) => `${capital(TEXT[kind][how === 'locals' ? 1 : 2])}. ${capital(land)} is free of this trouble.`,
   'a band ends a trouble': ({ land, kind, from, fallen }) => `A band from ${from} goes against ${NAME(kind)} of ${land}, and ends it.${fallen ? ' Not all of the band come back.' : ''}`,
   'a band fails': ({ land, kind, from, people }) => `A band from ${from} goes against ${NAME(kind)} of ${land}, and fails. ${people < 2 ? 'Nearly nobody comes back.' : 'The rest of the band flee.'}`,
   'a band settles': ({ from, as }) => `The band from ${from} won twice. It stays together as ${as}.`,
