@@ -46,7 +46,7 @@ To change a rule, change its text, its script and its test together. Then `node 
 You need Node.js:
 
 ```
-node world/scripts/all-tests.mjs           all tests, in about 15 minutes on 4 processors
+node world/scripts/all-tests.mjs           all tests, in about one hour on 4 processors
 node world/scripts/all-tests.mjs war       the tests of one subject
 ```
 
