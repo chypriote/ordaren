@@ -7,7 +7,7 @@ import { has } from '../customs/customs.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from '../orders/knights.mjs';
 import { nameOfRealm } from '../orders/league.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, landIn } from '../shared/lists.mjs';
 import { age, change, fullName, isAlive } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { ARMY, PLACE, way } from '../shared/roads.mjs';
@@ -23,7 +23,7 @@ const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const people = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 const isIsland = (town) => Boolean(PLACE[town]?.k.includes('on an island'));
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 // The strongholds fight as orders, and nobody finds the way to a grove.
 const aims = towns.filter((town) => !['fort', 'knight', 'post', 'enclave'].includes(PLACE[town].t));
 
@@ -71,7 +71,7 @@ const NO_HOPE = 1.7, OPENS = 0.6;
 const FULL = 0.45, FOR_BREAD = 0.5, FAR_FOR_BREAD = 1700;
 // The chronicle tells only of the larger towns.
 const BIG = 20000;
-const BEND_TOO = 0.7;
+const BEND_TOO = 0.7, NEAR_THE_CITY = 300;
 // Rule: realms 14.
 // Who lost 3 of 10 fighters rests about twice as long as somebody who lost nobody.
 const REST = [1, 3], REST_AFTER_A_GREAT_WAR = [3, 6], MANY_DEAD = 0.3;
@@ -125,7 +125,8 @@ function goes(food, realm, luck, tell, planned) {
   // While the ruler saves for a far war, only a near town is another aim.
   const saving = !planned && realm.plan;
   if (planned) delete realm.plan;
-  const list = aims.filter((town) => !homes.includes(town) && (!planned || town === planned.town) && !(saving && plans(food, lord, town))).map((town) => {
+  const gone = new Set(food.places.ruins.map(({ name }) => name));
+  const list = aims.filter((town) => !homes.includes(town) && !gone.has(town) && (!planned || town === planned.town) && !(saving && plans(food, lord, town))).map((town) => {
     const land = landOf(food, town);
     if (land && land.region !== home.region && !realm.crown) return null;
     // The sea people take no money from a ruler of many towns, so an army can land only with a few rafts.
@@ -181,13 +182,18 @@ function goes(food, realm, luck, tell, planned) {
   // Behind the walls also stand people of the realm that holds the town, or of its protector.
   if (land && food.kings[before]) buries(food, before, lost[1]);
   else if (land) land.people -= lost[1] = Math.min(lost[1], land.people / 2);
-  realm.rest = year + Math.round(luck.near(...REST) * (1 + lost[0] / size(aim.comes) / MANY_DEAD) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1));
+  // A small town costs a large army only a few weeks, so the ruler can go on to the next one. The way counts too.
+  const effort = 2 * size(waits) / (size(waits) + size(aim.comes)), walk = 2 * aim.km / ARMY / (2 * HALF_YEAR);
+  realm.rest = Math.max(year, realm.rest) + (luck.near(...REST) * effort * (1 + lost[0] / size(aim.comes) / MANY_DEAD) + walk) * (has(food, 'armies that fight all year', lord) ? ALL_YEAR : 1);
   if (end.won) {
     const until = year + rule(aim, km(lord, aim.town), luck).years * (realm.crown ? 1.5 : 1) * (['opens', 'bread'].includes(end.how) ? 2 : 1.4);
     if (land) Object.assign(land, { holder: lord, since: year, until, obeys: Math.max(3, land.obeys - 1) });
     else realm.small.push({ town: aim.town, until });
     // The towns of a beaten ruler look at the winner, and most of them bend the knee too.
     for (const other of lands) if (other.holder === aim.town && luck.happens(BEND_TOO)) Object.assign(other, { holder: lord, until: until + Math.round(luck.near(-5, 5)) });
+      // Each town under the protection of a beaten city chooses: a near one obeys the winner, and a far one becomes free.
+      // Rule: realms 21.
+      else if (other.protector === aim.town && !other.holder && luck.happens(less(km(other.name, aim.town), NEAR_THE_CITY))) Object.assign(other, { holder: lord, since: year, until: until + Math.round(luck.near(-5, 5)) });
   }
   const leader = food.folk.all[realm.who];
   change(food.folk, leader, 'courage', end.won ? 1 : -1, end.won ? 'Won a war' : 'Lost a war');
@@ -197,6 +203,7 @@ function goes(food, realm, luck, tell, planned) {
   tell({ what: 'a realm grows', planned: Boolean(planned), armies, km: aim.km, course: course(end), uncounted: land ? 0 : lost[1], broke: end.duel?.kept === false ? end.duel.loser : undefined, land: lord, other: aim.town, who: realm.who, won: end.won, how: end.how, first: !holds.length, dead: sum(lost, Number), helped: own, broken, from: before && before !== lord ? before : null, abroad: Boolean(land && land.region !== home.region), big: (land?.people ?? 0) > BIG, towns: heldBy(food, lord), realm: realm.name });
   fought(food, lord, aim.town);
   if (end.fight) prisoners(food, caughtIn(end.fight), end.won, luck, tell);
+  return end.won;
 }
 
 // Behind the walls stand the people of the town, its protector, and the ruler who holds it.
@@ -459,7 +466,7 @@ export function kings(food, all, tell) {
     const { ambition } = folk.all[realm.who];
     if (year >= realm.rest && !home.hungry) {
       if (realm.plan && ready(food, realm.plan)) goes(food, realm, luck, tell, realm.plan);
-      else if (luck.happens(NEXT * ambition / 7)) goes(food, realm, luck, tell);
+      else for (let town = 1; realm.rest < year + 1 && luck.happens(NEXT * ambition / 7); town++) if (!goes(food, realm, town > 1 ? luck.at('town', town) : luck, tell)) break;
     }
     crown(food, realm, luck, tell);
     order(food, realm, luck, tell);

@@ -87,7 +87,10 @@ function ruined(food, town) {
 // The people of a town that is gone walk to a town with grain and open gates.
 function flees(food, town, people, luck) {
   const to = goal({ name: town.from }, food.lands, luck.at('flees', town.name));
-  landOf(food, to && to !== 'Nocant' ? to : town.from).people += people;
+  // The town that they came from can be gone too. Then they stay in the nearest one.
+  const far = ({ name }) => (PLACE[name] ? way(town.from, name).km : Infinity);
+  const there = landOf(food, to && to !== 'Nocant' ? to : town.from) ?? food.lands.reduce((best, land) => (far(land) < far(best) ? land : best));
+  there.people += people;
 }
 
 const ENOUGH = 1.05, ROTS = 0.01, KEEPS = 0.2, SMALL = 0.03, GROWS = (BIRTHS - DEATHS) / 1000;
@@ -151,6 +154,20 @@ export function claim(food, town, lord, luck, tell) {
   }
 }
 
+// Nothing is left of a town on the globe: its people walk away, and nobody rules it, protects it or keeps its word.
+function leaves(food, name, lord, luck) {
+  const land = landOf(food, name);
+  if (!land) return;
+  food.lands.splice(food.lands.indexOf(land), 1);
+  flees(food, { name, from: lord.name }, land.people, luck);
+  for (const one of food.lands) for (const what of ['holder', 'protector']) if (one[what] === name) one[what] = null;
+  food.pacts = food.pacts.filter(({ towns, against }) => !towns.includes(name) && against !== name);
+  food.folk.seats = food.folk.seats.filter((seat) => seat.land !== name);
+  delete food.kings[name];
+  for (const realm of Object.values(food.kings)) if (realm.plan && (realm.plan.town === name || name in realm.plan.need)) delete realm.plan;
+  delete food.faith.shares[name];
+}
+
 // The towns of the globe with the tier "town". A city and a great city are never destroyed.
 const OLD_TOWNS = PLACES.filter(({ k }) => k === 'Town');
 // Rule: places 6.
@@ -161,6 +178,7 @@ export function oldTown(food, lord, luck, tell) {
   if (!near) return;
   const { n, x, y } = near.town;
   food.places.ruins.push({ name: n, spot: { x, y, score: 5, water: ON_WATER, road: n, path: 0 }, year: food.year });
+  leaves(food, n, lord, luck);
   hated(food, lord, near.town);
   tell({ what: 'a ruler destroys a town', land: lord.name, who: lord.ruler.id, name: n });
 }
@@ -176,8 +194,8 @@ export function placesYear(food, events, luck, tell) {
       break;
     }
   }
-  for (const lord of food.lands) {
+  for (const lord of [...food.lands]) {
     const own = luck.at('old town', lord.name);
-    if (free(food, lord) && PLACE[lord.name] && own.happens(OLD_TOWN * wantsMore(lord.ruler) * less(lord.ruler.loyalty, LAW, 6))) oldTown(food, lord, own, tell);
+    if (free(food, lord) && PLACE[lord.name] && food.lands.includes(lord) && own.happens(OLD_TOWN * wantsMore(lord.ruler) * less(lord.ruler.loyalty, LAW, 6))) oldTown(food, lord, own, tell);
   }
 }

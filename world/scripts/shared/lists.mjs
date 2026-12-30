@@ -21,3 +21,10 @@ export const copied = (make) => { let first; return () => structuredClone(first 
 export const rules = (file) => read(`../../../base/rules/${file}.csv`);
 
 export const firstDay = (file) => read(`../../../base/first-day/${file}.csv`);
+
+// The land of a town. It remembers where each land stood in the list last time, because the scripts ask for hundreds of towns.
+const places = new Map();
+export const landIn = (lands, town) => {
+  if (lands[places.get(town)]?.name !== town) places.set(town, lands.findIndex(({ name }) => name === town));
+  return lands[places.get(town)];
+};

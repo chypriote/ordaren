@@ -23,13 +23,14 @@ const DAYS_THAT_HALVE_THE_WISH = 30;
 const A_TOWN_ON_THE_WAY = 0.5;
 
 // How strong the quarrel between two of them is on the first day, from 0 to 10. It is read once for each two of them.
-const grudges = {};
-export const grudge = (one, two) => grudges[`${one} and ${two}`] ??= readGrudge(one, two);
-function readGrudge(one, two) {
-  const names = (text, name) => text.split(/, | and /).includes(name);
-  return Math.max(0, ...quarrels.filter(({ who, against }) => (names(who, one) && names(against, two)) || (names(who, two) && names(against, one)))
-    .map((row) => +row.strength_1_to_10));
-}
+const grudges = new Map(), namesIn = (text) => text.split(/, | and /);
+const keeps = (one, two, strong) => {
+  if (!grudges.has(one)) grudges.set(one, new Map());
+  grudges.get(one).set(two, Math.max(strong, grudges.get(one).get(two) ?? 0));
+};
+for (const row of quarrels) for (const one of namesIn(row.who)) for (const two of namesIn(row.against)) { keeps(one, two, +row.strength_1_to_10); keeps(two, one, +row.strength_1_to_10); }
+export const grudge = (one, two) => grudges.get(one)?.get(two) ?? 0;
+export const grudgesOf = (one) => [...grudges.get(one)?.keys() ?? []];
 
 // Two lords with an old quarrel also meet halfway, and fight for the villages between them. No town changes its ruler then.
 // The older the quarrel, the more they want these villages.

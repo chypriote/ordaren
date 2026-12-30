@@ -1,8 +1,9 @@
 // Decides which towns swear to help each other, who comes on the day when it is necessary, who breaks the word, and when a pact ends.
+import { landIn } from '../shared/lists.mjs';
 import { arrives, part } from './army.mjs';
 import { today } from '../towns/state.mjs';
 import { samePrice } from '../trade/trade.mjs';
-import { feel, friendship, quarrel } from '../food/hunger.mjs';
+import { feel, foes, friendship, quarrel } from '../food/hunger.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfTown } from '../people/seats.mjs';
@@ -11,11 +12,15 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 // Farther away, the help comes too late. Each of these kilometers makes a pact half as likely.
 const HALF_AS_LIKELY = 1000;
 const known = {};
-const nearness = (one, two) => known[`${one} ${two}`] ??= 0.5 ** (km(one, two) / HALF_AS_LIKELY);
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
-const held = ({ lands }, lord) => lands.filter(({ holder }) => holder === lord).map(({ name }) => name);
+const nearness = (one, two) => (known[one] ??= {})[two] ??= 0.5 ** (km(one, two) / HALF_AS_LIKELY);
+const landOf = ({ lands }, town) => landIn(lands, town);
+const holds = ({ lands }) => { const all = new Map(); for (const { name, holder } of lands) if (holder) all.set(holder, [...all.get(holder) ?? [], name]); return all; };
+// Who hates whom, and who holds which towns, at one moment.
+const view = (food) => { const hated = foes(food), seen = new Map(); return { hated: (town) => seen.get(town) ?? seen.set(town, hated(town)).get(town), held: holds(food) }; };
 // A town that obeys somebody else cannot swear anything.
 const isFree = (land) => Boolean(land?.ruler?.id) && !land.holder;
+// Towns that only hold an old word, also when nobody knows their ruler yet.
+const keeps = (land) => Boolean(land?.ruler) && !land.holder;
 
 export const partners = (food, town) => food.pacts.filter(({ towns }) => towns.includes(town)).map((pact) => ({ pact, name: pact.towns.find((name) => name !== town) }));
 export const sworn = (food, one, two) => food.pacts.find(({ towns }) => towns.includes(one) && towns.includes(two));
@@ -30,9 +35,9 @@ const AGREES = 0.7;
 
 // A council swears for some years, and longer when the two need each other and are friends.
 const TERM = 5;
-export function term(food, one, two) {
+export function term(food, one, two, now) {
   if (![one, two].some((town) => council(food, landOf(food, town)))) return {};
-  const [{ strong }] = reasons(food, one, two);
+  const [{ strong }] = reasons(food, one, two, now);
   return { until: food.year + Math.round(TERM * (1 + strong + isFriend(food, one, two))) };
 }
 
@@ -44,11 +49,11 @@ export const keepsWord = (food, one, two, loyalty) => (sworn(food, one, two) ? B
 // An enemy of both counts as much as the smaller of the two quarrels. Good friends also fight against the enemy of only one of them.
 const A_TOWN = 0.1, FRIENDS = 5;
 const isFriend = (food, one, two) => (friendship(food, one, two) / FRIENDS) ** 2;
-function reasons(food, one, two) {
+function reasons(food, one, two, { hated, held } = view(food)) {
   const like = isFriend(food, one, two), all = [{ against: null, why: 'friends', strong: like }];
-  for (const { name, ruler } of food.lands) {
-    if (!ruler || name === one || name === two) continue;
-    const towns = held(food, name), hates = [one, two].map((town) => quarrel(food, town, name));
+  for (const name of new Set([...held.keys(), ...hated(one), ...hated(two)])) {
+    if (!landOf(food, name)?.ruler || name === one || name === two) continue;
+    const towns = held.get(name) ?? [], hates = [one, two].map((town) => quarrel(food, town, name));
     const fear = towns.length && A_TOWN * towns.length * Math.min(...[one, two].map((town) => Math.max(...[name, ...towns].map((other) => (other === town ? 0 : nearness(other, town))))));
     all.push({ against: name, why: 'a realm', strong: fear }, { against: name, why: 'an enemy', strong: 2 * (Math.min(...hates) / 10) ** 2 });
     // Nobody fights for a friend against another friend.
@@ -63,25 +68,28 @@ function reasons(food, one, two) {
 const SWEARS = 0.3, QUARREL = 0.5, PARTNER = 0.3, TAKES = 0.3, BECOMES_MORE = 0.5, BECAUSE_OF_A_PRICE = 0.8;
 // Rules: war 27, war 28.
 function swear(food, luck, tell) {
-  const { lands, pacts, year } = food, all = lands.filter(isFree);
+  const { lands, pacts, year } = food, all = lands.filter(isFree), now = view(food), { held } = now;
   for (const [i, one] of all.entries()) for (const two of all.slice(i + 1)) {
     // The protector of a town already comes to help it.
     if (one.ruler === two.ruler || one.protector === two.name || two.protector === one.name) continue;
-    const own = luck.at(one.name, two.name), before = sworn(food, one.name, two.name);
-    const has = [one, two].reduce((sum, { name }) => sum + partners(food, name).length, before ? -2 : 0), took = [one, two].reduce((sum, { name }) => sum + held(food, name).length, 0);
+    const like = (one.ruler.cleverness + two.ruler.cleverness) / 10 * (one.trust + two.trust) / 10, own = luck.at(one.name, two.name), first = own.next();
+    // Most towns are too far from each other. All else makes a pact less likely, and only a low price makes it more likely.
+    if (!food.trade.price.low && first >= SWEARS * nearness(one.name, two.name) * like) continue;
+    const before = sworn(food, one.name, two.name);
+    const has = [one, two].reduce((sum, { name }) => sum + partners(food, name).length, before ? -2 : 0), took = [one, two].reduce((sum, { name }) => sum + (held.get(name)?.length ?? 0), 0);
     // Two who sell in the same city meet there each year and lose the same coins, so the way between them matters less, and they swear sooner.
     const { strong: price = 0 } = samePrice(food, one.name, two.name) ?? {}, same = price / (1 + price), near = (1 + 2 * same) * nearness(one.name, two.name) ** (1 - 0.5 * same);
-    const wants = near * QUARREL ** quarrel(food, one.name, two.name) * PARTNER ** has * TAKES ** took * (one.ruler.cleverness + two.ruler.cleverness) / 10 * (one.trust + two.trust) / 10 * ([one, two].some((land) => council(food, land)) ? AGREES : 1);
+    const wants = near * QUARREL ** quarrel(food, one.name, two.name) * PARTNER ** has * TAKES ** took * like * ([one, two].some((land) => council(food, land)) ? AGREES : 1);
     // A strong reason makes it likely, but never sure. Most towns do not want it at all, so their reasons are not counted.
-    const roll = own.next() / (SWEARS * wants);
+    const roll = first / (SWEARS * wants);
     if (roll >= 1) continue;
-    const [{ against, why, strong }] = reasons(food, one.name, two.name);
+    const [{ against, why, strong }] = reasons(food, one.name, two.name, now);
     if (roll >= strong / (1 + strong)) continue;
     // The more they like each other, the sooner they also attack together. Two who lose coins to the same city do not need to be friends.
     const kind = own.happens(why === 'a price' ? BECAUSE_OF_A_PRICE : ['an enemy', 'a friend'].includes(why) ? 1 - 0.5 ** friendship(food, one.name, two.name) : 0) ? 'alliance' : 'defence';
     // Two who already swore to defend each other can want more.
     if (before && (before.kind === kind || kind === 'defence' || !own.happens(BECOMES_MORE))) continue;
-    const pact = { towns: [one.name, two.name], kind, against, why, since: year, rulers: [one.ruler.id, two.ruler.id], ...term(food, one.name, two.name) };
+    const pact = { towns: [one.name, two.name], kind, against, why, since: year, rulers: [one.ruler.id, two.ruler.id], ...term(food, one.name, two.name, now) };
     if (before) Object.assign(before, { until: undefined }, pact); else pacts.push(pact);
     feel(food, one.name, two.name, -1);
     tell({ what: 'a pact', land: one.name, other: two.name, kind, against, why, who: one.ruler.id, with: two.ruler.id });
@@ -91,22 +99,24 @@ function swear(food, luck, tell) {
 const AGAIN = 0.35, ENDS_IT = 7, FORGOTTEN = 0.006, REMEMBERS = 10;
 // Rule: war 30.
 function end(food, luck, tell) {
+  const now = view(food);
   food.pacts = food.pacts.filter((pact) => {
     const [one, two] = pact.towns.map((town) => landOf(food, town)), own = luck.at('ends', ...pact.towns);
-    if (!isFree(one) || !isFree(two)) return false;
+    if (!keeps(one) || !keeps(two)) return false;
     const over = (why, land = one, other = two) => { tell({ what: 'a pact ends', land: land.name, other: other.name, why, who: land.ruler.id, kind: pact.kind }); return false; };
     if (own.happens((quarrel(food, one.name, two.name) / ENDS_IT) ** 2)) return over('a quarrel');
-    const [{ strong }] = reasons(food, one.name, two.name);
+    const [{ strong }] = reasons(food, one.name, two.name, now);
     const councils = [one, two].filter((land) => council(food, land));
     // The word of a lord binds the lord. So each new one must swear again. The word of a council holds to the end of its years.
     for (const [i, land] of [one, two].entries()) if (!councils.includes(land) && land.ruler.id !== pact.rulers[i]) {
+      if (!pact.rulers[i]) { pact.rulers[i] = land.ruler.id; continue; }
       if (!own.happens(AGAIN + 0.06 * land.ruler.loyalty + Math.min(0.2, strong))) return over('a new ruler', land, i ? one : two);
       pact.rulers[i] = land.ruler.id;
     }
     if (councils.length) {
       if (!(food.year >= pact.until)) return true;
       for (const land of councils) if (!own.happens(AGAIN + 0.06 * land.ruler.loyalty + Math.min(0.2, strong))) return over('the term', land, land === one ? two : one);
-      Object.assign(pact, term(food, ...pact.towns));
+      Object.assign(pact, term(food, ...pact.towns, now));
       return true;
     }
     // Each quiet year makes the pact weaker, and a reason that still stands keeps it.
@@ -131,7 +141,7 @@ export function called(food, lands, [who, land], luck) {
     if (name === enemy || (side === who && (pact.kind !== 'alliance' || pact.against !== land))) continue;
     const one = lands.find((other) => other.name === name);
     // Hungry or tired people cannot come, and who swore to help both sides stays at home. Nobody calls this a broken word.
-    if (!isFree(one) || one.hungry || food.year < one.tired || sworn(food, name, enemy)) continue;
+    if (!keeps(one) || one.hungry || food.year < one.tired || sworn(food, name, enemy)) continue;
     const { loyalty, ambition } = one.ruler, own = luck.at(name);
     const betrays = own.happens(BETRAYS * less(loyalty, 3, 3) * more(ambition, 7, 6));
     if (!betrays && !own.happens(COMES + 0.06 * loyalty)) { broken.push({ name, to: side, how: 'stays' }); continue; }

@@ -97,7 +97,7 @@ function blame(food, lands, events, luck, tell) {
     const own = luck.at('blame', town);
     if (!own.happens(BLAME * less(land.trust, NO_TRUST) * (11 - land.ruler.loyalty) / 6)) continue;
     done.add(town);
-    const many = Math.round(land.people * own.near(0.002, 0.01)), leave = own.happens(DRIVEN_OUT);
+    const many = Math.ceil(land.people * own.near(0.002, 0.01)), leave = own.happens(DRIVEN_OUT);
     land.people -= many;
     if (leave) there.people += many;
     land.trust = Math.max(1, land.trust - 0.5);

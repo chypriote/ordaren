@@ -7,13 +7,15 @@ import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
 import { fullName } from '../people/people.mjs';
+import { isCity } from '../people/rulers.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const YEARS = 100, FIRST_YEAR = 1041;
 // Rule: century 3.
 const round = (n) => (n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100).toLocaleString('en');
-const list = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
-const WHERE = { Tranelle: 'around the Mere', Varagne: 'in Varagne', Neresol: 'in Neresol', 'the crevices': 'in the crevices' };
+const NAMED = 6;
+const list = (names) => (names.length < 2 ? names.join('') : names.length > 2 * NAMED ? `${names.slice(0, NAMED).join(', ')} and many other towns` : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+const WHERE = { Tranelle: 'around the Mere', Varagne: 'in Varagne', Neresol: 'in Neresol', Medrenne: 'in Medrenne', 'the crevices': 'in the crevices' };
 const most = (hungers, what) => Object.entries(Object.groupBy(hungers, (one) => one[what])).map(([name, all]) => [name, sum(all, ({ dead, leave }) => dead + leave)]).sort((one, two) => two[1] - one[1])[0]?.[0];
 const ruled = ({ ruler, land }) => (ruler ? `${ruler}, who rules ${land},` : `The council of ${land}`);
 
@@ -260,7 +262,7 @@ const PRISONERS = {
   'prisoners go to the mines': (one) => one.sold >= 100 && `After the battle, ${one.land} sells ${one.sold === 200 ? 'two hundred' : `about ${round(one.sold)}`} farmers of ${one.other} to a slave caravan${one.why ? `, because ${one.why}` : ''}. ${one.first ? `${one.other} had no time to buy them back` : `The ruler of ${one.other} did not buy them back`}, and they walk to the mines in the crevices.`,
 };
 const WHAT_THEY_DO = {
-  Tranelle: 'digs clay in the mud, where the animals of the Mere hunt', Varagne: 'repairs dams in the floods', Neresol: 'clears ash and fallen rock from the volcano roads',
+  Tranelle: 'digs clay in the mud, where the animals of the Mere hunt', Varagne: 'repairs dams in the floods', Neresol: 'clears ash and fallen rock from the volcano roads', Medrenne: 'does the hardest work of the winter',
 };
 const LIVES_AS = { outlaw: 'lives with bandits', 'a hired fighter': 'walks with caravans as a hired fighter', 'a new life': 'starts a new life far away' };
 const JUDGES = {
@@ -411,7 +413,7 @@ const WISHES = {
 export const TELLS = { ...SMALL, ...WISHES, ...LAND, ...CROWDS, ...AFTER, ...DEEDS, ...CLANS, ...VILLAGES, ...PLACES_TOLD, ...FOREST, ...TRADE, ...PRISONERS, ...JUDGES, ...ANIMALS, ...PEOPLE, ...HEART, ...ORDERS, ...MAGIC, ...KINGS, ...FAITH, ...CHANGES };
 
 // How many years pass before the chronicle tells such a thing again.
-const SELDOM = { 'two rulers become friends': 15, 'two houses promise their children': 10, 'a child of the dead': 12, 'hunger in the free villages': 20, 'free villages swear to a lord': 25, 'a lord takes free villages': 20, 'villages leave a lord': 20, 'bandits rob free villages': 30, 'a grove fights the cutters': 15, 'the cutters go to another edge': 20, 'a town goes ashore': 15, 'a hungry winter': 30, 'two clans fight for a field': 30, 'a clan robs a town': 40, 'empty tanks': 30, 'a clan shares its water': 60, 'two clans fight for water': 40, 'hunters find a hidden place': 25, 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'brigands attack a road': 12, 'an order frees a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the head monk': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10, 'a held town rises': 12, 'a small quarrel': 15, 'a helper stays': 10, 'a peace with one hard sentence': 15, 'the peace comes too late': 20, 'a lie sets two towns against each other': 15, 'a gate opens from inside': 10, 'a crowd without weapons': 8, 'the villages follow': 10, 'a dead leader': 15, 'the new rulers become hard': 15, 'somebody is blamed': 20, 'a town walks away': 10, 'strangers stay one winter': 25, 'a great building falls': 15, 'a mayor against the council': 15, 'a camp becomes a town': 10, 'a war kills the water': 15, 'a far settlement learns to fight': 30, ...Object.fromEntries(Object.keys(SMALL).map((what) => [what, 10])) };
+const SELDOM = { 'under protection': 6, 'a town leaves its protector': 10, 'a town refuses': 8, 'a new mill or ditch': 8, 'a child becomes a priest': 8, 'somebody comes back': 3, 'two rulers become friends': 15, 'two houses promise their children': 10, 'a child of the dead': 12, 'hunger in the free villages': 20, 'free villages swear to a lord': 25, 'a lord takes free villages': 20, 'villages leave a lord': 20, 'bandits rob free villages': 30, 'a grove fights the cutters': 15, 'the cutters go to another edge': 20, 'a town goes ashore': 15, 'a hungry winter': 30, 'two clans fight for a field': 30, 'a clan robs a town': 40, 'empty tanks': 30, 'a clan shares its water': 60, 'two clans fight for water': 40, 'hunters find a hidden place': 25, 'a pact': 6, 'a pact ends': 20, 'brigands rob villages': 12, 'an order takes a road': 12, 'brigands attack a road': 12, 'an order frees a road': 12, 'the tradition is broken': 40, 'foot soldiers': 25, 'false knights': 30, 'the bearers duel': 15, 'an election': 25, 'a child follows': 10, 'a famous sword': 12, 'the hunt for the druids': 25, 'the cabal finds a wizard': 25, 'the wrong books burn': 40, 'an order collects white stones': 12, 'the sea people burn the rafts': 30, 'towns leave a realm': 15, 'a sickness in a town': 40, 'a ruler names the head monk': 40, 'a ransom': 12, 'prisoners go to the mines': 20, 'hunters come to the road': 10, 'too many Pascol': 20, 'a judgement': 10, 'a held town rises': 12, 'a small quarrel': 15, 'a helper stays': 10, 'a peace with one hard sentence': 15, 'the peace comes too late': 20, 'a lie sets two towns against each other': 15, 'a gate opens from inside': 10, 'a crowd without weapons': 8, 'the villages follow': 10, 'a dead leader': 15, 'the new rulers become hard': 15, 'somebody is blamed': 20, 'a town walks away': 10, 'strangers stay one winter': 25, 'a great building falls': 15, 'a mayor against the council': 15, 'a camp becomes a town': 10, 'a war kills the water': 15, 'a far settlement learns to fight': 30, ...Object.fromEntries(Object.keys(SMALL).map((what) => [what, 10])) };
 // The families of the great cities fight for their seats as often as the lords, but the chronicle tells only a few times.
 // A ruler whom nobody buys back can return years later, so the reader must know it.
 const isSmall = ({ what, title }) => what !== 'nobody pays the ransom' && /^(Keeps|Head)/.test(title ?? '');
@@ -441,7 +443,9 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
       const line = TELLS[event.what](event);
       const years = isSmall(event) ? 15 : SELDOM[event.what];
       if (line && (!years || isNew(isSmall(event) ? 'small seats' : event.what, year, years))) lines.push(line);
-    } else if (TOLD[event.what] && (event.what !== 'raid' || (hungry.has(event.land) && event.tons >= 100 && isNew(`raid ${event.region}`, year, 20)))) lines.push(TOLD[event.what](event));
+    // There are hundreds of small towns, so the chronicle tells only one of their revolts in three years.
+    } else if (event.what === 'rising' && !isCity(event.land) && !isNew('a small rising', year, 3)) continue;
+    else if (TOLD[event.what] && (event.what !== 'raid' || (hungry.has(event.land) && event.tons >= 100 && isNew(`raid ${event.region}`, year, 20)))) lines.push(TOLD[event.what](event));
     for (const line of lines) console.log(`${(FIRST_YEAR + year - 1).toLocaleString('en')}: ${line}`);
     if (year % 20 === 0) {
       const orders = Object.values(food.orders.all).map(({ name, knights, foot }) => `${name} ${Math.round(knights)}${foot ? ` and ${round(foot)} soldiers` : ''}`);

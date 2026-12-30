@@ -11,3 +11,4 @@ One town protects another. On the first day, these are the [towns of the coast](
 - **protection 7. A weak town with a large quarrel asks a much stronger neighbor to protect it.** This happens in all lands. The more towns a protector has, the less it takes one more.
 - **protection 8. A town between a protector and its protected towns looks like a target.** It lies between two of these places. Now and then, the protector offers it protection. If the town refuses, the protector offers a pact to defend each other.
 - **protection 9. A town that refuses both is taken by force.** The protector cuts a part of its food and marches against it.
+- **protection 10. Some new towns already have a tie on the first day.** A town on the same river or shore as a city obeys it when the way is at most 7 days, and swears to defend it when the way is at most 10 days. All other new towns are free. [`globe/town_lands.py`](../../../globe/town_lands.py) makes the list.

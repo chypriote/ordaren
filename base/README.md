@@ -32,3 +32,5 @@ Do not change these numbers by hand, because the next run of the script writes t
 | [roads.csv](first-day/roads.csv) | The roads without a name | `globe/town_numbers.py` |
 | [roads.json](land/roads.json) | The carts `c` | `globe/town_numbers.py` |
 | [villages-of-the-lords.csv](first-day/villages-of-the-lords.csv) | The whole list | `globe/build/lords.mjs` |
+| [villages-of-the-towns.csv](first-day/villages-of-the-towns.csv) | The whole list | `globe/town_lands.py` |
+| [ties.csv](first-day/ties.csv) | The whole list | `globe/town_lands.py` |

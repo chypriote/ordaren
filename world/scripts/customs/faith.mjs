@@ -42,20 +42,33 @@ function grows(food, town, faith, by) {
 const strongest = (food, town) => Object.entries(food.faith.shares[town] ?? {}).sort((one, two) => two[1] - one[1])[0] ?? [null, 0];
 
 // Parents teach it to their children, so a faith needs generations. It goes with the caravans to the nearest towns.
-const MOVES = 0.005, NEAR = 1500, neighbors = {};
+const MOVES = 0.005, NEAR = 1500, NO_CARAVAN = 3 * NEAR;
+const ALL_FAITHS = [...FAITHS, NO_MAGIC, SILENCE];
+// The neighbors of all towns as two rows of numbers: the place of a neighbor in the list, and how much it counts.
+let near;
+function neighborsOf(towns) {
+  if (near?.towns.join() === towns.join()) return near.all;
+  const all = towns.map((town) => {
+    const rows = towns.map((other, i) => [i, other === town ? Infinity : km(town, other)]).filter(([, far]) => far < NO_CARAVAN);
+    return { who: Int32Array.from(rows, ([i]) => i), weights: Float64Array.from(rows, ([, far]) => less(far, NEAR, 8) / Math.max(100, far)) };
+  });
+  near = { towns, all };
+  return all;
+}
 // Rule: customs 8.
 function moves(food) {
-  const { shares } = food.faith, before = structuredClone(shares), towns = Object.keys(shares);
-  for (const town of towns) {
-    neighbors[town] ??= towns.filter((other) => other !== town).map((other) => [other, less(km(town, other), NEAR, 8) / Math.max(100, km(town, other))]);
-    const whole = sum(neighbors[town], ([, weight]) => weight);
-    if (!whole) continue;
-    for (const faith of new Set([...FAITHS, NO_MAGIC, SILENCE])) {
-      const around = sum(neighbors[town], ([other, weight]) => weight * (before[other][faith] ?? 0)) / whole;
-      const own = before[town][faith] ?? 0;
-      if (around || own) grows(food, town, faith, MOVES * (around - own));
-    }
-  }
+  const { shares } = food.faith, towns = Object.keys(shares), neighbors = neighborsOf(towns);
+  const before = ALL_FAITHS.map((faith) => Float64Array.from(towns, (town) => shares[town][faith] ?? 0));
+  towns.forEach((town, i) => {
+    const { who, weights } = neighbors[i], whole = weights.reduce((all, one) => all + one, 0);
+    if (!whole) return;
+    ALL_FAITHS.forEach((faith, f) => {
+      const old = before[f];
+      let around = 0;
+      for (let n = 0; n < who.length; n++) around += weights[n] * old[who[n]];
+      if (around || old[i]) grows(food, town, faith, MOVES * (around / whole - old[i]));
+    });
+  });
 }
 
 const rests = ({ faith, year }, what, years) => { if (year < (faith.rest[what] ?? 0)) return true; faith.rest[what] = year + years; return false; };

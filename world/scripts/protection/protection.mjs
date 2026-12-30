@@ -4,15 +4,15 @@
 import { army, arrives, part, size } from '../war/army.mjs';
 import { targets } from '../war/target.mjs';
 import { sworn, term } from '../war/pacts.mjs';
-import { feel, fightFor, friendship, quarrel } from '../food/hunger.mjs';
+import { feel, fightFor, foes, friendship, quarrel } from '../food/hunger.mjs';
 import { today } from '../towns/state.mjs';
 import { coinsOf } from '../war/prisoners.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { straight, way } from '../shared/roads.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const landOf = (lands, town) => lands.find(({ name }) => name === town);
+const landOf = landIn;
 const isFree = (land) => Boolean(land?.ruler?.id) && !land.holder;
 const ready = (food, land) => isFree(land) && !land.hungry && food.year >= land.tired;
 const wardsOf = (lands, town) => lands.filter(({ protector }) => protector === town);
@@ -20,8 +20,14 @@ const wardsOf = (lands, town) => lands.filter(({ protector }) => protector === t
 const isTown = (land) => Boolean(land.ruler);
 
 // The fighters of a town and of the towns that obey it. Fewer people send fewer fighters, and hungry people fight badly.
-export const power = (lands, name) => lands.filter((land) => land.name === name || land.holder === name)
-  .reduce((sum, land) => sum + size(army(land.name, 0)) * land.people / land.atFirst * (land.hungry ? 0.5 : 1), 0);
+const fighters = (land) => size(army(land.name, 0)) * land.people / land.atFirst * (land.hungry ? 0.5 : 1);
+export const power = (lands, name) => lands.reduce((sum, land) => sum + (land.name === name || land.holder === name ? fighters(land) : 0), 0);
+// The same for all towns at one time.
+function powers(lands) {
+  const all = {};
+  for (const land of lands.filter(isTown)) for (const name of [land.name, land.holder]) if (name) all[name] = (all[name] ?? 0) + fighters(land);
+  return all;
+}
 
 // A town that another one took has no protector anymore, and a protector that another one took cannot protect.
 // Rule: protection 1.
@@ -96,19 +102,22 @@ function leaves(food, lands, town, luck, tell) {
   return attack && { ...attack, back: true };
 }
 
-const ASKS = 0.08, DANGER = 4, NEAR = 1000;
+const ASKS = 0.08, DANGER = 4, NEAR = 1000, NOBODY_ASKS = 4 * NEAR;
 // A weak town with a large quarrel asks a much stronger neighbor. A protector with many towns seldom takes one more.
 // Rule: protection 7.
 function asks(food, lands, luck, tell) {
+  const hated = foes(food), strong = powers(lands), many = {};
+  for (const { protector } of lands) if (protector) many[protector] = (many[protector] ?? 0) + 1;
   for (const town of lands.filter(isTown)) {
-    if (town.holder || town.protector || wardsOf(lands, town.name).length) continue;
-    const danger = more(Math.max(0, ...lands.filter((one) => one !== town && isFree(one)).map((one) => quarrel(food, town.name, one.name))), DANGER);
+    if (town.holder || town.protector || many[town.name]) continue;
+    const danger = more(Math.max(0, ...hated(town.name).filter((name) => isFree(landOf(lands, name))).map((name) => quarrel(food, town.name, name))), DANGER);
     if (!danger) continue;
-    const mine = power(lands, town.name), own = luck.at('asks', town.name);
-    const lord = lands.filter((one) => one !== town && isFree(one) && !one.protector).find((one) => own.at(one.name).happens(ASKS * danger
-      * less(km(town.name, one.name), NEAR) * more(power(lands, one.name) / mine, 2) * less(quarrel(food, town.name, one.name), 3) * 0.3 ** wardsOf(lands, one.name).length));
+    const mine = strong[town.name], own = luck.at('asks', town.name);
+    const lord = lands.filter((one) => one !== town && isFree(one) && !one.protector && km(town.name, one.name) < NOBODY_ASKS).find((one) => own.at(one.name).happens(ASKS * danger
+      * less(km(town.name, one.name), NEAR) * more(strong[one.name] / mine, 2) * less(quarrel(food, town.name, one.name), 3) * 0.3 ** (many[one.name] ?? 0)));
     if (!lord) continue;
     town.protector = lord.name;
+    many[lord.name] = (many[lord.name] ?? 0) + 1;
     feel(food, town.name, lord.name, -1);
     tell({ what: 'under protection', land: town.name, other: lord.name, how: 'asks', who: town.ruler.id });
   }
@@ -116,19 +125,25 @@ function asks(food, lands, luck, tell) {
 
 // A town lies between two places when the way over it is not much longer than the straight way.
 const DETOUR = 0.2;
-const between = (town, one, two) => less((straight(one, town) + straight(town, two)) / straight(one, two) - 1, DETOUR, 6);
+const known = new Map();
+function between(town, one, two) {
+  const all = known.get(`${one} ${two}`) ?? known.set(`${one} ${two}`, {}).get(`${one} ${two}`);
+  return all[town] ??= less((straight(one, town) + straight(town, two)) / straight(one, two) - 1, DETOUR, 6);
+}
 
 const WANTS = 0.03, TAKES_IT = 0.8, SWEARS = 0.6, CUT = 0.2;
 // A town between a protector and its protected towns looks like a target. The protector offers protection, then a pact, and then it uses force.
 // Rules: protection 8, protection 9.
 function onTheWay(food, lands, luck, tell) {
-  const attacks = [];
+  const attacks = [], many = new Set(lands.map(({ protector }) => protector));
+  const open = lands.filter((town) => isTown(town) && !town.holder && !town.protector && !many.has(town.name));
   for (const lord of lands.filter((one) => ready(food, one))) {
     const own = [lord.name, ...wardsOf(lands, lord.name).map(({ name }) => name)];
-    for (const town of lands.filter(isTown)) {
-      if (own.length < 2 || own.includes(town.name) || town.holder || town.protector || wardsOf(lands, town.name).length || sworn(food, lord.name, town.name) || !ready(food, lord)) continue;
+    if (own.length < 2) continue;
+    for (const town of open) {
       // The pair of places of the protector that the town lies most between.
       const [strong, ward] = own.flatMap((one, i) => own.slice(i + 1).map((two) => [between(town.name, one, two), two])).reduce((best, pair) => (pair[0] > best[0] ? pair : best));
+      if (!strong || own.includes(town.name) || town.holder || town.protector || wardsOf(lands, town.name).length || sworn(food, lord.name, town.name) || !ready(food, lord)) continue;
       const roll = luck.at('between', lord.name, town.name);
       if (!roll.happens(WANTS * strong * lord.ruler.ambition / 5)) continue;
       const likes = less(quarrel(food, town.name, lord.name), 3, 3);

@@ -13,7 +13,7 @@ const holds = ({ lands }, town) => lands.filter(({ holder }) => holder === town)
 
 // The part of the towns next to one with the new way that take it in a year.
 // Rule: customs 3.
-const SPEED = { law: 0.045, weapon: 0.028, custom: 0.014 };
+const SPEED = { law: 0.045, weapon: 0.028, custom: 0.013 };
 // "starts" gives the towns where the old way failed since last year, and "takes" says who can copy it. "among" gives others than towns.
 const failed = ({ news }, what, also = () => true) => news.filter((one) => one.what === what && also(one)).map(({ land }) => land);
 // An order with coins for a year and more.
@@ -95,9 +95,10 @@ function spreads(food, luck, tell) {
   for (const [what, custom] of Object.entries(CUSTOMS)) {
     const own = (custom.among?.(food) ?? lands).filter(({ region, ruler }) => ruler?.id && (!custom.region || region === custom.region));
     const towns = customs.has[what] ?? {};
-    const at = (town) => own.find(({ name }) => name === town)?.place ?? town;
-    // An order can end, and then nobody copies it anymore.
-    if (custom.among) for (const name of Object.keys(towns)) if (!own.some((one) => one.name === name)) delete towns[name];
+    const places = new Map(own.map(({ name, place }) => [name, place])), at = (town) => places.get(town) ?? town;
+    const ownNames = new Set(places.keys());
+    // An order can end and a town can be destroyed, and then nobody copies it anymore.
+    for (const name of Object.keys(towns)) if (custom.among ? !ownNames.has(name) : !lands.some((land) => land.name === name)) delete towns[name];
     const can = (land) => !towns[land.name] && (custom.takes?.(food, land, luck) ?? true);
     const old = Object.keys(towns);
     const comes = (land) => { towns[land.name] = year; customs.has[what] = towns; custom.comes?.(food, land); };
@@ -114,8 +115,9 @@ function spreads(food, luck, tell) {
     }
     for (const land of own) {
       if (!can(land)) continue;
-      const near = old.toSorted((one, two) => km(at(one), at(land.name)) - km(at(two), at(land.name)))[0];
-      const speed = SPEED[custom.kind] / (1 + km(at(near), at(land.name)) / 1500) * (has(food, 'people learn to read', near) && has(food, 'people learn to read', land.name) ? READS : 1) * (land.hungry || wars.includes(land.name) ? BUSY : 1);
+      let near, far = Infinity;
+      for (const town of old) { const now = km(at(town), at(land.name)); if (near === undefined || now < far) [near, far] = [town, now]; }
+      const speed = SPEED[custom.kind] / (1 + far / 1500) * (has(food, 'people learn to read', near) && has(food, 'people learn to read', land.name) ? READS : 1) * (land.hungry || wars.includes(land.name) ? BUSY : 1);
       if (luck.happens(speed)) comes(land);
     }
     for (const town of old) {

@@ -3,6 +3,7 @@ import { arrives, part, pullers } from './army.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { fightFor, friendship, quarrel } from '../food/hunger.mjs';
 import { keepsWord } from './pacts.mjs';
+import { landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
@@ -10,8 +11,11 @@ import { way } from '../shared/roads.mjs';
 const HELPS = 2000, NEAR = 1500;
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 // Who can send an army at all. The protector of a town already stands behind its walls, and does not take it.
-const free = (food, lands, fighting) => lands.filter((one) => one.ruler?.id && !one.hungry && !one.holder && food.year >= one.tired
-  && !fighting.some((name) => name === one.name || lands.find((land) => land.name === name)?.protector === one.name || lands.find((land) => land.name === name)?.ruler === one.ruler));
+const free = (food, lands, fighting) => {
+  const fights = new Set(fighting), sides = fighting.map((name) => landIn(lands, name)).filter(Boolean);
+  const theirs = new Set(sides.map(({ protector }) => protector)), rulers = new Set(sides.map(({ ruler }) => ruler));
+  return lands.filter((one) => one.ruler?.id && !one.hungry && !one.holder && food.year >= one.tired && !fights.has(one.name) && !theirs.has(one.name) && !rulers.has(one.ruler));
+};
 
 // An old quarrel with one of the two brings help to the other one, and so does a friendship. A brave ruler goes against an enemy, and a loyal one goes for a friend.
 const HATES = 4, LIKES = 1.5, CLEARLY = 2, AGAINST_AN_ENEMY = 0.036, FOR_A_FRIEND = 0.055, SENDS = 0.6;
@@ -55,9 +59,9 @@ const wish = (food, { name, ruler }, town) => {
 export function takesEmpty(food, lands, event, luck) {
   const list = away(event);
   if (!list.length) return null;
-  const fighting = [event.who, event.land, event.other, ...(event.lords ?? [])].filter((name) => lands.some((land) => land.name === name));
+  const fighting = [event.who, event.land, event.other, ...(event.lords ?? [])].filter((name) => landIn(lands, name));
   for (const name of list) {
-    const land = lands.find((one) => one.name === name);
+    const land = landIn(lands, name);
     if (!land?.ruler) continue;
     const near = free(food, lands, fighting).filter((one) => one.region === land.region && one.name !== land.holder);
     const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * keepsWord(food, one.name, name, one.ruler.loyalty) * less(km(one.name, name), NEAR) * wish(food, one, name)));

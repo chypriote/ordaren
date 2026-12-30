@@ -22,7 +22,7 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 - **realms 11. A town that was taken against its will** is always harder to hold, and so is a town that a neighbor wants. It is not always lost. The distance, the size of its guard, its loyalty and its neighbors decide.
 - **realms 12. The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They burn the rafts and the grain of a realm, more often when it is large.
 - **realms 13. Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
-- **realms 14. A realm rests** after a war, longer when it has lost more fighters: about 2 years after few dead, and 3 to 6 years after it lost 3 of 10. After each war against the others, it also rests for 3 to 6 years.
+- **realms 14. A realm rests** after a war, longer when it has lost more fighters: about 2 years after few dead, and 3 to 6 years after it lost 3 of 10. A town that is small for the army costs only weeks. So a strong ruler can take several near towns in one year. After each war against the others, it also rests for 3 to 6 years.
 
 ## A coalition
 
@@ -30,3 +30,4 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 - **realms 16. A coalition defends first.** It frees the towns and goes home, and the ruler keeps the capital. If the ruler tries again some years later, the lords come together again. They are fewer, because their will is lower. This time they go to the capital to kill the ruler, while the army of the ruler is away. The others wait and see what an heir does, and the count starts again.
 - **realms 17. A pact makes a coalition stronger, and an offer breaks it.** A lord who swore to help one of the others comes more willingly. A lord who swore to help the ruler stays at home, unless this lord has little loyalty. A clever ruler offers a town to the strongest one. This is more likely with each lord who comes, and with each town that the ruler can give. A lord with little loyalty takes it and goes home, and the others do not forget it. When too few are left, they go home too.
 - **realms 18. A held town rises when the guard leaves.** When the ruler marches, most guards of the other towns march too. A town that obeys little, or that a neighbor wants, rises then. Far from the ruler it becomes free. Near the ruler the army comes back, and people die.
+- **realms 21. When a city falls, each town under its protection chooses.** A near one most often obeys the winner, and a far one becomes free.
