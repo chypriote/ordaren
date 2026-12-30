@@ -55,6 +55,8 @@ node world/scripts/all-tests.mjs --long    the slow tests too
 
 **Slow tests.** A test that takes more than a minute has the option `SLOW` (from `shared/runs.mjs`). It is skipped unless you add `--long`, or set `ORDAREN_LONG=1` for `node --test`. Run `--long` after a large change to the rules, or when Nico asks.
 
+**Times of the tests.** [`scripts/test-times.csv`](scripts/test-times.csv) holds the seconds of each test, measured on 4 processors while 4 test files run. Read it in place of a new run. `all-tests.mjs` adds a row for each new or changed test file: commit it with your change. A row whose `hash` is not the start of `git hash-object <file>` is old. A change to a script can change a time too. The work at the top of a test file is in no row.
+
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
 - `world/scripts/`, `names/` or `base/`

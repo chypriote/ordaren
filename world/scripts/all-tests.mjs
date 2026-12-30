@@ -35,7 +35,9 @@ try {
   const done = join(scratch, 'done');
   writeFileSync(done, '');
   const pattern = subject ? `world/scripts/${subject}/**/*.test.mjs` : 'world/scripts/**/*.test.mjs';
-  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, '--test', `--test-concurrency=${availableParallelism()}`, pattern], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done, ...(long && { ORDAREN_LONG: '1' }) } });
+  // The second reporter writes the times of the tests. With it, the usual reporter must be named too.
+  const reporters = [process.stdout.isTTY ? 'spec' : 'tap', 'stdout', new URL('shared/times.mjs', import.meta.url).href, done + '-times'].flatMap((value, i) => [i % 2 ? '--test-reporter-destination' : '--test-reporter', value]);
+  const tests = spawn(execPath, ['--import', new URL('shared/progress.mjs', import.meta.url).href, ...reporters, '--test', `--test-concurrency=${availableParallelism()}`, pattern], { cwd: new URL('../..', import.meta.url), stdio: 'inherit', env: { ...env, ORDAREN_CENTURIES: folder, ORDAREN_DONE: done, ...(long && { ORDAREN_LONG: '1' }) } });
   let shown = 0;
   const show = () => { const { size } = statSync(done); if (size > shown) bar((shown = size), Math.max(total, size), 'tests'); }; // a test in a loop counts once in total
   const timer = setInterval(show, 10_000);
