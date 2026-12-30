@@ -48,3 +48,19 @@ A huge beast does not fight like a monster. It goes for magic, and what it alway
 | [Domurdom](domurdom.md) | It still beats. The ground around it shakes in the same rhythm, so no house can stand there |
 | [Amuruma](amuruma.md) | You always see it far away, so people walk into it |
 | [Eolur](eolur.md) | It keeps moving on the ground |
+
+## Beasts as disasters (proposal)
+
+This is an idea for a later feature. Nothing here is decided. Where it differs from the text above, the text above is the fact.
+
+The seven huge beasts are too large to be enemies in a fight. People meet them as they meet a disaster of the land: they see the signs, flee, or draw the beast away. New, smaller beasts are what people fight. They live next to the seven and can use some of the same ideas.
+
+For the seven:
+
+- Each beast gives its own sign before a strong blow.
+- No parry or surge stops the body of a beast. Some small parts can be blocked, for example the glass spikes of [Issurit](issurit.md) or the small limbs of [Eolur](eolur.md).
+- A surge works only on the beast, not on the ground or the air around it.
+- While [Ur](ur.md) is strong, blades and surges both fail. Only much sound helps.
+- A beast that fights goes on until it has eaten.
+- Knights with living swords can lead a beast away and hold it for a time. Some of them are eaten.
+- Issurit breaks through the roof above a stack of stones. People get close in the shade or at night, because without sun there are no beams. In the dark, nobody sees the glass.
