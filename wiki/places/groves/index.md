@@ -1,6 +1,6 @@
 ---
 kind: province
-status: proposal
+status: decided
 tags: [province, groves]
 aliases: ["Groves of the Olmiri"]
 ---
@@ -9,7 +9,7 @@ aliases: ["Groves of the Olmiri"]
 
 [Chapter 8: All places](../../chapters/08-all-places.md)
 
-(open) What the land of this province is, and why its towns are together. Nico to say.
+Wet forest where rain falls almost all the time and giant trees keep the ground dark. Each grove stands around a sacred tree.
 
 ## Towns
 

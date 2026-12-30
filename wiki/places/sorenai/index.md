@@ -1,6 +1,6 @@
 ---
 kind: province
-status: proposal
+status: decided
 tags: [province, sorenai]
 aliases: ["Sorenai"]
 ---
@@ -9,7 +9,7 @@ aliases: ["Sorenai"]
 
 [Chapter 8: All places](../../chapters/08-all-places.md)
 
-(open) What the land of this province is, and why its towns are together. Nico to say.
+The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea.
 
 ## Towns
 
