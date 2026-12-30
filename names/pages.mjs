@@ -8,7 +8,7 @@ const WIKI = fileURLToPath(new URL('../wiki/', import.meta.url));
 // Every page of the two folders, as a path from wiki/: pages/x.md or places/varagne/west-valleys/x.md.
 export function pagePaths() {
   return ['pages', 'places'].flatMap((folder) => (existsSync(WIKI + folder)
-    ? readdirSync(WIKI + folder, { recursive: true }).filter((file) => file.endsWith('.md')).map((file) => `${folder}/${file}`)
+    ? readdirSync(WIKI + folder, { recursive: true }).filter((file) => file.endsWith('.md') && !file.endsWith('index.md')).map((file) => `${folder}/${file}`)
     : []));
 }
 
