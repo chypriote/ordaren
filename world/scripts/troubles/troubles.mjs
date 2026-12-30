@@ -43,7 +43,7 @@ function harms(land, kind, { size }) {
 }
 
 const LARGE = 3, NEARLY_ALONE = 5;
-const BAND_COMES = 0.25, KNOWN_AFTER = 2, ANSWERS = 3, FAR_FOR_A_BAND = 2500, EVEN = 2.5, KEEPS_TOGETHER = 20;
+const BAND_COMES = 0.12, KNOWN_AFTER = 2, ANSWERS = 3, FAR_FOR_A_BAND = 1500, EVEN = 2.5, KEEPS_TOGETHER = 20;
 
 // The crevices are no one place, so the way goes to Nocant in them.
 const onRoad = (name) => (name === 'the crevices' ? 'Nocant' : name);
