@@ -111,6 +111,7 @@ Each script decides one thing.
 | `orders/knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
 | `orders/secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `magic/magic.mjs` | What happens with wizards, schools of magic, old books and rooms, famous swords, and the first new great sword |
+| `magic/tree.mjs` | What the other orders do after one of them cut a sacred tree |
 | `magic/beasts.mjs` | When a huge beast walks, what it destroys, who fights it, and when Domurdom goes to a different volcano |
 | `customs/faith.mjs` | How many people of a town believe what, what monks and believers do, and when a dark cult or a new faith begins |
 | `customs/sickness.mjs` | When a sickness comes, how it goes from town to town, and how life is after it |
@@ -121,6 +122,7 @@ Each script decides one thing.
 | `places/places.mjs` | Where people who walk found a new town, what it eats, which lord takes or destroys it, and what becomes of a ruin |
 | `towns/streets.mjs` | What lies on the ground in a town: earth, stone, planks or lava stones |
 | `days/days.mjs` | The day and the hour of each event of a half year, each journey on the roads and each walk of a huge beast. It changes nothing |
+| `century/story.mjs` | Which chains of events are a great story, how the pressure for the next one rises, and what a great story leaves behind |
 | `century/scars.mjs` | Which old wrongs a town remembers, and when a ruler uses one of them against the town that did it |
 | `century/century.mjs` | Nothing new: it lets the scripts run together for a hundred years, and tells what happens |
 | `shared/chance.mjs` | All chance, from the seed of the world. Each subject, year and town has its own rolls: `luck.at('weather', 40, 'Tranelle')`. The same seed always gives the same history |

@@ -9,6 +9,8 @@ import { dies, WEAK_YEARS } from '../people/seats.mjs';
 import { bearersOf, leaderOf, marchOf, seatOfOrder } from '../orders/splits.mjs';
 import { learn } from '../war/training.mjs';
 import { famous } from '../orders/state.mjs';
+import { push } from '../century/story.mjs';
+import { treeYear } from './tree.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const all = ({ folk }, is) => Object.values(folk.all).filter((one) => isAlive(one) && one.is === is);
@@ -52,7 +54,7 @@ function wizards(food, luck, tell) {
       else dies(folk, one, 'murder');
       continue;
     }
-    if (!magic.school && !magic.open && food.year > magic.noSchool && luck.happens(OPENS * (one.ambition + one.courage) * (11 - one.loyalty) / 10)) openSchool(food, one, tell);
+    if (!magic.school && !magic.open && food.year > magic.noSchool && luck.happens(OPENS * push(food, 'the school') * (one.ambition + one.courage) * (11 - one.loyalty) / 10)) openSchool(food, one, tell);
   }
 }
 
@@ -109,7 +111,7 @@ const COMES_BACK = 0.07;
 function students(food, luck, tell) {
   const { folk, magic, orders, year } = food;
   for (const one of all(food, 'wizard')) {
-    if (!one.hates || year - one.since < 8 || !luck.happens(COMES_BACK)) continue;
+    if (!one.hates || year - one.since < 8 || !luck.happens(COMES_BACK * push(food, 'the school'))) continue;
     const order = orders.all[one.hates], leader = order && leaderOf(food, order.name);
     const about = { what: 'a student comes back', who: one.id, land: one.hates, from: one.school, years: year - one.since };
     delete one.hates;
@@ -299,7 +301,7 @@ function newSword(food, luck, tell) {
     tell({ what: 'the oldest tree dies', land: 'Umbraprim' });
   }
   if (!magic.wood) {
-    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(id === LIORAME ? HER_LOVE : TALKS * 3.2 * less(loyalty, 5, 3)));
+    const one = year > 5 && all(food, 'apprentice').find(({ id, loyalty }) => luck.happens(push(food, 'the tree') * (id === LIORAME ? HER_LOVE : TALKS * 3.2 * less(loyalty, 5, 3))));
     if (!one) return;
     const order = luck.pick(richest(food), ({ coins, white }) => (10000 + coins) * more(white, 100, 8));
     if (!order || !luck.happens(more(order.white, 100, 8))) return;
@@ -310,7 +312,7 @@ function newSword(food, luck, tell) {
   const order = orders.all[wood.order], leader = order && leaderOf(food, order.name);
   if (wood.done) return hunt(food, luck, tell);
   if (!order) return void (magic.wood = null);
-  if (!isAlive(leader) || order.white < 1 || !luck.happens(GOES)) return;
+  if (!isAlive(leader) || order.white < 1 || !luck.happens(GOES * push(food, 'the tree'))) return;
   // A tree that dies of old age needs no axe. But the leader must know how to ask.
   const asks = magic.oldTree && luck.happens(0.05 * (leader.loyalty + leader.cleverness) - 0.1);
   const grove = asks ? 'Umbraprim' : luck.pick(folk.seats.filter((seat) => seat.grove && seat.land !== 'Umbraprim')).land;
@@ -325,10 +327,11 @@ function newSword(food, luck, tell) {
     for (const land of food.lands) if (land.region === 'Tranelle') land.obeys = Math.max(1, land.obeys - 0.3);
     // The script about the forest closes it in the same year.
     food.forest.cut = grove;
+    wood.cut = { order: order.name, by: leader.id, grove, since: year, sword: one ? one.id : null, answer: null };
   }
   tell({ what: 'a new great sword', land: order.name, other: grove, who: one ? one.id : leader.id, holds: leader.id, asks, works: Boolean(works) });
 }
-function makesSword(food, order, luck) {
+export function makesSword(food, order, luck) {
   const sword = luck.pick(['wood', 'fire', 'earth', 'metal', 'water']);
   food.magic.made++;
   order.white--;
@@ -338,11 +341,11 @@ function makesSword(food, order, luck) {
 }
 
 // All orders want one too. They hunt the druids, as others hunt the Sorenai.
-const HUNTS = 0.12, FOR_YEARS = 40;
+const HUNTS = 0.12, FOR_YEARS = 40, AFTER_THE_LAW = 0.1;
 // Rule: magic 11.
 function hunt(food, luck, tell) {
   const { folk, orders, magic, year } = food;
-  if (year - magic.wood.since > FOR_YEARS || !luck.happens(HUNTS)) return;
+  if (year - magic.wood.since > FOR_YEARS || !luck.happens(HUNTS * (magic.wood.law ? AFTER_THE_LAW : 1))) return;
   const order = luck.pick(Object.values(orders.all), ({ coins, white }) => (white ? 10000 + coins : 1));
   const seat = luck.pick(folk.seats.filter((one) => one.grove));
   const druid = folk.all[seat.holder];
@@ -384,5 +387,6 @@ export function magicYear(food, luck, tell, events) {
   heroes(food, own('heroes'), tell);
   famousSwords(food, own('famous swords'), tell);
   newSword(food, own('new sword'), tell);
+  treeYear(food, own('the cut tree'), tell, makesSword);
   branches(food, own('branches'), tell);
 }

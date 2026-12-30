@@ -5,6 +5,7 @@ import { defence, join, march, protectorOf } from '../war/army.mjs';
 import { battle, compare } from '../war/battle.mjs';
 import { coalition } from '../realms/coalition.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
+import { push } from '../century/story.mjs';
 import { side } from './knights.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { isAlive, wantsMore } from '../people/people.mjs';
@@ -32,12 +33,12 @@ const INVADES = 0.35, FAR = 2500, STRONG_ENOUGH = 0.75;
 const SOLDIERS = 2;
 
 // All knights of the members who come to one place. The others stay at home and guard the roads.
-function together(food, { members, name }, place, share, atHome = false) {
+export function together(food, { members, name }, place, share, atHome = false) {
   return join(name, members.map((order) => (atHome && seatOfOrder(food, order) === place ? side(food, order, { share: 0.9, walls: 'home', farmers: true }) : side(food, order, { share, km: Math.min(3000, km(seatOfOrder(food, order), place)) }))));
 }
 
 // Takes the dead out of the orders, each one by its number.
-function losses(food, { members }, came, end) {
+export function losses(food, { members }, came, end) {
   for (const kind of ['knights', 'soldiers']) {
     const lives = came.fighters[kind] ? end.left.fighters[kind] / came.fighters[kind] : 1;
     for (const order of members.map((name) => food.orders.all[name])) {
@@ -54,7 +55,7 @@ function begins(food, luck, tell) {
   // After a league, nobody trusts the next one for a generation.
   const forgets = orders.leagueEnded ? more(year - orders.leagueEnded, FORGET, 8) : 1;
   const all = Object.values(orders.all).filter(({ name, two }) => !two && isAlive(leaderOf(food, name)));
-  const first = all.find(({ name }) => luck.happens(FORMS * forgets * wantsMore(leaderOf(food, name))));
+  const first = all.find(({ name }) => luck.happens(FORMS * push(food, 'the league') * forgets * wantsMore(leaderOf(food, name))));
   if (!first) return;
   const leader = leaderOf(food, first.name);
   const joins = all.filter((one) => one === first || luck.happens(((one.poor ? 0.6 : 0.3) + 0.03 * leader.cleverness) * (TRUSTS_NOBODY + 0.1 * one.trust) * less(quarrel(food, first.name, one.name), FRIENDS, 8)));
@@ -193,6 +194,6 @@ export function league(food, luck, tell) {
   if (luck.happens(FALLS_OUT * (now.realm ? 0.5 : 1) * now.members.length / 3)) return ends(food, 'a quarrel', tell);
   if (!now.realm) {
     if (luck.happens(AGREE)) return ends(food, 'a promise', tell);
-    if (luck.happens(FOUNDS)) founds(food, luck, tell);
+    if (luck.happens(FOUNDS * push(food, 'the league'))) founds(food, luck, tell);
   } else if (luck.happens(INVADES)) invades(food, luck, tell);
 }
