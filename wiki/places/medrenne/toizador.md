@@ -11,7 +11,7 @@ aliases: ["Toizador"]
 
 *Town · proposed history*
 
-Town, 36.0° N, 175.6° E. The first words were “torre Isadore”, meaning “tower of the founder Isadore” (proposal).
+Town. The first words were “torre Isadore”, meaning “tower of the founder Isadore” (proposal).
 
 The river waters nearby fields and carries goods through the valley (proposal).
 Farming and trade could share the same route here (proposal).

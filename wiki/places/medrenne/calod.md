@@ -11,7 +11,7 @@ aliases: ["Calod"]
 
 *Town · proposed history*
 
-Town, 32.6° N, 151.5° W. The first words were “casa Lodovigo”, meaning “house of the founder Lodovigo” (proposal).
+Town. The first words were “casa Lodovigo”, meaning “house of the founder Lodovigo” (proposal).
 
 Lodovigo’s house stood beside a river (proposal).
 Fields drew water from the bank, and carriers could follow the same route to reach the settlement (proposal).

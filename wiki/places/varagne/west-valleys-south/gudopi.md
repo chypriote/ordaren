@@ -11,7 +11,7 @@ aliases: ["Gudopi"]
 
 *Farm city · farming and trade*
 
-Farm city, 85.4° W, 21.5° S. Much land beside two rivers had no city. People farm, store grain and trade.
+Farm city. Much land beside two rivers had no city. People farm, store grain and trade.
 
 ## Proposed history
 

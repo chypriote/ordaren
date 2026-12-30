@@ -11,7 +11,7 @@ aliases: ["Saugo"]
 
 *Town · Fishing and farming · proposed history*
 
-Town, 24.2° N, 107.1° W. It stands on the shore of a lake, with fish and water.
+Town. It stands on the shore of a lake, with fish and water.
 
 A hump of salt stood beside the lake on the old shield (proposal).
 The water gave fish, but the rock gave little soil (proposal).

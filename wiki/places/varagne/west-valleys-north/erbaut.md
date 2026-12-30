@@ -11,7 +11,7 @@ aliases: ["Erbaut"]
 
 *Town · farming and trade*
 
-Town, 103.2° W, 15.8° N. There is some land to farm. People farm and trade.
+Town. There is some land to farm. People farm and trade.
 
 ## Proposed history
 

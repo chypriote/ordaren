@@ -11,7 +11,7 @@ aliases: ["Bobue"]
 
 *Town · proposed history*
 
-Town, 16.4° N, 162.9° W. The first words were “buono bue”, meaning “good ox” (proposal).
+Town. The first words were “buono bue”, meaning “good ox” (proposal).
 
 River water reaches both pasture and fields here (proposal).
 Cattle and people share a narrow bank, so households had to keep their animals close (proposal).

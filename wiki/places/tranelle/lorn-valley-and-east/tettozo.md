@@ -11,4 +11,4 @@ aliases: ["Tettozo"]
 
 *Farm city · farming and trade*
 
-Farm city, 41.7° E, 7.04° N. No other place is near. People farm, store grain and trade.
+Farm city. No other place is near. People farm, store grain and trade.

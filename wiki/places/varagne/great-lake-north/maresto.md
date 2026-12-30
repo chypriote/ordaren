@@ -11,7 +11,7 @@ aliases: ["Maresto"]
 
 *Boat town of Solvano · Boats and trade · proposed history*
 
-Boat town of Solvano, 3.2° N, 163.1° W. Borsera and Basboca hold the road south of the great lake. So the boats of Solvano go straight over the water and land here, on the other shore.
+Boat town of Solvano. Borsera and Basboca hold the road south of the great lake. So the boats of Solvano go straight over the water and land here, on the other shore.
 
 After Estevarre fell, Solvano’s boats crossed the great lake to this landing (proposal).
 The families kept their keys, so the crossing did not need a new king (proposal).

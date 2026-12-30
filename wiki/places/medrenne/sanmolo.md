@@ -11,6 +11,6 @@ aliases: ["Sanmolo"]
 
 *Town · proposed history*
 
-Town, 12.7° N, 164.3° W. The first words were “santo molo”, meaning “holy pier” (proposal).
+Town. The first words were “santo molo”, meaning “holy pier” (proposal).
 
 A timber pier reaches into the lake, where boats can land fish and farm goods (proposal). The landing put its few fields within reach of boats carrying grain (proposal).

@@ -11,7 +11,7 @@ aliases: ["Mufoce"]
 
 *Town of Nagarast · Guarding the road · proposed history*
 
-Town of Nagarast, 31.3° S, 65.1° W. It stands on a river at the west edge of the crevices, where the south arm of Salcassen comes out.
+Town of Nagarast. It stands on a river at the west edge of the crevices, where the south arm of Salcassen comes out.
 
 The river mouth was silent because the steppe hid its banks (proposal).
 Nagarast’s knights later guarded the road that left the crevices here (proposal).

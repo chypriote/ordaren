@@ -11,7 +11,7 @@ aliases: ["Pobran"]
 
 *Town · proposed history*
 
-Town, 27.2° N, 155.4° W. The first words were “porto Brandolo”, meaning “landing of the founder Brandolo” (proposal).
+Town. The first words were “porto Brandolo”, meaning “landing of the founder Brandolo” (proposal).
 
 A river landing made this a stop for carriers (proposal).
 Small farms worked the soil above the bank (proposal).

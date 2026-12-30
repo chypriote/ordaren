@@ -11,4 +11,4 @@ aliases: ["Mamenoga"]
 
 *Settlement of the Sorenai*
 
-Settlement of the [Sorenai](../../pages/sorenai.md), 69° E, 56.5° S. *Farming.* Very old lava became good soil here. The clan [Tianoreshi](../../pages/tianoreshi.md) found it first. People grow [Mamerai](../../pages/mamerai.md) beans and collect the morning mist. Warlords of the [Ondavan](../../pages/ondavan.md) try to take the fields. Name: from “Mame no oka”, then Mamenoka: hill of beans. Key: `Lianoramai`.
+Settlement of the [Sorenai](../../pages/sorenai.md). *Farming.* Very old lava became good soil here. The clan [Tianoreshi](../../pages/tianoreshi.md) found it first. People grow [Mamerai](../../pages/mamerai.md) beans and collect the morning mist. Warlords of the [Ondavan](../../pages/ondavan.md) try to take the fields. Name: from “Mame no oka”, then Mamenoka: hill of beans. Key: `Lianoramai`.

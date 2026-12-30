@@ -11,7 +11,7 @@ aliases: ["Valbien"]
 
 *Farm city · farming and trade*
 
-Farm city, 119.8° E, 10.9° S. The farm valleys of the south-east give much food. People farm, store grain and trade.
+Farm city. The farm valleys of the south-east give much food. People farm, store grain and trade.
 
 ## History
 

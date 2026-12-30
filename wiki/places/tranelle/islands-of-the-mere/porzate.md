@@ -11,4 +11,4 @@ aliases: ["Porzate"]
 
 *Stilt town on an island of the Mere*
 
-Stilt town on an island of the [Mere](../../../pages/the-mere.md), 11.4° E, 4.6° N. *Fishing.* The town stands on the mud at the south-west side of a large island with a lake, between the deep water and the east shore. Families stopped here on the way and stayed. People fish, build rafts and carry goods to the shore. A floating path goes to [Caldrun](../mere-north-east/caldrun.md). Name: from “Porto zattere”, then Porzatte: raft harbour. Key: `Nerisa`.
+Stilt town on an island of the [Mere](../../../pages/the-mere.md). *Fishing.* The town stands on the mud at the south-west side of a large island with a lake, between the deep water and the east shore. Families stopped here on the way and stayed. People fish, build rafts and carry goods to the shore. A floating path goes to [Caldrun](../mere-north-east/caldrun.md). Name: from “Porto zattere”, then Porzatte: raft harbour. Key: `Nerisa`.

@@ -11,7 +11,7 @@ aliases: ["Toarte"]
 
 *Town of Luctarond · Guarding the road · proposed history*
 
-Town of Luctarond, 4.4° S, 62.0° W. It stands beside a lake at the west edge of the crevices, where Pashon Shon and Sarshon become one road.
+Town of Luctarond. It stands beside a lake at the west edge of the crevices, where Pashon Shon and Sarshon become one road.
 
 Artemisa’s garden stood beside the lake at the crevice road (proposal).
 Pashon Shon and Sarshon later became one road here, and the knights guarded it (proposal).

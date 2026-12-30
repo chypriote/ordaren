@@ -11,7 +11,7 @@ aliases: ["Asola"]
 
 *Town · farming and trade*
 
-Town, 174.1° W, 20° S. The river gives some land in the steppe. People farm and trade.
+Town. The river gives some land in the steppe. People farm and trade.
 
 ## Proposed history
 

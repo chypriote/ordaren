@@ -11,4 +11,4 @@ aliases: ["Focemo"]
 
 *Shore town · fishing and farming*
 
-Shore town, 9.1° W, 10° S. The shore gives fish and some fields. People fish, farm and trade.
+Shore town. The shore gives fish and some fields. People fish, farm and trade.

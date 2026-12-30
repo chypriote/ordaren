@@ -11,7 +11,7 @@ aliases: ["Casgu"]
 
 *Town · Farming and trade · proposed history*
 
-Town, 39.2° N, 146.4° E. It stands on a river, with water for people and fields.
+Town. It stands on a river, with water for people and fields.
 
 Guiscardo’s house stood beside a river in the steppe (proposal).
 After the schools closed, the river bank gave a new household water and a field (proposal).
