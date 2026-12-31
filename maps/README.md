@@ -1,7 +1,11 @@
 # The parchment map
 
-Open `index.html` through a web server.
+A drawing of the first day, as a cartographer of the world could have made it over time. It shows the provinces, the cities and strongholds, the great roads and the beasts. It does not keep true shapes, and the [globe](../globe/README.md) is right for every position.
 
-The map has the names of today for places, roads, orders and animals. The land, the positions and the ways of the roads are older than the globe, and so are the texts about them. For these, the [globe](../globe/README.md) is right. Do not draw the map again before the full map is final.
+`map.jpg` is the map: A3 at 300 dots in an inch, ready to print. `index.html` shows it in the browser, where you can move and zoom.
 
-When a name changes, change it in `places.js` and `data.js`. `build.py` shows how `data.js` and `img/` were first made. Its sources have old names, so do not run it again.
+`draw.py` draws `map.jpg` from the land of today. Run it again when a city, a stronghold, a great road, a province or the ground changes:
+
+    python maps/draw.py
+
+It needs numpy and Pillow, and takes about half a minute. The pictures of the beasts come from the wiki.
