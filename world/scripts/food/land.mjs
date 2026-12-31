@@ -1,7 +1,7 @@
 // Decides what happens to a town and its land: its people walk away, strangers ask for one winter, the guards of a caravan rob it, and a
 // great building falls.
 import { feel } from './hunger.mjs';
-import { CITIES } from '../shared/lists.mjs';
+import { CITIES, landIn } from '../shared/lists.mjs';
 import { newPerson } from '../people/people.mjs';
 import { dies, flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { fillSeats } from '../people/generations.mjs';
@@ -10,7 +10,7 @@ import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
-const landOf = (lands, town) => lands.find(({ name }) => name === town);
+const landOf = landIn;
 
 const AFTER_LAVA = 0.3, AFTER_HUNGER = 0.05, HARD_HUNGER = 0.3, PART = [0.15, 0.35], ON_THE_ROAD = 0.06, TAKEN_IN = 0.1, FIGHT = 0.5, EVEN = 0.2;
 // Lava or a hard hunger can make a large part of a town of Neresol walk away together.

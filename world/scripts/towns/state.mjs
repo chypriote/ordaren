@@ -23,7 +23,11 @@ const named = new WeakMap();
 export function today({ lands, orders }) {
   let towns = named.get(lands);
   if (towns?.many !== lands.length) named.set(lands, towns = { many: lands.length, all: Object.fromEntries(lands.map((one) => [one.name, one])) });
-  return orders ? { ...towns.all, ...Object.fromEntries(Object.values(orders.all).map((one) => [one.name, one])) } : towns.all;
+  if (!orders) return towns.all;
+  // Built again only when the orders are not the same: a copy of all towns for each question costs much time.
+  const all = Object.values(orders.all), known = towns.withOrders;
+  if (known?.orders.length !== all.length || all.some((one, i) => one !== known.orders[i])) towns.withOrders = { orders: all, all: { ...towns.all, ...Object.fromEntries(all.map((one) => [one.name, one])) } };
+  return towns.withOrders.all;
 }
 
 const [WINS, LOSES] = [{ fame: 1, hope: 0.3, training: 0.5, trust: -0.3 }, { fame: -0.5, hope: -0.7, training: 0.5, trust: -0.5 }];

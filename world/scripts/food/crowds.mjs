@@ -1,4 +1,5 @@
 // Decides what many people do together: a crowd at the gate, a rising that spreads, and whom they blame.
+import { landIn } from '../shared/lists.mjs';
 import { feel, follows, quarrel, revolt } from './hunger.mjs';
 import { fullName } from '../people/people.mjs';
 import { fresh } from '../shared/fresh.mjs';
@@ -6,7 +7,7 @@ import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const landOf = (lands, town) => lands.find(({ name }) => name === town);
+const landOf = landIn;
 
 const STANDS = 0.15, FAR_FROM_LOVE = 6, HARDER = 1;
 // Sometimes the hungry take no weapons. The guards are people of the town, and the less it obeys, the more often they put their spears down.

@@ -20,7 +20,15 @@ const FAR = 1200, NOBODY_ASKS = 4 * FAR, A_FULL_STORE = 0.4, NOT_AN_ENEMY = 4;
 // Such a quarrel is old enough for an attack.
 const HATES = 5;
 
-const pair = (one, two) => (one < two ? `${one} and ${two}` : `${two} and ${one}`);
+// Each name of two towns is made one time, because a new text is slow to look up.
+const pairs = new Map();
+const pair = (one, two) => {
+  let of = pairs.get(one);
+  if (!of) pairs.set(one, of = new Map());
+  let both = of.get(two);
+  if (both === undefined) of.set(two, both = one < two ? `${one} and ${two}` : `${two} and ${one}`);
+  return both;
+};
 // The quarrel between two towns, from 0 to 10: the one of the first day, with what happened since then.
 export const quarrel = (food, one, two) => Math.min(10, Math.max(0, grudge(one, two) + (food.feelings[pair(one, two)] ?? 0)));
 // How much two towns like each other, from 0 to 10: they gave grain or help, or their families married. An old quarrel must be gone first.

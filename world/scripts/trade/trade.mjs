@@ -2,7 +2,7 @@
 import { feel, quarrel } from '../food/hunger.mjs';
 import { change, childrenOf, isAlive, isFalse, marry, newPerson, wantsMore } from '../people/people.mjs';
 import { flees } from '../people/seats.mjs';
-import { CITIES } from '../shared/lists.mjs';
+import { CITIES, landIn } from '../shared/lists.mjs';
 import { way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { today } from '../towns/state.mjs';
@@ -15,7 +15,7 @@ import { marchOf } from '../orders/splits.mjs';
 const CALM = 5;
 const round = (number) => +number.toFixed(5);
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 // Who decides in a town today: its own ruler, or the one who took it.
 const lordOf = (food, town) => { const land = landOf(food, town); return land.holder && landOf(food, land.holder) ? landOf(food, land.holder) : land; };
 
