@@ -35,7 +35,7 @@ People pay before they ask. Before a journey, or when a child is ill, they walk 
 
 ## Temples and monasteries
 
-Each faith has one large temple and a few monasteries. People pray there in a stone court without a roof, so that the giant sees them. Women and men live there as monks: old pilgrims, people who lost their home, and people who gave up their old life. A head monk leads them, and the temple of the faith sends each new one.
+Each faith has one large temple and a few monasteries. People pray there in a stone court without a roof, so that the giant sees them. Women and men live there as monks: old pilgrims, people who lost their home, and people who gave up their old life. They dress like the people of the land around them, but their linen has no dye and no pattern. A head monk leads them, and the temple of the faith sends each new one.
 
 By custom, nobody is taken out of a temple by force. A murderer or a runaway slave is safe there, but only as long as they stay.
 
