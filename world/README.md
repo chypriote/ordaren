@@ -94,6 +94,7 @@ Each script decides one thing.
 | `food/village.mjs` | What a village of each kind has on the first day |
 | `food/mines.mjs` | How many stones the crevices give, and how many a field needs |
 | `food/food.mjs` | Who has enough grain, who sells it, and who dies or leaves because of hunger |
+| `food/price.mjs` | What bread costs in each town, and to which towns each city sends its grain |
 | `food/hunger.mjs` | What people do in a hunger: who sends grain, who keeps it, who attacks, who rises, and what bandits take |
 | `food/towns.mjs` | What each town and city of the globe eats, and which farm villages feed it |
 | `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and which trading houses ruin each other |

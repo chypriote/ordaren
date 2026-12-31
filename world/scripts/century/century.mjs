@@ -8,6 +8,7 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { chance } from '../shared/chance.mjs';
 import { firstFood, harvest } from '../food/food.mjs';
+import { atTheMere } from '../food/price.mjs';
 import { fullName } from '../people/people.mjs';
 import { isCity } from '../people/rulers.mjs';
 import { TROUBLES_TOLD } from '../troubles/troubles.mjs';
@@ -489,7 +490,7 @@ if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
     }
     if (year % 10 === 0) {
       const people = Object.keys(WHERE).map((region) => `${round(sum(food.lands.filter((land) => land.region === region), (land) => land.people))} ${WHERE[region]}`);
-      console.log(`  After ${year} years: bread at the Mere costs ${food.bread.toFixed(1)} times as much as in 1,041. The fields of Varagne get ${Math.round(Math.min(1, second.supply) * 100)} of 100 stones that they need. People: ${list(people)}.\n`);
+      console.log(`  After ${year} years: bread at the Mere costs ${atTheMere(food).toFixed(1)} times as much as in 1,041. The fields of Varagne get ${Math.round(Math.min(1, second.supply) * 100)} of 100 stones that they need. People: ${list(people)}.\n`);
     }
   }
   console.log(`Bandits: ${list(Object.entries(food.bandits).map(([region, n]) => `${round(n)} ${WHERE[region]}`))}.`);
