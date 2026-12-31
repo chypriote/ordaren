@@ -17,6 +17,7 @@ The plants of a land give its cloth, its color and its shape. So a guard at a ga
 - **Two layers.** The afternoon is hot and the deep night is cold, and each lasts 24 hours. So a person has a light robe for the day and a thick wrap for the night. The wrap is also the blanket. By day, people carry it on the shoulder or on the back.
 - **A hat with a wide brim.** Only the hat of [Medrenne](medrenne.md) is small.
 - **Shoes.** People wear them everywhere.
+- **Work.** No work has its own clothes. A farmer, a craftsman and a trader wear the clothes of their region. The tool or the load shows the work.
 
 ## Region by region
 
@@ -41,5 +42,6 @@ The styles mix where two regions meet. The page [What fighters wear](what-fighte
 
 - **From other lands.** Almost no trader goes the whole way. So people from the water and from Varagne are common, people from Mirova come sometimes, and people from Neresol and Medrenne seldom.
 - **Priests of the [schools](the-schools.md).** They wear the same plain, long robe in every land. It is very old, and it does not change, because their books describe it.
+- **[Monks](temples-and-monasteries.md#who-lives-there).** They wear the cut of the land, in linen with no dye and no pattern.
 - **Prisoners.** They have no hat. So a guard sees from far away who is not free.
 - **[Sorenai](sorenai.md) slaves.** The hunters cut the hood off the cloak, for the same reason.
