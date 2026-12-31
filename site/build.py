@@ -17,7 +17,7 @@ WIKI = ROOT / "wiki"
 PAGES = ("pages/", "places/", "../base/")
 
 # Address on the website -> folder in the repository.
-COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling", "base/land": "base/land"}
+COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling", "base/land": "base/land", "world/models": "world/models"}
 
 
 def read(path):
@@ -189,6 +189,15 @@ def city_parts(f, names, text, title, folder, lists, page_of, position):
     return card, boxes, open_points, references, debug
 
 
+def viewer(body):
+    """The page of the 3D models: its list on the left, and the chosen model beside it."""
+    head, rest = body.split("<h2", 1)
+    first = re.search(r'href="([^"]+)"', rest)[1]
+    links = ("<h2" + rest).replace('<a href=', '<a target="model" href=')
+    return (f'{head}<div class="viewer"><div>{links}</div>'
+            f'<div><a id="full" href="{first}">Open full screen</a><iframe name="model" title="The chosen model" src="{first}" allowfullscreen></iframe></div></div>')
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for address, folder in COPIES.items():
@@ -224,6 +233,8 @@ def main():
         body = to_html(text, folder)
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
+        if f == "pages/3d-models.md":
+            body = viewer(body)
         if f.startswith("places/"):
             card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of, position)
             body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
@@ -234,7 +245,8 @@ def main():
                 f'<a href="{web(link(WIKI / m, folder))}">{html.escape(title[m])}</a>' for m in sorted(mentions[f], key=title.get)) + "</p>"
         page = OUT / "wiki" / url
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(PAGE.format(title=html.escape(title[f]), up=up, root=up + "../", menu=menu, body=body), encoding="utf-8", newline="\n")
+        page.write_text(PAGE.format(title=html.escape(title[f]), up=up, root=up + "../", menu=menu, body=body,
+            models=f'<li><a href="{up}pages/3d-models.html"{" aria-current=\"true\"" if f == "pages/3d-models.md" else ""}>3D models</a></li>'), encoding="utf-8", newline="\n")
         if "old" in names:
             old = page.parent / (names["old"] + ".html")
             old.write_text(MOVED.format(to=link(page, old.parent)), encoding="utf-8", newline="\n")
@@ -272,7 +284,7 @@ PAGE = """<!DOCTYPE html>
   <input id="search" type="search" placeholder="Search the wiki" aria-label="Search the wiki">
 </header>
 <div id="wrap">
-  <nav id="books" aria-label="Chapters"><ol><li><a href="{up}index.html">The wiki, for the DM</a></li>{menu}</ol></nav>
+  <nav id="books" aria-label="Chapters"><ol><li><a href="{up}index.html">The wiki, for the DM</a></li>{models}{menu}</ol></nav>
   <main id="page" tabindex="-1">{body}</main>
 </div>
 <script src="{root}wiki.js"></script>

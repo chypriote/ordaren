@@ -2,6 +2,8 @@
 
 The models that Nico accepted for the living world. Code makes each one with Three.js. A page shows each group of models. The great swords are also `.glb` files in [`swords/glb/`](swords/glb/), the renowned swords in [`swords/renowned/glb/`](swords/renowned/glb/) the regular swords in [`swords/regular/glb/`](swords/regular/glb/), the knights in [`knights/glb/`](knights/glb/) and the animals seen from near in [`animals/glb/`](animals/glb/), for a 3D editor. To make those files again, open `swords/?export`, `swords/renowned/?export`, `swords/regular/?export`, `knights/?export` or `animals/?export`. When a model and the [wiki](../../wiki/README.md) do not agree, follow the model code and correct the wiki. Ask Nico before treating a wiki-only fact as approved for a model change.
 
+The wiki shows these pages in one viewer: [3D models](../../wiki/pages/3d-models.md). Add each new page to that list too.
+
 Start `python3 -m http.server` in the root of the repository, then open a page:
 
 | Page | What it shows | Only an example, not decided |
