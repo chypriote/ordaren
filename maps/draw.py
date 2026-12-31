@@ -218,7 +218,7 @@ for n in names:
     lo,la=mean([(x,y) for x,y,f in pts if f[0]==n])
     la+={'tranelle':-24,'medrenne':3,'varagne':-20,'neresol':-25}[n]
     later.append((max(X(lo),M+400),Y(la),n.upper()))
-for t,lo,la,s in(('The Mere',0,-2,54),('Great Forest',-8,22,44),('The Ash Waste',-40,54,62),('The Dry Sea',14,-35.5,60),('The Crevices',-90,22,40),('Mirova',33,-17,28),('The High Range',-130,45,34)):
+for t,lo,la,s in(('The Mere',1.5,3,54),('Great Forest',-8,22,44),('The Ash Waste',-40,54,62),('The Dry Sea',14,-35.5,60),('The Crevices',-90,22,40),('Mirova',33,-17,28),('The High Range',-130,45,34)):
     label(X(lo),Y(la),t,F('im-fell-english-400-italic',s),235,3,True)
 # places: a small drawing each
 def castle(x,y,s):
@@ -234,7 +234,7 @@ for p in sorted(places,key=lambda p:(p.get('z') is None,p.get('z') or 0)):
     x,y=X(p['x']),Y(p['y'])
     (castle if fort else town)(x,y,12 if z==0 else 9)
     big=z==0; f=F('im-fell-english-400',34 if big else 23)
-    for dy_,dx_ in((26,0),(-28,0),(2,1),(2,-1)):
+    for dy_,dx_ in((26,0),(-28,0),(2,1),(2,-1),(26,1),(26,-1),(-28,1),(-28,-1),(50,0),(-52,0)):
         if label(x+dx_*(f.getlength(p['n'])/S/2+22),y+dy_,p['n'],f,245): break
 def pen(cx, cy, text, size, bend, tilt, space):
     """A large name by hand: each letter a little different, along a line that bends."""
