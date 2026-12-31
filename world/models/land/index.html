@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Wild land of Ordaren</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/ui.css">
 <style>
-*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#1b2126;font:16px/1.35 "Alegreya Sans","Gill Sans","Trebuchet MS",system-ui,sans-serif;color:#f4eee0}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
-button{font:inherit;color:#f4eee0;background:#22292de8;border:1px solid #ffffff26;border-radius:5px;min-height:40px;padding:0 13px;cursor:pointer}button:hover{background:#3a444a}button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}button[aria-pressed=true]{background:#f4eee0;color:#1b2126}
-#go,#opt{position:fixed;top:14px;display:flex;gap:6px;flex-wrap:wrap}#go{left:14px;max-width:62%}#opt{right:14px;flex-direction:column;align-items:stretch}#opt button{text-align:left;min-height:36px}
-#cap{position:fixed;left:14px;top:66px;width:310px;background:#1b2126d9;border-radius:6px;padding:11px 14px}#cap h2{font-size:20px;margin:0 0 3px;font-weight:700}#cap p{margin:0 0 5px}#cap p:last-child{margin:0;color:#cbc6b8}
-#foot{position:fixed;left:14px;bottom:16px;font-variant-numeric:tabular-nums;text-shadow:0 0 5px #000,0 0 9px #000;pointer-events:none}#bar{height:7px;border:1.5px solid #fff;border-top:0;margin:2px 0 4px}
-#tide{background:#22292de8;border:1px solid #ffffff26;border-radius:5px;padding:6px 12px}#tide input{width:100%;min-height:24px;accent-color:#ffd98a}#hint{color:#cbc6b8}
-#wait{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);background:#1b2126e6;padding:14px 22px;border-radius:8px;font-size:19px}
-@media(max-width:760px){#go{max-width:none;right:14px}#go button,#opt button{min-height:38px;padding:0 9px;font-size:15px}#cap{display:none}#opt{top:108px}}
+body{background:#1b2126}#go{display:flex;gap:6px;overflow-x:auto;padding:3px 0}#go>*{flex:none}#tide{display:flex;gap:8px;align-items:center}#tide input{width:160px}
+#foot{position:fixed;left:14px;bottom:calc(var(--panel-h,100px) + 8px);color:#f4eee0;font-variant-numeric:tabular-nums;text-shadow:0 0 5px #000,0 0 9px #000;pointer-events:none}#bar{height:7px;border:1.5px solid #fff;border-top:0;margin:2px 0 4px}
 </style></head><body><canvas id="c" tabindex="0" aria-label="Land in 3D. Drag to turn, hold Shift and drag to move, scroll to zoom."></canvas>
-<nav id="go" aria-label="Place"></nav><div id="opt"><button data-h="0">From very high</button><button data-h="1">From a mountain</button><button data-h="2">On the ground</button><button id="light">Light: day</button><button id="only" aria-pressed="false">Only what the globe knows</button><label id="tide" hidden>Tide<input type="range" min="0" max="100" value="0" aria-label="Tide, from mud to high water and back"><span id="tv"></span></label></div>
-<section id="cap" aria-live="polite"><h2></h2><p></p><p id="hint">Drag to turn, Shift and drag to move, scroll to zoom.</p></section>
+<header id="head"><section id="cap" aria-live="polite"><h2></h2><p></p><p id="hint" class="hint">Drag to turn, Shift and drag to move, scroll to zoom.</p></section></header>
+<div id="panel"><nav id="go" aria-label="Place"></nav><div id="opt" class="r"><button data-h="0">From very high</button><button data-h="1">From a mountain</button><button data-h="2">On the ground</button><button id="light">Light: day</button><button id="only" aria-pressed="false">Only what the globe knows</button><label id="tide" hidden>Tide<input type="range" min="0" max="100" value="0" aria-label="Tide, from mud to high water and back"><span id="tv"></span></label></div></div>
 <div id="foot"><div id="bt"></div><div id="bar"></div><div id="pos"></div></div>
 <p id="wait">The land is being made…</p>
+<script type="module" src="../lib/ui.js"></script>
 <script src="spots.js"></script><script type="module" src="view.js"></script></body></html>

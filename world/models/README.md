@@ -27,7 +27,7 @@ Start `python3 -m http.server` in the root of the repository, then open a page:
 | [`sky/`](http://localhost:8000/world/models/sky/) | The [sky, the weather and the seasons](https://github.com/chypriote/ordaren/issues/184) on Valmor. It uses the plan of `valmor/` | Fog in the hollow, place of the grass fire, number of people outside. The northern storm, forest rain, melt, dry season and grass fire do not happen at Valmor |
 | [`land/`](http://localhost:8000/world/models/land/) | The [look of the wild land](https://github.com/chypriote/ordaren/issues/65): five pieces of the globe | Shape of the volcano, lava, crystals, sacred tree, stilt houses, outpost, clothes |
 
-- `lib/` holds what several pages use. `three.min.js` is Three.js (MIT). `small.js`, `shapes.js` and the files `lens.js` and `surfaces.js` in `valmor/` and `sky/` use code from Mossmere (MIT, see `lib/MOSSMERE-LICENSE.txt`).
+- `lib/` holds what several pages use. `ui.css`, `ui.js` and `fonts/` give all pages one layout. `three.min.js` is Three.js (MIT). `small.js`, `shapes.js` and the files `lens.js` and `surfaces.js` in `valmor/` and `sky/` use code from Mossmere (MIT, see `lib/MOSSMERE-LICENSE.txt`).
 - The pages of the animals and the knights load the exporter from the internet only for `?export`.
 - The pages of the swords (great and regular) and the cities and the three pages of the buildings load Three.js and their fonts from the internet. The cities use the houses and special buildings of `buildings/` and the trees of `peoples-and-trees/`.
 - `land/spots.js` is cut out of the globe. When the globe changes there, run `python3 extract.py` in `land/`.

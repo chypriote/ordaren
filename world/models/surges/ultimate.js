@@ -37,7 +37,7 @@ function draw() {
   const o = cam.position.clone(), k = calm ? 0 : L.shake * .05 * Math.max(1, Math.min(6, o.distanceTo(orbit.target) / 12)); cam.position.x += Math.sin(t * 71) * k; cam.position.y += Math.sin(t * 83) * k; renderer.render(scene, cam); cam.position.copy(o); $('#white').style.opacity = L.white ?? 0;
   const P = X.parts; let i = P.length - 1; while (i && t < P[i][0]) i--; if ($('#name').textContent != P[i][1]) $('#name').textContent = P[i][1]; if ($('#note').textContent != P[i][2]) $('#note').textContent = P[i][2]; $('#clock').textContent = t.toFixed(1) + ' s';
 }
-function size() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(window.TEST ? 1 : Math.min(devicePixelRatio, 1.6)); renderer.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, h * (w < 760 ? .02 : .05), w, h); cam.updateProjectionMatrix(); }
+function size() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(window.TEST ? 1 : Math.min(devicePixelRatio, 1.6)); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 function sync() { document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(S[b.dataset.k]) == b.dataset.v)); $('#play').dataset.on = S.play; $('#play').setAttribute('aria-label', S.play ? 'Pause' : 'Play'); }
 function ui() {
   for (const n of NAMES) { const b = document.createElement('button'); b.dataset.k = 'school'; b.dataset.v = n; b.textContent = up(n); $('#school').append(b); }

@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Valmor as a small 3D world</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/ui.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d1a17;font:16px/1.4 Georgia,'Times New Roman',serif;color:#fff}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;background:#17110de6;border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;box-shadow:0 8px 30px #0008}
-#bar{max-width:min(720px,calc(100vw - 16px))}#tip{flex-basis:100%;text-align:center;font-size:14px;color:#dccdb6}
-
-.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex-basis:100%}.row b{font-weight:400;color:#dccdb6;min-width:54px;font-size:15px}button{font:inherit;font-size:15px;color:#fff;background:#4a3a2c;border:0;border-radius:9px;min-height:36px;min-width:44px;padding:0 12px;cursor:pointer}button:hover{background:#5f4b39}button:focus-visible{outline:3px solid #f0bd45}button[aria-pressed=true]{background:#f0bd45;color:#201710}
-#fps{font-size:14px;color:#dccdb6;min-width:56px;text-align:right}#wait{position:fixed;inset:0;display:grid;place-items:center;font-size:22px;margin:0}
+body{background:#1d1a17}#fps{font-size:14px;color:var(--dim)}
 </style></head><body><canvas id="c"></canvas><p id="wait">Building Valmor…</p>
-<div id="bar"><span id="tip">Drag to turn. Shift and drag, or right button, to move. Scroll to zoom.</span>
-<div class="row" role="group" aria-label="Style of the picture"><b>Picture</b><button data-mood="clear" aria-pressed="true">Clear air</button><button data-mood="grand" aria-pressed="false">Low sun</button></div>
-<div class="row" role="group" aria-label="Place"><b>Go to</b>
+<header id="head"><h1>Valmor</h1><p class="hint">Drag to turn. Shift and drag, or right button, to move. Scroll to zoom.</p></header>
+<div id="panel"><div class="r" role="group" aria-label="Style of the picture"><b>Picture</b><button data-mood="clear" aria-pressed="true">Clear air</button><button data-mood="grand" aria-pressed="false">Low sun</button></div>
+<div class="r" role="group" aria-label="Place"><b>Go to</b>
 <button data-go="town">Town</button><button data-go="market">Market</button><button data-go="folk">Group</button><button data-go="people">Crowd</button><button data-go="hall">Knights</button><button data-go="fort">Fortress</button><button id="night" aria-pressed="false">Night</button><button id="lens" aria-pressed="true">Blur</button><span id="fps"></span></div></div>
+<script type="module" src="../lib/ui.js"></script>
 <script type="module">
 import*as town from'./town.js';
 const $=i=>document.getElementById(i),c=$('c'),view=window.view={x:-9.1,z:22,half:2.5,yaw:.5,pitch:.36,night:0,lens:true},goal={...view};
