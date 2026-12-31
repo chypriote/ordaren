@@ -9,6 +9,8 @@ vec3 cel(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;float id=0.;for(int 
 const patch = (m, key, { vert = '', vmain = '', head = '', color = '', normal = '', rough = '', emissive = '' }, uni = {}) => { m.onBeforeCompile = (s) => { Object.assign(s.uniforms, uni);
   s.vertexShader = 'varying vec3 vO;varying vec3 vWp;' + vert + '\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;' + vmain).replace('#include <project_vertex>', '#include <project_vertex>\nvec4 w_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw_=instanceMatrix*w_;\n#endif\nvWp=(modelMatrix*w_).xyz;');
   s.fragmentShader = 'varying vec3 vO;varying vec3 vWp;' + head + NOISE + '\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + color).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + rough).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + normal).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + emissive); }; m.customProgramCacheKey = () => key; return m; };
+// one color and flat faces, without a texture
+export const flat = (color, o = {}) => new T.MeshStandardMaterial({ color, roughness: .75, side: T.DoubleSide, flatShading: true, ...o });
 // wear 0: polished, 1: old and rusty
 export const steel = (tint, wear, rough = .2) => patch(new T.MeshStandardMaterial({ color: tint, metalness: 1, roughness: rough, side: T.DoubleSide }), 'steel', { vert: 'attribute float ed;varying float vE;', vmain: 'vE=ed;', head: 'varying float vE;uniform float uW;',
   color: `vec3 q=vO*vec3(1.);float big=fb(q*9.+4.),fine=fb(q*46.);float in_=step(vE,-.5);float edge=clamp(vE,0.,1.);

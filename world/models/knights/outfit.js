@@ -10,6 +10,7 @@ const hip = (y) => [.146 + .245 * (.115 - y), .12 + .27 * (.115 - y)], grow = (r
 // strips of cloth, wound around a limb: 0 where a strip starts, 1 where it lies on the next one
 const strip = (u, v, n, s) => { const t = ((v * n + s * u + .12 * Math.sin(u * 2 * Math.PI) + 9) % 1); return sm(t / .75) * (1 - sm((t - .88) / .12)); };
 export function wear(rank, helm = 'visor') {
+  const low = rank == 'knight'; Geo.low = low;
   const all = parts(), L = [], put = (name, bone, mat, geo, out = [0, 0, 1], more) => { const g = geo.build(), k = BIG[bone.replace(/[RL]$/, '')]; if (k) g.scale(...k); L.push({ name, bone, mat, geo: g, out: V(...out), ...more }); };
   const take = (re, mat, no) => { for (const p of all) if (re.test(p.name) && !no?.test(p.name)) L.push(mat ? { ...p, mat } : p); }, { cf, cb, dome, forearm, greave } = SHAPES;
   if (rank == 'leader') take(/./, 0, /Pivots|^Head$|Helmet|Visor|Breath|Belt|Buckle/);
@@ -17,7 +18,7 @@ export function wear(rank, helm = 'visor') {
     // the vest of rushes, and the skirt of rushes on the hips. A recruit has one long vest (vest() below)
     const inn = (f, k = .985) => (u, v) => f(u, v).multiply(V(k, 1, k)); if (rank == 'knight') put('Vest of rushes', 'chest', 'rush', new Geo().sheet(inn(cf), 48, 24, { rim: .004 }), [0, 0, .6]); if (rank == 'knight') put('Vest of rushes, back', 'chest', 'rush', new Geo().sheet(inn(cb), 40, 20, { flip: true, rim: .004 }), [0, 0, -.6]);
     if (rank != 'recruit') put('Vest of rushes, belly', 'belly', 'rush', new Geo().sheet(ring(.13, -.06, (y) => [.15 - .012 * gs((y - .03) / .06), .127]), 48, 8, { closed: true, flip: true, rim: 0 }), [0, -.1, .3]); if (rank != 'recruit') put('Skirt of rushes', 'pelvis', 'rush', new Geo().sheet(ring(.085, -.085, hip), 56, 10, { closed: true, flip: true, rim: .004 }), [0, -.2, 0]);
-    const bands = (g, f, k, flip) => { for (const v of [.06, .27, .48, .69]) { const b = (u, w) => { const p = f(u, lerp(v, v + .1, w)); return p.multiply(V(1 + k, 1, 1 + k)); }; g.sheet(b, 48, 3, { flip, rim: .003, th: .003 }); for (const u of [.1, .26, .42, .58, .74, .9]) g.ball(b(u, .5), .0048, 1, 1, 1, 1.3, 8, 5); } return g; };
+    const bands = (g, f, k, flip) => { for (const v of [.06, .27, .48, .69]) { const b = (u, w) => { const p = f(u, lerp(v, v + (low ? .075 : .1), w)); return p.multiply(V(1 + (low ? -.01 : k), 1, 1 + (low ? -.01 : k))); }; g.sheet(b, 48, 3, { flip, rim: .003, th: .003 }); for (const u of [.1, .26, .42, .58, .74, .9]) g.ball(b(u, .5), low ? .0076 : .0048, 1, 1, 1, 1.3, 8, 5); } return g; };
     if (rank == 'knight') { put('Chest bands', 'chest', 'steel', bands(new Geo(), cf, .004), [0, 0, 1.1]); put('Back bands', 'chest', 'steel', bands(new Geo(), cb, .004, true), [0, 0, -1.1]); }
     if (rank != 'recruit') { const g = new Geo(); for (const y of [.046, .002, -.042]) { const f = ring(y, y - .029, grow(hip, .004)); g.sheet(f, 56, 2, { closed: true, flip: true, rim: .003, th: .003 }); for (let i = 0; i < 14; i++) g.ball(f((i + .5) / 14, .5), .0048, 1, 1, 1, 1.3, 8, 5); } put('Hip bands', 'pelvis', 'steel', g, [0, -.35, 0]); }
     if (rank != 'recruit') { const g = new Geo(), pts = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * 2 * Math.PI; return V(Math.sin(a) * .164, .068, Math.cos(a) * .136); }); for (const y of [-.011, .008]) g.tube(pts.map((p) => p.clone().add(V(0, y, 0))), .011, 8, true); put('Belt', 'pelvis', 'rush', g, [0, .05, 0]); }
@@ -27,11 +28,11 @@ export function wear(rank, helm = 'visor') {
       const plate = rank == 'bearer';
       if (plate) { take(new RegExp(`^(Elbow|Forearm|Gauntlet cuff|Greave|Knee|Pauldron|Shoulder lame).*${nm}`)); if (s < 0) { take(/^(Hand plates|Finger plates|Thumb plates).*right/); for (const p of L) if (/^(Glove|Fingers|Thumb),? ?\d?,? right/.test(p.name)) p.mat = 'leather'; } }
       else {
-        const inside = (u, v) => { const p = forearm(u, v); if (rank == 'knight') return p.multiply(V(.97, 1, .97)); const t = strip(u, v, 5, 1), k = .84 + .07 * t; return V(p.x * k, p.y, p.z * k); }; put(`${rank == 'knight' ? 'Rushes on the forearm' : 'Wrapped forearm'}, ${nm}`, 'wrist' + k, rank == 'knight' ? 'rush' : 'wrap', rank == 'knight' ? new Geo().sheet(inside, 28, 12, { closed: true, flip: true, rim: .003 }) : new Geo().sheet(inside, 32, 70, { closed: true, flip: true, rim: 0 }), [s * .5, 0, 0]);
-        if (rank == 'knight') { const g = new Geo(); for (let i = 0; i < 8; i++) g.sheet((u, v) => { const p = forearm(((i + .5) + (u - .5) * .52) / 8, lerp(.1, .92, v)); return p.multiply(V(1.02, 1, 1.02)); }, 4, 10, { flip: true, rim: .002, th: .003 }); put(`Metal strips, ${nm}`, 'wrist' + k, 'steel', g, [s * 1, 0, 0]);
-          put(`Shoulder, ${nm}`, 'shoulder' + k, 'steel', (() => { const f = (u, v) => dome(s)(lerp(.06, .94, u), v * .93).multiplyScalar(.93), g = new Geo().sheet(f, 34, 14, { flip: s < 0, rim: .0045 }); g.sheet((u, v) => { const a = lerp(-88, 84, u) * D, y = -.004 - .05 * v, r = .101 - .006 * v; return V(s * (-.012 + r * Math.cos(a)), y, r * 1.06 * Math.sin(a)); }, 26, 3, { flip: s < 0 }); return g; })(), [s, .5, 0]); }
+        const inside = (u, v) => { const p = forearm(u, v); if (rank == 'knight') return p.multiply(V(1.04, 1, 1.04)); const t = strip(u, v, 5, 1), k = .84 + .07 * t; return V(p.x * k, p.y, p.z * k); }; put(`${rank == 'knight' ? 'Rushes on the forearm' : 'Wrapped forearm'}, ${nm}`, 'wrist' + k, rank == 'knight' ? 'rush' : 'wrap', rank == 'knight' ? new Geo().sheet(inside, 28, 12, { closed: true, flip: true, rim: .003 }) : new Geo().sheet(inside, 32, 70, { closed: true, flip: true, rim: 0 }), [s * .5, 0, 0]);
+        if (rank == 'knight') { const g = new Geo(); for (let i = 0; i < 8; i++) g.sheet((u, v) => { const p = forearm(((i + .5) + (u - .5) * .52) / 8, lerp(.1, .92, v)); return p.multiply(V(1.09, 1, 1.09)); }, 4, 10, { flip: true, rim: .002, th: .003 }); put(`Metal strips, ${nm}`, 'wrist' + k, 'steel', g, [s * 1, 0, 0]);
+          put(`Shoulder, ${nm}`, 'shoulder' + k, 'steel', (() => { const f = (u, v) => dome(s)(lerp(.06, .94, u), v * .93).multiplyScalar(1.04), g = new Geo().sheet(f, 34, 14, { flip: s < 0, rim: .0045 }); g.sheet((u, v) => { const a = lerp(-88, 84, u) * D, y = -.004 - .05 * v, r = .101 - .006 * v; return V(s * (-.012 + r * Math.cos(a)), y, r * 1.06 * Math.sin(a)); }, 26, 3, { flip: s < 0 }); return g; })(), [s, .5, 0]); }
       }
-      if (!plate) put(`Wrapped leg, ${nm}`, 'shin' + k, 'wrap', new Geo().sheet((u, v) => { const p = greave(u, v), k = .93 + .055 * strip(u, v, 9, s); return V(p.x * k, p.y, p.z * k); }, 40, 120, { closed: true, flip: true, rim: 0 }), [s * .3, -.1, .5]);
+      if (!plate) put(`Wrapped leg, ${nm}`, 'shin' + k, 'wrap', new Geo().sheet((u, v) => { const p = greave(u, v), k = low ? 1 : .93 + .055 * strip(u, v, 9, s); return V(p.x * k, p.y, p.z * k); }, 40, 120, { closed: true, flip: true, rim: 0 }), [s * .3, -.1, .5]);
     }
   }
   if (rank == 'leader' || rank == 'bearer') { take(/^Gorget/, 0); } const seen = new Set(), out = L.filter((p) => !seen.has(p.name) && seen.add(p.name)); L.length = 0; L.push(...out);
@@ -79,8 +80,11 @@ export function wear(rank, helm = 'visor') {
     for (let n = 0; n < 4; n++) { const c = need.slice(); for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const e = (a, b) => c[Math.max(0, Math.min(nv, b)) * (nu + 1) + Math.max(0, Math.min(nu, a))]; need[j * (nu + 1) + i] = Math.max(c[j * (nu + 1) + i], (e(i - 1, j) + e(i + 1, j) + e(i, j - 1) + e(i, j + 1)) / 4); } }
     const at = (i, j) => { i = clamp(i, 0, nu); j = clamp(j, 0, nv); const p = raw[j * (nu + 1) + i], o = p.clone().sub(O); if (o.y < 0) o.y = 0; return p.clone().addScaledVector(o.normalize(), need[j * (nu + 1) + i]); }, g = (u, v) => { const x = clamp(u) * nu, y = clamp(v) * nv, i = Math.min(nu - 1, Math.floor(x)), j = Math.min(nv - 1, Math.floor(y)); return at(i, j).lerp(at(i + 1, j), x - i).lerp(at(i, j + 1).lerp(at(i + 1, j + 1), x - i), y - j); };
     put(`Cloth on the shoulder, ${nm}`, 'shoulder' + k, 'padcloth', flat(g, nu, nv, side(s, .15, .005)), [s * 1.3, .6, 0]); }
-  return L;
+  Geo.low = false;
+  return low ? L.filter((p) => p.geo.index?.count).map((p) => ({ ...p, geo: faceted(p.geo) })) : L;
 }
+// each face gets its own corners, so that it stays flat, also in a .glb file
+const faceted = (g) => { const f = g.toNonIndexed(); f.computeVertexNormals(); return f; };
 // the mane: ribbons of hair from the back of the head to the upper back, for a skin of two bones (head, chest)
 export function mane() {
   const p = [], n = [], si = [], sw = [], id = []; let q = 11; const R = () => (q = q * 16807 % 2147483647) / 2147483647, head = V(0, 1.62, 0);
