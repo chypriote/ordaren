@@ -14,7 +14,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 
 ## The website
 
-Each change on `main` goes online at https://chypriote.github.io/ordaren/, with these folders at their own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/) and [`/maps/`](https://chypriote.github.io/ordaren/maps/). Everybody can open all of it, so give players the address of the compendium.
+Each change on `main` goes online at https://chypriote.github.io/ordaren/, with these folders at their own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/), [`/maps/`](https://chypriote.github.io/ordaren/maps/). The wiki shows the [3D models](https://chypriote.github.io/ordaren/wiki/pages/3d-models.html). Everybody can open all of it, so give players the address of the compendium.
 
 `site/build.py` makes the website, and tells how to try it on your own computer.
 
@@ -25,8 +25,8 @@ Information goes one way, from the lowest layer to the highest:
 | Layer | What it is | It takes its facts from |
 | --- | --- | --- |
 | 1. [`base/`](base/README.md) | The store of values | Nothing |
-| 2. [`world/`](world/README.md) and [`names/`](names/README.md) | The world scripts: what happens, how often, and why | The base |
-| 3. [`wiki/`](wiki/README.md), and what the DM looks at: the globe and the 3D models | The world explained to the DM, who knows everything: the values, and the rules that the scripts follow | The base and the world scripts |
+| 2. [`world/`](world/README.md) and [`names/`](names/README.md) | The world scripts: what happens, how often, and why. The 3D models: how things look | The base |
+| 3. [`wiki/`](wiki/README.md), and the globe | The world explained to the DM, who knows everything: the values, and the rules that the scripts follow | The base and the world scripts |
 | 4. [`compendium/`](compendium/README.md) | What a player can know | The wiki |
 
 - **A change goes up.** When a value changes, the world, the wiki and the compendium follow. When a script changes, the wiki and the compendium follow, and the value below it stays.
@@ -35,7 +35,7 @@ Information goes one way, from the lowest layer to the highest:
 
 **Not all of it is true yet.** Some facts still stand in the wrong layer: scripts of the globe calculate several lists of the base. They move to files of their own step by step.
 
-The implemented world in code, which is the base and the world scripts together, is the source of truth. When the wiki states a fact that the world code does not contain, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world. The DM should use the code to answer questions about how the world works. When a confirmed fact changes, update the wiki and the compendium if players can read it there, and check the globe and the map.
+The implemented world in code, which is the base, the world scripts and the 3D models together, is the source of truth. When the wiki states a fact that the world code does not contain, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world. The DM should use the code to answer questions about how the world works. When a confirmed fact changes, update the wiki and the compendium if players can read it there, and check the globe and the map.
 
 ## How to write for the compendium
 

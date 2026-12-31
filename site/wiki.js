@@ -6,6 +6,12 @@ let list;
 
 $('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('books').classList.toggle('open'));
 
+// The viewer of the 3D models: the link to the full screen follows the chosen model.
+page.addEventListener('click', (e) => {
+  const a = e.target.closest('a[target="model"]');
+  if (a) $('full').href = a.href;
+});
+
 $('search').oninput = async () => {
   list ??= fetch(`${wiki}search.json`).then((r) => r.json());
   const pages = await list, words = $('search').value.trim(), q = words.toLowerCase();

@@ -84,3 +84,11 @@ pre { overflow-x: auto; background: var(--card); padding: 12px }
 .open h2{font-size:17px;margin:0 0 6px}
 .open ul{margin:0;padding-left:18px}
 .refs{margin-top:16px;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
+#wrap:has(.viewer){max-width:none}
+main:has(.viewer){max-width:none}
+.viewer{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;font:400 16px/1.35 "Alegreya Sans",system-ui,sans-serif}
+.viewer summary{cursor:pointer;padding:8px 0;font-weight:700;font-size:18px}
+.viewer details details{margin-left:14px}.viewer details details summary{font-size:16px;padding:5px 0}
+.viewer ul{list-style:none;padding:0 0 0 14px;margin:0}.viewer li{margin:0 0 4px}
+.viewer iframe{display:block;width:100%;height:calc(100vh - 300px);min-height:420px;margin-top:8px;border:1px solid var(--line);border-radius:6px}
+@media (max-width:860px){.viewer{display:block}.viewer iframe{height:70vh}}

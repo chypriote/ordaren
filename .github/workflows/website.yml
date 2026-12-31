@@ -1,10 +1,10 @@
-# Puts the wiki, the compendium, the globe and the map online.
+# Puts the wiki, the compendium, the globe, the map and the 3D models online.
 name: Publish the website
 
 on:
   push:
     branches: [main]
-    paths: [base/**, wiki/**, compendium/**, globe/page/**, maps/**, site/**, .github/workflows/website.yml]
+    paths: [base/**, wiki/**, compendium/**, globe/page/**, maps/**, world/models/**, site/**, .github/workflows/website.yml]
   workflow_dispatch:
 
 permissions:
