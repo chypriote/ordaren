@@ -115,3 +115,15 @@ test('century 7: each event has a number, and its cause is an earlier event of t
     assert.ok(of('attack').every(({ cause }) => cause));
   }
 });
+
+// The people script fills the seats at the start of a year, so a seat can stay empty until the year is over.
+test('nobody who died or fled keeps a seat into the next year', () => {
+  for (const { states } of centuries()) states.forEach(({ folk: { seats, all } }, i) => {
+    const today = 1042 + i;
+    for (const { title, holder } of seats) {
+      const one = all[holder];
+      assert.ok(one, `${today}: ${title} has a holder who does not exist`);
+      assert.ok((one.dead ?? today) >= today && (one.fled ?? today) >= today, `${today}: ${title} has a holder who died in ${one.dead} or fled in ${one.fled}`);
+    }
+  });
+});
