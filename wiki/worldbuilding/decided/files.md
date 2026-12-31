@@ -20,6 +20,6 @@ The code in GitHub is the source of truth for the implemented world. The reposit
 | `names/places-names.json` | List from the first name (key) to the name of today |
 | `names/animals-plants-names.json` | List from animal code or plant id to the name |
 | `world/five-elemental-sword-schools.md` | Duel rules. Nico wants to keep this file |
-| `map/`, on GitHub as `maps/` | Source of the parchment map. Do not publish it before the full map is final |
+| `map/`, on GitHub as `maps/` | Source of the old parchment map |
 | `pictures/` | All pictures of Nico: `lands`, `peoples`, `groves`, `clan-symbols`, `beasts`, `knights`, `arms`, `symbols`, `arms-lords`, `region-symbols` |
 | `research/fantasy-world-tools.md` | Tools to build a 3D world in a browser. Nothing is built or tested |

@@ -25,5 +25,5 @@ Use Simplified Technical English: short sentences, common words, active voice, a
 
 - **Everything on `main` goes online**, and players read `compendium/`. Before you commit there, compare the text and the file names with the list of secrets in [README.md](README.md). Look at each picture too: the postcard of the glass trees shows the legs of a huge beast.
 - **Nico makes the pictures.** When one is missing, describe what it must show and where the thing lives.
-- **`maps/` stays as it is** until Nico says that the full map is final. `world/` holds only rules, lists, small scripts and accepted 3D models until Nico says to build the page of the living world.
+- `world/` holds only rules, lists, small scripts and accepted 3D models until Nico says to build the page of the living world.
 - **Work in a branch and open a pull request.** Nico merges it.
