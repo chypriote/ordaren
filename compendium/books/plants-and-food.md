@@ -12,7 +12,7 @@ Most people live from plants, because [meat is poison](#meat). A plant opens in 
 
 ## What people eat
 
-- **[Ondavan](ondavan.md):** Bread of [Orzina](#orzina), leaves of [Albela](#albela), roots of [Bulbora](#bulbora), petals and fruit of [Solfiora](#solfiora). At the [Mere](the-lands.md#the-mere) also fish and cakes of [Verdilla](#verdilla).
+- **[Ondavan](ondavan.md):** Bread of [Orzina](#orzina), [Debru](#debru) or [Cacino](#cacino), leaves of [Albela](#albela), roots of [Bulbora](#bulbora), petals and fruit of [Solfiora](#solfiora). At the [Mere](the-lands.md#the-mere) also fish and cakes of [Verdilla](#verdilla).
 - **[Olmiri](olmiri.md):** The fruit of the [Olmari](#olmari), and flowers that they know by their smell.
 - **[Sorenai](sorenai.md):** Beans of [Mamerai](#mamerai), their own [salt globes](#marumizai), and red shrimps.
 
@@ -138,7 +138,23 @@ Grey bark, few leaves and long thorns. Look twice before you tie something to a 
 
 *Grain · Up to the waist*
 
-The bread of the world. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Naspor](animals-of-the-farm-valleys.md#naspor) is on it.
+The bread of [Varagne](varagne.md). It makes a loaf rise. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Naspor](animals-of-the-farm-valleys.md#naspor) is on it.
+
+### Debru
+
+*Grain · Up to the waist*
+
+The bread of [Neresol](neresol.md). It grows on old lava. The heads are dark and oily, so its bread stays soft for a whole long day.
+
+### Cacino
+
+*Grain · Short*
+
+The bread of the [Mere](the-lands.md#the-mere) and of [Tranelle](tranelle.md). The heavy, round heads hang in the wet air. Its bread is sweet.
+
+### The feast bread
+
+A bread of all three grains is light, soft and sweet, and it fills you longer. People eat it at [Molpane](faith-and-customs.md), and rich houses also at other times.
 
 ### Albela
 

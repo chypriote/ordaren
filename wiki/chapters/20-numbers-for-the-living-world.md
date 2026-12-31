@@ -11,6 +11,8 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | List | What it holds |
 | --- | --- |
 | [Coins](../../base/first-day/coins.csv) | The worth of each coin in Astrel |
+| [Goods](../../base/first-day/goods.csv) | What towns can sell to each other, and where each good comes from |
+| [Goods of places](../../base/first-day/goods-of-places.csv) | How well each town makes each good, and how much it wants each grain, from 0 to 10. `globe/town_goods.py` calculates it |
 | [Prices](../../base/first-day/prices.csv) | What things cost, in the money of each place |
 | [Food by region](../../base/first-day/food-by-region.csv) | What each region grows, buys, eats and sells in a year |
 | [Villages by kind](../../base/first-day/villages-by-kind.csv) | People, fields, food and coins of a normal village |

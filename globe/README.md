@@ -1,6 +1,10 @@
 # Globe of Ordaren
 The land that it shows stands in [`base/land/`](../base/README.md#the-land): the places, roads, villages, footpaths and great rivers. `page/` only draws it. To look at it, run `python site/build.py`, then `python -m http.server --directory _site` in the root of the repository, and open http://localhost:8000/globe/. To build it again, you also need `places.js` with the first spelling of the names, and the list `places-names.json`. They are not in this repository. The scripts look for both below `/mnt/project-files/`.
 
+## Goods
+
+`python globe/town_goods.py` writes `base/first-day/goods-of-places.csv`: how well each town makes each good, from the ground around it. Test it with `python -m unittest test_town_goods` in `globe/`.
+
 ## Check roads, places, villages and paths
 
 `check.py` measures the globe and says what does not make sense. It changes nothing. It needs numpy, numba, scipy and Pillow. It reads the kinds of ground from height.png and the heights of a road from the [fine heights](#fine-heights). Run it before and after you move a road, a town or a village.

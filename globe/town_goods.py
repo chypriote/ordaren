@@ -1,0 +1,66 @@
+"""Says how well each town makes each good, and how much it wants each grain, from 0 to 10.
+
+    python globe/town_goods.py          writes base/first-day/goods-of-places.csv
+
+The ground around a place decides it: its own fields, and the land within a walk. Nothing is yes or no. Run it again after town_numbers.py,
+or when a town moves. It needs numpy, numba, scipy and Pillow."""
+import csv
+import numpy as np
+from scipy.spatial import cKDTree
+import check as c, town_numbers as t
+
+OUTSIDE = ('groves', 'sorenai')     # the folders of base/land/provinces.csv whose places are not in this list
+GRAINS = ('orzina', 'debru', 'cacino')
+WET, HOT = 2500, 2200           # km from the Mere and from lava at which the air and the soil are only half as good for their grain
+RICH = 25000                    # coins in grams of Astrel at which a town wants the grains of others half as much as it can
+
+
+def near(x, half, sharp=2):
+    """1 beside the thing, one half at `half` km, and less farther away"""
+    return 1 / (1 + (np.asarray(x) / half) ** sharp)
+
+
+def goods(g):
+    """the rows of goods-of-places.csv"""
+    y, x = np.mgrid[0:g.H, 0:g.W]
+    at = c.xyz(np.stack([(x.ravel() + .5) * 360 / g.W - 180, 90 - (y.ravel() + .5) * 180 / g.H], 1))
+    ground, height = g.land.ravel(), g.h.ravel()
+    trees = {}
+
+    def to(*kinds):
+        """km from each place to the nearest ground of these kinds"""
+        tree = trees.setdefault(kinds, cKDTree(at[np.isin(ground, [c.LAND[k] for k in kinds])]))
+        return tree.query(here)[0]
+    with open(t.ROOT / 'base/land/provinces.csv', encoding='utf-8') as f:
+        folder = {r['place']: r['folder'].split('/')[0] for r in csv.DictReader(f)}
+    lists = [r for r in t.read('places') if folder.get(r['place']) not in OUTSIDE]
+    names = [r['place'] for r in lists]
+    here = c.xyz([g.at(n) for n in names])
+    region = t.regions([g.at(n) for n in names])
+    people, coins, fields = (np.array([float(r[k] or 0) for r in lists]) for k in ('people', 'coins_in_grams_of_astrel', 'own_fields_in_hectares'))
+
+    # which grain the air and the soil give
+    wet, hot = near(to('the Mere'), WET, 6), near(to('lava', 'volcanoes', 'lava tableland'), HOT, 6)
+    soil = dict(orzina=(1 - wet) * (1 - hot), debru=(1 - wet) * hot, cacino=wet)
+    # the part of its own food that the fields of a place give. Medrenne is too cold for a grain that goes into bread
+    grows = np.minimum(1, fields * np.array([t.GRAIN[r] for r in region]) / (people * t.EATS))
+    make = {k: grows * soil[k] * (region != 'medrenne') for k in GRAINS}
+    make['colored_stones'] = near(to('crevices'), 250, 4)
+    make['salt'] = near(to('salt basin', 'Dry Sea', 'Mirova'), 150, 4)
+    make['linen_and_oil'] = grows * (1 - wet / 2)                                  # both from Olessa, which likes dry air
+    around = cKDTree(at).query_ball_point(here, 150)
+    high = np.array([(height[k] > 600).mean() for k in around])
+    make['metal'] = np.minimum(1, 3 * high) * near(to('the Mere'), 700, 4)        # the rims of the old crater
+    woods = np.isin(ground, [c.LAND['great forest'], c.LAND['burnt woodland']])
+    make['wood'] = np.minimum(1, 2 * np.array([woods[k].mean() for k in around]))
+    make['dried_fish'] = near(to('the Mere', 'Mirova', 'a lake'), 40, 4)
+
+    best = np.argmax([soil[k] for k in GRAINS], 0)
+    wants = {k: np.where(best == i, 1, .1 + .8 * coins / (coins + RICH)) for i, k in enumerate(GRAINS)}
+    scale = lambda v: int(round(float(v) * 10))
+    return [dict(place=n, **{k: scale(v[i]) for k, v in make.items()}, **{f'wants_{k}': scale(v[i]) for k, v in wants.items()})
+            for i, n in enumerate(names)]
+
+
+if __name__ == '__main__':
+    t.write('goods-of-places', goods(c.Globe()))
