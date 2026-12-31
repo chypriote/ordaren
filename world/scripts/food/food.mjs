@@ -68,6 +68,8 @@ const RESERVE = 0.03, [MORE_LAND, MORE_ROOM] = [0.015, 0.2];
 // A small town keeps this part of its land when the winner takes villages: the town with its own fields.
 const MOST_OF_A_LAND = 0.5;
 const TO_SELL = 0.15, SELLS_MORE = 0.3, NEW_FIELDS = 0.01, PAYS_FROM = { Varagne: 1, Neresol: 1.2 };
+// How strongly a dear price makes a city richer. At twice the usual price, it can buy 9 of 100 more stones. A higher number starves the other towns.
+const RICHER = 1 / 8;
 // Help and hate from the time after the first day become weaker with each half year.
 const FORGETS = 0.98, FORGOTTEN = 0.01;
 // Of the people who became bandits, half are dead or work again after about ten years.
@@ -260,7 +262,7 @@ export function harvest(before, seed, wars = before.wars) {
   const usual = new Map(west.map((land) => [land, supply * land.pays * Math.sqrt(earns(food, land))]));
   // A city that sells at a high price buys more of them, up to what its fields need. The others then find fewer.
   // Rule: food 30.
-  const extra = (land) => (land.sells ? Math.max(0, Math.min(1, usual.get(land) * Math.sqrt(land.dear)) - usual.get(land)) : 0);
+  const extra = (land) => (land.sells ? Math.max(0, Math.min(1, usual.get(land) * land.dear ** RICHER) - usual.get(land)) : 0);
   const others = 1 - sum(west, (land) => land.people * extra(land)) / sum(west, (land) => land.people * usual.get(land));
   const gets = (land) => (usual.get(land) * others + extra(land)) * (land.young ?? 1);
 

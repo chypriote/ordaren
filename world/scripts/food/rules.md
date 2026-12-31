@@ -23,7 +23,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 27. Each town has its own price of bread.** A cart at the gate of a farm city with a full store costs 1. Three things make it dearer: the way from the cheapest city that still sells, a low store, and food that is missing. A town with its own fields pays less for the way, while its store is full. A hungry city sells nothing, so its buyers pay for the way from the next city. There is no upper limit.
 - **food 28. The carts follow the price.** Each city sends its carts to its own buyers: more to a near town and to a dear one. A hungry town that never buys grain in a normal year gets carts too, and then the usual buyers get fewer. Any city with a good store can load more carts for a hungry town, when the grain is worth more there than at home and on the way. Grain that nobody wants stays at home.
 - **food 29. The carts wait for the news.** The news of a hunger walks 50 km in a day to the city, and the carts walk 30 km in a day back. A town that waits longer loses more people. A town more than 3,750 km away gets the carts only after the next harvest.
-- **food 30. Dear bread makes the seller rich.** A city of Varagne that sells at a high price buys more stones, up to what its fields need. When there are too few stones, the other towns get fewer.
+- **food 30. Dear bread makes the seller a little richer.** A city of Varagne that sells at a high price buys some more stones, up to what its fields need. When there are too few stones, the other towns get fewer.
 
 ## What many people do
 
