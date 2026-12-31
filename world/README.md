@@ -71,9 +71,9 @@ node world/scripts/all-tests.mjs --long    the slow tests too
 **Run the tests again after a merge of `main`** only when the merge changes something that the scripts read:
 
 - `world/scripts/`, `names/` or `base/`
-- the wiki pages [All places](../wiki/chapters/08-all-places.md) and [Rivers, lakes and seas](../wiki/pages/rivers-lakes-and-seas.md)
+- the wiki pages [All places](../wiki/chapters/08-all-places.md) and [Rivers, lakes and seas](../wiki/nature/rivers-lakes-and-seas.md)
 - the position on the page of a place
-- the name of a page in `wiki/pages/` (a new, renamed or removed page), because the name generator skips names that have a page
+- the name of a page in `wiki/` (a new, renamed or removed page), because the name generator skips names that have a page
 
 **To see how a change moves how often events come,** compare 32 centuries before and after it. Use 256 centuries only for a change that can move crowns or hunger.
 

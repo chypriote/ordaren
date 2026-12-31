@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 sys.path.insert(0,'..');import check as c
 G=c.Globe('..');L=c.Land(G)
-page=Path('../../wiki/pages/names-of-new-places.md').read_text(encoding='utf-8')
+page=Path('../../wiki/names/names-of-new-places.md').read_text(encoding='utf-8')
 rows=lambda part:[(n,(float(x)*(1 if e=='E' else -1),float(y)*(1 if s=='N' else -1)))
                   for n,y,s,x,e in re.findall(r'^\| (\w+) \| ([\d.]+)° ([NS]), ([\d.]+)° ([EW]) \|',part,re.M)]
 cities,towns=map(rows,page.split('## New cities around Solvano')[1].split('\n## New towns\n'))

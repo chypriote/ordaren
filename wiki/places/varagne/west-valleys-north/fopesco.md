@@ -7,7 +7,7 @@ aliases: ["Fopesco"]
 
 # Fopesco
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: west valleys](../../../pages/varagne-west-valleys.md) · [Founding event](../../../pages/history-of-the-new-towns-varagne.md#20000-years-ago-central-and-northern-western-valleys)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: west valleys](../varagne-west-valleys.md) · [Founding event](../../../history/history-of-the-new-towns-varagne.md#20000-years-ago-central-and-northern-western-valleys)
 
 *Farm city · farming and trade*
 

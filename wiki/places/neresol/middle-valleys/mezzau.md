@@ -7,7 +7,7 @@ aliases: ["Mezzau"]
 
 # Mezzau
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Neresol: east valleys](../../../pages/neresol-east-valleys.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Neresol: east valleys](../neresol-east-valleys.md)
 
 *Farm city on the long lakes*
 
@@ -19,4 +19,4 @@ Farm city on the long lakes. *Farming and fishing.* The long lakes hold water in
 
 ## History
 
-The long lakes hold water through dry seasons, so people could farm their shores and fish. Families from Girest and Ruvalda met here about 20,000 years ago (the [northern river valleys](../../../pages/history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys) group). During Neresol’s independence ([the event](../../../pages/tolls-and-kings.md#neresol-becomes-independent)), the lakeside settlement linked the northern and southern valleys. Old landings now lie on dry mud where the lakes have shrunk. (proposal)
+The long lakes hold water through dry seasons, so people could farm their shores and fish. Families from Girest and Ruvalda met here about 20,000 years ago (the [northern river valleys](../../../history/history-of-the-new-towns-neresol.md#20000-years-ago-northern-river-valleys) group). During Neresol’s independence ([the event](../../../history/tolls-and-kings.md#neresol-becomes-independent)), the lakeside settlement linked the northern and southern valleys. Old landings now lie on dry mud where the lakes have shrunk. (proposal)

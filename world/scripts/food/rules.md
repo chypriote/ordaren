@@ -13,7 +13,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 9. An old enemy attacks a hungry town,** because its fighters have little hope and its stores are empty. The larger the quarrel, the more often this happens.
 - **food 10. Hungry people rise** against a ruler whom they do not love. The ruler opens the stores, beats them, or falls.
 - **food 11. Bandits rob a hungry town more often.**
-- **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/pages/nocant.md), where the knights take everybody. Some become bandits. The longer the way is, the more often they stay, and then more of them die.
+- **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/places/tranelle/sarn-valley-and-west/nocant.md), where the knights take everybody. Some become bandits. The longer the way is, the more often they stay, and then more of them die.
 - **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
 - **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.
 - **food 15. Who can sell grain grows more of it when the price is good.** Varagne does it when bread at the Mere becomes dearer than usual. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.

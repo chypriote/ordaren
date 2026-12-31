@@ -14,10 +14,17 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 WIKI = ROOT / "wiki"
-PAGES = ("pages/", "places/", "../base/")
 
 # Address on the website -> folder in the repository.
 COPIES = {"compendium": "compendium", "globe": "globe/page", "maps": "maps", "wiki/pictures": "wiki/pictures", "base/first-day": "base/first-day", "base/rules/dueling": "base/rules/dueling", "base/land": "base/land", "world/models": "world/models"}
+
+
+MODELS = "worldbuilding/decided/3d-models.md"
+
+
+def is_page(f):
+    """A page of one subject: not a chapter and not the front page."""
+    return f.startswith("../base/") or "/" in f and not f.startswith(("chapters/", "../"))
 
 
 def read(path):
@@ -228,9 +235,9 @@ def main():
     # Which pages mention a page?
     mentions = {f: [] for f in files}
     for f, (_, text) in files.items():
-        if f.startswith(PAGES):
+        if is_page(f):
             for name in sorted({link(WIKI / f"{f}/../{name}", WIKI) for name in re.findall(r"\]\(([\w./-]+\.md)", own_text(text))}):
-                if name != f and name.startswith(PAGES):
+                if name != f and is_page(name):
                     mentions[name].append(f)
 
     search = []
@@ -238,7 +245,7 @@ def main():
         url = web(f)
         folder = (WIKI / f).parent
         up = "" if folder == WIKI else link(WIKI, folder) + "/"
-        place = re.search(r"chapters/([\w-]+\.md)", text) if f.startswith(PAGES) else None
+        place = re.search(r"chapters/([\w-]+\.md)", text) if is_page(f) else None
         here = f"chapters/{place[1]}" if place else f
         menu = "".join(
             f'<li><a href="{up}{web(c)}"{" aria-current=\"true\"" if c == here else ""}>{html.escape(title[c])}</a></li>'
@@ -246,12 +253,12 @@ def main():
         body = to_html(text, folder)
         if names.get("status", "decided") != "decided":
             body = body.replace("</h1>", f'</h1><p class="status">{names["status"]}</p>', 1)
-        if f == "pages/3d-models.md":
+        if f == MODELS:
             body = viewer(body)
-        if f.startswith("places/"):
+        if f.startswith("places/") and (title[f] in lists[0] or f.endswith("/index.md")):
             card, boxes, open_points, references, debug = city_parts(f, names, text, title, folder, lists, page_of, position)
             body = body.replace("</h1>", "</h1>" + card, 1) + boxes + open_points + references + debug
-        elif f.startswith("pages/") and names.get("kind") == "place" and title[f] in position:
+        elif is_page(f) and names.get("kind") == "place" and title[f] in position:
             body = body.replace("</h1>", "</h1>" + place_card(title[f], text, position, lists[1]), 1)
         if mentions[f]:
             body += '<h2 id="mentioned">Mentioned on</h2><p class="mentions">' + " ".join(
@@ -259,7 +266,7 @@ def main():
         page = OUT / "wiki" / url
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(PAGE.format(title=html.escape(title[f]), up=up, root=up + "../", menu=menu, body=body,
-            models=f'<li><a href="{up}pages/3d-models.html"{" aria-current=\"true\"" if f == "pages/3d-models.md" else ""}>3D models</a></li>'), encoding="utf-8", newline="\n")
+            models=f'<li><a href="{up}{web(MODELS)}"{" aria-current=\"true\"" if f == MODELS else ""}>3D models</a></li>'), encoding="utf-8", newline="\n")
         if "old" in names:
             old = page.parent / (names["old"] + ".html")
             old.write_text(MOVED.format(to=link(page, old.parent)), encoding="utf-8", newline="\n")

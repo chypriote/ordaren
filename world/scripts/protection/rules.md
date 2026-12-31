@@ -1,6 +1,6 @@
 # Protection
 
-One town protects another. On the first day, these are the [towns of the coast](../../../wiki/pages/living-memory.md#who-holds-the-land-today). The fighters of the protector stand on the walls of the town (war 4).
+One town protects another. On the first day, these are the [towns of the coast](../../../wiki/history/living-memory.md#who-holds-the-land-today). The fighters of the protector stand on the walls of the town (war 4).
 
 - **protection 1. Protection ends with the freedom of one of the two.** A town that another one took has no protector anymore. A protector that another one took cannot protect.
 - **protection 2. A protected town pays each year.** After the harvests, it sends to its protector the worth of 3 parts of 100 of a full store, between two who do not care. A quarrel makes it less, and a friendship more. It pays in grain when its store is full, and in coins when it needs the grain itself. A town without coins and with an empty store pays almost nothing.

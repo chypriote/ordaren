@@ -7,7 +7,7 @@ aliases: ["Quires"]
 
 # Quires
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../../../pages/varagne-great-lake.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../varagne-great-lake.md)
 
 *Town on the long lake*
 

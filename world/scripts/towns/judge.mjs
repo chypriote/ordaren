@@ -19,7 +19,7 @@ const placeOf = ({ name, region }) => (onWater(name) ? 'the water' : CITIES[regi
 
 // How much people hate a ruler whom they do not love.
 const ANGRY = 5, LOVES_NOBODY = 3.5;
-// What often happens for a great crime: the table in wiki/pages/crime-and-punishment.md .
+// What often happens for a great crime: the table in wiki/peoples/crime-and-punishment.md .
 const OFTEN = {
   Tranelle: { works: 3, sold: 1, hangs: 2 },
   Varagne: { works: 3, hangs: 2 },

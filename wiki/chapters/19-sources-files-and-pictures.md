@@ -4,9 +4,9 @@
 
 ## Pages
 
-- [Files](../pages/files.md)
-- [3D models](../pages/3d-models.md)
-- [For the day when the world is shown](../pages/for-the-day-when-the-world-is-shown.md)
-- [Rules for coats of arms](../pages/rules-for-coats-of-arms.md)
-- [Pictures to correct or to make](../pages/pictures-to-correct-or-to-make.md)
-- [Meetings of surges to make later](../pages/meetings-of-surges-to-make-later.md)
+- [Files](../worldbuilding/decided/files.md)
+- [3D models](../worldbuilding/decided/3d-models.md)
+- [For the day when the world is shown](../worldbuilding/decided/for-the-day-when-the-world-is-shown.md)
+- [Rules for coats of arms](../worldbuilding/decided/rules-for-coats-of-arms.md)
+- [Pictures to correct or to make](../worldbuilding/to-do/pictures-to-correct-or-to-make.md)
+- [Meetings of surges to make later](../worldbuilding/to-do/meetings-of-surges-to-make-later.md)

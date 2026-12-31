@@ -1,5 +1,5 @@
 // Decides how the faiths move from town to town, what monks and believers do, and when a dark cult grows. Where each faith is at home
-// stands in wiki/pages/temples-and-monasteries.md. The kinds come from the family "Faith" in events.md.
+// stands in wiki/peoples/ondavan/temples-and-monasteries.md. The kinds come from the family "Faith" in events.md.
 import { feel } from '../food/hunger.mjs';
 import { change, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';

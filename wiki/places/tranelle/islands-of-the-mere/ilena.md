@@ -7,7 +7,7 @@ aliases: ["Ilena"]
 
 # Ilena
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: islands of the Mere](../../../pages/tranelle-islands-of-the-mere.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: islands of the Mere](../tranelle-islands-of-the-mere.md)
 
 *Stilt town · fishing*
 

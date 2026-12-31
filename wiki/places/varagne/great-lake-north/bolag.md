@@ -7,7 +7,7 @@ aliases: ["Bolag"]
 
 # Bolag
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../../../pages/varagne-great-lake.md) · [Founding event](../../../pages/history-of-the-new-towns-varagne.md#20000-years-ago-great-lake-river-flats-and-dark-soil)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../varagne-great-lake.md) · [Founding event](../../../history/history-of-the-new-towns-varagne.md#20000-years-ago-great-lake-river-flats-and-dark-soil)
 
 *Shore town · fishing and farming*
 

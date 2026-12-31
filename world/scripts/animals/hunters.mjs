@@ -1,5 +1,5 @@
 // Decides when hungry hunters come to the roads and the fields of a town, and what the town does about it. In the farm valleys and around
-// the Mere, this is the Levren, and its prey is the Pascol, which eats the grain: wiki/pages/hunters-on-the-roads.md
+// the Mere, this is the Levren, and its prey is the Pascol, which eats the grain: wiki/animals/hunters-on-the-roads.md
 import { farmVillage } from '../food/village.mjs';
 import { less } from '../shared/scales.mjs';
 

@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Status marks](../pages/status-marks.md)
-- [Words and measures](../pages/words-and-measures.md)
-- [Working rules with Nico](../pages/working-rules-with-nico.md)
-- [Style that Nico wants](../pages/style-that-nico-wants.md)
+- [Status marks](../worldbuilding/decided/status-marks.md)
+- [Words and measures](../nature/words-and-measures.md)
+- [Working rules with Nico](../worldbuilding/decided/working-rules-with-nico.md)
+- [Style that Nico wants](../worldbuilding/decided/style-that-nico-wants.md)

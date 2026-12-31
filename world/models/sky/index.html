@@ -27,7 +27,7 @@ button{font:inherit;font-size:14px;color:#fff;background:#4a3a2c;border:0;border
 <script type="module">
 import*as town from'./town.js';import{makeWeather,SKIES,NOON,PLAY,sunAt,sunDir,mix}from'./weather.js';
 const $=i=>document.getElementById(i),c=$('c'),q=new URLSearchParams(location.search);
-// The giant is 13 degrees wide (wiki/pages/light-and-night.md). This is its radius.
+// The giant is 13 degrees wide (wiki/nature/light-and-night.md). This is its radius.
 const R=6.5*Math.PI/180;
 let sky=q.get('sky')||'noon',season=q.get('season')||'harvested',harvest=q.get('harvest')||'normal',playing=-1,now=null;
 const view=window.view={x:-30,z:10,half:240,yaw:-.75,pitch:.62,look:false,turn:1.17,up:.5,fov:82,lens:true},goal={...view};

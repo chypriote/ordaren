@@ -7,7 +7,7 @@ aliases: ["Selriv"]
 
 # Selriv
 
-[Chapter 8: All places](../../chapters/08-all-places.md) › [Medrenne](../../pages/medrenne-2.md)
+[Chapter 8: All places](../../chapters/08-all-places.md) › [Medrenne](medrenne-2.md)
 
 *Town · farming and trade*
 

@@ -7,7 +7,7 @@ aliases: ["Timpoz"]
 
 # Timpoz
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: counties](../../../pages/tranelle-counties.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: counties](../tranelle-counties.md)
 
 *County at the red hills*
 
@@ -15,4 +15,4 @@ aliases: ["Timpoz"]
 
 *Coat of arms*
 
-County at the red hills. *Farming and trade.* It has the last good wells before the red badlands. The [castle](../../../pages/buildings-and-walls-of-the-towns.md#castles-that-the-land-shaped) is a wall around the wells. People farm a few fields, and sell food and water to travellers. Slave hunters pass here on the way to the south. Name: from “Ultimi pozzi”, then Timpozzi: last wells. Key: `Rovena`.
+County at the red hills. *Farming and trade.* It has the last good wells before the red badlands. The [castle](../../../peoples/buildings-and-walls-of-the-towns.md#castles-that-the-land-shaped) is a wall around the wells. People farm a few fields, and sell food and water to travellers. Slave hunters pass here on the way to the south. Name: from “Ultimi pozzi”, then Timpozzi: last wells. Key: `Rovena`.

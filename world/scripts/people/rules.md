@@ -1,6 +1,6 @@
 # Rules: people with a name
 
-Who the people with a name are, how they live, and who follows on a seat. The [first day](../../../wiki/pages/people-of-the-first-day.md) gives the people, and the [kinds of events](../../events.md#a-rulers-and-heirs) say what can happen around a seat.
+Who the people with a name are, how they live, and who follows on a seat. The [first day](../../../wiki/history/people-of-the-first-day.md) gives the people, and the [kinds of events](../../events.md#a-rulers-and-heirs) say what can happen around a seat.
 
 ## Lives
 
@@ -19,7 +19,7 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 10. A dead bearer's sword goes to another knight of the order.** Also an order without a bearer gets a leader this way.
 - **people 11. A child gets a regent,** the other parent or the nearest adult relative. Neighbors see a weak time. When the child is grown up, an ambitious regent does not always leave.
 - **people 12. A relative can fight the heir** for the seat, in a duel or at night. The more ambition and the less loyalty somebody has, the more often this happens.
-- **people 13. Who loses a seat and lives flees to [Mirova](../../../wiki/pages/mirova.md).** Some come back years later with foreign fighters, or their children do. The enemy who caught a ruler can send these fighters.
+- **people 13. Who loses a seat and lives flees to [Mirova](../../../wiki/nature/mirova.md).** Some come back years later with foreign fighters, or their children do. The enemy who caught a ruler can send these fighters.
 - **people 14. One person can inherit two towns.** When this ruler dies, the second town often does not want the same heir, most of all when it is far away.
 - **people 15. If no family is left,** the strongest court knight takes the seat. Some towns choose a speaker and live without a lord. Later, some of them ask for a lord again.
 - **people 16. When the people take the seat,** they accept a loyal heir, or the one who led them rules.
@@ -35,7 +35,7 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 
 ## Love, friends and hate
 
-- **people 23. A child of a ruling family can love somebody from an enemy family** who lives near. A loyal ruler lets them marry, and the quarrel becomes smaller. Brave lovers go away together to [Mirova](../../../wiki/pages/mirova.md), and both families lose a child. An ambitious ruler takes them apart, and they never forget it.
+- **people 23. A child of a ruling family can love somebody from an enemy family** who lives near. A loyal ruler lets them marry, and the quarrel becomes smaller. Brave lovers go away together to [Mirova](../../../wiki/nature/mirova.md), and both families lose a child. An ambitious ruler takes them apart, and they never forget it.
 - **people 24. A marriage can end.** When the quarrel between the two families becomes large, the one who came from the other family goes home. An ambitious ruler without a child sends the other one home after many years. In both cases, the quarrel grows. The children stay.
 - **people 25. Two rulers can become friends.** They live near each other, are loyal and nearly of the same age, and their towns have no quarrel. The more friends a ruler has, the less often a new one comes. The two towns then like each other more.
 - **people 26. Two enemies can promise their children to each other** while these are still small. The quarrel becomes smaller on this day, and again at the wedding. But a ruler with much ambition and little loyalty breaks the promise when a better offer comes. Then the quarrel is larger than before.
@@ -57,7 +57,7 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 45. One person can say no.** A betrayal needs somebody who does it: the killer who takes the coins, the servant who pours the poisoned wine, or the captain whose fighters should change sides in a war. A loyal person says no, and then the betrayal does not happen. The captain leads the fighters to the partner, as the town swore. A ruler with little loyalty hangs the person who said no, and the town loves this ruler less.
 - **people 35. After a hunger, a ruler can build a mill or a ditch,** more often a clever one. The town can work more fields from then on.
 - **people 36. After a won war, an ambitious ruler puts up a statue.** The town becomes more famous. When its people are hungry, they love the ruler less.
-- **people 37. Somebody gives everything away,** in a hunger, in a town with the faith [Rommola](../../../wiki/pages/faith-and-dark-cults.md). The town gets this grain, the faith grows, and the person lives as a monk.
+- **people 37. Somebody gives everything away,** in a hunger, in a town with the faith [Rommola](../../../wiki/peoples/ondavan/faith-and-dark-cults.md). The town gets this grain, the faith grows, and the person lives as a monk.
 - **people 38. A child of a ruling family becomes a priest** of a school, more often a clever one, and seldom the first heir. A priest does not take a seat.
 - **people 39. Somebody of the court sells a secret** to the town that hates the ruler most. This town says it aloud, and the two hate each other more.
 - **people 40. A farmer who was sold escapes from the mines** and comes home. The town then hates the seller more, and loves its own ruler less, who did not buy the farmer back.
