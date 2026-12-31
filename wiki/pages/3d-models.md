@@ -31,8 +31,54 @@ The models are in [world/models](../../world/models/README.md), one layer beneat
 - [Houses](../../world/models/buildings/houses.html)
 - [Special buildings](../../world/models/buildings/special.html)
 - [Towns as miniatures](../../world/models/buildings/towns.html)
-- [Cities and groves](../../world/models/cities/index.html)
 - [Valmor](../../world/models/valmor/index.html)
+
+## Cities
+
+### Neresol
+
+- [Bandur](../../world/models/cities/index.html#bandur)
+- [Bevvig](../../world/models/cities/index.html#bevvig)
+- [Galzot](../../world/models/cities/index.html#galzot)
+- [Girest](../../world/models/cities/index.html#girest)
+- [Mezzau](../../world/models/cities/index.html#mezzau)
+- [Ruvalda](../../world/models/cities/index.html#ruvalda)
+- [Zommar](../../world/models/cities/index.html#zommar)
+
+### Tranelle
+
+- [Caldrun](../../world/models/cities/index.html#caldrun)
+- [Coflens](../../world/models/cities/index.html#coflens)
+- [Ferrun](../../world/models/cities/index.html#ferrun)
+- [Foscar](../../world/models/cities/index.html#foscar)
+- [Narmay](../../world/models/cities/index.html#narmay)
+- [Selmarc](../../world/models/cities/index.html#selmarc)
+
+### Varagne
+
+- [Benarve](../../world/models/cities/index.html#benarve)
+- [Campouvre](../../world/models/cities/index.html#campouvre)
+- [Durrive](../../world/models/cities/index.html#durrive)
+- [Labrig](../../world/models/cities/index.html#labrig)
+- [Luscet](../../world/models/cities/index.html#luscet)
+- [Maigel](../../world/models/cities/index.html#maigel)
+- [Solvano](../../world/models/cities/index.html#solvano)
+- [Vauquet](../../world/models/cities/index.html#vauquet)
+
+### Groves
+
+- [Acolinoi](../../world/models/cities/index.html#acolinoi)
+- [Fermafoi](../../world/models/cities/index.html#fermafoi)
+- [Nebianova](../../world/models/cities/index.html#nebianova)
+- [Pluvisem](../../world/models/cities/index.html#pluvisem)
+- [Tornasel](../../world/models/cities/index.html#tornasel)
+- [Umbraprim](../../world/models/cities/index.html#umbraprim)
+
+### Sorenai
+
+- [Anganato](../../world/models/cities/index.html#anganato)
+- [Oremul](../../world/models/cities/index.html#oremul)
+- [Shionate](../../world/models/cities/index.html#shionate)
 
 ## Land and sky
 

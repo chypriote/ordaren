@@ -189,11 +189,24 @@ def city_parts(f, names, text, title, folder, lists, page_of, position):
     return card, boxes, open_points, references, debug
 
 
+def fold(links):
+    """Each heading of the list opens and closes what stands under it."""
+    start, *parts = re.split(r"<h([23])[^>]*>(.*?)</h\1>", links)
+    out, open_levels = [start], []
+    for level, name, under in zip(parts[::3], parts[1::3], parts[2::3]):
+        while open_levels and open_levels[-1] >= level:
+            out.append("</details>")
+            open_levels.pop()
+        open_levels.append(level)
+        out.append(f"<details><summary>{name}</summary>{under}")
+    return "".join(out) + "</details>" * len(open_levels)
+
+
 def viewer(body):
     """The page of the 3D models: its list on the left, and the chosen model beside it."""
     head, rest = body.split("<h2", 1)
     first = re.search(r'href="([^"]+)"', rest)[1]
-    links = ("<h2" + rest).replace('<a href=', '<a target="model" href=')
+    links = fold("<h2" + rest).replace('<a href=', '<a target="model" href=')
     return (f'{head}<div class="viewer"><div>{links}</div>'
             f'<div><a id="full" href="{first}">Open full screen</a><iframe name="model" title="The chosen model" src="{first}" allowfullscreen></iframe></div></div>')
 
