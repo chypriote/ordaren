@@ -156,7 +156,7 @@ const [small, large] = [caravans.filter(({ carts }) => carts <= 8), caravans.fil
 test('days 13: a large caravan has more fighters, a small one goes faster, and none has fewer than 4 carts', () => {
   assert.ok(small.length > 100 && large.length > 100, `${small.length} small, ${large.length} large`);
   assert.ok(caravans.every(({ carts }) => carts >= 4));
-  assert.ok(Math.max(...small.map(({ fighters }) => fighters)) < Math.min(...large.map(({ fighters }) => fighters)));
+  assert.ok(small.reduce((most, { fighters }) => Math.max(most, fighters), 0) < large.reduce((least, { fighters }) => Math.min(least, fighters), Infinity));
   // On the same way, the small ones need less time.
   const time = (list) => list.reduce((all, { leave, arrive }) => all + arrive - leave, 0) / list.length;
   let faster = 0, slower = 0;

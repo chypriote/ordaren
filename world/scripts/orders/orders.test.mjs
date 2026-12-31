@@ -13,7 +13,7 @@ import { league } from './league.mjs';
 import { firstOrders, open, ordersYear } from './orders.mjs';
 import { passes, realms } from './passes.mjs';
 import { side } from './knights.mjs';
-import { endings, plots, seconds } from './splits.mjs';
+import { end, endings, plots, seconds } from './splits.mjs';
 import { famous, orderStates } from './state.mjs';
 import { secretsYear } from './secrets.mjs';
 import { asks, betterToll, byLength, danger, emptyPart, firstRoads, money, tolls, tollsOf, traffic } from './tolls.mjs';
@@ -402,4 +402,16 @@ test('orders 29: brigands attack stretches of road, and an order fights to get o
   const events = centuries().flatMap(({ events }) => events);
   const attacks = events.filter(({ what }) => what === 'brigands attack a road'), freed = events.filter(({ what }) => what === 'an order frees a road');
   assert.ok(attacks.some(({ won, land }) => won && land) && attacks.some(({ won }) => !won) && freed.some(({ won }) => won), `${attacks.filter(({ won }) => won).length} of ${attacks.length} attacks win, ${freed.filter(({ won }) => won).length} of ${freed.length} freed`);
+});
+
+test('orders 30: the towns of a dead order are free again, and an order that takes in another one also takes its towns', () => {
+  const holder = (takes) => {
+    const food = structuredClone(day), { all } = food.orders, town = food.lands.find(({ name }) => name === 'Narmay');
+    town.holder = 'Belisond';
+    all.Belisond.towns = [{ town: 'Narmay', dues: 100, until: 50, city: false }];
+    end(food, all.Belisond, chance(1), takes && all[takes]);
+    return [town.holder, all.Severast.towns.map((one) => one.town)];
+  };
+  assert.deepEqual(holder(), [null, []]);
+  assert.deepEqual(holder('Severast'), ['Severast', ['Narmay']]);
 });
