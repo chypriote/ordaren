@@ -3,7 +3,7 @@
 import { band, leaderOf, meet, SKIRMISH } from '../clans/band.mjs';
 import { push } from '../century/story.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay, inGroup } from '../shared/lists.mjs';
+import { firstDay, inGroup, landIn } from '../shared/lists.mjs';
 import { BIRTHS, DEATHS } from '../food/village.mjs';
 import { wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
@@ -18,7 +18,7 @@ const round = (number) => +number.toFixed(5);
 const spot = ({ x, y }) => ({ longitude: x, latitude: y });
 const known = {};
 const km = (one, two) => known[`${one} ${two}`] ??= Math.round(kilometers(spot(PLACE[one]), spot(PLACE[two])));
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 
 const places = firstDay('places');
 const GROVES = inGroup('grove');

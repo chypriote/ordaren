@@ -4,7 +4,7 @@ import { meet, SKIRMISH } from '../clans/band.mjs';
 import { goal } from '../food/hunger.mjs';
 import { BANDITS, BIRTHS, DEATHS, DIE, EATS, inTranelle, LEAVE, perHectare, reserve } from '../food/village.mjs';
 import { grain } from '../food/harvest.mjs';
-import { firstDay, inGroup } from '../shared/lists.mjs';
+import { firstDay, inGroup, landIn } from '../shared/lists.mjs';
 import { newPerson, wantsMore } from '../people/people.mjs';
 import { leads } from '../people/seats.mjs';
 import { PLACE, VILLAGES } from '../shared/roads.mjs';
@@ -15,7 +15,7 @@ import { army, part } from '../war/army.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const at = ({ x, y }) => ({ longitude: x, latitude: y });
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 
 // Each village that stands in no list of a lord or of a town. The ones that are nearest to the same town count together.
 const KINDS = { 1: 'Farm village', 2: 'Shore village', 4: 'Wood village', 5: 'Hill village', 8: 'Stilt village' };

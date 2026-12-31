@@ -2,7 +2,7 @@
 // they do when a lord from outside takes a town of their land.
 import { band, leaderOf, meet, noSeat, seatOfClan, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
-import { firstDay, RULE } from '../shared/lists.mjs';
+import { firstDay, RULE, landIn } from '../shared/lists.mjs';
 import { BIRTHS, DEATHS, DIE, EATS, FOOD, LEAVE } from '../food/village.mjs';
 import { isAlive, isFalse } from '../people/people.mjs';
 import { dies, flees, follow, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
@@ -15,7 +15,7 @@ import { rate as rateAim } from '../war/target.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 
 const REGION = 'Medrenne', TOWNS = ['Fierpel', 'Barlegne', 'Fincrev'], OTHERS = 'the other clans';
 const all = firstDay('food-by-region').find(({ where }) => where === REGION);

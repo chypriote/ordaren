@@ -96,6 +96,13 @@ const cloneState = (value, seen = new WeakMap()) => {
   return result;
 };
 
+// The memory is large, and an entry never changes: a new event puts a new one. So a copy of the list of keys is enough.
+const copyOfMemory = (memory) => {
+  const copy = {};
+  for (const key in memory) copy[key] = memory[key];
+  return copy;
+};
+
 const places = firstDay('places');
 const regions = Object.fromEntries(firstDay('food-by-region').map((row) => [row.where, row]));
 const ON_THE_WATER = ['Lumera', 'Madrel', 'Porzate', 'Bomola', 'Ovarim', 'Piassut'];
@@ -158,7 +165,7 @@ export const firstFood = copied(() => { const lands = firstLands(), folk = first
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.
 export function harvest(before, seed, wars = before.wars) {
-  const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).filter(([, much]) => Math.abs(much) > FORGOTTEN).map(([who, much]) => [who, much * FORGETS])), wars: [], ...cloneState({ folk: before.folk, pacts: before.pacts, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, trade: before.trade, clans: before.clans, forest: before.forest, free: before.free, places: before.places, troubles: before.troubles, faith: before.faith, sick: before.sick, fought: before.fought, scars: before.scars, story: before.story, peaces: before.peaces, lies: before.lies, martyrs: before.martyrs, upstarts: before.upstarts, fallen: before.fallen, customs: before.customs, memory: before.memory }) };
+  const food = { ...before, bandits: Object.fromEntries(Object.entries(before.bandits).map(([region, n]) => [region, before.firstBandits[region] + (n - before.firstBandits[region]) * STAY_BANDITS])), feelings: Object.fromEntries(Object.entries(before.feelings).filter(([, much]) => Math.abs(much) > FORGOTTEN).map(([who, much]) => [who, much * FORGETS])), wars: [], ...cloneState({ folk: before.folk, pacts: before.pacts, roads: before.roads, orders: before.orders, secrets: before.secrets, mines: before.mines, magic: before.magic, beasts: before.beasts, kings: before.kings, trade: before.trade, clans: before.clans, forest: before.forest, free: before.free, places: before.places, troubles: before.troubles, faith: before.faith, sick: before.sick, fought: before.fought, scars: before.scars, story: before.story, peaces: before.peaces, lies: before.lies, martyrs: before.martyrs, upstarts: before.upstarts, fallen: before.fallen, customs: before.customs }), memory: copyOfMemory(before.memory) };
   const { year, half, folk } = food;
   // Each subject and each town has its own rolls in this half of the year.
   const own = (...names) => seed.at(year, half, ...names);

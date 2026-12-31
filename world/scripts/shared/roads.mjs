@@ -133,11 +133,19 @@ function throughOf(from, { last }) {
   return through;
 }
 
+// The scripts ask for the same ways millions of times, and a Map finds them faster than the object of a search.
+const asked = new Map();
 export function way(from, to) {
+  let of = asked.get(from);
+  if (!of) asked.set(from, of = new Map());
+  let answer = of.get(to);
+  if (answer) return answer;
   const found = waysFrom(from)[to];
   if (!found) throw new Error(`No way goes from ${from} to ${to}`);
   // Most callers want only the km.
-  return found.way ??= { km: Math.round(found.km), get through() { return found.through ??= throughOf(from, found); } };
+  answer = { km: Math.round(found.km), get through() { return found.through ??= throughOf(from, found); } };
+  of.set(to, answer);
+  return answer;
 }
 
 // The paths that only the Sorenai know. Gives the km between two places on them, and Infinity when no path joins the two.

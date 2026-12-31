@@ -23,8 +23,19 @@ const isFree = (land) => Boolean(land?.ruler?.id) && !land.holder;
 // Towns that only hold an old word, also when nobody knows their ruler yet.
 const keeps = (land) => Boolean(land?.ruler) && !land.holder;
 
-export const partners = (food, town) => food.pacts.filter(({ towns }) => towns.includes(town)).map((pact) => ({ pact, name: pact.towns.find((name) => name !== town) }));
-export const sworn = (food, one, two) => food.pacts.find(({ towns }) => towns.includes(one) && towns.includes(two));
+// The pacts of each town, in the order of the list. A pact is only added at the end of a list, and never changes its two towns.
+// A pact that ends makes a new list.
+const indexes = new WeakMap();
+const pactsOf = ({ pacts }, town) => {
+  let index = indexes.get(pacts);
+  if (!index || index.many > pacts.length) indexes.set(pacts, index = { many: 0, towns: new Map() });
+  for (; index.many < pacts.length; index.many++) {
+    for (const name of pacts[index.many].towns) index.towns.get(name)?.push(pacts[index.many]) ?? index.towns.set(name, [pacts[index.many]]);
+  }
+  return index.towns.get(town) ?? [];
+};
+export const partners = (food, town) => pactsOf(food, town).map((pact) => ({ pact, name: pact.towns.find((name) => name !== town) }));
+export const sworn = (food, one, two) => pactsOf(food, one).find(({ towns }) => towns.includes(two));
 
 // A council rules a city that elects its mayor, and a city of Varagne. A crown ends this.
 const council = (food, { name }) => {
@@ -77,7 +88,7 @@ function swear(food, luck, tell) {
     // Most towns are too far from each other. All else makes a pact less likely, and only a low price makes it more likely.
     if (!food.trade.price.low && first >= SWEARS * nearness(one.name, two.name) * like) continue;
     const before = sworn(food, one.name, two.name);
-    const has = [one, two].reduce((sum, { name }) => sum + partners(food, name).length, before ? -2 : 0), took = [one, two].reduce((sum, { name }) => sum + (held.get(name)?.length ?? 0), 0);
+    const has = [one, two].reduce((sum, { name }) => sum + pactsOf(food, name).length, before ? -2 : 0), took = [one, two].reduce((sum, { name }) => sum + (held.get(name)?.length ?? 0), 0);
     // Two who sell in the same city meet there each year and lose the same coins, so the way between them matters less, and they swear sooner.
     const { strong: price = 0 } = samePrice(food, one.name, two.name) ?? {}, same = price / (1 + price), near = (1 + 2 * same) * nearness(one.name, two.name) ** (1 - 0.5 * same);
     const wants = near * QUARREL ** quarrel(food, one.name, two.name) * PARTNER ** has * TAKES ** took * like * ([one, two].some((land) => council(food, land)) ? AGREES : 1);

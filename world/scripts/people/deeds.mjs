@@ -1,7 +1,7 @@
 // Decides what a person does beyond the own family and seat: a peace, a company without pay, secrets and murder for money, a ditch, a
 // statue, a gift of everything, the life of a priest, and a way out of the mines.
 import { feel, foes, quarrel } from '../food/hunger.mjs';
-import { firstDay } from '../shared/lists.mjs';
+import { firstDay, landIn } from '../shared/lists.mjs';
 import { EATS } from '../food/village.mjs';
 import { fresh } from '../shared/fresh.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -16,7 +16,7 @@ import { refuses, saysNo } from './refuses.mjs';
 import { dies, flees, heirs, seatOfTown, sit, WEAK_YEARS } from './seats.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
-const landOf = ({ lands }, town) => lands.find(({ name }) => name === town);
+const landOf = ({ lands }, town) => landIn(lands, town);
 // The ruler of a town that obeys nobody else.
 const rulerOf = (food, town) => {
   const land = landOf(food, town), seat = land && !land.holder && seatOfTown(food.folk, town);

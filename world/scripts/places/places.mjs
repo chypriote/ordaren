@@ -1,4 +1,5 @@
 // Decides where people who walk found a new town, what the new town eats, which lord takes or destroys it, and what becomes of a ruin.
+import { landIn } from '../shared/lists.mjs';
 import { readFileSync } from 'node:fs';
 import { kilometers } from '../../../names/regions.mjs';
 import { feel, goal } from '../food/hunger.mjs';
@@ -15,7 +16,7 @@ export const firstPlaces = () => ({ towns: [], ruins: [] });
 
 const at = ({ x, y }) => ({ longitude: x, latitude: y });
 const same = (one, two) => one.x === two.x && one.y === two.y;
-const landOf = ({ lands }, name) => lands.find((land) => land.name === name);
+const landOf = ({ lands }, town) => landIn(lands, town);
 // The km from a place to a spot: along the roads, and then on the new path to the nearest road.
 // Rule: places 5.
 export const reach = (spot, from) => way(from, spot.road).km + spot.path;
