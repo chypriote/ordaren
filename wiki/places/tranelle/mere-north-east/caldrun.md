@@ -8,7 +8,7 @@ old: caudrun
 
 # Caldrun
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: the coast of the Mere](../../../pages/tranelle-the-coast-of-the-mere.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: the coast of the Mere](../tranelle-the-coast-of-the-mere.md)
 
 *City at a river mouth on the Mere*
 
@@ -16,7 +16,7 @@ old: caudrun
 
 *Coat of arms*
 
-City at a river mouth on the [Mere](../../../pages/the-mere.md). *Loading rafts, melting and forging.* The roads from [Lirost](../lorn-valley-and-east/lirost.md) and [Coflens](../lorn-valley-and-east/coflens.md) and the wooden road from [Tagnova](tagnova.md) meet the river Brunn and the Mere here, so goods from the north and the east go onto the water in this place. Long [quays](../../../pages/buildings-and-walls-of-the-towns.md#work-and-water) of stone line both banks. A floating path comes from [Porzate](../islands-of-the-mere/porzate.md). The lord is under the protection of the count of [Boccalt](boccalt.md), although Caldrun is larger today and can call more fighters. Name: from “Calderoni”, then Calderon: the big pots of the cooks at the landing place. Key: `Jovana`.
+City at a river mouth on the [Mere](../../../nature/the-mere.md). *Loading rafts, melting and forging.* The roads from [Lirost](../lorn-valley-and-east/lirost.md) and [Coflens](../lorn-valley-and-east/coflens.md) and the wooden road from [Tagnova](tagnova.md) meet the river Brunn and the Mere here, so goods from the north and the east go onto the water in this place. Long [quays](../../../peoples/buildings-and-walls-of-the-towns.md#work-and-water) of stone line both banks. A floating path comes from [Porzate](../islands-of-the-mere/porzate.md). The lord is under the protection of the count of [Boccalt](boccalt.md), although Caldrun is larger today and can call more fighters. Name: from “Calderoni”, then Calderon: the big pots of the cooks at the landing place. Key: `Jovana`.
 
 - **The city** follows both banks of the Brunn for 12 km, from the stilts on the mud to the last houses between the fields. People load rafts, melt and forge metal, fish and trade.
 - **The landing place** at the Mere is the only part with a wall. The small castle of the lord stands inside it, and a bridge of planks on boats joins the two banks.

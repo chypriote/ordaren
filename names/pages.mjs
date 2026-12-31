@@ -1,15 +1,14 @@
-// The pages of the wiki about places. A city has its page in wiki/places/<region>/<sub-region>/, and the other places in wiki/pages/.
-import { existsSync, readdirSync } from 'node:fs';
-import { basename } from 'node:path';
+// The pages of the wiki about one subject. Each folder of wiki/ holds them, except chapters/.
+import { readdirSync } from 'node:fs';
+import { basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WIKI = fileURLToPath(new URL('../wiki/', import.meta.url));
 
-// Every page of the two folders, as a path from wiki/: pages/x.md or places/varagne/west-valleys/x.md.
+// Every page, as a path from wiki/: nature/the-mere.md or places/varagne/west-valleys-north/x.md.
 export function pagePaths() {
-  return ['pages', 'places'].flatMap((folder) => (existsSync(WIKI + folder)
-    ? readdirSync(WIKI + folder, { recursive: true }).filter((file) => file.endsWith('.md') && !file.endsWith('index.md')).map((file) => `${folder}/${file}`)
-    : []));
+  return readdirSync(WIKI, { recursive: true }).map((file) => file.split(sep).join('/'))
+    .filter((file) => file.endsWith('.md') && file.includes('/') && !file.startsWith('chapters/') && !file.endsWith('index.md'));
 }
 
 // The name of a page is its file name without .md.

@@ -7,7 +7,7 @@ aliases: ["Posasso"]
 
 # Posasso
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](../../../pages/varagne-and-the-far-range-smaller-towns.md) · [Founding event](../../../pages/history-of-the-new-towns-varagne.md#20000-years-ago-central-rivers-and-old-shield-lakes)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](../varagne-and-the-far-range-smaller-towns.md) · [Founding event](../../../history/history-of-the-new-towns-varagne.md#20000-years-ago-central-rivers-and-old-shield-lakes)
 
 *Shore town · fishing and farming*
 

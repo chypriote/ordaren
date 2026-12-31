@@ -7,7 +7,7 @@ aliases: ["Vitoma"]
 
 # Vitoma
 
-[Chapter 8: All places](../../chapters/08-all-places.md) · [Medrenne](../../pages/medrenne-2.md) · [Founding event](../../pages/history-of-the-new-towns-medrenne.md#1600-years-ago-far-western-river-farms)
+[Chapter 8: All places](../../chapters/08-all-places.md) · [Medrenne](medrenne-2.md) · [Founding event](../../history/history-of-the-new-towns-medrenne.md#1600-years-ago-far-western-river-farms)
 
 *Town · proposed history*
 

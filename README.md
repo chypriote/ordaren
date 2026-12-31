@@ -14,7 +14,7 @@ A grand and strange fantasy world, where the land explains its peoples, knights,
 
 ## The website
 
-Each change on `main` goes online at https://chypriote.github.io/ordaren/, with these folders at their own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/), [`/maps/`](https://chypriote.github.io/ordaren/maps/). The wiki shows the [3D models](https://chypriote.github.io/ordaren/wiki/pages/3d-models.html). Everybody can open all of it, so give players the address of the compendium.
+Each change on `main` goes online at https://chypriote.github.io/ordaren/, with these folders at their own address: [`/wiki/`](https://chypriote.github.io/ordaren/wiki/), [`/compendium/`](https://chypriote.github.io/ordaren/compendium/), [`/globe/`](https://chypriote.github.io/ordaren/globe/), [`/maps/`](https://chypriote.github.io/ordaren/maps/). The wiki shows the [3D models](https://chypriote.github.io/ordaren/wiki/worldbuilding/decided/3d-models.html). Everybody can open all of it, so give players the address of the compendium.
 
 `site/build.py` makes the website, and tells how to try it on your own computer.
 

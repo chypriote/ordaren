@@ -7,7 +7,7 @@ aliases: ["Maresto"]
 
 # Maresto
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../../../pages/varagne-great-lake.md) · [Founding event](../../../pages/history-of-the-new-towns-varagne.md#1400-years-ago-the-lake-crossing-after-the-kings)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: great lake](../varagne-great-lake.md) · [Founding event](../../../history/history-of-the-new-towns-varagne.md#1400-years-ago-the-lake-crossing-after-the-kings)
 
 *Boat town of Solvano · Boats and trade · proposed history*
 

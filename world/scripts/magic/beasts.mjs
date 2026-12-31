@@ -1,4 +1,4 @@
-// Decides when a huge beast walks, what it destroys, and who fights it: wiki/pages/how-magic-builds-up.md and how-the-beasts-fight.md
+// Decides when a huge beast walks, what it destroys, and who fights it: wiki/magic/how-magic-builds-up.md and how-the-beasts-fight.md
 // Only Issurit and Ur are near enough to come for a stack. Domurdom walks from volcano to volcano and needs no stack.
 import { kilometers, positionOf } from '../../../names/regions.mjs';
 import { army, march } from '../war/army.mjs';

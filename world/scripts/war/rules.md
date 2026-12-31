@@ -35,7 +35,7 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 
 Training is a number from 0 to 100. It says how well a person fights, and it changes each year. A master is above 90.
 
-- **war 17. Where a person trains decides how fast it grows.** Each place gives its points in a year. An order and a [school](../../../wiki/pages/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
+- **war 17. Where a person trains decides how fast it grows.** Each place gives its points in a year. An order and a [school](../../../wiki/knights/the-schools.md) teach best, then a lord's court, then a wooden sword at home. The knights of a court were at a school too. A guard or a brigand learns the least.
 - **war 18. Children learn faster,** and who knows more learns less each year, so nobody reaches 100. A clever person learns faster.
 - **war 19. A teacher makes a pupil up to twice as fast.** It depends on how much better the teacher is, how clever both are, and the ambition of the pupil or the loyalty of the teacher. In an order, the best older sword bearer teaches the young ones. Every other land has its own teachers, for courts, guards and rich children. With the same skill they help less, because they never fight with a living sword or against one.
 - **war 20. Each duel teaches something.** Without training, the number falls slowly to 60 of 100 of its best.
@@ -43,7 +43,7 @@ Training is a number from 0 to 100. It says how well a person fights, and it cha
 ## Walls and water
 
 - **war 21. A siege.** An army that is too weak for the walls waits outside. Hunger or a traitor opens the town, or the farmers go home for the next harvest. A town on stilts has fish at each tide, so hunger does not open it.
-- **war 22. The islands of the [Mere](../../../wiki/pages/the-mere.md) are hard to take,** because the rafts belong to the sea people. An army that pays finds more places. For each town that a ruler already holds, the sea people sell fewer places.
+- **war 22. The islands of the [Mere](../../../wiki/nature/the-mere.md) are hard to take,** because the rafts belong to the sea people. An army that pays finds more places. For each town that a ruler already holds, the sea people sell fewer places.
 
 ## Prisoners
 
@@ -57,9 +57,9 @@ Training is a number from 0 to 100. It says how well a person fights, and it cha
 
 ## Pacts and alliances
 
-The land says who needs whom. The rule says how they can tie, and how long the tie holds. A council rules the cities of [Varagne](../../../wiki/pages/varagne-the-cities.md) and [Neresol](../../../wiki/pages/neresol-the-cities.md), and it loses this to a crown.
+The land says who needs whom. The rule says how they can tie, and how long the tie holds. A council rules the cities of [Varagne](../../../wiki/peoples/ondavan/varagne-the-cities.md) and [Neresol](../../../wiki/peoples/ondavan/neresol-the-cities.md), and it loses this to a crown.
 
-On the first day, there are none. The only bond is the [protection of some towns](../../../wiki/pages/living-memory.md#who-holds-the-land-today) on the coast.
+On the first day, there are none. The only bond is the [protection of some towns](../../../wiki/history/living-memory.md#who-holds-the-land-today) on the coast.
 
 - **war 27. Two towns swear to defend each other** when both fear a ruler who takes one town after the other, when they have the same enemy, when they are friends, or when the same city pays both too little for their grain. The larger the danger or the friendship, the sooner they do it. Clever rulers and people who trust their neighbors do it sooner too. Each of these things makes a pact less likely: a longer way between the two, a larger quarrel, each partner that one of them already has, and each town that one of them took from others. A council must agree, so it swears less often than a lord. An enemy attacks a town less often with each partner that it has.
 - **war 28. An alliance goes further: the two also attack together.** They swear it against an enemy of both, or against an enemy of one of them. The more they like each other, the sooner a pact becomes an alliance. Two towns that lose by the same low price do not need to like each other. After a harvest, the more ambitious one leads the war, and the other one comes.

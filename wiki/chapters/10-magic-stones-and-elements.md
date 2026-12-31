@@ -6,10 +6,10 @@ All magic on Ordaren is one thing, born in the storms of the north. The five ele
 
 ## Pages
 
-- [The road of the magic](../pages/the-road-of-the-magic.md)
-- [Why the road is a circle](../pages/why-the-road-is-a-circle.md)
-- [One magic, not five](../pages/one-magic-not-five.md)
-- [What magic does, and to whom](../pages/what-magic-does-and-to-whom.md)
-- [How magic builds up](../pages/how-magic-builds-up.md)
-- [What people do with the stones today](../pages/what-people-do-with-the-stones-today.md)
-- [What moves on the roads](../pages/what-moves-on-the-roads.md)
+- [The road of the magic](../magic/the-road-of-the-magic.md)
+- [Why the road is a circle](../magic/why-the-road-is-a-circle.md)
+- [One magic, not five](../magic/one-magic-not-five.md)
+- [What magic does, and to whom](../magic/what-magic-does-and-to-whom.md)
+- [How magic builds up](../magic/how-magic-builds-up.md)
+- [What people do with the stones today](../magic/what-people-do-with-the-stones-today.md)
+- [What moves on the roads](../magic/what-moves-on-the-roads.md)

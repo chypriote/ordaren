@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-These lists stand in the [base](https://github.com/chypriote/ordaren/tree/main/base), and this page only shows them. They hold what the rules of the living world count on [the first day](../pages/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
+These lists stand in the [base](https://github.com/chypriote/ordaren/tree/main/base), and this page only shows them. They hold what the rules of the living world count on [the first day](../history/the-first-day.md). All amounts are estimates. Weights of money are in grams of Astrel, because Astrel is good everywhere.
 
 The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) defines how the living world changes after this day: its rules, kinds of events, and rates of births, deaths, harvests and losses in war. The wiki describes the world. The code remains authoritative when they disagree.
 
@@ -32,7 +32,7 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 
 **A range of people:** where a list says "300 to 500", chance gives each clan its number on the first day.
 
-**Fighters:** in a war, each house sends one person, and all grown-up [Olmiri](../pages/olmiri.md) can fight. "Always ready" counts the people who guard the place every day: knights, hired fighters, or people of the place who take turns. A village has no such guards.
+**Fighters:** in a war, each house sends one person, and all grown-up [Olmiri](../peoples/olmiri.md) can fight. "Always ready" counts the people who guard the place every day: knights, hired fighters, or people of the place who take turns. A village has no such guards.
 
 ## How the numbers hold together
 
@@ -62,5 +62,5 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 
 ### Troubles and starting presets
 
-- [Troubles of the living world](../pages/troubles-of-the-living-world.md): the kinds, their numbers and how they end.
-- [Starting presets](../pages/starting-presets.md): the five presets and the hero switch.
+- [Troubles of the living world](../history/troubles-of-the-living-world.md): the kinds, their numbers and how they end.
+- [Starting presets](../history/starting-presets.md): the five presets and the hero switch.

@@ -7,7 +7,7 @@ aliases: ["Focemo"]
 
 # Focemo
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: the coast of the Mere](../../../pages/tranelle-the-coast-of-the-mere.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: the coast of the Mere](../tranelle-the-coast-of-the-mere.md)
 
 *Shore town · fishing and farming*
 

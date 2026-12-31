@@ -9,9 +9,9 @@ import { placeForms, riverForms } from './places.mjs';
 import { nearestRegions, nearestSubRegions, placeNames, positionOf, SUB_REGIONS, TOWNS } from './regions.mjs';
 import { wear } from './sounds.mjs';
 import { linesOf } from './base.mjs';
-import { pageNames } from './pages.mjs';
+import { pageNames, pagePath } from './pages.mjs';
 
-const wiki = new URL('../wiki/pages/', import.meta.url);
+const wiki = new URL('../wiki/', import.meta.url);
 
 const today = Object.entries(BIG_NAMES).flatMap(([where, lists]) =>
   Object.values(lists).flat().map((old) => ({ where, name: wear(old, where, 0) })));
@@ -100,7 +100,7 @@ test('every people has names for towns, rivers and mountains, and they follow th
 });
 
 test('the wiki page lists every old word for rivers and mountains', () => {
-  const page = readFileSync(new URL('names-of-new-places.md', wiki), 'utf8');
+  const page = readFileSync(new URL(pagePath('names-of-new-places'), wiki), 'utf8');
   for (const words of Object.values(OLD_WORDS).flatMap((kind) => Object.values(kind).flat())) assert.ok(page.includes(`${words} (`), words);
 });
 
@@ -115,7 +115,7 @@ test('names from across a border become more common over the years, and less com
 });
 
 test('the wiki page lists every name of today', () => {
-  const page = readFileSync(new URL('names-of-people.md', wiki), 'utf8');
+  const page = readFileSync(new URL(pagePath('names-of-people'), wiki), 'utf8');
   for (const { name } of today) assert.match(page, new RegExp(`\\b${name}\\b`));
 });
 

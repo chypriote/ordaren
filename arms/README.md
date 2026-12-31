@@ -5,7 +5,7 @@ field, a pattern on the field, marks, and the symbol on top of
 everything. Last step, the style: colored pencil and gouache on
 off-white paper, a thin dark outline around each shape, flat colors
 with visible grain. The rules for designing a coat are on the wiki
-page [Rules for coats of arms](../wiki/pages/rules-for-coats-of-arms.md).
+page [Rules for coats of arms](../wiki/worldbuilding/decided/rules-for-coats-of-arms.md).
 You need Node.js, nothing else.
 
 ```

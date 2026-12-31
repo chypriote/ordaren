@@ -4,33 +4,33 @@
 
 ## Pages
 
-- [Where they come from](../pages/where-they-come-from.md)
-- [The three peoples side by side](../pages/the-three-peoples-side-by-side.md)
-- [Olmiri](../pages/olmiri.md)
-- [Sorenai](../pages/sorenai.md)
-  - [Nunareshi](../pages/nunareshi.md): Sorenai clan
-  - [Tianoreshi](../pages/tianoreshi.md): Sorenai clan
-  - [Jinorashi](../pages/jinorashi.md): Sorenai clan
-  - [Angareshi](../pages/angareshi.md): Sorenai clan
-  - [Naerenshi](../pages/naerenshi.md): Sorenai clan
-  - [Yanureshi](../pages/yanureshi.md): Sorenai clan
-  - [Doloneshi](../pages/doloneshi.md): Sorenai clan
-  - [Meoranshi](../pages/meoranshi.md): Sorenai clan
-  - [Isulenshi](../pages/isulenshi.md): Sorenai clan
-  - [Umiranshi](../pages/umiranshi.md): Sorenai clan
-  - [Benorashi](../pages/benorashi.md): Sorenai clan
-  - [Sazaneshi](../pages/sazaneshi.md): Sorenai clan
-  - [Teoranshi](../pages/teoranshi.md): Sorenai clan
-  - [Sunareshi](../pages/sunareshi.md): Sorenai clan
-  - [Garaneshi](../pages/garaneshi.md): Sorenai clan
-  - [Yunoranshi](../pages/yunoranshi.md): Sorenai clan
-  - [Oruneshi](../pages/oruneshi.md): Sorenai clan
-- [How the Sorenai stay hidden](../pages/how-the-sorenai-stay-hidden.md)
-- [Ondavan](../pages/ondavan.md)
-- [How many people live there](../pages/how-many-people-live-there.md)
-- [How the peoples live together](../pages/how-the-peoples-live-together.md)
-- [How people build their houses](../pages/how-people-build-their-houses.md)
-- [The houses of each land](../pages/the-houses-of-each-land.md)
-- [Special buildings](../pages/special-buildings.md)
-- [Buildings and walls of the towns](../pages/buildings-and-walls-of-the-towns.md)
-- [Crime and punishment](../pages/crime-and-punishment.md)
+- [Where they come from](../peoples/where-they-come-from.md)
+- [The three peoples side by side](../peoples/the-three-peoples-side-by-side.md)
+- [Olmiri](../peoples/olmiri.md)
+- [Sorenai](../peoples/sorenai.md)
+  - [Nunareshi](../peoples/sorenai-clans/nunareshi.md): Sorenai clan
+  - [Tianoreshi](../peoples/sorenai-clans/tianoreshi.md): Sorenai clan
+  - [Jinorashi](../peoples/sorenai-clans/jinorashi.md): Sorenai clan
+  - [Angareshi](../peoples/sorenai-clans/angareshi.md): Sorenai clan
+  - [Naerenshi](../peoples/sorenai-clans/naerenshi.md): Sorenai clan
+  - [Yanureshi](../peoples/sorenai-clans/yanureshi.md): Sorenai clan
+  - [Doloneshi](../peoples/sorenai-clans/doloneshi.md): Sorenai clan
+  - [Meoranshi](../peoples/sorenai-clans/meoranshi.md): Sorenai clan
+  - [Isulenshi](../peoples/sorenai-clans/isulenshi.md): Sorenai clan
+  - [Umiranshi](../peoples/sorenai-clans/umiranshi.md): Sorenai clan
+  - [Benorashi](../peoples/sorenai-clans/benorashi.md): Sorenai clan
+  - [Sazaneshi](../peoples/sorenai-clans/sazaneshi.md): Sorenai clan
+  - [Teoranshi](../peoples/sorenai-clans/teoranshi.md): Sorenai clan
+  - [Sunareshi](../peoples/sorenai-clans/sunareshi.md): Sorenai clan
+  - [Garaneshi](../peoples/sorenai-clans/garaneshi.md): Sorenai clan
+  - [Yunoranshi](../peoples/sorenai-clans/yunoranshi.md): Sorenai clan
+  - [Oruneshi](../peoples/sorenai-clans/oruneshi.md): Sorenai clan
+- [How the Sorenai stay hidden](../peoples/how-the-sorenai-stay-hidden.md)
+- [Ondavan](../peoples/ondavan.md)
+- [How many people live there](../peoples/how-many-people-live-there.md)
+- [How the peoples live together](../peoples/how-the-peoples-live-together.md)
+- [How people build their houses](../peoples/how-people-build-their-houses.md)
+- [The houses of each land](../peoples/the-houses-of-each-land.md)
+- [Special buildings](../peoples/special-buildings.md)
+- [Buildings and walls of the towns](../peoples/buildings-and-walls-of-the-towns.md)
+- [Crime and punishment](../peoples/crime-and-punishment.md)

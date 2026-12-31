@@ -23,7 +23,7 @@ run=lambda p:np.r_[0,np.cumsum(kmv(np.array(p[:-1],float),np.array(p[1:],float))
 data=open('../page/data.js').read();get=lambda n:json.JSONDecoder().raw_decode(data[data.index('const %s='%n)+len('const %s='%n):])[0]
 
 G=c.Globe('..');L=ways.Land(G);PL,ROADS,VIL=get('PLACES'),get('ROADS'),get('VILLAGES');P={p['n']:p for p in PL}
-PAGES={f.stem for f in (c.HERE.resolve().parent/'wiki/pages').glob('*.md')}
+PAGES={f.stem for f in (c.HERE.resolve().parent/'wiki').rglob('*.md')}
 at=lambda n:(float(P[n]['x']),float(P[n]['y']))
 cart=[r for r in ROADS if r['k']=='r'];other=[r for r in ROADS if r['k']!='r']
 lake=cKDTree(G.cells([c.LAND['a lake'],c.LAND['the Mere'],c.LAND['Mirova']]))

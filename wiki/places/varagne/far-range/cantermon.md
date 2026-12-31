@@ -7,7 +7,7 @@ aliases: ["Cantermon"]
 
 # Cantermon
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](../../../pages/varagne-and-the-far-range-smaller-towns.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne and the far range: smaller towns](../varagne-and-the-far-range-smaller-towns.md)
 
 *Town at the far range*
 

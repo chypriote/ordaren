@@ -2,128 +2,128 @@
 
 [All chapters](../README.md)
 
-107 animals, all accepted. The [Gambrosa](../pages/gambrosa.md) and the [Benibine](../pages/benibine.md) are one animal, the red shrimp, with a name in each of its two lands. So there are 108 entries. The code after the size is the code of the animal in the files.
+107 animals, all accepted. The [Gambrosa](../animals/the-river-the-small-sea-and-the-old-ruins/gambrosa.md) and the [Benibine](../animals/the-dry-sea/benibine.md) are one animal, the red shrimp, with a name in each of its two lands. So there are 108 entries. The code after the size is the code of the animal in the files.
 
 ## Pages
 
-- [How to read an entry](../pages/how-to-read-an-entry.md)
-- [How life works](../pages/how-life-works.md)
-- [Hunters on the roads](../pages/hunters-on-the-roads.md): whom they take, and what people do against it
-- [The Mere](../pages/the-mere-3.md)
-  - [Morvena](../pages/morvena.md): serpent fish
-  - [Ardel](../pages/ardel.md): tide-line fisher
-  - [Segarn](../pages/segarn.md): reed mower
-  - [Girel](../pages/girel.md): circler
-  - [Lamin](../pages/lamin.md): deep fish
-  - [Gupoz](../pages/gupoz.md): pool keeper
-  - [Tarlin](../pages/tarlin.md): stilt borer
-  - [Raspel](../pages/raspel.md): stilt cleaner
-  - [Luzen](../pages/luzen.md): light worm
-  - [Lunomb](../pages/lunomb.md): far sail
-  - [Dosoto](../pages/dosoto.md): roof hanger
-  - [Gancine](../pages/gancine.md): drowner
-  - [Melmet](../pages/melmet.md): silt shrimp
-  - [Lavossa](../pages/lavossa.md): bone washer
-  - [Setara](../pages/setara.md): water caller
-  - [Zanzel](../pages/zanzel.md): mud fly
-  - [Remol](../pages/remol.md): reed rower
-- [The great forest](../pages/the-great-forest-3.md)
-  - [Ramori](../pages/ramori.md): hanging grazer
-  - [Scorzi](../pages/scorzi.md): bark ringer
-  - [Semeri](../pages/semeri.md): seed carrier
-  - [Stelvi](../pages/stelvi.md): tumbler
-  - [Manivi](../pages/manivi.md): closing hand
-  - [Ranili](../pages/ranili.md): pool jumper
-  - [Venessi](../pages/venessi.md): poison ribbon
-  - [Vociri](../pages/vociri.md): voice thief
-  - [Tessuli](../pages/tessuli.md): leaf weaver
-  - [Faleni](../pages/faleni.md): pollen wing
-  - [Seccori](../pages/seccori.md): dry-hour hunter
-  - [Boccuri](../pages/boccuri.md): under-mouth
-  - [Filandri](../pages/filandri.md): thread floater
-  - [Fossari](../pages/fossari.md): grave digger
-- [The grassland and the old low range](../pages/the-grassland-and-the-old-low-range-2.md)
-  - [Dormel](../pages/dormel.md): standing sleeper
-  - [Levren](../pages/levren.md): long chaser
-  - [Rompasso](../pages/rompasso.md): mound breaker
-  - [Spinarda](../pages/spinarda.md): spine back
-  - [Formigo](../pages/formigo.md): mound builder
-  - [Galunga](../pages/galunga.md): leaper
-  - [Piovetta](../pages/piovetta.md): rain floater
-  - [Sparvin](../pages/sparvin.md): top catcher
-  - [Bruerba](../pages/bruerba.md): fire carrier
-  - [Pascol](../pages/pascol.md): plain grazer
-- [The farmlands](../pages/the-farmlands-2.md)
-  - [Aratol](../pages/aratol.md): soil turner
-  - [Caradiz](../pages/caradiz.md): root puller
-  - [Vesparo](../pages/vesparo.md): pollen stinger
-  - [Granel](../pages/granel.md): grain beetle
-  - [Naspor](../pages/naspor.md): dust blower
-  - [Ladrin](../pages/ladrin.md): seed thief
-  - [Ladlum](../pages/ladlum.md): lamp hunter
-  - [Muzol](../pages/muzol.md): field worm
-  - [Coubuc](../pages/coubuc.md): jaw listener
-- [The high range](../pages/the-high-range-2.md)
-  - [Camozel](../pages/camozel.md): ledge leaper
-  - [Valangor](../pages/valangor.md): slide maker
-  - [Satiev](../pages/satiev.md): ash sleeper
-  - [Nastrel](../pages/nastrel.md): crack ribbon
-  - [Rubinel](../pages/rubinel.md): red snow mite
-  - [Spacos](../pages/spacos.md): bone dropper
-  - [Nidel](../pages/nidel.md): crack nester
-  - [Altavel](../pages/altavel.md): great sail
-  - [Triocco](../pages/triocco.md): three-eye
-- [The volcanoes, lava fields and crater lakes](../pages/the-volcanoes-lava-fields-and-crater-lakes-2.md)
-  - [Pedrasso](../pages/pedrasso.md): stone foot
-  - [Caldorso](../pages/caldorso.md): heat hunter
-  - [Biundo](../pages/biundo.md): acid skater
-  - [Ferluma](../pages/ferluma.md): iron snail
-  - [Zafum](../pages/zafum.md): steam jumper
-  - [Zubel](../pages/zubel.md): smoke sail
-  - [Lanterel](../pages/lanterel.md): ember floater
-  - [Dafelz](../pages/dafelz.md): fern cutter
-  - [Zolfin](../pages/zolfin.md): vent fly
-- [The ash waste](../pages/the-ash-waste-3.md)
-  - [Drogg](../pages/drogg.md): pale tunneler
-  - [Sivur](../pages/sivur.md): ash sifter
-  - [Zarn](../pages/zarn.md): lightning caller
-  - [Dorv](../pages/dorv.md): tunnel closer
-  - [Issen](../pages/issen.md): glass beetle
-  - [Lumm](../pages/lumm.md): glow drifter
-  - [Azarn](../pages/azarn.md): storm sail
-  - [Razur](../pages/razur.md): flash hunter
-  - [Nizz](../pages/nizz.md): web cutter
-- [The crevices and the rift lakes](../pages/the-crevices-and-the-rift-lakes-2.md)
-  - [Togerai](../pages/togerai.md): splinter back
-  - [Narimei](../pages/narimei.md): hummer
-  - [Noborai](../pages/noborai.md): lake climber
-  - [Iwanoe](../pages/iwanoe.md): stone shell
-  - [Sunari](../pages/sunari.md): stone mite
-  - [Sarane](../pages/sarane.md): wall cleaner
-  - [Yubine](../pages/yubine.md): hot shrimp
-  - [Itoramo](../pages/itoramo.md): rope spinner
-  - [Chirine](../pages/chirine.md): click rower
-  - [Shuname](../pages/shuname.md): comb
-  - [Baimorei](../pages/baimorei.md): pale lake fish
-  - [Mogine](../pages/mogine.md): pool fly
-- [The river, the small sea and the old ruins](../pages/the-river-the-small-sea-and-the-old-ruins-2.md)
-  - [Morvalba](../pages/morvalba.md): pale serpent fish
-  - [Salvasco](../pages/salvasco.md): salt grazer
-  - [Falfaci](../pages/falfaci.md): face copier
-  - [Vemur](../pages/vemur.md): ruin gatherer
-  - [Gambrosa](../pages/gambrosa.md): red shrimp
-  - [Fiumel](../pages/fiumel.md): river runner
-  - [Socorda](../pages/socorda.md): singing sail
-  - [Cagiu](../pages/cagiu.md): wall diver
-  - [Pulzet](../pages/pulzet.md): river louse
-- [The Dry Sea](../pages/the-dry-sea-3.md)
-  - [Ashirane](../pages/ashirane.md): step follower
-  - [Michirune](../pages/michirune.md): plant walker
-  - [Matsuroi](../pages/matsuroi.md): thirst follower
-  - [Dajimo](../pages/dajimo.md): work digger
-  - [Benibine](../pages/benibine.md): red shrimp
-  - [Angarei](../pages/angarei.md): mist beetle
-  - [Asarumi](../pages/asarumi.md): crust runner
-  - [Seolmire](../pages/seolmire.md): meltwater rower
-  - [Binganai](../pages/binganai.md): cold diver
-  - [Shiomine](../pages/shiomine.md): salt scraper
+- [How to read an entry](../animals/how-to-read-an-entry.md)
+- [How life works](../animals/how-life-works.md)
+- [Hunters on the roads](../animals/hunters-on-the-roads.md): whom they take, and what people do against it
+- [The Mere](../animals/the-mere-3.md)
+  - [Morvena](../animals/the-mere/morvena.md): serpent fish
+  - [Ardel](../animals/the-mere/ardel.md): tide-line fisher
+  - [Segarn](../animals/the-mere/segarn.md): reed mower
+  - [Girel](../animals/the-mere/girel.md): circler
+  - [Lamin](../animals/the-mere/lamin.md): deep fish
+  - [Gupoz](../animals/the-mere/gupoz.md): pool keeper
+  - [Tarlin](../animals/the-mere/tarlin.md): stilt borer
+  - [Raspel](../animals/the-mere/raspel.md): stilt cleaner
+  - [Luzen](../animals/the-mere/luzen.md): light worm
+  - [Lunomb](../animals/the-mere/lunomb.md): far sail
+  - [Dosoto](../animals/the-mere/dosoto.md): roof hanger
+  - [Gancine](../animals/the-mere/gancine.md): drowner
+  - [Melmet](../animals/the-mere/melmet.md): silt shrimp
+  - [Lavossa](../animals/the-mere/lavossa.md): bone washer
+  - [Setara](../animals/the-mere/setara.md): water caller
+  - [Zanzel](../animals/the-mere/zanzel.md): mud fly
+  - [Remol](../animals/the-mere/remol.md): reed rower
+- [The great forest](../animals/the-great-forest-3.md)
+  - [Ramori](../animals/the-great-forest/ramori.md): hanging grazer
+  - [Scorzi](../animals/the-great-forest/scorzi.md): bark ringer
+  - [Semeri](../animals/the-great-forest/semeri.md): seed carrier
+  - [Stelvi](../animals/the-great-forest/stelvi.md): tumbler
+  - [Manivi](../animals/the-great-forest/manivi.md): closing hand
+  - [Ranili](../animals/the-great-forest/ranili.md): pool jumper
+  - [Venessi](../animals/the-great-forest/venessi.md): poison ribbon
+  - [Vociri](../animals/the-great-forest/vociri.md): voice thief
+  - [Tessuli](../animals/the-great-forest/tessuli.md): leaf weaver
+  - [Faleni](../animals/the-great-forest/faleni.md): pollen wing
+  - [Seccori](../animals/the-great-forest/seccori.md): dry-hour hunter
+  - [Boccuri](../animals/the-great-forest/boccuri.md): under-mouth
+  - [Filandri](../animals/the-great-forest/filandri.md): thread floater
+  - [Fossari](../animals/the-great-forest/fossari.md): grave digger
+- [The grassland and the old low range](../animals/the-grassland-and-the-old-low-range-2.md)
+  - [Dormel](../animals/the-grassland-and-the-old-low-range/dormel.md): standing sleeper
+  - [Levren](../animals/the-grassland-and-the-old-low-range/levren.md): long chaser
+  - [Rompasso](../animals/the-grassland-and-the-old-low-range/rompasso.md): mound breaker
+  - [Spinarda](../animals/the-grassland-and-the-old-low-range/spinarda.md): spine back
+  - [Formigo](../animals/the-grassland-and-the-old-low-range/formigo.md): mound builder
+  - [Galunga](../animals/the-grassland-and-the-old-low-range/galunga.md): leaper
+  - [Piovetta](../animals/the-grassland-and-the-old-low-range/piovetta.md): rain floater
+  - [Sparvin](../animals/the-grassland-and-the-old-low-range/sparvin.md): top catcher
+  - [Bruerba](../animals/the-grassland-and-the-old-low-range/bruerba.md): fire carrier
+  - [Pascol](../animals/the-grassland-and-the-old-low-range/pascol.md): plain grazer
+- [The farmlands](../animals/the-farmlands-2.md)
+  - [Aratol](../animals/the-farmlands/aratol.md): soil turner
+  - [Caradiz](../animals/the-farmlands/caradiz.md): root puller
+  - [Vesparo](../animals/the-farmlands/vesparo.md): pollen stinger
+  - [Granel](../animals/the-farmlands/granel.md): grain beetle
+  - [Naspor](../animals/the-farmlands/naspor.md): dust blower
+  - [Ladrin](../animals/the-farmlands/ladrin.md): seed thief
+  - [Ladlum](../animals/the-farmlands/ladlum.md): lamp hunter
+  - [Muzol](../animals/the-farmlands/muzol.md): field worm
+  - [Coubuc](../animals/the-farmlands/coubuc.md): jaw listener
+- [The high range](../animals/the-high-range-2.md)
+  - [Camozel](../animals/the-high-range/camozel.md): ledge leaper
+  - [Valangor](../animals/the-high-range/valangor.md): slide maker
+  - [Satiev](../animals/the-high-range/satiev.md): ash sleeper
+  - [Nastrel](../animals/the-high-range/nastrel.md): crack ribbon
+  - [Rubinel](../animals/the-high-range/rubinel.md): red snow mite
+  - [Spacos](../animals/the-high-range/spacos.md): bone dropper
+  - [Nidel](../animals/the-high-range/nidel.md): crack nester
+  - [Altavel](../animals/the-high-range/altavel.md): great sail
+  - [Triocco](../animals/the-high-range/triocco.md): three-eye
+- [The volcanoes, lava fields and crater lakes](../animals/the-volcanoes-lava-fields-and-crater-lakes-2.md)
+  - [Pedrasso](../animals/the-volcanoes-lava-fields-and-crater-lakes/pedrasso.md): stone foot
+  - [Caldorso](../animals/the-volcanoes-lava-fields-and-crater-lakes/caldorso.md): heat hunter
+  - [Biundo](../animals/the-volcanoes-lava-fields-and-crater-lakes/biundo.md): acid skater
+  - [Ferluma](../animals/the-volcanoes-lava-fields-and-crater-lakes/ferluma.md): iron snail
+  - [Zafum](../animals/the-volcanoes-lava-fields-and-crater-lakes/zafum.md): steam jumper
+  - [Zubel](../animals/the-volcanoes-lava-fields-and-crater-lakes/zubel.md): smoke sail
+  - [Lanterel](../animals/the-volcanoes-lava-fields-and-crater-lakes/lanterel.md): ember floater
+  - [Dafelz](../animals/the-volcanoes-lava-fields-and-crater-lakes/dafelz.md): fern cutter
+  - [Zolfin](../animals/the-volcanoes-lava-fields-and-crater-lakes/zolfin.md): vent fly
+- [The ash waste](../animals/the-ash-waste-3.md)
+  - [Drogg](../animals/the-ash-waste/drogg.md): pale tunneler
+  - [Sivur](../animals/the-ash-waste/sivur.md): ash sifter
+  - [Zarn](../animals/the-ash-waste/zarn.md): lightning caller
+  - [Dorv](../animals/the-ash-waste/dorv.md): tunnel closer
+  - [Issen](../animals/the-ash-waste/issen.md): glass beetle
+  - [Lumm](../animals/the-ash-waste/lumm.md): glow drifter
+  - [Azarn](../animals/the-ash-waste/azarn.md): storm sail
+  - [Razur](../animals/the-ash-waste/razur.md): flash hunter
+  - [Nizz](../animals/the-ash-waste/nizz.md): web cutter
+- [The crevices and the rift lakes](../animals/the-crevices-and-the-rift-lakes-2.md)
+  - [Togerai](../animals/the-crevices-and-the-rift-lakes/togerai.md): splinter back
+  - [Narimei](../animals/the-crevices-and-the-rift-lakes/narimei.md): hummer
+  - [Noborai](../animals/the-crevices-and-the-rift-lakes/noborai.md): lake climber
+  - [Iwanoe](../animals/the-crevices-and-the-rift-lakes/iwanoe.md): stone shell
+  - [Sunari](../animals/the-crevices-and-the-rift-lakes/sunari.md): stone mite
+  - [Sarane](../animals/the-crevices-and-the-rift-lakes/sarane.md): wall cleaner
+  - [Yubine](../animals/the-crevices-and-the-rift-lakes/yubine.md): hot shrimp
+  - [Itoramo](../animals/the-crevices-and-the-rift-lakes/itoramo.md): rope spinner
+  - [Chirine](../animals/the-crevices-and-the-rift-lakes/chirine.md): click rower
+  - [Shuname](../animals/the-crevices-and-the-rift-lakes/shuname.md): comb
+  - [Baimorei](../animals/the-crevices-and-the-rift-lakes/baimorei.md): pale lake fish
+  - [Mogine](../animals/the-crevices-and-the-rift-lakes/mogine.md): pool fly
+- [The river, the small sea and the old ruins](../animals/the-river-the-small-sea-and-the-old-ruins-2.md)
+  - [Morvalba](../animals/the-river-the-small-sea-and-the-old-ruins/morvalba.md): pale serpent fish
+  - [Salvasco](../animals/the-river-the-small-sea-and-the-old-ruins/salvasco.md): salt grazer
+  - [Falfaci](../animals/the-river-the-small-sea-and-the-old-ruins/falfaci.md): face copier
+  - [Vemur](../animals/the-river-the-small-sea-and-the-old-ruins/vemur.md): ruin gatherer
+  - [Gambrosa](../animals/the-river-the-small-sea-and-the-old-ruins/gambrosa.md): red shrimp
+  - [Fiumel](../animals/the-river-the-small-sea-and-the-old-ruins/fiumel.md): river runner
+  - [Socorda](../animals/the-river-the-small-sea-and-the-old-ruins/socorda.md): singing sail
+  - [Cagiu](../animals/the-river-the-small-sea-and-the-old-ruins/cagiu.md): wall diver
+  - [Pulzet](../animals/the-river-the-small-sea-and-the-old-ruins/pulzet.md): river louse
+- [The Dry Sea](../animals/the-dry-sea-3.md)
+  - [Ashirane](../animals/the-dry-sea/ashirane.md): step follower
+  - [Michirune](../animals/the-dry-sea/michirune.md): plant walker
+  - [Matsuroi](../animals/the-dry-sea/matsuroi.md): thirst follower
+  - [Dajimo](../animals/the-dry-sea/dajimo.md): work digger
+  - [Benibine](../animals/the-dry-sea/benibine.md): red shrimp
+  - [Angarei](../animals/the-dry-sea/angarei.md): mist beetle
+  - [Asarumi](../animals/the-dry-sea/asarumi.md): crust runner
+  - [Seolmire](../animals/the-dry-sea/seolmire.md): meltwater rower
+  - [Binganai](../animals/the-dry-sea/binganai.md): cold diver
+  - [Shiomine](../animals/the-dry-sea/shiomine.md): salt scraper

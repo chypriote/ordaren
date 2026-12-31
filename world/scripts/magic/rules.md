@@ -1,6 +1,6 @@
 # Rules: magic and huge beasts
 
-What happens with wizards, schools, old books and swords, and when a huge beast walks. How magic works stands in the wiki, on [How magic builds up](../../../wiki/pages/how-magic-builds-up.md), and what a beast does in a fight stands on [How the beasts fight](../../../wiki/pages/how-the-beasts-fight.md).
+What happens with wizards, schools, old books and swords, and when a huge beast walks. How magic works stands in the wiki, on [How magic builds up](../../../wiki/magic/how-magic-builds-up.md), and what a beast does in a fight stands on [How the beasts fight](../../../wiki/animals/beasts/how-the-beasts-fight.md).
 
 ## Wizards and schools
 
@@ -24,11 +24,11 @@ What happens with wizards, schools, old books and swords, and when a huge beast 
 
 ## Huge beasts
 
-- **magic 13. Only two are near enough** to come for a stack: [Issurit](../../../wiki/pages/issurit.md) and [Ur](../../../wiki/pages/ur.md). It takes a large stack and bad luck. Issurit comes to Torlamp for about 18,000 stones. Ur wanders, so it comes to a smaller stack when it is near.
+- **magic 13. Only two are near enough** to come for a stack: [Issurit](../../../wiki/animals/beasts/issurit.md) and [Ur](../../../wiki/animals/beasts/ur.md). It takes a large stack and bad luck. Issurit comes to Torlamp for about 18,000 stones. Ur wanders, so it comes to a smaller stack when it is near.
 - **magic 14. A beast walks for a stack in 2 to 3 of 100 centuries,** nearly always to a stronghold.
 - **magic 15. An ambitious and rich leader makes the stack grow.** This leader wants a new great sword and pays the diggers for each white stone, until death or until the coins are gone.
 - **magic 16. The hidden town [Grassaut](../../../wiki/places/other/grassaut.md) clears its ground with salt,** so a beast comes there only in a very rare case: the person in Fincrev who buys the salt dies, nobody follows, and the hidden paths bring too little for many years.
 - **magic 17. The leader decides:** leave the stronghold, or fight behind the walls. The order moves to its nearest other stronghold. If it has none, it ends.
 - **magic 18. It is a slow disaster.** The beast destroys one stronghold and eats the stack, and it does damage for years. An empty road stays, brigands in the ruin, and less grain at the Mere. Nobody kills it at once: the art of the five ultimates is lost, and it takes generations to learn it again.
 - **magic 19. An army can make it leave.** When a beast loses one limb, it hides for 20 to 60 years. This costs a large part of a whole army, so after each time fewer people want to try it again.
-- **magic 20. [Domurdom](../../../wiki/pages/domurdom.md) needs no stack.** It walks to a different volcano about once in a hundred years. Lava covers fields and closes roads. After fifty years, this is the best soil of the land.
+- **magic 20. [Domurdom](../../../wiki/animals/beasts/domurdom.md) needs no stack.** It walks to a different volcano about once in a hundred years. Lava covers fields and closes roads. After fifty years, this is the best soil of the land.

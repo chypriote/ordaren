@@ -7,7 +7,7 @@ aliases: ["Luscet"]
 
 # Luscet
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: west valleys](../../../pages/varagne-west-valleys.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Varagne: west valleys](../varagne-west-valleys.md)
 
 *Farm city at the west end of Rancasson*
 
@@ -15,4 +15,4 @@ aliases: ["Luscet"]
 
 *Coat of arms*
 
-Farm city at the west end of Rancasson. *Farming and trade.* The road Rancasson starts here, next to the last good soil of the farm valleys. Carts start on the road through one gate with a heavy bar. It goes into the crevices far to the east, at [Taglab](../../../pages/taglab.md). People farm, keep inns and trade grain for the stones of the miners. A small path goes north-west through the crevices to the town Scurono. From there, a hidden path goes on to [Grassaut](../../other/grassaut.md), and nobody in the city knows it. Name: from “L’uscita”, then Luscit: the way out of the crevices. Key: `Corvaro`.
+Farm city at the west end of Rancasson. *Farming and trade.* The road Rancasson starts here, next to the last good soil of the farm valleys. Carts start on the road through one gate with a heavy bar. It goes into the crevices far to the east, at [Taglab](../../crevices/taglab.md). People farm, keep inns and trade grain for the stones of the miners. A small path goes north-west through the crevices to the town Scurono. From there, a hidden path goes on to [Grassaut](../../other/grassaut.md), and nobody in the city knows it. Name: from “L’uscita”, then Luscit: the way out of the crevices. Key: `Corvaro`.

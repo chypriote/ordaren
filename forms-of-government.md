@@ -14,23 +14,23 @@ Open: which clans, which places at the Mere, and what the keeper does in a town 
 
 ## 2. What Ordaren has today
 
-No king rules today. [Estevarre broke](wiki/pages/tolls-and-kings.md#the-orders-break-estevarre) about 1,600 years ago.
+No king rules today. [Estevarre broke](wiki/history/tolls-and-kings.md#the-orders-break-estevarre) about 1,600 years ago.
 
 | Form | Where |
 | --- | --- |
-| One lord, first child is heir | [Duchies and counties](wiki/pages/tranelle-the-duchies-and-counties.md) of Tranelle |
-| A lord under the protection of a duke or count | [Lords of the coast](wiki/pages/the-long-peace.md#the-closed-mere) |
-| The oldest women of the fishing families | [Towns on the water](wiki/pages/tranelle-the-towns-on-the-water.md) |
-| A council of families with inherited offices | [Cities of Varagne](wiki/pages/varagne-the-cities.md) |
-| The mill family leads | [Villages of Varagne](wiki/pages/varagne-the-villages.md) |
-| An elected council and mayor, every five years | [Cities of Neresol](wiki/pages/neresol-the-cities.md) |
-| No lord; one voice for each house; a speaker in turn | [Villages of Neresol](wiki/pages/neresol-the-villages.md) |
-| A chosen clan leader | [Clans of Medrenne](wiki/pages/medrenne-the-clans.md) |
-| Fighters take the place of a dead leader | [Companies of Mirova](wiki/pages/tranelle-the-companies-of-mirova.md) |
+| One lord, first child is heir | [Duchies and counties](wiki/peoples/ondavan/tranelle-the-duchies-and-counties.md) of Tranelle |
+| A lord under the protection of a duke or count | [Lords of the coast](wiki/history/the-long-peace.md#the-closed-mere) |
+| The oldest women of the fishing families | [Towns on the water](wiki/peoples/ondavan/tranelle-the-towns-on-the-water.md) |
+| A council of families with inherited offices | [Cities of Varagne](wiki/peoples/ondavan/varagne-the-cities.md) |
+| The mill family leads | [Villages of Varagne](wiki/peoples/ondavan/varagne-the-villages.md) |
+| An elected council and mayor, every five years | [Cities of Neresol](wiki/peoples/ondavan/neresol-the-cities.md) |
+| No lord; one voice for each house; a speaker in turn | [Villages of Neresol](wiki/peoples/ondavan/neresol-the-villages.md) |
+| A chosen clan leader | [Clans of Medrenne](wiki/peoples/ondavan/medrenne-the-clans.md) |
+| Fighters take the place of a dead leader | [Companies of Mirova](wiki/peoples/ondavan/tranelle-the-companies-of-mirova.md) |
 | One noble family rules a small town | For example [Cadorle](wiki/places/varagne/far-range/cadorle.md) and [Permol](wiki/places/varagne/old-shield/permol.md) |
 | No ruler | [Piassut](wiki/places/tranelle/mirova/piassut.md). [Bomola](wiki/places/tranelle/mere-west/bomola.md) has no lord, and families pay guards |
-| A water keeper, chosen each year | [Sorenai clans](wiki/pages/sorenai.md#life-in-a-clan) |
-| A main druid, chosen by the other druids | [Groves of the Olmiri](wiki/pages/olmiri.md#life-in-a-grove) |
+| A water keeper, chosen each year | [Sorenai clans](wiki/peoples/sorenai.md#life-in-a-clan) |
+| A main druid, chosen by the other druids | [Groves of the Olmiri](wiki/peoples/olmiri.md#life-in-a-grove) |
 
 ## 4. Forms that do not fit
 
@@ -38,8 +38,8 @@ No king rules today. [Estevarre broke](wiki/pages/tolls-and-kings.md#the-orders-
 | --- | --- | --- |
 | Communism, fascism, modern democracy | [Hearts of Iron IV](https://hoi4.paradoxwikis.com/Ideology), [Victoria II](https://vic2.paradoxwikis.com/Government_types) | They need parties, mass news and factories. |
 | Parliament, president, council of workers, corporate state, council of experts | [Victoria 3](https://vic3.paradoxwikis.com/Power_structure_laws) | They need modern states and offices. |
-| Officials chosen by merit (the name of one government type) | [Crusader Kings III](https://ck3.paradoxwikis.com/Government) | Most people [cannot read](wiki/pages/one-people-four-regions.md). |
-| Herding riders under one great chief | [Crusader Kings III](https://ck3.paradoxwikis.com/Nomadic) | Ordaren has [no horses or pack animals](wiki/pages/rejected-by-nico-do-not-propose-again.md). |
+| Officials chosen by merit (the name of one government type) | [Crusader Kings III](https://ck3.paradoxwikis.com/Government) | Most people [cannot read](wiki/peoples/ondavan/one-people-four-regions.md). |
+| Herding riders under one great chief | [Crusader Kings III](https://ck3.paradoxwikis.com/Nomadic) | Ordaren has [no horses or pack animals](wiki/worldbuilding/decided/rejected-by-nico-do-not-propose-again.md). |
 | Rule by priests | [Crusader Kings III](https://ck3.paradoxwikis.com/Government) | Monks own no land and judge nobody. |
 | Holy order as ruler | [Crusader Kings II](https://ck2.paradoxwikis.com/Government) | The knight orders already have their place. |
 | Traders' republic of great houses | [Crusader Kings II](https://ck2.paradoxwikis.com/Government) | It is near to the rejected companies as rulers in Medrenne. Bomola already has a small form of it. |

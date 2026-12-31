@@ -6,13 +6,13 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 
 ## Start here
 
-- **[Timeline of Ordaren](pages/timeline-of-ordaren.md):** all ages in one chart, and 50 dated events. Each one leads to its full story.
-- **[History of the knight orders](pages/history-of-the-knight-orders.md):** ten thousand years of orders, with the family tree from the first five to the eight of today.
+- **[Timeline of Ordaren](history/timeline-of-ordaren.md):** all ages in one chart, and 50 dated events. Each one leads to its full story.
+- **[History of the knight orders](knights/history-of-the-knight-orders.md):** ten thousand years of orders, with the family tree from the first five to the eight of today.
 - **[Ordaren in short](chapters/02-ordaren-in-short.md):** the whole world in one page.
-- **[Map of the whole world](pages/size-of-the-lands-on-the-globe.md)**, and [all roads with their names](pages/the-roads.md).
-- **[The whole chain](pages/the-whole-chain.md):** the cause behind everything, from today back to the first wizards.
+- **[Map of the whole world](nature/size-of-the-lands-on-the-globe.md)**, and [all roads with their names](knights/the-roads.md).
+- **[The whole chain](history/the-whole-chain.md):** the cause behind everything, from today back to the first wizards.
 
-- **[Research](pages/research.md):** islands and other notes that are not world facts yet.
+- **[Research](worldbuilding/to-do/research.md):** islands and other notes that are not world facts yet.
 
 ## Chapters
 
@@ -42,16 +42,20 @@ It is plain Markdown. Read it on GitHub or at https://chypriote.github.io/ordare
 | Folder | What it holds |
 | --- | --- |
 | `chapters/` | One file for each chapter, with a short introduction and the list of its pages |
-| `pages/` | One file for each subject |
+| `animals/` | Animals by land, and the huge beasts |
+| `nature/` | The sky, the lands and the waters, and the plants |
+| `places/` | Places by province, and the crevices |
+| `peoples/`, `knights/`, `duels/`, `magic/`, `history/`, `names/`, `story/` | One file for each subject |
+| `worldbuilding/` | Decisions on how to make the world: `decided/`, and `to-do/` for open work |
 | `pictures/` | One folder for each chapter |
 
 ## How to change a page
 
 - **Edit** the file and save it. When a fact changes, change every page that states it.
-- **Link** to another page with `[Mere](the-mere.md)`. In a chapter file, write `[Mere](../pages/the-mere.md)`.
+- **Link** to another page with the way from your file, such as `[Mere](the-mere.md)` from a page in `nature/`, or `[Mere](../nature/the-mere.md)` from a chapter file.
 - **Show a list of the [base](https://github.com/chypriote/ordaren/tree/main/base):** write the link to it alone on its line, such as `[Coins](../../base/first-day/coins.csv)`. The website puts the whole list there as a table. To show a part of it, write `people.csv?role=duke&show=name,born` with the names of the columns: the rows whose role starts with "duke", and only these two columns. GitHub shows only the link. Do not copy the numbers into the page.
 - **Position and people of a place:** do not write them on its page. The website takes them from the base and shows them in a card at the top of the page. Write how the place looks, why it stands there and what happened.
-- **Add a page:** make a file in `pages/`, then add it to the list of its chapter, or to "In this part" on the page above it.
+- **Add a page:** make a file in the folder of its subject, then add it to the list of its chapter, or to "In this part" on the page above it.
 - **Add a picture:** put the file in the folder of the chapter, then write `![What it shows](../pictures/08-all-places/lumera.webp)` in the page.
 - **Do not rename a file** without changing the links to it. Then write the old file name in the lines at the top, such as `old: vednar`. The old web address then leads to the new page.
 

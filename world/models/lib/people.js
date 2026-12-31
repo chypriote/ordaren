@@ -1,4 +1,4 @@
-// Ondavan. Facts: wiki/pages/ondavan.md and Nico's plate. A person faces +x. Metres, for a person 1.7 m tall.
+// Ondavan. Facts: wiki/peoples/ondavan.md and Nico's plate. A person faces +x. Metres, for a person 1.7 m tall.
 import*as T from'./three.min.js';import{rng}from'./small.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z),Y=V(0,1,0),I=new T.Quaternion;
 // w: width of the body, head: radius, hand and foot: scale, hem: height of the hem, seg: sides of the robe, train: length behind

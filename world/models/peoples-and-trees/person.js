@@ -1,4 +1,4 @@
-// An Olmiri and a Sorenai, from Nico's plates and wiki/pages/olmiri.md and sorenai.md. A person faces +z. Metres.
+// An Olmiri and a Sorenai, from Nico's plates and wiki/peoples/olmiri.md and sorenai.md. A person faces +z. Metres.
 import*as T from'../lib/three.min.js';import{rng,clamp,smooth}from'../lib/small.js';import{V,smin,smax,ell,cap,noise,meshOf,Soup,frame,look,tube,Yx}from'./sdf.js';import{std}from'../lib/skin.js';import{HEAD,colO,colS,eyeball,hair}from'./heads.js';
 const nrm=(x,y,z)=>{const l=Math.hypot(x,y,z);return[x/l,y/l,z/l]},AD=nrm(.72,-.69,.02),PN=nrm(-.69,-.72,0),add=(a,d,l)=>[a[0]+d[0]*l,a[1]+d[1]*l,a[2]+d[2]*l];
 const OLM={k:'olm',tall:1.4,hip:[.062,.73,0],kn:[.066,.395,.006],an:[.066,.062,-.012],toe:.158,pel:[0,.745,0],wa:[0,.86,.002],mid:[0,.98,0],nb:[0,1.112,-.014],hc:[0,1.272,.012],H:.2,sh:[.124,1.074,-.004],ua:.235,fa:.212,pa:.062,fi:.092,fr:.0083,pw:.0155,

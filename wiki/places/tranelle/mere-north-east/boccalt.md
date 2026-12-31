@@ -7,7 +7,7 @@ aliases: ["Boccalt"]
 
 # Boccalt
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: counties](../../../pages/tranelle-counties.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: counties](../tranelle-counties.md)
 
 *County on the shore of the Mere*
 
@@ -15,4 +15,4 @@ aliases: ["Boccalt"]
 
 *Coat of arms*
 
-County on the shore of the [Mere](../../../pages/the-mere.md). *Fishing, farming and trade.* The roads of Tagnova and Boccalt meet the shore here, with fish, fields and three ways. People fish, farm and trade. The count protects Tagnova and Caldrun on the shore. Name: from “Bocca alta”, then Bocalta: high mouth, above the lower land. Key: `Boccalt`.
+County on the shore of the [Mere](../../../nature/the-mere.md). *Fishing, farming and trade.* The roads of Tagnova and Boccalt meet the shore here, with fish, fields and three ways. People fish, farm and trade. The count protects Tagnova and Caldrun on the shore. Name: from “Bocca alta”, then Bocalta: high mouth, above the lower land. Key: `Boccalt`.

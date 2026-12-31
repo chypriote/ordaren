@@ -22,7 +22,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 ## Brigands
 
-- **orders 12. Brigands move into a stronghold that no order holds,** most often [Soffisal](../../../wiki/pages/soffisal.md), after the end of [Nagarast](../../../wiki/pages/nagarast.md). From there, they rob the villages of [Valmor](../../../wiki/places/tranelle/sarn-valley-and-west/valmor.md) again and again, because this is the closest county. Each year more hungry people join them.
+- **orders 12. Brigands move into a stronghold that no order holds,** most often [Soffisal](../../../wiki/places/tranelle/sarn-valley-and-west/soffisal.md), after the end of [Nagarast](../../../wiki/knights/nagarast.md). From there, they rob the villages of [Valmor](../../../wiki/places/tranelle/sarn-valley-and-west/valmor.md) again and again, because this is the closest county. Each year more hungry people join them.
 - **orders 13. A chief of brigands wants to be a lord.** The more fighters there are, the sooner the chief attacks a town in Tranelle or Varagne. Who wins, takes the seat, and starts a new noble family.
 - **orders 14. An order can drive the brigands out,** and sometimes it keeps the stronghold. The more the brigands rob and the nearer the order is, the sooner it comes.
 - **orders 27. A camp of brigands can become a town with laws.** The older and larger the camp, the sooner it happens. Traders thank it for the safe road, or an army burns it.
@@ -33,7 +33,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 - **orders 15. An order breaks** when a second stronghold does not obey the first one anymore, or when the duel for the seat has no clear end. The commander there, or the sword bearer who wants the most, starts it. An outpost is too small to live alone. The new order gets its name from its first leader.
 - **orders 16. What the leaders hide comes out late, or never:** a famous sword that is dead, bandits whom the order pays, and a road that did not break by itself. Then knights leave.
-- **orders 17. A few knights can begin the [watch](../../../wiki/pages/the-beasts.md#five-orders-keep-the-watch) again,** in an empty tower in the south where no caravan goes.
+- **orders 17. A few knights can begin the [watch](../../../wiki/history/the-beasts.md#five-orders-keep-the-watch) again,** in an empty tower in the south where no caravan goes.
 - **orders 18. Other secrets of the first day** are about roads, wells, slave hunts and grain. Each one comes out one time, or never.
 
 ## Together

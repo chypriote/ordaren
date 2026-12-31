@@ -4,11 +4,11 @@ What a town looks like when it changes, how its people are today, and how a judg
 
 ## Streets
 
-The wiki says what the [streets](../../../wiki/pages/how-people-build-their-houses.md#streets) look like on the first day, and the same rules count for each street that comes later.
+The wiki says what the [streets](../../../wiki/peoples/how-people-build-their-houses.md#streets) look like on the first day, and the same rules count for each street that comes later.
 
 - **towns 1. A new street is beaten earth,** also in a rich town.
 - **towns 2. Stone comes only with a harbour, a bridge or a castle.** It lies on the loading place on firm ground, at the ends of the bridge and in the yard, because heavy loads break the ground there.
-- **towns 3. Planks** lie where the ground is always wet, as near the [Mere](../../../wiki/pages/the-mere.md).
+- **towns 3. Planks** lie where the ground is always wet, as near the [Mere](../../../wiki/nature/the-mere.md).
 - **towns 4. Small lava stones** lie on steep streets in Neresol. They cost nothing, and they stop the rain from washing the street away.
 
 ## The state of the people
@@ -41,7 +41,7 @@ The wiki says what the [streets](../../../wiki/pages/how-people-build-their-hous
 
 ## Judges
 
-- **towns 9. A judge decides each time new,** because no land has a written law. The judge starts from what people [often do](../../../wiki/pages/crime-and-punishment.md#who-judges-and-what-often-happens) there. Then three things change it: what the judge needs on this day, how rich the person is, and chance. A lord with an empty chest sells the person, and a town with too few hands lets the person work.
+- **towns 9. A judge decides each time new,** because no land has a written law. The judge starts from what people [often do](../../../wiki/peoples/crime-and-punishment.md#who-judges-and-what-often-happens) there. Then three things change it: what the judge needs on this day, how rich the person is, and chance. A lord with an empty chest sells the person, and a town with too few hands lets the person work.
 - **towns 10. People see what is unfair.** When a rich person goes free or a poor one hangs, loyalty to the ruler falls. When a rich person is punished like a poor one, it rises.
 - **towns 11. A death in public makes people afraid** for some years. But when they do not love their ruler, it can start the next revolt.
 - **towns 12. Who escapes or must leave starts again somewhere:** as a bandit, as a hired fighter, or far away with a new life. When brigands move into an empty stronghold near the old home years later, such a person can lead them.

@@ -7,7 +7,7 @@ aliases: ["Focol"]
 
 # Focol
 
-[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: inland towns](../../../pages/tranelle-inland-towns.md)
+[Chapter 8: All places](../../../chapters/08-all-places.md) › [Tranelle: inland towns](../tranelle-inland-towns.md)
 
 *Town · farming and trade*
 

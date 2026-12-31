@@ -2,13 +2,12 @@
 kind: section
 status: decided
 tags: [great-swords-schools-and-duels]
-old: ../../wiki/pages/rules-of-an-exchange
 aliases: ["Dueling rules", "Rules of an exchange"]
 ---
 
 # Dueling rules
 
-[Chapter 11: Great swords, schools and duels](../../wiki/chapters/11-great-swords-schools-and-duels.md) › [How a sword fight works](../../wiki/pages/how-a-sword-fight-works.md)
+[Chapter 11: Great swords, schools and duels](../../wiki/chapters/11-great-swords-schools-and-duels.md) › [How a sword fight works](../../wiki/duels/how-a-sword-fight-works.md)
 
 This page has all rules of a duel, and it is the only source for them. Its tables and its [numbers](#all-numbers) stand in lists next to it. On GitHub, a link stands in the place of each list. The [website](https://chypriote.github.io/ordaren/base/rules/rules-of-an-exchange.html) shows the tables.
 
@@ -24,7 +23,7 @@ The [script of the living world](https://github.com/chypriote/ordaren/blob/main/
 - **First stance:** The bearer of a living sword starts in the stance of that sword. For everybody else, chance decides.
 - **Stats:** Strength, cleverness and courage go from 1 to 10. Most people are near 5.
 - **Training:** A number from 0 to 100.
-- **Armor:** All chances to wound are for the [armor of an order](../../wiki/pages/what-fighters-wear.md#the-armor-of-an-order), the same for each rank. A court knight has only a breastplate and a helmet, and gets a [factor](#tired-arms-and-wounds).
+- **Armor:** All chances to wound are for the [armor of an order](../../wiki/peoples/ondavan/what-fighters-wear.md#the-armor-of-an-order), the same for each rank. A court knight has only a breastplate and a helmet, and gets a [factor](#tired-arms-and-wounds).
 
 ## One exchange
 
@@ -60,7 +59,7 @@ A fighter whose move fails does nothing, stays in the stance, pays nothing and g
 
 ## Every pair of moves
 
-Which stance beats or feeds which one is on the page [The circle of five](../../wiki/pages/the-circle-of-five.md). Read each row from both sides: when the enemy beats you, look for the row where you are the enemy. A row without a stance counts for every pair of stances that has no own row.
+Which stance beats or feeds which one is on the page [The circle of five](../../wiki/duels/the-circle-of-five.md). Read each row from both sides: when the enemy beats you, look for the row where you are the enemy. A row without a stance counts for every pair of stances that has no own row.
 
 - **Move on:** The fighter stands in the next stance of the circle before the next exchange starts. "Stay" is the same stance as before, also when it was broken.
 - **Momentum:** The number is the whole change in this exchange. A move is paid first, then the fighter gains, up to 10. At last, a surge of the enemy takes 1, but only when it goes through a parry, breaks a stance or meets a move that fails. It never goes below 0. The number in the table already counts all of this.
@@ -85,7 +84,7 @@ A step takes the whole exchange and brings the fighter into another stance. The 
 
 - **Surge for attack:** It comes out of a strong blow and costs 2 momentum.
 - **Surge for defense:** It comes out of a parry and costs 1 momentum.
-- **The look:** [What a surge looks like](../../wiki/pages/what-a-surge-looks-like.md) describes it. The look changes no rule.
+- **The look:** [What a surge looks like](../../wiki/duels/what-a-surge-looks-like.md) describes it. The look changes no rule.
 - **Before the exchange starts,** the fighter must have this momentum.
 
 [Surges](dueling/surges.csv)
@@ -134,7 +133,7 @@ Nobody alive can make an ultimate, so the script leaves it out. In a duel of the
 - **At 10 momentum,** the ultimate is one move, and it kills the enemy. It can only [fail as each move can fail](#a-move-that-fails). Then the fighter pays nothing and can try again in the next exchange. Nothing else stops it, and there is no extra roll.
 - **The call before the release** is only what people see. The enemy knows what comes, but it is too late.
 
-What it costs, and what can kill the wielder, is on the page [Momentum economy](../../wiki/pages/momentum-economy.md#the-ultimate-in-the-old-time).
+What it costs, and what can kill the wielder, is on the page [Momentum economy](../../wiki/duels/momentum-economy.md#the-ultimate-in-the-old-time).
 
 ## All numbers
 
