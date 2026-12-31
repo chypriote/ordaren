@@ -1,23 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The five ultimates</title>
 <meta name="claude:search" content="3D test page: two knights duel in an open field, and one of them releases the ultimate of wood, fire, earth, metal or water: a forest that closes, a white pillar, a mountain that stands up, lightning from the sky, deep winter. A film with four parts, a timeline, slow motion and cameras near, far and above. Sword fight magic effect.">
+<link rel="stylesheet" href="../lib/ui.css">
 <style>
-:root{color-scheme:dark;--ink:#f1e9da;--dim:#c3b8a5;--bg:#17140fd9;--gold:#e2b45c}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#17140f;color:var(--ink);font:15px/1.4 ui-sans-serif,system-ui,sans-serif}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}button{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px}.seg button{flex:1;padding:0 13px;border-radius:7px;color:var(--dim);white-space:nowrap}.seg button[aria-pressed=true]{background:var(--ink);color:#1c1710}
-#top{position:fixed;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}#top>*{pointer-events:auto}#top .end{margin-left:auto}
-#top .who{display:flex;align-items:center;gap:6px;flex-basis:100%;flex-wrap:wrap}.who span{width:66px;text-shadow:0 1px 4px #000,0 0 8px #000}#top .end{position:absolute;right:0;top:0}#top .end{display:flex;flex-direction:column;gap:8px}#next{background:var(--ink);color:#1c1710;border-radius:9px;padding:0 14px}
-#low{position:fixed;left:0;right:0;bottom:0;padding:60px 16px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#0f0c08d9 45%);pointer-events:none}#low>*{pointer-events:auto}
-#say{text-align:center;max-width:640px;margin:0 auto 8px;text-shadow:0 1px 4px #000;pointer-events:none}#say b{font-weight:600;font-size:19px}#say p{margin:0;text-wrap:balance}#core{color:var(--dim)}#core:empty{display:none}
-#bar{display:flex;align-items:center;gap:8px;max-width:1000px;margin:auto}#play{min-width:44px;font-size:0}#play::before{content:"";display:inline-block;width:15px;height:18px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}#play[data-on=true]::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
-#time{flex:1;min-width:60px;height:44px;margin:0;accent-color:var(--gold)}#clock{font-variant-numeric:tabular-nums;color:var(--dim);min-width:52px;text-align:right}
-#white{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:1}#top,#low{z-index:2}#load{display:none}body.busy #load{position:fixed;inset:0;display:grid;place-content:center;background:#17140f;z-index:9}
-@media(max-width:760px){#top .seg{width:100%}#top .end{position:static;margin:0;width:100%;flex:none;flex-direction:row}#top .end .seg{width:auto;flex:1}#num button{padding:0 3px;font-size:13px;white-space:normal;line-height:1.1;flex:1 1 0;min-width:0}#top .who{gap:4px}.who span{width:100%;line-height:1}#top{gap:6px}.seg button{padding:0 6px}#bar{flex-wrap:wrap;justify-content:center}#time{flex:1 0 100%;order:-1}#low{padding-left:10px;padding-right:10px}}
+body{background:#17140f}#load{display:none}body.busy #load{position:fixed;inset:0;display:grid;place-content:center;background:var(--bg);z-index:9}
+.seg{display:flex;gap:6px}#white{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:1}
 </style>
 </head><body class="busy">
 <div id="white"></div><canvas id="c" aria-label="3D view of a knight who releases an ultimate"></canvas>
-<nav id="top"><div class="seg" id="school"></div><div class="seg"><button data-k="cam" data-v="film">Film</button><button data-k="cam" data-v="near">Near</button><button data-k="cam" data-v="far">Far</button><button data-k="cam" data-v="above">Above</button></div><div class="seg" id="jump"></div></nav>
-<section id="low"><div id="say"><b id="name"></b><p id="note"></p></div><div id="bar"><button id="play"></button><input id="time" type="range" min="0" step=".01" value="0" aria-label="Time"><span id="clock"></span><div class="seg"><button data-k="speed" data-v="1">1×</button><button data-k="speed" data-v="0.5">½×</button><button data-k="speed" data-v="0.25">¼×</button></div></div></section>
+<header id="head"><div id="say"><h1 id="name"></h1><p id="note"></p></div></header>
+<div id="panel"><nav id="top"><div class="seg r" id="school"></div><div class="seg r"><button data-k="cam" data-v="film">Film</button><button data-k="cam" data-v="near">Near</button><button data-k="cam" data-v="far">Far</button><button data-k="cam" data-v="above">Above</button></div><div class="seg r" id="jump"></div></nav><div id="bar" class="bar"><button id="play"></button><input id="time" type="range" min="0" step=".01" value="0" aria-label="Time"><span id="clock"></span><div class="seg"><button data-k="speed" data-v="1">1×</button><button data-k="speed" data-v="0.5">½×</button><button data-k="speed" data-v="0.25">¼×</button></div></div></div>
 <div id="load"><span id="what">Preparing the field</span></div>
+<script type="module" src="../lib/ui.js"></script>
 <script type="module" src="./ultimate.js"></script>
 </body></html>

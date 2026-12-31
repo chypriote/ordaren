@@ -1,0 +1,37 @@
+/* The one look of the 3D model pages: name and text at the top, all buttons at the bottom. The colors are those of the wiki (site/wiki.css). */
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(fonts/grenze-gotisch-600.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#f4f1e8;--card:#fbf9f2;--line:#d8d0ba;--text:#22302f;--dim:#5f6963;--head:#16323a;--link:#1a6b60;--mark:#f3e0b0}
+@media (prefers-color-scheme:dark){:root{--bg:#10191c;--card:#172326;--line:#33474c;--text:#e7e2d2;--dim:#9aa79e;--head:#cfe3dc;--link:#6fcdbd;--mark:#5a4715}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--text);font:400 16px/1.4 "Alegreya Sans",system-ui,sans-serif}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+body>canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#head,#panel{position:fixed;left:0;right:0;z-index:3;background:var(--bg);padding:8px 14px}
+#head{top:0;border-bottom:1px solid var(--line)}
+#panel{bottom:0;max-height:45%;overflow-y:auto;border-top:1px solid var(--line);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#head h1,#head h2{margin:0;font:600 30px/1.05 "Grenze Gotisch",serif;color:var(--head)}
+#head h2 span{font-size:20px}
+#head p{margin:2px 0 0;max-width:90ch}
+.hint{color:var(--dim)}
+.r{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:3px 0;scrollbar-width:thin}
+.r:empty{display:none}
+.r>*{flex:none}
+.r>b{font-weight:400;color:var(--dim);min-width:44px}
+button,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--link)}
+button[aria-pressed=true]{color:var(--link);font-weight:700;border-color:var(--link)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+input[type=range]{accent-color:var(--link)}
+#wait{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 22px;font-size:19px;z-index:4}
+/* A timeline: play, the time and the speed, on one line. */
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:3px 0}
+.bar input[type=range]{flex:1 0 200px;min-width:0;height:32px;margin:0}
+.bar .seg{display:flex;gap:6px}
+.bar #play{min-width:44px;font-size:0}
+.bar #play::before{content:"";display:inline-block;width:12px;height:14px;background:var(--text);clip-path:polygon(0 0,100% 50%,0 100%)}
+.bar #play[data-on=true]::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+#clock{font-variant-numeric:tabular-nums;color:var(--dim);min-width:52px;text-align:right}
+@media (max-width:760px){#head h1,#head h2{font-size:25px}#head{font-size:14px}.hint{display:none}}

@@ -170,7 +170,7 @@ function frame() {
   const TIP = SCHOOLS[state.school].blades[state.blade].top / 1000, LENGTH = TIP - BOTTOM, MID = (TIP + BOTTOM) / 2;
   const a = camera.aspect, k = Math.tan((camera.fov * Math.PI) / 360);
   // keep the picture between the title and the buttons
-  const top = $('header').getBoundingClientRect().bottom, bottom = innerHeight - $('nav').getBoundingClientRect().top;
+  const top = $('header').getBoundingClientRect().bottom, bottom = innerHeight - $('#panel').getBoundingClientRect().top;
   const free = Math.max(0.5, (innerHeight - bottom - (a < 1 ? top : 0)) / innerHeight);
   camera.setViewOffset(innerWidth, innerHeight, 0, (bottom - (a < 1 ? top : 0)) / 2, innerWidth, innerHeight);
   const fit = (w, h) => Math.max(h / (2 * k * free), w / (2 * k * a)) * 1.1;
