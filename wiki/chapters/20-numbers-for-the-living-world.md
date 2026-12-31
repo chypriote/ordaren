@@ -38,10 +38,10 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 
 ## How the numbers hold together
 
-- **Stones for grain.** Varagne sells about 10,200 tons of grain in a year, and buys about 42,000 colored stones for its fields. The two are worth the same: one stone costs one cart of grain.
+- **Stones for grain.** On the first day, Varagne sells about 10,200 tons of grain in a year, and buys about 42,000 colored stones for its fields. The two are worth the same: one stone costs one cart of grain.
 - **The price of the way.** Bread in the towns on the Mere costs four times as much as in Varagne, because half of the grain, the pay and the tolls go into 130 days of walking.
 - **Neresol has grain left,** about 14,000 tons in a normal year. Little of it helps the hungry far away. The shortest walk to a duke around the Mere takes 110 days, and the shortest one to Solvano 200 days. So few carts go to Solvano, and more of them only when bread is very dear there. The towns at the far range are near enough.
-- **Each town has its own price of bread.** It is low near a farm city with full stores. It is high far away, without own fields, and most of all in a hungry town. The carts follow the price, after the news has walked to the city. [Rules food 27 to food 30](../../world/scripts/food/rules.md) say how.
+- **Each town has its own price of bread.** It is low near a farm city with full stores. It is high far away, without own fields, and most of all in a hungry town. The carts follow the price, after the news has walked to the city. No town has a fixed amount to sell: a town grows what it eats and what it can sell, and leaves fields when nobody buys. The lists give only the first day. [Rules food 27 to food 36](../../world/scripts/food/rules.md) say how.
 - **Workers and strong stones.** About 8,000 people work in the crevices, and this number stays almost the same. When fewer Sorenai come, war prisoners, criminals and free miners take their places, and the number of stones does not fall. Only the strong stones become fewer, because the Sorenai see them best.
 - **Calm, then hunger.** The villages have food for 300 days, and the first 10 years have mild weather. So the cities of Varagne open their stores after about 10 years, and hunger comes to the Mere after about 20. For this, the fields must need a little more stones each year: a strong stone does the work of several weak ones, so when strong stones become fewer, a field needs more of them.
 
