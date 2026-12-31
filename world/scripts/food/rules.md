@@ -7,7 +7,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 3. The strong stones become fewer.** Each year, fewer Sorenai are caught, so fewer people find the strong stones, and a field needs more of the others.
 - **food 4. A rich city buys more stones** than a poor one.
 - **food 5. The west sells first.** A city of Varagne with a low store sells only a small part of its grain, and a hungry one closes its gate for grain that leaves. Bread costs four times as much at the Mere, so traders would carry the last grain away. Grain can still come in. Then fewer carts reach the crevices and the Mere.
-- **food 6. Neresol has enough grain,** but the walk to the Mere is long. More carts go there only when bread is expensive.
+- **food 6. Neresol has enough grain,** but the walk to the Mere is long. More carts leave only when bread is expensive for its buyers.
 - **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need enough hands and no war for it. A clever ruler works more of these fields and builds more room for the grain.
 - **food 8. Neighbors help, or not.** A hungry town asks other towns for grain. It asks more often when they are near, when their stores are full and when there is no quarrel. A loyal ruler sends more, and an ambitious one keeps the grain. People remember both.
 - **food 9. An old enemy attacks a hungry town,** because its fighters have little hope and its stores are empty. The larger the quarrel, the more often this happens.
@@ -16,7 +16,14 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/places/tranelle/sarn-valley-and-west/nocant.md), where the knights take everybody. Some become bandits. The longer the way is, the more often they stay, and then more of them die.
 - **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
 - **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.
-- **food 15. Who can sell grain grows more of it when the price is good.** Varagne does it when bread at the Mere becomes dearer than usual. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.
+- **food 15. Who can sell grain grows more of it when the price is good.** Each city looks at the towns that it sells to. A city of Varagne does it when bread there becomes dearer than in a year of full stores. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.
+
+## The price of bread
+
+- **food 27. Each town has its own price of bread.** A cart at the gate of a farm city with a full store costs 1. Three things make it dearer: the way from the cheapest city that still sells, a low store, and food that is missing. A town with its own fields pays less for the way, while its store is full. A hungry city sells nothing, so its buyers pay for the way from the next city. There is no upper limit.
+- **food 28. The carts follow the price.** Each city sends its carts to its own buyers: more to a near town and to a dear one. A hungry town that never buys grain in a normal year gets carts too, and then the usual buyers get fewer. Any city with a good store can load more carts for a hungry town, when the grain is worth more there than at home and on the way. Grain that nobody wants stays at home.
+- **food 29. The carts wait for the news.** The news of a hunger walks 50 km in a day to the city, and the carts walk 30 km in a day back. A town that waits longer loses more people. A town more than 3,750 km away gets the carts only after the next harvest.
+- **food 30. Dear bread makes the seller rich.** A city of Varagne that sells at a high price buys more stones, up to what its fields need. When there are too few stones, the other towns get fewer.
 
 ## What many people do
 

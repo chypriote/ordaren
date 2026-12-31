@@ -32,6 +32,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 ## When an order breaks
 
 - **orders 15. An order breaks** when a second stronghold does not obey the first one anymore, or when the duel for the seat has no clear end. The commander there, or the sword bearer who wants the most, starts it. An outpost is too small to live alone. The new order gets its name from its first leader.
+- **orders 30. The towns of a dead order are free again.** When another order takes in the knights, it takes the towns too.
 - **orders 16. What the leaders hide comes out late, or never:** a famous sword that is dead, bandits whom the order pays, and a road that did not break by itself. Then knights leave.
 - **orders 17. A few knights can begin the [watch](../../../wiki/history/the-beasts.md#five-orders-keep-the-watch) again,** in an empty tower in the south where no caravan goes.
 - **orders 18. Other secrets of the first day** are about roads, wells, slave hunts and grain. Each one comes out one time, or never.
