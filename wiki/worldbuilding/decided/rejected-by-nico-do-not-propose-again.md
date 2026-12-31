@@ -33,4 +33,4 @@ aliases: ["Rejected by Nico: do not propose again"]
 
 **Events of the living world:** fields that need no stones anymore.
 
-**How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas.
+**How to show it:** a section "how to stay alive" for the beasts; everything about a subject in the atlas; a copy of the living world that branches from a saved date, to try another choice; a page of the living world that suggests scenes to play.
