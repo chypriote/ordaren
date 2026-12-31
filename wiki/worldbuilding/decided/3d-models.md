@@ -17,6 +17,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 - [Peoples and the great trees](../../../world/models/peoples-and-trees/index.html)
 - [Knights and duels](../../../world/models/knights/index.html)
+- [Three knights in the new art style](../../../world/models/knights-picture/index.html)
 
 ## Swords and surges
 
