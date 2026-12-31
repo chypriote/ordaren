@@ -51,7 +51,7 @@ The faiths cross borders with the caravans, so they overlap. All three meet arou
 Each faith has a festival two times a year, around the harvest and the [dark noon](../../nature/the-dark-noon.md). They are outside, and people without a faith come too. In a town where all three faiths live, such as [Valmor](../../places/tranelle/sarn-valley-and-west/valmor.md), you see all of them within about a week of long days.
 
 1. **Rommola: the last evening of the harvest.** Everybody who had a good harvest puts a thing in front of the door. Anybody may take it.
-2. **Molpane: after the last dark noon.** The fast is over and the market opens again. In the evening, everybody eats the first bread of the new grain together in the street, with lamps.
+2. **Molpane: after the last dark noon.** The fast is over and the market opens again. In the evening, everybody eats the first [three-grain bread](../goods-and-bread.md#the-three-grain-bread) of the new harvest together in the street, with lamps.
 3. **Pelmora: the next morning.** The first caravans leave. People walk with them barefoot for the first part of the way, to pay for a safe journey. In Neresol, people walk over hot stones on that morning.
 
 ## Not a faith

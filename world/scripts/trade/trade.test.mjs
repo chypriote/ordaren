@@ -35,8 +35,8 @@ test('trade 1: who has a short way to the city and a long way to the Mere depend
   assert.ok(depends('Labrig', 'Durrive') > depends('Labrig', 'Benarve'));
 });
 
-test('trade 2: an ambitious ruler lowers the price, sooner when bread is dear, and the sellers get less and hate the city', () => {
-  const lows = once((ambition, bread = 1) => count(worlds(day({ Solvano: { ambition } }, (food) => { food.bread = bread; })), 'a low price'));
+test('trade 2: an ambitious ruler lowers the price, sooner when bread is dear for the buyers of the city, and the sellers get less and hate the city', () => {
+  const lows = once((ambition, dear = 1) => count(worlds(day({ Solvano: { ambition } }, (food) => { landIn(food, 'Solvano').dear = dear; })), 'a low price'));
   assert.ok(lows(9) > 2 * lows(6) && lows(9) > 10, `${lows(9)} and ${lows(6)}`);
   assert.ok(lows(6, 3) > lows(6));
   const before = day(), low = day({ Solvano: { ambition: 10 } }, isLow), gets = (food, town) => earns(food, landIn(food, town));

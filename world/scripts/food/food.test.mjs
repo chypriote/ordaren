@@ -97,12 +97,12 @@ test('food 7: a town with a normal ruler also grows a reserve, but not without h
   assert.ok(store(() => {}) > 1.1 * store((land) => { land.atFirst *= 1.06; land.fields *= 1.06; }));
 });
 
-test('food 15: who can sell grows more grain when bread is dear, slowly, and Neresol waits for a higher price', () => {
-  const after = (bread, change = () => {}, count = 6) => {
+test('food 15: who can sell grows more grain when bread is dear for the own buyers, slowly, and Neresol waits for a higher price', () => {
+  const after = (dear, change = () => {}, count = 6) => {
     const luck = chance(2);
     let food = firstFood();
     food.lands.forEach(change);
-    for (let i = 0; i < count; i++) food = harvest({ ...food, bread }, luck).food;
+    for (let i = 0; i < count; i++) food = harvest({ ...food, lands: food.lands.map((land) => ({ ...land, dear })) }, luck).food;
     const most = (region) => Math.max(...food.lands.filter((land) => land.region === region).map(({ forSale }) => forSale));
     return [most('Varagne'), most('Neresol')];
   };
@@ -143,8 +143,8 @@ test('food 5: a city with a low store sells less grain, and a hungry one sells n
   assert.ok(low < usual && closed < low, `${usual}, ${low}, ${closed}`);
 });
 
-test('food 6: more carts come from Neresol when bread is expensive', () => {
-  assert.ok(carts('Neresol', () => ({}), { bread: 2 }) > carts('Neresol', () => ({})));
+test('food 6: more carts come from Neresol when bread is expensive for its buyers', () => {
+  assert.ok(carts('Neresol', () => ({ dear: 2 })) > carts('Neresol', () => ({})));
 });
 
 test('food 11: bandits rob a hungry town more often', () => {

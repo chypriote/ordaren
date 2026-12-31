@@ -127,3 +127,10 @@ test('nobody who died or fled keeps a seat into the next year', () => {
     }
   });
 });
+
+test('a town that is held obeys a town, an order or a league that exists', () => {
+  for (const { states } of centuries()) states.forEach(({ lands, orders }, i) => {
+    const names = new Set([...lands.map(({ name }) => name), ...Object.keys(orders.all), orders.league?.name]);
+    for (const { name, holder } of lands) assert.ok(!holder || names.has(holder), `${1042 + i}: ${name} obeys ${holder}, which does not exist`);
+  });
+});

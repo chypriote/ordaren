@@ -52,9 +52,9 @@ export function earns(food, land) {
   return round(grain * (1 - FEAR_THE_COIN * coin.doubt));
 }
 
-// An ambitious ruler wants to keep more, and more again when bread is dear at the Mere, because the sellers do not see that price. After a lost price, nobody dares it for about a generation.
+// An ambitious ruler wants to keep more, and more again when bread is dear for the buyers of the city, because the sellers do not see that price. After a lost price, nobody dares it for about a generation.
 const LEAST = 0.05, GREED = 0.6, GENERATION = 25, PRESSES = 0.25, MUCH_MORE = 0.15, SLOWLY = 0.15, ANGER = 3;
-const wants = ({ year, bread, trade: { price } }, ruler) => LEAST + GREED * wantsMore({ ambition: ruler.ambition * Math.sqrt(bread) }) * (price.fair === null ? 1 : more(year - price.fair, GENERATION, 3));
+const wants = (food, ruler, { year, trade: { price } } = food) => LEAST + GREED * wantsMore({ ambition: ruler.ambition * Math.sqrt(landOf(food, price.town).dear) }) * (price.fair === null ? 1 : more(year - price.fair, GENERATION, 3));
 // How much a town suffers from the price, and how much it hates the one who makes it.
 const NEW_MARKET = 0.12, GOES_ALONG = 0.6, HURTS = 0.15, HATES = 6;
 const suffers = (food, { name }) => more(food.trade.price.keeps * depends(name, food.trade.price.town), HURTS) * more(quarrel(food, name, lordOf(food, food.trade.price.town).name), HATES, 5);

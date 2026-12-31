@@ -88,6 +88,9 @@ export function end(food, order, luck, takes = null) {
     takes.posts.push(...order.posts);
     takes.towns.push(...order.towns);
   }
+  // Nobody is left to hold a town of an order that is dead, so the town is free again.
+  // Rule: orders 30.
+  for (const land of food.lands) if (land.holder === order.name) land.holder = takes?.name ?? null;
   folk.seats = folk.seats.filter((seat) => !(seat.order && seat.land === order.name));
   delete orders.all[order.name];
   orders.dead.push({ name: order.name, since: food.year, place: order.posts[0] });

@@ -36,3 +36,4 @@ Do not change these numbers by hand, because the next run of the script writes t
 | [villages-of-the-lords.csv](first-day/villages-of-the-lords.csv) | The whole list | `globe/build/lords.mjs` |
 | [villages-of-the-towns.csv](first-day/villages-of-the-towns.csv) | The whole list | `globe/town_lands.py` |
 | [ties.csv](first-day/ties.csv) | The whole list | `globe/town_lands.py` |
+| [goods-of-places.csv](first-day/goods-of-places.csv) | The whole list | `globe/town_goods.py` |

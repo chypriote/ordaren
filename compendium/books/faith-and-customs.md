@@ -71,7 +71,7 @@ All three come two times in each year, around the harvest, and everybody may joi
 | When | What people do | Faith |
 | --- | --- | --- |
 | The last evening of the harvest | Whoever had a good harvest puts a thing in front of the door. Anybody may take it | Rommola |
-| The evening after the last dark noon | The market opens again. Everybody eats the first new bread together in the street, with lamps | Molpane |
+| The evening after the last dark noon | The market opens again. Everybody eats the first new [bread of three grains](plants-and-food.md#the-feast-bread) together in the street, with lamps | Molpane |
 | The next morning | The first caravans leave, and people walk barefoot with them for a part of the way | Pelmora |
 
 ## On the far side
