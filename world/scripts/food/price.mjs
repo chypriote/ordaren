@@ -68,7 +68,7 @@ export function prices(lands, eats, has = ({ store }) => store) {
 // How dear bread is for a person at the Mere who buys grain from far away, compared with the first day.
 export const atTheMere = ({ lands }) => { const mere = lands.filter(({ region, buys }) => region === 'Tranelle' && buys); return sum(mere, ({ people, price, usual }) => people * price / usual) / sum(mere, ({ people }) => people); };
 
-// A buyer likes a near and cheap seller. A seller with too few carts sends more of them to a dear town.
+// A buyer likes a near and cheap seller. The more of the grain is eaten on the way, the dearer is the rest. A seller with too few carts sends more of them to a dear town.
 const NEARER = 3, DEARER = 2;
 const near = (km) => 1 / Math.max(100, km) ** NEARER;
 
@@ -86,7 +86,8 @@ export const wantsToKeep = (ruler) => 1 - SELLS_SOONER * (ruler?.ambition ?? 5);
 const KEEPS = 0.5, GAIN = 1;
 const spare = ({ store, full, ruler }) => Math.max(0, store - KEEPS * full * wantsToKeep(ruler) / wantsToKeep());
 // So often a buyer who got too little asks the other sellers. Nobody asks for less than one cart.
-const ASKS = 6, CART = LOAD / 1000;
+const ASKS = 6;
+export const CART = LOAD / 1000;
 const ways = new Map();
 const wayOf = (at, city) => {
   let of = ways.get(at);
@@ -136,7 +137,7 @@ export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passe
       const { far, part, near } = wayOf(buyer.at, seller.city.name), passed = seller.city.region === buyer.land.region ? 1 : passes;
       // Nobody buys more than each year when the grain and its way cost more than bread is worth in the town.
       const pays = !(buyer.stock || buyer.calls) || price.get(seller.city.name) + WAY * far / 1000 <= price.get(buyer.land.name);
-      if (part > 0 && passed > 0 && pays) buyer.from.push({ seller, far, part, passed, likes: near * cheap[i] });
+      if (part > 0 && passed > 0 && pays) buyer.from.push({ seller, far, part, passed, likes: near * cheap[i] * part ** DEARER });
     });
   }
   const [eaters, stores] = [buyers.filter(({ stock }) => !stock), buyers.filter(({ stock }) => stock)];
