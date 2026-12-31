@@ -38,7 +38,9 @@ test('food 27: bread is dear far from the cities that sell, without own fields, 
 });
 
 test('food 27: when a city closes its gate, its buyers pay for the way from the next one', () => {
-  assert.ok(costs('the crevices', { Benarve: { hungry: 3 } }) > 1.2 * costs('the crevices'));
+  // Fienca is near Benarve. The strongholds stand far from each other, so only some of them pay more.
+  assert.ok(costs('Fienca', { Benarve: { hungry: 3 } }) > 1.15 * costs('Fienca'));
+  assert.ok(costs('the crevices', { Benarve: { hungry: 3 } }) > costs('the crevices'));
   assert.ok(costs('Lumera', { Benarve: { hungry: 3 } }) >= costs('Lumera'));
 });
 
@@ -50,18 +52,20 @@ test('food 28: carts go to a hungry town that never buys, more to a near and dea
   assert.ok(sends({ Seccaca: 200 }).now('Seccaca') > sends({ Seccaca: 50 }).now('Seccaca'));
 });
 
-test('food 28: the usual buyers get on the first day what the lists say', () => {
+test('food 28: when each town sells what is over, the usual buyers get on the first day what the lists say', () => {
   const { lands } = firstFood();
-  const { now } = carts(lands, { sends: new Map(lands.filter(({ sells }) => sells).map((city) => [city, city.sells / 2])), lacks: new Map(), room: () => 0, eats, price: new Map(lands.map(({ name, usual }) => [name, usual])) });
+  const over = (land) => (land.fields + land.other) / 2 - eats(land);
+  const { now } = carts(lands, { sends: new Map(lands.filter((land) => over(land) > 0).map((land) => [land, over(land)])), lacks: new Map(), eats, price: new Map(lands.map(({ name, usual }) => [name, usual])) });
   for (const land of lands.filter(({ buys }) => buys)) assert.ok(Math.abs(now.get(land) / (land.buys / 2) - 1) < 0.02, `${land.name}: ${now.get(land)} of ${land.buys / 2}`);
 });
 
-test('food 28: any city with a good store loads more carts, and a hungry one or one with a low store does not', () => {
+test('food 28: any town with a good store loads more carts, and a hungry one or one with a low store does not', () => {
   // Grafolt has no carts on the roads in a normal year. Fugle is a town near it.
   const near = named(firstFood().lands, 'Grafolt');
   assert.ok(near.city && !near.sells);
   const town = firstFood().lands.filter(({ city, buys }) => !city && !buys).toSorted((one, two) => (one.name === 'the crevices' ? Infinity : way('Grafolt', one.name).km) - way('Grafolt', two.name).km)[0].name;
-  const loads = (change = {}) => sends({ [town]: 50 }, (lands) => Object.assign(named(lands, 'Grafolt'), change)).loads('Grafolt');
+  // All other towns are hungry, so only Grafolt can help.
+  const loads = (change = {}) => sends({ [town]: 50 }, (lands) => { for (const land of lands) land.hungry = 3; Object.assign(named(lands, 'Grafolt'), { hungry: 0 }, change); }, { sends: new Map() }).loads('Grafolt');
   assert.ok(loads() > 0);
   assert.equal(loads({ hungry: 3 }), 0);
   assert.equal(loads({ store: near.full * 0.4 }), 0);
@@ -78,7 +82,7 @@ test('food 29: the news walks to the city and the carts walk back, so a far town
   assert.ok(waits('Benarve', 'Tondalo') < waits('Benarve', 'Unbona'));
   assert.equal(waits('Benarve', 'Luscet'), way('Benarve', 'Luscet').km * (1 / 50 + 1 / 30));
   const { lands } = firstFood(), far = lands.find(({ name, city, buys }) => !city && !buys && name !== 'the crevices' && ['Benarve', 'Luscet'].every((city) => waits(city, name) > 200)).name;
-  const only = (town) => sends({ [town]: 100 }, (all) => { for (const land of all) if (!['Benarve', 'Luscet'].includes(land.name)) land.city = false; });
+  const only = (town) => sends({ [town]: 100 }, (all) => { for (const land of all) if (!['Benarve', 'Luscet'].includes(land.name)) land.hungry = 3; });
   assert.ok(only(far).later(far) > 0 && only(far).now(far) === 0);
   assert.ok(only('Seccaca').now('Seccaca') > 0 && only('Seccaca').later('Seccaca') === 0);
   // The carts of the harvest before are in the store at the next one.

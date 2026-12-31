@@ -34,7 +34,7 @@ const known = {};
 // The part of its grain that a town must sell to the price maker, because the walk there is much shorter than the walk to the Mere.
 // Rule: trade 1.
 export const depends = (town, maker) => (town === maker ? 0 : known[`${town} ${maker}`] ??= more(Math.min(...TO_THE_MERE.map((end) => way(town, end).km)) / way(town, maker).km, 2, 2));
-const sellers = (food, maker = food.trade.price.town) => food.lands.filter(({ name, region, sells }) => region === 'Varagne' && sells && name !== maker && name !== lordOf(food, maker).name);
+const sellers = (food, maker = food.trade.price.town) => food.lands.filter(({ name, region, city, sells }) => region === 'Varagne' && city && sells && name !== maker && name !== lordOf(food, maker).name);
 const reach = (food, maker) => sum(sellers(food, maker), ({ name }) => depends(name, maker));
 
 // What a town gets for a cart of its grain today, compared with the first day.
@@ -104,7 +104,7 @@ const TOGETHER = 20;
 export function samePrice(food, one, two) {
   const { price } = food.trade, against = lordOf(food, price.town).name;
   if (!price.low || [one, two].includes(against)) return null;
-  const [first, second] = [one, two].map((name) => (landOf(food, name).region === 'Varagne' && landOf(food, name).sells ? suffers(food, { name }) : 0));
+  const [first, second] = [one, two].map((name) => (landOf(food, name).region === 'Varagne' && landOf(food, name).city && landOf(food, name).sells ? suffers(food, { name }) : 0));
   return { against, why: 'a price', strong: TOGETHER * Math.min(first, second) };
 }
 

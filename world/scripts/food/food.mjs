@@ -18,7 +18,7 @@ import { council } from '../towns/council.mjs';
 import { smallThings } from '../towns/small.mjs';
 import { mereYear } from './mere.mjs';
 import { wishes } from '../war/wishes.mjs';
-import { BANDITS, BIRTHS, DEATHS, DIE, EATS, farmVillage, inTranelle, LEAVE, perHectare, reserve } from './village.mjs';
+import { BANDITS, BIRTHS, DEATHS, DIE, EATS, farmVillage, FOOD, inTranelle, LEAVE, perHectare, reserve } from './village.mjs';
 import { dig, firstMines, need, stones } from './mines.mjs';
 import { firstOrders, open, ordersYear } from '../orders/orders.mjs';
 import { change, firstPeople } from '../people/people.mjs';
@@ -46,7 +46,8 @@ import { protectionYear } from '../protection/protection.mjs';
 import { protectorOf } from '../war/army.mjs';
 import { asleep, cityRulers, isCity, touched, wakes } from '../people/rulers.mjs';
 import { townLands } from './towns.mjs';
-import { carts as sendCarts, firstTies, prices } from './price.mjs';
+import { carts as sendCarts, prices, wantsToKeep } from './price.mjs';
+import { less, more } from '../shared/scales.mjs';
 import { numbered } from '../shared/causes.mjs';
 import { firstTroubles, troublesYear } from '../troubles/troubles.mjs';
 import { heroesYear } from '../heroes/heroes.mjs';
@@ -57,17 +58,31 @@ const GROWS = 1 + (BIRTHS - DEATHS) / 1000;
 // Stones in a year that the fields of Varagne need, 40 for each farm village, and that all other uses need: water, amulets, altars,
 // weapons and meat.
 const [FOR_FIELDS, FOR_OTHER_USES] = [42000, 8000];
-// Beetles and wet stores take this part of a store in half a year.
-const ROTS = 0.01;
+// Beetles and wet stores take this part of a small store in half a year. A store for more days than "OLD" rots much
+// faster, because the grain at the bottom gets old.
+const ROTS = 0.01, OLD = 385;
+// Rule: food 32.
+export const stale = ({ store, people }) => Math.min(1, ROTS * (1 + (1000 * store / people / FOOD / OLD) ** 3));
 // Hungry people work more land, and new ground gives less than the old one.
 const ANSWER = 0.3, MOST_WORK = 1.25;
 // While the stores are not full, people work so much more land than they need in a normal year. A clever ruler works more of it, and
 // builds more room for the grain.
 const RESERVE = 0.03, [MORE_LAND, MORE_ROOM] = [0.015, 0.2];
-// The part of its fields that a land works only to sell the grain. Traders of Neresol have the longer walk, so they wait for a better price.
+// The part of its fields that a land works only to sell the grain, on top of the fields of the first day. It is below 0 when people left fields.
+// Traders of Neresol have the longer walk, so they wait for a better price. More such fields come slower and slower around "TO_SELL".
 // A small town keeps this part of its land when the winner takes villages: the town with its own fields.
 const MOST_OF_A_LAND = 0.5;
-const TO_SELL = 0.15, SELLS_MORE = 0.3, NEW_FIELDS = 0.01, PAYS_FROM = { Varagne: 1, Neresol: 1.2 };
+const TO_SELL = 0.15, SELLS_MORE = 0.3, NEW_FIELDS = 0.01, PAYS_FROM = { Neresol: 1.2 };
+// Of the fields whose grain found no place, a town leaves this part in a year, because one good harvest is only luck. Fields that people left
+// some years ago need less work than new ones.
+const LEAVES = 0.3, BACK = 0.05;
+// While a store is below this part of what the ruler wants, only a part of a good harvest is for sale.
+const LOW = 0.4;
+// How clever a ruler must be to buy half of what the store lacks before anybody is hungry.
+const CAREFUL = 7;
+// The part of what the store lacks that a ruler buys. After a hunger, everybody does it. Cheap bread helps. Who lives from carts always does it.
+// Rule: food 33.
+export const buysAhead = ({ hungry, ruler, price, usual, buys, people }) => (hungry ? 1 : Math.min(1, Math.max(buys / people / EATS, more(ruler?.cleverness ?? 5, CAREFUL) * usual / price)));
 // How strongly a dear price makes a city richer. At twice the usual price, it can buy 9 of 100 more stones. A higher number starves the other towns.
 const RICHER = 1 / 8;
 // Help and hate from the time after the first day become weaker with each half year.
@@ -156,7 +171,7 @@ function firstLands() {
   const cities = new Set(old.map(({ name }) => name).filter((name) => name !== 'the crevices'));
   const lands = [...old, ...townLands(new Set(old.map(({ name }) => name)))].map((land) => ({
     ...land, city: cities.has(land.name) || isCity(land.name), atFirst: land.people, work: 1, full: land.store * 1.05 + land.people * EATS * 0.03,
-    hungry: 0, tired: 0, forSale: 0,
+    hungry: 0, tired: 0, forSale: 0, unsold: 0, wasted: 0,
     // A rich city or town buys more stones.
     // Rule: food 4.
     pays: land.region === 'Varagne' ? Math.sqrt(Math.sqrt(Math.sqrt(rich(land.name) / middle))) : 0,
@@ -165,13 +180,13 @@ function firstLands() {
   const first = prices(lands, eatsNow), usual = prices(lands, eatsNow, ({ full }) => full);
   // "usual" is the price when all stores are full, and "dear" says how much more the buyers of a city pay today.
   for (const land of lands) Object.assign(land, { price: first.get(land.name), usual: usual.get(land.name), dear: 1, coming: 0 });
-  return firstTies(lands);
+  return lands;
 }
 
 const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name]) => [region, +bands.find((row) => row.name === name).fighters]));
 // Rule: protection 10.
 const firstPacts = () => firstDay('ties').filter(({ tie }) => tie === 'alliance').map(({ town, city }) => ({ towns: [city, town], kind: 'defence', against: null, why: 'the way', since: 0, rulers: [] }));
-export const firstFood = copied(() => { const lands = firstLands(), folk = firstPeople(); cityRulers(folk, lands); for (const land of lands) if (land.ruler && !seatOfTown(folk, land.name)) land.ruler = asleep(land.name, FIRST_YEAR) ?? COUNCIL; return { year: 1, half: 1, memory: {}, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, feelings: {}, pacts: firstPacts(), fought: {}, wars: [], folk, roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, scars: [], story: firstStory(), peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), places: firstPlaces(), troubles: firstTroubles(), arrives: 1, passes: 1 }; });
+export const firstFood = copied(() => { const lands = firstLands(), folk = firstPeople(); cityRulers(folk, lands); for (const land of lands) if (land.ruler && !seatOfTown(folk, land.name)) land.ruler = asleep(land.name, FIRST_YEAR) ?? COUNCIL; return { year: 1, half: 1, memory: {}, usualCarts: sum(lands, ({ buys }) => buys) / 2, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, feelings: {}, pacts: firstPacts(), fought: {}, wars: [], folk, roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, scars: [], story: firstStory(), peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), places: firstPlaces(), troubles: firstTroubles(), arrives: 1, passes: 1 }; });
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.
@@ -245,14 +260,22 @@ export function harvest(before, seed, wars = before.wars) {
   const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5)) + (saves(food, land.name)?.need[land.name] ?? 0);
   // More fields need more hands, so a land that lost people or fights a war cannot do it.
   const hasHands = (land) => land.ruler && !wars.includes(land.name) && land.people > 0.95 * land.atFirst;
-  const more = (land) => (hasHands(land) && land.store < room(land) ? Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
-  // New fields need ditches and years of work, so a land follows the price slowly. Without hands, the new fields are the first to go.
-  // Rule: food 15.
-  if (half === 1) for (const land of lands) if (land.sells) {
-    const wants = hasHands(land) && !land.hungry ? Math.min(TO_SELL, SELLS_MORE * Math.max(0, land.dear * paid(food, land) - PAYS_FROM[land.region])) : 0;
-    land.forSale = Math.max(0, land.forSale + Math.min(NEW_FIELDS, Math.max(-2 * NEW_FIELDS, wants - land.forSale)));
+  const reserve = (land) => (hasHands(land) && land.store < room(land) ? Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
+  const works = (land) => land.work + reserve(land) + land.forSale;
+  // What a ruler wants in the store before the town sells. For a war, the ruler keeps all of it.
+  // Rule: food 34.
+  const aim = (land) => room(land) * (saves(food, land.name) ? 1 : wantsToKeep(land.ruler));
+  // New fields need ditches and years of work, so a land follows the price slowly. Without hands, the new fields are the first to go. A town with
+  // grain that nobody wants leaves the fields of this grain, and it comes back to them when the store is low.
+  // Rules: food 15, food 35.
+  if (half === 1) for (const land of lands) if (land.ruler && land.fields) {
+    const good = SELLS_MORE * Math.max(0, land.dear * paid(food, land) - (PAYS_FROM[land.region] ?? 1)) * land.ruler.ambition / 5;
+    const wants = hasHands(land) && !land.hungry && land.sells ? good * less(land.forSale, TO_SELL, 2) : 0;
+    if (land.wasted) land.forSale -= Math.min(LEAVES * land.wasted / land.fields, works(land) / 2);
+    else if (land.forSale < 0) land.forSale = Math.min(0, land.forSale + (land.store < aim(land) ? BACK : 0));
+    else land.forSale = Math.max(0, land.forSale + Math.min(NEW_FIELDS, Math.max(-2 * NEW_FIELDS, wants - land.forSale)));
+    land.wasted = 0;
   }
-  const works = (land) => land.work + more(land) + land.forSale;
   // Fewer people work fewer fields, and these need fewer stones. New ground is not tired yet.
   const west = lands.filter(({ pays }) => pays);
   const worked = sum(west, ({ people }) => people) / sum(west, ({ atFirst }) => atFirst);
@@ -266,11 +289,6 @@ export function harvest(before, seed, wars = before.wars) {
   const others = 1 - sum(west, (land) => land.people * extra(land)) / sum(west, (land) => land.people * usual.get(land));
   const gets = (land) => (usual.get(land) * others + extra(land)) * (land.young ?? 1);
 
-  // First the lands that sell, because the others wait for their carts.
-  // From Neresol, the walk to the Mere pays only when bread is expensive there.
-  // Rule: food 6.
-  const longWalk = (land) => Math.min(2.5, Math.max(1, land.dear));
-  const sends = new Map();
   const left = new Map(lands.map((land) => {
     const weather = sky.of(land.region, land.name);
     const eats = land.people * EATS / 2;
@@ -278,16 +296,7 @@ export function harvest(before, seed, wars = before.wars) {
     // Farmers far away with an army miss the harvest.
     const { away } = land;
     if (away) away.harvests > 1 ? land.away = { ...away, harvests: away.harvests - 1 } : delete land.away;
-    let rest = (field + land.other) * works(land) / 2 - eats;
-    // Rule: food 5.
-    if (land.sells) {
-      // A city with a low store sells only a part of what is left. A hungry one closes its gate for grain.
-      // The new fields give less in a bad year, and then there is less to sell.
-      const wants = field * land.forSale / 2 + land.sells / 2 * (land.region === 'Neresol' ? longWalk(land) : 1);
-      const sells = carts(land, year) * open(food, land.name) * (land.hungry ? 0 : land.store > land.full * 0.3 ? wants : Math.min(wants, Math.max(0.1 * wants, 0.6 * rest)));
-      sends.set(land, sells);
-      rest -= sells;
-    }
+    const rest = (field + land.other) * works(land) / 2 - eats;
     return [land, { rest, eats, weather, away }];
   }));
 
@@ -327,18 +336,32 @@ export function harvest(before, seed, wars = before.wars) {
   }
 
   // What each land has until the next harvest, and what it lacks when no cart comes.
-  const has = new Map(lands.map((land) => [land, land.store * (1 - ROTS) + left.get(land).rest + land.coming]));
+  const has = new Map(lands.map((land) => [land, land.store * (1 - stale(land)) + left.get(land).rest + land.coming]));
   const lacks = new Map(lands.map((land) => [land, Math.max(0, -has.get(land))]));
   for (const land of lands) Object.assign(land, { store: Math.max(0, has.get(land)), coming: 0 });
+  // Each town sells what is over in the store, and a part of a good harvest. With a low store this part is small, and a hungry town closes its gate.
+  // Rules: food 5, food 6.
+  const sends = new Map(lands.filter((land) => land.ruler && !land.hungry && has.get(land) > 0).map((land) => {
+    const over = Math.max(0, has.get(land) - aim(land)), harvest = Math.max(0, Math.min(has.get(land), left.get(land).rest) - over);
+    return [land, carts(land, year) * open(food, land.name) * (over + harvest * more(has.get(land) / aim(land), LOW))];
+  }));
+  // What a town cannot grow itself in a normal year, it plans to buy. A town that grows enough buys only for the store.
+  for (const land of lands) land.buys = Math.max(0, land.people * EATS * ENOUGH - (land.fields * Math.min(1, land.people / land.atFirst) + land.other) * (land.work + Math.max(0, land.forSale)));
+  const fills = (land) => buysAhead(land) * Math.max(0, aim(land) - has.get(land) - land.buys / 2);
   // The price rises first where the food will not last, and the carts follow it.
-  const { now, later, loads, sold, arrives } = sendCarts(lands, { sends, lacks, room: (land) => room(land) - has.get(land), eats: eatsNow, price: prices(lands, eatsNow, (land) => has.get(land) + land.buys / 2), passes: food.passes, closed: Boolean(food.closed) });
-  food.arrives = arrives;
+  const { now, later, loads, sold, sells, abroad } = sendCarts(lands, { sends, lacks, fills, eats: eatsNow, price: prices(lands, eatsNow, (land) => has.get(land) + land.buys / 2), passes: food.passes, closed: Boolean(food.closed) });
+  const arrives = food.arrives = abroad / food.usualCarts;
   for (const [land, tons] of later) land.coming = tons;
   for (const [land, tons] of loads) land.store -= tons;
-  for (const [land, dear] of sold) land.dear = (land.dear + dear) / 2;
+  for (const land of lands) {
+    land.dear = (land.dear + (sold.get(land) ?? 1)) / 2;
+    land.sells = (land.sells + 2 * (sells.get(land) ?? 0)) / 2;
+  }
   const comes = (land) => (now.get(land) ?? 0) * (land.toll > year ? 0.9 : 1) * open(food, land.name) * carts(land, year);
   const short = new Map(lands.map((land) => {
     const store = has.get(land) - (loads.get(land) ?? 0) + comes(land);
+    land.unsold = Math.max(0, store - room(land));
+    land.wasted += land.unsold;
     land.store = Math.min(room(land), Math.max(0, store));
     return [land, Math.max(0, -store)];
   }));
