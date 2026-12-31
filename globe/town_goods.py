@@ -42,9 +42,9 @@ def goods(g):
     # which grain the air and the soil give
     wet, hot = near(to('the Mere'), WET, 6), near(to('lava', 'volcanoes', 'lava tableland'), HOT, 6)
     soil = dict(orzina=(1 - wet) * (1 - hot), debru=(1 - wet) * hot, cacino=wet)
-    # the part of its own food that the fields of a place give. Medrenne is too cold for a grain that goes into bread
+    # the part of its own food that the fields of a place give
     grows = np.minimum(1, fields * np.array([t.GRAIN[r] for r in region]) / (people * t.EATS))
-    make = {k: grows * soil[k] * (region != 'medrenne') for k in GRAINS}
+    make = {k: grows * soil[k] for k in GRAINS}
     make['colored_stones'] = near(to('crevices'), 250, 4)
     make['salt'] = near(to('salt basin', 'Dry Sea', 'Mirova'), 150, 4)
     make['linen_and_oil'] = grows * (1 - wet / 2)                                  # both from Olessa, which likes dry air

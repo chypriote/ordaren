@@ -91,7 +91,7 @@ All have the broken sand bar of the kings on top.
 | Owner | Coat | Reason |
 | --- | --- | --- |
 | ![Coat of arms of Bandur](../../pictures/08-all-places/bandur.webp) [Bandur](../../places/neresol/volcano-side/bandur.md) | Orange low giant on brown | The giant stands very low here |
-| ![Coat of arms of Galzot](../../pictures/08-all-places/galzot.webp) [Galzot](../../places/neresol/volcano-side/galzot.md) | Sky blue [Orzina](../../nature/plants/orzina.md) on black | Grain on old black soil |
+| ![Coat of arms of Galzot](../../pictures/08-all-places/galzot.webp) [Galzot](../../places/neresol/volcano-side/galzot.md) | Sky blue [Orzina](../../nature/plants/orzina.md) on black | Grain on old black soil. An old sign: today the grain here is [Debru](../../nature/plants/debru.md) |
 | ![Coat of arms of Zommar](../../pictures/08-all-places/zommar.webp) [Zommar](../../places/neresol/volcano-side/zommar.md) | Four corners, black and sand | All roads of the east valleys meet here |
 | ![Coat of arms of Girest](../../pictures/08-all-places/girest.webp) [Girest](../../places/neresol/northern-valleys/girest.md) | White volcano with a drop, on green | Dead cones that hold water |
 | ![Coat of arms of Mezzau](../../pictures/08-all-places/mezzau.webp) [Mezzau](../../places/neresol/middle-valleys/mezzau.md) | Half green, half orange, with a white band across | Families from Girest and Ruvalda |

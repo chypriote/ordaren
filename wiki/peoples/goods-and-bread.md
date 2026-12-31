@@ -21,7 +21,7 @@ Each grain grows in its own home, and people there like its bread best. The soil
 
 | Grain | Home | What it gives to bread |
 | --- | --- | --- |
-| [Orzina](../nature/plants/orzina.md) | Varagne | The loaf rises, so it is light and soft |
+| [Orzina](../nature/plants/orzina.md) | Varagne and Medrenne | The loaf rises, so it is light and soft |
 | [Debru](../nature/plants/debru.md) | Neresol | The loaf stays soft for a whole long day |
 | [Cacino](../nature/plants/cacino.md) | Tranelle | The loaf is sweet |
 

@@ -138,7 +138,7 @@ Grey bark, few leaves and long thorns. Look twice before you tie something to a 
 
 *Grain · Up to the waist*
 
-The bread of [Varagne](varagne.md). It makes a loaf rise. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Naspor](animals-of-the-farm-valleys.md#naspor) is on it.
+The bread of [Varagne](varagne.md) and [Medrenne](medrenne.md). It makes a loaf rise. The golden heads look like small bells, and you hear them in the wind. People keep the grain in its husk and wash only what they eat on that day, because the dust of the [Naspor](animals-of-the-farm-valleys.md#naspor) is on it.
 
 ### Debru
 
