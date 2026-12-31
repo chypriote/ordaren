@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-29 plants, all accepted. The code after the size is the id of the plant in the files.
+31 plants, all accepted. The code after the size is the id of the plant in the files.
 
 ## Pages
 
@@ -24,6 +24,8 @@
   - [Grispino](../nature/plants/grispino.md): small trees
 - [The farmlands](../nature/plants/the-farmlands.md)
   - [Orzina](../nature/plants/orzina.md): grain
+  - [Debru](../nature/plants/debru.md): grain
+  - [Cacino](../nature/plants/cacino.md): grain
   - [Albela](../nature/plants/albela.md): day leaves
   - [Bulbora](../nature/plants/bulbora.md): root bulbs
   - [Solfiora](../nature/plants/solfiora.md): fruit flowers

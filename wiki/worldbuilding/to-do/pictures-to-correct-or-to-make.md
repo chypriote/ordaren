@@ -108,6 +108,13 @@ Each picture goes on the page of its subject. Show the land or water that gives 
 - **[Crovi](../../places/crevices/crovi.md):** Show a guard house at 71.2° W, 25° N. It stands near water, on the road that Rancasson and Nova Shon share. Put it on the page of Crovi.
 - **[Taglab](../../places/crevices/taglab.md):** Show a small town at 74.6° W, 21.2° N, at the west edge of the crevices. One road comes up out of the crevices and parts in two in the town. Put it on the page of Taglab.
 
+## Two grains
+
+Each picture is one plant in the style of the picture of [Orzina](../../nature/plants/orzina.md).
+
+- **[Debru](../../nature/plants/debru.md):** Waist high, with dark, oily heads, on old lava in Neresol. Put it on the page of Debru.
+- **[Cacino](../../nature/plants/cacino.md):** Short, with heavy, round heads that hang, in the wet air near the Mere. Put it on the page of Cacino.
+
 ## Optional
 
 - **Knights of the orders:** the drawings show full plate and a cloak. This fits the leader of an order at a parade, but a normal knight has [metal bands on rushes](../../peoples/ondavan/what-fighters-wear.md#the-armor-of-an-order) and no cape.

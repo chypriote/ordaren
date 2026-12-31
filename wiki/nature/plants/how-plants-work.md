@@ -41,7 +41,7 @@ Gravity is about 60% of ours, so trees grow taller than on Earth.
 
 | People | Food |
 | --- | --- |
-| [Ondavan](../../peoples/ondavan.md) | [Orzina](orzina.md) (grain), [Albela](albela.md) (day leaves), [Bulbora](bulbora.md) (root bulbs), [Solfiora](solfiora.md) (petals and fruit), and [Verdilla](verdilla.md) (water moss cakes). A little fish from the [Mere](../the-mere.md). |
+| [Ondavan](../../peoples/ondavan.md) | [Orzina](orzina.md), [Debru](debru.md) and [Cacino](cacino.md) (grain), [Albela](albela.md) (day leaves), [Bulbora](bulbora.md) (root bulbs), [Solfiora](solfiora.md) (petals and fruit), and [Verdilla](verdilla.md) (water moss cakes). A little fish from the [Mere](../the-mere.md). |
 | Olmiri | Fruit of the [Olmari](olmari.md) (giant tree) and safe Velluri (shade flowers). No meat and no fish. |
 | [Sorenai](../../peoples/sorenai.md) | Mamerai (lava beans), their own Marumizai (salt globes), and [Benibine](../../animals/the-dry-sea/benibine.md). |
 | The very rich | Also meat, to show their wealth. |

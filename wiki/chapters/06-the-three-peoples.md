@@ -28,6 +28,7 @@
 - [How the Sorenai stay hidden](../peoples/how-the-sorenai-stay-hidden.md)
 - [Ondavan](../peoples/ondavan.md)
 - [How many people live there](../peoples/how-many-people-live-there.md)
+- [Goods and bread](../peoples/goods-and-bread.md)
 - [How the peoples live together](../peoples/how-the-peoples-live-together.md)
 - [How people build their houses](../peoples/how-people-build-their-houses.md)
 - [The houses of each land](../peoples/the-houses-of-each-land.md)

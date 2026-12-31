@@ -17,6 +17,8 @@ Mostly far face. Very old lava became rich, dark soil, and most people of the wo
 ## In this part
 
 - [Orzina](orzina.md): grain
+- [Debru](debru.md): grain
+- [Cacino](cacino.md): grain
 - [Albela](albela.md): day leaves
 - [Bulbora](bulbora.md): root bulbs
 - [Solfiora](solfiora.md): fruit flowers
