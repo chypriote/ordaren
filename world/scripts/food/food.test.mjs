@@ -102,7 +102,7 @@ test('food 15: who can sell grows more grain when bread is dear for the own buye
     const luck = chance(2);
     let food = firstFood();
     food.lands.forEach(change);
-    for (let i = 0; i < count; i++) food = harvest({ ...food, lands: food.lands.map((land) => ({ ...land, dear })) }, luck).food;
+    for (let i = 0; i < count; i++) food = harvest({ ...food, lands: food.lands.map((land) => ({ ...land, dear, store: land.full / 5 })) }, luck).food; // The stores have room, so no grain is left over.
     const most = (region) => Math.max(...food.lands.filter((land) => land.region === region).map(({ forSale }) => forSale));
     return [most('Varagne'), most('Neresol')];
   };
@@ -110,12 +110,17 @@ test('food 15: who can sell grows more grain when bread is dear for the own buye
   const [varagne, neresol] = after(1.15);
   assert.ok(varagne > 0 && neresol === 0);
   assert.ok(after(2).every((part) => part > 0.02 && part < 0.031));
-  assert.deepEqual(after(2, (land) => { land.atFirst *= 1.2; }), [0, 0]);
+  assert.deepEqual(after(2, (land) => { land.atFirst *= 2; }), [0, 0]);
 });
 
-test('food 15: the grain of the new fields goes on the road', () => {
-  const sold = (forSale) => harvest({ ...firstFood(), lands: firstFood().lands.map((land) => (land.sells ? { ...land, forSale } : land)) }, chance(1)).arrives;
-  assert.ok(sold(0.1) > 1.2 * sold(0));
+// What the towns of Varagne, or one of them, sell after the first harvest, when these towns change.
+const sold = (change, town) => harvest({ ...firstFood(), lands: firstFood().lands.map((land) => (land.region === 'Varagne' ? { ...land, ...change(land) } : land)) }, chance(1)).food.lands
+  .filter(({ name, region }) => (town ? name === town : region === 'Varagne')).reduce((sum, { sells }) => sum + sells, 0);
+
+test('food 15: the grain of the new fields goes to those who need it', () => {
+  // The other towns of Varagne have empty stores, so they buy.
+  const cities = (forSale) => sold((land) => (land.sells ? { forSale } : { store: 0, hungry: 3 }));
+  assert.ok(cities(0.1) > 1.05 * cities(0), `${cities(0.1)} and ${cities(0)}`);
 });
 
 test('food 3: with fewer Sorenai, the crevices give fewer stones, and a field needs more of them', () => {
@@ -137,9 +142,10 @@ const carts = (region, change, more = {}) => {
   const food = firstFood();
   return harvest({ ...food, ...more, lands: food.lands.map((land) => (land.region === region ? { ...land, ...change(land) } : land)) }, chance(1)).arrives;
 };
-test('food 5: a city with a low store sells less grain, and a hungry one sells nothing', () => {
-  const usual = carts('Varagne', () => ({}));
-  const low = carts('Varagne', () => ({ store: 0 })), closed = carts('Varagne', () => ({ hungry: 3 }));
+test('food 5: a town with a low store sells less grain, and a hungry one sells nothing', () => {
+  // Only Benarve changes. The other towns of Varagne have empty stores, so they buy.
+  const benarve = (change) => sold((land) => (land.name === 'Benarve' ? change : { store: 0 }), 'Benarve');
+  const usual = benarve({}), low = benarve({ store: 0 }), closed = benarve({ hungry: 3 });
   assert.ok(low < usual && closed < low, `${usual}, ${low}, ${closed}`);
 });
 

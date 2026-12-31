@@ -39,7 +39,7 @@ The soil is tired. For generations the farmers have used [stones](stones-and-mag
 
 ![The arms of Benarve](../pictures/06-the-places/benarve.webp "left small")
 
-The first good soil after the crevices, with springs. The first settlers who crossed them stopped here. Two roads through the crevices end in this city, and the grain for the Mere starts here. People wait in a huge yard with arches on all sides, because nobody goes into the crevices alone. The people farm, press oil and trade.
+The first good soil after the crevices, with springs. The first settlers who crossed them stopped here. Two roads through the crevices end in this city, and the grain of the west for the Mere starts here. Neresol sends grain to the Mere too. People wait in a huge yard with arches on all sides, because nobody goes into the crevices alone. The people farm, press oil and trade.
 
 > "I have seen carriers cry here. It was the bread."
 > — an innkeeper from Benarve
