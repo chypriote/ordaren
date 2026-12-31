@@ -88,6 +88,8 @@ export function end(food, order, luck, takes = null) {
     takes.posts.push(...order.posts);
     takes.towns.push(...order.towns);
   }
+  // Its towns obey the order that takes it in, or nobody.
+  for (const land of food.lands) if (land.holder === order.name) land.holder = takes?.name ?? null;
   folk.seats = folk.seats.filter((seat) => !(seat.order && seat.land === order.name));
   delete orders.all[order.name];
   orders.dead.push({ name: order.name, since: food.year, place: order.posts[0] });
