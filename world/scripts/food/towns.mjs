@@ -24,7 +24,7 @@ const YOUNG_SOIL = 1.5;
 // Tons of grain from a hectare in a year.
 const perHectareIn = Object.fromEntries(Object.values(REGION).map((region) => { const { people, grain_left_in_tons: left, fields_in_hectares: area } = village(region); return [region, (people * EATS + +left) / area]; }));
 
-// The mining villages near a town dig for it. They have few fields, so most of their grain comes from the town.
+// The mining villages near a town dig for it. They have few fields, so a part of their grain comes from the town.
 const MINING = firstDay('villages-by-kind').find(({ kind }) => kind === 'Mining village');
 const mines = Object.groupBy(firstDay('mining-villages'), ({ town }) => town);
 const around = Object.groupBy(firstDay('villages-of-the-lords').filter(({ kind }) => kind === 'mining village'), ({ lord }) => lord);
