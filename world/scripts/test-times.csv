@@ -7,32 +7,32 @@ animals/animals.test.mjs,28c6b2336b27,3,animals 2: who leaves the prey alone los
 animals/animals.test.mjs,28c6b2336b27,6,animals 1: hunters come to the road only after a bad harvest, and only in that region
 animals/animals.test.mjs,28c6b2336b27,6,animals 2: a clever ruler more often leaves the prey alone
 animals/animals.test.mjs,28c6b2336b27,6,animals 2: herds without hunters eat the grain of the town
-century/century.test.mjs,1ebbaa75c55b,0,a town that is held obeys a town, an order or a league that exists
-century/century.test.mjs,1ebbaa75c55b,0,century 2: each line is a whole sentence, and nothing is missing in it
-century/century.test.mjs,1ebbaa75c55b,0,century 4: the chronicle has a text for the start and the end of each new way
-century/century.test.mjs,1ebbaa75c55b,0,century 5: each world has its own rolls, in each year
-century/century.test.mjs,1ebbaa75c55b,0,century 5: no script takes chance from another place
-century/century.test.mjs,1ebbaa75c55b,0,century 5: the rolls of a subject do not depend on the rolls before
-century/century.test.mjs,1ebbaa75c55b,0,century 5: the same rolls give the same name, also for a whole region
-century/century.test.mjs,1ebbaa75c55b,0,century 6: a scale goes step by step, and never jumps at a number
-century/century.test.mjs,1ebbaa75c55b,0,century 7: each event has a number, and its cause is an earlier event of the same history
-century/century.test.mjs,1ebbaa75c55b,164,century 5: a different fate of some towns does not change the weather
-century/century.test.mjs,1ebbaa75c55b,17,nobody who died or fled keeps a seat into the next year
-century/century.test.mjs,1ebbaa75c55b,60,century 5: the world goes on from a saved year with only its seed
-century/century.test.mjs,1ebbaa75c55b,71,century 1: the same seed gives the same history
-century/century.test.mjs,1ebbaa75c55b,77,century 1: the same seed gives the same new people, with the same names
-century/century.test.mjs,695ef3f2d375,0,century 3: a line has one number at most
-century/presets.test.mjs,29edac2df645,0,century 10: a preset that does not exist is an error
-century/presets.test.mjs,29edac2df645,35,century 10: a preset changes people, harvests or stones, and a history keeps it
-century/scars.test.mjs,ee27464396c8,0,century 8: after 20 to 60 years, an old war is a reason for hate again
-century/scars.test.mjs,ee27464396c8,0,century 8: an ambitious ruler uses it more often, and a small wound heals
-century/scars.test.mjs,ee27464396c8,0,century 9: a story that happened a short time ago comes less often, and an old one more often
-century/scars.test.mjs,ee27464396c8,1,century 8: the chronicle can say which old event it was
-century/scars.test.mjs,ee27464396c8,14,century 9: a hungry town builds a mill less often when another one was built last year
-century/story.test.mjs,a9c5fda1befe,0,century 11: a story with many different steps is great, and one with a few steps is not
-century/story.test.mjs,a9c5fda1befe,0,century 12: the pressure rises in quiet years, and falls after a great story
-century/story.test.mjs,a9c5fda1befe,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
-century/story.test.mjs,a9c5fda1befe,0,century 13: what a great story leaves behind does not fade
+century/century.test.mjs,efd3d5f1b6e2,0,a town that is held obeys a town, an order or a league that exists
+century/century.test.mjs,efd3d5f1b6e2,0,century 2: each line is a whole sentence, and nothing is missing in it
+century/century.test.mjs,efd3d5f1b6e2,0,century 3: a line has one number at most
+century/century.test.mjs,efd3d5f1b6e2,0,century 4: the chronicle has a text for the start and the end of each new way
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: each world has its own rolls, in each year
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: no script takes chance from another place
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: the rolls of a subject do not depend on the rolls before
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: the same rolls give the same name, also for a whole region
+century/century.test.mjs,efd3d5f1b6e2,0,century 6: a scale goes step by step, and never jumps at a number
+century/century.test.mjs,efd3d5f1b6e2,0,century 7: each event has a number, and its cause is an earlier event of the same history
+century/century.test.mjs,efd3d5f1b6e2,113,century 5: a different fate of some towns does not change the weather
+century/century.test.mjs,efd3d5f1b6e2,12,nobody who died or fled keeps a seat into the next year
+century/century.test.mjs,efd3d5f1b6e2,44,century 5: the world goes on from a saved year with only its seed
+century/century.test.mjs,efd3d5f1b6e2,51,century 1: the same seed gives the same history
+century/century.test.mjs,efd3d5f1b6e2,53,century 1: the same seed gives the same new people, with the same names
+century/presets.test.mjs,117cc89e0e36,0,century 10: a preset that does not exist is an error
+century/presets.test.mjs,117cc89e0e36,26,century 10: a preset changes people, harvests or stones, and a history keeps it
+century/scars.test.mjs,f6a399fbeda2,0,century 8: after 20 to 60 years, an old war is a reason for hate again
+century/scars.test.mjs,f6a399fbeda2,0,century 8: an ambitious ruler uses it more often, and a small wound heals
+century/scars.test.mjs,f6a399fbeda2,0,century 8: the chronicle can say which old event it was
+century/scars.test.mjs,f6a399fbeda2,0,century 9: a story that happened a short time ago comes less often, and an old one more often
+century/scars.test.mjs,f6a399fbeda2,12,century 9: a hungry town builds a mill less often when another one was built last year
+century/story.test.mjs,c5eebe75ea52,0,century 11: a story with many different steps is great, and one with a few steps is not
+century/story.test.mjs,c5eebe75ea52,0,century 12: the pressure rises in quiet years, and falls after a great story
+century/story.test.mjs,c5eebe75ea52,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
+century/story.test.mjs,c5eebe75ea52,0,century 13: what a great story leaves behind does not fade
 clans/clans.test.mjs,7f00f8240936,0,clans 1: a cold summer empties the store, all eat equally, and only a clan without a store loses people
 clans/clans.test.mjs,7f00f8240936,0,clans 8: a cold summer at the ice empties a tank, thirst kills, and a clan that grows opens old wells
 clans/clans.test.mjs,7f00f8240936,10,clans 10: thirst makes two clans fight for the mist, the winner gets a part of it, and nobody fights in a silent year
