@@ -23,6 +23,12 @@ Camps of hunters and miners are not in the table either: about 2,300 free miners
 - **War:** Each house sends one person, but a village more than 300 km from its duke sends only half of them. So a duke has 3,500 to 8,000 fighters. A battle of two dukes has 7,000 to 15,000 people, which is huge in this world. Each fighter carries food for about 60 days, and a caravan brings more food and the weapons. The longer the way, the more people must pull carts, and they cannot fight. So most wars are close to home and short.
 - **Knights:** There is one knight of the orders for about 2,500 people. So a visit is an event.
 
+## Who moves for a better life
+
+Each year a few people of the towns and villages of the Ondavan walk to a better place, most of them young people with their families. What pulls them is work (empty fields, many coins), cheap bread and a loved ruler. A poor or hungry town, bandits and war push them. A closed gate stops them. The ambitious also go to bigger towns.
+
+The lord who loses people answers by character. One buys more grain and guards the roads, and another starts a quarrel with the town that takes them. People of the clans of [Medrenne](../nature/medrenne.md) leave for a city, or for a bigger clan with no quarrel and fuller stores. When many walk at one time, some can found a new town.
+
 ## How much land people work
 
 One person who works in the fields can keep about one hectare, a square of 100 m. People turn all the soil by hand, two times each year. The numbers are estimates, from farming by hand and two harvests.
