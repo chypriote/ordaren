@@ -255,6 +255,10 @@ test('orders 15: a new order has a new name, its own leader and living swords', 
   assert.ok(breaks.length > 2 && breaks.every(({ name, from }) => !from.includes(name) && !day.orders.names.includes(name)));
 });
 
+test('orders 15: the duel for the seat always gives one leader', () => {
+  assert.ok(kind('the bearers duel').length && !kind('two leaders').length);
+});
+
 test('orders 16: when a secret of the leaders comes out, knights leave', () => {
   const leave = kind('knights leave');
   assert.ok(leave.length > 5 && leave.every(({ leave: many }) => many >= 0));
