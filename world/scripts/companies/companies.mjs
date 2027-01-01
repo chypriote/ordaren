@@ -83,7 +83,7 @@ function eats(food, company) {
   food.bandits[company.region] += leave;
 }
 
-const FAR_FOR_A_RAID = 1200, ROBS = 0.5, GRAIN = 0.04, COINS = 0.02;
+const FAR_FOR_A_RAID = 1200, ROBS = 0.33, ROBS_HUNGRY = 0.6, GRAIN = 0.04, COINS = 0.02;
 // A mine sends a cart of metal. A robber takes some of the carts.
 export const METAL_CARTS = 4;
 export function robsMetal(food, land) {
@@ -95,7 +95,7 @@ export function robsMetal(food, land) {
 // Rules: companies 5, companies 6.
 function robs(food, company, who, luck, tell) {
   const broke = company.coins < upkeep(food, company);
-  if (!luck.happens(broke ? 0.9 : ROBS * (1 - company.honour / 10) * less(who.loyalty, 7, 4))) return;
+  if (!luck.happens(broke ? ROBS_HUNGRY : ROBS * (1 - company.honour / 10) * less(who.loyalty, 7, 4))) return;
   const aims = near(food, company.camp, FAR_FOR_A_RAID);
   if (!aims.length) return;
   const land = luck.pick(aims, ({ name, miners = 0 }) => (1 + miners) / (100 + km(company.camp, name)) ** 2);
