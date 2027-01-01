@@ -5,7 +5,7 @@ import { FOOT, PLACES, way } from '../shared/roads.mjs';
 import { change, fullName } from '../people/people.mjs';
 import { withNames } from '../people/generations.mjs';
 import { leads, overthrow } from '../people/seats.mjs';
-import { grudge, grudgesOf, OLD_QUARREL, targets } from '../war/target.mjs';
+import { attracts, grudge, grudgesOf, OLD_QUARREL, targets } from '../war/target.mjs';
 import { course, rule, war } from '../war/war.mjs';
 import { dares, letsIn, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
@@ -118,10 +118,10 @@ export function follows({ folk }, land, rising, luck, tell) {
 // Of the times when an enemy would attack a hungry town, so many also come when a child rules or a family has just ended.
 const WEAK_SEAT = 0.4;
 // An old enemy sees that the town is weak. The fight goes as in war.mjs, but hungry fighters have less hope, and the stores are nearly empty.
-// Rule: food 9.
+// Rules: food 9, war 41.
 export function attacked(food, land, lands, luck, hungry = true) {
   const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) > 0);
-  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * keepsWord(food, one.name, land.name, one.ruler.loyalty) * 0.0055 * one.ruler.ambition * quarrel(food, one.name, land.name) * more(quarrel(food, one.name, land.name), HATES, 6)));
+  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * keepsWord(food, one.name, land.name, one.ruler.loyalty) * attracts(land, one.ruler) * 0.0055 * one.ruler.ambition * quarrel(food, one.name, land.name) * more(quarrel(food, one.name, land.name), HATES, 6)));
   if (!who) return null;
   const aim = aimFor(lands, who, land, luck);
   return aim ? fightFor(food, lands, who, land, aim, luck, { hungry }) : null;

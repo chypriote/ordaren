@@ -2,6 +2,7 @@
 import { arrives, part, pullers } from './army.mjs';
 import { dares, today } from '../towns/state.mjs';
 import { fightFor, friendship, quarrel } from '../food/hunger.mjs';
+import { attracts } from './target.mjs';
 import { keepsWord } from './pacts.mjs';
 import { landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -51,11 +52,11 @@ const away = (event) => ({
 const REVENGE = 0.015, GREED = 0.11;
 // A ruler who goes away to take more towns thinks of the own walls first.
 const GUARDED = 0.4;
-const wish = (food, { name, ruler }, town) => {
-  const hate = quarrel(food, name, town);
-  return REVENGE * ruler.ambition * hate * more(hate, HATES) + GREED * more(ruler.ambition, 9, 6) * less(friendship(food, name, town), LIKES);
+const wish = (food, { name, ruler }, land) => {
+  const town = land.name, hate = quarrel(food, name, town);
+  return REVENGE * ruler.ambition * hate * more(hate, HATES) + GREED * more(ruler.ambition, 9, 6) * less(friendship(food, name, town), LIKES) * attracts(land, ruler);
 };
-// Rule: war 26.
+// Rules: war 26, war 41.
 export function takesEmpty(food, lands, event, luck) {
   const list = away(event);
   if (!list.length) return null;
@@ -64,7 +65,7 @@ export function takesEmpty(food, lands, event, luck) {
     const land = landIn(lands, name);
     if (!land?.ruler) continue;
     const near = free(food, lands, fighting).filter((one) => one.region === land.region && one.name !== land.holder);
-    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * keepsWord(food, one.name, name, one.ruler.loyalty) * less(km(one.name, name), NEAR) * wish(food, one, name)));
+    const who = near.find((one) => luck.happens((event.what === 'attack' ? 1 : GUARDED) * dares(land) * keepsWord(food, one.name, name, one.ruler.loyalty) * less(km(one.name, name), NEAR) * wish(food, one, land)));
     if (!who) continue;
     const enemy = [event.other, event.who, event.land].find((other) => other && other !== name);
     const end = fightFor(food, lands, who, land, { town: name, km: km(who.name, name), hate: quarrel(food, who.name, name) }, luck, { empty: true });

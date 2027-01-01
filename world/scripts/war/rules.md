@@ -6,6 +6,7 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 
 - **war 1. The map decides who fights.** Most wars are between neighbors. A foreign town on the way can close its gate or attack from behind. So whoever wants to unite the west has to deal with Ridouce and Quires first.
 - **war 2. The easiest town comes first.** This is true for lords, realms and orders. It is most often the closest one, because it is difficult to move an army far away. They go farther when the closest town is very well defended, or when they have a huge grudge against a town.
+- **war 41. A rich town attracts an ambitious ruler.** The ruler counts all coins of the town. The more ambitious the ruler is, the more the coins count, and a ruler with little ambition nearly ignores them. A strong or far town stays hard to take. This is true for lords, cities and realms, but not for orders. The winner does not take the coins yet.
 - **war 3. Two lords with an old quarrel** also meet halfway, and fight for the villages between them. The older the quarrel, the more they want these.
 - **war 4. Who promised to protect a town comes to help it.** Nobody attacks a town that already obeys.
 
