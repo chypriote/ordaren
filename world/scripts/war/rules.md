@@ -12,12 +12,23 @@ Who attacks whom, who wins a battle, a duel or a siege, and how well people figh
 
 ## An army and a battle
 
-- **war 5. A caravan with food and weapons walks with the army.** On a long way, more people must pull carts, and they do not fight.
+- **war 5. Army carts with food and weapons walk with the army.** On a long way, more people must pull carts, and they do not fight.
 - **war 6. The number of fighters is only one part of a battle.** Weapons, training, the leader, walls, hope, tired legs and chance count too, so the smaller side can win.
 - **war 7. Many people die,** about 40 of 100 of the losers and 20 of 100 of the winners, so it is hard to keep a war going.
 - **war 8. A leader can fall,** and then the others lose courage.
-- **war 9. The winner takes most of the caravan.** A beaten army brings a small part home, and more when more people live.
+- **war 9. The winner takes most of the army carts.** A beaten army brings a small part home, and more when more people live.
 - **war 10. After a won battle for villages,** the winner often goes on to the town at once.
+
+## Food on the way
+
+An army of a town, a realm or an order can lose its food on the way, and so can its helpers.
+
+- **war 46. Places beside the road can attack the army carts.** A town does it when it hates the army or likes the town that the army attacks. A larger quarrel and a braver ruler make it more frequent, and a large army makes it less frequent. Brigands on the road do it too.
+- **war 47. The attack is a small fight** between some fighters of the place and the guards of the carts. Both sides can lose people. A town that wins takes the grain.
+- **war 48. A hungry army takes grain from the fields beside the road.** It lacks food when it lost its carts, or when the way is very long. A fed army can steal from places that it hates, more often with a ruler of little loyalty. The grain comes from the store of the town and its villages, and the town hates the army much more.
+- **war 49. In a siege, places on the way can attack the carts to the camp.** They do it when they like the besieged town, when they are much stronger than the guards, or when their ruler is ambitious and not loyal. Brigands do it too. The siege then ends sooner.
+- **war 50. An army that lost its carts and finds too little grain can go home,** more often when it is far. Else it fights with less hope and stays a shorter time at the walls.
+- **war 51. A clever ruler thinks of the hostile places on the way,** and more often chooses another aim.
 
 ## A duel instead of a battle
 

@@ -213,6 +213,8 @@ export function harvest(before, seed, wars = before.wars) {
   const sky = weathers(year, own('weather'), food.preset?.bad_harvests);
   const events = [];
   const tell = (event) => event && events.push(numbered(food, { year, half, ...event }, events.length + 1));
+  food.marches = [];
+  const tellMarches = () => food.marches.splice(0).forEach(tell);
   // The harvests come first, because hunger and hunters follow from them.
   for (const [region, how] of Object.entries(sky)) if (how < 1) tell({ what: how < 0.5 ? 'very bad harvest' : 'bad harvest', region });
   const tellFolk = (event) => event && tell(withNames(folk, event));
@@ -327,6 +329,7 @@ export function harvest(before, seed, wars = before.wars) {
 
   // What an attack changes: the dead, the villages, the town, and the two rulers.
   function fights(attack, land = lands.find(({ name }) => name === attack?.land)) {
+    tellMarches();
     if (!attack) return;
     const luck = own('after a fight', attack.who, land.name);
     tell(attack);
@@ -471,6 +474,7 @@ export function harvest(before, seed, wars = before.wars) {
   if (half === 1) for (const attack of wishes(food, lands, own('wishes'), tellFolk)) fights(attack);
   if (half === 1) mereYear(food, lands, own('the Mere'), tellFolk);
   if (half === 2) for (const attack of protectionYear(food, lands, own('protection'), tellFolk)) fights(attack);
+  tellMarches();
   crowdsYear(food, lands, events, own('crowds'), tellFolk, tell);
   landYear(food, lands, events, own('land'), tellFolk, mood);
   if (half === 1) council(food, lands, own('councils'), tellFolk);
