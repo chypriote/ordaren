@@ -16,7 +16,7 @@ def foot(x, p):  # one leg over a step: 60 % on the ground going back, 40 % in t
 def walk(t):  # t: 0 to 1, two steps
     c, b = math.cos(2 * math.pi * t), math.cos(4 * math.pi * t)
     return dict(base, hips=(0, -.048 - .014 * b, 0), tw=-7 * c, ln=4, R=foot(0, t % 1), L=foot(0, (t + .5) % 1),
-                grip=(-.37, .765 - .008 * b, .045 - .05 * c), free=(.37, .86 - .008 * b, .06 + .12 * c), sway=t)
+                grip=(-.37, .765 - .008 * b, .045 - .05 * c), free=(.37, .86 - .008 * b, .06 + .12 * c))
 def stand(t):  # t: 0 to 1, one breath
     a = math.sin(2 * math.pi * t)
     return dict(base, hips=(0, -.012 + .005 * a, 0), ln=1 - .9 * a, grip=(-.37, .75 + .006 * a, .1), free=(.37, .86 + .006 * a, .06))
@@ -43,8 +43,12 @@ if __name__ == '__main__':
     sc.render.resolution_x, sc.render.resolution_y = 440, 560; cam.data.ortho_scale = 2.15; sc.cycles.samples = 8
     for name, move, n in MOVES:
         worst = {}
+        ways = []
         for f in range(n):
-            crossed = pose(move(f / n))
+            s = move(f / n); pose(s); ways.append(s['way'])
+        shapes = hang(ways, 5, .3 if name == 'walk' else .04)
+        for f in range(n):
+            pose(move(f / n), shapes[f])
             for key, v in crossings().items():
                 if v: worst.setdefault(key, []).append((f, v))
             if draw:

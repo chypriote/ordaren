@@ -32,7 +32,7 @@ for s, _ in SIDES:
     BONES += [('shoulder' + s, 'sho' + s, 'elb' + s, 'chest'), ('uarm' + s, 'sho' + s, 'elb' + s, 'chest'), ('farm' + s, 'elb' + s, 'wri' + s, 'uarm' + s), ('hand' + s, 'wri' + s, 'knu' + s, 'farm' + s),
               ('finger' + s, 'knu' + s, 'mid' + s, 'hand' + s), ('tip' + s, 'mid' + s, 'tip' + s, 'finger' + s), ('thigh' + s, 'hip' + s, 'knee' + s, 'pelvis'), ('shin' + s, 'knee' + s, 'ank' + s, 'thigh' + s), ('foot' + s, 'ank' + s, 'toe' + s, 'shin' + s)]
 # the front cloth is a chain of short bones, so that it can lie on a leg and hang below it
-LINKS, TOP, END, FACE = 6, .98, .31, .262
+LINKS, TOP, END, FACE = 10, .98, .31, .262
 CHAIN = [f'cloth{i}' for i in range(LINKS)]; LINK = (TOP - END) / LINKS
 for i in range(LINKS + 1): J[f'c{i}'] = Vector((J['pelvis'].x, -FACE, TOP - i * LINK))
 BONES += [(n, f'c{i}', f'c{i + 1}', CHAIN[i - 1] if i else 'pelvis') for i, n in enumerate(CHAIN)]
@@ -193,21 +193,42 @@ FRONT = Vector((0, -1, 0))
 def place(name, head, q):
     rig.pose.bones[name].matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ REST[name].to_3x3().to_4x4(); bpy.context.view_layer.update()
 
-# the front cloth hangs from the belt. Where a leg or the skirt is in its way, it lies on it
-def drape(yaw, sway=None):  # sway: the time in a step, for the cloth to swing
+# the front cloth is a weighted strip: it falls, the air of the walk presses it back, and the legs push it away
+def legs(yaw):  # where the legs and the skirt are in front of the belt: (how far to the front, how far down)
     pelvis = rig.pose.bones['pelvis']; top = (pelvis.matrix @ REST['pelvis'].inverted()) @ J['c0']
     back = yaw.inverted(); deps = bpy.context.evaluated_depsgraph_get(); way = []
     for o in meshes:
-        if o.name.split('.')[0] in ('Robe skirt', 'Knee piece', 'Knee strap', 'Thigh', 'Shin', 'Leg wrap', 'Body', 'Boot cuff', 'LegR', 'LegL'):
+        if o.name.split('.')[0] in ('Robe skirt', 'Knee piece', 'Knee strap', 'Shin', 'Leg wrap', 'Boot cuff', 'LegR', 'LegL'):
             e = o.evaluated_get(deps); mesh = e.to_mesh()
             for v in mesh.vertices:
                 q = back @ (v.co - top)
-                if abs(q.x) < .1 and -TOP + END < q.z < -.04: way.append((-q.y, -q.z))  # how far to the front, how far down
+                if abs(q.x) < .105 and -TOP + END < q.z < -.04: way.append((-q.y, -q.z))
             e.to_mesh_clear()
+    return top, way
+def hang(frames, loops, wind):  # frames: one list of legs() for each moment of a loop; the shape of the strip at each moment
+    pts = [[0.0, (i + 1) * LINK] for i in range(LINKS)]; old = [list(q) for q in pts]; shapes = []; n = len(frames)
+    for step in range(n * loops):
+        way = frames[step % n]
+        for i, q in enumerate(pts):
+            f, d = q; u = (i + 1) / LINKS
+            gust = wind * (1 + .9 * math.sin(4 * math.pi * step / n - 5 * u))  # a wave that runs down the cloth
+            q[0] += (f - old[i][0]) * .8 - gust * u * .0085; q[1] += (d - old[i][1]) * .8 + .0085
+            old[i] = [f, d]
+        for _ in range(12):
+            for i, q in enumerate(pts):
+                a = pts[i - 1] if i else (0, 0)
+                df, dd = q[0] - a[0], q[1] - a[1]; l = math.hypot(df, dd) or 1
+                df, dd = df / l, dd / l
+                if dd < .25: dd = .25; df = math.copysign(math.sqrt(1 - dd * dd), df)  # it does not fold up
+                q[0], q[1] = a[0] + df * LINK, a[1] + dd * LINK
+                for wf, wd in way:
+                    if abs(wd - q[1]) < LINK * .7 and q[0] < wf + .024: q[0] = wf + .024
+        if step >= n * (loops - 1): shapes.append([(q[0], q[1]) for q in pts])
+    return shapes
+def drape(yaw, top, shape):
     f = down = 0
     for i, name in enumerate(CHAIN):
-        a = min(1.25, max([math.atan2(wf + .022 - f, wd - down) for wf, wd in way if wd - down > .03] + [0]))
-        if sway is not None: a += .11 * i / (LINKS - 1) * (1 + math.sin(4 * math.pi * sway - .8 * i))  # only away from the legs
+        a = math.atan2(shape[i][0] - f, max(.01, shape[i][1] - down))
         place(name, top + yaw @ Vector((0, -f, -down)), yaw @ Quaternion((1, 0, 0), -a))
         f += LINK * math.sin(a); down += LINK * math.cos(a)
 
@@ -246,7 +267,7 @@ def clear(k, x, chest):
     place('shoulder' + k, best[1], best[2])
     return best[0][0], best[3], best[4], round(best[5], 3)
 
-def pose(s):
+def pose(s, shape=None):  # shape: the front cloth at this moment; without it, the cloth comes to rest
     D, at = {}, {}
     def put(bone, head, q):  # q: how the bone turns from where it stands
         D[bone] = q; at[bone] = head
@@ -296,7 +317,9 @@ def pose(s):
     for name, *_ in BONES:
         if name not in CHAIN: place(name, at[name], D[name])
     crossed = {k: clear(k, x, D['chest']) for k, x in SIDES}
-    drape(turn(yaw + tw * .15), s.get('sway'))
+    q = turn(yaw + tw * .15); top, way = legs(q)
+    drape(q, top, shape or hang([way] * 20, 6, .12)[-1])
+    s['way'] = way
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
     flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
     flat = (flat - d * flat.dot(d)).normalized()
