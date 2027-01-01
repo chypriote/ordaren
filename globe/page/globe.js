@@ -245,25 +245,25 @@ const RULER={},cells=l=>[...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map(m=
 fetch('../base/first-day/people.csv').then(r=>r.ok?r.text():'').then(t=>{for(const l of t.split('\n')){const c=cells(l);if(/^(duke|count|lord|mayor) of |^rules /i.test(c[9]))RULER[c[6]]??=(c[1]+' '+c[2]).trim()}if(sel&&sel.r)show({p:sel.r})},()=>{});
 // what a town makes, sells and buys in the first year, and its coins. world/scripts/trade/cards.mjs writes the list
 let TRADE={};get('trade.json').then(b=>b.text()).then(t=>{TRADE=JSON.parse(t);if(sel&&sel.r)show({p:sel.r})}).catch(()=>{});
-// the icon of each good and the text of its tooltip. The drawings are 24 by 24
+// the icon of each good and its name, which the tooltip shows. The drawings are 24 by 24
 const ear=c=>`<path fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" d="M12 22V8"/><g fill="${c}"><ellipse cx="12" cy="4.5" rx="1.9" ry="3"/>${[8,12,16].map(y=>`<ellipse cx="8.6" cy="${y}" rx="1.7" ry="3" transform="rotate(-35 8.6 ${y})"/><ellipse cx="15.4" cy="${y}" rx="1.7" ry="3" transform="rotate(35 15.4 ${y})"/>`).join('')}</g>`,
  bar=(c,d)=>`<path fill="${c}" d="M7 8h10l4 10H3z"/><path fill="${d}" d="M7 8h10l1.2 3H5.8z"/>`;
-const GOODS={grain:['Grain for the daily bread','<path fill="#c9a66b" d="M7 8c-4 4-5 13 0 14h10c5-1 4-10 0-14z"/><path fill="#a07f48" d="M7 8h10l2-4c-2 1-3-1-5 0s-4-1-5 0-3-1-4 0z"/><path stroke="#6d5428" stroke-width="1.5" d="M7 8h10"/>'],
- orzina:['Orzina, the grain that makes bread light',ear('#e9cf7a')],debru:['Debru, the grain that keeps bread soft',ear('#d98a4e')],cacino:['Cacino, the sweet grain of the Mere',ear('#a9cc6a')],
+const GOODS={grain:['Grain','<path fill="#c9a66b" d="M7 8c-4 4-5 13 0 14h10c5-1 4-10 0-14z"/><path fill="#a07f48" d="M7 8h10l2-4c-2 1-3-1-5 0s-4-1-5 0-3-1-4 0z"/><path stroke="#6d5428" stroke-width="1.5" d="M7 8h10"/>'],
+ orzina:['Orzina',ear('#e9cf7a')],debru:['Debru',ear('#d98a4e')],cacino:['Cacino',ear('#a9cc6a')],
  salt:['Salt',[[7,3],[2,12],[12,12]].map(([x,y])=>`<path fill="#fff" d="m${x} ${y+2} 5-2 5 2-5 2z"/><path fill="#cfd9de" d="M${x} ${y+2}v6l5 2v-6z"/><path fill="#a9b7bf" d="M${x+10} ${y+2}v6l-5 2v-6z"/>`).join('')],
  'linen and oil':['Linen and oil','<path fill="#e6dcc3" d="M2 9h11v12H2z"/><path fill="none" stroke="#a89a76" d="M2 13h11M2 17h11"/><path fill="#b9a53c" d="M17 4h3v4c3 2 3 5 3 8v5h-8v-5c0-3 0-6 2-8z"/>'],
- metal:['Hard metal from the crater rims',bar('#9fb0bd','#d5e0e8')],mebrun:['Mebrun, a softer brown metal from the old shield',bar('#8b5a3c','#bb8560')],sazur:['Sazur, a softer metal. Its ore is a blue stone',bar('#3f74b5','#86b4e6')],
+ metal:['Hard metal',bar('#9fb0bd','#d5e0e8')],mebrun:['Mebrun, a soft metal',bar('#8b5a3c','#bb8560')],sazur:['Sazur, a soft metal',bar('#3f74b5','#86b4e6')],
  charcoal:['Charcoal','<path fill="#4b4f55" d="m2 20 3-7 6-1 2 8z"/><path fill="#6b7078" d="m11 20 2-9 6-1 3 10z"/><path fill="#8a9099" d="m7 12 3-7 6 1 1 5-5 1z"/>'],
  wood:['Wood','<path fill="#96683e" d="M6 5h15v6H6zM4 13h15v6H4z"/><g fill="#e0b985" stroke="#96683e"><circle cx="6" cy="8" r="3"/><circle cx="5" cy="16" r="3"/></g>'],
  'dried fish':['Dried fish','<path fill="#8fb9c6" d="M2 12c4-6 11-6 15 0l5-4v8l-5-4c-4 6-11 6-15 0z"/><circle cx="6.5" cy="11" r="1.1" fill="#16202a"/>'],
  spices:['Spices','<path fill="#7a4fa0" d="M4 12h16c0 6-3 9-8 9s-8-3-8-9z"/><path fill="#d8683f" d="M6 12c1-5 4-7 6-7s5 2 6 7z"/><circle cx="9" cy="4" r="1.2" fill="#d8683f"/>'],
- coins:['Money of the town and its villages, in grams of Astrel','<g fill="#e3c46a" stroke="#7d642a"><ellipse cx="12" cy="18" rx="8" ry="3.4"/><ellipse cx="12" cy="14" rx="8" ry="3.4"/><ellipse cx="12" cy="10" rx="8" ry="3.4"/></g>']};
-const good=(g,n,tip='')=>`<span class="good" tabindex="0" role="img" aria-label="${GOODS[g][0]}${tip}" data-tip="${GOODS[g][0]}${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${GOODS[g][1]}</svg>${n??''}</span>`,
- column=(title,a)=>`<div><h4>${title}</h4>${a.map(([g,n])=>good(g,num(n),`: ${num(n)} ${n==1?'cart':'carts'} in a year`)).join('')||'<span class="none">Nothing</span>'}</div>`;
+ coins:['Grams of Astrel','<g fill="#e3c46a" stroke="#7d642a"><ellipse cx="12" cy="18" rx="8" ry="3.4"/><ellipse cx="12" cy="14" rx="8" ry="3.4"/><ellipse cx="12" cy="10" rx="8" ry="3.4"/></g>']};
+const good=(g,n,tip='')=>`<span class="good" tabindex="0" role="img" aria-label="${GOODS[g][0]}${tip}" data-tip="${GOODS[g][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${GOODS[g][1]}</svg>${n??''}</span>`,
+ column=(title,a)=>`<div><h4>${title} <small>carts a year</small></h4>${a.map(([g,n])=>good(g,num(n),`: ${num(n)} ${n==1?'cart':'carts'} in a year`)).join('')||'<span class="none">Nothing</span>'}</div>`;
 const tradeOf=n=>{const t=TRADE[n];return t?`<div class="trade"><div><h4>Makes</h4><p>${t.makes.map(g=>good(g)).join('')||'<span class="none">Nothing to sell</span>'}</p></div><div><h4>Money</h4>${good('coins',num(t.coins))}</div>${column('Sells',t.sells)}${column('Buys',t.buys)}</div>`:''};
 // one tooltip for all icons. It stands outside the card, because the card cuts off what goes over its edge
 const TIP=document.body.appendChild(document.createElement('div'));TIP.id='tip';TIP.hidden=true;
-const tip=e=>{const g=e.target.closest?.('[data-tip]');TIP.hidden=!g;if(!g)return;TIP.textContent=g.dataset.tip;const r=g.getBoundingClientRect();TIP.style.left=cl(r.left,8,Math.max(8,innerWidth-TIP.offsetWidth-8))+'px';TIP.style.top=(r.top>TIP.offsetHeight+12?r.top-TIP.offsetHeight-6:r.bottom+6)+'px'};
+const tip=e=>{const g=e.target.closest?.('[data-tip]');TIP.hidden=!g;if(!g)return;TIP.textContent=g.dataset.tip;const r=g.firstElementChild.getBoundingClientRect();TIP.style.left=cl(r.left+r.width/2-TIP.offsetWidth/2,8,innerWidth-TIP.offsetWidth-8)+'px';TIP.style.top=r.top-TIP.offsetHeight-4+'px'};
 for(const on of['pointerover','focusin','click'])addEventListener(on,tip);$('card').addEventListener('scroll',()=>TIP.hidden=true);
 // in a card, each name of a town is a link, with the arms in front
 const NAMES=RegExp('(?<!\\p{L})('+PLACES.map(p=>p.n).sort((a,b)=>b.length-a.length).join('|')+')(?!\\p{L})','u');
