@@ -1632,20 +1632,22 @@ def reeds_raft(v):                      # the company moves soon, or trusts nobo
             coil(-1.2, -2.7); jar(1.6, -2.9); jar(1.75, -2.4, 0, .8); spear(1.9, -1.4, (-.2, .3), 2.3, True); roll(-1.6, 2.2, 1.4, PI/2)
         oar((1.9, 3.1, 1.6), (2.9, 5.0, .25))
 # ---------- Small towns on thin soil. Stone that lies around, and a roof of stone slabs. There is almost no wood
-def piled(colors=('#b0a48f', '#9f9480', '#bfb29a', '#918774', '#b39f83', '#c8bba3', '#a8957a'), course=.25, rows=10):   # flat stones of different size on each other, without mortar. Lichen grows on some of them
-    im, h = np.zeros((round(rows*course*DEN), W, 3)), round(rows*course*DEN); colors = [hexc(c) for c in colors]; ROWS['piled'] = course, rows, []; lines = [0, *[round((r+rnd.uniform(-.16, .16))*course*DEN) for r in range(1, rows)], h]
+def piled(colors=('#b0a48f', '#9f9480', '#bfb29a', '#918774', '#b39f83', '#c8bba3', '#a8957a'), course=.25, rows=10, name='piled', wide=(.3, .42, .55, .7, .9), gap=None, moss=2.0):   # flat stones of different size on each other, without mortar. Lichen grows on some of them
+    im, h = np.zeros((round(rows*course*DEN), W, 3)), round(rows*course*DEN); colors = [hexc(c) for c in colors]; ROWS[name] = course, rows, []; lines = [0, *[round((r+rnd.uniform(-.16, .16))*course*DEN) for r in range(1, rows)], h]
     def stone(x0, x1, y0, y1):          # one stone with cut corners, a dark gap around it and a light upper edge
         w, k = x1-x0, y1-y0; yy, xx = np.mgrid[0:k, 0:w]; c = rnd.choice(colors)*rnd.uniform(.9, 1.07); q = np.ones((k, w, 1))*c; s = (xx/w-rnd.uniform(.2, .8))+(yy/k-.5)*rnd.uniform(-.7, .7) > 0; q[s] *= rnd.uniform(.9, 1.1); d = np.minimum.reduce([xx, w-1-xx, yy, k-1-yy]); e = rnd.uniform(.12, .5)*k
         for a, b in ((xx, yy), (w-1-xx, yy), (xx, k-1-yy), (w-1-xx, k-1-yy)): d = np.minimum(d, (a+b-e*rnd.uniform(.2, 1))*.7)
-        q[(yy > k-5) & (d >= 2)] *= 1.13; q[(yy < 5) & (d >= 2)] *= .86; q[d < 2] *= .62; q[d < .9] *= .62; im[y0:y1, np.arange(x0, x1) % W] = q
+        q[(yy > k-5) & (d >= 2)] *= 1.13; q[(yy < 5) & (d >= 2)] *= .86; q[d < 2] *= .62; q[d < .9] *= .62
+        if gap is not None: q[d < 1.6] = hexc(gap)*rnd.uniform(.94, 1.04)
+        im[y0:y1, np.arange(x0, x1) % W] = q
     for r in range(rows):
         x = 0; off = rnd.randrange(40)
         while x < W:
-            w = round(rnd.choice((.3, .42, .55, .7, .9))*DEN); w = W-x if W-x-w < 30 else w; y0, y1 = lines[r], lines[r+1]
+            w = round(rnd.choice(wide)*DEN); w = W-x if W-x-w < 30 else w; y0, y1 = lines[r], lines[r+1]
             if w > 90 and rnd.random() < .3: m = (y0+y1)//2+rnd.randint(-2, 2); stone(x+off, x+off+w, y0, m); stone(x+off, x+off+w, m, y1)
-            else: stone(x+off, x+off+w, y0, y1); ROWS['piled'][2].append(((x+off)/DEN, (x+off+w)/DEN, r))
+            else: stone(x+off, x+off+w, y0, y1); ROWS[name][2].append(((x+off)/DEN, (x+off+w)/DEN, r))
             x += w
-    return lichen(im*(1+.035*noise(h, W, 1, 2)+.03*noise(h, W, 6, 10))[..., None], 2.0), True
+    return lichen(im*(1+.035*noise(h, W, 1, 2)+.03*noise(h, W, 6, 10))[..., None], moss), True
 def lichen(im, far=1.6):                # flat spots of grey-green and yellow on old stone
     h = len(im)
     for c, s in (('#a7a886', 0), ('#b59c58', .25), ('#c9c6b2', .1)): m = (noise(h, W, 5, 6)+.5*noise(h, W, 1.5, 1.5) > far+s+.35)[..., None]; im = np.where(m, im*.35+hexc(c)*.65, im)
@@ -1657,7 +1659,7 @@ def layers(c='#a3a097', high=3.0):      # bare rock in thin and thick layers, wi
         for _ in range(rnd.randint(5, 13)): x = rnd.randrange(W); t = rnd.uniform(-.4, .4); im[(m >= y) & (m < y+k) & (np.abs(xx-x-t*(m-y)) < 1.2)] *= .66
         y += k
     return lichen(im, 1.75), True
-def flag(c='#989b9c', high=2.4): h = round(high*DEN); im = np.ones((h, W, 3))*hexc(c)*(1+.05*noise(h, W, 1.2, 9)+.05*noise(h, W, 10, 22)+.025*noise(h, W, 1, 1))[..., None]; im[noise(h, W, 1, 14) > 2.1] *= .84; return lichen(im, 1.5), True      # a split slab
+def flag(c='#989b9c', high=2.4, moss=1.5): h = round(high*DEN); im = np.ones((h, W, 3))*hexc(c)*(1+.05*noise(h, W, 1.2, 9)+.05*noise(h, W, 10, 22)+.025*noise(h, W, 1, 1))[..., None]; im[noise(h, W, 1, 14) > 2.1] *= .84; return lichen(im, moss), True      # a split slab
 MAKE['piled'] = piled; MAKE['flag'] = flag; MAKE['boulder'] = lambda: rock('#b7ab97'); MAKE['crag'] = layers
 STONY = dict(lump=.06, cells=1.15, deep=.42, edge=.045, proud=16); SO = dict(mat='plank', frame='boulder'); SD = dict(mat='plank', frame='boulder', step='flag', n=4)
 def flag_tone(): k = rnd.random(); c = tone(.7, 1, .012); return tuple(a*b for a, b in zip(c, (1, .96, .85) if k < .1 else (.93, .96, .87) if k < .25 else (.97, .97, 1) if k < .4 else (1, 1, 1)))
@@ -1670,23 +1672,23 @@ def foot_stones(w, hi=(.3, .5)):        # larger stones at the foot of a wall
         k += q
 def stone_up(S, skip=''): [(S[k].build(), S[k].o.z < .1 and foot_stones(S[k])) for k in S if k not in skip]
 def quoins(h, *pts, z=0): corners(h, *pts, mat='boulder', z=z)
-def flags(a, b, c, d, th=.1, size=(1.05, .62), row=.66, under=True):     # one side of a roof of stone slabs. a, b: the lower edge, c, d: the upper edge. Large slabs lie at the lower edge, and each row lies on the one below
+def flags(a, b, c, d, th=.1, size=(1.05, .62), row=.66, under=True, mat='flag', tint=flag_tone):     # one side of a roof of stone slabs. a, b: the lower edge, c, d: the upper edge. Large slabs lie at the lower edge, and each row lies on the one below
     a, b, c, d = map(V, (a, b, c, d)); n = (b-a).cross(((c+d)-(a+b))).normalized(); L = ((a+b)/2-(c+d)/2).length; down = ((a+b)/2-(c+d)/2).normalized(); ny = max(2, round(L/row)); at_ = lambda s, k: a.lerp(b, s).lerp(d.lerp(c, s), k); u = (b-a).normalized()
-    under and face('flag', (b, a, d, c) if (c-d).length > .05 else (b, a, d), (.5, .47, .43))
-    for p, q, e_ in ((a, d, 1), (b, c, 0)): w = n*th*1.3; f = [p, p+w, q+w, q]; (q-p).length > .1 and under and face('flag', f[::-1] if e_ else f, (.62, .6, .56))
+    under and face(mat, (b, a, d, c) if (c-d).length > .05 else (b, a, d), (.5, .47, .43))
+    for p, q, e_ in ((a, d, 1), (b, c, 0)): w = n*th*1.3; f = [p, p+w, q+w, q]; (q-p).length > .1 and under and face(mat, f[::-1] if e_ else f, (.62, .6, .56))
     for j in range(ny):
         k0, k1 = (j+rnd.uniform(-.04, .04)*(j > 0))/ny, min(1, (j+1.3)/ny); wide = (at_(1, k0)-at_(0, k0)).length; cell = size[0]+(size[1]-size[0])*j/max(1, ny-1); nx = max(1, round(wide/cell)); X = [(i+(rnd.uniform(-.33, .33) if 0 < i < nx else 0))/nx for i in range(nx+1)]
         for s, t in zip(X, X[1:]):
-            dd = rnd.uniform(-.1, .1); up = th*1.55+rnd.uniform(-.02, .07); w = (t-s)*wide; p, q = at_(s, k0)+down*(dd+rnd.uniform(-.05, .05))+n*up, at_(t, k0)+down*(dd+rnd.uniform(-.05, .05))+n*(up+rnd.uniform(-.02, .03)); m = p.lerp(q, rnd.uniform(.3, .7))+down*rnd.uniform(.03, .13); g = -.02/max(wide, .1); r_, s_ = at_(t-g, k1)+n*th*.7, at_(s+g, k1)+n*th*.7; c_ = flag_tone(); z = n*th*1.15; kw = dict(along=u if rnd.random() < .6 else down, u0=rnd.uniform(0, 19), v0=rnd.uniform(0, 2), o=p)
+            dd = rnd.uniform(-.1, .1); up = th*1.55+rnd.uniform(-.02, .07); w = (t-s)*wide; p, q = at_(s, k0)+down*(dd+rnd.uniform(-.05, .05))+n*up, at_(t, k0)+down*(dd+rnd.uniform(-.05, .05))+n*(up+rnd.uniform(-.02, .03)); m = p.lerp(q, rnd.uniform(.3, .7))+down*rnd.uniform(.03, .13); g = -.02/max(wide, .1); r_, s_ = at_(t-g, k1)+n*th*.7, at_(s+g, k1)+n*th*.7; c_ = tint(); z = n*th*1.15; kw = dict(along=u if rnd.random() < .6 else down, u0=rnd.uniform(0, 19), v0=rnd.uniform(0, 2), o=p)
             P = [p, m, q, r_, s_] if (r_-s_).length > .05 else [p, m, q, r_]
-            if w > .5: face('flag', P, c_, **kw)
-            else: face('flag', [p, q, *P[3:]], c_, **kw)
+            if w > .5: face(mat, P, c_, **kw)
+            else: face(mat, [p, q, *P[3:]], c_, **kw)
             e = tuple(.8*v for v in c_); edge_ = ((p, m), (m, q)) if w > .5 else ((p, q),)
-            for f, g_ in edge_: face('flag', (f-z, g_-z, g_, f), e, **kw)
-            face('flag', (s_, s_-z*.6, p-z, p), e, **kw); face('flag', (q, q-z, r_-z*.6, r_), e, **kw)
-def crown(a, b, w=.56, h=.16, long=.8): # flat stones on the ridge
+            for f, g_ in edge_: face(mat, (f-z, g_-z, g_, f), e, **kw)
+            face(mat, (s_, s_-z*.6, p-z, p), e, **kw); face(mat, (q, q-z, r_-z*.6, r_), e, **kw)
+def crown(a, b, w=.56, h=.16, long=.8, mat='boulder', tint=flag_tone): # flat stones on the ridge
     a, b = V(a), V(b); L = (b-a).length; u = (b-a)/L; k = 0
-    while k < L-.01: l = min(long*rnd.uniform(.65, 1.3), L-k); l = L-k if L-k-l < .4 else l; M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed() @ Matrix.Rotation(rnd.uniform(-.1, .1), 3, 'X') @ Matrix.Rotation(rnd.uniform(-.05, .05), 3, 'Y'); box('boulder', a+u*(k+l/2)+V((0, 0, rnd.uniform(-.02, .03))), (l-.02, w*rnd.uniform(.85, 1.15), h*rnd.uniform(.8, 1.3)), M, flag_tone(), ('bottom',)); k += l
+    while k < L-.01: l = min(long*rnd.uniform(.65, 1.3), L-k); l = L-k if L-k-l < .4 else l; M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed() @ Matrix.Rotation(rnd.uniform(-.1, .1), 3, 'X') @ Matrix.Rotation(rnd.uniform(-.05, .05), 3, 'Y'); box(mat, a+u*(k+l/2)+V((0, 0, rnd.uniform(-.02, .03))), (l-.02, w*rnd.uniform(.85, 1.15), h*rnd.uniform(.8, 1.3)), M, tint(), ('bottom',)); k += l
 def slab_roof(x0, y0, x1, y1, h, rise, ry=0, over=.2, eave=.34, crest='', walls='ab', cap=True, **k):
     """a roof with a ridge, and the triangles of wall below it. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
     crest: the ends where the wall goes up in steps above the slabs. walls: the ends that are not inside another part"""
@@ -2052,6 +2054,229 @@ def seed_tent(v):                       # the seeds of the grass dry below a lon
         moved(lambda: ridge_tent(3.8, 5.0, 2.2, .55, ('door', 'flat'), (.6, .7), side=-1, over=.8), (0, 2.6)); hold((-2.2, 1.6), (-2.2, 3.6), (2.2, 2.6), (.6, 5.9)); basket(-.5, -3.6); tripod(3.8, .9)
     if v == 3:                          # the dry season comes. Half of the roof is already bare, and the seeds lie on the cart
         X = (-4.2, -1.4, 1.4, 4.2); posts(X, -3.7, 1.7); posts(X, -1.1, 2.4); [crook((x, -3.9, 1.76), (x, -.9, 2.5), .035, 1, bend=.03) for x in (-3.9, -2.8, -1.4, 0, 1.4, 2.8, 3.9)]; grass_roof((-4.6, -4.1, 1.74), (4.6, -4.1, 1.74), (4.6, -.8, 2.56), (-4.6, -.8, 2.56), 3, (HAY,), {(j, i) for j in range(3) for i in range(4-j % 2, 8)}); moved(lambda: ridge_tent(3.8, 4.4, 2.2, .55, side=-1), (-1.6, 2.0)); cart(3.1, -2.8, PI-.25, 'goods', .33); [rolled((1.4, y, .17), (3.2, y+.1, .17), .17, 'reeds') for y in (-.3, .1)]; rolled((1.5, -.1, .46), (3.1, 0, .46), .16, 'reeds'); seed_mat(-2.8, -2.4, 1.5, 2.2, PI/2, 2); sack(-.9, -2.8); sack(-.5, -2.3); drying((-4.0, -2.4), (-1.6, -2.3), 1.9, 5); hold((-3.8, 1), (-3.8, 3), (.5, 2.7))
+# ---------- The towns at the strongholds. Grey stone, wall to wall against the cold wind, with the workshop below
+MAKE['grey'] = lambda: piled(('#999c9e', '#878c91', '#a6a8a8', '#7b8187', '#a19c92', '#b0b2b0', '#8f9397', '#99917f'), .36, 7, 'grey', (.34, .45, .6, .75, .95), '#b4b1a8', 2.5)
+MAKE['slates'] = lambda: flag('#717b87', moss=2.1); MAKE['cutgrey'] = lambda: rock('#a9abaa'); MAKE['oldwood'] = lambda: wood('#62544a', '#74675c'); MAKE['ore'] = lambda: rock('#8a5a48'); MAKE['coal'] = lambda: plain('#3a3a3d', .08, 1.2)
+GREY = dict(lump=.05, cells=1.3, deep=.42, edge=.05, proud=14); GO = dict(mat='oldwood', frame='cutgrey'); GD = dict(mat='oldwood', frame='cutgrey', step='cutgrey', n=4); STOREY = 2.55      # the height of the lower floor
+def slate_tone(): k = rnd.random(); c = tone(.68, 1, .01); return tuple(a*b for a, b in zip(c, (.98, .95, .88) if k < .08 else (.9, .95, .9) if k < .16 else (.9, .94, 1) if k < .4 else (1, 1, 1)))
+def grey(x0, y0, x1, y1, h, z=0, **k): return body(x0, y0, x1, y1, h, 'grey', z=z, **{**GREY, **k})
+def grey_foot(w, hi=(.34, .6)):         # large, cut stones at the foot of a wall
+    k = -.06
+    while k < w.w:
+        q = min(rnd.uniform(.8, 1.5), w.w+.06-k)
+        if q > .2 and not any(z < .2 and x-.15 < k+q and k < x+a+.15 for x, z, a, b, _ in w.holes): box('cutgrey', w.P(k+q/2, 0, .04), (q-.025, .34, rnd.uniform(*hi)), w.M, tone(.74, .94), ('bottom', 'back'))
+        k += q
+def grey_up(S, skip=''): [(S[k].build(), S[k].o.z < .1 and grey_foot(S[k])) for k in S if k not in skip]
+def edges(h, *pts, z=0): corners(h, *pts, mat='cutgrey', z=z)
+SLATE = dict(mat='slates', tint=slate_tone, size=(1.0, .62), row=.67, th=.08)
+def grey_roof(x0, y0, x1, y1, h, rise, ry=0, over=.16, eave=.26, crest='', walls='ab', top_=True, **k):
+    """a steep roof of slates. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
+    crest: the ends where the wall goes up above the slates, so that the wind cannot get below them"""
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); e = {q: -.3 if q in crest else over if q in walls else 0 for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
+    for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; flags(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **{**SLATE, **k})
+    top_ and crown(P(a, 0, rise), P(b, 0, rise), .46, .22, .7, 'cutgrey', lambda: tone(.7, .92))
+    for q, s in (('a', -1), ('b', 1)):
+        if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, 'grey')
+        if q in walls and q not in crest: [beam(P(s*(w/2-.06), t*(d/2+.1), -.1*m-.03), P(s*(w/2-.06), 0, rise-.03), .3, .2, 'cutgrey', t=tone(.7, .85)) for t in (-1, 1)]     # a strip of stone closes the joint below the slates
+        if q in crest:
+            x = s*(w/2-.17)
+            for t in (-1, 1): up = M @ V((0, t*rise, d/2)).normalized(); stone_beam('cutgrey', P(x, t*(d/2+.2), .24-.2*m), P(x, t*.02, rise+.26), .44, .5, up, .9, .025, t=(.8, 1)); box('cutgrey', P(x, t*(d/2+.1), -.22), (.5, .42, .36), M, tone(.8, 1))
+            box('cutgrey', P(x, 0, rise+.06), (.5, .5, .62), M, tone(.85, 1))
+def grey_hip(x0, y0, x1, y1, h, rise, long=0, over=.3, **k):   # four sides. long: the length of the ridge, from left to right
+    cx, cy = (x0+x1)/2, (y0+y1)/2; w, d = (x1-x0)/2, (y1-y0)/2; m = rise/d; z = h-over*m; A, B, C, D = (x0-over, y0-over, z), (x1+over, y0-over, z), (x1+over, y1+over, z), (x0-over, y1+over, z); l, r = V((cx-max(long, .04)/2, cy, h+rise)), V((cx+max(long, .04)/2, cy, h+rise)); k = {**SLATE, **k}; e = V((0, .02, 0))
+    flags(A, B, r, l, **k); flags(C, D, l, r, **k); flags(B, C, r+e, r-e, **k); flags(D, A, l-e, l+e, **k)
+    for p, t in ((A, l), (B, r), (C, r), (D, l)):
+        p = V(p); q = t-p; n = round(q.length/.62)
+        for i in range(n): beam(p+q*(i+.03)/n+V((0, 0, .15)), p+q*(i+1.02)/n+V((0, 0, .13)), .3, .09, 'slates', t=slate_tone())
+    crown(l-V((.3, 0, .02)), r+V((.3, 0, -.02)), .5, .24, .7, 'cutgrey', lambda: tone(.7, .92))
+def flue(x, y, z0, z1, w=.85, d=None, hat='lean', foot=None):    # a thick chimney. Two slabs lean on each other above it, so that the wind does not push the smoke back
+    d = d or w
+    if foot: loft('grey', [rect(x, y, w*1.5, d*1.5, z0), rect(x, y, w*1.5, d*1.5, foot), rect(x, y, w, d, foot+.5)], tri=False, t=(.84, 1), top=False); z0 = foot+.45
+    loft('grey', [rect(x, y, w, d, z0), rect(x, y, w*.93, d*.93, z1)], tri=False, t=(.84, .98), top=False); box('cutgrey', (x, y, z1-.03), (w*1.16, d*1.16, .2), None, tone(.72, .88)); box('dark', (x, y, z1+.165), (w*.62, d*.62, .014), t=(1, 1, 1))
+    if hat == 'lean':
+        for s in (-1, 1): a, b = (x+s*w*.52, z1+.16), (x+s*.0, z1+.16+w*.62); f = lambda o: [V((a[0], y-d*.5, a[1]))+o, V((a[0], y+d*.5, a[1]))+o, V((b[0], y+d*.5, b[1]))+o, V((b[0], y-d*.5, b[1]))+o]; n = V((s*.62, 0, .52)).normalized()*.08; A, B = f(n), f(V((0, 0, 0))); c = slate_tone(); q = A if s > 0 else A[::-1]; face('slates', q, c); face('slates', B[::-1] if s > 0 else B, tuple(.6*v for v in c)); [face('slates', g, tuple(.8*v for v in c)) for i in range(4) for g in ((B[i], B[(i+1) % 4], A[(i+1) % 4], A[i]),) for g in (g if s > 0 else g[::-1],)]
+    elif hat == 'pots': [loft('ore', [ring(x+a*w*.24, y, .15, z1+.15, 8), ring(x+a*w*.24, y, .12, z1+.62, 8), ring(x+a*w*.24, y, .16, z1+.68, 8)], tri=False, t=(.7, .85)) for a in (-1, 1)]
+def slope_wall(P, x0, x1, h, e=1.25, top_=.14, ends=(1, 1), n=None):     # a thick wall that leans on the house and takes the wind
+    n = n or max(2, round((x1-x0)/1.5)); R_ = 4; o = P(x0, 0, e); G = [[P(x0+(x1-x0)*i/n, h*j/R_, e+(top_-e)*(j/R_)**.8+(rnd.uniform(-.05, .05) if 0 < i < n and 0 < j < R_ else 0)) for i in range(n+1)] for j in range(R_+1)]; u = P(1, 0, 0)-P(0, 0, 0)
+    for a, b in zip(G, G[1:]):
+        for i in range(n):
+            for f in ((a[i], a[i+1], b[i+1]), (a[i], b[i+1], b[i])) if rnd.random() < .5 else ((a[i], a[i+1], b[i]), (a[i+1], b[i+1], b[i])): face('grey', f, tone(.82, 1, .01), o, u)
+    for k, i in ((0, 0), (1, n)):
+        if ends[k]: L = [g[i] for g in G]; B = [P((x0, x1)[k], h*j/R_, 0) for j in range(R_+1)]; [face('grey', f if k else f[::-1], (.86, .86, .86), B[0], P(0, 0, 1)-P(0, 0, 0)) for j in range(R_) for f in ((L[j], B[j], B[j+1], L[j+1]),)]
+    a = P(x0-.05, h+.02, top_*.5); b = P(x1+.05, h+.02, top_*.5); stone_beam('cutgrey', a, b, top_+.36, .2, long=.9, j=.02, t=(.78, .98))
+    k = x0
+    while k < x1-.1: q = min(rnd.uniform(.7, 1.2), x1-k); box('cutgrey', P(k+q/2, 0, e-.02), (q-.03, .34, rnd.uniform(.35, .62)), at(P(0, 0), u)[1], tone(.72, .92), ('bottom', 'back')); k += q
+def prop(P, x, h, w=.75, e=1.0): buttress(P, x, 'grey', [(h*.5, e), (h, e*.55)], w)            # a short wall that holds another one
+def shop(x0, x1, y0, top, r, spring, deep=2.6, n=1, back='grey'):        # open arches on the street, and the warm room behind them. Returns the wall at the back
+    arcade(x0, x1, y0, y0+.5, top, n, r, spring, 'grey', 'cutgrey'); yb = y0+deep; c = (.5, .47, .44); [face('grey', q, c, q[0], (0, 1, 0)) for q in ([(x0+.25, y0+.4, 0), (x0+.25, yb, 0), (x0+.25, yb, top), (x0+.25, y0+.4, top)], [(x1-.25, yb, 0), (x1-.25, y0+.4, 0), (x1-.25, y0+.4, top), (x1-.25, yb, top)])]
+    face('grey', [(x0, y0, .03), (x1, y0, .03), (x1, yb, .03), (x0, yb, .03)], (.55, .53, .5)); face('oldwood', [(x0, yb, top-.03), (x1, yb, top-.03), (x1, y0+.4, top-.03), (x0, y0+.4, top-.03)], (.5, .5, .5), None, (1, 0, 0)); [beam((x, y0+.4, top-.14), (x, yb, top-.14), .17, .2, 'oldwood', t=(.6, .6, .6)) for x in np.linspace(x0+.5, x1-.5, max(2, round((x1-x0)/.9)))]
+    return Side((x0, yb, 0), (1, 0, 0), x1-x0, top, back, t=(.5, .6))
+def hearth(x, y, w=1.3, d=.9, top=2.5, ry=0):   # the fire of a smith, below a hood of stone
+    def make():
+        box('cutgrey', (0, 0, 0), (w, d, .75), None, tone(.6, .75)); face('coal', rect(0, 0, w*.8, d*.75, .765), (1, 1, 1)); [face('lit', [(p+.2*math.cos(g), q+.2*math.sin(g), .77), (p-.2*math.cos(g), q-.2*math.sin(g), .77), (p, q, .77+rnd.uniform(.3, .5))][::s], (1, .72, .45)) for p, q in ((-.22, 0), (.12, .1), (.3, -.08)) for g in (0, 1.2, 2.3) for s in (1, -1)]; face('lit', rect(0, 0, w*.5, d*.42, .775), (1, .55, .3))
+        loft('grey', [rect(0, 0, w*1.05, d*1.05, 1.65), rect(0, 0, w*.55, d*.6, top)], tri=False, t=(.55, .7), top=False); loft('cutgrey', [rect(0, 0, w*1.12, d*1.12, 1.5), rect(0, 0, w*1.12, d*1.12, 1.68)], tri=False, t=(.6, .75), bottom=True); [box('cutgrey', (a*w*.48, b*d*.44, .7), (.16, .16, .85), None, tone(.6, .7)) for a in (-1, 1) for b in (-1, 1)]
+    moved(make, (x, y), ry)
+def anvil(x, y, ry=0):
+    def make(): box('cutgrey', (0, 0, 0), (.5, .42, .5), None, tone(.7, .85)); box('iron', (0, 0, .5), (.3, .2, .12), t=(.9, .9, .9)); box('iron', (0, 0, .62), (.58, .2, .15), t=(1, 1, 1)); beam((.28, 0, .7), (.56, 0, .72), .15, .12, 'iron', taper=.3); beam((-.1, -.02, .8), (.18, .04, .8), .035, .035, 'oldwood'); box('iron', (-.14, -.03, .77), (.1, .2, .09))
+    moved(make, (x, y), ry)
+def lumps(x, y, r=.7, h=.6, mat='ore', n=9):   # a heap of ore or coal
+    loft(mat, [ring(x, y, r, 0, 9, rnd.random()), ring(x, y, r*.68, h*.5, 9, rnd.random()), ring(x, y, r*.2, h, 9)], [.06, .09, .03], t=(.66, .95)); k = loose_of(mat)
+    for i in range(n): g = rnd.uniform(0, math.tau); q = rnd.uniform(.7, 1.25)*r; k(x+q*math.cos(g), y+q*math.sin(g), rnd.uniform(.14, .3))
+def loose_of(mat):
+    def make(x, y, s=.3, z=0): n = 5; a = rnd.random(); k = s*.62; loft(mat, [ring(x, y, k, z, n, a), ring(x, y, k*.95, z+s*.35, n, a+.3), ring(x, y, k*.4, z+s*.62, n, a+.5)], [s*.08]*3, t=(.66, 1), ends=True)
+    return make
+def grinder(x, y, ry=0):                # a round stone that sharpens blades, in a frame above its water
+    def make(): wheel((0, 0, .72), (1, 0, 0), .46, .16); [beam((a*.24, b*.42, 0), (a*.24, 0, .8), .08, .1, 'oldwood') for a in (-1, 1) for b in (-1, 1)]; [beam((a*.24, -.45, .3), (a*.24, .45, .3), .07, .08, 'oldwood') for a in (-1, 1)]; beam((-.4, 0, .72), (.46, 0, .72), .06, .06, 'iron'); beam((.46, 0, .74), (.46, .22, .62), .04, .05, 'iron'); box('oldwood', (0, 0, .1), (.34, .8, .2)); box('pool', (0, 0, .3), (.26, .7, .012))
+    moved(make, (x, y), ry)
+def bars(P, x, e=.1, n=6, h=1.9):       # bars of iron that lean on a wall
+    for i in range(n): a = x+.11*i; beam(P(a+rnd.uniform(-.06, .06), 0, e+.4), P(a, h*rnd.uniform(.8, 1.05), e), .05, .05, 'steel', t=tone(.45, .7))
+def breast(x, y, ry=0, z=0):            # a breastplate on its wooden stand, ready for the stronghold
+    def make():
+        beam((0, 0, 0), (0, 0, 1.45), .08, .08, 'oldwood'); [beam((-.3*a, -.3*b, .04), (.3*a, .3*b, .04), .07, .07, 'oldwood') for a, b in ((1, 0), (0, 1))]; beam((-.34, 0, 1.36), (.34, 0, 1.36), .06, .06, 'oldwood'); R_ = lambda w, d, h: [V((w*math.cos(g), d*math.sin(g)-(.05 if abs(g+PI/2) < .1 else 0), h)) for g in [i/8*math.tau-PI/2 for i in range(8)]]
+        loft('steel', [R_(.2, .15, .84), R_(.19, .15, .95), R_(.27, .2, 1.18), R_(.25, .17, 1.38), R_(.12, .1, 1.46)], tri=False, t=(.45, .62)); [loft('steel', [ring(a*.31, 0, .12, 1.22, 7), ring(a*.3, 0, .13, 1.34, 7), ring(a*.24, 0, .05, 1.43, 7)], tri=False, t=(.42, .6)) for a in (-1, 1)]
+    moved(make, (x, y, z), ry)
+MAKE['steel'] = lambda: plain('#a9afb5', .05, 1.2)
+def bench_of(x, y, l=1.6, ry=0, tools=True):    # a table for work on two stones
+    def make():
+        [box('cutgrey', (a*l*.34, 0, 0), (.22, .5, .62), None, tone(.75, .9)) for a in (-1, 1)]; box('oldwood', (0, 0, .62), (l, .6, .1), None, tone(.85, 1))
+        if tools: beam((-l*.3, .05, .75), (-l*.05, -.08, .75), .035, .035, 'plank'); box('iron', (-l*.32, .06, .72), (.1, .18, .08)); beam((.1, .1, .74), (.5, .12, .74), .05, .02, 'steel'); beam((l*.22, -.14, .74), (l*.42, -.02, .74), .04, .03, 'iron')
+    moved(make, (x, y), ry)
+def leather(a, b, h=1.9, n=3):          # skins for belts and straps
+    a_, b_ = V((*a, 0)), V((*b, 0)); P = at(a_, b_-a_)[0]; l = (b_-a_).length; [beam(P(k*l, 0), P(k*l, h+.15), .09, .09, 'oldwood') for k in (0, 1)]; beam(P(-.15, h), P(l+.15, h), .07, .07, 'oldwood'); [skin(P, l*(i+.5)/n, h-1.3, l/n*.8, 1.28) for i in range(n)]
+def iron_door(S, x, w=1.5, h=2.1, open_=False):    # a door of two leaves with bands of iron
+    S.holes.append((x-w/2, 0, w, h, 'dark')); P, M = S.P, S.M; kw = dict(strips=(.14, .5, .86), strip='iron'); boards(P, M, x-w/4, .04, w/2-.03, h-.06, -.1, 'oldwood', 3, **kw); boards(P, M, x+w*.75+.16 if open_ else x+w/4, .05, w/2-.03, h-.08, .1 if open_ else -.1, 'oldwood', 3, **kw)
+    bar(P, x-w/2-.34, x+w/2+.34, h+.17, h=.34, d=.3, mat='cutgrey'); [beam(P(x+a*(w/2+.11), 0, .03), P(x+a*(w/2+.11), h, .03), .24, .2, 'cutgrey') for a in (-1, 1)]; box('cutgrey', P(x, 0, .32), (w+.6, .7, .1), M, tone(.7, .85))
+def closed(S, x, z, w=.6, h=.7):        # a window that people closed with stone
+    P = S.P; bar(P, x-w/2-.2, x+w/2+.2, z+h+.1, mat='cutgrey'); bar(P, x-w/2-.14, x+w/2+.14, z-.07, h=.14, mat='cutgrey'); [box('cutgrey', P(x-w/2+w*(i+.5)/2, z+h*j/3, -.01), (w/2-.02, .12, h/3-.02), S.M, tone(.62, .86)) for i in range(2) for j in range(3)]
+def grate(P, x, z, w=.6, h=.8): [beam(P(x-w/2+w*(i+.5)/3, z, .03), P(x-w/2+w*(i+.5)/3, z+h, .03), .035, .035, 'iron') for i in range(3)]; [beam(P(x-w/2, z+h*k, .03), P(x+w/2, z+h*k, .03), .03, .03, 'iron') for k in (.33, .67)]
+def belt(S, z, ks='FRBL'):              # a row of cut stone around the house
+    for k in ks: w = S[k]; stone_beam('cutgrey', w.P(-.08, z, .04), w.P(w.w+.08, z, .04), .2, .2, long=1.7, j=.015, core=False, t=(.84, 1))
+def scale_of(x, y, ry=0):               # the scale of the trader: ore on one side, weights on the other
+    def make():
+        beam((0, 0, 0), (0, 0, 2.15), .13, .13, 'oldwood'); [beam((a*.5, 0, .05), (0, 0, .6), .09, .09, 'oldwood') for a in (-1, 1)]; box('oldwood', (0, 0, 0), (1.3, .3, .08)); L, R_ = V((-.85, -.02, 1.98)), V((.85, -.02, 2.16)); beam(L, R_, .07, .09, 'iron')
+        for p, full in ((L, 1), (R_, 0)): q = p-V((0, 0, 1.15)); [beam(p, q+V((.3*math.cos(g), .3*math.sin(g), 0)), .018, .018, 'rope', ends=False) for g in (.5, 2.6, 4.7)]; loft('iron', [ring(q.x, q.y, .22, q.z-.07, 9), ring(q.x, q.y, .36, q.z, 9)], tri=False, bottom=True); loose_of('ore')(q.x, q.y, .42, q.z) if full else [box('steel', (q.x+a, q.y, q.z), (.14, .14, b), t=(.7, .7, .7)) for a, b in ((-.1, .2), (.1, .14))]
+    moved(make, (x, y), ry)
+def ore_cart(x, y, ry=0, load='ore'):   # a cart with two wheels of boards
+    def make():
+        for s in (-1, 1): R_ = lambda k, e: [V((s*(.56+e), k*math.cos(i/12*math.tau), .5+k*math.sin(i/12*math.tau))) for i in range(12)]; A, B = R_(.5, .05), R_(.5, -.05); face('oldwood', A if s > 0 else A[::-1], tone(.8, 1)); face('oldwood', B[::-1] if s > 0 else B, tone(.6, .8)); [face('iron', f if s > 0 else f[::-1], (1, 1, 1)) for i in range(12) for f in ((A[(i+1) % 12], A[i], B[i], B[(i+1) % 12]),)]
+        beam((-.7, 0, .5), (.7, 0, .5), .09, .09, 'iron'); box('oldwood', (0, 0, .58), (.96, 1.7, .09)); [beam((a*.46, -.85, .84), (a*.46, .85, .84), .06, .36, 'oldwood') for a in (-1, 1)]; [beam((-.46, b*.83, .82), (.46, b*.83, .82), .06, .32, 'oldwood') for b in (-1, 1)]; [beam((a*.4, -.8, .6), (a*.34, -2.15, .5), .07, .08, 'oldwood') for a in (-1, 1)]; beam((-.5, -2.1, .52), (.5, -2.1, .52), .06, .06, 'oldwood'); beam((0, -1.5, .5), (0, -1.5, 0), .07, .07, 'oldwood')
+        loft(load, [rect(0, 0, .86, 1.58, .68, 2, 3), rect(0, 0, .7, 1.3, .95, 2, 3), rect(0, 0, .2, .5, 1.16, 2, 3)], [0, .07, .03], t=(.66, .95)); [loose_of(load)(rnd.uniform(-.25, .25), rnd.uniform(-.5, .5), .3, rnd.uniform(.9, 1.0)) for _ in range(5)]
+    moved(make, (x, y), ry)
+def gap_house(v):                       # a gap between two houses lets the wind in, so somebody closes it
+    w, d, H, R_ = ((3.5, 9.0, 5.0, 2.3), (3.7, 8.6, 5.2, 0), (3.4, 9.2, 4.9, 2.5), (3.6, 8.8, 4.7, 0))[v]; X, Y = w/2, d/2
+    S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
+    if v == 0:                          # the narrow side is on the street, and the walls go up above the slates
+        F.door(1.05, .95, 1.95, **GD); F.window(2.55, 1.15, .5, .6, shut='r', **GO); F.window(w/2, STOREY+.8, .55, .7, shut='lr', **GO); B.door(2.4, .95, 1.9, **GD); B.window(1.0, STOREY+.8, .5, .6, shut='l', **GO); closed(F, w/2, H+.5, .45, .55); closed(R, 5.2, STOREY+.9)
+        grey_up(S); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab'); flue(-X+.6, 1.6, H+.5, H+R_+1.3, .85, 1.0); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); seat(.95, -Y-.45, 1.1, 0, 0, 'cutgrey'); breast(1.55, -Y-1.3, .3)
+    if v == 1:                          # the way to the yards behind goes through the house
+        for f, y in ((F, -Y), (B, Y)): f.holes.append((.55, 0, 2.3, 2.25, 'dark'))
+        F.window(1.0, STOREY+.9, .5, .65, shut='l', **GO); F.window(2.7, STOREY+.9, .5, .65, shut='r', **GO); B.window(w/2, STOREY+.9, .55, .65, shut='lr', **GO); grey_up(S, 'FB')
+        U = [Side(o, u, w, H-STOREY-.15, 'grey', **{**GREY, 'proud': 4}) for o, u in (((-X, -Y, STOREY+.15), (1, 0, 0)), ((X, Y, STOREY+.15), (-1, 0, 0)))]
+        for q, s in zip(U, (F, B)): q.holes = [(a, z-STOREY-.15, b, c, f) for a, z, b, c, f in s.holes if z > 1]; q.build()
+        for y0, y1 in ((-Y, -Y+.5), (Y-.5, Y)): arcade(-X, X, y0, y1, STOREY+.15, 1, 1.12, 1.3, 'grey', 'cutgrey')
+        for a in (-1, 1): q = [(a*(X-.3), -Y+.4, 0), (a*(X-.3), Y-.4, 0), (a*(X-.3), Y-.4, STOREY+.1), (a*(X-.3), -Y+.4, STOREY+.1)]; face('grey', q[::-1] if a > 0 else q, (.55, .55, .55), q[0], (0, 1, 0))
+        face('oldwood', [(-X, Y-.4, STOREY+.1), (X, Y-.4, STOREY+.1), (X, -Y+.4, STOREY+.1), (-X, -Y+.4, STOREY+.1)], (.45, .45, .45)); face('cutgrey', [(-1.3, -Y-.5, .03), (1.3, -Y-.5, .03), (1.3, -Y+.3, .03), (X-.3, -Y+.3, .03), (X-.3, Y-.3, .03), (1.3, Y-.3, .03), (1.3, Y+.5, .03), (-1.3, Y+.5, .03), (-1.3, Y-.3, .03), (-X+.3, Y-.3, .03), (-X+.3, -Y+.3, .03), (-1.3, -Y+.3, .03)], (.7, .7, .7)); [beam((-X+.3, y, STOREY), (X-.3, y, STOREY), .2, .2, 'oldwood', t=(.55, .55, .55)) for y in np.linspace(-Y+1, Y-1, 7)]
+        grey_roof(-X, -Y, X, Y, H, 2.4, 1, crest='', over=.25); hatch(F.P, F.M, w/2, H+.5, .6, .75, 'oldwood'); flue(.95, .4, H+.8, H+3.6, .8); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1), z=1.3); [box('cutgrey', (a*1.35, -Y-.25, 0), (.34, .4, .75), None, tone(.7, .9)) for a in (-1, 1)]
+    if v == 2:                          # a stair on the street goes to the family, because the whole lower floor is a workshop
+        F.door(2.5, .9, 1.9, z=STOREY-.1, step=None, **GO); F.window(1.0, STOREY+.75, .5, .65, shut='l', **GO); iron_door(F, .95, 1.1, 2.0); B.window(w/2, STOREY+.8, .5, .6, shut='lr', **GO); B.door(1.0, .9, 1.9, **GD)
+        grey_up(S); stair_grey(F.P, F.M, 6.2, STOREY-.1, -1, 1.0); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a'); flue(-.7, 2.2, H+.8, H+R_+1.2, .8, hat='pots'); flue(.9, -1.2, H+.8, H+R_+.9, .7); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); cask(-1.9, -Y-.5, 0, .32); grinder(-.9, -Y-1.9, .4)
+    if v == 3:                          # the roof has one side. It leans on the higher house next to it, and water runs away from that house
+        hi = H+2.6; F.door(2.6, .95, 1.95, **GD); F.window(1.05, 1.15, .5, .6, shut='l', **GO); F.window(1.0, STOREY+.75, .5, .65, shut='lr', **GO); F.window(2.6, STOREY+1.1, .5, .65, shut='r', **GO); B.door(1.2, .9, 1.9, **GD); B.window(2.3, STOREY+.8, .5, .6, **GO); closed(R, 3.0, STOREY+.9); R.window(6.2, STOREY+.8, .45, .55, shut='r', **GO)
+        grey_up(S); W_ = Side((-X, Y, H), (0, -1, 0), d, hi-H, 'grey', **GREY); W_.build(); [face('grey', f, tone(.9, 1), f[0], u) for f, u in (([V((-X, -Y, H)), V((X, -Y, H)), V((-X, -Y, hi))], (1, 0, 0)), ([V((X, Y, H)), V((-X, Y, H)), V((-X, Y, hi))], (-1, 0, 0)))]
+        m = 2.6/w; flags((X+.3, -Y-.1, H-.3*m), (X+.3, Y+.1, H-.3*m), (-X+.1, Y+.1, hi-.1*m), (-X+.1, -Y-.1, hi-.1*m), **SLATE); stone_beam('cutgrey', (-X+.06, -Y-.12, hi+.1), (-X+.06, Y+.12, hi+.1), .5, .34, long=.9, t=(.75, .95)); flue(-.9, 1.9, H+1.4, hi+1.2, .85, 1.1); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); leather((X+1.2, -2.6), (X+1.2, .6)); bench_of(-.75, -Y-.6, 1.3)
+def stair_grey(P, M, x0, z, s=1, d=1.05, tread=.28): # a stair of grey stone on the street. Returns the place of the door
+    n = round(z/.22); u = P(1, 0, 0)-P(0, 0, 0); e_ = P(0, 0, 1)-P(0, 0, 0); o = P(x0, 0, d); X = [x0+s*tread*i for i in range(n)]+[x0+s*(tread*(n-1)+1.3)]
+    for i in range(n):
+        a, b = X[i], X[i+1]; h = z*(i+1)/n-.08; q = [P(a, 0, d), P(b, 0, d), P(b, h, d), P(a, h, d)]; face('grey', q if s > 0 else q[::-1], (.95, .95, .95), o, u); f = [P(a, 0, 0), P(a, 0, d), P(a, h, d), P(a, h, 0)]; face('grey', f if s > 0 else f[::-1], (.8, .8, .8), o, e_); g = [P(b, 0, 0), P(a, 0, 0), P(a, h, 0), P(b, h, 0)]; face('grey', g if s > 0 else g[::-1], (.8, .8, .8), o, u)
+        box('cutgrey', P((a+b)/2, h, d/2+.02), (abs(b-a)+.05, d+.06, .09), M, tone(.72, .95), ('bottom',))
+    q = [P(X[-1], 0, d), P(X[-1], 0, 0), P(X[-1], z-.08, 0), P(X[-1], z-.08, d)]; face('grey', q if s > 0 else q[::-1], (.9, .9, .9), o, e_); return x0+s*(tread*(n-1)+.64)
+def work_house(v):                      # the workshop is below, and the family lives above its heat
+    w, d, H, R_ = ((5.0, 9.0, 5.3, 2.7), (6.2, 7.4, 5.2, 3.3), (5.2, 8.8, 5.3, 2.8), (5.0, 8.4, 5.3, 2.7))[v]; X, Y = w/2, d/2; S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
+    def front(xa, xb, r, spring, deep=2.7, low=lambda q: None, shut='lr', ws=(.5,), n=1):    # the arch takes the front from xa to xb. The rest is a wall with the door of the family
+        I = shop(xa, xb, -Y, STOREY+.15, r, spring, deep, n); I.build(); q = Side((-X, -Y, 0), (1, 0, 0), xa+X, STOREY+.15, 'grey', **{**GREY, 'proud': 3}) if xa > -X+.1 else Side((xb, -Y, 0), (1, 0, 0), X-xb, STOREY+.15, 'grey', **{**GREY, 'proud': 3})
+        if q.w > .1: low(q); q.build(); grey_foot(q)
+        U = Side((-X, -Y, STOREY+.15), (1, 0, 0), w, H-STOREY-.15, 'grey', **{**GREY, 'proud': 6}); [U.window(w*a, .8, .55, .7, shut=shut, **GO) for a in ws]; U.build(); return I, U
+    B.door(1.3, .95, 1.95, **GD); B.window(w-1.5, 1.15, .5, .6, shut='r', **GO); [B.window(w*a, STOREY+.95, .55, .7, shut='lr', **GO) for a in (.3, .72)]
+    if v == 0:                          # a smith makes breastplates
+        front(-.9, X, 1.25, 1.1, 3.0, lambda q: q.door(.85, .9, 1.95, **GD), ws=(.28, .72)); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab'); hearth(1.5, -Y+2.3, 1.2, .85, STOREY+.1); anvil(.1, -Y+1.3, .3); flue(1.5, -Y+2.5, H+.9, H+R_+1.5, 1.0, 1.1); closed(F, X, H+.6, .5, .6); closed(R, 6.2, STOREY+.9); R.window(2.4, STOREY+.9, .5, .6, shut='r', **GO); breast(-.35, -Y-1.0, .2); breast(-1.25, -Y-1.2, -.15); bars(F.P, 4.35, .1, 4)
+    if v == 1:                          # the long side is on the street. Two families use one chimney
+        front(-X, .7, 1.1, 1.15, 2.6, lambda q: q.door(1.2, .95, 1.95, **GD), ws=(.2, .5, .8)); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 0, crest='ab'); flue(-X+.55, .3, H+1.6, H+R_+1.1, .9, 1.5, hat='pots'); flue(X-.55, -.2, H+1.6, H+R_+.9, .85, 1.1); bench_of(-1.3, -Y+.9, 1.8); leather((-X-.1, -Y-1.5), (-X+2.3, -Y-1.7), 1.9, 2); cask(.3, -Y-.5); [edges(H-.3, (a*X, -Y, -a, 1)) for a in (-1, 1)]
+    if v == 2:                          # the family goes up by the stair at the side, and the whole front is open
+        R.door(6.3, .95, 1.95, z=STOREY, step=None, **GO); R.window(2.0, STOREY+.95, .5, .65, shut='l', **GO); R.window(7.8, 1.1, .5, .55, **GO); front(-X, X, .92, 1.25, 2.6, ws=(.25, .75), n=2); grey_up(S, 'F'); stair_grey(R.P, R.M, 9.0-5.6, STOREY, 1, 1.05, .245); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='b', over=.3); hatch(F.P, F.M, X, H+.5, .8, .95, 'oldwood'); hoist(F.P, X, H+1.75, 1.3, 1.5, 'crate'); flue(-1.2, 1.4, H+1.0, H+R_+1.2, .95); bench_of(-1.3, -Y+1.0, 1.5); grinder(1.2, -Y+.9); grinder(1.6, -Y-1.2, .5); crate(-1.9, -Y-.8, 0, .7, .2)
+    if v == 3:                          # one large door, and a low kitchen behind the house
+        iron_door(F, 1.9, 1.9, 2.2, True); F.window(4.2, 1.15, .55, .65, shut='r', **GO); F.window(1.3, STOREY+.95, .55, .7, shut='lr', **GO); closed(F, 3.7, STOREY+.95, .55, .7); R.window(4.0, STOREY+.9, .5, .6, shut='lr', **GO); S['B'].holes[:] = [q for q in S['B'].holes if q[1] > 2]
+        T = grey(-X+.4, Y, X-.6, Y+3.0, 2.3); T['R'].door(1.4, .9, 1.9, **GD); T['B'].window(2, 1.0, .5, .6, shut='l', **GO); grey_up(S); grey_up(T, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a'); m = .55; flags((X-.35, Y+3.3, 2.3-.3*m), (-X+.15, Y+3.3, 2.3-.3*m), (-X+.15, Y, 2.3+3*m), (X-.35, Y, 2.3+3*m), **SLATE); [face('grey', f if a > 0 else f[::-1], tone(.9, 1), f[0], (0, 1, 0)) for a, x in ((1, X-.6), (-1, -X+.4)) for f in ([V((x, Y, 2.3)), V((x, Y+3, 2.3)), V((x, Y, 2.3+3*m))],)]
+        flue(.9, Y-.6, H+1.4, H+R_+1.3, 1.0, .9); prop(F.P, .28, 3.6, .6, .8); prop(F.P, w-.28, 3.6, .6, .8); lumps(X+1.0, -2.6, .65, .5, 'coal', 6); goods(-.1, -Y-.7, 'b'); breast(.95, -Y-1.2, .1); wood_pile(-X-.7, 1.4, 4, 3, .9, PI/2, 'oldwood', .12)
+    edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)) if v != 1 else None
+BIGGER = dict(size=(1.2, .7), row=.76)
+def smithy(v):                          # low and wide. Sparks burn an upper floor, and the two chimneys carry the short beams of the roof
+    X, Y, H = ((4.5, 4.5, 3.2), (4.7, 4.3, 3.1), (4.6, 4.4, 2.9), (4.5, 4.6, 3.2))[v]; S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
+    B.door(2.0, 1.0, 1.95, **GD); B.window(4.6, 1.3, .55, .65, shut='lr', **GO); B.window(7.0, 1.3, .55, .65, shut='l', **GO); R.window(5.9, 1.3, .55, .65, shut='r', **GO); L.window(2.6, 1.3, .55, .65, shut='c', **GO)
+    def side_(x0, x1, make=lambda q: None): q = Side((x0, -Y, 0), (1, 0, 0), x1-x0, H, 'grey', **{**GREY, 'proud': 4}); make(q); q.build(); grey_foot(q); return q
+    if v == 0:
+        I = shop(-2.9, 2.9, -Y, H, 1.12, 1.35, 3.6, 2); I.build(); side_(-X, -2.9); side_(2.9, X); grey_up(S, 'F'); grey_hip(-X, -Y, X, Y, H, 3.3, 2.6, **BIGGER); [(hearth(x, -Y+2.9, 1.4, 1.0, H), flue(x, -.3, H+1.8, H+5.0, 1.25, 1.25, hat='lean')) for x in (-1.55, 1.55)]; anvil(-1.3, -Y+1.3, .2); anvil(1.5, -Y-1.0, -.3); bars(F.P, .25, .1, 7); lumps(-3.6, -Y-1.3, .7, .55, 'coal'); ore_cart(3.9, -Y-2.0, .25, 'coal')
+    if v == 1:                          # a low roof over the front keeps the rain from the fire, and the horses of the knights wait below it
+        I = shop(-1.6, 1.9, -Y, H, 1.3, 1.25, 3.4, 1); I.build(); side_(-X, -1.6, lambda q: q.window(1.5, 1.2, .6, .7, shut='lr', **GO)); side_(1.9, X, lambda q: q.door(1.5, 1.0, 2.0, **GD)); grey_up(S, 'F'); grey_hip(-X, -Y, X, Y, H, 3.4, .1, **BIGGER); flue(-1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); flue(1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); hearth(.9, -Y+2.7, 1.5, 1.0, H); anvil(-.4, -Y+1.2, .5)
+        wood_pile(-2.2, Y+.6, 6, 3, .9, 0, 'oldwood', .12)
+        y = -Y-2.5; [box('cutgrey', (x, y+.2, 0), (.5, .5, 2.05), None, tone(.78, .95)) for x in (-4.0, -1.35, 1.35, 4.0)]; stone_beam('cutgrey', (-4.4, y+.2, 2.2), (4.4, y+.2, 2.2), .44, .34, long=1.4, t=(.8, .98)); flags((-4.5, y-.15, 2.3), (4.5, y-.15, 2.3), (4.5, -Y+.05, 3.05), (-4.5, -Y+.05, 3.05), **{**SLATE, 'row': .62}); grinder(-2.7, y+1.3); anvil(2.7, y+1.1, .2); [beam((-4.0, y+.2, z), (-1.35, y+.2, z), .08, .08, 'oldwood') for z in (.85,)]; box('cutgrey', (3.0, y-.8, 0), (1.5, .6, .55), None, tone(.75, .9)); box('pool', (3.0, y-.8, .5), (1.25, .38, .06))
+    if v == 2:                          # two roofs beside each other. Each needs only beams of half the length
+        for a, k in ((-1, 0), (1, 1)): I = shop(a*X/2-1.7, a*X/2+1.7, -Y, H, 1.25, 1.15, 3.2, 1); I.build()
+        side_(-X, -X/2-1.7); side_(-X/2+1.7, X/2-1.7); side_(X/2+1.7, X); grey_up(S, 'F'); grey_roof(-X, -Y, 0, Y, H, 2.5, 1, crest='a', over=.2); grey_roof(0, -Y, X, Y, H, 2.5, 1, crest='a', over=.2); [flue(a*X/2, .2, H+1.9, H+4.3, 1.15, 1.3, foot=None) for a in (-1, 1)]; hearth(-X/2, -Y+2.5, 1.5, 1.0, H); hearth(X/2, -Y+2.5, 1.5, 1.0, H); anvil(-X/2-.2, -Y+1.0, .2); anvil(X/2+.3, -Y+1.1, -.4); box('cutgrey', (0, -Y-.5, 0), (1.3, .6, .55), None, tone(.75, .9)); box('pool', (0, -Y-.5, .5), (1.05, .38, .06)); breast(-4.0, -Y-1.1, .3); breast(-3.2, -Y-1.4, .1); breast(-3.7, -Y-2.1, .2); box('cutgrey', (0, -Y+.2, H-.1), (.7, .6, .35), None, tone(.8, .95))
+    if v == 3:                          # one corner is open to two streets
+        xo = .3; S = grey(-X, -Y, xo, Y, H); q = S['F']; q.door(1.3, 1.0, 2.0, **GD); q.window(3.3, 1.25, .6, .7, shut='lr', **GO); S['L'].window(3, 1.3, .55, .65, shut='r', **GO); S['B'].door(2.5, 1.0, 1.95, **GD); S['R'].build(t=(.5, .62)); grey_up(S, 'R'); T = grey(xo, -Y+3.9, X, Y, H); T['R'].window(2.5, 1.3, .55, .65, shut='l', **GO); T['B'].window(2, 1.3, .55, .65, shut='lr', **GO); T['F'].build(t=(.5, .62)); grey_up(T, 'FL')
+        arcade(xo, X, -Y, -Y+.5, H, 1, 1.45, 1.3, 'grey', 'cutgrey'); moved(lambda: arcade(-1.95, 1.95, 0, .5, H, 1, 1.35, 1.35, 'grey', 'cutgrey'), (X, -Y+1.95), PI/2); face('grey', [(xo, -Y, .03), (X, -Y, .03), (X, -Y+3.9, .03), (xo, -Y+3.9, .03)], (.6, .58, .55)); grey_hip(-X, -Y, X, Y, H, 3.3, 1.6, **BIGGER); flue(-1.3, .2, H+2.0, H+5.0, 1.25); flue(1.3, .2, H+2.0, H+5.0, 1.25); hearth(2.3, -Y+3.2, 1.5, 1.0, H); anvil(1.9, -Y+1.6, .6); bench_of(.85, -Y+1.9, 1.5, PI/2); lumps(X+1.1, -2.6, .7, .55, 'coal'); bars(S['F'].P, 3.9, .1, 6); ore_cart(-3.0, -Y-2.0, PI/2+.2, 'ore')
+        edges(H-.1, (-X, -Y, 1, 1))
+        return
+    edges(H-.1, (-X, -Y, 1, 1), (X, -Y, -1, 1))
+def end_house(v):                       # it closes the row. The wing turns the corner, and its thick, leaning wall takes the wind
+    H, R_ = 5.3, 2.7; w = (5.0, 5.2, 5.0, 5.4)[v]; x0, x1, y0, y1 = -2.0, -2.0+w, -5.5, 3.5; t = (5.0, 4.8, 5.2, 5.0)[v]; xe = x1+(3.6, 3.2, 4.0, 3.4)[v]
+    S = grey(x0, y0, x1, y1, H); T = grey(x1, y1-t, xe, y1, (H, H-.1, 2.9, H)[v]); F, R, B, L = [S[k] for k in 'FRBL']; h2 = T['F'].h
+    if v != 1: iron_door(F, 1.6, (1.5, 0, 1.3, 1.6)[v], 2.1, v == 0); F.window(3.8, 1.15, .55, .65, shut='r', **GO)
+    else: F.door(1.3, 1.0, 2.0, **GD); F.window(3.5, 1.1, 1.0, .9, shut='lr', **GO)
+    F.window(1.4, STOREY+.95, .55, .7, shut='lr', **GO); F.window(w-1.4, STOREY+.95, .55, .7, shut='l', **GO); R.window(2.0, STOREY+.95, .5, .65, shut='lr', **GO); R.window(2.0, 1.15, .5, .6, shut='c', **GO); f = T['F']; f.door((1.9, 1.6, 2.2, 1.7)[v], .95, 1.95, **GD); v != 2 and f.window((xe-x1)/2, STOREY+.9, .55, .65, shut='lr', **GO); T['R'].window(t/2, (STOREY+.9, STOREY+.9, 1.2, 1.2)[v], .5, .6, shut='l', **GO)
+    grey_up(S); grey_up(T, 'L'); # the wind comes from the left and from the back
+    grey_roof(x0, y0, x1, y1, H, R_, 1, crest='ab' if v in (0, 2) else 'b'); r2 = (R_, R_-.15, 1.9, R_)[v]*t/w
+    L_ = PARTS[NOW[0]]; n = len(L_)
+    grey_roof(x1-(w/2 if h2 > 4 else 0), y1-t, xe, y1, h2, min(r2, R_-.1) if h2 > 4 else 1.9, 0, crest='b', walls='b')
+    L_[n:] = [q if q[2] != 'slates' or max(p[1] for p in q[0]) < y1 else ([V((max(p[0], x1), p[1], p[2])) for p in q[0]], *q[1:]) for q in L_[n:] if q[2] != 'slates' or max(p[1] for p in q[0]) < y1 or max(p[0] for p in q[0]) > x1+.05]   # the slates of the wing stop at the gable
+    flue(x0+.9, .6, H+1.0, H+R_+1.3, 1.0, 1.1); h2 > 4 and flue(xe-.9, y1-t/2+.5, H+1.2, H+R_+.8, .8)
+    edges(H-.3, (x0, y0, 1, 1), (x1, y0, -1, 1)); edges(h2-.2, (xe, y1-t, -1, 1))
+    if v == 0: slope_wall(L.P, -.1, 9.1, 4.9, 1.35); slope_wall(B.P, 0, w+.1, 3.9, 1.0); bench_of(1.0, y0-.7, 1.5); breast(2.3, y0-1.1, .2); stone_wall_grey((xe-.2, y1-t-.1), (xe-.2, y1-t-3.2), (x1+.2, y1-t-3.4))
+    if v == 1:                          # a round foot of stone turns the wind at the corner
+        slope_wall(L.P, 1.4, 9.1, 4.3, 1.1); C = [ring(x0+.5, y1-.5, r, z, 12) for r, z in ((2.3, 0), (2.0, 1.2), (1.65, 2.8), (1.35, 4.6))]; loft('grey', C, [.03, .05, .05, 0], t=(.82, 1), top=False); loft('slates', [ring(x0+.5, y1-.5, 1.5, 4.55, 12), ring(x0+.5, y1-.5, 1.45, 4.7, 12), ring(x0+.5, y1-.5, .3, 5.6, 12)], [0, .02, 0], t=(.7, .98)); leather((x1+.4, y0+.6), (x1+2.8, y0+.9)); cask(x1+.5, y1-t-.6); goods(.9, y0-.7, 'c')
+    if v == 2:                          # three short walls hold the long one
+        slope_wall(L.P, -.1, 9.1, 3.2, .8); [prop(L.P, x, 4.4, .9, 1.75) for x in (1.2, 4.5, 7.8)]; prop(B.P, .9, 4.2, .9, 1.4); lumps(x1+1.6, y0+1.2, .7, .5, 'coal'); wood_pile(x1+.55, y0+3.0, 4, 3, .9, PI/2, 'oldwood', .12); grinder(1.1, y0-1.0, .4); bars(F.P, 2.55, .1, 4)
+    if v == 3:                          # the house stands on a rock, and the rock takes the wind
+        moved(lambda: crag(0, 0, 1.9, 4.6, 3.1, 12, top_=.6), (x0-.5, .3)); moved(lambda: crag(0, 0, 2.6, 1.3, 2.0, 10, top_=.5), (1.2, y1+.5)); slope_wall(L.P, 5.2, 9.1, 4.8, 1.0); breast(1.3, y0-1.0); breast(2.2, y0-1.2, .2); crate(3.0, y0-.7); loose(x0-1.8, y0+1.2, .6); loose(x0-1.2, y0+.3, .4)
+def stone_wall_grey(*pts, h=1.25, w=.44):   # the wall of a yard
+    for p, q in zip(pts, pts[1:]):
+        a, b = V((*p, 0)), V((*q, 0)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1)))*w/2; l = (b-a).length; [wall(o, d, l, h, mat='grey', lump=.03, cells=1.1, proud=3, edge=.04) for o, d in ((a+n, u), (b-n, -u))]; [face('grey', f, (.85, .85, .85), f[0], n) for f in ([a-n, a+n, a+n+V((0, 0, h)), a-n+V((0, 0, h))], [b+n, b-n, b-n+V((0, 0, h)), b+n+V((0, 0, h))])]; crown(a+V((0, 0, h)), b+V((0, 0, h)), w*1.25, .16, .7, 'cutgrey', lambda: tone(.7, .92))
+def ore_house(v):                       # the trader buys the ore of the rims and sells it to the smiths. The ore lies in the low store behind the house
+    X, y0, y1 = ((3.75, -4.6, .9), (3.9, -4.4, 1.2), (3.7, -4.7, .9), (4.1, -4.4, .9))[v]; D = y1-y0; H, R_ = (5.4, 5.4, 5.5, 5.4)[v], (2.8, 2.9, 2.8, 2.8)[v]; h2 = 2.8; sw, sl = ((4.5, 5.0), (4.6, 4.6), (4.4, 5.4), (4.5, 5.0))[v]; sx = (0, -1.2, 1.0, 0)[v]
+    S = grey(-X, y0, X, y1, H, proud=10 if v != 3 else 1); T = grey(sx-sw/2, y1, sx+sw/2, y1+sl, h2); F, R, B, L = [S[k] for k in 'FRBL']; W_ = 2*X; dx = (W_/2, 2.0, W_-2.1, W_/2-1.4)[v]
+    lows, ups = (((1.3, W_-1.3), (1.2, W_/2, W_-1.2)), ((4.3, 6.3), (1.3, 3.2, 5.1, 6.6)), ((1.3, 3.3), (1.3, 3.4, 5.6)), ((5.0, 6.9), (1.3, 3.2, 5.2, 7.0)))[v]
+    for x in lows: F.window(x, 1.1, .6, .85, shut='', **GO); grate(F.P, x, 1.1, .6, .85)
+    for x in ups: F.window(x, STOREY+.85, .62, .85, shut='lr', **GO)
+    for q in (R, L): q.window(D/2, STOREY+.9, .55, .7, shut='lr' if q is R else 'l', **GO)
+    for x in (1.1, W_-1.1): B.window(x, STOREY+1.3 if abs(W_/2-x-sx) < sw/2 else STOREY+.9, .5, .6, shut='c', **GO)
+    iron_door(T['R'], sl*.5, 1.9, 2.05, v in (1, 3)); T['L'].slit(sl/2, 1.5, .6, .26); T['B'].slit(sw/2, 1.5, .6, .26)
+    keep = [(-1, STOREY-.3, 30, .5), (dx-1.1, 0, 2.2, 2.7)]; [q.build(keep=keep if q is F else keep[:1]) for q in S.values()]; grey_foot(R); grey_foot(L); grey_foot(B); a = F.holes[:]; F.holes.append((dx-.7, 0, 1.4, 2.2, 'dark')); grey_foot(F); F.holes[:] = a
+    grey_up(T, 'F'); belt(S, STOREY-.02, 'FRL'); arched_door(lambda x, z, e=0: F.P(dx+x, z, e), 1.35, 1.95, 0, 'oldwood', 'cutgrey', 5, ringw=.36); box('cutgrey', F.P(dx, 0, .5), (2.3, 1.0, .16), None, tone(.8, .95)); [box('cutgrey', F.P(dx+s_*1.02, 0, .32), (.3, .4, .9), None, tone(.8, .95)) for s_ in (-1, 1)]
+    if v == 3:                          # a part of the front stands out, with its own roof
+        q = grey(-X+.5+4.0, y0-1.1, X-.3, y0, H, proud=1); [q['F'].window(q['F'].w*.5, z, .7, .9, shut='lr', **GO) for z in (1.1, STOREY+.85)]; grey_up(q, 'B'); grey_roof(-X+4.5, y0-1.1, X-.3, y0+D/2, H, R_*(X*2-4.8)/D, 1, crest='a', walls='a', **BIGGER); edges(H-.3, (-X+4.5, y0-1.1, 1, 1), (X-.3, y0-1.1, -1, 1))
+    grey_roof(-X, y0, X, y1, H, R_, 0, crest='ab', **BIGGER); grey_roof(sx-sw/2, y1, sx+sw/2, y1+sl, h2, 1.9, 1, crest='b' if v in (0, 2) else '', walls='b', **BIGGER)
+    edges(H-.3, (-X, y0, 1, 1), (X, y0, -1, 1)); edges(h2-.2, (sx+sw/2, y1+sl, -1, -1), (sx-sw/2, y1+sl, 1, -1))
+    for x in ((-X+.6, X-.6), (X-.6,), (-X+.6, .6), (-X+.6, -.4))[v]: flue(x, (y0+y1)/2+.2, H+1.5, H+R_+1.3, .85, 1.3, hat='pots' if v in (0, 3) else 'lean')
+    g = sx+sw/2
+    if v == 0: scale_of(2.7, y0-1.5, .2); lumps(g+1.3, y1+1.0, .75, .6); ore_cart(g+1.9, y1+3.6, -.2)
+    if v == 1: ore_cart(2.2, y0-2.2, PI/2+.15); stone_wall_grey((X-.2, y1), (X-.2, y1+4.4), (g+1.6, y1+4.5)); lumps(g+2.9, y1+3.3, .8, .7); scale_of(g+1.6, y1+1.0, .3)
+    if v == 2: lumps(-X+1.0, y1+1.3, .8, .65); lumps(-X+1.6, y1+3.0, .7, .5, 'coal'); scale_of(-2.2, y0-1.3); [basket_of(-X+.5+.7*i, y0-.6) for i in range(2)]
+    if v == 3: ore_cart(-3.4, y0-2.3, .3); lumps(g+1.3, y1+3.9, .7, .5, n=5)
+def basket_of(x, y, r=.3, h=.42): loft('rope', [ring(x, y, r*.8, 0, 9), ring(x, y, r, h, 9)], tri=False, t=(.6, .8), top=False); loft('ore', [ring(x, y, r*.95, h-.06, 7), ring(x, y, r*.5, h+.12, 7), ring(x, y, .04, h+.18, 7)], [0, .03, 0], t=(.66, .95))
+def aged(make):                         # wood without color, and rock as grey as the walls
+    def made(v):
+        make(v); L = PARTS[NOW[0]]; k = dict(woodlight=(.72, .84, 1), wood=(.84, .94, 1), door=(.66, .82, 1), crag=(.9, .925, .96)); L[:] = [(P, uv, m, tuple(min(1, a*b) for a, b in zip(t, k[m])) if m in k else t) for P, uv, m, t in L]
+    return made
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -2085,8 +2310,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'mirova-towns': (['pale', 'cutpale', 'lime', 'salted', 'mat', 'red', 'linen', 'olive', 'plank', 'bark', 'end', 'clay', 'fish', 'fishred', 'rope', 'sack', 'door', *BASIC], [('one-room', alone_room, ()), ('normal', roof_house, ()), ('corner-yard', yard_house, ()), ('drinking', drink_house, ()), ('mended', broken_house, ())]),
     'mirova-companies': (['reeds', 'shag', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())]),
     'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())]),
-    'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe')             # the lands that lose their hidden faces
+    'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())]),
+    'strongholds': (['grey', 'slates', 'cutgrey', 'oldwood', 'ore', 'coal', 'steel', 'crag', 'pool', 'hide', 'lit', 'plank', 'bark', 'end', 'rope', 'door', 'boulder', *BASIC], [('narrow', aged(gap_house), ()), ('normal', aged(work_house), ()), ('smithy', aged(smithy), ()), ('end', aged(end_house), ()), ('trader', aged(ore_house), ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
