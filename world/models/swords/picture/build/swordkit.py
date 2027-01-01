@@ -11,7 +11,7 @@ unit = lambda v: v/max(np.linalg.norm(v), 1e-12)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 class Sword:
     'cx: middle of the sword, ground: its lowest row, ppm: pixels for each meter. A point is (x, depth, row) in pixels; the front has a negative depth. mirror: the back takes its tones from the mirrored picture, for a sword with two equal halves.'
-    def __init__(s, picture, cx, ground, ppm, mirror=True): s.A = lin(np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), picture)).convert('RGB'))/255); s.cx, s.ground, s.ppm, s.mirror = cx, ground, ppm, mirror; s.parts = []; s.lines = []
+    def __init__(s, picture, cx, ground, ppm, mirror=True): s.A = lin(np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), picture)).convert('RGB'))/255) if picture else None; s.cx, s.ground, s.ppm, s.mirror = cx, ground, ppm, mirror; s.parts = []; s.lines = []
     def P(s, p): return np.array([p[0]-s.cx, p[1], s.ground-p[2]], float)/s.ppm
     def solid(s, name, mat, V, F, closed=True):
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(s.P(v)) for v in V], [], F); me.validate()
@@ -166,8 +166,11 @@ class Sword:
             for solver, own in (('EXACT', False), ('EXACT', True), ('MANIFOLD', False), ('FLOAT', False)):
                 m = a.modifiers.new('u', 'BOOLEAN'); m.operation = 'UNION'; m.solver = solver; m.object = b
                 if solver == 'EXACT': m.use_self = own
-                bpy.context.view_layer.update(); bpy.ops.object.modifier_apply(modifier='u'); v = volume(a.data)
-                if max(va, vb)*.995 <= v <= (va+vb)*1.01: done = True; break
+                bpy.context.view_layer.update()
+                try: bpy.ops.object.modifier_apply(modifier='u')
+                except RuntimeError: a.modifiers.clear(); continue   # this solver does not take these shapes
+                v = volume(a.data)
+                if max(va, vb)+min(va, vb)*.02 <= v <= (va+vb)*1.01: done = True; break
                 a.data = old.copy()
             if not done: print('part', k+1, 'of', name, 'stays loose, volumes', va, vb); keep.append([name, mat, b]); continue
             bpy.data.objects.remove(b)

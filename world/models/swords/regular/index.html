@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Regular swords in 3D</title>
-<meta name="claude:search" content="A 3D test page of the regular swords of the fantasy world Ordaren: a long sword, a court sword and two wooden practice swords. A person turns each sword, looks at its hilt and compares the sizes with a person.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The regular swords, built by ../build/regular.py. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Regular swords</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../../lib/ui.css">
-<style>
-body{background:#0e1013}
-#panel nav{display:flex;gap:18px;overflow-x:auto;padding:3px 0}#panel nav>*{flex:none}.group,#swords{display:flex;gap:6px;align-items:center}.group span{color:var(--dim)}
-#swords a{display:flex;align-items:center;min-height:40px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--text);text-decoration:none;white-space:nowrap}#swords a[aria-current]{color:var(--link);border-color:var(--link);font-weight:700}
-</style>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
-</head>
-<body>
-<canvas id="view" aria-label="The regular swords in 3D. Drag to turn them."></canvas>
-<header id="head">
-  <h1 id="name">Regular swords</h1>
-  <p id="text">Loading…</p>
-</header>
-<div id="panel"><nav>
-  <div class="group"><button data-name="all">All</button><button data-name="long">Long</button><button data-name="court">Court</button><button data-name="school">School</button><button data-name="child">Child</button></div>
-  <div class="group" id="close-group"><button id="close">Hilt close up</button></div>
-</nav></div>
-<script type="module" src="main.js"></script>
-<script type="module" src="../../lib/ui.js"></script>
-</body>
-</html>
+<style>body{background:#e0ddd8}</style></head><body>
+<canvas id="c" aria-label="The four regular swords in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>The regular swords</h1><p>From left to right: the long sword of a knight, the sword of a court knight, the wooden sword of a school and the wooden sword of a child. Drag to turn.</p></div></header>
+<script type="importmap">{"imports":{"three":"../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 2.8)); const sun = new T.DirectionalLight(0xfff1dd, 2.4); sun.position.set(-3, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 15 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .01; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.002; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(20, 1, .1, 100); cam.position.set(0, .95, 14);
+const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, .62, 0); orbit.minDistance = 2; orbit.maxDistance = 30; orbit.maxPolarAngle = 1.6;
+const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(1, 1.1 / cam.aspect) / 14) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const loader = new GLTFLoader();
+await Promise.all(['long-sword', 'court-sword', 'school-wooden-sword', 'child-wooden-sword'].map(async (name, i) => {
+  const { scene: sword } = await loader.loadAsync(`glb/${name}.glb`);
+  sword.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  sword.position.x = (i - 1.5) * .42; scene.add(sword);
+}));
+window.ready = 1;
+</script></body></html>
