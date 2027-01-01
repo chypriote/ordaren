@@ -19,13 +19,13 @@ const all = (name, ...parts) => { const g = new T.Group(); g.name = name; g.add(
 function yard() { const g = road.inn(); g.rotation.y = 2.6; return g; }
 // [button, sentence, model, distance, night]
 const SCENES = [
-  ['Carts and boats', 'Back: a cart for each good (grain, ore, wood; stones, salt, linen and oil; fish, charcoal, spices). Front: raft, guard boat, boat that people pull.', all('Carts and boats', ...make()), 78],
+  ['Carts and boats', 'Back: one column of carts for each good (grain, ore, wood, stones, salt, linen and oil, fish, charcoal, spices), four of the common ones and three of the rare ones. Front: raft, guard boat, boat that people pull.', all('Carts and boats', ...make()), 120],
   ['Traders', 'Traders walk beside their carts. Guards go in front and behind, and knights join them in the crevices.', road.traders(), 60],
   ['Slave caravan', 'The slaves pull the carts, tied to them at the waist. Hunters walk beside.', road.slaves(), 55],
   ['Pilgrims', 'Pilgrims carry only a bundle.', road.pilgrims(), 42],
   ['People who flee', 'They load their house goods on carts, with small children on top.', road.fleeing(), 45],
   ['Night camp', 'Carts in a half circle, fires inside, people asleep in their thick wraps.', road.camp(), 55, true],
-  ['Full inn', 'Carts stand in the walled yard behind the inn, also past the roof. People sleep by fires.', yard(), 85],
+  ['Full inn', 'The pullers sleep in the inn. Carts stand in the walled yard behind it, also past the roof.', yard(), 85],
   ['Army', 'One group for each town under its banner, the food carts behind. One drawn cart stands for about five. Tents are only for lords and knights.', road.army(), 130],
 ];
 const day = new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9);
@@ -40,13 +40,15 @@ function show(i) {
   SCENES.forEach((s, j) => { s[2].visible = i == j; buttons[j].setAttribute('aria-pressed', i == j); });
   document.getElementById('cap').textContent = text + ' Drag to turn.';
   day.intensity = night ? .45 : 1.9; sun.intensity = night ? .25 : 2.1; scene.background.set(night ? 0x232833 : 0xe0ddd8);
-  orbit.target.set(...[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, -2], [-4, 0, 8], [-6, 0, -2]][i]); size();
+  orbit.target.set(...[[0, 0, -3], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, -2], [-4, 0, 8], [-6, 0, -2]][i]); size();
 }
 addEventListener('resize', size); show(0);
 R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
 if (new URLSearchParams(location.search).has('export')) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), g = new T.Group(); // one of each model; the other scenes put the same parts together
   const t = new T.Group(); road.tent(t, 0, 0, 'red');
-  [...make(), road.goodsCart(), road.inn(), t].forEach((m, i) => { if (i > 11) m.position.set((i - 12) * 30, 0, -30); const lights = []; m.traverse((o) => { if (o.isLight) lights.push(o); }); for (const l of lights) l.removeFromParent(); g.add(m); });
+  const models = make(), extra = [...road.goodsCarts(), road.inn(), t];
+  extra.forEach((m, i) => m.position.set((i - 2) * 24, 0, -34));
+  [...models, ...extra].forEach((m) => { const lights = []; m.traverse((o) => { if (o.isLight) lights.push(o); }); for (const l of lights) l.removeFromParent(); g.add(m); });
   const a = await new GLTFExporter().parseAsync(g, { binary: true }); Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([a])), download: 'caravans.glb' }).click(); }
 window.ready = 1;
 </script></body></html>

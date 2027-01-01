@@ -25,31 +25,76 @@ const SIX = [[-.55, 0, -.25], [-.55, 0, .25], [.05, 0, -.25], [.05, 0, .25], [.6
 const up = (spots, h) => spots.map(([x, y, z]) => [x, y + h, z]);
 const jar = (g, x, y, z, r, h) => { bar(g, 'clay', [x, y, z], [x, y + h * .7, z], r * .7, r, 8); bar(g, 'clay', [x, y + h * .7, z], [x, y + h, z], r, r * .45, 8); bar(g, 'leather', [x, y + h, z], [x, y + h + .06, z], r * .45, r * .4, 8); };
 
-// each load lies on a bed whose top is at y = 0
-export { bar, box, lump, add, group, mat, R };
+export { bar, box, lump, add, group, mat, jar, pile, R };
+// each load lies on a bed whose top is at y = 0. `v` is the variation: common goods have four, rare ones three.
+const mats = (g, k, w, h, d, y) => { box(g, k, w, .07, d, 0, y, 0).rotation.z = (R() - .5) * .06; for (const x of [-w * .3, w * .3]) bar(g, 'rope', [x, y + .06, -d / 2], [x, y + .06, d / 2], .022); };
+const baskets = (g, xs, zs, h, k) => { for (const x of xs) for (const z of zs) { bar(g, 'basket', [x, 0, z], [x, h, z], .18, .25, 8); for (let i = 0; i < 4; i++) lump(g, k, x + (R() - .5) * .2, h + .02 + R() * .08, z + (R() - .5) * .2, .12, .1, .12); } };
+const sacks = (g, k, xs, zs, h) => { for (const x of xs) for (const z of zs) { bar(g, k, [x, 0, z], [x + (R() - .5) * .08, h, z], .24, .2, 7); lump(g, k, x, h + .04, z, .19, .12, .19); } };
 export const LOADS = {
-  grain: (g) => pile(g, 'sack', up(SIX, .18), .36, .22, .27),
-  ore: (g) => { for (const x of [-.6, 0, .6]) for (const z of [-.24, .24]) { bar(g, 'basket', [x, 0, z], [x, .36, z], .18, .25, 8); for (let i = 0; i < 4; i++) lump(g, 'ore', x + (R() - .5) * .2, .38 + R() * .08, z + (R() - .5) * .2, .12, .1, .12); } },
-  wood: (g) => { for (const [y, zs] of [[.13, [-.3, 0, .3]], [.37, [-.16, .16]], [.6, [0]]]) for (const z of zs) bar(g, 'wood', [-1.35, y, z], [1.1, y, z], .14, .13, 7); },
-  stones: (g) => { box(g, 'dwood', 1, .4, .6, 0, .2, 0); for (const [x, k, h] of [[-.28, 'green', .34], [0, 'amber', .42], [.28, 'blue', .3]]) add(g, new T.ConeGeometry(.13, h, 5), k, x, .4 + h / 2, 0, true); const l = new T.PointLight(0x9fe8c8, 2.2, 3.5); l.position.y = .9; g.add(l); },
-  salt: (g) => { for (const [x, y] of [[-.55, 0], [0, 0], [.55, 0], [-.28, .25], [.28, .25]]) for (const z of [-.22, .22]) box(g, 'salt', .46, .22, .38, x, y + .12, z).rotation.y = (R() - .5) * .15; },
-  linen: (g) => { for (const [y, z] of [[.14, -.22], [.14, .14], [.4, -.04]]) bar(g, 'linen', [-.85, y, z], [.25, y, z], .17, .17, 8); for (const z of [-.24, .24]) jar(g, .65, 0, z, .22, .58); },
-  fish: (g) => { for (let i = 0; i < 6; i++) for (const z of [-.25, .25]) lump(g, 'fish', (R() - .5) * .1, .07 + i * .1, z, .68, .055, .2); for (const x of [-.4, .4]) for (const z of [-.5, .5]) bar(g, 'rope', [x, 0, z], [x, .66, 0], .02); },
-  charcoal: (g) => { for (const x of [-.55, 0, .55]) for (const z of [-.23, .23]) { bar(g, 'coal', [x, 0, z], [x, .62, z], .24, .2, 7); lump(g, 'coal', x, .66, z, .19, .12, .19); } },
-  spices: (g) => { box(g, 'reed', 1.5, .18, .8, 0, .09, 0); for (const x of [-.48, -.16, .16, .48]) for (const z of [-.2, .2]) jar(g, x, .14, z, .13, .3); },
+  grain: [
+    (g) => pile(g, 'sack', up(SIX, .18), .36, .22, .27),
+    (g) => sacks(g, 'sack', [-.6, -.1, .4], [-.23, .23], .55),
+    (g) => { pile(g, 'sack', up(SIX.slice(0, 5), .18), .36, .22, .27); mats(g, 'dreed', 1.8, .07, 1, .46); },
+    (g) => baskets(g, [-.6, 0, .6], [-.24, .24], .4, 'reed'),
+  ],
+  ore: [
+    (g) => baskets(g, [-.6, 0, .6], [-.24, .24], .36, 'ore'),
+    (g) => { for (const z of [-.48, .48]) box(g, 'dwood', 1.8, .34, .06, 0, .17, z); for (const x of [-.9, .9]) box(g, 'dwood', .06, .34, 1, x, .17, 0); for (let i = 0; i < 30; i++) lump(g, 'ore', (R() - .5) * 1.5, .2 + R() * .2, (R() - .5) * .7, .17, .14, .17); },
+    (g) => baskets(g, [-.5, .25], [-.24, .24], .55, 'ore'),
+    (g) => { for (const [x, y, z] of [[-.55, .2, -.15], [.1, .18, .2], [.6, .2, -.1], [-.15, .45, 0]]) lump(g, 'ore', x, y, z, .38, .24, .3); for (const x of [-.45, .45]) bar(g, 'rope', [x, 0, -.52], [x, .62, 0], .025); },
+  ],
+  wood: [
+    (g) => { for (const [y, zs] of [[.13, [-.3, 0, .3]], [.37, [-.16, .16]], [.6, [0]]]) for (const z of zs) bar(g, 'wood', [-1.35, y, z], [1.1, y, z], .14, .13, 7); },
+    (g) => { for (const [y, z] of [[.22, -.22], [.22, .24], [.55, 0]]) bar(g, 'dwood', [-1.5, y, z], [1.2, y, z], .23, .19, 8); },
+    (g) => { for (let i = 0; i < 6; i++) for (const z of [-.28, .04, .33]) box(g, i % 2 ? 'wood' : 'reed', 2.3, .07, .28, -.1 + (R() - .5) * .12, .06 + i * .085, z); },
+    (g) => { for (let y = 0; y < 4; y++) for (let i = 0; i < 7 - y % 2; i++) bar(g, i % 3 ? 'wood' : 'dwood', [-.75 + i * .25 + (y % 2) * .12, .1 + y * .19, -.48], [-.75 + i * .25 + (y % 2) * .12, .1 + y * .19, .48], .1, .1, 6); },
+  ],
+  stones: [0, 1, 2].map((v) => (g) => {
+    const chest = (x, w) => { box(g, 'dwood', w, .4, .6, x, .2, 0); for (const [dx, k, h] of [[-.28, 'green', .34], [0, 'amber', .42], [.28, 'blue', .3]]) add(g, new T.ConeGeometry(.13 * w, h, 5), k, x + dx * w, .4 + h / 2, 0, true); };
+    if (v == 0) chest(0, 1); else if (v == 1) { chest(-.45, .65); chest(.45, .65); } else { chest(0, 1.1); mats(g, 'leather', 1.4, .07, .8, .52); }
+    const l = new T.PointLight(0x9fe8c8, 2.2, 3.5); l.position.y = .9; g.add(l); }),
+  salt: [
+    (g) => { for (const [x, y] of [[-.55, 0], [0, 0], [.55, 0], [-.28, .25], [.28, .25]]) for (const z of [-.22, .22]) box(g, 'salt', .46, .22, .38, x, y + .12, z).rotation.y = (R() - .5) * .15; },
+    (g) => sacks(g, 'linen', [-.6, -.1, .4], [-.23, .23], .42),
+    (g) => { for (let y = 0; y < 3; y++) for (const x of [-.55, 0, .55]) box(g, 'salt', .5, .18, .7 - y * .12, x, .1 + y * .19, 0).rotation.y = (R() - .5) * .1; },
+    (g) => { for (const x of [-.5, 0, .5]) for (const z of [-.22, .22]) box(g, 'salt', .44, .22, .38, x, .12, z); mats(g, 'dreed', 1.7, .07, .95, .28); },
+  ],
+  linen: [
+    (g) => { for (const [y, z] of [[.14, -.22], [.14, .14], [.4, -.04]]) bar(g, 'linen', [-.85, y, z], [.25, y, z], .17, .17, 8); for (const z of [-.24, .24]) jar(g, .65, 0, z, .22, .58); },
+    (g) => { for (const x of [-.65, -.2, .25, .7]) for (const z of [-.25, .25]) jar(g, x, 0, z, .2, .52); },
+    (g) => { for (const y of [.15, .43]) for (const x of [-.65, -.2, .25, .7]) bar(g, 'linen', [x, y, -.46], [x, y, .46], .17, .17, 8); },
+    (g) => { pile(g, 'linen', up(SIX.slice(0, 4), .2), .4, .23, .28); for (const z of [-.24, .24]) jar(g, .68, 0, z, .22, .58); },
+  ],
+  fish: [
+    (g) => { for (let i = 0; i < 6; i++) for (const z of [-.25, .25]) lump(g, 'fish', (R() - .5) * .1, .07 + i * .1, z, .68, .055, .2); for (const x of [-.4, .4]) for (const z of [-.5, .5]) bar(g, 'rope', [x, 0, z], [x, .66, 0], .02); },
+    (g) => baskets(g, [-.6, 0, .6], [-.24, .24], .42, 'fish'),
+    (g) => { for (const x of [-.8, .8]) for (const z of [-.45, .45]) bar(g, 'wood', [x, 0, z], [x, .95, z], .035); for (const z of [-.45, -.15, .15, .45]) { bar(g, 'wood', [-.85, .9, z], [.85, .9, z], .025); for (let x = -.65; x < .7; x += .26) lump(g, 'fish', x, .62, z, .07, .26, .03); } },
+    (g) => { for (let i = 0; i < 4; i++) for (const x of [-.45, .45]) lump(g, 'fish', x, .07 + i * .1, (R() - .5) * .1, .38, .055, .45); mats(g, 'dreed', 1.8, .07, 1, .46); },
+  ],
+  charcoal: [
+    (g) => sacks(g, 'coal', [-.55, 0, .55], [-.23, .23], .62),
+    (g) => baskets(g, [-.6, 0, .6], [-.24, .24], .5, 'coal'),
+    (g) => { for (const [y, z] of [[.24, -.23], [.24, .23], [.62, 0]]) { bar(g, 'coal', [-.75, y, z], [.7, y, z], .24, .22, 7); lump(g, 'coal', .76, y, z, .11, .18, .18); } },
+  ],
+  spices: [
+    (g) => { box(g, 'reed', 1.5, .18, .8, 0, .09, 0); for (const x of [-.48, -.16, .16, .48]) for (const z of [-.2, .2]) jar(g, x, .14, z, .13, .3); },
+    (g) => { for (const [x, y, z] of [[-.4, 0, -.15], [.15, 0, .15], [.6, 0, -.1], [-.1, .34, -.05]]) { box(g, 'wood', .48, .32, .42, x, y + .17, z); bar(g, 'iron', [x, y + .34, z - .22], [x, y + .34, z + .22], .025); } },
+    (g) => { pile(g, 'clay', up(SIX.slice(0, 5), .14), .22, .17, .18); },
+  ],
 };
 
-export function cart(name, { pull = 'strap', coat } = {}) {
-  const g = group('Cart: ' + name);
+export function cart(name, { v = 0, pull = 'strap', coat } = {}) {
+  v %= LOADS[name].length;
+  const g = group(`Cart: ${name} ${v + 1}`), body = ['wood', 'dwood', 'wood', 'basket'][v], side = [.18, .18, .32, .1][v];
   for (const z of [-.68, .68]) { // a large wheel
     add(g, new T.TorusGeometry(.66, .075, 5, 12), 'dwood', 0, .74, z);
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4, c = Math.cos(a) * .62, s = Math.sin(a) * .62; bar(g, 'wood', [-c, .74 - s, z], [c, .74 + s, z], .035); }
     bar(g, 'iron', [0, .74, z - .09], [0, .74, z + .09], .12, .12, 8);
   }
   bar(g, 'iron', [0, .74, -.72], [0, .74, .72], .05);
-  box(g, 'wood', 2, .1, 1.05, 0, .88, 0); for (const z of [-.52, .52]) box(g, 'dwood', 2.05, .18, .07, 0, .96, z);
+  box(g, body, 2, .1, 1.05, 0, .88, 0); for (const z of [-.52, .52]) box(g, v == 1 ? 'wood' : 'dwood', 2.05, side, .07, 0, .87 + side / 2, z);
   for (const z of [-.38, .38]) bar(g, 'dwood', [.9, .9, z], [2.3, .98, z], .05);
-  const load = group('Load'); load.position.y = .93; LOADS[name](load); g.add(load);
+  const load = group('Load'); load.position.y = .93; LOADS[name][v](load); g.add(load);
   if (pull == 'none') return g;
   const top = person(g, 2.05, 0, 0, .32, false, coat);
   if (pull == 'waist') for (const s of [-1, 1]) { bar(g, 'rope', [2.15, .9, s * .24], [1, .9, s * .38], .035); bar(g, 'rope', [2.15, .9, 0], [2.15, .9, s * .24], .05); }
@@ -65,7 +110,7 @@ export function raft() {
   for (let i = 0; i < 6; i++) box(g, i % 2 ? 'reed' : 'dreed', .07, .42, 2.3 - Math.abs(i - 2.5) * .06, .12 + Math.sin((i + .5) / 6 * Math.PI) * .22, 1.35 + i * .43, 0);
   for (const y of [1.12, 3.72]) bar(g, 'dwood', [.14, y, -1.25], [.14, y, 1.25], .045);
   person(g, -2.4, .28, .5, .15); bar(g, 'wood', [-1.9, 1.7, .8], [-3.6, -.6, 1.1], .035);
-  const load = group('Load'); load.position.set(1.8, .3, 0); LOADS.grain(load); g.add(load);
+  const load = group('Load'); load.position.set(1.8, .3, 0); LOADS.grain[0](load); g.add(load);
   return g;
 }
 
@@ -86,7 +131,7 @@ export function guardBoat() {
 export function towedBoat() {
   const g = group('Towed boat'), rows = [[-2.6, .45, .35, .8], [-1.8, .85, .05, .65], [1.8, .85, .05, .65], [2.7, .35, .45, .85]];
   hull(g, 'wood', rows, .17); box(g, 'dwood', 4.2, .1, 1.5, 0, .18, 0);
-  const load = group('Load'); load.position.set(-.5, .24, 0); LOADS.grain(load); g.add(load);
+  const load = group('Load'); load.position.set(-.5, .24, 0); LOADS.grain[0](load); g.add(load);
   person(g, -2, .23, 0, .1); bar(g, 'wood', [-1.7, 1.3, .3], [-3, -.3, 1], .035); bar(g, 'dwood', [1.2, .2, 0], [1.2, 1.6, 0], .06);
   box(g, 'ore', 5.4, .55, 1.6, 6.6, .2, 2.2); // the path on the bank
   for (const x of [4.9, 6.4, 7.9]) { const top = person(g, x, .48, 2.2, .45); bar(g, 'red', [top[0] + .2, top[1] - .2, 2.2], [top[0] - .35, top[1] - .35, 2.2], .045); bar(g, 'rope', [1.2, 1.55, 0], [top[0] - .35, top[1] - .35, 2.2], .02); }
@@ -94,7 +139,7 @@ export function towedBoat() {
 }
 
 export function make() {
-  const carts = Object.keys(LOADS).map((name, i) => { const g = cart(name); g.position.set((i % 3 - 1) * 5 - 1, 0, (Math.floor(i / 3) - 1) * 3.2 - 6); return g; });
+  const carts = Object.entries(LOADS).flatMap(([name, all], i) => all.map((_, v) => { const g = cart(name, { v }); g.position.set((i - 4) * 4.6 - 1, 0, -14 + v * 2.6); return g; }));
   const place = (g, x, z) => { g.position.set(x, 0, z); return g; };
   return [...carts, place(raft(), -8, 4.5), place(guardBoat(), 1, 5), place(towedBoat(), -4, 10.5)];
 }
