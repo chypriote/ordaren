@@ -116,8 +116,8 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
         a, b, c = P(-W_/2, H), P(W_/2, H), P(0, H+R_); m1, m2, m0 = a.lerp(c, .48), b.lerp(c, .52), P(rnd.uniform(-.8, .8), H)
         for t in ((a, m0, m1), (m0, b, m2), (m0, m2, m1), (m1, m2, c)): face(stone, t, tone(.9, 1, .01), V((-s*W_/2, y, 0)), (s, 0, 0))
         for a in (-1, 1):               # the flat stones along the gable, a little higher than the roof
-            k = 7; L0, L1 = V((a*(W_/2+.85), 0, H-.55)), V((0, 0, H+R_+.55))
-            for i in range(k): p, q = L0.lerp(L1, i/k+.002), L0.lerp(L1, (i+1)/k-.002); w = rnd.uniform(.62, .8); stone_beam(cut, (p.x, y+s*.15, p.z), (q.x, y+s*.15, q.z), rnd.uniform(.9, 1.02), w, (a*R_, 0, W_/2), 9, .045)
+            k = 7; L0, L1 = V((a*(W_/2+.85), 0, H-.55)), V((0, 0, H+R_+.55)); beam((L0.x*.98, y+s*.15, L0.z+.1), (L1.x, y+s*.15, L1.z), .78, .46, cut, (a*R_, 0, W_/2), (.45, .45, .45))
+            for i in range(k): p, q = L0.lerp(L1, i/k+.002), L0.lerp(L1, (i+1)/k-.002); w = rnd.uniform(.62, .8); stone_beam(cut, (p.x, y+s*.15, p.z), (q.x, y+s*.15, q.z), rnd.uniform(.9, 1.02), w, (a*R_, 0, W_/2), 9, .045, core=False)
         box(cut, (0, y+s*.15, H+R_+.42), (.9, 1.0, .5))
         if s < 0:
             if back == 1: pointed(P, 0, H+.9, 1.1, 3.3, cut)
@@ -142,7 +142,7 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
             r = .58 if poor else .68; c = P(a, 0, 1.45); q = lambda r, z: ring(c.x, c.y, r, z, 8)
             box(cut, (c.x, c.y, 0), (2*r+.75, 2*r+.75, fl), t=tone(.9, 1, .01)); loft(cut, [q(r+.28, fl), q(r+.24, fl+.5), q(r, fl+.85), q(r*.97, 2.9), q(r*.93, 4.2), q(r*.9, 5.6), q(r*.86, 7.1), q(r*.82, H-1.35), q(r+.24, H-.75), q(r+.32, H-.35)], [0, .02, .02, .03, .03, .03, .03, .02, .02, 0], t=(.86, 1))
         X = W_/2+.5; c = y0-1.05        # the stone beam on the columns: long stones, a row of teeth, and stones that stand out above them
-        stone_beam(cut, (-X, c, H-.13), (X, c, H-.13), 2.05, .44, long=2.1, j=.04); stone_beam(cut, (-X+.05, c, H+.17), (X-.05, c, H+.17), 1.85, .2, long=3, j=.01, t=(.66, .74)); stone_beam(cut, (-X-.12, c, H+.38), (X+.12, c, H+.38), 2.5, .26, long=1.25, j=.04)
+        stone_beam(cut, (-X, c, H-.13), (X, c, H-.13), 2.05, .44, long=2.1, j=.04); beam((-X+.05, c, H+.17), (X-.05, c, H+.17), 1.85, .2, cut, t=(.7, .7, .7)); stone_beam(cut, (-X-.12, c, H+.38), (X+.12, c, H+.38), 2.5, .26, long=1.25, j=.04)
         [box(cut, (a*.66, c-.98, H+.08), (.34, .24, .19), t=tone(.84, 1, .01), skip=('top', 'back')) for a in range(-10, 11)]
         for a in (-1, 1): banner(P, a*4.1, 7.9, 1.6, 3.9, order, e=.5, tip=.45)
         if poor:
@@ -171,7 +171,7 @@ def house(x, y, w, d, h, ry=0, doorx=.4, rise=None, chim=False, wins=(.15, .75),
     F, B = Side(Q(-w/2, -d/2), u, w, h, lump=lump), Side(Q(w/2, d/2), -u, w, h, lump=lump); L, R_ = Side(Q(-w/2, d/2), -v, d, h), Side(Q(w/2, -d/2), v, d, h)
     F.door(w*doorx, 1.3, 2.2, step=None); [F.window(w*k, 1.3 if h < 5 else 4.3, .8, .9, side=False) for k in wins]; B.window(w*.6, 1.3 if h < 5 else 4.2, .8, .9, side=False); R_.window(d*.45, 1.3 if h < 5 else 4.2, .7, .8, side=False)
     for s in (F, B, L, R_): s.build()
-    gable_wall(Q(-w/2, d/2, h), -v, d, rise); gable_wall(Q(w/2, -d/2, h), v, d, rise); gable((x, y, h), w, d, rise, ry, over=.5, eave=.55, cell=3.2, mat='brown', lump=.12, trim=None)
+    gable_wall(Q(-w/2, d/2, h), -v, d, rise); gable_wall(Q(w/2, -d/2, h), v, d, rise); gable((x, y, h), w, d, rise, ry, over=.5, eave=.55, cell=4.4, mat='brown', lump=.12, trim=None)
     if chim: p = Q(w*.3, d*.18); chimney(p.x, p.y, h+rise*.3, h+rise+1.5, 1.1)
 def well(x, y, roof='thatch', ry=0, r=1.15):
     loft('rubble', [ring(x, y, r, 0, 9), ring(x, y, r*.97, .42, 9, .7), ring(x, y, r*.95, .85, 9)], [0, .05, 0], t=(.78, 1), top=False); k = ring(x, y, r*.95, .85, 9); i_ = ring(x, y, r*.66, .88, 9); lo = ring(x, y, r*.66, .3, 9)
@@ -187,8 +187,8 @@ def castle():
         for j in range(ny): a, b, c, d = g[i, j], g[i+1, j], g[i+1, j+1], g[i, j+1]; face('ground', (a, b, c), mix(grass)); face('ground', (a, c, d), mix(grass))
     for a, b in (((-31, -26), (31, -26)), ((31, -26), (31, 26)), ((31, 26), (-31, 26)), ((-31, 26), (-31, -26))):
         a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1))); L = (b-a).length
-        wall(a-u+n, u, L+2, 6, mat='castle', lump=.16, cells=5, proud=3, edge=.08); wall(b-u-n, -u, L-2, 6, mat='castle', proud=0, cells=99); face('castle', [p+V((0, 0, 6)) for p in (a-u+n, b+u+n, b-u-n, a+u-n)], tone(.9, 1)); merlons('cutcastle', (a+n*.65).xy, (b+n*.65).xy, 6, 1.9, 1.1, .7)
-    for y, u in ((-29.5, 1), (-22.5, -1)): Side((-u*5.5, y, 0), (u, 0, 0), 11, 8.8, 'castle', lump=.07, cells=3.6, proud=4, edge=.07, keep=[(1.8, 0, 7.4, 8)]).build(); gable_wall((-u*5.5, y, 8.8), (u, 0, 0), 11, 4, 'castle')
+        wall(a-u+n, u, L+2, 6, mat='castle', lump=.16, cells=5, proud=6, edge=.06); wall(b-u-n, -u, L-2, 6, mat='castle', proud=3, edge=.07, cells=99); face('castle', [p+V((0, 0, 6)) for p in (a-u+n, b+u+n, b-u-n, a+u-n)], tone(.9, 1)); merlons('cutcastle', (a+n*.65).xy, (b+n*.65).xy, 6, 1.9, 1.1, .7)
+    for y, u in ((-29.5, 1), (-22.5, -1)): Side((-u*5.5, y, 0), (u, 0, 0), 11, 8.8, 'castle', lump=.07, cells=3.6, proud=7, edge=.07, keep=[(1.8, 0, 7.4, 8)]).build(); gable_wall((-u*5.5, y, 8.8), (u, 0, 0), 11, 4, 'castle')
     for x, u in ((5.5, 1), (-5.5, -1)): Side((x, -26-u*3.5, 0), (0, u, 0), 7, 8.8, 'castle', lump=.07, cells=3.6, proud=2).build()
     gable((0, -26, 8.8), 7, 11, 4, PI/2, over=.6, eave=.6, th=.28, mat='slate', color=((.52, .55, .59), (.7, .73, .78)), cells=(3, 2), cap=False, trim='cutcastle'); beam((0, -30.1, 13.0), (0, -21.9, 13.0), .4, .3, 'slate')
     P = at((0, -29.5, 0), (1, 0, 0))[0]; arched_door(P, 4.4, 5.4, 0, 'door', 'cutcastle', 8, ringw=.75, out=.28, stones_=11); beam(P(0, .05, .08), P(0, 5.3, .08), .05, .05, 'dark'); [(box('dark', P(a, 6.3, .02), (.45, .12, 1.3), t=(1, 1, 1)), bar(P, a-.5, a+.5, 7.7, .05, mat='cutcastle')) for a in (-3.3, 3.3)]

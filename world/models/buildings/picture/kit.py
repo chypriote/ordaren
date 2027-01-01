@@ -15,7 +15,7 @@ def noise(h, w, sy, sx, seed=None):
     a = ndimage.gaussian_filter(R.standard_normal((h, w)), (sy, sx), mode='wrap'); return a/(a.std()+1e-9)
 # ---------- paint
 ROWS = {}                               # (start, end, row) of each painted stone, and the height of a row, in meters
-def stones(name, colors, rows, course, widths, joint=.74, light=1.14, split=.3, step=.06, rough=.02, shift=.3):
+def stones(name, colors, rows, course, widths, joint=.74, light=1.14, split=.3, step=.06, rough=.02, shift=.3, worn=0):
     'rows of bricks or stones, each with its own tone, a dark joint and a light upper edge'
     h = round(rows*course*DEN); im = np.zeros((h, W, 3)); colors = [hexc(c) for c in colors]; ROWS[name] = course, rows, []
     for r in range(rows):
@@ -27,9 +27,18 @@ def stones(name, colors, rows, course, widths, joint=.74, light=1.14, split=.3, 
             x = np.arange(round(a*DEN), round(b*DEN)); yy, xx = np.mgrid[y0:y1, 0:len(x)]; q = np.ones(yy.shape)[..., None]*c
             if rnd.random() < split:    # a second tone across the stone
                 k = (xx/len(x) - rnd.uniform(.25, .75)) + (yy-y0)/(y1-y0)*rnd.choice((-.5, .5)) > 0; q[k] *= rnd.choice((1-step, 1+step))
-            q[:1] *= joint; q[:, :1] *= joint+.05; q[-1:] *= light; q[-2:-1] *= 1+(light-1)*.45; q[:, -1:] *= 1+(light-1)*.5
+            j = 2 if joint < .6 else 1; q[:j] *= joint; q[:, :j] *= joint+.05; q[-1:] *= light; q[-2:-1] *= 1+(light-1)*.45; q[:, -1:] *= 1+(light-1)*.5
             im[y0:y1, x % W] = q
-    return im*(1 + rough*noise(h, W, 1, 3) + rough*.9*noise(h, W, 6, 14))[..., None], True
+    im = im*(1 + rough*noise(h, W, 1, 3) + rough*.9*noise(h, W, 6, 14))[..., None]
+    if worn: wear(im, worn)
+    return im, True
+def wear(im, k=1):
+    'the marks of the chisel, small holes, cracks and damp stains on stone'
+    h = im.shape[0]; im *= (1 + k*(.035*noise(h, W, 1, 1.2) + .045*noise(h, W, 5, 7) + .045*noise(h, W, 24, 11)))[..., None]
+    im[noise(h, W, 1.3, 1.6) > 2.2] *= 1-.22*k; im[noise(h, W, 1.2, 1.8) > 2.3] *= 1+.14*k
+    for _ in range(round(.7*h)):
+        x, y, a = rnd.uniform(0, W), rnd.uniform(0, h), rnd.uniform(0, math.tau)
+        for _ in range(rnd.randint(8, 26)): im[int(y) % h, int(x) % W] *= 1-.24*k; a += rnd.uniform(-.4, .4); x += math.cos(a); y += math.sin(a)
 def straw(colors, high=2.7, soft=4.2, rows=3):
     'straw in rows of bundles. The cut ends of a row lie on the row below it'
     h = round(high*DEN); C = h//rows; im = np.ones((h, W, 3)); colors = [hexc(c) for c in colors]; blend = noise(h, W, 50, 30); blend2 = np.clip(ndimage.gaussian_filter1d(R.standard_normal(W), 40, mode='wrap')*9, -1.5, 1.5)
@@ -89,11 +98,11 @@ def banner_paint(name):
 BRICK = ('#a05742', '#8f4735', '#a8624b', '#854232', '#9a4e3a')
 MAKE = dict(
     brick=lambda: stones('brick', BRICK, 10, .32, (.5, .62, .74, .9)),
-    stone=lambda: stones('stone', ('#ccc8ba', '#c0bdb0', '#d8d4c4', '#c8c3b7', '#b3b0a5'), 6, .62, (.9, 1.2, 1.5, 1.9), .84, 1.08, .25, .035),
-    warm=lambda: stones('warm', ('#c7bbac', '#b9ad9e', '#d4c7b6', '#c2b5a6', '#aca194'), 6, .62, (.9, 1.2, 1.5, 1.9), .84, 1.08, .25, .035),
+    stone=lambda: stones('stone', ('#ccc8ba', '#c0bdb0', '#d8d4c4', '#c8c3b7', '#b3b0a5'), 6, .62, (.9, 1.2, 1.5, 1.9), .78, 1.1, .25, .05, worn=.4),
+    warm=lambda: stones('warm', ('#c7bbac', '#b9ad9e', '#d4c7b6', '#c2b5a6', '#aca194'), 6, .62, (.9, 1.2, 1.5, 1.9), .78, 1.1, .25, .05, worn=.4),
     slate=lambda: stones('slate', ('#a2a7aa', '#989da0', '#acb0b3', '#9da2a5'), 4, .5, (.7, .9, 1.1), .86, 1.07, .2, .03),
-    castle=lambda: stones('castle', ('#82868a', '#777c81', '#8c8f92', '#7b8082', '#72777d'), 5, .8, (1.1, 1.5, 2, 2.4), .86, 1.08, .35, .04),
-    fort=lambda: stones('fort', ('#8b8277', '#7d756b', '#978d82', '#857b70', '#756d64', '#8d7f70'), 4, 1.0, (.9, 1.1, 1.3), .84, 1.08, .6, .08),
+    castle=lambda: stones('castle', ('#8d9194', '#74797e', '#9a9c9c', '#7f8383', '#696f76', '#8b8880'), 6, .68, (.9, 1.2, 1.6, 2.0), .5, 1.2, .35, .09, worn=.65),
+    fort=lambda: stones('fort', ('#8b8277', '#7d756b', '#978d82', '#857b70', '#756d64', '#8d7f70'), 4, 1.0, (.9, 1.1, 1.3), .74, 1.12, .6, .08, worn=.5),
     lava=lambda: stones('lava', ('#45413d', '#3a3633', '#4e4945', '#423c38', '#35322f'), 7, .44, (.5, .7, .9, 1.15), .6, 1.3, .6, .12, .05, .23),
     tan=lambda: stones('tan', ('#b88a5a', '#ab7d4e', '#c29566', '#b28352', '#a37648'), 10, .34, (.6, .8, 1.0, 1.25), .74, 1.14, .3, .05),
     salt=lambda: stones('salt', ('#d7d1c9', '#cfc9c1', '#e1dad2', '#c8c2bb'), 8, .4, (.7, .8, .9), .78, 1.06, .2, .03, .012, .4),
@@ -161,17 +170,18 @@ def box(mat, c, s, M=None, t=None, skip=()):
     F = dict(front=((-1, -1, 0), (1, -1, 0), (1, -1, 1), (-1, -1, 1)), right=((1, -1, 0), (1, 1, 0), (1, 1, 1), (1, -1, 1)), back=((1, 1, 0), (-1, 1, 0), (-1, 1, 1), (1, 1, 1)),
              left=((-1, 1, 0), (-1, -1, 0), (-1, -1, 1), (-1, 1, 1)), top=((-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)), bottom=((-1, 1, 0), (1, 1, 0), (1, -1, 0), (-1, -1, 0)))
     for k, q in F.items():
-        if k not in skip: face(mat, [P(*p) for p in q], t, (c.x, c.y, 0) if BAND[mat][2] else None, (0, 0, 1) if (mat in ('wood', 'blue') or mat == 'woodlight' and s[2] > s[0]) and k not in ('top', 'bottom') else None, off)
+        if k not in skip: face(mat, [P(*p) for p in q], t, (c.x, c.y, 0) if BAND[mat][2] else None, (0, 0, 1) if (mat in ('wood', 'blue') or mat in ('woodlight', 'door') and s[2] > s[0]) and k not in ('top', 'bottom') else None, off)
 def rough(mat, A, B, t=None, j=.03):
     'a block between two ends of four points (in the order of beam), with uneven corners and a broken front'
     A, B = [[V(p)+V([rnd.uniform(-j, j) for _ in range(3)]) for p in q] for q in (A, B)]; t = t or tone(.84, 1, .01)
     for i in range(4):
         a, b, c, d = A[(i+1) % 4], A[i], B[i], B[(i+1) % 4]; m = (a+b+c+d)/4 + (b-a).cross(d-a).normalized()*rnd.uniform(0, j)*1.3 + (c-b)*rnd.uniform(-.25, .25)
+        if i == 0: face(mat, (a, b, c, d), tuple(.8*x for x in t)); continue      # the lower side is flat
         for p, q in ((a, b), (b, c), (c, d), (d, a)): f = rnd.uniform(.9, 1); face(mat, (p, q, m), tuple(f*x for x in t))
     face(mat, A, t); face(mat, B[::-1], t)
-def stone_beam(mat, a, b, w, d, up=(0, 0, 1), long=1.5, j=.03, t=None):
+def stone_beam(mat, a, b, w, d, up=(0, 0, 1), long=1.5, j=.03, t=None, core=True):
     'a row of rough stones from a to b. w: width, d: height along up'
-    a, b = V(a), V(b); L = (b-a).length; z = (b-a)/L; up = V(up); x = z.cross(up).normalized(); y = x.cross(z); k = 0; beam(a, b, w*.86, d*.66, mat, up, (.45, .45, .45))
+    a, b = V(a), V(b); L = (b-a).length; z = (b-a)/L; up = V(up); x = z.cross(up).normalized(); y = x.cross(z); k = 0; core and beam(a, b, w*.86, d*.66, mat, up, (.45, .45, .45))
     while k < L-.01:
         l = min(long*rnd.uniform(.7, 1.3), L-k); l = L-k if L-k-l < long*.45 else l; e = [[a+z*q+x*sx*w/2+y*sy*d/2 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for q in (k+.01, k+l-.01)]; rough(mat, *e, t and tone(*t, .01), j); k += l
 def sword(P, x, z, a, mat, long=2.6, broken=0, e=.14):
