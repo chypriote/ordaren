@@ -381,4 +381,4 @@ export function onTheRoads(food) {
 }
 
 // All coins that somebody has: the towns, the orders and the bandits.
-export const allCoins = ({ lands, orders, market }) => sum(lands, (land) => (land.hadCoins ?? 0) + (land.coins ?? 0)) + coinsOfOrders(orders) + sum(Object.values(market.robbers), (coins) => coins);
+export const allCoins = ({ lands, orders, market, companies = [] }) => sum(companies, ({ coins }) => coins) + sum(lands, (land) => (land.hadCoins ?? 0) + (land.coins ?? 0)) + coinsOfOrders(orders) + sum(Object.values(market.robbers), (coins) => coins);

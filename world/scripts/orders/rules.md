@@ -31,7 +31,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 
 ## When an order breaks
 
-- **orders 15. An order breaks** when a second stronghold does not obey the first one anymore, or when the duel for the seat has no clear end. The commander there, or the sword bearer who wants the most, starts it. An outpost is too small to live alone. The new order gets its name from its first leader.
+- **orders 15. An order breaks** when a second stronghold does not obey the first one anymore. The commander there, or the sword bearer who wants the most, starts it. An outpost is too small to live alone. The new order gets its name from its first leader. The duel for the seat always gives one leader.
 - **orders 30. The towns of a dead order are free again.** When another order takes in the knights, it takes the towns too.
 - **orders 16. What the leaders hide comes out late, or never:** a famous sword that is dead, bandits whom the order pays, and a road that did not break by itself. Then knights leave.
 - **orders 17. A few knights can begin the [watch](../../../wiki/history/the-beasts.md#five-orders-keep-the-watch) again,** in an empty tower in the south where no caravan goes.
@@ -56,7 +56,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 | Defense | Repairs each year | An attack on the stronghold, a huge beast, years with few coins |
 | War training | Each fight | Years of peace |
 | Fame | A won war, a new or a famous sword | A lost war, a secret that comes out, a huge beast that the knights do not stop |
-| Loyalty to their leader | A won war, a duel that ends a quarrel for the seat | Two leaders, a plot, a secret that comes out, years with few coins, soldiers in place of knights |
+| Loyalty to their leader | A won war | A plot, a secret that comes out, years with few coins, soldiers in place of knights |
 | Hope | A won war, a new way, a new sword | A lost war, a part that breaks away, a huge beast, years with few coins |
 
 - **orders 25. Quiet years bring the knights back,** slowly, to what is usual for this order. Hope comes back sooner. Some fame stays: people still tell about a new sword after a generation, and an order whose famous sword was dead never gets its old fame back by waiting. A year with few coins does not let hope, loyalty and walls come back. The more coins are missing, the more they fall.

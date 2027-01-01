@@ -8,6 +8,7 @@ import { has } from '../customs/customs.mjs';
 import { newPerson } from '../people/people.mjs';
 import { flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { captainLeads } from '../people/deeds.mjs';
+import { found } from '../companies/companies.mjs';
 import { coinsOf, crevicesOf, moves } from '../trade/chest.mjs';
 import { metalCart } from '../trade/market.mjs';
 import { warLoan } from '../trade/debts.mjs';
@@ -163,6 +164,8 @@ function unpaidAct(food, seat, towns, unpaid, luck, tell) {
     land.people -= gone;
     if (richer) { richer.people += gone; richer.soldiers = (richer.soldiers ?? 0) + gone; } else food.bandits[land.region] += gone;
   }
+  // Enough of them who go to the roads stay together.
+  if (end === 'bandits' && unpaid >= COMPANY && found(food, { camp: seat.name, region: seat.region, many: Math.min(unpaid, food.bandits[seat.region]), why: 'unpaid soldiers' }, luck.at('found'), tell)) food.bandits[seat.region] -= Math.min(unpaid, food.bandits[seat.region]);
   tell({ what: 'soldiers leave', land: seat.name, who: captain.id, many: unpaid, end, other: richer?.name });
 }
 
