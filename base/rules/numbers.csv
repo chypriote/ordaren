@@ -1,3 +1,4 @@
 name,number,what_it_is
 daysInAYear,400,The days in a year
 foodInADay,0.7,"What a person eats in a day, in kg of grain"
+grainForEachEaten,1.01,"How much grain a town wants for each ton that it eats in a normal year, so that it has a little more"

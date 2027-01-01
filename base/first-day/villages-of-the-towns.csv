@@ -51,6 +51,7 @@ Basboca,-157.45,-3.65
 Basboca,-157.35,-2.7
 Bascur,83.55,-0.65
 Bascur,84,-1.2
+Bascur,84,0.45
 Bascur,84.15,0.05
 Bascur,84.5,-0.85
 Baspi,-80.95,-25.45
@@ -115,6 +116,7 @@ Bilarga,97.45,17.6
 Bilarga,97.7,17.5
 Bilarga,97.85,17.7
 Bilarga,98,18.1
+Bilarga,98.25,17.45
 Bivigra,-39.95,22.05
 Bivigra,-39.6,22.8
 Bivigra,-39.4,21.85
@@ -155,6 +157,7 @@ Bogero,134.75,26.15
 Boggama,92.7,15.7
 Boggama,92.95,14.9
 Boggama,93.3,15.25
+Boggama,93.65,15.75
 Boggama,93.7,15.3
 Bogos,97.6,-19.4
 Bogos,98.2,-20.1
@@ -167,6 +170,7 @@ Bolag,-166.5,8
 Bolag,-166.2,7.6
 Bolag,-165.7,7.5
 Bolag,-165.3,8.35
+Bolag,-165.3,9.6
 Bolag,-165.2,7.05
 Bolag,-165.15,7.9
 Bolag,-164.95,8.35
@@ -176,6 +180,7 @@ Bolag,-164.55,6.85
 Bolag,-164.55,9.35
 Bolag,-164.25,7.05
 Bolag,-163.95,7.2
+Boliet,-120.4,14.8
 Bonce,21.1,16.3
 Bonce,21.85,16.1
 Borbela,102.8,30.15
@@ -368,6 +373,7 @@ Cosav,-89.55,16.4
 Cosav,-89.3,15.4
 Cosav,-88.95,16.25
 Cosav,-88.85,15.45
+Coteode,-151.9,-3.85
 Coteode,-151.75,-3.1
 Coteode,-151.4,-2
 Coteode,-151.3,-3.15
@@ -395,6 +401,7 @@ Coute,-145.2,-22.6
 Coute,-144.3,-23.55
 Dabra,121.8,-12.8
 Dabra,121.9,-12.15
+Dabra,122,-13.25
 Dabra,122.2,-12.6
 Danlu,-161.75,-2.35
 Danlu,-161.5,-2.3
@@ -404,6 +411,7 @@ Datruca,-158.65,-6.75
 Datruca,-158.4,-7.4
 Datruca,-158.15,-7.75
 Datruca,-158.1,-6.45
+Datruca,-157.85,-4.75
 Dedol,73.65,-19.65
 Dedol,73.85,-19.85
 Dedol,74.15,-20.1
@@ -431,10 +439,12 @@ Domira,76.4,-24.1
 Domira,76.6,-23.5
 Domira,76.8,-22.8
 Domira,76.9,-23.85
+Donber,95.2,9.35
 Donber,95.4,9.1
 Donber,95.7,9.5
 Donber,95.95,8.9
 Donber,96.3,9.95
+Donre,101.35,0.95
 Donre,101.7,0.7
 Donre,102.15,0.25
 Donre,102.15,0.9
@@ -538,6 +548,7 @@ Fococa,19.25,21.55
 Focol,15.5,19.05
 Fofresca,-41.2,16.35
 Fofresca,-40.85,16.95
+Fogra,30.4,-15.35
 Fongiar,75.95,-20.6
 Fongiar,75.95,-20
 Fongiar,76.4,-20.1
@@ -604,6 +615,7 @@ Gabramo,122.15,-14.45
 Gabrima,115.75,12.25
 Gabrima,116.2,11.7
 Gabrima,116.5,12.35
+Gabrima,116.75,11.35
 Gadolfi,138.9,3.55
 Gadolfi,139.35,4.15
 Gadolfi,139.75,3.8
@@ -629,6 +641,7 @@ Gamner,87.4,-5.15
 Gamner,87.4,-4.35
 Gamner,87.45,-4.1
 Gamner,87.65,-5.45
+Gamner,87.75,-5.9
 Gamner,88.05,-5.2
 Gamner,88.05,-4.35
 Gamner,88.25,-3.95
@@ -673,6 +686,7 @@ Gifieno,102.5,-5.65
 Gifieno,102.55,-4.9
 Giroda,115.55,-13.6
 Giroda,115.8,-13.1
+Giroda,115.95,-14.2
 Giroda,116.1,-13.85
 Giuncoca,-159.5,8.45
 Giuncoca,-159.1,7.75
@@ -722,6 +736,7 @@ Goros,109.65,9
 Goros,109.85,9.6
 Goros,109.95,8.55
 Goros,110.4,8.95
+Grafolt,113.5,2.3
 Grafolt,113.65,1.3
 Grafolt,114.05,3.2
 Grafolt,114.45,3.4
@@ -790,6 +805,7 @@ Gudopi,-84.6,-21.1
 Gudopi,-84.6,-20.7
 Gudopi,-84.35,-20.8
 Gudopi,-84.25,-21.25
+Gugal,91.05,-17.35
 Gugal,91.1,-18.25
 Gugal,91.45,-18
 Gugal,92.2,-17.4
@@ -797,6 +813,7 @@ Gugal,92.3,-18.15
 Guper,-121.2,-20.6
 Gusor,122.2,8.1
 Gusor,122.25,8.8
+Gusor,122.35,7.8
 Gusor,122.6,8.3
 Lamag,-34,2.8
 Largalon,45.75,10.55
@@ -848,8 +865,10 @@ Lunana,-96.55,9.55
 Lunana,-95.95,10.25
 Lunana,-95.65,8.75
 Mabue,105.95,13.4
+Mabue,106.1,12.9
 Mabue,106.35,13.2
 Mabue,106.65,13.35
+Maddobi,106.85,-7.15
 Maddobi,106.85,-6.25
 Maddobi,107,-5.8
 Maddobi,107.25,-6.1
@@ -917,6 +936,7 @@ Mestera,95.35,-21.55
 Mestera,95.8,-20.8
 Mestera,95.85,-21.25
 Mestera,96.3,-21.3
+Metor,-76.35,2.8
 Metor,-75.9,1.9
 Metor,-75.9,2.55
 Metor,-75.75,2.85
@@ -940,6 +960,7 @@ Molone,124.55,35.7
 Molsola,104.55,17.35
 Molsola,104.75,17.55
 Molsola,104.95,16.9
+Molsola,105.1,17.55
 Molsola,105.25,16.95
 Molver,9.55,-19.85
 Momela,178.5,-3
@@ -959,6 +980,7 @@ Neponte,-90.7,-25.5
 Nernodo,166.25,-17.75
 Nernodo,166.25,-17.15
 Nernodo,166.3,-18.5
+Nernodo,166.8,-16.6
 Nernodo,167.15,-18.6
 Nobas,161.55,1.05
 Nodoro,-175.45,-14.7
@@ -969,6 +991,7 @@ Nofauce,-147.75,-1.75
 Nofauce,-147.75,-1.1
 Nofauce,-147.4,-1.45
 Nogobo,-122.15,-10.7
+Nogras,-76.95,-16.15
 Nogras,-76.6,-16.05
 Nogras,-76.3,-15.9
 Nogras,-76.05,-16.35
@@ -1047,6 +1070,7 @@ Perase,-161.7,-22.65
 Persazo,-74.85,5.45
 Persazo,-74.3,6.1
 Persazo,-74.2,5.8
+Piangra,-174.45,-0.9
 Piangra,-173.9,-0.8
 Piangra,-173.6,0.15
 Piangra,-173.55,-0.7
@@ -1094,9 +1118,11 @@ Pigras,-88.4,-11.85
 Pigras,-88.35,-12.4
 Pigras,-88,-12.2
 Pioppoma,174.55,-12.8
+Pioppoma,175.7,-11.8
 Piquet,149.75,8.95
 Piquet,150.2,9.85
 Piquet,150.95,10.1
+Pocass,-82.7,-20.8
 Pocass,-82.3,-21.4
 Pocass,-82.05,-21.3
 Pocass,-82.05,-20.3
@@ -1125,6 +1151,7 @@ Posasso,-124.65,7.65
 Posava,-168.05,8.85
 Posava,-167.7,8.5
 Posava,-167.6,8.7
+Poteod,-34.65,2.7
 Potere,26.3,2.4
 Potere,26.45,0.9
 Potere,27.05,1.9
@@ -1190,6 +1217,7 @@ Quebar,114.8,18.45
 Quebar,115.1,17.75
 Quebar,115.15,19.1
 Quires,-156.2,-18.15
+Quires,-155.8,-19.9
 Quires,-155.7,-19.3
 Quires,-155.45,-18.65
 Quires,-155.4,-17.55
@@ -1252,6 +1280,7 @@ Salibas,-76.9,-0.9
 Salibas,-76.35,0.05
 Salibas,-76.3,-1.2
 Salibas,-76.05,-0.85
+Salibas,-75.7,-0.3
 Sanmolo,-164.55,12.25
 Sanmolo,-164.35,13.1
 Sanmolo,-164.25,13.4
@@ -1361,6 +1390,7 @@ Tabui,-134.1,-7
 Tardopi,49.35,32.5
 Tardopi,49.45,32.8
 Tardopi,49.65,32.2
+Tergrassa,-92.55,13.8
 Tergrassa,-92.45,13.05
 Tergrassa,-92.45,13.4
 Tergrassa,-92.15,13.55
@@ -1393,6 +1423,7 @@ Tocori,-77.95,-6.9
 Tolazan,-84.85,3.65
 Tolazan,-84.65,3
 Tolazan,-84.4,3.4
+Tondalo,-83.9,-11.6
 Tondalo,-83.6,-11.9
 Tondalo,-83.4,-11.7
 Tondalo,-82.9,-12
@@ -1444,6 +1475,7 @@ Vaggave,119.4,-6.7
 Vaggave,120,-7.3
 Vaggave,120.3,-6.4
 Valbien,117.65,-12.8
+Valbien,118,-13.2
 Valbien,118.05,-12.45
 Valbien,118.25,-13.1
 Valbien,118.35,-12.2

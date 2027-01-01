@@ -7,7 +7,7 @@ import { customsYear, firstCustoms } from '../customs/customs.mjs';
 import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
 import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
-import { CITIES, copied, firstDay } from '../shared/lists.mjs';
+import { CITIES, copied, firstDay, RULE } from '../shared/lists.mjs';
 import { kings, saves } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
@@ -91,7 +91,7 @@ const FORGETS = 0.98, FORGOTTEN = 0.01;
 // Of the people who became bandits, half are dead or work again after about ten years.
 const STAY_BANDITS = 0.966;
 // A land that buys grain has just a little more than it eats in a normal year.
-const ENOUGH = 1.01;
+const ENOUGH = RULE.grainForEachEaten;
 
 const cloneState = (value, seen = new WeakMap()) => {
   if (value === null || typeof value !== 'object') return value;

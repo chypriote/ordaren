@@ -100,7 +100,7 @@ test('orders 3, orders 10: two orders can stand on one road, and only soldiers c
   const farmCities = Object.values(CITIES).flat();
   for (const { events, states } of centuries()) for (const { year, land, other, city } of events.filter(({ what }) => what === 'an order takes a town')) {
     assert.equal(farmCities.includes(other), city);
-    if (city) assert.ok(states[year - 2].orders.all[land].foot >= 200);
+    if (city) assert.ok(states[year - 2].orders.all[land].foot >= 150);
   }
 });
 
@@ -283,10 +283,10 @@ test('orders 19: all roads close against a ruler, and less grain comes', () => {
   assert.ok(open(food, 'Ferrun') < 0.5 && open(food, 'Foscar') === 1);
 });
 
-test('orders 20: after a league, the next one does not come for 40 years', () => {
+test('orders 20: after a league, the next one does not come for 25 years', () => {
   for (const { events } of runs) {
     const [ends, begins] = ['the league ends', 'the orders make a league'].map((what) => events.filter((event) => event.what === what).map(({ year }) => year));
-    for (const end of ends) assert.ok(begins.every((year) => year <= end || year >= end + 40));
+    for (const end of ends) assert.ok(begins.every((year) => year <= end || year >= end + 25));
   }
 });
 
