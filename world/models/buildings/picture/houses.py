@@ -31,7 +31,23 @@ def grass(colors=('#8f7f63', '#a39070', '#7f7860', '#b9a582', '#948468'), high=3
         x, y = rnd.randrange(W), rnd.randrange(h); n = rnd.randint(7, 20); a = rnd.uniform(-.35, .35); c = C[rnd.choice((0, 1, 3, 4) if k[y, x, 0] > .5 else (0, 2, 2, 4))]*rnd.uniform(.78, 1.16)
         for i in range(n): im[(y-i) % h, int(x+a*i) % W] = c*(1.12-.34*i/n)
     return np.clip(im*(1+.05*noise(h, W, 9, 12))[..., None], 0, 1), True
-MAKE['turf'] = grass; MAKE['log'] = lambda: wood('#6b5643', '#86725a'); MAKE['logpale'] = lambda: wood('#b28f62', '#a37f54'); MAKE['hide'] = lambda: clay('#a5825c', 1.6); MAKE['field'] = lambda: rock('#8b8478')
+def sods(colors=('#917d60', '#a5906e', '#827559', '#baa37e', '#8a7150', '#776c54'), row=1.0, rows=4):
+    'pieces of cut grass in rows. The blades of a piece hang over the row below it, and each piece dried in its own way'
+    C = [hexc(c) for c in colors]; C = [c*.6+sum(C)/len(C)*.4 for c in C]; n = round(row*DEN); h = n*rows; im = np.zeros((h, W, 3))
+    for r in range(rows):
+        x = 0; base = np.zeros((n, W, 3))
+        while x < W:
+            w = min(rnd.randint(round(.45*DEN), round(.95*DEN)), W-x); w = W-x if W-x-w < .4*DEN else w; c = rnd.choice(C)*rnd.uniform(.9, 1.07); q = C[rnd.randrange(len(C))]; base[:, x:x+w] = c*.66
+            for _ in range(w*n//13):
+                i, j = rnd.randint(x-9, x+w+8), rnd.randint(4, n+6); l = rnd.randint(9, 24); a = rnd.uniform(-.3, .3)+(i-x-w/2)/w*.5; k = (c if rnd.random() < .72 else q)*rnd.uniform(.74, 1.24)*(1.06-.2*j/n)
+                for t in range(l):
+                    if 0 <= j-t < n: base[j-t, int(i+a*t) % W] = k*(.82+.36*t/l)
+            for j in range(n):          # the dark line between two pieces
+                i = int(x+2.5*math.sin(j*.13+x)+rnd.uniform(-1, 1)); base[j, [i % W, (i+1) % W]] *= .74
+            x += w
+        y = np.arange(n)[:, None, None]/n; base *= 1-.42*np.clip((y-.8)/.2, 0, 1); base[:5] *= 1.14; im[r*n:(r+1)*n] = base
+    return np.clip(im*(1+.05*noise(h, W, 9, 12))[..., None], 0, 1), True
+MAKE['sods'] = sods; MAKE['turf'] = grass; MAKE['log'] = lambda: wood('#6b5643', '#86725a'); MAKE['logpale'] = lambda: wood('#b28f62', '#a37f54'); MAKE['hide'] = lambda: clay('#a5825c', 1.6); MAKE['field'] = lambda: rock('#8b8478')
 MAKE['soil'] = lambda: even('#5f5144', 1.2, .05); MAKE['linen'] = lambda: even('#e6dcc2', .6, .018); MAKE['pool'] = lambda: plain('#5d7c80', .05, 1)
 MAKE['king'] = lambda: stones('king', ('#c9b89c', '#bbaa8f', '#d3c2a5', '#c2b297', '#ad9d84'), 4, .62, (.9, 1.2, 1.5, 1.9), .76, 1.1, .25, .05, worn=.4)     # the halls of the kingdom
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
@@ -1109,20 +1125,31 @@ def smoke_hole(c, M, cover=0, s=.95, h=.5):        # a hole in the roof above a 
     P = lambda x, y, z: c+M @ V((x, y, z)); face('dark', [P(-s/2, -s/2, h-.12), P(s/2, -s/2, h-.12), P(s/2, s/2, h-.12), P(-s/2, s/2, h-.12)], (1, 1, 1))
     for i in range(3): z = h-.1-.2*i; [(pole(P(-s/2-.2, a*s/2, z), P(s/2+.2, a*s/2, z), .11, 'log'), pole(P(a*s/2, -s/2-.2, z-.1), P(a*s/2, s/2+.2, z-.1), .11, 'log')) for a in (-1, 1)]
     if cover: [beam(P(a*s*.4, b*s*.4, h-.1), P(a*s*.4, b*s*.4, h+.42+.14*b), .1, .1) for a in (-1, 1) for b in (-1, 1)]; [beam(P(-s*.75, y, h+.47+.3*y), P(s*.75, y, h+.47+.3*y), .33, .07, 'woodlight') for y in (-.6, -.3, 0, .3, .6)]
-def turfed(x0, y0, x1, y1, h, rise, ry=1, ends='gg', over=.65, eave=.75, color=TURF, holes=(), cross=.45, th=.36, cell=2.1, cover=0, hipk=.36, bare='', trim='woodlight'):
+def sod_roof(a, b, c, d, th, color, cell=1.5):      # rows of grass pieces. The lower edge of a row lies on the row below it
+    a, b, c, d = map(V, (a, b, c, d)); n = (b-a).cross(d-a).normalized(); L = ((a+b)/2-(c+d)/2).length; down = ((a+b)/2-(c+d)/2).normalized(); ny = max(1, round(L/(.92 if cell < 2 else 1.1))); u = (b-a).normalized(); slope(a, b, c, d, th*.6, 'sods', color, cells=(1, 1), lump=0, hem=0, under=(.42, .34, .26))
+    at_ = lambda s, k: a.lerp(b, s).lerp(d.lerp(c, s), k)
+    for j in range(ny):
+        k0, k1 = j/ny, min(1, (j+1.2)/ny); wide = (at_(1, k0)-at_(0, k0)).length; nx = max(1, round(wide/cell)); m = 2*nx; X = [(i+(rnd.uniform(-.3, .3) if 0 < i < m else 0))/m for i in range(m+1)]; w0, w1 = rnd.uniform(0, 6), rnd.uniform(.5, .9); lo = [at_(x, k0)+down*(rnd.uniform(-.1, .17)+(.1*math.sin(w0+x*wide*w1) if j else 0)) for x in X]; hi = [at_(x, k1) for x in X[::2]]
+        A = [p+n*(th+rnd.uniform(-.02, .13)) for p in lo]; B = [p+n*(th*.66) for p in hi]; Z = [p+n*(th*.5 if j else 0) for p in lo]; k = dict(along=u, o=lo[0], u0=rnd.uniform(0, 15), v0=rnd.randrange(4)+.12)
+        for i in range(nx):
+            t = mix(color); q = 2*i
+            for f in ((A[q], A[q+1], B[i]), (A[q+1], B[i+1], B[i]), (A[q+1], A[q+2], B[i+1])): face('sods', f, tuple(c*rnd.uniform(.93, 1.05) for c in t), **k)
+            for e in (q, q+1): face('sods', [Z[e], Z[e+1], A[e+1], A[e]], tuple(c*.8 for c in t), **k)
+        for i, g in ((0, 1), (m, -1)): q = [Z[i], A[i], B[i//2]]; face('sods', q if g > 0 else q[::-1], tuple(q*.8 for q in mix(color)), along=u.cross(n), o=Z[i])
+def turfed(x0, y0, x1, y1, h, rise, ry=1, ends='gg', over=.65, eave=.75, color=TURF, holes=(), cross=.45, th=.34, cell=1.6, cover=0, hipk=.36, bare='', trim='woodlight'):
     """a roof of grass on bark. ry: 1 when the ridge goes from front to back. ends, left or front first: g a wall of logs up to the ridge, h a third side of roof, b inside another part
     holes: places of the smoke holes along the ridge. cross: how far the boards of the edge go up past the ridge. bare: the sides, a or b, that go on into the ground, so no log lies at their edge"""
-    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); run = d/2+eave; lo = -eave*m; up = th*math.hypot(1, m); k = dict(th=th, mat='turf', color=color, cell=cell, lump=.1, hem=.1, under=(.42, .34, .26)); ov = over if isinstance(over, tuple) else (over, over)
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); run = d/2+eave; lo = -eave*m; up = th*math.hypot(1, m); k = dict(th=th, color=color, cell=cell); ov = over if isinstance(over, tuple) else (over, over)
     lw = [w/2+{'h': eave, 'g': o, 'b': 0}[e] for e, o in zip(ends, ov)]; tp = [w/2-d*hipk if e == 'h' else q for e, q in zip(ends, lw)]
-    slope(P(-lw[0], -run, lo), P(lw[1], -run, lo), P(tp[1], 0, rise), P(-tp[0], 0, rise), **k)
-    slope(P(lw[1], run, lo), P(-lw[0], run, lo), P(-tp[0], 0, rise), P(tp[1], 0, rise), **k)
-    ridge(P(-tp[0], 0, rise), P(tp[1], 0, rise), 1, m, th, 'turf', color, size=.5, step=1.9, high=.2)
+    sod_roof(P(-lw[0], -run, lo), P(lw[1], -run, lo), P(tp[1], 0, rise), P(-tp[0], 0, rise), **k)
+    sod_roof(P(lw[1], run, lo), P(-lw[0], run, lo), P(-tp[0], 0, rise), P(tp[1], 0, rise), **k)
+    ridge(P(-tp[0], 0, rise), P(tp[1], 0, rise), 1, m, th, 'sods', color, size=.5, step=1.9, high=.2)
     for q, s in (('a', -1), ('b', 1)):      # a log holds the grass at the lower edge
         if q not in bare: n = max(1, round((lw[0]+lw[1])/5)); xs = [-lw[0]-.1+(lw[0]+lw[1]+.2)*i/n for i in range(n+1)]; [pole(P(a, s*(run+.04), lo+up*.75), P(b, s*(run+.04), lo+up*.75), .13, 'log') for a, b in zip(xs, xs[1:])]
     for e, s, l, t in zip(ends, (-1, 1), lw, tp):
         if e == 'h':
-            slope(P(s*l, -s*run, lo), P(s*l, s*run, lo), P(s*t, 0, rise), P(s*t, 0, rise), **k); 'h' not in bare and pole(P(s*(l+.04), -run-.1, lo+up*.7), P(s*(l+.04), run+.1, lo+up*.7), .13, 'log')
-            for g in (-1, 1): beam(P(s*l, g*run, lo+up*.86), P(s*t, 0, rise+up*.9), .62, .22, 'turf', t=mix(color))
+            sod_roof(P(s*l, -s*run, lo), P(s*l, s*run, lo), P(s*t, 0, rise), P(s*t, 0, rise), **k); 'h' not in bare and pole(P(s*(l+.04), -run-.1, lo+up*.7), P(s*(l+.04), run+.1, lo+up*.7), .13, 'log')
+            for g in (-1, 1): beam(P(s*l, g*run, lo+up*.86), P(s*t, 0, rise+up*.9), .62, .22, 'sods', t=mix(color))
         if e == 'g':
             for g in (-1, 1): a = P(s*(l+.03), g*(run+.08), lo-.08*m+up*.55); b = P(s*(l+.03)+(.05*g), 0, rise+up*.62); beam(a, b+(b-a).normalized()*cross*rnd.uniform(.85, 1.15), .09, .4, trim)
             [pole(P(s*(l-.12), y, rise-abs(y)*m-.1), P(s*(w/2-.5), y, rise-abs(y)*m-.1), .15, 'log') for y in (0, -d*.25, d*.25, -d/2+.1, d/2-.1)]
@@ -1147,8 +1174,7 @@ def finish_logs(S, rise=0, ends='', skip=''): [w.build(rise if k in ends else 0)
 def clan_square(v):                     # all sleep around one fire. Four posts around the fire carry the roof
     X = (4.5, 4.4, 4.5, 3.5)[v]; H = (2.3, 2.1, 2.4, 2.3)[v]
     if v == 0:
-        S = log_house(-X, -X, X, X, H); F = S['F']; F.door(4.2); F.window(7.1); S['R'].window(4.5); S['L'].window(3.0, shut='c'); S['B'].window(5.0); finish_logs(S); hip(0, 0, 2*X, 2*X, H-.1, 3.5, .85, th=.4, steps=4, cut=.7, mat='turf', color=TURF); smoke_hole(V((0, 0, H+3.55)), Matrix.Identity(3), 0, 1.15, .55); wood_pile(5.5, -1.2, 6, 4, 1.2, PI/2); block(3.4, -6.0)
-        [pole((a*(X+.75), b*(X+.75), H+.05), (a*(X-.3), b*(X-.3), H+.42), .13, 'log') for a in (-1, 1) for b in (-1, 1)]
+        S = log_house(-X, -X, X, X, H); F = S['F']; F.door(4.2); F.window(7.1); S['R'].window(4.5); S['L'].window(3.0, shut='c'); S['B'].window(5.0); finish_logs(S); turfed(-X, -X, X, X, H, 3.3, 0, 'hh', hipk=.44, holes=(X,)); wood_pile(5.5, -1.2, 6, 4, 1.2, PI/2); block(3.4, -6.0)
     if v == 1:                          # a new house: pale logs, and the ridge goes from side to side
         S = log_house(-X, -X, X, X, H, 'logpale'); F = S['F']; F.door(2.4, hide=True); F.window(5.2); F.window(7.2, shut='l'); S['R'].window(3.0); S['R'].window(6.0, shut='c'); S['B'].window(4.4); S['L'].window(4.4, 7); finish_logs(S, 3.0, 'RL'); turfed(-X, -X, X, X, H, 3.0, 0, color=NEWTURF, holes=(4.4,), cover=1, cross=.5); poles(-1.0, -6.6, 4.4, 6); block(3.2, -6.2)
     if v == 2:                          # the wind comes from the back, so the roof goes low there
@@ -1172,13 +1198,13 @@ def clan_normal(v):                     # three fires, so three holes in the roo
 def clan_grew(v):                       # strangers who stay one winter belong to the clan. The new part goes across the end, and its logs are pale
     X, H, up = 3.5, 2.3, 2.9; n, N, K = (15, 13.5, 16, 15)[v], (2.7, 2.35, 2.9, 2.6)[v], (3.1, 2.6, 2.9, 3.0)[v]; a = n/2; sh = (0, 1.6, -2.2, 0)[v]; back = v == 1
     y0, y1 = (-12.5, 6.0) if not back else (-7.6, 9); q0, q1 = (y0, y0+7) if not back else (y1-.0, y1+6.6); lo, hi = (q1, q1+(13, 0, 12, 12)[v]) if not back else (y0, y1)
-    S = log_house(-X, lo, X, hi, H); T = log_house(sh-a, q0, sh+a, q1, N, 'logpale'); R_, L = S['R'], S['L']; f = T['F']; W_ = hi-lo; gn = dict(color=(DRYTURF, TURF, TURF, DRYTURF)[v]); nw = dict(color=NEWTURF)
-    if v == 0: f.door(4.4); f.door(10.6, hide=True); [f.window(x) for x in (2.0, 7.5, 13.0)]; T['R'].window(3.5); T['L'].window(3.5); T['B'].window(2); T['B'].window(13); [R_.window(x) for x in (3, 8.4)]; [L.window(x) for x in (3, 9)]; L.door(6.4, 1.0); S['B'].window(3.5); skins(6.6, -3.0, 2, .1); wood_pile(-4.7, 2.0, 7, 4, 1.1, PI/2)
-    if v == 1: F = S['F']; F.door(3.5); F.window(1.5); [R_.window(x, shut=q) for x, q in ((3, ''), (8, 'l'), (11.4, ''))]; R_.door(14.0, 1.1, hide=True); [L.window(x) for x in (4, 12)]; [f.window(x) for x in (1.3, 11.6)]; T['B'].door(6.7); [T['B'].window(x) for x in (2.6, 10.6)]; T['R'].window(3.3); T['L'].window(3.3, shut='r'); poles(6.8, 5.6, 4.0, 6); block(5.4, 3.6)
-    if v == 2: f.door(8.0, 1.3, 7); [f.window(x, 3, shut=q) for x, q in ((2.4, ''), (5.2, 'r'), (11.0, 'l'), (13.8, ''))]; T['R'].door(3.5, 1.0); T['L'].window(3.5, 3, .8); [T['B'].window(x) for x in (2.2, 14.6)]; [R_.window(x) for x in (4, 9)]; [L.window(x) for x in (3, 8)]; S['B'].door(3.5, 1.0); wood_pile(5.2, 1.0, 6, 3, 1.1, PI/2); log_bench(-5.6, q0-1.0, 2.4)
+    S = log_house(-X, lo, X, hi, H); T = log_house(sh-a, q0, sh+a, q1, N, 'logpale'); R_, L = S['R'], S['L']; f = T['F']; W_ = hi-lo; gn = dict(color=(DRYTURF, TURF, TURF, DRYTURF)[v], cell=3.1); nw = dict(color=NEWTURF, cell=3.1)
+    if v == 0: f.door(4.4); f.door(10.6, hide=True); [f.window(x) for x in (2.0, 7.5, 13.0)]; T['R'].window(3.5); T['L'].window(3.5); T['B'].window(2); [R_.window(x) for x in (3, 8.4)]; [L.window(x) for x in (3, 9)]; L.door(6.4, 1.0); S['B'].window(3.5); skins(6.6, -3.0, 2, .1)
+    if v == 1: F = S['F']; F.door(3.5); F.window(1.5); [R_.window(x, shut=q) for x, q in ((3, ''), (8, 'l'), (11.4, ''))]; R_.door(14.0, 1.1, hide=True); [L.window(x) for x in (4, 12)]; [f.window(x) for x in (1.3, 11.6)]; T['B'].door(6.7); [T['B'].window(x) for x in (2.6, 10.6)]; T['R'].window(3.3); T['L'].window(3.3, shut='r')
+    if v == 2: f.door(8.0, 1.3, 7); [f.window(x, 3, shut=q) for x, q in ((2.4, ''), (5.2, 'r'), (11.0, 'l'), (13.8, ''))]; T['R'].door(3.5, 1.0); T['L'].window(3.5, 3, .8); [T['B'].window(x) for x in (2.2, 14.6)]; [R_.window(x) for x in (4, 9)]; [L.window(x) for x in (3, 8)]; S['B'].door(3.5, 1.0); log_bench(-5.6, q0-1.0, 2.4)
     if v == 3: f.door(7.5); [f.window(x) for x in (3.0, 11.6)]; T['L'].window(3.5); T['R'].window(3.5); T['B'].window(13); [R_.window(x) for x in (3.4, 9)]; L.door(5.0, 1.0); L.window(9); S['B'].window(3.5, 7); poles(4.4, q0-2.0, 5, 6, .1); wood_pile(-5.6, q0-1.6, 6, 3, 1.3, .1, 'logpale', .17); block(1.2, q0-2.4)
     finish_logs(S, up, 'B' if not back else 'F', 'F' if not back else 'B'); finish_logs(T, K, 'RL')
-    turfed(-X, lo-(3.4 if not back else 0), X, hi+(3.3 if back else 0), H, up, 1, 'bg' if not back else 'gb', holes=(7.4, 13.2) if not back else (4, 12.6), cross=.5, **gn); e = dict(cross=.6, holes=(n*.25, n*.75), cover=v in (0, 3))
+    turfed(-X, lo-(3.4 if not back else 0), X, hi+(3.3 if back else 0), H, up, 1, 'bg' if not back else 'gb', holes=(7.4, 13.2) if not back else (4, 12.6), cross=.5, **gn); e = dict(cross=.6, holes=(n*.25, n*.75), cover=v == 3)
     if v < 3: turfed(sh-a, q0, sh+a, q1, N, K, 0, **e, **nw)
     else:                               # the roof of the new part is not ready: bark and thin poles, and no grass yet on one half
         turfed(-a, q0, 1.0, q1, N, K, 0, 'gb', cross=.6, holes=(3.7,), cover=1, **nw); c = (q0+q1)/2; d = (q1-q0)/2; m = K/d
@@ -1200,21 +1226,21 @@ def clan_slope(v):                      # the cold side lies in the hill. The gr
     if v == 2:                          # the door is on the warm side, and the hill covers the other one
         R_.door(6.0, 1.2); [R_.window(x, shut=q) for x, q in ((2.4, ''), (9.2, 'l'), (11.6, ''), (14.6, ''))]; F.window(3.5, 3, .8); F.window(3.5, 8, .5); B.door(3.0, 1.0, hide=True); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=(3.6, 8.6, 13.5), color=c, cover=1, cross=.3, bare='b'); side(-1, y0+2.4, y1-.4, 5.2); log_bench(4.7, .9, 2.0, PI/2); block(5.6, -4.4); wood_pile(-2.0, y0-1.0, 5, 4, 1.0)
     if v == 3:                          # the hill is on the right, and it holds a small store
-        F.door(2.4); F.window(4.9, shut='r'); [L.window(x) for x in (3, 7.8, 12.4)]; L.door(10.2, 1.0); B.window(3.6); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=(4.2, 11), color=c, bare='a'); side(1, y0+3.4, y1-.4, 5.0); D = Logs((X+.3, y0+1.5), (1, 0, 0), 2.5, 1.95, out=(0, .25)); D.door(1.25, .95, 5); D.build(); Logs((X+2.8, y0+1.5), (0, 1, 0), 2.1, 1.95, off=LOG/2).build(); slope((X+.0, y0+1.0, 1.95), (X+3.2, y0+1.0, 1.95), (X+3.2, y0+4.0, 2.2), (X+.0, y0+4.0, 2.2), .32, 'turf', c, cell=1.3, lump=.07, hem=.08); wood_pile(-4.7, -4.6, 6, 3, 1.1, PI/2)
+        F.door(2.4); F.window(4.9, shut='r'); [L.window(x) for x in (3, 7.8, 12.4)]; L.door(10.2, 1.0); B.window(3.6); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=(4.2, 11), color=c, bare='a'); side(1, y0+3.4, y1-.4, 5.0); D = Logs((X+.3, y0+1.5), (1, 0, 0), 2.5, 1.95, out=(0, .25)); D.door(1.25, .95, 5); D.build(); Logs((X+2.8, y0+1.5), (0, 1, 0), 2.1, 1.95, off=LOG/2).build(); sod_roof((X+.0, y0+1.0, 1.95), (X+3.2, y0+1.0, 1.95), (X+3.2, y0+4.0, 2.2), (X+.0, y0+4.0, 2.2), .32, c); wood_pile(-4.7, -4.6, 6, 3, 1.1, PI/2)
 def clan_work(v):                       # the side wing has no walls. Below it, people split wood and hang skins, also in rain and snow
     X, L_, H, up = 3.5, (18, 17, 18.5, 17.5)[v], 2.3, (2.9, 2.7, 3.0, 2.8)[v]; y0, y1 = -L_/2, L_/2; S = log_house(-X, y0, X, y1, H); F, R_, B, L = [S[k] for k in 'FRBL']; c = (TURF, DRYTURF, TURF, NEWTURF)[v]; hs = (L_*.2, L_*.5, L_*.8)
     post = lambda x, y, h, r=.17: pole((x, y, 0), (x+rnd.uniform(-.05, .05), y, h), r, 'log'); lie = lambda a, b, r=.15: pole(a, b, r, 'log')
     if v == 0:                          # a roof with a ridge, across the side
-        F.door(3.5); F.window(5.9); R_.door(11.4, 1.0); [R_.window(x) for x in (2.4, 15.5)]; [L.window(x, shut=q) for x, q in ((3, ''), (9, 'r'), (15, ''))]; B.window(3.5, 7); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c); a, b, e = -2.2, 3.8, X+7.4; turfed(X-1.9, a, e, b, 2.35, 2.35, 0, 'bg', color=c, cross=.4); [post(x, y, 2.4) for x in (X+3.6, e-.2) for y in (a+.1, b-.1)]; [lie((X+.1, y, 2.36), (e+.3, y, 2.36)) for y in (a+.1, b-.1)]; lie((e-.2, a-.3, 2.5), (e-.2, b+.3, 2.5)); post(e-.2, (a+b)/2, 4.5, .15)
+        F.door(3.5); F.window(5.9); R_.door(11.4, 1.0); [R_.window(x) for x in (2.4, 15.5)]; [L.window(x, shut=q) for x, q in ((3, ''), (9, 'r'), (15, ''))]; B.window(3.5, 7); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c, cell=2.1); a, b, e = -2.2, 3.8, X+7.4; turfed(X-1.9, a, e, b, 2.35, 2.35, 0, 'bg', color=c, cell=2.1, cross=.4); [post(x, y, 2.4) for x in (X+3.6, e-.2) for y in (a+.1, b-.1)]; [lie((X+.1, y, 2.36), (e+.3, y, 2.36)) for y in (a+.1, b-.1)]; lie((e-.2, a-.3, 2.5), (e-.2, b+.3, 2.5)); post(e-.2, (a+b)/2, 4.5, .15)
         P = at((X, a+.1, 0), (1, 0, 0))[0]; [skin(P, x, .7, 1.0, 1.5) for x in (1.3, 2.7)]; wood_pile(X+6.0, 2.6, 6, 5, 1.2, PI/2); block(X+4.6, -.3); wood_pile(X+1.3, 3.0, 5, 4, 1.1)
     if v == 1:                          # the roof leans on the long side
-        F.door(2.4); F.window(4.9, shut='l'); L.door(9.0, 1.1, hide=True); [L.window(x) for x in (2.4, 14.8)]; [R_.window(x) for x in (3, 8, 13.4)]; R_.door(10.6, 1.0); B.window(3.5); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c, cover=1, cross=.6); a, b, d = -4.2, 4.4, 4.6; x = -X-d; slope((x-.5, b+.3, 1.75), (x-.5, a-.3, 1.75), (-X+.6, a-.3, 2.66), (-X+.6, b+.3, 2.66), .32, 'turf', c, cell=1.7, lump=.08, hem=.1); [post(x, y, 1.85) for y in (a, (a+b)/2, b)]; lie((x, a-.5, 1.82), (x, b+.5, 1.82)); [lie((x-.55, y, 1.72), (-X+.1, y, 2.36), .12) for y in (a, a+2.15, (a+b)/2, b-2.15, b)]
+        F.door(2.4); F.window(4.9, shut='l'); L.door(9.0, 1.1, hide=True); [L.window(x) for x in (2.4, 14.8)]; [R_.window(x) for x in (3, 8, 13.4)]; R_.door(10.6, 1.0); B.window(3.5); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c, cell=2.1, cover=1, cross=.6); a, b, d = -4.2, 4.4, 4.6; x = -X-d; sod_roof((x-.5, b+.3, 1.75), (x-.5, a-.3, 1.75), (-X+.6, a-.3, 2.66), (-X+.6, b+.3, 2.66), .32, c); [post(x, y, 1.85) for y in (a, (a+b)/2, b)]; lie((x, a-.5, 1.82), (x, b+.5, 1.82)); [lie((x-.55, y, 1.72), (-X+.1, y, 2.36), .12) for y in (a, a+2.15, (a+b)/2, b-2.15, b)]
         P = at((x, b, 0), (0, -1, 0))[0]; [skin(P, k, .35, 1.0, 1.35) for k in (1.1, 2.5)]; wood_pile(-X-1.0, 2.2, 8, 4, 1.1, PI/2); block(-X-2.4, -1.6); wood_pile(-X-3.0, -3.3, 6, 3, 1.1)
     if v == 2:                          # the work roof continues the front, and people walk through it to the door
-        F.door(3.5, 1.2); F.window(1.3); [R_.window(x, shut=q) for x, q in ((7.2, ''), (11.4, ''), (16, 'l'))]; R_.door(3.6, 1.1); [L.window(x) for x in (3, 9, 15.4)]; B.door(3.0, 1.0); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c, cross=.7); a, b, e = y0+1.2, y0+7.6, X+8.0; turfed(X-1.9, a, e, b, 2.5, 2.2, 0, 'bh', color=c, hipk=.4); [post(x, y, 2.55) for x in (X+2.7, X+5.3, e-.15) for y in (a+.1, b-.1)]; [lie((X+.1, y, 2.5), (e+.3, y, 2.5)) for y in (a+.1, b-.1)]; lie((e-.15, a-.3, 2.52), (e-.15, b+.3, 2.52)); [lie((x, a, 2.66), (x, b, 2.66), .13) for x in (X+2.7, X+5.3)]
+        F.door(3.5, 1.2); F.window(1.3); [R_.window(x, shut=q) for x, q in ((7.2, ''), (11.4, ''), (16, 'l'))]; R_.door(3.6, 1.1); [L.window(x) for x in (3, 9, 15.4)]; B.door(3.0, 1.0); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=c, cell=2.1, cross=.7); a, b, e = y0+1.2, y0+7.6, X+8.0; turfed(X-1.9, a, e, b, 2.5, 2.2, 0, 'bh', color=c, cell=2.1, hipk=.4); [post(x, y, 2.55) for x in (X+2.7, X+5.3, e-.15) for y in (a+.1, b-.1)]; [lie((X+.1, y, 2.5), (e+.3, y, 2.5)) for y in (a+.1, b-.1)]; lie((e-.15, a-.3, 2.52), (e-.15, b+.3, 2.52)); [lie((x, a, 2.66), (x, b, 2.66), .13) for x in (X+2.7, X+5.3)]
         P = at((e-.15, a, 0), (0, 1, 0))[0]; [skin(P, k, .8, 1.1, 1.55) for k in (1.6, 3.2, 4.9)]; wood_pile(X+3.9, b-.9, 7, 5, 1.1); block(X+3.6, a+2.0); log_bench(X+6.2, a+1.2, 1.8)
     if v == 3:                          # the logs of the new roof are pale. The clan needed it when it began to sell skins
-        F.door(4.6); F.window(2.0, 3, .8); L.door(13.0, 1.0); [L.window(x) for x in (4, 9)]; [R_.window(x, shut=q) for x, q in ((3.0, 'r'), (6.4, ''), (11.5, ''))]; B.window(3.5); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=DRYTURF); a, b, e = .8, 6.8, -X-7.6; turfed(e, a, -X+1.8, b, 2.3, 2.3, 0, 'gb', color=c, cross=.5); [pole((x, y, 0), (x, y, 2.4), .17, 'logpale') for x in (-X-3.7, e+.2) for y in (a+.1, b-.1)]; [pole((e-.3, y, 2.34), (-X, y, 2.34), .16, 'logpale') for y in (a+.1, b-.1)]; pole((e+.2, a-.3, 2.5), (e+.2, b+.3, 2.5), .16, 'logpale'); [beam((e+.2, y+g*1.1, 2.45), (e+.2, (a+b)/2, 4.35), .14, .14, 'woodlight') for y, g in ((a, 1), (b, -1))]
+        F.door(4.6); F.window(2.0, 3, .8); L.door(13.0, 1.0); [L.window(x) for x in (4, 9)]; [R_.window(x, shut=q) for x, q in ((3.0, 'r'), (6.4, ''), (11.5, ''))]; B.window(3.5); finish_logs(S, up, 'FB'); turfed(-X, y0, X, y1, H, up, holes=hs, color=DRYTURF, cell=2.1); a, b, e = .8, 6.8, -X-7.6; turfed(e, a, -X+1.8, b, 2.3, 2.3, 0, 'gb', color=c, cell=2.1, cross=.5); [pole((x, y, 0), (x, y, 2.4), .17, 'logpale') for x in (-X-3.7, e+.2) for y in (a+.1, b-.1)]; [pole((e-.3, y, 2.34), (-X, y, 2.34), .16, 'logpale') for y in (a+.1, b-.1)]; pole((e+.2, a-.3, 2.5), (e+.2, b+.3, 2.5), .16, 'logpale'); [beam((e+.2, y+g*1.1, 2.45), (e+.2, (a+b)/2, 4.35), .14, .14, 'woodlight') for y, g in ((a, 1), (b, -1))]
         P = at((e+.2, b, 0), (0, -1, 0))[0]; [skin(P, k, .75, 1.05, 1.5) for k in (1.4, 4.4)]; P = at((e, a+.1, 0), (1, 0, 0))[0]; [skin(P, k, .75, 1.05, 1.5) for k in (1.5, 2.8, 5.4)]; block(e+4.6, 3.4); wood_pile(-X-1.4, 5.6, 6, 4, 1.1)
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
@@ -1245,7 +1271,7 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'varagne-cities': (['earth', 'thatch', 'brown', 'king', 'cutwarm', 'leavesfield', 'rubble', 'bark', 'leaf', 'linen', 'pool', 'clay', 'rope', 'door', 'sack', *BASIC], [('narrow', city_narrow, (1,)), ('normal', city_normal, (3,)), ('weavers', city_weavers, ()), ('old-hall', city_hall, ()), ('office', city_office, (1,))]),
     'neresol-villages': (['lava', 'thatch', 'brown', 'soil', 'black', 'end', 'bark', 'leaf', 'clay', 'earth', 'sack', *BASIC], [('square', lava_square, (2,)), ('normal', lava_normal, ()), ('corner', lava_corner, ()), ('took-in', lava_two, ()), ('no-roof', lava_empty, ())]),
     'neresol-cities': (['lava', 'plaster', 'tile', 'ridge', 'glass', 'leavesfire', 'soil', 'black', 'door', 'linen', 'rubble', 'bark', 'clay', 'rope', 'lit', 'end', 'sack', *BASIC], [('narrow', tile_narrow, ()), ('normal', tile_normal, ()), ('rented-floors', tile_high, ()), ('furnace', tile_furnace, ()), ('noble', tile_noble, (1,))]),
-    'medrenne': (['log', 'logpale', 'turf', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', *BASIC], [('square', clan_square, ()), ('normal', clan_normal, ()), ('grew', clan_grew, ()), ('slope', clan_slope, ()), ('work-roof', clan_work, ())])}
+    'medrenne': (['log', 'logpale', 'turf', 'sods', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', *BASIC], [('square', clan_square, ()), ('normal', clan_normal, ()), ('grew', clan_grew, ()), ('slope', clan_slope, ()), ('work-roof', clan_work, ())])}
 LIGHT = ('neresol-cities', 'medrenne')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
