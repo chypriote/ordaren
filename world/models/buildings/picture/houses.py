@@ -945,17 +945,17 @@ def stand_up(S, skip='', hi=(.5, .95)): [(S[k].build(), hi and lava_foot(S[k], h
 def pane(S, x, z, w=.8, h=1.05, shut='lr', bars=True):  # a window of glass
     S.window(x, z, w, h, fill='glass', shut=shut, **PW); P = S.P
     if bars and 'c' not in shut: beam(P(x, z, -.22), P(x, z+h, -.22), .06, .06, ends=False); beam(P(x-w/2, z+h*.55, -.22), P(x+w/2, z+h*.55, -.22), .06, .06, ends=False)
-def caps(a, b, n=None):                 # the round tiles on a ridge
+def caps(a, b, gap=1.1):                 # the round tiles on a ridge
     a, b = V(a), V(b); l = (b-a).length
     if l < .2: return
-    n = n or max(1, round(l/1.1)); [beam(a.lerp(b, i/n)-V((0, 0, .05)), a.lerp(b, (i+1)/n)-V((0, 0, .05)), .3, .28, 'ridge', t=tone(.78, 1)) for i in range(n)]
-def tiled(x0, y0, x1, y1, h, ry=0, ends='hh', m=.44, over=.5, mat='plaster', th=.17, side=.3, raft=1.1, cell=1.5):
+    n = max(1, round(l/gap)); [beam(a.lerp(b, i/n)-V((0, 0, .05)), a.lerp(b, (i+1)/n)-V((0, 0, .05)), .3, .28, 'ridge', t=tone(.78, 1)) for i in range(n)]
+def tiled(x0, y0, x1, y1, h, ry=0, ends='hh', m=.44, over=.5, mat='plaster', th=.17, side=.3, raft=1.1, gap=1.1, cell=1.5):
     """a roof of tiles. ry: 1 when the ridge goes from front to back. ends, left or front first: h a fourth side of roof, g a triangle of wall, b inside another part"""
     w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); rise = m*d/2; run = d/2+over; lo = -over*m; k = dict(th=th, mat='tile', color=TILE, lump=.03, hem=.02, cell=cell, under=(.5, .42, .36))
     low = [w/2+{'h': over, 'g': side, 'b': 0}[e] for e in ends]; top = [max(0, w/2-d/2) if e == 'h' else q for e, q in zip(ends, low)]; up = V((0, 0, th*math.hypot(1, m)))
-    slope(P(-low[0], -run, lo), P(low[1], -run, lo), P(top[1], 0, rise), P(-top[0], 0, rise), **k); slope(P(low[1], run, lo), P(-low[0], run, lo), P(-top[0], 0, rise), P(top[1], 0, rise), **k); caps(P(-top[0], 0, rise)+up, P(top[1], 0, rise)+up)
+    slope(P(-low[0], -run, lo), P(low[1], -run, lo), P(top[1], 0, rise), P(-top[0], 0, rise), **k); slope(P(low[1], run, lo), P(-low[0], run, lo), P(-top[0], 0, rise), P(top[1], 0, rise), **k); caps(P(-top[0], 0, rise)+up, P(top[1], 0, rise)+up, gap)
     for e, s, l, t in zip(ends, (-1, 1), low, top):
-        if e == 'h': slope(P(s*l, -s*run, lo), P(s*l, s*run, lo), P(s*t, 0, rise), P(s*t, 0, rise), **k); [caps(P(s*l, g*run, lo)+up, P(s*t, 0, rise)+up) for g in (-1, 1)]
+        if e == 'h': slope(P(s*l, -s*run, lo), P(s*l, s*run, lo), P(s*t, 0, rise), P(s*t, 0, rise), **k); [caps(P(s*l, g*run, lo)+up, P(s*t, 0, rise)+up, gap) for g in (-1, 1)]
         if e == 'g': gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, mat)
     if raft:                            # the ends of the poles below the roof
         for s in (-1, 1): n = max(2, round((w-.4)/raft)); [beam(P(-w/2+.2+(w-.4)*i/n, s*(d/2-.1), .1*m-.08), P(-w/2+.2+(w-.4)*i/n, s*(run-.08), lo+.08*m-.08), .11, .13, 'wood') for i in range(n+1)]
@@ -1049,7 +1049,7 @@ def tile_noble(v):                      # three wings around a court. Hungry peo
         n = 2; B['F'] = Side((-xi, yb, F), (1, 0, 0), 2*xi, (back-1)*F, 'plaster', lump=.045, cells=2.1); [pane(B['F'], x, F*i+1.0, .8, 1.15, 'lr', bars=False) for i in range(back-1) for x in (1.4, 2*xi-1.4)]; workshop(-xi, xi, yb, F, 2, .98, 1.9); I = Side((-xi+.3, yb+1.55, 0), (1, 0, 0), 2*xi-.6, F-.05, 'plaster'); I.door(3.4, 1.2, 2.2, **{**PD, 'step': None}); I.build()
     else: B['F'].door(xi, 1.4, 2.35, **PD)
     [B[k].build() for k in 'FB'+'L'*(back > a)+'R'*(back > b)]; v != 3 and lava_foot(B['F'], (.5, .95)); lava_foot(B['B'], (.5, .95)); [leafrow(B['F'].P, 0, 2*xi, F*i-.1-(F if v == 3 else 0), e=.12, h=.46, mat='leavesfire', edge='wood') for i in range(1, back)]
-    e = dict(over=.55, cell=4.5, raft=2.4); tiled(-X, -Y, -xi, Y, a*F, 1, 'hh', **e); tiled(xi, -Y, X, Y, b*F, 1, 'hh' if v != 2 else 'gg', **e); k = ('b' if back <= a else 'h')+('b' if back <= b else 'h'); q = [-xi, xi]; q[0] -= w/2 if back == a else 0; q[1] += w/2 if back == b else 0; tiled(q[0], yb, q[1], Y, back*F, 0, k, over=.5, cell=4.5, raft=2.4)
+    e = dict(over=.55, cell=4.5, raft=2.4, gap=1.9); tiled(-X, -Y, -xi, Y, a*F, 1, 'hh', **e); tiled(xi, -Y, X, Y, b*F, 1, 'hh' if v != 2 else 'gg', **e); k = ('b' if back <= a else 'h')+('b' if back <= b else 'h'); q = [-xi, xi]; q[0] -= w/2 if back == a else 0; q[1] += w/2 if back == b else 0; tiled(q[0], yb, q[1], Y, back*F, 0, k, over=.5, cell=4.5, raft=2.4, gap=1.9)
     ground(-xi, -Y+.3, xi, yb+(.2 if v == 3 else 0), mat='soil'); smoke_stack(-X+1.2, 3.6, a*F+.3, a*F+2.3); smoke_stack(X-1.2, 2.4, b*F+.3, b*F+2.3)
     y = -Y+.9; h = 3.3; P, M, n_ = at((0, y-.55, 0), (1, 0, 0)); wd = 2.5
     if v == 2:                          # a room above the gate
@@ -1058,6 +1058,23 @@ def tile_noble(v):                      # three wings around a court. Hungry peo
         for s_ in (-1, 1): x = s_*(xi+wd/2)/2; T = body(x-(xi-wd/2)/2, y-.6, x+(xi-wd/2)/2, y+.6, h, 'lava', lump=.06, cells=1.5, proud=3, edge=.08); stand_up(T, '', None)
         boards(P, M, -wd/4, .06, wd/2-.04, 2.65, -.25, 'wood', 4, t=.16, strips=(.14, .5, .86), strip='iron'); boards(P, M, wd/4, .06, wd/2-.04, 2.65, -.25, 'wood', 4, t=.16, strips=(.14, .5, .86), strip='iron'); box('black', P(0, 2.72, -.55), (wd+.7, 1.34, .6), M); tiled(-xi, y-.6, xi, y+.6, h, 0, 'bb', .5, .2, 'lava', raft=False)
     draw_well(.7, -1.6, .85, .4) if v in (0, 3) else (jar(-1.9, -.4), jar(-1.4, -.2, 0, .8), bench(1.6, -2.0, 1.5, PI/2))
+def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
+    from mathutils.bvhtree import BVHTree
+    P, F = [], []; out = {}
+    for f in K: i = len(P); P += f[0]; F += [(i, i+k, i+k+1) for k in range(1, len(f[0])-1)]
+    T = BVHTree.FromPolygons(P, F); D = [V((math.cos(i*2.39996)*math.sqrt(1-z*z), math.sin(i*2.39996)*math.sqrt(1-z*z), z)) for i in range(n) for z in [(i+.5)/n*2-1]]
+    def open_(p, d):                    # a line that goes down must end at the eyes of a person who stands outside
+        if d.z > -.02: return T.ray_cast(p, d)[0] is None
+        l = (p.z-.9)/-d.z
+        if l <= .05 or T.ray_cast(p, d, l)[0] is not None: return False
+        e = p+d*l; k = (round(e.x*4), round(e.y*4))
+        if k not in out: out[k] = any(T.ray_cast(V((k[0]/4, k[1]/4, .9)), a)[0] is None for a in D if 0 < a.z < .3)
+        return out[k]
+    def seen(q):
+        q = [V(a) for a in q]
+        nn = sum(((q[k]-q[0]).cross(q[k+1]-q[0]) for k in range(1, len(q)-1)), V((0, 0, 0))).normalized(); c = sum(q, V((0, 0, 0)))/len(q); m = [c, *[c.lerp(a, .95) for a in q], *[c.lerp(a, .5) for a in q], *[c.lerp((a+b)/2, .95) for a, b in zip(q, q[1:]+q[:1])]]
+        return any(d.dot(nn) > .02 and open_(a+nn*.004, d) for a in m for d in D)
+    K[:] = [f for f in K if seen(f[0])]
 # ---------- the files
 LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'leaves', 'door', 'bark', 'leaf', 'rubble', *BASIC], [('square', dry_raw, (1,)), ('normal', dry_normal, ()), ('barn', dry_barn, (1, 3)), ('workshop', dry_workshop, (3,)), ('rich', dry_rich, (3,))]),
     'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))]),
@@ -1066,11 +1083,12 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'varagne-cities': (['earth', 'thatch', 'brown', 'king', 'cutwarm', 'leavesfield', 'rubble', 'bark', 'leaf', 'linen', 'pool', 'clay', 'rope', 'door', 'sack', *BASIC], [('narrow', city_narrow, (1,)), ('normal', city_normal, (3,)), ('weavers', city_weavers, ()), ('old-hall', city_hall, ()), ('office', city_office, (1,))]),
     'neresol-villages': (['lava', 'thatch', 'brown', 'soil', 'black', 'end', 'bark', 'leaf', 'clay', 'earth', 'sack', *BASIC], [('square', lava_square, (2,)), ('normal', lava_normal, ()), ('corner', lava_corner, ()), ('took-in', lava_two, ()), ('no-roof', lava_empty, ())]),
     'neresol-cities': (['lava', 'plaster', 'tile', 'ridge', 'glass', 'leavesfire', 'soil', 'black', 'door', 'linen', 'rubble', 'bark', 'clay', 'rope', 'lit', 'end', 'sack', *BASIC], [('narrow', tile_narrow, ()), ('normal', tile_normal, ()), ('rented-floors', tile_high, ()), ('furnace', tile_furnace, ()), ('noble', tile_noble, (1,))])}
+LIGHT = ('neresol-cities',)             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
         paints, plans = LANDS[land]; img = start(land, paints); NOW[0] = None
         for plan, make, mirrored in plans:
             for v in range(4):
-                name = plan+'-'+'abcd'[v]; rnd.seed(land+name); part(name); make(v); v in mirrored and mirror(name); print(name, sum(len(f[0])-2 for f in PARTS[name]), 'triangles')
+                name = plan+'-'+'abcd'[v]; rnd.seed(land+name); part(name); make(v); land in LIGHT and drop_hidden(PARTS[name]); v in mirrored and mirror(name); print(name, sum(len(f[0])-2 for f in PARTS[name]), 'triangles')
         PARTS.pop('', None); os.makedirs(sys.argv[1], exist_ok=True); save(os.path.abspath(os.path.join(sys.argv[1], land+'.glb')), img)
