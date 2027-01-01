@@ -249,6 +249,8 @@ KEYWORDS = [('spring', 'water'), ('harbour', 'shore'), ('port', 'shore'), ('forg
 # metal: the best ground gives this many points to a town, and it counts half at so many km
 METAL, CARRY = 1.5, 45
 STEEP_ROCK = 250        # m of height between neighbour cells of height.png where the rock shows all its ore. Flat ground hides it
+# mines that the world already has: Ferrun at the edge of its crater, and Caldrun up both banks of the Brunn. The shape of the ground does not show their ore
+KNOWN_ORE = [(-18.35, -13.05), (-18.2, -12.2), (-18.35, -12.4), (20.7, 4.35), (20.4, 3.5), (21.95, 3.7), (17.45, 4.25), (17.8, 4.55), (18.1, 4.6), (19.4, 4.9)]
 SOFT = .6               # soft metal is worth this much of hard metal
 # new scoring parameters for Land.look
 ACCESS_RADIUS = 50      # km radius for terrain accessibility measurement
@@ -861,6 +863,7 @@ class Land:
                                   near(['lava', 'volcanoes', 'lava tableland'], 80), .7 * near(['rift highland'], 80)])
         high, low = (f(g.h, 3, mode='wrap').ravel()[band].astype(float) for f in (ndimage.maximum_filter, ndimage.minimum_filter))
         ore = np.minimum(1, (high - low) / STEEP_ROCK) * np.maximum(hard, SOFT * np.minimum(1.3, soft))
+        ore[cKDTree(u[band]).query(xyz(KNOWN_ORE))[1]] = 1
         ok = (ore > .12) & ~np.isin(g.land.ravel()[band], WATER + DANGER + [LAND['ice'], LAND['mud flats']])
         self.ore, self.ore_value = cKDTree(u[band][ok]), ore[ok]
 

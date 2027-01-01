@@ -13,5 +13,5 @@ aliases: ["Coaverto"]
 
 Town. The first words were “conto aperto”, meaning “open debt” (proposal).
 
-Boats bring fishers and farmers together at this lake shore, where they can exchange food and goods (proposal).
+Farmers and miners meet on this river bank, where they can exchange food and metal (proposal).
 Some workers who could not return after the kingdom fell found a living in that trade (proposal).

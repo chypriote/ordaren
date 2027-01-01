@@ -13,5 +13,5 @@ aliases: ["Faulti"]
 
 Town. The first words were “fango ultimo”, meaning “last silt” (proposal).
 
-Silt makes this lake edge soft (proposal).
+A river brings silt into the lake here, and makes its edge soft (proposal).
 People could fish from shore, but they had to build on firmer ground above the mud (proposal).
