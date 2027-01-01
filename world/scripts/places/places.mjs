@@ -30,6 +30,8 @@ export function walks({ lands }, events, half) {
     if (one.what === 'hunger' && one.to) found.push({ from: one.land, at: one.to, size: one.leave - one.bandits, why: 'no gate' });
     if (one.what === 'a town walks away') found.push({ from: one.other, at: one.land, size: one.went - one.dead, why: 'a town walks' });
     if (one.what === 'strangers stay one winter' && one.end === 'leave') found.push({ from: one.other, at: one.other, size: one.many, why: 'sent away' });
+    // Rule: moves 5.
+    if (one.what === 'people move') found.push({ from: one.land, at: one.other, size: one.people, why: 'a better life' });
     if (one.what === 'somebody is blamed' && one.leave) found.push({ from: one.land, at: one.other, size: one.many, why: 'driven out' });
   }
   // Younger children get no land where there are more people than before.
@@ -37,7 +39,9 @@ export function walks({ lands }, events, half) {
   return found.filter((walk) => PLACE[walk.from] && PLACE[walk.at]);
 }
 
-const FOUND = { 'no gate': 0.006, 'a town walks': 0.03, 'sent away': 0.015, 'driven out': 0.015, 'no land': 0.0012 };
+const FOUND = { 'no gate': 0.006, 'a town walks': 0.03, 'sent away': 0.015, 'driven out': 0.015, 'no land': 0.0012, 'a better life': 0.002 };
+// Only many who move at one time start a new town.
+const MANY_MOVE = 400;
 const LARGE = 500, FEWEST = 150, MOST_OF_A_TOWN = 0.2;
 const REACH = 1500, NEAR = 400, CLEARED = 10, FOR_A_VILLAGE = 500, ROOM = 600;
 // Who hates a new town, and how much. A lord who is very near hates it much more.
@@ -64,7 +68,7 @@ export function found(food, walk, luck, tell) {
   const courage = Math.round(own.near(2, 10));
   // A closed gate sends people on.
   const gate = walk.why === 'no gate' ? (11 - (there.welcome ?? 5)) / 6 : 1;
-  if (!own.happens(FOUND[walk.why] * more(walk.size, LARGE, 2) * (courage / 5) ** 2 * gate)) return;
+  if (!own.happens(FOUND[walk.why] * more(walk.size, LARGE, 2) * (courage / 5) ** 2 * gate * (walk.why === 'a better life' ? more(walk.size, MANY_MOVE, 8) : 1))) return;
   const free = choices(food.places, walk.at);
   if (!free.length) return;
   const { spot: { ruin, ...spot }, km } = own.pick(free, ({ want }) => want);

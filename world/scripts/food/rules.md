@@ -8,7 +8,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 4. A rich city buys more stones** than a poor one. A town that gets richer buys a little more of them than before.
 - **food 5. A town feeds itself first.** With a full store, a town sells what is over. With a low store it sells only a small part of a good harvest, and a hungry town closes its gate for grain that leaves. Grain can still come in.
 - **food 6. Neresol has enough grain,** but the walk to the other lands is long, and the people who pull the carts eat a part of the grain. Its carts leave when the nearer towns have less to sell, and when bread is dear enough to pay for the way.
-- **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need enough hands and no war for it. A clever ruler works more of these fields and builds more room for the grain.
+- **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need hands for it: the fewer people a town has than on the first day, the fewer of these fields it works, and in a war none. A clever ruler works more of these fields and builds more room for the grain.
 - **food 8. Neighbors help, or not.** A hungry town asks other towns for grain. It asks more often when they are near, when their stores are full and when there is no quarrel. A loyal ruler sends more, and an ambitious one keeps the grain. People remember both.
 - **food 9. An old enemy attacks a hungry town,** because its fighters have little hope and its stores are empty. The larger the quarrel, the more often this happens.
 - **food 10. Hungry people rise** against a ruler whom they do not love. The ruler opens the stores, beats them, or falls.
@@ -16,7 +16,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 12. Hungry people leave.** They go to a near and large land that has food, or to [Nocant](../../../wiki/places/tranelle/sarn-valley-and-west/nocant.md), where the knights take everybody. Some become bandits. The longer the way is, the more often they stay, and then more of them die.
 - **food 13. Hungry people work more land,** and fish farther out. So a hunger does not last for ever.
 - **food 14. Nobody appears or disappears without a cause.** All who die, leave or are born are counted.
-- **food 15. Who can sell grain grows more of it when the price is good.** Each town that sells looks at its buyers. It works more fields when bread there becomes dearer than in a year of full stores. An ambitious ruler works more of them. In Varagne, a town that must sell at a low price works fewer. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. When a land has too few hands, a war or hunger, the people leave these fields first.
+- **food 15. Who can sell grain grows more of it when the price is good.** Each town that sells looks at its buyers. It works more fields when bread there becomes dearer than in a year of full stores. An ambitious ruler works more of them. In Varagne, a town that must sell at a low price works fewer. Neresol has the longer walk, so it waits for a higher price. New fields need ditches and years of work, so they come slowly. A land with fewer hands adds fewer of these fields, and the people leave them first in a war or a hunger.
 
 ## The price of bread
 
