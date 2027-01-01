@@ -11,6 +11,7 @@ import { captainLeads } from '../people/deeds.mjs';
 import { found } from '../companies/companies.mjs';
 import { coinsOf, crevicesOf, moves } from '../trade/chest.mjs';
 import { metalCart } from '../trade/market.mjs';
+import { warLoan } from '../trade/debts.mjs';
 
 const places = Object.fromEntries(firstDay('places').map((row) => [row.place, row]));
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
@@ -94,6 +95,8 @@ export function payYear(food, luck, tell) {
       // A loyal ruler pays against hunger first, and an ambitious one pays the fighters first.
       if (ruler.loyalty >= ruler.ambition && land.hungry) budget -= land.owed ?? 0;
       const pay = payOf(land), have = land.soldiers ?? 0;
+      // An ambitious ruler borrows to pay more farmers as soldiers.
+      if (custom) budget += warLoan(food, land, farmers(land) * pay - Math.max(0, budget), own.at('loan', land.name));
       const can = custom ? Math.floor(Math.min(farmers(land), Math.max(0, budget) / pay)) : 0;
       land.spent = 0;
       land.used = share(ruler) * coinsOf(land) - Math.max(0, budget);

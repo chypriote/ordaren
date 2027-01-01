@@ -16,13 +16,21 @@ A good is a thing that people use up or wear out, that not every place can make,
 [Goods](../../base/first-day/goods.csv)
 
 - **Each good moves like grain.** Traders with carts go to near and cheap sellers first. When many towns want a good, it gets dearer.
-- **The carts bring coins back.** A town that sells much gets rich and buys more. A town that buys more than it sells gets poor, and then it buys only bread.
+- **The carts bring coins back.** A town that sells much gets rich and buys more. A town that buys more than it sells gets poor, and then it buys only bread. A town without coins gets [no grain](#debts).
 - **A market city on a busy road** keeps a part of the price of all that passes, and its ruler sets this part. An ambitious ruler raises it, most of all where no other road goes around the city. A clever ruler takes only so much that the carts still come. When a market is too dear, the carts take a longer way, or people buy somewhere else. When the road closes, the city loses this part.
 - **Spices** are for rich tables. All other goods are for every house.
 - **A dear price stops people less for what every house needs.** For salt, wood, charcoal and dried fish, people pay more before they go without.
 - **The towns on the water** pay for their grain with dried fish.
 
 A prisoner or a slave is not a good. Who sells one only gets the price.
+
+## Debts
+
+- **No coins, no grain.** The carts go on to another town. The town borrows coins, or its ruler takes grain from a neighbor with a full store.
+- **Everybody borrows and lends:** towns, orders and the crevices. A near friend with coins to spare lends most often. A protected town asks only its protector. A loan has no interest.
+- **An ambitious ruler borrows more,** also for soldiers, and gets more for a war against a town that the lender hates.
+- **A paid debt makes friends.** A debt that is not paid goes up in steps: the lender takes a part of what the town sells, then asks to protect the town, then wants war.
+- **A new ruler can refuse the debt** of the town. The lender then wants war at once. A debt ends only when it is paid, or when the lender takes the town.
 
 ## When a good is missing
 

@@ -26,7 +26,7 @@ export const metalCart = (land) => land.asks?.metal ?? KINDS.metal[0].usual;
 const LUXURY = 'spices';
 const SCORES = Object.fromEntries(firstDay('goods-of-places').map((row) => [row.place, row]));
 // A cart of grain at the gate of a farm city with a full store, in grams of Astrel. It is the 1 of food/price.mjs.
-const FARM_CART = 25;
+export const FARM_CART = 25;
 const KM_COSTS = WAY * FARM_CART / 1000;
 // The crevices buy and sell where most of their roads meet.
 const MARKET_OF_THE_CREVICES = 'Nocant';
@@ -44,7 +44,7 @@ const GRAINS = ['orzina', 'debru', 'cacino'];
 // A maker follows the buyers slowly with the price.
 const FOLLOWS = 0.3;
 // A town spends this part of its chest in half a year. What it earns in the same half year, it can spend too.
-const SPENDS = 0.8;
+export const SPENDS = 0.8;
 // Bandits rob this part of the price on each 1,000 km.
 const ROBBED = 0.002;
 // On the first day, each market city keeps this part of the price of all that passes. Each year, a ruler comes nearer to the own goal by this part.
@@ -255,7 +255,8 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
     other[i * many + column] += buys * market.stone * (1 + STONE_WAY);
   });
 
-  // A town pays for its bread first. With too few coins, it gets fewer other goods, but the carts of grain come anyway, and nobody pays for the rest.
+  // A town pays for its bread first. With too few coins, it gets fewer other goods. No cart of grain comes without coins (food/price.mjs), so
+  // only a small rest is not paid, when the price at the gate is higher than the town thought.
   const owes = [bread, other].map((list) => lands.map((_, i) => { let sum = 0; for (let j = 0; j < many; j++) sum += list[i * many + j]; return sum; }));
   let paid = [owes[0].map(() => 1), owes[1].map(() => 1)];
   const earned = () => { const got = new Float64Array(many); [bread, other].forEach((list, k) => { for (let i = 0; i < many; i++) { const part = paid[k][i]; if (part) for (let j = 0; j < many; j++) got[j] += part * list[i * many + j]; } }); return got; };
@@ -295,6 +296,7 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
       }
       if (lands[i].region !== seller.region) { abroad[j] += price; if (seller !== crevices) wares += rest; }
     }
+    seller.earned = round(income);
     if (!income) return;
     if (sells) gets(seller, sells, 'bread');
     gets(seller, income - sells, seller === crevices ? 'stones' : 'goods');
