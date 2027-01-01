@@ -1,7 +1,7 @@
 # The three great swords of the school of water: python3 water.py <out folder> <1, 2 or 3>
 from schoolkit import *
 i = int(sys.argv[2]); S = School({1: 412, 2: 412, 3: 424}[i])
-S.steel('water', i-1, half=11, cut=11, skip=2, high=.8, mark=lambda M: [(m['p'], 4.3 if m['w'] > 3 else 2.9) for m in M])
+S.steel('water', i-1, half=11, cut=11, rim=8, pull=14, mark=lambda M: [(m['p'], 5.5 if m['w'] > 3 else 3.8) for m in M if m['w'] > 2])
 def pipe(P, w, m, taper=0, k=0, n=6, seed=0, end=True, name='Stream', jit=.06, **q): return S.tube(name, 'silver', curve(P, m), lambda t: 0 if t == 1 and end else w*(1-taper*t), k=k, n=n, seed=seed, jit=jit, **q)
 def drop(x, y, z, r, tip, name='Drops'): return S.body(name, 'silver', [[(x, y-r, z)]]+[[(x+r*q*math.cos(a), y+h*r, z+r*q*math.sin(a)) for a in np.arange(8)*math.pi/4+.2] for q, h in ((.72, -.7), (1, 0), (.62, .8))]+[[(x, y+tip, z)]])
 W = [S.knot('Stream', 'silver', [(-y, -x, x, z) for y, x, z in ((54, 20, 20), (38, 37, 29), (10, 44, 35), (-16, 44, 35), (-40, 34, 28), (-56, 20, 20))], 2)]
@@ -39,6 +39,6 @@ else:          # a swept guard beside the hand, rings round the blade and a whir
     W += V
 W += S.heart('blue', 'silver', rim=42); S.union('Stream', 'silver', W)
 S.paint(sys.argv[1], f'water-{i}', {
-    'steel': dict(color=hexa('#8693a0'), line=.95, jit=.1, side=.34, tint=(1.0, 1.05, 1.12)), 'vein': dict(color=hexa('#52718a'), line=.55, side=.6),
+    'steel': dict(color=hexa('#8693a0'), line=.95, jit=.1, side=.34, tint=(1.0, 1.05, 1.12)), 'vein': dict(color=hexa('#3b6384'), line=.3, dark=.5, side=.5),
     'silver': dict(color=hexa('#9aa5a8'), line=.85, dark=.5, jit=.08, side=.25, grain=.08, fine=.35, creep=2.2, soft=3, patina=lambda p, n: 1.0, **{'patina color': hexa('#4f7f8c')}),
     'blue': dict(color=hexa('#2a6cb5'), line=.55, jit=.14), 'leather': dict(color=hexa('#1f3440'), line=.2, grain=.14, dir=(1, 0, .1)), 'cord': dict(color=hexa('#4d7486'), line=.4)})

@@ -1,24 +1,9 @@
 # The first great sword of the school of wood: python3 wood-1.py <out folder>. Measures are millimeters: x from the middle, y up from the middle of the stone.
 import sys, math
 import numpy as np
-from schoolkit import Sword, hexa, BLADES
-LOW = -392; S = Sword(None, 0, -LOW, 1000); Y = lambda y: -y
-B = BLADES['wood']['blades'][0]
-# ---------- blade: a leaf with its veins
-R_, L_, M_ = B['right'], B['left']+[B['right'][-1]], B['mid']; tip = R_[-1]
-side = lambda L, y: float(np.interp(y, [p[1] for p in L], [p[0] for p in L])); rows = [1120, 1060, 1000, 930, 860, 780, 700, 610, 520, 420, 320, 230, 140, 60, 15]
-half = lambda y: float(np.interp(y, (25, 500, 900, 1100, 1190), (11, 10, 8, 5, 1)))
-def edge(L): return [(tip[0], Y(tip[1]))]+[(side(L, y), Y(y)) for y in rows]
-def bevel(L): return [(side(L, y)+(side(M_, y)-side(L, y))*min(.5, 13/abs(side(M_, y)-side(L, y))+.06), Y(y), half(y)*.72) for y in rows[1:]]
-ridge = [(side(M_, y), Y(y), half(y)) for y in (1085, 930, 740, 560, 380, 200, 15)]
-BL = S.blade('steel', edge(L_), bevel(L_), ridge, bevel(R_), edge(R_))
-inside = lambda x, y: side(L_, y)+13 < x < side(R_, y)-13
-def along(P, w):
-    P = [np.array(p, float) for p in P]; Q = [a+(b-a)*k/3 for a, b in zip(P, P[1:]) for k in range(3)]+[P[-1]]; Q = Q[:next((i for i, q in enumerate(Q) if not inside(*q)), len(Q))]
-    return [(q[0], Y(q[1]), .4 if i == len(Q)-1 else w*(1-.6*i/len(Q))) for i, q in enumerate(Q)]
-for m in B['marks'][1:]:
-    if m['w'] > 2: L = along(m['p'], 3.6); len(L) > 2 and S.vein('vein', L, high=.8, on=BL)
-S.vein('vein', on=BL, pts=[(side(M_, y), Y(y), w) for y, w in ((1060, .4), (980, 2), (880, 2.6), (760, 3), (640, 3.3), (520, 3.6), (400, 3.8), (280, 4), (160, 4.2), (70, 4.2))], high=.9)
+from schoolkit import School, hexa
+LOW = -392; S = School(-LOW); Y = lambda y: -y
+S.steel('wood', 0, mark=lambda M: [(M[0]['p'], 6)]+[(m['p'], 4.4) for m in M[1:] if m['w'] > 2], blunt=True, rim=5)   # a leaf with its veins
 # ---------- hilt: old bronze in the shape of roots
 def arm(path, seed, name='Roots', k=1):
     'path: (x, y, half width, half depth, depth of the middle), the first point is the tip'
@@ -51,6 +36,6 @@ for i in range(6):
     W.append(S.rings('Knot', 'root', R))
 S.union('Knot', 'root', W)
 S.paint(sys.argv[1], 'wood-1', {
-    'steel': dict(color=hexa('#8b9196'), line=.9, jit=.1, side=.34, tint=(1.05, 1.07, 1.1)), 'vein': dict(color=hexa('#7f8a82'), line=.6, side=.6),
+    'steel': dict(color=hexa('#8b9196'), line=.9, jit=.1, side=.34, tint=(1.05, 1.07, 1.1)), 'vein': dict(color=hexa('#56695a'), line=.3, dark=.5, side=.5),
     'root': dict(color=hexa('#7b6440'), line=.65, grain=.2, dark=.45, jit=.06, fine=.3, creep=2.2, soft=3, patina=lambda p, n: .75 if p[2] > -40 and p[2] < 70 or p[2] > 320 else 1.3, **{'patina color': hexa('#4a7357')}),
     'green': dict(color=hexa('#1f9d52'), line=.55, jit=.14), 'leather': dict(color=hexa('#2e3424'), line=.2, grain=.14, dir=(1, 0, .1)), 'cord': dict(color=hexa('#59653a'), line=.4)})

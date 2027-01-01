@@ -2,11 +2,8 @@
 from schoolkit import *
 i = int(sys.argv[2]); low = {2: 366, 3: 422}[i]; S = School(low); W = []
 def signs(M):
-    L = [(M[0]['p'], 4.4)]
-    for m in M[1:]:
-        if m['w'] > 2: L.append((m['p'], 3.4))
-    return L
-S.steel('wood', i-1, mark=signs)
+    return [(M[0]['p'], 6)]+[(m['p'], 4.4) for m in M[1:] if m['w'] > 2]
+S.steel('wood', i-1, mark=signs, blunt=True, rim=5)
 def root(P, width, taper, k=0, seed=0, m=None, mat='root'): return S.tube('Roots', mat, curve(P, m or 2*len(P)-1), lambda t: 0 if t == 1 else max(1.6, width/2*(1-taper*t)), k=k, seed=seed)
 body = lambda r: S.knot('Roots', 'root', [(-y*r/43, -x*r/43, x*r/43, z*r/43) for y, x, z in ((58, 22, 18), (44, 36, 26), (14, 46, 34), (-18, 46, 34), (-44, 36, 28), (-60, 22, 20))], 2)
 if i == 2:   # roots in a braid round the stone
@@ -40,7 +37,7 @@ else:        # a crown of leaves
     S.knot('Bud', 'root', [(304, -21, 21, 18, .7, 0), (312, -28, 28, 26), (330, -29, 29, 27), (350, -20, 20, 18), (366, -10, 10, 9)], 4)
     for j in range(6): leaf(0, -322, -69, 106, 25, 2, 0, turn=j*math.pi/3)
 S.paint(sys.argv[1], f'wood-{i}', {
-    'steel': dict(color=hexa('#8b9196'), line=.9, jit=.1, side=.34, tint=(1.05, 1.07, 1.1)), 'vein': dict(color=hexa('#7f8a82'), line=.6, side=.6),
+    'steel': dict(color=hexa('#8b9196'), line=.9, jit=.1, side=.34, tint=(1.05, 1.07, 1.1)), 'vein': dict(color=hexa('#56695a'), line=.3, dark=.5, side=.5),
     'root': dict(color=hexa('#7b6440'), line=.65, grain=.2, dark=.45, jit=.06, fine=.3, creep=2.2, soft=3, patina=lambda p, n: 1.1, **{'patina color': hexa('#4a7357')}),
     'leaf': dict(color=hexa('#66713f'), line=.7, grain=.16, dir=(1, 0, .2), dark=.4, jit=.1, fine=.4, creep=1.6, soft=3, patina=lambda p, n: .9, **{'patina color': hexa('#7b6a3c')}), 'rib': dict(color=hexa('#8c8550'), line=.5),
     'green': dict(color=hexa('#1f9d52'), line=.55, jit=.14), 'leather': dict(color=hexa('#2e3424'), line=.2, grain=.14, dir=(1, 0, .1)), 'cord': dict(color=hexa('#59653a'), line=.4)})

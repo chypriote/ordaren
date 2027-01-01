@@ -8,8 +8,8 @@ def bolts(M):
         a, b = ((p[0]*(1 if i == 2 else .6), p[1]) for p in (m['p'][0], m['p'][-1])); t = next((l for l in L if key(l[0][-1]) == key(a) and m['w'] > l[1]*.4), None)
         if t: t[0].append(b)
         else: L.append(([a, b], m['w']))
-    return [(p, max(2.8, min(6.5, w*.8))) for p, w in L if len(p) > 3]
-S.steel('metal', i-1, half=11, cut=10 if i < 3 else 7, skip=1, high=.7, mark=bolts)
+    return [(p, max(3.2, min(6, w*.8))) for p, w in L if len(p) > 3]
+S.steel('metal', i-1, half=11, cut=10 if i < 3 else 7, rim=4, blunt=True, mark=bolts)
 gem = lambda r, d=36: S.slab('Gem', 'bright', [(0, r*1.35), (r*1.1, 0), (0, -r*1.35), (-r*1.1, 0)], d, 14)
 prism = lambda R: S.body('Pommel', 'bright', [[(r*math.cos(a), y, r*math.sin(a)) for a in np.arange(4)*math.pi/2] if r else [(0, y, 0)] for r, y in R])
 P = .5
@@ -35,6 +35,6 @@ else:          # a star of the storm
     V.append(S.knot('Pommel', 'bright', [(338, -17, 17, 15, .7, 0), (350, -19, 19, 17), (364, -12, 12, 12)], 0, 0)); S.union('Pommel', 'bright', V); g = -344
 W += S.heart('violet', 'bright', rim=44, outer=(1.3, 1.24), back=20); S.union('Guard', 'bright', W); S.grip(-46, g, 18.5)
 S.paint(sys.argv[1], f'metal-{i}', {
-    'steel': dict(color=hexa('#878b96'), line=.95, jit=.1, side=.36, tint=(1.03, 1.03, 1.1)), 'vein': dict(color=hexa('#5d566e'), line=.5, side=.6),
+    'steel': dict(color=hexa('#878b96'), line=.95, jit=.1, side=.36, tint=(1.03, 1.03, 1.1)), 'vein': dict(color=hexa('#50456e'), line=.3, dark=.5, side=.5),
     'bright': dict(color=hexa('#a3a6b0'), line=1, dark=.5, jit=.07, side=.32, fine=.4, creep=1.9, soft=3, patina=lambda p, n: 1.15, **{'patina color': hexa('#6a6680')}),
     'violet': dict(color=hexa('#6a3fb0'), line=.55, jit=.14), 'leather': dict(color=hexa('#2b2733'), line=.2, grain=.14, dir=(1, 0, .1)), 'cord': dict(color=hexa('#6c6880'), line=.4)})

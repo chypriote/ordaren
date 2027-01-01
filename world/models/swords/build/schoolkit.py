@@ -54,7 +54,7 @@ class School(Sword):
         for i in range(n):
             e, f = unit(P[i]-P[i-1]), unit(P[(i+1) % n]-P[i]); nn = np.array([-e[1]-f[1], e[0]+f[0]])*np.sign(area); nn = unit(nn)/max(.4, abs(unit(nn) @ np.array([-e[1], e[0]]))); I.append(P[i]+nn*cut)
         j = lambda: rng.uniform(-rough, rough); return s.body(name, mat, [[(*p, z+j()) for p in L] for L, z in ((I, -depth), (P, -depth+cut), (P, depth-cut), (I, depth))])
-    def steel(s, school, i, half=10, cut=13, mark=dict(), step=150, vein='vein', skip=2, high=.8, mid=None, gap=38, near_=14):
+    def steel(s, school, i, half=10, cut=13, mark=None, step=150, mid=None, gap=38, near_=14, deep=3.6, bend=1.5, rim=7, pull=0, blunt=False, short=15):
         'the blade of a school with its signs. half: half depth of the blade at the hilt'
         B = BLADES[school]['blades'][i]; tip = np.array(B['right'][-1][:2], float); low = B['mid'][0][1]-8
         M = mid or B['mid']; cx = lambda y: float(np.interp(y, [p[1] for p in M], [p[0] for p in M]))
@@ -79,24 +79,46 @@ class School(Sword):
                 e = min(k*near(Q, y+d, k) for d in (-near_, 0, near_) if low <= y+d < top); w = abs(k*e-cx(y)); out.append((cx(y)+k*max(w*.42, w-cut), -y, h(y)*.74))
             return out
         ridge = [(cx(end), -end, h(end))]+[(cx(y), -y, h(y)) for y in np.linspace(end-70, low, 8)]; f = lambda Q: [(p[0], -p[1]) for p in Q[::-1]]
-        s.BL = s.blade('steel', f(L), bevel(L, -1), ridge, bevel(R, 1), f(R)); s.edge = lambda y: (near(L, y, -1), near(R, y, 1)); ins = lambda q: low+12 < q[1] < end-8 and near(L, q[1], -1)+cut*.9 < q[0] < near(R, q[1], 1)-cut*.9
-        for P, w in mark(B['marks']) if callable(mark) else [(m['p'], m['w']) for m in B['marks']]:
-            if w < skip: continue
-            P = thin([p for p in (smooth(P, 4) if len(P) > 2 else P)], 1.2); D = []
-            for a, b in zip(P, P[1:]): c = max(1, int(np.hypot(*(b-a))/22)); D += [a+(b-a)*t/c for t in range(c)]
-            D.append(np.array(P[-1][:2], float)); run = []; n = len(D)
-            for j, q in enumerate(D+[None]):
-                if q is not None and ins(q): run.append((q[0], -q[1], w*(1-.55*j/n))); continue
-                if len(run) > 2: run[-1] = (*run[-1][:2], .5); s.sign(vein, run, high)
+        s.BL = s.blade('steel', f(L), bevel(L, -1), ridge, bevel(R, 1), f(R)); s.edge = lambda y: (near(L, y, -1), near(R, y, 1))
+        C = []
+        for P, w in mark(B['marks']):
+            P = smooth(P, 6) if len(P) > 2 else [np.array(p[:2], float) for p in P]; F = [a+(b-a)*t/c for a, b in zip(P, P[1:]) for c in [max(1, int(np.hypot(*(b-a))/3))] for t in range(c)]+[P[-1]]; run = []
+            for q in F+[None]:
+                if q is not None and low+14 < q[1] < end-12:
+                    x = min(max(q[0], near(L, q[1], -1)+rim), near(R, q[1], 1)-rim)   # a sign that only just passes the edge bends back
+                    if abs(x-q[0]) <= pull: run.append(np.array([x, q[1]])); continue
+                if len(run)*3 > short:
+                    K = thin(run, bend); z = sum(np.hypot(*(b-a)) for a, b in zip(K, K[1:])); D = []
+                    for a, b in zip(K, K[1:]): c = max(1, math.ceil(np.hypot(*(b-a))/min(45, z/2.5))); D += [a+(b-a)*t/c for t in range(c)]
+                    D.append(K[-1]); C.append([(p[0], -p[1], w*(1-.45*m/len(D))) for m, p in enumerate(D)])
                 run = []
-    def sign(s, mat, L, high=.8):
-        'a raised line on the blade, as wide in each direction'
+        s.engrave(C, deep, blunt)
+    def engrave(s, C, deep, blunt):
+        '''cuts the signs into both faces of the blade. C: lines of (x, row, half width). blunt: a line starts at its full width'''
+        o = s.BL; old = o.data.copy(); import bpy, bmesh; from mathutils.bvhtree import BVHTree
+        bm = bmesh.new(); bm.from_mesh(old); skin = BVHTree.FromBMesh(bm); bm.free(); missed = 0
+        def volume(me): b = bmesh.new(); b.from_mesh(me); v = b.calc_volume(signed=True)*all(e.is_manifold for e in b.edges); b.free(); return v   # 0 when the skin has a hole
         for sy in (1, -1):
-            R = []
-            for i, (x, r, w) in enumerate(L):
-                a, b = L[max(i-1, 0)], L[min(i+1, len(L)-1)]; d = unit(np.array([b[0]-a[0], b[1]-a[1]], float)); nx, ny = -d[1]*w, d[0]*w; z = [s.depth(s.BL, x+k*nx, r+k*ny, sy, 4) for k in (-1, 0, 1)]; m = max(abs(v) for v in z)
-                R.append([(x-nx, z[0]+sy*.8, r-ny), (x, -sy*(m+high+.25*w), r), (x+nx, z[2]+sy*.8, r+ny)])
-            s.rings('Sign', mat, R, flow=False)
+            for L in C:
+                R = []
+                for i, (x, r, w) in enumerate(L):
+                    a, b = L[max(i-1, 0)], L[min(i+1, len(L)-1)]; d = unit(np.array([b[0]-a[0], b[1]-a[1]], float)); z = [abs(s.depth(o, x-k*d[1]*w, r+k*d[0]*w, sy, 0)) for k in (-1, 0, 1)]; m = max(z); q = min(deep, .42*z[1]); w *= min(1, z[1]/4.5)
+                    if i == len(L)-1 or i == 0 and not blunt: R.append([(x, -sy*(z[1]+1.2), r)]); continue
+                    k = w*(m+1.2-z[1]+q)/q; R.append([(x+d[1]*k, -sy*(m+1.2), r-d[0]*k), (x, -sy*(z[1]-q), r), (x-d[1]*k, -sy*(m+1.2), r+d[0]*k)])
+                c = s.rings('Cut', 'vein', R, flow=False); s.parts.pop(); before = o.data.copy(); v0 = volume(before); vc = volume(c.data); done = False
+                for solver, move in (('EXACT', 0), ('MANIFOLD', 0), ('EXACT', 7e-5), ('FLOAT', 0), ('EXACT', -11e-5)):
+                    c.location = (move, 0, move*.7)
+                    M = o.modifiers.new('c', 'BOOLEAN'); M.operation = 'DIFFERENCE'; M.solver = solver; M.object = c; bpy.context.view_layer.objects.active = o; bpy.context.view_layer.update()
+                    try: bpy.ops.object.modifier_apply(modifier='c')
+                    except RuntimeError: o.modifiers.clear(); continue
+                    if v0-vc*1.02 < volume(o.data) < v0-vc*.05: done = True; break
+                    o.data = before.copy()
+                missed += not done; bpy.data.objects.remove(c)
+        print('signs', 2*len(C), 'missed', missed); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0002); bmesh.ops.triangulate(bm, faces=bm.faces)
+        cut = {f for f in bm.faces if skin.find_nearest(f.calc_center_median())[3] > .00025}; V = {True: [], False: []}
+        for f in bm.faces: V[f in cut].append([tuple(v.co) for v in f.verts])
+        bm.free(); s.parts = [p for p in s.parts if p[2] is not o]; bpy.data.objects.remove(o)
+        for k, T in V.items(): me = bpy.data.meshes.new('Blade'); me.from_pydata([p for t in T for p in t], [], [(3*i, 3*i+1, 3*i+2) for i in range(len(T))]); q = bpy.data.objects.new('Blade', me); bpy.context.scene.collection.objects.link(q); s.parts.append(['Blade', 'vein' if k else 'steel', q])
     def grip(s, top, end, w, mat='leather', cord='cord', pitch=18, d=.86):
         'a grip from y=top down to y=end, a little thicker in the middle, with a cord'
         s.turned('Grip', mat, 0, [(-y, w*k, w*d*k) for y, k in zip(np.linspace(top, end, 7), (1, 1.05, 1.1, 1.12, 1.1, 1.05, 1))]); s.straps('Cord', cord, 0, -top+6, -end-6, w*1.03, w*1.03*d, pitch, 4, thick=2.6, up=-1)

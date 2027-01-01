@@ -1,7 +1,7 @@
 # The three great swords of the school of earth: python3 earth.py <out folder> <1, 2 or 3>
 from schoolkit import *
 i = int(sys.argv[2]); S = School({1: 450, 2: 450, 3: 440}[i]); H = BLADES['earth']['hilts'][i-1]['ops']
-S.steel('earth', i-1, half=13, gap=15, near_=4, cut=17, skip=1.5, high=.6, mark=lambda M: [(m['p'], 3.4 if m['w'] > 3 else 2.2) for m in M])
+S.steel('earth', i-1, half=13, gap=15, near_=4, cut=17, deep=4.5, rim=19, short=60, mark=lambda M: [(m['p'], 6.5 if m['w'] > 3 else 4.2) for m in M])
 def carve(part, P, w=2.6, mat='carve'):
     'a dark line on a flat face, front and back'
     P = [np.array(p[:2], float) for p in P]; D = []
@@ -30,7 +30,7 @@ else:          # carved stone
     for L in C[:4]: carve(R, [(x*1.0, y) for x, y, *_ in L], 2.8)
     S.grip(-52, -332, 22); B = S.slab('Pommel', 'rock', P[2], 40, 11, .8, 3); carve(B, C[4], 2.8)
 S.paint(sys.argv[1], f'earth-{i}', {
-    'steel': dict(color=hexa('#8c8e8f'), line=.9, jit=.12, side=.34, tint=(1.06, 1.05, 1.03)), 'vein': dict(color=hexa('#6d6455'), line=.5, side=.6),
+    'steel': dict(color=hexa('#8c8e8f'), line=.9, jit=.12, side=.34, tint=(1.06, 1.05, 1.03)), 'vein': dict(color=hexa('#5c5140'), line=.3, dark=.5, side=.5),
     'rock': dict(color=hexa('#877a63'), line=.7, dark=.5, jit=.12, fine=.8, creep=1.8, soft=3, patina=lambda p, n: 1.0, **{'patina color': hexa('#5e5340')}),
     'dark': dict(color=hexa('#5b4f40'), line=.7, dark=.5, jit=.12), 'carve': dict(color=hexa('#3b3023'), line=0, jit=.02),
     'amber': dict(color=hexa('#c8881f'), line=.55, jit=.14), 'leather': dict(color=hexa('#45301f'), line=.2, grain=.14, dir=(1, 0, .1)), 'cord': dict(color=hexa('#7d5c3a'), line=.4)})
