@@ -1,10 +1,12 @@
-good,column_in_goods_of_places,comes_from
-Orzina,orzina,"Fields away from the Mere and the lava"
-Debru,debru,"Fields on old lava, where it is hot"
-Cacino,cacino,"Fields in the wet air of the Mere"
-Colored stone,colored_stones,The crevices
-Salt,salt,"The salt basin, the Dry Sea and Mirova"
-Linen and oil,linen_and_oil,"Olessa on the fields, best in dry air"
-Metal,metal,The rims of the old crater around the Mere
-Wood,wood,"The great forest and the burnt woodland"
-Dried fish,dried_fish,"The Mere, Mirova and the lakes"
+good,column_in_goods_of_places,comes_from,kg_for_a_person_in_a_year,cart_in_grams_of_astrel
+Orzina,orzina,"Fields away from the Mere and the lava",4,30
+Debru,debru,"Fields on old lava, where it is hot",4,30
+Cacino,cacino,"Fields in the wet air of the Mere",4,30
+Colored stone,colored_stones,The crevices,,
+Salt,salt,"The salt basin, the Dry Sea and Mirova",4,30
+Linen and oil,linen_and_oil,"Olessa on the fields, best in dry air",3,100
+Metal,metal,The rims of the old crater around the Mere,0.3,400
+Charcoal,charcoal,The dead roots of the burnt woodland,2,10
+Wood,wood,"The great forest and the burnt woodland",15,6
+Dried fish,dried_fish,"The Mere, Mirova and the lakes",8,50
+Spices,spices,"The towns near the groves of the Olmiri, and the reeds of Mirova",0.0005,50000

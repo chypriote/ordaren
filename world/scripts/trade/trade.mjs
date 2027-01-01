@@ -17,7 +17,7 @@ const round = (number) => +number.toFixed(5);
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const landOf = ({ lands }, town) => landIn(lands, town);
 // Who decides in a town today: its own ruler, or the one who took it.
-const lordOf = (food, town) => { const land = landOf(food, town); return land.holder && landOf(food, land.holder) ? landOf(food, land.holder) : land; };
+export const lordOf = (food, town) => { const land = landOf(food, town); return land.holder && landOf(food, land.holder) ? landOf(food, land.holder) : land; };
 
 // The part of the worth of the grain that the price maker keeps on the first day. The quarrels of the first day already count it.
 const USUAL = 0.15;

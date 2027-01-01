@@ -5,7 +5,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 1. A calm start.** On the first day, each land has enough food for a normal year, the stores are full, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
 - **food 2. Three things make a harvest smaller:** bad weather, a war near the fields, and tired soil without stones.
 - **food 3. The strong stones become fewer.** Each year, fewer Sorenai are caught, so fewer people find the strong stones, and a field needs more of the others.
-- **food 4. A rich city buys more stones** than a poor one.
+- **food 4. A rich city buys more stones** than a poor one. A town that gets richer buys a little more of them than before.
 - **food 5. A town feeds itself first.** With a full store, a town sells what is over. With a low store it sells only a small part of a good harvest, and a hungry town closes its gate for grain that leaves. Grain can still come in.
 - **food 6. Neresol has enough grain,** but the walk to the other lands is long, and the people who pull the carts eat a part of the grain. Its carts leave when the nearer towns have less to sell, and when bread is dear enough to pay for the way.
 - **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need enough hands and no war for it. A clever ruler works more of these fields and builds more room for the grain.

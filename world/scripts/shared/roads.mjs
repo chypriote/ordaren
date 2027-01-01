@@ -148,6 +148,20 @@ export function way(from, to) {
   return answer;
 }
 
+// The last of the "cities" (a Map from a name to a number) that stands on the way from a place to each of the others, or -1. The place itself does not count.
+export function citiesOnTheWay(from, others, cities) {
+  const ways = waysFrom(from), last = {};
+  const before = (name) => {
+    const line = [];
+    let here = name;
+    while (here && here !== from && last[here] === undefined) { line.push(here); here = ways[here].last; }
+    let city = here && here !== from ? cities.get(here) ?? last[here] : -1;
+    for (const one of line.reverse()) { last[one] = city; city = cities.get(one) ?? city; }
+    return last[name] ?? -1;
+  };
+  return others.map(before);
+}
+
 // The paths that only the Sorenai know. Gives the km between two places on them, and Infinity when no path joins the two.
 const paths = {};
 for (const { a, v, b, s } of ROADS.filter(({ k }) => k === 's')) {
