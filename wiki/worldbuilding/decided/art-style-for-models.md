@@ -84,7 +84,8 @@ No text, no numbers, no labels, no title, no watermark.
   crest with hooked tip; stilt house, salt vault, round moss-roof
   house). Similar subjects must still differ where the brief says
   they differ.
-- No horses, no pack animals, no carts, no plain humans, no modern
+- No horses, no pack animals, no carts (unless the subject is a cart
+  or a caravan), no plain humans, no modern
   objects, no glass windows, no church spires.
 - Age and size are stated and must read correctly: a small adult is
   not a child — sharper face, smaller head; a longhouse is long.
