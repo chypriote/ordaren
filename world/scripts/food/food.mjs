@@ -287,8 +287,7 @@ export function harvest(before, seed, wars = before.wars) {
   }
   // Rule: food 7.
   const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5)) + (saves(food, land.name)?.need[land.name] ?? 0);
-  // More fields need more hands, so a land that lost people or fights a war cannot do it.
-  const hasHands = (land) => land.ruler && !wars.includes(land.name) && land.people > 0.95 * land.atFirst;
+  // More fields need more hands, so a land works fewer of them when it lost people, and none in a war. With the people of the first day it is 1.
   const hands = (land) => (land.ruler && !wars.includes(land.name) ? Math.min(1, more(land.people / land.atFirst, 0.85, 12) / more(1, 0.85, 12)) : 0);
   const reserve = (land) => (hands(land) && land.store < room(land) ? hands(land) * Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
   const works = (land) => land.work + reserve(land) + land.forSale;
@@ -300,7 +299,7 @@ export function harvest(before, seed, wars = before.wars) {
   // Rules: food 15, food 35.
   if (half === 1) for (const land of lands) if (land.ruler && land.fields) {
     const good = SELLS_MORE * Math.max(0, land.dear * paid(food, land) - (PAYS_FROM[land.region] ?? 1)) * land.ruler.ambition / 5;
-    const wants = hasHands(land) && !land.hungry && land.sells ? good * less(land.forSale, TO_SELL, 2) : 0;
+    const wants = !land.hungry && land.sells ? hands(land) * good * less(land.forSale, TO_SELL, 2) : 0;
     if (land.wasted) land.forSale -= Math.min(LEAVES * land.wasted / land.fields, works(land) / 2);
     else if (land.forSale < 0) land.forSale = Math.min(0, land.forSale + (land.store < aim(land) ? BACK : 0));
     else land.forSale = Math.max(0, land.forSale + Math.min(NEW_FIELDS, Math.max(-2 * NEW_FIELDS, wants - land.forSale)));
