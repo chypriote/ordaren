@@ -12,6 +12,7 @@ import { year } from '../realms/hold.mjs';
 import { life, lifeAsText } from './duelist.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { siege, supply } from './siege.mjs';
+import { fed, SHORT_SIEGE } from './supply.mjs';
 import { targets } from './target.mjs';
 
 // So many villages change their owner after a won war. Often it is none.
@@ -26,12 +27,13 @@ const STAY = 0.25;
 const leaves = (side) => ({ ...side, fighters: { ...part(side.fighters, STAY), soldiers: side.fighters.soldiers } });
 
 // With an aim, the lord attacks this one. A hungry enemy has less hope and nearly no store. "leaders" gives the leaders of a later year,
-// and "helps" the armies of others who stand with a side.
+// "helps" the armies of others who stand with a side, and "roads" what happened to an army on the way.
 // Rule: war 10.
-export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now), ({ wish }) => wish ** 2), hungry = false, empty = false, leaders = {}, helps = {} } = {}) {
+export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, holds, now), ({ wish }) => wish ** 2), hungry = false, empty = false, leaders = {}, helps = {}, roads = {} } = {}) {
   const led = (side) => {
     const all = helps[side.name] ? { ...join(side.name, [side, ...helps[side.name]]), leader: side.leader } : side;
-    return leaders[side.name] ? { ...all, leader: leaders[side.name] } : all;
+    const own = roads[side.name] ? fed(all, roads[side.name], roads[side.name].cuts) : all;
+    return leaders[side.name] ? { ...own, leader: leaders[side.name] } : own;
   };
   const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
   if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(empty ? leaves(defence(aim.town, now)) : defence(aim.town, now)), aim.town, aim.km, luck) };
@@ -63,7 +65,8 @@ export function attack(comes, waits, town, km, luck) {
   const duel = challenge(comes, waits, luck, true);
   if (duel?.kept) return { how: 'duel', duel, won: duel.winner === comes.name };
   if (how === 'siege') {
-    const camp = siege(comes, waits, town, km, luck);
+    // Places on the way attack the carts to the camp.
+    const camp = siege(comes.cuts?.() ? { ...comes, siege: SHORT_SIEGE } : comes, waits, town, km, luck);
     return { how, duel, camp, won: camp.falls };
   }
   const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
@@ -93,7 +96,7 @@ export const course = ({ how, camp, then }) => [{ how, camp }, ...(then ? [then]
 const told = ({ duel, fight, camp }) => [
   ...(duel ? [`The leaders let two people decide: ${duel.called.join(' against ').replace(/,$/, '')}. After ${duel.fight.lasts}, ${duel.fight.loser} ${duel.fight.end}.${duel.sword ? ` The sword of ${duel.sword} goes to the winner.` : ''}${duel.squire ? ` The squire ${duel.squire} takes the sword from the ground and walks home with it.` : ''}`, duel.kept ? `${duel.loser} keeps the promise.` : `But ${duel.loser} breaks the promise, and the armies fight.`] : []),
   ...(fight ? [`${fight.winner} wins after ${fight.hours} hours. Why: ${fight.why.join(', ')}.`, ...fight.turns.map((turn) => `${turn[0].toUpperCase()}${turn.slice(1)}.`), `${fight.loser} ${fight.ran ? 'runs' : 'leaves in order'}. Dead: ${fight.sides.map((side) => `${side.name} ${side.dead} of ${side.came}`).join(', ')}.`] : []),
-  ...(camp ? [{ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]] : []),
+  ...(camp ? [{ hunger: `After ${camp.days} days, there is no food left behind the walls, and the town opens.`, traitor: `After ${camp.days} days, somebody opens a gate at night.`, harvest: 'After half a year, the farmers go home for the harvest, and the town still stands.', 'no food': `After ${camp.days} days, the camp has no food left, and the army goes home.`, 'too few': `After ${camp.days} days, too few people are left around the walls. They go home.` }[camp.how]] : []),
 ];
 
 if (import.meta.url === pathToFileURL(argv[1] ?? '').href) {
