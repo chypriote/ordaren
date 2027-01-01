@@ -73,7 +73,9 @@ export function found(food, walk, luck, tell) {
   if (ruin) food.places.ruins.splice(food.places.ruins.indexOf(ruin), 1);
   const head = newPerson(food.folk, own, { home: walk.from, group: 'the walkers', years: Math.round(own.near(25, 45)), courage, family: '' });
   let name = ruin?.name ?? `the town from ${walk.from}${spot.road === walk.from ? '' : ` near ${spot.road}`}`;
-  if (!ruin && [...food.places.towns, ...food.places.ruins].some((one) => one.name === name)) name += ` of the year ${food.year}`;
+  // A line of the chronicle has one number at most, so the name has none.
+  const taken = (one) => [...food.places.towns, ...food.places.ruins].some((town) => town.name === one);
+  if (!ruin) for (const next of ['new', 'second', 'third', 'young', 'far']) if (taken(name)) name = name.replace(/^the (\w+ )?town/, `the ${next} town`);
   const hate = Object.fromEntries(food.lands.filter((land) => land.ruler?.id && PLACE[land.name])
     .map((land) => [land.name, +(THEFT * less(reach(spot, land.name), VERY_NEAR, 2)).toFixed(3)]).filter(([, much]) => much > LEAST_HATE));
   const villages = Math.max(1, Math.round(people / FOR_A_VILLAGE));
