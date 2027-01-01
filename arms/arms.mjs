@@ -21,6 +21,19 @@ const SHIELD_AREA = 512842; // measured on the canvas
 const BANNER = 'M110 10 H590 V870 L350 560 L110 870 Z';
 const BANNER_FIT = `translate(110,0) scale(${480 / 700},1)`;
 const OUTLINE = '#2b2620';
+// The gouache paint of a banner: uneven tone, brush strokes, paper that shows through, and edges drawn by hand.
+const layer = (name, freq, seed, rgb, alpha) =>
+  `<feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="3" seed="${seed}"/>` +
+  `<feColorMatrix type="matrix" values="0 0 0 0 ${rgb[0]}  0 0 0 0 ${rgb[1]}  0 0 0 0 ${rgb[2]}  ${alpha}"/>` +
+  `<feComposite in2="SourceGraphic" operator="in" result="${name}"/>`;
+const PAINT = `<filter id="paint" color-interpolation-filters="sRGB" x="-2%" y="-2%" width="104%" height="104%">` +
+  layer('dark', '0.009 0.014', 3, [0.05, 0.03, 0.02], '0.45 0 0 0 -0.2') +
+  layer('light', '0.018 0.012', 11, [1, 0.97, 0.9], '0.4 0 0 0 -0.18') +
+  layer('stroke', '0.35 0.04', 5, [1, 0.97, 0.9], '0.9 0 0 0 -0.43') +
+  layer('paper', '0.28', 9, [0.93, 0.89, 0.82], '3 0 0 0 -2.0') +
+  `<feMerge result="painted"><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/><feMergeNode in="stroke"/><feMergeNode in="paper"/></feMerge>` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="hand"/>` +
+  `<feDisplacementMap in="painted" in2="hand" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 const PAPER = '#ece4d0';
 
 // Heraldry colors from the wiki rules page, values as in the order arms.
@@ -222,11 +235,18 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
       `<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0.9 0.9 0 -0.9"/></filter>` +
       `<rect width="${W}" height="${H}" filter="url(#g)" opacity="0.30" clip-path="url(#s)"/>`
     : '';
+  if (banner) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<defs><clipPath id="s"><path d="${shape}"/></clipPath>${grain ? PAINT : ''}</defs>` +
+      (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
+      `<g${grain ? ' filter="url(#paint)"' : ''}><g clip-path="url(#s)">${layers}</g>` +
+      `<path d="${shape}" fill="none" stroke="${OUTLINE}" stroke-width="11" stroke-linejoin="round"/></g></svg>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
     `<defs><clipPath id="s"><path d="${shape}"/></clipPath></defs>` +
     (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
     `<g clip-path="url(#s)">${layers}</g>${grainLayer}` +
-    `<path d="${shape}" fill="none" stroke="${OUTLINE}" stroke-width="${banner ? 12 : 5}"/></svg>`;
+    `<path d="${shape}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
 }
 
 

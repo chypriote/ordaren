@@ -14,7 +14,7 @@ node arms/arms.mjs arms/specs/examples.json --out /tmp/arms
 node arms/arms.mjs arms/specs/companies.json --out /tmp/arms
 ```
 
-A company has a banner and no shield: `"shape": "banner"` in its spec. `arms/specs/companies.json` holds the companies that are not of Mirova.
+A company has a banner and no shield: `"shape": "banner"` in its spec. A banner gets a thicker paint than a shield; `--no-grain` removes it. `arms/specs/companies.json` holds the companies that are not of Mirova.
 
 Each coat comes out as `<name>-arms.svg`. `--format png`, `webp` or
 `jpg` gives a picture instead, at `--size 350x440` by default, the
