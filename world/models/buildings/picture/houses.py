@@ -2057,7 +2057,7 @@ def seed_tent(v):                       # the seeds of the grass dry below a lon
 # ---------- The towns at the strongholds. Grey stone, wall to wall against the cold wind, with the workshop below
 MAKE['grey'] = lambda: piled(('#999c9e', '#878c91', '#a6a8a8', '#7b8187', '#a19c92', '#b0b2b0', '#8f9397', '#99917f'), .36, 7, 'grey', (.34, .45, .6, .75, .95), '#b4b1a8', 2.5)
 MAKE['slates'] = lambda: flag('#717b87', moss=2.1); MAKE['cutgrey'] = lambda: rock('#a9abaa'); MAKE['oldwood'] = lambda: wood('#62544a', '#74675c'); MAKE['ore'] = lambda: rock('#8a5a48'); MAKE['coal'] = lambda: plain('#3a3a3d', .08, 1.2)
-GREY = dict(lump=.05, cells=1.3, deep=.42, edge=.05, proud=14); GO = dict(mat='oldwood', frame='cutgrey'); GD = dict(mat='oldwood', frame='cutgrey', step='cutgrey', n=4); STOREY = 2.55      # the height of the lower floor
+GREY = dict(lump=.05, cells=1.8, deep=.42, edge=.05, proud=8); GO = dict(mat='painted', frame='cutgrey'); GW = dict(mat='painted', frame='oldwood'); GD = dict(mat='painted', frame='cutgrey', step='cutgrey', n=4); STOREY = 2.55      # the height of the lower floor
 def slate_tone(): k = rnd.random(); c = tone(.68, 1, .01); return tuple(a*b for a, b in zip(c, (.98, .95, .88) if k < .08 else (.9, .95, .9) if k < .16 else (.9, .94, 1) if k < .4 else (1, 1, 1)))
 def grey(x0, y0, x1, y1, h, z=0, **k): return body(x0, y0, x1, y1, h, 'grey', z=z, **{**GREY, **k})
 def grey_foot(w, hi=(.34, .6)):         # large, cut stones at the foot of a wall
@@ -2069,14 +2069,14 @@ def grey_foot(w, hi=(.34, .6)):         # large, cut stones at the foot of a wal
 def grey_up(S, skip=''): [(S[k].build(), S[k].o.z < .1 and grey_foot(S[k])) for k in S if k not in skip]
 def edges(h, *pts, z=0): corners(h, *pts, mat='cutgrey', z=z)
 SLATE = dict(mat='slates', tint=slate_tone, size=(1.0, .62), row=.67, th=.08)
-def grey_roof(x0, y0, x1, y1, h, rise, ry=0, over=.16, eave=.26, crest='', walls='ab', top_=True, **k):
+def grey_roof(x0, y0, x1, y1, h, rise, ry=0, over=.16, eave=.26, crest='', walls='ab', top_=True, gab={}, **k):
     """a steep roof of slates. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
     crest: the ends where the wall goes up above the slates, so that the wind cannot get below them"""
     w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); e = {q: -.3 if q in crest else over if q in walls else 0 for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
     for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; flags(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **{**SLATE, **k})
     top_ and crown(P(a, 0, rise), P(b, 0, rise), .46, .22, .7, 'cutgrey', lambda: tone(.7, .92))
     for q, s in (('a', -1), ('b', 1)):
-        if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, 'grey')
+        if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, 'limed' if gab.get(q) == 'frame' else 'grey'); q in gab and in_gable(*at(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)))[:2], d, rise, gab[q], q in crest)
         if q in walls and q not in crest: [beam(P(s*(w/2-.06), t*(d/2+.1), -.1*m-.03), P(s*(w/2-.06), 0, rise-.03), .3, .2, 'cutgrey', t=tone(.7, .85)) for t in (-1, 1)]     # a strip of stone closes the joint below the slates
         if q in crest:
             x = s*(w/2-.17)
@@ -2106,6 +2106,77 @@ def slope_wall(P, x0, x1, h, e=1.25, top_=.14, ends=(1, 1), n=None):     # a thi
     a = P(x0-.05, h+.02, top_*.5); b = P(x1+.05, h+.02, top_*.5); stone_beam('cutgrey', a, b, top_+.36, .2, long=.9, j=.02, t=(.78, .98))
     k = x0
     while k < x1-.1: q = min(rnd.uniform(.7, 1.2), x1-k); box('cutgrey', P(k+q/2, 0, e-.02), (q-.03, .34, rnd.uniform(.35, .62)), at(P(0, 0), u)[1], tone(.72, .92), ('bottom', 'back')); k += q
+# decoration. Large wood is far away, so all of it is short pieces, and the color keeps the wood dry. The red and the dark stones come from the rims
+MAKE['painted'] = lambda: wood('#ddd6c8', '#c0b5a5'); MAKE['limed'] = lambda: clay('#d8cfba', 1.1)
+RED, BLUE, GREEN, OCHRE = (.58, .31, .26), (.4, .51, .59), (.44, .53, .43), (.78, .61, .39)
+def dressed(make, *looks):              # looks: for each house, the stone of its corners and openings, and the color of its wood
+    def made(v):
+        stone, color = looks[v]; old = dict(BAND); BAND.update({q: old['cutgrey'] for q in ('white', 'night', 'boulder')}, rust=old['ore'], plank=old['oldwood'], bark=old['oldwood'], cutgrey=old['ore' if stone == 'rust' else 'cutgrey']); make(v); BAND.clear(); BAND.update(old)
+        k = dict(woodlight=(.72, .84, 1), wood=(.84, .94, 1), door=(.66, .82, 1), crag=(.9, .925, .96), rust=(.78, .86, .9), night=(.46, .48, .53), painted=color); k['cutgrey'] = k.get(stone, (1, 1, 1))
+        L = PARTS[NOW[0]]; L[:] = [(P, uv, m, tuple(min(1, a*b) for a, b in zip(t, k[m])) if m in k else t) for P, uv, m, t in L]
+    return made
+def lozenge(P, M, x, z, n=2, s=.3, mats=('rust', 'night')):     # a pattern of square stones
+    for i in range(-n, n+1):
+        for j in range(-n, n+1):
+            if abs(i)+abs(j) <= n: box(mats[(abs(i)+abs(j)) % len(mats)], P(x+i*s, z+(j-.5)*s, .03), (s-.025, .14, s-.025), M, tone(.84, 1), ('back',))
+def course(q, z, h=.26, mats=('rust', 'white'), step=.46):      # a row of stones of two colors. It stops at doors and windows
+    n = round(q.w/step) | 1; g = q.w/n
+    for i in range(n):
+        if not any(a-.3 < g*(i+.5) < a+c+.3 and b-.3 < z+h/2 < b+d+.3 for a, b, c, d, _ in q.holes): box(mats[i % 2], q.P(g*(i+.5), z, .035), (g-.02, .14+.05*(i % 2), h), q.M, tone(.84, 1), ('back',))
+def lying(P, w, z0, z1, holes=(), m=0, e=.05):  # painted boards that lie on each other. m: how steep the sides of a gable are
+    Z = sorted({z0, z1, *(z for _, b, _, d, _ in holes for z in (b, b+d) if z0 < z < z1)}); Z = [a+(b-a)*i/n for a, b in zip(Z, Z[1:]) for n in (max(1, round((b-a)/.27)),) for i in range(n)]+[z1]
+    for a, b in zip(Z, Z[1:]):
+        l = lambda z: z/m if m else 0; X = [None, *(v for q in sorted((x, x+c) for x, y, c, d, _ in holes if y < (a+b)/2 < y+d) for v in q), None]; k = tone(.74, 1); u0 = rnd.uniform(0, 12)
+        for c, d in zip(X[::2], X[1::2]):
+            q = [(l(a) if c is None else c, a, e+.03), (w-l(a) if d is None else d, a, e+.03), (w-l(b) if d is None else d, b, e), (l(b) if c is None else c, b, e)]; face('painted', [P(*g) for g in q], k, P(0, 0), None, u0); face('painted', [P(q[0][0], a, e-.03), P(q[1][0], a, e-.03), P(*q[1]), P(*q[0])], tuple(.45*g for g in k))
+def in_gable(P, M, w, rise, kind, below=False):
+    m = rise/(w/2)
+    if kind == 'boards': lying(P, w, 0, rise, m=m, e=.006 if below else .05); beam(P(0, .02, .07), P(w, .02, .07), .16, .2, 'oldwood')
+    if kind == 'frame': B = lambda a, b, c, d: beam(P(a, b, .03), P(c, d, .03), .14, .17, 'oldwood', t=tone(.7, .95)); h = rise*.46; B(0, .05, w, .05); B(h/m, h, w-h/m, h); B(w/2, 0, w/2, rise-.1); [B(w/2+a*w*.3, 0, w/2+a*w*.12, h) for a in (-1, 1)]
+    if kind == 'stones': lozenge(P, M, w/2, rise*.36, 2, min(.34, w*.065))
+def two_kinds(q, z, kind='frame'):    # the lower floor is stone. Above the height z the wall is light: lime between short beams, or painted boards
+    H_ = q.h; up = [h for h in q.holes if h[1] > z-.2]; q.holes[:] = [h for h in q.holes if h[1] <= z-.2]
+    if z > .1: q.h = z; q.build(); q.o.z < .1 and grey_foot(q); q.h = H_
+    U = Side(q.o+V((0, 0, z)), q.u, q.w, H_-z, 'limed' if kind == 'frame' else 'grey', lump=0, deep=.3, proud=0); U.holes = [(a, b-z, c, d, f) for a, b, c, d, f in up]; U.build(); P, w, h = U.P, U.w, U.h
+    B = lambda a, b, c, d, k=.17: beam(P(a, b, .04), P(c, d, .04), .15, k, 'oldwood', t=tone(.7, .95)); [B(-.06, c, w+.06, c, .2) for c in (.08, h-.08)]; [B(a, .1, a, h-.1, .2) for a in (.07, w-.07)]
+    if kind == 'boards': lying(P, w, .1, h-.1, U.holes)
+    else:
+        X = sorted([.07, w-.07, *(v for a, b, c, d, f in U.holes for v in (a-.14, a+c+.14) if .2 < v < w-.2)]); [B(x, .1, x, h-.1) for x in X[1:-1]]
+        for a, b in zip(X, X[1:]):
+            m = (a+b)/2
+            if any(c < m < c+e for c, _, e, _, _ in U.holes): continue
+            if b-a > .75: B(a, .15, b, h-.15); b-a > 1.3 and B(a, h-.15, b, .15)
+    n = round(w/.62); [box('oldwood', P(w*(i+.5)/n, -.16, .06), (.15, .26, .17), U.M, tone(.6, .85), ('back',)) for i in range(n)] if z > .1 else 0
+    return U
+def lamp(P, x, z, l=.5):                # a lantern on an arm of iron
+    beam(P(x, z, 0), P(x, z, l+.06), .045, .05, 'iron'); beam(P(x, z-.32, .02), P(x, z-.02, l*.6), .035, .035, 'iron'); o = P(x, z, l); c = o-V((0, 0, .52)); beam(o, c+V((0, 0, .44)), .025, .025, 'iron', ends=False)
+    loft('lit', [rect(c.x, c.y, .17, .17, c.z+.03), rect(c.x, c.y, .23, .23, c.z+.3)], tri=False, t=(.95, 1), top=False); loft('iron', [rect(c.x, c.y, .32, .32, c.z+.29), rect(c.x, c.y, .06, .06, c.z+.46)], tri=False, t=(.8, 1), bottom=True); box('iron', (c.x, c.y, c.z-.02), (.21, .21, .05)); [beam((c.x+a*.09, c.y+b*.09, c.z), (c.x+a*.125, c.y+b*.125, c.z+.3), .03, .03, 'iron', ends=False) for a in (-1, 1) for b in (-1, 1)]
+def sign(P, x, z, kind, l=.95):         # the sign of a workshop: a painted board with a thing of iron on it
+    beam(P(x, z, 0), P(x, z, l+.08), .055, .06, 'iron'); beam(P(x, z+.38, .02), P(x, z+.02, l*.75), .035, .035, 'iron'); c = l*.57; u = P(x+1, z)-P(x, z); [beam(P(x, z, c+a*.22), P(x, z-.12, c+a*.22), .025, .025, 'iron', ends=False) for a in (-1, 1)]
+    Q = lambda a, b, k: P(x, z-.46+b, c+a)+u*k; O = [(-.34, .34), (-.34, -.2), (0, -.36), (.34, -.2), (.34, .34)]; shapes = dict(anvil=[[(-.12, -.18), (.12, -.18), (.07, 0), (-.07, 0)], [(-.14, 0), (.14, 0), (.24, .14), (-.26, .14)]], sword=[[(-.035, -.05), (0, -.27), (.035, -.05), (.035, .1), (-.035, .1)], [(-.15, .1), (.15, .1), (.15, .15), (-.15, .15)], [(-.03, .15), (.03, .15), (.03, .27), (-.03, .27)]], shield=[[(-.19, .2), (-.19, -.02), (0, -.22), (.19, -.02), (.19, .2)]], boot=[[(-.12, -.18), (.2, -.18), (.16, -.06), (-.12, -.04)], [(-.12, -.04), (.03, -.05), (.05, .22), (-.12, .22)]], scale=[[(-.24, .13), (.24, .13), (.24, .17), (-.24, .17)], [(-.02, -.2), (.02, -.2), (.02, .24), (-.02, .24)], [(-.28, -.06), (-.2, -.12), (-.13, -.06)], [(.13, -.06), (.2, -.12), (.28, -.06)], [(-.215, -.06), (-.195, -.06), (-.195, .13), (-.215, .13)], [(.195, -.06), (.215, -.06), (.215, .13), (.195, .13)]])[kind]
+    for s_ in (1, -1):
+        f = lambda G, k: [Q(a, b, s_*k) for a, b in G]; turn = lambda q: q if (q[1]-q[0]).cross(q[2]-q[1]).dot(u)*s_ > 0 else q[::-1]; face('painted', turn(f(O, .035)), tone(.9, 1)); [face('steel', turn(f(G, .05)), tone(.8, 1)) for G in shapes]
+    for a, b in zip(O, O[1:]+O[:1]): face('oldwood', [Q(*a, .035), Q(*a, -.035), Q(*b, -.035), Q(*b, .035)], (.8, .8, .8)); face('oldwood', [Q(*b, .035), Q(*b, -.035), Q(*a, -.035), Q(*a, .035)], (.8, .8, .8))
+def shield(P, x, z, s=.42):      # an old shield on the wall
+    O = [(-1, 1), (-1, -.1), (0, -1.25), (1, -.1), (1, 1)]; C = P(x, z, .2); rim_ = [P(x+a*s, z+b*s, .09) for a, b in O]; in_ = [P(x+a*s*.78, z+b*s*.78, .15) for a, b in O]; back = [P(x+a*s, z+b*s, 0) for a, b in O]
+    for i in range(5): j = (i+1) % 5; face('steel', [rim_[i], rim_[j], in_[j], in_[i]], tone(.6, .8)); face('painted', [in_[i], in_[j], C], tone(.85, 1)); face('steel', [back[i], back[j], rim_[j], rim_[i]], (.5, .5, .5))
+def oriel(q, x, z, w=1.5, h=1.45, d=.55):       # a small bay of wood. The light comes in from three sides
+    P, M = q.P, q.M; q.holes.append((x-w/2+.1, z+.1, w-.2, h-.2, 'dark')); [beam(P(x+a*w*.36, z-.62, .0), P(x+a*w*.36, z-.08, d*.85), .13, .15, 'oldwood') for a in (-1, 1)]; box('oldwood', P(x, z-.1, d/2), (w+.12, d+.08, .13), M, tone(.75, .95)); n = 5
+    [box('painted', P(x-w/2+w*(i+.5)/n, z+.03, d-.05), (w/n-.015, .07, .46), M, tone(.82, 1), ('bottom',)) for i in range(n)]; [box('painted', P(x+a*(w/2-.04), z+.03, d/2), (.07, d-.06, .46), M, tone(.75, .95), ('bottom',)) for a in (-1, 1)]
+    zs = z+.5; face('dark', [P(x-w/2+.04, zs, d-.12), P(x+w/2-.04, zs, d-.12), P(x+w/2-.04, z+h, d-.12), P(x-w/2+.04, z+h, d-.12)], (1.0, 1, 1)); [face('dark', [P(x+a*(w/2-.1), zs, 0), P(x+a*(w/2-.1), zs, d-.1), P(x+a*(w/2-.1), z+h, d-.1), P(x+a*(w/2-.1), z+h, 0)][::-a], (1, 1, 1)) for a in (-1, 1)]
+    for c in (zs, z+h): beam(P(x-w/2-.05, c, d-.04), P(x+w/2+.05, c, d-.04), .14, .11, 'oldwood'); [beam(P(x+a*(w/2-.04), c, 0), P(x+a*(w/2-.04), c, d), .12, .11, 'oldwood') for a in (-1, 1)]
+    [beam(P(x+a*(w/2-.05), zs, d-.05), P(x+a*(w/2-.05), z+h, d-.05), .11, .11, 'oldwood') for a in (-1, -.34, .34, 1)]; beam(P(x-w/2, zs+(z+h-zs)*.6, d-.08), P(x+w/2, zs+(z+h-zs)*.6, d-.08), .05, .05, 'painted'); flap_(P, x, z+h+.05, w+.34, d+.2, .5)
+def flap_(P, x, z, w, d, rise):         # a small roof of three slates
+    n = max(2, round(w/.62))
+    for i in range(n):
+        a, b = x-w/2+w*i/n+.008, x-w/2+w*(i+1)/n-.008; e = rnd.uniform(0, .1); q = [P(a, z-.02, d+e), P(b, z-.02, d+rnd.uniform(0, .1)), P(b, z+rise, .02), P(a, z+rise, .02)]; t = slate_tone(); low = [p-V((0, 0, .08)) for p in q]; face('slates', q, t); face('slates', low[::-1], tuple(.5*c for c in t)); [face('slates', [low[i_], low[j_], q[j_], q[i_]], tuple(.75*c for c in t)) for i_, j_ in ((0, 1), (1, 2), (3, 0))]
+    beam(P(x-w/2, z+rise+.03, .05), P(x+w/2, z+rise+.03, .05), .14, .12, 'cutgrey')
+def hood_(P, x, z, w=1.5, d=.75):       # a small roof above a door
+    [(beam(P(x+a*(w/2-.16), z-.5, .03), P(x+a*(w/2-.16), z-.04, d*.8), .1, .1, 'oldwood'), beam(P(x+a*(w/2-.16), z-.06, 0), P(x+a*(w/2-.16), z-.06, d), .1, .12, 'oldwood')) for a in (-1, 1)]; flap_(P, x, z+.02, w, d, .4)
+def vane(x, y, z, a=.5):                # it shows the wind
+    beam((x, y, z), (x, y, z+1.1), .05, .05, 'iron'); u = V((math.cos(a), math.sin(a), 0)); c = V((x, y, z+.92)); beam(c-u*.34, c+u*.36, .04, .05, 'iron'); n = u.cross(V((0, 0, 1)))
+    for G in ([(.3, -.13), (.58, 0), (.3, .13)], [(-.52, -.16), (-.26, -.03), (-.26, .03), (-.52, .16)]):
+        for s_ in (1, -1): face('iron', [c+u*p+V((0, 0, q))+n*s_*.01 for p, q in G][::s_], (1, 1, 1))
 def prop(P, x, h, w=.75, e=1.0): buttress(P, x, 'grey', [(h*.5, e), (h, e*.55)], w)            # a short wall that holds another one
 def shop(x0, x1, y0, top, r, spring, deep=2.6, n=1, back='grey'):        # open arches on the street, and the warm room behind them. Returns the wall at the back
     arcade(x0, x1, y0, y0+.5, top, n, r, spring, 'grey', 'cutgrey'); yb = y0+deep; c = (.5, .47, .44); [face('grey', q, c, q[0], (0, 1, 0)) for q in ([(x0+.25, y0+.4, 0), (x0+.25, yb, 0), (x0+.25, yb, top), (x0+.25, y0+.4, top)], [(x1-.25, yb, 0), (x1-.25, y0+.4, 0), (x1-.25, y0+.4, top), (x1-.25, yb, top)])]
@@ -2166,8 +2237,8 @@ def gap_house(v):                       # a gap between two houses lets the wind
     w, d, H, R_ = ((3.5, 9.0, 5.0, 2.3), (3.7, 8.6, 5.2, 0), (3.4, 9.2, 4.9, 2.5), (3.6, 8.8, 4.7, 0))[v]; X, Y = w/2, d/2
     S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
     if v == 0:                          # the narrow side is on the street, and the walls go up above the slates
-        F.door(1.05, .95, 1.95, **GD); F.window(2.55, 1.15, .5, .6, shut='r', **GO); F.window(w/2, STOREY+.8, .55, .7, shut='lr', **GO); B.door(2.4, .95, 1.9, **GD); B.window(1.0, STOREY+.8, .5, .6, shut='l', **GO); closed(F, w/2, H+.5, .45, .55); closed(R, 5.2, STOREY+.9)
-        grey_up(S); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab'); flue(-X+.6, 1.6, H+.5, H+R_+1.3, .85, 1.0); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); seat(.95, -Y-.45, 1.1, 0, 0, 'cutgrey'); breast(1.55, -Y-1.3, .3)
+        F.door(1.05, .95, 1.95, **GD); F.window(2.55, 1.15, .5, .6, shut='r', **GO); F.window(w/2, STOREY+.8, .55, .7, shut='lr', **GO); B.door(2.4, .95, 1.9, **GD); B.window(1.0, STOREY+.8, .5, .6, shut='l', **GO); closed(R, 5.2, STOREY+.9)
+        course(F, STOREY+.02); course(B, STOREY+.02); grey_up(S); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab', gab=dict(a='stones')); sign(F.P, .3, STOREY+1.0, 'shield'); lamp(F.P, 1.85, 2.5); flue(-X+.6, 1.6, H+.5, H+R_+1.3, .85, 1.0); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); seat(.95, -Y-.45, 1.1, 0, 0, 'cutgrey'); breast(1.55, -Y-1.3, .3)
     if v == 1:                          # the way to the yards behind goes through the house
         for f, y in ((F, -Y), (B, Y)): f.holes.append((.55, 0, 2.3, 2.25, 'dark'))
         F.window(1.0, STOREY+.9, .5, .65, shut='l', **GO); F.window(2.7, STOREY+.9, .5, .65, shut='r', **GO); B.window(w/2, STOREY+.9, .55, .65, shut='lr', **GO); grey_up(S, 'FB')
@@ -2176,13 +2247,13 @@ def gap_house(v):                       # a gap between two houses lets the wind
         for y0, y1 in ((-Y, -Y+.5), (Y-.5, Y)): arcade(-X, X, y0, y1, STOREY+.15, 1, 1.12, 1.3, 'grey', 'cutgrey')
         for a in (-1, 1): q = [(a*(X-.3), -Y+.4, 0), (a*(X-.3), Y-.4, 0), (a*(X-.3), Y-.4, STOREY+.1), (a*(X-.3), -Y+.4, STOREY+.1)]; face('grey', q[::-1] if a > 0 else q, (.55, .55, .55), q[0], (0, 1, 0))
         face('oldwood', [(-X, Y-.4, STOREY+.1), (X, Y-.4, STOREY+.1), (X, -Y+.4, STOREY+.1), (-X, -Y+.4, STOREY+.1)], (.45, .45, .45)); face('cutgrey', [(-1.3, -Y-.5, .03), (1.3, -Y-.5, .03), (1.3, -Y+.3, .03), (X-.3, -Y+.3, .03), (X-.3, Y-.3, .03), (1.3, Y-.3, .03), (1.3, Y+.5, .03), (-1.3, Y+.5, .03), (-1.3, Y-.3, .03), (-X+.3, Y-.3, .03), (-X+.3, -Y+.3, .03), (-1.3, -Y+.3, .03)], (.7, .7, .7)); [beam((-X+.3, y, STOREY), (X-.3, y, STOREY), .2, .2, 'oldwood', t=(.55, .55, .55)) for y in np.linspace(-Y+1, Y-1, 7)]
-        grey_roof(-X, -Y, X, Y, H, 2.4, 1, crest='', over=.25); hatch(F.P, F.M, w/2, H+.5, .6, .75, 'oldwood'); flue(.95, .4, H+.8, H+3.6, .8); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1), z=1.3); [box('cutgrey', (a*1.35, -Y-.25, 0), (.34, .4, .75), None, tone(.7, .9)) for a in (-1, 1)]
+        grey_roof(-X, -Y, X, Y, H, 2.4, 1, crest='', over=.25, gab=dict(a='boards', b='boards')); lamp(F.P, .35, 2.9); lamp(B.P, .35, 2.9); [shield(F.P, w/2, STOREY+1.25, .3)]; hatch(F.P, F.M, w/2, H+.5, .6, .75, 'oldwood'); flue(.95, .4, H+.8, H+3.6, .8); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1), z=1.3); [box('cutgrey', (a*1.35, -Y-.25, 0), (.34, .4, .75), None, tone(.7, .9)) for a in (-1, 1)]
     if v == 2:                          # a stair on the street goes to the family, because the whole lower floor is a workshop
-        F.door(2.5, .9, 1.9, z=STOREY-.1, step=None, **GO); F.window(1.0, STOREY+.75, .5, .65, shut='l', **GO); iron_door(F, .95, 1.1, 2.0); B.window(w/2, STOREY+.8, .5, .6, shut='lr', **GO); B.door(1.0, .9, 1.9, **GD)
-        grey_up(S); stair_grey(F.P, F.M, 6.2, STOREY-.1, -1, 1.0); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a'); flue(-.7, 2.2, H+.8, H+R_+1.2, .8, hat='pots'); flue(.9, -1.2, H+.8, H+R_+.9, .7); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); cask(-1.9, -Y-.5, 0, .32); grinder(-.9, -Y-1.9, .4)
+        F.door(2.5, .9, 1.9, z=STOREY-.1, step=None, **GW); F.window(1.0, STOREY+.75, .5, .65, shut='l', **GW); iron_door(F, .95, 1.1, 2.0); B.window(w/2, STOREY+.8, .5, .6, shut='lr', **GO); B.door(1.0, .9, 1.9, **GD)
+        two_kinds(F, STOREY+.05); grey_up(S, 'F'); lamp(F.P, 1.75, STOREY+1.95); stair_grey(F.P, F.M, 6.2, STOREY-.1, -1, 1.0); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a', gab=dict(a='frame', b='stones')); flue(-.7, 2.2, H+.8, H+R_+1.2, .8, hat='pots'); flue(.9, -1.2, H+.8, H+R_+.9, .7); edges(STOREY, (-X, -Y, 1, 1), (X, -Y, -1, 1)); cask(-1.9, -Y-.5, 0, .32); grinder(-.9, -Y-1.9, .4)
     if v == 3:                          # the roof has one side. It leans on the higher house next to it, and water runs away from that house
-        hi = H+2.6; F.door(2.6, .95, 1.95, **GD); F.window(1.05, 1.15, .5, .6, shut='l', **GO); F.window(1.0, STOREY+.75, .5, .65, shut='lr', **GO); F.window(2.6, STOREY+1.1, .5, .65, shut='r', **GO); B.door(1.2, .9, 1.9, **GD); B.window(2.3, STOREY+.8, .5, .6, **GO); closed(R, 3.0, STOREY+.9); R.window(6.2, STOREY+.8, .45, .55, shut='r', **GO)
-        grey_up(S); W_ = Side((-X, Y, H), (0, -1, 0), d, hi-H, 'grey', **GREY); W_.build(); [face('grey', f, tone(.9, 1), f[0], u) for f, u in (([V((-X, -Y, H)), V((X, -Y, H)), V((-X, -Y, hi))], (1, 0, 0)), ([V((X, Y, H)), V((-X, Y, H)), V((-X, Y, hi))], (-1, 0, 0)))]
+        hi = H+2.6; F.door(2.6, .95, 1.95, **GD); F.window(1.05, 1.15, .5, .6, shut='l', **GO); oriel(F, 1.5, STOREY+.55, 1.7); B.door(1.2, .9, 1.9, **GD); B.window(2.3, STOREY+.8, .5, .6, **GO); closed(R, 3.0, STOREY+.9); R.window(6.2, STOREY+.8, .45, .55, shut='r', **GO)
+        course(F, .9, .24, ('night', 'white')); course(B, STOREY, .24, ('night', 'white')); hood_(F.P, 2.6, 2.3, 1.4); sign(F.P, 3.35, STOREY+.9, 'boot'); grey_up(S); W_ = Side((-X, Y, H), (0, -1, 0), d, hi-H, 'grey', **GREY); W_.build(); [face('grey', f, tone(.9, 1), f[0], u) for f, u in (([V((-X, -Y, H)), V((X, -Y, H)), V((-X, -Y, hi))], (1, 0, 0)), ([V((X, Y, H)), V((-X, Y, H)), V((-X, Y, hi))], (-1, 0, 0)))]
         m = 2.6/w; flags((X+.3, -Y-.1, H-.3*m), (X+.3, Y+.1, H-.3*m), (-X+.1, Y+.1, hi-.1*m), (-X+.1, -Y-.1, hi-.1*m), **SLATE); stone_beam('cutgrey', (-X+.06, -Y-.12, hi+.1), (-X+.06, Y+.12, hi+.1), .5, .34, long=.9, t=(.75, .95)); flue(-.9, 1.9, H+1.4, hi+1.2, .85, 1.1); edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)); leather((X+1.2, -2.6), (X+1.2, .6)); bench_of(-.75, -Y-.6, 1.3)
 def stair_grey(P, M, x0, z, s=1, d=1.05, tread=.28): # a stair of grey stone on the street. Returns the place of the door
     n = round(z/.22); u = P(1, 0, 0)-P(0, 0, 0); e_ = P(0, 0, 1)-P(0, 0, 0); o = P(x0, 0, d); X = [x0+s*tread*i for i in range(n)]+[x0+s*(tread*(n-1)+1.3)]
@@ -2192,39 +2263,38 @@ def stair_grey(P, M, x0, z, s=1, d=1.05, tread=.28): # a stair of grey stone on 
     q = [P(X[-1], 0, d), P(X[-1], 0, 0), P(X[-1], z-.08, 0), P(X[-1], z-.08, d)]; face('grey', q if s > 0 else q[::-1], (.9, .9, .9), o, e_); return x0+s*(tread*(n-1)+.64)
 def work_house(v):                      # the workshop is below, and the family lives above its heat
     w, d, H, R_ = ((5.0, 9.0, 5.3, 2.7), (6.2, 7.4, 5.2, 3.3), (5.2, 8.8, 5.3, 2.8), (5.0, 8.4, 5.3, 2.7))[v]; X, Y = w/2, d/2; S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
-    def front(xa, xb, r, spring, deep=2.7, low=lambda q: None, shut='lr', ws=(.5,), n=1):    # the arch takes the front from xa to xb. The rest is a wall with the door of the family
+    def front(xa, xb, r, spring, deep=2.7, low=lambda q: None, shut='lr', ws=(.5,), n=1, kind=None, more=lambda U: None):    # the arch takes the front from xa to xb. The rest is a wall with the door of the family
         I = shop(xa, xb, -Y, STOREY+.15, r, spring, deep, n); I.build(); q = Side((-X, -Y, 0), (1, 0, 0), xa+X, STOREY+.15, 'grey', **{**GREY, 'proud': 3}) if xa > -X+.1 else Side((xb, -Y, 0), (1, 0, 0), X-xb, STOREY+.15, 'grey', **{**GREY, 'proud': 3})
         if q.w > .1: low(q); q.build(); grey_foot(q)
-        U = Side((-X, -Y, STOREY+.15), (1, 0, 0), w, H-STOREY-.15, 'grey', **{**GREY, 'proud': 6}); [U.window(w*a, .8, .55, .7, shut=shut, **GO) for a in ws]; U.build(); return I, U
+        U = Side((-X, -Y, STOREY+.15), (1, 0, 0), w, H-STOREY-.15, 'grey', **{**GREY, 'proud': 6}); [U.window(w*a, .8, .55, .7, shut=shut, **(GW if kind else GO)) for a in ws]; more(U); two_kinds(U, 0, kind) if kind else U.build(); return I, U
     B.door(1.3, .95, 1.95, **GD); B.window(w-1.5, 1.15, .5, .6, shut='r', **GO); [B.window(w*a, STOREY+.95, .55, .7, shut='lr', **GO) for a in (.3, .72)]
     if v == 0:                          # a smith makes breastplates
-        front(-.9, X, 1.25, 1.1, 3.0, lambda q: q.door(.85, .9, 1.95, **GD), ws=(.28, .72)); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab'); hearth(1.5, -Y+2.3, 1.2, .85, STOREY+.1); anvil(.1, -Y+1.3, .3); flue(1.5, -Y+2.5, H+.9, H+R_+1.5, 1.0, 1.1); closed(F, X, H+.6, .5, .6); closed(R, 6.2, STOREY+.9); R.window(2.4, STOREY+.9, .5, .6, shut='r', **GO); breast(-.35, -Y-1.0, .2); breast(-1.25, -Y-1.2, -.15); bars(F.P, 4.35, .1, 4)
+        front(-.9, X, 1.25, 1.1, 3.0, lambda q: q.door(.85, .9, 1.95, **GD), ws=(.28, .72), more=lambda U: (course(U, .0), course(U, 1.9, .22))); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='ab', gab=dict(a='boards')); sign(F.P, 1.45, STOREY+.95, 'shield'); lamp(F.P, 4.6, 2.5); hearth(1.5, -Y+2.3, 1.2, .85, STOREY+.1); anvil(.1, -Y+1.3, .3); flue(1.5, -Y+2.5, H+.9, H+R_+1.5, 1.0, 1.1); closed(R, 6.2, STOREY+.9); R.window(2.4, STOREY+.9, .5, .6, shut='r', **GO); breast(-.35, -Y-1.0, .2); breast(-1.25, -Y-1.2, -.15); bars(F.P, 4.35, .1, 4)
     if v == 1:                          # the long side is on the street. Two families use one chimney
-        front(-X, .7, 1.1, 1.15, 2.6, lambda q: q.door(1.2, .95, 1.95, **GD), ws=(.2, .5, .8)); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 0, crest='ab'); flue(-X+.55, .3, H+1.6, H+R_+1.1, .9, 1.5, hat='pots'); flue(X-.55, -.2, H+1.6, H+R_+.9, .85, 1.1); bench_of(-1.3, -Y+.9, 1.8); leather((-X-.1, -Y-1.5), (-X+2.3, -Y-1.7), 1.9, 2); cask(.3, -Y-.5); [edges(H-.3, (a*X, -Y, -a, 1)) for a in (-1, 1)]
+        front(-X, .7, 1.1, 1.15, 2.6, lambda q: q.door(1.2, .95, 1.95, **GD), ws=(.2, .5, .8), kind='frame'); grey_up(S, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 0, crest='ab', gab=dict(b='stones')); hood_(F.P, 5.0, 2.32, 1.5, .7); lamp(F.P, 3.95, 2.4); sign(F.P, .2, STOREY+1.1, 'boot'); flue(-X+.55, .3, H+1.6, H+R_+1.1, .9, 1.5, hat='pots'); flue(X-.55, -.2, H+1.6, H+R_+.9, .85, 1.1); bench_of(-1.3, -Y+.9, 1.8); leather((-X-.1, -Y-1.5), (-X+2.3, -Y-1.7), 1.9, 2); cask(.3, -Y-.5); [edges(STOREY, (a*X, -Y, -a, 1)) for a in (-1, 1)]
     if v == 2:                          # the family goes up by the stair at the side, and the whole front is open
-        R.door(6.3, .95, 1.95, z=STOREY, step=None, **GO); R.window(2.0, STOREY+.95, .5, .65, shut='l', **GO); R.window(7.8, 1.1, .5, .55, **GO); front(-X, X, .92, 1.25, 2.6, ws=(.25, .75), n=2); grey_up(S, 'F'); stair_grey(R.P, R.M, 9.0-5.6, STOREY, 1, 1.05, .245); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='b', over=.3); hatch(F.P, F.M, X, H+.5, .8, .95, 'oldwood'); hoist(F.P, X, H+1.75, 1.3, 1.5, 'crate'); flue(-1.2, 1.4, H+1.0, H+R_+1.2, .95); bench_of(-1.3, -Y+1.0, 1.5); grinder(1.2, -Y+.9); grinder(1.6, -Y-1.2, .5); crate(-1.9, -Y-.8, 0, .7, .2)
+        R.door(6.3, .95, 1.95, z=STOREY, step=None, **GO); R.window(2.0, STOREY+.95, .5, .65, shut='l', **GO); R.window(7.8, 1.1, .5, .55, **GO); front(-X, X, .92, 1.25, 2.6, ws=(.25, .75), n=2, kind='boards'); lamp(F.P, X, 2.45, .7); sign(F.P, .2, 2.5, 'sword'); vane(0, -Y+.4, H+R_+.2); grey_up(S, 'F'); stair_grey(R.P, R.M, 9.0-5.6, STOREY, 1, 1.05, .245); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='b', over=.3, gab=dict(a='boards')); hatch(F.P, F.M, X, H+.5, .8, .95, 'oldwood'); hoist(F.P, X, H+1.75, 1.3, 1.5, 'crate'); flue(-1.2, 1.4, H+1.0, H+R_+1.2, .95); bench_of(-1.3, -Y+1.0, 1.5); grinder(1.2, -Y+.9); grinder(1.6, -Y-1.2, .5); crate(-1.9, -Y-.8, 0, .7, .2)
     if v == 3:                          # one large door, and a low kitchen behind the house
-        iron_door(F, 1.9, 1.9, 2.2, True); F.window(4.2, 1.15, .55, .65, shut='r', **GO); F.window(1.3, STOREY+.95, .55, .7, shut='lr', **GO); closed(F, 3.7, STOREY+.95, .55, .7); R.window(4.0, STOREY+.9, .5, .6, shut='lr', **GO); S['B'].holes[:] = [q for q in S['B'].holes if q[1] > 2]
-        T = grey(-X+.4, Y, X-.6, Y+3.0, 2.3); T['R'].door(1.4, .9, 1.9, **GD); T['B'].window(2, 1.0, .5, .6, shut='l', **GO); grey_up(S); grey_up(T, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a'); m = .55; flags((X-.35, Y+3.3, 2.3-.3*m), (-X+.15, Y+3.3, 2.3-.3*m), (-X+.15, Y, 2.3+3*m), (X-.35, Y, 2.3+3*m), **SLATE); [face('grey', f if a > 0 else f[::-1], tone(.9, 1), f[0], (0, 1, 0)) for a, x in ((1, X-.6), (-1, -X+.4)) for f in ([V((x, Y, 2.3)), V((x, Y+3, 2.3)), V((x, Y, 2.3+3*m))],)]
+        iron_door(F, 1.9, 1.9, 2.2, True); F.window(4.2, 1.15, .55, .65, shut='r', **GO); oriel(F, 2.5, STOREY+.55, 1.9); R.window(4.0, STOREY+.9, .5, .6, shut='lr', **GO); S['B'].holes[:] = [q for q in S['B'].holes if q[1] > 2]
+        T = grey(-X+.4, Y, X-.6, Y+3.0, 2.3); T['R'].door(1.4, .9, 1.9, **GD); T['B'].window(2, 1.0, .5, .6, shut='l', **GO); course(F, STOREY-.02, .24); course(S['B'], 4.6, .24); [shield(F.P, x, STOREY+1.2, .3) for x in (1.1, 3.9)]; lamp(F.P, 3.45, 2.5); grey_up(S); grey_up(T, 'F'); grey_roof(-X, -Y, X, Y, H, R_, 1, crest='a', gab=dict(a='stones', b='boards')); m = .55; flags((X-.35, Y+3.3, 2.3-.3*m), (-X+.15, Y+3.3, 2.3-.3*m), (-X+.15, Y, 2.3+3*m), (X-.35, Y, 2.3+3*m), **SLATE); [face('grey', f if a > 0 else f[::-1], tone(.9, 1), f[0], (0, 1, 0)) for a, x in ((1, X-.6), (-1, -X+.4)) for f in ([V((x, Y, 2.3)), V((x, Y+3, 2.3)), V((x, Y, 2.3+3*m))],)]
         flue(.9, Y-.6, H+1.4, H+R_+1.3, 1.0, .9); prop(F.P, .28, 3.6, .6, .8); prop(F.P, w-.28, 3.6, .6, .8); lumps(X+1.0, -2.6, .65, .5, 'coal', 6); goods(-.1, -Y-.7, 'b'); breast(.95, -Y-1.2, .1); wood_pile(-X-.7, 1.4, 4, 3, .9, PI/2, 'oldwood', .12)
-    edges(H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)) if v != 1 else None
+    edges(STOREY if v == 2 else H-.3, (-X, -Y, 1, 1), (X, -Y, -1, 1)) if v != 1 else None
 BIGGER = dict(size=(1.2, .7), row=.76)
 def smithy(v):                          # low and wide. Sparks burn an upper floor, and the two chimneys carry the short beams of the roof
     X, Y, H = ((4.5, 4.5, 3.2), (4.7, 4.3, 3.1), (4.6, 4.4, 2.9), (4.5, 4.6, 3.2))[v]; S = grey(-X, -Y, X, Y, H); F, R, B, L = [S[k] for k in 'FRBL']
     B.door(2.0, 1.0, 1.95, **GD); B.window(4.6, 1.3, .55, .65, shut='lr', **GO); B.window(7.0, 1.3, .55, .65, shut='l', **GO); R.window(5.9, 1.3, .55, .65, shut='r', **GO); L.window(2.6, 1.3, .55, .65, shut='c', **GO)
     def side_(x0, x1, make=lambda q: None): q = Side((x0, -Y, 0), (1, 0, 0), x1-x0, H, 'grey', **{**GREY, 'proud': 4}); make(q); q.build(); grey_foot(q); return q
     if v == 0:
-        I = shop(-2.9, 2.9, -Y, H, 1.12, 1.35, 3.6, 2); I.build(); side_(-X, -2.9); side_(2.9, X); grey_up(S, 'F'); grey_hip(-X, -Y, X, Y, H, 3.3, 2.6, **BIGGER); [(hearth(x, -Y+2.9, 1.4, 1.0, H), flue(x, -.3, H+1.8, H+5.0, 1.25, 1.25, hat='lean')) for x in (-1.55, 1.55)]; anvil(-1.3, -Y+1.3, .2); anvil(1.5, -Y-1.0, -.3); bars(F.P, .25, .1, 7); lumps(-3.6, -Y-1.3, .7, .55, 'coal'); ore_cart(3.9, -Y-2.0, .25, 'coal')
+        I = shop(-2.9, 2.9, -Y, H, 1.12, 1.35, 3.6, 2); I.build(); side_(-X, -2.9, lambda q: shield(q.P, .8, 2.1, .36)); side_(2.9, X, lambda q: shield(q.P, .8, 2.1, .36)); [course(S[k], 2.72, .24) for k in 'RBL']; lamp(F.P, 4.5, 2.75, .7); grey_up(S, 'F'); grey_hip(-X, -Y, X, Y, H, 3.3, 2.6, **BIGGER); [(hearth(x, -Y+2.9, 1.4, 1.0, H), flue(x, -.3, H+1.8, H+5.0, 1.25, 1.25, hat='lean')) for x in (-1.55, 1.55)]; anvil(-1.3, -Y+1.3, .2); anvil(1.5, -Y-1.0, -.3); bars(F.P, .25, .1, 7); lumps(-3.6, -Y-1.3, .7, .55, 'coal'); ore_cart(3.9, -Y-2.0, .25, 'coal')
     if v == 1:                          # a low roof over the front keeps the rain from the fire, and the horses of the knights wait below it
-        I = shop(-1.6, 1.9, -Y, H, 1.3, 1.25, 3.4, 1); I.build(); side_(-X, -1.6, lambda q: q.window(1.5, 1.2, .6, .7, shut='lr', **GO)); side_(1.9, X, lambda q: q.door(1.5, 1.0, 2.0, **GD)); grey_up(S, 'F'); grey_hip(-X, -Y, X, Y, H, 3.4, .1, **BIGGER); flue(-1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); flue(1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); hearth(.9, -Y+2.7, 1.5, 1.0, H); anvil(-.4, -Y+1.2, .5)
-        wood_pile(-2.2, Y+.6, 6, 3, .9, 0, 'oldwood', .12)
+        I = shop(-1.6, 1.9, -Y, H, 1.3, 1.25, 3.4, 1); I.build(); side_(-X, -1.6, lambda q: q.window(1.5, 1.2, .6, .7, shut='lr', **GO)); side_(1.9, X, lambda q: q.door(1.5, 1.0, 2.0, **GD)); two_kinds(B, 1.05, 'boards'); hood_(B.P, 2.0, 2.3, 1.5, .7); grey_up(S, 'FB'); [lamp(lambda a, b, e=0: V((a, -Y-2.5-.05-e, b)), x, 2.25, .3) for x in (-2.7, 2.7)]; sign(lambda a, b, e=0: V((a, -Y-2.5-e, b)), 0, 2.35, 'anvil'); grey_hip(-X, -Y, X, Y, H, 3.4, .1, **BIGGER); flue(-1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); flue(1.0, 0, H+2.2, H+5.1, 1.1, 1.3, hat='pots'); hearth(.9, -Y+2.7, 1.5, 1.0, H); anvil(-.4, -Y+1.2, .5)
         y = -Y-2.5; [box('cutgrey', (x, y+.2, 0), (.5, .5, 2.05), None, tone(.78, .95)) for x in (-4.0, -1.35, 1.35, 4.0)]; stone_beam('cutgrey', (-4.4, y+.2, 2.2), (4.4, y+.2, 2.2), .44, .34, long=1.4, t=(.8, .98)); flags((-4.5, y-.15, 2.3), (4.5, y-.15, 2.3), (4.5, -Y+.05, 3.05), (-4.5, -Y+.05, 3.05), **{**SLATE, 'row': .62}); grinder(-2.7, y+1.3); anvil(2.7, y+1.1, .2); [beam((-4.0, y+.2, z), (-1.35, y+.2, z), .08, .08, 'oldwood') for z in (.85,)]; box('cutgrey', (3.0, y-.8, 0), (1.5, .6, .55), None, tone(.75, .9)); box('pool', (3.0, y-.8, .5), (1.25, .38, .06))
     if v == 2:                          # two roofs beside each other. Each needs only beams of half the length
         for a, k in ((-1, 0), (1, 1)): I = shop(a*X/2-1.7, a*X/2+1.7, -Y, H, 1.25, 1.15, 3.2, 1); I.build()
-        side_(-X, -X/2-1.7); side_(-X/2+1.7, X/2-1.7); side_(X/2+1.7, X); grey_up(S, 'F'); grey_roof(-X, -Y, 0, Y, H, 2.5, 1, crest='a', over=.2); grey_roof(0, -Y, X, Y, H, 2.5, 1, crest='a', over=.2); [flue(a*X/2, .2, H+1.9, H+4.3, 1.15, 1.3, foot=None) for a in (-1, 1)]; hearth(-X/2, -Y+2.5, 1.5, 1.0, H); hearth(X/2, -Y+2.5, 1.5, 1.0, H); anvil(-X/2-.2, -Y+1.0, .2); anvil(X/2+.3, -Y+1.1, -.4); box('cutgrey', (0, -Y-.5, 0), (1.3, .6, .55), None, tone(.75, .9)); box('pool', (0, -Y-.5, .5), (1.05, .38, .06)); breast(-4.0, -Y-1.1, .3); breast(-3.2, -Y-1.4, .1); breast(-3.7, -Y-2.1, .2); box('cutgrey', (0, -Y+.2, H-.1), (.7, .6, .35), None, tone(.8, .95))
+        side_(-X, -X/2-1.7); side_(-X/2+1.7, X/2-1.7); side_(X/2+1.7, X); grey_up(S, 'F'); grey_roof(-X, -Y, 0, Y, H, 2.5, 1, crest='a', over=.2, gab=dict(a='stones', b='boards')); grey_roof(0, -Y, X, Y, H, 2.5, 1, crest='a', over=.2, gab=dict(a='boards', b='boards')); lamp(F.P, X, 2.6, .6); sign(F.P, .25, 2.5, 'sword'); [flue(a*X/2, .2, H+1.9, H+4.3, 1.15, 1.3, foot=None) for a in (-1, 1)]; hearth(-X/2, -Y+2.5, 1.5, 1.0, H); hearth(X/2, -Y+2.5, 1.5, 1.0, H); anvil(-X/2-.2, -Y+1.0, .2); anvil(X/2+.3, -Y+1.1, -.4); box('cutgrey', (0, -Y-.5, 0), (1.3, .6, .55), None, tone(.75, .9)); box('pool', (0, -Y-.5, .5), (1.05, .38, .06)); breast(-4.0, -Y-1.1, .3); breast(-3.2, -Y-1.4, .1); breast(-3.7, -Y-2.1, .2); box('cutgrey', (0, -Y+.2, H-.1), (.7, .6, .35), None, tone(.8, .95))
     if v == 3:                          # one corner is open to two streets
-        xo = .3; S = grey(-X, -Y, xo, Y, H); q = S['F']; q.door(1.3, 1.0, 2.0, **GD); q.window(3.3, 1.25, .6, .7, shut='lr', **GO); S['L'].window(3, 1.3, .55, .65, shut='r', **GO); S['B'].door(2.5, 1.0, 1.95, **GD); S['R'].build(t=(.5, .62)); grey_up(S, 'R'); T = grey(xo, -Y+3.9, X, Y, H); T['R'].window(2.5, 1.3, .55, .65, shut='l', **GO); T['B'].window(2, 1.3, .55, .65, shut='lr', **GO); T['F'].build(t=(.5, .62)); grey_up(T, 'FL')
-        arcade(xo, X, -Y, -Y+.5, H, 1, 1.45, 1.3, 'grey', 'cutgrey'); moved(lambda: arcade(-1.95, 1.95, 0, .5, H, 1, 1.35, 1.35, 'grey', 'cutgrey'), (X, -Y+1.95), PI/2); face('grey', [(xo, -Y, .03), (X, -Y, .03), (X, -Y+3.9, .03), (xo, -Y+3.9, .03)], (.6, .58, .55)); grey_hip(-X, -Y, X, Y, H, 3.3, 1.6, **BIGGER); flue(-1.3, .2, H+2.0, H+5.0, 1.25); flue(1.3, .2, H+2.0, H+5.0, 1.25); hearth(2.3, -Y+3.2, 1.5, 1.0, H); anvil(1.9, -Y+1.6, .6); bench_of(.85, -Y+1.9, 1.5, PI/2); lumps(X+1.1, -2.6, .7, .55, 'coal'); bars(S['F'].P, 3.9, .1, 6); ore_cart(-3.0, -Y-2.0, PI/2+.2, 'ore')
+        xo = .3; S = grey(-X, -Y, xo, Y, H); q = S['F']; q.door(1.3, 1.0, 2.0, **GD); q.window(3.3, 1.25, .6, .7, shut='lr', **GO); S['L'].window(3, 1.3, .55, .65, shut='r', **GO); course(q, 2.7, .26, step=.6); hood_(q.P, 1.3, 2.32, 1.5, .7); sign(q.P, 3.05, 2.45, 'anvil'); S['B'].door(2.5, 1.0, 1.95, **GD); S['R'].build(t=(.5, .62)); grey_up(S, 'R'); T = grey(xo, -Y+3.9, X, Y, H); T['R'].window(2.5, 1.3, .55, .65, shut='l', **GO); T['B'].window(2, 1.3, .55, .65, shut='lr', **GO); T['F'].build(t=(.5, .62)); grey_up(T, 'FL')
+        arcade(xo, X, -Y, -Y+.5, H, 1, 1.45, 1.3, 'grey', 'cutgrey'); moved(lambda: arcade(-1.95, 1.95, 0, .5, H, 1, 1.35, 1.35, 'grey', 'cutgrey'), (X, -Y+1.95), PI/2); face('grey', [(xo, -Y, .03), (X, -Y, .03), (X, -Y+3.9, .03), (xo, -Y+3.9, .03)], (.6, .58, .55)); grey_hip(-X, -Y, X, Y, H, 3.3, 1.6, **BIGGER); flue(-1.3, .2, H+2.0, H+5.0, 1.25); flue(1.3, .2, H+2.0, H+5.0, 1.25); hearth(2.3, -Y+3.2, 1.5, 1.0, H); anvil(1.9, -Y+1.6, .6); lamp(F.P, 2*X-.35, 2.6, .6); bench_of(.85, -Y+1.9, 1.5, PI/2); lumps(X+1.1, -2.6, .7, .55, 'coal'); bars(S['F'].P, 3.9, .1, 6); ore_cart(-3.0, -Y-2.0, PI/2+.2, 'ore')
         edges(H-.1, (-X, -Y, 1, 1))
         return
     edges(H-.1, (-X, -Y, 1, 1), (X, -Y, -1, 1))
@@ -2234,13 +2304,17 @@ def end_house(v):                       # it closes the row. The wing turns the 
     if v != 1: iron_door(F, 1.6, (1.5, 0, 1.3, 1.6)[v], 2.1, v == 0); F.window(3.8, 1.15, .55, .65, shut='r', **GO)
     else: F.door(1.3, 1.0, 2.0, **GD); F.window(3.5, 1.1, 1.0, .9, shut='lr', **GO)
     F.window(1.4, STOREY+.95, .55, .7, shut='lr', **GO); F.window(w-1.4, STOREY+.95, .55, .7, shut='l', **GO); R.window(2.0, STOREY+.95, .5, .65, shut='lr', **GO); R.window(2.0, 1.15, .5, .6, shut='c', **GO); f = T['F']; f.door((1.9, 1.6, 2.2, 1.7)[v], .95, 1.95, **GD); v != 2 and f.window((xe-x1)/2, STOREY+.9, .55, .65, shut='lr', **GO); T['R'].window(t/2, (STOREY+.9, STOREY+.9, 1.2, 1.2)[v], .5, .6, shut='l', **GO)
-    grey_up(S); grey_up(T, 'L'); # the wind comes from the left and from the back
-    grey_roof(x0, y0, x1, y1, H, R_, 1, crest='ab' if v in (0, 2) else 'b'); r2 = (R_, R_-.15, 1.9, R_)[v]*t/w
+    if v == 0: course(F, STOREY+.05, .24, ('night', 'white')); course(R, STOREY+.05, .24, ('night', 'white')); course(f, STOREY+.05, .24, ('night', 'white')); lamp(f.P, 1.1, 2.5); sign(F.P, 2.6, STOREY+1.1, 'shield')
+    if v == 1: two_kinds(F, STOREY+.05); two_kinds(f, STOREY+.05); lamp(F.P, 2.2, 2.5); sign(F.P, 5.0, STOREY+.9, 'boot')
+    if v == 2: course(F, STOREY); course(f, .0+2.45, .24); hood_(f.P, 2.2, 2.25, 1.5, .7); lamp(F.P, 2.7, 2.5); vane(x0+w/2, y0+.6, H+R_+.2)
+    if v == 3: two_kinds(f, STOREY+.05, 'boards'); lamp(F.P, 2.75, 2.5); [shield(F.P, x, STOREY+1.15, .34) for x in (w/2,)]; sign(f.P, .5, 2.6, 'sword')
+    grey_up(S, 'F' if v == 1 else ''); grey_up(T, 'LF' if v in (1, 3) else 'L'); # the wind comes from the left and from the back
+    grey_roof(x0, y0, x1, y1, H, R_, 1, crest='ab' if v in (0, 2) else 'b', gab=dict(a=('stones', 'frame', 'boards', 'stones')[v], **({'b': 'stones'} if v in (1, 3) else {}))); r2 = (R_, R_-.15, 1.9, R_)[v]*t/w
     L_ = PARTS[NOW[0]]; n = len(L_)
-    grey_roof(x1-(w/2 if h2 > 4 else 0), y1-t, xe, y1, h2, min(r2, R_-.1) if h2 > 4 else 1.9, 0, crest='b', walls='b')
+    grey_roof(x1-(w/2 if h2 > 4 else 0), y1-t, xe, y1, h2, min(r2, R_-.1) if h2 > 4 else 1.9, 0, crest='b', walls='b', gab=dict(b=('boards', 'stones', 'stones', 'boards')[v]))
     L_[n:] = [q if q[2] != 'slates' or max(p[1] for p in q[0]) < y1 else ([V((max(p[0], x1), p[1], p[2])) for p in q[0]], *q[1:]) for q in L_[n:] if q[2] != 'slates' or max(p[1] for p in q[0]) < y1 or max(p[0] for p in q[0]) > x1+.05]   # the slates of the wing stop at the gable
     flue(x0+.9, .6, H+1.0, H+R_+1.3, 1.0, 1.1); h2 > 4 and flue(xe-.9, y1-t/2+.5, H+1.2, H+R_+.8, .8)
-    edges(H-.3, (x0, y0, 1, 1), (x1, y0, -1, 1)); edges(h2-.2, (xe, y1-t, -1, 1))
+    edges(STOREY if v == 1 else H-.3, (x0, y0, 1, 1), (x1, y0, -1, 1)); edges(STOREY if v in (1, 3) else h2-.2, (xe, y1-t, -1, 1))
     if v == 0: slope_wall(L.P, -.1, 9.1, 4.9, 1.35); slope_wall(B.P, 0, w+.1, 3.9, 1.0); bench_of(1.0, y0-.7, 1.5); breast(2.3, y0-1.1, .2); stone_wall_grey((xe-.2, y1-t-.1), (xe-.2, y1-t-3.2), (x1+.2, y1-t-3.4))
     if v == 1:                          # a round foot of stone turns the wind at the corner
         slope_wall(L.P, 1.4, 9.1, 4.3, 1.1); C = [ring(x0+.5, y1-.5, r, z, 12) for r, z in ((2.3, 0), (2.0, 1.2), (1.65, 2.8), (1.35, 4.6))]; loft('grey', C, [.03, .05, .05, 0], t=(.82, 1), top=False); loft('slates', [ring(x0+.5, y1-.5, 1.5, 4.55, 12), ring(x0+.5, y1-.5, 1.45, 4.7, 12), ring(x0+.5, y1-.5, .3, 5.6, 12)], [0, .02, 0], t=(.7, .98)); leather((x1+.4, y0+.6), (x1+2.8, y0+.9)); cask(x1+.5, y1-t-.6); goods(.9, y0-.7, 'c')
@@ -2253,19 +2327,20 @@ def stone_wall_grey(*pts, h=1.25, w=.44):   # the wall of a yard
         a, b = V((*p, 0)), V((*q, 0)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1)))*w/2; l = (b-a).length; [wall(o, d, l, h, mat='grey', lump=.03, cells=1.1, proud=3, edge=.04) for o, d in ((a+n, u), (b-n, -u))]; [face('grey', f, (.85, .85, .85), f[0], n) for f in ([a-n, a+n, a+n+V((0, 0, h)), a-n+V((0, 0, h))], [b+n, b-n, b-n+V((0, 0, h)), b+n+V((0, 0, h))])]; crown(a+V((0, 0, h)), b+V((0, 0, h)), w*1.25, .16, .7, 'cutgrey', lambda: tone(.7, .92))
 def ore_house(v):                       # the trader buys the ore of the rims and sells it to the smiths. The ore lies in the low store behind the house
     X, y0, y1 = ((3.75, -4.6, .9), (3.9, -4.4, 1.2), (3.7, -4.7, .9), (4.1, -4.4, .9))[v]; D = y1-y0; H, R_ = (5.4, 5.4, 5.5, 5.4)[v], (2.8, 2.9, 2.8, 2.8)[v]; h2 = 2.8; sw, sl = ((4.5, 5.0), (4.6, 4.6), (4.4, 5.4), (4.5, 5.0))[v]; sx = (0, -1.2, 1.0, 0)[v]
-    S = grey(-X, y0, X, y1, H, proud=10 if v != 3 else 1); T = grey(sx-sw/2, y1, sx+sw/2, y1+sl, h2); F, R, B, L = [S[k] for k in 'FRBL']; W_ = 2*X; dx = (W_/2, 2.0, W_-2.1, W_/2-1.4)[v]
+    S = grey(-X, y0, X, y1, H, proud=6 if v != 3 else 0); T = grey(sx-sw/2, y1, sx+sw/2, y1+sl, h2); F, R, B, L = [S[k] for k in 'FRBL']; W_ = 2*X; dx = (W_/2, 2.0, W_-2.1, W_/2-1.4)[v]
     lows, ups = (((1.3, W_-1.3), (1.2, W_/2, W_-1.2)), ((4.3, 6.3), (1.3, 3.2, 5.1, 6.6)), ((1.3, 3.3), (1.3, 3.4, 5.6)), ((5.0, 6.9), (1.3, 3.2, 5.2, 7.0)))[v]
     for x in lows: F.window(x, 1.1, .6, .85, shut='', **GO); grate(F.P, x, 1.1, .6, .85)
-    for x in ups: F.window(x, STOREY+.85, .62, .85, shut='lr', **GO)
+    for x in ups if v != 1 else (): F.window(x, STOREY+.85, .62, .85, shut='lr', **(GW if v == 2 else GO))
+    if v == 1: oriel(F, 2.0, STOREY+.6, 1.8, 1.6); oriel(F, W_-2.0, STOREY+.6, 1.8, 1.6); F.window(W_/2, STOREY+.85, .62, .85, shut='lr', **GO)
     for q in (R, L): q.window(D/2, STOREY+.9, .55, .7, shut='lr' if q is R else 'l', **GO)
     for x in (1.1, W_-1.1): B.window(x, STOREY+1.3 if abs(W_/2-x-sx) < sw/2 else STOREY+.9, .5, .6, shut='c', **GO)
     iron_door(T['R'], sl*.5, 1.9, 2.05, v in (1, 3)); T['L'].slit(sl/2, 1.5, .6, .26); T['B'].slit(sw/2, 1.5, .6, .26)
-    keep = [(-1, STOREY-.3, 30, .5), (dx-1.1, 0, 2.2, 2.7)]; [q.build(keep=keep if q is F else keep[:1]) for q in S.values()]; grey_foot(R); grey_foot(L); grey_foot(B); a = F.holes[:]; F.holes.append((dx-.7, 0, 1.4, 2.2, 'dark')); grey_foot(F); F.holes[:] = a
-    grey_up(T, 'F'); belt(S, STOREY-.02, 'FRL'); arched_door(lambda x, z, e=0: F.P(dx+x, z, e), 1.35, 1.95, 0, 'oldwood', 'cutgrey', 5, ringw=.36); box('cutgrey', F.P(dx, 0, .5), (2.3, 1.0, .16), None, tone(.8, .95)); [box('cutgrey', F.P(dx+s_*1.02, 0, .32), (.3, .4, .9), None, tone(.8, .95)) for s_ in (-1, 1)]
+    keep = [(-1, STOREY-.3, 30, .5), (dx-1.1, 0, 2.2, 2.7)]; v == 2 and two_kinds(F, STOREY+.08); v in (0, 3) and [course(q, H-.62 if q is not F else H-.5, .26, step=.46 if v == 0 else .65) for q in ((F, R, L) if v == 0 else (F,))]; [q.build(keep=keep if q is F else keep[:1]) for q in S.values() if v != 2 or q is not F]; grey_foot(R); grey_foot(L); grey_foot(B); a = F.holes[:]; F.holes.append((dx-.7, 0, 1.4, 2.2, 'dark')); v != 2 and grey_foot(F); F.holes[:] = a; [lamp(F.P, dx+b*1.1, 2.3, .4) for b in ((-1, 1) if v in (0, 1) else (1,) if v == 2 else (-1,))]; sign(F.P, (.25, W_-.2, .25, .25)[v], STOREY+.5, 'scale')
+    grey_up(T, 'F'); belt(S, STOREY-.02, 'RL' if v == 2 else 'FRL'); arched_door(lambda x, z, e=0: F.P(dx+x, z, e), 1.35, 1.95, 0, 'painted', 'cutgrey', 5, ringw=.36); box('cutgrey', F.P(dx, 0, .5), (2.3, 1.0, .16), None, tone(.8, .95)); [box('cutgrey', F.P(dx+s_*1.02, 0, .32), (.3, .4, .9), None, tone(.8, .95)) for s_ in (-1, 1)]
     if v == 3:                          # a part of the front stands out, with its own roof
-        q = grey(-X+.5+4.0, y0-1.1, X-.3, y0, H, proud=1); [q['F'].window(q['F'].w*.5, z, .7, .9, shut='lr', **GO) for z in (1.1, STOREY+.85)]; grey_up(q, 'B'); grey_roof(-X+4.5, y0-1.1, X-.3, y0+D/2, H, R_*(X*2-4.8)/D, 1, crest='a', walls='a', **BIGGER); edges(H-.3, (-X+4.5, y0-1.1, 1, 1), (X-.3, y0-1.1, -1, 1))
-    grey_roof(-X, y0, X, y1, H, R_, 0, crest='ab', **BIGGER); grey_roof(sx-sw/2, y1, sx+sw/2, y1+sl, h2, 1.9, 1, crest='b' if v in (0, 2) else '', walls='b', **BIGGER)
-    edges(H-.3, (-X, y0, 1, 1), (X, y0, -1, 1)); edges(h2-.2, (sx+sw/2, y1+sl, -1, -1), (sx-sw/2, y1+sl, 1, -1))
+        q = grey(-X+.5+4.0, y0-1.1, X-.3, y0, H, proud=0); [q['F'].window(q['F'].w*.5, z, .7, .9, shut='lr', **GO) for z in (1.1, STOREY+.85)]; grey_up(q, 'B'); grey_roof(-X+4.5, y0-1.1, X-.3, y0+D/2, H, R_*(X*2-4.8)/D, 1, crest='a', walls='a', gab=dict(a='stones'), **BIGGER); edges(H-.3, (-X+4.5, y0-1.1, 1, 1), (X-.3, y0-1.1, -1, 1))
+    grey_roof(-X, y0, X, y1, H, R_, 0, crest='ab', gab=dict(b=('stones', 'boards', 'stones', 'boards')[v]), **BIGGER); grey_roof(sx-sw/2, y1, sx+sw/2, y1+sl, h2, 1.9, 1, crest='b' if v in (0, 2) else '', walls='b', gab=dict(b=('boards', 'boards', 'stones', 'boards')[v]), **BIGGER)
+    edges(STOREY if v == 2 else H-.3, (-X, y0, 1, 1), (X, y0, -1, 1)); edges(h2-.2, (sx+sw/2, y1+sl, -1, -1), (sx-sw/2, y1+sl, 1, -1))
     for x in ((-X+.6, X-.6), (X-.6,), (-X+.6, .6), (-X+.6, -.4))[v]: flue(x, (y0+y1)/2+.2, H+1.5, H+R_+1.3, .85, 1.3, hat='pots' if v in (0, 3) else 'lean')
     g = sx+sw/2
     if v == 0: scale_of(2.7, y0-1.5, .2); lumps(g+1.3, y1+1.0, .75, .6); ore_cart(g+1.9, y1+3.6, -.2)
@@ -2273,10 +2348,6 @@ def ore_house(v):                       # the trader buys the ore of the rims an
     if v == 2: lumps(-X+1.0, y1+1.3, .8, .65); lumps(-X+1.6, y1+3.0, .7, .5, 'coal'); scale_of(-2.2, y0-1.3); [basket_of(-X+.5+.7*i, y0-.6) for i in range(2)]
     if v == 3: ore_cart(-3.4, y0-2.3, .3); lumps(g+1.3, y1+3.9, .7, .5, n=5)
 def basket_of(x, y, r=.3, h=.42): loft('rope', [ring(x, y, r*.8, 0, 9), ring(x, y, r, h, 9)], tri=False, t=(.6, .8), top=False); loft('ore', [ring(x, y, r*.95, h-.06, 7), ring(x, y, r*.5, h+.12, 7), ring(x, y, .04, h+.18, 7)], [0, .03, 0], t=(.66, .95))
-def aged(make):                         # wood without color, and rock as grey as the walls
-    def made(v):
-        make(v); L = PARTS[NOW[0]]; k = dict(woodlight=(.72, .84, 1), wood=(.84, .94, 1), door=(.66, .82, 1), crag=(.9, .925, .96)); L[:] = [(P, uv, m, tuple(min(1, a*b) for a, b in zip(t, k[m])) if m in k else t) for P, uv, m, t in L]
-    return made
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -2311,7 +2382,8 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'mirova-companies': (['reeds', 'shag', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())]),
     'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())]),
     'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())]),
-    'strongholds': (['grey', 'slates', 'cutgrey', 'oldwood', 'ore', 'coal', 'steel', 'crag', 'pool', 'hide', 'lit', 'plank', 'bark', 'end', 'rope', 'door', 'boulder', *BASIC], [('narrow', aged(gap_house), ()), ('normal', aged(work_house), ()), ('smithy', aged(smithy), ()), ('end', aged(end_house), ()), ('trader', aged(ore_house), ())])}
+    'strongholds': (['grey', 'slates', 'cutgrey', 'oldwood', 'painted', 'limed', 'ore', 'coal', 'steel', 'crag', 'pool', 'hide', 'lit', 'end', 'rope', 'door', *BASIC], [('narrow', dressed(gap_house, ('rust', OCHRE), ('night', BLUE), ('', RED), ('night', GREEN)), ()), ('normal', dressed(work_house, ('rust', BLUE), ('', GREEN), ('night', OCHRE), ('', RED)), ()),
+        ('smithy', dressed(smithy, ('rust', RED), ('night', GREEN), ('night', BLUE), ('', OCHRE)), ()), ('end', dressed(end_house, ('night', RED), ('', BLUE), ('rust', GREEN), ('', OCHRE)), ()), ('trader', dressed(ore_house, ('rust', GREEN), ('', RED), ('night', OCHRE), ('rust', BLUE)), ())])}
 LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
