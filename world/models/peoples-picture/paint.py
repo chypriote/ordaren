@@ -76,28 +76,10 @@ def uv(p, i):
     q = VIEWS[i] @ p; s, tx, ty = place[i]
     return ((q.x * s + tx) / W, 1 - (-q.z * s + ty) / H)
 
-# the front face of the picture is turned a little: it has its own lay, from the two eyes and the mouth
-#         model: eyes x, x, z, mouth z        picture pixels: eyes x, x, y, mouth x, y
-FACE = dict(sorenai=((-.0544, .0469, 1.747, 1.647), (305.7, 372.3, 240.7, 339, 292.3)),
-            olmiri=((-.0484, .0373, 1.270, 1.197), (313.3, 378.3, 257.3, 344, 308.3)))
-(x0, x1, ez, mz), (u0, u1, ey, mx, my) = FACE[NAME]
-def face_uv(p):
-    t = (ez - p.z) / (ez - mz)                                  # 0 at the eyes, 1 at the mouth
-    middle = (u0 + u1) / 2 + (mx - (u0 + u1) / 2) * min(1, max(0, t))
-    return ((middle + (p.x - (x0 + x1) / 2) * (u1 - u0) / (x1 - x0)) / W, 1 - (ey + (my - ey) * t) / H)
-
-# the head has its own lay on the two side views too: a plane through the eye, the ear and the mouth
-#       model (depth, height): eye, ear, mouth      picture pixels of them in view 2 (left side), then view 4 (right side)
-SIDE = dict(sorenai=(((-.1726, 1.749), (-.0126, 1.761), (-.181, 1.647)),
-                     ((705, 243), (762, 240), (690, 299)), ((1662, 242), (1605, 241), (1677, 299))),
-            olmiri=(((-.1217, 1.268), (.0094, 1.260), (-.132, 1.197)),
-                    ((709, 260), (785, 262), (693, 316)), ((1662, 260), (1588, 262), (1678, 316))))
-points, left, right = SIDE[NAME]
-LAY = [np.linalg.solve([[y, z, 1] for y, z in points], np.array(px)) for px in (left, right)]
-def side_uv(p, i):
-    u, v = np.array((p.y, p.z, 1)) @ LAY[i]
-    return (u / W, 1 - v / H)
-
+# ---------- the head has one even paint, so that no edge runs round the face. Its eyes, mouth and scales are shapes.
+#       picture pixels of a plain patch (left, top, right, bottom) of skin and of hair, and the height of the neck
+PATCH = dict(sorenai=dict(skin=(1158, 178, 1218, 238), neck=1.56),
+             olmiri=dict(skin=(1118, 420, 1170, 520), hair=(1160, 180, 1220, 250), neck=1.10))[NAME]
 # ---------- paint
 def family(o):
     k = o.name
@@ -128,6 +110,32 @@ t = nt.nodes.new('ShaderNodeTexImage'); t.image = paintimg; t.extension = 'EXTEN
 x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'
 x.inputs['Factor'].default_value = 1; x.inputs['B'].default_value = (.72, .72, .72, 1)      # the picture has its own shade
 nt.links.new(t.outputs['Color'], x.inputs['A']); nt.links.new(x.outputs['Result'], b.inputs['Base Color'])
+def colour(m): return np.array(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:3])
+mean = {k: np.mean([colour(m) for m in bpy.data.materials if m.name.startswith(k + ' ')], 0) for k in ('skin', 'sand skin', 'scale', 'hair')
+        if any(m.name.startswith(k + ' ') for m in bpy.data.materials)}
+made = {}
+def even(kind, flat_):
+    # the patch of the picture, mirrored so that it repeats without a seam, with the light and dark facets of the flat model
+    if kind not in made:
+        l, t, r, b_ = PATCH[kind]
+        p = rgb[t:b_, l:r]
+        p = np.clip(np.median(p, (0, 1)) + np.clip(p - ndimage.gaussian_filter(p, (1.2, 1.2, 0)), -.025, .025), 0, 1).astype(np.float32)      # its grain, without its facets
+        p = np.concatenate([p, p[:, ::-1]], 1); p = np.concatenate([p, p[::-1]], 0)
+        img_ = bpy.data.images.new(f'{NAME} {kind}', p.shape[1], p.shape[0])
+        img_.pixels.foreach_set(np.dstack([p[::-1], np.ones(p.shape[:2])]).astype(np.float32).ravel())
+        img_.filepath_raw = f'{OUT}/{NAME}-{kind}.png'; img_.file_format = 'PNG'; img_.save(); bpy.data.images.remove(img_)
+        made[kind] = bpy.data.images.load(f'{OUT}/{NAME}-{kind}.png'); made[kind].name = f'{NAME} {kind}'; made[kind].pack()
+        os.remove(f'{OUT}/{NAME}-{kind}.png')
+    key = (kind, flat_.name)
+    if key not in made:
+        base = mean.get(flat_.name.rsplit(' ', 1)[0])
+        ratio = (colour(flat_) / base) ** (.08 if NAME == 'sorenai' else .3) if base is not None else np.ones(3)      # the facets differ a little only
+        m = paint.copy(); m.name = f'even {kind} {flat_.name}'
+        m.node_tree.nodes['Image Texture'].image = made[kind]
+        m.node_tree.nodes['Image Texture'].extension = 'REPEAT'
+        m.node_tree.nodes['Mix'].inputs['B'].default_value = [float(min(1, (.84 if NAME == 'sorenai' else .74) * v)) for v in ratio] + [1]
+        made[key] = m
+    return made[key]
 for o in parts:
     if o.name in OWN: continue
     me = o.data; fam = family(o)
@@ -143,19 +151,13 @@ for o in parts:
             vis = sum(clear(p + d * .004, d, fam) for p in samples) / len(samples)
             score = vis ** 2 * (abs(f.normal.dot(d)) + .08)
             if score > best[0]: best = (score, i, vis)
-        # the head: what looks forward has the paint of the front face, what looks to a side has that profile
-        n = f.normal
-        head = c.z > mz - .9 * (ez - mz) and abs(c.x) < .15
-        face = head and c.y < 0 and -n.y > abs(n.x) and abs(c.x) < .11
-        side = head and not face and abs(n.x) >= abs(n.y) * .6 and abs(n.x) >= abs(n.z) * .6
         # a pale spot on the tail comes from the linen beside it in the picture, and skin on the hair from the brow
-        if fam in ('Tail', 'Fur', 'Spine fur', 'Hair') and not (face or side):
+        if fam in ('Tail', 'Fur', 'Spine fur'):
             u, v = uv(c, best[1])
-            if filled[min(H - 1, max(0, int((1 - v) * H))), min(W - 1, max(0, int(u * W)))][0] > (.38 if fam == 'Hair' else .55):
+            if filled[min(H - 1, max(0, int((1 - v) * H))), min(W - 1, max(0, int(u * W)))][0] > .55:
                 best = (best[0], best[1], 0)
-        if face or side or best[2] >= .4:
-            for li, p in zip(f.loop_indices, pts):
-                layer.data[li].uv = face_uv(p) if face else side_uv(p, 0 if c.x > 0 else 1) if side else uv(p, best[1])
+        if best[2] >= .4:
+            for li, p in zip(f.loop_indices, pts): layer.data[li].uv = uv(p, best[1])
             seen.append((f.index, c, f.material_index))
         else: hidden.append((f.index, c, f.material_index, best[1]))
     # a face that no view shows borrows the paint of the nearest face of its own color that one view does show
@@ -168,8 +170,22 @@ for o in parts:
         d = me.polygons[min(same, key=lambda s: (s[1] - c).length_squared)[0]]
         donor = [layer.data[li].uv.copy() for li in d.loop_indices]
         for k, li in enumerate(f.loop_indices): layer.data[li].uv = donor[k % len(donor)]
-    me.materials.clear(); me.materials.append(paint)
-    for f in me.polygons: f.material_index = 0
+    flats = list(me.materials); used = [paint]; index = []
+    for f in me.polygons:
+        m = flats[f.material_index]; c = f.center
+        kind = 'hair' if fam == 'Hair' else 'skin' if fam in ('skin', 'Scale') and c.z > PATCH['neck'] and abs(c.x) < .15 and not m.name.startswith(('throat', 'ear inside')) else None
+        if not kind: index.append(0); continue
+        new = even(kind, m)
+        if new not in used: used.append(new)
+        index.append(used.index(new))
+        axis = max(range(3), key=lambda i: abs(f.normal[i]))
+        for li, vi in zip(f.loop_indices, f.vertices):
+            p = me.vertices[vi].co
+            u, v = (p.y, p.z) if axis == 0 else (p.x, p.z) if axis == 1 else (p.x, p.y)
+            layer.data[li].uv = (u / .24, v / .24)
+    me.materials.clear()
+    for m in used: me.materials.append(m)
+    for f, i in zip(me.polygons, index): f.material_index = i
 # they are as dark as the paint around them
 for m in {m for o in parts if o.name in OWN for m in o.data.materials if m != paint}:
     c = m.node_tree.nodes['Principled BSDF'].inputs['Base Color']
