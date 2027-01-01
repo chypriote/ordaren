@@ -21,4 +21,5 @@
 - [Faith and dark cults](../peoples/ondavan/faith-and-dark-cults.md)
 - [Temples and monasteries](../peoples/ondavan/temples-and-monasteries.md)
 - [Money](../peoples/ondavan/money.md)
+- [Guilds](../peoples/ondavan/guilds.md)
 - [The accents](../peoples/ondavan/the-accents.md)
