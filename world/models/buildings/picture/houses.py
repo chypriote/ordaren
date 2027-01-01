@@ -48,11 +48,17 @@ def sods(colors=('#917d60', '#a5906e', '#827559', '#baa37e', '#8a7150', '#776c54
         y = np.arange(n)[:, None, None]/n; base *= 1-.42*np.clip((y-.8)/.2, 0, 1); base[:5] *= 1.14; im[r*n:(r+1)*n] = base
     return np.clip(im*(1+.05*noise(h, W, 9, 12))[..., None], 0, 1), True
 MAKE['sods'] = sods; MAKE['turf'] = grass; MAKE['log'] = lambda: wood('#6b5643', '#86725a'); MAKE['logpale'] = lambda: wood('#b28f62', '#a37f54'); MAKE['hide'] = lambda: clay('#a5825c', 1.6); MAKE['field'] = lambda: rock('#8b8478')
+def reed_mat(c='#cdb78c', high=.96, wide=3):        # a mat of reeds that lie beside each other, with the lines of the string that holds them
+    im = np.ones((round(high*DEN/wide)*wide, W, 3))*hexc(c); h = len(im)
+    for y in range(0, h, wide): im[y:y+wide] *= (rnd.uniform(.84, 1.1)*(1+.07*noise(wide, W, .5, 60)))[..., None]; im[y] *= .84; im[y+1:y+2] *= 1.07; x = rnd.randrange(W); im[y:y+wide, x:x+2] *= .7
+    for k in range(round(W/DEN/.48)): x = round(k*W/round(W/DEN/.48)); im[:, x:x+2] *= np.where(np.arange(h)//wide % 2, .66, .84)[:, None, None]; im[:, x+2:x+3] *= 1.12
+    return im, True
 def weave(c='#96404a', line='#c79a6c', dark='#7c323c'):    # the red cloth of Mirova, with thin stripes
     im = np.ones((round(.9*DEN), W, 3))*hexc(c); [im.__setitem__(slice(round(a*DEN), round(b*DEN)), hexc(q)) for a, b, q in ((.1, .24, dark), (.14, .16, line), (.18, .2, line), (.62, .7, dark))]
     h = len(im); return im*(1+.05*noise(h, W, 2, 5)+.04*noise(h, W, 9, 26)+.02*noise(h, W, .8, 1))[..., None], True
 MAKE['pale'] = lambda: stones('pale', ('#e3d7bd', '#dacdb0', '#ebe1cd', '#d3c3a3', '#e0d2b6', '#e2d9c6'), 8, .36, (.42, .58, .8, 1.05), .6, 1.13, .35, .07, .03, .31, .75); MAKE['cutpale'] = lambda: rock('#e4d9c1'); MAKE['lime'] = lambda: clay('#e3d6ba', 2.0); MAKE['salted'] = lambda: plain('#efe9dd', .03, 1.03)      # the stone, the roofs and the salt of Mirova
-MAKE['mat'] = lambda: stones('mat', ('#b5a274', '#a89568', '#c2b085', '#9d8c62'), 10, .09, (.16, .2, .24), .74, 1.16, .2, .07, .03, .1); MAKE['red'] = weave
+MAKE['mat'] = lambda: stones('mat', ('#b5a274', '#a89568', '#c2b085', '#9d8c62'), 10, .09, (.16, .2, .24), .74, 1.16, .2, .07, .03, .1); MAKE['drift'] = lambda: wood('#a3927a', '#b9ab92'); MAKE['reeds'] = reed_mat
+MAKE['red'] = weave
 MAKE['soil'] = lambda: even('#5f5144', 1.2, .05); MAKE['linen'] = lambda: even('#e6dcc2', .6, .018); MAKE['pool'] = lambda: plain('#5d7c80', .05, 1)
 MAKE['king'] = lambda: stones('king', ('#c9b89c', '#bbaa8f', '#d3c2a5', '#c2b297', '#ad9d84'), 4, .62, (.9, 1.2, 1.5, 1.9), .76, 1.1, .25, .05, worn=.4)     # the halls of the kingdom
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
@@ -1410,6 +1416,206 @@ def broken_house(v):                    # nobody repairs a house until somebody 
         S = pale(-X, .6, X, Y, H-.1); f = S['F']; arch(f, 4.6, 1.1, 1.5, kind=('red', 0, .65)); eye(f, 1.5, 1.5, .55, .6); eye(S['B'], 2.0, 1.6, .5, .55); eye(S['B'], 5.0, 1.6, .5, .55, 'm'); eye(S['L'], 1.6, 1.6, .5, .55); raise_(S); O((-X, -Y+.25), (X, -Y+.25), [(0, 2.9), (1.2, 2.7), (2.3, 2.5), (3.4, 1.5), (4.6, .7), (7, .5)], [(2.1, 1.05, 0, 1.45, 1.95, '')], proud=6); O((X-.25, -Y), (X-.25, .6), [(0, .5), (2, .9), (3.2, 1.9), (4.3, 2.8)], proud=4); O((-X+.25, .6), (-X+.25, -Y), [(0, 3.1), (1.6, 2.2), (3, 2.4), (4.3, 2.9)], [(2.2, .55, 1.2, 1.7, 1.7, 'dark')], proud=5); slabs(-X+.5, -Y+.5, X-.5, .6, .0, 1.1, .3); top(-X, .6, X, Y, H-.1, 'lime', .5, lost=.3); [hump(x, 2.2, 2.0, 2.4, H-.06, .5) for x in (-2.1, 0, 2.1)]; mats(-X+.1, -Y+.1, -.4, .6, 2.95, 2.9, n=3, poles_=3); [pole((-.5, -Y+.5, 0), (-.5, -Y+.5, 2.95), .1, 'plank')]; P, M, _ = at((-.5, -3.0, 0), (0, 1, 0)); hang(P, .0, 1.5, .5, 2.8, 'mat', 0); bed(-2.4, -1.6, .03); jar(2.7, .1); jar(2.2, .2, 0, .8); table(1.6, -1.8, 1.3, .7); rubble_at(1.9, -Y-.9, 7, 1.2); corners(H-.1, (X, Y, -1, -1), (-X, Y, 1, -1), mat='cutpale')
     if v == 3:                          # the whole front fell. A raft stands in the hole, with a door cut in it
         S = pale(-X, -2.6, X, Y, H); S.pop('F'); eye(S['L'], 3.0, 1.6, .5, .55, 'c'); eye(S['R'], 2.2, 1.6, .5, .55); eye(S['R'], 4.6, 1.6, .5, .55, 'm'); low_door(S['B'], 4.9, .95, 1.95, 'boards'); raise_(S); O((-X, -Y+.45), (-1.9, -Y+.45), [(0, 2.9), (.8, 2.2), (1.6, 1.0)], proud=2); O((2.3, -Y+.45), (X, -Y+.45), [(0, .8), (.6, 1.7), (1.2, 2.7)], proud=2); [O(*q, [(0, 2.5), (1.0, 2.5)], proud=2) for q in (((-X+.25, -2.5), (-X+.25, -Y+.3)), ((X-.25, -Y+.3), (X-.25, -2.5)))]; face('dark', [(-X+.4, -2.55, 0), (X-.4, -2.55, 0), (X-.4, -2.55, H), (-X+.4, -2.55, H)], (1, 1, 1)); P, M, _ = at((-2.5, -Y+.1, 0), (1, 0, 0)); raft(P, M, .2, 2.1, .05, 2.7, .0); raft(P, M, 3.2, 5.0, .05, 2.6, .0); beam(P(-.1, 2.05, .2), P(5.2, 2.05, .2), .14, .16, 'bark'); raft(P, M, 2.1, 3.2, 2.1, 2.75, .0, 4); hang(P, 2.15, 3.15, .1, 2.02, 'red', .05); mats(-X-.1, -Y-.9, X+.1, -2.3, 2.55, 3.25, n=6, poles_=6); [pole((x, -Y-1.5, 0), (x+.05, -Y+.05, 1.9), .09, 'plank') for x in (-2.0, 1.9)]; top(-X, -2.6, X, Y, H, 'slabs', .6, lost=.3); shade(((-X+.3, -.4, H+2.1), (.6, -.4, H+2.1), (.6, 3.2, H+2.0), (-X+.3, 3.2, H+2.0)), 'mat', foot=H, n=3, sag=.1, hem=.15); bed(-2.2, 1.4, H, 0, 'red'); jar(2.6, 2.6, H+.08); rubble_at(3.6, -Y-.9, 5, .8); rubble_at(-3.5, -Y-1.0, 4, .6); corners(H, (-X, Y, 1, -1), (X, Y, -1, -1), mat='cutpale'); seat(.1+3.0, -Y-1.9, 1.3, 0, .2)
+AGED = ((.68, .69, .67), (.84, .85, .81)); DRIED = ((.8, .78, .7), (.95, .93, .84)); FRESH = ((.7, .77, .62), (.85, .9, .74)); STEM = ((.92, .92, .82), (1, 1, .93))      # the colors of mats and reeds: old and grey, dry and yellow, new and green
+def tube(pts, r, mat='reeds', color=STEM, n=5, ends=True, taper=1):      # a bundle of stiff reeds that follows these points
+    pts = [V(p) for p in pts]; R_ = []; side = None; q0 = rnd.uniform(0, 9)
+    for i, p in enumerate(pts):
+        z = (pts[min(i+1, len(pts)-1)]-pts[max(i-1, 0)]).normalized(); x = z.cross(V((0, 0, 1))) if side is None else side-z*side.dot(z); x = x if x.length > .05 else z.cross(V((1, 0, 0))); side = x.normalized(); y = z.cross(side); k = r*(1+(taper-1)*i/(len(pts)-1)); R_.append([p+(side*math.cos(j/n*math.tau)+y*math.sin(j/n*math.tau))*k for j in range(n)])
+    c = [mix(color) for _ in range(n)]
+    for i in range(len(pts)-1):
+        for j in range(n): k = (j+1) % n; w = rnd.uniform(.94, 1.04); face(mat, (R_[i][j], R_[i][k], R_[i+1][k], R_[i+1][j]), tuple(min(1, v*w) for v in c[j]), pts[i], pts[i+1]-pts[i], q0+i*.7, j*.3)
+    if ends: face(mat, R_[0][::-1], c[0]); face(mat, R_[-1], c[1])
+def tie(p, d, r): d = V(d).normalized()*.05; tube((V(p)-d, V(p)+d), r*1.28, 'rope', ((.72, .68, .62), (.9, .88, .84)), 5)
+def stalks(p, d, n=6, r=.1, l=.5, seeds=False):       # the loose ends of a bundle
+    p, d = V(p), V(d).normalized(); x = d.cross(V((.3, .2, .9))).normalized(); y = d.cross(x)
+    for i in range(n): g = (i+rnd.random()*.5)/n*math.tau; e = x*math.cos(g)+y*math.sin(g); w = (y*math.cos(g)-x*math.sin(g))*.03; a = p+e*r*.6; t = a+d*l*rnd.uniform(.6, 1.1)+e*l*.22; c = mix(STEM); face('reeds', (a-w, a+w, t), c); face('reeds', (a+w, a-w, t), c); seeds and tube((t-d*.1, t+d*.18), .05, 'bark', ((.9, .74, .62), (1, .86, .74)), 3, taper=.6)
+def mat_pick(mixed): return mix(rnd.choices((AGED, DRIED, FRESH), mixed)[0])
+class Hut:
+    """a hut of mats on bent bundles of reeds. o: the middle on the ground, a: the way of the front, r: half the width, l: the length, h: the height
+    mixed: how many mats are old, dry and new. up: (span, side) where the mat is rolled up. kind: round, or point for two bundles that meet in a point"""
+    def __init__(s, o, r, l, h, a=0, kind='round', spans=3, mixed=(3, 4, 1), up=(), rows=3, bare=(), ribs=.075, fine=True): s.o, s.r, s.l, s.h, s.kind, s.spans, s.mixed, s.up, s.rows, s.bare, s.ribs, s.fine = V((*o, 0)), r, l, h, kind, spans, mixed, up, rows, bare, ribs, fine; s.M = Matrix.Rotation(a, 3, 'Z'); s.T = [s.prof(i/80) for i in range(41)]
+    def prof(s, t):
+        q = min(t, 1-t)
+        if s.kind == 'point': R = 1.7*s.r; m = math.acos(1-s.r/R); f = m*q*2; a, z = -s.r+R*(1-math.cos(f)), R*math.sin(f)*s.h/(R*math.sin(m))
+        else: a, z = -s.r*math.cos(PI*q), s.h*math.sin(PI*q)**.72
+        return (a if t <= .5 else -a), z
+    def w(s, a, b, z): return s.o+s.M @ V((a, b, z))
+    def p(s, t, b, e=0): (a, z), (c, y), (d, x) = s.prof(t), s.prof(max(0, t-.01)), s.prof(min(1, t+.01)); k = math.hypot(d-c, x-y); return s.w(a-(x-y)/k*e, b, z+(d-c)/k*e)
+    def top(s, a): return float(np.interp(-abs(a), [q[0] for q in s.T], [q[1] for q in s.T]))        # the height of the hut at this place across it
+    def mat(s, t0, t1, b0, b1, nt=2, low=True):         # one mat on the bundles. t0 is the lower edge
+        c = mat_pick(s.mixed); turn = rnd.random() < .3; nb = max(1, round((b1-b0)/1.1)); sg = 1 if t1 > t0 else -1; G = [[s.p(min(1, max(0, t0+(t1-t0)*j/nt+rnd.uniform(-.008, .008))), b0+(b1-b0)*i/nb, (.09-.07*j/nt if low else .07)+rnd.uniform(0, .035)) for i in range(nb+1)] for j in range(nt+1)]; al = s.M @ V((0, 1, 0)); al = (G[1][0]-G[0][0]) if turn else al; o = G[0][0]; u0 = rnd.uniform(0, 9)
+        for j in range(nt):
+            for i in range(nb):
+                q = (G[j][i], G[j][i+1], G[j+1][i+1], G[j+1][i])
+                for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])): t = tuple(v*rnd.uniform(.94, 1.03) for v in c); f = f if sg < 0 else f[::-1]; face('reeds', f, t, o, al, u0); face('reeds', f[::-1], tuple(v*.6 for v in t), o, al, u0)
+        if low:                         # the loose ends of the reeds at the lower edge
+            m = nb*3; d = (G[0][0]-G[1][0]).normalized()
+            for i in range(m): x = lambda k: s.p(t0, b0+(b1-b0)*k/m, .1); a, b = x(i), x(i+1); e = (a+b)/2+d*rnd.uniform(.05, .17); e.z = max(e.z, .0); t = tuple(v*.9 for v in c); face('reeds', (a, b, e), t, o, al); face('reeds', (b, a, e), t, o, al)
+    def skin(s):
+        n = s.rows; k = .5/(n-.5); E = [k*i for i in range(n)]
+        for i in range(s.spans):
+            b0, b1 = -s.l/2+s.l*i/s.spans-.06, -s.l/2+s.l*(i+1)/s.spans+.06
+            if i in s.bare: continue
+            for side in 'lr':
+                if (i, side) in s.up:
+                    t = E[-1]-.02; t = t if side == 'l' else 1-t; tube([s.p(t, b0+(b1-b0)*q, .12) for q in (0, .5, 1)], .15, 'reeds', DRIED, 7); [tie(s.p(t, b0+(b1-b0)*q, .12), s.M @ V((0, 1, 0)), .15) for q in (.2, .8)]; continue
+                for j in range(n-1): a, b = max(0, E[j]-.015), E[j+1]+.03; c = rnd.uniform(-.05, .05); s.mat(*((a, b) if side == 'l' else (1-a, 1-b)), b0+c, b1+c)
+            c = rnd.uniform(-.05, .05); s.mat(E[-1]-.015, .5+.02, b0+c, b1+c, 2); s.mat(1-E[-1]+.015, .5-.02, b0+c, b1+c, 2)
+    def frame(s, lath=(.18, .5, .82), skip=()):  # the bent bundles, and thin ones along the hut that hold the mats
+        for i in range(s.spans+1):
+            if i in skip: continue
+            b = -s.l/2+s.l*i/s.spans; m = 10 if s.fine else 8; tube([s.p(t/m, b, .13) for t in range(m+1)], s.ribs, n=5 if s.fine else 4); [tie(s.p(t, b, .13), s.p(t+.02, b, .13)-s.p(t, b, .13), s.ribs) for t in ((.1, .3, .5, .7, .9) if s.fine else (.25, .75))]
+        for t in lath: tube([s.p(t, -s.l/2-.22+(s.l+.44)*i/4, .13 if t == .5 else .18) for i in range(5)], .045)
+    def end(s, side=-1, door=None, inset=.12, hole=False):         # the mats that close one end. side: -1 front, 1 back. door: middle, width, height, what hangs in it
+        b = side*(s.l/2-inset); X = [-s.r]
+        cuts = sorted({-s.r, s.r, -s.r*.95, -s.r*.82, s.r*.82, s.r*.95, *((door[0]-door[1]/2, door[0]+door[1]/2) if door else ())})
+        for p, q in zip(cuts, cuts[1:]): m = max(1, round((q-p)/.55)); X += [p+(q-p)*i/m for i in range(1, m+1)]
+        for p, q in zip(X, X[1:]):
+            z0 = door[2] if door and abs((p+q)/2-door[0]) < door[1]/2 else 0; e = side*rnd.uniform(0, .07); h0, h1 = s.top(p)+.05, s.top(q)+.05
+            if max(h0, h1) <= z0+.05: continue
+            h0, h1 = max(h0, z0), max(h1, z0); f = [s.w(p-.03, b+e, z0), s.w(q+.03, b+e, z0), s.w(q+.03, b+e*.3, h1), s.w(p-.03, b+e*.3, h0)]; c = mat_pick(s.mixed); al = (0, 0, 1) if rnd.random() < .6 else None; face('reeds', f if side < 0 else f[::-1], c, f[0], al); face('reeds', f[::-1] if side < 0 else f, tuple(.6*v for v in c), f[0], al)
+        if door:
+            x, w_, h, fill = door; y = b+side*.1; [tube((s.w(x+k*(w_/2+.05), y, -.02), s.w(x+k*(w_/2+.05), y, h+.18)), .06) for k in (-1, 1)]; tube((s.w(x-w_/2-.25, y+side*.06, h+.04), s.w(x+w_/2+.25, y+side*.06, h+.04)), .055); [tie(s.w(x+k*(w_/2+.05), y+side*.03, h+.04), (0, 0, 1), .08) for k in (-1, 1)]
+            if not hole: f = [s.w(x-w_/2, b-side*.5, 0), s.w(x+w_/2, b-side*.5, 0), s.w(x+w_/2, b-side*.5, h+.1), s.w(x-w_/2, b-side*.5, h+.1)]; face('dark', f if side < 0 else f[::-1], (1, 1, 1)); [face('reeds', [s.w(x+k*w_/2, b, 0), s.w(x+k*w_/2, b-side*.5, 0), s.w(x+k*w_/2, b-side*.5, h+.1), s.w(x+k*w_/2, b, h+.1)][::-1 if k*side < 0 else 1], (.5, .5, .45)) for k in (-1, 1)]
+            P = lambda a, z, e=0: s.w(a, b+side*(.04+e), z)
+            if fill == 'roll': tube((P(x-w_/2-.05, h-.1, .12), P(x+w_/2+.05, h-.1, .12)), .13, 'reeds', DRIED, 7); [tie(P(x+k*w_*.3, h-.1, .12), s.M @ V((1, 0, 0)), .13) for k in (-1, 1)]
+            elif fill == 'flap': q = [P(x-w_/2-.1, h, .1), P(x+w_/2+.1, h, .1), P(x+w_/2+.1, h-.15, 1.45), P(x-w_/2-.1, h-.15, 1.45)]; mat_on(q if side > 0 else q[::-1], 'reeds'); [tube((P(x+k*(w_/2), 0, 1.42), P(x+k*(w_/2), h-.1, 1.42)), .035) for k in (-1, 1)]
+            elif fill: m, a0, a1 = fill if isinstance(fill, tuple) else (fill, 0, 1); hang((lambda a, z, e=0: P(a, z, e)) if side < 0 else (lambda a, z, e=0: P(2*x-a, z, e)), x-w_/2+w_*a0, x-w_/2+w_*a1, .06, h, m, .0)
+def weigh(x0, y0, x1, y1, n): [clod(x0+(x1-x0)*(i+rnd.uniform(.2, .8))/n, y0+(y1-y0)*(i+rnd.uniform(.2, .8))/n, rnd.uniform(.3, .46)) for i in range(n)]       # stones on the lower edge of the mats
+def clod(x, y, s=.4, z=0): a = rnd.random(); n = rnd.choice((5, 6)); k = s*.62; loft(rnd.choice(('cutpale', 'cutpale', 'salted')), [ring(x, y, k*.95, z, n, a), ring(x, y, k, z+s*.28, n, a+.3), ring(x, y, k*.5, z+s*.6, n, a+.5)], [s*.05, s*.1, s*.05], t=(.78, 1), ends=True)
+def round_hut(r, h, mixed=(3, 4, 1), door=(1.0, 1.35), rows=4, n=12, kind='dome', poles=4, skip=(), a0=-PI/2, fill=None, patch={}): # mats around a circle. skip: (row, part) without a mat. patch: (row, part) with a piece of cloth or hide
+    def P(g, k, e=0): q = k*PI/2; c, z = (math.cos(q)**.8 if q < PI/2 else 0, math.sin(q)**.86) if kind == 'dome' else (1-k**2.1*.93, k); return V(((r*c+e)*math.cos(g), (r*c+e)*math.sin(g), h*z+e*(.3 if k < .95 else 1)))
+    half = math.asin(min(.95, door[0]/2/r)); k_ = next(k/100 for k in range(100) if P(0, k/100).z >= door[1]); G = sorted({a0+half+(math.tau-2*half)*i/(n-1) for i in range(n)}); E = [0, *[k_*(i+1)/(rows//2) for i in range(rows//2)], *[k_+(1-k_)*(i+1)/(rows-rows//2) for i in range(rows-rows//2)]]
+    def sheet(g0, g1, k0, k1, c, e0=.1, e1=.03, mat='reeds'):
+        gm = (g0+g1)/2; q = [P(g0, k0, e0+rnd.uniform(0, .04)), P(gm, k0, e0+.02), P(g1, k0, e0+rnd.uniform(0, .04)), P(g1, k1, e1), P(gm, k1, e1+.01), P(g0, k1, e1)]; al = V((-math.sin(gm), math.cos(gm), 0)) if rnd.random() < .7 else q[4]-q[1]; u0 = rnd.uniform(0, 9)
+        for f in ((0, 1, 4), (0, 4, 5), (1, 2, 3), (1, 3, 4)): t = tuple(v*rnd.uniform(.93, 1.03) for v in c); w = [q[i] for i in f]; face(mat, w, t, q[0], al, u0); face(mat, w[::-1], tuple(.6*v for v in t), q[0], al, u0)
+        for i in range(4): s = lambda x: P(g0+(g1-g0)*x/4, k0, e0+.02); a, b = s(i), s(i+1); d = (P(gm, k0, e0)-P(gm, min(1, k0+.1), e0)).normalized(); e = (a+b)/2+d*rnd.uniform(.04, .15); e.z = max(0, e.z); t = tuple(.9*v for v in c); face(mat, (a, e, b), t, a, al); face(mat, (a, b, e), t, a, al)
+    for j in range(rows):
+        two = 2 if j < rows-1 else 1; c = None
+        for i in range(0, n-1):
+            if c is None or i % two == 0: c = mat_pick(mixed)
+            if (j, i) in skip: continue
+            sheet(G[i]-.02, G[i+1]+.02, max(0, E[j]-.02), min(1, E[j+1]+.03), c)
+            (j, i) in patch and sheet(G[i]+.05, G[i+1]-.03, E[j]+(E[j+1]-E[j])*.12, E[j]+(E[j+1]-E[j])*.9, tone(.84, 1), .14, .1, patch[j, i])
+        if E[j] >= k_-.01: sheet(a0-half-.02, a0+half+.02, E[j]-.02, min(1, E[j+1]+.03), mat_pick(mixed))
+    for i in range(poles):
+        g = a0+half*1.1+i*PI/poles if kind == 'dome' else a0+half*1.1+(math.tau-2.2*half)*i/(poles-1)
+        if kind == 'dome': L = [P(g, k/6, .13) for k in range(7)]+[P(g+PI, k/6, .13) for k in range(5, -1, -1)]; tube(L, .062); [tie(L[m], L[m+1]-L[m], .062) for m in (1, 3, 9, 11) if m < len(L)-1]
+        else: L = [P(g, k/5, .12) for k in range(6)]; d = (L[-1]-L[-2]).normalized(); L.append(L[-1]+d*.55); tube(L, .06, taper=.7); stalks(L[-1], d, 4, .05, .4); [tie(L[m], L[m+1]-L[m], .062) for m in (1, 3)]
+    for k in (.3, .62): z = [P(a0+half+(math.tau-2*half)*i/14, k, .17) for i in range(15)] if k < k_ else [P(a0+math.tau*i/15, k, .17) for i in range(16)]; tube(z, .035, n=4, ends=False)
+    y = V((math.cos(a0), math.sin(a0), 0)); x = V((-y.y, y.x, 0)); w = door[0]/2; b = y*(math.sqrt(r*r-w*w)+.02); [tube((b+x*a*(w+.03)-V((0, 0, .02)), b+x*a*(w+.03)+V((0, 0, door[1]+.12))-y*(r*.05)), .055) for a in (-1, 1)]; d = b-y*.45; f = [d-x*w, d+x*w, d+x*w+V((0, 0, door[1]+.1)), d-x*w+V((0, 0, door[1]+.1))]; face('dark', f, (1, 1, 1)); [face('reeds', [b+x*a*w, d+x*a*w, d+x*a*w+V((0, 0, door[1]+.1)), b+x*a*w+V((0, 0, door[1]+.1))][::-a], (.5, .5, .45)) for a in (-1, 1)]
+    top_ = b+V((0, 0, door[1]+.03))-y*.02; tube((top_-x*(w+.22)+y*.1, top_+x*(w+.22)+y*.1), .05)
+    if fill == 'roll': tube((top_-x*w+y*.15-V((0, 0, .1)), top_+x*w+y*.15-V((0, 0, .1))), .11, 'reeds', DRIED, 7)
+    elif fill == 'flap': q = [top_-x*(w+.1)+y*.12, top_+x*(w+.1)+y*.12, top_+x*(w+.1)+y*1.3+V((0, 0, .1)), top_-x*(w+.1)+y*1.3+V((0, 0, .1))]; mat_on(q[::-1], 'reeds'); [tube((V((p.x, p.y, 0)), p), .035) for p in (q[2]-x*.08-y*.05, q[3]+x*.08-y*.05)]
+    elif fill: m, u, v = fill; hang(lambda a, z, e=0: b+x*a+y*(.06+e)+V((0, 0, z)), -w+2*w*u, -w+2*w*v, .05, door[1], m, 0)
+def spear(x, y, lean_=(0, 0), h=2.5, hook=False, z=0):        # the weapons of the sea: a spear, or a hook that pulls a fighter off a raft
+    a = V((x, y, z-.05)); b = a+V((*lean_, h)); d = (b-a).normalized(); tube((a, b), .03, 'bark', ((.8, .78, .74), (1, .98, .94)), 5); beam(b-d*.02, b+d*.34, .09, .03, 'iron', taper=.1)
+    if hook: s = V((1, 0, 0)); beam(b-d*.02, b+s*.2-d*.04, .035, .04, 'iron'); beam(b+s*.2-d*.04, b+s*.2-d*.26, .035, .04, 'iron', taper=.3)
+def arms_on(x0, x1, y, h=1.35, n=4):    # weapons lean on a low rail
+    [tube(((x, y, -.02), (x, y, h+.1)), .045) for x in (x0, x1)]; tube(((x0-.15, y, h), (x1+.15, y, h)), .045)
+    for i in range(n): spear(x0+(x1-x0)*(i+.5)/n, y-.38, (rnd.uniform(-.08, .08), .55), rnd.uniform(1.9, 2.5), i % 2 == 0)
+def fire(x, y, pot=True, lit=True):     # a ring of stones, and a pot above the ash
+    [clod(x+.46*math.cos(i/7*math.tau), y+.46*math.sin(i/7*math.tau), .27) for i in range(7)]; face('black', ring(x, y, .4, .04, 7), (.7, .7, .7)); [beam((x-.28*math.cos(g), y-.28*math.sin(g), .08), (x+.28*math.cos(g), y+.28*math.sin(g), .15), .08, .08, 'bark', t=(.5, .45, .42)) for g in (.3, 1.5, 2.5)]
+    if lit: [face('lit', [(x+.16*math.cos(g), y+.16*math.sin(g), .1), (x-.16*math.cos(g), y-.16*math.sin(g), .1), (x, y, rnd.uniform(.4, .55))][::s], (1, .75, .5)) for g in (0, 1.1, 2.2) for s in (1, -1)]
+    if pot: [tube(((x+.62*math.cos(g), y+.62*math.sin(g), 0), (x-.04*math.cos(g), y-.04*math.sin(g), 1.5)), .03, n=4) for g in (.4, 2.5, 4.6)]; beam((x, y, 1.42), (x, y, .98), .025, .025, 'rope', ends=False); loft('iron', [ring(x, y, .13, .58, 8), ring(x, y, .24, .74, 8), ring(x, y, .2, .98, 8)], tri=False, bottom=True)
+def bundle(x, y, h=1.7, lean_=(0, .3), seeds=True, r=.15): a = V((x, y, 0)); d = V((*lean_, h)); tube([a+d*k for k in (0, .3, .65, 1)], r, n=7, taper=1.15); [tie(a+d*k, d, r*1.02) for k in (.28, .7)]; stalks(a+d*.97, d, 9, r, .5, seeds)
+def hung(a, b, h=1.9, n=6):            # bundles of cut reeds hang on a pole, with the seeds down, above a mat
+    a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); up = V((0, 0, 1)); [tube((p-up*.02, p+up*(h+.2)), .055) for p in (a, b)]; tube((a-u*.25+up*h, b+u*.25+up*h), .05); L = (b-a).length
+    for i in range(n): p = a+u*L*(i+.6)/(n+.2)+up*(h-.06); l = rnd.uniform(.5, .7); tube((p, p-up*l*.5, p-up*l), .09, n=6, taper=1.25); tie(p-up*.1, up, .09); stalks(p-up*l*.95, -up, 5, .1, .32, True)
+def lay(x, y, w, l, ry=0, mat='reeds'): M = Matrix.Rotation(ry, 3, 'Z'); q = [V((x, y, .035))+M @ V((a*w/2, b*l/2, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; mat_on(q, mat)
+def seeds_on(x, y, w=1.3, l=1.8, ry=0): lay(x, y, w, l, ry); M = Matrix.Rotation(ry, 3, 'Z'); [loft('bark', [ring(p.x, p.y, .3, .05, 7, rnd.random()), ring(p.x, p.y, .18, .16, 7, rnd.random()), ring(p.x, p.y, .04, .22, 7)], [.05, .03, 0], ((.9, .74, .6), (1, .86, .7))) for k in (-1, 0, 1) for p in [V((x, y, 0))+M @ V((rnd.uniform(-.2, .2), k*l*.28, 0))]]
+def log_seat(x, y, l=1.6, ry=0): M = Matrix.Rotation(ry, 3, 'Z'); o = V((x, y, .17)); pole(o-M @ V((l/2, 0, 0)), o+M @ V((l/2, 0, 0)), .18, 'drift', 'drift')
+def roll(x, y, l=1.5, ry=0, z=0, r=.14): M = Matrix.Rotation(ry, 3, 'Z'); d = M @ V((l/2, 0, 0)); o = V((x, y, z+r)); tube((o-d, o+d), r, 'reeds', DRIED, 7); [tie(o+d*k, d, r) for k in (-.55, .55)]
+def sign_post(x, y, h=4.2, mat='hide'): # a pole that people see from the sea
+    tube(((x, y, -.05), (x+.05, y, h*.5), (x, y, h)), .06, 'bark', ((.8, .78, .74), (1, .98, .94))); tube(((x-.35, y, h-.35), (x+.35, y, h-.35)), .035, 'bark', DRIED); hang(lambda a, z, e=0: V((x+a, y-.06+e, z)), -.3, .3, h-1.5, h-.35, mat, 0); stalks((x, y, h-.05), (0, 0, 1), 6, .06, .45, True)
+def reeds_round(v):                     # two fighters. One person carries the hut to the raft, so it is small and light
+    if v == 0: round_hut(1.75, 1.95, (3, 4, 1), fill=('red', 0, .55)); [clod(1.95*math.cos(g), 1.95*math.sin(g), rnd.uniform(.3, .42)) for g in (-.5, .2, .7, 1.5, 2.2, 2.9, 3.6)]; spear(1.35, -1.75, (-.1, .5), 2.4, True); jar(-1.3, -1.75); fire(.9, -3.7)
+    if v == 1: round_hut(1.8, 2.75, (4, 3, 2), (.95, 1.45), 5, 12, 'cone', 8, fill='flap'); [clod(2.0*math.cos(g), 2.0*math.sin(g), rnd.uniform(.28, .4)) for g in (-.3, 1.1, 1.9, 3.3)]; roll(-1.9, -1.5, 1.4, .9); spear(1.5, -1.5, (-.2, .35), 2.5); spear(1.75, -1.25, (-.3, .25), 2.4, True)
+    if v == 2:                          # ready to go: the mats of one side are already rolled up, and the bundles stand bare
+        round_hut(1.7, 1.85, (2, 3, 3), (1.1, 1.3), 4, 12, 'dome', 5, skip={(j, i) for j in range(3) for i in (0, 1, 2)}, fill=('reeds', .4, 1)); lay(.35, .1, 1.5, 2.2, .2); roll(2.3, -.9, 1.6, 1.2); roll(2.65, -.75, 1.6, 1.25); roll(2.45, -.85, 1.5, 1.2, .25); sack(.7, -.3); jar(-1.5, -1.5, 0, .9); bundle(1.95, .9, 1.5, (-.3, -.05), False)
+    if v == 3:                          # the oldest hut of the camp, with pieces of cloth and hide on the holes
+        round_hut(1.85, 1.75, (6, 2, 0), (1.05, 1.25), 4, 13, 'dome', 4, fill='roll', patch={(1, 1): 'red', (2, 3): 'linen', (1, 8): 'hide', (0, 4): 'hide'})
+        [clod(2.05*math.cos(g), 2.05*math.sin(g), rnd.uniform(.32, .46)) for g in (-.7, -.2, .4, 1.3, 1.8, 2.6, 3.2, 3.9)]; dry_edge = [(2.3, -2.6), (3.0, -1.4), (3.1, 0)]; [tube(((x, y, -.02), (x+.02, y, 1.25)), .05) for x, y in dry_edge]; [(hang(at((*p, 0), V((*q, 0))-V((*p, 0)))[0], 0, (V(q)-V(p)).length, .05, 1.15, 'reeds', 0)) for p, q in zip(dry_edge, dry_edge[1:])]; log_seat(1.0, -2.8, 1.3, .2); fish_line((-2.6, -1.9), (-1.2, -2.7))
+def fish_line(a, b): rack_of(a, b, 1.6, 5)
+def reeds_normal(v):                    # five or six people sleep in it
+    if v == 0: H = Hut((0, 0), 2.0, 6.0, 2.45, 0, 'round', 3, (3, 4, 1)); H.skin(); H.frame(); H.end(-1, (0, 1.15, 1.75, ('red', 0, .6))); H.end(1); weigh(-2.25, -2.8, -2.25, 2.8, 6); weigh(2.25, -2.8, 2.25, 2.8, 5); spear(-1.3, -3.35, (.1, .3), 2.5, True); spear(-1.65, -3.3, (-.05, .3), 2.3); jar(1.3, -3.4); jar(1.75, -3.3, 0, .8); roll(2.9, 1.0, 1.6, PI/2)
+    if v == 1:                          # thick bundles stand before the door, and the top is pointed
+        H = Hut((0, 0), 2.1, 6.2, 3.0, 0, 'point', 4, (2, 3, 2)); H.skin(); H.frame((.12, .3, .5, .7, .88)); H.end(-1, (.0, 1.1, 1.8, 'roll')); H.end(1, (.5, .9, 1.6, 'reeds')); [(tube(((x, -3.25, -.02), (x, -3.25, h*.5), (x, -3.25, h)), .15, n=7, taper=.75), [tie((x, -3.25, z), (0, 0, 1), .15) for z in (.5, 1.3, h-.35)], stalks((x, -3.25, h-.05), (0, 0, 1), 8, .12, .5)) for x, h in ((-1.95, 2.5), (-.85, 3.1), (.85, 3.1), (1.95, 2.5))]; fire(-.3, -5.0); log_seat(1.2, -4.7, 1.4, 1.2); weigh(2.3, -2.8, 2.3, 2.8, 4)
+    if v == 2:                          # the first part has no mats at the sides, so people sit there in the shade
+        H = Hut((0, 0), 2.1, 6.6, 2.35, 0, 'round', 3, (4, 2, 1), {(0, 'l'), (0, 'r')}); H.skin(); H.frame(); I = Hut((0, 1.1), 2.1, 4.4, 2.35, 0, 'round', 1, (3, 4, 1)); I.end(-1, (-.4, 1.05, 1.65, ('linen', .3, 1)), .05); H.end(1); lay(.1, -2.2, 3.4, 1.8); jar(1.4, -1.6); jar(-1.5, -2.9, 0, .9); sack(1.5, -2.5); arms_on(2.7, 4.2, -1.5, 1.3, 3); weigh(-2.35, -.9, -2.35, 3, 4); weigh(2.35, -.9, 2.35, 3, 4)
+    if v == 3:                          # the door is in the long side. Ropes with stones hold the mats against the wind
+        H = Hut((0, 0), 2.05, 6.4, 2.3, PI/2, 'round', 4, (3, 3, 2), {(1, 'r')}, ribs=.07); H.skin(); H.frame((.5,)); H.end(-1); H.end(1)
+        for b in (-2.4, 1.0, 2.5):
+            L = [H.p(t/8, b, .2) for t in range(9)]; [beam(p, q, .035, .035, 'rope', ends=False) for p, q in zip(L, L[1:])]; [clod(p.x, p.y+k*.1, .44) for p, k in ((L[0], 1), (L[-1], -1))]
+        f = [V((-1.55, -1.9, .0)), V((-.05, -1.9, .0)), V((-.05, -1.45, 1.55)), V((-1.55, -1.45, 1.55))]; face('dark', [p+V((0, .35, 0)) for p in f], (1, 1, 1)); shade(((-1.65, -3.5, 1.9), (.05, -3.5, 1.85), (.05, -1.45, 2.0), (-1.65, -1.45, 2.0)), 'red', '01', 0, 3, .1, .2); lay(-.8, -2.8, 1.5, 1.2); fire(2.0, -3.4, False); log_seat(3.2, -3.2, 1.3, 1.4); sack(.6, -2.4); bundle(3.0, -2.3, 1.6, (-.1, .3)); bundle(2.65, -2.35, 1.5, (0, .3))
+def reeds_three(v):                     # the reeds and their seeds dry in the long part. The guards sleep in the short one, before the door
+    Hut = functools.partial(globals()['Hut'], fine=False)
+    if v == 0:
+        for x, r, h, m in ((-3.35, 2.0, 2.5, (3, 4, 1)), (0, 2.1, 2.65, (1, 3, 3)), (3.35, 2.0, 2.45, (4, 3, 0))): L = Hut((x, 2.2), r, 3.5, h, PI/2, 'round', 2, m); L.skin(); L.frame((.5,)); x < -3 and L.end(1, (.2, 1.0, 1.6, 'reeds')); x > 3 and L.end(-1, (-.1, 1.0, 1.6, 'roll'))
+        S = Hut((0, -2.4), 1.95, 5.6, 2.3, 0, 'round', 3, (3, 3, 1)); S.skin(); S.frame(skip=(3,)); S.end(-1, (0, 1.1, 1.7, ('red', .4, 1))); S.end(1); hung((2.8, -1.6), (5.4, -1.6)); seeds_on(4.1, -2.6, 1.4, 2.4, PI/2); bundle(-2.6, -.2); bundle(-3.0, -.25, 1.6); bundle(-3.4, -.2, 1.75); spear(-1.4, -5.45, (0, .3), 2.4, True); spear(1.5, -5.4, (-.05, .3), 2.5); jar(-2.5, -4.6)
+    if v == 1:                          # the long part is high and pointed, and wind goes through it below the mats
+        L = Hut((0, 2.0), 2.1, 10.4, 3.1, PI/2, 'point', 6, (2, 3, 3), {(i, 'r') for i in (3, 4, 5)}); L.skin(); L.frame((.3, .5, .7)); L.end(1); L.end(-1, (0, 1.2, 1.7, ''), hole=True); S = Hut((-2.3, -2.3), 1.95, 5.4, 2.3, 0, 'round', 3, (4, 3, 1)); S.skin(); S.frame(skip=(3,)); S.end(-1, (.1, 1.1, 1.7, 'roll')); S.end(1); [bundle(x, 1.6+.3*(i % 2), 1.35, (.1, .25)) for i, x in enumerate((.9, 1.5, 2.2, 2.8, 3.6, 4.3))]; lay(2.4, .6, 4.6, 1.4); seeds_on(2.0, -1.6, 1.4, 2.0, .2); seeds_on(4.0, -1.8, 1.4, 2.0, -.1); arms_on(-.1, .9, -3.6, 1.3, 2); fire(-2.2, -6.2)
+    if v == 2:                          # three huts that stood apart, one behind the other, with the guard in the middle of the front
+        for x, h, m, k in ((-3.5, 2.35, (4, 3, 0), 'round'), (3.5, 2.5, (1, 2, 4), 'round')): L = Hut((x, 2.2), 2.05, 3.4, h, PI/2, k, 2, m, {(0, 'r')} if x > 0 else {(1, 'r')}); L.skin(); L.frame((.18, .5, .82)); L.end(1 if x < 0 else -1)
+        L = Hut((0, 2.2), 2.1, 3.7, 2.95, PI/2, 'point', 2, (3, 3, 1)); L.skin(); L.frame((.5,)); S = Hut((0, -1.9), 2.0, 4.6, 2.6, 0, 'point', 2, (3, 4, 1)); S.skin(); S.frame(skip=(2,)); S.end(-1, (0, 1.15, 1.8, 'flap')); S.end(1); hung((-5.2, -1.3), (-2.9, -1.3), 1.9, 5); lay(-4.0, -1.4, 2.4, 1.0); hung((2.9, -2.0), (5.2, -2.0), 1.9, 5); lay(4.0, -2.0, 2.4, 1.0); [sack(3.9+.55*i, .9+.1*(i % 2)) for i in range(3)]; spear(-1.7, -4.3, (.05, .25), 2.4); sign_post(2.5, -4.0, 4.4)
+    if v == 3:                          # the guards have the larger hut, and the reeds dry on its roof too
+        L = Hut((0, 2.4), 1.9, 10.2, 2.15, PI/2, 'round', 6, (3, 3, 2), {(5, 'r')}); L.skin(); L.frame((.18, .5, .82)); L.end(-1, (.0, 1.0, 1.55, ('reeds', 0, .6))); L.end(1); S = Hut((1.6, -2.0), 2.15, 5.8, 2.7, 0, 'round', 3, (2, 4, 1)); S.skin(); S.frame((.1, .3, .5, .7, .9), skip=(3,)); S.end(-1, (-.3, 1.15, 1.8, ('red', 0, .55))); S.end(1)
+        for i in range(4): p = S.p(.3, -2.0+1.15*i, .22); q = S.p(.48, -2.0+1.15*i, .24); tube((p, p.lerp(q, .5)+V((0, 0, .06)), q), .12, n=6, taper=1.1); stalks(q, q-p, 6, .1, .4, True)
+        hung((-4.9, -.9), (-1.6, -.9), 1.95, 7); seeds_on(-3.3, -2.0, 1.4, 2.8, PI/2); seeds_on(-3.2, -3.7, 1.3, 2.2, PI/2); roll(4.3, -1.8, 1.7, PI/2); roll(4.65, -1.9, 1.7, PI/2); jar(3.3, -5.2); spear(3.3, -4.7, (-.25, .2), 2.5, True); weigh(3.95, -4.4, 3.95, .3, 4)
+def reeds_shade(v):                     # the company eats and mends its weapons here in the hot hours
+    if v == 0: H = Hut((0, 0), 2.25, 6.0, 2.7, PI/2, 'round', 3, (3, 4, 1), {(i, 'l') for i in range(3)}); H.skin(); H.frame((.18, .5)); log_seat(-1.3, -.6, 1.9); log_seat(1.2, .7, 1.9); fire(.2, -3.6); arms_on(-2.5, -.9, .35, 1.2, 4); jar(2.4, -.4); jar(2.1, -.9, 0, .8); lay(1.3, -.5, 1.5, 1.2)
+    if v == 1:                          # a flat roof on straight bundles, with one wall of mats against the sun
+        X, Y = 3.0, 2.25; Z = lambda y: 2.35+(Y-y)*.13
+        for x in (-X, -1, 1, X):
+            for y, k in ((-Y, 1.3), (Y, 1)): tube(((x, y, -.02), (x, y, Z(y))), .085, n=6, taper=.9); [tie((x, y, z), (0, 0, 1), .085) for z in (.5, Z(y)-.25)]; 
+            tube(((x, -Y-.6, Z(-Y-.6)+.07), (x, 0, Z(0)+.1), (x, Y+.35, Z(Y+.35)+.07)), .075)
+        for y in (-Y-.2, 0, Y): tube([(x, y, Z(y)+.18) for x in (-X-.3, 0, X+.3)], .05)
+        for i in range(5):
+            for j in range(3): x0 = -X-.3+(2*X+.6)*i/5; y0 = -Y-.7+(2*Y+1.15)*j/3; w, l = (2*X+.6)/5, (2*Y+1.15)/3; e = .24+.03*(i % 2)+.02*j; q = [(x, y, Z(y)+e+rnd.uniform(0, .05)) for x, y in ((x0-.05, y0-.08), (x0+w+.05, y0-.08), (x0+w+.05, y0+l+.08), (x0-.05, y0+l+.08))]; tinted(q, (3, 4, 1))
+        [tinted_wall((-X+1.5*i, Y+.1), (-X+1.5*i+1.56, Y+.1), .05, 2.3, (3, 4, 1)) for i in range(4)]; log_seat(-1.6, .9, 2.0); log_seat(1.0, -.3, 1.8, .2); table_of(-1.2, -.5); arms_on(1.0, 2.6, 1.5, 1.3, 4); fire(2.0, -3.2, True); jar(-2.6, 1.6); jar(-2.2, 1.75, 0, .8)
+    if v == 2:                          # the sun stands low on one side, so the mats of the other side are on the roof
+        H = Hut((0, 0), 2.3, 6.2, 3.05, PI/2, 'point', 4, (2, 3, 3), {(i, 'l') for i in (1, 2, 3)}, ribs=.09); H.skin(); H.frame((.3, .5, .7)); H.end(1); lay(.6, 0, 3.6, 2.6); log_seat(.5, 1.0, 2.6); fire(2.2, -3.8); fish_line((-3.0, -3.1), (-1.2, -3.3)); sack(-1.0, .8); sack(-1.5, .9); arms_on(3.8, 5.0, -.4, 1.25, 3); sign_post(-3.5, -2.4, 4.0, 'red')
+    if v == 3:                          # the mats came off for a raft, and a cloth took their place
+        H = Hut((0, 0), 2.25, 6.0, 2.6, PI/2, 'round', 3, (5, 3, 0), {(0, 'r'), (1, 'r')}, bare=(2,)); H.skin(); H.frame((.18, .5, .82)); shade(((-3.15, -3.4, 2.0), (-.9, -3.4, 2.0), (-.9, .1, 2.86), (-3.15, .1, 2.86)), 'red', '01', 0, 4, .16, .25); table_of(1.2, -.2); log_seat(1.2, .6, 1.8); log_seat(1.2, -1.1, 1.8); fire(1.0, -3.9); arms_on(-2.6, -1.2, 1.1, 1.3, 3); roll(3.6, -1.2, 1.7, 1.2); roll(3.9, -1.0, 1.7, 1.3); jar(2.5, .9)
+def table_of(x, y, l=1.5): [pole((x+a*l*.32, y-.35, .14), (x+a*l*.32, y+.35, .14), .14, 'drift', 'drift') for a in (-1, 1)]; [beam((x-l/2, y+k*.24, .34), (x+l/2, y+k*.24, .34), .22, .07, 'plank') for k in (-1, 0, 1)]; jar(x-.3, y, .38, .45)     # boards of a raft on two logs
+def tinted(q, mixed):                   # one mat with its own age, between four points
+    q = [V(p) for p in q]; c = mat_pick(mixed); al = (q[1]-q[0]) if rnd.random() < .5 else (q[3]-q[0])
+    for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])): face('reeds', f, c, q[0], al); face('reeds', [p-V((0, 0, .03)) for p in f[::-1]], tuple(.6*v for v in c), q[0], al)
+    for a, b in ((q[0], q[1]), (q[1], q[2]), (q[3], q[0])): n = 3; [(face('reeds', w, tuple(.9*v for v in c)), face('reeds', w[::-1], tuple(.7*v for v in c))) for i in range(n) for s, t in [(a.lerp(b, i/n), a.lerp(b, (i+1)/n))] for w in [(s, (s+t)/2-V((0, 0, rnd.uniform(.05, .14))), t)]]
+def tinted_wall(a, b, z0, z1, mixed): a, b = V((*a, 0)), V((*b, 0)); up = V((0, 0, 1)); q = [a+up*z0, b+up*z0, b+up*(z1+rnd.uniform(-.1, .05)), a+up*z1]; c = mat_pick(mixed); al = None if rnd.random() < .5 else up; face('reeds', q, c, q[0], al); face('reeds', q[::-1], tuple(.8*v for v in c), q[0], al)
+def log_raft(x0, y0, x1, y1, n=10, run='y', two=True):  # logs of pale wood in two layers, tied with rope. The upper side is .62 m high
+    w = (x1-x0)/n; q = .26
+    for i in range(n): x = x0+w*(i+.5); pole((x, y0+rnd.uniform(-.35, .2), q), (x, y1+rnd.uniform(-.2, .35), q), w*.53*rnd.uniform(.92, 1.05), 'drift', 'drift')
+    for k in (.09, .36, .64, .91): y = y0+(y1-y0)*k; pole((x0-.2, y, q+w*.5+.07), (x1+.2, y, q+w*.5+.07), .09, 'bark'); [beam((x0+w*(i+.5)-.1, y-.1, q+w*.5+.12), (x0+w*(i+.5)+.1, y+.1, q+w*.5+.14), .05, .12, 'rope', ends=False) for i in range(0, n, 2)]
+def deck_of(x0, y0, x1, y1, z=.66, n=None): n = n or round((x1-x0)/.42); w = (x1-x0)/n; [beam((x0+w*(i+.5), y0+rnd.uniform(-.12, .1), z), (x0+w*(i+.5), y1+rnd.uniform(-.1, .12), z), w-.03, .07, 'plank') for i in range(n)]
+class Lifted:                           # everything that is made inside stands this much higher
+    def __init__(s, z): s.z = z
+    def __enter__(s): s.n = len(PARTS[NOW[0]])
+    def __exit__(s, *_): K = PARTS[NOW[0]]; K[s.n:] = [([(p[0], p[1], p[2]+s.z) for p in P], *r) for P, *r in K[s.n:]]
+def oar(a, b): a, b = V(a), V(b); pole(a, b, .05, 'bark'); d = (b-a).normalized(); beam(b-d*.1, b+d*.8, .26, .05, 'plank')
+def coil(x, y, z=0, r=.26): [tube([V((x+(r-.02*j)*math.cos(i/8*math.tau), y+(r-.02*j)*math.sin(i/8*math.tau), z+.05+.07*j)) for i in range(9)], .04, 'rope', ((.8, .78, .74), (1, 1, .96)), 4, False) for j in range(3)]
+def reeds_raft(v):                      # the company moves soon, or trusts nobody on the shore
+    if v == 0:
+        log_raft(-2.5, -4, 2.5, 4); deck_of(-1.9, -3.5, 1.9, 2.9)
+        with Lifted(.69): H = Hut((0, .6), 1.75, 4.5, 2.1, 0, 'round', 2, (3, 4, 1)); H.skin(); H.frame(); H.end(-1, (0, 1.05, 1.55, ('red', 0, .55))); H.end(1); jar(1.3, -2.3); coil(-1.3, -2.4); sack(1.4, -2.9); spear(-1.0, -1.95, (.0, .3), 2.2, True)
+        oar((1.9, 3.0, 1.5), (2.6, 5.1, .25)); [tube(((x, 3.1, .5), (x, 3.1, 1.6)), .06) for x in (1.75, 2.05)]
+    if v == 1:                          # two rafts side by side, and the hut stands across both of them
+        log_raft(-3.1, -3.6, -.1, 3.9, 6); log_raft(.1, -4.1, 3.1, 3.4, 6); deck_of(-2.9, -1.3, 2.9, 2.9)
+        with Lifted(.69): H = Hut((0, .9), 1.8, 4.9, 2.5, PI/2, 'point', 3, (2, 3, 2), {(2, 'r')}); H.skin(); H.frame((.3, .5, .7)); H.end(1); H.end(-1, (0, 1.0, 1.55, 'reeds')); lay(-.3, -.9, 3.4, .9); lay(1.5, .6, 1.3, 1.6); jar(-2.4, -1.2); jar(-2.6, -.8, 0, .8)
+        with Lifted(.5): arms_on(.6, 2.2, -2.4, 1.2, 3); coil(-1.6, -2.3, .1); roll(-2.3, -2.6, 1.3, .2, .05)
+        oar((-2.9, 2.6, 1.4), (-3.7, 4.8, .25))
+    if v == 2:                          # a round hut goes on the raft as it is
+        log_raft(-2.4, -4.2, 2.4, 3.8, 9); deck_of(-2.0, -1.4, 2.0, 2.6)
+        with Lifted(.69): round_hut(1.75, 1.95, (2, 4, 2), fill='roll'); 
+        with Lifted(.5): fish_line((-1.9, -3.2), (.3, -3.4)); sack(1.5, -2.5); sack(1.0, -2.8); jar(1.7, -3.2); coil(-1.6, 3.0, .1); [tube(((x, y, -.1), (x, y, 1.0)), .06) for x, y in ((-2.15, -3.9), (2.15, 3.4))]
+        sign_post(1.95, 2.9, 4.6, 'red'); oar((-.9, 3.3, 1.5), (-1.3, 5.4, .25))
+    if v == 3:                          # the whole hut is a low roof, and mats against arrows stand at the edge
+        log_raft(-2.6, -4, 2.6, 4, 10); deck_of(-2.0, -3.3, 2.0, 3.3)
+        with Lifted(.69):
+            H = Hut((.3, .9), 1.7, 4.3, 1.75, 0, 'round', 2, (5, 3, 0)); H.skin(); H.frame((.1, .3, .5, .7, .9)); H.end(-1, (.1, 1.1, 1.3, 'flap')); H.end(1)
+            for a, b in (((-2.1, -3.2), (-2.1, -1.2)), ((-2.1, -1.1), (-2.1, .9)), ((2.2, -3.4), (2.2, -1.6))): [tube(((*p, -.3), (*p, 1.35)), .055) for p in (a, b)]; [tinted_wall(*q, .05, 1.2, (3, 3, 1)) for q in [(V(a), V(b))]]; tube(((*a, 1.2), (*b, 1.2)), .045)
+            coil(-1.2, -2.7); jar(1.6, -2.9); jar(1.75, -2.4, 0, .8); spear(1.9, -1.4, (-.2, .3), 2.3, True); roll(-1.6, 2.2, 1.4, PI/2)
+        oar((1.9, 3.1, 1.6), (2.9, 5.0, .25))
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -1440,8 +1646,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'neresol-villages': (['lava', 'thatch', 'brown', 'soil', 'black', 'end', 'bark', 'leaf', 'clay', 'earth', 'sack', *BASIC], [('square', lava_square, (2,)), ('normal', lava_normal, ()), ('corner', lava_corner, ()), ('took-in', lava_two, ()), ('no-roof', lava_empty, ())]),
     'neresol-cities': (['lava', 'plaster', 'tile', 'ridge', 'glass', 'leavesfire', 'soil', 'black', 'door', 'linen', 'rubble', 'bark', 'clay', 'rope', 'lit', 'end', 'sack', *BASIC], [('narrow', tile_narrow, ()), ('normal', tile_normal, ()), ('rented-floors', tile_high, ()), ('furnace', tile_furnace, ()), ('noble', tile_noble, (1,))]),
     'medrenne': (['log', 'logpale', 'turf', 'sods', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', *BASIC], [('square', clan_square, ()), ('normal', clan_normal, ()), ('grew', clan_grew, ()), ('slope', clan_slope, ()), ('work-roof', clan_work, ())]),
-    'mirova-towns': (['pale', 'cutpale', 'lime', 'salted', 'mat', 'red', 'linen', 'olive', 'plank', 'bark', 'end', 'clay', 'fish', 'fishred', 'rope', 'sack', 'door', *BASIC], [('one-room', alone_room, ()), ('normal', roof_house, ()), ('corner-yard', yard_house, ()), ('drinking', drink_house, ()), ('mended', broken_house, ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns')             # the lands that lose their hidden faces
+    'mirova-towns': (['pale', 'cutpale', 'lime', 'salted', 'mat', 'red', 'linen', 'olive', 'plank', 'bark', 'end', 'clay', 'fish', 'fishred', 'rope', 'sack', 'door', *BASIC], [('one-room', alone_room, ()), ('normal', roof_house, ()), ('corner-yard', yard_house, ()), ('drinking', drink_house, ()), ('mended', broken_house, ())]),
+    'mirova-companies': (['reeds', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
