@@ -21,10 +21,11 @@ function walk(food, lands, events, luck, tell) {
     if (!lava && !(event.what === 'hunger' && event.region === 'Neresol' && event.miss >= HARD_HUNGER)) continue;
     const from = landOf(lands, event.land), own = luck.at('walk', event.land);
     if (!from?.ruler || !own.happens(lava ? AFTER_LAVA : AFTER_HUNGER)) continue;
+    // A near and large town with bread draws them. When no town has bread, they stay.
+    const near = lands.filter((land) => land !== from && land.ruler?.id && !land.hungry);
+    if (!near.length) continue;
     const went = Math.round(from.people * own.near(...PART));
     from.people -= went;
-    // A near and large town with bread draws them.
-    const near = lands.filter((land) => land !== from && land.ruler?.id && !land.hungry);
     const to = own.pick(near, (land) => land.people / Math.max(1, way(from.name, land.name).km) ** 2);
     const arrive = went * (1 - ON_THE_ROAD * Math.min(5, way(from.name, to.name).km / 1000));
     const about = { what: 'a town walks away', land: to.name, other: from.name, why: lava ? 'the lava' : 'the hunger', went };

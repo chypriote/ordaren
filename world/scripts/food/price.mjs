@@ -145,7 +145,8 @@ export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passe
     const asked = new Map();
     for (const buyer of i < ASKS ? eaters : stores) {
       const wants = buyer.calls ? Math.min(buyer.wants, left.get(buyer.land)) : buyer.wants;
-      if (wants <= CART) continue;
+      // Nobody sends for less than one cart, but the last carts of an order also bring a small rest.
+      if (wants <= (i % ASKS ? 0.001 : CART)) continue;
       let all = 0;
       for (const { seller, likes } of buyer.from) all += seller.left * likes;
       if (all > 0) for (const one of buyer.from) {
@@ -188,5 +189,7 @@ export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passe
     if (gone > 0) deal(city, land, gone * uneaten(far), far);
     if (land.region !== city.region) abroad += gone * uneaten(far);
   }
+  // A sum of many small loads is not exact, so a town could get a little more than it lacks.
+  for (const all of [now, later]) for (const [land, tons] of all) all.set(land, +tons.toFixed(9));
   return { now, later, loads, sold, sells, abroad };
 }
