@@ -7,6 +7,7 @@ This repository contains the Ordaren world. The implemented world in code is the
 - **Anything about the world:** read [Nico's working rules](wiki/worldbuilding/decided/working-rules-with-nico.md) and the [status marks](wiki/worldbuilding/decided/status-marks.md). Then read the page of your subject and every page that links to it. When wiki text conflicts with world code, follow the code and correct the wiki. When a wiki fact has no matching world code, ask Nico to confirm that he wants it implemented or changed before treating it as true in the world.
 - **A new idea:** check the [rejected ideas](wiki/worldbuilding/decided/rejected-by-nico-do-not-propose-again.md) and the [open points](wiki/worldbuilding/to-do/open-points.md). Mark it `(proposal)` until Nico accepts it.
 - **A name:** follow the [rules for names](wiki/worldbuilding/decided/rules-for-names.md), and search the wiki for names that sound close to it. A name of anything that is not a place on the globe also goes into `base/names/taken-names.csv`.
+- **A model, or a picture of a model:** follow the [art style for models](wiki/worldbuilding/decided/art-style-for-models.md).
 - **The compendium:** follow "How to write for the compendium" in [README.md](README.md).
 - **A page, a link or a picture:** [wiki/README.md](wiki/README.md) and [compendium/README.md](compendium/README.md) show how to write them.
 
