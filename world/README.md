@@ -7,7 +7,7 @@ The living world of Ordaren will be a small 3D world in the browser that changes
 | File | What it holds |
 | --- | --- |
 | [Scripts](scripts/) | One folder for each subject, with its rules, its scripts and their tests |
-| [Kinds of events](events.md) | The 117 kinds of events that can happen |
+| [Kinds of events](events.md) | The 116 kinds of events that can happen |
 | [Rules that wait for a script](waiting.md) | What the living world does not do yet |
 | [3D models](models/README.md) | The accepted models of beasts, animals, peoples, trees, buildings and land, and the surges of the swords, each with a page that shows it |
 
