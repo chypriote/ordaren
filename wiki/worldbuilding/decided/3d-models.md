@@ -18,7 +18,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Peoples and the great trees](../../../world/models/peoples-and-trees/index.html)
 - [The three peoples in the new art style](../../../world/models/peoples-picture/index.html)
 - [Knights and duels](../../../world/models/knights/index.html)
-- [Three knights in the new art style](../../../world/models/knights-picture/index.html)
+- [The knights of the seven orders in the new art style](../../../world/models/knights/picture/index.html)
 
 ## Roads and water
 

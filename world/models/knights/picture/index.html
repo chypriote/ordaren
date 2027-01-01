@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- The ranks of an order, built by the scripts in build/ from the pictures that Nico chose. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>The knights of the orders in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>body{background:#e0ddd8}</style></head><body>
+<canvas id="c" aria-label="The knights of one order in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>The knights of the orders</h1><p>From left to right: recruit, knight, sword bearer and leader, then the parade dress of the knight, the sword bearer and the leader. Drag to turn.</p>
+<select id="order" aria-label="Order"><option>Severast<option>Nagarast<option>Luctarond<option>Belisond<option>Tessalorn<option>Galbrond<option>Quintavorn</select></div></header>
+<script type="importmap">{"imports":{"three":"../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 2.8)); const sun = new T.DirectionalLight(0xfff1dd, 2.4); sun.position.set(-3, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 4, bottom: -4, near: 1, far: 18 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .01; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.002; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(20, 1, .1, 100); cam.position.set(0, .95, 14);
+const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, .95, 0); orbit.minDistance = 2; orbit.maxDistance = 30; orbit.maxPolarAngle = 1.6;
+const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(1.4, 4.1 / cam.aspect) / 14) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const loader = new GLTFLoader(), pick = document.getElementById('order'), row = new T.Group(); scene.add(row);
+// the files of the leader of Luctarond and of the other ranks of Tessalorn have no order in the name
+const files = (o) => { const e = o == 'tessalorn' ? '' : '-' + o, l = o == 'luctarond' ? '' : '-' + o; return ['recruit' + e, 'knight' + e, 'swordbearer' + e, 'leader' + l, 'knight' + e + '-parade', 'swordbearer' + e + '-parade', 'parade' + l]; };
+async function show() {
+  const order = pick.value.toLowerCase(), people = await Promise.all(files(order).map((f) => loader.loadAsync(f + '.glb')));
+  if (order != pick.value.toLowerCase()) return;
+  row.clear(); people.forEach(({ scene: p }, i) => { p.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); p.position.x = (i - 3) * 1.1; row.add(p); });
+}
+pick.addEventListener('change', show); await show();
+window.ready = 1;
+</script></body></html>

@@ -37,7 +37,7 @@ export function siege(attacker, defender, place, km, luck) {
   const end = (how, days) => ({ place, falls: how === 'hunger' || how === 'traitor', how, days, store: Math.round(store), dead: { attacker: Math.round(camp - outside) } });
 
   for (let days = STEP; ; days += STEP) {
-    if (days > UNTIL_HARVEST) return end('harvest', days);
+    if (days > UNTIL_HARVEST * (attacker.siege ?? 1)) return end(attacker.siege < 1 ? 'no food' : 'harvest', days);
     if (luck.happens(0.03)) outside *= luck.near(0.7, 0.95);
     // With too few people around the walls, food comes in at night.
     if (outside < inside * 0.6) return end('too few', days);

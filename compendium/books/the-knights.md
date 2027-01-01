@@ -9,7 +9,7 @@ The visit of a knight is an event. People hear about it days before and come fro
 
 A knight wears narrow bands of metal on a thick vest of rushes. The sign of the order is on a long cloth in front. The bearer of a living sword has a breastplate, and only the leader of an order wears full plate. Such a suit costs what a farmer earns in almost twenty years. Old armor goes from a dead knight to a new one.
 
-At a festival, the knights also wear a cape with the large sign, and a plume on the helmet in the colors of their order. In a fight, they leave both at home.
+At a festival, the knights also wear a cape with the large sign. Only the leader has a plume on the helmet, in the colors of the order. In a fight, they leave both at home.
 
 > "Then the helmet comes off, and the knight asks for soup like anybody else."
 > — an innkeeper from Vassarn
