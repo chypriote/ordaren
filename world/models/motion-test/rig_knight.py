@@ -30,8 +30,11 @@ BONES = [('pelvis', 'pelvis', 'belly', None), ('belly', 'belly', 'chest', 'pelvi
 for s, _ in SIDES:
     BONES += [('shoulder' + s, 'sho' + s, 'elb' + s, 'chest'), ('uarm' + s, 'sho' + s, 'elb' + s, 'chest'), ('farm' + s, 'elb' + s, 'wri' + s, 'uarm' + s), ('hand' + s, 'wri' + s, 'knu' + s, 'farm' + s),
               ('finger' + s, 'knu' + s, 'mid' + s, 'hand' + s), ('tip' + s, 'mid' + s, 'tip' + s, 'finger' + s), ('thigh' + s, 'hip' + s, 'knee' + s, 'pelvis'), ('shin' + s, 'knee' + s, 'ank' + s, 'thigh' + s), ('foot' + s, 'ank' + s, 'toe' + s, 'shin' + s)]
-J['flap'] = Vector((J['pelvis'].x, -.28, .98)); J['flapEnd'] = Vector((J['pelvis'].x, -.28, .66)); J['flapLow'] = Vector((J['pelvis'].x, -.28, .31))
-BONES += [('flap', 'flap', 'flapEnd', 'pelvis'), ('flapLow', 'flapEnd', 'flapLow', 'flap')]
+# the front cloth is a chain of short bones, so that it can lie on a leg and hang below it
+LINKS, TOP, END, FACE = 6, .98, .31, .262
+CHAIN = [f'cloth{i}' for i in range(LINKS)]; LINK = (TOP - END) / LINKS
+for i in range(LINKS + 1): J[f'c{i}'] = Vector((J['pelvis'].x, -FACE, TOP - i * LINK))
+BONES += [(n, f'c{i}', f'c{i + 1}', CHAIN[i - 1] if i else 'pelvis') for i, n in enumerate(CHAIN)]
 arm = bpy.data.armatures.new('Skeleton'); rig = bpy.data.objects.new('Skeleton', arm); bpy.context.collection.objects.link(rig)
 bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
 for name, a, b, parent in BONES:
@@ -54,7 +57,8 @@ def limb(p):  # a point of an arm or a leg; each joint bends over a short length
         if p.x * x > .19 and .55 < p.z < J['sho' + s].z + .05:
             S, E, W, K, M = (J[n + s] for n in ('sho', 'elb', 'wri', 'knu', 'mid'))
             u, f, h = segment(p, S, E), segment(p, E, W), segment(p, W, K)
-            if min(u[2], f[2], h[2]) < .12:
+            leg = segment(p, J['hip' + s], J['knee' + s])[2]
+            if min(u[2], f[2], h[2]) < min(.12, leg * .6 if p.z < .97 else 1):  # the hip beside a hanging hand is not the hand
                 if h[0] >= h[1] and h[2] < .1: return {('finger' if h[0] < (M - W).length else 'tip') + s: 1}
                 if h[0] > -.05 and h[2] <= f[2]: k = step(h[0]); return {'farm' + s: 1 - k, 'hand' + s: k}
                 if f[0] > .05 or f[2] < u[2]: k = step(f[0]); return {'uarm' + s: 1 - k, 'farm' + s: k}
@@ -68,10 +72,10 @@ def body(p): return limb(p) or torso(p)
 def skirt(p):  # with the hips at the top, with the legs lower down, and half and half between the legs
     k = clamp((1.0 - p.z) / .24) * .92; left = clamp((p.x - J['pelvis'].x) / .16 + .5)
     return {'pelvis': 1 - k, 'thighL': k * left, 'thighR': k * (1 - left)}
-def flap(p):
-    if p.z > .9: return {'pelvis': 1}
-    if p.z > .7: k = clamp((.9 - p.z) / .14); return {'pelvis': 1 - k, 'flap': k}
-    k = clamp((.72 - p.z) / .14); return {'flap': 1 - k, 'flapLow': k}
+def flap(p):  # each point follows the two nearest links
+    u = (TOP - p.z) / LINK - .5
+    if u < 0: k = clamp(u + .5) ; return {'pelvis': 1 - k, CHAIN[0]: k} if k < 1 else {CHAIN[0]: 1}
+    i = min(int(u), LINKS - 2); k = clamp(u - i); return {CHAIN[i]: 1 - k, CHAIN[i + 1]: k}
 
 def rule(o):
     n = o.name.split('.')[0]
@@ -100,21 +104,64 @@ def rule(o):
 # the front cloth and the skirt have few points: more points bend instead of break
 for o in meshes:
     if o.name.split('.')[0] in ('Robe skirt', 'Front cloth', 'Overlap', 'Fold', 'Body'):
-        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=1, use_grid_fill=True); bm.to_mesh(o.data); bm.free()
-# what the skirt always covers is cut away, so that it cannot come through the cloth
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=3 if o.name == 'Front cloth' else 1, use_grid_fill=True); bm.to_mesh(o.data); bm.free()
+# the arms and legs under the armor were open shells that tore at a bent joint. Only the hands stay;
+# the limbs are built new as closed tubes with rings at the joint, in the red linen of the knight
 for o in meshes:
     if o.name == 'Body':
         bm = bmesh.new(); bm.from_mesh(o.data)
-        gone = [f for f in bm.faces if all(.72 < v.co.z < .97 and abs(v.co.x - J['pelvis'].x) < .22 for v in f.verts)]
-        bmesh.ops.delete(bm, geom=gone, context='FACES'); bm.to_mesh(o.data); bm.free()
-for o in meshes:
+        gone = [v for v in bm.verts if (abs(v.co.x - J['pelvis'].x) > .19 and .86 < v.co.z < 1.42) or (abs(v.co.x - J['pelvis'].x) < .23 and .1 < v.co.z < .97 and not (abs(v.co.x - J['pelvis'].x) > .2 and v.co.z < .86))]
+        bmesh.ops.delete(bm, geom=gone, context='VERTS'); bm.to_mesh(o.data); bm.free()
+for o in [o for o in meshes if o.name.split('.')[0] in ('Sleeve', 'Under sleeve', 'Thigh')]:
+    meshes.remove(o); bpy.data.objects.remove(o)
+def tube(name, a, b, c, radii, root, upper, lower, sides=9):
+    ab, bc = (b - a).length, (c - b).length; rings = []
+    for d in (-.025, 0, .04, ab * .5, ab - .06, ab - .025, ab, ab + .025, ab + .06, ab + bc * .5, ab + bc):
+        P0, axis, t = (a, (b - a).normalized(), d) if d <= ab else (b, (c - b).normalized(), d - ab)
+        if abs(d - ab) < 1e-6: axis = ((b - a).normalized() + (c - b).normalized()).normalized()
+        u = axis.orthogonal().normalized() if not rings else (rings[-1][3] - axis * rings[-1][3].dot(axis)).normalized()
+        rad = radii[0] + (radii[1] - radii[0]) * d / ab if d <= ab else radii[1] + (radii[2] - radii[1]) * (d - ab) / bc
+        if d < 0: rad *= .6
+        rings.append((d, P0 + axis * t, rad, u, axis))
+    verts = [p + (u * math.cos(k * math.tau / sides) + axis.cross(u) * math.sin(k * math.tau / sides)) * rad for d, p, rad, u, axis in rings for k in range(sides)]
+    n = len(rings); faces = [(i * sides + k, i * sides + (k + 1) % sides, (i + 1) * sides + (k + 1) % sides, (i + 1) * sides + k) for i in range(n - 1) for k in range(sides)]
+    faces += [tuple(range(sides))[::-1], tuple(range((n - 1) * sides, n * sides))]
+    mesh = bpy.data.meshes.new(name); mesh.from_pydata(verts, [], faces); o = bpy.data.objects.new(name, mesh); bpy.context.collection.objects.link(o)
+    mesh.materials.append(bpy.data.materials['rust linen 1']); uv = mesh.uv_layers.new()
+    for f in mesh.polygons:
+        for li, vi in zip(f.loop_indices, f.vertices):
+            uv.data[li].uv = (.2 + .6 * (vi % sides) / sides, .2 + rings[vi // sides][0] * .7)
+    if name.startswith('Arm'):  # the forearm is in dark steel, as on the standing knight
+        steel = bpy.data.materials.get('under steel')
+        if not steel:
+            steel = bpy.data.materials.new('under steel'); steel.use_nodes = True; bsdf = steel.node_tree.nodes['Principled BSDF']
+            bsdf.inputs['Base Color'].default_value = (.09, .08, .075, 1); bsdf.inputs['Metallic'].default_value = .6; bsdf.inputs['Roughness'].default_value = .55
+        mesh.materials.append(steel)
+        for i in range(6, n - 1):
+            for k in range(sides): mesh.polygons[i * sides + k].material_index = 1
+    def weights(i):
+        d = rings[i][0]
+        if d <= .001: return {root: .5, upper: .5}
+        k = clamp((d - ab) / .12 + .5); return {upper: 1 - k, lower: k}
+    for i in range(n):
+        for bone, w in weights(i).items():
+            if w > .001: (o.vertex_groups.get(bone) or o.vertex_groups.new(name=bone)).add(list(range(i * sides, (i + 1) * sides)), w, 'REPLACE')
+    o.parent = rig; m = o.modifiers.new('Skeleton', 'ARMATURE'); m.object = rig
+    meshes.append(o); return o
+limbs = []
+for s, x in SIDES:
+    limbs.append(tube('Arm' + s, J['sho' + s], J['elb' + s], J['wri' + s], (.068, .052, .036), 'chest', 'uarm' + s, 'farm' + s))
+    limbs.append(tube('Leg' + s, J['hip' + s], J['knee' + s], J['knee' + s].lerp(J['ank' + s], .55), (.088, .064, .052), 'pelvis', 'thigh' + s, 'shin' + s))
+
+for o in [o for o in meshes if o not in limbs]:
     r = rule(o); groups = {}
     for v in o.data.vertices:
         for bone, w in r(v.co).items():
             if w > .001: (groups.get(bone) or groups.setdefault(bone, o.vertex_groups.new(name=bone))).add([v.index], w, 'REPLACE')
     o.parent = rig; m = o.modifiers.new('Skeleton', 'ARMATURE'); m.object = rig; m.use_deform_preserve_volume = True
-    if o.name == 'Front cloth':  # clear of the skirt, but still under the belt
-        for v in o.data.vertices: v.co.y -= .022 * clamp((.95 - v.co.z) / .07)
+    if o.name == 'Front cloth':  # flat against the belt, and as thick as cloth
+        for v in o.data.vertices: v.co.y = -FACE + (v.co.y + .27) * .3
+        m = o.modifiers.new('Thickness', 'SOLIDIFY'); m.thickness = .012; m.offset = 0
 
 # ---------- a sword: blade along +Z, the middle of the grip at the origin
 def solid(name, verts, faces, color, metal):
@@ -142,6 +189,26 @@ def two_bones(a, target, l1, l2, pole):
 def length(a, b): return (J[b] - J[a]).length
 FRONT = Vector((0, -1, 0))
 
+def place(name, head, q):
+    rig.pose.bones[name].matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ REST[name].to_3x3().to_4x4(); bpy.context.view_layer.update()
+
+# the front cloth hangs from the belt. Where a leg or the skirt is in its way, it lies on it
+def drape(yaw):
+    pelvis = rig.pose.bones['pelvis']; top = (pelvis.matrix @ REST['pelvis'].inverted()) @ J['c0']
+    back = yaw.inverted(); deps = bpy.context.evaluated_depsgraph_get(); way = []
+    for o in meshes:
+        if o.name.split('.')[0] in ('Robe skirt', 'Knee piece', 'Knee strap', 'Thigh', 'Shin', 'Leg wrap', 'Body', 'Boot cuff', 'LegR', 'LegL'):
+            e = o.evaluated_get(deps); mesh = e.to_mesh()
+            for v in mesh.vertices:
+                q = back @ (v.co - top)
+                if abs(q.x) < .1 and -TOP + END < q.z < -.04: way.append((-q.y, -q.z))  # how far to the front, how far down
+            e.to_mesh_clear()
+    f = down = 0
+    for i, name in enumerate(CHAIN):
+        a = min(1.25, max([math.atan2(wf + .014 - f, wd - down) for wf, wd in way if wd - down > .03] + [0]))
+        place(name, top + yaw @ Vector((0, -f, -down)), yaw @ Quaternion((1, 0, 0), -a))
+        f += LINK * math.sin(a); down += LINK * math.cos(a)
+
 def pose(s):
     D, at = {}, {}
     def put(bone, head, q):  # q: how the bone turns from where it stands
@@ -162,8 +229,6 @@ def pose(s):
             put(bone, head, along(d, front) @ along(J[jb] - J[ja], FRONT).inverted())
         put('foot' + k, a, turn(ft, pitch))
         swing.append(math.atan2(-(knee - hip).y, -(knee - hip).z))
-    # the front cloth goes forward with the leg that is in front
-    lead = max(0, max(swing)); put('flap', on('pelvis', 'flap'), Quaternion((1, 0, 0), -lead * .8)); put('flapLow', D['flap'] @ (J['flapEnd'] - J['flap']) + at['flap'], Quaternion((1, 0, 0), lead * .55))
     grip = None
     chest = D['chest']
     for k, x in SIDES:
@@ -186,14 +251,15 @@ def pose(s):
         if not armed: q = farm
         rest_u, rest_f = along(J['elb' + k] - J['sho' + k], FRONT), along(J['wri' + k] - J['elb' + k], FRONT)
         qu = along(elb - sho, hinge) @ rest_u.inverted()
-        put('shoulder' + k, sho, chest.slerp(qu, .45)); put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
+        up = clamp((elb.z - sho.z) / .2 + .5)  # a raised arm pushes the shoulder plates up
+        put('shoulder' + k, sho + chest @ Vector((x * .025 * up, 0, .05 * up)), chest @ Quaternion((0, 1, 0), math.radians(-x * 26 * up)))
+        put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
         curl = (80, 95) if armed else (12, 18)
         qf = q @ Quaternion((0, 0, 1), math.radians(-x * curl[0])); qt = qf @ Quaternion((0, 0, 1), math.radians(-x * curl[1]))
         put('finger' + k, on('hand' + k, 'knu' + k), qf @ hand0.inverted()); put('tip' + k, D['finger' + k] @ (J['mid' + k] - J['knu' + k]) + at['finger' + k], qt @ hand0.inverted())
     for name, *_ in BONES:
-        r = REST[name]
-        rig.pose.bones[name].matrix = Matrix.Translation(at[name]) @ D[name].to_matrix().to_4x4() @ r.to_3x3().to_4x4()
-        bpy.context.view_layer.update()
+        if name not in CHAIN: place(name, at[name], D[name])
+    drape(turn(yaw + tw * .15))
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
     flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
     flat = (flat - d * flat.dot(d)).normalized()
@@ -204,7 +270,7 @@ base = dict(hips=(0, -.012, 0), yaw=0, tw=0, ln=1, R=(-.02, 0, -8, 0, 0), L=(.02
 POSES = {
     'stand': base,
     'walk': dict(base, hips=(0, -.05, 0), tw=-7, ln=4, R=(0, .2, 0, 0, -8), L=(0, -.2, 0, .07, 20), grip=(-.37, .77, .0), free=(.33, .86, .18)),
-    'raise': dict(base, hips=(0, -.07, 0), yaw=-12, tw=-24, ln=-3, R=(-.06, -.16, -30, 0, 0), L=(.04, .14, 0, 0, 0), grip=(-.52, 1.46, .14), blade=(-.35, .8, -.5), free=(.42, 1.04, .22)),
+    'raise': dict(base, hips=(0, -.08, -.02), yaw=-10, tw=-18, ln=-4, R=(-.07, -.18, -30, 0, 0), L=(.04, .18, 0, 0, 0), grip=(-.44, 1.7, .02), blade=(-.15, .55, -.82), free=(.3, 1.2, .3)),
     'strike': dict(base, hips=(0, -.11, .1), yaw=-12, tw=12, ln=12, R=(-.06, -.16, -30, 0, 0), L=(.05, .3, 0, 0, 0), grip=(-.36, 1.1, .6), blade=(.1, .0, 1), free=(.42, .95, .05)),
 }
 
