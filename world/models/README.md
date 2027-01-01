@@ -4,6 +4,8 @@ The models that Nico accepted for the living world. Code makes each one with Thr
 
 The wiki shows these pages in one viewer: [3D models](../../wiki/worldbuilding/decided/3d-models.md). Add each new page to that list too.
 
+Before you make or change a model, read the [art style for models](../../wiki/worldbuilding/decided/art-style-for-models.md).
+
 Start `python3 -m http.server` in the root of the repository, then open a page:
 
 | Page | What it shows | Only an example, not decided |
