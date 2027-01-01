@@ -65,7 +65,9 @@ export function army(name, km, now = {}) {
 
   const bearers = order ? (bearersByGroup.get(name) ?? []).map(person) : [];
   // Who walks away leaves the guards at home.
-  const fighters = { farmers: place.fighters_in_a_war - place.always_ready, soldiers: km ? 0 : +place.always_ready };
+  // Soldiers who get pay all year walk with the army. They were farmers of the town.
+  const paid = Math.min(now[name]?.soldiers ?? 0, place.fighters_in_a_war - place.always_ready);
+  const fighters = { farmers: place.fighters_in_a_war - place.always_ready - paid, soldiers: (km ? 0 : +place.always_ready) + paid };
   if (order) Object.assign(fighters, { knights: order.knights - bearers.length, swords: bearers.length });
 
   // A caravan walks with the army. On a long way, more people must pull carts with food, and they do not fight.

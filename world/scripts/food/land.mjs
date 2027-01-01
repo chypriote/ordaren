@@ -1,5 +1,7 @@
 // Decides what happens to a town and its land: its people walk away, strangers ask for one winter, the guards of a caravan rob it, and a
 // great building falls.
+import { canSpend, spend } from '../war/pay.mjs';
+import { firstDay } from '../shared/lists.mjs';
 import { feel } from './hunger.mjs';
 import { CITIES, landIn } from '../shared/lists.mjs';
 import { newPerson } from '../people/people.mjs';
@@ -75,12 +77,15 @@ function strangers(food, lands, events, luck, tell, mood) {
 }
 
 const BUILDS = 0.025, PROUD = 8;
+// A great hall costs as much as a large stone house of a rich family.
+const HALL = +firstDay('prices').find(({ what }) => what === 'Large stone house of a rich family').in_grams_of_astrel;
 // A proud ruler builds a great hall, somebody warns, and the hall falls with people on it.
 // Rule: food 23.
 function buildings(food, lands, luck, tell) {
   for (const name of CITIES.Varagne) {
     const land = landOf(lands, name), own = luck.at('hall', name);
-    if (!land?.ruler?.id || food.fallen.includes(name) || !own.happens(BUILDS * more(land.ruler.ambition, PROUD, 8) * fresh(food, 'a great building falls'))) continue;
+    if (!land?.ruler?.id || food.fallen.includes(name) || canSpend(land) < HALL || !own.happens(BUILDS * more(land.ruler.ambition, PROUD, 8) * fresh(food, 'a great building falls'))) continue;
+    spend(land, HALL);
     const dead = Math.round(own.near(30, 200));
     land.people -= dead;
     land.obeys = Math.max(1, land.obeys - 1);

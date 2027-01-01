@@ -1,4 +1,5 @@
 // The state of the people of a town today: seven stats from 1 to 10. Events move them, and a quiet year moves them back.
+import { canSpend, spend } from '../war/pay.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
@@ -70,6 +71,8 @@ const MOVES = {
 const limit = (n) => Math.min(10, Math.max(1, n));
 // The people build higher walls after an attack. The higher they are, the less a new row of stones adds.
 const HIGHER = 0.5, HIGH = 9, BROKEN = 1;
+// One more point of walls, in grams of Astrel.
+const WALL = 5000;
 
 // Events of one year.
 function events(lands, news) {
@@ -91,7 +94,12 @@ function events(lands, news) {
     const [winners, losers] = fight.sides;
     [...all(winners, WINS), ...all(losers, LOSES), [fight.walls, { defense: -BROKEN }]].forEach(move);
     const attacked = town[fight.walls];
-    if (attacked?.ruler) attacked.walls = limit(attacked.walls + HIGHER * less(attacked.walls, HIGH, 16));
+    // A new row of stones costs coins of the ruler, and a poor ruler builds less.
+      if (attacked?.ruler) {
+        const higher = HIGHER * less(attacked.walls, HIGH, 16), grams = Math.min(WALL * higher, canSpend(attacked));
+        spend(attacked, grams);
+        attacked.walls = limit(attacked.walls + grams / WALL);
+      }
   }
   return new Set(news.flatMap((event) => fightIn(event)?.sides.flat() ?? []));
 }
