@@ -62,6 +62,8 @@ const CAUSES = {
     if (one.back) return last('a town leaves its protector', one.land, 0);
     if (one.way) return last('a town refuses', one.land, 0);
     if (one.hungry) return last('hunger', one.land, 0);
+    // A war for metal can start without any quarrel. Then the ruler alone decided, and no earlier event leads to it.
+    if (one.metal) return first(against(one.who, one.land), seat(one.who, 5), 'chance');
     const revenge = last('a ruler wants revenge', one.who, 5);
     return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : first(seat(one.land, 5), against(one.who, one.land), last(WARS, one.land));
   },
