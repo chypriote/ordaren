@@ -1,6 +1,6 @@
 // Decides who takes a seat when it is empty: an heir, the winner of a duel or an election, or somebody who takes it by force.
 import { duel } from '../war/duel.mjs';
-import { CITIES } from '../shared/lists.mjs';
+import { CITIES, firstDay } from '../shared/lists.mjs';
 import { ADULT, change, childrenOf, isAdult, isAlive, seatsOf } from './people.mjs';
 import { learn } from '../war/training.mjs';
 import { OP, play, tune } from './rust.mjs';
@@ -25,7 +25,10 @@ export function heirs(folk, seat) {
   };
   down(seat.holder);
   for (const parent of folk.all[seat.holder].parents) down(parent);
-  return [...found];
+  // The oldest of the whole family follows, so uncles, aunts and cousins count too.
+  if (seat.how !== 'the oldest') return [...found];
+  for (const parent of folk.all[seat.holder].parents) for (const grandparent of folk.all[parent]?.parents ?? []) down(grandparent);
+  return [...found].sort((one, two) => one.born - two.born);
 }
 
 export function sit(folk, seat, one) {
@@ -65,11 +68,19 @@ const CLOSE = 2.5;
 const OWN_CHILD = 0.3;
 // Somebody who was driven out can come back for so many years.
 const CLAIM_YEARS = 60;
+// The ways by which the family on the seat is a ruling family.
+export const RULING = ['first child', 'the oldest', 'the heads choose', 'the leader of a rising'];
+// A larger town has more houses of heads, by the root of its people. Two at the least, because one cannot vote.
+const PEOPLE_FOR_A_HOUSE = 400, FEWEST_HOUSES = 2;
+const peopleOf = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
+export const housesOf = (town) => (peopleOf[town] ? Math.max(FEWEST_HOUSES, Math.round(Math.sqrt(peopleOf[town] / PEOPLE_FOR_A_HOUSE))) : undefined);
+// How often the leader of a rising leaves the seat to the family or to the heads: half of the time with this stat, and how fast it grows.
+const AMBITIOUS = 8, STEEP_AMBITION = 8, CLEVER = 8, STEEP_CLEVER = 8;
 export const VOTES = Object.fromEntries(CITIES.Neresol.map((city) => [city, { Mezzau: 2, Girest: 3, Ruvalda: 3, Bevvig: 4 }[city] ?? 1]));
 
 tune('seats', {
-  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO)],
-  votes: VOTES, outOfReach: OUT_OF_REACH, shore: MIROVA_SHORE, duel,
+  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO), AMBITIOUS, STEEP_AMBITION, CLEVER, STEEP_CLEVER],
+  votes: VOTES, outOfReach: OUT_OF_REACH, shore: MIROVA_SHORE, duel, houses: housesOf,
 });
 
 const placeOfSeat = (folk, seat) => folk.seats.indexOf(seat);
@@ -108,6 +119,11 @@ export const leads = (folk, name) => {
   const seat = seatsIn(folk, name).find(({ title }) => (title === `Leader of ${name}` || title.startsWith('Keeps the gate')));
   return seat ? folk.all[seat.holder] : decides(folk, name);
 };
+
+// The town gets its houses of heads, as many as its size asks.
+export function houses(folk, seat, luck) {
+  play(OP.houses, folk, { luck, args: (put) => put(placeOfSeat(folk, seat)) });
+}
 
 // Hungry or angry people take the seat from the ruler.
 // Rule: people 16.
