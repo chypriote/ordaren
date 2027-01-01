@@ -74,8 +74,6 @@ export function peaces(food, luck, tell) {
   }
 }
 
-const places = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.fighters_in_a_war]));
-const LEAVES = 0.2, PART = [0.1, 0.3];
 // Hired fighters seldom go without their pay. In a fight, so many of them fall, and as many of the town. Winners take so much grain.
 const GO_IN_PEACE = 0.025, FALL = [0.1, 0.3], TAKEN = 0.15;
 // A company that wins can stay: its captain takes the seat, or it holds a bridge and takes a toll from the carts.
@@ -95,31 +93,21 @@ function after(food, land, captain, own) {
   return 'a bridge';
 }
 
-const lostBy = ({ what, land, other, who, won }) => {
-  if (what === 'a ransom') return [land, other];
-  if (what === 'attack') return won ? [land, who] : [who, land];
-  return null;
-};
+// Soldiers whom nobody pays leave with a captain, and fight the town for their pay.
 // Rule: people 31.
-export function companies(food, luck, tell) {
-  const lost = new Map(food.news.map(lostBy).filter(Boolean));
-  for (const [town, winner] of lost) {
-    const land = landOf(food, town), ruler = rulerOf(food, town), own = luck.at(town);
-    // An empty chest pays nobody, and a loyal ruler pays the fighters first.
-    if (!ruler || !places[town] || !own.happens(LEAVES * poverty(food, town) * (11 - ruler.loyalty) / 5 * fresh(food, 'a company leaves', town))) continue;
-    const one = newPerson(food.folk, own, { home: town, group: `the company of ${town}`, is: 'captain', years: Math.round(own.near(22, 40)), ambition: Math.round(own.near(6, 10)), courage: Math.round(own.near(6, 10)) });
-    const fighters = Math.round(places[town] * land.people / land.atFirst * own.near(...PART));
-    // A loyal ruler more often finds words that send them away in peace.
-    const fights = !own.happens(GO_IN_PEACE * ruler.loyalty);
-    const wins = fights && own.happens(one.courage / (one.courage + ruler.courage));
-    const dead = fights ? Math.round(fighters * own.near(...FALL)) : 0;
-    const many = fighters - dead;
-    land.people -= fighters + dead;
-    food.bandits[land.region] += many;
-    if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
-    const end = wins ? after(food, land, one, own) : null;
-    tell({ what: 'a company leaves', land: town, other: winner, who: one.id, many, dead, fights, wins, end });
-  }
+export function captainLeads(food, land, one, fighters, luck, tell) {
+  const ruler = food.folk.all[seatOfTown(food.folk, land.name)?.holder];
+  if (!isAlive(ruler)) return;
+  // A loyal ruler more often finds words that send them away in peace.
+  const fights = !luck.happens(GO_IN_PEACE * ruler.loyalty);
+  const wins = fights && luck.happens(one.courage / (one.courage + ruler.courage));
+  const dead = fights ? Math.round(fighters * luck.near(...FALL)) : 0;
+  const many = fighters - dead;
+  land.people -= fighters + dead;
+  food.bandits[land.region] += many;
+  if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
+  const end = wins ? after(food, land, one, luck) : null;
+  tell({ what: 'a company leaves', land: land.name, who: one.id, many, dead, fights, wins, end });
 }
 
 const PRICE = +firstDay('prices').find(({ what }) => what === 'White stone, sold in secret').in_grams_of_astrel;
@@ -333,5 +321,5 @@ export function escapes(food, luck, tell) {
 }
 
 export function deedsYear(food, luck, tell) {
-  for (const one of [peaces, companies, whiteStones, threats, killers, builders, statues, givers, priests, escapes]) one(food, luck.at(food.year, one.name), tell);
+  for (const one of [peaces, whiteStones, threats, killers, builders, statues, givers, priests, escapes]) one(food, luck.at(food.year, one.name), tell);
 }

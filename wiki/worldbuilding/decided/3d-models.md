@@ -18,7 +18,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Peoples and the great trees](../../../world/models/peoples-and-trees/index.html)
 - [The three peoples in the new art style](../../../world/models/peoples-picture/index.html)
 - [Knights and duels](../../../world/models/knights/index.html)
-- [Three knights in the new art style](../../../world/models/knights-picture/index.html)
+- [The knights of the seven orders in the new art style](../../../world/models/knights/picture/index.html)
 
 ## Roads and water
 
@@ -27,8 +27,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Swords and surges
 
 - [Great swords](../../../world/models/swords/index.html)
-- [Renowned swords](../../../world/models/swords/renowned/index.html)
-- [Renowned swords in the new art style](../../../world/models/swords/picture/index.html)
+- [Renowned swords](../../../world/models/swords/picture/index.html)
 - [Regular swords](../../../world/models/swords/regular/index.html)
 - [Surges](../../../world/models/surges/index.html)
 - [The five ultimates](../../../world/models/surges/ultimate.html)
@@ -38,6 +37,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Houses](../../../world/models/buildings/houses.html)
 - [Houses in the new art style](../../../world/models/buildings/picture/index.html)
 - [Special buildings](../../../world/models/buildings/special.html)
+- [Special buildings of Valmor in the new art style](../../../world/models/buildings/picture/valmor/index.html)
 - [Towns as miniatures](../../../world/models/buildings/towns.html)
 - [Valmor](../../../world/models/valmor/index.html)
 

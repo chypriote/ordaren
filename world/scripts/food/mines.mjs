@@ -22,6 +22,9 @@ const MOST_SOLD = 4 * SOLD;
 // Only the Sorenai see the strong stones well. A strong stone does the work of several weak ones, so without them a field needs this much more.
 const MORE_NEED = 70 / 100;
 
+// Stones in a year for all uses but the fields: water, amulets, altars, weapons and meat.
+export const FOR_OTHER_USES = 8000;
+
 export const firstMines = () => ({ sorenai: SORENAI, prisoners: PRISONERS, caught: CAUGHT, sold: SOLD, easy: 1 });
 
 // dig(mines): one year later. Free miners take the empty places, so the number of workers stays the same.

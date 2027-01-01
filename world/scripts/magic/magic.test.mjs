@@ -71,7 +71,7 @@ test('magic 4, magic 5: the orders burn most open schools, and some students com
 
 test('magic 10: each new great sword costs one white stone and gives one more bearer', () => {
   const made = magic.filter(({ food }) => food.magic.made);
-  assert.ok(made.length > 5 && made.length < 100, `${made.length} of 150`);
+  assert.ok(made.length > 5 && made.length < 120, `${made.length} of 150`);
   const first = Object.values(day.folk.all).length;
   for (const { food, events } of made) {
     assert.ok(Object.values(food.folk.all).length > first);

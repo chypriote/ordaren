@@ -65,7 +65,9 @@ export function army(name, km, now = {}) {
 
   const bearers = order ? (bearersByGroup.get(name) ?? []).map(person) : [];
   // Who walks away leaves the guards at home.
-  const fighters = { farmers: place.fighters_in_a_war - place.always_ready, soldiers: km ? 0 : +place.always_ready };
+  // Soldiers who get pay all year walk with the army. They were farmers of the town.
+  const paid = Math.min(now[name]?.soldiers ?? 0, place.fighters_in_a_war - place.always_ready);
+  const fighters = { farmers: place.fighters_in_a_war - place.always_ready - paid, soldiers: (km ? 0 : +place.always_ready) + paid };
   if (order) Object.assign(fighters, { knights: order.knights - bearers.length, swords: bearers.length });
 
   // A caravan walks with the army. On a long way, more people must pull carts with food, and they do not fight.
@@ -80,6 +82,7 @@ export function army(name, km, now = {}) {
     name, fighters, days, carts, bearers,
     leader: leads && person(leads),
     training: stat('war training', 'training'), loyalty: stat('loyalty to their ruler', 'obeys'), hope: stat('hope', 'hope'),
+    noMetal: now[name]?.lack?.metal ?? 0,
     walls: km ? 0 : stat('defense', 'defense'),
   };
 }
@@ -113,7 +116,7 @@ export function join(name, armies) {
   return {
     name,
     fighters: Object.fromEntries(['farmers', 'soldiers', 'knights', 'swords'].map((kind) => [kind, total(kind)])),
-    days: middle('days'), training: middle('training'), loyalty: middle('loyalty'), hope: middle('hope'),
+    days: middle('days'), training: middle('training'), loyalty: middle('loyalty'), hope: middle('hope'), noMetal: armies.reduce((sum, one) => sum + (one.noMetal ?? 0) * size(one), 0) / all,
     carts: armies.reduce((sum, { carts }) => sum + carts, 0),
     bearers: armies.flatMap(({ bearers }) => bearers),
     leader: armies.toSorted((one, two) => size(two) - size(one)).find(({ leader }) => leader)?.leader,

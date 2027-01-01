@@ -28,6 +28,9 @@ const PRISONERS = 5 / 100;
 const sum = (fighters) => Object.values(fighters).reduce((all, n) => all + n, 0);
 const times = (fighters, lives) => Object.fromEntries(Object.entries(fighters).map(([kind, n]) => [kind, n * lives(kind)]));
 
+// The part of its strength that a side without metal loses, because its weapons are worse.
+const NO_METAL = 0.2;
+
 // Each reason why a side is strong, as a factor. 1 is normal.
 // Rule: war 6.
 function strength(side) {
@@ -37,6 +40,7 @@ function strength(side) {
     'more fighters': people ** CROWD,
     'better fighters': (worth / people) ** CROWD,
     'more training': 0.6 + 0.08 * side.training,
+    'better weapons': 1 - NO_METAL * (side.noMetal ?? 0),
     'a better plan': side.leader ? 0.8 + 0.04 * side.leader.cleverness : 0.8,
     'strong walls': side.walls ? 0.8 + 0.07 * side.walls : 1,
     'fresh legs': 1 - 0.25 * Math.min(1, side.days / 60),

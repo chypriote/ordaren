@@ -16,6 +16,8 @@ import { attracts, rate as rateAim, towns } from '../war/target.mjs';
 import { attack, course, rule } from '../war/war.mjs';
 import { marchOf } from '../orders/splits.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
+import { gets } from '../trade/chest.mjs';
+import { paysDuel, takes } from '../war/pay.mjs';
 import { breaks, called, keepsWord, partners, sworn } from '../war/pacts.mjs';
 import { bows, today } from '../towns/state.mjs';
 
@@ -160,7 +162,9 @@ function goes(food, realm, luck, tell, planned) {
   const byForce = !['bread', 'opens'].includes(end.how), broken = byForce ? words : words.filter(({ how }) => how === 'attacks' && !aim.bread);
   breaks(food, broken);
   buries(food, lord, lost[0]);
+  paysDuel(food, end.duel);
   const land = landOf(food, aim.town), before = land?.holder;
+  if (end.won && land) takes(land, home);
   if (plan) for (const [name, away] of Object.entries(plan.away)) landOf(food, name).away = { ...away };
   // The grain that the ruler counted on.
   if (plan && end.won && land) { home.store += TAKES * land.store; land.store *= 1 - TAKES; }
@@ -190,10 +194,10 @@ function goes(food, realm, luck, tell, planned) {
     if (land) Object.assign(land, { holder: lord, since: year, until, obeys: Math.max(3, land.obeys - 1) });
     else realm.small.push({ town: aim.town, until });
     // The towns of a beaten ruler look at the winner, and most of them bend the knee too.
-    for (const other of lands) if (other.holder === aim.town && luck.happens(BEND_TOO)) Object.assign(other, { holder: lord, until: until + Math.round(luck.near(-5, 5)) });
+    for (const other of lands) if (other.name !== lord && other.holder === aim.town && luck.happens(BEND_TOO)) Object.assign(other, { holder: lord, until: until + Math.round(luck.near(-5, 5)) });
       // Each town under the protection of a beaten city chooses: a near one obeys the winner, and a far one becomes free.
       // Rule: realms 21.
-      else if (other.protector === aim.town && !other.holder && luck.happens(less(km(other.name, aim.town), NEAR_THE_CITY))) Object.assign(other, { holder: lord, since: year, until: until + Math.round(luck.near(-5, 5)) });
+      else if (other.name !== lord && other.protector === aim.town && !other.holder && luck.happens(less(km(other.name, aim.town), NEAR_THE_CITY))) Object.assign(other, { holder: lord, since: year, until: until + Math.round(luck.near(-5, 5)) });
   }
   const leader = food.folk.all[realm.who];
   change(food.folk, leader, 'courage', end.won ? 1 : -1, end.won ? 'Won a war' : 'Lost a war');
@@ -334,7 +338,12 @@ const BENDS = 0.05, PAYS = 0.3, FAR_FOR_AN_ORDER = 3000;
 function order(food, realm, luck, tell) {
   const { orders, year } = food;
   const { lord } = realm;
-  for (const one of Object.values(orders.all)) if (one.king === lord) one.coins = Math.max(0, one.coins - PAYS * Math.max(0, one.income));
+  for (const one of Object.values(orders.all)) if (one.king === lord) {
+    const pays = Math.min(Math.max(0, one.coins), PAYS * Math.max(0, one.income));
+    one.coins -= pays;
+    gets(landOf(food, lord), pays, 'the orders');
+    food.market.toKings += pays;
+  }
   if (!realm.crown || year < realm.rest || orders.league || !luck.happens(BENDS)) return;
   const [next] = Object.values(orders.all).filter((one) => !one.king && one.posts.length).map((one) => {
     const [place, far] = one.posts.map((post) => [post, Math.min(...[lord, ...heldBy(food, lord)].map((town) => km(town, post)))]).sort((a, b) => a[1] - b[1])[0];

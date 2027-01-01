@@ -1,5 +1,7 @@
 # The Ondavan of a land: six bodies with three faces each, a guard and a bandit. One .blend and one .glb for each land.
-# Run: blender -b --factory-startup -P build.py -- <out folder> [land], then paint.py with the same.
+# Run: blender -b --factory-startup -P build.py -- <out folder> [land] [others], then paint.py with the same.
+# With 'others' it makes the monks, a followed monk with the cyan cord belt, the prisoner, two rich people and the ruler of the land. In dry Tranelle it also makes
+# the priest, whose robe is the same everywhere, and the tools (tools.py).
 # The lands are tranelle-dry (also Valmor), tranelle-water, varagne, neresol, medrenne and mirova.
 import bpy, bmesh, json, math, random, sys, os
 from mathutils import Vector, Matrix
@@ -7,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = argv[0]
 LAND = argv[1] if len(argv) > 1 else 'tranelle-dry'
+OTHERS = argv[2:] == ['others']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -199,10 +202,25 @@ def warp(p, spec):
             ny, nz = ny * math.cos(a) - dz * math.sin(a), pivot + ny * math.sin(a) + dz * math.cos(a)
     return Vector((nx, ny, nz))
 
-if LAND != 'tranelle-dry':
+ALL = json.load(open(os.path.join(HERE, 'picture', 'lands.json')))
+if OTHERS:
+    CROWD = SPECS
+    def person(name, like, kind, col, **more):
+        s = dict(next(x for x in CROWD if x['name'] == like))
+        s.update(name=name, kind=kind, col=col, row=0, wrap='none', tail=False, role='', seed=300 + col, **more)
+        return s
+    SPECS = [person('Monk woman', 'Woman 2', 'monk', 0), person('Monk man', 'Man 3', 'monk', 1), person('Prisoner', 'Man 2', 'prisoner', 2)]
+    # rich people and the ruler wear a dye of another land
+    dye = {'tranelle-dry': 'purple', 'tranelle-water': 'brown', 'varagne': 'orange', 'neresol': 'green', 'medrenne': 'red', 'mirova': 'silver-green'}[LAND]
+    SPECS += [person('Rich woman', 'Woman 3', 'rich', 3, cloth=f'{dye}-medium'), person('Rich man', 'Man 1', 'rich', 4, cloth=f'{dye}-medium'),
+              person('Ruler', 'Heavy 2', 'ruler', 5, cloth=f'{dye}-intricate')]
+    SPECS.append(person('Followed monk', 'Old Woman 2', 'monk', 7, followed=True))
+    if LAND == 'tranelle-dry': SPECS.append(person('Priest', 'Old Man 1', 'priest', 6))
+if LAND != 'tranelle-dry' or OTHERS:
     FURS['white'] = (152, 146, 136)       # the wiki gives grey fur, not white
-    COLORS = json.load(open(os.path.join(HERE, 'picture', 'lands.json')))[LAND]
-    for spec in SPECS: spec.update(land=LAND, colors=COLORS)
+    # dry Tranelle has no sheet: its rust is the color of the accepted model
+    COLORS = dict(ALL.get(LAND, {'robe': [146, 34, 14]}), **ALL['plain'])
+    for spec in SPECS: spec.update(colors=COLORS, land=LAND)
 
 for i, spec in enumerate(SPECS):
     spec['eyes'] = dict(EYES[i % 6]); spec['nose'] = dict(NOSES[(i + i // 6 * 2 + 1) % 6]); spec['mouth'] = MOUTHS[(i * 5 + i // 6 + 3) % 6]
@@ -251,5 +269,25 @@ for spec in SPECS:
     top = max((o.matrix_world @ v.co).z for o in fig.children for v in o.data.vertices)
     print('FIGURE', spec['name'], 'TRIANGLES', tris, 'TOP', round(top, 2), flush=True)
 
+# the tools of all lands stand in the file of dry Tranelle
+if OTHERS and LAND == 'tranelle-dry':
+    for i, tool in enumerate(('spade', 'basket', 'net', 'hammer', 'roll', 'frame')):
+        before = set(sc.objects)
+        ns = dict(SPEC=dict(seed=400 + i, tool=tool, colors=COLORS), __name__='tool')
+        exec(HEAD, ns)
+        exec(open(os.path.join(HERE, 'tools.py'), encoding='utf8').read(), ns)
+        parts = []
+        kinds = {}
+        for o in sc.objects:
+            if o not in before and o.type == 'MESH': kinds.setdefault(o.name.split('.')[0], []).append(o)
+        for kind, group in kinds.items():
+            bpy.ops.object.select_all(action='DESELECT')
+            for o in group: o.select_set(True)
+            bpy.context.view_layer.objects.active = group[0]
+            if len(group) > 1: bpy.ops.object.join()
+            o = group[0]; o.name = f'{tool.title()} {kind}'; o.data.name = o.name; parts.append(o)
+        fig = bpy.data.objects.new(tool.title(), None); sc.collection.objects.link(fig)    # after the parts have left the name free
+        for o in parts: o.parent = fig
+        fig.location = (i * .8, 2.6, 0)
 sc.render.filepath = ''
-bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/flat-{LAND}.blend', compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/flat-{LAND}{"-others" if OTHERS else ""}.blend', compress=True)

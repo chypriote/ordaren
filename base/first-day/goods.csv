@@ -1,10 +1,14 @@
-good,column_in_goods_of_places,comes_from
-Orzina,orzina,"Fields away from the Mere and the lava"
-Debru,debru,"Fields on old lava, where it is hot"
-Cacino,cacino,"Fields in the wet air of the Mere"
-Colored stone,colored_stones,The crevices
-Salt,salt,"The salt basin, the Dry Sea and Mirova"
-Linen and oil,linen_and_oil,"Olessa on the fields, best in dry air"
-Metal,metal,The rims of the old crater around the Mere
-Wood,wood,"The great forest and the burnt woodland"
-Dried fish,dried_fish,"The Mere, Mirova and the lakes"
+good,column_in_goods_of_places,comes_from,kg_for_a_person_in_a_year,cart_in_grams_of_astrel,instead_of,lasts_as_long_as_it,a_high_price_stops_buyers
+Orzina,orzina,"Fields away from the Mere and the lava",4,30,,,0.5
+Debru,debru,"Fields on old lava, where it is hot",4,30,,,0.5
+Cacino,cacino,"Fields in the wet air of the Mere",4,30,,,0.5
+Colored stone,colored_stones,The crevices,,,,,
+Salt,salt,"The salt basin, the Dry Sea and Mirova",4,30,,,0.2
+Linen and oil,linen_and_oil,"Olessa on the fields, best in dry air",3,100,,,1
+Metal,metal,"The rims of the two old craters, at the Mere and at Mirova",0.4,400,,,1
+Mebrun,mebrun,The old rock of the old shield,0.1,150,metal,0.5,1
+Sazur,sazur,"The folded mountains: the far range, the high range and the fold hills",0.15,150,metal,0.5,1
+Charcoal,charcoal,The dead roots of the burnt woodland,2,10,,,0.2
+Wood,wood,"The great forest and the burnt woodland",15,6,,,0.2
+Dried fish,dried_fish,"The Mere, Mirova and the lakes",8,50,,,0.2
+Spices,spices,"The towns near the groves of the Olmiri, and the reeds of Mirova",0.0005,50000,,,1

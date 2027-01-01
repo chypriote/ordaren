@@ -10,6 +10,9 @@ from scipy.spatial import cKDTree
 import check as c, town_numbers as t
 
 OUTSIDE = ('groves', 'sorenai')     # the folders of base/land/provinces.csv whose places are not in this list
+# the towns with a mine: on steep ground in the rims of the two old craters (hard metal), on the old shield, and in the folded mountains
+MINES = {m: {r['town'] for r in t.read('mining-villages') if r['metal'] == m} for m in ('metal', 'mebrun', 'sazur')}
+MINES['metal'] |= {'Caldrun'}     # its mining villages are in villages-of-the-lords.csv
 GRAINS = ('orzina', 'debru', 'cacino')
 WET, HOT = 2500, 2200           # km from the Mere and from lava at which the air and the soil are only half as good for their grain
 RICH = 25000                    # coins in grams of Astrel at which a town wants the grains of others half as much as it can
@@ -50,10 +53,15 @@ def goods(g):
     make['linen_and_oil'] = grows * (1 - wet / 2)                                  # both from Olessa, which likes dry air
     around = cKDTree(at).query_ball_point(here, 150)
     high = np.array([(height[k] > 600).mean() for k in around])
-    make['metal'] = np.minimum(1, 3 * high) * near(to('the Mere'), 700, 4)        # the rims of the old crater
+    beside = lambda towns, half: near(cKDTree(c.xyz([g.at(n) for n in towns])).query(here)[0], half, 4)
+    make['metal'] = np.maximum(beside(MINES['metal'], 60), np.minimum(1, 3 * high) * near(to('the Mere'), 700, 4))     # the rims of the old crater
+    make |= {k: beside(MINES[k], 60) for k in ('mebrun', 'sazur')}
     woods = np.isin(ground, [c.LAND['great forest'], c.LAND['burnt woodland']])
     make['wood'] = np.minimum(1, 2 * np.array([woods[k].mean() for k in around]))
     make['dried_fish'] = near(to('the Mere', 'Mirova', 'a lake'), 40, 4)
+    make['charcoal'] = near(to('burnt woodland'), 60, 4)                          # from the dead roots of the long war
+    groves = [n for n, f in folder.items() if f == 'groves']
+    make['spices'] = np.maximum(beside(groves, 250), near(to('Mirova'), 60, 4))  # the Olmiri sell a little, and the reeds of Mirova give the rest
 
     best = np.argmax([soil[k] for k in GRAINS], 0)
     wants = {k: np.where(best == i, 1, .1 + .8 * coins / (coins + RICH)) for i, k in enumerate(GRAINS)}

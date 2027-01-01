@@ -44,6 +44,29 @@ Background: plain, empty, pale warm-grey studio backdrop, slightly
 lighter behind the subject, flat pale ground. No landscape, no sky,
 no planet, no props, no scenery, no border, no frame.
 
+## Measures of a 3D model
+
+Each finished model follows these rules. [`finish.py`](../../../world/models/finish.py)
+joins the parts and sets the size, the place and the surface.
+
+| Rule | Value |
+| --- | --- |
+| Scale | 1 unit is 1 meter. The base is on the ground, and the middle is at 0 |
+| Edges | Hard, with no bevel. A thin light line in the paint marks the edge of a plate or a blade |
+| Facets | Each facet of the paint is a facet of the model, with one tone and a light grain. On people, the middle edge is 3 to 6% of the height |
+| Light in the paint | No cast shadows. In plain daylight, the middle lightness of the model is at most 5 of 100 away from its picture |
+| Triangles | At most 5,000 for a person or a knight, 1,000 to 3,000 for an animal, 1,500 to 7,000 for a building. The renowned swords have no limit |
+| Parts | One part, one material and one image. Separate parts are only for what moves, or for what some models do not have |
+| Surface | Roughness 0.95, no metal, weak shine (specular 0.2) |
+| Image | At most 2,048 pixels wide. About 500 pixels for each meter on people, and 100 on buildings |
+| Signs | A sign on a sleeve is on the outer side only, so the front view does not show it |
+
+The main color of each painted part is near one of these colors. Use
+the accents only for cloth, arms and small signs.
+
+- **Common:** `#26221c` `#424236` `#616059` `#827966` `#7b8284` `#9d9a91` `#c9c2bd` `#163046` `#3887a8` `#3f2417` `#562c18` `#7c3e20` `#a0321b` `#a86145` `#6c5235` `#937247` `#a97138` `#d29d58` `#c3a785` `#567737`
+- **Accents:** `#171616` `#f3f0e6` `#e7d8a6` `#c6a22c` `#ca5029` `#8d2323` `#671521` `#4a2e6b` `#b9abdb` `#719dbb` `#969d89` `#26392e`
+
 ## Turnaround format
 
 Show ONE subject repeated in a row, same subject, same pose, same

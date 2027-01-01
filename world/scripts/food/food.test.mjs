@@ -110,7 +110,9 @@ test('food 15: who can sell grows more grain when bread is dear for the own buye
   const [varagne, neresol] = after(1.15);
   assert.ok(varagne > 0 && neresol === 0);
   assert.ok(after(2).every((part) => part > 0.02 && part < 0.031));
-  assert.deepEqual(after(2, (land) => { land.atFirst *= 2; }), [0, 0]);
+  // Later, hungry strangers fill a small town, and it has enough hands again.
+  assert.ok(after(2, () => {}, 4)[0] > 0);
+  assert.deepEqual(after(2, (land) => { land.atFirst *= 2; }, 4), [0, 0]);
 });
 
 // What the towns of Varagne, or one of them, sell after the first harvest, when these towns change.

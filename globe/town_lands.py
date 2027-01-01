@@ -54,7 +54,7 @@ def villages(g):
             if g.places[n]['t'] in ('town', 'farm'):
                 take(i, CLOSE_TO.get(n, CLOSE))
     own = Counter(n for n, *_ in out)
-    need = [int(np.ceil(max(0, food[n]['needs'] - food[n]['grows']) / SPARE[food[n]['region']])) - own[n] for n in names]
+    need = [int(np.ceil(max(0, food[n]['needs'] * t.RULE['grainForEachEaten'] - food[n]['grows']) / SPARE[food[n]['region']])) - own[n] for n in names]
     short = 0
     while max(need) > 0:
         i = int(np.argmax(need))

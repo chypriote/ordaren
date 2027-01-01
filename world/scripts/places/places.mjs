@@ -8,6 +8,7 @@ import { BANDITS, BIRTHS, DEATHS, DIE, EATS, LEAVE } from '../food/village.mjs';
 import { newPerson, wantsMore } from '../people/people.mjs';
 import { PLACE, PLACES, way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
+import { carry } from '../trade/chest.mjs';
 
 // The free spots of the globe. globe/town_spots.py makes the list.
 export const SPOTS = JSON.parse(readFileSync(new URL('./spots.json', import.meta.url), 'utf8'))
@@ -72,7 +73,9 @@ export function found(food, walk, luck, tell) {
   if (ruin) food.places.ruins.splice(food.places.ruins.indexOf(ruin), 1);
   const head = newPerson(food.folk, own, { home: walk.from, group: 'the walkers', years: Math.round(own.near(25, 45)), courage, family: '' });
   let name = ruin?.name ?? `the town from ${walk.from}${spot.road === walk.from ? '' : ` near ${spot.road}`}`;
-  if (!ruin && [...food.places.towns, ...food.places.ruins].some((one) => one.name === name)) name += ` of the year ${food.year}`;
+  // A line of the chronicle has one number at most, so the name has none.
+  const taken = (one) => [...food.places.towns, ...food.places.ruins].some((town) => town.name === one);
+  if (!ruin) for (const next of ['new', 'second', 'third', 'young', 'far']) if (taken(name)) name = name.replace(/^the (\w+ )?town/, `the ${next} town`);
   const hate = Object.fromEntries(food.lands.filter((land) => land.ruler?.id && PLACE[land.name])
     .map((land) => [land.name, +(THEFT * less(reach(spot, land.name), VERY_NEAR, 2)).toFixed(3)]).filter(([, much]) => much > LEAST_HATE));
   const villages = Math.max(1, Math.round(people / FOR_A_VILLAGE));
@@ -92,6 +95,7 @@ function flees(food, town, people, luck) {
   const far = ({ name }) => (PLACE[name] ? way(town.from, name).km : Infinity);
   const there = landOf(food, to && to !== 'Nocant' ? to : town.from) ?? food.lands.reduce((best, land) => (far(land) < far(best) ? land : best));
   there.people += people;
+  return there;
 }
 
 const ENOUGH = 1.05, ROTS = 0.01, KEEPS = 0.2, SMALL = 0.03, GROWS = (BIRTHS - DEATHS) / 1000;
@@ -160,7 +164,7 @@ function leaves(food, name, lord, luck) {
   const land = landOf(food, name);
   if (!land) return;
   food.lands.splice(food.lands.indexOf(land), 1);
-  flees(food, { name, from: lord.name }, land.people, luck);
+  carry(land, flees(food, { name, from: lord.name }, land.people, luck), land.people);
   for (const one of food.lands) for (const what of ['holder', 'protector']) if (one[what] === name) one[what] = null;
   food.pacts = food.pacts.filter(({ towns, against }) => !towns.includes(name) && against !== name);
   food.folk.seats = food.folk.seats.filter((seat) => seat.land !== name);

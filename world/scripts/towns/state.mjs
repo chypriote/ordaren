@@ -1,4 +1,5 @@
 // The state of the people of a town today: seven stats from 1 to 10. Events move them, and a quiet year moves them back.
+import { canSpend, spend } from '../war/pay.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
@@ -70,6 +71,8 @@ const MOVES = {
 const limit = (n) => Math.min(10, Math.max(1, n));
 // The people build higher walls after an attack. The higher they are, the less a new row of stones adds.
 const HIGHER = 0.5, HIGH = 9, BROKEN = 1;
+// One more point of walls, in grams of Astrel.
+const WALL = 5000;
 
 // Events of one year.
 function events(lands, news) {
@@ -91,7 +94,12 @@ function events(lands, news) {
     const [winners, losers] = fight.sides;
     [...all(winners, WINS), ...all(losers, LOSES), [fight.walls, { defense: -BROKEN }]].forEach(move);
     const attacked = town[fight.walls];
-    if (attacked?.ruler) attacked.walls = limit(attacked.walls + HIGHER * less(attacked.walls, HIGH, 16));
+    // A new row of stones costs coins of the ruler, and a poor ruler builds less.
+      if (attacked?.ruler) {
+        const higher = HIGHER * less(attacked.walls, HIGH, 16), grams = Math.min(WALL * higher, canSpend(attacked));
+        spend(attacked, grams);
+        attacked.walls = limit(attacked.walls + grams / WALL);
+      }
   }
   return new Set(news.flatMap((event) => fightIn(event)?.sides.flat() ?? []));
 }
@@ -99,9 +107,12 @@ function events(lands, news) {
 const towards = (now, goal, step) => (now < goal ? Math.min(goal, now + step) : Math.max(goal, now - step));
 const REPAIRS = 0.2, FALLS_DOWN = 0.1, FORGETS = 0.05, HOPES = 0.15, HOPEFUL = 6, NO_PRACTICE = 0.1, STILL_KNOWS = 4, OPENS = 0.1;
 
+// People without linen and oil lose hope, and so do people of Molpane without the feast bread.
+const NO_LINEN = 1.5, NO_FEAST = 1.5;
+
 // A year without a war and without hunger.
-// Rule: towns 7.
-function quiet(land, fought) {
+// Rules: towns 7, trade 16.
+function quiet(land, fought, molpane) {
   const { hungry } = land;
   // Only people with bread repair a wall.
   land.defense = hungry ? limit(land.defense - FALLS_DOWN) : towards(land.defense, land.walls, REPAIRS);
@@ -109,12 +120,14 @@ function quiet(land, fought) {
   land.welcome = towards(land.welcome, land.open, OPENS);
   if (fought) return;
   if (land.training > STILL_KNOWS) land.training = Math.max(STILL_KNOWS, land.training - NO_PRACTICE);
-  if (!hungry && land.hope < HOPEFUL) land.hope = Math.min(HOPEFUL, land.hope + HOPES);
+  const rest = HOPEFUL - NO_LINEN * (land.lack?.linen_and_oil ?? 0) - NO_FEAST * molpane * (land.lack?.feast ?? 0);
+  if (!hungry && land.hope < rest) land.hope = Math.min(rest, land.hope + HOPES);
+  else if (rest < HOPEFUL && land.hope > rest) land.hope = Math.max(rest, land.hope - HOPES);
 }
 
-export function stateYear({ lands, news }) {
+export function stateYear({ lands, news, faith }) {
   const fought = events(lands, news);
-  for (const land of lands) if (land.ruler) quiet(land, fought.has(land.name));
+  for (const land of lands) if (land.ruler) quiet(land, fought.has(land.name), faith?.shares[land.name]?.Molpane ?? 0);
 }
 
 // How many of the hungry can stay. Below this, the gate is nearly closed for them.

@@ -6,7 +6,7 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { army, arrives, defence, protectorOf, seatOf } from './army.mjs';
 import { compare } from './battle.mjs';
-import { coinsOf } from './prisoners.mjs';
+import { coinsInside } from '../trade/chest.mjs';
 import { CITIES, firstDay } from '../shared/lists.mjs';
 import { more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
@@ -49,7 +49,7 @@ export function rate(aim) {
 const LIKES_COINS = 1, chests = firstDay('places').map((row) => +row.coins_in_grams_of_astrel).filter(Boolean);
 const AVERAGE = chests.reduce((all, coins) => all + coins, 0) / chests.length;
 // Rule: war 41.
-export const attracts = (land, { ambition }) => +(((1 + coinsOf(land) / AVERAGE) / 2) ** (LIKES_COINS * (ambition / 10) ** 2)).toFixed(4);
+export const attracts = (land, { ambition }) => +(((1 + coinsInside(land) / AVERAGE) / 2) ** (LIKES_COINS * (ambition / 10) ** 2)).toFixed(4);
 
 // The towns that somebody can attack, the best one first. "holds" are the places that already obey.
 // Rules: war 3, war 4.

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- The special buildings of Valmor, made by ../build.py from the pictures that Nico chose. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Special buildings of Valmor in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../../lib/ui.css">
+<style>body{background:#e0ddd8}#list{display:flex;flex-wrap:wrap;gap:6px}</style></head><body>
+<canvas id="c" aria-label="One special building of Valmor in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Special buildings of Valmor</h1><p>Drag to turn, scroll to zoom.</p><p id="list"></p></div></header>
+<script type="importmap">{"imports":{"three":"../../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-45, 70, 60); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 55, bottom: -55, near: 10, far: 220 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(30, 1, .5, 900); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const size = () => { R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const names = { 'gate-two-equal-towers': 'Gate: two equal towers', 'gate-high-and-low-tower': 'Gate: a high and a low tower', 'gate-two-houses': 'Gate: two houses', 'gate-round-towers': 'Gate: round towers',
+  'hall-severast': 'Hall of Severast', 'hall-nagarast': 'Hall of Nagarast', 'hall-quintavorn': 'Hall of Quintavorn', 'castle-of-the-count': 'Castle of the count', 'wall-of-the-fortress': 'Wall of the fortress',
+  'inn-owner-behind': 'Inn: owner behind', 'inn-owner-behind-middle': 'Inn: owner behind, in the middle', 'inn-owner-in-one-line': 'Inn: owner in one line', 'inn-owner-toward-road': 'Inn: owner toward the road' };
+const loader = new GLTFLoader(), made = {}; let shown;
+window.show = async (name, turn = .6, up = .35) => {
+  made[name] ??= (await loader.loadAsync(`${name}.glb`)).scene;
+  if (shown) scene.remove(shown); scene.add(shown = made[name]);
+  shown.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+  const d = r / Math.sin(cam.fov * Math.PI / 360) * Math.max(.9, .9 / cam.aspect);
+  orbit.target.copy(c); cam.position.set(c.x + d * Math.sin(turn) * Math.cos(up), c.y + d * Math.sin(up), c.z + d * Math.cos(turn) * Math.cos(up));
+  for (const e of list.children) e.setAttribute('aria-pressed', e.dataset.name === name);
+  history.replaceState(null, '', '#' + name);
+};
+const list = document.getElementById('list');
+for (const [name, label] of Object.entries(names)) { const e = document.createElement('button'); e.dataset.name = name; e.textContent = label; e.onclick = () => show(name); list.append(e); }
+await show(names[location.hash.slice(1)] ? location.hash.slice(1) : 'gate-two-equal-towers');
+window.ready = 1;
+</script></body></html>

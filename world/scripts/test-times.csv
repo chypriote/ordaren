@@ -1,434 +1,458 @@
 file,hash,seconds,test
-animals/animals.test.mjs,f44754cecdc4,0,animals 3: about 250 people die in the farm valleys in a year, and fewer carts go on a dangerous road
-animals/animals.test.mjs,f44754cecdc4,0,animals 4: an order that loses half of its knights has a more dangerous road one year later
-animals/animals.test.mjs,f44754cecdc4,0,animals 4: more caravans and fewer knights bring more attacks in the crevices, but not at the volcanoes
-animals/animals.test.mjs,f44754cecdc4,1,animals 2: herds without hunters eat the grain of the town
-animals/animals.test.mjs,f44754cecdc4,2,animals 2: who leaves the prey alone loses some grain now, and who kills the hunters loses much more later
-animals/animals.test.mjs,f44754cecdc4,4,animals 2: a clever ruler more often leaves the prey alone
-animals/animals.test.mjs,f44754cecdc4,5,animals 1: hunters come to the road only after a bad harvest, and only in that region
-animals/animals.test.mjs,f44754cecdc4,7,animals 5: farmers kill the heat hunters after a bad summer, and years later a village is under lava
-century/century.test.mjs,bebfc655d209,0,a town that is held obeys a town, an order or a league that exists
-century/century.test.mjs,bebfc655d209,0,century 2: each line is a whole sentence, and nothing is missing in it
-century/century.test.mjs,bebfc655d209,0,century 3: a line has one number at most
-century/century.test.mjs,bebfc655d209,0,century 4: the chronicle has a text for the start and the end of each new way
-century/century.test.mjs,bebfc655d209,0,century 5: each world has its own rolls, in each year
-century/century.test.mjs,bebfc655d209,0,century 5: no script takes chance from another place
-century/century.test.mjs,bebfc655d209,0,century 5: the rolls of a subject do not depend on the rolls before
-century/century.test.mjs,bebfc655d209,0,century 5: the same rolls give the same name, also for a whole region
-century/century.test.mjs,bebfc655d209,0,century 6: a scale goes step by step, and never jumps at a number
-century/century.test.mjs,bebfc655d209,0,century 7: each event has a number, and its cause is an earlier event of the same history
-century/century.test.mjs,bebfc655d209,17,century 5: the world goes on from a saved year with only its seed
-century/century.test.mjs,bebfc655d209,21,century 1: the same seed gives the same history
-century/century.test.mjs,bebfc655d209,22,century 1: the same seed gives the same new people, with the same names
-century/century.test.mjs,bebfc655d209,55,century 5: a different fate of some towns does not change the weather
-century/century.test.mjs,bebfc655d209,7,nobody who died or fled keeps a seat into the next year
-century/presets.test.mjs,e4a7573ff4e8,0,century 10: a preset that does not exist is an error
-century/presets.test.mjs,e4a7573ff4e8,11,century 10: a preset changes people, harvests or stones, and a history keeps it
-century/scars.test.mjs,d3d07fec7a7f,0,century 8: after 20 to 60 years, an old war is a reason for hate again
-century/scars.test.mjs,d3d07fec7a7f,0,century 8: an ambitious ruler uses it more often, and a small wound heals
-century/scars.test.mjs,d3d07fec7a7f,0,century 8: the chronicle can say which old event it was
-century/scars.test.mjs,d3d07fec7a7f,0,century 9: a story that happened a short time ago comes less often, and an old one more often
-century/scars.test.mjs,d3d07fec7a7f,12,century 9: a hungry town builds a mill less often when another one was built last year
-century/story.test.mjs,72b2e8ad9ad1,0,century 11: a story with many different steps is great, and one with a few steps is not
-century/story.test.mjs,72b2e8ad9ad1,0,century 12: the pressure rises in quiet years, and falls after a great story
-century/story.test.mjs,72b2e8ad9ad1,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
-century/story.test.mjs,72b2e8ad9ad1,0,century 13: what a great story leaves behind does not fade
-clans/clans.test.mjs,5c0cbdbb09e3,0,clans 1: a cold summer empties the store, all eat equally, and only a clan without a store loses people
-clans/clans.test.mjs,5c0cbdbb09e3,0,clans 8: a cold summer at the ice empties a tank, thirst kills, and a clan that grows opens old wells
-clans/clans.test.mjs,5c0cbdbb09e3,10,clans 11: a clan that is thirsty for years walks to Mirova, and stays there when it wins a well
-clans/clans.test.mjs,5c0cbdbb09e3,10,clans 7: the longer a lord holds a town of Medrenne, the sooner the clans stand together, and then it can be free
-clans/clans.test.mjs,5c0cbdbb09e3,11,clans 16: after a revolt that frees the slaves, the ring of the Oruneshi comes home
-clans/clans.test.mjs,5c0cbdbb09e3,13,clans 15: a small clan dies sooner, and a silent year follows, but not for traitors
-clans/clans.test.mjs,5c0cbdbb09e3,16,clans 14: only a clan with people in the cages and a keeper without loyalty sells another one, and then nobody stays with it
-clans/clans.test.mjs,5c0cbdbb09e3,17,clans 13: more hunters find more hidden places, and the marks of the Doloneshi make them find fewer
-clans/clans.test.mjs,5c0cbdbb09e3,25,clans 17: the more the hunters catch, the sooner they find a place that never fought
-clans/clans.test.mjs,5c0cbdbb09e3,28,clans 6: a hunger of years sends a whole people south, and it serves, takes a town or turns around
-clans/clans.test.mjs,5c0cbdbb09e3,5,clans 2: an old quarrel and an empty store make a fight for a field, the winner takes a part of it, and few people die
-clans/clans.test.mjs,5c0cbdbb09e3,5,clans 5: a clan that is hungry for years gives up its land, and another one takes it in
-clans/clans.test.mjs,5c0cbdbb09e3,5,clans 9: a clan with a full tank shares its water with a thirsty neighbor, but not with an enemy
-clans/clans.test.mjs,5c0cbdbb09e3,8,clans 3: a hungry clan robs the town that it hates, sooner with a brave leader
-clans/clans.test.mjs,5c0cbdbb09e3,8,clans 4: a marriage out of love brings two clans together, and seldom somebody brings a knife
-clans/clans.test.mjs,5c0cbdbb09e3,9,clans 10: thirst makes two clans fight for the mist, the winner gets a part of it, and nobody fights in a silent year
-clans/clans.test.mjs,5c0cbdbb09e3,9,clans 12: when all tanks are empty, the clans come out together, and the end changes the slave hunts
-customs/customs.test.mjs,363b844d3c36,0,customs 12: when they bring a sickness, the west and the Mere hate each other for years
-customs/customs.test.mjs,363b844d3c36,0,customs 17: after a hard hunger or lava, life can be better too
-customs/customs.test.mjs,363b844d3c36,0,customs 2: a law goes from town to town, and a city that elects has seats with elections
-customs/customs.test.mjs,363b844d3c36,0,customs 4, customs 5: only the ways in the list can come
-customs/customs.test.mjs,363b844d3c36,1,customs 15, customs 16: a great sickness kills about one of ten in a region, and fewer behind a closed gate
-customs/customs.test.mjs,363b844d3c36,1,customs 6: the hunt for the Sorenai can end, a hunger brings it back, and the prisoners stay in the mines
-customs/customs.test.mjs,363b844d3c36,1,customs 8: a faith moves slowly
-customs/customs.test.mjs,363b844d3c36,10,customs 8, customs 13: the believers in a town are never more than all people, and new faiths need a beast
-customs/customs.test.mjs,363b844d3c36,11,customs 3: a law is faster than a weapon, and a custom of daily life is the slowest
-customs/customs.test.mjs,363b844d3c36,12,customs 9: a monk speaks in a hunger, and the believers rule for about one generation
-customs/customs.test.mjs,363b844d3c36,3,customs 15: a great sickness comes about once in a century, and sometimes twice
-customs/customs.test.mjs,363b844d3c36,38,customs 12: people walk to the giant only after a hard hunger or a great sickness, and very rarely
-customs/customs.test.mjs,363b844d3c36,4,customs 1: a new way begins only where the old one failed, and only in its own region
-customs/customs.test.mjs,363b844d3c36,6,customs 2: a hungry land takes a new way more slowly
-customs/customs.test.mjs,363b844d3c36,6,customs 7: after a great loss, somebody of that town makes one thing
-customs/customs.test.mjs,363b844d3c36,7,customs 10, customs 11: a broken peace of a temple costs believers, and a loyal ruler repairs the houses
-customs/customs.test.mjs,363b844d3c36,7,customs 14: dark cults grow only in a hunger or near a beast, where people do not love the ruler
-customs/customs.test.mjs,363b844d3c36,8,customs 17: 8 to 25 years after a great sickness, the farmers ask for more
-customs/customs.test.mjs,363b844d3c36,8,customs 18: a rich order with soldiers that rules a town can make knights without affinity
-days/days.test.mjs,3086f754426d,0,days 10: an army of farmers is home before the next harvest, or leaves right after one
-days/days.test.mjs,3086f754426d,0,days 10: who is attacked and stays at home does not plan the war
-days/days.test.mjs,3086f754426d,0,days 11: in a fight for villages, a helper joins its friend, and they march together
-days/days.test.mjs,3086f754426d,0,days 12: a huge beast gets faster as it comes closer, and walks back slowly when it loses a limb
-days/days.test.mjs,3086f754426d,0,days 13: a large caravan has more fighters, a small one goes faster, and none has fewer than 4 carts
-days/days.test.mjs,3086f754426d,0,days 14: a large caravan is attacked more often, and bandits win more often against a small one
-days/days.test.mjs,3086f754426d,0,days 1: an event comes after the event that caused it
-days/days.test.mjs,3086f754426d,0,days 2: people walk at their hours, and news at all hours
-days/days.test.mjs,3086f754426d,0,days 3: a raft leaves at high water and does not stop
-days/days.test.mjs,3086f754426d,0,days 4: an army gathers, camps and fights at dawn, or meets the enemy by surprise in the morning
-days/days.test.mjs,3086f754426d,0,days 4: knights and clans are ready before villages, and brigands before all others
-days/days.test.mjs,3086f754426d,0,days 5: the beaten army goes home at once, and the winner leaves the next morning
-days/days.test.mjs,3086f754426d,0,days 6: most grain goes toward the Mere, and not all of it
-days/days.test.mjs,3086f754426d,0,days 6: no caravan leaves at the dark noon on the near face, and none enters a town while an army stands there
-days/days.test.mjs,3086f754426d,0,days 7: a messenger asks for grain, and then the grain comes by cart
-days/days.test.mjs,3086f754426d,0,days 8: the next one takes the seat the next morning
-days/days.test.mjs,3086f754426d,0,days 9: what is not finished at the end of a half year goes on into the next one
-days/days.test.mjs,3086f754426d,1,days 1: the same seed gives the same days
-days/days.test.mjs,3086f754426d,8,days 1: the history is the same with and without the days
-food/crowds.test.mjs,335e30ae4f79,0,food 16: guards put their spears down more often in a town that obeys little
-food/crowds.test.mjs,335e30ae4f79,5,food 20: after a great sickness, a town with little trust blames the town of its name
-food/crowds.test.mjs,335e30ae4f79,6,food 17: a rising spreads to hungry towns near it
-food/crowds.test.mjs,335e30ae4f79,6,food 18: after the leaders of a rising hang, the town can rise again
+animals/animals.test.mjs,28c6b2336b27,0,animals 3: about 250 people die in the farm valleys in a year, and fewer carts go on a dangerous road
+animals/animals.test.mjs,28c6b2336b27,0,animals 4: an order that loses half of its knights has a more dangerous road one year later
+animals/animals.test.mjs,28c6b2336b27,0,animals 4: more caravans and fewer knights bring more attacks in the crevices, but not at the volcanoes
+animals/animals.test.mjs,28c6b2336b27,12,animals 5: farmers kill the heat hunters after a bad summer, and years later a village is under lava
+animals/animals.test.mjs,28c6b2336b27,3,animals 2: who leaves the prey alone loses some grain now, and who kills the hunters loses much more later
+animals/animals.test.mjs,28c6b2336b27,6,animals 1: hunters come to the road only after a bad harvest, and only in that region
+animals/animals.test.mjs,28c6b2336b27,6,animals 2: a clever ruler more often leaves the prey alone
+animals/animals.test.mjs,28c6b2336b27,6,animals 2: herds without hunters eat the grain of the town
+century/century.test.mjs,efd3d5f1b6e2,0,a town that is held obeys a town, an order or a league that exists
+century/century.test.mjs,efd3d5f1b6e2,0,century 2: each line is a whole sentence, and nothing is missing in it
+century/century.test.mjs,efd3d5f1b6e2,0,century 3: a line has one number at most
+century/century.test.mjs,efd3d5f1b6e2,0,century 4: the chronicle has a text for the start and the end of each new way
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: each world has its own rolls, in each year
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: no script takes chance from another place
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: the rolls of a subject do not depend on the rolls before
+century/century.test.mjs,efd3d5f1b6e2,0,century 5: the same rolls give the same name, also for a whole region
+century/century.test.mjs,efd3d5f1b6e2,0,century 6: a scale goes step by step, and never jumps at a number
+century/century.test.mjs,efd3d5f1b6e2,0,century 7: each event has a number, and its cause is an earlier event of the same history
+century/century.test.mjs,efd3d5f1b6e2,113,century 5: a different fate of some towns does not change the weather
+century/century.test.mjs,efd3d5f1b6e2,12,nobody who died or fled keeps a seat into the next year
+century/century.test.mjs,efd3d5f1b6e2,44,century 5: the world goes on from a saved year with only its seed
+century/century.test.mjs,efd3d5f1b6e2,51,century 1: the same seed gives the same history
+century/century.test.mjs,efd3d5f1b6e2,53,century 1: the same seed gives the same new people, with the same names
+century/presets.test.mjs,117cc89e0e36,0,century 10: a preset that does not exist is an error
+century/presets.test.mjs,117cc89e0e36,26,century 10: a preset changes people, harvests or stones, and a history keeps it
+century/scars.test.mjs,f6a399fbeda2,0,century 8: after 20 to 60 years, an old war is a reason for hate again
+century/scars.test.mjs,f6a399fbeda2,0,century 8: an ambitious ruler uses it more often, and a small wound heals
+century/scars.test.mjs,f6a399fbeda2,0,century 8: the chronicle can say which old event it was
+century/scars.test.mjs,f6a399fbeda2,0,century 9: a story that happened a short time ago comes less often, and an old one more often
+century/scars.test.mjs,f6a399fbeda2,12,century 9: a hungry town builds a mill less often when another one was built last year
+century/story.test.mjs,c5eebe75ea52,0,century 11: a story with many different steps is great, and one with a few steps is not
+century/story.test.mjs,c5eebe75ea52,0,century 12: the pressure rises in quiet years, and falls after a great story
+century/story.test.mjs,c5eebe75ea52,0,century 12: the same kind does not come again for about 80 years, and another kind waits while a great story runs
+century/story.test.mjs,c5eebe75ea52,0,century 13: what a great story leaves behind does not fade
+clans/clans.test.mjs,7f00f8240936,0,clans 1: a cold summer empties the store, all eat equally, and only a clan without a store loses people
+clans/clans.test.mjs,7f00f8240936,0,clans 8: a cold summer at the ice empties a tank, thirst kills, and a clan that grows opens old wells
+clans/clans.test.mjs,7f00f8240936,10,clans 10: thirst makes two clans fight for the mist, the winner gets a part of it, and nobody fights in a silent year
+clans/clans.test.mjs,7f00f8240936,10,clans 12: when all tanks are empty, the clans come out together, and the end changes the slave hunts
+clans/clans.test.mjs,7f00f8240936,11,clans 4: a marriage out of love brings two clans together, and seldom somebody brings a knife
+clans/clans.test.mjs,7f00f8240936,13,clans 16: after a revolt that frees the slaves, the ring of the Oruneshi comes home
+clans/clans.test.mjs,7f00f8240936,13,clans 7: the longer a lord holds a town of Medrenne, the sooner the clans stand together, and then it can be free
+clans/clans.test.mjs,7f00f8240936,14,clans 11: a clan that is thirsty for years walks to Mirova, and stays there when it wins a well
+clans/clans.test.mjs,7f00f8240936,18,clans 15: a small clan dies sooner, and a silent year follows, but not for traitors
+clans/clans.test.mjs,7f00f8240936,21,clans 13: more hunters find more hidden places, and the marks of the Doloneshi make them find fewer
+clans/clans.test.mjs,7f00f8240936,24,clans 14: only a clan with people in the cages and a keeper without loyalty sells another one, and then nobody stays with it
+clans/clans.test.mjs,7f00f8240936,31,clans 17: the more the hunters catch, the sooner they find a place that never fought
+clans/clans.test.mjs,7f00f8240936,38,clans 6: a hunger of years sends a whole people south, and it serves, takes a town or turns around
+clans/clans.test.mjs,7f00f8240936,6,clans 9: a clan with a full tank shares its water with a thirsty neighbor, but not with an enemy
+clans/clans.test.mjs,7f00f8240936,7,clans 5: a clan that is hungry for years gives up its land, and another one takes it in
+clans/clans.test.mjs,7f00f8240936,8,clans 2: an old quarrel and an empty store make a fight for a field, the winner takes a part of it, and few people die
+clans/clans.test.mjs,7f00f8240936,9,clans 3: a hungry clan robs the town that it hates, sooner with a brave leader
+customs/customs.test.mjs,1ceeea01c427,0,customs 12: when they bring a sickness, the west and the Mere hate each other for years
+customs/customs.test.mjs,1ceeea01c427,0,customs 17: after a hard hunger or lava, life can be better too
+customs/customs.test.mjs,1ceeea01c427,0,customs 2: a law goes from town to town, and a city that elects has seats with elections
+customs/customs.test.mjs,1ceeea01c427,0,customs 4, customs 5: only the ways in the list can come
+customs/customs.test.mjs,1ceeea01c427,1,customs 15, customs 16: a great sickness kills about one of ten in a region, and fewer behind a closed gate
+customs/customs.test.mjs,1ceeea01c427,1,customs 6: the hunt for the Sorenai can end, a hunger brings it back, and the prisoners stay in the mines
+customs/customs.test.mjs,1ceeea01c427,1,customs 8: a faith moves slowly
+customs/customs.test.mjs,1ceeea01c427,10,customs 18: a rich order with soldiers that rules a town can make knights without affinity
+customs/customs.test.mjs,1ceeea01c427,11,customs 17: 8 to 25 years after a great sickness, the farmers ask for more
+customs/customs.test.mjs,1ceeea01c427,15,customs 10, customs 11: a broken peace of a temple costs believers, and a loyal ruler repairs the houses
+customs/customs.test.mjs,1ceeea01c427,16,customs 3: a law is faster than a weapon, and a custom of daily life is the slowest
+customs/customs.test.mjs,1ceeea01c427,20,customs 8, customs 13: the believers in a town are never more than all people, and new faiths need a beast
+customs/customs.test.mjs,1ceeea01c427,20,customs 9: a monk speaks in a hunger, and the believers rule for about one generation
+customs/customs.test.mjs,1ceeea01c427,3,customs 15: a great sickness comes about once in a century, and sometimes twice
+customs/customs.test.mjs,1ceeea01c427,5,customs 1: a new way begins only where the old one failed, and only in its own region
+customs/customs.test.mjs,1ceeea01c427,61,customs 12: people walk to the giant only after a hard hunger or a great sickness, and very rarely
+customs/customs.test.mjs,1ceeea01c427,8,customs 14: dark cults grow only in a hunger or near a beast, where people do not love the ruler
+customs/customs.test.mjs,1ceeea01c427,8,customs 2: a hungry land takes a new way more slowly
+customs/customs.test.mjs,1ceeea01c427,9,customs 7: after a great loss, somebody of that town makes one thing
+days/days.test.mjs,767f6df96644,0,days 10: an army of farmers is home before the next harvest, or leaves right after one
+days/days.test.mjs,767f6df96644,0,days 10: who is attacked and stays at home does not plan the war
+days/days.test.mjs,767f6df96644,0,days 11: in a fight for villages, a helper joins its friend, and they march together
+days/days.test.mjs,767f6df96644,0,days 12: a huge beast gets faster as it comes closer, and walks back slowly when it loses a limb
+days/days.test.mjs,767f6df96644,0,days 13: a large caravan has more fighters, a small one goes faster, and none has fewer than 4 carts
+days/days.test.mjs,767f6df96644,0,days 14: a large caravan is attacked more often, and bandits win more often against a small one
+days/days.test.mjs,767f6df96644,0,days 1: an event comes after the event that caused it
+days/days.test.mjs,767f6df96644,0,days 2: people walk at their hours, and news at all hours
+days/days.test.mjs,767f6df96644,0,days 3: a raft leaves at high water and does not stop
+days/days.test.mjs,767f6df96644,0,days 4: an army gathers, camps and fights at dawn, or meets the enemy by surprise in the morning
+days/days.test.mjs,767f6df96644,0,days 4: knights and clans are ready before villages, and brigands before all others
+days/days.test.mjs,767f6df96644,0,days 5: the beaten army goes home at once, and the winner leaves the next morning
+days/days.test.mjs,767f6df96644,0,days 6: most grain goes toward the Mere, and not all of it
+days/days.test.mjs,767f6df96644,0,days 6: no caravan leaves at the dark noon on the near face, and none enters a town while an army stands there
+days/days.test.mjs,767f6df96644,0,days 7: a messenger asks for grain, and then the grain comes by cart
+days/days.test.mjs,767f6df96644,0,days 8: the next one takes the seat the next morning
+days/days.test.mjs,767f6df96644,0,days 9: what is not finished at the end of a half year goes on into the next one
+days/days.test.mjs,767f6df96644,38,days 1: the history is the same with and without the days
+days/days.test.mjs,767f6df96644,4,days 1: the same seed gives the same days
+food/crowds.test.mjs,2f7971d1ef29,0,food 16: guards put their spears down more often in a town that obeys little
+food/crowds.test.mjs,2f7971d1ef29,6,food 20: after a great sickness, a town with little trust blames the town of its name
+food/crowds.test.mjs,2f7971d1ef29,7,food 18: after the leaders of a rising hang, the town can rise again
+food/crowds.test.mjs,2f7971d1ef29,8,food 17: a rising spreads to hungry towns near it
 food/food.test.mjs,03d74c02f9df,0,food 15: the grain of the new fields goes on the road
 food/food.test.mjs,03d74c02f9df,0,food 5: a city with a low store sells less grain, and a hungry one sells nothing
+food/food.test.mjs,223426f622bf,0,food 10: people rise more often when they do not love their ruler
+food/food.test.mjs,223426f622bf,0,food 11: bandits rob a hungry town more often
+food/food.test.mjs,223426f622bf,0,food 1: on the first day, each land has enough food for a normal year
+food/food.test.mjs,223426f622bf,0,food 2: soil without stones, bad weather and war take a part of the harvest
+food/food.test.mjs,223426f622bf,0,food 3: with fewer Sorenai, the crevices give fewer stones, and a field needs more of them
+food/food.test.mjs,223426f622bf,0,food 4: a rich city of Varagne buys more stones
+food/food.test.mjs,223426f622bf,1,food 6: more carts come from Neresol when bread is expensive for its buyers
+food/food.test.mjs,223426f622bf,13,food 7: a clever ruler has more grain in the store
+food/food.test.mjs,223426f622bf,17,food 12, food 13: hungry people go to a land that is near, or stay and die, and they work more land
+food/food.test.mjs,223426f622bf,19,food 15: who can sell grows more grain when bread is dear for the own buyers, slowly, and Neresol waits for a higher price
+food/food.test.mjs,223426f622bf,2,food 15: the grain of the new fields goes to those who need it
+food/food.test.mjs,223426f622bf,2,food 5: a town with a low store sells less grain, and a hungry one sells nothing
+food/food.test.mjs,223426f622bf,3,food 9: only an enemy attacks a hungry town
+food/food.test.mjs,223426f622bf,5,food 8: a loyal neighbor sends grain, an ambitious one keeps it, and an enemy or a far town is seldom asked
+food/food.test.mjs,223426f622bf,58,food 7: a town with a normal ruler also grows a reserve, but not without hands
 food/food.test.mjs,46c26c04a4fd,0,food 6: more carts come from Neresol when bread is expensive
 food/food.test.mjs,46c26c04a4fd,2,food 15: who can sell grows more grain when bread is dear, slowly, and Neresol waits for a higher price
-food/food.test.mjs,6f5df84dda0e,0,food 10: people rise more often when they do not love their ruler
-food/food.test.mjs,6f5df84dda0e,0,food 11: bandits rob a hungry town more often
-food/food.test.mjs,6f5df84dda0e,0,food 1: on the first day, each land has enough food for a normal year
-food/food.test.mjs,6f5df84dda0e,0,food 2: soil without stones, bad weather and war take a part of the harvest
-food/food.test.mjs,6f5df84dda0e,0,food 3: with fewer Sorenai, the crevices give fewer stones, and a field needs more of them
-food/food.test.mjs,6f5df84dda0e,0,food 4: a rich city of Varagne buys more stones
-food/food.test.mjs,6f5df84dda0e,0,food 6: more carts come from Neresol when bread is expensive for its buyers
-food/food.test.mjs,6f5df84dda0e,1,food 15: the grain of the new fields goes to those who need it
-food/food.test.mjs,6f5df84dda0e,1,food 5: a town with a low store sells less grain, and a hungry one sells nothing
-food/food.test.mjs,6f5df84dda0e,16,food 7: a town with a normal ruler also grows a reserve, but not without hands
-food/food.test.mjs,6f5df84dda0e,2,food 9: only an enemy attacks a hungry town
-food/food.test.mjs,6f5df84dda0e,4,food 7: a clever ruler has more grain in the store
-food/food.test.mjs,6f5df84dda0e,4,food 8: a loyal neighbor sends grain, an ambitious one keeps it, and an enemy or a far town is seldom asked
-food/food.test.mjs,6f5df84dda0e,7,food 12, food 13: hungry people go to a land that is near, or stay and die, and they work more land
-food/food.test.mjs,6f5df84dda0e,8,food 15: who can sell grows more grain when bread is dear for the own buyers, slowly, and Neresol waits for a higher price
 food/food.test.mjs,b24ab3af14af,227,food 14: nobody appears or disappears without a cause in a hunger
-food/hall.test.mjs,ab12f7a52c6f,35,food 23: a proud ruler builds a hall that falls, once in a city
-food/harsh.test.mjs,f1b2d5f33946,12,food 19: rulers who came by a rising become hard, more often with little loyalty
-food/land.test.mjs,f3ef9103dc66,12,food 25: the guards of a caravan rob it, and the town then takes no strangers
-food/land.test.mjs,f3ef9103dc66,8,food 21: after lava, a part of a town walks away, and each one arrives or dies
-food/market.test.mjs,82bdbb9e2c5d,0,food 32: the larger a store is for its people, the more of it rots
-food/market.test.mjs,82bdbb9e2c5d,0,food 33: a clever ruler fills the store before the hunger, and the others only after it
-food/market.test.mjs,82bdbb9e2c5d,0,food 36: the strongholds buy where they stand, so Neresol feeds some of them
-food/market.test.mjs,82bdbb9e2c5d,1,food 31: too much grain makes bread cheap, down to half, also for the towns that buy there
-food/market.test.mjs,82bdbb9e2c5d,1,food 35: a town leaves the fields whose grain found no place, and comes back to them when the store is low
-food/market.test.mjs,82bdbb9e2c5d,2,food 34: an ambitious ruler sells more, and has less in the store
-food/mere.test.mjs,cfe62c6c2f48,25,food 24: the fishing families close the Mere only when they hate the lords, and a peace takes the hate away
-food/price.test.mjs,a0a5ea6e9932,0,food 27: when a city closes its gate, its buyers pay for the way from the next one
-food/price.test.mjs,a0a5ea6e9932,0,food 28: any town with a good store loads more carts, and a hungry one or one with a low store does not
-food/price.test.mjs,a0a5ea6e9932,0,food 28: carts go to a hungry town that never buys, more to a near and dear one, and fewer to the usual buyers
-food/price.test.mjs,a0a5ea6e9932,0,food 28: grain that nobody wants stays at home
-food/price.test.mjs,a0a5ea6e9932,0,food 28: when each town sells what is over, the usual buyers get on the first day what the lists say
-food/price.test.mjs,a0a5ea6e9932,0,food 30: a city that sells at a high price buys more stones when there are too few, and the others get fewer
-food/price.test.mjs,a0a5ea6e9932,1,food 27: bread is dear far from the cities that sell, without own fields, and with an empty store
-food/price.test.mjs,a0a5ea6e9932,1,food 29: the news walks to the city and the carts walk back, so a far town gets them after the next harvest
+food/hall.test.mjs,cf67887cd676,47,food 23: a proud ruler builds a hall that falls, once in a city
+food/harsh.test.mjs,e39a890a8772,15,food 19: rulers who came by a rising become hard, more often with little loyalty
+food/land.test.mjs,1ff1cf76af38,11,food 21: after lava, a part of a town walks away, and each one arrives or dies
+food/land.test.mjs,1ff1cf76af38,16,food 25: the guards of a caravan rob it, and the town then takes no strangers
+food/market.test.mjs,c054c705395c,0,food 32: the larger a store is for its people, the more of it rots
+food/market.test.mjs,c054c705395c,0,food 33: a clever ruler fills the store before the hunger, and the others only after it
+food/market.test.mjs,c054c705395c,0,food 36: the strongholds buy where they stand, so Neresol feeds some of them
+food/market.test.mjs,c054c705395c,2,food 31: too much grain makes bread cheap, down to half, also for the towns that buy there
+food/market.test.mjs,c054c705395c,4,food 35: a town leaves the fields whose grain found no place, and comes back to them when the store is low
+food/market.test.mjs,c054c705395c,7,food 34: an ambitious ruler sells more, and has less in the store
+food/mere.test.mjs,ac9f9ee7a102,29,food 24: the fishing families close the Mere only when they hate the lords, and a peace takes the hate away
+food/price.test.mjs,ccc5ada55da6,0,food 27: when a city closes its gate, its buyers pay for the way from the next one
+food/price.test.mjs,ccc5ada55da6,0,food 28: any town with a good store loads more carts, and a hungry one or one with a low store does not
+food/price.test.mjs,ccc5ada55da6,0,food 28: carts go to a hungry town that never buys, more to a near and dear one, and fewer to the usual buyers
+food/price.test.mjs,ccc5ada55da6,0,food 28: grain that nobody wants stays at home
+food/price.test.mjs,ccc5ada55da6,0,food 28: when each town sells what is over, the usual buyers get on the first day what the lists say
+food/price.test.mjs,ccc5ada55da6,1,food 30: a city that sells at a high price buys more stones when there are too few, and the others get fewer
+food/price.test.mjs,ccc5ada55da6,2,food 27: bread is dear far from the cities that sell, without own fields, and with an empty store
+food/price.test.mjs,ccc5ada55da6,6,food 29: the news walks to the city and the carts walk back, so a far town gets them after the next harvest
 food/price.test.mjs,daf0a4992b54,0,food 28: any city with a good store loads more carts, and a hungry one or one with a low store does not
 food/price.test.mjs,daf0a4992b54,0,food 28: the usual buyers get on the first day what the lists say
 food/stores.test.mjs,10b0733a0e8a,910,food 1: ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty
-food/strangers.test.mjs,2a0f21f32ffe,17,food 22: strangers stay, leave or go, and only a town that obeys little hangs who said yes
-food/towns.test.mjs,74ebbb34ea39,0,food 26: each land has enough food for a normal year, and each village feeds only one town
-food/towns.test.mjs,74ebbb34ea39,0,food 26: each town and city of the globe has a land of its own
-forest/forest.test.mjs,8033b9307fae,0,forest 10: the old roots become fewer, faster in a war, the two dukes hate each other more, and the winner holds the last ones
-forest/forest.test.mjs,8033b9307fae,0,forest 1: a grove grows to the number that its trees feed, and near cutters or a dead tree leave room for fewer
-forest/forest.test.mjs,8033b9307fae,0,forest 3: cutters come nearer when a beam is dear, the lord is ambitious or the old roots are few, and slower after a fight or a promise
-forest/forest.test.mjs,8033b9307fae,0,forest 8: a beam costs the usual price while all cutters work, more when some are afraid, and much more in a closed forest
-forest/forest.test.mjs,8033b9307fae,5,forest 2: more young people leave the grove that is nearest to Tagnova, and a loyal, clever Tassur keeps them with a child from outside
-forest/forest.test.mjs,8033b9307fae,5,forest 4: a grove fights when the cutters are near, sooner with a brave Tassur, and Tornasel loses more often than a grove between the trees
-forest/forest.test.mjs,8033b9307fae,5,forest 9: old stilts and dear beams send a part of a small town ashore, and a loyal lord gives them land
-forest/forest.test.mjs,8033b9307fae,6,forest 6: the Tassur close the forest at a gathering when cutters are near many groves, or at once when somebody cuts a sacred tree
-forest/forest.test.mjs,8033b9307fae,7,forest 7: a closed forest opens after a won war of an ambitious lord, or after the promise of a loyal one
-forest/forest.test.mjs,8033b9307fae,8,forest 5: frightened cutters and those of a loyal, clever lord go to another edge, and the old quarrel becomes smaller
-heroes/heroes.test.mjs,df4286b86208,0,heroes 1: 3 to 5 heroes are born in a century, and none without the switch
-heroes/heroes.test.mjs,df4286b86208,0,heroes 2: a hero has better stats
-heroes/heroes.test.mjs,df4286b86208,1,heroes 3: a hero dies less from age and sickness
-heroes/heroes.test.mjs,df4286b86208,1,heroes 4: a hero takes a free living sword more often than others
-heroes/heroes.test.mjs,df4286b86208,4,heroes 6: an ambitious hero can take the seat of a freed town
-heroes/heroes.test.mjs,df4286b86208,7,heroes 5: a hero goes to a near trouble, more often to a large one, and can die there
-magic/magic.test.mjs,b332828bc207,0,magic 10, magic 11, magic 12: a leader asks or cuts, then the orders hunt the druids, and famous swords change their owner
-magic/magic.test.mjs,b332828bc207,0,magic 10: each new great sword costs one white stone and gives one more bearer
-magic/magic.test.mjs,b332828bc207,0,magic 13, magic 17: a beast comes for a stack only when the stack is large enough for the distance
-magic/magic.test.mjs,b332828bc207,0,magic 17: an order with one stronghold ends when a beast comes
-magic/magic.test.mjs,b332828bc207,0,magic 18: a beast breaks the roads near it for years, and leaves a ruin
-magic/magic.test.mjs,b332828bc207,0,magic 1: the ground loses half of its magic in 300 years
-magic/magic.test.mjs,b332828bc207,0,magic 2, magic 3: wizards help once, and the cabal takes or kills those whom it finds
-magic/magic.test.mjs,b332828bc207,0,magic 4, magic 5: the orders burn most open schools, and some students come back
-magic/magic.test.mjs,b332828bc207,0,magic 4: a school that is too large to burn is about 20 years old, and nobody opens a new one for 50 years
-magic/magic.test.mjs,b332828bc207,0,magic 8, magic 9: rooms and books open slowly, and most leaders do not believe the first reason
-magic/magic.test.mjs,b332828bc207,1,magic 16: the hidden town clears its ground with salt, so a beast nearly never comes there
-magic/magic.test.mjs,b332828bc207,1,magic 19: a beast that loses a limb hides for 20 to 60 years
-magic/magic.test.mjs,b332828bc207,2,magic 20: Domurdom walks about once in a hundred years, and its lava is good soil after fifty
-magic/magic.test.mjs,b332828bc207,3,magic 18, magic 19: people can make a beast hide, but nobody kills it without all five elements
-magic/magic.test.mjs,b332828bc207,5,magic 7: an order learns the five flows one after the other, over generations
-magic/magic.test.mjs,b332828bc207,6,magic 6: all five flows come only in a fight between knights
-magic/magic.test.mjs,b332828bc207,7,magic 15: an ambitious and rich leader buys white stones, and the stack grows until this leader dies
+food/strangers.test.mjs,c255463c72df,23,food 22: strangers stay, leave or go, and only a town that obeys little hangs who said yes
+food/towns.test.mjs,c7f1acc4c5d9,0,food 26: each land has enough food for a normal year, and each village feeds only one town
+food/towns.test.mjs,c7f1acc4c5d9,0,food 26: each town and city of the globe has a land of its own
+food/towns.test.mjs,c7f1acc4c5d9,0,food 26: the people of the mining villages belong to their town, and bring few fields
+forest/forest.test.mjs,bbe4c3219cb2,0,forest 10: the old roots become fewer, faster in a war, the two dukes hate each other more, and the winner holds the last ones
+forest/forest.test.mjs,bbe4c3219cb2,0,forest 1: a grove grows to the number that its trees feed, and near cutters or a dead tree leave room for fewer
+forest/forest.test.mjs,bbe4c3219cb2,0,forest 3: cutters come nearer when a beam is dear, the lord is ambitious or the old roots are few, and slower after a fight or a promise
+forest/forest.test.mjs,bbe4c3219cb2,0,forest 8: a beam costs the usual price while all cutters work, more when some are afraid, and much more in a closed forest
+forest/forest.test.mjs,bbe4c3219cb2,10,forest 5: frightened cutters and those of a loyal, clever lord go to another edge, and the old quarrel becomes smaller
+forest/forest.test.mjs,bbe4c3219cb2,7,forest 2: more young people leave the grove that is nearest to Tagnova, and a loyal, clever Tassur keeps them with a child from outside
+forest/forest.test.mjs,bbe4c3219cb2,7,forest 4: a grove fights when the cutters are near, sooner with a brave Tassur, and Tornasel loses more often than a grove between the trees
+forest/forest.test.mjs,bbe4c3219cb2,7,forest 6: the Tassur close the forest at a gathering when cutters are near many groves, or at once when somebody cuts a sacred tree
+forest/forest.test.mjs,bbe4c3219cb2,7,forest 7: a closed forest opens after a won war of an ambitious lord, or after the promise of a loyal one
+forest/forest.test.mjs,bbe4c3219cb2,8,forest 9: old stilts and dear beams send a part of a small town ashore, and a loyal lord gives them land
+heroes/heroes.test.mjs,5549609655cc,0,heroes 1: 3 to 5 heroes are born in a century, and none without the switch
+heroes/heroes.test.mjs,5549609655cc,0,heroes 2: a hero has better stats
+heroes/heroes.test.mjs,5549609655cc,1,heroes 3: a hero dies less from age and sickness
+heroes/heroes.test.mjs,5549609655cc,1,heroes 4: a hero takes a free living sword more often than others
+heroes/heroes.test.mjs,5549609655cc,4,heroes 6: an ambitious hero can take the seat of a freed town
+heroes/heroes.test.mjs,5549609655cc,7,heroes 5: a hero goes to a near trouble, more often to a large one, and can die there
+magic/magic.test.mjs,e5eba1425ad8,0,magic 10, magic 11, magic 12: a leader asks or cuts, then the orders hunt the druids, and famous swords change their owner
+magic/magic.test.mjs,e5eba1425ad8,0,magic 10: each new great sword costs one white stone and gives one more bearer
+magic/magic.test.mjs,e5eba1425ad8,0,magic 13, magic 17: a beast comes for a stack only when the stack is large enough for the distance
+magic/magic.test.mjs,e5eba1425ad8,0,magic 17: an order with one stronghold ends when a beast comes
+magic/magic.test.mjs,e5eba1425ad8,0,magic 18: a beast breaks the roads near it for years, and leaves a ruin
+magic/magic.test.mjs,e5eba1425ad8,0,magic 1: the ground loses half of its magic in 300 years
+magic/magic.test.mjs,e5eba1425ad8,0,magic 2, magic 3: wizards help once, and the cabal takes or kills those whom it finds
+magic/magic.test.mjs,e5eba1425ad8,0,magic 4, magic 5: the orders burn most open schools, and some students come back
+magic/magic.test.mjs,e5eba1425ad8,0,magic 4: a school that is too large to burn is about 20 years old, and nobody opens a new one for 50 years
+magic/magic.test.mjs,e5eba1425ad8,0,magic 8, magic 9: rooms and books open slowly, and most leaders do not believe the first reason
+magic/magic.test.mjs,e5eba1425ad8,1,magic 19: a beast that loses a limb hides for 20 to 60 years
+magic/magic.test.mjs,e5eba1425ad8,17,magic 15: an ambitious and rich leader buys white stones, and the stack grows until this leader dies
+magic/magic.test.mjs,e5eba1425ad8,2,magic 16: the hidden town clears its ground with salt, so a beast nearly never comes there
+magic/magic.test.mjs,e5eba1425ad8,3,magic 20: Domurdom walks about once in a hundred years, and its lava is good soil after fifty
+magic/magic.test.mjs,e5eba1425ad8,4,magic 18, magic 19: people can make a beast hide, but nobody kills it without all five elements
+magic/magic.test.mjs,e5eba1425ad8,7,magic 7: an order learns the five flows one after the other, over generations
+magic/magic.test.mjs,e5eba1425ad8,8,magic 6: all five flows come only in a fight between knights
 magic/stack.test.mjs,cb31b770ed96,1886,magic 13, magic 14: only Issurit and Ur come for a stack, and nearly never in a century
-magic/tree.test.mjs,b7fa4a871c8b,0,magic 21, magic 22: they answer one time, and after many years nobody goes to war for a tree
-magic/tree.test.mjs,b7fa4a871c8b,0,magic 21: loyal leaders stand together against the order that cut the tree
-magic/tree.test.mjs,b7fa4a871c8b,0,magic 22: ambitious leaders go into the forest together, and a beaten grove stays empty
-orders/orders.test.mjs,31a63344133a,0,orders 11: most orders live longer than a century
-orders/orders.test.mjs,31a63344133a,0,orders 15: a new order has a new name, its own leader and living swords
-orders/orders.test.mjs,31a63344133a,0,orders 15: each second stronghold can break away, but no outpost
-orders/orders.test.mjs,31a63344133a,0,orders 16: when a secret of the leaders comes out, knights leave
-orders/orders.test.mjs,31a63344133a,0,orders 17: the watch begins again with a few knights, and most often it ends
-orders/orders.test.mjs,31a63344133a,0,orders 1: a caravan pays only the order that it hired, and more caravans hire the cheaper one
-orders/orders.test.mjs,31a63344133a,0,orders 1: caravans leave a dear or a dangerous road, and take another one
-orders/orders.test.mjs,31a63344133a,0,orders 1: in the first year, each order gets and pays what the list says
-orders/orders.test.mjs,31a63344133a,0,orders 20: after a league, the next one does not come for 40 years
-orders/orders.test.mjs,31a63344133a,0,orders 23: each order begins with the stats of the first day, and a new order with much hope and loyalty
-orders/orders.test.mjs,31a63344133a,0,orders 24: fights, splits, leagues, secrets and beasts move the stats of an order
-orders/orders.test.mjs,31a63344133a,0,orders 25: quiet years bring the knights back, some fame stays, and years with few coins let hope, loyalty and walls fall
-orders/orders.test.mjs,31a63344133a,0,orders 29: brigands attack stretches of road, and an order fights to get one back
-orders/orders.test.mjs,31a63344133a,0,orders 2: without knights, three times as many carts are lost
-orders/orders.test.mjs,31a63344133a,0,orders 3, orders 10: two orders can stand on one road, and only soldiers can take a farm city
-orders/orders.test.mjs,31a63344133a,0,orders 30: the towns of a dead order are free again, and an order that takes in another one also takes its towns
-orders/orders.test.mjs,31a63344133a,0,orders 3: an order takes one stretch at a time, in a small fight or with a duel, and rests less after a short one
-orders/orders.test.mjs,31a63344133a,0,orders 3: for a hundred years, no toll is taken two times, and each order has a leader and living swords
-orders/orders.test.mjs,31a63344133a,0,orders 5, orders 6: orders open ways of their own, and break roads that others guard
-orders/orders.test.mjs,31a63344133a,0,orders 7: the first years are calm: no order breaks, and no two orders fight in the open
-orders/orders.test.mjs,31a63344133a,0,orders 8: a rich order takes more knights or pays soldiers, and the winner of an open war carries the white stones home
-orders/orders.test.mjs,31a63344133a,0,people 10: an order whose last bearer dies still gets a leader
-orders/orders.test.mjs,31a63344133a,1,orders 11: an order ends with few knights, or a richer one takes it in
-orders/orders.test.mjs,31a63344133a,1,orders 20, orders 21: a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights
-orders/orders.test.mjs,31a63344133a,1,orders 28: two orders on one road ask less than one, and an order with all the crevices asks the most
-orders/orders.test.mjs,31a63344133a,11,orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often
-orders/orders.test.mjs,31a63344133a,11,orders 13, orders 14: brigands attack towns of the east and of Varagne, and orders drive them out
-orders/orders.test.mjs,31a63344133a,11,orders 19: all roads close against a ruler, and less grain comes
-orders/orders.test.mjs,31a63344133a,14,orders 27: an old and large camp of brigands becomes a town, or an army burns it
-orders/orders.test.mjs,31a63344133a,14,orders 4: orders act more often when less grain comes
-orders/orders.test.mjs,31a63344133a,2,orders 9: the others free the towns of an order together
-orders/orders.test.mjs,31a63344133a,26,orders 18: each secret of the first day comes out one time at most
-orders/orders.test.mjs,31a63344133a,4,orders 22: a ruler with two towns can drive the knights out of a pass, and then no order gets its toll
-orders/orders.test.mjs,31a63344133a,5,orders 26: the stats change battles, new knights, who leaves, who plots, and who joins a league
-orders/orders.test.mjs,31a63344133a,7,orders 28: over a hundred years, the tolls move, but no order works for nothing
+magic/tree.test.mjs,2e129f78fb4f,0,magic 21, magic 22: they answer one time, and after many years nobody goes to war for a tree
+magic/tree.test.mjs,2e129f78fb4f,0,magic 21: loyal leaders stand together against the order that cut the tree
+magic/tree.test.mjs,2e129f78fb4f,0,magic 22: ambitious leaders go into the forest together, and a beaten grove stays empty
+orders/orders.test.mjs,4921b3a31f9d,0,orders 11: most orders live longer than a century
+orders/orders.test.mjs,4921b3a31f9d,0,orders 15: a new order has a new name, its own leader and living swords
+orders/orders.test.mjs,4921b3a31f9d,0,orders 15: each second stronghold can break away, but no outpost
+orders/orders.test.mjs,4921b3a31f9d,0,orders 16: when a secret of the leaders comes out, knights leave
+orders/orders.test.mjs,4921b3a31f9d,0,orders 17: the watch begins again with a few knights, and most often it ends
+orders/orders.test.mjs,4921b3a31f9d,0,orders 1: a caravan pays only the order that it hired, and more caravans hire the cheaper one
+orders/orders.test.mjs,4921b3a31f9d,0,orders 1: caravans leave a dear or a dangerous road, and take another one
+orders/orders.test.mjs,4921b3a31f9d,0,orders 1: in the first year, each order gets and pays what the list says
+orders/orders.test.mjs,4921b3a31f9d,0,orders 20: after a league, the next one does not come for 25 years
+orders/orders.test.mjs,4921b3a31f9d,0,orders 23: each order begins with the stats of the first day, and a new order with much hope and loyalty
+orders/orders.test.mjs,4921b3a31f9d,0,orders 24: fights, splits, leagues, secrets and beasts move the stats of an order
+orders/orders.test.mjs,4921b3a31f9d,0,orders 25: quiet years bring the knights back, some fame stays, and years with few coins let hope, loyalty and walls fall
+orders/orders.test.mjs,4921b3a31f9d,0,orders 29: brigands attack stretches of road, and an order fights to get one back
+orders/orders.test.mjs,4921b3a31f9d,0,orders 2: without knights, three times as many carts are lost
+orders/orders.test.mjs,4921b3a31f9d,0,orders 3, orders 10: two orders can stand on one road, and only soldiers can take a farm city
+orders/orders.test.mjs,4921b3a31f9d,0,orders 30: the towns of a dead order are free again, and an order that takes in another one also takes its towns
+orders/orders.test.mjs,4921b3a31f9d,0,orders 3: an order takes one stretch at a time, in a small fight or with a duel, and rests less after a short one
+orders/orders.test.mjs,4921b3a31f9d,0,orders 3: for a hundred years, no toll is taken two times, and each order has a leader and living swords
+orders/orders.test.mjs,4921b3a31f9d,0,orders 5, orders 6: orders open ways of their own, and break roads that others guard
+orders/orders.test.mjs,4921b3a31f9d,0,orders 7: the first years are calm: no order breaks, and no two orders fight in the open
+orders/orders.test.mjs,4921b3a31f9d,0,orders 8: a rich order takes more knights or pays soldiers, and the winner of an open war carries the white stones home
+orders/orders.test.mjs,4921b3a31f9d,0,people 10: an order whose last bearer dies still gets a leader
+orders/orders.test.mjs,4921b3a31f9d,1,orders 11: an order ends with few knights, or a richer one takes it in
+orders/orders.test.mjs,4921b3a31f9d,1,orders 20, orders 21: a league makes bread dear, and ends with the lords, a quarrel, a promise or a realm of the knights
+orders/orders.test.mjs,4921b3a31f9d,1,orders 28: two orders on one road ask less than one, and an order with all the crevices asks the most
+orders/orders.test.mjs,4921b3a31f9d,13,orders 12: brigands live only where no order stands, and the ones in Soffisal rob Valmor most often
+orders/orders.test.mjs,4921b3a31f9d,14,orders 13, orders 14: brigands attack towns of the east and of Varagne, and orders drive them out
+orders/orders.test.mjs,4921b3a31f9d,14,orders 28: over a hundred years, the tolls move, but no order works for nothing
+orders/orders.test.mjs,4921b3a31f9d,15,orders 19: all roads close against a ruler, and less grain comes
+orders/orders.test.mjs,4921b3a31f9d,17,orders 27: an old and large camp of brigands becomes a town, or an army burns it
+orders/orders.test.mjs,4921b3a31f9d,18,orders 4: orders act more often when less grain comes
+orders/orders.test.mjs,4921b3a31f9d,3,orders 9: the others free the towns of an order together
+orders/orders.test.mjs,4921b3a31f9d,33,orders 18: each secret of the first day comes out one time at most
+orders/orders.test.mjs,4921b3a31f9d,4,orders 22: a ruler with two towns can drive the knights out of a pass, and then no order gets its toll
+orders/orders.test.mjs,4921b3a31f9d,6,orders 26: the stats change battles, new knights, who leaves, who plots, and who joins a league
+orders/orders.test.mjs,f247f711421a,0,orders 20: after a league, the next one does not come for 40 years
 orders/ways.test.mjs,3cf8a093fdc4,330,orders 5, orders 6: some new ways fail, and a broken road is closed for two or five years
-people/deeds.test.mjs,614f36db5066,0,towns 13: a burned mill takes grain from the town
-people/deeds.test.mjs,614f36db5066,13,people 38: a child of a ruling family becomes a priest, and takes no seat
-people/deeds.test.mjs,614f36db5066,13,people 39: somebody sells a secret to an enemy, who says it aloud
-people/deeds.test.mjs,614f36db5066,14,people 36: after a won war, a ruler puts up a statue, and the town is more famous
-people/deeds.test.mjs,614f36db5066,20,people 37: in a hunger, somebody of Rommola gives everything to the town
-people/deeds.test.mjs,614f36db5066,32,people 35: after a hunger, a ruler builds a mill, and the town works more fields
-people/deeds.test.mjs,614f36db5066,8,people 40: a farmer who was sold comes home, and the town hates the seller more
+people/deeds.test.mjs,088b0b00684b,0,towns 13: a burned mill takes grain from the town
+people/deeds.test.mjs,088b0b00684b,14,people 39: somebody sells a secret to an enemy, who says it aloud
+people/deeds.test.mjs,088b0b00684b,15,people 36: after a won war, a ruler puts up a statue, and the town is more famous
+people/deeds.test.mjs,088b0b00684b,15,people 38: a child of a ruling family becomes a priest, and takes no seat
+people/deeds.test.mjs,088b0b00684b,23,people 37: in a hunger, somebody of Rommola gives everything to the town
+people/deeds.test.mjs,088b0b00684b,38,people 35: after a hunger, a ruler builds a mill, and the town works more fields
+people/deeds.test.mjs,088b0b00684b,9,people 40: a farmer who was sold comes home, and the town hates the seller more
 people/feud.test.mjs,213385387912,139,people 41: with a great hate, the side with little loyalty lays a trap, and then rulers seldom meet
-people/feud.test.mjs,b289d72f983d,12,people 33: a threatened ruler pays, kills, or lets the secret come out
-people/feud.test.mjs,b289d72f983d,14,people 32: about 1 of 4 finders hides a white stone, and the knights execute half of them
-people/murder.test.mjs,1946a412b1be,25,people 34: a ruler with ambition and without loyalty pays for the murder of an enemy
-people/murder.test.mjs,1946a412b1be,27,people 34: in a family feud, who does not dare to go pays for the murder
-people/peace.test.mjs,470b10ab7cfa,13,people 42: a company that wins can take the seat or a bridge
-people/peace.test.mjs,470b10ab7cfa,22,people 31: fighters without pay leave with a captain, and the roads have more bandits
-people/peace.test.mjs,470b10ab7cfa,34,people 30: a ruler calls a peace at Selmarc, and a signed peace takes most of the quarrel away
-people/people.test.mjs,b7b345014804,0,people 11, people 12: an ambitious regent keeps the seat, and an ambitious relative fights the heir
-people/people.test.mjs,b7b345014804,0,people 13: a ruler whom the people drive out wants to come back
-people/people.test.mjs,b7b345014804,0,people 13: some who fled come back years later, or their children do
-people/people.test.mjs,b7b345014804,0,people 14: one ruler of two towns, and the second town that leaves at the next death
-people/people.test.mjs,b7b345014804,0,people 15, people 21: some towns live without a lord, and some ask for one again
-people/people.test.mjs,b7b345014804,0,people 17: the letters become a peace when Cosande rules Coflens
-people/people.test.mjs,b7b345014804,0,people 20: somebody of the court decides for an old ruler, until the court says it aloud
-people/people.test.mjs,b7b345014804,0,people 2: people die as often as the numbers of the script say
-people/people.test.mjs,b7b345014804,0,people 3: stats go from 1 to 10, and a child gets a small part from the parents
-people/people.test.mjs,b7b345014804,0,people 4: years in a seat, old age and a lost seat change the stats
-people/people.test.mjs,b7b345014804,0,people 5: families with a seat marry each other, seldom an old enemy, and never another people
-people/people.test.mjs,b7b345014804,0,people 6, people 11: the first child follows, then a brother or a sister, and a child gets a regent
-people/people.test.mjs,b7b345014804,0,people 7: only women follow in the fishing families
-people/people.test.mjs,b7b345014804,0,people 8: the cities of Neresol elect, and a clan chooses
-people/people.test.mjs,b7b345014804,0,people 9: after the death of a leader, a bearer of the order leads, and sometimes a duel ends with a death
-people/people.test.mjs,b7b345014804,1,people 17: the first secrets are about real people, and a family secret can come out
-people/people.test.mjs,b7b345014804,1,people 18: the world blames an old enemy for a murder
-people/people.test.mjs,b7b345014804,1,people 25: two loyal rulers who live near each other become friends, but not two enemies
-people/people.test.mjs,b7b345014804,2,people 1, people 10: for a hundred years, somebody lives on each seat, the world follows some hundred people, and no sword is lost
-people/people.test.mjs,b7b345014804,2,people 16: the people accept a loyal heir more often
-people/people.test.mjs,b7b345014804,2,people 23: a loyal ruler lets two lovers of enemy families marry, and an ambitious one takes them apart
-people/people.test.mjs,b7b345014804,2,people 26: two enemies promise their children to each other, and a false ruler breaks the promise
-people/people.test.mjs,b7b345014804,3,people 19: a lost heir comes back, and most of them lie
-people/people.test.mjs,b7b345014804,3,people 24: a large quarrel between the families ends a marriage, and an ambitious ruler without a child ends it too
-people/people.test.mjs,b7b345014804,4,people 28, people 29: a loyal killer takes in the small child of the dead, and this child forgives more often
-people/people.test.mjs,b7b345014804,6,people 22: younger children go away to take land, but seldom
-people/people.test.mjs,b7b345014804,6,people 27: a brave child takes revenge for the dead, and the children of the next dead hate too
-people/refuses.test.mjs,d7f970aef8c0,0,people 45: the more loyal a person is, the more often this person says no
-people/refuses.test.mjs,d7f970aef8c0,27,people 45: a murder for money and a trap do not happen when somebody says no
-people/refuses.test.mjs,d7f970aef8c0,5,people 45: a captain who says no leads the fighters to the partner
-people/refuses.test.mjs,d7f970aef8c0,6,people 45: a ruler with little loyalty hangs the person, and the town loves this ruler less
-people/rulers.test.mjs,5359544037fe,0,people 43: each city has its rulers and their families from the first day
-people/rulers.test.mjs,5359544037fe,0,people 44: a town has a named ruler, and a family only after something happens to it
-people/rulers.test.mjs,5359544037fe,0,people 44: small daily things do not wake a town, and a council has no ruler
-people/rulers.test.mjs,5359544037fe,0,people 44: the next of the family follows a sleeping ruler, and the seed decides who it is
-places/places.test.mjs,1d525ac2415d,0,places 5: people and guards find a way to a new town
-places/places.test.mjs,1d525ac2415d,10,places 2: a new town stands on a free spot, a near spot more often than a far one
-places/places.test.mjs,1d525ac2415d,12,places 4: a near lord hates a new town more than a far one, and can take it
-places/places.test.mjs,1d525ac2415d,13,places 3: a new town has villages, more with more people, no store and no lord, and a very bad harvest ends some
-places/places.test.mjs,1d525ac2415d,15,places 6: a great hate destroys more often, only a town is destroyed, and the near rulers hate the destroyer
-places/places.test.mjs,1d525ac2415d,2,places 6: a destroyed town has no believers who rule, no lie and no old peace, and the years go on
-places/places.test.mjs,1d525ac2415d,21,places 1: each of the four walks can found a town, a large group more often, and no walk founds nothing
-places/places.test.mjs,1d525ac2415d,7,places 7: only a town on the water is destroyed by its own people, the guards die, and the town is a ruin
-places/places.test.mjs,1d525ac2415d,9,places 8: a ruin is settled more often than an empty spot, and keeps its name
-protection/protection.test.mjs,5649528e13bb,0,protection 10: a town near a city on the same water obeys it on the first day, a farther one is an ally, and the others are free
-protection/protection.test.mjs,5649528e13bb,0,protection 1: a town that another one takes loses its protector, and a taken protector cannot protect
-protection/protection.test.mjs,5649528e13bb,0,protection 2: a protected town sends grain to its protector, or coins when it needs the grain, and less with a quarrel
-protection/protection.test.mjs,5649528e13bb,0,protection 4: a town that is strong for its protector resents it, and a weak one is glad
-protection/protection.test.mjs,5649528e13bb,16,protection 7: a weak town with a large quarrel asks a much stronger neighbor to protect it
-protection/protection.test.mjs,5649528e13bb,30,protection 5: a town leaves more often with a large quarrel and a weak protector
-protection/protection.test.mjs,5649528e13bb,30,protection 9: a town that refuses loses food, and the protector marches against it
-protection/protection.test.mjs,5649528e13bb,5,protection 3: protected towns come to help when their protector is attacked, a friend more often
-protection/protection.test.mjs,5649528e13bb,51,protection 6: an ambitious protector marches against the town that left
-protection/protection.test.mjs,5649528e13bb,54,protection 8: a protector offers protection or a pact to a town between two of its places, and not to a town far from them
+people/feud.test.mjs,c8a107c6aa41,15,people 33: a threatened ruler pays, kills, or lets the secret come out
+people/feud.test.mjs,c8a107c6aa41,16,people 32: about 1 of 4 finders hides a white stone, and the knights execute half of them
+people/murder.test.mjs,c0a6483e2448,29,people 34: a ruler with ambition and without loyalty pays for the murder of an enemy
+people/murder.test.mjs,c0a6483e2448,34,people 34: in a family feud, who does not dare to go pays for the murder
+people/peace.test.mjs,8f179675e9ed,23,people 31: fighters without pay leave with a captain, and the roads have more bandits
+people/peace.test.mjs,bef1c424253c,12,people 31: unpaid soldiers leave with a captain, and the roads have more bandits
+people/peace.test.mjs,bef1c424253c,19,people 42: a company that wins can take the seat or a bridge
+people/peace.test.mjs,bef1c424253c,40,people 30: a ruler calls a peace at Selmarc, and a signed peace takes most of the quarrel away
+people/people.test.mjs,e8a3e63871d5,0,people 11, people 12: an ambitious regent keeps the seat, and an ambitious relative fights the heir
+people/people.test.mjs,e8a3e63871d5,0,people 13: a ruler whom the people drive out wants to come back
+people/people.test.mjs,e8a3e63871d5,0,people 13: some who fled come back years later, or their children do
+people/people.test.mjs,e8a3e63871d5,0,people 14: one ruler of two towns, and the second town that leaves at the next death
+people/people.test.mjs,e8a3e63871d5,0,people 15, people 21: some towns live without a lord, and some ask for one again
+people/people.test.mjs,e8a3e63871d5,0,people 17: the letters become a peace when Cosande rules Coflens
+people/people.test.mjs,e8a3e63871d5,0,people 20: somebody of the court decides for an old ruler, until the court says it aloud
+people/people.test.mjs,e8a3e63871d5,0,people 2: people die as often as the numbers of the script say
+people/people.test.mjs,e8a3e63871d5,0,people 3: stats go from 1 to 10, and a child gets a small part from the parents
+people/people.test.mjs,e8a3e63871d5,0,people 4: years in a seat, old age and a lost seat change the stats
+people/people.test.mjs,e8a3e63871d5,0,people 5: families with a seat marry each other, seldom an old enemy, and never another people
+people/people.test.mjs,e8a3e63871d5,0,people 6, people 11: the first child follows, then a brother or a sister, and a child gets a regent
+people/people.test.mjs,e8a3e63871d5,0,people 7: only women follow in the fishing families
+people/people.test.mjs,e8a3e63871d5,0,people 8: the cities of Neresol elect, and a clan chooses
+people/people.test.mjs,e8a3e63871d5,0,people 9: after the death of a leader, a bearer of the order leads, and sometimes a duel ends with a death
+people/people.test.mjs,e8a3e63871d5,1,people 17: the first secrets are about real people, and a family secret can come out
+people/people.test.mjs,e8a3e63871d5,1,people 18: the world blames an old enemy for a murder
+people/people.test.mjs,e8a3e63871d5,1,people 25: two loyal rulers who live near each other become friends, but not two enemies
+people/people.test.mjs,e8a3e63871d5,2,people 1, people 10: for a hundred years, somebody lives on each seat, the world follows some hundred people, and no sword is lost
+people/people.test.mjs,e8a3e63871d5,2,people 16: the people accept a loyal heir more often
+people/people.test.mjs,e8a3e63871d5,2,people 23: a loyal ruler lets two lovers of enemy families marry, and an ambitious one takes them apart
+people/people.test.mjs,e8a3e63871d5,2,people 26: two enemies promise their children to each other, and a false ruler breaks the promise
+people/people.test.mjs,e8a3e63871d5,3,people 24: a large quarrel between the families ends a marriage, and an ambitious ruler without a child ends it too
+people/people.test.mjs,e8a3e63871d5,4,people 19: a lost heir comes back, and most of them lie
+people/people.test.mjs,e8a3e63871d5,5,people 28, people 29: a loyal killer takes in the small child of the dead, and this child forgives more often
+people/people.test.mjs,e8a3e63871d5,7,people 22: younger children go away to take land, but seldom
+people/people.test.mjs,e8a3e63871d5,7,people 27: a brave child takes revenge for the dead, and the children of the next dead hate too
+people/refuses.test.mjs,ace9922bce14,0,people 45: the more loyal a person is, the more often this person says no
+people/refuses.test.mjs,ace9922bce14,32,people 45: a murder for money and a trap do not happen when somebody says no
+people/refuses.test.mjs,ace9922bce14,6,people 45: a captain who says no leads the fighters to the partner
+people/refuses.test.mjs,ace9922bce14,7,people 45: a ruler with little loyalty hangs the person, and the town loves this ruler less
+people/rulers.test.mjs,33499a63947e,0,people 43: each city has its rulers and their families from the first day
+people/rulers.test.mjs,33499a63947e,0,people 44: a town has a named ruler, and a family only after something happens to it
+people/rulers.test.mjs,33499a63947e,0,people 44: small daily things do not wake a town, and a council has no ruler
+people/rulers.test.mjs,33499a63947e,0,people 44: the next of the family follows a sleeping ruler, and the seed decides who it is
+places/places.test.mjs,e090c67c2115,0,places 5: people and guards find a way to a new town
+places/places.test.mjs,e090c67c2115,10,places 2: a new town stands on a free spot, a near spot more often than a far one
+places/places.test.mjs,e090c67c2115,11,places 8: a ruin is settled more often than an empty spot, and keeps its name
+places/places.test.mjs,e090c67c2115,14,places 4: a near lord hates a new town more than a far one, and can take it
+places/places.test.mjs,e090c67c2115,15,places 3: a new town has villages, more with more people, no store and no lord, and a very bad harvest ends some
+places/places.test.mjs,e090c67c2115,18,places 6: a great hate destroys more often, only a town is destroyed, and the near rulers hate the destroyer
+places/places.test.mjs,e090c67c2115,24,places 1: each of the four walks can found a town, a large group more often, and no walk founds nothing
+places/places.test.mjs,e090c67c2115,7,places 6: a destroyed town has no believers who rule, no lie and no old peace, and the years go on
+places/places.test.mjs,e090c67c2115,9,places 7: only a town on the water is destroyed by its own people, the guards die, and the town is a ruin
+protection/protection.test.mjs,e6e9aac72221,0,protection 10: a town near a city on the same water obeys it on the first day, a farther one is an ally, and the others are free
+protection/protection.test.mjs,e6e9aac72221,0,protection 1: a town that another one takes loses its protector, and a taken protector cannot protect
+protection/protection.test.mjs,e6e9aac72221,0,protection 2: a protected town sends grain to its protector, or coins when it needs the grain, and less with a quarrel
+protection/protection.test.mjs,e6e9aac72221,0,protection 4: a town that is strong for its protector resents it, and a weak one is glad
+protection/protection.test.mjs,e6e9aac72221,20,protection 7: a weak town with a large quarrel asks a much stronger neighbor to protect it
+protection/protection.test.mjs,e6e9aac72221,35,protection 9: a town that refuses loses food, and the protector marches against it
+protection/protection.test.mjs,e6e9aac72221,37,protection 5: a town leaves more often with a large quarrel and a weak protector
+protection/protection.test.mjs,e6e9aac72221,5,protection 3: protected towns come to help when their protector is attacked, a friend more often
+protection/protection.test.mjs,e6e9aac72221,64,protection 8: a protector offers protection or a pact to a town between two of its places, and not to a town far from them
+protection/protection.test.mjs,e6e9aac72221,66,protection 6: an ambitious protector marches against the town that left
 realms/crown.test.mjs,cab5f8e5b737,2181,realms 1, realms 3, realms 4: a crown needs a large part of a region, and no lord starts in the first five years
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 10, realms 11: a far town is harder to rule, but not always lost
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 13: the army of a realm is smaller than the armies of its towns
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 14: after a war against the others, a realm rests for at least three years
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 15: each war makes a coalition smaller, and the far lords leave first
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 21: when a city falls, the near towns under its protection obey the winner more often than the far ones
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 3: a town has one ruler, and each ruler of towns has a realm
-realms/realms.test.mjs,9ad5dda8c79b,0,realms 3: an elected mayor with a crown ends the elections, and they come back when the crown is gone
-realms/realms.test.mjs,9ad5dda8c79b,1,realms 19: a ruler saves grain before a war too far to be home for the harvest
-realms/realms.test.mjs,9ad5dda8c79b,1,realms 2: an army, a duel, an open gate or bread wins a town
-realms/realms.test.mjs,9ad5dda8c79b,10,realms 12: the sea people burn the rafts of a large realm only
-realms/realms.test.mjs,9ad5dda8c79b,12,realms 6: the cities of Neresol choose one leader only in a danger
-realms/realms.test.mjs,9ad5dda8c79b,18,realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
-realms/realms.test.mjs,9ad5dda8c79b,2,realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it
-realms/realms.test.mjs,9ad5dda8c79b,20,realms 16: the lords first free towns, and kill the ruler only when they come again
-realms/realms.test.mjs,9ad5dda8c79b,4,realms 20: the army of a far war misses the harvest, and the winner takes grain
-realms/realms.test.mjs,9ad5dda8c79b,4,realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns
-realms/realms.test.mjs,9ad5dda8c79b,5,realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty
 realms/realms.test.mjs,9fac921db72c,241,realms 5: only a ruler with a crown goes to another region or to an order
 realms/realms.test.mjs,9fac921db72c,442,realms 7: in some centuries somebody wears a crown at the Mere, and in most nobody does
-shared/rules.test.mjs,bba075fa2b15,0,each rule has a script, and each script names a rule that exists
-shared/rules.test.mjs,bba075fa2b15,0,each rule has a test, and each test names a rule that exists
-shared/rules.test.mjs,bba075fa2b15,0,each rule has its own number, and stands in the folder of its name
-shared/shared.test.mjs,fa897e73b64c,0,a road that shares its first part with another road leaves it at the fork
-shared/shared.test.mjs,fa897e73b64c,0,each town and city on the globe has its numbers
-shared/shared.test.mjs,fa897e73b64c,0,roads meet at a fork, and nobody walks through a grove
-shared/shared.test.mjs,fa897e73b64c,0,two roads that run together meet there, also with no stop in common
-towns/council.test.mjs,c26db633c4aa,11,towns 14: a mayor who takes too much goes, or closes the hall
-towns/small.test.mjs,009185d21766,36,towns 15: small things happen all the time, each more often with its cause
-towns/towns.test.mjs,d26e7099149d,0,towns 1, towns 2, towns 3, towns 4: streets are earth, and stone lies only where heavy loads arrive
-towns/towns.test.mjs,d26e7099149d,0,towns 10: loyalty falls when a rich person goes free or a poor one hangs, and rises when a rich one is punished
-towns/towns.test.mjs,d26e7099149d,0,towns 5: each town has seven stats from 1 to 10, and 5 is normal
-towns/towns.test.mjs,d26e7099149d,0,towns 6: a war moves the stats of both towns, and the people build higher walls after it
-towns/towns.test.mjs,d26e7099149d,0,towns 6: help, hunger, bandits and a broken promise move the stats
-towns/towns.test.mjs,d26e7099149d,0,towns 7: quiet years bring the people back, but nobody repairs a wall in a hunger
-towns/towns.test.mjs,d26e7099149d,0,towns 8: the stats change battles, help, the way of the hungry and who is attacked
-towns/towns.test.mjs,d26e7099149d,0,towns 9: the judge starts from what people often do there, and need and money change it
-towns/towns.test.mjs,d26e7099149d,6,towns 11: a death in public makes people afraid, or it starts the next revolt
-towns/towns.test.mjs,d26e7099149d,9,towns 12: who escapes or must leave starts again somewhere, and an outlaw can lead brigands
-towns/village.test.mjs,d1b5063e88ca,10,towns 16: a village stops work, and the rule goes away or three hang
-trade/trade.test.mjs,38266184842d,0,trade 1: who has a short way to the city and a long way to the Mere depends on it the most
-trade/trade.test.mjs,38266184842d,10,trade 5: a clever ruler opens a market, and it lives when enough others come
-trade/trade.test.mjs,38266184842d,12,trade 4: after a lost war, the price is fair, and nobody dares to lower it for a long time
-trade/trade.test.mjs,38266184842d,21,trade 8: two houses begin to fight sooner when few carts come
-trade/trade.test.mjs,38266184842d,3,trade 6: the thinner the coins are, the sooner it comes out, and then the fields of Varagne get fewer stones
-trade/trade.test.mjs,38266184842d,4,trade 9: the fight of two houses ends with a marriage or empty store houses, and clever traders are faster
-trade/trade.test.mjs,38266184842d,5,trade 2: an ambitious ruler lowers the price, sooner when bread is dear for the buyers of the city, and the sellers get less and hate the city
-trade/trade.test.mjs,38266184842d,7,trade 2, trade 6: in whole centuries, the price stays between nothing and all, and the coin never has less metal than nothing
-trade/trade.test.mjs,38266184842d,7,trade 3: two towns that lose by a low price swear to fight together, and then they attack the city
-trade/trade.test.mjs,38266184842d,9,trade 7: a city takes the mine only while nobody trusts the coin, and it does not keep it for ever
+realms/realms.test.mjs,c9178176577f,0,realms 10, realms 11: a far town is harder to rule, but not always lost
+realms/realms.test.mjs,c9178176577f,0,realms 13: the army of a realm is smaller than the armies of its towns
+realms/realms.test.mjs,c9178176577f,0,realms 14: after a war against the others, a realm rests for at least three years
+realms/realms.test.mjs,c9178176577f,0,realms 15: each war makes a coalition smaller, and the far lords leave first
+realms/realms.test.mjs,c9178176577f,0,realms 21: when a city falls, the near towns under its protection obey the winner more often than the far ones
+realms/realms.test.mjs,c9178176577f,0,realms 3: a town has one ruler, and each ruler of towns has a realm
+realms/realms.test.mjs,c9178176577f,0,realms 3: an elected mayor with a crown ends the elections, and they come back when the crown is gone
+realms/realms.test.mjs,c9178176577f,1,realms 2: an army, a duel, an open gate or bread wins a town
+realms/realms.test.mjs,c9178176577f,13,realms 12: the sea people burn the rafts of a large realm only
+realms/realms.test.mjs,c9178176577f,16,realms 6: the cities of Neresol choose one leader only in a danger
+realms/realms.test.mjs,c9178176577f,23,realms 1: only a brave and very ambitious ruler begins, and seldom a mayor
+realms/realms.test.mjs,c9178176577f,24,realms 16: the lords first free towns, and kill the ruler only when they come again
+realms/realms.test.mjs,c9178176577f,3,realms 17: a clever ruler offers a town to the strongest lord, and one with little loyalty takes it
+realms/realms.test.mjs,c9178176577f,5,realms 19: a ruler saves grain before a war too far to be home for the harvest
+realms/realms.test.mjs,c9178176577f,5,realms 20: the army of a far war misses the harvest, and the winner takes grain
+realms/realms.test.mjs,c9178176577f,5,realms 8, realms 9: a realm goes on or breaks at a death, and distance and hunger take towns
+realms/realms.test.mjs,c9178176577f,6,realms 17: who swore to help one of the others comes more often, and who swore to help the ruler comes only with little loyalty
+shared/rules.test.mjs,111647c5f002,0,each rule has a script, and each script names a rule that exists
+shared/rules.test.mjs,111647c5f002,0,each rule has a test, and each test names a rule that exists
+shared/rules.test.mjs,111647c5f002,0,each rule has its own number, and stands in the folder of its name
+shared/shared.test.mjs,f8d19f05de65,0,a road that shares its first part with another road leaves it at the fork
+shared/shared.test.mjs,f8d19f05de65,0,each town and city on the globe has its numbers
+shared/shared.test.mjs,f8d19f05de65,0,roads meet at a fork, and nobody walks through a grove
+shared/shared.test.mjs,f8d19f05de65,0,two roads that run together meet there, also with no stop in common
+towns/council.test.mjs,31c5471b9743,15,towns 14: a mayor who takes too much goes, or closes the hall
+towns/small.test.mjs,ca1b3e509ed7,44,towns 15: small things happen all the time, each more often with its cause
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 1, towns 2, towns 3, towns 4: streets are earth, and stone lies only where heavy loads arrive
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 10: loyalty falls when a rich person goes free or a poor one hangs, and rises when a rich one is punished
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 5: each town has seven stats from 1 to 10, and 5 is normal
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 6: a war moves the stats of both towns, and the people build higher walls after it
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 6: help, hunger, bandits and a broken promise move the stats
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 7: quiet years bring the people back, but nobody repairs a wall in a hunger
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 8: the stats change battles, help, the way of the hungry and who is attacked
+towns/towns.test.mjs,fe8ddb10aad5,0,towns 9: the judge starts from what people often do there, and need and money change it
+towns/towns.test.mjs,fe8ddb10aad5,11,towns 12: who escapes or must leave starts again somewhere, and an outlaw can lead brigands
+towns/towns.test.mjs,fe8ddb10aad5,7,towns 11: a death in public makes people afraid, or it starts the next revolt
+towns/village.test.mjs,be3e172f1bc4,13,towns 16: a village stops work, and the rule goes away or three hang
+trade/market.test.mjs,9cf4703dc888,0,trade 11: no coin comes from nothing, and none disappears but the lost ones
+trade/market.test.mjs,9cf4703dc888,0,trade 11: the first chest holds the town and its villages, and who walks away takes coins along
+trade/market.test.mjs,9cf4703dc888,0,trade 12: an ambitious ruler takes more, most of all where everyone must pass, and a clever one stays near the best part
+trade/market.test.mjs,9cf4703dc888,0,trade 14: new metal comes only from its own ground
+trade/market.test.mjs,9cf4703dc888,1,trade 10: a soft metal takes the place of the hard one, most of all far from the Mere
+trade/market.test.mjs,9cf4703dc888,1,trade 10: a town with more coins buys more, and only rich towns buy many spices
+trade/market.test.mjs,9cf4703dc888,1,trade 12: a market city gets more when more goes through it
+trade/market.test.mjs,9cf4703dc888,1,trade 12: people avoid a dear market, so a part that is too high brings less
+trade/market.test.mjs,9cf4703dc888,1,trade 13: more bandits rob more, and spend it in towns that let them in
+trade/market.test.mjs,9cf4703dc888,1,trade 13: the towns pay the income of the orders, and the crevices get what the orders spend
+trade/market.test.mjs,9cf4703dc888,1,trade 15: the cards of the globe show the trade of today
+trade/market.test.mjs,9cf4703dc888,2,trade 10: near and cheap sellers sell more, and a good that many want gets dearer
+trade/market.test.mjs,9cf4703dc888,2,trade 16: a town feels a missing good more with each half year, and what it misses makes less, fights worse and rots sooner
+trade/market.test.mjs,9cf4703dc888,3,trade 15: each town knows what it sells and lacks, and the roads know their carts
+trade/market.test.mjs,b80a266653b5,0,trade 10: coins go back for the grain, and a town that cannot pay still gets it
+trade/trade.test.mjs,22b407fc3c17,0,trade 1: who has a short way to the city and a long way to the Mere depends on it the most
+trade/trade.test.mjs,22b407fc3c17,11,trade 7: a city takes the mine only while nobody trusts the coin, and it does not keep it for ever
+trade/trade.test.mjs,22b407fc3c17,12,trade 5: a clever ruler opens a market, and it lives when enough others come
+trade/trade.test.mjs,22b407fc3c17,14,trade 4: after a lost war, the price is fair, and nobody dares to lower it for a long time
+trade/trade.test.mjs,22b407fc3c17,15,trade 2, trade 6: in whole centuries, the price stays between nothing and all, and the coin never has less metal than nothing
+trade/trade.test.mjs,22b407fc3c17,25,trade 8: two houses begin to fight sooner when few carts come
+trade/trade.test.mjs,22b407fc3c17,4,trade 6: the thinner the coins are, the sooner it comes out, and then the fields of Varagne get fewer stones
+trade/trade.test.mjs,22b407fc3c17,6,trade 2: an ambitious ruler lowers the price, sooner when bread is dear for the buyers of the city, and the sellers get less and hate the city
+trade/trade.test.mjs,22b407fc3c17,6,trade 9: the fight of two houses ends with a marriage or empty store houses, and clever traders are faster
+trade/trade.test.mjs,22b407fc3c17,9,trade 3: two towns that lose by a low price swear to fight together, and then they attack the city
 trade/trade.test.mjs,8d86b95ffd05,5,trade 2: an ambitious ruler lowers the price, sooner when bread is dear, and the sellers get less and hate the city
-troubles/troubles.test.mjs,f09ba6258e14,0,troubles 1: about 15 troubles come in a century, each kind in its land
-troubles/troubles.test.mjs,f09ba6258e14,0,troubles 2: a trouble does harm each year
-troubles/troubles.test.mjs,f09ba6258e14,0,troubles 3: a few troubles grow large
-troubles/troubles.test.mjs,f09ba6258e14,0,troubles 4: most troubles end without a band
-troubles/troubles.test.mjs,f09ba6258e14,0,troubles 6: a band that wins twice becomes a company or a noble family
-troubles/troubles.test.mjs,f09ba6258e14,8,troubles 5: a band wins more often against a small trouble than against a large one
-villages/villages.test.mjs,ff620d53290e,0,villages 1: about one of four people of Tranelle have no lord, and only a bad harvest without a store kills some of them
-villages/villages.test.mjs,ff620d53290e,11,villages 4: many villages together fight a lord whom nobody loves, and a lost fight keeps the lords away
-villages/villages.test.mjs,ff620d53290e,5,villages 5: villages leave a lord whom nobody loves, sooner in a war
-villages/villages.test.mjs,ff620d53290e,7,villages 2: hungry villages swear to a near lord with bread, sooner when the lord is loyal
-villages/villages.test.mjs,ff620d53290e,7,villages 3: an ambitious lord takes free villages, but not in a hunger or after a war
-villages/villages.test.mjs,ff620d53290e,7,villages 6: more bandits rob the free villages more often, and some villages pay a lord for protection with an oath
-war/after.test.mjs,021d346652f1,14,realms 18: a held town rises more often when it obeys little, and only when the ruler marches
-war/after.test.mjs,021d346652f1,16,war 32: a small quarrel brings the protector into a war with a neighbor
-war/after.test.mjs,021d346652f1,31,war 33: a robbed town calls a neighbor, and an ambitious one with little loyalty stays
-war/others.test.mjs,93c2517753c3,0,war 25: who hates one side clearly more comes to help the other one
-war/others.test.mjs,93c2517753c3,2,war 25: the helper has dead too, hates the other side less than before, and the side with help wins more often
-war/others.test.mjs,93c2517753c3,2,war 26: a town without its fighters falls more often
-war/others.test.mjs,93c2517753c3,5,war 25: a friend comes too, more often when its ruler is loyal, and stays at home when it likes both sides
-war/others.test.mjs,93c2517753c3,7,war 26: a neighbor takes a town whose fighters are away, mostly an old enemy, but not its protector and not a friend
-war/pacts.test.mjs,3f605dc663eb,0,war 29: a broken word ends the pact, and brings hate and a bad name
-war/pacts.test.mjs,3f605dc663eb,1,war 28: friends with the same enemy swear an alliance, and attack together
-war/pacts.test.mjs,3f605dc663eb,1,war 29: the partner has dead too, and the town with a partner loses less often
-war/pacts.test.mjs,3f605dc663eb,1,war 30: the word of a council holds for some years, and longer between friends
-war/pacts.test.mjs,3f605dc663eb,2,war 27: a council swears less often than a lord
-war/pacts.test.mjs,3f605dc663eb,2,war 27: neighbors swear to defend each other because of a danger, and seldom with an enemy
-war/pacts.test.mjs,3f605dc663eb,2,war 28: a pact to defend each other brings nobody to an attack, but an alliance does
-war/pacts.test.mjs,3f605dc663eb,2,war 29: a loyal partner comes, a disloyal one stays at home or changes sides, and a hungry one is excused
-war/pacts.test.mjs,3f605dc663eb,4,war 27: each partner, each kilometer and each town that somebody took makes a pact less likely, and nothing forbids it
-war/pacts.test.mjs,3f605dc663eb,5,war 30: a pact ends with a new ruler, a quarrel, a lost town or years without danger
-war/pacts.test.mjs,3f605dc663eb,6,war 27: an enemy attacks a town with partners less often
-war/peace.test.mjs,d4e7118e17e4,25,war 36: the letter of peace comes too late more often on a long way
-war/peace.test.mjs,d4e7118e17e4,7,war 34: a peace hides the worst point, and the children fight for it
-war/prisoners.test.mjs,eae8857f8f8f,0,war 23: after a dear ransom, the loser rests longer
-war/prisoners.test.mjs,eae8857f8f8f,0,war 23: after ten years of peace, the next war is a new one
-war/prisoners.test.mjs,eae8857f8f8f,0,war 23: each year of war makes the ransom dearer, and the first years count more than the later ones
-war/prisoners.test.mjs,eae8857f8f8f,0,war 23: the winner sets the ransom: hate, a long war and a full chest make it dear, and the wealth of the loser does not count
-war/prisoners.test.mjs,eae8857f8f8f,0,war 23: the winner spends the ransom on the next war, and the loser waits longer
-war/prisoners.test.mjs,eae8857f8f8f,0,war 24: the winner sells farmers more often when it hates the town, needs money, is in a long war, or comes from a different province
-war/prisoners.test.mjs,eae8857f8f8f,1,war 23: an heir who likes the empty seat pays nothing, and the prisoner can come back with the fighters of the enemy
-war/prisoners.test.mjs,eae8857f8f8f,1,war 24: a caravan takes two hundred people at most, and a taken town gets its people back
-war/prisoners.test.mjs,eae8857f8f8f,2,war 24: some farmers whom nobody buys go home after some harvests
-war/prisoners.test.mjs,eae8857f8f8f,4,war 24: a loyal ruler buys the farmers back more often
-war/target.test.mjs,deced8bbd6e0,0,war 41: the coins of a town count more for an ambitious ruler, and nearly nothing for one with little ambition
-war/target.test.mjs,deced8bbd6e0,9,war 41: an ambitious ruler who unites towns goes to the rich one more often
-war/tricks.test.mjs,7af95f43a46d,24,war 37: a clever ruler with little loyalty tells a lie, and it can come out
-war/tricks.test.mjs,7af95f43a46d,41,war 38: in a war between two cities of Varagne that hate each other, a dam can break, once in a city
-war/tricks.test.mjs,7af95f43a46d,8,war 35: who opens a gate from inside has a name, when the person has a cause
-war/war.test.mjs,a4f3814a3d22,0,century 1: the same seed gives the same battle
-war/war.test.mjs,a4f3814a3d22,0,century 1: the same seed gives the same war
-war/war.test.mjs,a4f3814a3d22,0,war 11, war 12: about half of the duels end with a death, and lords fight, pay a knight of an order or send a knight of the court
-war/war.test.mjs,a4f3814a3d22,0,war 11: two people decide some wars, most of all between equal armies
-war/war.test.mjs,a4f3814a3d22,0,war 12, war 14: a broken promise takes hope, and it is rarer when a lord won in person
-war/war.test.mjs,a4f3814a3d22,0,war 13: a paid knight with a living sword brings a squire, who most often saves the sword
-war/war.test.mjs,a4f3814a3d22,0,war 15: a clean step is the safest one
-war/war.test.mjs,a4f3814a3d22,0,war 15: a living sword stays the better one for weak and for strong bearers
-war/war.test.mjs,a4f3814a3d22,0,war 15: a living sword wins about eight of ten duels, for beginners and for masters
-war/war.test.mjs,a4f3814a3d22,0,war 15: a move fails, a sign is seen and a wounded fighter gives up as often as the numbers say
-war/war.test.mjs,a4f3814a3d22,0,war 15: a normal sword and a tired body make a fighter late more often, less with training and more with each lost force
-war/war.test.mjs,a4f3814a3d22,0,war 15: a surge takes 1 momentum when it goes through, breaks a stance or meets a failed move, and is stronger in the stance of its sword
-war/war.test.mjs,a4f3814a3d22,0,war 15: a sword breaks only on a strong blow, and the one with less force loses when both reach the end
-war/war.test.mjs,a4f3814a3d22,0,war 15: court knights fight shorter, and a living sword turns on who stays in one style
-war/war.test.mjs,a4f3814a3d22,0,war 15: each pair of moves follows the rules of an exchange
-war/war.test.mjs,a4f3814a3d22,0,war 15: each surge gives a sign, in each stance
-war/war.test.mjs,a4f3814a3d22,0,war 15: how often a blow wounds a fighter who steps
-war/war.test.mjs,a4f3814a3d22,0,war 15: how often each blow finds a gap
-war/war.test.mjs,a4f3814a3d22,0,war 15: in a duel, a clever enemy sees each quick blow that comes, but not in the stance of metal
-war/war.test.mjs,a4f3814a3d22,0,war 15: in each clash, the wound is light or heavy, a parry is pushed and a surge takes momentum as the rules say
-war/war.test.mjs,a4f3814a3d22,0,war 15: metal gives no sign of its quick blow and its parry
-war/war.test.mjs,a4f3814a3d22,0,war 15: momentum pays for the surges, and stays between 0 and 10
-war/war.test.mjs,a4f3814a3d22,0,war 15: no habit wins against a fighter who chooses well
-war/war.test.mjs,a4f3814a3d22,0,war 15: no habit wins for a beginner either, and quick blows alone do not make up for a living sword
-war/war.test.mjs,a4f3814a3d22,0,war 15: only a normal sword breaks, and masters fight the longest
-war/war.test.mjs,a4f3814a3d22,0,war 15: only a strong blow that moves on and a clean step make a stance new
-war/war.test.mjs,a4f3814a3d22,0,war 15: the better fighter wins more duels, and somebody always dies when it goes to the death
-war/war.test.mjs,a4f3814a3d22,0,war 15: the script decides each pair of moves as the tables of the dueling rules
-war/war.test.mjs,a4f3814a3d22,0,war 15: the script uses the numbers of the dueling rules
-war/war.test.mjs,a4f3814a3d22,0,war 15: the story of a duel tells about a surge and about a broken sword
-war/war.test.mjs,a4f3814a3d22,0,war 15: training counts more than the sword, and the sword more than the rest
-war/war.test.mjs,a4f3814a3d22,0,war 16: a knight who won a duel lives a life that ends, and only some rule a town or join an order
-war/war.test.mjs,a4f3814a3d22,0,war 17, war 18, war 19, war 20: a school teaches more than money, a teacher makes it faster, and nobody is perfect
-war/war.test.mjs,a4f3814a3d22,0,war 17, war 19: each land has teachers, but one who knows living swords teaches more
-war/war.test.mjs,a4f3814a3d22,0,war 19: in an order, the best older sword bearer teaches the young ones
-war/war.test.mjs,a4f3814a3d22,0,war 1: a foreign town on the way stops many wars, so Solvano meets Ridouce and Quires first
-war/war.test.mjs,a4f3814a3d22,0,war 2, war 3: the great quarrels of the first day come first when the enemy is near, and before much nearer strangers otherwise
-war/war.test.mjs,a4f3814a3d22,0,war 21: a siege ends with hunger, a traitor, the harvest or too few people
-war/war.test.mjs,a4f3814a3d22,0,war 21: hunger never opens a town on stilts
-war/war.test.mjs,a4f3814a3d22,0,war 22: half of an army lands on an island when it pays, and less when the ruler is already strong
-war/war.test.mjs,a4f3814a3d22,0,war 2: the easiest town comes first, and only strong walls or a huge grudge send an army farther
-war/war.test.mjs,a4f3814a3d22,0,war 4: nobody attacks what already obeys
-war/war.test.mjs,a4f3814a3d22,0,war 4: who promised to protect a town stands behind its walls too
-war/war.test.mjs,a4f3814a3d22,0,war 5, war 6: the smaller side can win, and a far army is small
-war/war.test.mjs,a4f3814a3d22,0,war 5: two towns that are too far from each other do not fight for villages
-war/war.test.mjs,a4f3814a3d22,0,war 6: a side whose last fighters fall in duels has lost, and the battle ends
-war/war.test.mjs,a4f3814a3d22,0,war 6: each part of an army changes how often it wins
-war/war.test.mjs,a4f3814a3d22,0,war 7: between lords of the Mere, about 40 of 100 losers and 20 of 100 winners die
-war/war.test.mjs,a4f3814a3d22,0,war 8: nobody who has fallen leads or fights on
-war/war.test.mjs,a4f3814a3d22,0,war 9: a beaten army brings a small part of its carts home, and more when more people live
-war/war.test.mjs,a4f3814a3d22,1,war 10: after a won fight for villages, the winner goes on to the town
+troubles/troubles.test.mjs,5a67b4b06c42,0,troubles 1: about 15 troubles come in a century, each kind in its land
+troubles/troubles.test.mjs,5a67b4b06c42,0,troubles 2: a trouble does harm each year
+troubles/troubles.test.mjs,5a67b4b06c42,0,troubles 3: a few troubles grow large
+troubles/troubles.test.mjs,5a67b4b06c42,0,troubles 4: most troubles end without a band
+troubles/troubles.test.mjs,5a67b4b06c42,0,troubles 6: a band that wins twice becomes a company or a noble family
+troubles/troubles.test.mjs,5a67b4b06c42,11,troubles 5: a band wins more often against a small trouble than against a large one
+villages/villages.test.mjs,12092ee2ddbf,0,villages 1: about one of four people of Tranelle have no lord, and only a bad harvest without a store kills some of them
+villages/villages.test.mjs,12092ee2ddbf,13,villages 4: many villages together fight a lord whom nobody loves, and a lost fight keeps the lords away
+villages/villages.test.mjs,12092ee2ddbf,6,villages 5: villages leave a lord whom nobody loves, sooner in a war
+villages/villages.test.mjs,12092ee2ddbf,8,villages 2: hungry villages swear to a near lord with bread, sooner when the lord is loyal
+villages/villages.test.mjs,12092ee2ddbf,8,villages 3: an ambitious lord takes free villages, but not in a hunger or after a war
+villages/villages.test.mjs,12092ee2ddbf,9,villages 6: more bandits rob the free villages more often, and some villages pay a lord for protection with an oath
+war/after.test.mjs,fb1ffa864f15,19,realms 18: a held town rises more often when it obeys little, and only when the ruler marches
+war/after.test.mjs,fb1ffa864f15,19,war 32: a small quarrel brings the protector into a war with a neighbor
+war/after.test.mjs,fb1ffa864f15,37,war 33: a robbed town calls a neighbor, and an ambitious one with little loyalty stays
+war/others.test.mjs,ea8d33fd50e0,0,war 25: who hates one side clearly more comes to help the other one
+war/others.test.mjs,ea8d33fd50e0,2,war 25: the helper has dead too, hates the other side less than before, and the side with help wins more often
+war/others.test.mjs,ea8d33fd50e0,2,war 26: a town without its fighters falls more often
+war/others.test.mjs,ea8d33fd50e0,6,war 25: a friend comes too, more often when its ruler is loyal, and stays at home when it likes both sides
+war/others.test.mjs,ea8d33fd50e0,7,war 26: a neighbor takes a town whose fighters are away, mostly an old enemy, but not its protector and not a friend
+war/pacts.test.mjs,038170ff24f1,0,war 29: a broken word ends the pact, and brings hate and a bad name
+war/pacts.test.mjs,038170ff24f1,1,war 28: friends with the same enemy swear an alliance, and attack together
+war/pacts.test.mjs,038170ff24f1,10,war 27: an enemy attacks a town with partners less often
+war/pacts.test.mjs,038170ff24f1,2,war 27: a council swears less often than a lord
+war/pacts.test.mjs,038170ff24f1,2,war 27: neighbors swear to defend each other because of a danger, and seldom with an enemy
+war/pacts.test.mjs,038170ff24f1,2,war 28: a pact to defend each other brings nobody to an attack, but an alliance does
+war/pacts.test.mjs,038170ff24f1,2,war 29: a loyal partner comes, a disloyal one stays at home or changes sides, and a hungry one is excused
+war/pacts.test.mjs,038170ff24f1,2,war 29: the partner has dead too, and the town with a partner loses less often
+war/pacts.test.mjs,038170ff24f1,2,war 30: the word of a council holds for some years, and longer between friends
+war/pacts.test.mjs,038170ff24f1,4,war 27: each partner, each kilometer and each town that somebody took makes a pact less likely, and nothing forbids it
+war/pacts.test.mjs,038170ff24f1,6,war 30: a pact ends with a new ruler, a quarrel, a lost town or years without danger
+war/pay.test.mjs,c205ad0ae3b3,0,war 42: a ransom is paid over years, and a winner takes a large part of a chest
+war/pay.test.mjs,c205ad0ae3b3,0,war 42: a ruler takes a part of the chest, and an ambitious one takes more
+war/pay.test.mjs,c205ad0ae3b3,0,war 43: soldiers are farmers, they cost grain and metal, and they walk with the army
+war/pay.test.mjs,c205ad0ae3b3,3,war 44: a clever ruler dismisses the soldiers whom the chest cannot pay
+war/pay.test.mjs,c205ad0ae3b3,6,war 45: unpaid soldiers take over under an ambitious captain, or they leave
+war/peace.test.mjs,4c34397986f3,29,war 36: the letter of peace comes too late more often on a long way
+war/peace.test.mjs,4c34397986f3,9,war 34: a peace hides the worst point, and the children fight for it
+war/prisoners.test.mjs,d8a702d23864,0,war 23: after a dear ransom, the loser rests longer
+war/prisoners.test.mjs,d8a702d23864,0,war 23: after ten years of peace, the next war is a new one
+war/prisoners.test.mjs,d8a702d23864,0,war 23: each year of war makes the ransom dearer, and the first years count more than the later ones
+war/prisoners.test.mjs,d8a702d23864,0,war 23: the winner sets the ransom: hate, a long war and a full chest make it dear, and the wealth of the loser does not count
+war/prisoners.test.mjs,d8a702d23864,0,war 23: the winner spends the ransom on the next war, and the loser waits longer
+war/prisoners.test.mjs,d8a702d23864,0,war 24: the winner sells farmers more often when it hates the town, needs money, is in a long war, or comes from a different province
+war/prisoners.test.mjs,d8a702d23864,1,war 23: an heir who likes the empty seat pays nothing, and the prisoner can come back with the fighters of the enemy
+war/prisoners.test.mjs,d8a702d23864,1,war 24: a caravan takes two hundred people at most, and a taken town gets its people back
+war/prisoners.test.mjs,d8a702d23864,2,war 24: some farmers whom nobody buys go home after some harvests
+war/prisoners.test.mjs,d8a702d23864,4,war 24: a loyal ruler buys the farmers back more often
+war/target.test.mjs,0edeccb31391,0,war 41: the coins of a town count more for an ambitious ruler, and nearly nothing for one with little ambition
+war/target.test.mjs,0edeccb31391,10,war 41: an ambitious ruler who unites towns goes to the rich one more often
+war/target.test.mjs,0edeccb31391,14,war 41: an ambitious enemy attacks a rich town with a weak seat more often
+war/tricks.test.mjs,66c102627ab3,10,war 35: who opens a gate from inside has a name, when the person has a cause
+war/tricks.test.mjs,66c102627ab3,30,war 37: a clever ruler with little loyalty tells a lie, and it can come out
+war/tricks.test.mjs,66c102627ab3,49,war 38: in a war between two cities of Varagne that hate each other, a dam can break, once in a city
+war/war.test.mjs,35860e3ce371,0,century 1: the same seed gives the same battle
+war/war.test.mjs,35860e3ce371,0,century 1: the same seed gives the same war
+war/war.test.mjs,35860e3ce371,0,war 11, war 12: about half of the duels end with a death, and lords fight, pay a knight of an order or send a knight of the court
+war/war.test.mjs,35860e3ce371,0,war 11: two people decide some wars, most of all between equal armies
+war/war.test.mjs,35860e3ce371,0,war 12, war 14: a broken promise takes hope, and it is rarer when a lord won in person
+war/war.test.mjs,35860e3ce371,0,war 13: a paid knight with a living sword brings a squire, who most often saves the sword
+war/war.test.mjs,35860e3ce371,0,war 15: a clean step is the safest one
+war/war.test.mjs,35860e3ce371,0,war 15: a living sword stays the better one for weak and for strong bearers
+war/war.test.mjs,35860e3ce371,0,war 15: a living sword wins about eight of ten duels, for beginners and for masters
+war/war.test.mjs,35860e3ce371,0,war 15: a move fails, a sign is seen and a wounded fighter gives up as often as the numbers say
+war/war.test.mjs,35860e3ce371,0,war 15: a normal sword and a tired body make a fighter late more often, less with training and more with each lost force
+war/war.test.mjs,35860e3ce371,0,war 15: a surge takes 1 momentum when it goes through, breaks a stance or meets a failed move, and is stronger in the stance of its sword
+war/war.test.mjs,35860e3ce371,0,war 15: a sword breaks only on a strong blow, and the one with less force loses when both reach the end
+war/war.test.mjs,35860e3ce371,0,war 15: court knights fight shorter, and a living sword turns on who stays in one style
+war/war.test.mjs,35860e3ce371,0,war 15: each pair of moves follows the rules of an exchange
+war/war.test.mjs,35860e3ce371,0,war 15: each surge gives a sign, in each stance
+war/war.test.mjs,35860e3ce371,0,war 15: how often a blow wounds a fighter who steps
+war/war.test.mjs,35860e3ce371,0,war 15: how often each blow finds a gap
+war/war.test.mjs,35860e3ce371,0,war 15: in a duel, a clever enemy sees each quick blow that comes, but not in the stance of metal
+war/war.test.mjs,35860e3ce371,0,war 15: in each clash, the wound is light or heavy, a parry is pushed and a surge takes momentum as the rules say
+war/war.test.mjs,35860e3ce371,0,war 15: metal gives no sign of its quick blow and its parry
+war/war.test.mjs,35860e3ce371,0,war 15: momentum pays for the surges, and stays between 0 and 10
+war/war.test.mjs,35860e3ce371,0,war 15: no habit wins against a fighter who chooses well
+war/war.test.mjs,35860e3ce371,0,war 15: no habit wins for a beginner either, and quick blows alone do not make up for a living sword
+war/war.test.mjs,35860e3ce371,0,war 15: only a normal sword breaks, and masters fight the longest
+war/war.test.mjs,35860e3ce371,0,war 15: only a strong blow that moves on and a clean step make a stance new
+war/war.test.mjs,35860e3ce371,0,war 15: the better fighter wins more duels, and somebody always dies when it goes to the death
+war/war.test.mjs,35860e3ce371,0,war 15: the script decides each pair of moves as the tables of the dueling rules
+war/war.test.mjs,35860e3ce371,0,war 15: the script uses the numbers of the dueling rules
+war/war.test.mjs,35860e3ce371,0,war 15: the story of a duel tells about a surge and about a broken sword
+war/war.test.mjs,35860e3ce371,0,war 15: training counts more than the sword, and the sword more than the rest
+war/war.test.mjs,35860e3ce371,0,war 17, war 18, war 19, war 20: a school teaches more than money, a teacher makes it faster, and nobody is perfect
+war/war.test.mjs,35860e3ce371,0,war 17, war 19: each land has teachers, but one who knows living swords teaches more
+war/war.test.mjs,35860e3ce371,0,war 19: in an order, the best older sword bearer teaches the young ones
+war/war.test.mjs,35860e3ce371,0,war 1: a foreign town on the way stops many wars, so Solvano meets Ridouce and Quires first
+war/war.test.mjs,35860e3ce371,0,war 2, war 3: the great quarrels of the first day come first when the enemy is near, and before much nearer strangers otherwise
+war/war.test.mjs,35860e3ce371,0,war 21: a siege ends with hunger, a traitor, the harvest or too few people
+war/war.test.mjs,35860e3ce371,0,war 21: hunger never opens a town on stilts
+war/war.test.mjs,35860e3ce371,0,war 22: half of an army lands on an island when it pays, and less when the ruler is already strong
+war/war.test.mjs,35860e3ce371,0,war 2: the easiest town comes first, and only strong walls or a huge grudge send an army farther
+war/war.test.mjs,35860e3ce371,0,war 4: nobody attacks what already obeys
+war/war.test.mjs,35860e3ce371,0,war 4: who promised to protect a town stands behind its walls too
+war/war.test.mjs,35860e3ce371,0,war 5, war 6: the smaller side can win, and a far army is small
+war/war.test.mjs,35860e3ce371,0,war 5: two towns that are too far from each other do not fight for villages
+war/war.test.mjs,35860e3ce371,0,war 6: a side whose last fighters fall in duels has lost, and the battle ends
+war/war.test.mjs,35860e3ce371,0,war 6: each part of an army changes how often it wins
+war/war.test.mjs,35860e3ce371,0,war 7: between lords of the Mere, about 40 of 100 losers and 20 of 100 winners die
+war/war.test.mjs,35860e3ce371,0,war 8: nobody who has fallen leads or fights on
+war/war.test.mjs,35860e3ce371,0,war 9: a beaten army brings a small part of its carts home, and more when more people live
+war/war.test.mjs,35860e3ce371,1,war 16: a knight who won a duel lives a life that ends, and only some rule a town or join an order
+war/war.test.mjs,35860e3ce371,3,war 10: after a won fight for villages, the winner goes on to the town
 war/war.test.mjs,f5e29f993736,164,war 31: no event with an army misses its start or its goal, and each lord has one
+war/wishes.test.mjs,408cf4534a2e,7,war 40: after many good years with full stores, a town marches to a neighbor
 war/wishes.test.mjs,53537b10eed6,49,war 39: an old ruler with a great quarrel attacks the rival once, and a young one seldom does
-war/wishes.test.mjs,808be62b29aa,5,war 40: after many good years with full stores, a town marches to a neighbor
