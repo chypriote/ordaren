@@ -194,7 +194,7 @@ def place(name, head, q):
     rig.pose.bones[name].matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ REST[name].to_3x3().to_4x4(); bpy.context.view_layer.update()
 
 # the front cloth hangs from the belt. Where a leg or the skirt is in its way, it lies on it
-def drape(yaw):
+def drape(yaw, sway=None):  # sway: the time in a step, for the cloth to swing
     pelvis = rig.pose.bones['pelvis']; top = (pelvis.matrix @ REST['pelvis'].inverted()) @ J['c0']
     back = yaw.inverted(); deps = bpy.context.evaluated_depsgraph_get(); way = []
     for o in meshes:
@@ -206,7 +206,8 @@ def drape(yaw):
             e.to_mesh_clear()
     f = down = 0
     for i, name in enumerate(CHAIN):
-        a = min(1.25, max([math.atan2(wf + .014 - f, wd - down) for wf, wd in way if wd - down > .03] + [0]))
+        a = min(1.25, max([math.atan2(wf + .022 - f, wd - down) for wf, wd in way if wd - down > .03] + [0]))
+        if sway is not None: a += .11 * i / (LINKS - 1) * (1 + math.sin(4 * math.pi * sway - .8 * i))  # only away from the legs
         place(name, top + yaw @ Vector((0, -f, -down)), yaw @ Quaternion((1, 0, 0), -a))
         f += LINK * math.sin(a); down += LINK * math.cos(a)
 
@@ -295,7 +296,7 @@ def pose(s):
     for name, *_ in BONES:
         if name not in CHAIN: place(name, at[name], D[name])
     crossed = {k: clear(k, x, D['chest']) for k, x in SIDES}
-    drape(turn(yaw + tw * .15))
+    drape(turn(yaw + tw * .15), s.get('sway'))
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
     flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
     flat = (flat - d * flat.dot(d)).normalized()
@@ -303,10 +304,10 @@ def pose(s):
     bpy.context.view_layer.update()
     return crossed
 
-base = dict(hips=(0, -.012, 0), yaw=0, tw=0, ln=1, R=(-.02, 0, -8, 0, 0), L=(.02, 0, 8, 0, 0), grip=(-.37, .75, .1), blade=(-.1, -.42, .9), free=(.33, .86, .06))
+base = dict(hips=(0, -.012, 0), yaw=0, tw=0, ln=1, R=(-.02, 0, -8, 0, 0), L=(.02, 0, 8, 0, 0), grip=(-.37, .75, .1), blade=(-.1, -.42, .9), free=(.37, .86, .06))
 POSES = {
     'stand': base,
-    'walk': dict(base, hips=(0, -.05, 0), tw=-7, ln=4, R=(0, .2, 0, 0, -8), L=(0, -.2, 0, .07, 20), grip=(-.37, .77, .0), free=(.33, .86, .18)),
+    'walk': dict(base, hips=(0, -.05, 0), tw=-7, ln=4, R=(0, .2, 0, 0, -8), L=(0, -.2, 0, .07, 20), grip=(-.37, .77, .0), free=(.37, .86, .18)),
     'raise': dict(base, hips=(0, -.08, -.02), yaw=-10, tw=-18, ln=-4, R=(-.07, -.18, -30, 0, 0), L=(.04, .18, 0, 0, 0), grip=(-.45, 1.52, .1), blade=(-.15, .72, -.68), free=(.3, 1.2, .3)),
     'strike': dict(base, hips=(0, -.11, .1), yaw=-12, tw=12, ln=12, R=(-.06, -.16, -30, 0, 0), L=(.05, .3, 0, 0, 0), grip=(-.36, 1.1, .6), blade=(.1, .0, 1), free=(.42, .95, .05)),
 }
