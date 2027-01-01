@@ -16,7 +16,7 @@ import { passes } from './passes.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
-import { bearersOf, councilActs, endings, falseKnights, leaderOf, marchOf, plots, startOf, seatOfOrder, truths, twoLeaders, watch } from './splits.mjs';
+import { bearersOf, councilActs, endings, falseKnights, leaderOf, marchOf, plots, startOf, seatOfOrder, truths, watch } from './splits.mjs';
 import { grudge, rate as rateAim, towns } from '../war/target.mjs';
 import { betterToll, byLength, emptyPart, firstRoads, isBroken, money, together, tolls, tollsOf, traffic } from './tolls.mjs';
 import { learn } from '../war/training.mjs';
@@ -77,8 +77,6 @@ function count(food, luck) {
   }
   for (const order of Object.values(orders.all)) {
     Object.assign(order, money(order, roads, gives));
-    // Two halls do not collect the same toll two times.
-    if (order.two) order.income *= 0.8;
     const rest = order.income - order.cost;
     // Who already has much, spends the rest on halls, bribes and white stones.
     order.coins += rest > 0 && order.coins > 3 * order.usual ? rest * 0.1 : rest;
@@ -441,7 +439,7 @@ const MUCH_MONEY = 1.5, FEW_KNIGHTS = 0.65;
 // Rules: orders 4, orders 7.
 function acts(food, order, gives, luck, tell) {
   const leader = leaderOf(food, order.name);
-  if (!isAlive(leader) || food.year < order.tired || order.two) return;
+  if (!isAlive(leader) || food.year < order.tired) return;
   const { ambition, courage, loyalty, cleverness } = leader;
   const rich = order.poor ? 0 : more(order.coins / order.cost, MUCH_MONEY, 8);
   // A leader acts early, before the cellar is empty.
@@ -529,7 +527,6 @@ export function ordersYear(food, luck, tell, events = []) {
   food.passes = 1;
   orderStates(food);
   const gives = count(food, own('tolls'));
-  twoLeaders(food, own('leaders'), tell, events);
   truths(food, own('truths'), tell);
   plots(food, own('plots'), tell);
   heldTowns(food, own('towns'), tell);
