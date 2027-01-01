@@ -50,7 +50,7 @@ test('trade 10: coins go back for the grain, and a town that cannot pay still ge
 });
 
 test('trade 10: a soft metal takes the place of the hard one, most of all far from the Mere', () => {
-  const { food } = trade(), part = (region) => { const near = food.lands.filter((land) => land.region === region), uses = (good) => sum(near, ({ wares }) => wares[good].own + wares[good].buys); return uses('metal') / (uses('metal') + uses('mezlam') + uses('peleg')); };
+  const { food } = trade(), part = (region) => { const near = food.lands.filter((land) => land.region === region), uses = (good) => sum(near, ({ wares }) => wares[good].own + wares[good].buys); return uses('metal') / (uses('metal') + uses('mebrun') + uses('sazur')); };
   assert.ok(part('Tranelle') > part('Varagne') && part('Varagne') > part('Medrenne'));
 });
 

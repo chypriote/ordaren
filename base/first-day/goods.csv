@@ -5,9 +5,9 @@ Cacino,cacino,"Fields in the wet air of the Mere",4,30,,
 Colored stone,colored_stones,The crevices,,,,
 Salt,salt,"The salt basin, the Dry Sea and Mirova",4,30,,
 Linen and oil,linen_and_oil,"Olessa on the fields, best in dry air",3,100,,
-Metal,metal,The rims of the old crater around the Mere,0.4,400,,
-Mezlam,mezlam,The old rock of the old shield,0.1,150,metal,0.5
-Peleg,peleg,The high range of the far range,0.1,150,metal,0.5
+Metal,metal,"The rims of the two old craters, at the Mere and at Mirova",0.4,400,,
+Mebrun,mebrun,The old rock of the old shield,0.1,150,metal,0.5
+Sazur,sazur,"The folded mountains: the far range, the high range and the fold hills",0.15,150,metal,0.5
 Charcoal,charcoal,The dead roots of the burnt woodland,2,10,,
 Wood,wood,"The great forest and the burnt woodland",15,6,,
 Dried fish,dried_fish,"The Mere, Mirova and the lakes",8,50,,

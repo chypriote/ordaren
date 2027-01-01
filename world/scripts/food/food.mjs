@@ -47,7 +47,7 @@ import { firstMarket, marketYear } from '../trade/market.mjs';
 import { protectionYear } from '../protection/protection.mjs';
 import { protectorOf } from '../war/army.mjs';
 import { asleep, cityRulers, isCity, touched, wakes } from '../people/rulers.mjs';
-import { notGrain, townLands } from './towns.mjs';
+import { notGrain, townLands, withMines } from './towns.mjs';
 import { CART, carts as sendCarts, prices, WAY, wantsToKeep } from './price.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { numbered } from '../shared/causes.mjs';
@@ -171,7 +171,7 @@ function firstLands() {
   const protectors = Object.fromEntries(ties.protectorate.map(({ town, city }) => [town, city]));
   // The old lands are cities, lords and the crevices. Each city can sell grain.
   const cities = new Set(old.map(({ name }) => name).filter((name) => name !== 'the crevices'));
-  const lands = [...old, ...townLands(new Set(old.map(({ name }) => name)))].map((land) => ({
+  const lands = [...old, ...townLands(new Set(old.map(({ name }) => name)))].map(withMines).map((land) => ({
     ...land, hadCoins: firstChest(land), coins: 0, buys: mustBuy(land), sells: over(land), city: cities.has(land.name) || isCity(land.name), atFirst: land.people, work: 1, full: land.store * 1.05 + land.people * EATS * 0.03,
     hungry: 0, tired: 0, forSale: 0, unsold: 0, wasted: 0,
     // A rich city or town buys more stones.

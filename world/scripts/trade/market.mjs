@@ -123,9 +123,9 @@ const wantOf = (name, good) => {
   return WANTS.get(key);
 };
 
-// How many hands make a good. A vein has room for few, so a mining town that is four times as large digs only twice as much.
-const ROOM = 1000;
-const hands = (land, good) => (METALS.has(good) ? Math.sqrt(ROOM * land.people) : land.people) * scoreOf(land.name, good);
+// How many hands make a good. Everybody in a mining village digs, but only this part of the people of a town and its other villages.
+const DIGS = 0.05;
+const hands = (land, good) => (METALS.has(good) ? (DIGS * (land.atFirst - land.miners) + land.miners) * land.people / land.atFirst : land.people) * scoreOf(land.name, good);
 
 const coinsOfOrders = ({ all }) => sum(Object.values(all), ({ coins }) => coins);
 

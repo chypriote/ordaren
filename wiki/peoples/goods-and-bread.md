@@ -25,16 +25,17 @@ A prisoner or a slave is not a good. Who sells one only gets the price.
 
 ## Metals
 
-Only the rims of the old crater around [the Mere](../nature/the-mere.md) have hard metal. [Ferrun](../places/tranelle/mere-west/ferrun.md), [Rialta](../places/tranelle/mere-west/rialta.md), [Caldrun](../places/tranelle/mere-north-east/caldrun.md) and [Narmay](../places/tranelle/mere-south-east/narmay.md) dig it, and so do the hill towns Zordofo, Bracese, Fiper and Bonce. Their mining villages stand on the steep ground near them.
+Ore is not under each hill. A mining village stands on steep ground where the rock shows its ore, and its people dig for the town near it. [This list](../../base/first-day/mining-villages.csv) has all of them but the three of [Caldrun](../places/tranelle/mere-north-east/caldrun.md).
 
-The other lands have softer metals. A tool of soft metal bends and wears out sooner, but it costs less and has a shorter way to go. So few people in Medrenne have hard metal.
+Only the rims of the two old craters have hard metal. The other lands have softer metals. A tool of soft metal bends and wears out sooner, but it costs less and has a shorter way to go. So few people in Medrenne have hard metal.
 
-| Metal | Where it lies | Who digs it | What it is like |
-| --- | --- | --- | --- |
-| Mezlam (proposal) | The old rock of the old shield | [Permol](../places/varagne/old-shield/permol.md), Rivata, Bogrise and [Coaverto](../places/medrenne/coaverto.md) | Red-brown, it bends before it breaks (proposal) |
-| Peleg (proposal) | The high range of the far range | Reclis, Mutripa and Caudo | Pale and light (proposal) |
+| Metal | Where it lies | Who digs it |
+| --- | --- | --- |
+| Hard metal | The rims of [the Mere](../nature/the-mere.md), and one rim of [Mirova](../nature/mirova.md) | [Ferrun](../places/tranelle/mere-west/ferrun.md), [Rialta](../places/tranelle/mere-west/rialta.md), Caldrun, [Narmay](../places/tranelle/mere-south-east/narmay.md), [Bonripos](../places/tranelle/mere-west/bonripos.md), Zordofo, Bracese, Fiper, Bonce, Coteofi, Picavo, Fobon, Riccacen, Tortabar and Noprimo. At Mirova: Calamut |
+| Mebrun (proposal) | The very old rock of the old shield | [Permol](../places/varagne/old-shield/permol.md), [Coaverto](../places/medrenne/coaverto.md), Rivata, Bogrise, Voupro, Lucerno, Bianon and Faulti |
+| Sazur (proposal) | The folded mountains: the far range, the high range and the fold hills | Far range: Reclis, Mutripa, Caudo, Pioppoma, Nernodo and Melato. Fold hills: Sponsol, Camila, Orvesp and Pasul. High range: Tomar, Verdebor and Aldore |
 
-Names: Mezlam from “Mezza lama”, half a blade. Peleg from “Peso leggero”, light weight.
+Mebrun is a dark brown metal. From “Metallo bruno”, brown metal. The ore of Sazur is a blue stone. From “Sasso azzurro”, blue stone. (proposal)
 
 ## Three grains
 
