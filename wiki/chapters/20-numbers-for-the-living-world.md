@@ -25,7 +25,8 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | [Places](../../base/first-day/places.csv) | People, fighters, fields, food and coins of each place. The land, the fish and the traffic decide how large a town or a city is. `globe/town_numbers.py` calculates it |
 | [Roads](../../base/first-day/roads.csv) | Carts, travellers, tolls and danger on each road |
 | [Orders](../../base/first-day/orders.csv) | Knights, money and white stones |
-| [Companies, clans and bandits](../../base/first-day/companies-clans-and-bandits.csv) | People, fighters and coins |
+| [Companies](../../base/first-day/companies.csv) | Camp, fighters, coins, honour and fame |
+| [Clans and bandits](../../base/first-day/companies-clans-and-bandits.csv) | People, fighters and coins |
 | [Quarrels](../../base/first-day/quarrels.csv) | How strong each quarrel is, and how many people die in a normal year |
 | [Stats that are not 5](../../base/first-day/stats-that-are-not-5.csv) | Trust, welcome, defense, war training, fame, loyalty and hope, from 1 to 10. A stat that is not in the list is 5 |
 | [People](../../base/first-day/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |

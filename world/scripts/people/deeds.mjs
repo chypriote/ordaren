@@ -1,5 +1,6 @@
 // Decides what a person does beyond the own family and seat: a peace, a company without pay, secrets and murder for money, a ditch, a
 // statue, a gift of everything, the life of a priest, and a way out of the mines.
+import { found } from '../companies/companies.mjs';
 import { feel, foes, quarrel } from '../food/hunger.mjs';
 import { firstDay, landIn } from '../shared/lists.mjs';
 import { EATS } from '../food/village.mjs';
@@ -107,6 +108,8 @@ export function captainLeads(food, land, one, fighters, luck, tell) {
   food.bandits[land.region] += many;
   if (wins) { land.store *= 1 - TAKEN; obeys(land, -1); }
   const end = wins ? after(food, land, one, luck) : null;
+  // Who stays on the roads can stay together as a company.
+  if (!end && found(food, { camp: land.name, region: land.region, many, why: 'unpaid soldiers' }, luck.at('found'), tell)) food.bandits[land.region] -= many;
   tell({ what: 'a company leaves', land: land.name, who: one.id, many, dead, fights, wins, end });
 }
 
