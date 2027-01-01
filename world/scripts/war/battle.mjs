@@ -91,7 +91,7 @@ export function battle(attacker, defender, luck) {
       // Who can go on from here.
       left: { ...side, fighters: part(side.fighters, 1), leader: side === loser && fate !== 'gets away' ? null : side.leader, hope: Math.max(1, side.hope - (side === loser ? 2 : 0)) },
     })),
-    // The caravan is slow, so the winner takes most of it, with the food and the weapons.
+    // The army carts are slow, so the winner takes most of it, with the food and the weapons.
     takes: (loser.carts ?? 0) - saved, saved,
     leader: loser.leader && { name: loser.leader.name, fate },
   };

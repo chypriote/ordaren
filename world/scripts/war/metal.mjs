@@ -4,6 +4,7 @@ import { dares } from '../towns/state.mjs';
 import { less } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { fears, keepsWord } from './pacts.mjs';
+import { caution } from './supply.mjs';
 import { wantsMetal } from './target.mjs';
 
 const EAGER = 0.04;
@@ -21,7 +22,7 @@ export function forMetal(food, lands, who, luck) {
     if (!wants || !luck.happens(EAGER * wants * 0.5 ** ((way(who.name, land.name)?.km ?? Infinity) / HALVES))) continue;
     const aim = aimFor(lands, who, land, luck);
     if (!aim || aim.villages) continue;
-    const dared = Math.min(1, aim.wish) * dares(land) * fears(food, land.name) * keepsWord(food, who.name, land.name, who.ruler.loyalty) * less(friendship(food, who.name, land.name), FRIENDS);
+    const dared = Math.min(1, aim.wish) * dares(land) * fears(food, land.name) * keepsWord(food, who.name, land.name, who.ruler.loyalty) * caution(food, who.name, land.name) * less(friendship(food, who.name, land.name), FRIENDS);
     if (!luck.happens(dared)) continue;
     const attack = fightFor(food, lands, who, land, aim, luck);
     if (attack) return { ...attack, metal: true };
