@@ -141,7 +141,7 @@ function goes(food, realm, luck, tell, planned) {
     const onTheWay = near.through.filter((place) => aims.includes(place) && !homes.includes(place));
     const aim = rateAim({ town, km: near.far, ratio, hate: quarrel(food, lord, land?.holder ?? town), onTheWay });
     const bread = Boolean(!planned && land?.hungry && !land.holder && luck.happens(FOR_BREAD * less(near.far, FAR_FOR_BREAD) * more(home.store / home.full, FULL)));
-    return { ...aim, comes, bread, wish: (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler) };
+    return { ...aim, comes, bread, wish: (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler, home) };
   }).filter((aim) => aim?.wish);
   if (!list.length) return;
   const aim = luck.pick(list, ({ wish }) => wish ** 2);
