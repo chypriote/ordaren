@@ -122,7 +122,7 @@ const WEAK_SEAT = 0.4;
 // Rules: food 9, war 41.
 export function attacked(food, land, lands, luck, hungry = true) {
   const enemies = lands.filter((one) => one.ruler && one !== land && !one.hungry && !one.holder && one.name !== land.holder && food.year >= one.tired && one.ruler !== land.ruler && quarrel(food, one.name, land.name) > 0);
-  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * keepsWord(food, one.name, land.name, one.ruler.loyalty) * caution(food, one.name, land.name) * attracts(land, one.ruler) * 0.0055 * one.ruler.ambition * quarrel(food, one.name, land.name) * more(quarrel(food, one.name, land.name), HATES, 6)));
+  const who = enemies.find((one) => luck.happens((hungry ? 1 : WEAK_SEAT) * dares(land) * fears(food, land.name) * keepsWord(food, one.name, land.name, one.ruler.loyalty) * caution(food, one.name, land.name) * attracts(land, one.ruler, one) * 0.0055 * one.ruler.ambition * quarrel(food, one.name, land.name) * more(quarrel(food, one.name, land.name), HATES, 6)));
   if (!who) return null;
   const aim = aimFor(lands, who, land, luck);
   return aim ? fightFor(food, lands, who, land, aim, luck, { hungry }) : null;
