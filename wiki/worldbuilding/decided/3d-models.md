@@ -37,6 +37,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Houses](../../../world/models/buildings/houses.html)
 - [Houses in the new art style](../../../world/models/buildings/picture/index.html)
 - [Special buildings](../../../world/models/buildings/special.html)
+- [Common houses in the new art style](../../../world/models/buildings/picture/houses/index.html)
 - [Special buildings of Valmor in the new art style](../../../world/models/buildings/picture/valmor/index.html)
 - [Towns as miniatures](../../../world/models/buildings/towns.html)
 - [Valmor](../../../world/models/valmor/index.html)
