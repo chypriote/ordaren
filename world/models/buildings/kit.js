@@ -109,8 +109,11 @@ export const disc = (r, m, x, y, z, ry = 0) => put(new T.CircleGeometry(r, 20), 
 export const arch = (r, t, m, x, y, z) => put(new T.TorusGeometry(r, t, 6, 22, Math.PI), m, mv(x, y, z));
 
 // ---- doors, windows, people. ry = 0 looks to +z, ry = P looks to +x
-export const door = (x, z, ry = 0, y = 0, h = 2, w = 1.05, c = '#3b2a1c') => box(w, h, .14, C(c), x, y, z, ry);
-export const win = (x, y, z, ry = 0, w = .7, h = .7, c = '#2b221b', f = '#6b5138') => { box(w, h, .12, C(c), x, y - h / 2, z, ry); box(w + .24, .12, .24, C(f), x, y - h / 2 - .1, z, ry) };
+// where the doors and windows are, when a page sets holes.list, so that it can nail boards on them
+export const holes = { list: null };
+const hole = (x, y, z, ry, w, h) => holes.list?.push({ m: at.clone().multiply(mv(x, y, z, ry)), w, h });
+export const door = (x, z, ry = 0, y = 0, h = 2, w = 1.05, c = '#3b2a1c') => (hole(x, y + h / 2, z, ry, w, h), box(w, h, .14, C(c), x, y, z, ry));
+export const win = (x, y, z, ry = 0, w = .7, h = .7, c = '#2b221b', f = '#6b5138') => { hole(x, y, z, ry, w, h); box(w, h, .12, C(c), x, y - h / 2, z, ry); box(w + .24, .12, .24, C(f), x, y - h / 2 - .1, z, ry) };
 export function person(x, z, c = '#8a4b2c', y = 0, hat = '#c9b27a', h = 1.7) {
   cyl(h * .09, h * .17, h * .72, C(c), x, y, z, 10); ball(h * .085, C('#a9764f'), x, y + h * .82, z);
   if (hat) cyl(.02, h * .2, h * .11, C(hat), x, y + h * .86, z, 12);
