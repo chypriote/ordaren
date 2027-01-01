@@ -15,6 +15,8 @@ MAKE['leavesgreen'] = lambda: leaf_band('#465750', '#a9c0a8', '#86a38f', '#6d7f7
 MAKE['rim'] = lambda: stones('rim', ('#8f7568', '#7f675b', '#9d8475', '#87706a', '#a08b7c', '#756158'), 9, .29, (.34, .46, .6, .78), .66, 1.16, .35, .08, .03, .37, .3)
 MAKE['rimcut'] = lambda: stones('rimcut', ('#a88f80', '#9c8375', '#b39b8b', '#a38a7e'), 6, .46, (.7, .9, 1.15), .76, 1.12, .25, .04, worn=.35); MAKE['rimblock'] = lambda: rock('#a89284'); MAKE['sack'] = lambda: plain('#a58d62', .07)
 MAKE['leavesfield'] = lambda: leaf_band('#4f5a2c', '#a9bf6c', '#879f4c', '#7c8748', '#98a45c')
+MAKE['linen'] = lambda: even('#e6dcc2', .6, .018); MAKE['pool'] = lambda: plain('#5d7c80', .05, 1)
+MAKE['king'] = lambda: stones('king', ('#c9b89c', '#bbaa8f', '#d3c2a5', '#c2b297', '#ad9d84'), 4, .62, (.9, 1.2, 1.5, 1.9), .76, 1.1, .25, .05, worn=.4)     # the halls of the kingdom
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
 MAKE['clay'] = lambda: plain('#a97f54')
 MAKE['raw'] = lambda: stones('raw', ('#a98a64', '#a0815b', '#b3946d', '#a78760', '#997a55'), 10, .3, (.5, .62, .75), .84, 1.07, .3, .04)
@@ -337,12 +339,12 @@ def rim(x0, y0, x1, y1, h, mat='rim', **k): return body(x0, y0, x1, y1, h, mat, 
 def rushes(x0, y0, x1, y1, h, rise, ry=0, over=.45, eave=.4, crest='', mat='rim', walls='ab', roof=RUSH, **k):
     """the roof and the triangles of wall below it. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
     crest: the ends where the wall goes up above the straw, so that the wind cannot lift it"""
-    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); k = {**dict(th=.36, cell=1.4, lump=.1, hem=.08), **roof, **k}; e = {q: -.22 if q in crest else over for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); k = {**dict(th=.36, cell=1.4, lump=.1, hem=.08), **roof, **k}; ov = dict(zip('ab', over if isinstance(over, tuple) else (over, over))); e = {q: -.22 if q in crest else ov[q] for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
     for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; slope(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **k)
     ridge(P(a+.1*('a' in crest), 0, rise), P(b-.1*('b' in crest), 0, rise), 1, m, k['th'], k['mat'], k['color'], size=min(.56, d*.12), high=.22)
     for q, s in (('a', -1), ('b', 1)):
         if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, mat)
-        x = s*(w/2-.19) if q in crest else s*(w/2+over-.16)
+        x = s*(w/2-.19) if q in crest else s*(w/2+ov[q]-.16)
         for t in (-1, 1):
             if q in crest: up = M @ V((0, t*rise, d/2)).normalized(); stone_beam('rimblock', P(x, t*(d/2+.16), .2-.16*m), P(x, t*.02, rise+.2), .44, .6, up, .8, .03)
             elif q in walls: beam(P(x, t*(run-.14), rise-(run-.14)*m-.07), P(x, 0, rise-.07), .2, .24, 'wood', up=M @ V((0, t*rise, d/2)))
@@ -362,9 +364,9 @@ def hoist(P, x, z, l=1.5, drop=2.2, load='sack'):        # a beam in the gable t
 def wide_door(S, x, w=2.3, h=2.35, open_=False, z=0):     # the door of a store
     S.holes.append((x-w/2, z, w, h, 'dark')); P = S.P; st = (.16, .5, .84); boards(P, S.M, x-w/4, z+.04, w/2-.03, h-.06, -.1, 'wood', 4, strips=st); boards(P, S.M, x+w*.75+.1 if open_ else x+w/4, z+.06, w/2-.1 if open_ else w/2-.03, h-.1, .09 if open_ else -.1, 'wood', 4, strips=st)
     bar(P, x-w/2-.32, x+w/2+.32, z+h+.14, h=.28); [beam(P(x+a*(w/2+.09), z, .03), P(x+a*(w/2+.09), z+h, .03), .18, .18, 'woodlight') for a in (-1, 1)]
-def flight(P, M, x0, z, s=1, d=1.05, tread=.3):           # a stair of stone along a wall, up to the height z
+def flight(P, M, x0, z, s=1, d=1.05, tread=.3, mat='rimblock'):           # a stair of stone along a wall, up to the height z
     n = round(z/.22)
-    for i in range(n): h = z*(i+1)/n; w = tread if i < n-1 else 1.25; box('rimblock', P(x0+s*(tread*i+w/2), 0, d/2), (w+.01, d, h), M, tone(.84, 1, .01), ('bottom', 'back'))
+    for i in range(n): h = z*(i+1)/n; w = tread if i < n-1 else 1.25; box(mat, P(x0+s*(tread*i+w/2), 0, d/2), (w+.01, d, h), M, tone(.84, 1, .01), ('bottom', 'back'))
     return x0+s*(tread*(n-1)+.62)
 def gallery(S, x0, x1, z, d=1.1, top=None, gap=None):    # a floor of wood before the upper windows
     P = S.P; n = max(2, round((x1-x0)/1.5))
@@ -648,11 +650,182 @@ def earth_rich(v):                      # the mill family. Four wings close the 
         for s_ in (-1, 1):
             W_ = Wings([(s_*1.9+.9, -Y), (s_*X, -Y), (s_*X, Y), (s_*2.6, Y)], D, H, T, butt=(0, 1), roof=FIELD if s_ < 0 else RIVER); q, u_ = ('L', 'R') if s_ > 0 else ('R', 'L'); doors(W_, q+'1', 2.0, 6.4); wn(W_[q+'1'], 1.05, 4.2); wn(W_[q+'2'], 1.05, 1.2); slit(W_[u_+'1'], 4, 8.4, 12.8); slit(W_[u_+'0'], 2.6); slit(W_[u_+'2'], 2.6); W_.build()
         gy = -Y-D/2+.35; gate((-.72, gy), (2.52, gy), 2.85, leaf=2.35); P = at((-1, gy, 0), (1, 0, 0))[0]; beam(P(0, 3.0), P(3.8, 3.0), .5, .3, 'woodlight'); leafrow(P, 0, 3.8, 2.5, e=.31, h=.4, **lv); ground(-X+D/2, -Y+D/2, X-D/2, Y-D/2); ground(-1, -Y-D/2, 2.8, -Y+D/2); draw_well(-2.0, -.8, 1.05, .3); goods(1.9, 2.6, 'ss')
+# ---------- Varagne, the cities. The same earth, but wall to wall on the street, with the yard behind
+def town(x0, y0, x1, y1, h, z=0, **k): return body(x0, y0, x1, y1, h, **{**EARTH, **k}, z=z)
+def shut_up(S, skip=''): [(S[k].build(), foot(S[k])) for k in S if k not in skip]
+def straw_on(x0, y0, x1, y1, h, rise, ry=0, roof=FIELD, over=.12, eave=.45, **k): rushes(x0, y0, x1, y1, h, rise, ry, mat='earth', over=over, eave=eave, roof=roof, **k)
+def pole_ends(S, x0, x1, z, step=.95):  # the poles of the floor come out of the wall
+    n = max(1, round((x1-x0)/step)); [beam(S.P(x0+(x1-x0)*i/n, z, -.1), S.P(x0+(x1-x0)*i/n, z+rnd.uniform(-.03, .03), rnd.uniform(.16, .26)), .15, .15, 'bark') for i in range(n+1)]
+def cloth(P, x0, x1, z0, z1, e=0, sag=.12):     # a piece of linen. P: a place along x, height z, e out of it
+    n = max(2, round((x1-x0)/.8)); G = [[P(x0+(x1-x0)*i/n, z1+(z0-z1)*j/2-(0 if j else sag*math.sin(PI*i/n)), e+rnd.uniform(-.06, .06)*j) for i in range(n+1)] for j in range(3)]
+    o = (G[0][-1]-G[0][0]).cross(G[0][0]-G[2][0]).normalized()*.04
+    for a, b in zip(G, G[1:]):
+        for i in range(n): q = (b[i], b[i+1], a[i+1], a[i]); t = tone(.84, 1, .01); face('linen', [c+o for c in q], t); face('linen', [c-o for c in q[::-1]], t)
+def line_of(a, b, pieces, h=2.1, posts=(1, 1)): # linen on a rope between two posts
+    a, b, u, M, l = line(a, b); P = at(a, u)[0]; [beam(P(x, 0), P(x, h+.1), .12, .12, 'bark') for x, q in ((0, posts[0]), (l, posts[1])) if q]; beam(P(0, h), P(l, h), .04, .04, 'rope', ends=False); [cloth(P, x0*l, x1*l, d, h-.01, 0, .05) for x0, x1, d in pieces]
+def frame_of(a, b, h=1.5):              # a long frame that stretches the wet cloth
+    a, b, u, M, l = line(a, b); P = at(a, u)[0]; n = max(1, round(l/1.7)); [(beam(P(l*i/n, 0), P(l*i/n, h+.12), .12, .12, 'bark'), beam(P(l*i/n, 0, .55), P(l*i/n, h*.7, .03), .09, .09, 'bark')) for i in range(n+1)]; [beam(P(-.1, z), P(l+.1, z), .09, .1, 'woodlight') for z in (.38, h)]; cloth(P, .08, l-.08, .42, h-.05, .0, .0)
+def city_narrow(v):                     # one room behind the other, because the poles are only 4 m long. A door at each end
+    o = dict(WOOD, step=None); w = WOOD; X, Y = 2.1, 5
+    if v == 0:
+        S = town(-X, -Y, X, Y, 2.9); F, B = S['F'], S['B']; F.door(1.35, 1.05, 2.05, **o); F.window(3.05, 1.2, .6, .7, shut='lr', **w); B.door(2.7, 1.0, 2.0, **o); B.window(1.2, 1.2, .55, .65, shut='c', **w); shut_up(S); straw_on(-X, -Y, X, Y, 2.9, 1.95, 1, over=.5, eave=.14); hatch(F.P, F.M, X, 3.3, .8, .85, 'wood')
+    if v == 1:                          # the room on the street has a second floor
+        S = town(-X, -Y, X, -.6, 5.0); T = town(-X, -.6, X, Y, 2.6); F, B = S['F'], T['B']; F.door(2.95, 1.05, 2.05, **o); F.window(1.2, 1.2, .6, .7, shut='c', **w); [F.window(x, 3.5, .65, .8, shut=q, **w) for x, q in ((1.15, 'l'), (2.95, 'lr'))]; pole_ends(F, .35, 3.85, 2.75, .8); B.door(1.4, 1.0, 1.95, **o); shut_up(S); shut_up(T, 'F'); straw_on(-X, -Y, X, -.6, 5.0, 1.85, 1, over=(.5, .25), eave=.14); straw_on(-X, -.6, X, Y, 2.6, 1.75, 1, RIVER, over=(-.05, .5), eave=.14, walls='b')
+    if v == 2:                          # the roof of the front room turns its long side to the street
+        r = 1.95; m = r/2.2; S = town(-X, -Y, X, -.6, 3.0); T = town(-X, -.6, X, Y, 3.0); F, B = S['F'], T['B']; F.door(X, 1.1, 2.05, **o); [F.window(x, 1.25, .5, .65, shut=q, **w) for x, q in ((.75, 'r'), (3.45, 'l'))]; B.door(1.3, 1.0, 2.0, **o); B.window(3.0, 1.2, .6, .7, shut='lr', **w); shut_up(S, 'B'); shut_up(T, 'F'); straw_on(-X, -Y, X, -.6, 3.0, r, roof=RIVER); wing_roof(-.6, Y, 0, 2*X, 3.0, m, (-2.8, 2.2), 1, .5, .14, th=.36, turn=True, high=.22, cell=1.4, lump=.1, hem=.08, **RIVER); gable_wall((X, Y, 3.0), (-1, 0, 0), 2*X, m*X, 'earth'); q = F.P; box('woodlight', q(3.4, .42, .35), (1.1, .36, .08)); [box('earth', q(a, 0, .35), (.2, .32, .42)) for a in (3.0, 3.8)]
+    if v == 3:                          # a small trade: the window on the street is a counter. The family paid for half of a new roof
+        S = town(-X, -Y, X, Y, 2.85); F, B = S['F'], S['B']; F.door(.95, 1.0, 2.0, **o); F.window(2.75, 1.0, 1.6, 1.05, **w); B.door(X, 1.0, 2.0, **o); shut_up(S); straw_on(-X, -Y, X, .3, 2.85, 1.9, 1, over=(.45, 0), eave=.14, walls='a'); straw_on(-X, .3, X, Y, 2.85, 1.9, 1, RIVER, over=(0, .5), eave=.14, walls='b'); P = F.P; box('woodlight', P(2.75, .92, .3), (1.8, .62, .09), F.M); [beam(P(a, .5, .04), P(a, .92, .5), .1, .1) for a in (2.1, 3.4)]; [beam(P(a, 1.3, .02), P(a, 1.98, 1.0), .09, .09) for a in (1.95, 3.55)]
+        a, b, c, d = P(1.85, 2.05, 1.15), P(3.7, 2.05, 1.15), P(3.7, 2.55, 0), P(1.85, 2.55, 0); slope(a, b, c, d, .2, cell=1, lump=.03, hem=.05, **FIELD); sack(P(3.7, 0, .5).x, P(0, 0, .5).y); cask(P(3.0, 0, .55).x, P(0, 0, .55).y)
+def city_normal(v):                     # the house of the villages, turned around: one wing stands on the street, and a gate goes through it to the yard
+    o = dict(WOOD, step=None); w = WOOD; X, y0, y1, yb, F, H = 4.25, -6.5, -2.1, 6.5, 2.75, 5.45
+    if v == 0:
+        S = town(-X, y0, X, y1, H); f, b = S['F'], S['B']; through(S, 'F', 'B', 6.3, 2.2, 2.3, 2.25); f.door(1.5, 1.1, 2.05, **o); f.window(3.5, 1.2, .6, .7, shut='c', **w); [f.window(x, F+.9, .7, .85, shut=q, **w) for x, q in ((1.5, 'lr'), (4.2, 'l'), (6.9, 'lr'))]; b.window(2.2, F+.9, .7, .85, shut='lr', **w); pole_ends(f, .5, 8.0, F-.02); shut_up(S); straw_on(-X, y0, X, y1, H, 1.95)
+        W_ = Wings([(-X+2.1, y1), (-X+2.1, yb)], 4.2, 2.5, 1.75, butt=(1, 0), eave=(.5, .14)); W_['R0'].door(1.6, 1.1, 2.0, **o); W_['R0'].window(3.7, 1.05, .75, .8, shut='lr', **w); W_['R0'].door(6.2, 1.1, 2.0, **o); W_['Z'].window(2.1, 1.1, .65, .7, shut='c', **w); ground(-.05, y1, X, yb); W_.build(); cwall((X-.2, y1), (X-.2, yb-.2), (-.05, yb-.2), h=1.9); draw_well(2.5, 2.2, .9, .3)
+    if v == 1:                          # two gables on the street: each roof needs only short poles. The gate is below the smaller one
+        S = town(-X, y0, .1, -1.4, H+.1); T = town(.1, y0+.3, X, y1, H-.45); f, g = S['F'], T['F']; through(T, 'F', 'B', 2.1, 2.05, 2.4, 2.3); f.door(3.1, 1.1, 2.05, **o); f.window(1.2, 1.2, .65, .7, shut='lr', **w); [f.window(x, F+.9, .65, .85, shut=q, **w) for x, q in ((1.3, 'lr'), (3.1, 'r'))]; g.window(2.1, F+.75, .7, .8, shut='lr', **w); T['B'].window(2.05, F+.75, .7, .8, shut='l', **w); pole_ends(f, .4, 4.0, F, .9); shut_up(S); shut_up(T, 'L'); straw_on(-X, y0, .1, -1.4, H+.1, 1.95, 1, over=(.45, .3), eave=.14); straw_on(.1, y0+.3, X, y1, H-.45, 1.9, 1, RIVER, over=(.4, .4), eave=.1); hatch(f.P, f.M, 2.17, H+.5, .75, .85, 'wood')
+        W_ = Wings([(-X+2.1, -1.4), (-X+2.1, yb)], 4.2, 2.5, 1.75, butt=(1, 0), eave=(.5, .14)); W_['R0'].door(2.0, 1.1, 2.0, **o); W_['R0'].window(4.3, 1.05, .75, .8, shut='l', **w); W_['R0'].door(6.3, 1.0, 2.0, **o); ground(-.05, y1, X, yb); W_.build(); cwall((X-.2, y1), (X-.2, yb-.2), (2.3, yb-.2), h=1.9); gate((2.1, yb-.2), (.25, yb-.2), 1.9); shed((X-.4, 5.6), (X-.4, 1.0), 1.9, 2.3, 1.85); oven(1.0, -.6, .7, PI/2)
+    if v == 2:                          # a corner of two streets: both wings have two floors, and a floor of wood goes along the yard
+        W_ = Wings([(-X, -4.3), (X-2.15, -4.3), (X-2.15, yb-.6)], 4.3, H, 1.9, eave=(.45, .5), over=.3, roof=RIVER); through(W_, 'R0', 'L0', 2.3, 1.9, 2.3, 2.25); a, b, c, d = W_['R0'], W_['R1'], W_['L1'], W_['L0']; a.door(6.6, 1.1, 2.05, **o); a.window(4.7, 1.2, .6, .7, shut='c', **w); [a.window(x, F+.9, .7, .85, shut=q, **w) for x, q in ((1.6, 'l'), (4.2, 'lr'), (6.8, 'r'))]; [b.window(x, F+.9, .7, .85, shut=q, **w) for x, q in ((2.2, 'lr'), (5.4, 'l'), (9.2, 'lr'))]; b.window(3.4, 1.2, .6, .7, shut='lr', **w); wide_door(b, 7.6, 2.0, 2.2)
+        l = c.w; [c.door(x, 1.0, 1.95, z=z, **o) for x, z in ((2.0, 0), (5.8, 0), (1.6, F), (5.2, F))]; c.window(4.0, 1.1, .7, .75, shut='l', **w); c.window(3.4, F+.9, .65, .8, shut='lr', **w); d.window(2.0, F+.9, .7, .85, shut='lr', **w); pole_ends(a, .4, 8.1, F-.02); W_['Z'].window(2.1, F+.9, .7, .8, shut='c', **w); ground(-X, y1, -.05, yb-.7); W_.build(); gallery(c, .3, l-.2, F, 1.05); P = c.P
+        q = c.P(0, 0, 0); [beam(P(.2+a_, .1, 2.9), P(.2+a_, F, 1.05), .1, .18, 'woodlight') for a_ in (0, .8)]; [beam(P(.2, .1+(F-.1)*i/9, 2.9-1.85*i/9), P(1.0, .1+(F-.1)*i/9, 2.9-1.85*i/9), .22, .06, 'woodlight') for i in range(1, 9)]; cwall((-X+.2, -2.1), (-X+.2, yb-.8), (-.05, yb-.8), h=1.9); draw_well(-2.8, .2, .85, .8)
+    if v == 3:                          # the family builds in steps: only one half has its second floor
+        S = town(-X, y0, .3, y1, H); T = town(.3, y0, X, y1, 2.95); f, g = S['F'], T['F']; through(T, 'F', 'B', 2.0, 1.95, 2.4, 2.35); f.door(3.3, 1.1, 2.05, **o); f.window(1.4, 1.2, .65, .7, shut='lr', **w); [f.window(x, F+.9, .7, .85, shut=q, **w) for x, q in ((1.2, 'l'), (3.3, 'lr'))]; S['B'].window(1.1, F+.9, .6, .8, shut='c', **w); pole_ends(f, .4, 4.2, F, .95); shut_up(S); shut_up(T, 'L'); straw_on(-X, y0, .3, y1, H, 1.95, over=(.12, .4)); straw_on(.3, y0, X, y1, 2.95, 1.95, roof=RIVER, over=(-.05, .12), walls='b')
+        W_ = Wings([(-X+2.1, y1), (-X+2.1, 4.4)], 4.2, 2.5, 1.75, butt=(1, 0), eave=(.5, .14), roof=RIVER); W_['R0'].door(1.9, 1.1, 2.0, **o); W_['R0'].window(4.4, 1.05, .75, .8, shut='lr', **w); W_['Z'].door(2.1, 1.0, 1.95, **o); ground(-.05, y1, X, yb); ground(-X, 4.4, -.05, yb); W_.build(); cwall((X-.2, y1), (X-.2, yb-.2), (-X+.2, yb-.2), (-X+.2, 4.4), h=1.9); garden(2.3, 3.6, 2.6, 4.0, 4); poles(2.1, -.9, 3.0, 6, .1)
+def city_weavers(v):                    # the looms stand on the upper floor, in the light. The middle wing makes two yards: one to dry the cloth, and one for the family
+    o = dict(WOOD, step=None); w = WOOD; X, y0, y1, yb, F, H, r = 7.0, -6.5, -2.1, 6.9, 2.8, 5.6, 1.95; m = r/2.2; loom = lambda s_, *xs, sh='': [s_.window(x, F+.75, .85, 1.35, shut=sh, **w) for x in xs]
+    S = town(-X, y0, X, y1, H); f, b = S['F'], S['B']; B_ = lambda x: X-x; ya = yb-.2
+    def yards(xa, xb, left=None, right=None):
+        for a, c, g in ((-X+.2, xa, left), (xb, X-.2, right)):
+            if g is None: cwall((a, ya), (c, ya), h=1.9)
+            else: cwall((a, ya), (g-1.2, ya), h=1.9); gate((g+1.0, ya), (g-1.0, ya), 1.9); cwall((g+1.2, ya), (c, ya), h=1.9)
+        cwall((-X+.2, y1), (-X+.2, ya), h=1.9); cwall((X-.2, ya), (X-.2, y1), h=1.9); ground(-X, y1, xa, yb); ground(xb, y1, X, yb)
+    def low(xs, l=yb, roof=FIELD):
+        W_ = Wings([(xs, y1), (xs, l)], 4.2, 2.55, 1.75, butt=(1, 0), eave=(.5, .5), roof=roof); [W_[k].door(a, 1.1, 2.0, **o) for k, a in (('R0', 2.0), ('L0', l-y1-4.6))]; [W_[k].window(a, 1.05, .75, .8, shut=q, **w) for k, a, q in (('R0', 4.6, 'lr'), ('R0', 7.2, 'l'), ('L0', 2.0, 'lr'), ('L0', l-y1-2.2, 'r'))]; W_['Z'].window(2.1, 1.1, .7, .75, shut='lr', **w); W_.build()
+    if v == 0:
+        through(S, 'F', 'B', 2.4, 2*X-2.4, 2.3, 2.3); f.door(8.0, 1.1, 2.05, **o); [f.window(x, 1.2, .7, .75, shut=q, **w) for x, q in ((5.4, 'lr'), (10.6, 'r'), (12.6, 'lr'))]; loom(f, *(1.3+1.9*i for i in range(7))); loom(b, 1.8, 3.8, 10.4, 12.4); pole_ends(f, .5, 13.5, F); shut_up(S); straw_on(-X, y0, X, y1, H, r); low(0); yards(-2.1, 2.1, None, 4.6)
+        line_of((-6.3, .2), (-2.9, .2), ((.06, .46, .5), (.52, .95, .7))); line_of((-6.3, 2.2), (-2.9, 2.2), ((.05, .6, .45), (.66, .92, .9))); line_of((-6.3, 4.3), (-2.9, 4.3), ((.1, .5, .6), (.56, .96, .45))); draw_well(4.6, .8, .9, .4)
+    if v == 1:                          # the cloth dries on an open floor below the roof, so that rain cannot reach it
+        through(S, 'F', 'B', 11.4, 2*X-11.4, 2.3, 2.3); f.door(5.2, 1.1, 2.05, **o); [f.window(x, 1.2, .7, .75, shut=q, **w) for x, q in ((1.5, 'lr'), (3.3, 'c'), (7.6, 'lr'))]; loom(f, *(1.2+1.66*i for i in range(8))); loom(b, 1.8, 3.6, 10.6, 12.4); pole_ends(f, .5, 13.5, F); shut_up(S); straw_on(-X, y0, X, y1, H, r)
+        xa, xb = -2.1, 2.1; T = town(xa, y1, xb, yb, F); T['R'].door(2.0, 1.1, 2.0, **o); T['R'].window(4.6, 1.05, .75, .8, shut='lr', **w); T['R'].window(7.0, 1.05, .75, .8, shut='l', **w); T['L'].door(5.4, 1.1, 2.0, **o); T['L'].window(2.4, 1.05, .75, .8, shut='lr', **w); T['B'].window(2.1, 1.1, .7, .75, shut='c', **w); shut_up(T, 'F'); yards(xa, xb, None, None); wing_roof(y1, yb, 0, 4.2, H, m, ((y0+y1)/2, 2.2), 1, .5, .45, th=.36, turn=True, high=.22, cell=1.4, lump=.1, hem=.08, **FIELD)
+        box('woodlight', (0, (y1+yb)/2, F-.02), (4.5, yb-y1+.2, .14)); ys = np.linspace(y1+.3, yb-.15, 5)
+        for x in (xa+.1, xb-.1): [beam((x, y, F), (x, y, H), .17, .17) for y in ys]; beam((x, y1, H-.02), (x, yb+.1, H-.02), .18, .2, 'woodlight'); [beam((x, y1, F+h), (x, yb, F+h), .08, .1, 'woodlight') for h in (.5, .95)]
+        for h in (.5, .95, 2.78): beam((xa, yb-.15, F+h), (xb, yb-.15, F+h), .1, .12, 'woodlight')
+        beam((0, yb-.15, H), (0, yb-.15, H+m*2.1-.1), .15, .15)
+        for i, (x, L) in enumerate(((-1.35, ((.05, .3, .6), (.36, .62, .8), (.68, .95, .55))), (1.35, ((.04, .36, .7), (.42, .7, .55), (.76, .96, .8))), (0, ((.6, .95, .6),)))): P = at((x, y1+.3, F), (0, 1, 0))[0]; l = yb-y1-.6; beam(P(0, 2.5), P(l, 2.5), .04, .04, 'rope', ends=False); [cloth(P, a*l, c*l, d, 2.49, 0, .04) for a, c, d in L]
+        draw_well(4.8, 2.4, .9, .2); shed((-X+.45, .2), (-X+.45, 5.4), 2.0, 2.3, 1.85); oven(-3.3, 4.9, .7, PI)
+    if v == 2:                          # three gables on the street. The cloth hangs above the door to show what the house sells
+        through(S, 'F', 'B', 2.3, 2*X-2.3, 2.3, 2.3); f.door(7.0, 1.2, 2.1, **o); [f.window(x, 1.2, .7, .75, shut=q, **w) for x, q in ((5.2, 'l'), (8.8, 'r'), (11.7, 'lr'))]; loom(f, 1.35, 3.3, 6.0, 8.0, 10.7, 12.65); loom(b, 1.6, 3.4, 10.6, 12.6); pole_ends(f, .5, 13.5, F); shut_up(S); d = 2*X/3
+        for i in range(3): a = -X+d*i; straw_on(a, y0, a+d, y1, H, 2.05, 1, (FIELD, FIELD, RIVER)[i], over=(.45, .3), eave=.06)
+        for i, k in ((1, .8), (2, .85)): hatch(f.P, f.M, d*(i+.5), H+.5, .8, k, 'wood')
+        P = f.P; [beam(P(x, F+2.45, -.1), P(x, F+2.45, 1.5), .11, .11, 'woodlight') for x in (4.85, 9.25)]; Q = lambda s_: (lambda x, z, e=0: P(s_+e, z, x)); [cloth(Q(x), .35, 1.4, F+.25, F+2.42, 0, 0) for x in (4.85, 9.25)]
+        low(1.4, 6.0); yards(-.7, 3.5, -3.9, None); cwall((-.7, ya), (3.5, ya), h=1.9); ground(-.7, 6.0, 3.5, yb); [frame_of((-6.0, y), (-1.6, y)) for y in (.4, 2.6)]; draw_well(5.3, 4.6, .8)
+    if v == 3:                          # the gate is in the middle, so the wing stands to one side. Cloth hangs from a floor of wood along the large yard
+        xs = 3.3; through(S, 'F', 'B', 5.6, 2*X-5.6, 2.4, 2.35); f.door(10.0, 1.1, 2.05, **o); f.door(2.0, 1.0, 2.0, **o); [f.window(x, 1.2, .7, .75, shut=q, **w) for x, q in ((3.6, 'r'), (8.3, 'lr'), (12.3, 'lr'))]; loom(f, 1.1, 2.1, 5.1, 6.1, 9.1, 10.1, 12.6); pole_ends(f, .5, 13.5, F); [b.door(x, 1.0, 1.95, z=F, **o) for x in (7.0, 12.0)]; loom(b, 9.0, 10.3); shut_up(S); straw_on(-X, y0, .4, y1, H, r, over=(.12, 0), walls='a'); straw_on(.4, y0, X, y1, H, r, roof=RIVER, over=(0, .12), walls='b'); gallery(b, 6.0, 13.8, F, 1.15)
+        Q = b.P; [cloth(Q, x, x+1.25, F-.35, F+.97, 1.2, 0) for x in (7.6, 9.3, 11.9)]; low(xs, 6.4, RIVER); yards(xs-2.1, xs+2.1, -4.4, None); cwall((xs-2.1, ya), (xs+2.1, ya), h=1.9); ground(xs-2.1, 6.4, xs+2.1, yb); line_of((-6.2, 2.6), (-.2, 2.6), ((.05, .3, .5), (.36, .58, .7), (.64, .93, .45))); line_of((-6.2, 4.6), (-.2, 4.6), ((.12, .42, .6), (.5, .74, .5))); weeds((6.2, 1.2), (6.3, 4.0)); [beam(Q(6.2+a_, .1, 3.3), Q(6.2+a_, F, 1.15), .1, .18, 'woodlight') for a_ in (0, .8)]; [beam(Q(6.2, .1+(F-.1)*i/9, 3.3-2.15*i/9), Q(7.0, .1+(F-.1)*i/9, 3.3-2.15*i/9), .22, .06, 'woodlight') for i in range(1, 9)]
+def old(a, b, tops, wins=(), t=1.0, mat='king', proud=5):
+    """a wall of a hall of the kingdom, without its roof. tops: (x, height) of the broken edge
+    wins: (x, width, sill, spring, height of the point, what fills it). Where the wall is too low for a window, the window is open at the top"""
+    a, b, u, M, l = line(a, b); P, _, n_ = at(a, u); top = lambda x: np.interp(x, *zip(*tops)); L = []; C = .62; cuts = sorted({0, l, *(q for x, w, *_ in wins for q in (x-w/2, x+w/2))})
+    for p, q in zip(cuts, cuts[1:]):
+        k = [v for v in wins if abs(v[0]-(p+q)/2) < .01 and abs(v[1]-(q-p)) < .01]
+        if not k:
+            m = max(1, round((q-p)/.95)); e = [p+(q-p)*(i+(rnd.uniform(-.2, .2) if 0 < i < m else 0))/m for i in range(m+1)]
+            for c, d in zip(e, e[1:]): h = max(C, round(top((c+d)/2)/C+rnd.uniform(-.5, .5))*C); L.append((c, d, [(0, 0, h+rnd.uniform(-.16, .1), h+rnd.uniform(-.16, .1))]))
+            continue
+        x, w, sill, sp, ap, fill = k[0]; h = round(top(x)/C)*C
+        if h < ap+.45:                  # open at the top
+            for c, d in ((p, x), (x, q)): g = sill+rnd.uniform(-.1, .25)*(sill > 0); sill and L.append((c, d, [(0, 0, g, sill+rnd.uniform(-.1, .2))]))
+            fill and L and [face(fill, [P(p, 0, s*.12), P(q, 0, s*.12), P(q, sill+1.1, s*.12), P(p, sill+1.5, s*.12)][::s], tone(.86, 1)) for s in (1, -1)]
+            continue
+        arc = [(x-w/2, sp), (x-w*.43, sp+(ap-sp)*.42), (x-w*.26, sp+(ap-sp)*.76), (x, ap)]; arc += [(2*x-g, z) for g, z in arc[-2::-1]]
+        for (c, z), (d, y) in zip(arc, arc[1:]): L.append((c, d, ([(0, 0, sill, sill)] if sill else [])+[(z, y, h+rnd.uniform(-.1, .1), h+rnd.uniform(-.1, .1))]))
+        for s in (1, -1): voussoirs(at(a+n_*s*t/2 if s > 0 else b+n_*s*t/2, u*s)[0], [(g if s > 0 else l-g, z) for g, z in (arc if s > 0 else arc[::-1])], 'cutwarm', 8, .36, .07)
+        if fill:
+            o_ = [(x-w/2, sill), (x+w/2, sill), *arc[::-1]]; [face(fill, [P(g, z, s*.12) for g, z in o_[::s]], tone(.86, 1)) for s in (1, -1)]
+        elif sill: beam(P(x, sill), P(x, ap-.1), .16, .2, 'cutwarm')
+        if sill: box('cutwarm', P(x, sill-.18), (w+.3, t+.2, .2), M)
+    off = rnd.uniform(0, 15); kw = dict(o=(a.x, a.y, 0), along=u, u0=off); hit = lambda x, z: any(c < x < d and any(g < z < h for g, _, h, _ in S) for c, d, S in L)
+    for c, d, S in L:
+        for g, g_, h, h_ in S:
+            for s in (1, -1): q = [P(c, g, s*t/2), P(d, g_, s*t/2), P(d, h_, s*t/2), P(c, h, s*t/2)]; face(mat, q[::s], tone(.88, 1, .012), **{**kw, 'along': u*s})
+            face('cutwarm', [P(c, h, t/2), P(d, h_, t/2), P(d, h_, -t/2), P(c, h, -t/2)], tone(.84, 1)); g+g_ > .1 and face('cutwarm', [P(c, g, -t/2), P(d, g_, -t/2), P(d, g_, t/2), P(c, g, t/2)], tone(.6, .7))
+    for x in sorted({round(q, 4) for c, d, _ in L for q in (c, d)}):
+        A = [(g_, h_) for c, d, S in L if abs(d-x) < 1e-3 for _, g_, _, h_ in S]; B = [(g, h) for c, d, S in L if abs(c-x) < 1e-3 for g, _, h, _ in S]; zs = sorted({z for q in A+B for z in q}); inn = lambda K, z: any(g < z < h for g, h in K)
+        for g, h in zip(zs, zs[1:]):
+            i, j = inn(A, (g+h)/2), inn(B, (g+h)/2)
+            if i != j: q = [P(x, g, t/2), P(x, g, -t/2), P(x, h, -t/2), P(x, h, t/2)]; face(mat, q if i else q[::-1], tone(.72, .9, .01), (a.x, a.y, 0), n_, off)
+    for s in (1, -1):                   # some stones stand out, at the place where they are painted
+        K = []
+        for p, q, r in ROWS[mat][2]:
+            for z in (r*C+k*ROWS[mat][1]*C for k in range(4)):
+                X0 = (p-off) % 20 if s > 0 else (off-q) % 20; X1 = X0+q-p
+                if X0 > .05 and X1 < l-.05 and all(hit(X0+(X1-X0)*e, z_) for e in (.02, .5, .98) for z_ in (z+.05, z+C-.05)): K.append((X0, X1, z))
+        for x0, x1, z in rnd.sample(K, min(proud, len(K))): box('cutwarm', P((x0+x1)/2, z+.01, s*t/2), (x1-x0-.02, .16, C-.02), M, tone(.86, 1))
+def pillar(x, y, h, r=.5, whole=False): # a pillar of the hall
+    box('cutwarm', (x, y, 0), (r*2.7, r*2.7, .34)); n = max(1, round(h/.95)); loft('cutwarm', [ring(x, y, r*rnd.uniform(.97, 1.03), .34+h*i/n, 8) for i in range(n+1)], tri=False, t=(.82, 1), top=whole)
+    if whole: loft('cutwarm', [ring(x, y, r, h+.34, 8), ring(x, y, r*1.5, h+.8, 8)], tri=False); box('cutwarm', (x, y, h+.8), (r*3, r*3, .24))
+    else: loft('cutwarm', [ring(x, y, r, h+.34, 8), [p+V((0, 0, rnd.uniform(-.1, .6))) for p in ring(x, y, r*.96, h+.5, 8)], ring(x, y, r*.3, h+.45, 8)], t=(.8, 1))
+def drum(x, y, r=.5, l=.9, ry=0):       # a piece of a pillar on the ground
+    M = Matrix.Rotation(ry, 3, 'Z'); A, B = [[V((x, y, r*.95))+M @ V((s*l/2+rnd.uniform(-.06, .06), r*math.cos(i/8*math.tau), r*math.sin(i/8*math.tau))) for i in range(8)] for s in (-1, 1)]; [face('cutwarm', (A[i], A[(i+1) % 8], B[(i+1) % 8], B[i]), tone(.8, 1)) for i in range(8)]; face('cutwarm', A[::-1], tone(.8, .9)); face('cutwarm', B, tone(.8, .9))
+def stones_on(x, y, n=5, r=1.0): [box('cutwarm', (x+rnd.uniform(-r, r), y+rnd.uniform(-r, r), -.05), (rnd.uniform(.4, .8), rnd.uniform(.35, .6), rnd.uniform(.25, .5)), Matrix.Rotation(rnd.uniform(0, PI), 3, 'Z') @ Matrix.Rotation(rnd.uniform(-.25, .25), 3, 'X')) for _ in range(n)]
+def statue(x, y, h=2.2):                # what is left of a statue: a base, and the lower part of a cloak
+    box('cutwarm', (x, y, 0), (1.9, 1.9, .3)); box('cutwarm', (x, y, .3), (1.55, 1.55, .8)); box('cutwarm', (x, y, 1.1), (1.75, 1.75, .18)); n = 10
+    def fold(r, z, k=.13): return [V((x+r*(1+k*(-1)**i)*math.cos((i+.5)/n*math.tau), y+r*(1+k*(-1)**i)*.8*math.sin((i+.5)/n*math.tau), z)) for i in range(n)]
+    loft('cutwarm', [fold(.74, 1.28), fold(.62, 1.28+h*.45), fold(.52, 1.28+h*.8, .1), [p+V((0, 0, rnd.uniform(-.25, .5))) for p in fold(.5, 1.28+h, .05)], fold(.12, 1.28+h*.95, 0)], [0, .02, .02, .04, 0], t=(.78, 1))
+def city_hall(v):                       # a hall of the kingdom lost its roof. Families put their own walls and straw between the old ones
+    o = dict(WOOD, step=None); w = WOOD; X = 6.5; E = 6.0; win = lambda x, f=None, s=2.3, h=6.6, wd=1.7: (x, wd, s, h-1.5, h, f); G = (2.9, 0, 3.3, 5.0, None)
+    if v == 0:                          # the great door is the gate. The house stands in two wings along the walls
+        old((-X, -E), (X, -E), ((0, 8.8), (3, 7.2), (6, 8.4), (9.4, 7.6), (11, 5), (13, 4)), ((8.3, *G), win(3.4, h=6.0)), proud=7); old((-E, X), (-E, -5.5), ((0, 5.6), (3, 6.6), (6, 8.4), (12, 8.8)), (win(2.7), win(6.2, 'earth'), win(9.4, 'earth'))); old((X, E), (-5.5, E), ((0, 3.2), (3, 5.0), (7, 6.8), (12, 5.6)), (win(2.6), win(6.6), win(10)), proud=4); old((E, -5.5), (E, 5.5), ((0, 4), (3, 2.2), (6, 1.2), (8, 2.4), (11, 3.2)), (win(3),), proud=3)
+        W_ = Wings([(-3.4, -5.4), (-3.4, 3.4), (5.4, 3.4)], 4.2, 2.7, 1.8, eave=(.5, .1), over=.05); W_['R0'].door(3.0, 1.1, 2.05, **o); W_['R0'].window(1.2, 1.1, .7, .8, shut='lr', **w); W_['R1'].door(1.7, 1.1, 2.05, **o); W_['R1'].window(4.0, 1.1, .75, .8, shut='lr', **w); W_['R1'].door(5.6, 1.0, 2.0, **o); ground(-1.3, -5.5, 5.5, 1.3); W_.build(skip=()); pillar(4.3, -2.2, 1.3, .55); draw_well(.9, -.6, .8, .3); stones_on(7.3, 3.0, 5, .6)
+    if v == 1:                          # two families live left and right of the old pillars. The high back wall still has its round window
+        old((-X, -E), (X, -E), ((0, 3.4), (2, 5), (4, 7.4), (9, 7.0), (11, 4.4), (13, 2.2)), ((6.5, *G),), proud=5); old((X, E), (-X, E), ((0, 5.4), (3, 8.2), (6.5, 10.2), (10, 8.6), (13, 6.2)), (win(2.7, h=6.4, wd=1.5), win(6.5, h=8.6, wd=2.4, s=3.4), win(10.3, h=6.4, wd=1.5)), proud=7); old((-E, 5.5), (-E, -5.5), ((0, 6), (3, 4.4), (6, 2.6), (11, 3.2)), (win(2.8, 'earth'), win(8, 'earth')), proud=3); old((E, -5.5), (E, 5.5), ((0, 2.2), (4, 3.4), (8, 4.8), (11, 5.4)), (win(3, 'earth'), win(8.0, 'earth')), proud=3)
+        for s, rf, (p, q) in ((-1, FIELD, (-5.4, 5.3)), (1, RIVER, (-3.6, 5.3))):
+            W_ = Wings([(s*3.75, p), (s*3.75, q)], 3.5, 2.6, 1.6, eave=(.35, .1) if s < 0 else (.1, .35), over=.1, roof=rf); k = 'R0' if s < 0 else 'L0'; l = q-p; [W_[k].door(a*l, 1.05, 2.0, **o) for a in ((.2, .72) if s < 0 else (.3, .8))]; [W_[k].window(a*l, 1.1, .7, .75, shut='lr', **w) for a in ((.46,) if s < 0 else (.55,))]; W_.build()
+        ground(-2, -5.5, 2, 5.5); ground(2, -5.5, 5.5, -3.6); [pillar(x, y, h, .42, c) for x, y, h, c in ((-1.3, -2.6, 2.6, 0), (1.3, -2.6, 1.1, 0), (-1.3, 3.6, 1.6, 0), (1.3, 3.6, 4.4, 1))]; drum(4.4, -4.6, .45, 1.2, .4)
+    if v == 2:                          # only one corner is still high. A house with two floors leans into it, and its upper windows are those of the hall
+        old((-X, -E), (X, -E), ((0, 9.6), (4, 9.0), (6, 7), (7, 2.6), (9, 1.2), (13, .9)), (win(3.2, None, 3.6, 7.0),), proud=6); old((-E, 5.5), (-E, -5.5), ((0, 1.4), (3, 2.6), (5, 6.2), (8, 9.2), (11, 9.8)), (win(4.0, None, 3.6, 7.0), win(8.2, None, 3.6, 7.0)), proud=6); old((X, E), (1.6, E), ((0, 1.0), (4, 2.2)), proud=2); old((E, -5.5), (E, -2.2), ((0, 1.0), (3, 1.6)), proud=2); old((E, 2.6), (E, 5.5), ((0, 2.0), (3, 1.0)), proud=2)
+        W_ = Wings([(.6, -3.5), (-3.5, -3.5), (-3.5, 3.6)], 4.0, 5.3, 1.75, eave=(.4, .0), over=.25); c, d = W_['R1'], W_['R0']; [c.door(x, 1.05, 2.0, z=z, **o) for x, z in ((1.6, 0), (4.0, 2.75))]; c.window(3.8, 1.1, .75, .8, shut='lr', **w); c.window(1.8, 3.6, .7, .85, shut='lr', **w); d.door(1.1, 1.0, 2.0, **o); d.window(1.2, 3.6, .7, .85, shut='l', **w); W_['A'].window(2, 3.6, .7, .85, shut='lr', **w); W_['A'].window(2, 1.1, .7, .75, shut='c', **w); W_['Z'].window(2, 3.6, .7, .85, shut='lr', **w); ground(-5.5, -5.5, 5.5, 5.5); W_.build(); pole_ends(c, .4, 5.0, 2.72)
+        P = c.P; [beam(P(4.6+a_, .1, 2.9), P(4.6+a_, 2.75, 1.1), .1, .18, 'woodlight') for a_ in (-1.1, -.2)]; [beam(P(3.5, .1+2.65*i/9, 2.9-1.8*i/9), P(4.4, .1+2.65*i/9, 2.9-1.8*i/9), .22, .06, 'woodlight') for i in range(1, 9)]; gallery(c, 3.0, 5.0, 2.75, 1.1)
+        cwall((6.1, -2.1), (6.1, 2.5), h=1.5); cwall((-5.6, 5.8), (-3.0, 5.8), h=1.5); gate((-2.8, 5.8), (-.6, 5.8), 1.6); cwall((-.4, 5.8), (1.5, 5.8), h=1.5); statue(3.4, 2.6, 1.9); stones_on(3.0, -4.3, 5, 1.0); stones_on(-4.5, 7.4, 3, .5); garden(3.9, -2.0, 2.6, 2.2)
+    if v == 3:                          # the straw leans on the high side wall of the hall. The family sold or used many of the fallen stones
+        old((-X, -E), (X, -E), ((0, 3.0), (2.4, 4.4), (4, 6.8), (7.4, 7.4), (9, 8.2), (13, 9.0)), ((5.4, *G), win(10.2, h=6.4)), proud=6); old((E, -5.5), (E, 5.5), ((0, 9.0), (4, 8.8), (8, 7.8), (11, 8.6)), (win(2.2, None, 4.9, 7.6, 1.5), win(5.5, None, 4.9, 7.6, 1.5), win(8.8, None, 4.9, 7.6, 1.5)), proud=6); old((X, E), (-X, E), ((0, 8.4), (3, 5.4), (6, 2.6), (9, 1.4), (13, 2.2)), (win(4.0),), proud=4); old((-E, 5.5), (-E, -5.5), ((0, 2.2), (3, 1.0), (7, 1.4), (11, 2.8)), (), proud=3)
+        x0 = 1.5; A = Side((x0, 5.4, 0), (0, -1, 0), 10.9, 2.5, **EARTH); [A.door(q, 1.1, 2.0, **o) for q in (2.2, 7.4)]; [A.window(q, 1.1, .75, .75, shut=k, **w) for q, k in ((4.6, 'lr'), (9.4, 'r'))]; A.build(); foot(A)
+        m = (4.5-2.5)/4.0; [slope((x0-.5, a, 2.5-.5*m), (x0-.5, b, 2.5-.5*m), (5.55, b, 4.5), (5.55, a, 4.5), .36, cell=1.6, lump=.1, hem=.1, **rf) for (b, a), rf in (((-5.45, .2), FIELD), ((.2, 5.45), RIVER))]
+        S = town(-5.45, 2.0, -1.2, 5.4, 2.5); S['F'].door(1.3, 1.05, 2.0, **o); S['F'].window(3.0, 1.1, .7, .75, shut='lr', **w); shut_up(S); straw_on(-5.45, 2.0, -1.2, 5.4, 2.5, 1.6, over=(.05, .4), eave=.4)
+        ground(-5.5, -5.5, x0, 2.0); ground(-1.2, 2.0, x0, 5.5); pillar(-3.9, -3.0, 3.4, .5); pillar(-3.9, .4, .8, .5); drum(-1.6, -4.4, .5, 1.1, 1.2); draw_well(-.9, .2, .8, .6); drum(-7.3, 2.4, .5, 1.3, 1.3); stones_on(-7.2, -.4, 4, .5)
+def city_office(v):                     # the king gave this family an office. The lower floor is of cut stone and full of stores, for the closed day too
+    o = dict(WOOD, step=None); w = WOOD; X, y0, y1, yb, G, F, r = 8.0, -7.0, -2.4, 7.0, 2.95, 2.75, 2.05; n = (3, 2, 2, 2)[v]; H = G+(n-1)*F; lv = dict(mat='leavesfield', edge='wood'); D = 4.2; stone = dict(proud=4); m = r/((y1-y0)/2); ym = (y0+y1)/2
+    L = body(-X, y0, X, y1, G, 'king', **stone); U = town(-X, y0, X, y1, H-G, G, cells=2.4); f, b, uf, ub = L['F'], L['B'], U['F'], U['B']; ya = yb-.2; slit = lambda s_, *xs: [s_.window(x, 1.55, .45, .55, **w) for x in xs]; row = lambda S, zs, *ks: [leafrow(S[k].P, -.1, S[k].w+.1, z, e=.12, h=.46, **lv) for k in ks for z in zs]; up = lambda s_, i, *xs: [s_.window(x, F*i+.95, .8, .95, shut='lr' if s_ is uf and k % 2 == 0 else 'rl'[k % 2] if s_ is uf else 'r' if k % 2 else '', **w) for k, x in enumerate(xs)]
+    def sides_(high='', stop=yb, roofs=(FIELD, FIELD)):
+        for s, rf in zip((-1, 1), roofs):
+            h = F+G-.1 if (s < 0 and 'l' in high) or (s > 0 and 'r' in high) else 2.65; W_ = Wings([(s*(X-D/2), y1), (s*(X-D/2), stop)], D, h, 1.8, butt=(1, 0), eave=(.5, .14) if s < 0 else (.14, .5), roof=rf); k = 'R0' if s < 0 else 'L0'; l = stop-y1; [W_[k].door(a*l, 1.1, 2.05, **o) for a in ((.22, .74) if s < 0 else (.3, .82))]; W_[k].window(l*(.48 if s < 0 else .56), 1.1, .8, .85, shut='lr', **w); W_['Z'].window(D/2, 1.1, .7, .8, shut='c', **w)
+            if h > 3: [W_[k].window(a*l, G+.9, .8, .9, shut='lr', **w) for a in (.2, .5, .8)]; W_['Z'].window(D/2, G+.9, .8, .9, shut='lr', **w)
+            W_.build(cell=2.1)
+        ground(-X+D, y1, X-D, yb)
+    def back(g, a=-X+D, c=X-D): cwall((a, ya), (g-1.3, ya), h=2.1); gate((g+1.1, ya), (g-1.1, ya), 2.2); cwall((g+1.3, ya), (c, ya), h=2.1)
+    stand = lambda: [q.build() for q in L.values()] and shut_up_(U); shut_up_ = lambda S: [q.build() for q in S.values()]; cor = lambda *q: corners(G-.05, *q, mat='cutwarm')
+    if v == 0:                          # grain: three floors, and a beam lifts the sacks to the store below the roof
+        xd = -3.2; through(L, 'F', 'B', 8.0, 8.0, 2.6, 2.5); f.door(12.6, 1.15, 2.1, **o); slit(f, 2.0, 4.6, 10.4, 14.6); [up(uf, i, 2.1, 4.8, 8.0, 11.2, 13.9) for i in (0,)]; up(uf, 1, 2.1, 8.0, 11.2, 13.9); uf.door(X+xd, 1.1, 1.7, z=F+.6, **o); up(ub, 0, 5.4, 8, 10.6); up(ub, 1, 3, 8, 13); slit(b, 6.0, 10.0); stand(); row(U, (-.28, F-.28, 2*F-.55), 'F', 'B'); cor((-X, y0, 1, 1), (X, y0, -1, 1)); straw_on(-X, y0, X, y1, H, r, over=.3, eave=.5, cell=1.9)
+        wing_roof(0, y0-.02, -xd, 3.4, H, m, (ym, (y1-y0)/2), -1, .9, .2, th=.34, turn=True, high=.2, cell=1.3, lump=.07, hem=.06, **FIELD); gable_wall((xd-1.7, y0-.02, H), (1, 0, 0), 3.4, m*1.7, 'earth'); P = at((xd, y0, 0), (1, 0, 0))[0]; hatch(P, uf.M, 0, H+.35, .7, .62, 'wood'); hoist(P, 0, H+1.12, 1.7, 4.9); sides_(); back(0); draw_well(1.6, 1.2, 1.05, .3); goods(-3.0, 4.6, 'sss'); goods(-2.6, 3.8, 'ss')
+    if v == 1:                          # the scales: goods are weighed on the street, below the open arches
+        L['F'] = f = Side((2.6, y0, 0), (1, 0, 0), X-2.6, G, 'king', proud=4); arcade(-X, 2.6, y0, y0+.65, G, 3, 1.3, 1.55, 'king', 'cutwarm'); I = Side((-X, y0+2.5, 0), (1, 0, 0), 10.6, G, 'king', proud=6); wide_door(I, 3.2, 2.2, 2.3); I.door(7.4, 1.15, 2.1, **o); I.build(); face('king', [(2.6, y0+2.5, 0), (2.6, y0+.6, 0), (2.6, y0+.6, G), (2.6, y0+2.5, G)], (.7, .7, .7)); face('king', [(-X+.3, y0+.6, 0), (-X+.3, y0+2.5, 0), (-X+.3, y0+2.5, G), (-X+.3, y0+.6, G)], (.7, .7, .7)); face('wood', [(-X, y0+2.5, G-.02), (2.6, y0+2.5, G-.02), (2.6, y0+.6, G-.02), (-X, y0+.6, G-.02)], (.5, .5, .5), None, (1, 0, 0)); [beam((x, y0+.6, G-.12), (x, y0+2.5, G-.12), .18, .2) for x in np.linspace(-X+.8, 2.0, 7)]
+        f.door(2.6, 1.2, 2.1, **o); slit(f, .9, 4.4); up(uf, 0, 1.6, 3.7, 5.8, 8.1, 10.6, 13.6); up(ub, 0, 6, 8, 10); through_ = b.holes.append((6.9, 0, 2.2, 2.3, 'dark')); bar(b.P, 6.6, 9.4, 2.42, h=.26); slit(b, 5.4, 10.6); stand(); row(U, (-.28, H-G-.5), 'F', 'B'); cor((X, y0, -1, 1)); straw_on(-X, y0, X, y1, H, r, over=.3, eave=.5, roof=RIVER, cell=1.9); c = V((-2.7, y0+1.25, 0)); Q = lambda x, z: c+V((x, 0, z)); beam(Q(0, G-.1), Q(0, 2.1), .07, .07, 'iron'); beam(Q(-1.0, 2.08), Q(1.0, 2.14), .1, .13, 'iron')
+        for s, z in ((-1, .72), (1, .8)): [beam(Q(s*.96, 2.1), Q(s*.96, z)+V((.38*math.cos(a), .38*math.sin(a), .04)), .03, .03, 'rope', ends=False) for a in (.5, 2.6, 4.7)]; loft('iron', [ring(c.x+s*.96, c.y, .3, z, 8), ring(c.x+s*.96, c.y, .46, z+.08, 8)], tri=False)
+        sack(c.x-.96, c.y, .78); goods(-6.9, y0+1.6, 'sc'); goods(1.2, y0+1.7, 'bc', .8); sides_(high='r'); back(-1.2); draw_well(-1.4, 1.6, 1.0, .5)
+    if v == 2:                          # the water: people fill their jars at the wall. The corner has one floor more
+        through(L, 'F', 'B', 9.6, 6.4, 2.5, 2.5); f.door(13.2, 1.15, 2.1, **o); slit(f, 1.2, 11.4, 15.0); xt = -X+5.0; T = town(-X-.12, y0-.12, xt, y1+.12, F+.3, H, cells=2.4); up(uf, 0, 1.5, 3.6, 6.4, 8.6, 10.8, 13.0, 15.0); up(ub, 0, 5.5, 8, 10.3); [T[k].window(x, 1.05, .8, .95, shut='lr', **w) for k, x in (('F', 1.5), ('F', 3.6), ('B', 1.5), ('B', 3.6), ('R', 2.4), ('L', 2.4))]; slit(b, 4.0, 9.0); stand(); shut_up_(T); row(U, (-.28,), 'F', 'B'); row(T, (-.3, F-.28), 'F', 'B', 'R', 'L'); cor((-X, y0, 1, 1), (X, y0, -1, 1)); straw_on(xt, y0, X, y1, H, r, over=(-.05, .3), eave=.5, cell=1.9, walls='b'); hip((-X-.12+xt)/2, ym, xt+X+.12, y1-y0+.24, H+F+.3, 2.3, .55, **FIELD)
+        P = f.P; x = 4.6; box('cutwarm', P(x, 0, .08), (2.6, .34, 2.5), f.M); box('cutwarm', P(x, 2.5, .1), (2.9, .5, .24), f.M); [box('cutwarm', P(x+a_, 0, e), s_, f.M) for a_, e, s_ in ((0, 1.62, (3.6, .26, .78)), (-1.67, .95, (.26, 1.5, .78)), (1.67, .95, (.26, 1.5, .78)))]; face('pool', [P(x-1.6, .6, 1.55), P(x+1.6, .6, 1.55), P(x+1.6, .6, .2), P(x-1.6, .6, .2)], (1, 1, 1))
+        for a_ in (-.7, .7): beam(P(x+a_, 1.45, .2), P(x+a_, 1.38, .62), .14, .14, 'iron'); q = [P(x+a_-.05, 1.36, .6), P(x+a_+.05, 1.36, .6), P(x+a_+.06, .6, .78), P(x+a_-.06, .6, .78)]; face('pool', q[::-1], (1, 1, 1)); face('pool', q, (1, 1, 1))
+        [loft('clay', [ring(a_, c_, .16, 0, 8), ring(a_, c_, .27, .3, 8), ring(a_, c_, .12, .56, 8), ring(a_, c_, .17, .66, 8)], tri=False) for a_, c_ in ((-1.1, y0-1.0), (-.6, y0-.6), (-5.9, y0-1.3))]; sides_(roofs=(RIVER, FIELD)); back(1.4); draw_well(-1.0, 2.4, 1.0, .5)
+    if v == 3:                          # the gate of the city: the middle is higher, and a guard can look along the street
+        xg, wd = 1.0, 5.4; a, c = xg-wd/2, xg+wd/2; T = body(a, y0-.7, c, y1+.3, G+.25, 'king', proud=5); K = town(a, y0-.7, c, y1+.3, 2*F+.1, G+.25, cells=2.4); through(T, 'F', 'B', wd/2, wd/2, 3.0, 2.8); b.holes.append((X-xg-1.5, 0, 3.0, 2.8, 'dark')); [K[k].window(x, F*i+.9, .8, .95, shut='lr', **w) for k, i in (('F', 0), ('F', 1), ('B', 1)) for x in (1.45, wd-1.45)]; [K[k].window(2.6, F+.9, .8, .95, shut='lr', **w) for k in 'LR']; f.door(2.4, 1.15, 2.1, **o); slit(f, 1.0, 4.4, 12.8, 14.8); up(uf, 0, 1.6, 4.4, 13.9); up(ub, 0, 2.4, 11.8); slit(b, 3.4, 11.4); stand(); shut_up_(T); shut_up_(K); row(U, (-.28,), 'F', 'B'); row(K, (-.3, F-.3), 'F', 'B', 'L', 'R'); cor((-X, y0, 1, 1), (X, y0, -1, 1), (a, y0-.7, 1, 1), (c, y0-.7, -1, 1))
+        straw_on(-X, y0, a+.1, y1, H, r, over=(.3, 0), eave=.5, cell=1.9, walls='a'); straw_on(c-.1, y0, X, y1, H, r, over=(0, .3), eave=.5, cell=1.9, walls='b'); straw_on(a, y0-.7, c, y1+.3, G+.25+2*F+.1, 2.3, 1, over=.55, eave=.5, cell=1.9); hatch(K['F'].P, K['F'].M, wd/2, 2*F+.55, .9, 1.0, 'wood'); sides_(); back(.6); draw_well(-1.9, 1.4, 1.0, .5); goods(2.2, .2, 'cb')
 # ---------- the files
 LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'leaves', 'door', 'bark', 'leaf', 'rubble', *BASIC], [('square', dry_raw, (1,)), ('normal', dry_normal, ()), ('barn', dry_barn, (1, 3)), ('workshop', dry_workshop, (3,)), ('rich', dry_rich, (3,))]),
     'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))]),
     'tranelle-coast': (['rim', 'rimcut', 'rimblock', 'olive', 'leaves', 'door', 'rope', 'sack', *BASIC], [('small', rim_small, (3,)), ('normal', rim_normal, (1,)), ('tide-store', rim_store, (1,)), ('carriers', rim_carriers, (2,)), ('rich', rim_rich, ())]),
-    'varagne-villages': (['earth', 'thatch', 'brown', 'leavesfield', 'rubble', 'bark', 'leaf', 'clay', 'rope', 'door', 'sack', *BASIC], [('young', earth_young, (2,)), ('normal', earth_normal, ()), ('two-children', earth_two, ()), ('dead-wing', earth_dead, ()), ('rich', earth_rich, (2,))])}
+    'varagne-villages': (['earth', 'thatch', 'brown', 'leavesfield', 'rubble', 'bark', 'leaf', 'clay', 'rope', 'door', 'sack', *BASIC], [('young', earth_young, (2,)), ('normal', earth_normal, ()), ('two-children', earth_two, ()), ('dead-wing', earth_dead, ()), ('rich', earth_rich, (2,))]),
+    'varagne-cities': (['earth', 'thatch', 'brown', 'king', 'cutwarm', 'leavesfield', 'rubble', 'bark', 'leaf', 'linen', 'pool', 'clay', 'rope', 'door', 'sack', *BASIC], [('narrow', city_narrow, (1,)), ('normal', city_normal, (3,)), ('weavers', city_weavers, ()), ('old-hall', city_hall, ()), ('office', city_office, (1,))])}
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
