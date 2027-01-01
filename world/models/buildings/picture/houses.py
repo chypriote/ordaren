@@ -2554,6 +2554,172 @@ def hanging_fruit(v):                   # it hangs like a fruit below a branch. 
     if v == 3: coil(*P(f, R_(y)+.75, 0).xy, z+y-.04, .17)
     def piece(): s = (1, -1, 1, -1)[v]; z_ = X.z+.28; A = limb([(s*4.6, 1.6, z_-1.3), (s*3.0, .9, z_-.35), (s*1.2, .2, z_+.02), (0, 0, z_), (-s*1.6, -.2, z_+.25), (-s*3.2, -.7, z_+.8)], [.55, .42, .33, .29, .22, .09], 10, color=((.5, .44, .36), (.66, .58, .48))); limb([(-s*1.0, -.1, z_+.15), (-s*1.8, .6, z_+.7), (-s*2.3, 1.1, z_+1.5)], [.16, .11, .05], 7, color=((.5, .44, .36), (.66, .58, .48))); [leaf_roof((-s*a, b, z_+e), g, 1.7, .95, .5) for a, b, e, g in ((3.1, -.7, .8, PI/2+s*1.2), (2.2, 1.0, 1.4, 1.2), (2.9, -.6, .7, -1.2), (2.2, 1.1, 1.5, PI/2+s*1.9))]; [vine_(under(A, -s*a), l) for a, l in ((1.4, 1.5), (2.3, 1.0))]
     with_tree(piece)
+# ---------- The Sorenai. Vaults of salt blocks, half in the ground. The wind blows salt against them
+MAKE['saltblock'] = lambda: clay('#ece8e1', .7); MAKE['blownsalt'] = lambda: even('#e9e1d3', 1.4, .03); MAKE['jar'] = lambda: clay('#9a6a4a', .8); MAKE['pinkmeat'] = lambda: clay('#d98378', 1.1)
+RUST, HONEY, SHRIMP, UMBER = (.68, .4, .28), (.85, .66, .42), (.78, .42, .4), (.56, .46, .38)
+def salt_tone(a=.8, b=1.0): k = rnd.random(); return tuple(x*y for x, y in zip(tone(a, b, .012), (1, .95, .91) if k < .14 else (.95, .97, .985) if k < .34 else (1, .99, .965)))
+def tile_(q, n, e, t, mat='saltblock', c=.035, jit=.012):   # one block that stands out of its wall. q: its corners, seen from outside
+    m = sum(q, V((0, 0, 0)))/len(q); top = [p+(m-p).normalized()*c+n*(e+rnd.uniform(-jit, jit)) for p in q]; face(mat, top, t, None, q[-1]-q[0], rnd.uniform(0, 9), rnd.uniform(0, 9)); [face(mat, (q[i], q[j], top[j], top[i]), tuple(.72*v for v in t)) for i in range(len(q)) for j in [(i+1) % len(q)]]
+def arch_line(R_, H, UP, p=1.0, n=24): return [(-R_, 0.)]+[(R_*math.sin(a), H+UP*max(0, math.cos(a))**p) for a in np.linspace(-PI/2, PI/2, n+1)]+[(R_, 0.)]
+def salt_vault(o, d, L, R_, H, UP, p=1.0, w=.72, step=.74, rough=.035, start=0):    # arches of salt blocks, one beside the other. o: the start of its middle line, d: where it goes
+    o, d = V(o), V(d).normalized(); s = V((-d.y, d.x, 0)); A = np.array(arch_line(R_, H, UP, p)); cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]; T_ = cum[-1]; g = lambda f: V((0, 0, 0))+s*float(np.interp(f*T_, cum, A[:, 0]))+V((0, 0, float(np.interp(f*T_, cum, A[:, 1]))))
+    def nn(f): t = g(min(1, f+.02))-g(max(0, f-.02)); return s.cross(d).normalized()*0+V((0, 0, 1))*t.dot(s)-s*t.z
+    n = max(1, round(L/w)); m = max(5, round(T_/step)); xs = [start+(L-start)*i/n+(rnd.uniform(-.07, .07) if 0 < i < n else 0) for i in range(n+1)]
+    for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
+        k = rnd.uniform(-rough, rough); F = [0]+[(j+(.5 if i % 2 else 0)+rnd.uniform(-.12, .12))/m for j in range(1, m)]+[1]; t0 = rnd.uniform(.94, 1)
+        for f0, f1 in zip(F, F[1:]): N = nn((f0+f1)/2).normalized(); tile_([o+d*x0+g(f0), o+d*x1+g(f0), o+d*x1+g(f1), o+d*x0+g(f1)], N, .07+k+rnd.uniform(-.022, .022), tuple(t0*v for v in salt_tone()))
+    G = [[o+d*x+g(j/m)*1-nn(j/m).normalized()*.03 for j in range(m+1)] for x in (start, L)]; [face('saltblock', (G[0][j], G[1][j], G[1][j+1], G[0][j+1]), (.6, .58, .55)) for j in range(m)]
+def front_of(o, d): d = V(d).normalized(); return at(V(o), V((0, 0, 1)).cross(d))[0]
+def salt_end(o, d, R_, H, UP, p=1.0, hole=None, C=.43):     # the wall at the end of a vault. hole: middle, half width and height of a door
+    P = front_of(o, d); top = lambda x: H+UP*max(0, 1-(x/R_)**2)**(p/2) if abs(x) < R_ else H; n = V(d).normalized(); xs = [-R_+2*R_*i/14 for i in range(15)]; [face('saltblock', [P(a, 0, -.02), P(b, 0, -.02), P(b, top(b), -.02), P(a, top(a), -.02)], (.6, .58, .55)) for a, b in zip(xs, xs[1:])]
+    z = 0
+    while z < H+UP-.12:
+        h = C*rnd.uniform(.88, 1.12); e_ = max((x for x in np.linspace(0, R_, 40) if top(x) > z+.1), default=0); x = -e_
+        while x < e_-.12:
+            x1 = x+rnd.uniform(.5, .95); x1 = e_ if e_-x1 < .3 else x1; a, b = x, x1; x = x1
+            if hole and z < hole[2]:
+                l, r = hole[0]-hole[1], hole[0]+hole[1]
+                if a < l < b: b = l
+                elif a < r < b: a = r
+                elif a >= l and b <= r: continue
+                if b-a < .12: continue
+            q = [P(a, z), P(b, z), P(b, min(z+h, top(b))), P(a, min(z+h, top(a)))]
+            if min(top(a), top(b))-z > .06: tile_(q, n, rnd.uniform(.03, .1), salt_tone())
+        z += h
+    voussoirs(P, [(x*1.01, z*1.01) for x, z in arch_line(R_, H, UP, p)], 'saltblock', round(R_*7), .3, .17, .3, True)
+def salt_porch(o, d, L, R_=.72, H=.95, UP=.6, close='cloth', color=RUST, open_=.45, n=None, start=0):   # a short vault before the door keeps the heat and the cold out
+    o, d = V(o), V(d).normalized(); salt_vault(o, d, L, R_+.2, H, UP+.2, 1, .55, .55, .025, start); P = front_of(o+d*L, d); A = arch_line(R_, H, UP, n=8); deep = min(.55, L*.9); [face('saltblock', [P(a, b, .05), P(c, e, .05), P(c, e, -deep), P(a, b, -deep)][::-1], (.6, .57, .53)) for (a, b), (c, e) in zip(A, A[1:])]
+    face('dark', [P(a, b, -deep) for a, b in A][::-1], (1, 1, 1)); voussoirs(P, A, 'saltblock', 9, .32, .15, .25, True)
+    if close == 'cloth':                # folds of cloth, pulled to one side
+        X = np.linspace(-R_, R_*(1-2*open_), 5); zt = lambda x: float(np.interp(x, [a for a, _ in A[1:-1]], [b for _, b in A[1:-1]]))
+        for i, (a, b) in enumerate(zip(X, X[1:])): e0, e1 = ((-.2, -.1), (-.1, -.2))[i % 2]; w = (.8, 1)[i % 2]; face('linen', [P(a, .05, e0), P(b, .05+.05*(i % 2), e1), P(b, zt(b), e1), P(a, zt(a), e0)], tuple(w*v for v in color)); [face('linen', [P(a, z, e0+.006), P(b, z, e1+.006), P(b, z+.07, e1+.006), P(a, z+.07, e0+.006)], (.92*w, .86*w, .76*w)) for z in (.24, .38)]
+    if close == 'slab': face('saltblock', [P(x*.98, z*.98, -.16) for x, z in A][::-1], (.84, .8, .74)); [face('dark', [P(x, z, -.15), P(x+.3, z, -.15), P(x+.3, z+.06, -.15), P(x, z+.06, -.15)], (1, 1, 1)) for x, z in ((-.15, .8),)]
+    return P
+def round_slab(x, y, r=.78, a=0, lean_=.28):    # a round slab of salt rolls before the door
+    d = V((math.cos(a), math.sin(a), 0)); s = V((-d.y, d.x, 0)); up = (V((0, 0, 1))-d*lean_).normalized(); c = V((x, y, r*up.z)); n = up.cross(s)*-1; n = n if n.dot(d) > 0 else -n; N = 12; F = [c+(s*math.cos(i/N*math.tau)+up*math.sin(i/N*math.tau))*r*rnd.uniform(.96, 1.03) for i in range(N)]; f = [p+n*.09 for p in F]; b = [p-n*.09 for p in F]; t = (.93, .89, .84)
+    sgn = 1 if (F[1]-F[0]).cross(F[2]-F[0]).dot(n) > 0 else -1; face('saltblock', f[::sgn], t); face('saltblock', b[::-sgn], t); [face('saltblock', (b[i], b[j], f[j], f[i])[::sgn], tuple(.75*v for v in t)) for i in range(N) for j in [(i+1) % N]]; g = [c+n*.1+(s*math.cos(i/6*math.tau)+up*math.sin(i/6*math.tau))*r*.2 for i in range(6)]; face('dark', g[::sgn], (1, 1, 1))
+def blown_salt(shapes, h, w, paths=(), step=.62, seed_=0, cap=1.7, deep=.7):   # the wind brings salt and sand. shapes: rectangles (x0, y0, x1, y1) or circles (x, y, r). h, w: height and width, from the direction. paths: the ways to the doors
+    def dist(x, y):
+        D = []
+        for q in shapes:
+            if len(q) == 3: D.append(math.hypot(x-q[0], y-q[1])-q[2])
+            else: a, b = max(q[0]-x, x-q[2]), max(q[1]-y, y-q[3]); D.append(math.hypot(max(a, 0), max(b, 0))+min(0, max(a, b)))
+        return min(D)
+    X0, X1 = min(q[0]-(q[2] if len(q) == 3 else 0) for q in shapes), max(q[0]+q[2] if len(q) == 3 else q[2] for q in shapes); Y0, Y1 = min(q[1]-(q[2] if len(q) == 3 else 0) for q in shapes), max(q[1]+q[2] if len(q) == 3 else q[3] for q in shapes); cx, cy = (X0+X1)/2, (Y0+Y1)/2; M_ = max(w(a) for a in np.linspace(0, math.tau, 30))+step
+    nx, ny = round((X1-X0+2*M_)/step), round((Y1-Y0+2*M_)/step); G = {}
+    for i in range(nx+1):
+        for j in range(ny+1):
+            x, y = X0-M_+i*step+rnd.uniform(-.13, .13), Y0-M_+j*step+rnd.uniform(-.13, .13); a = math.atan2(y-cy, x-cx); W = w(a); d = dist(x, y)
+            if d > W: q = .05; gx, gy = (dist(x+q, y)-dist(x-q, y))/2/q, (dist(x, y+q)-dist(x, y-q))/2/q; k = min(d-W, step*1.5); x, y, z = x-gx*k, y-gy*k, 0
+            else: z = h(a)*(1-d/W)**1.35*(1+.16*math.sin(x*1.3+seed_)*math.sin(y*1.1+seed_*2))+rnd.uniform(-.035, .035)*min(1, h(a)*(1-d/W)); z = min(z, cap+.08*math.sin(x*2+y))-max(0, -deep-d)*1.3
+            for (px, py), (qx, qy), r in paths: ux, uy = qx-px, qy-py; t = min(1, max(0, ((x-px)*ux+(y-py)*uy)/(ux*ux+uy*uy))); e = (math.hypot(x-px-ux*t, y-py-uy*t)-r)/.75; z *= min(1, max(0, e))
+            G[i, j] = V((x, y, max(0, z)))
+    for i in range(nx):
+        for j in range(ny):
+            p, q, r, t = G[i, j], G[i+1, j], G[i+1, j+1], G[i, j+1]
+            for f in ((p, q, r), (p, r, t)) if rnd.random() < .5 else ((p, q, t), (q, r, t)):
+                if max(v.z for v in f) > .015: face('blownsalt', f, tone(.86, 1, .012), None, (0, 1, 0))
+def crystals_(x, y, z=0, n=4, k=.3):     # salt grows in cubes
+    for _ in range(n): s = k*rnd.uniform(.45, 1.1); M = Matrix.Rotation(rnd.uniform(0, 3), 3, 'Z') @ Matrix.Rotation(rnd.uniform(-.5, .5), 3, 'X') @ Matrix.Rotation(rnd.uniform(-.5, .5), 3, 'Y'); box('saltblock', (x+rnd.uniform(-k, k), y+rnd.uniform(-k, k), z+s*.15), (s, s, s), M, tuple(min(1, 1.06*v) for v in salt_tone(.9, 1)))
+def globe_(x, y, r=.35, broken=False, z=0):     # the salt globe: white with salt, and pink inside
+    a0 = rnd.random(); R = lambda k, h, j=0: [p+V((rnd.uniform(-j, j), rnd.uniform(-j, j), rnd.uniform(-j, j))) for p in ring(x, y, r*k, z+r*h, 8, a0)]
+    if not broken: loft('saltblock', [R(.55, 0), R(.96, .45, .03*r), R(.98, 1.05, .03*r), R(.62, 1.6, .03*r), R(.15, 1.82)], t=(.9, 1)); return
+    A = R(1, 1.0, .05*r); E = [p+V((0, 0, r*rnd.uniform(.1, .55))) for p in R(.9, 1.0)]; loft('saltblock', [R(.55, 0), R(.96, .45, .03*r), A, E], t=(.9, 1), top=False); c2 = [V((x, y, z+r*.45)).lerp((E[i]+E[(i+1) % 8])/2, .3)-V((0, 0, r*.12)) for i in range(8)]; eye = V((x, y, z+r*2.5))
+    for f, t in [((E[i], E[(i+1) % 8], c2[i]), tone(.82, 1)) for i in range(8)]+[((E[i], c2[i], c2[i-1]), tone(.72, .9)) for i in range(8)]+[(tuple(c2), (.7, .66, .62))]: n = (f[1]-f[0]).cross(f[2]-f[0]); face('pinkmeat', f if n.dot(eye-f[0]) > 0 else f[::-1], t)
+def jar_(x, y, h=.75, z=0, color=None): r = h*.36; loft('jar', [ring(x, y, r*.6, z, 8), ring(x, y, r, z+h*.5, 8), ring(x, y, r*.85, z+h*.76, 8), ring(x, y, r*.5, z+h*.9, 8), ring(x, y, r*.62, z+h, 8)], t=(.8, 1), top=False); face('dark', ring(x, y, r*.5, z+h*.94, 8), (1, 1, 1)); color and hoop((x, y, 0), r*.97, z+h*.66, .05, 8, 'linen')
+def shrimps_(a, b, n=9, sag=.18):       # red shrimp dry on a rope
+    a, b = V(a), V(b); cord(a, b, sag, .03, 4); u = (b-a).normalized(); o = u.cross(V((0, 0, 1))).normalized()
+    for i in range(n): k = (i+.5)/n; p = a.lerp(b, k)-V((0, 0, sag*4*k*(1-k))); l = rnd.uniform(.2, .32); f = [p-u*.045, p+u*.045, p+u*.07-V((0, 0, l*.6))+o*.04, p-u*.02-V((0, 0, l)), p-u*.07-V((0, 0, l*.5))]; t = tone(.78, 1, .05); f = f[::-1]; face('pinkmeat', f, tuple(x*y for x, y in zip(t, (1, .66, .55)))); face('pinkmeat', f[::-1], tuple(x*y*.8 for x, y in zip(t, (1, .66, .55))))
+def salt_post(x, y, h=1.7, w=.34, z=0):  # there is no wood, so posts are of salt blocks too
+    n = round(h/.42); [box('saltblock', (x+rnd.uniform(-.02, .02), y+rnd.uniform(-.02, .02), z+h*(i+.5)/n), (w*rnd.uniform(.9, 1.06), w*rnd.uniform(.9, 1.06), h/n-.015), Matrix.Rotation(rnd.uniform(-.12, .12), 3, 'Z'), salt_tone()) for i in range(n)]
+def shade_(a, b, c, d, color, sag=.22): # a cloth between the house (a, b) and two posts (c, d)
+    a, b, c, d = map(V, (a, b, c, d)); m, n = 4, 3; G = [[a.lerp(b, i/m).lerp(d.lerp(c, i/m), j/n)-V((0, 0, sag*4*(i/m)*(1-i/m)*(.3+.7*j/n)+sag*2*(j/n)*(1-j/n))) for i in range(m+1)] for j in range(n+1)]
+    for j in range(n):
+        for i in range(m): q = [G[j][i], G[j][i+1], G[j+1][i+1], G[j+1][i]]; t = tuple((1, .9)[i % 2]*v for v in ((.9, .84, .74) if j == 2 else color)); up = (q[1]-q[0]).cross(q[2]-q[0]).z > 0; q = q if up else q[::-1]; face('linen', q, t, None, a-d); face('linen', q[::-1], tuple(.62*v for v in t), None, a-d)
+def pane_(P, x, z, w=.42, h=.42): face('lit', [P(x-w/2, z, .13), P(x+w/2, z, .13), P(x+w/2, z+h, .13), P(x-w/2, z+h, .13)], (.96, .86, .7)); [bar(P, x-w/2-.14, x+w/2+.14, z_, .06, .16, .2, 'saltblock') for z_ in (z-.07, z+h+.07)]; [face_post(P, x+s*(w/2+.07), z, h) for s in (-1, 1)]     # a pane of clear salt lets a little light through
+def face_post(P, x, z, h): o = P(0, 0, 1)-P(0, 0, 0); beam(P(x, z, .1), P(x, z+h, .1), .14, .16, 'saltblock', up=o, t=salt_tone())
+def sign_of_clan(P, x, z, kind, r=.36):  # the sign of the clan, cut into a round piece of salt
+    c = lambda k, n=10, a0=0, X=0, Z=0, e=.17: [P(x+X+k*math.cos(a0+i/n*math.tau), z+Z+k*math.sin(a0+i/n*math.tau), e) for i in range(n)]; A, B = c(r, e=.05), c(r*.96, e=.17); face('saltblock', B, (1, .97, .92)); [face('saltblock', (A[i], A[(i+1) % 10], B[(i+1) % 10], B[i]), (.68, .65, .6)) for i in range(10)]; face('saltblock', A[::-1], (.7, .67, .62)); dk = lambda q: face('jar', q, (.6, .5, .46))
+    if kind == 0: dk(c(r*.2, 6, e=.178)); [dk(c(r*.11, 5, X=r*.62*math.cos(g), Z=r*.62*math.sin(g), e=.178)) for g in np.arange(6)/6*math.tau]                # a disc with six dots
+    if kind == 1: [dk([P(x+r*a*w, z+r*(b+k), .178) for a, k in ((-1, 0), (1, 0), (.8, .3), (-.8, .3))]) for b, w in ((-.62, .58), (-.2, .44), (.22, .3))]     # three stones
+    if kind == 2: [dk([P(x+r*(.14*math.cos(g)), z+r*.14*math.sin(g), .178), P(x+r*.5*math.cos(g-.4), z+r*.5*math.sin(g-.4), .178), P(x+r*.82*math.cos(g), z+r*.82*math.sin(g), .178), P(x+r*.5*math.cos(g+.4), z+r*.5*math.sin(g+.4), .178)]) for g in np.arange(4)/4*math.tau+.78]       # four leaves
+    if kind == 3: [dk([P(x+r*(a+p*w), z+r*(b+q*w), .178) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]) for a, b, w in ((-.48, -.44, .2), (-.1, -.12, .15), (.2, .2, .11), (.42, .48, .08))]     # steps that become smaller
+def air_hole(p, k=.5, h=.45):           # the smoke and the hot air leave here
+    x, y, z = p; [box('saltblock', (x+a*k*.42, y+b*k*.42, z+h*.3), ((.24, k*1.05)[b != 0], (.24, k*1.05)[a != 0], h*1.2), None, salt_tone()) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]; face('dark', [(x-k*.3, y-k*.3, z+h*.75), (x+k*.3, y-k*.3, z+h*.75), (x+k*.3, y+k*.3, z+h*.75), (x-k*.3, y+k*.3, z+h*.75)], (1, 1, 1)); [box('saltblock', (x+a*k*.42, y+b*k*.42, z+h*1.0), (.15, .15, .25), None, salt_tone()) for a in (-1, 1) for b in (-1, 1)]; box('saltblock', (x, y, z+h*1.35), (k*1.35, k*1.35, .1), Matrix.Rotation(.1, 3, 'Z'), salt_tone())
+def cheeks(o, d, hs=(.75, .55, .32), gap=1.12, l=.62):      # low walls hold the blown salt back from the way in
+    o, d = V(o), V(d).normalized(); s = V((-d.y, d.x, 0)); M = Matrix.Rotation(math.atan2(d.y, d.x), 3, 'Z'); [box('saltblock', o+d*(l*(i+.5)+.1)+s*k*gap+V((0, 0, h/2)), (l-.02, .34*rnd.uniform(.9, 1.1), h), M @ Matrix.Rotation(rnd.uniform(-.06, .06), 3, 'Z'), salt_tone()) for i, h in enumerate(hs) for k in (-1, 1)]; [box('saltblock', o+d*(.28+.66*i)+V((0, 0, .02)), (.6, 1.3*rnd.uniform(.8, 1), .07), M @ Matrix.Rotation(rnd.uniform(-.09, .09), 3, 'Z'), salt_tone(.76, .88)) for i in range(len(hs)+1)]
+def block_pile(x, y, n=(3, 2, 1), a=0): M = Matrix.Rotation(a, 3, 'Z'); [box('saltblock', V((x, y, .17+.34*k))+M @ V(((i-(m-1)/2)*.68+rnd.uniform(-.04, .04), rnd.uniform(-.04, .04), 0)), (.64, .42, .33), M @ Matrix.Rotation(rnd.uniform(-.1, .1), 3, 'Z'), salt_tone(.86, 1)) for k, m in enumerate(n) for i in range(m)]
+SOUTH, EASTW, WESTW = (0, -1, 0), (1, 0, 0), (-1, 0, 0)
+def lobe(a0, lo, hi, p=2, extra=0): return lambda a: lo+(hi-lo)*max(0, math.cos(a-a0))**p+extra*math.sin(3*a+a0)
+def salt_dome(R_, H, UP, p=1.0, n0=17, rough=.03, top_=.94):  # rings of blocks that hold each other
+    A = np.array([(R_, 0.)]+[(R_*math.cos(a)**p, H+UP*math.sin(a)) for a in np.linspace(0, PI/2*top_, 20)]); cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]; K = round(cum[-1]/.5); g = lambda f: (float(np.interp(f*cum[-1], cum, A[:, 0])), float(np.interp(f*cum[-1], cum, A[:, 1])))
+    for k in range(K):
+        (r0, z0), (r1, z1) = g(k/K), g((k+1)/K); n = max(5, round(n0*(r0+r1)/2/R_)); s = rnd.random(); e = rnd.uniform(-rough, rough)
+        for i in range(n):
+            a0, a1 = (i+s)/n*math.tau, (i+1+s)/n*math.tau; am = (a0+a1)/2; q = [away(a0)*r0+V((0, 0, z0)), away(a1)*r0+V((0, 0, z0)), away(a1)*r1+V((0, 0, z1)), away(a0)*r1+V((0, 0, z1))]; N = (away(am)*(z1-z0)+V((0, 0, r0-r1))).normalized(); tile_(q, N, .08+e+rnd.uniform(-.025, .025), salt_tone())
+    N_ = 16; [face('saltblock', [away((i+j)/N_*math.tau)*(g(f)[0]-.05)+V((0, 0, g(f)[1]-.03)) for j, f in ((0, f0), (1, f0), (1, f1), (0, f1))], (.6, .58, .55)) for i in range(N_) for f0, f1 in zip(np.arange(6)/6, np.arange(1, 7)/6)]; return g(1)
+def salt_round(v):                      # for two old people
+    R_, H, UP, p = ((2.25, .55, 1.85, 1), (2.2, .35, 2.75, 1.25), (2.3, .95, 1.1, .9), (2.25, .6, 1.5, 1))[v]; a = (-PI/2, -PI/2-.35, -PI/2+.3, -PI/2+.1)[v]; d = away(a); r, z = salt_dome(R_, H, UP, p, top_=(.9, .9, .95, .62)[v])
+    if v == 3: face('saltblock', ring(0, 0, r, z, 12), (.6, .58, .55)); [tile_([away(g0)*1.15*k0+V((0, 0, z+h0)), away(g1)*1.15*k0+V((0, 0, z+h0)), away(g1)*1.15*k1+V((0, 0, z+h1)), away(g0)*1.15*k1+V((0, 0, z+h1))], (away((g0+g1)/2)*(h1-h0)*1+V((0, 0, (k0-k1)))).normalized(), .07, salt_tone()) for i in range(9) for g0, g1 in [(i/9*math.tau, (i+1)/9*math.tau)] for k0, h0, k1, h1 in ((1, -.05, .92, .42), (.92, .42, .3, .8))]; air_hole((0, 0, z+.75), .5, .36)
+    else: face('dark', ring(0, 0, r, z-.02, 10), (1, 1, 1)); air_hole((0, 0, z-.1), .55, .42)
+    l = (1.5, .9, .75, 2.0)[v]; o = d*(R_-.5); P = salt_porch(o, d, l+.5, .68, .9, .58, ('cloth', 'cloth', 'open', 'slab')[v], (RUST, HONEY, UMBER, RUST)[v]); e = o+d*(l+.5); s = V((-d.y, d.x, 0)); v != 1 and sign_of_clan(P, 0, 1.83, v, .3); cheeks(e, d, ((.7, .5, .3), (.5, .3), (.8, .6, .4), (.45,))[v]); v == 2 and round_slab(*(e+d*.45+s*1.2).xy, .8, a-.1)
+    blown_salt([(0, 0, R_-.1)], lobe((1.9, .6, 2.6, 1.2)[v], (.85, .7, .95, .8)[v], (1.6, 1.3, 1.3, 1.9)[v]), lobe((1.9, .6, 2.6, 1.2)[v], 1.3, (2.5, 2.2, 2.1, 2.9)[v], 2, .15), [(tuple((d*R_).xy), tuple((e+d*2.5).xy), .95)], .56, v)
+    W = lambda g, k, z=0: away(a+g)*k+V((0, 0, z))
+    if v == 0: globe_(*W(.75, 3.6).xy, .42); globe_(*W(.9, 4.2).xy, .3, True); globe_(*W(.6, 4.2).xy, .22); jar_(*W(-.42, 4.3).xy, .8); crystals_(*W(-1.3, 3.1).xy, .2, 4)
+    if v == 1: jar_(*W(.5, 3.4).xy, .7); jar_(*W(.62, 3.9).xy, .55, color=1); a_, b_ = W(-.62, 4.2), W(-1.1, 3.9); [salt_post(*q.xy, 1.5, .3) for q in (a_, b_)]; shrimps_(a_+V((0, 0, 1.45)), b_+V((0, 0, 1.45)), 9); globe_(*W(1.2, 3.7).xy, .35, True)
+    if v == 2: [globe_(*W(g, k).xy, r_, b) for g, k, r_, b in ((-.7, 3.7, .5, False), (-.95, 4.1, .34, True), (-.62, 4.4, .25, False), (1.3, 3.8, .3, False))]; jar_(*W(.72, 3.9).xy, .8); [pane_(facing((0, 0, 0), a+g, R_)[0], 0, 1.0, .36, .32) for g in (1.0, -.95)]
+    if v == 3: block_pile(*W(.85, 3.7).xy, (3, 2), a+.3); jar_(*W(-.5, 4.0).xy, .7); crystals_(*W(1.5, 3.2).xy, .1, 5, .34); globe_(*W(-.85, 3.9).xy, .4, True)
+def salt_normal(v):                     # one family. Salt blocks carry only a round roof
+    L, R_, H, UP, p = ((9.8, 2.45, .95, 1.5, 1), (10.0, 2.4, .7, 1.9, 1.15), (9.4, 2.5, 1.15, 1.15, .9), (9.9, 2.4, .8, 1.6, 1))[v]; K = (RUST, HONEY, SHRIMP, UMBER)[v]; T_ = H+UP
+    if v in (0, 3): d = V(SOUTH); o = V((0, L/2, 0)); rect = (-R_, -L/2, R_, L/2)
+    else: d = V(WESTW); o = V((L/2, 0, 0)); rect = (-L/2, -R_, L/2, R_)
+    salt_vault(o, d, L, R_, H, UP, p); salt_end(o, -d, R_, H, UP, p); e = o+d*L; P = front_of(e, d); Q = front_of(o, -d)
+    if v == 0:
+        salt_end(e, d, R_, H, UP, p); D = salt_porch(e-d*.1, d, 1.3, .72, .95, .6, 'cloth', K); sign_of_clan(P, 0, 2.0, 2); [pane_(P, x, 1.15, .36, .34) for x in (-1.5, 1.45)]; m = e+d*1.2; cheeks(m, d); ways = [((0, -L/2), (0, -L/2-4.2), 1.0)]; W = lambda x, y, z=0: (x, -L/2+y, z)
+        jar_(*W(1.75, -2.6)); jar_(*W(2.25, -2.3)[:2], .55); [globe_(*W(x, y)[:2], r, b) for x, y, r, b in ((-2.3, -2.3, .45, False), (-3.0, -2.7, .32, True), (-2.2, -3.1, .22, False))]; air_hole((0, 1.6, T_-.05), .6, .45); air_hole((0, -2.6, T_-.05), .45, .3); hl = .4
+    if v == 1:
+        salt_end(e, d, R_, H, UP, p); pane_(P, 0, 1.3, .46, .4); pane_(Q, .3, 1.35, .4, .36); x = -1.9; D = salt_porch((x, -R_+.75, 0), SOUTH, 2.0, .75, 1.0, .6, 'cloth', K, .3); sign_of_clan(D, 0, 1.9, 0, .32); cheeks((x, -R_-1.2, 0), SOUTH, (.7, .45)); ways = [((x, -R_), (x, -R_-4), 1.0)]; A = [(x+1.6, -R_-2.3), (x+4.6, -R_-2.2)]; [salt_post(*q, 1.75, .34) for q in A]; shade_((x+1.5, -R_*.86, 1.75), (x+4.7, -R_*.86, 1.75), (*A[1], 1.78), (*A[0], 1.78), K); stump = [jar_(x+2.2+.55*i, -R_-1.0-.2*(i % 2), .8-.1*i) for i in range(3)]; block_pile(x+4.1, -R_-1.2, (2, 1), .3); ways.append(((x+1.6, -R_-.6), (x+4.6, -R_-.6), .5)); air_hole((2.2, 0, T_-.05), .6, .45); globe_(3.9, -R_-3.0, .34, True); hl = 1.4
+    if v == 2:
+        salt_end(e, d, R_, H, UP, p); pane_(P, -.9, 1.2, .36, .34); pane_(P, .9, 1.2, .36, .34); x = 1.5; D = salt_porch((x, -R_+.75, 0), SOUTH, 1.35, .75, 1.0, .6, 'open', K); round_slab(x+1.5, -R_-.85, .82, -PI/2); cheeks((x, -R_-.55, 0), SOUTH, (.85, .6, .35)); sign_of_clan(D, 0, 1.9, 1, .32); ways = [((x, -R_), (x, -R_-3.6), 1.0), ((x, -R_-.8), (x+1.7, -R_-.9), .55)]; a_, b_ = (-3.9, -R_-1.9), (-1.3, -R_-2.1); [salt_post(*q, 1.55, .32) for q in (a_, b_)]; shrimps_((*a_, 1.5), (*b_, 1.5), 13, .2); [globe_(-2.6+.7*i, -R_-3.0-.3*(i % 2), r, i == 1) for i, r in enumerate((.42, .36, .26))]; air_hole((-1.5, 0, T_-.05), .7, .42); jar_(x-1.6, -R_-1.6, .8); hl = 2.0
+    if v == 3:
+        salt_end(e, d, R_, H, UP, p, None); D = salt_porch(e-d*.1, d, .7, .78, 1.0, .62, 'slab'); m = e+d*.6; [salt_post(x, -L/2-2.3, 2.0, .34) for x in (-1.55, 1.55)]; shade_((-1.25, -L/2-.15, 2.22), (1.25, -L/2-.15, 2.22), (1.55, -L/2-2.3, 2.03), (-1.55, -L/2-2.3, 2.03), (.72, .52, .4), .1); cheeks(m, d, (.5,), 1.1); ways = [((0, -L/2), (0, -L/2-3.8), 1.5)]; pane_(P, 1.5, 1.0, .34, .32); jar_(-1.1, -L/2-1.9, .75); jar_(1.05, -L/2-1.6, .6, color=1); globe_(2.6, -L/2-1.9, .45, True); globe_(3.1, -L/2-1.2, .3); crystals_(-2.7, -L/2-.8, .1, 5, .36); air_hole((0, 2.4, T_-.05), .6, .45); hl = .9
+    blown_salt([rect], lobe(hl, (.95, .8, 1.05, .85)[v], (1.6, 1.8, 1.5, 1.9)[v]), lobe(hl, 1.6, 2.7, 2, .2), ways, .7, v)
+def salt_side(v):                       # a larger family adds a vault at a right angle
+    s = (1, -1, 1, -1)[v]; R_, H, UP = (2.45, .95, 1.5) if v % 2 == 0 else (2.4, .8, 1.7); r, h, up = (2.2, .85, 1.3) if v != 2 else (2.25, 1.0, 1.55); L = 9.0; yb = 1.6; xs = s*(L/2-r-(.0, .9, .3, 2.2)[v]); l = 5.0+(.0, .4, -.3, .2)[v]; salt_vault((-L/2, yb, 0), EASTW, L, R_, H, UP); salt_end((-L/2, yb, 0), WESTW, R_, H, UP); salt_end((L/2, yb, 0), EASTW, R_, H, UP); salt_vault((xs, yb-R_*.55, 0), SOUTH, l+R_*.45, r, h, up, 1.1 if v == 1 else 1); yf = yb-R_-l; salt_end((xs, yf, 0), SOUTH, r, h, up, 1.1 if v == 1 else 1)
+    F = front_of((xs, yf, 0), SOUTH); K = (HONEY, RUST, UMBER, SHRIMP)[v]; yw = yb-R_; c = -s; T_ = H+UP; ways = []; d0 = xs-s*(r+2.0)
+    if v in (0, 2): D = salt_porch((d0, yw+.75, 0), SOUTH, 1.5+.35*v, .74, 1.0, .6, 'cloth', K, .4); sign_of_clan(D, 0, 1.9, v, .32); ye = yw-.75-.35*v; cheeks((d0, ye, 0), SOUTH, (.6, .4)); ways += [((d0, yw), (d0, yw-4.5), 1.0)]; pane_(F, 0, 1.3, .44, .38)
+    else: D = salt_porch((xs, yf+.1, 0), SOUTH, 1.2, .74, .95, .6, 'cloth' if v == 1 else 'open', K); sign_of_clan(F, 0, 1.87, v, .3); cheeks((xs, yf-1.1, 0), SOUTH, (.65, .45, .28)); ways += [((xs, yf), (xs, yf-3.8), 1.0)]; v == 3 and round_slab(xs+1.45, yf-1.15, .8, -PI/2)
+    E = front_of((-s*L/2, yb, 0), (-s, 0, 0)); pane_(E, .2*s, 1.3, .42, .36)
+    if v == 0: A = [(d0-s*3.3, yw-2.2), (d0-s*1.35, yw-2.3)]; [salt_post(*q, 1.6, .32) for q in A]; shrimps_((*A[0], 1.55), (*A[1], 1.55), 10); jar_(d0+s*1.35, yw-1.2, .8); jar_(d0+s*1.3, yw-1.9, .6); [globe_(xs+s*x, yf-y, q, b) for x, y, q, b in ((-.6, 1.3, .44, False), (.3, 1.7, .33, True), (1.1, 1.2, .24, False))]; air_hole((-s*1.5, yb, T_-.05), .6, .45)
+    if v == 1: A = [(xs-s*(r+3.3), yw-2.7), (xs-s*(r+.3), yw-2.7)]; [salt_post(*q, 1.75, .34) for q in A]; shade_((A[0][0], yw+.3, 1.8), (A[1][0], yw+.3, 1.8), (*A[1], 1.78), (*A[0], 1.78), K); ways.append(((A[0][0], yw-1.2), (A[1][0], yw-1.2), 1.0)); [jar_(A[1][0]-s*(.5+.6*i), yw-.8, .85-.12*i) for i in range(3)]; block_pile(A[0][0]+s*.7, yw-1.1, (2, 1), .2); air_hole((-s*.6, yb, T_-.05), .65, .4); globe_(xs+s*2.0, yf-1.5, .4, True); globe_(xs+s*2.6, yf-.9, .28)
+    if v == 2: air_hole((xs, yf+2.0, h+up-.05), .5, .36); air_hole((-s*2.6, yb, T_-.05), .6, .45); globe_(d0-s*2.0, yw-2.0, .5); globe_(d0-s*2.7, yw-2.5, .34, True); globe_(d0-s*1.7, yw-2.8, .25); jar_(d0-s*1.35, yw-1.5, .7, color=1); crystals_(xs+s*.9, yf-1.2, .1, 5, .36)
+    if v == 3: A = [(d0-s*2.3, yw-2.0), (d0+s*.6, yw-2.5)]; [salt_post(*q, 2.1, .34) for q in A]; climb_net((*A[0], 2.0), (*A[1], 2.0), (*A[0], .75), (*A[1], .75), 8, 4, .12); [jar_(A[0][0]+(A[1][0]-A[0][0])*k, A[0][1]+(A[1][1]-A[0][1])*k-.1, .5) for k in (.3, .68)]; air_hole((-s*1.0, yb, T_-.05), .6, .45); globe_(xs-s*1.9, yf-1.3, .36, True); crystals_(s*(L/2+.5), yb-1, .3, 5, .36)
+    a0 = (1.9, 1.2, 2.6, .5)[v]; x0, x1 = sorted((xs-r, xs+r)); blown_salt([(-L/2, yb-R_, L/2, yb+R_), (x0, yf, x1, yw+1)], lobe(a0, .85, (1.7, 1.6, 1.9, 1.6)[v]), lobe(a0, 1.5, 2.6, 2, .15), ways, .76, v)
+def salt_cross(v):                      # three rooms go away from one middle room, which has the thickest walls
+    R_, H, UP = (2.3, .85, 1.45) if v != 2 else (2.3, .7, 1.75); r, h, up = (2.45, .95, 1.6) if v != 1 else (2.45, .85, 1.35); L = (12.0, 11.6, 12.0, 11.0)[v]; yb = 2.2; m = (0, .7, -.6, 0)[v]; yf = yb-R_-(6.6, 6.0, 6.4, 5.6)[v]; w = dict(w=(1.25, 1.18, 1.18, 1.25)[v], step=1.08); T_ = H+UP; K = (RUST, UMBER, HONEY, SHRIMP)[v]
+    salt_vault((-L/2, yb, 0), EASTW, L, R_, H, UP, **w); salt_end((-L/2, yb, 0), WESTW, R_, H, UP, C=.64); salt_end((L/2, yb, 0), EASTW, R_, H, UP, C=.64); salt_vault((m, yb, 0), SOUTH, yb-yf, r, h, up, **w); salt_end((m, yf, 0), SOUTH, r, h, up, C=.64); F = front_of((m, yf, 0), SOUTH); yw = yb-R_; ways = []
+    q = r+.42; H2, U2 = (H+.45, UP+.0) if v != 3 else (H+.75, UP-.1)   # the middle room stands higher
+    for j, d in enumerate((EASTW,)): D_ = V(d); R2 = R_+.34 if j == 0 else r+.3; o_ = V((m, yb, 0))-D_*(r+.45 if j == 0 else R_+.35); salt_vault(o_, d, 2*(r+.45) if j == 0 else 2*R_+.7, R2, H2, U2, **w); [salt_end(o_ if k < 0 else o_+D_*(2*(r+.45) if j == 0 else 2*R_+.7), D_*k, R2, H2, U2, C=.64) for k in (-1, 1)]
+    air_hole((m, yb, H2+U2-.03), .8, .5); W_ = front_of((-L/2, yb, 0), WESTW); E_ = front_of((L/2, yb, 0), EASTW); pane_(W_, 0, 1.25, .42, .36); pane_(E_, .2, 1.25, .42, .36)
+    if v in (0, 3): salt_porch((m, yf+.1, 0), SOUTH, 1.3, .76, 1.0, .62, 'cloth', K); sign_of_clan(F, 0, 2.05, v, .34); cheeks((m, yf-1.2, 0), SOUTH, (.7, .5, .3)); ways = [((m, yf), (m, yf-4), 1.0)]; [pane_(F, x, 1.15, .34, .32) for x in (-1.5, 1.5)]
+    else: k = (1, -1)[v == 2]; x = m+k*(r+1.9); D = salt_porch((x, yw+.75, 0), SOUTH, 1.7, .76, 1.0, .62, 'open' if v == 1 else 'cloth', K); sign_of_clan(D, 0, 1.92, v, .32); cheeks((x, yw-.95, 0), SOUTH, (.65, .4)); ways = [((x, yw), (x, yw-5), 1.0)]; pane_(F, 0, 1.35, .46, .4); v == 1 and round_slab(x+1.5, yw-1.3, .82, -PI/2)
+    if v == 0: A = [(m+r+.5, yw-2.7), (m+r+3.3, yw-2.6)]; [salt_post(*q_, 1.75, .34) for q_ in A]; shade_((A[0][0], yw+.25, 1.75), (A[1][0], yw+.25, 1.75), (*A[1], 1.78), (*A[0], 1.78), K); ways.append(((A[0][0], yw-1.2), (A[1][0], yw-1.2), .9)); [jar_(A[0][0]+.7+.6*i, yw-.9, .8-.1*i) for i in range(3)]; globe_(m-r-1.5, yw-2.2, .48); globe_(m-r-2.2, yw-2.6, .34, True); globe_(m-r-1.2, yw-3.0, .25)
+    if v == 1: A = [(m-r-3.5, yw-2.0), (m-r-.7, yw-2.5)]; [salt_post(*q_, 2.1, .34) for q_ in A]; climb_net((*A[0], 2.0), (*A[1], 2.0), (*A[0], .75), (*A[1], .75), 8, 4, .12); [jar_(A[0][0]+2.8*k_, A[0][1]-.5*k_-.1, .5) for k_ in (.3, .7)]; globe_(m-1, yf-1.4, .42, True); globe_(m-.1, yf-1.7, .3)
+    if v == 2: A = [(m+r+.8, yw-2.3), (m+r+3.6, yw-2.1)]; [salt_post(*q_, 1.6, .32) for q_ in A]; shrimps_((*A[0], 1.55), (*A[1], 1.55), 13, .2); block_pile(m+r+2.0, yw-3.2, (3, 2, 1), .2); jar_(x-1.4, yw-1.5, .8); jar_(x-1.9, yw-1.9, .6, color=1); crystals_(m+.5, yf-1, .1, 5, .36)
+    if v == 3: [globe_(m+a, yf-b, c, e) for a, b, c, e in ((2.2, 1.6, .5, False), (2.9, 2.2, .36, True), (1.9, 2.5, .26, False))]; jar_(m-1.6, yf-1.5, .85); jar_(m-2.1, yf-1.9, .6, color=1); block_pile(m-r-2.2, yw-1.9, (3, 2), .3); [air_hole((m+k_*4.0, yb, T_-.05), .5, .36) for k_ in (-1, 1)]
+    a0 = (1.2, 1.9, .9, 2.3)[v]; blown_salt([(-L/2, yb-R_, L/2, yb+R_), (m-r, yf, m+r, yw+1)], lobe(a0, .9, (1.7, 1.8, 1.7, 1.6)[v]), lobe(a0, 1.5, 2.5, 2, .15), ways, 1.1, v)
+def salt_buried(v):                     # older than the decision to hide, and too high. So people pushed salt over it, and the wind did the rest
+    L, R_, H, UP, p = ((9.0, 2.5, 1.5, 2.1, 1), (9.2, 2.45, 1.3, 2.5, 1.15), (8.8, 2.5, 1.8, 1.7, .9), (9.0, 2.4, 1.4, 2.2, 1))[v]; T_ = H+UP; K = (UMBER, RUST, HONEY, SHRIMP)[v]; side_ = v in (1, 2)
+    if not side_: d = V(SOUTH); o = V((0, L/2, 0)); rect = (-R_, -L/2, R_, L/2)
+    else: d = V(WESTW); o = V((L/2, 0, 0)); rect = (-L/2, -R_, L/2, R_)
+    salt_vault(o, d, L, R_, H, UP, p); salt_end(o, -d, R_, H, UP, p); e = o+d*L; salt_end(e, d, R_, H, UP, p); P = front_of(e, d)
+    if not side_: m = e-d*.1; D = salt_porch(m, d, (1.9, 1.2)[v == 3], .76, 1.15, .62, 'cloth' if v == 0 else 'slab', K); sign_of_clan(P, 0, 2.5, v, .38); [pane_(P, x, 1.6, .4, .4) for x in (-1.45, 1.45)]; z_ = m+d*(1.8, 1.1)[v == 3]; cheeks(z_, d, (1.1, .85, .6, .35)); ways = [((0, -L/2), (0, -L/2-5), 1.05)]
+    else: x = (-2.0, 1.2)[v == 2]; D = salt_porch((x, -R_+.5, 0), SOUTH, 2.3, .78, 1.15, .62, 'open' if v == 2 else 'cloth', K, .3); sign_of_clan(D, 0, 2.08, v, .34); cheeks((x, -R_-1.7, 0), SOUTH, (1.0, .75, .45)); ways = [((x, -R_), (x, -R_-5), 1.05)]; [pane_(P, k, 1.8, .4, .4) for k in (-.8, .8)]; v == 2 and round_slab(x+1.5, -R_-2.0, .85, -PI/2)
+    a0 = (.35, 1.3, 2.0, 2.75)[v]; blown_salt([rect], lobe(a0, (1.35, 1.5, 1.25, 1.45)[v], (3.7, 3.8, 3.5, 3.9)[v], 1.0), lobe(a0, 2.0, 4.8, 1.2, .2), ways, .72, v, T_+.12, 2.2)
+    if v == 0: globe_(-2.3, -L/2-2.0, .5); globe_(-3.0, -L/2-2.5, .34, True); jar_(-1.6, -L/2-3.0, .8); crystals_(-.3, -.5, T_-.05, 4, .3); air_hole((-.2, -2.6, T_-.05), .65, .5)
+    if v == 1: jar_(x+1.6, -R_-2.6, .85); jar_(x+2.2, -R_-2.3, .6, color=1); [globe_(x-1.7-.6*i, -R_-2.6-.3*i, .42-.08*i, i == 1) for i in range(3)]; air_hole((x+.3, 0, T_-.05), .65, .5)
+    if v == 2: a_, b_ = (x-4.4, -R_-2.6), (x-1.7, -R_-2.8); [salt_post(*q, 1.6, .32) for q in (a_, b_)]; shrimps_((*a_, 1.55), (*b_, 1.55), 12, .2); jar_(x-1.4, -R_-3.5, .7); air_hole((x+1.5, 0, T_-.05), .7, .5); globe_(x-3, -R_-3.6, .4, True)
+    if v == 3: jar_(1.6, -L/2-2.4, .8); jar_(2.1, -L/2-2.0, .55); block_pile(2.9, -L/2-2.9, (3, 2, 1), -.3); globe_(2.0, -L/2-3.6, .36, True); air_hole((.3, -2.2, T_-.05), .65, .5)
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -2590,8 +2756,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())]),
     'strongholds': (['grey', 'slates', 'cutgrey', 'oldwood', 'painted', 'ore', 'coal', 'steel', 'crag', 'pool', 'hide', 'lit', 'end', 'rope', 'door', *BASIC], [('narrow', dressed(gap_house, (.86, OCHRE), (.78, BLUE), (1, RED), (.78, GREEN)), ()), ('normal', dressed(work_house, (.86, BLUE), (1, GREEN), (.78, OCHRE), (1, RED)), ()),
         ('smithy', dressed(smithy, (.86, RED), (.78, GREEN), (.78, BLUE), (1, OCHRE)), ()), ('end', dressed(end_house, (.78, RED), (1, BLUE), (.86, GREEN), (1, OCHRE)), ()), ('trader', dressed(ore_house, (.86, GREEN), (1, RED), (.78, OCHRE), (.86, BLUE)), ())]),
-    'olmiri': (['oldbark', 'barkslab', 'cushion', 'treebark', 'bigleaf', 'albileaf', 'bloom', 'linen', 'rope', 'lit', 'end', *BASIC], [('small', small_round, ()), ('normal', normal_round, ()), ('two-rounds', two_rounds, ()), ('on-root', root_house, ()), ('hanging', hanging_fruit, ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds', 'olmiri')             # the lands that lose their hidden faces
+    'olmiri': (['oldbark', 'barkslab', 'cushion', 'treebark', 'bigleaf', 'albileaf', 'bloom', 'linen', 'rope', 'lit', 'end', *BASIC], [('small', small_round, ()), ('normal', normal_round, ()), ('two-rounds', two_rounds, ()), ('on-root', root_house, ()), ('hanging', hanging_fruit, ())]),
+    'sorenai': (['saltblock', 'blownsalt', 'jar', 'pinkmeat', 'linen', 'rope', 'lit', *BASIC], [('round', salt_round, ()), ('normal', salt_normal, ()), ('side-vault', salt_side, ()), ('cross-vault', salt_cross, ()), ('blown-salt', salt_buried, ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds', 'olmiri', 'sorenai')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:

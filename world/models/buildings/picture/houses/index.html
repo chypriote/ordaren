@@ -30,7 +30,8 @@ const lands = {
   'thin-soil': ['Small towns on thin soil', { 'one-room': 'One room', normal: 'Normal house', guests: 'House with a room for guests', rock: 'House against the rock', store: 'House with a full store' }],
   steppe: ['Families of the steppe', { small: 'Small tent', normal: 'Normal tent', joined: 'Two tents joined', mound: 'Tent at an empty mound', seeds: 'Tent with a seed roof' }],
   strongholds: ['Towns at the strongholds', { narrow: 'Narrow house', normal: 'Normal house', smithy: 'Smithy', end: 'End house', trader: 'House of an ore trader' }],
-  olmiri: ['Olmiri', { small: 'Small house', normal: 'Normal house', 'two-rounds': 'Two round houses', 'on-root': 'House on a root', hanging: 'Hanging house' }] };
+  olmiri: ['Olmiri', { small: 'Small house', normal: 'Normal house', 'two-rounds': 'Two round houses', 'on-root': 'House on a root', hanging: 'Hanging house' }],
+  sorenai: ['Sorenai', { round: 'Round house', normal: 'Normal vault', 'side-vault': 'House with a side vault', 'cross-vault': 'House with a cross vault', 'blown-salt': 'Vault below blown salt' }] };
 const loader = new GLTFLoader(), files = {}, made = {}; let shown, land;
 window.show = async (place, name = Object.keys(lands[place][1])[0], turn = .45, up = .35) => {
   const key = `${place}/${name}`, all = (await (files[place] ??= loader.loadAsync(`${place}.glb`))).scene;
