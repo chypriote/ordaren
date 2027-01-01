@@ -73,6 +73,6 @@ for sy in (1, -1):
 S.branch('Shard', 'blue', [(447, 886, 473, 886, 9), (449, 898, 473, 899, 9), (461, 913)], 2)
 grey = lambda p: abs(p[0]-p[2]) < .05
 S.paint(sys.argv[1], 'maforlis', {
-    'slab': dict(color=hexa('#a59c98'), pic=.85, line=.9, dark=.6, jit=.08, side=.05, tint=(.71, .725, .76), own=lambda p: p[1] > .12), 'rock': dict(color=hexa('#5d5651'), pic=.35, line=.55, grain=.1, dir=(.4, 0, 1), dark=.4, jit=.1, tint=(1.05, 1.05, 1.05), own=lambda p: grey(p) and abs(p[1]-(p[0]+p[2])/2) < .012 and .02 < p[1] < .5),
+    'slab': dict(color=hexa('#a59c98'), pic=.85, line=.9, dark=.6, jit=.08, side=.05, tint=(.66, .675, .71), own=lambda p: p[1] > .12), 'rock': dict(color=hexa('#5d5651'), pic=.35, line=.55, grain=.1, dir=(.4, 0, 1), dark=.4, jit=.1, tint=(1.05, 1.05, 1.05), own=lambda p: grey(p) and abs(p[1]-(p[0]+p[2])/2) < .012 and .02 < p[1] < .5),
     'black': dict(color=hexa('#2e2c2b'), line=.5, grain=.06, dir=(1, 0, 1), jit=.18), 'leather': dict(color=hexa('#3e2b1e'), line=.35, grain=.2, dir=(1, 0, .3)), 'green': dict(color=hexa('#4a581f'), line=.5, grain=.2, jit=.1), 'leaf': dict(color=hexa('#4e6024'), line=.55, jit=.14, side=.3),
     'red': dict(color=hexa('#7c2a1a'), line=.55, jit=.12, side=.3), 'blue': dict(color=hexa('#2f5679'), line=.65, jit=.14, side=.3), 'white': dict(color=hexa('#a39d99'), line=.7, jit=.06, side=.3)})
