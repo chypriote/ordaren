@@ -1,11 +1,11 @@
-where,people,grain_after_seed_and_losses_in_tons,other_food_as_tons_of_grain,needed_in_tons,sold_in_tons
-Tranelle,572500,79700,70600,160300,2700
-Varagne,703500,185100,28400,197000,10200
-Neresol,800000,232200,10000,224000,4000
-Strongholds and the edge of the crevices,80000,0,15700,22400,0
-Miners and slaves in the crevices,8000,0,0,2200,0
-Medrenne,40000,1800,9500,11200,0
-New towns and cities of Tranelle,149750,28800,8700,42000,0
-New towns and cities of Neresol,329650,71000,3900,92300,0
-New towns and cities of Varagne,357150,77100,9700,100000,0
-New towns and cities of Medrenne,27750,6400,700,7800,0
+where,people,grain_after_seed_and_losses_in_tons,other_food_as_tons_of_grain,needed_in_tons
+Tranelle,572500,79700,70600,160300
+Varagne,703500,185100,28400,197000
+Neresol,800000,232200,10000,224000
+Strongholds and the edge of the crevices,80000,0,15700,22400
+Miners and slaves in the crevices,8000,0,0,2200
+Medrenne,40000,1800,9500,11200
+New towns and cities of Tranelle,149750,28800,8700,42000
+New towns and cities of Neresol,329650,71000,3900,92300
+New towns and cities of Varagne,357150,77100,9700,100000
+New towns and cities of Medrenne,27750,6400,700,7800

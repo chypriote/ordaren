@@ -140,6 +140,7 @@ const middle = sum(CITIES.Varagne, rich) / CITIES.Varagne.length;
 // For one normal year, in tons: "fields" is the grain, "other" comes from fish, moss and the wood, and "sells" and "buys" go over the roads. A town buys what it
 // does not grow or catch, but nobody sends for less than one cart in half a year.
 const mustBuy = ({ people, fields, other }) => { const tons = people * EATS * ENOUGH - fields - other; return tons / 2 < CART ? 0 : tons; };
+const over = ({ people, fields, other }) => Math.max(0, fields + other - people * EATS);
 function firstLands() {
   const villages = Object.groupBy(firstDay('villages-of-the-lords'), ({ lord }) => lord);
   const mere = [...Object.keys(villages), ...ON_THE_WATER].map((name) => {
@@ -149,7 +150,7 @@ function firstLands() {
     const grown = (+fields + sum(own, (one) => +one.fields_in_hectares)) * perHectare;
     const eatsFrom = (hectares, all) => hectares * perHectare / (all * EATS);
     const store = reserve(days, +town, eatsFrom(+fields, +town)) + sum(own, (one) => reserve(one.food_store_in_days, +one.people, eatsFrom(+one.fields_in_hectares, +one.people)));
-    return { name, region: 'Tranelle', people, fields: grown, other: notGrain(name), sells: 0, store };
+    return { name, region: 'Tranelle', people, fields: grown, other: notGrain(name), store };
   });
   const west = Object.entries(CITIES).flatMap(([region, cities]) => {
     const all = regions[region];
@@ -158,26 +159,32 @@ function firstLands() {
       const people = all.people * share(name), town = +place(name).people;
       return {
         name, region, people, fields: all.grain_after_seed_and_losses_in_tons * share(name), other: all.other_food_as_tons_of_grain * share(name),
-        sells: all.sold_in_tons * share(name), store: reserve(place(name).food_store_in_days, town) + reserve(farmVillage(region).food_store_in_days, people - town),
+        store: reserve(place(name).food_store_in_days, town) + reserve(farmVillage(region).food_store_in_days, people - town),
       };
     });
   });
   const edge = [regions['Strongholds and the edge of the crevices'], regions['Miners and slaves in the crevices']];
   const edgePeople = sum(edge, (row) => +row.people);
-  const crevices = { name: 'the crevices', region: 'the crevices', people: edgePeople, fields: 0, other: sum(edge, (row) => +row.other_food_as_tons_of_grain), sells: 0, store: reserve(250, edgePeople, 0) };
+  const crevices = { name: 'the crevices', region: 'the crevices', people: edgePeople, fields: 0, other: sum(edge, (row) => +row.other_food_as_tons_of_grain), store: reserve(250, edgePeople, 0) };
   const old = [...mere, ...west, crevices], ties = Object.groupBy(firstDay('ties'), ({ tie }) => tie);
   const protectors = Object.fromEntries(ties.protectorate.map(({ town, city }) => [town, city]));
   // The old lands are cities, lords and the crevices. Each city can sell grain.
   const cities = new Set(old.map(({ name }) => name).filter((name) => name !== 'the crevices'));
   const lands = [...old, ...townLands(new Set(old.map(({ name }) => name)))].map((land) => ({
-    ...land, buys: mustBuy(land), city: cities.has(land.name) || isCity(land.name), atFirst: land.people, work: 1, full: land.store * 1.05 + land.people * EATS * 0.03,
+    ...land, buys: mustBuy(land), sells: over(land), city: cities.has(land.name) || isCity(land.name), atFirst: land.people, work: 1, full: land.store * 1.05 + land.people * EATS * 0.03,
     hungry: 0, tired: 0, forSale: 0, unsold: 0, wasted: 0,
     // A rich city or town buys more stones.
     // Rule: food 4.
     pays: land.region === 'Varagne' ? Math.sqrt(Math.sqrt(Math.sqrt(rich(land.name) / middle))) : 0,
     ...(land.name === 'the crevices' ? {} : { ruler: COUNCIL, ...firstState(land.name), protector: protectorOf(land.name) ?? protectors[land.name] ?? null }),
   }));
-  const first = prices(lands, eatsNow), usual = prices(lands, eatsNow, ({ full }) => full);
+  // The year before the first day was a normal one, with full stores, and each town offered what it did not eat. So the market of such a year says how much the
+  // old farm cities sold. The other towns begin with nothing sold, and the first harvest counts their sales.
+  const normal = () => prices(lands, eatsNow, ({ full }) => full), before = normal();
+  for (const land of lands) land.usual = before.get(land.name);
+  const { sells } = sendCarts(lands, { sends: new Map(lands.filter((land) => land.sells).map((land) => [land, land.sells / 2])), lacks: new Map(), eats: eatsNow, price: before });
+  for (const land of lands) land.sells = CITIES[land.region]?.includes(land.name) ? 2 * (sells.get(land) ?? 0) : 0;
+  const first = prices(lands, eatsNow), usual = normal();
   // "usual" is the price when all stores are full, and "dear" says how much more the buyers of a city pay today.
   for (const land of lands) Object.assign(land, { price: first.get(land.name), usual: usual.get(land.name), dear: 1, coming: 0 });
   return lands;

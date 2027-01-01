@@ -35,6 +35,6 @@ export function townLands(played) {
     // How much of its food a place grows. The rest comes from fish, moss and the wood.
     const grows = (area, many) => Math.min(1, area * gives / (many * EATS));
     const store = reserve(+days, +people, grows(+hectares, +people)) + own * reserve(+farm.food_store_in_days, +farm.people, grows(farm.fields_in_hectares, farm.people));
-    return { name, region, people: live, fields, other: notGrain(name), sells: 0, store, ...(region === 'Varagne' ? { young: YOUNG_SOIL } : {}) };
+    return { name, region, people: live, fields, other: notGrain(name), store, ...(region === 'Varagne' ? { young: YOUNG_SOIL } : {}) };
   });
 }

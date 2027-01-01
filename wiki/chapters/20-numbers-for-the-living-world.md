@@ -14,7 +14,7 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | [Goods](../../base/first-day/goods.csv) | What towns can sell to each other, and where each good comes from |
 | [Goods of places](../../base/first-day/goods-of-places.csv) | How well each town makes each good, and how much it wants each grain, from 0 to 10. `globe/town_goods.py` calculates it |
 | [Prices](../../base/first-day/prices.csv) | What things cost, in the money of each place |
-| [Food by region](../../base/first-day/food-by-region.csv) | What each region grows, eats and sells in a year |
+| [Food by region](../../base/first-day/food-by-region.csv) | What each region grows and eats in a year |
 | [Food that is not grain](../../base/first-day/food-that-is-not-grain.csv) | What each town eats from fish, moss and the wood. What is still missing, it buys |
 | [Villages by kind](../../base/first-day/villages-by-kind.csv) | People, fields, food and coins of a normal village |
 | [Villages of the lords](../../base/first-day/villages-of-the-lords.csv) | Which village belongs to which lord |
