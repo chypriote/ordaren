@@ -36,6 +36,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Buildings and towns
 
 - [Houses](../../../world/models/buildings/houses.html)
+- [Houses in the new art style](../../../world/models/buildings/picture/index.html)
 - [Special buildings](../../../world/models/buildings/special.html)
 - [Towns as miniatures](../../../world/models/buildings/towns.html)
 - [Valmor](../../../world/models/valmor/index.html)
@@ -89,5 +90,6 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 ## Land and sky
 
+- [What events leave behind](../../../world/models/traces/index.html)
 - [Wild land](../../../world/models/land/index.html)
 - [Sky and weather of Valmor](../../../world/models/sky/index.html)
