@@ -30,7 +30,7 @@ A suit of plate needs about 25 kg of metal and costs a farmer about 7,500 days o
 | Rank | Armor | Where the sign of the order is |
 | --- | --- | --- |
 | Recruit | A thick vest of woven rushes, and an iron hat | No sign. An armband in the color of the order |
-| Knight | The same vest with narrow metal bands around the chest and the hips. Metal strips on the forearms, small metal shoulders, and a helmet | On a long cloth that hangs from the belt in front |
+| Knight | The same vest with narrow metal bands around the chest and the hips. Large metal shoulders, plates on the forearms, metal gloves, a piece on each knee, metal boots and a helmet | On a long cloth that hangs from the belt in front |
 | Sword bearer | A breastplate on the vest, and metal bands on the hips. Metal on both arms, the shoulders, the knees and the lower legs | On the front cloth, the breastplate and the shoulder of the sword arm |
 | Leader | Full plate | On the front cloth, the breastplate, and a cloth in the colors of the order on each shoulder |
 
