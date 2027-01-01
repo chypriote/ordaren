@@ -104,20 +104,18 @@ class Sword:
         'rings: (radius, depth) from the setting to the flat top; point: how much the middle of the top stands out'
         for sy in sides:
             s.rings(name, mat, [[(cx+wide*q*math.sin(math.radians(turn+k*360/n)), -sy*d, row-q*math.cos(math.radians(turn+k*360/n))) for k in range(n)] for q, d in rings]+[[(cx, -sy*(rings[-1][1]+point), row)]], flow=False)
-    def stone(s, mat, cx, row, r, rim):
-        'the main stone: the same cut on every sword, on both sides. r: radius, rim: depth of the setting'
-        s.gem(mat, cx, row, [(r, rim-8), (r*.97, rim+r*.12), (r*.6, rim+r*.4)], n=10, turn=0, point=r*.05)
-    def seat(s, cx, row, r, outer):
-        'a hole for the main stone, and the points of the outline `outer` that face its corners'
-        H, O = [], []; C = [(cx+r*math.sin(k*math.pi/5), row-r*math.cos(k*math.pi/5)) for k in range(10)]
-        for k in range(20):
-            a, b = C[k//2], C[(k//2+k % 2) % 10]; h = ((a[0]+b[0])/2, (a[1]+b[1])/2); d = unit(np.array([h[0]-cx, h[1]-row])); H.append(h)
-            for p, q in zip(outer, outer[1:]+outer[:1]):
-                M = np.array([[d[0], p[0]-q[0]], [d[1], p[1]-q[1]]])
-                if abs(np.linalg.det(M)) < 1e-9: continue
-                t, u = np.linalg.solve(M, (p[0]-cx, p[1]-row))
-                if t > 0 and -1e-9 <= u <= 1+1e-9: O.append((cx+d[0]*t, row+d[1]*t)); break
-        return H, O
+    def seat(s, cx, row, k=1):
+        'the eight corners of the main stone, from the top to the left; k: size'
+        return [(cx+k*x, row+k*y) for x, y in ((0, -57), (-26, -32), (-40, 0), (-26, 32), (0, 57), (26, 32), (40, 0), (26, -32))]
+    def stone(s, mat, cx, row, k, rim):
+        'the main stone: the same diamond cut on every sword, on both sides. rim: depth of its edge'
+        for sy in (1, -1):
+            at = lambda q, d: [(x, -sy*d, r) for x, r in s.seat(cx, row, k*q)]; M = at(1, rim)
+            for i in (1, 3, 5, 7): M[i] = (cx+(M[i][0]-cx)*.84, -sy*(rim+7*k), row+(M[i][2]-row)*.91)
+            V = at(1.06, rim-13)+M+[(cx+k*x, -sy*(rim+d*k), row+k*r) for x, d, r in ((1, 20, -22), (-17, 23, 1), (0, 21, 22), (18, 23, 1))]+[(cx, -sy*(rim-17), row)]; F = []
+            for i in range(8): j = (i+1) % 8; F += [(i, j, 8+j, 8+i), (i, j, 20)]
+            F += [(8, 9, 16), (9, 17, 16), (9, 10, 17), (10, 11, 17), (11, 18, 17), (11, 12, 18), (12, 13, 18), (13, 19, 18), (13, 14, 19), (14, 15, 19), (15, 16, 19), (15, 8, 16), (16, 17, 18, 19)]
+            s.solid('Stone', mat, V, F)
     def frame(s, mat, hole, outer, high, mid=.42, out=12, back=8, lift=4):
         'a raised frame round a stone, on both sides; high: depth of the edge at each corner. Returns the two parts'
         W = []

@@ -21,29 +21,30 @@ R += [ring((715, 715, 700, 731, 715), mid=3), ring((761,)*5, mid=1.5), ring((787
 BL = S.rings('Blade', 'slab', R, flow=False)
 # ---------- rock: an outline in the front view, rough facets towards the middle
 def crag(outline, high, seed, hole=None, step=17, edge=34, tip=None):
-    'rough rock: loose points inside the outline of the front view, joined to facets; edge: how far from the outline the rock reaches its full half depth; tip: the row where the rock ends in a point'
+    'rough rock: loose points inside the outline of the front view, joined to facets; edge: how far from the outline the rock reaches its full half depth; hole: the middle of the main stone; tip: the row where the rock ends in a point'
     from scipy.spatial import Delaunay
     g = np.random.default_rng(seed); O = [np.array(p, float) for p in outline]; O = [q for a, b in zip(O, O[1:]+O[:1]) for q in [a+(b-a)*k/m+(g.uniform(-1.5, 1.5, 2) if k else 0) for m in [max(1, round(np.hypot(*(b-a))/15))] for k in range(m)]]; n = len(O); E = list(zip(O, O[1:]+O[:1]))
     def inside(p): return sum((a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]) for a, b in E) % 2 == 1
     def away(p): return min(np.hypot(*(p-a-(b-a)*np.clip((p-a) @ (b-a)/((b-a) @ (b-a)), 0, 1))) for a, b in E)
+    def near_hole(p): x, y = abs(p-hole); return x/48+y/67 < 1.25 and x < 48 and y < 67
     V = [(*p, g.uniform(-4, 4)) for p in O]; lo, hi = np.min(O, 0), np.max(O, 0); F = []
     for s in (1, -1):
         P = []
-        if hole: (cx, cy), q = hole; P += [(cx+w*math.sin(k*math.pi/9+.1), cy+w*math.cos(k*math.pi/9+.1), d+g.uniform(-e, e)) for w, d, e in ((q, 26, 0), (q+2.5, high-2, 1.5)) for k in range(18)]+[(cx, cy, 24)]
+        if hole: P += [(x, y, d+g.uniform(-e, e)) for w, d, e in ((1.01, 24, 0), (1.07, high-2, 1.5)) for a, b in zip(S.seat(*hole, w), S.seat(*hole, w)[1:]+S.seat(*hole, w)[:1]) for x, y in (a, ((a[0]+b[0])/2, (a[1]+b[1])/2))]+[(*hole, 22)]
         if tip: P += [(372, tip-9, 5), (372, tip-21, 11)]
         for i, y in enumerate(np.arange(lo[1]+6, hi[1], step*.87)):
             for x in np.arange(lo[0]+(i % 2)*step/2, hi[0], step):
                 p = np.array((x, y))+g.uniform(-.3, .3, 2)*step
-                if inside(p) and (w := away(p)) > 4.5 and not (hole and np.hypot(*(p-hole[0])) < hole[1]+9): P.append((*p, min(high*math.sin(math.pi/2*min(1, (w+5)/edge)), (tip-y)*.5 if tip else 99)+g.uniform(-4, 4)*(.4 if tip and y > tip-40 else 1)))
+                if inside(p) and (w := away(p)) > 4.5 and not (hole and near_hole(p)): P.append((*p, min(high*math.sin(math.pi/2*min(1, (w+5)/edge)), (tip-y)*.5 if tip else 99)+g.uniform(-4, 4)*(.4 if tip and y > tip-40 else 1)))
         Q = np.array([*O, *[p[:2] for p in P]]); I = list(range(n))+[len(V)+k for k in range(len(P))]; V += [(x, r, d*s) for x, r, d in P]
         F += [tuple(I[k] for k in f) for f in Delaunay(Q).simplices if inside(Q[f].mean(0))]
     return S.solid('Rock', 'rock', [(x, -d, r) for x, r, d in V], F)
 body = [(330, 782), (372, 776), (418, 777), (440, 787), (462, 800), (470, 828), (476, 858), (473, 899), (455, 906), (432, 917), (419, 933), (404, 949), (393, 965), (373, 967), (352, 965), (338, 946), (325, 926), (303, 906), (280, 909), (268, 886), (260, 862), (268, 822), (284, 796)]
-ROCK = [crag(body, 46, 1, hole=((373, 853), 44.5)),
+ROCK = [crag(body, 46, 1, hole=(373, 855)),
     crag([(277, 713), (300, 706), (326, 710), (346, 721), (362, 738), (391, 748), (402, 765), (414, 780), (396, 802), (368, 812), (322, 818), (283, 788), (269, 760), (273, 735)], 40, 2, edge=30),
     crag([(212, 769), (226, 775), (239, 779), (247, 788), (264, 791), (290, 797), (300, 830), (290, 862), (262, 881), (250, 885), (242, 885), (233, 870), (223, 854), (219, 830), (205, 810), (206, 790)], 30, 3),
     crag([(537, 770), (522, 777), (508, 780), (498, 789), (482, 793), (455, 800), (446, 835), (458, 864), (482, 881), (492, 885), (501, 885), (513, 872), (521, 857), (522, 838), (530, 824), (541, 815), (543, 792)], 30, 4)]
-S.stone('black', 373, 853, 45, 40)
+S.stone('black', 373, 855, 1, 37)
 POM = crag([(352, 1099), (372, 1097), (392, 1096), (405, 1099), (412, 1113), (427, 1141), (412, 1157), (398, 1170), (397, 1185), (387, 1199), (372, 1219), (357, 1199), (356, 1190), (346, 1180), (345, 1163), (336, 1157), (318, 1141), (334, 1117), (337, 1104)], 36, 6, step=14, edge=40, tip=1221)
 # ---------- grip
 GRIP = S.turned('Grip', 'leather', M, [(r, 20, 17.5) for r in (955, 980, 1005, 1030, 1055, 1080, 1108)]); S.straps('Wrap', 'leather', M, 966, 1108, 19.4, 16.9, 24, 19, thick=2, phase=45, up=1)

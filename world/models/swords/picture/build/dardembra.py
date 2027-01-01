@@ -11,7 +11,7 @@ S.vein('vein', [(372, 256, .3), (374, 278, 1.1), (382, 320, 1.8), (375, 350, 1.8
 # ---------- the star
 C = (372.5, 852); W = []
 half = [(0, 771), (23, 800), (40.5, 814), (49, 832), (64.5, 852), (49, 874), (40.5, 892), (25, 906), (0, 934)]; out = [(C[0]-x, r) for x, r in half]+[(C[0]+x, r) for x, r in half[-2:0:-1]]
-ring = [(C[0]-41*math.sin(k*math.pi/8), C[1]-41*math.cos(k*math.pi/8)) for k in range(16)]; dip = [(.55*a+.45*c, .55*b+.45*d) for (a, b), (c, d) in zip(out, ring)]
+side = lambda q: [p for a, b in zip(S.seat(*C, q), S.seat(*C, q)[1:]+S.seat(*C, q)[:1]) for p in (a, ((a[0]+b[0])/2, (a[1]+b[1])/2))]; ring = side(1.02); dip = [(.55*a+.45*c, .55*b+.45*d) for (a, b), (c, d) in zip(out, ring)]
 W.append(S.plate('Star', 'metal', [(34, ring), (27, dip), (15, out), (-15, out), (-27, dip), (-34, ring)]))
 for tip, a, m, b in (((254, 729), (348, 799), (330, 812), (311, 827)), ((144, 852), (311, 827), (307, 852), (312, 879)), ((253.5, 981), (311, 879), (331, 893), (348, 909))):
     for k in (1, -1):
@@ -20,8 +20,8 @@ for tip, a, m, b in (((254, 729), (348, 799), (330, 812), (311, 827)), ((144, 85
         W.append(S.rings('Spike', 'metal', [[(tip_x, 0, tip_r) for tip_x, tip_r in [X(tip)]]]+[[(x, y, r) for x, r, y in q] for q in R[::-1]], flow=False))
 S.union('Star', 'metal', W)
 for sy in (1, -1):
-    c = lambda q, y: [(C[0]+q*math.sin(k*math.pi/10), sy*y, C[1]-q*math.cos(k*math.pi/10)) for k in range(20)]; S.rings('Setting', 'rim', list(map(list, zip(*[c(41.5, -31), c(40.5, -37), c(37.5, -37), c(36.5, -31)]))), loop=True, flow=False)
-S.stone('stone', *C, 38, 31)
+    c = lambda q, y: [(x, sy*y, r) for x, r in S.seat(*C, q)]; S.rings('Setting', 'rim', list(map(list, zip(*[c(1.03, -31), c(1, -37), c(.93, -37), c(.9, -31)]))), loop=True, flow=False)
+S.stone('stone', *C, .9, 32)
 # ---------- grip and pommel
 S.turned('Grip', 'leather', 372, [(r, 22, 18.5) for r in (905, 950, 995, 1040, 1085, 1132)])
 S.straps('Strap', 'strap', 372, 905, 1124, 21, 17.5, 67, 13, thick=3.2, starts=2, phase=0)
