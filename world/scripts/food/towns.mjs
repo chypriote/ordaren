@@ -6,12 +6,13 @@ import { PLACE } from '../shared/roads.mjs';
 import { nearestRegions } from '../../../names/regions.mjs';
 
 const REGION = { tranelle: 'Tranelle', varagne: 'Varagne', neresol: 'Neresol', medrenne: 'Medrenne' };
-// What a land has too much of in a normal year, so that a small loss makes nobody hungry.
-const ENOUGH = 1.01;
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 const villages = Object.groupBy(firstDay('villages-of-the-towns'), ({ town }) => town);
 const places = firstDay('places');
+// What each town eats from fish, moss and the wood in a year. A town without a line eats only grain.
+const others = Object.fromEntries(firstDay('food-that-is-not-grain').map(({ place, tons_of_grain_that_it_is_worth: tons }) => [place, +tons]));
+export const notGrain = (name) => others[name] ?? 0;
 
 const TOWNS = new Set(['town', 'farm', 'shore', 'stilt', 'mine']);
 // The clans of Medrenne and the Sorenai count the people of these towns.
@@ -34,6 +35,6 @@ export function townLands(played) {
     // How much of its food a place grows. The rest comes from fish, moss and the wood.
     const grows = (area, many) => Math.min(1, area * gives / (many * EATS));
     const store = reserve(+days, +people, grows(+hectares, +people)) + own * reserve(+farm.food_store_in_days, +farm.people, grows(farm.fields_in_hectares, farm.people));
-    return { name, region, people: live, fields, other: Math.max(0, live * EATS * ENOUGH - fields), buys: 0, sells: 0, store, ...(region === 'Varagne' ? { young: YOUNG_SOIL } : {}) };
+    return { name, region, people: live, fields, other: notGrain(name), store, ...(region === 'Varagne' ? { young: YOUNG_SOIL } : {}) };
   });
 }
