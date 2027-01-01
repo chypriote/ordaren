@@ -11,7 +11,7 @@ const villages = Object.groupBy(firstDay('villages-of-the-lords'), ({ lord }) =>
 const coinsOfVillage = Object.fromEntries(inTranelle.map((row) => [row.kind.toLowerCase(), +row.coins_in_grams_of_astrel]));
 
 // The companies of Mirova and the slave hunters keep and spend their coins in the nearest town.
-const COMPANIES = { Scannari: 'Piassut', Senzasa: 'Ovarim', Malisti: 'Ovarim', Dolaqua: 'Timpoz', 'Slave hunters': 'Timpoz' };
+const COMPANIES = { Scannari: 'Piassut', Senzasa: 'Ovarim', Malisti: 'Ovarim', Dolaqua: 'Calamut', 'Slave hunters': 'Timpoz' };
 const companies = firstDay('companies-clans-and-bandits').filter(({ name }) => COMPANIES[name]);
 // In the crevices, the strongholds, the miners and the villages at the edge have one chest together. Most miners live in camps.
 const MINERS = 8000, IN_A_CAMP = 25, strongholds = places.filter(({ place }) => ['fort', 'knight', 'post'].includes(PLACE[place]?.t));

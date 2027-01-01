@@ -11,7 +11,7 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | List | What it holds |
 | --- | --- |
 | [Coins](../../base/first-day/coins.csv) | The worth of each coin in Astrel |
-| [Goods](../../base/first-day/goods.csv) | What towns can sell to each other, where each good comes from, how much of it a person uses in a year, and the worth of a cart on the first day. Colored stone has its price in the list of prices |
+| [Goods](../../base/first-day/goods.csv) | What towns can sell to each other, where each good comes from, how much of it a person uses in a year, and the worth of a cart on the first day. A softer metal says which good it takes the place of, and what part of its time it lasts. Colored stone has its price in the list of prices |
 | [New metal](../../base/first-day/new-metal.csv) | Where new metal for money comes from, and its worth in a year |
 | [Goods of places](../../base/first-day/goods-of-places.csv) | How well each town makes each good, and how much it wants each grain, from 0 to 10. `globe/town_goods.py` calculates it |
 | [Prices](../../base/first-day/prices.csv) | What things cost, in the money of each place |

@@ -10,7 +10,9 @@ from scipy.spatial import cKDTree
 import check as c, town_numbers as t
 
 OUTSIDE = ('groves', 'sorenai')     # the folders of base/land/provinces.csv whose places are not in this list
-MINES = ('Ferrun', 'Rialta', 'Caldrun')     # the towns that own a mine in the rim, see their pages
+# the towns with a mine. Hard metal is only in the rims of the old crater. The two others are softer
+MINES = dict(metal=('Ferrun', 'Rialta', 'Caldrun', 'Zordofo', 'Bracese', 'Fiper', 'Bonce', 'Narmay'),
+             mezlam=('Permol', 'Rivata', 'Bogrise', 'Coaverto'), peleg=('Reclis', 'Mutripa', 'Caudo'))
 GRAINS = ('orzina', 'debru', 'cacino')
 WET, HOT = 2500, 2200           # km from the Mere and from lava at which the air and the soil are only half as good for their grain
 RICH = 25000                    # coins in grams of Astrel at which a town wants the grains of others half as much as it can
@@ -52,7 +54,8 @@ def goods(g):
     around = cKDTree(at).query_ball_point(here, 150)
     high = np.array([(height[k] > 600).mean() for k in around])
     beside = lambda towns, half: near(cKDTree(c.xyz([g.at(n) for n in towns])).query(here)[0], half, 4)
-    make['metal'] = np.maximum(beside(MINES, 60), np.minimum(1, 3 * high) * near(to('the Mere'), 700, 4))     # the rims of the old crater
+    make['metal'] = np.maximum(beside(MINES['metal'], 60), np.minimum(1, 3 * high) * near(to('the Mere'), 700, 4))     # the rims of the old crater
+    make |= {k: beside(MINES[k], 60) for k in ('mezlam', 'peleg')}
     woods = np.isin(ground, [c.LAND['great forest'], c.LAND['burnt woodland']])
     make['wood'] = np.minimum(1, 2 * np.array([woods[k].mean() for k in around]))
     make['dried_fish'] = near(to('the Mere', 'Mirova', 'a lake'), 40, 4)

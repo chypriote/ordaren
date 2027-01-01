@@ -1,13 +1,15 @@
 // Tests the rules about goods and coins.
 //
 //   node --test world/scripts/trade/market.test.mjs
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { firstFood, harvest } from '../food/food.mjs';
 import { chance } from '../shared/chance.mjs';
 import { landIn } from '../shared/lists.mjs';
 import { carry, coinsOf, firstChest } from './chest.mjs';
-import { allCoins, marketYear, onTheRoads, WARES } from './market.mjs';
+import { asText, cards, FILE } from './cards.mjs';
+import { allCoins, marketYear, onTheRoads, setsMarket, WARES } from './market.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
 // Half a year of trade on the first day, without grain and stones.
@@ -47,6 +49,11 @@ test('trade 10: coins go back for the grain, and a town that cannot pay still ge
   assert.ok(poor.paid < rich.paid && Math.abs(poor.paid + poor.owed - rich.paid) < 1);
 });
 
+test('trade 10: a soft metal takes the place of the hard one, most of all far from the Mere', () => {
+  const { food } = trade(), part = (region) => { const near = food.lands.filter((land) => land.region === region), uses = (good) => sum(near, ({ wares }) => wares[good].own + wares[good].buys); return uses('metal') / (uses('metal') + uses('mezlam') + uses('peleg')); };
+  assert.ok(part('Tranelle') > part('Varagne') && part('Varagne') > part('Medrenne'));
+});
+
 test('trade 11: no coin comes from nothing, and none disappears but the lost ones', () => {
   for (const food of played) assert.ok(Math.abs(allCoins(food) - allCoins(played[0]) - food.market.found + food.market.lost) < 2, `year ${food.year}`);
   for (const food of played) for (const land of food.lands) assert.ok(coinsOf(land) >= 0 && Number.isFinite(land.coins), land.name);
@@ -63,6 +70,21 @@ test('trade 11: the first chest holds the town and its villages, and who walks a
 test('trade 12: a market city gets more when more goes through it', () => {
   const keeps = (tons) => { const food = firstFood(); marketYear(food, food.lands, { grain: tons ? grainTo(food, 'Solvano', 'Narmay', tons) : [], stones: new Map() }); return sum(food.lands.filter(({ name }) => !['Solvano', 'Narmay'].includes(name)), ({ books }) => Math.max(0, books['market cities'] ?? 0)); };
   assert.ok(keeps(300) > keeps(0));
+});
+
+// How much a market keeps after some years. "km" is how much longer the way around is.
+const market = (ruler, km, years = 20) => { const land = { ruler: { ambition: 5, cleverness: 5, ...ruler } }, passing = new Map([[Math.round(Math.log2(km)), 1000]]); for (let i = 0; i < years; i++) setsMarket(land, passing); return land.keeps; };
+test('trade 12: an ambitious ruler takes more, most of all where everyone must pass, and a clever one stays near the best part', () => {
+  assert.ok(market({ ambition: 9 }, 1000) > market({}, 1000) && market({}, 1000) > market({ ambition: 2 }, 1000));
+  assert.ok(market({ ambition: 9 }, 60000) > 2 * market({ ambition: 9 }, 300));
+  const far = (cleverness) => Math.abs(market({ ambition: 9, cleverness }, 1000) - market({}, 1000));
+  assert.ok(far(9) < far(3));
+});
+
+test('trade 12: people avoid a dear market, so a part that is too high brings less', () => {
+  const keeps = (part) => trade((food, land) => { land('Foscar').keeps = part; }).land('Foscar').books['market cities'];
+  const [low, good, high] = [0.005, 0.05, 2].map(keeps);
+  assert.ok(good > low && good > high, `${low}, ${good}, ${high}`);
 });
 
 test('trade 13: the towns pay the income of the orders, and the crevices get what the orders spend', () => {
@@ -93,4 +115,8 @@ test('trade 15: each town knows what it sells and lacks, and the roads know thei
   assert.ok(ferrun.wares.metal.sells > 0 && ferrun.wares.salt.buys > 0);
   const roads = onTheRoads(food), carts = (good) => sum([...roads.values()], (road) => road[good] ?? 0);
   for (const good of ['grain', 'metal', 'wood', 'dried_fish', 'charcoal']) assert.ok(carts(good) > 0, good);
+});
+
+test('trade 15: the cards of the globe show the trade of today', () => {
+  assert.equal(readFileSync(FILE, 'utf8'), asText(cards()), 'Run node world/scripts/trade/cards.mjs again');
 });

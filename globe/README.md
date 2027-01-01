@@ -3,7 +3,7 @@ The land that it shows stands in [`base/land/`](../base/README.md#the-land): the
 
 ## Goods
 
-`python globe/town_goods.py` writes `base/first-day/goods-of-places.csv`: how well each town makes each good, from the ground around it. Test it with `python -m unittest test_town_goods` in `globe/`.
+`python globe/town_goods.py` writes `base/first-day/goods-of-places.csv`: how well each town makes each good, from the ground around it. Test it with `python -m unittest test_town_goods` in `globe/`. `MINES` in the script names the towns with a mine. `node world/scripts/trade/cards.mjs` writes `page/trade.json`: what each town makes, sells and buys in the first year, and its money. The card of a town shows it.
 
 ## Check roads, places, villages and paths
 
@@ -271,6 +271,8 @@ Version 53 (2026-12-29): the footpaths come back. Run `python3 v53.py` once in `
 - The villages near a town get their path first. The paths of the Sorenai stay as they are. Camps and outposts get no new path.
 
 Version 54 (2026-12-29): long footpaths. Run `python3 v54.py` once in `build/`, on the files of version 53. It takes about a minute. A village without a path gets one to a road, a town, an inn or a path up to 90 km long. 7 villages get one. A village farther from everything, or on an island, lives on its own.
+
+Version 55 (2027-01-01): mining villages. Run `python3 v55.py` once in `build/`, on the files of version 54. It takes about a minute. 21 mining villages come to 12 towns: in the hills around the Mere, in the old shield and in the far range. `TOWNS` in the script says how many each town gets. A village stands on the steepest ground near its town, with water near, not on a road, and a footpath goes to it.
 
 ## The numbers of the towns
 
