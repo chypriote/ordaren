@@ -30,11 +30,11 @@ A suit of plate needs about 25 kg of metal and costs a farmer about 7,500 days o
 | Rank | Armor | Where the sign of the order is |
 | --- | --- | --- |
 | Recruit | A thick vest of woven rushes, and an iron hat | No sign. An armband in the color of the order |
-| Knight | The same vest with narrow metal bands around the chest and the hips. Metal strips on the forearms, small metal shoulders, and a helmet | On a long cloth that hangs from the belt in front |
+| Knight | The same vest with narrow metal bands around the chest and the hips. Large metal shoulders, plates on the forearms, metal gloves, a piece on each knee, metal boots and a helmet | On a long cloth that hangs from the belt in front |
 | Sword bearer | A breastplate on the vest, and metal bands on the hips. Metal on both arms, the shoulders, the knees and the lower legs | On the front cloth, the breastplate and the shoulder of the sword arm |
 | Leader | Full plate | On the front cloth, the breastplate, and a cloth in the colors of the order on each shoulder |
 
-- **Under the armor:** the rust-colored robe of the dry ground, and wrapped legs. The robe of a leader ends at the belt, so that no cloth hangs over the plates of the legs.
+- **Under the armor:** the rust-colored robe of the dry ground, and wrapped legs. Below the belt, the robe of a knight and of a sword bearer has the color of the order. The robe of a leader ends at the belt, so that no cloth hangs over the plates of the legs.
 - **The helmet:** closed with a visor, flat on top like a bucket, or open with a piece of metal over the nose. Each order has all three.
 - **At a parade:** every knight also wears a cape with the large sign on the back, and a plume on the helmet in the colors of the [coat of arms](coats-of-arms.md) of the order. In a fight, nobody wears them.
 - **Old armor:** it goes from a dead knight to a new one, and the smith changes it to fit.

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Seven houses, made in Blender from the pictures that Nico chose. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Houses in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>body{background:#e0ddd8}#ways{display:flex;flex-wrap:wrap;gap:12px}</style></head><body>
+<canvas id="c" aria-label="Seven houses in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Seven houses</h1><p>Back row: Tranelle on the water, Medrenne, Varagne. Front row: dry Tranelle, Neresol, Sorenai, Olmiri on the side of a tree (the tree is not in the model). Drag to turn.</p><p id="ways">On the Olmiri house:</p></div></header>
+<script type="importmap">{"imports":{"three":"../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-30, 50, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 10, far: 150 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(300, 300), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(30, 1, .5, 600); cam.position.set(0, 30, 95);
+const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, 5, 0); orbit.minDistance = 6; orbit.maxDistance = 220; orbit.maxPolarAngle = 1.55;
+const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(.27, .42 / cam.aspect)) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const loader = new GLTFLoader();
+const rows = [[['tranelle-water', 'medrenne', 'varagne'], -14, -8], [['tranelle', 'neresol', 'sorenai', 'olmiri'], 10, 0]];
+for (const [names, z, shift] of rows) {
+  const houses = await Promise.all(names.map(async (name) => (await loader.loadAsync(`${name}.glb`)).scene));
+  const boxes = houses.map((h) => new T.Box3().setFromObject(h)), gap = 5;
+  let x = shift - (boxes.reduce((s, b) => s + b.max.x - b.min.x, 0) + gap * (names.length - 1)) / 2;
+  houses.forEach((house, i) => {
+    const b = boxes[i]; house.position.set(x - b.min.x, 0, z); x += b.max.x - b.min.x + gap;
+    house.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    scene.add(house);
+    if (names[i] === 'olmiri') for (const way of ['ladder', 'net', 'vines', 'pulley']) { // not every house has all of them
+      const label = document.createElement('label'), tick = document.createElement('input'), part = house.getObjectByName(way);
+      tick.type = 'checkbox'; tick.checked = true; tick.onchange = () => { part.visible = tick.checked; };
+      label.append(tick, ` ${way}`); document.getElementById('ways').append(label);
+    }
+  });
+}
+window.ready = 1;
+</script></body></html>
