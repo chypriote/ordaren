@@ -22,7 +22,8 @@ const lands = {
   'tranelle-coast': ['Tranelle, upper towns on the coast', { small: 'Small house', normal: 'Normal house', 'tide-store': 'House with a tide store', carriers: 'House with a floor for carriers', rich: 'Rich house' }],
   'varagne-villages': ['Varagne, villages', { young: 'Young house', normal: 'Normal house', 'two-children': 'House of two brothers or sisters', 'dead-wing': 'House with a dead wing', rich: 'Rich house' }],
   'varagne-cities': ['Varagne, cities', { narrow: 'Narrow house', normal: 'Normal house', weavers: 'House of weavers', 'old-hall': 'House in an old hall', office: 'House of a family with an office' }],
-  'neresol-villages': ['Neresol, villages', { square: 'Square house', normal: 'Normal house', corner: 'House with a corner', 'took-in': 'House that took people in', 'no-roof': 'Walls without a roof' }] };
+  'neresol-villages': ['Neresol, villages', { square: 'Square house', normal: 'Normal house', corner: 'House with a corner', 'took-in': 'House that took people in', 'no-roof': 'Walls without a roof' }],
+  'neresol-cities': ['Neresol, cities', { narrow: 'Narrow house without plaster', normal: 'Normal house', 'rented-floors': 'High house with rented floors', furnace: 'House with a furnace', noble: 'House of a noble family' }] };
 const loader = new GLTFLoader(), files = {}, made = {}; let shown, land;
 window.show = async (place, name = Object.keys(lands[place][1])[0], turn = .45, up = .35) => {
   const key = `${place}/${name}`, all = (await (files[place] ??= loader.loadAsync(`${place}.glb`))).scene;
