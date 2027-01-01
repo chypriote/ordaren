@@ -24,6 +24,38 @@ for o in meshes:
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001); bm.to_mesh(o.data); bm.free()
     o.data.polygons.foreach_set('use_smooth', [False] * len(o.data.polygons))
 
+# ---------- the sword hand: the painted fingers hang open, so they go round the grip here
+def close_fist():
+    middle = lambda points: sum(points, Vector()) / len(points)
+    named = {o.name: o for o in meshes if o.name.endswith('.R') or '.R.' in o.name}
+    grip = J['gripR']; axis = (J['knuR'] - J['wriR']).normalized(); axis = (Vector((0, -1, 0)) - axis * -axis.y).normalized()  # where the blade points
+    flat = lambda v: v - axis * v.dot(axis)
+    out = flat(middle([v.co for v in named['Hand.R'].data.vertices]) - grip).normalized(); side = axis.cross(out)
+    angle = lambda v: math.atan2(flat(v - grip).dot(side), flat(v - grip).dot(out))
+    for name, o in named.items():
+        if not name.startswith(('Finger', 'Thumb')): continue
+        points = sorted((v.co.copy() for v in o.data.vertices), key=lambda p: -p.z)
+        root, tip = middle(points[:4]), middle(points[-4:])
+        a0 = angle(root); way = 1 if math.sin(angle(tip) - a0) > 0 else -1
+        if name.startswith('Thumb'): a0, way, sweep = angle(root), -1 if way > 0 else 1, 150
+        else: sweep = 270
+        at = (root - grip).dot(axis); wide, thick = .0135, .011
+        layer = o.data.uv_layers.active  # the paint of the finger: each new face takes the paint of an old one
+        name_of_paint = layer.name if layer else None; paint = [[layer.data[i].uv.copy() for i in p.loop_indices] for p in o.data.polygons] if layer else []
+        bm = bmesh.new(); rings = []
+        for i in range(5):
+            a = a0 + way * math.radians(sweep * i / 4); r = out * math.cos(a) + side * math.sin(a)
+            rings.append([bm.verts.new(grip + axis * (at + w * wide * (1 - .04 * i)) + r * (.035 + t * thick)) for w, t in ((-1, 1), (1, 1), (1, -1), (-1, -1))])
+        for A, B in zip(rings, rings[1:]):
+            for i in range(4): bm.faces.new((A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i]))
+        bm.faces.new(rings[0]); bm.faces.new(rings[-1][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if paint:
+            uvs = bm.loops.layers.uv.new(name_of_paint)
+            for n, face in enumerate(bm.faces):
+                for k, loop in enumerate(face.loops): uv = paint[n % len(paint)]; loop[uvs].uv = uv[k % len(uv)]
+        bm.to_mesh(o.data); bm.free()
+close_fist()
+
 # ---------- the skeleton
 BONES = [('pelvis', 'pelvis', 'belly', None), ('belly', 'belly', 'chest', 'pelvis'), ('chest', 'chest', 'neck', 'belly'), ('neck', 'neck', 'head', 'chest'), ('head', 'head', 'top', 'neck')]
 for s, _ in SIDES:
@@ -204,8 +236,8 @@ def clear(k, x, chest, fixed=None):  # fixed: one setting for a whole movement, 
 
 def blade_of(turned): return turned @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((0, 0, 1)))  # where the blade points, from how the right hand turned
 WRIST_NOW = [None]  # how the right hand stands against its forearm in the last pose
-def in_reach(blade, arm):  # a wrist bends only so far: the blade stays 60 to 105 degrees from the forearm
-    arm = arm.normalized(); a = math.degrees(blade.angle(arm)); a2 = math.radians(max(60, min(105, a)))
+def in_reach(blade, arm):  # a wrist bends only so far: the blade stays 35 to 105 degrees from the forearm
+    arm = arm.normalized(); a = math.degrees(blade.angle(arm)); a2 = math.radians(max(35, min(105, a)))
     return arm * math.cos(a2) + (blade - arm * blade.dot(arm)).normalized() * math.sin(a2)
 def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; without it, the cloth comes to rest
     D, at = {}, {}
