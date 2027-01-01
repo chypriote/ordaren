@@ -1821,6 +1821,237 @@ def thin_store(v):                      # bread comes from weeks away. The store
     if v == 3:                          # a low room for the animal that turns the mill leans on the store
         store_door(F, 1.9, 1.6, 2.0); W_(F, (1.5, ''), (3.1, 'lr'), (4.7, '')); a = stair(B.P, B.M, 4.9, u, -1, 1.1); up(B, a); W_(R_, (1.6, ''), (4.0, 'l'), (6.3, '')); W_(L, (2.0, ''), (5.6, '')); stone_up(S); slab_roof(-x, -y, x, y, H, r, 1, crest='b'); stack(.1, y-.5, H+1.3, H+3.1, 1.05, .8); lean_slab(R_, 2.9, 4.4, 2.6, 2.3, 1.7, door=3.2, win=1.2); wheel((.9, -y-.3, .62), (.1, -1, .25)); goods(-2.4, -y-.5, 's'); carved(S, u-.1, 'FL'); stone_wall((-x, -y-.2), (-x-.4, -y-2.0), (-x+1.0, -y-3.2), (1.2, -y-3.3))
     quoins(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1), (x, y, -1, -1))
+# ---------- Families of the steppe. Tents of skins on thin, crooked poles. People pull their carts themselves, so everything is light
+def pelt(c='#c9b398', high=2.4):        # a skin that the sun and the smoke made hard: folds, bare places and scars
+    h = round(high*DEN); im = np.ones((h, W, 3))*hexc(c)*(1+.06*noise(h, W, 2, 3)+.07*noise(h, W, 14, 20)+.03*noise(h, W, 1, 1))[..., None]
+    for s, q, k, d in ((3, 16, .06, .88), (14, 4, .05, .9), (5, 8, .04, .93)): m = ndimage.gaussian_filter((abs(noise(h, W, s, q)) < k).astype(float), .7, mode='wrap'); im *= (1-(1-d)*m*1.5)[..., None]
+    im[noise(h, W, 7, 9) > 1.7] *= (1.1, 1.07, 1.03); im[noise(h, W, 1.6, 2.2) > 2.4] *= .76; return np.clip(im, 0, 1), True
+MAKE['pelt'] = pelt; MAKE['thorn'] = lambda: wood('#8f887c', '#a8a196'); MAKE['mound'] = lambda: clay('#c9955f', 2.4)
+HAIR = (((.68, .6, .52), (.8, .71, .62)), ((.86, .79, .7), (.97, .9, .8)), ((.68, .66, .63), (.8, .78, .75)), ((.84, .7, .6), (.92, .78, .68)), ((.95, .93, .88), (1, 1, .97)), ((.54, .47, .41), (.63, .55, .48)))
+SEEDS = ((.84, .72, .5), (.96, .85, .62)); MEADOW = ((.66, .68, .46), (.82, .82, .58)); HAY = ((.82, .76, .56), (1, .94, .74))
+def skin_tone(): return mix(rnd.choices(HAIR, (6, 6, 3, 2, 1, 1))[0])
+def moved(make, o=(0, 0, 0), ry=0, M=None):        # makes something at the middle, then turns it and puts it at its place
+    L = PARTS[NOW[0]]; n = len(L); M = Matrix.Rotation(ry, 3, 'Z') @ (M or Matrix.Identity(3)); o = V((*o, 0)[:3]); r = make()
+    for i in range(n, len(L)): P, *q = L[i]; L[i] = ([tuple(o+M @ V(p)) for p in P], *q)
+    return r
+def crook(a, b, r=.045, thorns=2, mat='thorn', bend=.05):  # a pole from a small tree: not straight, thinner at the top, with what is left of its thorns
+    a, b = V(a), V(b); L = (b-a).length; d = (b-a)/L; n = max(2, round(L/1.1)); q = lambda: V([rnd.uniform(-bend, bend) for _ in range(3)]); pts = [a]+[a.lerp(b, i/n)+q() for i in range(1, n)]+[b]; tube(pts, r, mat, ((.78, .76, .73), (1, .98, .95)), 5, taper=.65)
+    for _ in range(thorns): i = rnd.randrange(n); p = pts[i].lerp(pts[i+1], rnd.random()); s = d.cross(q()).normalized(); w = d*.022; t = p+s*rnd.uniform(.1, .17)+d*.05; c = tone(.7, .9); face(mat, (p-w, p+w, t), c); face(mat, (p+w, p-w, t), c)
+def skins_on(F, L, H, size=1.25, foot=True, patch=.1, stitch=3, e0=.0, skip=(), lift=0):
+    """skins sewn together. F(u, v): a place on the tent, u from left to right as people see it from outside, v from the ground to the top. L, H: how long and how high it is
+    Each row lies on the row below it. Each skin has its own color, folds and ends. skip: (row, number) without a skin"""
+    ny = max(1, round(H/size)); N = lambda u, v: (F(min(1, u+.01), v)-F(max(0, u-.01), v)).cross(F(u, min(1, v+.01))-F(u, max(0, v-.01)))
+    def at_(u, v, e): n = N(min(.985, max(.015, u)), min(.97, max(.03, v))); return F(u, v)+(n.normalized() if n.length > 1e-9 else V((0, 0, 1)))*(e+e0)
+    for j in range(ny):
+        nx = max(1, round(L/size/rnd.uniform(.85, 1.1))); X = [(i+(rnd.uniform(-.22, .22) if 0 < i < nx else 0))/nx for i in range(nx+1)]
+        for i in range(nx):
+            if (j, i) in skip: continue
+            a, b = X[i], X[i+1]; v0, v1 = max(0, j/ny-.05/H), min(1, (j+1)/ny+(.06 if j < ny-1 else 0)/H); c = skin_tone(); up = .045+.02*rnd.random(); m = max(2, round((b-a)*L/.55)); mv = max(2, round((v1-v0)*H/.6)); G = []; ang = rnd.choice((0, PI/2, PI))+rnd.uniform(-.4, .4)
+            for q in range(mv+1):
+                R_ = []
+                for p in range(m+1):
+                    u = a+(b-a)*p/m+(rnd.uniform(-.12, .12)*(b-a)/m if 0 < p < m else 0); v = v0+(v1-v0)*q/mv+(rnd.uniform(-.1, .1)*(v1-v0)/mv if 0 < q < mv else 0); v -= (rnd.uniform(.0, .1)/H if q == 0 and j else 0)
+                    P_ = at_(u, max(0, v), up*(1-.8*q/mv)+.022*(p/m)+(rnd.uniform(-.035, .04) if 0 < p < m and 0 < q < mv else 0)); q == 0 and j == 0 and foot and (P_ := V((P_.x, P_.y, max(.012, P_.z)))); R_.append(P_)
+                G.append(R_)
+            o = G[0][0]; ux = (G[0][-1]-G[0][0]).normalized() if (G[0][-1]-G[0][0]).length > .05 else V((1, 0, 0)); vx = (G[-1][0]-G[0][0]).normalized(); al = ux*math.cos(ang)+vx*math.sin(ang); u0, w0 = rnd.uniform(0, 19), rnd.uniform(0, 2)
+            def put_(f, t): face('pelt', f, t, o, al, u0, w0); face('pelt', f[::-1], tuple(.62*k for k in t), o, al, u0, w0)
+            for q in range(mv):
+                for p in range(m):
+                    A, B, C, D = G[q][p], G[q][p+1], G[q+1][p+1], G[q+1][p]
+                    for f in ((A, B, C), (A, C, D)) if (p+q) % 2 else ((A, B, D), (B, C, D)): k = rnd.uniform(.93, 1.04); put_(f, tuple(min(1, k*w) for w in c))
+            dn = lambda P_, n: P_-n*.05
+            n_ = (G[0][1]-G[0][0]).cross(G[1][0]-G[0][0]); n_ = n_.normalized() if n_.length > 1e-9 else V((0, 0, 1)); e = tuple(.66*k for k in c)
+            for p in range(m): face('pelt', (dn(G[0][p], n_), dn(G[0][p+1], n_), G[0][p+1], G[0][p]), e, o, ux)
+            if i < nx-1:
+                for q in range(mv): face('pelt', (G[q][-1], dn(G[q][-1], n_), dn(G[q+1][-1], n_), G[q+1][-1]), e, o, ux)
+                for s in range(stitch):                # the string that holds two skins
+                    k = (s+.5+rnd.uniform(-.2, .2))/stitch*mv; q = min(mv-1, int(k)); P_ = G[q][-1].lerp(G[q+1][-1], k-q)+n_*.016; r = (ux*.1+vx*rnd.uniform(-.05, .05)); w = vx*.016; face('rope', (P_-r-w, P_+r-w-n_*.02, P_+r+w-n_*.02, P_-r+w), (.95, .9, .8))
+            if rnd.random() < patch and m > 1: P_ = [G[0][0].lerp(G[-1][-1], .5)+n_*.05+ux*x*rnd.uniform(.2, .3)+vx*y*rnd.uniform(.2, .32) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; face('pelt', P_, skin_tone(), P_[0], ux)
+def flap(a, b, c, w=.5):                # a piece of the door that people fold back. a, b: the edge at the ground and at the top, c: where its point hangs
+    a, b, c = map(V, (a, b, c)); t = skin_tone(); m = (a+b+c)/3+(b-a).cross(c-a).normalized()*.05
+    for p, q in ((a, c), (c, b), (b, a)): k = rnd.uniform(.9, 1); face('pelt', (p, q, m), tuple(k*x for x in t)); face('pelt', (q, p, m), tuple(.8*k*x for x in t))
+def peg(top_, foot_): top_, foot_ = V(top_), V((*foot_[:2], .06)); beam(top_, foot_, .025, .025, 'rope', ends=False); d = (foot_-top_).normalized(); crook(foot_-V((d.x, d.y, 0))*.03-V((0, 0, .08)), foot_+V((d.x*.1, d.y*.1, .16)), .03, 0)
+def hold(*p, s=(.24, .38)): [loose(x, y, rnd.uniform(*s)) for x, y in p]         # stones on the lower edge
+def cone_tent(r=1.75, h=2.45, n=5, door=.95, a0=-PI/2, hole=.1, long=.7, skip=(), open_=.62, sag=.1, side=1, skins_=True, size=1.15, raised=()):    # thin poles that meet at the top. raised: (angle, half width) where the edge is rolled up
+    g0 = math.asin(door/2/r); S = lambda g: abs(math.sin((g-a0)*n/2+PI/2))
+    def F(u, v):
+        gap = g0*max(0, 1-v/open_)**.7; g = a0+gap+(math.tau-2*gap)*u; k = v*(1-hole); rr = (r+.06)*(1-k)*(1-sag*(1-S(g))*math.sin(PI*min(1, v*1.1))**.6)+.05; z = h*k
+        for m, w in raised: d = abs((g-m+PI) % math.tau-PI); z = max(z, (1-v)*.75*max(0, 1-(d/w)**2)+z*.5*(d < w)+z*.5) if d < w else z
+        return V((rr*math.cos(g), rr*math.sin(g), z))
+    skins_ and skins_on(F, math.tau*r*.8, math.hypot(r, h)*.95, size, skip=skip)
+    for i in range(n): g = a0+(i+.5)/n*math.tau; d = V((math.cos(g), math.sin(g), 0)); t = V((0, 0, h))-d*long*rnd.uniform(.35, .6)+V((0, 0, long*rnd.uniform(.5, 1.1))); m = V((0, 0, h-.02))+d*.05; crook(d*(r-.07), m, .045, 1, bend=.03); crook(m, t, .036, 2, bend=.02)
+    tie((0, 0, h-.02), (0, 0, 1), .11)
+    if skins_ and side: a, b = F(0 if side > 0 else 1, .0), F(0 if side > 0 else 1, open_*.96); d = V((side, -.1, 0)); flap(a+V((0, 0, .1)), b, a+d*.75+V((0, -.16, .75)))
+    lay(0, .1, r*1.1, r*1.3, .2)
+    return F
+def ridge_tent(w=4, l=6, h=2.25, e=.62, ends=('door', 'flat'), out=(0, 0), bays=3, sag=.1, size=1.25, over=.6, open_=.72, door=1.1, side=1, skip={}, up=(), rise=0, bare=False, floor=True):
+    """a tent with a pole along its top. It goes from front to back, and the front is at -l/2. e: the height of the low sides. ends: door, flat, open or none. out: how far each end goes out in a curve
+    up: the sides (L, R) where the edge is rolled up. rise: how much higher the back is"""
+    top_ = lambda y: h+rise*(y/l+.5)-.05*abs(math.sin(PI*(y/l+.5)*(bays-1))); q = math.hypot(w/2, h-e); k_ = e/(e+q)
+    def prof(y, v, s, lo=0):            # a place on the side s at the height v
+        H = top_(y); dip = sag*math.sin(PI*max(0, (v-k_)/(1-k_)))*(.45+.55*abs(math.sin(PI*(y/l+.5)*bays)))
+        if v < k_: t = v/k_; return V((s*(w/2+.14-.2*t), y, max(e*t, lo)))
+        t = (v-k_)/(1-k_); return V((s*((w/2-.06)*(1-t)-dip*.5), y, e+(H-e)*t-dip))
+    if not bare:
+        for s, n in ((1, 'R'), (-1, 'L')):
+            F = lambda u, v: prof((-l/2-.07)+(l+.14)*(u if s > 0 else 1-u), (.34+.66*v if n in up else v), s); skins_on(F, l, e+q, size, foot=n not in up, skip=skip.get(n, ()))
+            if n in up: c = skin_tone(); tube([F(k/5, 0)+V((s*.06, 0, -.02)) for k in range(6)], .1, 'pelt', (c, tuple(min(1, 1.1*k) for k in c)), 6); [tie(F(k, 0)+V((s*.06, 0, -.02)), (0, 1, 0), .1) for k in (.2, .5, .8)]
+    for i, s in enumerate((-1, 1)):     # the two ends. Seen from outside, the left corner is at x = s*w/2
+        kind, b = ends[i], out[i]; y = s*l/2; E = lambda t: prof(y, k_+(1-k_)*t, 1) ; X = lambda a: a*-s
+        def foot(t): a = -math.cos(PI*t); return V((X(a*(w/2+.19)), y+s*(b*math.sin(PI*t)+.03), 0))
+        def edge_(t): p = E(1-abs(2*t-1)); return V((X((1 if t > .5 else -1)*(p.x+.06*abs(2*t-1))), y, p.z))
+        if kind == 'none' or bare: continue
+        if kind == 'flat': skins_on(lambda u, v: foot(u).lerp(edge_(u), v)+V((0, s*.07*math.sin(PI*v), 0)), w+b, h*.8, size, skip=skip.get('FB'[i], ()))
+        if kind in ('door', 'open'):
+            dw = door/2/(w/2); d_ = lambda v: max(0, 1-v/open_)**.8*(.5*dw if kind == 'door' else .3)
+            for half in (0, 1):
+                def G_(u, v, half=half): g = .5-d_(v); t = u*g if not half else 1-(1-u)*g; tt = u*.5 if not half else .5+u*.5; return foot(t).lerp(edge_(tt), v)+V((0, s*.05*math.sin(PI*v), 0))
+                skins_on(G_, w/2+b*.5, h*.8, size, skip=skip.get('FB'[i], ()) if half else ())
+                if side and (half == 1) == (side > 0): c0 = 0 if half else 1; A, B = G_(c0, .03), G_(c0, open_*.97); flap(A+V((0, s*.05, .05)), B+V((0, s*.03, 0)), A+V((X(.72 if half else -.72), s*.28, .8)))
+        if kind != 'none':
+            H = top_(y)
+            for a in (-1, 1): crook((a*(w/2-.2), y-s*.05, 0), V((0, y+s*.02, H-.06)), .05, 1, bend=.03); t = V((-a*over*rnd.uniform(.5, .8), y+s*.06, H+over*rnd.uniform(.6, 1))); crook((0, y+s*.04, H-.06), t, .04, 2, bend=.02)
+            tie((0, y+s*.03, H-.05), (0, .2, 1), .09)
+    if not bare:                        # one long skin lies over the top, below the pole
+        m = round(l/.6)
+        for i in range(m):
+            A, B = [V((0, -l/2-.05+(l+.1)*q/m, top_(-l/2+l*q/m)+.045)) for q in (i, i+1)]; c = HAIR[0][0] if i % 4 else HAIR[1][0]; k = rnd.uniform(.9, 1.1)
+            for a in (-1, 1): d = [V((a*(.2+rnd.uniform(-.03, .05)), 0, -.2*(h-e)/(w/2)+.03)) for _ in (0, 1)]; f = (A, A+d[0], B+d[1], B); face('pelt', f[::a], tuple(k*x for x in c), A, (0, 1, 0))
+    n = bays-1; Y = [-l/2+l*i/n for i in range(n+1)] if n else [-l/2, l/2]; P = [(rnd.uniform(-.02, .02), y, top_(y)+.0) for y in Y]; P[0] = (0, -l/2-.35, top_(-l/2)+.01); P[-1] = (0, l/2+.3, top_(l/2)+.01); [crook(a, b, .05, 2, bend=.03) for a, b in zip(P, P[1:])]
+    if bare or up:
+        for s in (-1, 1): crook((s*(w/2-.1), -l/2-.1, e), (s*(w/2-.1), l/2+.1, e), .04, 2); [crook((s*(w/2-.1), y, 0), (s*(w/2-.1), y, e+.06), .04, 0) for y in Y]; [crook((s*(w/2-.1), y, e), (0, y, top_(y)-.05), .035, 0, bend=.03) for y in Y[1:-1]]
+    floor and lay(0, 0, w*.82, l*.9)
+    return prof
+def sheet_tent(w, d, high, poles_, edge_=1.25, back=.3, size=1.3, open_=(.3, .75), walls='LRB', over=.25, skip=()):   # one wide, low sheet on poles that stand in rows. It hangs down between them. high: the height at v = 0, .5 and 1. poles_: x, y, height
+    def z(x, y):
+        v = (y+d/2)/d; a, b, c = high; base = a+(b-a)*min(1, v*2) if v < .5 else b+(c-b)*(v*2-1); base *= 1-.26*abs(2*x/w)**2.4; t = max([0]+[(p[2]-base)*math.exp(-(math.hypot(x-p[0], y-p[1])/.8)**1.5) for p in poles_]); return base-.12*math.sin(PI*v)+t
+    T = lambda x, y: V((x, y, z(x, y))); skins_on(lambda u, v: T(-w/2+w*u, -d/2+d*v), w, d*1.06, size, foot=False, skip=skip)
+    W_ = lambda a, b, out_: (lambda u, v: (lambda p: V((p.x+out_[0]*(1-v)*.3*math.sin(PI*u)**.5, p.y+out_[1]*(1-v)*.3*math.sin(PI*u)**.5, (p.z-.03)*v)))(T(*[a[i]+(b[i]-a[i])*(u*1.03-.015) for i in (0, 1)])))
+    w2, d2 = w/2-.09, d/2-.09
+    if 'R' in walls: skins_on(W_((w2, -d2), (w2, d2), (1, 0)), d, 1.2, size)
+    if 'L' in walls: skins_on(W_((-w2, d2), (-w2, -d2), (-1, 0)), d, 1.2, size)
+    if 'B' in walls: skins_on(W_((w2, d2), (-w2, d2), (0, 1)), w, .8, size)
+    for a, b in ((0, open_[0]), (open_[1], 1)):
+        if b-a > .05: skins_on(W_((-w2+2*w2*a, -d2), (-w2+2*w2*b, -d2), (0, -1)), w*(b-a), high[0], size)
+    for x, y, h in poles_: p = z(x, y); crook((x, y, 0), (x+rnd.uniform(-.05, .05), y, p+over+.1*rnd.random()), .05, 2, bend=.03); tie((x, y, p+.0), (0, 0, 1), .07)
+    return z
+def tripod(x, y, h=1.5, load='water'):  # three short poles. A skin full of water hangs from them
+    for g in (.4, 2.5, 4.6): d = V((math.cos(g), math.sin(g), 0)); crook(V((x, y, 0))+d*h*.38, V((x, y, h))-d*.14+V((0, 0, .16)), .035, 1, bend=.02)
+    tie((x, y, h), (0, 0, 1), .07); beam((x, y, h), (x, y, h-.35), .03, .03, 'rope', ends=False); c = mix(HAIR[0]); loft('pelt', [ring(x, y, .05, h-1.02, 6), ring(x, y, .2, h-.9, 6, .2), ring(x, y, .17, h-.6, 6, .5), ring(x, y, .05, h-.36, 6)], [0, .03, .03, 0], (c, tuple(min(1, 1.2*k) for k in c)), bottom=True)
+def embers(x, y, pot=True):             # a ring of stones, and a pot on three poles
+    [loose(x+.48*math.cos(i/7*math.tau), y+.48*math.sin(i/7*math.tau), rnd.uniform(.2, .3)) for i in range(7)]; face('dark', ring(x, y, .44, .03, 7), (.9, .9, .9)); [crook((x-.3*math.cos(g), y-.3*math.sin(g), .08), (x+.3*math.cos(g), y+.3*math.sin(g), .16), .04, 0, bend=.02) for g in (.3, 1.5, 2.5)]
+    [face('lit', [(x+.16*math.cos(g), y+.16*math.sin(g), .1), (x-.16*math.cos(g), y-.16*math.sin(g), .1), (x, y, rnd.uniform(.4, .55))][::s], (1, .75, .5)) for g in (0, 1.1, 2.2) for s in (1, -1)]
+    if pot: [crook((x+.66*math.cos(g), y+.66*math.sin(g), 0), (x-.05*math.cos(g), y-.05*math.sin(g), 1.5), .03, 1, bend=.02) for g in (.4, 2.5, 4.6)]; beam((x, y, 1.42), (x, y, .98), .025, .025, 'rope', ends=False); loft('iron', [ring(x, y, .13, .58, 8), ring(x, y, .24, .74, 8), ring(x, y, .2, .98, 8)], tri=False, bottom=True)
+def basket(x, y, z=0, r=.27, h=.4, full=None):     # grass, woven around and around
+    c = mix(((.68, .62, .52), (.84, .78, .66))); k = tuple(.82*a for a in c); R_ = [(r*.8, 0), (r, h*.3), (r*1.05, h*.55), (r*.95, h*.8), (r, h)]
+    for i, ((a, p), (b, q)) in enumerate(zip(R_, R_[1:])): loft('reeds', [ring(x, y, a, z+p, 8), ring(x, y, b, z+q, 8)], 0, ((c, c), (k, k))[i % 2], False, tri=False)
+    face('shag' if full else 'dark', ring(x, y, r*.94, z+h*.86, 8), mix(full) if full else (.9, .9, .9)); full and loft('shag', [ring(x, y, r*.92, z+h*.86, 7), ring(x, y, r*.5, z+h*1.12, 7), ring(x, y, .03, z+h*1.2, 7)], [0, .02, 0], full)
+def rolled(a, b, r=.17, mat='pelt'):    # a skin or a mat, rolled up and tied
+    a, b = V(a), V(b); c = skin_tone() if mat == 'pelt' else mix(HAY); tube((a, a.lerp(b, .5), b), r, mat, (tuple(.9*k for k in c), c), 7); [tie(a.lerp(b, k), b-a, r) for k in (.22, .78)]
+def blades(x, y, z=0, n=9, h=.6, r=.2, c=MEADOW, seeds=0):        # a bunch of grass
+    for i in range(n): g = rnd.uniform(0, math.tau); p = V((x+r*rnd.random()*math.cos(g), y+r*rnd.random()*math.sin(g), z-.03)); w = V((-math.sin(g), math.cos(g), 0))*.028; k = h*rnd.uniform(.6, 1.1); m = p+V((math.cos(g)*k*.14, math.sin(g)*k*.14, k*.6)); t = p+V((math.cos(g)*k*.45, math.sin(g)*k*.45, k)); q = mix(c); [face('shag', f[::s], tuple(j*b for b in q), p, t-p) for f, j in (((p-w, p+w, m+w, m-w), .85), ((m-w, m+w, t), 1)) for s in (1, -1)]
+def cart(x, y, ry=0, load='full', tip=0, bed_=(1.15, 2.0)):        # two wheels and two long poles. One or two people pull it. tip: how far the poles point up or down
+    w, l = bed_; r = .5; z0 = r+.1
+    def wheel_(s):
+        X = s*(w/2+.14); R_ = lambda g, q: V((X, q*math.cos(g), r+q*math.sin(g))); n = 9; a0 = rnd.random()
+        for i in range(n): a, b = [(j+a0)/n*math.tau for j in (i, i+1)]; beam(R_(a, r-.05), R_(b, r-.05), .07, .1, 'thorn', up=R_((a+b)/2, 1)-V((X, 0, r)), ends=False, t=tone(.72, .95))
+        [beam(R_(g+a0, .05), R_(g+a0, r-.08), .045, .05, 'thorn', up=(1, 0, 0), ends=False) for g in [j/6*math.tau for j in range(6)]]; tube(((X-.1, 0, r), (X+.1, 0, r)), .085, 'bark', HAIR[0], 6)
+    def body_():
+        beam((-w/2-.12, 0, r), (w/2+.12, 0, r), .08, .09, 'bark'); n = round(w/.19); [crook((-w/2+w*(i+.5)/n, -l/2, z0+rnd.uniform(-.01, .02)), (-w/2+w*(i+.5)/n, l/2, z0), .062, 0, bend=.012) for i in range(n)]
+        for s in (-1, 1): crook((s*w/2, l/2+.06, z0-.03), (s*(w/2-.08), -l/2-1.55, z0-.03), .055, 1, bend=.02); crook((s*(w/2), -l/2+.05, z0+.42), (s*w/2, l/2, z0+.42), .035, 1, bend=.02); [crook((s*w/2, q*l, z0-.05), (s*w/2, q*l, z0+.5), .032, 0, bend=.01) for q in (-.45, 0, .45)]
+        crook((-w/2-.08, -l/2-1.4, z0), (w/2+.08, -l/2-1.4, z0), .045, 0, bend=.015); [beam((-w/2-.05, q*l, z0-.07), (w/2+.05, q*l, z0-.07), .07, .06, 'thorn') for q in (-.42, .42)]
+        Z = z0+.05
+        if load in ('full', 'half'):
+            rolled((-.35, -.85, Z+.17), (-.33, .9, Z+.17), .19); rolled((.05, -.8, Z+.17), (.06, .85, Z+.17), .18); load == 'full' and (rolled((-.17, -.85, Z+.47), (-.15, .8, Z+.47), .17), rolled((.2, -.7, Z+.46), (.24, .9, Z+.44), .15, 'reeds'), [crook((.42+.07*(i % 2), -1.15+.1*i, Z+.06+.07*i), (.4, 1.3+.06*i, Z+.08+.07*i), .035, 1, bend=.02) for i in range(4)], [beam((-w/2, q, Z+.1), (-.2, q, Z+.68), .025, .025, 'rope', ends=False) or beam((-.2, q, Z+.68), (w/2, q, Z+.3), .025, .025, 'rope', ends=False) for q in (-.45, .5)])
+        if load in ('half', 'goods'): basket(.36, -.55, Z); basket(.34, .1, Z, .24, .34, SEEDS); sack(.3, .6, Z-.02)
+        if load == 'goods': sack(-.3, -.5, Z-.02); sack(-.28, .05, Z-.02); sack(-.3, .6, Z-.02); sack(0, .3, Z+.45)
+    M = Matrix.Rotation(tip, 3, 'X'); moved(lambda: ([wheel_(s) for s in (-1, 1)], moved(lambda: moved(body_, (0, 0, -r)), (0, 0, r), M=M)), (x, y), ry)
+def screen(*pts, h=1.15):               # skins on short poles against the wind
+    for a, b in zip(pts, pts[1:]):
+        a_, b_ = V((*a, 0)), V((*b, 0)); o = V((b_.y-a_.y, a_.x-b_.x, 0)).normalized(); skins_on(lambda u, v: a_.lerp(b_, u)+V((0, 0, .05+h*v-.1*math.sin(PI*u)*v))+o*(.1*math.sin(PI*u)*math.sin(PI*v)), (b_-a_).length, h, 1.2, foot=False)
+    [crook((*p, 0), (p[0], p[1], h+.22), .042, 1, bend=.02) for p in pts]
+def stretched(a, b, n=1):               # a skin that dries in a frame of four poles
+    P = at(V((*a, 0)), V((*b, 0))-V((*a, 0)))[0]; l = (V((*b, 0))-V((*a, 0))).length/n
+    for i in range(n+1): crook(P(i*l, 0, 0), P(i*l, 1.9, 0), .045, 1, bend=.02)
+    [crook(P(-.2, z, 0), P(n*l+.2, z, 0), .04, 1, bend=.02) for z in (1.75, .32)]
+    for i in range(n):
+        m = P((i+.5)*l, 1.03, .02); c = skin_tone(); q = [(-.44, .1), (-.2, .2), (.2, .2), (.45, .08), (.33, .42), (.36, .68), (.46, .93), (.15, .86), (-.16, .87), (-.45, .95), (-.35, .66), (-.33, .4)]; Q = [P((i+.5)*l+a_*l*.78, .35+b_*1.35, rnd.uniform(-.02, .02)) for a_, b_ in q]
+        for p_, r_ in zip(Q, Q[1:]+Q[:1]): k = rnd.uniform(.92, 1.04); [face('pelt', f, tuple(min(1, k*x) for x in c), None, P(1, 0)-P(0, 0)) for f in ((p_, r_, m), (r_, p_, m))]
+        for j, e in ((0, P(i*l, .3)), (3, P((i+1)*l, .3)), (6, P((i+1)*l, 1.76)), (9, P(i*l, 1.76))): beam(Q[j], e, .02, .02, 'rope', ends=False)
+def hill_of(x, y, r, h, lean_=(0, 0), n=13, k=7, grow=True, flat_=.3):   # the empty mound of the mound builder: hard, orange earth, with grass on it. The insects closed the small holes
+    f1, f2, f3 = [rnd.uniform(0, 6) for _ in range(3)]; B = [rnd.uniform(-.09, .09) for _ in range(n)]; rings = []
+    def at_(g, q, i=None): R_ = r*(flat_+(1-flat_)*(1-q)**1.15)*(1+.07*math.sin(q*13+f3))*(1 if q < .97 else .72)+(.06*r if q == 0 else 0); b = .15*math.sin(3*g+f1+q)+.1*math.sin(5*g+f2+q*3)+(B[i] if i is not None else 0); return V((x+lean_[0]*q*q+R_*(1+b*(1-.2*q))*math.cos(g), y+lean_[1]*q*q+R_*(1+b*(1-.2*q))*math.sin(g), h*q*(1+.1*math.sin(g+f1)*q)))
+    for j in range(k+1): q = j/k; q = min(1, max(0, q+rnd.uniform(-.02, .02))) if 0 < j < k else q; rings.append([at_(i/n*math.tau+(.5*math.tau/n)*(j % 2), q, i) for i in range(n)])
+    loft('mound', rings, [0]+[.045]*(k-1)+[.03], ((.74, .68, .62), (1, .97, .93)), ends=True)
+    for _ in range(round(r*3.2)):      # a closed hole: a ring of earth, and a darker plug
+        g, q = rnd.uniform(0, math.tau), rnd.uniform(.2, .8); c = at_(g, q); u = at_(g+.05, q)-c; u.normalize(); w = (at_(g, q+.05)-c).normalized(); m = u.cross(w).normalized(); z = rnd.uniform(.1, .17); O_ = [[c+m*e+(u*math.cos(a)+w*math.sin(a))*z*f for i in range(7) for a in [i/7*math.tau]] for e, f in ((-.1, 1.5), (.1, 1.05), (.04, .7))]
+        loft('mound', O_, 0, ((.7, .62, .56), (.82, .76, .7)), False, tri=False); face('mound', O_[2], (.5, .42, .36))
+    if grow:
+        for g in (.3, 1.3, 2.4, 3.5, 4.6, 5.6): a = at_(g, .97); blades(a.x, a.y, a.z-.06, 7, .5, .12, rnd.choice((MEADOW, HAY)))
+        for g in (.5, 1.3, 2.2, 3.3): a = at_(g, 0); blades(a.x, a.y, 0, 8, .7, .2, rnd.choice((MEADOW, HAY)))
+        for _ in range(3): g, q = rnd.uniform(.2, 2.9), rnd.uniform(.3, .75); a = at_(g, q); blades(a.x, a.y, a.z-.02, 5, .4, .08, rnd.choice((MEADOW, HAY)))
+    return rings
+def grass_roof(a, b, c, d, rows=3, colors=(MEADOW, HAY, HAY), miss=()):        # mats of loose grass on a roof. a, b: the lower edge from left to right, c, d: the upper edge
+    a, b, c, d = map(V, (a, b, c, d)); at_ = lambda s, k: a.lerp(b, s).lerp(d.lerp(c, s), k); n = (b-a).cross(d-a).normalized(); L = (b-a).length; nx = max(2, round(L/1.15))
+    for j in range(rows):
+        X = [(i+(rnd.uniform(-.2, .2) if 0 < i < nx else 0))/nx for i in range(nx+1)]
+        for i in range(nx):
+            if (j, i) in miss: continue
+            k0, k1 = j/rows, min(1, (j+1)/rows+.06); t = mix(rnd.choice(colors)); N = 3; row = lambda k, e, w: [at_(X[i]-.01+(X[i+1]-X[i]+.02)*m/N, k+rnd.uniform(-.03, .03)*w)+n*rnd.uniform(*e) for m in range(N+1)]; fringe(row(k0, (.1, .17), 1), row(k1, (.02, .05), 0), t, n+V((0, 0, -.4)), (.1, .26) if j else (.16, .4))
+    return at_
+def drying(a, b, h=1.75, n=7):          # bunches of grass hang with their seeds down
+    a, b = V((*a, h)), V((*b, h)); crook(a, b, .035, 1, bend=.02); u = b-a
+    for i in range(n):
+        p = a+u*((i+.5)/n); l = rnd.uniform(.5, .7); g = mix(MEADOW); tube((p, p-V((0, 0, l*.55)), p-V((0, 0, l))), .065, 'reeds', (tuple(.9*k for k in g), g), 5, taper=1.7); s = mix(SEEDS); q = p-V((0, 0, l*.95)); loft('shag', [ring(q.x, q.y, .03, q.z-.3, 6), ring(q.x, q.y, .15, q.z-.14, 6, rnd.random()), ring(q.x, q.y, .1, q.z+.03, 6)], [0, .03, .01], (tuple(.82*k for k in s), s)); tie(p-V((0, 0, .1)), (0, 0, 1), .07)
+def seed_mat(x, y, w=1.5, l=1.9, ry=0, n=1):       # the seeds dry on a mat
+    lay(x, y, w, l, ry); M = Matrix.Rotation(ry, 3, 'Z')
+    for i in range(n): p = V((x, y, 0))+M @ V((rnd.uniform(-.1, .1), (i-(n-1)/2)*l/n*.9, 0)); r = min(w, l/n)*rnd.uniform(.34, .42); loft('shag', [ring(p.x, p.y, r, .05, 8, rnd.random()), ring(p.x, p.y, r*.6, .05+r*.32, 8, rnd.random()), ring(p.x, p.y, .03, .05+r*.48, 8)], [.05, .04, 0], SEEDS)
+def small_tent(v):                      # one or two people
+    if v == 0: cone_tent(1.75, 2.5, 6); hold((1.2, 1.45), (-1.75, .8), (-1.2, -1.5), (1.9, -.2), (.1, 1.95)); tripod(2.3, -1.7); basket(-1.05, -2.05)
+    if v == 1:                          # in the hot hours, the edge is rolled up so that the wind goes through
+        cone_tent(1.8, 2.95, 7, .9, long=1.0, raised=((.15, .75), (2.7, .6)), side=-1); [crook((1.8*math.cos(g), 1.8*math.sin(g), 0), (1.45*math.cos(g), 1.45*math.sin(g), .85), .035, 1) for g in (-.1, .45)]; rolled((-.4, .5, .18), (.5, .8, .18)); embers(-.5, -3.3, False); hold((.4, 1.95), (-.5, 1.9), (-1.35, -1.45))
+    if v == 2:                          # this family leaves: half of the skins already lie on the cart
+        cone_tent(1.75, 2.55, 7, .95, long=.8, skip={(j, i) for j in range(4) for i in (0, 1)}, side=0); cart(3.1, -.6, .25, 'half', .33); rolled((.5, -2.5, .17), (1.7, -2.2, .17)); rolled((.6, -2.15, .17), (1.6, -1.85, .17), .15, 'reeds'); hold((-1.8, .6), (-1.2, 1.5))
+    if v == 3:                          # low, with a short way in and skins against the wind
+        cone_tent(1.85, 2.1, 6, 1.0, side=0, long=.55); moved(lambda: ridge_tent(1.25, 1.35, 1.25, .2, ('door', 'none'), bays=2, over=.35, size=.9, door=.8, floor=False), (0, -2.1)); screen((-2.9, -2.4), (-2.95, -.9), (-2.3, .6)); embers(-1.7, -2.5, True); hold((1.5, 1.3), (-.6, 1.95), (2.0, -.1), (.9, -1.9))
+def family_tent(v):                     # one family
+    if v == 0: ridge_tent(4, 6, 2.3, .62, out=(0, .7)); cart(3.5, .6, .1, 'goods', .33); [peg((s*1.94, y, .62), (s*2.9, y-.05)) for s in (-1, 1) for y in (-2.9, 0, 2.9) if not (s > 0 and y > -1)]; hold((-2.2, -1.5), (-2.25, 1.4), (-1.4, 3.6), (.8, 3.85), (2.2, -1.6)); tripod(-1.7, -4.1)
+    if v == 1:                          # wide and low: the sheet hangs between nine poles, and the front is open
+        sheet_tent(6.2, 4.4, (1.55, 2.0, .75), [(x, y, h) for y, h in ((-2.15, 1.95), (.1, 2.5), (1.95, 1.2)) for x in (-2.5, 0, 2.5)], open_=(.3, .78)); lay(.3, -.4, 4.5, 3.0); [peg((x, -2.2, 1.85), (x*1.12, -3.9)) for x in (-2.5, 2.5)]; [peg((s*3.1, .1, 1.5), (s*4.4, .2)) for s in (-1, 1)]; rolled((-.6, .6, .2), (1.2, .7, .2)); basket(.9, -1.5, full=SEEDS); basket(1.5, -1.2); embers(.4, -3.8); hold((-3.5, -1.4), (3.5, 1.4), (-1.6, 2.6), (1.2, 2.6))
+    if v == 2:                          # the cart holds the front of the tent, so the family needs fewer poles
+        ridge_tent(3.9, 5.4, 1.75, .45, ('none', 'flat'), (0, 1.1), rise=.0, bays=3); cart(0, -3.1, 0, 'none', -1.02, (1.5, 1.7)); screen((-2.0, -2.75), (-.95, -3.0), h=1.15); [peg((s*1.9, y, .45), (s*2.8, y)) for s in (-1, 1) for y in (-1.2, 1.6)]; rolled((-3.1, -2.4, .18), (-2.9, -.9, .18)); basket(1.7, -3.5); basket(2.1, -3.1, 0, .24, .34, SEEDS); hold((2.1, .3), (-2.1, .2), (.9, 4.0), (-.9, 3.95))
+    if v == 3:                          # both ends are round. One side is open to the air, and skins dry before it
+        ridge_tent(4.1, 4.6, 2.4, .6, ('door', 'flat'), (1.0, 1.1), bays=3, up=('R',), side=-1, over=.75); stretched((3.6, -1.9), (4.1, .8), 2); hold((-2.3, -1), (-2.3, 1.1), (-1, 3.4), (1, 3.4), (-1.5, -3.0)); tripod(1.6, -4.1); rolled((.9, .2, .2), (1.0, 1.7, .2))
+def joined_tents(v):                    # the parents came along. The corner keeps the wind off the fire
+    if v == 0: moved(lambda: ridge_tent(4, 6, 2.3, .62, out=(0, .6)), (-2.1, .2)); moved(lambda: ridge_tent(3.4, 5.5, 2.05, .55, ('door', 'none'), side=-1, bays=4), (1.25, 1.0), PI/2); embers(1.7, -2.3); log = [(3.0, -2.6), (.9, -3.4)]; [rolled((x-.5, y, .16), (x+.5, y+.2, .16), .15) for x, y in log]; hold((-4.3, -1), (-4.3, 1.5), (1.2, 2.9), (3.1, 2.8), (-2.6, 4.0)); [peg((-4.05, y, .62), (-5.0, y)) for y in (-2.6, .3, 3.0)]
+    if v == 1:                          # the round tent of the parents, with a low way between the two
+        moved(lambda: cone_tent(1.9, 2.75, 7, side=-1, long=.8), (2.6, .5), -.35); moved(lambda: ridge_tent(3.9, 5.6, 2.25, .6, side=1), (-2.3, .2)); moved(lambda: ridge_tent(1.3, 1.9, 1.35, .35, ('none', 'none'), bays=2, size=1.0, floor=False), (.35, .9), PI/2); embers(.5, -2.5); tripod(2.4, -2.7); basket(-.0, -1.5); hold((-4.4, 0), (-4.4, 2), (2.9, 2.6), (4.5, 1.1)); cart(-5.6, -1.2, -.15, 'half', .33)
+    if v == 2:                          # the two tents look at each other, and a wall of skins closes the side of the wind
+        moved(lambda: ridge_tent(3.6, 5, 2.2, .55, out=(0, .8), side=-1), (-3.1, .6), .5); moved(lambda: ridge_tent(3.3, 4.2, 2.05, .5, out=(.3, .8), side=1), (3.1, .7), -.62); screen((-1.9, 2.6), (-.2, 3.1), (1.6, 2.7), h=1.35); embers(0, -.3); rolled((-.8, 1.2, .17), (.7, 1.4, .17)); basket(1.0, .9, full=SEEDS); stretched((-.5, -3.4), (.8, -3.6)); hold((-5.4, .6), (-4.6, 2.9), (5.2, .7), (4.6, 2.6))
+    if v == 3:                          # a wide sheet, and a smaller tent at its side
+        moved(lambda: (sheet_tent(5.6, 4, (1.5, 1.95, .7), [(x, y, h) for y, h in ((-1.95, 1.9), (.1, 2.4), (1.75, 1.15)) for x in (-2.2, .1, 2.3)], open_=(.0, .55)), lay(-.9, -.4, 2.8, 2.6)), (-1.2, .9)); moved(lambda: ridge_tent(3.2, 4.2, 2.0, .5, ('door', 'flat'), (0, .4)), (3.1, -.9)); embers(-.2, -3.0); [peg((-1.2+x, -1.1, 1.8), (-1.2+x*1.15, -2.7)) for x in (-2.2,)]; cart(-5.3, .6, PI-.1, 'goods', .33); hold((1.3, -2.6), (4.9, -1.4), (4.9, .6), (-3, 3.3), (0, 3.3)); tripod(1.0, -3.9)
+def mound_tent(v):                      # an empty mound is warm inside, so people sleep in it in the deep night
+    def mouth_(y, w=.95, h=1.2, x=0): face('dark', [(x-w/2, y, 0), (x+w/2, y, 0), (x+w*.42, y+.05, h*.75), (x, y+.1, h), (x-w*.42, y+.05, h*.75)], (.8, .8, .8))
+    if v == 0: hill_of(0, 2.1, 1.75, 3.3, (.15, .2)); hill_of(-1.45, 2.9, .75, 1.35, grow=False); hill_of(1.5, 1.6, .6, .9, grow=False); moved(lambda: ridge_tent(3.4, 4.2, 2.1, .55, ('door', 'none'), bays=3), (0, -.5)); hold((-1.9, -1.6), (-1.95, .1), (1.95, -.4)); tripod(2.3, -2.5); basket(-1.3, -3.1); blades(-2.3, 2.2, 0, 10, .8)
+    if v == 1:                          # a tall one and its small ones. The tent leans on it, with half of a circle
+        hill_of(-.2, 1.2, 1.65, 4.1, (-.3, .1), k=9, flat_=.24); hill_of(1.35, 1.9, .8, 2.1, (.1, 0)); hill_of(-1.6, .6, .55, 1.1, grow=False)
+        g = lambda u: PI+PI*u; F = lambda s: (lambda u, v: (lambda a, d: V((-.2+(2.4-1.3*v)*math.cos(a), .7+(3.0-2.05*v)*math.sin(a), 2.15*v-.12*math.sin(PI*v)*abs(math.sin(a*3)))))(PI+(PI*.5-.2*max(0, 1-v/.72))*u if s < 0 else 1.5*PI+.2*max(0, 1-v/.72)+(PI*.5-.2*max(0, 1-v/.72))*u, 0)); [skins_on(F(s), 3.6, 2.9, 1.15) for s in (-1, 1)]; flap(F(1)(0, .03), F(1)(0, .69), F(1)(0, .03)+V((.75, -.15, .8)))
+        for a in (PI+.25, PI+.95, 1.5*PI-.28, 1.5*PI+.28, math.tau-.95, math.tau-.25): p, q = V((-.2+2.3*math.cos(a), .7+2.9*math.sin(a), 0)), V((-.2+.85*math.cos(a), .7+.62*math.sin(a), 2.2)); crook(p, q+(q-p)*.16, .045, 2, bend=.02)
+        lay(-.2, -.9, 2.4, 1.8); embers(1.9, -2.7, False); hold((-2.3, -.9), (1.5, -1.7), (2.1, -.5), (-1.3, -1.9)); rolled((-2.9, -1.9, .17), (-2.5, -.7, .17))
+    if v == 2:                          # people made the mouth larger and closed it with a skin. The tent stands at its side
+        hill_of(-1.5, .9, 1.8, 3.0, (-.1, .25)); hill_of(-3.0, .3, .7, 1.5); mouth_(-1.18, 1.05, 1.35, -1.55); [crook((-1.55+a*.58, -1.3, 0), (-1.55+a*.42, -1.05, 1.45), .05, 1) for a in (-1, 1)]; crook((-2.2, -1.1, 1.42), (-.9, -1.08, 1.45), .05, 1); skins_on(lambda u, w: V((-2.0+.55*u, -1.28+.16*w, .05+1.35*w)), .6, 1.3, 1.2, foot=False); moved(lambda: ridge_tent(3.3, 3.8, 2.05, .5, ('door', 'flat'), (0, .5), side=-1), (2.1, .4), -.15); embers(-.3, -2.9); basket(-2.7, -1.5); basket(-3.1, -1.2, 0, .22, .3, SEEDS); hold((3.9, -.6), (4.1, 1.3), (2.3, 3.0), (.2, 1.5))
+    if v == 3:                          # the top of an old mound fell in. Skins cover the hole, and the tent goes around the front
+        R_ = hill_of(0, 1.6, 1.95, 1.95, flat_=.5, k=6, grow=False); [blades(1.9*math.cos(g), 1.6+1.9*math.sin(g), .0, 9, .7, .2, c) for g, c in ((.4, HAY), (1.2, MEADOW), (2.5, HAY), (3.0, MEADOW))]; moved(lambda: cone_tent(1.18, .6, 6, .01, side=0, long=.4, hole=.14, size=.9), (0, 1.6, 1.88)); [loose(1.02*math.cos(g), 1.6+1.02*math.sin(g), .3, 1.97) for g in (-.4, .5, 1.5, 2.3, 3.4, 4.4)]; [loose(x, y, s) for x, y, s in ((2.4, .9, .5), (2.7, 1.3, .3), (-2.4, .6, .4))]; moved(lambda: ridge_tent(3.5, 3.6, 1.95, .55, ('door', 'none'), (.5, 0), bays=3), (0, -.8)); cart(3.6, -1.0, .2, 'full', .33); hold((-2.0, -1.8), (-2.0, -.3), (1.95, -1.7)); embers(-2.2, -3.6, False)
+def seed_tent(v):                       # the seeds of the grass dry below a long roof of grass mats. Then the family leaves, before the grass burns
+    def posts(xs, y, h): [crook((x, y, 0), (x+rnd.uniform(-.06, .06), y, h+.18), .05, 2, bend=.03) for x in xs]; crook((xs[0]-.3, y, h), (xs[-1]+.3, y, h), .045, 3, bend=.03)
+    if v == 0: X = (-4.3, -1.45, 1.45, 4.3); posts(X, -3.9, 1.75); posts(X, -1.2, 2.5); grass_roof((-4.7, -4.25, 1.78), (4.7, -4.25, 1.78), (4.7, -.9, 2.62), (-4.7, -.9, 2.62), 3); drying((-4.2, -2.6), (-1.5, -2.5), 1.95, 6); drying((1.5, -2.5), (4.2, -2.6), 1.95, 6); seed_mat(-3, -2.6, 1.4, 2.2, PI/2, 2); seed_mat(3, -2.7, 1.4, 2.2, PI/2, 2); moved(lambda: ridge_tent(4, 4.6, 2.3, .6, out=(0, .6)), (0, 1.9)); basket(1.2, -3.2, full=SEEDS); basket(.8, -4.4); hold((-2.3, 1), (2.3, 1.5), (-1, 4.8))
+    if v == 1:                          # a roof with two sides. People beat the grass below it
+        X = (-4.2, -1.4, 1.4, 4.2); posts(X, -2.6, 2.55); posts(X, -4.1, 1.55); posts(X, -1.1, 1.55); grass_roof((-4.6, -4.5, 1.5), (4.6, -4.5, 1.5), (4.6, -2.6, 2.66), (-4.6, -2.6, 2.66), 2); grass_roof((4.6, -.7, 1.5), (-4.6, -.7, 1.5), (-4.6, -2.6, 2.66), (4.6, -2.6, 2.66), 2); tube([(-4.7+9.4*i/8, -2.6, 2.74+rnd.uniform(-.03, .03)) for i in range(9)], .13, 'reeds', HAY, 6); seed_mat(-2.8, -2.7, 1.7, 2.4, PI/2, 1); seed_mat(2.8, -2.6, 1.6, 2.4, PI/2, 2); [sack(x, y) for x, y in ((-.4, -3.3), (.3, -3.5), (.1, -2.9))]; moved(lambda: cone_tent(2.1, 2.9, 7, 1.0, long=.9), (-.4, 1.9)); moved(lambda: cone_tent(1.5, 2.2, 5, .8, long=.6, side=-1), (3.1, 1.4), .3); hold((-2.4, 2.6), (1.5, 3.2), (4.5, 1.9))
+    if v == 2:                          # the long roof has a bend, so that it follows the wind. The grass on it is still green
+        for s, a in ((-1, .3), (1, -.3)): moved(lambda: (posts((-2.0, 0, 2.1), -1.35, 1.55), posts((-2.0, 0, 2.1), 1.3, 2.35), grass_roof((-2.5, -1.7, 1.52), (2.5, -1.7, 1.52), (2.5, 1.65, 2.5), (-2.5, 1.65, 2.5), 3, (MEADOW, MEADOW, HAY)), drying((-1.9, -.1), (2.0, .0), 1.75, 8), seed_mat(.1, .0, 1.3, 2.6, PI/2, 2)), (s*2.45, -2.4), a)
+        moved(lambda: ridge_tent(3.8, 5.0, 2.2, .55, ('door', 'flat'), (.6, .7), side=-1, over=.8), (0, 2.6)); hold((-2.2, 1.6), (-2.2, 3.6), (2.2, 2.6), (.6, 5.9)); basket(-.5, -3.6); tripod(3.8, .9)
+    if v == 3:                          # the dry season comes. Half of the roof is already bare, and the seeds lie on the cart
+        X = (-4.2, -1.4, 1.4, 4.2); posts(X, -3.7, 1.7); posts(X, -1.1, 2.4); [crook((x, -3.9, 1.76), (x, -.9, 2.5), .035, 1, bend=.03) for x in (-3.9, -2.8, -1.4, 0, 1.4, 2.8, 3.9)]; grass_roof((-4.6, -4.1, 1.74), (4.6, -4.1, 1.74), (4.6, -.8, 2.56), (-4.6, -.8, 2.56), 3, (HAY,), {(j, i) for j in range(3) for i in range(4-j % 2, 8)}); moved(lambda: ridge_tent(3.8, 4.4, 2.2, .55, side=-1), (-1.6, 2.0)); cart(3.1, -2.8, PI-.25, 'goods', .33); [rolled((1.4, y, .17), (3.2, y+.1, .17), .17, 'reeds') for y in (-.3, .1)]; rolled((1.5, -.1, .46), (3.1, 0, .46), .16, 'reeds'); seed_mat(-2.8, -2.4, 1.5, 2.2, PI/2, 2); sack(-.9, -2.8); sack(-.5, -2.3); drying((-4.0, -2.4), (-1.6, -2.3), 1.9, 5); hold((-3.8, 1), (-3.8, 3), (.5, 2.7))
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -1853,8 +2084,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'medrenne': (['log', 'logpale', 'turf', 'sods', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', *BASIC], [('square', clan_square, ()), ('normal', clan_normal, ()), ('grew', clan_grew, ()), ('slope', clan_slope, ()), ('work-roof', clan_work, ())]),
     'mirova-towns': (['pale', 'cutpale', 'lime', 'salted', 'mat', 'red', 'linen', 'olive', 'plank', 'bark', 'end', 'clay', 'fish', 'fishred', 'rope', 'sack', 'door', *BASIC], [('one-room', alone_room, ()), ('normal', roof_house, ()), ('corner-yard', yard_house, ()), ('drinking', drink_house, ()), ('mended', broken_house, ())]),
     'mirova-companies': (['reeds', 'shag', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())]),
-    'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil')             # the lands that lose their hidden faces
+    'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())]),
+    'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
