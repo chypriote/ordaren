@@ -285,7 +285,8 @@ export function harvest(before, seed, wars = before.wars) {
   const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5)) + (saves(food, land.name)?.need[land.name] ?? 0);
   // More fields need more hands, so a land that lost people or fights a war cannot do it.
   const hasHands = (land) => land.ruler && !wars.includes(land.name) && land.people > 0.95 * land.atFirst;
-  const reserve = (land) => (hasHands(land) && land.store < room(land) ? Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
+  const hands = (land) => (land.ruler && !wars.includes(land.name) ? Math.min(1, more(land.people / land.atFirst, 0.85, 12) / more(1, 0.85, 12)) : 0);
+  const reserve = (land) => (hands(land) && land.store < room(land) ? hands(land) * Math.max(0, RESERVE + MORE_LAND * (land.ruler.cleverness - 5)) : 0);
   const works = (land) => land.work + reserve(land) + land.forSale;
   // What a ruler wants in the store before the town sells. For a war, the ruler keeps all of it.
   // Rule: food 34.
