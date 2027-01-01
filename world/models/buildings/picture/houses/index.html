@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- The common houses of each land, four models of each plan, made by ../houses.py. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Common houses in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../../lib/ui.css">
+<style>body{background:#e0ddd8}#list,#lands{display:flex;flex-wrap:wrap;gap:6px;max-width:none}</style></head><body>
+<canvas id="c" aria-label="Four models of one house in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Common houses</h1><p>Four models of each house. Drag to turn, scroll to zoom.</p><p id="lands"></p><p id="list"></p></div></header>
+<script type="importmap">{"imports":{"three":"../../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-45, 70, 60); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 55, bottom: -55, near: 10, far: 220 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(30, 1, .5, 900); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const size = () => { const top = document.getElementById('head').offsetHeight, h = Math.max(200, innerHeight - top); Object.assign(R.domElement.style, { top: `${top}px`, height: `${h}px` }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, h, false); cam.aspect = innerWidth / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const lands = {
+  'tranelle-dry': ['Tranelle, on dry ground', { square: 'Square house of raw clay', normal: 'Normal house', barn: 'House with a barn', workshop: 'Workshop', rich: 'Rich house' }],
+  'tranelle-water': ['Tranelle, on the water', { square: 'Square house', normal: 'Normal house', 'new-wing': 'House with a new wing', 'work-floor': 'House with a work floor', 'leading-family': 'House of a leading family' }],
+  'tranelle-coast': ['Tranelle, upper towns on the coast', { small: 'Small house', normal: 'Normal house', 'tide-store': 'House with a tide store', carriers: 'House with a floor for carriers', rich: 'Rich house' }],
+  'varagne-villages': ['Varagne, villages', { young: 'Young house', normal: 'Normal house', 'two-children': 'House of two brothers or sisters', 'dead-wing': 'House with a dead wing', rich: 'Rich house' }],
+  'varagne-cities': ['Varagne, cities', { narrow: 'Narrow house', normal: 'Normal house', weavers: 'House of weavers', 'old-hall': 'House in an old hall', office: 'House of a family with an office' }],
+  'neresol-villages': ['Neresol, villages', { square: 'Square house', normal: 'Normal house', corner: 'House with a corner', 'took-in': 'House that took people in', 'no-roof': 'Walls without a roof' }],
+  'neresol-cities': ['Neresol, cities', { narrow: 'Narrow house without plaster', normal: 'Normal house', 'rented-floors': 'High house with rented floors', furnace: 'House with a furnace', noble: 'House of a noble family' }],
+  'medrenne': ['Medrenne', { square: 'Square house', normal: 'Normal house', grew: 'House that grew', slope: 'House in the slope', 'work-roof': 'House with a work roof' }],
+  'mirova-towns': ['Mirova, towns', { 'one-room': 'One room', normal: 'Normal house', 'corner-yard': 'House with a corner yard', drinking: 'House with a drinking place', mended: 'Broken and mended house' }],
+  'mirova-companies': ['Mirova, companies', { round: 'Round hut', normal: 'Normal hut', 'three-joined': 'Three huts joined', shade: 'Shade roof', raft: 'Hut on its raft' }],
+  'thin-soil': ['Small towns on thin soil', { 'one-room': 'One room', normal: 'Normal house', guests: 'House with a room for guests', rock: 'House against the rock', store: 'House with a full store' }],
+  steppe: ['Families of the steppe', { small: 'Small tent', normal: 'Normal tent', joined: 'Two tents joined', mound: 'Tent at an empty mound', seeds: 'Tent with a seed roof' }],
+  strongholds: ['Towns at the strongholds', { narrow: 'Narrow house', normal: 'Normal house', smithy: 'Smithy', end: 'End house', trader: 'House of an ore trader' }],
+  olmiri: ['Olmiri', { small: 'Small house', normal: 'Normal house', 'two-rounds': 'Two round houses', 'on-root': 'House on a root', hanging: 'Hanging house' }],
+  sorenai: ['Sorenai', { round: 'Round house', normal: 'Normal vault', 'side-vault': 'House with a side vault', 'cross-vault': 'House with a cross vault', 'blown-salt': 'Vault below blown salt' }] };
+const loader = new GLTFLoader(), files = {}, made = {}; let shown, land;
+window.show = async (place, name = Object.keys(lands[place][1])[0], turn = .45, up = .35) => {
+  const key = `${place}/${name}`, all = (await (files[place] ??= loader.loadAsync(`${place}.glb`))).scene;
+  if (!made[key]) { // the four models side by side
+    const row = made[key] = new T.Group(); let x = 0;
+    for (const k of 'abcd') { const h = all.getObjectByName(`${name}-${k}`), tree = all.getObjectByName(`${name}-${k}-tree`); if (tree) h.attach(tree); const b = new T.Box3().setFromObject(h); h.position.x = x - b.min.x; x += b.max.x - b.min.x + 4; row.add(h); }
+  }
+  if (land !== place) { land = place; list.replaceChildren(...Object.entries(lands[place][1]).map(([n, label]) => button(n, label, () => show(place, n)))); size(); }
+  if (shown) scene.remove(shown); scene.add(shown = made[key]);
+  shown.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+  const d = r / Math.sin(cam.fov * Math.PI / 360) * Math.max(.6, 1.15 / cam.aspect);
+  orbit.target.copy(c); cam.position.set(c.x + d * Math.sin(turn) * Math.cos(up), c.y + d * Math.sin(up), c.z + d * Math.cos(turn) * Math.cos(up));
+  for (const e of [...list.children, ...places.children]) e.setAttribute('aria-pressed', e.dataset.name === name || e.dataset.name === place);
+  history.replaceState(null, '', '#' + key);
+};
+const list = document.getElementById('list'), places = document.getElementById('lands');
+const button = (name, label, go) => { const e = document.createElement('button'); e.dataset.name = name; e.textContent = label; e.onclick = go; return e; };
+places.append(...Object.entries(lands).map(([k, [label]]) => button(k, label, () => show(k))));
+const [place, name] = location.hash.slice(1).split('/');
+await (lands[place]?.[1][name] ? show(place, name) : show('tranelle-dry'));
+window.ready = 1;
+</script></body></html>
