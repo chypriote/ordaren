@@ -20,7 +20,7 @@ function blade() {
 }
 
 // a .glb figure: its meshes in world space, each with the bones that it follows
-async function load(url, WIDE, choose) {
+async function load(url, WIDE, choose, drape = /^$/) {
   const { scene } = await new GLTFLoader().loadAsync(url);
   const meshes = []; scene.traverse((o) => { if (o.isMesh) meshes.push(o); }); scene.updateMatrixWorld(true);
   const J = { pelvis: [-.01, .93, 0], belly: [-.01, 1.04, 0], chest: [-.01, 1.18, 0], neck: [-.01, 1.43, 0], head: [-.02, 1.52, .03], top: [-.02, 1.7, .04] };
@@ -29,8 +29,8 @@ async function load(url, WIDE, choose) {
   const group = new T.Group();
   const parts = meshes.map((mesh) => {
     mesh.geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld); mesh.position.set(0, 0, 0); mesh.quaternion.identity(); mesh.scale.set(1, 1, 1); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);
-    const name = (mesh.userData.name || mesh.name).replace(/_/g, ' ');
-    return { mesh, weights: choose(name, mesh), hands: /^Body/.test(name) };
+    const name = (mesh.userData.name || mesh.name).replace(/_\d+$/, '').replace(/_/g, ' ') /* one part can be many meshes, as Fold_1 */;
+    return { mesh, weights: choose(name, mesh), hands: /^Body/.test(name), drape: drape.test(name) };
   });
   return { group, parts, J };
 }
@@ -67,13 +67,23 @@ export async function ondavan() {
     else if (legs.includes(name)) weights = (p, near) => near(p, side(p, ['shin', 'foot']));
     else if (/Arm fur/.test(name)) weights = (p) => [[side(p, ['farm'])[0], 1]];
     else if (/Night wrap|Back fur|Collar/.test(name)) weights = 'chest';
-    else if (/Robe skirt|Overlap/.test(name)) weights = skirt(.95, .35);
+    else if (/Robe skirt|Overlap/.test(name)) weights = 'pelvis';
     else if (/Sash|Knot/.test(name)) weights = (p, near) => p.y > .9 ? near(p, ['pelvis', 'belly']) : [['pelvis', 1]];
-    else if (name == 'Robe top' || name == 'Fold') weights = (p, near) => p.y < .95 ? skirt(.95, .35)(p) : near(p, ['pelvis', 'belly', 'chest']);
+    else if (name == 'Robe top' || name == 'Fold') weights = (p, near) => p.y < 1.02 ? [['pelvis', 1]] : near(p, ['pelvis', 'belly', 'chest']);
     else if (name == 'Sleeve') weights = (p, near) => near(p, ['chest', ...side(p, ['uarm'])]);
     else if (name == 'Fur') weights = (p, near) => p.y > 1.4 ? [['head', 1]] : near(p, ['chest', ...side(p, ['farm', 'hand'])]);
     else weights = body;
     return weights;
-  });
+  }, /^(Robe skirt|Overlap|Fold|Robe top)$/);
+  // the legs under the skirt are thinner than in the file, so that they do not come through the cloth
+  for (const { mesh } of parts.filter((p) => p.hands)) {
+    const a = mesh.geometry.attributes.position, p = new T.Vector3();
+    for (let i = 0; i < a.count; i++) {
+      p.fromBufferAttribute(a, i); if (p.y < .36 || p.y > .9 || Math.abs(p.x) > .22) continue;
+      const s = p.x < -.01 ? 'R' : 'L', [top, end] = p.y > J['knee' + s][1] ? ['hip', 'knee'] : ['knee', 'ank'], u = (J[top + s][1] - p.y) / (J[top + s][1] - J[end + s][1]);
+      const x = J[top + s][0] + (J[end + s][0] - J[top + s][0]) * u, z = J[top + s][2] + (J[end + s][2] - J[top + s][2]) * u, k = .3 + .7 * Math.max(0, (.46 - p.y) / .1);
+      a.setXYZ(i, x + (p.x - x) * k, p.y, z + (p.z - z) * k);
+    }
+  }
   return { group, pose: rig(J, parts) };
 }

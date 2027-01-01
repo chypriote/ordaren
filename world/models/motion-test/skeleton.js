@@ -11,7 +11,7 @@ const ik = (a, target, l1, l2, pole) => { // the middle joint and the end of two
   const ca = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), p = pole.clone().addScaledVector(n, -pole.dot(n)).normalize();
   return [a.clone().addScaledVector(n, ca * l1).addScaledVector(p, l1 * Math.sqrt(Math.max(0, 1 - ca * ca))), a.clone().addScaledVector(n, d)];
 };
-const SIDES = [['R', -1], ['L', 1]];
+const SIDES = [['R', -1], ['L', 1]], clamp = (x) => Math.max(0, Math.min(1, x));
 
 // joints: pelvis belly chest neck head top, and for R and L: sho elb wri knu mid tip hip knee ank toe
 // parts: { mesh, weights: a bone name or (point, near) => [[bone, share]], hands: true for the mesh that holds the fingers }
@@ -27,14 +27,16 @@ export function rig(joints, parts, sword) {
   }
   const line = new T.Line3(), c = V();
   const near = (p, names) => { const w = names.map((n) => { line.set(...seg[n]); return [n, 1 / (line.closestPointToPoint(p, true, c).distanceTo(p) + .012) ** 7]; }).sort((a, b) => b[1] - a[1]).slice(0, 3), sum = w.reduce((t, x) => t + x[1], 0); return w.map(([n, v]) => [n, v / sum]); };
-  // the fingers of a hand go with the finger bones
-  const finger = (p) => { for (const [s, x] of SIDES) { if (p.x * x < .22) continue; const w = J['wri' + s], d = J['knu' + s].clone().sub(w), len = d.length(); d.normalize(); const q = p.clone().sub(w), t = q.dot(d); if (t > 0 && q.addScaledVector(d, -t).length() < .09) return [[(t < len ? 'hand' : t < len + w.distanceTo(J['mid' + s]) - len ? 'finger' : 'tip') + s, 1]]; } };
+  // the fingers of a hand go with the finger bones; the wrist bends over a short length, so that it does not break into pieces
+  const finger = (p) => { for (const [s, x] of SIDES) { if (p.x * x < .22) continue; const w = J['wri' + s], d = J['knu' + s].clone().sub(w), len = d.length(); d.normalize(); const q = p.clone().sub(w), t = q.dot(d); if (t < -.1 || q.addScaledVector(d, -t).length() > .09) continue;
+    if (t >= len) return [[(t < w.distanceTo(J['mid' + s]) ? 'finger' : 'tip') + s, 1]];
+    const k = Math.max(0, Math.min(1, (t + .04) / .08)); return [['farm' + s, 1 - k], ['hand' + s, k]]; } };
 
-  const skinned = parts.map(({ mesh, weights, hands }) => {
+  const skinned = parts.map(({ mesh, weights, hands, drape }) => {
     const pos = mesh.geometry.attributes.position, still = Float32Array.from(pos.array), w = [], p = V();
     for (let i = 0; i < pos.count; i++) { p.fromArray(still, i * 3); w.push((hands && finger(p)) || (typeof weights == 'function' ? weights(p, near) : [[weights, 1]])); }
     mesh.frustumCulled = false;
-    return { mesh, pos, still, w };
+    return { mesh, pos, still, w, drape };
   });
 
   const len = (a, b) => J[a].distanceTo(J[b]);
@@ -68,11 +70,23 @@ export function rig(joints, parts, sword) {
       const curl = armed ? [80, 95] : [12, 18];
       put('finger' + k, on('hand' + k, 'knu' + k), q.clone().multiply(rotZ(-x * curl[0]))); put('tip' + k, on('finger' + k, 'mid' + k), at['finger' + k].q.clone().multiply(rotZ(-x * curl[1])));
     });
+    // a skirt lies over the legs: its front goes forward with a leg and its back goes back with it
+    const legs = SIDES.map(([k]) => [at['thigh' + k].p, at['shin' + k].p, at['foot' + k].p]);
+    const over = (p, restZ) => {
+      if (p.y > at.pelvis.p.y) return;
+      const front = clamp(restZ / .1), back = clamp(-restZ / .1); let ahead = 0, behind = 0; // the sides of the skirt stay
+      for (const leg of legs) {
+        const [a, b] = p.y > leg[1].y ? [leg[0], leg[1]] : [leg[1], leg[2]], u = clamp((a.y - p.y) / (a.y - b.y || 1)), x = a.x + (b.x - a.x) * u, z = a.z + (b.z - a.z) * u, near = Math.exp(-(((p.x - x) / .13) ** 2));
+        ahead = Math.max(ahead, (z + .135 - p.z) * near); behind = Math.max(behind, (p.z - z + .135) * near);
+      }
+      p.z += ahead * front - behind * back;
+    };
     const v = V(), out = V();
-    for (const { mesh, pos, still, w } of skinned) {
+    for (const { mesh, pos, still, w, drape } of skinned) {
       for (let i = 0; i < pos.count; i++) {
         out.set(0, 0, 0);
         for (const [n, k] of w[i]) { const a = at[n]; v.fromArray(still, i * 3).sub(a.from).applyQuaternion(a.D).add(a.p); out.addScaledVector(v, k); }
+        if (drape) over(out, still[i * 3 + 2]);
         pos.setXYZ(i, out.x, out.y, out.z);
       }
       pos.needsUpdate = true; mesh.geometry.computeVertexNormals();
