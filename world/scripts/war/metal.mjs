@@ -7,7 +7,7 @@ import { fears, keepsWord } from './pacts.mjs';
 import { caution } from './supply.mjs';
 import { wantsMetal } from './target.mjs';
 
-const EAGER = 0.04;
+const EAGER = 0.12;
 // The wish for a far town halves with each so many km.
 const HALVES = 600;
 const FRIENDS = 3;
