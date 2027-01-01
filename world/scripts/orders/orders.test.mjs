@@ -256,7 +256,13 @@ test('orders 15: a new order has a new name, its own leader and living swords', 
 });
 
 test('orders 15: the duel for the seat always gives one leader', () => {
-  assert.ok(kind('the bearers duel').length && !kind('two leaders').length);
+  for (const seed of many.slice(0, 40)) {
+    const folk = structuredClone(day.folk), seat = folk.seats.find(({ title }) => title === 'Leader of Severast');
+    folk.all[seat.holder].dead = 1;
+    follow(folk, seat, chance(seed), () => {});
+    assert.ok(isAlive(folk.all[seat.holder]));
+    assert.equal(folk.seats.filter(({ title }) => title === seat.title).length, 1);
+  }
 });
 
 test('orders 16: when a secret of the leaders comes out, knights leave', () => {
