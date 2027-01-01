@@ -9,7 +9,7 @@
   {"name": "vesoud", "shape": "banner", "field": "silver grey", "symbol": {"file": "../symbols/cave.svg", "color": "red"}},
   {"name": "balago", "shape": "banner", "field": "dark blue", "pattern": {"kind": "checks", "color": "white", "cols": 4, "rows": 6}},
   {"name": "gupel", "shape": "banner", "field": "brown", "pattern": {"kind": "quarters", "color": "lilac"}, "symbol": {"file": "../symbols/two-crossed-axes.svg", "color": "sand"}},
-  {"name": "lambian", "shape": "banner", "field": "sand", "symbol": {"file": "../symbols/wall.svg", "color": "black"}},
+  {"name": "lambian", "shape": "banner", "field": "wine red", "symbol": {"file": "../symbols/wall.svg", "color": "white"}},
   {"name": "zalgor", "shape": "banner", "field": "white", "pattern": {"kind": "halves", "vertical": true, "color": "sky blue"}, "symbol": {"file": "../symbols/star-with-four-rays.svg", "color": "black"}},
   {"name": "bondego", "shape": "banner", "field": "orange", "symbol": {"file": "../symbols/pedrasso-foot.svg", "color": "black"}},
   {"name": "zegofi", "shape": "banner", "field": "sand", "pattern": {"kind": "wave", "color": "green", "at": 0.57}, "symbol": {"file": "../symbols/steel-fist.svg", "color": "black"}}
