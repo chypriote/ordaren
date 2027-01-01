@@ -1,25 +1,36 @@
-// The four movements of the test, as poses of the old skeleton.
-import * as T from 'three';
-import { chain } from '../knights/moves.js';
-import { curves } from '../knights/fight.js';
-const V = (x, y, z) => new T.Vector3(x, y, z), D = Math.PI / 180;
+// The four movements of the test, as poses of the skeleton (skeleton.js).
+// hips: shift of the pelvis. yaw, tw, ln: turn of the body, turn of the chest, lean. R, L: a foot as [x, z, turn, lift, pitch] from where it stands.
+// grip: where the sword hand is. blade: where the sword points. free: where the other wrist is.
+const clamp = (x) => Math.max(0, Math.min(1, x)), smooth = (x) => x * x * (3 - 2 * x);
+const rest = { hips: [0, -.012, 0], yaw: 0, tw: 0, ln: 1, R: [-.02, 0, -8, 0, 0], L: [.02, 0, 8, 0, 0], grip: [-.36, .84, .17], blade: [-.12, -.72, .68], free: [.33, .86, .06] };
 
-// one step each half of the cycle; the feet slide back while they stand, so the figure walks on the spot
 const CYCLE = 1.2;
-const foot = (x, u) => { const air = u > .6, k = air ? (u - .6) / .4 : u / .6, z = air ? -.25 + .5 * k * k * (3 - 2 * k) : .25 - .5 * k; return { p: V(x, 0, z), yaw: 0, lift: air ? .11 * Math.sin(Math.PI * k) : 0, pitch: air ? 22 * (1 - k) - 10 * k : 0 }; };
+const foot = (x, u) => { const air = u > .6, k = air ? (u - .6) / .4 : u / .6, z = air ? -.2 + .4 * smooth(k) : .2 - .4 * k; return [x, z, 0, air ? .09 * Math.sin(Math.PI * k) : 0, air ? 20 * (1 - k) - 10 * k : 0]; };
 export const walk = (armed) => (t) => {
-  const u = (t / CYCLE) % 1, w = Math.sin(u * 2 * Math.PI), y = .965 + .018 * Math.cos(u * 4 * Math.PI);
-  return { P: V(.015 * w, y, 0), yaw: 4 * w, tw: -9 * w, ln: 4, sd: 0, R: foot(-.11, u), L: foot(.11, (u + .5) % 1),
-    H: armed ? V(-.3, .93, .12 + .07 * w) : V(-.28, .87, .02 + .2 * w), Dr: armed ? V(-.12, -.6, .8).normalize() : V(0, 0, 1), two: 0, held: armed ? 1 : 0, O: V(.28, .87, .02 - .2 * w), oc: .7, look: V(0, 1.6, 5) };
+  const u = (t / CYCLE) % 1, w = Math.sin(u * 2 * Math.PI);
+  return { ...rest, hips: [.012 * w, -.035 + .016 * Math.cos(u * 4 * Math.PI), 0], yaw: 3 * w, tw: -8 * w, ln: 4, R: foot(0, u), L: foot(0, (u + .5) % 1),
+    grip: armed ? [-.36, .86, .16 + .06 * w] : [-.29, .83, .04 + .17 * w], free: [.29, .83, .04 - .17 * w] };
 };
 export const stand = (armed) => (t) => {
   const b = Math.sin(t * 1.9);
-  return { P: V(0, .985 + .004 * b, 0), yaw: 0, tw: 2 * Math.sin(t * .6), ln: -1 + b * .6, sd: 0, R: { p: V(-.13, 0, 0), yaw: -8, lift: 0 }, L: { p: V(.13, 0, 0), yaw: 8, lift: 0 },
-    H: armed ? V(-.33, .93 + .004 * b, .14) : V(-.28, .86 + .006 * b, .02), Dr: armed ? V(-.1, -.72, .68).normalize() : V(0, 0, 1), two: 0, held: armed ? 1 : 0, O: V(.28, .86 + .006 * b, .02), oc: .75, look: V(Math.sin(t * .5), 1.65, 4) };
+  return { ...rest, hips: [0, -.012 + .004 * b, 0], tw: 2 * Math.sin(t * .6), ln: 1 + .6 * b, grip: armed ? [-.36, .84 + .006 * b, .17] : [-.29, .825 + .005 * b, .04], free: armed ? [.33, .86 + .006 * b, .06] : [.29, .825 + .005 * b, .04] };
 };
-// one movement of the old knights, in the stance of one school
-export function fight(move, school) {
-  const row = chain([{ move, school }], { home: true }), at = curves(row.A);
-  const pose = (t) => Object.assign(at(Math.min(t, row.end)), { look: V(0, 1.5, 3) });
-  return Object.assign(pose, { len: row.end });
+
+// smooth curves through the keys; each key takes from the one before what it does not name
+function keys(list) {
+  let last = guard; const k = list.map(([t, o]) => [t, last = { ...last, ...o }]), n = k.length;
+  const at = (t) => {
+    let i = 0; while (i < n - 2 && t > k[i + 1][0]) i++;
+    const h = k[i + 1][0] - k[i][0], u = clamp((t - k[i][0]) / h), u2 = u * u, u3 = u2 * u;
+    const mix = (get) => { const a = get(k[i][1]), b = get(k[i + 1][1]), m = (j) => j && j < n - 1 ? (get(k[j + 1][1]) - get(k[j - 1][1])) / (k[j + 1][0] - k[j - 1][0]) : 0; return (2 * u3 - 3 * u2 + 1) * a + (u3 - 2 * u2 + u) * h * m(i) + (3 * u2 - 2 * u3) * b + (u3 - u2) * h * m(i + 1); };
+    return Object.fromEntries(Object.entries(guard).map(([name, v]) => [name, Array.isArray(v) ? v.map((_, j) => mix((s) => s[name][j])) : mix((s) => s[name])]));
+  };
+  return Object.assign(at, { len: k[n - 1][0] });
 }
+const guard = { hips: [0, -.07, 0], yaw: -12, tw: 0, ln: 4, R: [-.06, -.16, -30, 0, 0], L: [.04, .14, 0, 0, 0], grip: [-.22, 1.04, .36], blade: [.12, .72, .68], free: [.34, 1.02, .2] };
+export const cut = keys([[0, {}], [.45, { tw: -24, ln: -3, grip: [-.4, 1.46, .18], blade: [-.35, .8, -.5], free: [.22, 1.12, .34] }],
+  [.72, { tw: 12, ln: 12, hips: [0, -.1, .1], L: [.05, .3, 0, 0, 0], grip: [-.08, 1.14, .52], blade: [.2, .12, 1] }],
+  [.95, { tw: 28, ln: 14, grip: [.1, .9, .42], blade: [.72, -.5, .48], free: [.38, 1.0, .02] }], [1.25, {}], [1.9, guard]]);
+export const parry = keys([[0, {}], [.42, { tw: -6, ln: -2, grip: [-.3, 1.34, .4], blade: [.9, .42, .14], free: [.3, 1.14, .3] }],
+  [.68, { ln: -8, hips: [0, -.09, -.06], grip: [-.28, 1.3, .36] }], [.95, { tw: -14, ln: 2, grip: [-.34, 1.2, .24], blade: [.35, .45, .82] }],
+  [1.2, { tw: 18, ln: 14, hips: [0, -.11, .14], L: [.05, .36, 0, 0, 0], grip: [-.1, 1.16, .6], blade: [.04, .06, 1], free: [.4, .98, -.04] }], [1.45, {}], [2.1, guard]]);

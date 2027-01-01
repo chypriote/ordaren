@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { second } from '../knights-picture/knights.js';
-import { rig } from './rig.js';
+import { rig } from './skeleton.js';
 const clamp = (x) => Math.max(0, Math.min(1, x));
 // a skirt goes with the hips at the top and with the legs lower down
 const skirt = (top, bottom, most = .75) => (p) => { const k = clamp((top - p.y) / (top - bottom)) * most, l = clamp(p.x / .2 + .5); return [['pelvis', 1 - k], ['thighL', k * l], ['thighR', k * (1 - l)]]; };
@@ -24,12 +24,13 @@ async function load(url, WIDE, choose) {
   const { scene } = await new GLTFLoader().loadAsync(url);
   const meshes = []; scene.traverse((o) => { if (o.isMesh) meshes.push(o); }); scene.updateMatrixWorld(true);
   const J = { pelvis: [-.01, .93, 0], belly: [-.01, 1.04, 0], chest: [-.01, 1.18, 0], neck: [-.01, 1.43, 0], head: [-.02, 1.52, .03], top: [-.02, 1.7, .04] };
-  for (const [s, x] of [['R', -1], ['L', 1]]) Object.assign(J, { ['sho' + s]: [x * .17 - .01, 1.35, -.01], ['elb' + s]: [x * .23 - .01, 1.09, -.01], ['wri' + s]: [x * .27 - .01, .84, .01], ['tip' + s]: [x * .28 - .01, .68, .02], ['hip' + s]: [x * .09 - .02, .9, 0], ['knee' + s]: [x * .12 - .02, .5, 0], ['ank' + s]: [x * .14 - .02, .11, -.02], ['toe' + s]: [x * .15 - .02, .03, .13] });
-  for (const p of Object.values(J)) { p[0] *= WIDE; p[2] *= WIDE; } // a knight is a little wider than a person
+  for (const [s, x] of [['R', -1], ['L', 1]]) for (const [n, [w, y, z]] of Object.entries({ sho: [.2, 1.36, -.01], elb: [.25, 1.11, -.02], wri: [.287, .83, .045], knu: [.285, .715, .085], mid: [.28, .655, .085], tip: [.275, .6, .085], hip: [.09, .9, 0], knee: [.12, .5, 0], ank: [.14, .11, -.02], toe: [.15, .03, .13] })) J[n + s] = [x * w - .01, y, z];
+  for (const p of Object.values(J)) { p[0] *= WIDE; if (p !== J.wriR && p !== J.wriL) p[2] *= WIDE; } // a knight is a little wider than a person
   const group = new T.Group();
   const parts = meshes.map((mesh) => {
     mesh.geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld); mesh.position.set(0, 0, 0); mesh.quaternion.identity(); mesh.scale.set(1, 1, 1); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);
-    return { mesh, weights: choose((mesh.userData.name || mesh.name).replace(/_/g, ' '), mesh) };
+    const name = (mesh.userData.name || mesh.name).replace(/_/g, ' ');
+    return { mesh, weights: choose(name, mesh), hands: /^Body/.test(name) };
   });
   return { group, parts, J };
 }
