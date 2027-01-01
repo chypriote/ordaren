@@ -209,13 +209,13 @@ def save(name, a):
     img.filepath_raw = f'{OUT}/{name}.png'; img.file_format = 'PNG'; img.save()
 if OTHERS:
     # the monks, the prisoner and the priest in one row
-    PEOPLE = ['Monk woman', 'Monk man', 'Prisoner', 'Rich woman', 'Rich man', 'Ruler', 'Priest']
+    PEOPLE = ['Monk woman', 'Monk man', 'Followed monk', 'Prisoner', 'Rich woman', 'Rich man', 'Ruler', 'Priest']
     TOOLS = ['Spade', 'Basket', 'Net', 'Hammer', 'Roll', 'Frame']
     for f in figures:
         if f.name in PEOPLE: f.location = (PEOPLE.index(f.name) * 1.05, 0, 0)
-        else: f.location = (TOOLS.index(f.name) * 1.12 + .35, 0, -1.45)
-    if LAND == 'tranelle-dry': shot('crowd', 3.15, .26, 7.7, 2300, 1100)
-    else: shot('crowd', 2.625, .95, 6.5, 2100, 760)
+        else: f.location = (TOOLS.index(f.name) * 1.12 + .9, 0, -1.45)
+    if LAND == 'tranelle-dry': shot('crowd', 3.675, .26, 8.75, 2600, 1100)
+    else: shot('crowd', 3.15, .95, 7.6, 2400, 760)
 else:
     # the six bodies in columns, the three faces in rows, then the guard and the bandit
     COLUMNS = ['Man', 'Woman', 'Heavy', 'Old Man', 'Old Woman', 'Child']

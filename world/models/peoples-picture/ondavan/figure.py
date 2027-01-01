@@ -515,3 +515,17 @@ for o in sc.objects:
             loc, n, _, dist = tree.find_nearest(v.co)
             if (v.co - loc).dot(n) < .009 or (o.name.startswith('Robe top') and v.co.z > Z(420) and dist > .016): v.co = loc + n * .012
             if 'sleeve' in o.name.lower(): v.co.z = min(v.co.z, Z(388))     # no sleeve stands up above the shoulder
+if SPEC.get('followed'):                                 # the cord belt of a monk that others follow: its own part, which a view can hide
+    CYAN = shades('g cyan', SPEC['colors']['cyan'], .08)
+    def belt(pts, r):
+        V, F = rings_mesh(frames([(Vector(p), r, r) for p in pts]), 6)
+        obj('Cyan belt', V, F, CYAN)
+    wide = 10 if LAND in ('varagne', 'medrenne') else 0     # it goes over the coat there
+    for py, out in ((620, 17 + wide), (634, 18 + wide)):
+        belt([surf(a, py + 4 * math.sin(a * 2 + py), out) for a in (i / 36 * 2 * math.pi for i in range(37))], 7)
+    k = surf(.35, 628, 24 + wide)
+    blob('Cyan belt', k, 15, CYAN, (1.2, .9, .9))
+    for dx, end in ((-8, 752), (16, 775)):
+        mid = P(px_(k) + dx * .6, sx_(k) - 12, 690); tip = P(px_(k) + dx, sx_(k) - 16, end)
+        belt([k, mid, tip], 6.5)
+        blob('Cyan belt', tip, 11, CYAN)
