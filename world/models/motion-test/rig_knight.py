@@ -1,7 +1,8 @@
 # Builds the painted knight again so that it can bend: joined surfaces, a skeleton, weights.
 # Run with Blender: blender -b -P rig_knight.py -- <folder for the results>
-import bpy, bmesh, math, os, sys
+import bpy, bmesh, itertools, math, os, sys
 from mathutils import Vector, Matrix, Quaternion, Euler
+from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[sys.argv.index('--') + 1]
@@ -121,7 +122,7 @@ def tube(name, a, b, c, radii, root, upper, lower, sides=9):
         if abs(d - ab) < 1e-6: axis = ((b - a).normalized() + (c - b).normalized()).normalized()
         u = axis.orthogonal().normalized() if not rings else (rings[-1][3] - axis * rings[-1][3].dot(axis)).normalized()
         rad = radii[0] + (radii[1] - radii[0]) * d / ab if d <= ab else radii[1] + (radii[2] - radii[1]) * (d - ab) / bc
-        if d < 0: rad *= .6
+        if root == 'chest' and d < ab * .6: rad *= .6 if d < .05 else .85  # thin where it starts under the shoulder plates
         rings.append((d, P0 + axis * t, rad, u, axis))
     verts = [p + (u * math.cos(k * math.tau / sides) + axis.cross(u) * math.sin(k * math.tau / sides)) * rad for d, p, rad, u, axis in rings for k in range(sides)]
     n = len(rings); faces = [(i * sides + k, i * sides + (k + 1) % sides, (i + 1) * sides + (k + 1) % sides, (i + 1) * sides + k) for i in range(n - 1) for k in range(sides)]
@@ -209,6 +210,41 @@ def drape(yaw):
         place(name, top + yaw @ Vector((0, -f, -down)), yaw @ Quaternion((1, 0, 0), -a))
         f += LINK * math.sin(a); down += LINK * math.cos(a)
 
+# the shoulder plates are stiff: after the arm is posed, they turn with it and rise until it does not cross them
+def tree(points, polys): return BVHTree.FromPolygons(points, polys)
+def evaluated(o):
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); mesh = e.to_mesh()
+    out = [v.co.copy() for v in mesh.vertices], [list(f.vertices) for f in mesh.polygons]; e.to_mesh_clear(); return out
+def joined(parts):
+    points, polys = [], []
+    for pts, fs in parts:
+        polys += [[i + len(points) for i in f] for f in fs]; points += pts
+    return tree(points, polys)
+def plates(k):
+    return [([v.co.copy() for v in o.data.vertices], [list(f.vertices) for f in o.data.polygons]) for o in meshes
+            if o.vertex_groups and o.vertex_groups[0].name == 'shoulder' + k]
+def clear(k, x, chest):
+    sho = rig.pose.bones['uarm' + k].head.copy(); elb = rig.pose.bones['farm' + k].head.copy()
+    swing = (J['elb' + k] - J['sho' + k]).rotation_difference(chest.inverted() @ (elb - sho))
+    arm_points, arm_polys = evaluated(bpy.data.objects['Arm' + k])
+    others = [evaluated(o) for o in meshes if o.name.startswith(('Forearm', 'Elbow')) and o.vertex_groups[0].name.endswith(k)]
+    arm = joined([(arm_points, arm_polys)] + others)
+    head = joined([evaluated(o) for o in meshes if o.name.startswith(('Helmet', 'Visor'))])
+    mine = plates(k); best = None
+    top = chest @ swing @ Vector((x, 0, .4)).normalized()  # the outer side of the upper arm
+    under = arm_points[3 * 9:7 * 9]  # the upper arm near the shoulder: the plates stay on top of it
+    for roll, pitch, up, out in itertools.product(range(0, 71, 10), range(-40, 41, 20), (0, .02, .04, .06, .09), (0, .03, .06)):
+                q = chest @ Quaternion((1, 0, 0), math.radians(pitch)) @ Quaternion((0, 1, 0), math.radians(-x * roll))
+                at = sho + chest @ Vector((x * out, 0, up))
+                M = Matrix.Translation(at) @ q.to_matrix().to_4x4() @ Matrix.Translation(-J['sho' + k])
+                t = joined([([M @ v for v in pts], fs) for pts, fs in mine])
+                crossed = len(t.overlap(arm)) + len(t.overlap(head)) + sum(t.ray_cast(v, -top, .25)[0] is not None for v in under)
+                bare = sum(t.ray_cast(v, top, .25)[0] is None for v in under)
+                score = (crossed, .02 * bare + (roll + abs(pitch)) / 200 + (up + out) * 5, bare)  # as near to its place as it can be
+                if best is None or score < best[0]: best = (score, at, q, roll, pitch, up + out)
+    place('shoulder' + k, best[1], best[2])
+    return best[0][0], best[3], best[4], round(best[5], 3)
+
 def pose(s):
     D, at = {}, {}
     def put(bone, head, q):  # q: how the bone turns from where it stands
@@ -251,26 +287,27 @@ def pose(s):
         if not armed: q = farm
         rest_u, rest_f = along(J['elb' + k] - J['sho' + k], FRONT), along(J['wri' + k] - J['elb' + k], FRONT)
         qu = along(elb - sho, hinge) @ rest_u.inverted()
-        up = clamp((elb.z - sho.z) / .2 + .5)  # a raised arm pushes the shoulder plates up
-        put('shoulder' + k, sho + chest @ Vector((x * .025 * up, 0, .05 * up)), chest @ Quaternion((0, 1, 0), math.radians(-x * 26 * up)))
+        put('shoulder' + k, sho, chest)  # clear() turns it out of the way of the arm
         put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
         curl = (80, 95) if armed else (12, 18)
         qf = q @ Quaternion((0, 0, 1), math.radians(-x * curl[0])); qt = qf @ Quaternion((0, 0, 1), math.radians(-x * curl[1]))
         put('finger' + k, on('hand' + k, 'knu' + k), qf @ hand0.inverted()); put('tip' + k, D['finger' + k] @ (J['mid' + k] - J['knu' + k]) + at['finger' + k], qt @ hand0.inverted())
     for name, *_ in BONES:
         if name not in CHAIN: place(name, at[name], D[name])
+    crossed = {k: clear(k, x, D['chest']) for k, x in SIDES}
     drape(turn(yaw + tw * .15))
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
     flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
     flat = (flat - d * flat.dot(d)).normalized()
     sword.matrix_world = Matrix.Translation(grip) @ Matrix((flat, d.cross(flat), d)).transposed().to_4x4()
     bpy.context.view_layer.update()
+    return crossed
 
 base = dict(hips=(0, -.012, 0), yaw=0, tw=0, ln=1, R=(-.02, 0, -8, 0, 0), L=(.02, 0, 8, 0, 0), grip=(-.37, .75, .1), blade=(-.1, -.42, .9), free=(.33, .86, .06))
 POSES = {
     'stand': base,
     'walk': dict(base, hips=(0, -.05, 0), tw=-7, ln=4, R=(0, .2, 0, 0, -8), L=(0, -.2, 0, .07, 20), grip=(-.37, .77, .0), free=(.33, .86, .18)),
-    'raise': dict(base, hips=(0, -.08, -.02), yaw=-10, tw=-18, ln=-4, R=(-.07, -.18, -30, 0, 0), L=(.04, .18, 0, 0, 0), grip=(-.44, 1.7, .02), blade=(-.15, .55, -.82), free=(.3, 1.2, .3)),
+    'raise': dict(base, hips=(0, -.08, -.02), yaw=-10, tw=-18, ln=-4, R=(-.07, -.18, -30, 0, 0), L=(.04, .18, 0, 0, 0), grip=(-.45, 1.52, .1), blade=(-.15, .72, -.68), free=(.3, 1.2, .3)),
     'strike': dict(base, hips=(0, -.11, .1), yaw=-12, tw=12, ln=12, R=(-.06, -.16, -30, 0, 0), L=(.05, .3, 0, 0, 0), grip=(-.36, 1.1, .6), blade=(.1, .0, 1), free=(.42, .95, .05)),
 }
 
@@ -282,7 +319,7 @@ sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.e
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'; cam.data.ortho_scale = 2.4
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.use_denoising = True; sc.render.film_transparent = False; sc.render.resolution_x = 700; sc.render.resolution_y = 760; sc.view_settings.view_transform = 'Standard'
 for name, s in POSES.items():
-    pose(s)
+    print('crossings', name, pose(s))
     for i, deg in enumerate((0, 45, 90, 180)):
         a = math.radians(deg); cam.location = (math.sin(a) * 6, -math.cos(a) * 6, 1.0); cam.rotation_euler = (math.radians(90), 0, a)
         sc.render.filepath = os.path.join(OUT, f'{name}_{i}.png'); bpy.ops.render.render(write_still=True)
