@@ -43,7 +43,7 @@ test('trade 10: coins go back for the grain, and a town that cannot pay still ge
   const pays = (coins) => {
     const food = firstFood(), lumera = landIn(food.lands, 'Lumera');
     lumera.coins = coins - lumera.hadCoins;
-    marketYear(food, food.lands, { grain: grainTo(food, 'Solvano', 'Lumera', 100), stones: new Map() });
+    marketYear(food, food.lands, { grain: grainTo(food, 'Solvano', 'Lumera', 500), stones: new Map() });
     return { paid: -lumera.books.bread, got: landIn(food.lands, 'Solvano').books.bread, owed: lumera.owed };
   };
   const [rich, poor] = [200000, 1000].map(pays);
