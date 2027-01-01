@@ -16,12 +16,12 @@ def foot(x, p):  # one leg over a step: 60 % on the ground going back, 40 % in t
 def walk(t):  # t: 0 to 1, two steps
     c, b, w = math.cos(2 * math.pi * t), math.cos(4 * math.pi * t), math.sin(2 * math.pi * t)
     lag = math.cos(2 * math.pi * (t - .06))  # the arms come a little after the hips
-    return dict(base, hips=(-.032 * w, -.052 - .02 * b, .008 * b), hy=8 * c, roll=5 * w, tw=-11 * lag, croll=-4 * w, ln=5.5 + 2.5 * math.cos(4 * math.pi * (t - .1)),
+    return dict(base, carry=True, hips=(-.032 * w, -.052 - .02 * b, .008 * b), hy=8 * c, roll=5 * w, tw=-11 * lag, croll=-4 * w, ln=5.5 + 2.5 * math.cos(4 * math.pi * (t - .1)),
                 R=foot(0, t % 1), L=foot(0, (t + .5) % 1), grip=(-.44, .8 - .014 * b, .04 - .09 * lag), free=(.43 + .01 * w, .86 + .035 * lag - .012 * b, .05 + .19 * lag))
 def stand(t):  # t: 0 to 1, one breath
     a, b = math.sin(2 * math.pi * t), math.sin(2 * math.pi * t - 1.2)
     # the weight rests on the right leg, the left foot is a little forward, and the shoulders answer the hips
-    return dict(base, hips=(-.038 - .008 * b, -.02 + .004 * a, 0), hy=5, roll=4 + .8 * b, tw=-6 + 1.5 * b, croll=-4 - .8 * b, ln=1.5 - 1.6 * a, look=7 * b,
+    return dict(base, carry=True, hips=(-.038 - .008 * b, -.02 + .004 * a, 0), hy=5, roll=4 + .8 * b, tw=-6 + 1.5 * b, croll=-4 - .8 * b, ln=1.5 - 1.6 * a, look=7 * b,
                 R=(0, -.02, -8, 0, 0), L=(.035, .09, 18, 0, 0), grip=(-.43, .79 + .012 * a, .08 + .008 * b), free=(.43, .85 + .012 * a, .06 + .01 * b))
 MOVES = (('stand', stand, 48), ('walk', walk, 28))
 
