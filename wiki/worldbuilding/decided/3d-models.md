@@ -89,5 +89,6 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 ## Land and sky
 
+- [What events leave behind](../../../world/models/traces/index.html)
 - [Wild land](../../../world/models/land/index.html)
 - [Sky and weather of Valmor](../../../world/models/sky/index.html)

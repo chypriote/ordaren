@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traces of events at Narmay</title>
+<link rel="stylesheet" href="../lib/ui.css">
+<style>
+body{display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:auto;background:var(--bg)}
+#head,#panel{position:static;flex:none}#panel{max-height:none}
+#view{flex:1;min-height:360px;position:relative;overflow:hidden;background:#c4dce2}canvas{display:block}
+#panel nav{display:flex;gap:6px;overflow-x:auto;padding:3px 0}#panel nav>*{flex:none}
+.tag{position:absolute;left:0;top:0;width:28px;height:28px;min-width:0;min-height:0;border-radius:50%;border:0;padding:0;background:#152322;color:#fff;font-weight:700;display:grid;place-items:center}
+#note{margin:4px 0;min-height:3em}
+#view #wait{position:absolute;inset:0;transform:none;background:none;border:0;display:grid;place-items:center;color:#152322;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","../lib/three.min.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<header id="head"><div><h1>Traces at Narmay</h1><p id="age"></p></div></header>
+<div id="view"><div id="wait">The models load</div></div>
+<div id="panel"><p id="note">Tap a number to see the trace from near.</p>
+<nav id="time" aria-label="Time after the events"></nav><nav id="people" aria-label="People"></nav>
+<nav id="list" aria-label="Traces"></nav></div>
+<script type="module" src="traces.js"></script>
+</body></html>
