@@ -96,6 +96,8 @@ Money is metal, and it counts by weight. Nobody asks who made a coin. The farthe
 > "I weigh it. If you want to tell me about it, that costs nothing."
 > — a money changer from Benarve
 
+A town without coins gets no grain. It borrows from a neighbor who has enough, and a debt that nobody pays can end in war.
+
 ## The three peoples side by side
 
 In the towns of the Ondavan, an [Olmiri](olmiri.md) is a visitor and a [Sorenai](sorenai.md) is a surprise. A few people have parents from two peoples, and most travellers never meet one of them.
