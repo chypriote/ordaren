@@ -16,7 +16,6 @@ aliases: ["Open points"]
 - The list is on the page [Pictures to correct or to make](pictures-to-correct-or-to-make.md).
 
 **Animations to make later**
-- The list is on the page [Meetings of surges to make later](meetings-of-surges-to-make-later.md).
 - (open) Which of the 50 surge animations stay, and which must change? The list is on [What a surge looks like](../../duels/what-a-surge-looks-like.md). Nico has not decided this yet.
 
 **Pages and format**
