@@ -28,3 +28,4 @@ Use Simplified Technical English: short sentences, common words, active voice, a
 - **Nico makes the pictures.** When one is missing, describe what it must show and where the thing lives.
 - `world/` holds only rules, lists, small scripts and accepted 3D models until Nico says to build the page of the living world.
 - **Work in a branch and open a pull request.** Nico merges it.
+- Assign an issue to Nico before you start work on it.
