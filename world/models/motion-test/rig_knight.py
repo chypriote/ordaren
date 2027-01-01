@@ -32,7 +32,7 @@ for s, _ in SIDES:
     BONES += [('shoulder' + s, 'sho' + s, 'elb' + s, 'chest'), ('uarm' + s, 'sho' + s, 'elb' + s, 'chest'), ('farm' + s, 'elb' + s, 'wri' + s, 'uarm' + s), ('hand' + s, 'wri' + s, 'knu' + s, 'farm' + s),
               ('finger' + s, 'knu' + s, 'mid' + s, 'hand' + s), ('tip' + s, 'mid' + s, 'tip' + s, 'finger' + s), ('thigh' + s, 'hip' + s, 'knee' + s, 'pelvis'), ('shin' + s, 'knee' + s, 'ank' + s, 'thigh' + s), ('foot' + s, 'ank' + s, 'toe' + s, 'shin' + s)]
 # the front cloth is a chain of short bones, so that it can lie on a leg and hang below it
-LINKS, TOP, END, FACE = 10, .98, .31, .262
+LINKS, TOP, END, FACE = 10, 1.0, .31, .238
 CHAIN = [f'cloth{i}' for i in range(LINKS)]; LINK = (TOP - END) / LINKS
 for i in range(LINKS + 1): J[f'c{i}'] = Vector((J['pelvis'].x, -FACE, TOP - i * LINK))
 BONES += [(n, f'c{i}', f'c{i + 1}', CHAIN[i - 1] if i else 'pelvis') for i, n in enumerate(CHAIN)]
@@ -161,7 +161,9 @@ for o in [o for o in meshes if o not in limbs]:
             if w > .001: (groups.get(bone) or groups.setdefault(bone, o.vertex_groups.new(name=bone))).add([v.index], w, 'REPLACE')
     o.parent = rig; m = o.modifiers.new('Skeleton', 'ARMATURE'); m.object = rig; m.use_deform_preserve_volume = True
     if o.name == 'Front cloth':  # flat against the belt, and as thick as cloth
-        for v in o.data.vertices: v.co.y = -FACE + (v.co.y + .27) * .3
+        for v in o.data.vertices:
+            v.co.y = -FACE + (v.co.y + .27) * .3
+            if v.co.z > .95: k = (v.co.z - .95) / .03; v.co.z += .03 * k; v.co.y += .012 * k  # its top goes into the belt
         m = o.modifiers.new('Thickness', 'SOLIDIFY'); m.thickness = .012; m.offset = 0
 
 # ---------- a sword: blade along +Z, the middle of the grip at the origin

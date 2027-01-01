@@ -30,6 +30,7 @@ def crossings():
     out = {}
     out['arm-plate'] = sum(len(of([bpy.data.objects['Arm' + k]] + mine(k, part('Forearm plate', 'Elbow piece'))).overlap(
         of([o for o in knight if o.vertex_groups and o.vertex_groups[0].name == 'shoulder' + k]))) for k in 'RL')
+    if not of(part('Front cloth')).overlap(of(part('Belt'))): out['cloth-off-belt'] = 1
     out['cloth-legs'] = len(of(part('Front cloth')).overlap(of(part('Robe skirt', 'Knee piece', 'Leg wrap', 'Shin') + [bpy.data.objects['LegR'], bpy.data.objects['LegL']])))
     blade = joined([([o.matrix_world @ v.co for v in o.data.vertices], [list(f.vertices) for f in o.data.polygons]) for o in sword.children if o.name in ('Blade', 'Point')])
     out['sword'] = len(blade.overlap(of(knight)))
