@@ -19,9 +19,26 @@ A good is a thing that people use up or wear out, that not every place can make,
 - **The carts bring coins back.** A town that sells much gets rich and buys more. A town that buys more than it sells gets poor, and then it buys only bread.
 - **A market city on a busy road** keeps a part of the price of all that passes, and its ruler sets this part. An ambitious ruler raises it, most of all where no other road goes around the city. A clever ruler takes only so much that the carts still come. When a market is too dear, the carts take a longer way, or people buy somewhere else. When the road closes, the city loses this part.
 - **Spices** are for rich tables. All other goods are for every house.
+- **A dear price stops people less for what every house needs.** For salt, wood, charcoal and dried fish, people pay more before they go without.
 - **The towns on the water** pay for their grain with dried fish.
 
 A prisoner or a slave is not a good. Who sells one only gets the price.
+
+## When a good is missing
+
+A town feels it when it has less of a good than it needs. The effect is small at first, and larger with each year.
+
+| Missing | What happens |
+| --- | --- |
+| Metal | Weapons and tools are worse |
+| Charcoal | The smiths make less, also when they have ore |
+| Wood | Stilts sink, and fewer houses are built |
+| Colored stone | Harvests are smaller |
+| Salt | Less fish is dried, and stores rot faster |
+| Dried fish | A town with little grain of its own is hungry sooner |
+| Linen and oil | People lose a little hope |
+| Spices | No meat for the rich, so the noble families love their ruler less |
+| The grains of other lands | No three-grain bread, so the feast of Molpane gives less hope |
 
 ## Metals
 

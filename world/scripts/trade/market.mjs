@@ -14,7 +14,7 @@ const round = (number) => +number.toFixed(5);
 
 const GOODS = firstDay('goods').filter((row) => +row.cart_in_grams_of_astrel).map((row) => ({
   name: row.column_in_goods_of_places, usual: +row.cart_in_grams_of_astrel, carts: row.kg_for_a_person_in_a_year / 1000 / CART / 2,
-  instead: row.instead_of, lasts: +row.lasts_as_long_as_it || 1,
+  instead: row.instead_of, lasts: +row.lasts_as_long_as_it || 1, stops: +row.a_high_price_stops_buyers,
 }));
 // A soft metal does the work of the hard one, but not for so long. So a buyer compares them by the work of a cart.
 const KINDS = Object.fromEntries(GOODS.filter(({ instead }) => !instead).map((good) => [good.name, [good, ...GOODS.filter(({ instead }) => instead === good.name)]]));
@@ -34,6 +34,11 @@ const placeOf = (name) => (name === 'the crevices' ? MARKET_OF_THE_CREVICES : na
 const MORE_THAN_ENOUGH = 1.5;
 // The work that goes on while a town is hungry, and while an army stands there.
 const HUNGRY_WORK = 0.5, WAR_WORK = 0.6;
+// The part of its smiths' work that a town loses without charcoal, and of its dried fish without salt.
+const NO_CHARCOAL = 0.5, NO_SALT = 0.5;
+// In half a year, a town feels this part of the way from what it was used to to what it misses now.
+const FEELS = 1 / 8;
+const GRAINS = ['orzina', 'debru', 'cacino'];
 // A maker follows the buyers slowly with the price.
 const FOLLOWS = 0.3;
 // A town spends this part of its chest in half a year. What it earns in the same half year, it can spend too.
@@ -142,13 +147,14 @@ export function firstMarket(lands, orders) {
 // It gives a function that takes the part that each buyer pays, and counts what each land sells and buys.
 // Rules: trade 10, trade 15.
 function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, closed, wars }, put) {
-  const where = lands.map((land) => at.get(land.name)), sends = [], buys = [], [{ name: first, usual, carts: need }] = kinds;
+  const where = lands.map((land) => at.get(land.name)), sends = [], buys = [], [{ name: first, usual, carts: need, stops }] = kinds;
   lands.forEach((land, i) => {
     const work = (land.hungry ? HUNGRY_WORK : 1) * (wars.has(land.name) ? WAR_WORK : 1);
     const wealth = coinsOf(land) / land.people / rich, wants = land.people * need * wantOf(land.name, first), shut = closed && onWater(land.name);
     let wish = wants * (first === LUXURY ? wealth * wealth : wealth);
     for (const { name, usual, lasts } of kinds) {
-      const makesNow = hands(land, name) * makes[name] * work, own = Math.min(wish / lasts, makesNow);
+      const without = METALS.has(name) ? NO_CHARCOAL * (land.lack?.charcoal ?? 0) : name === 'dried_fish' ? NO_SALT * (land.lack?.salt ?? 0) : 0;
+      const makesNow = hands(land, name) * makes[name] * work * (1 - without), own = Math.min(wish / lasts, makesNow);
       wish -= own * lasts;
       land.wares[name] = { makes: makesNow, needs: name === first ? wants : 0, own, buys: 0, sells: 0 };
       if (makesNow > own && !shut) sends.push({ land, i, at: where[i], name, lasts, usual, ask: land.asks?.[name] ?? usual, has: makesNow - own, asked: 0 });
@@ -164,8 +170,8 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
       likes[j] = like; all += like; pays += like * price;
     });
     if (!(all > 0)) continue;
-    // Who finds the good dear buys less of it.
-    const wants = buyer.wants * usual / (pays / all);
+    // Who finds the good dear buys less of it, but not much less of what every house needs.
+    const wants = buyer.wants * (usual / (pays / all)) ** stops;
     const list = new Float64Array(sends.length);
     sends.forEach((seller, j) => { seller.asked += list[j] = wants * likes[j] / all / seller.lasts; });
     orders.push([buyer, list]);
@@ -209,6 +215,21 @@ function ordersPay(food, lands, abroad) {
   Object.assign(market, { orders: has, toKings: 0 });
 }
 
+// What a town needs and does not have, from 0 to 1, for each good. A soft metal counts for the part of the time that it lasts. "feast" are the
+// grains of the other homes. It is small at first, and grows while the good stays away.
+// Rule: trade 16.
+function misses(land) {
+  const missing = ([{ name }, ...others]) => {
+    const { needs } = land.wares[name];
+    return needs > 0 ? Math.max(0, 1 - sum([{ name, lasts: 1 }, ...others], (kind) => (land.wares[kind.name].own + land.wares[kind.name].buys) * kind.lasts) / needs) : 0;
+  };
+  const now = Object.fromEntries(KINDS_OF_GOODS.map((kinds) => [kinds[0].name, missing(kinds)]));
+  const other = GRAINS.filter((grain) => land.wares[grain].needs > 0);
+  now.feast = other.length ? sum(other, (grain) => now[grain]) / other.length : 0;
+  for (const grain of GRAINS) delete now[grain];
+  land.lack = Object.fromEntries(Object.entries(now).map(([good, part]) => [good, round((land.lack?.[good] ?? 0) + FEELS * (part - (land.lack?.[good] ?? 0)))]));
+}
+
 // Half a year of trade. "grain" are the carts that food/price.mjs sent: who sells, who buys, the tons that arrive, and the price of a cart at the two gates and on the way.
 // "stones" are the stones that the fields of each land got, and "wars" the lands where an army stands. "wares" of a land says in carts what it makes and needs, what it has
 // of its own, and what it buys and sells. What it needs and does not have, it lacks.
@@ -244,6 +265,7 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
     }));
   }
   for (const count of sales) count(paid[1]);
+  for (const land of lands) if (land !== crevices) misses(land);
   lands.forEach((land, i) => { land.owed = Math.round(owes[0][i] * (1 - paid[0][i])); });
   market.unpaid = sum(lands, ({ owed }) => owed);
   const abroad = new Float64Array(many), keepers = new Float64Array(map.many), passing = new Float64Array(map.many * STEPS), maker = lordOf(food, food.trade.price.town);

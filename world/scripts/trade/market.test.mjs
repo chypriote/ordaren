@@ -4,7 +4,9 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { firstFood, harvest } from '../food/food.mjs';
+import { firstFood, harvest, stale } from '../food/food.mjs';
+import { army } from '../war/army.mjs';
+import { compare } from '../war/battle.mjs';
 import { chance } from '../shared/chance.mjs';
 import { landIn } from '../shared/lists.mjs';
 import { carry, coinsOf, firstChest } from './chest.mjs';
@@ -52,6 +54,16 @@ test('trade 10: coins go back for the grain, and a town that cannot pay still ge
 test('trade 10: a soft metal takes the place of the hard one, most of all far from the Mere', () => {
   const { food } = trade(), part = (region) => { const near = food.lands.filter((land) => land.region === region), uses = (good) => sum(near, ({ wares }) => wares[good].own + wares[good].buys); return uses('metal') / (uses('metal') + uses('mebrun') + uses('sazur')); };
   assert.ok(part('Tranelle') > part('Varagne') && part('Varagne') > part('Medrenne'));
+});
+
+test('trade 16: a town feels a missing good more with each half year, and what it misses makes less, fights worse and rots sooner', () => {
+  const closed = firstFood(), lumera = landIn(closed.lands, 'Lumera'), lacks = [];
+  for (let half = 0; half < 4; half++) { marketYear(closed, closed.lands, { grain: [], stones: new Map(), closed: true }); lacks.push(lumera.lack.salt); }
+  assert.ok(lacks[0] > 0 && lacks[0] < 0.2 && lacks.every((lack, i) => !i || lack > lacks[i - 1]), `${lacks}`);
+  const makes = (charcoal) => trade((food, land) => { land('Ferrun').lack = { charcoal }; }).land('Ferrun').wares.metal.makes;
+  assert.ok(makes(1) < makes(0));
+  assert.ok(compare(army('Ferrun', 0), army('Ferrun', 0, { Ferrun: { lack: { metal: 1 } } })) > 1);
+  assert.ok(stale({ store: 100, people: 1000, lack: { salt: 1 } }) > stale({ store: 100, people: 1000 }));
 });
 
 test('trade 11: no coin comes from nothing, and none disappears but the lost ones', () => {

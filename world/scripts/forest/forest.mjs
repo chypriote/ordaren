@@ -168,13 +168,14 @@ function price(food) {
 }
 
 // The wood is full of resin, so a stilt stands for about 40 years. Who cannot pay for new ones sees the floor sink.
+const NO_CARTS = 0.5;
 const LIFE = 40, PAYS = 2.5, WEAK = 0.55, ASHORE = 0.3, GO = [0.15, 0.4], SMALL = 5000;
 // Rule: forest 9.
 function stilts(food, luck, tell) {
   const { forest } = food;
   for (const town of ON_STILTS) {
     const land = landOf(food, town), own = luck.at('stilts', town);
-    forest.stilts[town] = round(Math.min(1, forest.stilts[town] - 1 / LIFE + (2 - forest.stilts[town]) / LIFE * less(forest.beam, PAYS) / less(USUAL, PAYS)));
+    forest.stilts[town] = round(Math.min(1, forest.stilts[town] - 1 / LIFE + (2 - forest.stilts[town]) / LIFE * less(forest.beam, PAYS) / less(USUAL, PAYS) * (1 - NO_CARTS * (land.lack?.wood ?? 0))));
     if (!own.happens(ASHORE * less(forest.stilts[town], WEAK, 16) * less(land.people, 5 * SMALL, 2))) continue;
     const [near] = food.lands.filter(({ name, region, ruler }) => region === 'Tranelle' && ruler?.id && !ON_STILTS.includes(name)).toSorted((one, two) => km(town, one.name) - km(town, two.name));
     const go = land.people * own.near(...GO), gives = own.happens(more(near.ruler.loyalty, 5, 2) * less(quarrel(food, town, near.name), 5));
