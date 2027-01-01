@@ -15,7 +15,7 @@ MAKE['leavesgreen'] = lambda: leaf_band('#465750', '#a9c0a8', '#86a38f', '#6d7f7
 MAKE['rim'] = lambda: stones('rim', ('#8f7568', '#7f675b', '#9d8475', '#87706a', '#a08b7c', '#756158'), 9, .29, (.34, .46, .6, .78), .66, 1.16, .35, .08, .03, .37, .3)
 MAKE['rimcut'] = lambda: stones('rimcut', ('#a88f80', '#9c8375', '#b39b8b', '#a38a7e'), 6, .46, (.7, .9, 1.15), .76, 1.12, .25, .04, worn=.35); MAKE['rimblock'] = lambda: rock('#a89284'); MAKE['sack'] = lambda: plain('#a58d62', .07)
 MAKE['leavesfield'] = lambda: leaf_band('#4f5a2c', '#a9bf6c', '#879f4c', '#7c8748', '#98a45c')
-MAKE['linen'] = lambda: even('#e6dcc2', .6, .018); MAKE['pool'] = lambda: plain('#5d7c80', .05, 1)
+MAKE['soil'] = lambda: even('#5f5144', 1.2, .05); MAKE['linen'] = lambda: even('#e6dcc2', .6, .018); MAKE['pool'] = lambda: plain('#5d7c80', .05, 1)
 MAKE['king'] = lambda: stones('king', ('#c9b89c', '#bbaa8f', '#d3c2a5', '#c2b297', '#ad9d84'), 4, .62, (.9, 1.2, 1.5, 1.9), .76, 1.1, .25, .05, worn=.4)     # the halls of the kingdom
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
 MAKE['clay'] = lambda: plain('#a97f54')
@@ -523,10 +523,10 @@ def cwall(*pts, h=1.25):                # the wall of a yard
 def gate(p, q, h=1.6, roof=False, leaf=None):      # two posts of earth, and a gate of boards between them
     a, b, u, M, l = line(p, q); P = at(a, u)[0]; hh = h+.75 if roof else h; [box('earth', c, (.56, .56, hh), M, tone(.92, 1)) for c in (a, b)]; w = (l-.56)/2; [boards(P, M, l/2+g*w/2, .08, w-.03, leaf or min(h, 1.7)-.35, 0, 'wood', max(3, round(w/.24))) for g in (-1, 1)]
     if roof: c = (a+b)/2+V((0, 0, hh)); beam(P(-.3, hh+.06), P(l+.3, hh+.06), .3, .18); gable(c+V((0, 0, .14)), l+.56, .7, .5, math.atan2(u.y, u.x), over=.3, eave=.35, th=.24, cell=1.1, lump=.04, hem=.05, cap=False, **roof); ridge(P(-.56, hh+.64), P(l+.56, hh+.64), 1, .5/.35, .24, roof['mat'], roof['color'], size=.3, high=.12)
-def ground(x0, y0, x1, y1, step=3.2):   # the bare earth of a yard
+def ground(x0, y0, x1, y1, step=3.2, mat='earth'):   # the bare earth of a yard
     nx, ny = max(1, round((x1-x0)/step)), max(1, round((y1-y0)/step)); g = {(i, j): V((x0+(x1-x0)*i/nx+(rnd.uniform(-.5, .5) if 0 < i < nx else 0), y0+(y1-y0)*j/ny+(rnd.uniform(-.5, .5) if 0 < j < ny else 0), .03)) for i in range(nx+1) for j in range(ny+1)}
     for i in range(nx):
-        for j in range(ny): a, b, c, d = g[i, j], g[i+1, j], g[i+1, j+1], g[i, j+1]; [face('earth', t, tone(.78, .94, .02)) for t in ((a, b, c), (a, c, d))]
+        for j in range(ny): a, b, c, d = g[i, j], g[i+1, j], g[i+1, j+1], g[i, j+1]; [face(mat, t, tone(.78, .94, .02)) for t in ((a, b, c), (a, c, d))]
 def draw_well(x, y, r=.95, ry=0):       # a round well with a bucket
     loft('rubble', [ring(x, y, r*1.04, 0, 10), ring(x, y, r, .45, 10), ring(x, y, r*.98, .85, 10)], [0, .03, 0], t=(.84, 1), top=False); loft('rubble', [ring(x, y, r*.98, .85, 10), ring(x, y, r*.7, .87, 10), ring(x, y, r*.68, .5, 10)], t=(.7, .9), top=False); face('dark', ring(x, y, r*.69, .5, 10), (1, 1, 1)); M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, 0)); Q = lambda a, b, z: c+M @ V((a, b, z))
     for a in (-1, 1): beam(Q(a*(r+.12), 0, 0), Q(a*(r+.12), 0, 2.05), .15)
@@ -722,10 +722,10 @@ def city_weavers(v):                    # the looms stand on the upper floor, in
     if v == 3:                          # the gate is in the middle, so the wing stands to one side. Cloth hangs from a floor of wood along the large yard
         xs = 3.3; through(S, 'F', 'B', 5.6, 2*X-5.6, 2.4, 2.35); f.door(10.0, 1.1, 2.05, **o); f.door(2.0, 1.0, 2.0, **o); [f.window(x, 1.2, .7, .75, shut=q, **w) for x, q in ((3.6, 'r'), (8.3, 'lr'), (12.3, 'lr'))]; loom(f, 1.1, 2.1, 5.1, 6.1, 9.1, 10.1, 12.6); pole_ends(f, .5, 13.5, F); [b.door(x, 1.0, 1.95, z=F, **o) for x in (7.0, 12.0)]; loom(b, 9.0, 10.3); shut_up(S); straw_on(-X, y0, .4, y1, H, r, over=(.12, 0), walls='a'); straw_on(.4, y0, X, y1, H, r, roof=RIVER, over=(0, .12), walls='b'); gallery(b, 6.0, 13.8, F, 1.15)
         Q = b.P; [cloth(Q, x, x+1.25, F-.35, F+.97, 1.2, 0) for x in (7.6, 9.3, 11.9)]; low(xs, 6.4, RIVER); yards(xs-2.1, xs+2.1, -4.4, None); cwall((xs-2.1, ya), (xs+2.1, ya), h=1.9); ground(xs-2.1, 6.4, xs+2.1, yb); line_of((-6.2, 2.6), (-.2, 2.6), ((.05, .3, .5), (.36, .58, .7), (.64, .93, .45))); line_of((-6.2, 4.6), (-.2, 4.6), ((.12, .42, .6), (.5, .74, .5))); weeds((6.2, 1.2), (6.3, 4.0)); [beam(Q(6.2+a_, .1, 3.3), Q(6.2+a_, F, 1.15), .1, .18, 'woodlight') for a_ in (0, .8)]; [beam(Q(6.2, .1+(F-.1)*i/9, 3.3-2.15*i/9), Q(7.0, .1+(F-.1)*i/9, 3.3-2.15*i/9), .22, .06, 'woodlight') for i in range(1, 9)]
-def old(a, b, tops, wins=(), t=1.0, mat='king', proud=5):
+def old(a, b, tops, wins=(), t=1.0, mat='king', proud=5, cap='cutwarm'):
     """a wall of a hall of the kingdom, without its roof. tops: (x, height) of the broken edge
     wins: (x, width, sill, spring, height of the point, what fills it). Where the wall is too low for a window, the window is open at the top"""
-    a, b, u, M, l = line(a, b); P, _, n_ = at(a, u); top = lambda x: np.interp(x, *zip(*tops)); L = []; C = .62; cuts = sorted({0, l, *(q for x, w, *_ in wins for q in (x-w/2, x+w/2))})
+    a, b, u, M, l = line(a, b); P, _, n_ = at(a, u); top = lambda x: np.interp(x, *zip(*tops)); L = []; C = ROWS[mat][0]; cuts = sorted({0, l, *(q for x, w, *_ in wins for q in (x-w/2, x+w/2))})
     for p, q in zip(cuts, cuts[1:]):
         k = [v for v in wins if abs(v[0]-(p+q)/2) < .01 and abs(v[1]-(q-p)) < .01]
         if not k:
@@ -737,18 +737,22 @@ def old(a, b, tops, wins=(), t=1.0, mat='king', proud=5):
             for c, d in ((p, x), (x, q)): g = sill+rnd.uniform(-.1, .25)*(sill > 0); sill and L.append((c, d, [(0, 0, g, sill+rnd.uniform(-.1, .2))]))
             fill and L and [face(fill, [P(p, 0, s*.12), P(q, 0, s*.12), P(q, sill+1.1, s*.12), P(p, sill+1.5, s*.12)][::s], tone(.86, 1)) for s in (1, -1)]
             continue
+        if sp == ap:                    # a flat opening below one long stone
+            L.append((p, q, ([(0, 0, sill, sill)] if sill else [])+[(ap, ap, h, h)])); box(cap, P(x, ap-.02), (w+.7, t+.14, .24), M)
+            if sill: box(cap, P(x, sill-.12), (w+.4, t+.12, .14), M)
+            continue
         arc = [(x-w/2, sp), (x-w*.43, sp+(ap-sp)*.42), (x-w*.26, sp+(ap-sp)*.76), (x, ap)]; arc += [(2*x-g, z) for g, z in arc[-2::-1]]
         for (c, z), (d, y) in zip(arc, arc[1:]): L.append((c, d, ([(0, 0, sill, sill)] if sill else [])+[(z, y, h+rnd.uniform(-.1, .1), h+rnd.uniform(-.1, .1))]))
-        for s in (1, -1): voussoirs(at(a+n_*s*t/2 if s > 0 else b+n_*s*t/2, u*s)[0], [(g if s > 0 else l-g, z) for g, z in (arc if s > 0 else arc[::-1])], 'cutwarm', 8, .36, .07)
+        for s in (1, -1): voussoirs(at(a+n_*s*t/2 if s > 0 else b+n_*s*t/2, u*s)[0], [(g if s > 0 else l-g, z) for g, z in (arc if s > 0 else arc[::-1])], cap, 8, .36, .07)
         if fill:
             o_ = [(x-w/2, sill), (x+w/2, sill), *arc[::-1]]; [face(fill, [P(g, z, s*.12) for g, z in o_[::s]], tone(.86, 1)) for s in (1, -1)]
-        elif sill: beam(P(x, sill), P(x, ap-.1), .16, .2, 'cutwarm')
-        if sill: box('cutwarm', P(x, sill-.18), (w+.3, t+.2, .2), M)
+        elif sill: beam(P(x, sill), P(x, ap-.1), .16, .2, cap)
+        if sill: box(cap, P(x, sill-.18), (w+.3, t+.2, .2), M)
     off = rnd.uniform(0, 15); kw = dict(o=(a.x, a.y, 0), along=u, u0=off); hit = lambda x, z: any(c < x < d and any(g < z < h for g, _, h, _ in S) for c, d, S in L)
     for c, d, S in L:
         for g, g_, h, h_ in S:
             for s in (1, -1): q = [P(c, g, s*t/2), P(d, g_, s*t/2), P(d, h_, s*t/2), P(c, h, s*t/2)]; face(mat, q[::s], tone(.88, 1, .012), **{**kw, 'along': u*s})
-            face('cutwarm', [P(c, h, t/2), P(d, h_, t/2), P(d, h_, -t/2), P(c, h, -t/2)], tone(.84, 1)); g+g_ > .1 and face('cutwarm', [P(c, g, -t/2), P(d, g_, -t/2), P(d, g_, t/2), P(c, g, t/2)], tone(.6, .7))
+            face(cap, [P(c, h, t/2), P(d, h_, t/2), P(d, h_, -t/2), P(c, h, -t/2)], tone(.84, 1)); g+g_ > .1 and face(cap, [P(c, g, -t/2), P(d, g_, -t/2), P(d, g_, t/2), P(c, g, t/2)], tone(.6, .7))
     for x in sorted({round(q, 4) for c, d, _ in L for q in (c, d)}):
         A = [(g_, h_) for c, d, S in L if abs(d-x) < 1e-3 for _, g_, _, h_ in S]; B = [(g, h) for c, d, S in L if abs(c-x) < 1e-3 for g, _, h, _ in S]; zs = sorted({z for q in A+B for z in q}); inn = lambda K, z: any(g < z < h for g, h in K)
         for g, h in zip(zs, zs[1:]):
@@ -760,7 +764,7 @@ def old(a, b, tops, wins=(), t=1.0, mat='king', proud=5):
             for z in (r*C+k*ROWS[mat][1]*C for k in range(4)):
                 X0 = (p-off) % 20 if s > 0 else (off-q) % 20; X1 = X0+q-p
                 if X0 > .05 and X1 < l-.05 and all(hit(X0+(X1-X0)*e, z_) for e in (.02, .5, .98) for z_ in (z+.05, z+C-.05)): K.append((X0, X1, z))
-        for x0, x1, z in rnd.sample(K, min(proud, len(K))): box('cutwarm', P((x0+x1)/2, z+.01, s*t/2), (x1-x0-.02, .16, C-.02), M, tone(.86, 1))
+        for x0, x1, z in rnd.sample(K, min(proud, len(K))): box(cap, P((x0+x1)/2, z+.01, s*t/2), (x1-x0-.02, .16, C-.02), M, tone(.86, 1))
 def pillar(x, y, h, r=.5, whole=False): # a pillar of the hall
     box('cutwarm', (x, y, 0), (r*2.7, r*2.7, .34)); n = max(1, round(h/.95)); loft('cutwarm', [ring(x, y, r*rnd.uniform(.97, 1.03), .34+h*i/n, 8) for i in range(n+1)], tri=False, t=(.82, 1), top=whole)
     if whole: loft('cutwarm', [ring(x, y, r, h+.34, 8), ring(x, y, r*1.5, h+.8, 8)], tri=False); box('cutwarm', (x, y, h+.8), (r*3, r*3, .24))
@@ -820,12 +824,118 @@ def city_office(v):                     # the king gave this family an office. T
     if v == 3:                          # the gate of the city: the middle is higher, and a guard can look along the street
         xg, wd = 1.0, 5.4; a, c = xg-wd/2, xg+wd/2; T = body(a, y0-.7, c, y1+.3, G+.25, 'king', proud=5); K = town(a, y0-.7, c, y1+.3, 2*F+.1, G+.25, cells=2.4); through(T, 'F', 'B', wd/2, wd/2, 3.0, 2.8); b.holes.append((X-xg-1.5, 0, 3.0, 2.8, 'dark')); [K[k].window(x, F*i+.9, .8, .95, shut='lr', **w) for k, i in (('F', 0), ('F', 1), ('B', 1)) for x in (1.45, wd-1.45)]; [K[k].window(2.6, F+.9, .8, .95, shut='lr', **w) for k in 'LR']; f.door(2.4, 1.15, 2.1, **o); slit(f, 1.0, 4.4, 12.8, 14.8); up(uf, 0, 1.6, 4.4, 13.9); up(ub, 0, 2.4, 11.8); slit(b, 3.4, 11.4); stand(); shut_up_(T); shut_up_(K); row(U, (-.28,), 'F', 'B'); row(K, (-.3, F-.3), 'F', 'B', 'L', 'R'); cor((-X, y0, 1, 1), (X, y0, -1, 1), (a, y0-.7, 1, 1), (c, y0-.7, -1, 1))
         straw_on(-X, y0, a+.1, y1, H, r, over=(.3, 0), eave=.5, cell=1.9, walls='a'); straw_on(c-.1, y0, X, y1, H, r, over=(0, .3), eave=.5, cell=1.9, walls='b'); straw_on(a, y0-.7, c, y1+.3, G+.25+2*F+.1, 2.3, 1, over=.55, eave=.5, cell=1.9); hatch(K['F'].P, K['F'].M, wd/2, 2*F+.55, .9, 1.0, 'wood'); sides_(); back(.6); draw_well(-1.9, 1.4, 1.0, .5); goods(2.2, .2, 'cb')
+# ---------- Neresol, the villages. Low walls of lava stone, and a flat roof that the family can take away
+GOLD = dict(mat='thatch', color=STRAW); DRY = dict(mat='brown', color=STRAW); LAVA = dict(lump=.09, cells=1.0, deep=.4, edge=.09); LW = dict(mat='woodlight', frame='black'); LD = dict(mat='woodlight', step='black', n=5)
+def hut(x0, y0, x1, y1, h, proud=9): return body(x0, y0, x1, y1, h+.23, 'lava', proud=proud, **LAVA)
+def lava_foot(w, hi=(.34, .52)):        # larger stones at the foot
+    k = -.06
+    while k < w.w:
+        q = min(rnd.uniform(.6, 1.1), w.w+.06-k)
+        if q > .15 and not any(z < .2 and x-.15 < k+q and k < x+a+.15 for x, z, a, b, _ in w.holes): box('black', w.P(k+q/2, 0, .07), (q-.03, .36, rnd.uniform(*hi)), w.M, tone(.72, 1), ('bottom', 'back'))
+        k += q
+def set_up(S, skip=''): [(S[k].build(), lava_foot(S[k])) for k in S if k not in skip]
+def pole(a, b, r=.13, mat='woodlight', end='end'):      # a round beam with pale ends
+    a, b = V(a), V(b); z = (b-a).normalized(); x = z.cross(V((0, 0, 1))); x = x.normalized() if x.length > .05 else V((1, 0, 0)); y = x.cross(z); A, B = [[p+(x*math.cos(i/6*math.tau)+y*math.sin(i/6*math.tau))*r for i in range(6)] for p in (a, b)]; t = tone(.8, 1); u0 = rnd.uniform(0, 9)
+    for i in range(6): j = (i+1) % 6; q = [A[i], B[i], B[j], A[j]]; n = (q[1]-q[0]).cross(q[3]-q[0]); q = q if n.dot(q[0]-a) > 0 else q[::-1]; face(mat, q, tuple(c*rnd.uniform(.93, 1) for c in t), a, z, u0+i*.4)
+    for P, n in ((A, -z), (B, z)): m = (P[1]-P[0]).cross(P[2]-P[0]); face(end, P if m.dot(n) > 0 else P[::-1], tone(.85, 1))
+def beams(x0, y0, x1, y1, h, run='y', out=.38, step=.62, r=.13, mat='woodlight', part=(0, 1)):
+    a, b, c, d = (x0, x1, y0, y1) if run == 'y' else (y0, y1, x0, x1); n = max(2, round((b-a-.5)/step)); o = out if isinstance(out, tuple) else (out, out)
+    for i in range(n+1):
+        if not part[0] <= i/n <= part[1]: continue
+        q = a+.25+(b-a-.5)*i/n; e, f = [c-o[0]+rnd.uniform(-.06, .06)*(o[0] > 0), d+o[1]+rnd.uniform(-.06, .06)*(o[1] > 0)]; k = r*rnd.uniform(.88, 1.1); pole(*(((q, e, h+.1), (q, f, h+.1)) if run == 'y' else ((e, q, h+.1), (f, q, h+.1))), k, mat)
+def straw_bed(x0, y0, x1, y1, h, over=.55, roof=GOLD, clay=0, thick=.34):     # the flat roof. over: left, right, front, back. clay: how many of the facets show the clay
+    l, r_, f, b = over if isinstance(over, tuple) else (over,)*4; x0, x1, y0, y1 = x0-l, x1+r_, y0-f, y1+b; w, d, cx, cy = x1-x0, y1-y0, (x0+x1)/2, (y0+y1)/2; nx, ny = max(2, round(w/1.4)), max(2, round(d/1.35)); q = loft(roof['mat'], [rect(cx, cy, w, d, h+.22, nx, ny), rect(cx, cy, w+.1, d+.1, h+.22+thick*.42, nx, ny), rect(cx, cy, w-.05, d-.05, h+.22+thick, nx, ny)], [0, .03, .04], roof['color'], top=False, bottom=True)[-1]; G = {}
+    for i in range(nx+1):
+        for j in range(ny+1): inner = 0 < i < nx and 0 < j < ny; G[i, j] = V((x0+w*i/nx+(rnd.uniform(-.2, .2) if inner else 0), y0+d*j/ny+(rnd.uniform(-.2, .2) if inner else 0), h+.22+thick+(.07+rnd.uniform(-.05, .06) if inner else 0)))
+    for i in range(nx): G[i, 0] = q[i]; G[nx-i, ny] = q[nx+ny+i]
+    for j in range(ny): G[nx, j] = q[nx+j]; G[0, ny-j] = q[2*nx+ny+j]
+    for i in range(nx):
+        for j in range(ny):
+            a, b, c, e = G[i, j], G[i+1, j], G[i+1, j+1], G[i, j+1]
+            for t in ((a, b, c), (a, c, e)): m = rnd.random() < clay and 0 < i < nx-1 and 0 < j < ny-1; face('earth' if m else roof['mat'], t, tone(.72, .86) if m else mix(roof['color']), u0=3)
+def flat(x0, y0, x1, y1, h, over=.55, run='y', out=.38, roof=GOLD, clay=0, **k): beams(x0, y0, x1, y1, h, run, out, **k); straw_bed(x0, y0, x1, y1, h, over, roof, clay)
+def boulder(x, y, r, h, n=8, z=0): a = rnd.random(); loft('black', [ring(x, y, r, z, n, a), ring(x, y, r*1.04, z+h*.35, n, a), ring(x, y, r*.78, z+h*.78, n, a), ring(x, y, r*.34, z+h, n, a)], [.04, r*.1, r*.1, .04], t=(.7, 1.0), ends=True)
+def dry(*pts, h=.8, w=.5):              # a low wall of loose stones
+    for p, q in zip(pts, pts[1:]): n = max(1, round(h/.36)); [stone_beam('black', (*p, .18+.34*i), (*q, .18+.34*i), w-.05*i, .36, long=.72, j=.035, t=(.72, 1), core=False) for i in range(n)]
+def weight(x0, y0, x1, y1, h, n=3, run='x'):  # thin poles on the straw, and stones that hold them against the wind
+    for i in range(n):
+        k = (i+.5)/n; a, b = ((x0-.3, y0+(y1-y0)*k), (x1+.3, y0+(y1-y0)*k)) if run == 'x' else ((x0+(x1-x0)*k, y0-.3), (x0+(x1-x0)*k, y1+.3)); pole((*a, h+.69), (*b, h+.69), .065, 'bark')
+        for q in (.06, .94): x, y = a[0]+(b[0]-a[0])*q, a[1]+(b[1]-a[1])*q; rough_stone(x, y, h+.58)
+def rough_stone(x, y, z=0, s=.36): a = rnd.random(); n = rnd.choice((5, 6, 7)); k = s*.62; loft('black', [ring(x, y, k*.85, z, n, a), ring(x, y, k, z+s*.3, n, a+.3), ring(x, y, k*.55, z+s*.68, n, a+.5)], [s*.05, s*.12, s*.07], t=(.72, 1), ends=True)
+def flow(x, y, rs, h):                  # a tongue of cold lava. rs: how far it goes in each direction, against the clock from the right
+    n = len(rs); R_ = lambda k, z: [V((x+q*k*math.cos(i/n*math.tau), y+q*k*math.sin(i/n*math.tau), z)) for i, q in enumerate(rs)]; loft('black', [R_(1, 0), R_(1.02, h*.4), R_(.88, h*.82), R_(.6, h*.9), R_(.3, h*1.05), R_(.04, h*.95)], [.08, .12, .16, .2, .16, 0], t=(.66, 1.0), ends=True)
+def jar(x, y, z=0, s=1): loft('clay', [ring(x, y, .17*s, z, 8), ring(x, y, .29*s, z+.32*s, 8), ring(x, y, .13*s, z+.6*s, 8), ring(x, y, .18*s, z+.7*s, 8)], tri=False, t=(.8, 1))
+def bench(x, y, l=1.5, ry=0): M = Matrix.Rotation(ry, 3, 'Z'); box('black', (x, y, .3), (l, .42, .14), M, tone(.85, 1)); [box('black', V((x, y, 0))+M @ V((a*(l/2-.22), 0, 0)), (.26, .36, .3), M, tone(.75, .95)) for a in (-1, 1)]
+def lava_square(v):                     # one room. It needs only five short beams
+    X = 2.25; H = (2.35, 2.2, 2.3, 2.25)[v]; S = hut(-X, -X, X, X, H, 8); F, R_, B, L = S['F'], S['R'], S['B'], S['L']
+    if v == 0: F.door(1.5, 1.0, 1.95, **LD); F.window(3.3, 1.05, .6, .65, shut='r', **LW); B.window(2.2, 1.1, .5, .55, shut='c', **LW); set_up(S); flat(-X, -X, X, X, H, step=1); jar(1.5, -2.9); jar(2.0, -3.05, 0, .8)
+    if v == 1:                          # the door is at the side, away from the wind, and stones hold the straw
+        R_.door(1.6, 1.0, 1.9, **LD); F.window(2.25, 1.0, .65, .65, shut='lr', **LW); L.window(2.6, 1.1, .5, .5, shut='c', **LW); set_up(S); flat(-X, -X, X, X, H, run='x', roof=DRY, step=1); weight(-X, -X, X, X, H, 3, 'y'); bench(2.75, 1.2, 1.5, PI/2)
+    if v == 2:                          # a wall of loose stones keeps the wind from the door
+        F.door(3.0, 1.0, 1.95, **LD); F.window(1.1, 1.05, .6, .65, shut='l', **LW); R_.window(2.6, 1.05, .6, .6, shut='r', **LW); set_up(S); flat(-X, -X, X, X, H, step=1, clay=.7); dry((2.55, -2.5), (2.7, -3.6), (2.0, -4.5), (.7, -4.8), h=1.0); rough_stone(-.1, -4.7); rough_stone(3.1, -4.3, 0, .4)
+    if v == 3:                          # the corner stands on a block of old lava, so the family had to build less
+        F.door(2.5, 1.0, 1.9, **LD); R_.window(2.2, 1.05, .6, .6, shut='lr', **LW); B.window(1.4, 1.1, .5, .55, shut='c', **LW); set_up(S); flat(-X, -X, X, X, H, step=1); boulder(-2.35, -1.9, 1.25, 1.9); boulder(-2.9, -.4, 1.05, 1.35); boulder(-1.5, -2.9, .75, .7); boulder(-3.3, -2.3, .6, .5, 7); weeds((-3.7, -1.4), (-1.0, -3.5))
+def lava_normal(v):                     # one family. The first model is the house that the picture shows
+    if v == 0: return BUILD.neresol()
+    if v == 1:                          # the short side is at the front, and the wall of a small yard leans on it
+        X, Y, H = 2.7, 4.2, 2.45; S = hut(-X, -Y, X, Y, H); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(3.8, 1.05, 2.0, **LD); F.window(1.5, 1.05, .75, .75, shut='lr', **LW); R_.window(2.2, 1.05, .7, .75, shut='l', **LW); R_.window(6.0, 1.05, .7, .75, shut='r', **LW); L.window(4.0, 1.05, .7, .75, shut='lr', **LW); B.door(1.5, .95, 1.9, **LD); B.window(3.8, 1.1, .55, .6, shut='c', **LW)
+        set_up(S); flat(-X, -Y, X, Y, H, run='x', roof=DRY); weight(-X, -Y, X, Y, H, 3, 'y'); dry((-2.9, -4.5), (-2.9, -7.2), (.2, -7.5)); dry((1.7, -7.5), (2.9, -7.3), (2.9, -4.5)); ground(-2.9, -7.3, 2.9, -4.2, mat='soil'); jar(-2.2, -4.9); bench(-.9, -4.85, 1.5)
+    if v == 2:                          # a low house with a garden that loose stones keep from the wind
+        X, Y, H = 4.2, 2.6, 2.3; S = hut(-X, -Y, X, Y, H); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(6.3, 1.05, 1.95, **LD); [F.window(x, 1.0, .7, .7, shut=q, **LW) for x, q in ((1.4, 'l'), (4.2, 'lr'))]; B.window(2.0, 1.05, .7, .7, shut='r', **LW); B.window(5.9, 1.05, .7, .7, shut='c', **LW); L.window(2.6, 1.05, .65, .7, shut='lr', **LW)
+        set_up(S); flat(-X, -Y, X, Y, H, clay=.6); ground(-4.6, -5.8, .7, -2.9, mat='soil'); dry((-4.4, -2.9), (-5.1, -4.4), (-4.4, -6.0), (-1.6, -6.4), (.7, -5.7), (1.1, -4.4), h=.72); garden(-1.9, -4.5, 4.2, 2.3, 4); bench(3.5, -3.2, 1.2)
+    if v == 3:                          # the second room came later, and its roof lies a little higher
+        H, K = 2.3, 2.66; S = hut(-4.25, -2.6, .6, 2.6, H); T = hut(.6, -2.75, 4.35, 2.75, K); S['F'].door(3.5, 1.05, 1.95, **LD); S['F'].window(1.4, 1.0, .75, .75, shut='lr', **LW); S['B'].window(2.8, 1.0, .7, .75, shut='l', **LW); S['L'].window(2.6, 1.05, .6, .7, shut='c', **LW); T['F'].window(1.9, 1.1, .85, .85, shut='lr', **LW); T['R'].door(3.6, 1.0, 1.95, **LD); T['R'].window(1.6, 1.1, .7, .75, shut='l', **LW); T['B'].window(1.9, 1.1, .7, .75, shut='r', **LW)
+        set_up(S, 'R'); set_up(T); flat(-4.25, -2.6, .6, 2.6, H, (.55, -.03, .55, .55), roof=DRY); flat(.6, -2.75, 4.35, 2.75, K, (.4, .55, .55, .55)); jar(-3.9, -3.3); jar(-3.35, -3.4, 0, .85); goods(4.9, -1.9, 's')
+def lava_corner(v):                     # a second short roof at a right angle, because long beams are rare. The corner is out of the wind
+    (x0, y0, x1, y1), (a, c, b, d), H, K = (((-4.6, -.6, 3.9, 4.2), (-4.6, -5.4, -.2, -.6), 2.5, 2.15), ((-4.7, -4.3, .1, 4.2), (.1, -.9, 5.1, 3.5), 2.2, 2.55), ((-3.6, -4.6, 1.2, 3.9), (1.2, -4.6, 6.2, -.2), 2.5, 2.14), ((-4.2, -1.0, 4.3, 3.8), (0, -6.0, 4.3, -1.0), 2.18, 2.54))[v]
+    S = hut(x0, y0, x1, y1, H); T = hut(a, c, b, d, K, 7); low = K < H; e = .55; m = 'x' if y1-y0 > x1-x0 else 'y'; t_ = ('x', 'y', 'y', 'x')[v]; skip = 'BLLB'[v]
+    if v == 0: S['F'].door(6.0, 1.05, 2.0, **LD); S['F'].window(7.6, 1.05, .7, .75, shut='l', **LW); S['B'].window(2.4, 1.05, .7, .75, shut='lr', **LW); S['B'].window(6.0, 1.05, .7, .75, shut='r', **LW); S['R'].window(2.4, 1.05, .65, .7, shut='c', **LW); T['R'].door(2.9, 1.0, 1.85, **LD); T['F'].window(2.2, 1.0, .7, .7, shut='lr', **LW); T['L'].window(2.4, 1.0, .6, .65, shut='c', **LW); bench(.25, -4.3, 1.4, PI/2); jar(3.3, -1.1); jar(2.8, -1.25, 0, .8)
+    if v == 1: S['F'].door(2.4, 1.05, 1.9, **LD); S['R'].door(2.0, 1.0, 1.9, **LD); S['L'].window(2.4, 1.0, .65, .7, shut='lr', **LW); S['L'].window(6.2, 1.0, .65, .7, shut='l', **LW); S['B'].window(2.4, 1.0, .65, .7, shut='c', **LW); T['F'].window(3.4, 1.05, .8, .8, shut='lr', **LW); T['F'].door(1.5, 1.0, 1.95, **LD); T['R'].window(2.2, 1.1, .65, .7, shut='r', **LW); T['B'].window(2.6, 1.1, .65, .7, shut='l', **LW)
+    if v == 2: S['F'].window(1.5, 1.05, .7, .75, shut='l', **LW); S['F'].door(3.4, 1.05, 2.0, **LD); S['R'].door(6.3, 1.0, 1.95, **LD); S['L'].window(2.0, 1.05, .7, .75, shut='lr', **LW); S['L'].window(6.2, 1.05, .7, .75, shut='r', **LW); S['B'].window(2.4, 1.05, .7, .75, shut='c', **LW); T['F'].window(2.6, 1.0, .75, .7, shut='lr', **LW); T['B'].door(1.6, 1.0, 1.85, **LD); T['R'].window(2.2, 1.0, .6, .65, shut='c', **LW)
+    if v == 3: S['F'].door(2.9, 1.05, 1.9, **LD); S['F'].window(1.2, 1.0, .65, .7, shut='lr', **LW); S['B'].window(2.2, 1.0, .65, .7, shut='c', **LW); S['B'].window(6.0, 1.0, .65, .7, shut='lr', **LW); S['L'].window(2.4, 1.0, .6, .7, shut='r', **LW); T['L'].window(2.0, 1.05, .8, .8, shut='lr', **LW); T['F'].door(1.4, 1.0, 1.95, **LD); T['F'].window(3.1, 1.1, .65, .7, shut='r', **LW); T['R'].window(2.6, 1.1, .65, .7, shut='l', **LW)
+    set_up(S); set_up(T, skip if low else ''); far = {'B': 3, 'L': 0}[skip]; side = [e]*4; side[far] = -.03 if low else .35; flat(a, c, b, d, K, tuple(side), t_, roof=(GOLD, GOLD, DRY, GOLD)[v], out=.38); flat(x0, y0, x1, y1, H, e, m, roof=(GOLD, DRY, GOLD, GOLD)[v], clay=(0, 0, 0, .6)[v])
+    if v == 0: weight(x0, y0, x1, y1, H, 2)
+    if v == 1: dry((.4, -4.3), (3.6, -4.5), (5.0, -3.4), h=.72); ground(.1, -4.3, 4.0, -.9, mat='soil'); ground(3.9, -3.6, 4.8, -.9, mat='soil'); garden(2.7, -3.1, 2.6, 1.7, 3); weight(a, c, b, d, K, 2)
+    if v == 2: ground(1.2, -.2, 5.9, 2.7, mat='soil'); ground(1.2, 2.6, 4.9, 3.7, mat='soil'); dry((6.0, .1), (6.1, 2.6), (4.8, 3.9), (3.0, 4.0), h=1.0); jar(1.8, 3.2); bench(4.6, .4, 1.5)
+    if v == 3: bench(-.5, -4.0, 1.5, PI/2); boulder(-4.3, -2.0, .8, .8); boulder(-3.5, -2.5, .5, .45, 7); rough_stone(-4.9, -2.9, 0, .4)
+def lava_two(v):                        # lava took the partner village. Its people put the beams that they carried on new walls, against this house
+    H, K = (2.5, 2.25, 2.5, 2.3)[v], (2.14, 2.6, 2.14, 2.66)[v]; (x0, y0, x1, y1), (a, c, b, d) = (((-5, -.4, 5, 4.1), (-2.4, -5.4, 2.1, -.4)), ((-5, -4.6, 5, -.1), (-4.2, -.1, .3, 4.9)), ((-5, -.2, 5, 4.3), (.3, -5.2, 4.8, -.2)), ((-5, -.5, 5, 4.0), (-4.3, -5.5, .2, -.5)))[v]
+    S = hut(x0, y0, x1, y1, H, 12); T = hut(a, c, b, d, K, 5); F, B = S['F'], S['B']; old_ = dict(mat='bark', r=.15)      # the beams that they carried are darker and thicker
+    w = lambda s_, *q: [s_.window(x, z, .7, .72, shut=k, **LW) for x, z, k in q]
+    if v == 0: F.door(8.6, 1.05, 2.0, **LD); w(F, (1.3, 1.05, 'lr')); w(B, (2, 1.05, 'l'), (5, 1.05, 'lr'), (8.2, 1.05, 'r')); w(S['R'], (2.2, 1.05, 'c')); T['F'].door(1.5, 1.0, 1.85, **LD); w(T['F'], (3.3, 1.0, 'r')); w(T['R'], (2.4, 1.0, 'lr')); w(T['L'], (2.6, 1.0, 'c'))
+    if v == 1: F.door(3.2, 1.05, 1.95, **LD); w(F, (1.3, 1.0, 'l'), (5.4, 1.0, 'lr'), (8.2, 1.0, 'r')); w(S['R'], (2.2, 1.0, 'lr')); B.door(2.4, 1.0, 1.9, **LD); T['R'].door(2.6, 1.0, 1.95, **LD); w(T['L'], (2.5, 1.1, 'lr')); w(T['B'], (2.2, 1.1, 'c'))
+    if v == 2: F.door(2.0, 1.05, 2.0, **LD); w(F, (4.1, 1.05, 'lr')); w(B, (2.6, 1.05, 'lr'), (7.2, 1.05, 'l')); w(S['L'], (2.2, 1.05, 'c')); T['L'].door(2.4, 1.0, 1.85, **LD); w(T['F'], (2.2, 1.0, 'lr')); w(T['R'], (2.6, 1.0, 'l'))
+    if v == 3: F.door(6.7, 1.05, 1.95, **LD); w(F, (8.6, 1.0, 'lr')); w(B, (2.4, 1.0, 'r'), (6.4, 1.0, 'lr')); w(S['R'], (2.2, 1.0, 'c')); T['R'].door(1.7, 1.0, 1.95, **LD); w(T['F'], (2.2, 1.1, 'lr')); w(T['L'], (2.5, 1.1, 'r'))
+    low = K < H; q = 'F' if v == 1 else 'B'; set_up(S); set_up(T, q if low else ''); side = [.5]*4; side[2 if v == 1 else 3] = -.03 if low else .35
+    flat(x0, y0, x1, y1, H, .55, roof=GOLD, clay=(0, .5, 0, 0)[v]); v == 2 and weight(x0, y0, x1, y1, H, 2)
+    if v != 3: flat(a, c, b, d, K, tuple(side), 'x', roof=DRY, **old_)
+    else:                               # the work still goes on: straw lies on only half of the beams
+        beams(a, c, b, d, K, 'x', **old_); straw_bed(a, -2.6, b, d, K, (.5, .5, 0, .35), DRY); face('dark', [(a+.2, c+.2, K-.15), (b-.2, c+.2, K-.15), (b-.2, -2.3, K-.15), (a+.2, -2.3, K-.15)], (1, 1, 1)); [box('black', q, z_, None, tone(.8, 1)) for q, z_ in (*(((a+.23+(b-a-.46)*(i+.5)/5, c+.23, K-.1), ((b-a-.46)/5-.02, .5, .36)) for i in range(5)), *(((x, c+.5+(i+.5)*.85, K-.1), (.5, .83, .36)) for x in (a+.23, b-.23) for i in range(3)))]; hay(-1.2, -7.0, .9); [beam((-5.1+.1*g, -6.9, 0), (-4.5+.1*g, -5.55, 2.9), .09, .09, 'bark') for g in (0, 6)]; [beam((-5.0+.6*i/8, -6.8+1.3*i/8, .2+2.6*i/8), (-4.4+.6*i/8, -6.8+1.3*i/8, .2+2.6*i/8), .08, .06, 'bark') for i in range(1, 8)]
+    if v == 0: [pole((2.9, -3.9+.34*i, .17), (4.9, -3.7+.34*i, .17), .15, 'bark') for i in range(4)]; [pole((3.0, -3.7+.34*i, .44), (5.0, -3.5+.34*i, .44), .15, 'bark') for i in range(3)]; jar(3.4, -1.0)
+    if v == 1: bench(1.0, 1.4, 1.4, PI/2); dry((.9, 4.6), (4.2, 4.5), (4.9, 3.2), (4.9, .3), h=.72); ground(.3, -.1, 4.8, 3.4, mat='soil'); ground(.3, 3.3, 4.2, 4.4, mat='soil'); garden(3.1, 2.5, 2.4, 2.6, 4)
+    if v == 2: goods(-2.6, -1.0, 's'); jar(-1.4, -.9); bench(-4.0, -.75, 1.4); rough_stone(-1.0, -4.4, 0, .5); rough_stone(-.4, -4.8, 0, .4); rough_stone(-1.6, -4.9, 0, .45)
+def lava_empty(v):                      # the family took the beams, the door and the shutters, and left. The walls wait
+    T, t = 2.64, .55; (x0, y0, x1, y1), (a, c, b, d) = (((-4.3, -.9, 4.3, 4.3), (-4.3, -5.1, .2, -.9)), ((-4.2, -4.3, 1.1, 4.2), (1.1, -.2, 5.2, 4.2)), ((-4.3, -1.0, 4.3, 4.2), (.2, -5.2, 4.3, -1.0)), ((-1.1, -4.3, 4.3, 4.2), (-5.4, -4.3, -1.1, .1)))[v]; e = t/2
+    W_ = lambda p, q, hs, *o: old(p, q, [(x, h*.44) for x, h in hs], [(x, *({'d': (1.05, 0, 2.0, 2.0, None), 'w': (.75, 1.05, 1.85, 1.85, None)}[k])) for x, k in o], t, 'lava', 3, 'black'); full = lambda l: ((0, 6), (l, 6))
+    l, dd, wl, wd = x1-x0, y1-y0, b-a, d-c; ground(x0, y0, x1, y1, mat='soil'); ground(a, c, b, d, mat='soil')
+    def main(f, r_, b_, l_, *o): W_((x0, y0+e), (x1, y0+e), f, *o[0]); W_((x1-e, y0), (x1-e, y1), r_, *o[1]); W_((x1, y1-e), (x0, y1-e), b_, *o[2]); W_((x0+e, y1), (x0+e, y0), l_, *o[3])
+    if v == 0:                          # they left not long ago: the walls are whole, and a pile of old straw lies inside
+        main(full(l), full(dd), full(l), full(dd), ((2.2, 'd'), (6.2, 'd'), (7.7, 'w')), ((2.6, 'w'),), ((2.2, 'w'), (6.0, 'w')), ((2.4, 'w'),)); W_((a+e, d), (a+e, c), full(wd), (2.2, 'w')); W_((a, c+e), (b, c+e), full(wl), (2.2, 'w')); W_((b-e, c), (b-e, d), full(wd), (2.4, 'd')); loft('brown', [ring(2.2, 2.0, 1.5, .03, 9), ring(2.0, 2.1, .9, .35, 9), ring(2.1, 2.0, .2, .5, 9)], [.15, .12, 0], STRAW); weeds((-3.2, 3.2), (-.6, -3.9), (1.2, -2.0), (3.0, -1.5)); jar(-3.5, .4)
+    if v == 1:                          # the ground shook, and one corner fell
+        main(((0, 6), (2.4, 6), (3.6, 4), (5.3, 1)), ((0, 1), (1.6, 2), (3.4, 5), (4.1, 6), (8.5, 6)), full(l), full(dd), ((1.6, 'd'),), ((6.0, 'd'),), ((2.6, 'w'),), ((2.4, 'w'), (6.2, 'w'))); W_((a, c+e), (b, c+e), ((0, 6), (2.5, 6), (4.1, 4)), (1.6, 'w')); W_((b-e, c), (b-e, d), ((0, 4), (2, 2), (4.4, 5))); W_((b, d-e), (a, d-e), ((0, 5), (1.5, 6), (4.1, 6)), (2.2, 'w')); [rough_stone(x, y, 0, s_) for x, y, s_ in ((1.4, -4.6, .6), (2.0, -3.7, .5), (1.9, -4.5, .4), (.2, -3.3, .5), (-.5, -2.6, .4), (2.3, -2.9, .45), (.7, -5.1, .45), (5.6, 1.6, .5), (4.3, 1.9, .5), (5.9, 2.3, .4), (1.3, -5.3, .35))]; weeds((.9, -2.4), (-2.8, 2.6), (3.0, 1.2), (2.9, -4.0), (-2.0, -1.5), (4.0, 3.3), (1.7, -1.7))
+    if v == 2:                          # the lava came as far as this house, and then it became cold
+        main(full(l), ((0, 6), (2, 6), (3.4, 4), (5.2, 2)), ((0, 2), (2, 3), (4, 6), (8.6, 6)), full(dd), ((2.0, 'd'), (6.4, 'd')), (), ((6.2, 'w'),), ((2.6, 'w'),)); W_((a+e, d), (a+e, c), full(wd), (2.2, 'd')); W_((a, c+e), (b, c+e), full(wl), (2.0, 'w')); W_((b-e, c), (b-e, d), full(wd), (2.2, 'w'))
+        flow(5.0, 4.9, (3.4, 3.0, 2.7, 3.0, 3.3, 3.1, 3.6, 4.6, 5.0, 3.6, 2.5, 2.3, 2.7, 3.6, 4.1, 3.4, 2.7, 3.0), 1.25); flow(2.9, 2.7, (1.5, 1.6, 1.9, 1.3, .9, 1.0, .9, 1.1), .75); [boulder(*q, 7) for q in ((6.1, 4.2, .9, 1.9), (4.3, 6.1, 1.0, 1.75), (7.0, 6.0, .7, 1.6))]; [rough_stone(x, y, 0, z) for x, y, z in ((8.7, 4.2, .5), (1.0, 7.8, .5), (4.7, .6, .45))]
+        weeds((-3, 2.6), (1.2, -3.4), (-1.4, -1.8), (-3.4, -1.7))
+    if v == 3:                          # somebody else comes: the first new beams lie on the walls
+        main(full(l), full(dd), full(l), full(dd), ((3.6, 'd'),), ((2.2, 'w'), (6.2, 'w')), ((2.6, 'w'),), ((2.0, 'w'), (5.4, 'd'))); W_((a, c+e), (b, c+e), ((0, 3), (1.6, 5), (4.3, 6)), (2.9, 'w')); W_((b, d-e), (a, d-e), ((0, 6), (2, 4), (4.3, 2))); W_((a+e, d), (a+e, c), ((0, 2), (2, 1), (4.4, 3))); beams(x0, y0, x1, y1, T-.02, 'x', r=.14, step=.66, part=(.5, 1)); [pole((-4.6, -6.3+.32*i, .15), (.6, -6.1+.32*i, .15), .14) for i in range(4)]; [pole((-4.4, -6.1+.32*i, .41), (.8, -5.95+.32*i, .41), .14) for i in range(2)]; hay(-3.4, 2.4, 1.0); weeds((-4.4, -2.9), (-2.2, -1.0), (-4.6, -.9)); [rough_stone(x, y, 0, s_) for x, y, s_ in ((-5.9, -1.2, .5), (-6.0, -2.3, .4), (-4.4, -1.9, .45))]
 # ---------- the files
 LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'leaves', 'door', 'bark', 'leaf', 'rubble', *BASIC], [('square', dry_raw, (1,)), ('normal', dry_normal, ()), ('barn', dry_barn, (1, 3)), ('workshop', dry_workshop, (3,)), ('rich', dry_rich, (3,))]),
     'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))]),
     'tranelle-coast': (['rim', 'rimcut', 'rimblock', 'olive', 'leaves', 'door', 'rope', 'sack', *BASIC], [('small', rim_small, (3,)), ('normal', rim_normal, (1,)), ('tide-store', rim_store, (1,)), ('carriers', rim_carriers, (2,)), ('rich', rim_rich, ())]),
     'varagne-villages': (['earth', 'thatch', 'brown', 'leavesfield', 'rubble', 'bark', 'leaf', 'clay', 'rope', 'door', 'sack', *BASIC], [('young', earth_young, (2,)), ('normal', earth_normal, ()), ('two-children', earth_two, ()), ('dead-wing', earth_dead, ()), ('rich', earth_rich, (2,))]),
-    'varagne-cities': (['earth', 'thatch', 'brown', 'king', 'cutwarm', 'leavesfield', 'rubble', 'bark', 'leaf', 'linen', 'pool', 'clay', 'rope', 'door', 'sack', *BASIC], [('narrow', city_narrow, (1,)), ('normal', city_normal, (3,)), ('weavers', city_weavers, ()), ('old-hall', city_hall, ()), ('office', city_office, (1,))])}
+    'varagne-cities': (['earth', 'thatch', 'brown', 'king', 'cutwarm', 'leavesfield', 'rubble', 'bark', 'leaf', 'linen', 'pool', 'clay', 'rope', 'door', 'sack', *BASIC], [('narrow', city_narrow, (1,)), ('normal', city_normal, (3,)), ('weavers', city_weavers, ()), ('old-hall', city_hall, ()), ('office', city_office, (1,))]),
+    'neresol-villages': (['lava', 'thatch', 'brown', 'soil', 'black', 'end', 'bark', 'leaf', 'clay', 'earth', 'sack', *BASIC], [('square', lava_square, (2,)), ('normal', lava_normal, ()), ('corner', lava_corner, ()), ('took-in', lava_two, ()), ('no-roof', lava_empty, ())])}
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
