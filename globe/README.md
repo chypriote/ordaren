@@ -284,6 +284,8 @@ Version 59 (2027-01-01): rivers flow on from dry ground. Run `python3 v59.py` on
 
 Version 60 (2027-01-01): the last rivers. Run `python3 v60.py` once in `build/`, on the files of version 59. It takes about a minute. Seven rivers join a river or a lake beside them. Where the other river lies higher, the ground of the joining river rises to it. The river of Valmor and two small ones end in a small new lake without a way out, because no water is near. Run `relief.py` after it.
 
+Version 61 (2027-01-01): new inns. Run `python3 v61.py` once in `build/`, on the files of version 60. 17 inns stand where a way between two beds was more than a quarter too long. A busy road can have an inn with no water near. No inn stands on lava.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `base/first-day/places.csv`, and counts the carts on the roads without a name in `base/first-day/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
