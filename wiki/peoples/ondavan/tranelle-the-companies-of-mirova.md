@@ -9,7 +9,7 @@ aliases: ["Tranelle: the companies of Mirova"]
 
 [Chapter 7: The regions of the Ondavan](../../chapters/07-the-regions-of-the-ondavan.md)
 
-[Mirova](../../nature/mirova.md) is a small salt sea without law. The knights of the orders are busy with the trade roads, so nobody keeps order here.
+[Mirova](../../nature/mirova.md) is a small salt sea without law. The knights of the orders are busy with the trade roads, so nobody keeps order here. The four [companies](companies.md) of this sea are the oldest ones.
 
 - **Senzasa** (from “senza casa”, without a home: soldiers who got no pay). North-west shore, at the mouth of the Vell.
 - **Scannari** (from “canna”, reed: the reed cutters, the oldest company). North-east shore, near [Piassut](../../places/tranelle/mirova/piassut.md).

@@ -10,6 +10,7 @@ import { course, rule, war } from '../war/war.mjs';
 import { dares, letsIn, today } from '../towns/state.mjs';
 import { caughtIn } from '../war/battle.mjs';
 import { helpers } from '../war/others.mjs';
+import { companyArmy, hired, settle } from '../companies/companies.mjs';
 import { breaks, called, fears, keepsWord } from '../war/pacts.mjs';
 import { army, march, protectorOf, seatOf, size } from '../war/army.mjs';
 import { marchOf } from '../orders/splits.mjs';
@@ -149,6 +150,10 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
     if (owed.helps.length) (helps[land.name] ??= []).push(...owed.helps);
     Object.assign(against, owed.against);
   }
+  // A company counts in the army of the ruler who pays it, or of the other side when its captain changes.
+  const strength = (side) => size(army(side, 0, now)) + (helps[side] ?? []).reduce((all, one) => all + size(one), 0);
+  const hires = empty || aim.villages ? [] : hired(food, lands, [who.name, land.name], strength, own.at('companies'));
+  for (const { company, side } of hires) (helps[side] ??= []).push(companyArmy(company, land.name));
   const leaders = food.folk ? Object.fromEntries([who.name, land.name].map((name) => [name, leads(food.folk, name)])) : {};
   const end = war(who.name, [], own, { aim, hungry, empty, leaders, helps, now });
   if (end.how === 'stays at home') return null;
@@ -169,12 +174,18 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
     const theirs = others.map((one) => [one.name, Math.round(whole * size(one) / all)]);
     return [[name, whole - theirs.reduce((sum, [, n]) => sum + n, 0)], ...theirs];
   }));
+  const companies = hires.map((hire) => {
+    const { company, by, side, changes } = hire, dead = lost[company.name] ?? 0;
+    delete lost[company.name];
+    settle(food, lands, hire, dead);
+    return { company: company.name, by, side, changes };
+  });
   for (const [name, { friend, enemy }] of Object.entries(against)) { feel(food, name, friend, -1); feel(food, name, enemy, 0.5); }
   // The protector of the town comes from a stronghold, and everybody who helps comes from home. Two who fight for villages meet halfway.
   const protector = protectorOf(land.name, now);
   const guards = aim.villages || !protector || seatOf(protector) === land.name ? [] : (food.orders?.all[protector] ? marchOf(food, land.name, protector) : march(land.name, protector));
   const armies = [...march(land.name, who.name), ...(aim.villages ? march(who.name, land.name) : guards), ...march(land.name, ...Object.keys(against))];
-  return { what: 'attack', armies, km: aim.km, meets: Boolean(aim.villages), course: course(end), against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', broke: broken?.loser, broken: words, refused, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, own, now).years : 0 };
+  return { what: 'attack', armies, km: aim.km, meets: Boolean(aim.villages), course: course(end), against, land: land.name, region: land.region, who: who.name, won: end.won, town, villages: end.won ? aim.villages && end.villages : 0, duel: end.how === 'duel', ...(companies.length && { companies }), broke: broken?.loser, broken: words, refused, fallen, caught: fights.map(caughtIn), leaders, hungry, dead: lost, obeys: town ? rule(aim, aim.km, own, now).years : 0 };
 }
 
 // Bandits take grain. A hungry town has fewer guards on the road, and hungry people become bandits near their home.

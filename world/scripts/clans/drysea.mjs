@@ -1,4 +1,5 @@
 // Decides how much water the clans of the Dry Sea have, what a thirsty clan does, how slave hunters find a hidden place, and how a clan dies or returns.
+import { hunters, robsMetal } from '../companies/companies.mjs';
 import { band, leaderOf, meet, noSeat, SKIRMISH } from './band.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { AT_FIRST, firstDay } from '../shared/lists.mjs';
@@ -107,10 +108,10 @@ function skirmish(food, luck, tell) {
   }
 }
 
-// The companies of Mirova. New people come to them all the time, so each year begins with their usual number of fighters.
-const companies = firstDay('companies-clans-and-bandits').filter(({ where }) => where.endsWith('of Mirova'));
+// The companies that hold a well at Mirova.
+const atTheWells = (food) => food.companies.filter(({ well }) => well).map(({ name, many }) => ({ name, fighters: many }));
 const company = ({ name, fighters }, share = 1) => ({ name, fighters: { farmers: 0, soldiers: Math.round(fighters * share) }, days: 0, carts: 0, bearers: [], training: 6, loyalty: 4, hope: 5, walls: 0 });
-const [HUNTERS] = firstDay('companies-clans-and-bandits').filter(({ name }) => name === 'Slave hunters');
+const theHunters = (food) => ({ name: 'Slave hunters', fighters: hunters(food) });
 
 const WALKS = 0.25, DRY = 1.5, ON_THE_SALT = 0.03, A_SHORE = 1.1, AT_THE_WELL = [0.2, 0.6], HELPS = 0.7, ALL_FIGHT = 1.5 * FIGHTERS;
 // Rule: clans 11.
@@ -123,7 +124,7 @@ function toMirova(food, luck, tell) {
     const small = clan === others ? { ...clan, people: A_CLAN } : clan, far = clan === others ? 1500 : km(clan.place, MIROVA);
     const walk = small.people * ON_THE_SALT * far / 1000;
     // A company moves around the sea, so only a part of it stands at its well. They want the water of the company with the fewest fighters, and the Umiranshi, who live there, help them.
-    const there = clans.find(({ place }) => place === MIROVA), weak = companies.toSorted((one, two) => one.fighters - two.fighters).slice(0, 2);
+    const there = clans.find(({ place }) => place === MIROVA), weak = atTheWells(food).toSorted((one, two) => one.fighters - two.fighters).slice(0, 2);
     // Behind them there is no water, so everybody who can hold a spear fights.
     const other = own.pick(weak), goes = { name: clan.name, people: small.people - walk };
     const side = bandOf(food, goes, far, { fighters: { farmers: Math.round((goes.people + (there?.people ?? 0) * HELPS) * ALL_FIGHT) }, loyalty: 9, hope: 8 });
@@ -148,10 +149,10 @@ function allTogether(food, luck, tell) {
   const { drySea } = food.clans, { clans, others } = drySea, own = luck.at('together');
   if (drySea.shore || !own.happens(TOGETHER * more(others.dry, ALL_DRY, 8))) return;
   const lead = clans.map(({ name }) => leaderOf(food, name)).filter(Boolean).toSorted((one, two) => two.courage + two.loyalty - one.courage - one.loyalty)[0];
-  const people = others.people * own.near(...SEND), hunters = { ...company(HUNTERS), training: 7 };
+  const people = others.people * own.near(...SEND), hunters = { ...company(theHunters(food)), training: 7 };
   // The companies hate each other, so none of them sends all of its fighters.
   const comes = bandOf(food, { name: OTHERS, people }, 1500, { leader: lead ?? null, hope: 7 });
-  const { won, dead } = meet(food, [comes, join('Mirova', [...companies.map((one) => company(one, own.near(...COME))), hunters, army('Timpoz', 770, today(food))])], [], own.at('fight'));
+  const { won, dead } = meet(food, [comes, join('Mirova', [...atTheWells(food).map((one) => company(one, own.near(...COME))), hunters, army('Timpoz', 770, today(food))])], [], own.at('fight'));
   others.people -= dead[OTHERS];
   others.dry = 0;
   const land = food.lands.find(({ name }) => name === 'Timpoz');
@@ -176,7 +177,7 @@ function found(food, luck, tell) {
     const leader = leaderOf(food, clan.name), fights = own.happens(0.08 * (leader?.courage ?? 5));
     let dead = 0, taken = 0, won = false;
     if (fights) {
-      const hunt = { ...company(HUNTERS), name: 'the hunters', fighters: { farmers: 0, soldiers: Math.round(own.near(40, 120)) } };
+      const hunt = { ...company(theHunters(food)), name: 'the hunters', fighters: { farmers: 0, soldiers: Math.round(own.near(40, 120)) } };
       const end = meet(food, [hunt, bandOf(food, clan, 0)], [clan], own.at('fight'));
       [won, dead] = [!end.won, end.dead[clan.name]];
       if (!won) taken = clan.people * CAGES * own.near(0.4, 1);

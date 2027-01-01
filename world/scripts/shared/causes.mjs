@@ -102,6 +102,8 @@ const CAUSES = {
   'the watch grows': (one, { last }) => last('the watch begins again', '', Infinity),
   'false knights': (one, { last }) => (one.end === 'rob' ? last(['an order dies', 'an order without a home'], one.land) : undefined),
   'the council takes the seat': (one, { last }) => last('two orders fight', one.land, 0),
+  'a company starts': (one, { last }) => last(['a company leaves', 'soldiers leave', 'a band settles'], one.land, 1),
+  'a company takes a town': (one, { last }) => last('a town hires a company', one.land, Infinity),
   'brigands move in': (one, { last }) => last(['an order dies', 'an order is taken in', 'an order without a home'], one.land),
   'brigands rob villages': (one, { last }) => last('brigands move in', one.place, Infinity),
   'brigands attack a town': (one, { last }) => last('brigands move in', one.place, Infinity),

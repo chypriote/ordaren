@@ -48,7 +48,7 @@ Two coats can have the same colors or the same pattern, most of all when the own
 | Border ![Border](../../pictures/19-sources-files-and-pictures/heraldry/mark-border.png) | A younger branch of a family | `A plain [color] border goes around the whole shield.` |
 | Helmet and crest above the shield | A knight order. The crest shows the sign of the order | None. The orders get their own prompt |
 
-A company of [Mirova](../../nature/mirova.md) has a banner and no shield. All others have no mark.
+A [company](../../peoples/ondavan/companies.md) has a banner and no shield. It leaves the banner at its camp when it robs. All others have no mark.
 
 ## Patterns
 
