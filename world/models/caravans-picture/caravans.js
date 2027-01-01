@@ -2,7 +2,7 @@
 // The people are stand-ins until the Ondavan of issue 181 have their models.
 import * as T from 'three';
 let seed = 7; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const COL = { wood: 0x8a6540, dwood: 0x5a3f2c, sack: 0xd3bd8c, basket: 0xb08a4a, ore: 0x6d6660, reed: 0xcb9f55, dreed: 0xa57c3c, salt: 0xf2efe6, linen: 0xe6dabb, clay: 0xb3663f, fish: 0xaaa596, coal: 0x24211f, rope: 0x9a855f, cloth: 0x454b55, skin: 0xc69374, leather: 0x66462e, red: 0xb52e22, iron: 0x55534f, green: 0x6fd3a0, amber: 0xe8b04a, blue: 0x6fb2e0 };
+const COL = { wall: 0xa8876a, roof: 0xb59a5c, canvas: 0xd9ccae, steel: 0xb4b7bb, rust: 0x9a4a2c, ochre: 0xb98a3a, moss: 0x5d6b4a, plum: 0x6b4a5a, ground: 0x8d8475, dark: 0x1c1a18, flame: 0xffa038, wood: 0x8a6540, dwood: 0x5a3f2c, sack: 0xd3bd8c, basket: 0xb08a4a, ore: 0x6d6660, reed: 0xcb9f55, dreed: 0xa57c3c, salt: 0xf2efe6, linen: 0xe6dabb, clay: 0xb3663f, fish: 0xaaa596, coal: 0x24211f, rope: 0x9a855f, cloth: 0x454b55, skin: 0xc69374, leather: 0x66462e, red: 0xb52e22, iron: 0x55534f, green: 0x6fd3a0, amber: 0xe8b04a, blue: 0x6fb2e0 };
 const MAT = {}; const mat = (k, glow) => MAT[k + !!glow] ??= Object.assign(new T.MeshStandardMaterial({ color: COL[k], flatShading: true, roughness: .92, emissive: glow ? COL[k] : 0, emissiveIntensity: .7 }), { name: k });
 function add(g, geo, k, x = 0, y = 0, z = 0, glow) { const m = new T.Mesh(geo, mat(k, glow)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }
 const box = (g, k, w, h, d, x, y, z) => add(g, new T.BoxGeometry(w, h, d), k, x, y, z);
@@ -13,11 +13,11 @@ function lump(g, k, x, y, z, sx, sy, sz, glow) { const geo = new T.IcosahedronGe
 const group = (name, ...at) => Object.assign(new T.Group(), { name }).translateX(at[0] ?? 0).translateZ(at[1] ?? 0);
 
 // a person with the feet at (x, y, z), who faces +x and leans by `lean`
-function person(g, x, y, z, lean = 0, sit = false) {
+export function person(g, x, y, z, lean = 0, sit = false, coat = 'cloth') {
   const hip = [x, y + (sit ? .45 : .85), z], top = [x + lean, y + (sit ? 1.05 : 1.45), z];
   for (const s of [-.13, .13]) if (sit) { bar(g, 'leather', [x, y + .42, z + s], [x + .4, y + .42, z + s], .09); bar(g, 'leather', [x + .4, y + .42, z + s], [x + .45, y, z + s], .08); } else bar(g, 'leather', [x + s * 1.6, y, z + s], hip, .08, .11);
-  bar(g, 'cloth', hip, top, .17, .24, 7); lump(g, 'skin', top[0] + lean * .15, top[1] + .2, z, .13, .15, .13); lump(g, 'reed', top[0] + lean * .15, top[1] + .33, z, .2, .08, .2);
-  for (const s of [-.28, .28]) bar(g, 'cloth', [top[0], top[1] - .08, z + s * .9], [x + lean * .4 + .22, y + (sit ? .75 : .85), z + s], .07, .05);
+  bar(g, coat, hip, top, .17, .24, 7); lump(g, 'skin', top[0] + lean * .15, top[1] + .2, z, .13, .15, .13); lump(g, 'reed', top[0] + lean * .15, top[1] + .33, z, .2, .08, .2);
+  for (const s of [-.28, .28]) bar(g, coat, [top[0], top[1] - .08, z + s * .9], [x + lean * .4 + .22, y + (sit ? .75 : .85), z + s], .07, .05);
   return top;
 }
 const pile = (g, k, spots, sx, sy, sz) => spots.map(([x, y, z]) => { lump(g, k, x, y, z, sx, sy, sz).rotation.y = R() - .5; });
@@ -26,6 +26,7 @@ const up = (spots, h) => spots.map(([x, y, z]) => [x, y + h, z]);
 const jar = (g, x, y, z, r, h) => { bar(g, 'clay', [x, y, z], [x, y + h * .7, z], r * .7, r, 8); bar(g, 'clay', [x, y + h * .7, z], [x, y + h, z], r, r * .45, 8); bar(g, 'leather', [x, y + h, z], [x, y + h + .06, z], r * .45, r * .4, 8); };
 
 // each load lies on a bed whose top is at y = 0
+export { bar, box, lump, add, group, mat, R };
 export const LOADS = {
   grain: (g) => pile(g, 'sack', up(SIX, .18), .36, .22, .27),
   ore: (g) => { for (const x of [-.6, 0, .6]) for (const z of [-.24, .24]) { bar(g, 'basket', [x, 0, z], [x, .36, z], .18, .25, 8); for (let i = 0; i < 4; i++) lump(g, 'ore', x + (R() - .5) * .2, .38 + R() * .08, z + (R() - .5) * .2, .12, .1, .12); } },
@@ -38,7 +39,7 @@ export const LOADS = {
   spices: (g) => { box(g, 'reed', 1.5, .18, .8, 0, .09, 0); for (const x of [-.48, -.16, .16, .48]) for (const z of [-.2, .2]) jar(g, x, .14, z, .13, .3); },
 };
 
-export function cart(name) {
+export function cart(name, { pull = 'strap', coat } = {}) {
   const g = group('Cart: ' + name);
   for (const z of [-.68, .68]) { // a large wheel
     add(g, new T.TorusGeometry(.66, .075, 5, 12), 'dwood', 0, .74, z);
@@ -49,8 +50,10 @@ export function cart(name) {
   box(g, 'wood', 2, .1, 1.05, 0, .88, 0); for (const z of [-.52, .52]) box(g, 'dwood', 2.05, .18, .07, 0, .96, z);
   for (const z of [-.38, .38]) bar(g, 'dwood', [.9, .9, z], [2.3, .98, z], .05);
   const load = group('Load'); load.position.y = .93; LOADS[name](load); g.add(load);
-  const top = person(g, 2.05, 0, 0, .32);
-  for (const s of [-1, 1]) { bar(g, 'red', [top[0] + .22, top[1] - .22, 0], [top[0] - .08, top[1] - .25, s * .27], .045); bar(g, 'red', [top[0] - .08, top[1] - .25, s * .27], [2.25, .98, s * .38], .03); }
+  if (pull == 'none') return g;
+  const top = person(g, 2.05, 0, 0, .32, false, coat);
+  if (pull == 'waist') for (const s of [-1, 1]) { bar(g, 'rope', [2.15, .9, s * .24], [1, .9, s * .38], .035); bar(g, 'rope', [2.15, .9, 0], [2.15, .9, s * .24], .05); }
+  else for (const s of [-1, 1]) { bar(g, 'red', [top[0] + .22, top[1] - .22, 0], [top[0] - .08, top[1] - .25, s * .27], .045); bar(g, 'red', [top[0] - .08, top[1] - .25, s * .27], [2.25, .98, s * .38], .03); }
   return g;
 }
 

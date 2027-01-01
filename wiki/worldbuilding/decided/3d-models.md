@@ -22,7 +22,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 ## Roads and water
 
-- [Carts, raft and boats](../../../world/models/caravans-picture/index.html)
+- [Caravans, rafts and armies](../../../world/models/caravans-picture/index.html)
 
 ## Swords and surges
 

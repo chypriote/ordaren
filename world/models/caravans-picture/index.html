@@ -1,23 +1,52 @@
 <!DOCTYPE html>
-<!-- Carts with their loads, the raft and two boats, in the art style of Nico's picture. Run: python3 -m http.server in the root of the repository. -->
-<html lang="en"><head><meta charset="utf-8"><title>Carts, raft and boats</title>
+<!-- What moves on the roads and the water, in the art style of Nico's picture. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Caravans, rafts and armies</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../lib/ui.css">
 <style>body{background:#e0ddd8}</style></head><body>
-<canvas id="c" aria-label="Carts, a raft and two boats in 3D. Drag to turn, scroll to zoom."></canvas>
-<header id="head"><div id="note"><h1>Carts, raft and boats</h1><p>Back: a cart for each good (grain, ore, wood; stones, salt, linen and oil; fish, charcoal, spices). Front: raft, guard boat, boat that people pull. Drag to turn.</p></div></header>
+<canvas id="c" aria-label="Caravans, rafts and an army in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Caravans, rafts and armies</h1><p id="cap"></p></div></header>
+<div id="panel"><div class="r" id="go"></div></div>
 <script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
-import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { make } from './caravans.js';
+import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { make } from './caravans.js'; import * as road from './road.js';
 const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
-scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-12, 22, 16); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
-const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.1; floor.receiveShadow = true; scene.add(floor);
-const models = make(); scene.add(...models);
-const cam = new T.PerspectiveCamera(20, 1, .5, 500); cam.position.set(15, 38, 66);
-const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, 0, 0); orbit.minDistance = 8; orbit.maxDistance = 150; orbit.maxPolarAngle = 1.55;
-const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(11, 15.5 / cam.aspect) / 78) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-12, 22, 16); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 70 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.08; floor.receiveShadow = true; scene.add(floor);
+const all = (name, ...parts) => { const g = new T.Group(); g.name = name; g.add(...parts); return g; };
+// the inn is turned, so that the first view looks into the yard
+function yard() { const g = road.inn(); g.rotation.y = 2.6; return g; }
+// [button, sentence, model, distance, night]
+const SCENES = [
+  ['Carts and boats', 'Back: a cart for each good (grain, ore, wood; stones, salt, linen and oil; fish, charcoal, spices). Front: raft, guard boat, boat that people pull.', all('Carts and boats', ...make()), 78],
+  ['Traders', 'Traders walk beside their carts. Guards go in front and behind, and knights join them in the crevices.', road.traders(), 60],
+  ['Slave caravan', 'The slaves pull the carts, tied to them at the waist. Hunters walk beside.', road.slaves(), 55],
+  ['Pilgrims', 'Pilgrims carry only a bundle.', road.pilgrims(), 42],
+  ['People who flee', 'They load their house goods on carts, with small children on top.', road.fleeing(), 45],
+  ['Night camp', 'Carts in a half circle, fires inside, people asleep in their thick wraps.', road.camp(), 55, true],
+  ['Full inn', 'Carts stand in the walled yard behind the inn, also past the roof. People sleep by fires.', yard(), 85],
+  ['Army', 'One group for each town under its banner, the food carts behind. One drawn cart stands for about five. Tents are only for lords and knights.', road.army(), 130],
+];
+const day = new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9);
+scene.add(day, ...SCENES.map((s) => s[2]));
+const cam = new T.PerspectiveCamera(20, 1, .5, 900);
+const orbit = new OrbitControls(cam, R.domElement); orbit.minDistance = 8; orbit.maxDistance = 400; orbit.maxPolarAngle = 1.5;
+let now = 0;
+const size = () => { const w = innerWidth, h = innerHeight, d = SCENES[now][3]; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(.15, .2 / cam.aspect)) * 180 / Math.PI; cam.position.set(.22, now == 6 ? .75 : .5, .86).setLength(d * 1.05).add(orbit.target); cam.updateProjectionMatrix(); };
+const buttons = SCENES.map(([name], i) => { const b = document.createElement('button'); b.textContent = name; b.onclick = () => show(i); document.getElementById('go').append(b); return b; });
+function show(i) {
+  now = i; const [, text, , , night] = SCENES[i];
+  SCENES.forEach((s, j) => { s[2].visible = i == j; buttons[j].setAttribute('aria-pressed', i == j); });
+  document.getElementById('cap').textContent = text + ' Drag to turn.';
+  day.intensity = night ? .45 : 1.9; sun.intensity = night ? .25 : 2.1; scene.background.set(night ? 0x232833 : 0xe0ddd8);
+  orbit.target.set(...[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, -2], [-4, 0, 8], [-6, 0, -2]][i]); size();
+}
+addEventListener('resize', size); show(0);
 R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
-if (new URLSearchParams(location.search).has('export')) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), g = new T.Group(); g.add(...models.map((m) => m.clone())); const a = await new GLTFExporter().parseAsync(g, { binary: true }); Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([a])), download: 'caravans.glb' }).click(); }
+if (new URLSearchParams(location.search).has('export')) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), g = new T.Group(); // one of each model; the other scenes put the same parts together
+  const t = new T.Group(); road.tent(t, 0, 0, 'red');
+  [...make(), road.goodsCart(), road.inn(), t].forEach((m, i) => { if (i > 11) m.position.set((i - 12) * 30, 0, -30); const lights = []; m.traverse((o) => { if (o.isLight) lights.push(o); }); for (const l of lights) l.removeFromParent(); g.add(m); });
+  const a = await new GLTFExporter().parseAsync(g, { binary: true }); Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([a])), download: 'caravans.glb' }).click(); }
 window.ready = 1;
 </script></body></html>
