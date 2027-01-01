@@ -1,8 +1,8 @@
-// Decides who makes the price of the grain in Varagne, if people trust the Venross, and which trading houses of Neresol ruin each other.
+// Decides who makes the price of the grain in Varagne, if people trust the Venross, and what the guilds do.
 import { feel, quarrel } from '../food/hunger.mjs';
-import { change, childrenOf, isAlive, isFalse, marry, newPerson, wantsMore } from '../people/people.mjs';
+import { change, isFalse, wantsMore } from '../people/people.mjs';
 import { flees } from '../people/seats.mjs';
-import { CITIES, landIn } from '../shared/lists.mjs';
+import { landIn } from '../shared/lists.mjs';
 import { way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { today } from '../towns/state.mjs';
@@ -10,6 +10,7 @@ import { targets } from '../war/target.mjs';
 import { course, rule, war } from '../war/war.mjs';
 import { march, protectorOf, seatOf } from '../war/army.mjs';
 import { marchOf } from '../orders/splits.mjs';
+import { guildYear } from './guilds.mjs';
 
 // The first years are calm.
 const CALM = 5;
@@ -25,7 +26,7 @@ const MINT = 'Permol', FIRST_RULER = '160', THIN = 0.1;
 export const firstTrade = () => ({
   price: { town: 'Solvano', keeps: USUAL, low: null, fair: null },
   coin: { ruler: FIRST_RULER, cheats: true, thin: THIN, doubt: 0, since: null, taken: null },
-  houses: [],
+  guilds: [],
 });
 
 // Traders of the Mere come to these two ends of the roads through the crevices.
@@ -160,62 +161,8 @@ function coinYear(food, luck, tell) {
   tell({ what: 'a town takes the mine', armies: [...march(MINT, who.name), ...guards], km: aim.km, course: course(end), land: who.name, other: MINT, who: who.ruler.id, won: end.won, dead });
 }
 
-// Two houses that sell the same thing in two near cities. The fewer carts there are on the roads, the less there is for both of them.
-const GOODS = ['oil', 'glass'], STARTS = 0.001, FAR_FOR_TRADERS = 1200, FEW_CARTS = 0.8, LOSES = 0.013, PEACE = 0.15, LONG = 6, EMPTY = 0.35, STILL_RICH = 0.55;
-const pairs = CITIES.Neresol.flatMap((one, i) => CITIES.Neresol.slice(i + 1).map((two) => [one, two]));
-const proud = (luck) => Math.round(luck.near(5, 10));
-const trader = (food, luck, city) => {
-  const { ruler } = landOf(food, city);
-  // Many mayors are rich traders. Only nobles have a family name.
-  return ruler?.id && !ruler.family ? ruler : newPerson(food.folk, luck, { home: city, years: Math.round(luck.near(30, 50)), is: 'trader', ambition: proud(luck) });
-};
-
-function housesYear(food, luck, tell) {
-  const { folk, trade, year } = food;
-  // Rule: trade 8.
-  for (const cities of pairs) {
-    if (trade.houses.some((two) => two.cities.some((city) => cities.includes(city)))) continue;
-    const own = luck.at(...cities);
-    if (!own.happens(STARTS * more(year, CALM) * less(way(...cities).km, FAR_FOR_TRADERS) * (0.5 + 2 * less(food.arrives, FEW_CARTS)))) continue;
-    const heads = cities.map((city) => trader(food, own, city));
-    trade.houses.push({ cities, heads: heads.map(({ id }) => id), goods: own.pick(GOODS), since: year, has: [1, 1] });
-    tell({ what: 'two houses fight', land: cities[0], other: cities[1], who: heads[0].id, with: heads[1].id, goods: trade.houses.at(-1).goods, few: food.arrives < FEW_CARTS });
-  }
-  // Rule: trade 9.
-  trade.houses = trade.houses.filter((two) => {
-    if (two.since === year) return true;
-    const own = luck.at('goes on', ...two.cities), years = year - two.since;
-    // A child goes on for a dead head of the house.
-    two.heads = two.heads.map((id, i) => {
-      if (isAlive(folk.all[id]) && !folk.all[id].fled) return id;
-      const child = childrenOf(folk, id).find(isAlive) ?? newPerson(folk, own, { home: two.cities[i], years: Math.round(own.near(20, 35)), ambition: proud(own) });
-      child.is ||= 'trader';
-      return child.id;
-    });
-    const heads = two.heads.map((id) => folk.all[id]), about = { land: two.cities[0], other: two.cities[1], goods: two.goods, years };
-    // The cleverer the other one is, the faster a house loses its coins.
-    two.has = two.has.map((has, i) => round(has - LOSES * heads[1 - i].cleverness * own.near(0.6, 1.4) / Math.sqrt(heads[i].cleverness / 5)));
-    const lands = two.cities.map((city) => landOf(food, city));
-    const over = (event) => { for (const one of heads) if (one.is === 'trader') one.is = ''; tell({ ...about, ...event }); return false; };
-    if (own.happens(PEACE * more(years, LONG) * sum(heads, ({ loyalty }) => loyalty) / 10)) {
-      const [one, other] = heads.map((head, i) => newPerson(folk, own, { home: two.cities[i], parents: [head], years: Math.round(own.near(18, 26)), woman: i === 0 }));
-      marry(folk, one, other);
-      feel(food, ...two.cities, -1);
-      return over({ what: 'two houses marry', who: one.id, with: other.id });
-    }
-    const poor = Math.min(...two.has), rich = Math.max(...two.has);
-    if (!own.happens(less(poor, EMPTY, 6))) return true;
-    // Many people worked for these two.
-    const wins = own.happens(more(rich, STILL_RICH, 8)) ? two.has.indexOf(rich) : -1;
-    lands.forEach((land, i) => { if (i !== wins && land.ruler) { land.hope = Math.max(1, land.hope - 0.7); if (land.ruler.id === heads[i].id) land.obeys = Math.max(1, land.obeys - 1.5); } });
-    if (wins >= 0) return over({ what: 'a house is ruined', who: heads[wins].id, loser: heads[1 - wins].id, land: two.cities[wins], other: two.cities[1 - wins] });
-    const third = newPerson(folk, own, { home: own.pick(CITIES.Neresol.filter((city) => !two.cities.includes(city))), years: Math.round(own.near(30, 50)) });
-    return over({ what: 'two houses are ruined', who: heads[0].id, with: heads[1].id, next: third.id, from: third.home });
-  });
-}
-
 export function tradeYear(food, luck, tell) {
   priceYear(food, luck.at('price'), tell);
   coinYear(food, luck.at('coin'), tell);
-  housesYear(food, luck.at('houses'), tell);
+  guildYear(food, luck.at('guilds'), tell);
 }
