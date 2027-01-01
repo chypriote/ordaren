@@ -45,11 +45,7 @@ A surge for attack meets a surge for defense, and each material does what it doe
 
 The other surges meet as the table shows when the same thing can happen to them. A flower or a tree drinks the frost as the net does, and a heap of stones leads lightning into the ground as the wall does.
 
-All other pairs meet in a simple way until they have [their own animation](../worldbuilding/to-do/meetings-of-surges-to-make-later.md):
-
-- **The defense stops the attack:** The attack bursts where it meets the defense, and falls apart into small pieces.
-- **The defense grows from the attack:** The attack bursts in the same way. Its pieces fly into the defense, which shines brighter for a moment.
-- **The attack goes through:** The defense opens where the attack hits it, and falls apart from there.
+All other pairs also show what the two materials do to each other, in the shape of the attack.
 
 The first attack against the first defense:
 
@@ -76,6 +72,18 @@ Leaves, smoke, dust, the fan, rings and sparks of lightning, and stillness have 
 | Earth: dust | Roots go through the dust into the ground and open it | The dust glows and falls as glowing sand | The blow dies in the dust, and the stones sink | The lightning burns inside the dust and runs into the ground | The dust takes the water and falls as mud |
 | Metal: fan, rings or sparks | The lightning cuts the wood to chips | The hot air pulls the lightning up, and the fire goes through | Each shock makes the lightning brighter | The lightning jumps from one line to the next and loses its way | The lines ring, and the frost falls off them |
 | Water: stillness | The wood freezes, hangs in the air and falls | The fire turns to steam | The stone breaks the stillness, and everything drops at once | The lightning stops in the air and shines like a white tree | Everything freezes into one block, and it breaks at once |
+
+### Attacks with an odd shape (proposal)
+
+Thorns, leaves, sand, weight, rings and swords hit in their own shapes. What happens there is what the two schools do to each other. Rings are sound and swords are steel, so they have their own way:
+
+| Defense | Rings | Swords |
+|---|---|---|
+| Wood | The sound shakes the wood to splinters | The swords cut through the wood |
+| Fire | The hot air carries the rings up into the sky | The swords glow, bend and fall as drops |
+| Earth | The stone takes the sound and hums until it dies | The swords stick in the stone and fade |
+| Metal | The two sounds meet and cancel each other | The swords ring on the metal and fly off |
+| Water | The ice rings with the sound and shines | The swords freeze in the ice and shine there |
 
 ## The animations of each school (proposal)
 
