@@ -13,17 +13,14 @@ Use this brief for each model and each picture of a model: the Ordaren low-poly 
 
 ## Look
 
-Render the subject as a flat-shaded low-poly 3D game model, like a
+Render the subject as a painted low-poly 3D game model, like a
 character asset from a stylised low-poly game, photographed in a
-studio. Large, clean, flat triangular and quadrilateral facets make
-up every surface; each facet is one plain flat colour with no
-gradient inside it. No fine texture, no noise, no scratches, no skin
-pores, no fabric weave, no photorealism, no painterly brushwork.
-Detail is suggested by facet shape and colour changes, never by
-surface texture: a scale is one flat diamond facet, fur is a mass of
-small dark facets, hair is a solid faceted volume, cloth is broad
-flat planes with a few large fold facets, metal is plain grey facets
-with slightly lighter and darker faces where the light turns.
+studio. Large, clean triangular and quadrilateral facets make up
+every surface, and each surface is painted: wood grain, stone,
+straw, cloth and metal show in the paint. No photorealism. The shape
+of the model comes from the facets, not from the paint: hair is a
+solid faceted volume, cloth is broad flat planes with a few large
+fold facets.
 
 Proportions are slightly heroic and chunky rather than realistic:
 for people, a somewhat larger head, broader shoulders and thicker
@@ -34,8 +31,7 @@ the subject must be recognisable from its outline alone.
 
 Colour palette: muted, natural, slightly desaturated colours — warm
 tans, rust red, straw, sage and moss green, slate grey, cream,
-dark brown. One or two accent colours at most per subject, used
-flat. No neon, no glossy saturation, no pure black except for a
+dark brown. One or two accent colours at most per subject. No neon, no glossy saturation, no pure black except for a
 dead stone or deep shadow. Skin, scales, fur and cloth colours are
 stated per subject and must not drift between views.
 
