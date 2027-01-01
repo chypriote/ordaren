@@ -138,7 +138,7 @@ for o in meshes:
 # ---------- the sword: blade along +Z
 before = set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, '../swords/regular/glb/long-sword.glb'))
-sword = (set(bpy.data.objects) - before).pop(); sword.name = 'Sword'; GRIP = .12  # the middle of the hand from the end of the pommel: the little finger rests on the pommel
+sword = (set(bpy.data.objects) - before).pop(); sword.name = 'Sword'; GRIP = .165  # the middle of the hand from the end of the pommel: the fist sits right under the crossguard
 
 # ---------- poses: where the hips, the feet and the hands are (x to the side, y up, z to the front)
 REST = {n: arm.bones[n].matrix_local.copy() for n, *_ in BONES}
@@ -295,7 +295,7 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
     drape(q, top, shape or hang([way] * 20, 6, .12)[-1])
     s['way'] = way
     d = blade_of(D['handR'])
-    flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
+    flat = D['handR'] @ (J['knuR'] - J['wriR']).normalized()  # the edges face where the knuckles do, so a cut lands on an edge
     flat = (flat - d * flat.dot(d)).normalized()
     sword.matrix_world = Matrix.Translation(grip) @ Matrix((flat, d.cross(flat), d)).transposed().to_4x4() @ Matrix.Translation((0, 0, -GRIP))
     bpy.context.view_layer.update()
