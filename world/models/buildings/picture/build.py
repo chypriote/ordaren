@@ -160,7 +160,7 @@ def crossed_swords(P, order, stone, cut):
         if order == 'nagarast' and i in (2, 3, 10): continue
         a, b = (i+.03)/n*math.tau, (i+.97)/n*math.tau; q = lambda a, k: [P(k*math.cos(a), z+k*math.sin(a), e) for e in (0, .26)]; o, p = (q(a, r*.94), q(a, r*1.17)), (q(b, r*.94), q(b, r*1.17)); rough(cut, [o[0][0], o[1][0], o[1][1], o[0][1]], [p[0][0], p[1][0], p[1][1], p[0][1]], None, .015)
     if order == 'severast': sword(P, 0, z, PI*.27, cut, 2.9); sword(P, 0, z, PI*.73, cut, 2.9, e=.3)
-    elif order == 'nagarast': sword(P, 0, z, -PI*.27, cut, 2.5); sword(P, 0, z, -PI*.73, cut, 2.5, .75, e=.3)      # poor knights: nobody mended it
+    elif order == 'nagarast': sword(P, 0, z, -PI*.27, cut, 2.5); sword(P, 0, z, -PI*.73, cut, 2.5, .62, e=.3)      # poor knights: nobody mended it
     else: sword(P, -.1, z-.1, PI*.2, cut, 2.7); sword(P, .1, z-.1, PI*.8, cut, 2.7, e=.26); sword(P, 0, z+.1, PI/2, cut, 3.0, e=.38)
 def patch(P, M, x, z, w, h):            # a hole in the stone, closed with bricks
     n = round(h/COURSE); z = round(z/COURSE)*COURSE

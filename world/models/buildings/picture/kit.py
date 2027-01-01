@@ -187,12 +187,15 @@ def stone_beam(mat, a, b, w, d, up=(0, 0, 1), long=1.5, j=.03, t=None, core=True
 def sword(P, x, z, a, mat, long=2.6, broken=0, e=.14):
     'a sword cut in stone. x, z: its middle; a: where the point shows; broken: how much of the blade is gone'
     c, s = math.cos(a), math.sin(a); Q = lambda l, w, h=0: P(x+l*c-w*s, z+l*s+w*c, e+h); t = tone(.97, 1, .005); g = -long*.24; tip = long/2; w = .19
-    end = tip-.3 if not broken else tip-broken; L = [(g, w), (end, w*.8)]
+    end = tip-.3 if not broken else tip-broken
     for k in (-1, 1):
-        f = [Q(g, 0, .11), Q(end, 0, .1), Q(end, k*w*.8), Q(g, k*w)]; r = [Q(g, k*w), Q(end, k*w*.8), Q(end, k*w*.8, -e), Q(g, k*w, -e)]; v = tuple((.8 if k > 0 else 1)*q for q in t)
+        m, o = (.1, -.17) if broken and k > 0 else (-.15, .08) if broken else (0, 0)      # a broken blade ends in splinters, not in a straight cut
+        v = tuple((.8 if k > 0 else 1)*q for q in t); E = Q(end+o, k*w*.8); f = [Q(g, 0, .11), Q(end, 0, .1), E, Q(g, k*w)]; r = [Q(g, k*w), E, Q(end+o, k*w*.8, -e), Q(g, k*w, -e)]
+        if broken:
+            mid = Q(end+m, k*w*.42, .048); f[2:3] = [mid, E]
+            for p, h, q, u in ((Q(end, 0, .1), Q(end, 0, -e), mid, Q(end+m, k*w*.42, -e)), (mid, Q(end+m, k*w*.42, -e), E, Q(end+o, k*w*.8, -e))): d = [p, h, u, q]; face(mat, d if k > 0 else d[::-1], tuple(.62*x for x in t))
         face(mat, f if k > 0 else f[::-1], v); face(mat, r if k > 0 else r[::-1], tuple(.6*q for q in t))
         if not broken: p = [Q(end, 0, .1), Q(tip, 0), Q(end, k*w*.8)]; face(mat, p if k > 0 else p[::-1], v)
-    if broken: face(mat, [Q(end, -w*.8), Q(end, w*.8), Q(end, 0, .1)], tuple(.7*q for q in t))
     up = P(0, 0, 1)-P(0, 0); beam(Q(g, -.42, .03), Q(g, .42, .03), .17, .26, mat, up, t); beam(Q(g, 0, .02), Q(-tip+.1, 0, .02), .14, .2, mat, up, t); beam(Q(-tip+.14, 0, .02), Q(-tip-.1, 0, .02), .27, .26, mat, up, t)
 def at(o, u):                           # a place on a wall: along u, height z, e out of the wall
     o = V(o); u = V(u).normalized(); n = u.cross(V((0, 0, 1))); M = Matrix((u, -n, (0, 0, 1))).transposed(); return (lambda x, z, e=0: o+u*x+V((0, 0, z))+n*e), M, n
