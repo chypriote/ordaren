@@ -1,6 +1,6 @@
 # The Ondavan of a land: six bodies with three faces each, a guard and a bandit. One .blend and one .glb for each land.
 # Run: blender -b --factory-startup -P build.py -- <out folder> [land] [others], then paint.py with the same.
-# With 'others' it makes the monks, the prisoner, two rich people and the ruler of the land. In dry Tranelle it also makes
+# With 'others' it makes the monks, a followed monk with the cyan cord belt, the prisoner, two rich people and the ruler of the land. In dry Tranelle it also makes
 # the priest, whose robe is the same everywhere, and the tools (tools.py).
 # The lands are tranelle-dry (also Valmor), tranelle-water, varagne, neresol, medrenne and mirova.
 import bpy, bmesh, json, math, random, sys, os
@@ -214,6 +214,7 @@ if OTHERS:
     dye = {'tranelle-dry': 'purple', 'tranelle-water': 'brown', 'varagne': 'orange', 'neresol': 'green', 'medrenne': 'red', 'mirova': 'silver-green'}[LAND]
     SPECS += [person('Rich woman', 'Woman 3', 'rich', 3, cloth=f'{dye}-medium'), person('Rich man', 'Man 1', 'rich', 4, cloth=f'{dye}-medium'),
               person('Ruler', 'Heavy 2', 'ruler', 5, cloth=f'{dye}-intricate')]
+    SPECS.append(person('Followed monk', 'Old Woman 2', 'monk', 7, followed=True))
     if LAND == 'tranelle-dry': SPECS.append(person('Priest', 'Old Man 1', 'priest', 6))
 if LAND != 'tranelle-dry' or OTHERS:
     FURS['white'] = (152, 146, 136)       # the wiki gives grey fur, not white
