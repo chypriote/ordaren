@@ -182,7 +182,10 @@ test('people 10: an order whose last bearer dies still gets a leader', () => {
 });
 
 // Ten centuries of the rulers and the orders alone, without a harvest that fails.
-const live = (seed) => alone(seed, 100, () => {}, [rulers, (food, luck, tell) => ordersYear(food, luck, tell), secretsYear]);
+const live = (seed) => {
+  const states = [];
+  return { ...alone(seed, 100, () => {}, [rulers, (food, luck, tell) => ordersYear(food, luck, tell), secretsYear, ({ orders }) => states.push(structuredClone(orders.all))]), states };
+};
 const runs = many.slice(0, 10).map(live);
 const kind = (what) => runs.flatMap(({ events }) => events.filter((event) => event.what === what));
 
@@ -309,12 +312,12 @@ test('orders 23: each order begins with the stats of the first day, and a new or
     for (const stat of STATS) assert.equal(order[stat], first[stat], `${name} ${stat}`);
   }
   let found = 0;
-  for (const { events, states } of centuries()) for (const { what, name, year, from } of events) {
-    const order = what === 'an order breaks' && states[year - 1]?.orders.all[name];
-    if (!order || !states[year - 2].orders.all[from[0]]) continue;
+  for (const { events, states } of runs) for (const { what, name, year, from } of events) {
+    const order = what === 'an order breaks' && states[year - 1]?.[name];
+    if (!order || !states[year - 2]?.[from[0]]) continue;
     found++;
     assert.ok(order.hope > 6 && order.obeys > 6 && order.fame < 5);
-    assert.ok(Math.abs(order.practice - states[year - 2].orders.all[from[0]].practice) < 3);
+    assert.ok(Math.abs(order.practice - states[year - 2][from[0]].practice) < 3);
   }
   assert.ok(found > 0);
 });
