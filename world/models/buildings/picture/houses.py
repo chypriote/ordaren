@@ -14,6 +14,7 @@ MAKE['leaves'] = leaf_band
 MAKE['leavesgreen'] = lambda: leaf_band('#465750', '#a9c0a8', '#86a38f', '#6d7f74', '#8d9f92')
 MAKE['rim'] = lambda: stones('rim', ('#8f7568', '#7f675b', '#9d8475', '#87706a', '#a08b7c', '#756158'), 9, .29, (.34, .46, .6, .78), .66, 1.16, .35, .08, .03, .37, .3)
 MAKE['rimcut'] = lambda: stones('rimcut', ('#a88f80', '#9c8375', '#b39b8b', '#a38a7e'), 6, .46, (.7, .9, 1.15), .76, 1.12, .25, .04, worn=.35); MAKE['rimblock'] = lambda: rock('#a89284'); MAKE['sack'] = lambda: plain('#a58d62', .07)
+MAKE['leavesfield'] = lambda: leaf_band('#4f5a2c', '#a9bf6c', '#879f4c', '#7c8748', '#98a45c')
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
 MAKE['clay'] = lambda: plain('#a97f54')
 MAKE['raw'] = lambda: stones('raw', ('#a98a64', '#a0815b', '#b3946d', '#a78760', '#997a55'), 10, .3, (.5, .62, .75), .84, 1.07, .3, .04)
@@ -333,10 +334,10 @@ def wet_rich(v):                        # the daughters stay, so the house grows
 LOW = 2.4                               # one low floor
 RUSH = dict(mat='olive', color=STRAW); CUT = dict(mat='rim', cap='rimblock'); WOOD = dict(mat='wood', frame='wood')
 def rim(x0, y0, x1, y1, h, mat='rim', **k): return body(x0, y0, x1, y1, h, mat, **{**(dict(lump=.045, cells=1.5, proud=12) if mat == 'rim' else dict(proud=9)), **k})
-def rushes(x0, y0, x1, y1, h, rise, ry=0, over=.45, eave=.4, crest='', mat='rim', walls='ab', **k):
+def rushes(x0, y0, x1, y1, h, rise, ry=0, over=.45, eave=.4, crest='', mat='rim', walls='ab', roof=RUSH, **k):
     """the roof and the triangles of wall below it. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
     crest: the ends where the wall goes up above the straw, so that the wind cannot lift it"""
-    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); k = {**dict(th=.36, cell=1.4, lump=.1, hem=.08), **RUSH, **k}; e = {q: -.22 if q in crest else over for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); k = {**dict(th=.36, cell=1.4, lump=.1, hem=.08), **roof, **k}; e = {q: -.22 if q in crest else over for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
     for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; slope(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **k)
     ridge(P(a+.1*('a' in crest), 0, rise), P(b-.1*('b' in crest), 0, rise), 1, m, k['th'], k['mat'], k['color'], size=min(.56, d*.12), high=.22)
     for q, s in (('a', -1), ('b', 1)):
@@ -480,10 +481,178 @@ def rim_rich(v):                        # the front is of cut stone, and the lon
         for o, u_, q in ((P(x-b/2, z, d), (1, 0, 0), b), (P(x+b/2, z, d), (0, 1, 0), d), (P(x-b/2, z, 0), (0, -1, 0), d)):
             A = at(o, u_)[0]; hs = [(b*.28, .95, .7, 1.0), (b*.72, .95, .7, 1.0)] if q == b else []; BUILD.planks(A, q, 0, H-z-.05, hs, None, 'woodlight', .26); [BUILD.frame(A, at(o, u_)[1], *h_) for h_ in hs]; beam(A(0, 0), A(0, H-z), .17, .17); beam(A(q, 0), A(q, H-z), .17, .17)
         m_ = .5; slope(P(x-b/2-.3, H-.15, d+.35), P(x+b/2+.3, H-.15, d+.35), P(x+b/2+.3, H+.62, -.35), P(x-b/2-.3, H+.62, -.35), .26, cell=1.2, lump=.05, hem=.05, **RUSH)
+# ---------- Varagne, the villages. Pressed earth around a yard, and a roof of straw or reeds
+EARTH = dict(mat='earth', lump=.07, cells=1.7, proud=0, t=(.93, 1)); FIELD = dict(mat='thatch', color=((.72, .68, .48), (1, .98, .96))); RIVER = dict(mat='brown', color=((.8, .78, .7), (1, 1, 1)))
+class Wings:
+    """wings of one width along a line of points, with walls and one roof that turns at the corners. Right is the right hand on the way along the points
+    butt: the ends (first, last) that stand against a larger part. eave: how far the roof goes out on the right and on the left"""
+    def __init__(s, pts, d=4.4, h=2.56, rise=1.9, closed=False, butt=(0, 0), eave=(.55, .55), over=.5, roof=FIELD, **k):
+        s.p = [V((*q, 0)) for q in pts]; s.n = len(pts); s.closed, s.d, s.h, s.rise, s.butt, s.eave, s.over, s.roof = closed, d, h, rise, butt, eave, over, roof; s.u = [(s.p[(i+1) % s.n]-s.p[i]).normalized() for i in range(s.n if closed else s.n-1)]; s.S = S = {}; kw = {**EARTH, **k}
+        for i, u in enumerate(s.u): j = (i+1) % s.n; a, b, c, e = s.off(i, 1, d/2), s.off(j, 1, d/2), s.off(j, -1, d/2), s.off(i, -1, d/2); S[f'R{i}'] = Side(a, u, (b-a).length, h, **kw); S[f'L{i}'] = Side(c, -u, (e-c).length, h, **kw)
+        if not closed:
+            if not butt[0]: S['A'] = Side(s.off(0, -1, d/2), s.r(s.u[0]), d, h, **kw)
+            if not butt[1]: S['Z'] = Side(s.off(s.n-1, 1, d/2), -s.r(s.u[-1]), d, h, **kw)
+    def __getitem__(s, k): return s.S[k]
+    r = staticmethod(lambda u: V((u.y, -u.x, 0)))
+    def off(s, i, side, w, out=0):
+        a = s.u[i-1] if s.closed or i > 0 else None; b = s.u[i] if s.closed or i < s.n-1 else None
+        if a and b: return s.p[i]+(s.r(a) if a.dot(b) > .9 else s.r(a)+s.r(b))*side*w
+        return s.p[i]+s.r(a or b)*side*w+(a or -b)*out
+    def build(s, skip=(), trim=True, **k):
+        for q, w in s.S.items():
+            if q not in skip: w.build(); foot(w)
+        m = s.rise/(s.d/2); z = V((0, 0, 1)); k = {**dict(th=.38, cell=1.7, lump=.1, hem=.1), **s.roof, **k}; out = lambda i: 0 if s.closed or 0 < i < s.n-1 else -.03 if s.butt[i > 0] else s.over; top = lambda i: s.off(i, 1, 0, out(i))+z*(s.h+s.rise); low = lambda i, q: s.off(i, q, s.d/2+s.eave[q < 0], out(i))+z*(s.h-s.eave[q < 0]*m)
+        for i, u in enumerate(s.u):
+            j = (i+1) % s.n; slope(low(i, 1), low(j, 1), top(j), top(i), **k); slope(low(j, -1), low(i, -1), top(i), top(j), **k); e = [0 if not s.closed and q in (0, s.n-1) else .25 for q in (i, j)]; ridge(top(i)-u*e[0], top(j)+u*e[1], 1, m, k['th'], k['mat'], k['color'], size=min(.5, s.d*.12), high=.24)
+        if s.closed: return
+        for i, q in ((0, 'A'), (s.n-1, 'Z')):
+            if q not in s.S: continue
+            w = s.S[q]; gable_wall(w.P(0, s.h), w.u, s.d, s.rise, 'earth'); trim and [beam(low(i, g)-w.n*.15-z*.08, top(i)-w.n*.15-z*.08, .18, .22) for g in (1, -1)]
+def foot(w):                            # the thick foot of a wall, open at the doors
+    x = 0
+    for a, b in [(h[0]-.12, h[0]+h[2]+.12) for h in sorted(w.holes) if h[1] < .1]+[(w.w+.1, 0)]:
+        if a-x > .2: box('earth', w.P((a+x)/2-(.05 if not x else 0), 0, .06), (a-x+(.1 if not x else 0), .2, .26), w.M, tone(.84, .92), ('bottom', 'back'))
+        x = b
+def line(a, b): a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); return a, b, u, Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed(), (b-a).length
+def cwall(*pts, h=1.25):                # the wall of a yard
+    for p, q in zip(pts, pts[1:]):
+        a, b, u, M, l = line(p, q); n = max(1, round(l/1.5)); box('earth', (a+b)/2, (l+.02, .6, .26), M, tone(.84, .92), ('bottom',))
+        for i in range(n): box('earth', a+u*l*(i+.5)/n, (l/n, rnd.uniform(.4, .44), h+rnd.uniform(-.03, .03)), M, tone(.86, 1, .012), ('bottom',))
+def gate(p, q, h=1.6, roof=False, leaf=None):      # two posts of earth, and a gate of boards between them
+    a, b, u, M, l = line(p, q); P = at(a, u)[0]; hh = h+.75 if roof else h; [box('earth', c, (.56, .56, hh), M, tone(.92, 1)) for c in (a, b)]; w = (l-.56)/2; [boards(P, M, l/2+g*w/2, .08, w-.03, leaf or min(h, 1.7)-.35, 0, 'wood', max(3, round(w/.24))) for g in (-1, 1)]
+    if roof: c = (a+b)/2+V((0, 0, hh)); beam(P(-.3, hh+.06), P(l+.3, hh+.06), .3, .18); gable(c+V((0, 0, .14)), l+.56, .7, .5, math.atan2(u.y, u.x), over=.3, eave=.35, th=.24, cell=1.1, lump=.04, hem=.05, cap=False, **roof); ridge(P(-.56, hh+.64), P(l+.56, hh+.64), 1, .5/.35, .24, roof['mat'], roof['color'], size=.3, high=.12)
+def ground(x0, y0, x1, y1, step=3.2):   # the bare earth of a yard
+    nx, ny = max(1, round((x1-x0)/step)), max(1, round((y1-y0)/step)); g = {(i, j): V((x0+(x1-x0)*i/nx+(rnd.uniform(-.5, .5) if 0 < i < nx else 0), y0+(y1-y0)*j/ny+(rnd.uniform(-.5, .5) if 0 < j < ny else 0), .03)) for i in range(nx+1) for j in range(ny+1)}
+    for i in range(nx):
+        for j in range(ny): a, b, c, d = g[i, j], g[i+1, j], g[i+1, j+1], g[i, j+1]; [face('earth', t, tone(.78, .94, .02)) for t in ((a, b, c), (a, c, d))]
+def draw_well(x, y, r=.95, ry=0):       # a round well with a bucket
+    loft('rubble', [ring(x, y, r*1.04, 0, 10), ring(x, y, r, .45, 10), ring(x, y, r*.98, .85, 10)], [0, .03, 0], t=(.84, 1), top=False); loft('rubble', [ring(x, y, r*.98, .85, 10), ring(x, y, r*.7, .87, 10), ring(x, y, r*.68, .5, 10)], t=(.7, .9), top=False); face('dark', ring(x, y, r*.69, .5, 10), (1, 1, 1)); M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, 0)); Q = lambda a, b, z: c+M @ V((a, b, z))
+    for a in (-1, 1): beam(Q(a*(r+.12), 0, 0), Q(a*(r+.12), 0, 2.05), .15)
+    beam(Q(-r-.35, 0, 2.05), Q(r+.35, 0, 2.05), .17, .17, 'woodlight'); beam(Q(.1, 0, 2.0), Q(.1, 0, 1.25), .04, .04, 'rope', ends=False); e = Q(.1, 0, .92); loft('woodlight', [ring(e.x, e.y, .15, e.z, 7), ring(e.x, e.y, .19, e.z+.34, 7)], tri=False)
+def hay(x, y, r=1.0): loft('thatch', [ring(x, y, r*.85, 0, 8), ring(x, y, r, r*.5, 8, rnd.random()), ring(x, y, r*.72, r*1.1, 8, rnd.random()), ring(x, y, r*.12, r*1.75, 8)], [0, .08, .07, 0], FIELD['color'], top=True)
+def oven(x, y, r=.8, a=-PI/2): loft('earth', [ring(x, y, r*1.15, 0, 9), ring(x, y, r*1.12, .4, 9)], t=(.84, .95)); loft('earth', [ring(x, y, r, .4, 9), ring(x, y, r*.94, .4+r*.5, 9), ring(x, y, r*.6, .4+r*.88, 9), ring(x, y, .12, .4+r, 9)], [0, .03, .03, 0], t=(.86, 1)); P, M, n = at((x+r*.9*math.cos(a), y+r*.9*math.sin(a), 0), (-math.sin(a), math.cos(a), 0)); face('dark', [P(q*.24, z, .1) for q, z in ((-1, .45), (1, .45), (1, .75), (.5, .9), (-.5, .9), (-1, .75))], (1, 1, 1)); box('earth', P(0, .33, .2), (.9, .5, .12), M)
+def poles(x, y, l=3.2, n=6, ry=0): # thin poles for the next roof
+    M = Matrix.Rotation(ry, 3, 'Z')
+    for i in range(n): k = i % 3-1+(.5 if i > 2 else 0); a = V((x, y, 0))+M @ V((-l/2+rnd.uniform(-.2, .2), k*.19, .09+.16*(i > 2))); beam(a, a+M @ V((l, rnd.uniform(-.05, .05), 0)), .15, .15, 'bark')
+def shed(a, b, d, hi, lo, roof=FIELD):  # a roof on posts against the wall of a yard. d goes to the right hand of the way from a to b
+    a, b, u, M, l = line(a, b); P = at(a, u)[0]; n = max(1, round(l/2.4))
+    for i in range(n+1): x = .15+(l-.3)*i/n; beam(P(x, 0, d), P(x, lo, d), .16); beam(P(x, 0, .12), P(x, hi, .12), .16); beam(P(x, hi-.05, 0), P(x, lo-.05, d+.2), .13, .15)
+    beam(P(-.1, lo, d), P(l+.1, lo, d), .16, .16, 'woodlight'); m = (hi-lo)/d; slope(P(-.3, lo+.05-.3*m, d+.3), P(l+.3, lo+.05-.3*m, d+.3), P(l+.3, hi+.15, -.15), P(-.3, hi+.15, -.15), .26, **{**dict(cell=1.4, lump=.06, hem=.07), **roof})
+def ruin(*pts, th=.42):                 # what the rain left of an earth wall. Each point: x, y and the height there
+    for (x, y, h), (X, Y, k) in zip(pts, pts[1:]):
+        a, b, u, M, l = line((x, y), (X, Y)); n = max(1, round(l/.75)); r_ = V((u.y, -u.x, 0))*th/2; z = V((0, 0, 1)); hs = [max(.12, h+(k-h)*i/n+(rnd.uniform(-.3, .3)*min(1, h) if 0 < i < n else 0)) for i in range(n+1)]; q = [a+u*l*(i/n)+(u*rnd.uniform(-.2, .2) if 0 < i < n else V((0, 0, 0))) for i in range(n+1)]
+        for i in range(n):
+            c, d, e, f = q[i], q[i+1], hs[i], hs[i+1]; o = [rnd.uniform(.35, .6) for _ in range(2)]; kw = dict(o=a, along=u)
+            for g in (1, -1): R_ = r_*g; Q = [c+R_*1.35, d+R_*1.35, d+R_*.8+z*f, c+R_*.8+z*e]; Q = Q if g > 0 else [Q[1], Q[0], Q[3], Q[2]]; [face('earth', t, tone(.8, 1, .012), **kw) for t in ((Q[0], Q[1], Q[2]), (Q[0], Q[2], Q[3]))]
+            face('earth', [c+r_*.8+z*e, d+r_*.8+z*f, d-r_*.8+z*f, c-r_*.8+z*e], tone(.9, 1, .01))
+        for c, e, g in ((q[0], hs[0], -1), (q[-1], hs[-1], 1)): Q = [c+r_*1.35, c-r_*1.35, c-r_*.8+z*e, c+r_*.8+z*e]; face('earth', Q if g > 0 else Q[::-1], tone(.82, .95))
+def heap(x, y, r, h): loft('earth', [ring(x, y, r, 0, 8, rnd.random()), ring(x, y, r*.6, h*.6, 8, rnd.random()), ring(x, y, r*.12, h, 8)], [.12, .1, 0], t=(.8, 1))
+def weeds(*pts):
+    for x, y in pts:
+        for _ in range(3): a = rnd.uniform(0, math.tau); q = V((x+rnd.uniform(-.2, .2), y+rnd.uniform(-.2, .2), 0)); d = V((math.cos(a), math.sin(a), 0)); h = rnd.uniform(.35, .65); t = [q-d*.13, q+d*.13, q+V((rnd.uniform(-.1, .1), rnd.uniform(-.1, .1), h))]; c = tone(.75, 1); face('leaf', t, c); face('leaf', t[::-1], c)
+def through(W, a, b, x, xb, w=2.4, h=2.3): wide_door(W[a], x, w, h); W[b].holes.append((xb-w/2, 0, w, h, 'dark')); wb = W[b]; bar(wb.P, xb-w/2-.3, xb+w/2+.3, h+.12, h=.26)       # a way for carts through a wing
+def earth_young(v):                     # two rows of rooms, back to back. The wall of the yard comes first, because the family adds wings later
+    o = dict(WOOD, step=None); H = 2.5
+    if v == 0:                          # two gables on the front
+        B = Wings([(-4, -2), (-4, 6)], 4, H, 1.7, eave=(.03, .55)); A = Wings([(0, -2), (0, 6)], 4, H, 1.7, eave=(.55, .03)); A['A'].door(2.5, 1.05, 2.0, **o); B['A'].door(1.5, 1.05, 2.0, **o); B['A'].window(3.2, 1.1, .55, .6, **WOOD); A['R0'].window(3.0, 1.05, .75, .8, shut='lr', **WOOD); A['R0'].door(6.2, 1.05, 2.0, **o); B['L0'].window(3.6, 1.05, .75, .8, shut='l', **WOOD); A['Z'].window(2, 1.1, .6, .7, shut='c', **WOOD)
+        ground(-5.8, -5.8, 6.2, -2); ground(2, -2, 6.2, 5.9); A.build(skip=('L0',)); B.build(skip=('R0',)); cwall((-5.8, -2), (-5.8, -5.8), (-3.3, -5.8)); gate((-3.2, -5.8), (-1.2, -5.8)); cwall((-1.1, -5.8), (6.2, -5.8), (6.2, 5.8), (2, 5.8)); poles(4.6, 4.3, 3, 6, PI/2); oven(4.9, -4.2, .75, PI)
+    if v == 1:                          # the long side is on the yard; the row at the back is still short
+        A = Wings([(-5.6, -.4), (2.9, -.4)], 4, H, 1.75, eave=(.55, .03), roof=RIVER); B = Wings([(-5.6, 3.6), (.6, 3.6)], 4, H, 1.75, eave=(.03, .55), roof=RIVER); A['R0'].door(2.1, 1.05, 2.0, **o); A['R0'].window(4.2, 1.05, .75, .8, shut='l', **WOOD); A['R0'].door(6.6, 1.05, 2.0, **o); A['A'].window(2, 1.1, .6, .7, shut='c', **WOOD); B['L0'].window(3.2, 1.05, .75, .8, shut='lr', **WOOD); B['Z'].door(2.0, 1.0, 1.95, **o)
+        ground(-5.6, -6, 5.7, -2.4); ground(2.9, -2.4, 5.7, 5.6); ground(.6, 1.6, 2.9, 5.6); A.build(); B.build(skip=('R0',)); cwall((-5.6, -2.4), (-5.6, -6), (1.0, -6)); gate((1.1, -6), (3.1, -6), 1.5, RIVER); cwall((3.2, -6), (5.7, -6), (5.7, 5.5), (.6, 5.5)); draw_well(-3.3, -4.4, .8, .4); hay(4.3, 3.6, .9)
+    if v == 2:                          # one roof: the wall between the rows carries its ridge, so each pole is still short
+        A = Wings([(-1, -3.6), (-1, 4.4)], 8, 2.45, 2.6, over=.55, roof=FIELD); A['A'].door(2.3, 1.05, 2.0, **o); A['A'].door(5.6, 1.05, 2.0, **o); A['A'].window(3.9, 1.1, .6, .65, shut='r', **WOOD); A['R0'].window(2.2, 1.05, .75, .8, shut='lr', **WOOD); A['R0'].window(5.6, 1.05, .75, .8, shut='r', **WOOD); A['L0'].window(4.1, 1.05, .75, .8, shut='lr', **WOOD); A['Z'].window(2.4, 1.1, .6, .7, shut='c', **WOOD); A['Z'].door(5.8, 1.0, 1.95, **o)
+        ground(-5, -7.2, 6.4, -3.6); ground(3, -3.6, 6.4, 4.4); A.build(); w = A['A']; hatch(w.P, w.M, 4, 2.95, .9, 1.0, 'wood'); cwall((-5, -3.6), (-5, -7.2), (3.3, -7.2)); gate((3.4, -7.2), (5.5, -7.2)); cwall((5.6, -7.2), (6.4, -7.2), (6.4, 4.2), (3, 4.2)); shed((6.2, 4.0), (6.2, .4), 1.9, 2.2, 1.85); goods(4.6, -3.0, 'b')
+    if v == 3:                          # the foot of the next wing already stands
+        A = Wings([(-4.2, -3), (-4.2, 5)], 4, H, 1.7, eave=(.03, .55)); B = Wings([(-.2, -1.2), (-.2, 6.4)], 4, H, 1.7, eave=(.55, .03), roof=RIVER); A['A'].window(2.6, 1.1, .6, .65, shut='r', **WOOD); A['L0'].window(3.0, 1.05, .75, .8, shut='lr', **WOOD); A['A'].door(1.2, 1.0, 2.0, **o); B['A'].door(2.2, 1.05, 2.0, **o); B['R0'].door(1.9, 1.05, 2.0, **o); B['R0'].window(5.2, 1.05, .75, .8, shut='r', **WOOD); B['Z'].window(2, 1.1, .6, .7, shut='lr', **WOOD)
+        ground(-6.2, -6.4, 6.2, -3); ground(-2.2, -3, 6.2, -1.2); ground(1.8, -1.2, 6.2, 6.4); A.build(); B.build(); cwall((-6.2, -3), (-6.2, -6.4), (-1.4, -6.4)); gate((-1.3, -6.4), (.7, -6.4)); cwall((.8, -6.4), (6.2, -6.4), (6.2, 6.2), (1.8, 6.2)); cwall((2.0, 2.2), (4.3, 2.2), h=.95); cwall((5.2, 2.2), (6.0, 2.2), h=.7); poles(4.2, 4.2, 3.0, 6, .1); hay(-4.6, -4.9, .7)
+def earth_normal(v):                    # two wings meet in a corner. The first model is the house that the picture shows
+    if v == 0: return BUILD.varagne()
+    o = dict(WOOD, step=None); w = WOOD
+    if v == 1:                          # a well and a roof over the gate
+        A = Wings([(-4.7, -6.5), (-4.7, 4.3), (6.9, 4.3)], roof=RIVER); A['R0'].door(2.2, 1.1, 2.0, **o); A['R0'].window(4.6, 1.05, .8, .85, shut='r', **w); A['R0'].door(7.0, 1.1, 2.0, **o); A['R1'].door(1.8, 1.1, 2.0, **o); A['R1'].window(5.2, 1.05, .8, .85, shut='lr', **w); A['L0'].window(3.4, 1.05, .8, .85, shut='l', **w); A['L0'].window(9.6, 1.05, .8, .85, shut='lr', **w); A['L1'].window(3.0, 1.05, .8, .85, shut='lr', **w); A['L1'].window(8.2, 1.05, .8, .85, shut='c', **w); A['A'].window(2.2, 1.1, .7, .8, shut='lr', **w)
+        ground(-2.5, -6.4, 6.9, 2.1); A.build(); cwall((-2.5, -6.3), (1.0, -6.3)); gate((1.2, -6.3), (3.6, -6.3), 1.75, RIVER); cwall((3.8, -6.3), (6.7, -6.3), (6.7, 2.1)); draw_well(3.9, -1.2, .95, .7)
+    if v == 2:                          # one wing is on the street. Carts go through it to the yard behind
+        A = Wings([(6.9, -4.4), (-4.9, -4.4), (-4.9, 6.6)]); through(A, 'L0', 'R0', 5.0, 4.5, 2.3); A['L0'].window(1.8, 1.1, .7, .75, shut='c', **w); A['L0'].window(9.0, 1.05, .8, .85, shut='lr', **w); A['L0'].window(12.0, 1.05, .8, .85, shut='r', **w); A['R0'].door(7.2, 1.05, 2.0, **o); A['R1'].door(2.0, 1.1, 2.0, **o); A['R1'].window(4.6, 1.05, .8, .85, shut='l', **w); A['R1'].door(7.0, 1.1, 2.0, **o); A['L1'].window(4.0, 1.05, .8, .85, shut='lr', **w); A['L1'].window(9.4, 1.05, .8, .85, shut='l', **w); A['Z'].window(2.2, 1.1, .7, .8, shut='c', **w); A['A'].window(2.2, 1.1, .7, .8, shut='lr', **w)
+        ground(-2.7, -2.2, 6.9, 6.5); A.build(); cwall((6.7, -2.2), (6.7, 6.3), (-2.7, 6.3)); shed((6.5, 5.9), (6.5, 1.2), 2.2, 2.2, 1.8); hay(-.9, 4.7, 1.0)
+    if v == 3:                          # a garden and an oven; the side wing has a new piece of roof
+        A = Wings([(-6.9, 3.9), (4.5, 3.9), (4.5, -6.2)], 4.3, 2.6, 1.95); A['R0'].door(2.0, 1.1, 2.0, **o); A['R0'].window(4.6, 1.05, .8, .85, shut='lr', **w); A['R0'].door(7.6, 1.1, 2.0, **o); A['R1'].window(2.0, 1.05, .8, .85, shut='r', **w); A['R1'].door(5.0, 1.1, 2.0, **o); A['L0'].window(4.5, 1.05, .8, .85, shut='lr', **w); A['L0'].window(10.5, 1.05, .8, .85, shut='l', **w); A['L1'].window(3.0, 1.05, .8, .85, shut='lr', **w); A['L1'].window(8.6, 1.05, .8, .85, shut='c', **w); A['Z'].window(2.1, 1.1, .7, .8, shut='lr', **w); A['A'].window(2.1, 1.1, .7, .8, shut='c', **w)
+        ground(-6.9, -6.1, 2.35, 1.75); A.build(); cwall((-6.7, 1.75), (-6.7, -6), (-5.4, -6)); gate((-5.2, -6), (-3.2, -6)); cwall((-3, -6), (2.35, -6)); garden(-.4, -4.1, 3.6, 2.4); oven(-5.3, -.4, .85, 0); m = 1.95/2.15; slope(*[(4.5+k, y, 2.6+1.95-k*m) for y, k in ((-4.9, 2.76), (-2.0, 2.76), (-2.0, .5), (-4.9, .5))], .5, color=NEW, cell=1.5, lump=.02, hem=.05)
+def earth_two(v):                       # the children stay, and the wing in the middle cuts the yard in two
+    o = dict(WOOD, step=None); w = WOOD; D, H, T = 4.4, 2.56, 1.9; m = T/(D/2); kw = dict(th=.38, cell=1.7, lump=.1, hem=.1)
+    if v == 3:                          # the long wing goes along one side, so one yard is behind the other
+        A = Wings([(-5.2, -7.4), (-5.2, 7.4)]); B = Wings([(-3, .5), (6.6, .5)], butt=(1, 0)); [A['R0'].door(y, 1.1, 2.0, **o) for y in (3.4, 11.8)]; [A['R0'].window(y, 1.05, .8, .85, shut=q, **w) for y, q in ((1.5, 'r'), (13.6, 'l'))]; [A['L0'].window(y, 1.05, .8, .85, shut='lr', **w) for y in (3, 8.2, 12.4)]; A['A'].window(2.2, 1.1, .7, .8, shut='lr', **w); B['R0'].door(2.2, 1.1, 2.0, **o); B['R0'].window(5.4, 1.05, .8, .85, shut='lr', **w); B['L0'].door(7.0, 1.1, 2.0, **o); B['L0'].window(3.4, 1.05, .8, .85, shut='r', **w); B['Z'].window(2.2, 1.1, .7, .8, shut='c', **w)
+        ground(-3, -7.3, 6.6, -1.7); ground(-3, 2.7, 6.6, 7.3); A.build(); [B[k].build() and foot(B[k]) for k in ('R0', 'L0', 'Z')]; q = B['Z']; gable_wall(q.P(0, H), q.u, D, T, 'earth'); wing_roof(-3, 6.6, .5, D, H, m, (-5.2, D/2), 1, .5, .55, high=.24, **kw, **FIELD)
+        cwall((-3, -7.2), (-.6, -7.2)); gate((-.4, -7.2), (1.7, -7.2)); cwall((1.9, -7.2), (6.4, -7.2), (6.4, -1.7)); cwall((-3, 7.2), (6.4, 7.2), (6.4, 5.6)); gate((6.4, 5.4), (6.4, 3.5)); cwall((6.4, 3.3), (6.4, 2.7)); draw_well(4.0, -4.6, .9); hay(4.4, 6.0, .85); oven(-.2, 5.9, .75, -PI/2); return
+    yb, xs, ye, s = ((4.4, .2, -6.5, -1), (-4.5, -.3, 6.4, 1), (4.4, 1.9, -5.4, -1))[v]; X = 7.5; A = Wings([(-X, yb), (X, yb)]) if v != 2 else None; L = Wings([(-X, yb), (xs, yb)], butt=(0, 1)) if v == 2 else A; R_ = Wings([(xs, yb), (X+.2, yb)], butt=(1, 0), roof=RIVER) if v == 2 else A
+    yi = yb+s*D/2; B = Wings([(xs, yi), (xs, ye)], butt=(1, 0)); f, k = ('R0', 'L0') if s < 0 else ('L0', 'R0')      # f: the wall on the yards
+    def on(x): W_ = L if x < xs else R_; a = W_.S[f]; return a, ((V((x, a.o.y, 0))-a.o).dot(a.u))      # a place on the wall of the yards
+    def back(x): W_ = L if x < xs else R_; a = W_.S[k]; return a, ((V((x, a.o.y, 0))-a.o).dot(a.u))
+    for x in ((-3.9, 4.6), (-3.5, 3.1), (-3.9, 5.4))[v]: a, q = on(x); a.door(q, 1.1, 2.0, **o)
+    for x, sh in () if v == 1 else ((-6.0, 'lr'), (6.4 if v != 2 else 7.0, 'r')): a, q = on(x); a.window(q, 1.05, .8, .85, shut=sh, **w)
+    if v == 1:
+        for x in (-5.6, 5.6): a, q = back(x); wide_door(a, q, 2.2, 2.25)
+        [L[f].holes.append((on(x)[1]-1.1, 0, 2.2, 2.25, 'dark')) for x in (-5.6, 5.6)]; [bar(L[f].P, on(x)[1]-1.4, on(x)[1]+1.4, 2.37, h=.26) for x in (-5.6, 5.6)]; [L[k].window(back(x)[1], 1.05, .8, .85, shut='lr', **w) for x in (-2.6, .2, 2.8)]
+    else: [back(x)[0].window(back(x)[1], 1.05, .8, .85, shut=q, **w) for x, q in ((-5, 'lr'), (-1.2, 'l'), (4.2, 'lr'))]
+    L['A'].window(2.2, 1.1, .7, .8, shut='c', **w); R_['Z'].window(2.2, 1.1, .7, .8, shut='lr', **w); l = abs(ye-yi); [B[q].door(l*a, 1.1, 2.0, **o) for q, a in (('R0', .3), ('L0', .62))]; [B[q].window(l*a, 1.05, .8, .85, shut='r', **w) for q, a in (('R0', .68), ('L0', .28))]; B['Z'].window(2.2, 1.1, .7, .8, shut='lr', **w)
+    for a, b in ((-X, xs-D/2), (xs+D/2, X)): ground(a, min(yi, ye), b, max(yi, ye))
+    (A.build() if A else (L.build(), R_.build())); [B[q].build() and foot(B[q]) for q in ('R0', 'L0', 'Z')]; q = B['Z']; gable_wall(q.P(0, H), q.u, D, T, 'earth'); wing_roof(0, ye, -xs, D, H, m, (yb, D/2), s, .5, .55, turn=True, high=.24, **kw, **FIELD)
+    ya = ye-s*.25; xa, xb = xs-D/2, xs+D/2
+    if v == 1: cwall((-X+.2, yi), (-X+.2, ya), (xa, ya)); cwall((xb, ya), (X-.2, ya), (X-.2, yi)); draw_well(-4.7, 2.6, .85); hay(5.6, 4.6, 1.0); poles(5.0, 1.2, 3.2, 6, .1)
+    else:
+        for a, b, g in ((-X+.2, xa, -4.9), (xb, X-.2, 5.0 if v == 0 else 5.6)): cwall((a, ya), (g-1.2, ya)); gate((g-1.0, ya), (g+1.0, ya)); cwall((g+1.2, ya), (b, ya))
+        cwall((-X+.2, yi), (-X+.2, ya)); cwall((X-.2, ya), (X-.2, yi)); draw_well(-5.0, -1.4, .85); draw_well(5.2, -1.2, .85, .5) if v == 0 else (garden(5.8, -2.8, 2.4, 2.6), oven(-1.9, -3.7, .7, PI))
+def earth_dead(v):                      # some of the family left. Without a roof, the rain takes the earth walls away
+    o = dict(WOOD, step=None); w = WOOD
+    if v == 0:
+        A = Wings([(-4.8, -6.4), (-4.8, 6.5)]); A['R0'].door(4.0, 1.1, 2.0, **o); A['R0'].window(6.2, 1.05, .8, .85, shut='r', **w); A['R0'].door(1.6, 1.0, 2.0, **o); A['L0'].window(3.2, 1.05, .8, .85, shut='lr', **w); A['L0'].window(9.2, 1.05, .8, .85, shut='l', **w); A['A'].window(2.2, 1.1, .7, .8, shut='lr', **w); A['Z'].window(2.2, 1.1, .7, .8, shut='c', **w); ground(-2.6, -6.3, 6.8, 6.5); A.build()
+        ruin((-2.6, 6.2, 2.5), (.4, 6.2, 1.9), (2.2, 6.2, 2.2), (4.6, 6.2, 1.1), (6.6, 6.2, .8), (6.6, 4.2, 1.5), (6.6, 2.2, .5)); ruin((-2.6, 2.2, 2.3), (-.9, 2.2, 1.7)); ruin((.3, 2.2, 1.2), (2.4, 2.2, .5)); ruin((3.6, 2.2, .7), (5.0, 2.2, .3)); ruin((1.9, 5.9, 1.5), (1.9, 3.6, .5)); heap(3.6, 4.1, 1.3, .55); heap(-.6, 4.6, .9, .4); heap(6.0, 3.1, .8, .4); poles(.2, 3.4, 2.8, 3, .5); weeds((1.2, 5.2), (4.6, 5.4), (5.4, 2.9), (2.9, 3.0), (-1.9, 3.3))
+        cwall((-2.6, -6.2), (.2, -6.2)); gate((.4, -6.2), (2.4, -6.2)); cwall((2.6, -6.2), (6.6, -6.2), (6.6, -1.4)); ruin((6.6, -1.4, 1.2), (6.6, 2.2, .4)); draw_well(3.4, -2.6, .9)
+    if v == 1:                          # the poles of the roof still stand on a part of the dead wing
+        A = Wings([(-6.8, 4.3), (6.8, 4.3)], roof=RIVER); A['R0'].door(2.0, 1.1, 2.0, **o); A['R0'].window(4.4, 1.05, .8, .85, shut='lr', **w); A['R0'].door(6.6, 1.1, 2.0, **o); A['L0'].window(3.4, 1.05, .8, .85, shut='lr', **w); A['L0'].window(9.8, 1.05, .8, .85, shut='r', **w); A['A'].window(2.2, 1.1, .7, .8, shut='lr', **w); A['Z'].window(2.2, 1.1, .7, .8, shut='c', **w); ground(-6.8, -6.4, 6.8, 2.1); A.build()
+        ruin((6.6, 2.1, 2.5), (6.6, -1.6, 2.35), (6.6, -3.4, 1.4), (6.6, -6.2, .9), (4.6, -6.2, 1.5), (2.6, -6.2, .5)); ruin((2.6, 2.1, 2.45), (2.6, .4, 2.4)); ruin((2.6, -.7, 2.2), (2.6, -2.4, 1.3)); ruin((2.6, -3.6, .6), (2.6, -5.2, .3)); ruin((3.0, -1.9, 2.0), (5.0, -1.9, 1.2)); z = 2.42
+        for y in (1.5, .2, -1.2): [beam((4.6+q*2.35, y, z-.1), (4.6, y+.04, z+1.85), .12, .12, 'bark') for q in (-1, 1)]; y < 1 and beam((2.5, y, z), (6.7, y, z), .12, .12, 'bark')
+        beam((4.6, 1.9, z+1.82), (4.6, -1.5, z+1.78), .13, .13, 'bark'); beam((3.3, .9, z+.72), (3.3, -1.5, z+.66), .09, .09, 'bark'); beam((5.7, 1.3, z+.95), (5.7, -.9, z+.9), .09, .09, 'bark'); beam((3.4, -3.0, .1), (5.6, -4.6, .9), .13, .13, 'bark'); beam((4.9, -2.4, .1), (4.1, -4.9, .2), .13, .13, 'bark'); heap(4.9, -4.0, 1.2, .5); heap(3.5, -5.3, .7, .35); weeds((3.4, -2.6), (5.8, -3.2), (4.2, -5.6), (5.9, -5.4))
+        cwall((-6.6, 2.1), (-6.6, -6.2), (-4.2, -6.2)); gate((-4.0, -6.2), (-2.0, -6.2)); cwall((-1.8, -6.2), (2.4, -6.2)); hay(-5.0, -4.2, .8); oven(.6, -4.2, .75, PI/2)
+    if v == 2:                          # the family grows beans between the old walls
+        A = Wings([(-6.8, -4.3), (6.8, -4.3)]); through(A, 'R0', 'L0', 8.6, 5.0, 2.3); A['R0'].window(2.0, 1.05, .8, .85, shut='lr', **w); A['R0'].window(5.2, 1.05, .8, .85, shut='r', **w); A['R0'].window(11.8, 1.05, .8, .85, shut='c', **w); A['L0'].door(1.8, 1.1, 2.0, **o); A['L0'].door(8.2, 1.1, 2.0, **o); A['L0'].window(11.0, 1.05, .8, .85, shut='l', **w); A['A'].window(2.2, 1.1, .7, .8, shut='c', **w); A['Z'].window(2.2, 1.1, .7, .8, shut='lr', **w); ground(-6.8, -2.1, 6.8, 6.4); A.build()
+        ruin((-6.6, -2.1, 2.3), (-6.6, .8, 1.5), (-6.6, 3.4, 1.9), (-6.6, 6.2, 1.0), (-4.4, 6.2, 1.3), (-2.6, 6.2, .5)); ruin((-2.6, -2.1, 2.1), (-2.6, -.6, 1.2)); ruin((-2.6, .6, .8), (-2.6, 2.4, .9), (-2.6, 4.6, .35)); garden(-4.6, 2.7, 2.8, 5.0, 5); heap(-4.9, -.9, .8, .35); weeds((-3.2, 5.6), (-6.0, .1), (-3.2, -1.2))
+        cwall((6.6, -2.1), (6.6, 6.2), (-2.4, 6.2)); shed((6.35, 5.8), (6.35, 2.2), 2.0, 2.2, 1.8); draw_well(1.2, 2.4, .9, .3)
+    if v == 3:                          # the rain took almost all of it, and the wall of the yard too
+        A = Wings([(4.7, -6.6), (4.7, 6.2)], 4.3, 2.5, 1.8); A['L0'].door(3.6, 1.1, 2.0, **o); A['L0'].window(6.0, 1.05, .8, .85, shut='lr', **w); A['L0'].door(9.0, 1.1, 2.0, **o); A['R0'].window(3.4, 1.05, .8, .85, shut='r', **w); A['R0'].window(9.0, 1.05, .8, .85, shut='lr', **w); A['A'].window(2.1, 1.1, .7, .8, shut='lr', **w); A['Z'].window(2.1, 1.1, .7, .8, shut='c', **w); ground(-6.8, -6.4, 2.5, 6.2); A.build()
+        ruin((2.5, 5.9, 1.7), (.2, 5.9, .7), (-3.0, 5.9, .9), (-5.0, 5.9, .25)); ruin((2.5, 1.8, 1.1), (1.2, 1.8, .4)); ruin((-2.6, 1.8, .5), (-4.6, 1.8, .2)); ruin((-6.5, 5.0, .7), (-6.5, 2.4, .3)); [heap(*q) for q in ((-1.2, 3.9, 1.7, .6), (-4.4, 3.4, 1.4, .5), (1.2, 4.0, .9, .45), (-6.1, .4, .9, .35))]; beam((-.2, 2.6, .12), (2.4, 4.9, .5), .13, .13, 'bark'); weeds((-3, 5.1), (-2.7, 2.6), (.2, 3.1), (-5.6, 4.4), (-5.4, 1.4), (1.9, 2.7), (-6.0, -1.2))
+        ruin((-6.5, -1.6, .5), (-6.5, -3.6, 1.1)); cwall((-6.5, -3.6), (-6.5, -6.2), (-4.0, -6.2)); gate((-3.8, -6.2), (-1.8, -6.2)); cwall((-1.6, -6.2), (2.5, -6.2)); draw_well(-3.2, -2.6, .9, .2); hay(.6, -4.6, .9)
+def earth_rich(v):                      # the mill family. Four wings close the yard, with one gate, and the high part is the store for the flour
+    F = 2.8; o = dict(WOOD, step=None); w = WOOD; D, H, T = 4.2, 2.7, 1.85; X, Y = 6.9, 6.4; lv = dict(mat='leavesfield', edge='wood'); b = lambda W_, zs: [leafrow(q.P, -.1, q.w+.1, z, e=.12, h=.46, **lv) for q in W_.values() for z in zs]
+    g = D/2+.35; tall = dict(EARTH); tall.pop('mat'); slit = lambda s_, *xs: [s_.window(x, 1.5, .4, .55, side=True, **w) for x in xs]      # only small holes look outside
+    def block(x0, y0, x1, y1, h, zs=()): S = body(x0, y0, x1, y1, h, 'earth', **tall); b(S, zs); return S
+    def close(S, skip=''): [(S[k].build(), foot(S[k])) for k in S if k not in skip]
+    def gatehouse(x, h=5.4, wd=4.6, ry=1):
+        S = block(x-wd/2, -Y-g, x+wd/2, -Y+g, h, (F+.45, h-.55)); wide_door(S['F'], wd/2, 2.6, 2.85); S['B'].holes.append((wd/2-1.3, 0, 2.6, 2.85, 'dark')); bar(S['B'].P, wd/2-1.6, wd/2+1.6, 2.98, h=.28); S['F'].window(wd/2, F+1.05, .7, .7, shut='lr', **w); S['B'].window(wd/2, F+1.05, .7, .7, shut='l', **w); close(S)
+        if ry: gable((x, -Y, h), 2*g, wd, 1.9, PI/2, over=.5, eave=.5, th=.36, cell=1.5, lump=.1, hem=.08, **FIELD); [gable_wall((x+q*-wd/2, -Y-q*g, h), (q, 0, 0), wd, 1.9, 'earth') for q in (1, -1)]
+        else: hip(x, -Y, wd, 2*g, h, 2.0, .55, **FIELD)
+    def doors(W_, k, *xs): [W_[k].door(x, 1.1, 2.05, **o) for x in xs]
+    wn = lambda s_, z, *xs: [s_.window(x, z, .8, .9, shut='lr', **w) for x in xs]
+    if v == 0:                          # two floors at the back
+        gatehouse(0); S = block(-4.9, Y-g, 4.9, Y+g, 2*F+.2, (F-.35, 2*F-.35)); S['F'].door(4.9, 1.3, 2.15, **o); wn(S['F'], 1.05, 2.2, 7.6); wn(S['F'], F+.95, 1.6, 4.9, 8.2); wn(S['B'], F+.95, 2.4, 7.4); slit(S['B'], 4.9); wn(S['R'], F+.9, g); wn(S['L'], F+.9, g); close(S); rushes(-4.9, Y-g, 4.9, Y+g, 2*F+.2, 2.1, 0, mat='earth', over=.5, eave=.5, roof=FIELD)
+        for s_ in (-1, 1):
+            W_ = Wings([(s_*2.3, -Y), (s_*X, -Y), (s_*X, Y), (s_*4.9, Y)], D, H, T, butt=(1, 1)); q, u_ = ('L', 'R') if s_ > 0 else ('R', 'L'); doors(W_, q+'1', 2.4, 6.2); wn(W_[q+'1'], 1.05, 4.3); slit(W_[u_+'1'], 4, 8.4, 12.8); slit(W_[u_+'0'], 3.4); W_.build()
+        draw_well(0, -.6, 1.05); ground(-X+D/2, -Y+D/2, X-D/2, Y-D/2)
+    if v == 1:                          # a tower of four floors at a corner
+        h = 4*F; S = block(-X-g, Y-g, -X+g, Y+g, h, (2*F-.35, 3*F-.35, h-.55)); [wn(S[k], i*F+.95, g) for k in 'FR' for i in (2, 3)]; [wn(S[k], i*F+.95, g) for k in 'BL' for i in (1, 3)]; slit(S['B'], g); close(S); hip(-X, Y, 2*g, 2*g, h, 2.5, .6, **FIELD)
+        gatehouse(1.2, 5.2); A = Wings([(-X, Y-g), (-X, -Y), (1.2-2.3, -Y)], D, H, T, butt=(1, 1)); C = Wings([(1.2+2.3, -Y), (X, -Y), (X, Y), (-X+g, Y)], D, H, T, butt=(1, 1), roof=FIELD); doors(A, 'L0', 2.4, 6.0); wn(A['L0'], 1.05, 4.2); slit(A['R0'], 3, 7.4); slit(A['R1'], 3.6); doors(C, 'L1', 2.2, 6.4); wn(C['L1'], 1.05, 4.4); doors(C, 'L2', 2.6); wn(C['L2'], 1.05, 5.4); slit(C['R1'], 3.4, 9.0); slit(C['R2'], 3.4, 8.0); slit(C['R0'], 2.6); A.build(); C.build(); ground(-X+D/2, -Y+D/2, X-D/2, Y-D/2); draw_well(1.6, 1.0, 1.05, .5); hay(-3.2, -2.9, .9)
+    if v == 2:                          # one long side has two floors
+        gatehouse(-1.6, 5.2, ry=0); S = block(X-g, -Y-g, X+g, Y+g, 2*F+.1, (F-.35, 2*F-.45)); wn(S['L'], F+.95, 2.9, 6.6, 10.6); S['L'].door(5.0, 1.2, 2.1, **o); S['L'].door(9.4, 1.1, 2.05, **o); wn(S['L'], 1.05, 7.2); wn(S['R'], F+.95, 3.2, 7.6, 12.2); slit(S['R'], 5.4, 9.8); wn(S['F'], F+.95, g); wn(S['B'], F+.95, g); close(S); rushes(X-g, -Y-g, X+g, Y+g, 2*F+.1, 2.1, 1, mat='earth', over=.5, eave=.5, roof=FIELD); q = S['B']; hatch(q.P, q.M, g, 2*F+.5, .9, 1.0, 'wood'); hoist(q.P, g, 2*F+1.85, 1.4, 2.6)
+        A = Wings([(X-g, Y), (-X, Y), (-X, -Y), (-1.6-2.3, -Y)], D, H, T, butt=(1, 1)); C = Wings([(-1.6+2.3, -Y), (X-g, -Y)], D, H, T, butt=(1, 1)); doors(A, 'L1', 2.2, 6.6); wn(A['L1'], 1.05, 4.4); doors(A, 'L0', 4.4); wn(A['L0'], 1.05, 1.8, 7.0); slit(A['R0'], 3, 7.6); slit(A['R1'], 4, 9); slit(C['R0'], 2.0); A.build(); C.build(); ground(-X+D/2, -Y+D/2, X-g, Y-D/2); draw_well(-.4, .6, 1.05, .2)
+    if v == 3:                          # the store stands in the middle of the back, three floors high, and the gate has no house
+        h = 3*F; S = block(-2.6, Y-g-.3, 2.6, Y+g+.3, h, (F-.35, 2*F-.35, h-.55)); S['F'].door(2.6, 1.4, 2.2, **o); [wn(S[k], i*F+.95, 1.5, 3.7) for k in 'FB' for i in (1, 2)]; [wn(S[k], 2*F+.95, g+.3) for k in 'LR']; q = S['B']; slit(q, 2.6); close(S); rushes(-2.6, Y-g-.3, 2.6, Y+g+.3, h, 2.7, 1, mat='earth', over=.55, eave=.5, roof=FIELD); q = S['F']; hatch(q.P, q.M, 2.6, h+.5, 1.0, 1.15, 'wood'); hoist(q.P, 2.6, h+2.0, 1.5, 4.4)
+        for s_ in (-1, 1):
+            W_ = Wings([(s_*1.9+.9, -Y), (s_*X, -Y), (s_*X, Y), (s_*2.6, Y)], D, H, T, butt=(0, 1), roof=FIELD if s_ < 0 else RIVER); q, u_ = ('L', 'R') if s_ > 0 else ('R', 'L'); doors(W_, q+'1', 2.0, 6.4); wn(W_[q+'1'], 1.05, 4.2); wn(W_[q+'2'], 1.05, 1.2); slit(W_[u_+'1'], 4, 8.4, 12.8); slit(W_[u_+'0'], 2.6); slit(W_[u_+'2'], 2.6); W_.build()
+        gy = -Y-D/2+.35; gate((-.72, gy), (2.52, gy), 2.85, leaf=2.35); P = at((-1, gy, 0), (1, 0, 0))[0]; beam(P(0, 3.0), P(3.8, 3.0), .5, .3, 'woodlight'); leafrow(P, 0, 3.8, 2.5, e=.31, h=.4, **lv); ground(-X+D/2, -Y+D/2, X-D/2, Y-D/2); ground(-1, -Y-D/2, 2.8, -Y+D/2); draw_well(-2.0, -.8, 1.05, .3); goods(1.9, 2.6, 'ss')
 # ---------- the files
 LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'leaves', 'door', 'bark', 'leaf', 'rubble', *BASIC], [('square', dry_raw, (1,)), ('normal', dry_normal, ()), ('barn', dry_barn, (1, 3)), ('workshop', dry_workshop, (3,)), ('rich', dry_rich, (3,))]),
     'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))]),
-    'tranelle-coast': (['rim', 'rimcut', 'rimblock', 'olive', 'leaves', 'door', 'rope', 'sack', *BASIC], [('small', rim_small, (3,)), ('normal', rim_normal, (1,)), ('tide-store', rim_store, (1,)), ('carriers', rim_carriers, (2,)), ('rich', rim_rich, ())])}
+    'tranelle-coast': (['rim', 'rimcut', 'rimblock', 'olive', 'leaves', 'door', 'rope', 'sack', *BASIC], [('small', rim_small, (3,)), ('normal', rim_normal, (1,)), ('tide-store', rim_store, (1,)), ('carriers', rim_carriers, (2,)), ('rich', rim_rich, ())]),
+    'varagne-villages': (['earth', 'thatch', 'brown', 'leavesfield', 'rubble', 'bark', 'leaf', 'clay', 'rope', 'door', 'sack', *BASIC], [('young', earth_young, (2,)), ('normal', earth_normal, ()), ('two-children', earth_two, ()), ('dead-wing', earth_dead, ()), ('rich', earth_rich, (2,))])}
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:

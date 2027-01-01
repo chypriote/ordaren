@@ -19,7 +19,8 @@ R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
 const lands = {
   'tranelle-dry': ['Tranelle, on dry ground', { square: 'Square house of raw clay', normal: 'Normal house', barn: 'House with a barn', workshop: 'Workshop', rich: 'Rich house' }],
   'tranelle-water': ['Tranelle, on the water', { square: 'Square house', normal: 'Normal house', 'new-wing': 'House with a new wing', 'work-floor': 'House with a work floor', 'leading-family': 'House of a leading family' }],
-  'tranelle-coast': ['Tranelle, upper towns on the coast', { small: 'Small house', normal: 'Normal house', 'tide-store': 'House with a tide store', carriers: 'House with a floor for carriers', rich: 'Rich house' }] };
+  'tranelle-coast': ['Tranelle, upper towns on the coast', { small: 'Small house', normal: 'Normal house', 'tide-store': 'House with a tide store', carriers: 'House with a floor for carriers', rich: 'Rich house' }],
+  'varagne-villages': ['Varagne, villages', { young: 'Young house', normal: 'Normal house', 'two-children': 'House of two brothers or sisters', 'dead-wing': 'House with a dead wing', rich: 'Rich house' }] };
 const loader = new GLTFLoader(), files = {}, made = {}; let shown, land;
 window.show = async (place, name = Object.keys(lands[place][1])[0], turn = .45, up = .35) => {
   const key = `${place}/${name}`, all = (await (files[place] ??= loader.loadAsync(`${place}.glb`))).scene;
