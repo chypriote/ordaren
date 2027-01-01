@@ -17,7 +17,7 @@ They are the coast people who stayed in the Dry Sea. The coarse salt and the dry
 - **Clothes:** Hooded cloaks. The symbol of the clan is cut into one large scale on the back. It wears down over time and is hard to recognize on an old person, and most of all on a slave. They wear rings on the fingers, in the nose or at the edge of the earholes, carved with their name and clan. Slave hunters cut the hood off, so that everybody sees from far away who is not free.
 - **Land:** The few places with good soil around the extinct volcanoes, and small cities and villages in the Dry Sea. Some live at [Mirova](../nature/mirova.md). Most never leave the south.
 - **Food:** [Mamerai](../nature/plants/mamerai.md) (lava beans), [Marumizai](../nature/plants/marumizai.md) (salt globes) for food and water, and the [Benibine](../animals/the-dry-sea/benibine.md) (red shrimp), which comes with the meltwater for some weeks.
-- **Arms:** The hard metal of the crater rims does not reach them, because no trader knows where they live. They have their own metal in the deep south. It is lighter and softer, and it stops a blow just as well.
+- **Arms:** The hard metal of the crater rims does not reach them, because no trader knows where they live. They have their own metal in the deep south. It is lighter and softer, and it stops a blow just as well. But it wears out fast on rock, so they need hard metal to dig their wells.
 
 ## Life in a clan
 

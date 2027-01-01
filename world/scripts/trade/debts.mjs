@@ -248,7 +248,8 @@ export function debtYear(food, luck, tell) {
     }
     debt.grams = round(debt.grams - paid);
     if (debt.grams < 1) {
-      feel(food, debt.by, debt.to, -2);
+      // Coins that a company took make no friends.
+      if (!debt.collected) feel(food, debt.by, debt.to, -2);
       continue;
     }
     open.push(debt);

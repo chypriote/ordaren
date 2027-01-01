@@ -42,7 +42,7 @@ test('trade 9: a guild with a clever head grows more, and one with a closed road
   assert.ok(closed < clever(5));
 });
 
-test('trade 23: a head chooses how to compete by character', () => {
+test('trade 31: a head chooses how to compete by character', () => {
   const of = (ambition, cleverness, loyalty) => choices({ ambition, cleverness, loyalty });
   assert.ok(of(5, 9, 5)['a new road'] > of(5, 2, 5)['a new road']);
   assert.ok(of(5, 5, 9)['a marriage'] > of(5, 5, 2)['a marriage']);
@@ -70,7 +70,7 @@ test('trade 25: a ruler sets the tax by character, and a guild leaves a town tha
 
 test('trade 26: an ambitious head raises the prices, and a loyal one stops the exports', () => {
   const answer = (ambition, loyalty) => {
-    const food = day(), guild = food.trade.guilds[0], events = [];
+    const food = day((own) => { own.companies = []; }), guild = food.trade.guilds[0], events = [];
     head(food, { ambition, loyalty });
     const town = food.lands.find(({ name, city }) => city && name !== guild.city).name;
     answers(food, { by: town, to: guild.id }, (event) => events.push(event));
@@ -78,6 +78,16 @@ test('trade 26: an ambitious head raises the prices, and a loyal one stops the e
   };
   assert.equal(answer(9, 2), 'a guild raises prices');
   assert.equal(answer(2, 9), 'a guild stops exports');
+  // A rich guild with a company near takes the coins.
+  const food = day(), guild = food.trade.guilds[0], events = [];
+  head(food, { ambition: 10, loyalty: 1 });
+  guild.part = 0.3;
+  const town = food.lands.find(({ name, city }) => city && name !== guild.city);
+  food.companies = [{ name: 'x', camp: guild.city, many: 1, fame: 5, honour: 4, coins: 0 }];
+  const debt = { by: town.name, to: guild.id, grams: 100 };
+  answers(food, debt, (event) => events.push(event));
+  assert.equal(events[0].what, 'a guild sends a company');
+  assert.ok(debt.grams < 100 && food.companies[0].coins > 0);
 });
 
 test('trade 27: a larger town has more hired hands', () => {
@@ -87,6 +97,7 @@ test('trade 27: a larger town has more hired hands', () => {
 
 test('trade 28: an ambitious head with the debts of the ruler takes over an unhappy town', () => {
   const takes = (obeys, owes) => count(runs((food) => {
+    food.companies = [];
     for (const guild of food.trade.guilds) {
       head(food, { ambition: 10 }, guild);
       landIn(food, guild.city).obeys = obeys;
@@ -106,7 +117,7 @@ test('trade 29: a guild with no coins falls, and a poor ruler takes the coins of
 });
 
 test('trade 30: only a rich guild in a large town refuses a toll', () => {
-  const refuses = (part, people) => count(runs((food) => { for (const guild of food.trade.guilds) { guild.part = part; head(food, { ambition: 10 }, guild); landIn(food, guild.city).people = people; } }), 'a guild refuses a toll');
+  const refuses = (part, people) => count(runs((food) => { food.companies = []; for (const guild of food.trade.guilds) { guild.part = part; head(food, { ambition: 10 }, guild); landIn(food, guild.city).people = people; } }), 'a guild refuses a toll');
   assert.ok(refuses(0.3, 20000) > refuses(0.3, 500));
   assert.equal(refuses(0.05, 20000), 0);
 });

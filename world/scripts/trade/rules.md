@@ -21,14 +21,14 @@ A guild is the trade of one family. It sells one good. Any family can have one, 
 
 - **trade 8. A guild begins where many carts pass or leave,** and the more guilds a city has, the more seldom. It sells the good that leaves the city most. The guilds of the first day are in [`guilds.csv`](../../../base/first-day/guilds.csv). A large guild gets a new family name, and the family keeps it after every fall.
 - **trade 9. A guild that sells grows, and one whose road is closed gets smaller.** A clever head gets more. The more guilds of one city, the less each one gets. When the head dies or flees, a child goes on.
-- **trade 23. Two guilds of one good compete when they are near.** The head chooses by character. A clever head finds a new road. A loyal head marries a child into the other guild, and the two become one. An ambitious head sells cheaper. An ambitious head who is not loyal can pay bandits, and a very ambitious one with no loyalty can pay a killer.
 - **trade 24. A rich guild lends, buys votes in Neresol, pays for a large building, or marries into the noble family.** A paid killer can say no. When the truth comes out, the two cities quarrel, and the town judges the head who paid. A rich head often goes free, and the people love their ruler less.
 - **trade 25. A guild pays a tax each year.** The ruler cannot take more from its coins as a part of the chest. An ambitious ruler takes more. A ruler who heads a guild takes less from it and more from its rivals. A guild can leave a town that asks too much.
-- **trade 26. When a ruler does not pay back, the head answers by character.** An ambitious head raises the prices. A loyal head stops the exports to this town.
+- **trade 26. When a ruler does not pay back, the head answers by character.** An ambitious head raises the prices. A loyal head stops the exports to this town. A rich guild with a very ambitious head hires a company, which takes the coins.
 - **trade 27. Each town has hired hands who guard caravans,** more in a larger town. Bandits take less from the caravans of a large town.
-- **trade 28. An ambitious head can take over the town** with the debts of the ruler, when the people are very unhappy. The guild stays.
+- **trade 28. An ambitious head can take over the town** with the debts of the ruler or with a company that it pays, when the people are very unhappy. The guild stays.
 - **trade 29. A guild falls** when its road closes, when a rival ruins it, when a ruler does not pay back, or when a poor ruler takes its coins. Then the other guilds leave this town. The family lives on, poorer.
-- **trade 30. A rich guild in a large town can refuse a toll** with its many hired hands. The order then quarrels with the town.
+- **trade 30. A rich guild in a large town can refuse a toll** with its many hired hands, or with a company that it pays. The order then quarrels with the town.
+- **trade 31. Two guilds of one good compete when they are near.** The head chooses by character. A clever head finds a new road. A loyal head marries a child into the other guild, and the two become one. An ambitious head sells cheaper. An ambitious head who is not loyal can pay bandits, and a very ambitious one with no loyalty can pay a killer.
 
 ## Goods and coins
 
@@ -48,3 +48,4 @@ A guild is the trade of one family. It sells one good. Any family can have one, 
 - **trade 20. A debt that is not paid goes up in steps.** A town pays a part in coins each year when it is not hungry and not poor. A debt that is paid makes the two friends. Without payment, first the lender takes a part of what the town sells, then asks to protect the town, and then wants war. A friend waits longer for each step, and an ambitious lender less. Nobody protects an order, and an order protects nobody.
 - **trade 21. A new ruler can refuse the debt,** more often an ambitious one with little loyalty. The lender then wants war at once, and the two become unfriendly. A debt ends only when it is paid, or when the lender takes the town.
 - **trade 22. A hungry town without coins can attack a near town with a full store.** An ambitious or brave ruler does it sooner, and so does one who hates that town. A loyal ruler, or one with rich friends, borrows. When nobody lends, more rulers attack. The winner takes grain.
+- **trade 23. A held town sends metal to its holder first.** The towns of the holder that want metal get it without pay. The others buy what stays.

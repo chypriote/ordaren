@@ -21,3 +21,10 @@ test('pattern and mark layers', () => {
   assert.match(patternSvg({ kind: 'band', color: 'black' }), /<rect/);
   assert.throws(() => patternSvg({ kind: 'fur', color: 'black' }));
 });
+
+test('a banner has its own shape, and the patterns of the banners exist', () => {
+  const svg = armsSvg({ name: 'x', shape: 'banner', field: 'brown', pattern: { kind: 'zigzag', color: 'sand' } });
+  assert.match(svg, /M110 10/);
+  assert.doesNotMatch(svg, /M12 10/);
+  for (const kind of ['waves', 'rays']) assert.match(patternSvg({ kind, color: 'sand' }), /<path/);
+});

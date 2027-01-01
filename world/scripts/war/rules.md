@@ -97,4 +97,5 @@ On the first day, there are none. The only bond is the [protection of some towns
 - **war 38. A war can kill the water.** When two cities of Varagne fight and hate each other much, a dam of the mills can break. A part of the fields of the attacked city has no water again. It happens once in a city.
 - **war 39. An old ruler settles a feud.** An old and ambitious ruler with a great quarrel wants to end it before death, and takes land from the rival. Each ruler does it once.
 - **war 40. Too many good years start a war.** After many years without war and hunger, with full stores, the young people have no land. An ambitious ruler leads them to a near neighbor, after a feast.
+- **war 52. Metal is a cause for war.** A ruler wants a town that sells metal, more when it sells more and when the own town lacks metal. An ambitious ruler also wants the money from it. Such a ruler can attack without a quarrel, but seldom a friend. A far or strong town stays hard to take. This is true for lords, cities and realms, but not for orders.
 

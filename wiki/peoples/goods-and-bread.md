@@ -54,6 +54,8 @@ Ore is not under each hill. A mining village stands on steep ground where the ro
 
 Only the rims of the two old craters have hard metal. The other lands have softer metals. A tool of soft metal bends and wears out sooner, but it costs less and has a shorter way to go. So few people in Medrenne have hard metal.
 
+Metal is a cause for war. A ruler whose own town lacks metal wants a town that sells it, and an ambitious ruler also wants the money. The town that a ruler holds sends metal to its holder first, without pay.
+
 | Metal | Where it lies | Who digs it |
 | --- | --- | --- |
 | Hard metal | The rims of [the Mere](../nature/the-mere.md), and one rim of [Mirova](../nature/mirova.md) | [Ferrun](../places/tranelle/mere-west/ferrun.md), [Rialta](../places/tranelle/mere-west/rialta.md), Caldrun, [Narmay](../places/tranelle/mere-south-east/narmay.md), [Bonripos](../places/tranelle/mere-west/bonripos.md), Zordofo, Bracese, Fiper, Bonce, Coteofi, Fobon, Riccacen and Tortabar. At Mirova: Calamut |

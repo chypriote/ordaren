@@ -11,7 +11,10 @@ You need Node.js, nothing else.
 ```
 node arms/arms.mjs arms/specs/orders.json --out /tmp/arms
 node arms/arms.mjs arms/specs/examples.json --out /tmp/arms
+node arms/arms.mjs arms/specs/companies.json --out /tmp/arms
 ```
+
+A company has a banner and no shield: `"shape": "banner"` in its spec. A banner gets a thicker paint than a shield; `--no-grain` removes it. `arms/specs/companies.json` holds the companies that are not of Mirova.
 
 Each coat comes out as `<name>-arms.svg`. `--format png`, `webp` or
 `jpg` gives a picture instead, at `--size 350x440` by default, the
@@ -64,6 +67,8 @@ the width.
 | `checks` | `color`, `cols`, `rows` |
 | `cross` | `color`, `width` |
 | `upright_band` | `color`, `width`, `cx` |
+| `zigzag`, `waves` | `color`, `count` (stripes across) |
+| `rays` | `color`, `count`, `cy` |
 
 Two coats side by side, as after a wedding, use `halves` instead of
 `field`: `left` and `right` are each a coat of their own, clipped to

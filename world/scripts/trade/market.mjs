@@ -164,6 +164,26 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
     }
     if (wish > 1e-9 && !shut) buys.push({ land, i, at: where[i], wants: wish });
   });
+  // A held town sends metal to the towns of its holder first, and they pay nothing.
+  // Rule: trade 23.
+  const gifts = [];
+  if (METALS.has(first)) for (const seller of sends) {
+    const { holder } = seller.land;
+    if (!holder) continue;
+    lands.forEach((land, i) => {
+      if (land.name !== holder && land.holder !== holder) return;
+      // Also a town without coins gets what it needs.
+      const got = gifts.reduce((all, [to, { lasts }, loads]) => (to === land ? all + loads * lasts : all), 0);
+      const needs = land.wares[first].needs - sum(kinds, ({ name, lasts = 1 }) => land.wares[name]?.own * lasts || 0) - got;
+      const loads = Math.min(seller.has, Math.max(0, needs) / seller.lasts);
+      if (!(loads > 0)) return;
+      seller.has -= loads;
+      const buyer = buys.find((one) => one.land === land);
+      if (buyer) buyer.wants = Math.max(0, buyer.wants - loads * seller.lasts);
+      put(seller.i, i, loads, 0, seller.name);
+      gifts.push([land, seller, loads]);
+    });
+  }
   const likes = new Float64Array(sends.length), orders = [];
   for (const buyer of buys) {
     let all = 0, pays = 0;
@@ -181,16 +201,18 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
   }
   for (const [{ i, at: to }, list] of orders) {
     sends.forEach((seller, j) => {
-      const loads = list[j] *= Math.min(1, seller.has / seller.asked);
+      const loads = list[j] *= Math.min(1, seller.has / seller.asked || 0);
       put(seller.i, i, loads, loads * (seller.ask + KM_COSTS * km[to * many + seller.at]) * (1 + adds[seller.at * many + to]), seller.name);
     });
   }
   // Many buyers make a good dearer, and a poor maker asks for less.
   for (const { land, name, usual, ask, has, asked } of sends) {
+    if (!(has > 1e-9)) continue;
     const goal = usual * Math.sqrt(MORE_THAN_ENOUGH * asked / has) * Math.sqrt(Math.sqrt(Math.max(0.01, richer(land))));
     land.asks = { ...land.asks, [name]: round(ask + FOLLOWS * (goal - ask)) };
   }
   return (paid) => {
+    for (const [buyer, seller, loads] of gifts) { buyer.wares[seller.name].buys += loads; seller.land.wares[seller.name].sells += loads; }
     for (const [{ land, i }, list] of orders) sends.forEach((seller, j) => { const loads = list[j] * paid[i]; land.wares[seller.name].buys += loads; seller.land.wares[seller.name].sells += loads; });
   };
 }
@@ -366,4 +388,4 @@ export function onTheRoads(food) {
 }
 
 // All coins that somebody has: the towns, the orders and the bandits.
-export const allCoins = ({ lands, orders, market }) => sum(lands, (land) => (land.hadCoins ?? 0) + (land.coins ?? 0)) + coinsOfOrders(orders) + sum(Object.values(market.robbers), (coins) => coins);
+export const allCoins = ({ lands, orders, market, companies = [] }) => sum(companies, ({ coins }) => coins) + sum(lands, (land) => (land.hadCoins ?? 0) + (land.coins ?? 0)) + coinsOfOrders(orders) + sum(Object.values(market.robbers), (coins) => coins);

@@ -115,6 +115,7 @@ Each script decides one thing.
 | `war/duelist.mjs` | Who fights the duel: the lord, a paid knight of an order or a knight of the court. Then the reward and the rest of the life of the winner |
 | `war/siege.mjs` | If hunger, a traitor or the next harvest ends a siege |
 | `war/prisoners.mjs` | What happens with the people whom the winner catches: a ransom, the way home, or the mines |
+| `war/metal.mjs` | Which ruler goes to war for the metal of a town, also without a quarrel |
 | `war/others.mjs` | What the other towns do while two of them fight: who helps a side, and who takes a town whose fighters are away |
 | `war/pacts.mjs` | Which towns swear to defend each other or to fight together, who comes on that day, and who breaks the word |
 | `war/war.mjs` | One war from the start to the end, with the scripts above |

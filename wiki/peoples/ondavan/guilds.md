@@ -13,12 +13,12 @@ A guild is the trade of one family. It sells one good, and its coins are a part 
 
 - **Where they stand.** A guild begins where many carts pass or leave. A large one gets a new [family name](../../names/names-of-people.md#who-has-a-family-name), and the family keeps it after every fall.
 - **Rivals.** Two guilds of one good that are near compete. The head finds a new road, sells cheaper, marries a child into the other guild, pays bandits or, very seldom, pays a killer.
-- **A rich guild** lends, buys votes, pays for a large building or marries into the noble family. With many hired hands, it can refuse a toll to an order.
-- **Rulers.** Each guild pays a tax, which an ambitious ruler makes higher. A guild can leave a town that asks too much. When a ruler does not pay back a loan, the guild raises its prices or stops its exports. An ambitious head can take over an unhappy town.
+- **A rich guild** lends, buys votes, pays for a large building or marries into the noble family. With many hired hands or a company, it can refuse a toll to an order.
+- **Rulers.** Each guild pays a tax, which an ambitious ruler makes higher. A guild can leave a town that asks too much. When a ruler does not pay back a loan, the guild raises its prices, stops its exports or hires a [company](companies.md) that takes the coins. An ambitious head can take over an unhappy town, with the debts of its ruler or with a company.
 - **Hired hands.** Each town has men and women who guard caravans for pay, more in a larger town.
 - **The fall.** A closed road, a rival, an unpaid debt or a poor ruler ends a guild. The family lives on, poorer.
 
-[Rules trade 8, trade 9 and trade 23 to trade 30](../../../world/scripts/trade/rules.md#guilds) say how.
+[Rules trade 8, trade 9 and trade 24 to trade 31](../../../world/scripts/trade/rules.md#guilds) say how.
 
 ## The signs
 

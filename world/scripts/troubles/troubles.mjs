@@ -1,5 +1,5 @@
 // The dangers in one place that stay until somebody ends them, and the bands that go against them.
-import { rules } from '../shared/lists.mjs';
+import { rules, landIn } from '../shared/lists.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { seatOfOrder } from '../orders/splits.mjs';
@@ -109,10 +109,18 @@ function fights(food, trouble, band, luck, tell) {
   else if (at < 0 && band.people >= 2 && won) bands.push(band);
   tell({ what: won ? 'a band ends a trouble' : 'a band fails', land: trouble.place, kind: trouble.kind, from: band.from, people: band.people, fallen, ...(hero && { who: hero.id, name: fullName(hero), fell }) });
   if (won && hero && !fell && (trouble.kind === 'usurper' || band.wins > 1)) takesSeat(food, trouble, hero, luck.at('seat'), tell);
-  if (won && band.wins > 1 && band.people >= 2) tell({ what: 'a band settles', land: trouble.place, from: band.from, as: luck.happens(0.5) ? 'a company' : 'a noble family' });
+  if (won && band.wins > 1 && band.people >= 2) {
+    const as = luck.happens(0.5) ? 'a company' : 'a noble family';
+    tell({ what: 'a band settles', land: trouble.place, from: band.from, as });
+    // Others from the roads join the band.
+    const region = landIn(food.lands, trouble.place)?.region, many = band.people + Math.round(Math.min(JOIN, food.bandits[region] ?? 0));
+    // The company starts with the other ones, when their year comes.
+    if (as === 'a company') food.starting = [...(food.starting ?? []), { camp: trouble.place, region, many, own: band.people, why: 'a band', honour: 7 }];
+  }
   return won;
 }
 
+const JOIN = 30;
 // One year of all troubles. "events" are the events of this year, the causes of new ones.
 // Rules: troubles 3, troubles 4.
 export function troublesYear(food, events, luck, tell) {

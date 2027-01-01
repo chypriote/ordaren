@@ -52,9 +52,10 @@ const away = (event) => ({
 const REVENGE = 0.015, GREED = 0.11;
 // A ruler who goes away to take more towns thinks of the own walls first.
 const GUARDED = 0.4;
-const wish = (food, { name, ruler }, land) => {
+const wish = (food, taker, land) => {
+  const { name, ruler } = taker;
   const town = land.name, hate = quarrel(food, name, town);
-  return REVENGE * ruler.ambition * hate * more(hate, HATES) + GREED * more(ruler.ambition, 9, 6) * less(friendship(food, name, town), LIKES) * attracts(land, ruler);
+  return REVENGE * ruler.ambition * hate * more(hate, HATES) + GREED * more(ruler.ambition, 9, 6) * less(friendship(food, name, town), LIKES) * attracts(land, ruler, taker);
 };
 // Rules: war 26, war 41.
 export function takesEmpty(food, lands, event, luck) {

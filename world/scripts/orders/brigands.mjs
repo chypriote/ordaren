@@ -1,6 +1,7 @@
 // Decides what happens in a stronghold that no order holds anymore. Brigands move in, rob the villages around it for years,
 // and a chief with enough fighters tries to take a whole town. Or an order drives them out.
 import { army } from '../war/army.mjs';
+import { newName } from '../companies/companies.mjs';
 import { battle, compare } from '../war/battle.mjs';
 import { fights, side } from './knights.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -145,9 +146,9 @@ export function brigands(food, luck, tell) {
   const held = Object.values(orders.all).flatMap(({ posts }) => posts);
   const empty = [...new Set([...orders.dead.map(({ place }) => place), ...food.beasts.ruins])].filter((place) => !held.includes(place) && !orders.nests.some((nest) => nest.place === place) && orders.watch?.place !== place && food.beasts.walks?.place !== place && !(orders.burned[place] > year));
   for (const place of empty) if (luck.happens(MOVE_IN)) {
-    const nest = { place, name: `the brigands of ${place}`, since: year, raids: 0, many: Math.round(luck.near(80, 160)), who: newChief(food, luck, place) };
+    const nest = { place, name: newName(food, place, luck.at('name', place)), since: year, raids: 0, many: Math.round(luck.near(80, 160)), who: newChief(food, luck, place) };
     orders.nests.push(nest);
-    tell({ what: 'brigands move in', land: place, who: nest.who, many: nest.many, judged: folk.all[nest.who].from });
+    tell({ what: 'brigands move in', company: nest.name, land: place, who: nest.who, many: nest.many, judged: folk.all[nest.who].from });
   }
   const hunger = ['Tranelle', 'Varagne', 'the crevices'].reduce((all, region) => all + food.bandits[region] / food.firstBandits[region], 0) / 3;
   orders.nests = orders.nests.filter((nest) => {

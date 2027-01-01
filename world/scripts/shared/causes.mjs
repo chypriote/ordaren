@@ -68,6 +68,8 @@ const CAUSES = {
     if (one.back) return last('a town leaves its protector', one.land, 0);
     if (one.way) return last('a town refuses', one.land, 0);
     if (one.hungry) return last('hunger', one.land, 0);
+    // A war for metal can start without any quarrel. Then the ruler alone decided, and no earlier event leads to it.
+    if (one.metal) return first(against(one.who, one.land), seat(one.who, 5), 'chance');
     const revenge = last('a ruler wants revenge', one.who, 5);
     return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : first(seat(one.land, 5), against(one.who, one.land), last(WARS, one.land));
   },
@@ -108,6 +110,8 @@ const CAUSES = {
   'the watch grows': (one, { last }) => last('the watch begins again', '', Infinity),
   'false knights': (one, { last }) => (one.end === 'rob' ? last(['an order dies', 'an order without a home'], one.land) : undefined),
   'the council takes the seat': (one, { last }) => last('two orders fight', one.land, 0),
+  'a company starts': (one, { last }) => last(['a company leaves', 'soldiers leave', 'a band settles'], one.land, 1),
+  'a company takes a town': (one, { last }) => last('a town hires a company', one.land, Infinity),
   'brigands move in': (one, { last }) => last(['an order dies', 'an order is taken in', 'an order without a home'], one.land),
   'brigands rob villages': (one, { last }) => last('brigands move in', one.place, Infinity),
   'brigands attack a town': (one, { last }) => last('brigands move in', one.place, Infinity),

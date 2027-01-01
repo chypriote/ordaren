@@ -12,6 +12,7 @@
 - [Tranelle: the towns on the water](../peoples/ondavan/tranelle-the-towns-on-the-water.md)
 - [Tranelle: the coast](../peoples/ondavan/tranelle-the-coast.md)
 - [Tranelle: the duchies and counties](../peoples/ondavan/tranelle-the-duchies-and-counties.md)
+- [Companies](../peoples/ondavan/companies.md)
 - [Tranelle: the companies of Mirova](../peoples/ondavan/tranelle-the-companies-of-mirova.md)
 - [Neresol: the villages](../peoples/ondavan/neresol-the-villages.md)
 - [Neresol: the cities](../peoples/ondavan/neresol-the-cities.md)

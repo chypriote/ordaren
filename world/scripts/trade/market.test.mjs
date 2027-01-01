@@ -132,3 +132,11 @@ test('trade 15: each town knows what it sells and lacks, and the roads know thei
 test('trade 15: the cards of the globe show the trade of today', () => {
   assert.equal(readFileSync(FILE, 'utf8'), asText(cards()), 'Run node world/scripts/trade/cards.mjs again');
 });
+
+test('trade 23: the towns of the one who holds a mine town get its metal, also without coins', () => {
+  const run = (holder) => trade((food, land) => {
+    land('Solvano').coins = -land('Solvano').hadCoins;
+    Object.assign(land('Ferrun'), { holder });
+  }).land('Solvano').wares.metal.buys;
+  assert.ok(run('Solvano') > run(null), `${run('Solvano')} and ${run(null)}`);
+});
