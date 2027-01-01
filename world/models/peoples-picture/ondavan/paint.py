@@ -135,6 +135,7 @@ for x in bpy.data.images:
     x.filepath_raw = '//' + x.name
     for f in x.packed_files: f.filepath = '//' + x.name
 sc.render.filepath = '//'
+bpy.ops.wm.save_as_mainfile(filepath=OUT + '/tranelle-dry.blend', compress=True, relative_remap=False)
 # Blender also keeps the last folder of its file window: take every such path out of the saved file
 blend = OUT + '/tranelle-dry.blend'
 with open(blend, 'rb') as f: data = zstandard.ZstdDecompressor().stream_reader(f, read_across_frames=True).read()
