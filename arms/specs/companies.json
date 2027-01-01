@@ -1,0 +1,16 @@
+[
+  {"name": "ganer", "shape": "banner", "field": "sand", "symbol": {"file": "../symbols/mountain.svg", "color": "red"}},
+  {"name": "calung", "shape": "banner", "field": "wine red", "pattern": {"kind": "stripes", "color": "orange", "count": 3}},
+  {"name": "lanot", "shape": "banner", "field": "white", "pattern": {"kind": "slanted", "color": "purple"}, "symbol": {"file": "../symbols/lance.svg", "color": "black"}},
+  {"name": "terars", "shape": "banner", "field": "orange", "symbol": {"file": "../symbols/branch.svg", "color": "black"}},
+  {"name": "manles", "shape": "banner", "field": "brown", "pattern": {"kind": "zigzag", "color": "sand", "count": 3}},
+  {"name": "porcius", "shape": "banner", "field": "brown", "symbol": {"file": "../symbols/drop.svg", "color": "sky blue"}},
+  {"name": "pontrot", "shape": "banner", "field": "green", "symbol": {"file": "../symbols/ear-of-grain.svg", "color": "sand"}},
+  {"name": "vesoud", "shape": "banner", "field": "silver grey", "symbol": {"file": "../symbols/cave.svg", "color": "red"}},
+  {"name": "balago", "shape": "banner", "field": "dark blue", "pattern": {"kind": "rays", "color": "white"}},
+  {"name": "gupel", "shape": "banner", "field": "brown", "pattern": {"kind": "quarters", "color": "lilac"}, "symbol": {"file": "../symbols/two-crossed-axes.svg", "color": "sand"}},
+  {"name": "lambian", "shape": "banner", "field": "sand", "symbol": {"file": "../symbols/wall.svg", "color": "black"}},
+  {"name": "zalgor", "shape": "banner", "field": "white", "pattern": {"kind": "halves", "vertical": true, "color": "sky blue"}, "symbol": {"file": "../symbols/star-with-four-rays.svg", "color": "black"}},
+  {"name": "bondego", "shape": "banner", "field": "orange", "symbol": {"file": "../symbols/pedrasso-foot.svg", "color": "black"}},
+  {"name": "zegofi", "shape": "banner", "field": "green", "pattern": {"kind": "waves", "color": "sand", "count": 3}, "symbol": {"file": "../symbols/steel-fist.svg", "color": "black"}}
+]
