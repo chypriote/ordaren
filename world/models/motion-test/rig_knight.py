@@ -42,9 +42,9 @@ for name, a, b, parent in BONES:
 bpy.ops.object.mode_set(mode='OBJECT')
 
 # ---------- weights
-def torso(p):  # the trunk bends smoothly over the belly
-    if p.z < 1.05: k = clamp((p.z - .99) / .1); return {'pelvis': 1 - k, 'belly': k}
-    if p.z < 1.3: k = clamp((p.z - 1.13) / .1); return {'belly': 1 - k, 'chest': k}
+def torso(p):  # the trunk bends smoothly from the belt to the ribs
+    if p.z < 1.1: k = clamp((p.z - .96) / .14); return {'pelvis': 1 - k, 'belly': k}
+    if p.z < 1.3: k = clamp((p.z - 1.1) / .18); return {'belly': 1 - k, 'chest': k}
     if p.z > 1.46: k = clamp((p.z - 1.46) / .08); return {'chest': 1 - k, 'head': k}
     return {'chest': 1}
 def part_of(o): return o.name.split('.')[0]  # the name without the side and the number
@@ -110,7 +110,7 @@ sword = (set(bpy.data.objects) - before).pop(); sword.name = 'Sword'; GRIP = .23
 
 # ---------- poses: where the hips, the feet and the hands are (x to the side, y up, z to the front)
 REST = {n: arm.bones[n].matrix_local.copy() for n, *_ in BONES}
-def turn(yaw, lean=0): return (Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(lean), 4, 'X')).to_quaternion()
+def turn(yaw, lean=0, roll=0): return (Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(lean), 4, 'X') @ Matrix.Rotation(math.radians(roll), 4, 'Y')).to_quaternion()
 def along(d, front):  # a bone that goes along d, with its front to "front"
     y = -d.normalized(); z = (front - y * front.dot(y)).normalized(); return Matrix((y.cross(z), y, z)).transposed().to_quaternion()
 def two_bones(a, target, l1, l2, pole):
@@ -180,26 +180,29 @@ def arm_of(k):  # the arm that must stay clear of the plates, and the points of 
     t = [along_bone(v.co, 'sho' + k, 'elb' + k) for v in o.data.vertices]
     others = [evaluated(q) for q in meshes if q.name.startswith(('Elbow', 'Gauntlet 1', 'Gauntlet 2')) and side(q) == k]
     return joined([(points, [f for f in polys if min(t[i] for i in f) > .06])] + others), [points[i] for i, v in enumerate(t) if .06 < v < .17]
-def clear(k, x, chest):
+def setting(k, x, chest, sho, roll, pitch, up, out):  # the turn and the place of a shoulder plate
+    return sho + chest @ Vector((x * out, 0, up)), chest @ Quaternion((1, 0, 0), math.radians(pitch)) @ Quaternion((0, 1, 0), math.radians(-x * roll))
+def clear(k, x, chest, fixed=None):  # fixed: one setting for a whole movement, so that the plate does not jump
     sho = rig.pose.bones['uarm' + k].head.copy(); elb = rig.pose.bones['farm' + k].head.copy()
     swing = (J['elb' + k] - J['sho' + k]).rotation_difference(chest.inverted() @ (elb - sho))
     arm, under = arm_of(k)
     head = joined([evaluated(o) for o in meshes if o.name.startswith(('Helmet', 'Visor', 'Bevor'))])
     mine = plates(k); best = None
     top = chest @ swing @ Vector((x, 0, .4)).normalized()  # the outer side of the upper arm
+    if fixed:
+        at, q = setting(k, x, chest, sho, *fixed); place('shoulder' + k, at, q); return
     for roll, pitch, up, out in itertools.product(range(0, 71, 10), range(-40, 41, 20), (0, .02, .04, .06, .09), (0, .03, .06)):
-                q = chest @ Quaternion((1, 0, 0), math.radians(pitch)) @ Quaternion((0, 1, 0), math.radians(-x * roll))
-                at = sho + chest @ Vector((x * out, 0, up))
+                at, q = setting(k, x, chest, sho, roll, pitch, up, out)
                 M = Matrix.Translation(at) @ q.to_matrix().to_4x4() @ Matrix.Translation(-J['sho' + k])
                 t = joined([([M @ v for v in pts], fs) for pts, fs in mine])
                 crossed = len(t.overlap(arm)) + len(t.overlap(head)) + sum(t.ray_cast(v, -top, .25)[0] is not None for v in under)
                 bare = sum(t.ray_cast(v, top, .25)[0] is None for v in under)
                 score = (crossed, .02 * bare + (roll + abs(pitch)) / 200 + (up + out) * 5, bare)  # as near to its place as it can be
-                if best is None or score < best[0]: best = (score, at, q, roll, pitch, up + out)
+                if best is None or score < best[0]: best = (score, at, q, roll, pitch, up, out)
     place('shoulder' + k, best[1], best[2])
-    return best[0][0], best[3], best[4], round(best[5], 3)
+    return best[0][0], best[3:]
 
-def pose(s, shape=None):  # shape: the front cloth at this moment; without it, the cloth comes to rest
+def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; without it, the cloth comes to rest
     D, at = {}, {}
     def put(bone, head, q):  # q: how the bone turns from where it stands
         D[bone] = q; at[bone] = head
@@ -207,8 +210,10 @@ def pose(s, shape=None):  # shape: the front cloth at this moment; without it, t
         a = next(h for n, h, t, p in BONES if n == parent); return D[parent] @ (J[point] - J[a]) + at[parent]
     hips = J['pelvis'] + Vector((s['hips'][0], -s['hips'][2], s['hips'][1]))
     yaw, tw, ln = s['yaw'], s['tw'], s['ln']
-    put('pelvis', hips, turn(yaw + tw * .15, ln * .35)); put('belly', on('pelvis', 'belly'), turn(yaw + tw * .5, ln * .7)); put('chest', on('belly', 'chest'), turn(yaw + tw, ln))
-    put('neck', on('chest', 'neck'), turn(yaw + tw * .6, ln * .5)); put('head', on('neck', 'head'), turn(yaw + tw * .25, ln * .25))
+    # the hips turn and tilt on their own; the chest turns and tilts against them, and the head stays level
+    hy, roll, croll, look = s.get('hy', tw * .15), s.get('roll', 0), s.get('croll', 0), s.get('look', 0)
+    put('pelvis', hips, turn(yaw + hy, ln * .35, roll)); put('belly', on('pelvis', 'belly'), turn(yaw + (hy + tw) * .5, ln * .7, (roll + croll) * .5)); put('chest', on('belly', 'chest'), turn(yaw + tw, ln, croll))
+    put('neck', on('chest', 'neck'), turn(yaw + tw * .4 + look * .5, ln * .5, croll * .4)); put('head', on('neck', 'head'), turn(yaw + tw * .1 + look, ln * .2, 0))
     swing = []
     for k, x in SIDES:
         fx, fz, ft, lift, pitch = s[k]
@@ -245,8 +250,8 @@ def pose(s, shape=None):  # shape: the front cloth at this moment; without it, t
         put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
     for name, *_ in BONES:
         if name not in CHAIN: place(name, at[name], D[name])
-    crossed = {k: clear(k, x, D['chest']) for k, x in SIDES}
-    q = turn(yaw + tw * .15); top, way = legs(q)
+    crossed = {k: clear(k, x, D['chest'], fixed and fixed[k]) for k, x in SIDES}
+    q = turn(yaw + hy); top, way = legs(q)
     drape(q, top, shape or hang([way] * 20, 6, .12)[-1])
     s['way'] = way
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()

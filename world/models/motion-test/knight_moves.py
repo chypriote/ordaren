@@ -14,12 +14,15 @@ def foot(x, p):  # one leg over a step: 60 % on the ground going back, 40 % in t
         u = (p - .6) / .4; z, up, pitch = ease(-.2, .2, u), .09 * math.sin(math.pi * u), ease(20, -8, u)
     return (x, z, 0, up + max(0, math.sin(math.radians(pitch))) * .16, pitch)
 def walk(t):  # t: 0 to 1, two steps
-    c, b = math.cos(2 * math.pi * t), math.cos(4 * math.pi * t)
-    return dict(base, hips=(0, -.048 - .014 * b, 0), tw=-7 * c, ln=4, R=foot(0, t % 1), L=foot(0, (t + .5) % 1),
-                grip=(-.43, .8 - .008 * b, .045 - .05 * c), free=(.42, .85 - .008 * b, .06 + .12 * c))
+    c, b, w = math.cos(2 * math.pi * t), math.cos(4 * math.pi * t), math.sin(2 * math.pi * t)
+    lag = math.cos(2 * math.pi * (t - .06))  # the arms come a little after the hips
+    return dict(base, hips=(-.032 * w, -.052 - .02 * b, .008 * b), hy=8 * c, roll=5 * w, tw=-11 * lag, croll=-4 * w, ln=5.5 + 2.5 * math.cos(4 * math.pi * (t - .1)),
+                R=foot(0, t % 1), L=foot(0, (t + .5) % 1), grip=(-.44, .8 - .014 * b, .04 - .09 * lag), free=(.43 + .01 * w, .86 + .035 * lag - .012 * b, .05 + .19 * lag))
 def stand(t):  # t: 0 to 1, one breath
-    a = math.sin(2 * math.pi * t)
-    return dict(base, hips=(0, -.012 + .005 * a, 0), ln=1 - .9 * a, grip=(-.43, .79 + .006 * a, .08), free=(.42, .85 + .006 * a, .05))
+    a, b = math.sin(2 * math.pi * t), math.sin(2 * math.pi * t - 1.2)
+    # the weight rests on the right leg, the left foot is a little forward, and the shoulders answer the hips
+    return dict(base, hips=(-.038 - .008 * b, -.02 + .004 * a, 0), hy=5, roll=4 + .8 * b, tw=-6 + 1.5 * b, croll=-4 - .8 * b, ln=1.5 - 1.6 * a, look=7 * b,
+                R=(0, -.02, -8, 0, 0), L=(.035, .09, 18, 0, 0), grip=(-.43, .79 + .012 * a, .08 + .008 * b), free=(.43, .85 + .012 * a, .06 + .01 * b))
 MOVES = (('stand', stand, 48), ('walk', walk, 28))
 
 def crossings():
@@ -39,12 +42,23 @@ if __name__ == '__main__':
     sc.render.resolution_x, sc.render.resolution_y = 440, 560; cam.data.ortho_scale = 2.15; sc.cycles.samples = 8
     for name, move, n in MOVES:
         worst = {}
-        ways = []
+        ways, seen = [], []
         for f in range(n):
-            s = move(f / n); pose(s); ways.append(s['way'])
+            s = move(f / n); found = pose(s); ways.append(s['way']); seen.append({k: v[1] for k, v in found.items()})
+        fixed = {}
+        for k, x in SIDES:  # one setting of each shoulder plate for the whole movement: the smallest one that is clear in every frame
+            tries = sorted({(0, 0, 0, 0), *(v[k] for v in seen)}, key=lambda v: (v[0] + abs(v[1])) / 200 + (v[2] + v[3]) * 5)
+            def crossed_at(v):
+                total = 0
+                for f in range(n):
+                    pose(move(f / n), fixed={'R': v, 'L': v}); total += len(arm_of(k)[0].overlap(joined([evaluated(o) for o in meshes if o.vertex_groups[0].name == 'shoulder' + k])))
+                    if total: break
+                return total
+            fixed[k] = next((v for v in tries if not crossed_at(v)), tries[-1])
+        print('PLATES', name, fixed)
         shapes = hang(ways, 5, .3 if name == 'walk' else .04)
         for f in range(n):
-            pose(move(f / n), shapes[f])
+            pose(move(f / n), shapes[f], fixed)
             for key, v in crossings().items():
                 if v: worst.setdefault(key, []).append((f, v))
             if draw:
