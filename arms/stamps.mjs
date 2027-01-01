@@ -11,7 +11,7 @@ const INK = '#2b2620';
 // The stamp sits in the middle of this square.
 const SIZE = 760, MID = SIZE / 2, OUTER = 370, CUT = 323, INNER = 276, RING = 258;
 // The sign of each good.
-export const SIGNS = { dried_fish: 'hook', wood: 'logs', metal: 'anvil', charcoal: 'flame', salt: 'mountain', orzina: 'orzina', debru: 'ear-of-grain', cacino: 'leaf', linen_and_oil: 'oil-jar', sazur: 'hammer' };
+export const SIGNS = { dried_fish: 'hook', wood: 'logs', metal: 'anvil', charcoal: 'flame', salt: 'mountain', orzina: 'orzina', debru: 'ear-of-grain', cacino: 'branch', linen_and_oil: 'oil-jar', sazur: 'hammer' };
 
 const dot = (c, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const line = (c, d) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
