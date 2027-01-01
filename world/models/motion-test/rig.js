@@ -3,17 +3,17 @@
 import * as T from 'three';
 import { solve, REST, B } from '../knights/body.js';
 const V = (a) => new T.Vector3(...a), DOWN = V([0, -1, 0]);
-const PARENT = { belly: 'pelvis', chest: 'belly', neck: 'chest', head: 'neck', ...Object.fromEntries(['R', 'L'].flatMap((s) => [['uarm' + s, 'chest'], ['farm' + s, 'uarm' + s], ['hand' + s, 'farm' + s], ['thigh' + s, 'pelvis'], ['shin' + s, 'thigh' + s], ['foot' + s, 'shin' + s]])) };
+const PARENT = { belly: 'pelvis', chest: 'belly', neck: 'chest', head: 'neck', ...Object.fromEntries(['R', 'L'].flatMap((s) => [['shoulder' + s, 'chest'], ['uarm' + s, 'chest'], ['farm' + s, 'uarm' + s], ['hand' + s, 'farm' + s], ['thigh' + s, 'pelvis'], ['shin' + s, 'thigh' + s], ['foot' + s, 'shin' + s]])) };
 const ORDER = ['pelvis', ...Object.keys(PARENT)];
 const restQ = (n) => REST.rot[B[n]], restP = (n) => REST.pos[B[n]];
 
 // joints: pelvis belly chest neck head top, and for R and L: sho elb wri tip hip knee ank toe
 export function rig(joints, parts, sword) {
   const j = (n) => V(joints[n]), seg = { pelvis: ['pelvis', 'belly'], belly: ['belly', 'chest'], chest: ['chest', 'neck'], neck: ['neck', 'head'], head: ['head', 'top'] };
-  for (const s of ['R', 'L']) Object.assign(seg, { ['uarm' + s]: ['sho' + s, 'elb' + s], ['farm' + s]: ['elb' + s, 'wri' + s], ['hand' + s]: ['wri' + s, 'tip' + s], ['thigh' + s]: ['hip' + s, 'knee' + s], ['shin' + s]: ['knee' + s, 'ank' + s], ['foot' + s]: ['ank' + s, 'toe' + s] });
+  for (const s of ['R', 'L']) Object.assign(seg, { ['shoulder' + s]: ['sho' + s, 'elb' + s], ['uarm' + s]: ['sho' + s, 'elb' + s], ['farm' + s]: ['elb' + s, 'wri' + s], ['hand' + s]: ['wri' + s, 'tip' + s], ['thigh' + s]: ['hip' + s, 'knee' + s], ['shin' + s]: ['knee' + s, 'ank' + s], ['foot' + s]: ['ank' + s, 'toe' + s] });
   const bind = {};
   for (const n of ORDER) {
-    const [a, b] = seg[n], p = j(a), limb = /arm|thigh|shin|hand/.test(n);
+    const [a, b] = seg[n], p = j(a), limb = /uarm|farm|thigh|shin|hand/.test(n);
     const q = limb ? new T.Quaternion().setFromUnitVectors(DOWN, j(b).sub(p).normalize()).multiply(new T.Quaternion().setFromUnitVectors(DOWN.clone().applyQuaternion(restQ(n)), DOWN).multiply(restQ(n))) : restQ(n).clone();
     bind[n] = { p, q, inv: q.clone().invert() };
   }
@@ -31,7 +31,7 @@ export function rig(joints, parts, sword) {
 
   const legRatio = (j('hipL').distanceTo(j('kneeL')) + j('kneeL').distanceTo(j('ankL'))) / .875;
   const at = {}, v = new T.Vector3(), out = new T.Vector3(), tmp = new T.Vector3();
-  return function pose(s, mem, time) {
+  return function pose(s, mem) {
     const sol = solve(s, mem), rot = (n) => sol.rot[B[n]];
     for (const n of ORDER) {
       const b = bind[n], D = rot(n).clone().multiply(b.inv), up = PARENT[n];
@@ -48,7 +48,6 @@ export function rig(joints, parts, sword) {
         for (const [n, k] of w[i]) { const a = at[n]; v.fromArray(still, i * 3).sub(a.from).applyQuaternion(a.D).add(a.p); out.addScaledVector(v, k); }
         pos.setXYZ(i, out.x, out.y, out.z);
       }
-      if (mesh.userData.cloth) mesh.userData.cloth(pos, still, time);
       pos.needsUpdate = true; mesh.geometry.computeVertexNormals();
     }
     if (sword) { // in the right hand, as on the old knights
