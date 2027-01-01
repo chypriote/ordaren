@@ -1,29 +1,24 @@
-# Cuts the material sheets that Nico made (picture/sheet-<land>.jpg) into the small patches that paint.py uses.
+# Makes the small patches that paint.py uses from the materials that Nico made (../../materials/<land>/).
 # Run: python cut.py. It needs Pillow, numpy and scipy.
 from PIL import Image
 from scipy import ndimage
 import numpy as np, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(HERE, 'picture')
-# the squares of each sheet, from left to right
+M = os.path.join(HERE, '..', '..', 'materials')
+# the materials of each land
 SHEETS = {
     'tranelle-water': ('robe', 'wrap', 'reed', 'sole', 'cord'),
     'varagne': ('robe', 'coat', 'wrap', 'straw', 'cord'),
     'neresol': ('robe', 'trousers', 'wrap', 'straw', 'cord'),
     'medrenne': ('hide', 'tan', 'hidefur', 'robe', 'cord'),
     'mirova': ('robe', 'green', 'orange', 'purple', 'reed', 'straw'),
+    'plain': ('undyed', 'priest', 'cyan', 'wood', 'iron'),      # for all lands
 }
 means = {}
 for land, names in SHEETS.items():
-    a = np.array(Image.open(f'{P}/sheet-{land}.jpg').convert('RGB')).astype(float)
-    ink = a.min(axis=2) < 225
-    def runs(line):
-        found, n = ndimage.label(line > .3)
-        return [(s[0].start, s[0].stop) for s in ndimage.find_objects(found) if s[0].stop - s[0].start > 100]
-    cols = runs(ink.mean(axis=0)); (top, bottom), = runs(ink[:, cols[0][0]:cols[0][1]].mean(axis=1))
-    assert len(cols) == len(names), (land, cols)
     os.makedirs(f'{P}/{land}', exist_ok=True); means[land] = {}
-    for name, (left, right) in zip(names, cols):
-        q = a[top + 8:bottom - 8, left + 8:right - 8]
+    for name in names:
+        q = np.array(Image.open(f'{M}/{land}/{name}.jpg').convert('RGB')).astype(float)
         if name == 'purple': q = q[:int(len(q) * .7)]              # the dark hem at the bottom is a part of its own
         low = ndimage.gaussian_filter(q, (q.shape[0] / 7, q.shape[1] / 7, 0))
         d = np.clip(q / np.maximum(low, 8), .45, 1.25)
