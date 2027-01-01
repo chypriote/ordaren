@@ -11,8 +11,13 @@ STRAW = shades('straw', (188, 132, 72), .2, .75)
 CORD = shades('cord', (150, 98, 54), .18, .8)
 LAND = SPEC.get('land', 'tranelle-dry')
 SKIRT = SLEEVE = SASH = ROBE
+KIND = SPEC.get('kind', '')                 # '', 'monk', 'priest', 'prisoner', 'rich' or 'ruler'
+FINE = KIND in ('rich', 'ruler')
 def cloth(square, v=.09, rough=.9, use=''):
     # a material of a square of the sheet; paint.py finds the square by the second word of the name
+    if KIND == 'monk' and square in ('robe', 'coat', 'wrap', 'trousers', 'green', 'orange', 'purple', 'hide', 'tan') and use != ' stain':
+        square, use = 'undyed', f'{use} {square}'          # linen with no dye
+    if KIND == 'priest': square, use = 'priest', f'{use} {square}'
     return shades(f'g {square}{use}', SPEC['colors'][square], v, rough)
 if LAND != 'tranelle-dry':
     ROBE = SKIRT = SLEEVE = SASH = cloth('robe')
@@ -26,8 +31,14 @@ if LAND == 'medrenne':
     SLEEVE = HIDE; NIGHT = cloth('tan', .16, use=' wrap'); STRAW = cloth('tan', .16, use=' sole')
 if LAND == 'mirova':
     SKIRT = cloth('green'); SLEEVE = cloth('orange'); SASH = cloth('purple'); NIGHT = cloth('purple', .16, use=' wrap'); REED = cloth('reed', .14, .8)
+    STAIN = cloth('purple', use=' stain')
 # where the robe ends, and what a thing of the night lies on
 HEM = {'tranelle-water': 815, 'neresol': 890, 'medrenne': 820}.get(LAND, 2000)
+if KIND == 'monk' and LAND == 'tranelle-dry': ROBE = SKIRT = SLEEVE = SASH = NIGHT = cloth('robe')
+if KIND == 'priest': ROBE = SKIRT = SLEEVE = SASH = NIGHT = cloth('robe'); HEM = 2000
+if KIND == 'prisoner': HEM = min(HEM, 900)
+if FINE:                                    # patterned linen of another land, to the ground
+    ROBE = SKIRT = SLEEVE = SASH = NIGHT = shades('g %s %s' % (KIND, SPEC['cloth']), (150, 110, 90), .06); HEM = 2000
 WRAP = SPEC['wrap']
 if WRAP == 'shoulder' and LAND in ('tranelle-water', 'varagne', 'medrenne'): WRAP = 'back'
 
@@ -209,15 +220,15 @@ def sheet(name, top, bottom, na, nv, out, jit, flare=0, mats=ROBE):
     return o
 def top_edge(a):
     s, c = math.sin(a), math.cos(a)
-    if c < .1: return 366
+    if c < .1: return float(np.interp(100 * abs(s) ** .8, [0, 40, 70, 100], [358, 366, 384, 402]))
     x = 362 + 100 * math.copysign(abs(s) ** .8, s)
-    return float(np.interp(x, [262, 305, 325, 345, 358, 375, 392, 420, 462], [398, 368, 400, 438, 428, 392, 360, 366, 396]))
+    return float(np.interp(x, [262, 305, 325, 345, 358, 375, 392, 420, 462], [398, 380, 400, 438, 428, 392, 378, 380, 404]))
 sheet('Robe top', top_edge, lambda a: 628, 22, 4, 1.5, 3.5)
 def hem(a):
     d = math.degrees(a) % 360
     pts = [(0, 1030), (25, 1012), (50, 985), (90, 975), (130, 1000), (160, 1038), (178, 1040), (182, 1005), (188, 1040), (215, 1030), (250, 985), (290, 995), (318, 1056), (340, 1035), (360, 1030)]
     return float(np.interp(d, [p[0] for p in pts], [p[1] for p in pts]))
-sheet('Robe skirt', lambda a: 622, lambda a: min(hem(a), HEM + (hem(a) - 1000) * .4), 26, 6, 1, 4, 3, SKIRT)
+sheet('Robe skirt', lambda a: 622, lambda a: 1164 + 5 * math.sin(a * 7) if FINE else 1100 + 8 * math.sin(a * 5) if KIND == 'priest' else min(hem(a), HEM + (hem(a) - 1000) * .4), 26, 6, 1, 4, 3, SKIRT)
 def ribbon(name, path, widths, out, mats=ROBE):
     path = [(a, min(py, HEM - 12)) for a, py in path]
     a_ = [surf(a, py, out) for a, py in path]
@@ -250,10 +261,10 @@ for dx, end, w in ((-4, 705, 9), (16, 712, 10)):
     pts = [k_, P(px_(k_) + dx * .6, sx_(k_) - 8, 670), P(px_(k_) + dx, sx_(k_) - 10, end)]
     strip('Sash end', SASH[1:4], [p + Vector((-w * S, 0, 0)) for p in pts], [p + Vector((w * S, -3 * S, 0)) for p in pts])
 # short sleeves
-for side, sh, up, el, wr, palm in ARMS:
+for side, sh, up, el, wr, palm in (() if KIND in ('priest', 'rich', 'ruler') else ARMS):     # long sleeves stand in their place
     end = 505 if side < 0 else 560
     mid = (up[0] + side * 2, 805, (405 + end) / 2)
-    rows = frames([(P(sh[0] - side * 22, 800, 392), 22, 34), (P(sh[0] + side * 3, 802, 424), 36, 42),
+    rows = frames([(P(sh[0] - side * 16, 800, 402), 14, 28), (P(sh[0] + side * 3, 802, 428), 36, 42),
                    (P(*mid), 35, 39), (P(up[0] + side * 8, 808, end), 36, 40)])
     V, F = rings_mesh(rows, 10, cap=False)
     for i in range(10):
@@ -261,7 +272,7 @@ for side, sh, up, el, wr, palm in ARMS:
         V[20 + i] += Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-6, 6))) * S
     obj('Sleeve', V, F, SLEEVE)
 # the fur of the forearms
-for side, sh, up, el, wr, palm in ARMS:
+for side, sh, up, el, wr, palm in (() if KIND in ('priest', 'rich', 'ruler') else ARMS):     # long sleeves hide it
     a, b = P(*el), P(*wr)
     mid = a.lerp(b, .45) + Vector((0, 3 * S, 0))
     rows = frames([(a, 24, 25), (mid, 27, 28), (b + Vector((0, 0, 4 * S)), 17, 20)])
@@ -331,7 +342,9 @@ def straw(r0, r1, d0, d1, count):
         o = obj('Straw', pts, [(0, 1, 2), (0, 2, 3)], STRAW)
         tone = random.randrange(5)
         for p in o.data.polygons: p.material_index = tone
-if SPEC['role'] == 'guard':
+if KIND == 'prisoner':                                  # no hat, so that a guard sees who is not free
+    pass
+elif SPEC['role'] == 'guard':
     hat([(1, -80), (30, -76), (52, -62), (62, -36), (66, -8), (126, 2), (128, 9), (66, 6)], mats=IRON, n=18)
 elif LAND == 'tranelle-water':                          # a pointed hat of reeds
     hat([(1, -122), (14, -108), (44, -74), (80, -40), (118, -10), (146, 5), (146, 12), (108, 8), (64, 4)])
@@ -406,7 +419,7 @@ def coat_sleeves(mats, end, w):
 def edges(name, top, bottom, gap, out, flare, mats):
     for s_ in (1, -1):
         ribbon(name, [(s_ * gap, top + (bottom - top) * t) for t in (0, .25, .5, .75, 1)], [s_ * .09] * 5, out + flare * .5 + 5, mats)
-plain = SPEC['role'] == ''                              # a guard and a bandit have armor in its place
+plain = SPEC['role'] == '' and KIND in ('', 'monk')     # a guard and a bandit have armor in its place
 if LAND == 'tranelle-water' and plain:                  # a cape of reed
     sheet('Cape', lambda a: 372, lambda a: 535 + 16 * math.sin(a * 5), 22, 4, 20, 3, 34, STRAW)
     band_ = [i / 26 * 2 * math.pi for i in range(27)]
@@ -416,7 +429,7 @@ if LAND == 'varagne' and plain:                         # a long coat, open in f
     open_sheet('Coat', 380, 985, .42, 8, 17, 16, coat)
     edges('Coat edge', 385, 975, .42, 17, 16, [coat[0]])
     coat_sleeves(coat, 585, 43)
-if LAND == 'medrenne':
+if LAND == 'medrenne' and not FINE:
     for side, knee, ankle in ((-1, 305, 294), (1, 428, 440)):      # leg wraps
         V, F = rings_mesh(frames([(P(knee, 788, 905), 34, 36), (P((knee + ankle) / 2, 805, 985), 33, 35), (P(ankle, 806, 1075), 25, 26)]), 10, cap=False)
         obj('Leg wrap', V, F, TAN[1:4])
@@ -427,20 +440,20 @@ if LAND == 'medrenne' and plain:                        # a short thick coat of 
     open_sheet('Coat', 378, 728, .3, 5, 21, 14, HIDE)
     edges('Coat edge', 385, 720, .3, 21, 14, TAN[1:3])
     coat_sleeves(HIDE, 590, 47)
-    for i in range(220):
+    for i in range(220 if KIND == '' else 0):
         a = .3 + random.random() * (2 * math.pi - .6); top = i < 90
         p = surf(a, random.uniform(382, 405) if top else random.uniform(700, 722), 24 if top else 36)
         lock(p, Vector((math.sin(a), -math.cos(a), .2)).normalized(), random.uniform(22, 34), 15, HIDEFUR)
-if LAND == 'neresol':                                   # wide trousers, tied at the ankle
+if LAND == 'neresol' and not FINE:                      # wide trousers, tied at the ankle
     legs = cloth('trousers')
     for side, hip, knee, ankle in ((-1, 326, 303, 294), (1, 400, 430, 440)):
         V, F = rings_mesh(frames([(P(hip, 792, 720), 44, 58), (P(knee - side * 2, 796, 890), 52, 54), (P(ankle, 804, 1030), 47, 48), (P(ankle, 806, 1068), 24, 26), (P(ankle, 806, 1092), 27, 29)]), 10, cap=False)
         for k in range(20, 30): V[k] += Vector((random.uniform(-6, 6), random.uniform(-6, 6), random.uniform(-9, 9))) * S
         obj('Trousers', V, F, legs)
         cord([P(ankle + math.sin(a) * 26, 806 - math.cos(a) * 28, 1068) for a in (i / 12 * 2 * math.pi for i in range(13))], 5)
-if LAND == 'mirova':                                    # the red water stains each hem
-    sheet('Stain', lambda a: hem(a) - 62 + 22 * math.sin(a * 5) * math.sin(a * 2), lambda a: hem(a) + 4, 40, 2, 5, .8, 7.5, SASH)
-if LAND == 'mirova' and plain:                          # a light armor of stiff reeds
+if LAND == 'mirova' and KIND in ('', 'monk'):            # the red water stains each hem
+    sheet('Stain', lambda a: hem(a) - 62 + 22 * math.sin(a * 5) * math.sin(a * 2), lambda a: hem(a) + 4, 40, 2, 5, .8, 7.5, STAIN)
+if LAND == 'mirova' and plain and KIND == '':           # a light armor of stiff reeds
     for i in range(34):
         a = i / 34 * 2 * math.pi
         pys = (452 + random.uniform(-9, 5), 525, 600 + random.uniform(-4, 8)); o_ = 12 + (i % 2) * 2       # both edges stand off the robe
@@ -450,3 +463,55 @@ if LAND == 'mirova' and plain:                          # a light armor of stiff
         strip('Reed cord', CORD[0:2], [surf(a, py - 4, 16) for a in ang], [surf(a, py + 4, 16) for a in ang])
     for a0 in (.75, -.75, 2.4, -2.4):
         ribbon('Reed strap', [(a0, 380), (a0 * 1.03, 420), (a0 * 1.06, 465)], [.16] * 3, 13, REED[1:3])
+if KIND == 'prisoner':                                  # no hat: the hair covers the head
+    rows_ = [(P((l + r) / 2, (f + b) / 2, py), (r - l) / 2 * S, (b - f) / 2 * S, XY) for py, l, r, f, b in
+             ((203, 334, 378, 748, 805), (214, 313, 397, 712, 838), (238, 301, 407, 706, 850), (265, 300, 408, 752, 852))]
+    crown = loft('Crown', rows_, FUR, 14)
+    furred(crown, 260, 28, 14, lambda p: py_(p) < 232 or sx_(p) > 745)
+if KIND == 'prisoner':                                  # the patched robe of a poor person
+    patch = shades('g %s patch' % ('robe'), tuple(c * .7 for c in SPEC['colors']['robe']), .1, .9)
+    for a0, y0 in ((.35, 470), (-.6, 690), (.9, 760), (2.6, 520), (3.5, 720), (-1.7, 560)):
+        y1 = y0 + random.uniform(45, 70); w = random.uniform(.24, .36)
+        V = [surf(a0, y0, 13), surf(a0 + w, y0 + random.uniform(-9, 9), 13), surf(a0 + w, y1, 13), surf(a0, y1 + random.uniform(-9, 9), 13)]
+        obj('Patch', V, [(0, 1, 2), (0, 2, 3)], patch)
+if FINE or KIND == 'priest':                            # long sleeves; those of the rich cover the hands
+    for side, sh, up, el, wr, palm in ARMS:
+        end = (palm[0] + side * 2, 752, 850) if FINE else (wr[0], 780, 722)
+        rows = frames([(P(sh[0] - side * 20, 800, 390), 26, 38), (P(sh[0] + side * 4, 802, 430), 39, 47), (P(up[0] + side * 3, 806, 500), 35, 41),
+                       (P(el[0], 798, el[2]), 36, 48), (P(wr[0], 758, 712), 42, 60), (P(*end), 46, 66)] if FINE else
+                      [(P(sh[0] - side * 16, 800, 402), 14, 28), (P(sh[0] + side * 4, 802, 430), 39, 47), (P(up[0] + side * 3, 806, 500), 35, 41), (P(*el), 33, 40), (P(*end), 31, 36)])
+        V, F = rings_mesh(rows, 12, cap=False)
+        obj('Long sleeve', V, F, SLEEVE)
+if KIND == 'ruler':                                     # the short cape of a person that others follow
+    CYAN = shades('g cyan', SPEC['colors']['cyan'], .08)
+    # it lies over the shoulders and the top of the arms: (height, half width, half depth) from the neck down
+    rows = [(P(362, 788, py), w * S, d * S, XY) for py, w, d in ((358, 50, 60), (370, 96, 74), (386, 140, 100), (412, 158, 112), (455, 166, 104), (505, 170, 104))]
+    V, F = rings_mesh(rows, 28, 2.5, cap=False)
+    for i in range(len(V)):
+        if i >= 28: V[i] += Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-4, 4))) * S
+    obj('Cape', V, F, CYAN)
+    rows = [(P(362, 788, py), w * S, d * S, XY) for py, w, d in ((355, 49, 59), (368, 60, 66))]
+    V, F = rings_mesh(rows, 28, 2.5, cap=False)
+    obj('Cape edge', V, F, CYAN[0:2])
+# the cloth that lies on the shoulders has the shape of the body under it, so no skin comes through
+V, F, seen = [], [], {}
+for p in skin.data.polygons:
+    c = p.center
+    if not Z(455) < c.z < Z(368) or abs(c.x) > .235: continue
+    front = c.y < Y(785)
+    if abs(c.x) < (.075 if not front else .045 + max(0, c.z - Z(440)) * .75) and c.z > Z(384 if not front else 452): continue     # the neck and the open front
+    face = []
+    for i in p.vertices:
+        if i not in seen:
+            seen[i] = len(V); v = skin.data.vertices[i]; V.append(v.co + v.normal * .009)
+        face.append(seen[i])
+    F.append(face)
+obj('Robe shoulders', V, F, ROBE)
+# no cloth of the shoulders goes into the body, and the top of the robe lies on it
+for o in sc.objects:
+    if o.type == 'MESH' and o.name.split('.')[0] in ('Robe top', 'Sleeve', 'Coat sleeve', 'Long sleeve', 'Coat') and o.parent is None:
+        for v in o.data.vertices:
+            if v.co.z < Z(480): continue
+            loc, n, _, dist = tree.find_nearest(v.co)
+            if (v.co - loc).dot(n) < .009 or (o.name.startswith('Robe top') and v.co.z > Z(420) and dist > .016): v.co = loc + n * .012
+            if 'sleeve' in o.name.lower(): v.co.z = min(v.co.z, Z(388))     # no sleeve stands up above the shoulder
