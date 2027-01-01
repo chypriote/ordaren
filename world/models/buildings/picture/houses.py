@@ -12,12 +12,14 @@ def leaf_band(ground='#7c3e20', light='#d29d58', dark='#b97f45', low='#a86145', 
     im[:4] = hexc(low); im[-4:] = hexc(high); return im*(1+.025*noise(h, W, 1, 2))[..., None], False
 MAKE['leaves'] = leaf_band
 MAKE['leavesgreen'] = lambda: leaf_band('#465750', '#a9c0a8', '#86a38f', '#6d7f74', '#8d9f92')
+MAKE['rim'] = lambda: stones('rim', ('#8f7568', '#7f675b', '#9d8475', '#87706a', '#a08b7c', '#756158'), 9, .29, (.34, .46, .6, .78), .66, 1.16, .35, .08, .03, .37, .3)
+MAKE['rimcut'] = lambda: stones('rimcut', ('#a88f80', '#9c8375', '#b39b8b', '#a38a7e'), 6, .46, (.7, .9, 1.15), .76, 1.12, .25, .04, worn=.35); MAKE['rimblock'] = lambda: rock('#a89284'); MAKE['sack'] = lambda: plain('#a58d62', .07)
 MAKE['fresh'] = lambda: wood('#a5855a'); MAKE['fish'] = lambda: plain('#b3ada0', .06); MAKE['fishred'] = lambda: plain('#b9806a', .06)
 MAKE['clay'] = lambda: plain('#a97f54')
 MAKE['raw'] = lambda: stones('raw', ('#a98a64', '#a0815b', '#b3946d', '#a78760', '#997a55'), 10, .3, (.5, .62, .75), .84, 1.07, .3, .04)
-def body(x0, y0, x1, y1, h, mat, skip=(), lump=0, **k):
+def body(x0, y0, x1, y1, h, mat, lump=0, z=0, **k):
     'four walls: F front, R right, B back, L left'
-    S = dict(F=Side((x0, y0, 0), (1, 0, 0), x1-x0, h, mat, lump=lump, **k), R=Side((x1, y0, 0), (0, 1, 0), y1-y0, h, mat, lump=lump, **k), B=Side((x1, y1, 0), (-1, 0, 0), x1-x0, h, mat, lump=lump, **k), L=Side((x0, y1, 0), (0, -1, 0), y1-y0, h, mat, lump=lump, **k))
+    S = dict(F=Side((x0, y0, z), (1, 0, 0), x1-x0, h, mat, lump=lump, **k), R=Side((x1, y0, z), (0, 1, 0), y1-y0, h, mat, lump=lump, **k), B=Side((x1, y1, z), (-1, 0, 0), x1-x0, h, mat, lump=lump, **k), L=Side((x0, y1, z), (0, -1, 0), y1-y0, h, mat, lump=lump, **k))
     return S
 def hip(x, y, w, d, z0, rise, over, th=.34, steps=4, cut=.5, mat='thatch', color=STRAW):
     'a roof with four equal sides and blunt corners, and a cap of straw on top'
@@ -39,14 +41,14 @@ def wing_roof(x0, x1, yc, d, H, m, main, side=1, over=.6, e=.55, th=.4, trim='wo
     a, b = Q(hit-i, yc, zr), Q(end, yc, zr); a, b = (a, b) if side > 0 else (b, a); ridge(a, b, 1, m, th, k.get('mat', 'thatch'), k.get('color', STRAW), size=min(.62, d*.14), high=high)
     x = end-side*.16
     for s in (-1, 1): beam(Q(x, yc+s*(d/2+e-.14), zr-(d/2+e-.14)*m-.07), Q(x, yc, zr-.07), .2, .24, trim, up=Q(0, s*rise, d/2))
-def lean(S, x, w, d, hi, lo, stone, door=None, win=None, **k):
+def lean(S, x, w, d, hi, lo, stone, door=None, win=None, roof={}, **k):
     'a low room that leans on the wall S'
     P = S.P; O = Side(P(x-w/2, 0, d), S.u, w, lo, stone, proud=3)
     if door is not None: O.door(door, .95, 1.8, step=None, **k)
     if win is not None: O.window(win, .9, .5, .55, shut='c', **k)
     O.build(); L, R_ = x-w/2, x+w/2
     face(stone, [P(R_, 0, d), P(R_, 0, 0), P(R_, hi, 0), P(R_, lo, d)], tone(.92, 1, .01), P(R_, 0, d), -S.n, 2); face(stone, [P(L, 0, 0), P(L, 0, d), P(L, lo, d), P(L, hi, 0)], tone(.92, 1, .01), P(L, 0, 0), S.n, 5)
-    m = (hi-lo)/d; slope(P(L-.35, lo-.4*m, d+.4), P(R_+.35, lo-.4*m, d+.4), P(R_+.35, hi, 0), P(L-.35, hi, 0), .28, cell=1.4, lump=.06, hem=.07)
+    m = (hi-lo)/d; slope(P(L-.35, lo-.4*m, d+.4), P(R_+.35, lo-.4*m, d+.4), P(R_+.35, hi, 0), P(L-.35, hi, 0), .28, cell=1.4, lump=.06, hem=.07, **roof)
 def porch(S, x, w, d, hi, fall=.55, **k):    # a roof on posts before a door
     P = S.P; lo = hi-fall
     for a in (-1, 1): beam(P(x+a*w/2, 0, d), P(x+a*w/2, lo-.05, d), .17, .17); beam(P(x+a*w/2, hi-.1, 0), P(x+a*w/2, lo-.06, d+.1), .13, .15); beam(P(x+a*w/2, lo-.6, d), P(x+a*(w/2-.5), lo-.1, d), .11, .11)
@@ -242,8 +244,8 @@ def lift(x, y, out, rope=8.5, arm=2.3): # a beam that lifts the catch from the r
     o = V((*out, 0)); p = V((x, y, UP)); up = V((0, 0, 1)); e = p+o*arm+up*3.35; beam(p, p+up*3.7, .24, .24); beam(p-o*.8+up*3.3, e+o*.25+up*.05, .2, .22, 'woodlight'); beam(p+up*2.2, p+o*1.1+up*3.25, .13, .13); b = e-up*rope; beam(e, b, .05, .05, 'rope', ends=False)
     loft('woodlight', [ring(b.x, b.y, .42, b.z-1.25, 8), ring(b.x, b.y, .58, b.z-.55, 8)], t=(.75, .95), bottom=True, top=False); face('fish', ring(b.x, b.y, .55, b.z-.68, 8), tone(.8, .9)); loft('wood', [ring(b.x, b.y, .58, b.z-.55, 8), ring(b.x, b.y, .6, b.z-.45, 8)], tri=False, top=False)
     for i in range(4): a = i*PI/2+.4; beam((b.x+.55*math.cos(a), b.y+.55*math.sin(a), b.z-.5), b, .03, .03, 'rope', ends=False)
-def leafrow(P, x0, x1, z, e=.1, h=.4):  # the leaves of a leading family, on a board
-    q = [P(x, z+k, e) for x, k in ((x0, 0), (x1, 0), (x1, h), (x0, h))]; b = [P(x, z+k, -.02) for x, k in ((x0, 0), (x1, 0), (x1, h), (x0, h))]; face('leavesgreen', q, (1, 1, 1)); [face('plank', (q[(k+1) % 4], q[k], b[k], b[(k+1) % 4]), (.8, .8, .8)) for k in range(4)]
+def leafrow(P, x0, x1, z, e=.1, h=.4, mat='leavesgreen', edge='plank'):  # the leaves of a leading family, on a board
+    q = [P(x, z+k, e) for x, k in ((x0, 0), (x1, 0), (x1, h), (x0, h))]; b = [P(x, z+k, -.02) for x, k in ((x0, 0), (x1, 0), (x1, h), (x0, h))]; face(mat, q, (1, 1, 1)); [face(edge, (q[(k+1) % 4], q[k], b[k], b[(k+1) % 4]), (.8, .8, .8)) for k in range(4)]
 def new_boards(S, x, z, w, n=3):        # boards that the family changed
     for i in range(n): a = rnd.uniform(0, .5); beam(S.P(x-w/2-a, z+i*.25, .03), S.P(x+w/2+rnd.uniform(0, .4), z+i*.25, .03), .07, .235, 'fresh')
 def wet_square(v):                      # one room, about 5 x 5 m. A square needs the least wood
@@ -327,9 +329,161 @@ def wet_rich(v):                        # the daughters stay, so the house grows
     lx = (4.6, 0, -4.4, -.2)[v]; ladder(lx, Y0-.1); p = .1; rail((lx-.7, Y0+p), (-X+p, Y0+p), (-X+p, Y1-p), step=2.4); rail((lx+.7, Y0+p), (X-p, Y0+p), (X-p, Y1-p), step=2.4)
     if v == 2: porch(S['F'], 6.2, 3.6, 1.7, 2.66, .4, **REED)
     Planks.board = .24
+# ---------- Tranelle, the upper towns on the coast. Stone of the crater rim, a roof of rushes, and houses wall to wall
+LOW = 2.4                               # one low floor
+RUSH = dict(mat='olive', color=STRAW); CUT = dict(mat='rim', cap='rimblock'); WOOD = dict(mat='wood', frame='wood')
+def rim(x0, y0, x1, y1, h, mat='rim', **k): return body(x0, y0, x1, y1, h, mat, **{**(dict(lump=.045, cells=1.5, proud=12) if mat == 'rim' else dict(proud=9)), **k})
+def rushes(x0, y0, x1, y1, h, rise, ry=0, over=.45, eave=.4, crest='', mat='rim', walls='ab', **k):
+    """the roof and the triangles of wall below it. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
+    crest: the ends where the wall goes up above the straw, so that the wind cannot lift it"""
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); k = {**dict(th=.36, cell=1.4, lump=.1, hem=.08), **RUSH, **k}; e = {q: -.22 if q in crest else over for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
+    for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; slope(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **k)
+    ridge(P(a+.1*('a' in crest), 0, rise), P(b-.1*('b' in crest), 0, rise), 1, m, k['th'], k['mat'], k['color'], size=min(.56, d*.12), high=.22)
+    for q, s in (('a', -1), ('b', 1)):
+        if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, mat)
+        x = s*(w/2-.19) if q in crest else s*(w/2+over-.16)
+        for t in (-1, 1):
+            if q in crest: up = M @ V((0, t*rise, d/2)).normalized(); stone_beam('rimblock', P(x, t*(d/2+.16), .2-.16*m), P(x, t*.02, rise+.2), .44, .6, up, .8, .03)
+            elif q in walls: beam(P(x, t*(run-.14), rise-(run-.14)*m-.07), P(x, 0, rise-.07), .2, .24, 'wood', up=M @ V((0, t*rise, d/2)))
+        if q in crest: box('rimblock', P(x, 0, rise-.02), (.54, .62, .78), M)
+def corners(h, *pts, mat='rimblock', z=0):
+    'large stones at the corners of a house. Each point: x, y and the way to the house in x and in y'
+    for x, y, a, b in pts:
+        k = z; i = rnd.randint(0, 1)
+        while k < h-.15: q = min(rnd.uniform(.3, .42), h-k); w, d = (.62, .36) if i % 2 else (.36, .62); box(mat, (x+a*(w/2-.07), y+b*(d/2-.07), k), (w, d, q-.02), t=tone(.84, 1, .01), skip=('bottom',)); k += q; i += 1
+def sack(x, y, z=0): q = rnd.uniform(.85, 1.1); loft('sack', [ring(x, y, .24*q, z, 7), ring(x, y, .34*q, z+.22*q, 7, rnd.random()), ring(x, y, .27*q, z+.52*q, 7, rnd.random()), ring(x, y, .07, z+.66*q, 7), ring(x, y, .13, z+.76*q, 7)], [0, .03, .03, 0, 0], t=(.8, 1))
+def crate(x, y, z=0, s=.78, ry=0): M = Matrix.Rotation(ry, 3, 'Z'); box('woodlight', (x, y, z), (s, s*.9, s*.8), M, tone(.8, 1)); [box('wood', (x, y, z+h), (s+.05, s*.9+.05, .08), M) for h in (.04, s*.8-.1)]
+def cask(x, y, z=0, r=.34): loft('door', [ring(x, y, r*.8, z, 9), ring(x, y, r, z+.42, 9), ring(x, y, r*.8, z+.86, 9)], tri=False, t=(.78, 1)); [loft('iron', [ring(x, y, r*q, z+h, 9), ring(x, y, r*q, z+h+.06, 9)], tri=False, top=False) for h, q in ((.18, .93), (.62, .94))]
+def goods(x, y, kinds, step=.82, dy=0):
+    for i, k in enumerate(kinds): dict(s=sack, c=lambda a, b: crate(a, b, ry=rnd.uniform(-.2, .2)), b=cask)[k](x+i*step, y+i*dy+rnd.uniform(-.1, .1))
+def hoist(P, x, z, l=1.5, drop=2.2, load='sack'):        # a beam in the gable that lifts the loads
+    beam(P(x, z, -.2), P(x, z, l), .2, .24, 'woodlight'); beam(P(x, z-.75, .05), P(x, z-.1, l*.6), .12, .12); e = P(x, z-.1, l-.2); b = e-V((0, 0, drop)); beam(e, b, .05, .05, 'rope', ends=False); q = b-V((0, 0, .72)); sack(q.x, q.y, q.z) if load == 'sack' else crate(q.x, q.y, q.z+.08, .8)
+def wide_door(S, x, w=2.3, h=2.35, open_=False, z=0):     # the door of a store
+    S.holes.append((x-w/2, z, w, h, 'dark')); P = S.P; st = (.16, .5, .84); boards(P, S.M, x-w/4, z+.04, w/2-.03, h-.06, -.1, 'wood', 4, strips=st); boards(P, S.M, x+w*.75+.1 if open_ else x+w/4, z+.06, w/2-.1 if open_ else w/2-.03, h-.1, .09 if open_ else -.1, 'wood', 4, strips=st)
+    bar(P, x-w/2-.32, x+w/2+.32, z+h+.14, h=.28); [beam(P(x+a*(w/2+.09), z, .03), P(x+a*(w/2+.09), z+h, .03), .18, .18, 'woodlight') for a in (-1, 1)]
+def flight(P, M, x0, z, s=1, d=1.05, tread=.3):           # a stair of stone along a wall, up to the height z
+    n = round(z/.22)
+    for i in range(n): h = z*(i+1)/n; w = tread if i < n-1 else 1.25; box('rimblock', P(x0+s*(tread*i+w/2), 0, d/2), (w+.01, d, h), M, tone(.84, 1, .01), ('bottom', 'back'))
+    return x0+s*(tread*(n-1)+.62)
+def gallery(S, x0, x1, z, d=1.1, top=None, gap=None):    # a floor of wood before the upper windows
+    P = S.P; n = max(2, round((x1-x0)/1.5))
+    for i in range(n+1): x = x0+.1+(x1-x0-.2)*i/n; beam(P(x, z-.12, -.1), P(x, z-.12, d), .16, .2); beam(P(x, z-.85, .03), P(x, z-.2, d*.72), .13, .13); beam(P(x, z-.05, d-.07), P(x, z+(top or .95), d-.07), .12, .12)
+    for i in range(4): beam(P(x0-.05, z+.01, d*(i+.5)/4), P(x1+.05, z+.01, d*(i+.5)/4), d/4-.015, .07, t=tone(.74, 1))
+    for h in (.5, .92): beam(P(x0, z+h, d-.07), P(x1, z+h, d-.07), .08, .1, 'woodlight'); [beam(P(x, z+h, 0), P(x, z+h, d-.07), .08, .1, 'woodlight') for x in (x0+.1, x1-.1)]
+    if top: beam(P(x0-.1, z+top, d-.07), P(x1+.1, z+top, d-.07), .15, .17, 'woodlight')
+def arcade(x0, x1, y0, y1, top, n, r, spring, mat='rim', stone='rimblock'):
+    'a wall on n open arches, from x0 to x1'
+    b = (x1-x0)/n; arc = arch_points(r, spring, spring+r*.82, 8)
+    for i in range(n):
+        cx = x0+b*(i+.5)
+        for y, d in ((y0, 1), (y1, -1)):
+            t = tone(.9, 1, .01); F = lambda *q: face(mat, [(cx+d*a, y, h) for a, h in q], t, (0, y, 0), (d, 0, 0), 3)
+            F((-b/2, 0), (-r, 0), (-r, spring), (-b/2, spring)); F((r, 0), (b/2, 0), (b/2, spring), (r, spring)); F((-b/2, spring), (-r, spring), (-r, top), (-b/2, top)); F((r, spring), (b/2, spring), (b/2, top), (r, top))
+            for p, q in zip(arc, arc[1:]): F(p, q, (q[0], top), (p[0], top))
+        voussoirs(at((cx, y0, 0), (1, 0, 0))[0], arc, stone, 9, .34, .07); L = [(-r, 0)]+arc+[(r, 0)]
+        for j, (p, q) in enumerate(zip(L, L[1:])): face(mat, [(cx+p[0], y0, p[1]), (cx+p[0], y1, p[1]), (cx+q[0], y1, q[1]), (cx+q[0], y0, q[1])], tone(.72, .84, .01), (0, 0, 0), (0, 1, 0), j)
+    for i in range(n+1): x = x0+b*i; x = min(max(x, x0+(b/2-r)/2), x1-(b/2-r)/2); w = (b-2*r)*(.5 if i in (0, n) else 1); box(stone, (x, (y0+y1)/2, spring-.1), (w+.14, y1-y0+.14, .2)); box(stone, (x, (y0+y1)/2, 0), (w+.14, y1-y0+.14, .26))
+def sides(S, *n): [S[k].build() for k in (n or 'FRBL')]
+def rim_small(v):                       # one room. There is little firm ground inside the walls of the lord
+    w, d, H = ((4.5, 4.5, 2.45), (4.3, 5.0, 2.45), (4.7, 4.3, 2.3), (4.8, 4.5, 2.5))[v]; x, y = w/2, d/2; S = rim(-x, -y, x, y, H, **(dict(z=0))); F = S['F']; F.door((1.5, 2.9, 1.3, 3.3)[v], .95, 1.95, step='rimblock', **WOOD); F.window((3.2, 1.2, 3.3, 1.4)[v], 1.15, .55, .65, shut=('r', 'l', 'c', 'lr')[v], **WOOD)
+    S['LRRB'[v]].window(2.2, 1.2, .5, .55, shut='c' if v else 'l', **WOOD)
+    sides(S); corners(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1))
+    if v == 0: hip(0, 0, w, d, H, 2.5, .55, **RUSH); goods(1.95, -y-.42, 's')
+    if v == 1: rushes(-x, -y, x, y, H, 2.2, 1, crest='b'); hatch(F.P, F.M, x, H+.35, .7, .8, 'wood'); chimney(.9, 1.2, H+.8, H+3.1, .75, 'rim', 'rimblock')
+    if v == 2:                          # one slope: the high wall at the back stands against a larger house
+        hi = 4.3; n = hi-H; B = Side((x, y, H), (-1, 0, 0), w, n, 'rim', lump=.045, cells=1.5); B.build()
+        for s in (-1, 1): q = [V((s*x, -y, H)), V((s*x, y, H)), V((s*x, y, hi))]; face('rim', q if s > 0 else [q[1], q[0], q[2]], tone(.9, 1), q[0], (0, s, 0))
+        m = n/d; slope((-x-.3, -y-.5, H-.5*m), (x+.3, -y-.5, H-.5*m), (x+.3, y, hi), (-x-.3, y, hi), .34, cell=1.35, **RUSH); stone_beam('rimblock', (-x-.32, y-.1, hi+.24), (x+.32, y-.1, hi+.24), .5, .56, long=.9); [beam((a, -y-.42, H-.42*m-.1), (a, y, hi-.1), .16, .2) for a in (-x-.18, x+.18)]; box('rimblock', (.1, -y-.34, 0), (1.3, .5, .44), skip=('bottom', 'back'))
+    if v == 3: hip(0, 0, w, d, H, 2.2, .5, cut=.7, **RUSH); porch(F, 3.3, 1.9, 1.15, 2.42, .3, **RUSH); chimney(-1.2, 1.0, H+.6, H+2.9, .75, 'rim', 'rimblock')
+def rim_normal(v):                      # one family, on two low floors. The street side is narrow, because firm ground is rare
+    w, d, H, R_ = ((5.5, 8.8, 4.8, 2.5), (6.4, 7.2, 4.7, 3.1), (5.3, 9.2, 2.7, 2.9), (5.8, 8.0, 4.9, 2.7))[v]; x, y = w/2, d/2; S = rim(-x, -y, x, y, H); F, B = S['F'], S['B']; u = LOW; c = (-x, -y, 1, 1), (x, -y, -1, 1)
+    if v == 0:
+        F.door(1.5, 1.05, 2.0, step='rimblock', **WOOD); F.window(3.9, 1.1, .7, .75, shut='lr', **WOOD); [F.window(a, u+.95, .65, .8, shut=q, **WOOD) for a, q in ((1.5, 'l'), (3.9, 'lr'))]; B.window(1.6, u+.9, .65, .8, shut='r', **WOOD); B.door(3.8, .95, 1.95, step='rimblock', **WOOD); S['R'].window(5.6, u+.9, .6, .75, shut='c', **WOOD)
+        sides(S); rushes(-x, -y, x, y, H, R_, 1); hatch(F.P, F.M, x, H+.45, .7, .85, 'wood'); chimney(1.3, 2.4, H+1.1, H+R_+1.3, .85, 'rim', 'rimblock')
+    if v == 1:                          # the long side is on the street, and the walls between the houses go up above the straw
+        F.door(4.7, 1.1, 2.0, step='rimblock', **WOOD); F.window(1.3, 1.1, .7, .75, shut='lr', **WOOD); F.window(3.0, 1.1, .7, .75, shut='r', **WOOD); F.door(3.2, .95, 1.9, z=u, step=None, **WOOD); [F.window(a, u+.85, .65, .8, shut='lr', **WOOD) for a in (1.3, 5.1)]; B.window(1.7, 1.1, .65, .75, shut='l', **WOOD); B.window(4.3, u+.9, .65, .8, shut='lr', **WOOD)
+        sides(S); rushes(-x, -y, x, y, H, R_, 0, crest='ab'); gallery(F, .5, 5.9, u); chimney(-x+.45, .9, H+1.4, H+R_+1.3, .85, 'rim', 'rimblock')
+    if v == 2:                          # only one floor, and a room below the roof
+        F.door(3.7, 1.05, 2.05, step='rimblock', **WOOD); F.window(1.5, 1.15, .75, .8, shut='lr', **WOOD); S['L'].window(3.0, 1.15, .6, .7, shut='r', **WOOD); S['L'].window(6.4, 1.15, .6, .7, shut='c', **WOOD); B.window(2.6, 1.15, .7, .75, shut='lr', **WOOD)
+        sides(S); rushes(-x, -y, x, y, H, R_, 1, crest='a'); P = F.P; bar(P, x-.55, x+.55, H+1.4, h=.16); bar(P, x-.5, x+.5, H+.42, h=.13); face('dark', [P(a, h, .03) for a, h in ((x-.35, H+.5), (x+.35, H+.5), (x+.35, H+1.32), (x-.35, H+1.32))], (1, 1, 1)); [boards(P, F.M, x+a*.53, H+.5, .36, .8, .09, 'wood', 2) for a in (-1, 1)]; chimney(-1.1, -.6, H+1.4, H+R_+1.2, .8, 'rim', 'rimblock')
+        q = S['R']; lean(q, 6.3, 3.4, 1.9, 2.55, 1.9, 'rim', door=1.5, roof=RUSH, **WOOD)
+    if v == 3:                          # a stair on the street goes to the family above; the lower floor is a store
+        a = flight(F.P, F.M, .55, u, 1, 1.05, .28); F.door(a, .95, 1.95, z=u, step=None, **WOOD); F.window(1.5, u+.9, .65, .8, shut='lr', **WOOD); S['R'].door(2.2, 1.3, 1.95, step='rimblock', **WOOD); S['R'].window(5.2, 1.15, .6, .6, shut='c', **WOOD); S['R'].window(4.0, u+.9, .65, .8, shut='lr', **WOOD); B.window(1.6, u+.9, .65, .8, shut='lr', **WOOD); B.window(4.1, 1.1, .6, .6, shut='c', **WOOD)
+        sides(S); rushes(-x, -y, x, y, H, R_, 1, crest='ab'); hatch(F.P, F.M, x, H+.45, .7, .85, 'wood'); P = F.P; [beam(P(a+e, u-.02, .98), P(a+e, u+1.95, .98), .13, .13) for e in (-.55, .58)]; m = .45; slope(P(a-.9, u+1.95, 1.3), P(a+.95, u+1.95, 1.3), P(a+.95, u+2.45, 0), P(a-.9, u+2.45, 0), .2, cell=1, lump=.04, hem=.05, **RUSH); beam(P(a-.75, u+1.95, .98), P(a+.8, u+1.95, .98), .14, .14, 'woodlight'); chimney(-1.5, 1.8, H+1.0, H+R_+1.2, .85, 'rim', 'rimblock')
+    corners(H-.05, *c)
+def rim_store(v):                       # rafts load only at high tide, so goods must wait
+    u = LOW; H, R_ = (4.8, 4.7, 4.8, 4.75)[v], 2.5
+    (x0, x1, y0, y1), (a, b, c, d), h = (((-5.4, .1, -4.4, 4.4), (.1, 5.5, -2.3, 3.7), 3.2), ((-5.2, 0, -4.2, 4.2), (0, 6.2, -2.6, 2.6), 3.0), ((-5.3, .1, -2.2, 5.2), (.1, 5.7, -4.6, 2.6), 3.3), ((-5.3, 0, -4.3, 4.1), (0, 5.2, -3.4, 2.8), 4.1))[v]
+    S = rim(x0, y0, x1, y1, H); F, B = S['F'], S['B']; T = rim(a, c, b, d, h); t = T['F']; w = b-a; r = (2.5, 2.3, 2.6, 2.3)[v]
+    F.door((1.5, 3.7, 1.6, 3.6)[v], 1.05, 2.0, step='rimblock', **WOOD); F.window((3.9, 1.5, 3.8, 1.5)[v], 1.1, .7, .75, shut='lr', **WOOD); [F.window(q, u+.95, .65, .8, shut=k, **WOOD) for q, k in (((1.5, 'lr'), (3.9, 'l')), ((1.5, 'lr'), (3.7, 'r')), ((2.7, 'lr'),), ((1.4, 'r'), (3.7, 'lr')))[v]]; B.window(1.7, u+.9, .65, .8, shut='lr', **WOOD); B.door(3.7, .95, 1.95, step='rimblock', **WOOD); S['L'].window((3.0, 5.2, 4.0, 2.6)[v], u+.9, .6, .75, shut='c', **WOOD)
+    wide_door(t, (2.6, 2.3, 3.0, 2.6)[v], (2.4, 2.3, 2.6, 2.3)[v], 2.35, v in (1, 2)); T['R'].window((3.6, 0, 4.6, 3.3)[v] or 1.2, 1.5, .5, .5, shut='c', **WOOD)
+    if v == 3: t.door(2.6, 1.15, 1.3, z=2.75, step=None, **WOOD)
+    sides(S); sides(T, *'FRB'); rushes(x0, y0, x1, y1, H, R_, 1, crest=('', 'ab', 'a', '')[v]); hatch(F.P, F.M, (x1-x0)/2, H+.4, .7, .85, 'wood'); chimney((-3.9, -1.2, -4.0, -1.3)[v], (1.4, 2.0, 2.6, -.6)[v], H+1.0, H+R_+1.3, .85, 'rim', 'rimblock')
+    corners(H-.05, (x0, y0, 1, 1), (x1, y0, -1, 1)); corners(h-.05, (b, c, -1, 1))
+    if v == 1:                          # the ridge of the store goes into the wall of the house, so its loft door is at the side
+        rushes(a, c, b, d, h, r, 0, walls='b', over=.5); q = T['R']; hatch(q.P, q.M, (d-c)/2, h+.2, 1.0, 1.15, 'wood'); hoist(q.P, (d-c)/2, h+1.75, 1.6, 2.5, 'crate'); [buttress(t.P, e, 'rim', [(1.7, .55)], .8) for e in (.55, 4.9)]; goods(4.7+.5, c-1.3, 'sb'); goods(b+.9, -1.0, 'c')
+    else:
+        rushes(a, c, b, d, h, r, 1, crest='a' if v == 2 else ''); q = t
+        if v != 3: hatch(q.P, q.M, w/2, h+.2, 1.0, 1.15, 'wood')
+        hoist(q.P, w/2, h+(1.72, 0, 1.75, .95)[v], (1.6, 0, 1.5, 1.7)[v], (2.3, 0, 2.1, 1.9)[v], 'crate' if v == 2 else 'sack')
+        if v == 0: goods(4.3, c-.7, 'cc'); goods(4.6, c-1.6, 's'); buttress(T['R'].P, 1.2, 'rim', [(2.0, .6)], .9); buttress(T['R'].P, 5.0, 'rim', [(2.0, .6)], .9)
+        if v == 2: [buttress(T['R'].P, e, 'rim', [(2.1, .6)], .9) for e in (.9, 3.2, 6.2)]; goods(-1.2, -3.3, 'bb'); goods(-1.1, -4.2, 's')
+        if v == 3: goods(4.5, c-.7, 'bs'); [buttress(t.P, e, 'rim', [(1.9, .5)], .75) for e in (.5, 4.75)]
+def rim_carriers(v):                    # carriers wait for the tide behind the open arches, and sleep above them
+    X, y0, y1, n, rr, H1, h2 = ((6, -4.6, .9, 5, .95, 2.75, 2.05), (5.6, -4.6, 1.0, 3, 1.4, 2.95, 2.0), (6.2, -4.4, 1.2, 4, 1.15, 2.85, 2.1), (6.3, -4.6, .8, 3, 1.05, 2.85, 2.1))[v]; H = H1+h2; yb = y0+2.9; r = .88*(y1-y0)/2
+    sp = H1-.45-rr*.82-.15; xa = X-4.7 if v == 3 else X; arcade(-X, xa, y0, y0+.55, H1, n, rr, sp); [face('rim', q, (.62, .62, .62)) for q in ([(-X+.3, a, h) for a, h in ((y0+.5, 0), (yb, 0), (yb, H1), (y0+.5, H1))], [(xa-.3, a, h) for a, h in ((yb, 0), (y0+.5, 0), (y0+.5, H1), (yb, H1))])]; U = Side((-X, y0, H1), (1, 0, 0), 2*X, h2, 'rim', lump=.045, cells=1.5, proud=10); k = (6, 5, 5, 6)[v]
+    for i in range(k):
+        x = (1.05, 3.0, 5.0, 6.9, 10.2, 11.7)[i] if v == 3 else 2*X*(i+.5)/k; U.window(x, .75, .6, .7, shut=('lr', 'l', 'lr', 'r', 'c', 'lr')[i], **WOOD)
+    if v == 3: Z = Side((xa, y0, 0), (1, 0, 0), X-xa, H1, 'rim', lump=.045, cells=1.5); Z.build(); U.door(flight(at((-X, y0, 0), (1, 0, 0))[0], U.M, 2*X, H1, -1, 1.05, .28), .95, 1.85, step=None, **WOOD)
+    U.build(); S = rim(-X, y0, X, y1, H); I = Side((-X, yb, 0), (1, 0, 0), 2*X, H1, 'rim', proud=5)
+    I.door((6.0, 3.0, 8.0, 5.0)[v], 1.1, 2.05, step=None, **WOOD); wide_door(I, (2.6, 7.6, 3.2, 2.2)[v], 2.0, 2.15); I.build(); face('wood', [(-X, yb, H1-.02), (X, yb, H1-.02), (X, y0+.5, H1-.02), (-X, y0+.5, H1-.02)], (.5, .5, .5), None, (1, 0, 0)); [beam((x, y0+.5, H1-.12), (x, yb, H1-.12), .18, .2) for x in np.linspace(-X+.7, X-.7, 9)]
+    S['R'].window(3.9, H1+.75, .6, .7, shut='c', **WOOD); S['L'].window(2.2, H1+.75, .6, .7, shut='lr', **WOOD)
+    sx, sw, sl = ((0, 5.5, 5.2), (-2.6, 5.2, 5.0), (3.0, 5.4, 4.6), (-3.2, 5.0, 5.4))[v]; T = rim(sx-sw/2, y1, sx+sw/2, y1+sl, H); [q.window(2.6, 1.2, .65, .75, shut='lr', **WOOD) for q in (T['L'],)]; T['R'].door(2.4, 1.05, 2.0, step='rimblock', **WOOD); T['R'].window(2.6, H1+.75, .6, .75, shut='l', **WOOD); T['B'].window(sw/2, H1+.75, .65, .75, shut='lr', **WOOD); T['B'].window(1.5, 1.2, .6, .7, shut='c', **WOOD)
+    S['B'].window(2.0 if v != 2 else 9.0, H1+.75, .6, .7, shut='lr', **WOOD); v in (0, 1) and S['B'].window(2*X-2.0 if v == 0 else 3.9, 1.2, .6, .7, shut='l', **WOOD)
+    sides(S, *'RBL'); sides(T, *'RBL'); m = r/((y1-y0)/2); rushes(-X, y0, X, y1, H, r, 0, crest=('', 'ab', '', 'a')[v]); wing_roof(y1, y1+sl, -sx, sw, H, m, ((y0+y1)/2, (y1-y0)/2), 1, .45, .4, th=.36, turn=True, high=.22, cell=1.4, lump=.1, hem=.08, **RUSH); gable_wall((sx+sw/2, y1+sl, H), (-1, 0, 0), sw, m*sw/2, 'rim')
+    corners(H-.05, (-X, y0, 1, 1), (X, y0, -1, 1), z=sp+.1); chimney(sx+1.3, y1+2.9, H+.7, H+m*sw/2+1.4, .95, 'rim', 'rimblock')
+    if v == 1: chimney(3.6, .1, H+.9, H+r+1.2, .85, 'rim', 'rimblock')
+    g = y0+1.7; goods(*((-5.0, g, 'ccs'), (-4.6, g, 'bbc'), (1.9, g, 'scs'), (-5.3, g, 'cbs'))[v]); goods(*((3.0, g+.2, 'bs'), (1.9, g, 'ss'), (-1.2, g, 'bb'), (-.1, g, 'cc'))[v])
+    for x in ((1.2,), (-.9,), (-4.8,), (-1.3,))[v]: box('woodlight', (x, yb-.55, .42), (1.7, .4, .08)); [box('wood', (x+a, yb-.55, 0), (.12, .36, .42)) for a in (-.65, .65)]
+def rim_rich(v):                        # the front is of cut stone, and the long side on the street shows what it cost
+    f = 2.75; n = (2, 3, 2, 2)[v]; X, y0, y1 = ((5.5, -4.6, 1.4), (4.9, -4.5, 1.5), (5.6, -1.2, 4.8), (5.8, -4.6, 1.2))[v]; H = n*f; D = y1-y0; m = (.9, .95, .88, .98)[v]; r = m*D/2; S = rim(-X, y0, X, y1, H, 'rimcut'); F = S['F']; w = dict(mat='wood', frame='woodlight', fold=.5)
+    fr = v == 2; sx, sw, sl = ((-2.6, 5.5, 5.8), (2.0, 5.2, 5.6), (-3.1, 5.0, 4.4), (2.9, 5.4, 6.0))[v]; e0, e1 = (y0-sl, y0) if fr else (y1, y1+sl); h2 = H if v != 1 else 2*f; T = rim(sx-sw/2, e0, sx+sw/2, e1, h2, 'rimcut' if fr else 'rim'); E = T['F' if fr else 'B']
+    dx = (4.1, 5.0, 8.1, 3.4)[v]; lo = sx+sw/2+X if fr else 0
+    for i in range(n):
+        for x in ((1.5, 4.1, 6.8, 9.4), (1.4, 3.7, 6.1, 8.4), (6.2, 8.1, 10.1), (1.3, 3.4, 5.6, 9.6))[v]:
+            if i == 0 and abs(x-dx) < 1.45: continue
+            if v == 3 and x > 7 and i: continue
+            F.window(x, i*f+.95, .8, 1.05, shut='lr' if rnd.random() < .75 else 'l', **w)
+    arched_door(lambda x, z, e=0: F.P(dx+x, z, e), 1.5, 2.05, 0, 'door', 'rimblock', 5, ringw=.36); box('rimblock', F.P(dx, 0, .45), (2.5, .9, .17))
+    bl = X-sx-sw/2 if not fr else 2*X; lo_b = 0 if X-sx-sw/2 > X+sx-sw/2 or fr else X-sx+sw/2; br = bl if lo_b == 0 else X+sx-sw/2
+    for i in range(n): S['B'].window(lo_b+br*.5, i*f+1.0, .75, .95, shut='lr', **w); (fr or br > 4.6) and S['B'].window(lo_b+br*.82, i*f+1.0, .75, .95, shut='r', **w)
+    if fr: S['B'].door(2.0, 1.0, 2.05, step='rimblock', **WOOD); S['B'].window(2.0, f+1.0, .75, .95, shut='lr', **w)
+    for i in range(n): S['R'].window(D*.5, i*f+1.0, .75, .95, shut='lr' if i else 'c', **w); S['L'].window(D*.45, i*f+1.0, .75, .95, shut='l' if i else 'c', **w)
+    for k in 'LR':
+        for i in range(2): (i or fr or k == 'L') and T[k].window(sl*.55, i*f+1.0, .7, .85, shut='lr' if i else 'c', **w)
+    if not fr: wide_door(T['R'], 2.6, 2.1, 2.3)
+    for i in range(2): E.window(sw/2 if i else sw*.3, i*f+1.0, .8, 1.0, shut='lr', **w)
+    P = F.P
+    keep = [(-1, i*f-.5, 30, .7) for i in range(1, n+1)]; [s_.build(keep=keep+[(dx-1.2, 0, 2.4, 2.6)]*(s_ is F)) for s_ in S.values()]; [T[k].build(keep=keep) for k in ('FRL' if fr else 'RBL')]
+    lv = dict(mat='leaves', edge='rimblock'); bands = [i*f-.28 for i in range(1, n)]+[H-.5]
+    for z in bands: leafrow(P, lo-.0 if fr else -.09, 2*X+.09, z, **lv); leafrow(S['R'].P, -.09, D+.09, z, **lv); leafrow(S['L'].P, -.09, D+.09, z, **lv); fr and [leafrow(T['F'].P, -.09, sw+.09, z, **lv), leafrow(T['R'].P, -.09, sl, z, **lv), leafrow(T['L'].P, 0, sl+.09, z, **lv)]
+    kw = dict(cell=1.6); rushes(-X, y0, X, y1, H, r, 0, crest=('ab', 'ab', 'b', 'ab')[v], mat='rimcut', over=.5, eave=.5, **kw); r2 = m*sw/2
+    if h2 == H: wing_roof(y0 if fr else y1, e0 if fr else e1, -sx, sw, H, m, ((y0+y1)/2, D/2), -1 if fr else 1, .5, .5, th=.36, turn=True, high=.22, cell=1.5, lump=.1, hem=.08, **RUSH); gable_wall((sx-sw/2, e0, H) if fr else (sx+sw/2, e1, H), (1 if fr else -1, 0, 0), sw, r2, 'rimcut' if fr else 'rim')
+    else: rushes(sx-sw/2, y1, sx+sw/2, e1, h2, r2, 1, walls='b', over=.5)
+    hatch(E.P, E.M, sw/2, h2+.45, .95, 1.1, 'wood'); not fr and hoist(E.P, sw/2, h2+1.95, 1.4, .9)
+    corners(H-.55, (-X, y0, 1, 1), (X, y0, -1, 1)) if not fr else corners(H-.55, (X, y0, -1, 1), (sx-sw/2, e0, 1, 1), (sx+sw/2, e0, -1, 1))
+    for x, y, q in (((-4.9, -.4, 1.0), (3.4, -.9, 1.0)), ((-4.3, -.7, 1.0), (4.3, -.7, 1.0)), ((4.9, 2.7, 1.0), (.9, 2.6, .95)), ((-5.2, -.9, 1.0), (.2, -.8, .95)))[v]: chimney(x, y, H+1.4, H+r+1.5, q, 'rimcut', 'rimblock')
+    if v == 2:                          # a court on the street, behind a wall with a gate
+        yard('rim', (X-.2, y0), (X-.2, e0+.2), (X-2.1, e0+.2), h=1.7, cap='rimblock'); yard('rim', (sx+sw/2+1.55, e0+.2), (sx+sw/2, e0+.2), h=1.7, cap='rimblock'); g = at((sx+sw/2+1.55, e0+.2, 0), (1, 0, 0)); L_ = X-2.1-sx-sw/2-1.55; [beam((sx+sw/2+1.55+a*L_, e0+.2, 0), (sx+sw/2+1.55+a*L_, e0+.2, 2.3), .24, .24) for a in (0, 1)]; beam((sx+sw/2+1.3, e0+.2, 2.35), (X-1.85, e0+.2, 2.35), .24, .22, 'woodlight'); [boards(g[0], g[1], L_*(.25+a*.5), .08, L_/2-.03, 1.75, 0, 'wood', 4) for a in (0, 1)]
+    if v == 3:                          # a room of wood that stands out above the street
+        x, b, d = 7.9, 2.6, 1.15; z = f-.02; Q = Side(P(x-b/2, z, d), (1, 0, 0), b, H-z-.02, 'wood'); [beam(P(x+a*(b/2-.15), z-.1, -.1), P(x+a*(b/2-.15), z-.1, d+.1), .2, .22) for a in (-1, 0, 1)]; [beam(P(x+a*(b/2-.15), z-1.0, .04), P(x+a*(b/2-.15), z-.18, d*.8), .15, .15) for a in (-1, 0, 1)]
+        for o, u_, q in ((P(x-b/2, z, d), (1, 0, 0), b), (P(x+b/2, z, d), (0, 1, 0), d), (P(x-b/2, z, 0), (0, -1, 0), d)):
+            A = at(o, u_)[0]; hs = [(b*.28, .95, .7, 1.0), (b*.72, .95, .7, 1.0)] if q == b else []; BUILD.planks(A, q, 0, H-z-.05, hs, None, 'woodlight', .26); [BUILD.frame(A, at(o, u_)[1], *h_) for h_ in hs]; beam(A(0, 0), A(0, H-z), .17, .17); beam(A(q, 0), A(q, H-z), .17, .17)
+        m_ = .5; slope(P(x-b/2-.3, H-.15, d+.35), P(x+b/2+.3, H-.15, d+.35), P(x+b/2+.3, H+.62, -.35), P(x-b/2-.3, H+.62, -.35), .26, cell=1.2, lump=.05, hem=.05, **RUSH)
 # ---------- the files
 LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'leaves', 'door', 'bark', 'leaf', 'rubble', *BASIC], [('square', dry_raw, (1,)), ('normal', dry_normal, ()), ('barn', dry_barn, (1, 3)), ('workshop', dry_workshop, (3,)), ('rich', dry_rich, (3,))]),
-    'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))])}
+    'tranelle-water': (['plank', 'fresh', 'bark', 'moss', 'thatch', 'leavesgreen', 'rope', 'fish', 'fishred', *BASIC], [('square', wet_square, (2,)), ('normal', wet_normal, (3,)), ('new-wing', wet_wing, (3,)), ('work-floor', wet_work, (2,)), ('leading-family', wet_rich, (0,))]),
+    'tranelle-coast': (['rim', 'rimcut', 'rimblock', 'olive', 'leaves', 'door', 'rope', 'sack', *BASIC], [('small', rim_small, (3,)), ('normal', rim_normal, (1,)), ('tide-store', rim_store, (1,)), ('carriers', rim_carriers, (2,)), ('rich', rim_rich, ())])}
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
