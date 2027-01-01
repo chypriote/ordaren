@@ -66,13 +66,22 @@ function ransoms(food, land, budget) {
   return budget;
 }
 
+// The lord at the top of the ones whom a town obeys. A lord can obey another one.
+function lordAbove(food, land) {
+  const seen = new Set([land]);
+  let top = land;
+  for (let next = landIn(food.lands, top.holder); next?.ruler && !seen.has(next); next = landIn(food.lands, top.holder)) seen.add((top = next));
+  // Two who obey each other have no lord at the top.
+  return landIn(food.lands, top.holder)?.ruler ? land.name : top.name;
+}
+
 // One year of pay. A ruler pays from each town that obeys, and each of these towns has its own soldiers.
 // Rules: war 42, war 43, war 44.
 export function payYear(food, luck, tell) {
   const rulers = new Map();
   for (const land of food.lands) {
     if (!land.ruler) continue;
-    const owner = landIn(food.lands, land.holder)?.ruler ? land.holder : land.name;
+    const owner = lordAbove(food, land);
     rulers.set(owner, [...(rulers.get(owner) ?? []), land]);
   }
   for (const [name, lands] of rulers) {
