@@ -62,8 +62,14 @@ const FOR_FIELDS = 42000;
 // Beetles and wet stores take this part of a small store in half a year. A store for more days than "OLD" rots much
 // faster, because the grain at the bottom gets old.
 const ROTS = 0.01, OLD = 385;
-// Rule: food 32.
-export const stale = ({ store, people }) => Math.min(1, ROTS * (1 + (1000 * store / people / FOOD / OLD) ** 3));
+// Without salt, it rots faster.
+// Rules: food 32, trade 16.
+export const stale = ({ store, people, lack }) => Math.min(1, ROTS * (1 + (1000 * store / people / FOOD / OLD) ** 3) * (1 + (lack?.salt ?? 0)));
+// Without metal for their tools, the fields give less, and without wood, fewer houses are built, so fewer children stay. A town with little
+// grain of its own eats more of it without dried fish.
+// Rule: trade 16.
+const BAD_TOOLS = 0.05, NO_HOUSES = 0.5, NO_FISH = 0.05, NO_SPICES = 2;
+const little = ({ fields, people }) => Math.max(0, 1 - fields / (people * EATS));
 // Hungry people work more land, and new ground gives less than the old one.
 const ANSWER = 0.3, MOST_WORK = 1.25;
 // While the stores are not full, people work so much more land than they need in a normal year. A clever ruler works more of it, and
@@ -258,11 +264,16 @@ export function harvest(before, seed, wars = before.wars) {
     fillSeats(folk, own('seats'), tellFolk, mood);
   } else drySeaYear(food, own('the Dry Sea'), tellFolk); // The water from the ice comes at the start of the second half year.
   findRulers();
+  // Without spices there is no meat for the rich, so the noble families of a city love their ruler less.
+  const noble = new Set(Object.values(folk.seats).filter(({ title }) => title.startsWith('Head of a noble family')).map(({ land }) => land));
   for (const land of lands) {
     if (!land.ruler) continue;
     if (land.holder && year >= land.until) land.holder = null;
     // People forget slowly.
-    if (!land.hungry && land.obeys < 5) land.obeys += 0.1;
+    // Rule: trade 16.
+    const without = noble.has(land.name) ? NO_SPICES * (land.lack?.spices ?? 0) : 0;
+    if (!land.hungry && land.obeys < 5 - without) land.obeys += 0.1;
+    else if (without && land.obeys > 5 - without) land.obeys = Math.max(1, land.obeys - 0.1);
   }
   // Rule: food 7.
   const room = (land) => land.full * (1 + MORE_ROOM * Math.max(0, (land.ruler?.cleverness ?? 5) - 5)) + (saves(food, land.name)?.need[land.name] ?? 0);
@@ -300,8 +311,8 @@ export function harvest(before, seed, wars = before.wars) {
 
   const left = new Map(lands.map((land) => {
     const weather = sky.of(land.region, land.name);
-    const eats = land.people * EATS / 2;
-    const field = grain({ fields: land.fields, stones: land.pays ? gets(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - eaten(land, year)) * (1 - (land.away?.share ?? 0));
+    const eats = land.people * EATS / 2 * (1 + NO_FISH * (land.lack?.dried_fish ?? 0) * little(land));
+    const field = grain({ fields: land.fields, stones: land.pays ? gets(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - BAD_TOOLS * (land.lack?.metal ?? 0)) * (1 - eaten(land, year)) * (1 - (land.away?.share ?? 0));
     // Farmers far away with an army miss the harvest.
     const { away } = land;
     if (away) away.harvests > 1 ? land.away = { ...away, harvests: away.harvests - 1 } : delete land.away;
@@ -401,7 +412,7 @@ export function harvest(before, seed, wars = before.wars) {
     const miss = Math.min(0.6, lacks / eats);
     missing.set(land.name, lacks);
     if (miss < 0.03) {
-      land.people *= 1 + (GROWS - 1) / 2;
+      land.people *= 1 + (GROWS - 1) / 2 * (1 - NO_HOUSES * (land.lack?.wood ?? 0));
       continue;
     }
     land.hungry = 3;

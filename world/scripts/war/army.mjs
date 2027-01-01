@@ -80,6 +80,7 @@ export function army(name, km, now = {}) {
     name, fighters, days, carts, bearers,
     leader: leads && person(leads),
     training: stat('war training', 'training'), loyalty: stat('loyalty to their ruler', 'obeys'), hope: stat('hope', 'hope'),
+    noMetal: now[name]?.lack?.metal ?? 0,
     walls: km ? 0 : stat('defense', 'defense'),
   };
 }
@@ -113,7 +114,7 @@ export function join(name, armies) {
   return {
     name,
     fighters: Object.fromEntries(['farmers', 'soldiers', 'knights', 'swords'].map((kind) => [kind, total(kind)])),
-    days: middle('days'), training: middle('training'), loyalty: middle('loyalty'), hope: middle('hope'),
+    days: middle('days'), training: middle('training'), loyalty: middle('loyalty'), hope: middle('hope'), noMetal: armies.reduce((sum, one) => sum + (one.noMetal ?? 0) * size(one), 0) / all,
     carts: armies.reduce((sum, { carts }) => sum + carts, 0),
     bearers: armies.flatMap(({ bearers }) => bearers),
     leader: armies.toSorted((one, two) => size(two) - size(one)).find(({ leader }) => leader)?.leader,
