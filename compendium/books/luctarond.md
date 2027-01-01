@@ -11,7 +11,7 @@ Luctarond has two gates, and both are busy. In the east, all the grain that come
 | --- | --- |
 | Stronghold | [Falsariva](#falsariva), and [Lacaten](#lacaten) in the east |
 | Roads today | Orshon, Pashon Shon and Ladrashon |
-| Arms | A green key on sand |
+| Arms | A white star with four rays on dark blue |
 | Known for | The toll book |
 
 > "They count your load, write it in a book and are very polite about it."
@@ -29,7 +29,7 @@ Today many of them work at the gates. They count the loads, write them in the to
 
 ![The arms of Luctarond](../pictures/07-the-knights-and-the-roads/luctarond-arms.webp "left small")
 
-The shield shows a green key on the color of sand. Above the helmet stands a tower, with a key on its door. A knight wears the key on the chest and often a ring of real keys on the belt.
+The shield shows a white star with four rays on dark blue. Above the helmet stands a tower, with a key on its door. A knight wears the star on the front cloth, and often a ring of real keys on the belt.
 
 ## The sword of Galbren
 
