@@ -20,6 +20,8 @@ const GOODS = firstDay('goods').filter((row) => +row.cart_in_grams_of_astrel).ma
 const KINDS = Object.fromEntries(GOODS.filter(({ instead }) => !instead).map((good) => [good.name, [good, ...GOODS.filter(({ instead }) => instead === good.name)]]));
 const KINDS_OF_GOODS = Object.values(KINDS), METALS = new Set(KINDS.metal.map(({ name }) => name));
 export const WARES = GOODS.map(({ name }) => name);
+// What a town pays for a cart of metal.
+export const metalCart = (land) => land.asks?.metal ?? KINDS.metal[0].usual;
 // Only rich people buy spices. Of all other goods, a town buys more when it has more coins.
 const LUXURY = 'spices';
 const SCORES = Object.fromEntries(firstDay('goods-of-places').map((row) => [row.place, row]));
@@ -260,7 +262,8 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
   for (let again = 0; again < 6; again++) {
     const got = earned();
     paid = [0, 1].map((k) => lands.map((_, i) => {
-      const can = SPENDS * (chests[i] + got[i]) - (k ? owes[0][i] : 0);
+      // A coin that the ruler used this year cannot pay a second thing.
+      const can = SPENDS * (chests[i] - (lands[i].used ?? 0) + got[i]) - (k ? owes[0][i] : 0);
       return owes[k][i] ? Math.min(1, Math.max(0, can) / owes[k][i]) : 1;
     }));
   }

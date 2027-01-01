@@ -3,6 +3,7 @@ import { firstDay } from '../shared/lists.mjs';
 import { quarrel } from '../food/hunger.mjs';
 import { isAdult } from '../people/people.mjs';
 import { coinsInside, coinsOf, crevicesOf, moves } from '../trade/chest.mjs';
+import { owes } from './pay.mjs';
 import { flees, heirs, leads, sit, WEAK_YEARS } from '../people/seats.mjs';
 
 const towns = Object.fromEntries(firstDay('places').map((row) => [row.place, { coins: +row.coins_in_grams_of_astrel, fighters: +row.fighters_in_a_war }]));
@@ -90,11 +91,13 @@ function ransom(food, { winner, loser }, luck, tell) {
   const [wins, loses] = [winner, loser].map((town) => lands.find(({ name }) => name === town));
   // The coins pay the next war of the winner, and are missing in the war of the loser.
   // Who cannot pay at once, pays for years.
+  // Rule: war 42.
   const grams = ransomOf(food, { winner, loser, title: seat.title });
   const [part, whole] = [winner, loser].map((town) => grams / Math.max(1, wealth(food, town)));
   // A ransom of more than the whole wealth makes the rest longer too, but each more coin counts less.
   const gain = Math.min(1, part), weight = whole / (1 + whole / 2);
   const [soon, later] = [Math.max(1, Math.round(4 - 10 * gain)), Math.round(2 + 8 * weight)].map((rest) => year + rest);
+  if (wins) owes(loses, wins, grams);
   if (wins) wins.tired = Math.min(wins.tired, soon);
   loses.tired = Math.max(loses.tired, later);
   if (kings[winner]) kings[winner].rest = Math.min(kings[winner].rest, soon);

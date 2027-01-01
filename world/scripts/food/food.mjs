@@ -40,6 +40,7 @@ import { firstForest, forestYear } from '../forest/forest.mjs';
 import { firstFree, freeEat, freeYear } from '../villages/free.mjs';
 import { firstPlaces, placesEat, placesYear } from '../places/places.mjs';
 import { judgements } from '../towns/judge.mjs';
+import { payYear, paysDuel, takes } from '../war/pay.mjs';
 import { despair, firstState, stateYear } from '../towns/state.mjs';
 import { deedsYear } from '../people/deeds.mjs';
 import { carry, firstChest, richer } from '../trade/chest.mjs';
@@ -258,6 +259,8 @@ export function harvest(before, seed, wars = before.wars) {
     findRulers();
     freeYear(food, own('villages'), tellFolk);
     findRulers();
+    payYear(food, own('pay'), tellFolk);
+    findRulers();
     deedsYear(food, own('deeds'), tellDeed);
     findRulers();
     judgements(food, own('judges'), tell);
@@ -312,7 +315,9 @@ export function harvest(before, seed, wars = before.wars) {
   const left = new Map(lands.map((land) => {
     const weather = sky.of(land.region, land.name);
     const eats = land.people * EATS / 2 * (1 + NO_FISH * (land.lack?.dried_fish ?? 0) * little(land));
-    const field = grain({ fields: land.fields, stones: land.pays ? gets(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - BAD_TOOLS * (land.lack?.metal ?? 0)) * (1 - eaten(land, year)) * (1 - (land.away?.share ?? 0));
+    const field = grain({ fields: land.fields, stones: land.pays ? gets(land) : 1, hands: land.people / land.atFirst, war: wars.includes(land.name) || Boolean(food.closed && land.region === 'Tranelle') }, weather) * (1 - BAD_TOOLS * (land.lack?.metal ?? 0)) * (1 - eaten(land, year)) * (1 - (land.away?.share ?? 0))
+      // Soldiers work no fields. About half of the people of a town work them.
+      * (1 - Math.min(1, 2 * (land.soldiers ?? 0) / land.people));
     // Farmers far away with an army miss the harvest.
     const { away } = land;
     if (away) away.harvests > 1 ? land.away = { ...away, harvests: away.harvests - 1 } : delete land.away;
@@ -326,6 +331,8 @@ export function harvest(before, seed, wars = before.wars) {
     const luck = own('after a fight', attack.who, land.name);
     tell(attack);
     const who = lands.find(({ name }) => name === attack.who);
+    paysDuel(food, attack.duel);
+    paysDuel(food, attack.then?.duel);
     for (const [name, dead] of Object.entries(attack.dead)) lands.find((one) => one.name === name).people -= dead;
     who.tired = year + 4;
     for (const name of Object.keys(attack.against)) { const one = lands.find((land) => land.name === name); one.tired = Math.max(one.tired, year + 1); }
@@ -339,6 +346,7 @@ export function harvest(before, seed, wars = before.wars) {
         who[what] += moves;
       }
     }
+    if (attack.town) takes(land, who);
     if (attack.town) Object.assign(land, { holder: who.name, since: year, until: year + attack.obeys, obeys: 3 });
     const leader = attack.leaders;
     for (const name of [attack.who, attack.land]) {

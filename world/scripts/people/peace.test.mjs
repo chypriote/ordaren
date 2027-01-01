@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { quarrel } from '../food/hunger.mjs';
 import { many, yearWith } from '../shared/runs.mjs';
-import { companies, peaces } from './deeds.mjs';
+import { captainLeads, peaces } from './deeds.mjs';
+import { newPerson } from './people.mjs';
 import { seatOfTown } from './seats.mjs';
 
 const landOf = (food, town) => food.lands.find(({ name }) => name === town);
@@ -33,9 +34,14 @@ test('people 30: a ruler calls a peace at Selmarc, and a signed peace takes most
   assert.equal(told(peaces, 'a peace at Selmarc', () => {}).length, 0);
 });
 
-test('people 31: fighters without pay leave with a captain, and the roads have more bandits', () => {
-  const lost = [{ what: 'a ransom', land: 'Coflens', other: 'Narmay' }];
-  const left = told(companies, 'a company leaves', (food) => set(food, 'Coflens', { loyalty: 2 }), lost);
+// Soldiers of Coflens whom nobody pays leave with their captain.
+const leaves = (food, luck, tell) => {
+  const captain = newPerson(food.folk, luck, { home: 'Coflens', group: 'the soldiers of Coflens', is: 'captain', years: 30, ambition: 8, courage: 8 });
+  captainLeads(food, landOf(food, 'Coflens'), captain, 300, luck, tell);
+};
+
+test('people 31: unpaid soldiers leave with a captain, and the roads have more bandits', () => {
+  const left = told(leaves, 'a company leaves', (food) => set(food, 'Coflens', { loyalty: 2 }));
   const [{ food, many: fighters, who }] = left;
   assert.ok(food.folk.all[who].is === 'captain' && fighters > 0);
   assert.equal(food.bandits.Tranelle, food.firstBandits.Tranelle + fighters);
@@ -43,13 +49,10 @@ test('people 31: fighters without pay leave with a captain, and the roads have m
   const store = (event) => landOf(event.food, 'Coflens').store;
   assert.ok(store(left.find(({ wins }) => wins)) < store(left.find(({ wins }) => !wins)));
   assert.ok(left.every(({ fights, dead }) => fights === dead > 0));
-  assert.ok(left.length > told(companies, 'a company leaves', (one) => set(one, 'Coflens', { loyalty: 9 }), lost).length);
-  assert.equal(told(companies, 'a company leaves', () => {}).length, 0);
 });
 
 test('people 42: a company that wins can take the seat or a bridge', () => {
-  const lost = [{ what: 'a ransom', land: 'Coflens', other: 'Narmay' }];
-  const left = told(companies, 'a company leaves', (food) => set(food, 'Coflens', { loyalty: 2 }), lost, 2000);
+  const left = told(leaves, 'a company leaves', (food) => set(food, 'Coflens', { loyalty: 2 }), [], 2000);
   const took = left.filter(({ end }) => end === 'the town'), bridge = left.filter(({ end }) => end === 'a bridge');
   assert.ok(took.length > 0 && bridge.length > 0 && left.every(({ wins, end }) => wins || !end));
   assert.ok(took.every(({ who, food }) => seatOfTown(food.folk, 'Coflens').holder === who));

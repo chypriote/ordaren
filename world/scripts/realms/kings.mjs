@@ -17,6 +17,7 @@ import { attack, course, rule } from '../war/war.mjs';
 import { marchOf } from '../orders/splits.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
 import { gets } from '../trade/chest.mjs';
+import { paysDuel, takes } from '../war/pay.mjs';
 import { breaks, called, keepsWord, partners, sworn } from '../war/pacts.mjs';
 import { bows, today } from '../towns/state.mjs';
 
@@ -161,7 +162,9 @@ function goes(food, realm, luck, tell, planned) {
   const byForce = !['bread', 'opens'].includes(end.how), broken = byForce ? words : words.filter(({ how }) => how === 'attacks' && !aim.bread);
   breaks(food, broken);
   buries(food, lord, lost[0]);
+  paysDuel(food, end.duel);
   const land = landOf(food, aim.town), before = land?.holder;
+  if (end.won && land) takes(land, home);
   if (plan) for (const [name, away] of Object.entries(plan.away)) landOf(food, name).away = { ...away };
   // The grain that the ruler counted on.
   if (plan && end.won && land) { home.store += TAKES * land.store; land.store *= 1 - TAKES; }
