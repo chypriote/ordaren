@@ -86,9 +86,21 @@ def face_uv(p):
     middle = (u0 + u1) / 2 + (mx - (u0 + u1) / 2) * min(1, max(0, t))
     return ((middle + (p.x - (x0 + x1) / 2) * (u1 - u0) / (x1 - x0)) / W, 1 - (ey + (my - ey) * t) / H)
 
+# the head has its own lay on the two side views too: a plane through the eye, the ear and the mouth
+#       model (depth, height): eye, ear, mouth      picture pixels of them in view 2 (left side), then view 4 (right side)
+SIDE = dict(sorenai=(((-.1726, 1.749), (-.0126, 1.761), (-.181, 1.647)),
+                     ((705, 243), (762, 240), (690, 299)), ((1662, 242), (1605, 241), (1677, 299))),
+            olmiri=(((-.1217, 1.268), (.0094, 1.260), (-.132, 1.197)),
+                    ((709, 260), (785, 262), (693, 316)), ((1662, 260), (1588, 262), (1678, 316))))
+points, left, right = SIDE[NAME]
+LAY = [np.linalg.solve([[y, z, 1] for y, z in points], np.array(px)) for px in (left, right)]
+def side_uv(p, i):
+    u, v = np.array((p.y, p.z, 1)) @ LAY[i]
+    return (u / W, 1 - v / H)
+
 # ---------- paint
 def family(o):
-    k = o.name[:-len(NAME) - 1]
+    k = o.name
     if k in ('Tunic', 'Fold', 'Strap', 'Skirt', 'Skirt fold', 'Skirt point', 'Sash', 'Wrap', 'Faded tip'): return 'cloth'
     if k in ('Body', 'Face', 'Ear', 'Ear rim'): return 'skin'
     return k
@@ -117,7 +129,7 @@ x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPL
 x.inputs['Factor'].default_value = 1; x.inputs['B'].default_value = (.72, .72, .72, 1)      # the picture has its own shade
 nt.links.new(t.outputs['Color'], x.inputs['A']); nt.links.new(x.outputs['Result'], b.inputs['Base Color'])
 for o in parts:
-    if o.name[:-len(NAME) - 1] in OWN: continue
+    if o.name in OWN: continue
     me = o.data; fam = family(o)
     while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
     layer = me.uv_layers.new(name='picture')
@@ -131,15 +143,19 @@ for o in parts:
             vis = sum(clear(p + d * .004, d, fam) for p in samples) / len(samples)
             score = vis ** 2 * (abs(f.normal.dot(d)) + .08)
             if score > best[0]: best = (score, i, vis)
-        # the front of the face has the paint of the front face
-        face = c.z > mz - .9 * (ez - mz) and abs(c.x) < .11 and c.y < 0 and f.normal.y < -.25 and fam != 'Hair'
-        # a pale spot on the tail comes from the linen beside it in the picture
-        if fam in ('Tail', 'Fur', 'Spine fur'):
+        # the head: what looks forward has the paint of the front face, what looks to a side has that profile
+        n = f.normal
+        head = c.z > mz - .9 * (ez - mz) and abs(c.x) < .15
+        face = head and c.y < 0 and -n.y > abs(n.x) and abs(c.x) < .11
+        side = head and not face and abs(n.x) >= abs(n.y) * .6 and abs(n.x) >= abs(n.z) * .6
+        # a pale spot on the tail comes from the linen beside it in the picture, and skin on the hair from the brow
+        if fam in ('Tail', 'Fur', 'Spine fur', 'Hair') and not (face or side):
             u, v = uv(c, best[1])
-            pale = filled[min(H - 1, max(0, int((1 - v) * H))), min(W - 1, max(0, int(u * W)))][1] > .5
-            if pale: best = (best[0], best[1], 0)
-        if face or best[2] >= .4:
-            for li, p in zip(f.loop_indices, pts): layer.data[li].uv = face_uv(p) if face else uv(p, best[1])
+            if filled[min(H - 1, max(0, int((1 - v) * H))), min(W - 1, max(0, int(u * W)))][0] > (.38 if fam == 'Hair' else .55):
+                best = (best[0], best[1], 0)
+        if face or side or best[2] >= .4:
+            for li, p in zip(f.loop_indices, pts):
+                layer.data[li].uv = face_uv(p) if face else side_uv(p, 0 if c.x > 0 else 1) if side else uv(p, best[1])
             seen.append((f.index, c, f.material_index))
         else: hidden.append((f.index, c, f.material_index, best[1]))
     # a face that no view shows borrows the paint of the nearest face of its own color that one view does show
@@ -154,6 +170,13 @@ for o in parts:
         for k, li in enumerate(f.loop_indices): layer.data[li].uv = donor[k % len(donor)]
     me.materials.clear(); me.materials.append(paint)
     for f in me.polygons: f.material_index = 0
+# they are as dark as the paint around them
+for m in {m for o in parts if o.name in OWN for m in o.data.materials if m != paint}:
+    c = m.node_tree.nodes['Principled BSDF'].inputs['Base Color']
+    k = (.4, .3, .22) if m.name.startswith('eye white') else (.55,) * 3      # a warm, quiet white, as in the picture
+    c.default_value = [v * f for v, f in zip(c.default_value[:3], k)] + [1]
+    b_ = m.node_tree.nodes['Principled BSDF']
+    b_.inputs['Roughness'].default_value = .95; b_.inputs['Specular IOR Level'].default_value = .1
 for x in list(bpy.data.materials):
     if not x.users: bpy.data.materials.remove(x)
 
