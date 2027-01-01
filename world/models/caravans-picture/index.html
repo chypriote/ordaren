@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Carts with their loads, the raft and two boats, in the art style of Nico's picture. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Carts, raft and boats</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/ui.css">
+<style>body{background:#e0ddd8}</style></head><body>
+<canvas id="c" aria-label="Carts, a raft and two boats in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Carts, raft and boats</h1><p>Back: a cart for each good (grain, ore, wood; stones, salt, linen and oil; fish, charcoal, spices). Front: raft, guard boat, boat that people pull. Drag to turn.</p></div></header>
+<script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { make } from './caravans.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-12, 22, 16); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.1; floor.receiveShadow = true; scene.add(floor);
+const models = make(); scene.add(...models);
+const cam = new T.PerspectiveCamera(20, 1, .5, 500); cam.position.set(15, 38, 66);
+const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, 0, 0); orbit.minDistance = 8; orbit.maxDistance = 150; orbit.maxPolarAngle = 1.55;
+const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(11, 15.5 / cam.aspect) / 78) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+if (new URLSearchParams(location.search).has('export')) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), g = new T.Group(); g.add(...models.map((m) => m.clone())); const a = await new GLTFExporter().parseAsync(g, { binary: true }); Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([a])), download: 'caravans.glb' }).click(); }
+window.ready = 1;
+</script></body></html>

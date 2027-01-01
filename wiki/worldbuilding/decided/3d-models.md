@@ -20,6 +20,10 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Knights and duels](../../../world/models/knights/index.html)
 - [Three knights in the new art style](../../../world/models/knights-picture/index.html)
 
+## Roads and water
+
+- [Carts, raft and boats](../../../world/models/caravans-picture/index.html)
+
 ## Swords and surges
 
 - [Great swords](../../../world/models/swords/index.html)
