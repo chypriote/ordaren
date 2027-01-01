@@ -21,7 +21,7 @@ Fresauce; Vesauce; Tobraci; Piquet; Carosmi;
 Veciol; Nobas; Famne; Sozop; Cazac;
 Caudo; Orcrisa; Nernodo; Toroc; Lavanas;
 Ponteri; Melato; Troner; Mutripa; Uciusa;
-Pioppoma; Pranunzi; Fivegio (proposal); [Frescapi](../places/varagne/great-lake-south/frescapi.md); [Momela](../places/varagne/great-lake-south/momela.md); [Tocataud](../places/varagne/great-lake-south/tocataud.md);
+Pioppoma; Pranunzi; Fivegio; [Frescapi](../places/varagne/great-lake-south/frescapi.md); [Momela](../places/varagne/great-lake-south/momela.md); [Tocataud](../places/varagne/great-lake-south/tocataud.md);
 Cadopia; Dipri; Nodoro; Firoto; [Asola](../places/varagne/great-lake-south/asola.md);
 Caube
 

@@ -286,7 +286,7 @@ These are towns of [Varagne](../peoples/ondavan/varagne-the-villages.md).
 | Fienca | fieno cavo | hollow hay | 20,000 |
 | Fienlun | fieno lungo | long hay | 20,000 |
 | Firoto | fieno rotto | broken hay | 20,000 |
-| Fivegio (proposal) | fiume vecchio | old river | 20,000 |
+| Fivegio | fiume vecchio | old river | 20,000 |
 | Forcascu | forca scura | dark fork | 20,000 |
 | Fresauce | fresco salice | cool willow | 20,000 |
 | Frescapi | fresca pietra | cool stone | 20,000 |
