@@ -49,6 +49,7 @@ import { affords, attackForGrain, borrowForBread, debtYear, loot } from '../trad
 import { firstMarket, marketYear } from '../trade/market.mjs';
 import { protectionYear } from '../protection/protection.mjs';
 import { protectorOf } from '../war/army.mjs';
+import { forMetal } from '../war/metal.mjs';
 import { asleep, cityRulers, isCity, touched, wakes } from '../people/rulers.mjs';
 import { notGrain, townLands, withMines } from './towns.mjs';
 import { CART, carts as sendCarts, prices, WAY, wantsToKeep } from './price.mjs';
@@ -473,6 +474,7 @@ export function harvest(before, seed, wars = before.wars) {
     const attack = attacked(food, land, lands, own('weak seat', land.name), false);
     fights(attack && { ...attack, child: Boolean(seat.regent) }, land);
   }
+  if (half === 1) for (const who of lands) fights(forMetal(food, lands, who, own('metal', who.name)));
   // After the second harvest, all stores are full, and two allies can go to war.
   const war = half === 2 && plan(food, lands, own('plans'));
   if (war) {

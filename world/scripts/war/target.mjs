@@ -48,8 +48,18 @@ export function rate(aim) {
 // How much the coins of a town attract a ruler. A town with the coins of an average town gives 1, and ambition makes the difference larger.
 const LIKES_COINS = 1, chests = firstDay('places').map((row) => +row.coins_in_grams_of_astrel).filter(Boolean);
 const AVERAGE = chests.reduce((all, coins) => all + coins, 0) / chests.length;
-// Rule: war 41.
-export const attracts = (land, { ambition }) => +(((1 + coinsInside(land) / AVERAGE) / 2) ** (LIKES_COINS * (ambition / 10) ** 2)).toFixed(4);
+// A town that sells so much metal in half a year, in grams of Astrel, is half as interesting as the richest mine.
+const METAL_OF_A_MINE_TOWN = 15000, WANTS_METAL_MONEY = 0.5;
+const METALS = firstDay('goods').filter((row) => [row.column_in_goods_of_places, row.instead_of].includes('metal'))
+  .map((row) => ({ name: row.column_in_goods_of_places, price: +row.cart_in_grams_of_astrel }));
+// How much the ruler of "taker" wants a town for its metal: more when it sells more, and when the own town lacks metal. An ambitious ruler also wants the money.
+// Rule: war 52.
+export function wantsMetal(land, { lack, ruler }) {
+  const sold = METALS.reduce((all, { name, price }) => all + (land.wares?.[name]?.sells ?? 0) * price, 0);
+  return sold / (sold + METAL_OF_A_MINE_TOWN) * ((lack?.metal ?? 0) + WANTS_METAL_MONEY * (ruler.ambition / 10) ** 2);
+}
+// Rules: war 41, war 52. "taker" is the town of the ruler.
+export const attracts = (land, { ambition }, taker) => +((((1 + coinsInside(land) / AVERAGE) / 2) ** (LIKES_COINS * (ambition / 10) ** 2)) * (taker ? 1 + wantsMetal(land, taker) : 1)).toFixed(4);
 
 // The towns that somebody can attack, the best one first. "holds" are the places that already obey.
 // Rules: war 3, war 4.
