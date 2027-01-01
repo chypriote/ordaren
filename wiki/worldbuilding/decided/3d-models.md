@@ -28,7 +28,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 - [Great swords](../../../world/models/swords/index.html)
 - [Renowned swords](../../../world/models/swords/renowned/index.html)
-- [Renowned swords in the new art style](../../../world/models/swords-picture/index.html)
+- [Renowned swords in the new art style](../../../world/models/swords/picture/index.html)
 - [Regular swords](../../../world/models/swords/regular/index.html)
 - [Surges](../../../world/models/surges/index.html)
 - [The five ultimates](../../../world/models/surges/ultimate.html)
