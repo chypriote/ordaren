@@ -24,6 +24,17 @@ const YOUNG_SOIL = 1.5;
 // Tons of grain from a hectare in a year.
 const perHectareIn = Object.fromEntries(Object.values(REGION).map((region) => { const { people, grain_left_in_tons: left, fields_in_hectares: area } = village(region); return [region, (people * EATS + +left) / area]; }));
 
+// The mining villages near a town dig for it. They have few fields, so most of their grain comes from the town.
+const MINING = firstDay('villages-by-kind').find(({ kind }) => kind === 'Mining village');
+const mines = Object.groupBy(firstDay('mining-villages'), ({ town }) => town);
+const around = Object.groupBy(firstDay('villages-of-the-lords').filter(({ kind }) => kind === 'mining village'), ({ lord }) => lord);
+// Rule: food 26.
+export function withMines(land) {
+  const own = mines[land.name]?.length ?? 0, people = own * MINING.people, fields = own * MINING.fields_in_hectares * (perHectareIn[land.region] ?? 0);
+  const store = own && own * reserve(+MINING.food_store_in_days, +MINING.people, fields / (people * EATS));
+  return { ...land, people: land.people + people, fields: land.fields + fields, store: land.store + store, miners: people + (around[land.name]?.length ?? 0) * MINING.people };
+}
+
 // "played" are the towns that have a land already. Knights, strongholds and the Sorenai live in other scripts.
 // Rule: food 26.
 export function townLands(played) {

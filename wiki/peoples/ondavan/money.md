@@ -17,6 +17,7 @@ Money is metal, and only the metal and its weight count. It does not matter who 
 - **Nodra, around the Mere.** Small, dark chips that people find in the mud. The metal settles from the water into thin crusts, and the tide breaks them. People use the chips for small things, by weight.
 - **Polsier, in Medrenne.** A soft, dark grey metal from the old mines at [Nienfer](../../places/varagne/far-range/nienfer.md), pulled into wire. People wear it around the wrist and cut off a piece to pay.
 - **Far from home.** Money from another region is accepted, but it is worth less the farther it is from its own ground. In [Medrenne](../../nature/medrenne.md), Venross is worth more near the great lake, and Moltren is worth more near [Cadorle](../../places/varagne/far-range/cadorle.md).
+- **Coins stay in the world.** A coin goes from chest to chest: a town pays another town for its goods, a caravan pays the toll of an order, and the order buys grain and metal with it. Also bandits spend what they rob. New metal comes only from its own ground. People bury or lose a few coins each year.
 
 | Region | Money | Pieces |
 | --- | --- | --- |

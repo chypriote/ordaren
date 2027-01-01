@@ -6,7 +6,7 @@ import { targets } from '../war/target.mjs';
 import { sworn, term } from '../war/pacts.mjs';
 import { feel, fightFor, foes, friendship, quarrel } from '../food/hunger.mjs';
 import { today } from '../towns/state.mjs';
-import { coinsOf } from '../war/prisoners.mjs';
+import { coinsOf, moves } from '../trade/chest.mjs';
 import { firstDay, landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { straight, way } from '../shared/roads.mjs';
@@ -40,22 +40,20 @@ function ends(lands, tell) {
   }
 }
 
-// With a store this full, a town pays half in grain. A town earns its coins back, and a protector spends them.
-const TRIBUTE = 0.03, HALF_IN_GRAIN = 0.5, COINS_STAY = 0.9;
+// With a store this full, a town pays half in grain.
+const TRIBUTE = 0.03, HALF_IN_GRAIN = 0.5, MOST_COINS = 0.5;
 const CART = firstDay('prices').find((row) => row.what.startsWith('Cart of grain') && row.where === 'Towns on the Mere');
 const A_TON = 4 * Number(CART.in_grams_of_astrel);
 // Rule: protection 2.
 function pays(food, lands) {
-  for (const land of lands.filter(({ coins }) => coins)) land.coins *= COINS_STAY;
   for (const town of lands.filter(({ protector }) => protector)) {
     const lord = landOf(lands, town.protector);
     const owes = town.full * TRIBUTE * less(quarrel(food, town.name, lord.name), 4, 3) * (1 + friendship(food, town.name, lord.name) / 10);
     const tons = town.hungry ? 0 : Math.min(town.store, owes * more(town.store / town.full, HALF_IN_GRAIN, 8));
-    const grams = Math.min(coinsOf(town), (owes - tons) * A_TON);
+    const grams = Math.min(coinsOf(town) * MOST_COINS, (owes - tons) * A_TON);
     town.store -= tons;
     lord.store += tons;
-    town.coins = (town.coins ?? 0) - grams;
-    lord.coins = (lord.coins ?? 0) + grams;
+    if (grams) moves(town, lord, grams, 'protection');
   }
 }
 

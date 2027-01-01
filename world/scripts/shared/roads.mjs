@@ -148,6 +148,37 @@ export function way(from, to) {
   return answer;
 }
 
+// The "cities" (a Map from a name to a number) that stand on the way from a place to each of the others, and how many km longer the best way around
+// each of them is. Gives for each other place a list of [number, km]. The two ends do not count. Where no way goes around, the km are NO_WAY_AROUND.
+export const NO_WAY_AROUND = 100000;
+export function citiesOnTheWay(from, others, cities) {
+  const ways = waysFrom(from), next = {}, lists = {}, around = new Map();
+  for (const [name, { last }] of Object.entries(ways)) if (last) (next[last] ??= []).push(name);
+  // Only the ways behind the city change. They start again from all places that the city does not cut off.
+  const without = (city) => {
+    const behind = new Set(), far = {}, open = [], todo = [...(next[city] ?? [])];
+    for (const name of todo) { behind.add(name); todo.push(...(next[name] ?? [])); }
+    const reach = (name, km) => { if (km < (far[name] ?? Infinity)) { far[name] = km; put(open, [km, name]); } };
+    for (const name of behind) for (const [other, km] of links[name]) if (other !== city && ways[other] && !behind.has(other) && (other === from || !ENDS.has(other))) reach(name, ways[other].km + km);
+    while (open.length) {
+      const [km, here] = takeFirst(open);
+      if (km > far[here] || ENDS.has(here)) continue;
+      for (const [other, more] of links[here]) if (behind.has(other)) reach(other, km + more);
+    }
+    return far;
+  };
+  const before = (name) => {
+    if (lists[name]) return lists[name];
+    const here = ways[name].last;
+    if (!here || here === from) return (lists[name] = []);
+    return (lists[name] = cities.has(here) ? [...before(here), here] : before(here));
+  };
+  return others.map((name) => before(name).map((city) => {
+    if (!around.has(city)) around.set(city, without(city));
+    return [cities.get(city), Math.min(NO_WAY_AROUND, (around.get(city)[name] ?? Infinity) - ways[name].km)];
+  }));
+}
+
 // The paths that only the Sorenai know. Gives the km between two places on them, and Infinity when no path joins the two.
 const paths = {};
 for (const { a, v, b, s } of ROADS.filter(({ k }) => k === 's')) {

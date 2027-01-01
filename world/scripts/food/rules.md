@@ -5,7 +5,7 @@ How much grain each town has with its villages, who buys and sells it, and what 
 - **food 1. A calm start.** On the first day, each land has enough food for a normal year, the stores are full, and the first 10 years have mild weather. Real hunger comes to the Mere after about 20 years.
 - **food 2. Three things make a harvest smaller:** bad weather, a war near the fields, and tired soil without stones.
 - **food 3. The strong stones become fewer.** Each year, fewer Sorenai are caught, so fewer people find the strong stones, and a field needs more of the others.
-- **food 4. A rich city buys more stones** than a poor one.
+- **food 4. A rich city buys more stones** than a poor one. A town that gets richer buys a little more of them than before.
 - **food 5. A town feeds itself first.** With a full store, a town sells what is over. With a low store it sells only a small part of a good harvest, and a hungry town closes its gate for grain that leaves. Grain can still come in.
 - **food 6. Neresol has enough grain,** but the walk to the other lands is long, and the people who pull the carts eat a part of the grain. Its carts leave when the nearer towns have less to sell, and when bread is dear enough to pay for the way.
 - **food 7. Each town grows a reserve for bad times.** While the stores are not full, the people work a few more fields than they need. They need enough hands and no war for it. A clever ruler works more of these fields and builds more room for the grain.
@@ -41,11 +41,11 @@ How much grain each town has with its villages, who buys and sells it, and what 
 
 ## What happens to a town
 
-- **food 21. A town can walk away.** After lava or a hard hunger, a large part of a town of Neresol can walk away together. A near and large town takes them in, and they serve there. Or they fight, take the town, and one of them rules it. Or nobody lets them in, and many die.
+- **food 21. A town can walk away.** After lava or a hard hunger, a large part of a town of Neresol can walk away together. A near and large town takes them in, and they serve there. Or they fight, take the town, and one of them rules it. Or nobody lets them in, and many die. When no town has bread, they stay.
 - **food 22. Strangers ask for one winter.** People who walk from hunger ask at a gate, and the ruler says yes. They leave in spring, or they stay. A town that likes strangers little asks for its houses back, and a town that obeys little can hang the ruler who said yes.
 - **food 23. A great building falls.** An ambitious ruler of a city of Varagne can build a great hall. Somebody warns, and the hall falls with people on it. The town hangs the builder, or the one who warned builds it again. It happens once in a city.
 - **food 25. The guards of a caravan are the bandits.** More often with many bandits in the crevices. The grain of the caravan is lost, or one of the guards warns the traders. The town then gives strangers no work for some years, also not the honest ones.
-- **food 26. Each town and city of the globe eats from its own land.** It has its own fields, fish or wood, and the farm villages near it: as many as it needs in a normal year. The fields of the new towns in Varagne are younger than the ones of the old cities, so each stone does half more there. [`globe/town_lands.py`](../../../globe/town_lands.py) says which village feeds which town.
+- **food 26. Each town and city of the globe eats from its own land.** It has its own fields, fish or wood, and the farm villages near it: as many as it needs in a normal year. The fields of the new towns in Varagne are younger than the ones of the old cities, so each stone does half more there. [`globe/town_lands.py`](../../../globe/town_lands.py) says which village feeds which town. A mining village of [`mining-villages.csv`](../../../base/first-day/mining-villages.csv) also belongs to its town. It has few fields, so the town buys more grain.
 
 ## The Mere
 

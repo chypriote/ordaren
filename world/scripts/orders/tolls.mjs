@@ -87,9 +87,12 @@ function hired(part) {
   return empty > 0.001 ? [...all, { part, name: null, toll: part.king ? part.toll : 1, wish: usual(part) * empty }] : all;
 }
 
-// The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell. "by" says how many of them each order guards, as a part of all.
+// Without a count of the other goods, a part of their carts follows the grain.
+const withGoods = (arrives) => 0.6 + 0.4 * arrives;
+
+// The carts on each part in one year. "arrives" is the part of the usual grain that the farm cities sell, and "wares" the same for all other goods. "by" says how many of them each order guards, as a part of all.
 // Rules: orders 1, orders 28.
-export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
+export function traffic(roads, { arrives = 1, wares = withGoods(arrives), bandits = 1, year = 0 } = {}) {
   const carts = new Map();
   for (const parts of Object.values(Object.groupBy(roads.filter(({ house }) => !house), ({ group }) => group))) {
     // The caravans first choose a road, and then the knights who go with them.
@@ -105,7 +108,7 @@ export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
       const share = go * all * way.wish / wants * wish / way.wishes / usual(part) * (1 - part.closed);
       const here = carts.get(part);
       here.grain += part.grain * share * arrives;
-      here.other += part.other * share * (0.6 + 0.4 * arrives);
+      here.other += part.other * share * wares;
       if (name) here.by[name] = share;
     }
   }
@@ -115,9 +118,9 @@ export function traffic(roads, { arrives = 1, bandits = 1, year = 0 } = {}) {
 const taken = (part, name) => `${part.id}, ${name}`;
 // What each part brings in a year, and what each order takes there. A caravan pays only the order that it hired.
 export function tolls(roads, about = {}) {
-  const gives = new Map(), { arrives = 1 } = about;
+  const gives = new Map(), { arrives = 1, wares = withGoods(arrives) } = about;
   for (const [part, { by }] of traffic(roads, about)) {
-    const full = part.grain * arrives * part.grainToll + part.other * (0.6 + 0.4 * arrives) * part.otherToll;
+    const full = part.grain * arrives * part.grainToll + part.other * wares * part.otherToll;
     for (const [name, share] of Object.entries(by)) gives.set(taken(part, name), share * full * asks(part, name));
     gives.set(part.id, sum(Object.entries(by), ([name]) => gives.get(taken(part, name))));
   }

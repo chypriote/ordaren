@@ -246,6 +246,12 @@ WOOD_LAND = [LAND[n] for n in ('great forest', 'burnt woodland')]
 KEYWORDS = [('spring', 'water'), ('harbour', 'shore'), ('port', 'shore'), ('forge', 'ore'), ('smith', 'ore'),
             ('mine', 'ore'), ('ore', 'ore'), ('forest', 'wood'), ('wood', 'wood'),
             ('fishing', 'fish'), ('fish', 'fish')]
+# metal: the best ground gives this many points to a town, and it counts half at so many km
+METAL, CARRY = 1.5, 45
+STEEP_ROCK = 250        # m of height between neighbour cells of height.png where the rock shows all its ore. Flat ground hides it
+# mines that the world already has: Ferrun at the edge of its crater, and Caldrun up both banks of the Brunn. The shape of the ground does not show their ore
+KNOWN_ORE = [(-18.35, -13.05), (-18.2, -12.2), (-18.35, -12.4), (20.7, 4.35), (20.4, 3.5), (21.95, 3.7), (17.45, 4.25), (17.8, 4.55), (18.1, 4.6), (19.4, 4.9)]
+SOFT = .6               # soft metal is worth this much of hard metal
 # new scoring parameters for Land.look
 ACCESS_RADIUS = 50      # km radius for terrain accessibility measurement
 GRADIENT_RADIUS = 30    # km radius for elevation gradient measurement
@@ -842,6 +848,29 @@ class Land:
         still = np.isin(g.land, WATER + [LAND['mud flats']])
         self.moat = cKDTree(np.concatenate([xyz(points), self.at_cells(*np.where(still))]))
         self.boats([q[np.linspace(*r[1], len(q)) >= BOATS] for q, r in zip(lines, rows)])
+        self.find_ore(np.stack([x.ravel(), y.ravel()], 1))
+
+    def find_ore(self, cells):
+        """the ground with ore. Hard metal lies in the rims of the two old craters, and soft metal in the old shield, in the folded mountains
+        and in volcanic rock. Steep ground shows more of it"""
+        g, u = self.g, self.cells.data
+        band = np.where(np.abs(90 - (cells[:, 1] + .5) * 180 / g.H) < 60)[0]
+        def near(kinds, half, rim=0):
+            far = cKDTree(g.cells([LAND[n] for n in kinds])).query(u[band], distance_upper_bound=700)[0]
+            return 1 / (1 + (np.abs(np.minimum(far, 9000) - rim) / half) ** 4)
+        hard = np.maximum(near(['the Mere', 'mud flats'], 300, 280), near(['Mirova'], 90))
+        soft = np.maximum.reduce([1.7 * near(['old shield'], 30), near(['high range'], 200), near(['fold hills'], 30),
+                                  near(['lava', 'volcanoes', 'lava tableland'], 80), .7 * near(['rift highland'], 80)])
+        high, low = (f(g.h, 3, mode='wrap').ravel()[band].astype(float) for f in (ndimage.maximum_filter, ndimage.minimum_filter))
+        ore = np.minimum(1, (high - low) / STEEP_ROCK) * np.maximum(hard, SOFT * np.minimum(1.3, soft))
+        ore[cKDTree(u[band]).query(xyz(KNOWN_ORE))[1]] = 1
+        ok = (ore > .12) & ~np.isin(g.land.ravel()[band], WATER + DANGER + [LAND['ice'], LAND['mud flats']])
+        self.ore, self.ore_value = cKDTree(u[band][ok]), ore[ok]
+
+    def metal(self, u):
+        """the metal near each point, from 0 to 1"""
+        far = self.ore.query_ball_point(u, 120)
+        return np.array([(self.ore_value[k] / (1 + (np.linalg.norm(self.ore.data[k] - x, axis=1) / CARRY) ** 4)).max() if k else 0. for x, k in zip(u, far)])
 
     def boats(self, rivers):
         """join the waters that a boat can cross: the wide enough rivers, and each still water that they reach"""
@@ -917,6 +946,7 @@ class Land:
                  mouth=self.mouths.query(u)[0] <= 12,
                  shore=self.harbour.query(u)[0] <= 15,
                  wide=self.wide.query(u)[0] <= 12,
+                 metal=self.metal(u),
                  defense=_water_defense(u, self.moat.data, moat_i, moat_o),
                  trade=_trade_counts(u, towns, point_ids, point_offsets, dock_ids, dock_offsets, APART),
                  dry=dry,
@@ -946,7 +976,7 @@ class Land:
         # and not at all at 20. Dry ground is penalized. New parameters add nuance.
         f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 15) +
                       np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + .5 * f['wide'] +
-                      f['defense'] + np.minimum(3, f['trade']) / 6 - .5 * f['dry'] +
+                      f['defense'] + METAL * f['metal'] + np.minimum(3, f['trade']) / 6 - .5 * f['dry'] +
                       # BONUS: terrain accessibility: easier terrain = higher score (0 to 1)
                       1.0 * np.clip((3 - f['access']) / 2, 0, 1) +
                       # BONUS: elevation gradient: flatter is better (0 to 1)
@@ -1008,6 +1038,7 @@ def describe(has):
     what += ['fish'] * (has['fish'] >= 15) + ['rivers meet'] * has['meet'] + ['river mouth'] * has['mouth']
     extra = ['shore'] * has['shore'] + ['wide river'] * has['wide'] + ['water around it'] * (has['defense'] > 0)
     extra += [f"boats to {has['trade']} towns"] * (has['trade'] > 0)
+    extra += [f"metal {has['metal']:.1f}"] * (has['metal'] >= .4)
     extra += ['dry'] * (0 < has['dry'] <= .3) + ['very dry'] * (.3 < has['dry'] <= .7) + ['extremely dry'] * (has['dry'] > .7)
     extra += ['easy going'] * (has['access'] < 1.5) + ['flat'] * (has['gradient'] < 50)
     extra += ['high ground'] * (has['terrain_def'] > DEFENSE_ELEV) + ['rich fields'] * (has['field_cap'] > 500)

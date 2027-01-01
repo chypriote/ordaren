@@ -68,9 +68,9 @@ function count(food, luck) {
     part.closed = luck.happens(QUAKE) ? luck.near(90, 270) / DAYS : 0;
     if (part.closed) for (const [name, share] of Object.entries(part.holds)) orders.all[name].coins -= REPAIR * share;
   }
-  const gives = tolls(roads, { arrives: food.arrives, bandits, year });
+  const gives = tolls(roads, { arrives: food.arrives, wares: food.market.wares, bandits, year });
   // What the animals of the crevices hear and meet in the next year.
-  const carts = traffic(roads, { arrives: food.arrives, bandits, year });
+  const carts = traffic(roads, { arrives: food.arrives, wares: food.market.wares, bandits, year });
   for (const [part, { grain, other }] of carts) {
     part.loud = Math.max(QUIET, (grain + other) / (part.grain + part.other || 1));
     part.knights = part.king ? 1 : sum(Object.entries(part.holds), ([name, share]) => share * Math.min(1, orders.all[name].knights / orders.all[name].first)) / (1 - emptyPart(part) || 1);
@@ -416,7 +416,7 @@ const EACH_YEAR = 0.12, WRONG = 0.06, OF_USE = 5, PEOPLE_TALK = 0.25;
 function newTolls(food, luck, tell) {
   const { roads, orders, year } = food;
   if (orders.league) return;
-  const about = { arrives: food.arrives, bandits: food.bandits['the crevices'] / food.firstBandits['the crevices'], year };
+  const about = { arrives: food.arrives, wares: food.market.wares, bandits: food.bandits['the crevices'] / food.firstBandits['the crevices'], year };
   const next = [];
   for (const part of roads) if (!part.house && !part.king && !isBroken(part, year)) for (const name of Object.keys(part.holds)) {
     const leader = leaderOf(food, name);

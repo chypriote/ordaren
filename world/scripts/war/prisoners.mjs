@@ -2,11 +2,12 @@
 import { firstDay } from '../shared/lists.mjs';
 import { quarrel } from '../food/hunger.mjs';
 import { isAdult } from '../people/people.mjs';
+import { coinsInside, coinsOf, crevicesOf, moves } from '../trade/chest.mjs';
 import { flees, heirs, leads, sit, WEAK_YEARS } from '../people/seats.mjs';
 
 const towns = Object.fromEntries(firstDay('places').map((row) => [row.place, { coins: +row.coins_in_grams_of_astrel, fighters: +row.fighters_in_a_war }]));
 const price = (what) => +firstDay('prices').find((row) => row.what.startsWith(what)).in_grams_of_astrel;
-const DUKE = price('Ransom of a duke'), COUNT = price('Ransom of a count');
+const DUKE = price('Ransom of a duke'), COUNT = price('Ransom of a count'), PRISONER = price('War prisoner without ransom');
 // With so many coins for each fighter, a town can pay for a war.
 const PAYS_A_WAR = 20;
 const HUNGRY = 0.6;
@@ -29,9 +30,7 @@ export function fought(food, one, two) {
   food.fought[pair(one, two)] = { since: war && food.year - war.last <= PEACE ? war.since : food.year, last: food.year };
 }
 
-// The coins of one town. "coins" of a land counts what it paid to a protector, or got from the towns that it protects.
-export const coinsOf = ({ name, people, atFirst, coins = 0 }) => Math.max(0, (towns[name]?.coins ?? 0) * people / atFirst + coins);
-// The coins of a town and of all towns that obey it. Fewer people pay less, and hungry people pay for bread first.
+// The coins of a town and of all towns that obey it. Hungry people pay for bread first.
 const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === town || holder === town)
   .reduce((all, land) => all + coinsOf(land) * (land.hungry ? HUNGRY : 1), 0);
 
@@ -39,7 +38,7 @@ const wealth = ({ lands }, town) => lands.filter(({ name, holder }) => name === 
 export function poverty(food, town) {
   const { coins: first = 0, fighters = 1 } = towns[town] ?? {};
   const land = food.lands.find(({ name }) => name === town);
-  const coins = Math.max(0, first + (land?.coins ?? 0)), hungry = land?.hungry;
+  const coins = land ? coinsInside(land) : first, hungry = land?.hungry;
   return 0.1 + 0.2 * Math.min(2.5, PAYS_A_WAR * fighters / Math.max(1, coins)) + (hungry ? 0.25 : 0);
 }
 
@@ -118,6 +117,8 @@ function farmers(food, { winner, loser, farmers: many }, luck, tell) {
   }
   const sold = Math.min(MOST_AT_ONE_TIME, many);
   food.mines.prisoners += sold;
+  const buyer = crevicesOf(food), seller = food.lands.find(({ name }) => name === winner);
+  if (buyer && seller) moves(buyer, seller, sold * PRISONER, 'prisoners');
   land.people -= sold;
   const { hate, needs } = stateOf(food, winner, loser);
   tell({ what: 'prisoners go to the mines', land: winner, other: loser, sold, first, why: needs >= NEEDS ? 'it needs money' : hate >= HATES ? 'the hate is old' : null });

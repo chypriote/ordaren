@@ -5,7 +5,8 @@ Land.rough chooses where it goes, on the cells of height.png, and Land.way then 
 import heapq,math
 import numpy as np
 from numba import njit
-from scipy.ndimage import binary_dilation
+from PIL import Image
+from scipy.ndimage import binary_dilation,binary_opening
 from scipy.spatial import cKDTree
 import check as c,heights
 
@@ -70,6 +71,15 @@ def walk(a,goal,cost,h,ford,flat,D,km,climb):
     while back[out[-1]]>=0:out.append(back[out[-1]])
     return np.array(out[::-1]),far[k]
 
+def drawn_water(G):
+    """the lakes and seas as the ground pictures show them, on the cells of the fine heights. Their shores are rounder than the cells of height.png"""
+    t=np.zeros((H,W,3),np.int16)
+    for y in range(4):
+        for x in range(8):t[y*1024:y*1024+1024,x*1024:x*1024+1024]=np.asarray(Image.open(c.HERE/f'page/t/3_{x}_{y}.webp').convert('RGB').resize((1024,1024),Image.BOX))
+    near=binary_dilation(np.pad(np.isin(G.land,c.WATER),((0,0),(1,1)),'wrap'),np.ones((3,3)))[:,1:-1]
+    return binary_opening(t[...,2]-t[...,0]>12,np.ones((4,4)))&near.repeat(H//G.H,0).repeat(W//G.W,1)
+
+
 class Points:
     """points in squares of 2 degrees, to find the ones near a spot among very many"""
     def __init__(self,pts=()):self.cells={};self.add(pts)
@@ -83,7 +93,7 @@ class Points:
         d=np.linalg.norm(c.xyz(out)-c.xyz([v])[0],axis=1);return [q for q,x in zip(out,d) if x<far]
 class Land:
     def __init__(self,G):
-        self.G=G;self.h=heights.fine();lines=heights.rivers()
+        self.G=G;self.h=heights.fine();self.drawn=binary_dilation(drawn_water(G));lines=heights.rivers()
         self.seg=np.concatenate([np.column_stack([p[:-1],p[0:-1]+np.column_stack([wrap(p[1:,0]-p[:-1,0]),p[1:,1]-p[:-1,1]]),np.interp(w[1:],[NARROW,BROAD],[0,1])]) for p,w in lines])
         self.water=cKDTree(c.xyz(np.concatenate([p for p,_ in lines])));land=G.land
         y,x=np.mgrid[0:G.H,0:G.W];pt=np.stack([(x.ravel()+.5)*360/G.W-180,90-(y.ravel()+.5)*180/G.H],1);band=np.abs(pt[:,1])<62;u=c.xyz(pt[band])
@@ -126,7 +136,7 @@ class Land:
         G=self.G;s_=CART if goals is None else FOOT;land=self.cost if goals is None else self.foot;q=c.dense(line,3.)[0];lon=q[0,0]+np.r_[0,np.cumsum(wrap(np.diff(q[:,0])))];mid=math.cos(math.radians(np.abs(q[:,1]).max()));px,py=360/W,180/H
         m=reach/DEG+.1;x0=math.floor((lon.min()-m/mid+180)/px);x1=math.ceil((lon.max()+m/mid+180)/px);y0=max(0,math.floor((90-q[:,1].max()-m)/py));y1=min(H,math.ceil((90-q[:,1].min()+m)/py));NY,NX=y1-y0,x1-x0
         y,x=np.mgrid[y0:y1,x0:x1];pt=np.stack([(x.ravel()+.5)*px-180,90-(y.ravel()+.5)*py],1);u=c.xyz(pt);d=cKDTree(c.xyz(q)).query(u,distance_upper_bound=reach,workers=-1)[0]
-        ok=d<reach;cost=np.full(NY*NX,1e9);k=W//G.W;cy,cx=y.ravel()[ok]//k,x.ravel()[ok]%W//k;wet=np.isin(G.land[cy,cx],c.WATER);cost[ok]=np.where(wet,np.where(d[ok]<3,WET,WALL),land[cy,cx]*(1+s_['pull']*d[ok]/reach))
+        ok=d<reach;cost=np.full(NY*NX,1e9);k=W//G.W;cy,cx=y.ravel()[ok]//k,x.ravel()[ok]%W//k;wet=np.isin(G.land[cy,cx],c.WATER)|self.drawn[y.ravel()[ok],x.ravel()[ok]%W];cost[ok]=np.where(wet,np.where(d[ok]<3,WET,WALL),land[cy,cx]*(1+s_['pull']*d[ok]/reach))
         s=self.water.query(u[ok],distance_upper_bound=s_['bank'],workers=-1)[0]<s_['bank'];cost[np.where(ok)[0][s]]*=s_['wet']
         if others is not None and len(others):
             s=cKDTree(others).query(u[ok],distance_upper_bound=s_['beside'],workers=-1)[0]<s_['beside'];ends=np.min([np.linalg.norm(u[ok]-e,axis=1) for e in c.xyz([line[0],line[-1]])],0)>s_['ends'];cost[np.where(ok)[0][s&ends]]*=s_['crowd']

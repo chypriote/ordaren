@@ -123,6 +123,7 @@ The south side of the lake and the king’s ditches.
 - Datruca
 - Dufugi
 - Ferboca
+- Fivegio
 - [Frescapi](great-lake-south/frescapi.md)
 - Grava
 - [Labrig](great-lake-south/labrig.md)

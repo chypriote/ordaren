@@ -15,6 +15,28 @@ A good is a thing that people use up or wear out, that not every place can make,
 
 [Goods](../../base/first-day/goods.csv)
 
+- **Each good moves like grain.** Traders with carts go to near and cheap sellers first. When many towns want a good, it gets dearer.
+- **The carts bring coins back.** A town that sells much gets rich and buys more. A town that buys more than it sells gets poor, and then it buys only bread.
+- **A market city on a busy road** keeps a part of the price of all that passes, and its ruler sets this part. An ambitious ruler raises it, most of all where no other road goes around the city. A clever ruler takes only so much that the carts still come. When a market is too dear, the carts take a longer way, or people buy somewhere else. When the road closes, the city loses this part.
+- **Spices** are for rich tables. All other goods are for every house.
+- **The towns on the water** pay for their grain with dried fish.
+
+A prisoner or a slave is not a good. Who sells one only gets the price.
+
+## Metals
+
+Ore is not under each hill. A mining village stands on steep ground where the rock shows its ore, and its people dig for the town near it. [This list](../../base/first-day/mining-villages.csv) has all of them but the three of [Caldrun](../places/tranelle/mere-north-east/caldrun.md).
+
+Only the rims of the two old craters have hard metal. The other lands have softer metals. A tool of soft metal bends and wears out sooner, but it costs less and has a shorter way to go. So few people in Medrenne have hard metal.
+
+| Metal | Where it lies | Who digs it |
+| --- | --- | --- |
+| Hard metal | The rims of [the Mere](../nature/the-mere.md), and one rim of [Mirova](../nature/mirova.md) | [Ferrun](../places/tranelle/mere-west/ferrun.md), [Rialta](../places/tranelle/mere-west/rialta.md), Caldrun, [Narmay](../places/tranelle/mere-south-east/narmay.md), [Bonripos](../places/tranelle/mere-west/bonripos.md), Zordofo, Bracese, Fiper, Bonce, Coteofi, Fobon, Riccacen and Tortabar. At Mirova: Calamut |
+| Mebrun (proposal) | The very old rock of the old shield | [Coaverto](../places/medrenne/coaverto.md), Rivata, Voupro, Lucerno and Bianon |
+| Sazur (proposal) | The folded mountains: the far range, the high range and the fold hills | Far range: Reclis, Mutripa, Caudo, Pioppoma, Nernodo, Melato, Veciol and [Cadorle](../places/varagne/far-range/cadorle.md). Fold hills: Sponsol, Camila and Pasul. High range: Tomar, Aldore and Odelna. Near the west valleys: [Vauquet](../places/varagne/west-valleys-north/vauquet.md) |
+
+Mebrun is a dark brown metal. From “Metallo bruno”, brown metal. The ore of Sazur is a blue stone. From “Sasso azzurro”, blue stone. (proposal)
+
 ## Three grains
 
 Each grain grows in its own home, and people there like its bread best. The soil and the air set the border, not the province line. Most of each grain is eaten near its home, and only a small part goes far.

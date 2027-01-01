@@ -18,6 +18,9 @@ const OF_CALDRUN = [14, 15, 16];
 const land = (name) => JSON.parse(readFileSync(new URL(`../../base/land/${name}.json`, import.meta.url), 'utf8'));
 const PLACES = land('places'), VILLAGES = land('villages');
 
+// The mining villages of the other towns are in a list of their own, which build/v55.py writes.
+const MINES = new Set(readFileSync(new URL('../../base/first-day/mining-villages.csv', import.meta.url), 'utf8').trim().split('\n').slice(1).map((row) => row.split(',').slice(1, 3).join()));
+
 const rad = Math.PI / 180;
 function km(a, b) {
   const cos = Math.sin(a.y * rad) * Math.sin(b.y * rad) + Math.cos(a.y * rad) * Math.cos(b.y * rad) * Math.cos((a.x - b.x) * rad);
@@ -30,7 +33,7 @@ const powers = [REACH, FREE].flatMap((list) => Object.entries(list).flatMap(([re
 const rows = [];
 for (const [x, y, kind] of VILLAGES) {
   const village = { x: x / 20, y: y / 20 };
-  if (!KINDS[kind] || nearestRegions({ longitude: village.x, latitude: village.y })[0].region !== 'tranelle') continue;
+  if (!KINDS[kind] || MINES.has(`${village.x},${village.y}`) || nearestRegions({ longitude: village.x, latitude: village.y })[0].region !== 'tranelle') continue;
   const [near] = powers
     .map((power) => ({ ...power, part: km(village, power.place) / power.reach }))
     .filter(({ part }) => part <= 1)

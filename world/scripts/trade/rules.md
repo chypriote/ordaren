@@ -1,6 +1,6 @@
 # Rules: trade
 
-Who makes the price of the grain in Varagne, what happens when nobody trusts a coin, and how two trading houses ruin each other.
+How goods and coins move between the towns, who makes the price of the grain in Varagne, what happens when nobody trusts a coin, and how two trading houses ruin each other.
 
 ## The price of the grain
 
@@ -19,3 +19,12 @@ Who makes the price of the grain in Varagne, what happens when nobody trusts a c
 
 - **trade 8. Two rich traders of Neresol fight for one kind of goods,** such as oil or glass, when their cities are near each other. The fewer carts there are on the roads, the sooner it begins, because there is not enough for two. Many mayors are rich traders, so a mayor can be one of them.
 - **trade 9. Both sell for less than the other, until one has no coins left.** A clever trader ruins the other one sooner. When both are poor, a third house buys their store houses. People lose their work, and love their mayor less. After some years, the children of the two houses can also marry, and this ends it.
+
+## Goods and coins
+
+- **trade 10. All goods move by cart, and bring coins back.** These are the goods of [`goods.csv`](../../../base/first-day/goods.csv). A buyer likes a near and cheap seller, as with grain. Many buyers make a good dearer, and a poor town sells for less. A town with more coins buys more, and only rich towns buy many spices. Hard metal comes only from the crater rims. Softer metals do the same work for a shorter time, so they sell best far from the rims. In a mining village everybody digs, but in a town only a few people do. So a small town with mining villages digs nearly as much as a large one. A town pays for its bread first. Until a rule about debts exists, grain also comes to a town that cannot pay for all of it.
+- **trade 11. Each town has one chest.** It holds the coins of the ruler, the people, the trading houses and the villages. No coin comes from nothing: what one chest pays, another one gets. Who walks away for ever takes the own coins along. The crevices have one chest together. The Olmiri and the Sorenai use no coins.
+- **trade 12. Each market city on the way keeps a part of the price, and its ruler sets the part.** So a busy road makes a city rich, and a closed road makes it poor. An ambitious ruler raises the part, most of all where all carts must pass. A clever ruler stays near the part that brings most. When a market is too dear, carts take a longer way around it, and buyers look for sellers on other roads. Each ruler changes the part slowly, year by year.
+- **trade 13. Orders and bandits use the same coins.** The tolls come from the towns that send carts to another region. The orders spend them on grain and metal in the crevices. A longer way and more bandits cost more coins, and the bandits spend them in towns that let them in.
+- **trade 14. New metal comes only from its own ground.** [`new-metal.csv`](../../../base/first-day/new-metal.csv) says where and how much. People also lose and bury a small part of all coins each year.
+- **trade 15. The scripts remember what each town trades.** They keep the chest of each town and why it changed in this year, what it sells and lacks, and what it did not pay. They can also count the carts of each good on each road. [`cards.mjs`](cards.mjs) writes the trade of the first year for the cards of the globe.

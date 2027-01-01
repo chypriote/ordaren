@@ -15,7 +15,7 @@ aliases: ["Valmor"]
 
 *Coat of arms*
 
-County. *Farming and trade.* [The Cindeval](../../../duels/the-cindeval.md), five knights, killed a huge beast here. Their camp became a village, and then a town. It stands in a wide, round hollow, and people think that the hollow is natural. People farm, build and trade. Twelve farm villages stand along the brooks that come down from the hills, from one to three days away on foot. About one of five people in the town farms. [Severast](../../../knights/severast.md), [Nagarast](../../../knights/nagarast.md) and [Quintavorn](../../../knights/quintavorn.md) each have a [hall](../../../peoples/special-buildings.md#hall-of-an-order-in-a-town) there. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
+County. *Farming and trade.* [The Cindeval](../../../duels/the-cindeval.md), five knights, killed a huge beast here. Their camp became a village, and then a town. It stands in a wide, round hollow, and people think that the hollow is natural. People farm, build and trade. Twelve farm villages stand along the brooks that come down from the hills, from one to three days away on foot. The brooks become one river, and it ends in a small lake four days to the east. About one of five people in the town farms. [Severast](../../../knights/severast.md), [Nagarast](../../../knights/nagarast.md) and [Quintavorn](../../../knights/quintavorn.md) each have a [hall](../../../peoples/special-buildings.md#hall-of-an-order-in-a-town) there. Name: from “Valmorast”: the old order of the Cindeval, who killed a beast here. Key: `Valmora`.
 
 ## The town and the hollow
 
