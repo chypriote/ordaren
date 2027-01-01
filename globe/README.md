@@ -278,6 +278,10 @@ Version 56 (2027-01-01): towns at better water, and no town or road in the water
 
 Version 57 (2027-01-01): mining villages. Run `python3 v57.py` once in `build/`, on the files of version 56. It takes about a minute. 48 mining villages come to 33 towns: in the rims of the two old craters, in the old shield and in the folded mountains. `TOWNS` in the script says how many each town gets. The script also writes `base/first-day/mining-villages.csv`, so run `python globe/town_goods.py` after it. A village stands on the steepest ground near its town, with water near, not on a road, and a footpath goes to it.
 
+Version 58 (2027-01-01): the town Fivegio. Run `python3 v58.py` once in `build/`, on the files of version 57. The town stands where two rivers meet, between Frescapi, Pioppoma and Mutripa. The crossroad that was 24 km away is now in the town, and its inn is gone. Its name stands in `base/land/provinces.csv` too.
+
+Version 59 (2027-01-01): rivers flow on from dry ground. Run `python3 v59.py` once in `build/`, on the files of version 58. It takes about a minute. 44 rivers get a short last piece to a river or a lake, and 8 get a longer valley, up to 83 km long. `heights.py` digs the bed along each new line. Rivers that end in the crevices, in lava or at a volcano stay as they are, because the water sinks into the rock.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `base/first-day/places.csv`, and counts the carts on the roads without a name in `base/first-day/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
