@@ -1631,6 +1631,196 @@ def reeds_raft(v):                      # the company moves soon, or trusts nobo
             for a, b in (((-2.1, -3.2), (-2.1, -1.2)), ((-2.1, -1.1), (-2.1, .9)), ((2.2, -3.4), (2.2, -1.6))): [tube(((*p, -.3), (*p, 1.35)), .055) for p in (a, b)]; [tinted_wall(*q, .05, 1.2, (3, 3, 1)) for q in [(a, b) if a[0] > 0 else (b, a)]]; tube(((*a, 1.2), (*b, 1.2)), .045)
             coil(-1.2, -2.7); jar(1.6, -2.9); jar(1.75, -2.4, 0, .8); spear(1.9, -1.4, (-.2, .3), 2.3, True); roll(-1.6, 2.2, 1.4, PI/2)
         oar((1.9, 3.1, 1.6), (2.9, 5.0, .25))
+# ---------- Small towns on thin soil. Stone that lies around, and a roof of stone slabs. There is almost no wood
+def piled(colors=('#b0a48f', '#9f9480', '#bfb29a', '#918774', '#b39f83', '#c8bba3', '#a8957a'), course=.25, rows=10):   # flat stones of different size on each other, without mortar. Lichen grows on some of them
+    im, h = np.zeros((round(rows*course*DEN), W, 3)), round(rows*course*DEN); colors = [hexc(c) for c in colors]; ROWS['piled'] = course, rows, []; lines = [0, *[round((r+rnd.uniform(-.16, .16))*course*DEN) for r in range(1, rows)], h]
+    def stone(x0, x1, y0, y1):          # one stone with cut corners, a dark gap around it and a light upper edge
+        w, k = x1-x0, y1-y0; yy, xx = np.mgrid[0:k, 0:w]; c = rnd.choice(colors)*rnd.uniform(.9, 1.07); q = np.ones((k, w, 1))*c; s = (xx/w-rnd.uniform(.2, .8))+(yy/k-.5)*rnd.uniform(-.7, .7) > 0; q[s] *= rnd.uniform(.9, 1.1); d = np.minimum.reduce([xx, w-1-xx, yy, k-1-yy]); e = rnd.uniform(.12, .5)*k
+        for a, b in ((xx, yy), (w-1-xx, yy), (xx, k-1-yy), (w-1-xx, k-1-yy)): d = np.minimum(d, (a+b-e*rnd.uniform(.2, 1))*.7)
+        q[(yy > k-5) & (d >= 2)] *= 1.13; q[(yy < 5) & (d >= 2)] *= .86; q[d < 2] *= .62; q[d < .9] *= .62; im[y0:y1, np.arange(x0, x1) % W] = q
+    for r in range(rows):
+        x = 0; off = rnd.randrange(40)
+        while x < W:
+            w = round(rnd.choice((.3, .42, .55, .7, .9))*DEN); w = W-x if W-x-w < 30 else w; y0, y1 = lines[r], lines[r+1]
+            if w > 90 and rnd.random() < .3: m = (y0+y1)//2+rnd.randint(-2, 2); stone(x+off, x+off+w, y0, m); stone(x+off, x+off+w, m, y1)
+            else: stone(x+off, x+off+w, y0, y1); ROWS['piled'][2].append(((x+off)/DEN, (x+off+w)/DEN, r))
+            x += w
+    return lichen(im*(1+.035*noise(h, W, 1, 2)+.03*noise(h, W, 6, 10))[..., None], 2.0), True
+def lichen(im, far=1.6):                # flat spots of grey-green and yellow on old stone
+    h = len(im)
+    for c, s in (('#a7a886', 0), ('#b59c58', .25), ('#c9c6b2', .1)): m = (noise(h, W, 5, 6)+.5*noise(h, W, 1.5, 1.5) > far+s+.35)[..., None]; im = np.where(m, im*.35+hexc(c)*.65, im)
+    return im
+def layers(c='#a3a097', high=3.0):      # bare rock in thin and thick layers, with cracks from one to the next
+    h = round(high*DEN); im = np.ones((h, W, 3))*hexc(c)*(1+.05*noise(h, W, 1.2, 7)+.05*noise(h, W, 9, 30)+.03*noise(h, W, 1, 1))[..., None]; bend = (noise(h, W, 30, 60)*5).astype(int); y = 0; yy, xx = np.mgrid[0:h, 0:W]
+    while y < h-12:
+        k = min(rnd.randint(24, 90), h-y); m = (yy+bend) % h; q = rnd.uniform(.86, 1.1); im[(m >= y) & (m < y+k)] *= q; im[(m >= y) & (m < y+2)] *= .74; im[(m >= y+k-3) & (m < y+k)] *= 1.1
+        for _ in range(rnd.randint(5, 13)): x = rnd.randrange(W); t = rnd.uniform(-.4, .4); im[(m >= y) & (m < y+k) & (np.abs(xx-x-t*(m-y)) < 1.2)] *= .66
+        y += k
+    return lichen(im, 1.75), True
+def flag(c='#989b9c', high=2.4): h = round(high*DEN); im = np.ones((h, W, 3))*hexc(c)*(1+.05*noise(h, W, 1.2, 9)+.05*noise(h, W, 10, 22)+.025*noise(h, W, 1, 1))[..., None]; im[noise(h, W, 1, 14) > 2.1] *= .84; return lichen(im, 1.5), True      # a split slab
+MAKE['piled'] = piled; MAKE['flag'] = flag; MAKE['boulder'] = lambda: rock('#b7ab97'); MAKE['crag'] = layers
+STONY = dict(lump=.06, cells=1.15, deep=.42, edge=.045, proud=16); SO = dict(mat='plank', frame='boulder'); SD = dict(mat='plank', frame='boulder', step='flag', n=4)
+def flag_tone(): k = rnd.random(); c = tone(.7, 1, .012); return tuple(a*b for a, b in zip(c, (1, .96, .85) if k < .1 else (.93, .96, .87) if k < .25 else (.97, .97, 1) if k < .4 else (1, 1, 1)))
+def stone_walls(x0, y0, x1, y1, h, z=0, **k): return body(x0, y0, x1, y1, h, 'piled', z=z, **{**STONY, **k})
+def foot_stones(w, hi=(.3, .5)):        # larger stones at the foot of a wall
+    k = -.05
+    while k < w.w:
+        q = min(rnd.uniform(.55, 1.05), w.w+.05-k)
+        if q > .2 and not any(z < .2 and x-.15 < k+q and k < x+a+.15 for x, z, a, b, _ in w.holes) and rnd.random() < .8: box('boulder', w.P(k+q/2, 0, .05), (q-.03, .36, rnd.uniform(*hi)), w.M, tone(.8, .98), ('bottom', 'back'))
+        k += q
+def stone_up(S, skip=''): [(S[k].build(), S[k].o.z < .1 and foot_stones(S[k])) for k in S if k not in skip]
+def quoins(h, *pts, z=0): corners(h, *pts, mat='boulder', z=z)
+def flags(a, b, c, d, th=.1, size=(1.05, .62), row=.66, under=True):     # one side of a roof of stone slabs. a, b: the lower edge, c, d: the upper edge. Large slabs lie at the lower edge, and each row lies on the one below
+    a, b, c, d = map(V, (a, b, c, d)); n = (b-a).cross(((c+d)-(a+b))).normalized(); L = ((a+b)/2-(c+d)/2).length; down = ((a+b)/2-(c+d)/2).normalized(); ny = max(2, round(L/row)); at_ = lambda s, k: a.lerp(b, s).lerp(d.lerp(c, s), k); u = (b-a).normalized()
+    under and face('flag', (b, a, d, c) if (c-d).length > .05 else (b, a, d), (.5, .47, .43))
+    for p, q, e_ in ((a, d, 1), (b, c, 0)): w = n*th*1.3; f = [p, p+w, q+w, q]; (q-p).length > .1 and under and face('flag', f[::-1] if e_ else f, (.62, .6, .56))
+    for j in range(ny):
+        k0, k1 = (j+rnd.uniform(-.04, .04)*(j > 0))/ny, min(1, (j+1.3)/ny); wide = (at_(1, k0)-at_(0, k0)).length; cell = size[0]+(size[1]-size[0])*j/max(1, ny-1); nx = max(1, round(wide/cell)); X = [(i+(rnd.uniform(-.33, .33) if 0 < i < nx else 0))/nx for i in range(nx+1)]
+        for s, t in zip(X, X[1:]):
+            dd = rnd.uniform(-.1, .1); up = th*1.55+rnd.uniform(-.02, .07); w = (t-s)*wide; p, q = at_(s, k0)+down*(dd+rnd.uniform(-.05, .05))+n*up, at_(t, k0)+down*(dd+rnd.uniform(-.05, .05))+n*(up+rnd.uniform(-.02, .03)); m = p.lerp(q, rnd.uniform(.3, .7))+down*rnd.uniform(.03, .13); g = -.02/max(wide, .1); r_, s_ = at_(t-g, k1)+n*th*.7, at_(s+g, k1)+n*th*.7; c_ = flag_tone(); z = n*th*1.15; kw = dict(along=u if rnd.random() < .6 else down, u0=rnd.uniform(0, 19), v0=rnd.uniform(0, 2), o=p)
+            P = [p, m, q, r_, s_] if (r_-s_).length > .05 else [p, m, q, r_]
+            if w > .5: face('flag', P, c_, **kw)
+            else: face('flag', [p, q, *P[3:]], c_, **kw)
+            e = tuple(.8*v for v in c_); edge_ = ((p, m), (m, q)) if w > .5 else ((p, q),)
+            for f, g_ in edge_: face('flag', (f-z, g_-z, g_, f), e, **kw)
+            face('flag', (s_, s_-z*.6, p-z, p), e, **kw); face('flag', (q, q-z, r_-z*.6, r_), e, **kw)
+def crown(a, b, w=.56, h=.16, long=.8): # flat stones on the ridge
+    a, b = V(a), V(b); L = (b-a).length; u = (b-a)/L; k = 0
+    while k < L-.01: l = min(long*rnd.uniform(.65, 1.3), L-k); l = L-k if L-k-l < .4 else l; M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed() @ Matrix.Rotation(rnd.uniform(-.1, .1), 3, 'X') @ Matrix.Rotation(rnd.uniform(-.05, .05), 3, 'Y'); box('boulder', a+u*(k+l/2)+V((0, 0, rnd.uniform(-.02, .03))), (l-.02, w*rnd.uniform(.85, 1.15), h*rnd.uniform(.8, 1.3)), M, flag_tone(), ('bottom',)); k += l
+def slab_roof(x0, y0, x1, y1, h, rise, ry=0, over=.2, eave=.34, crest='', walls='ab', cap=True, **k):
+    """a roof with a ridge, and the triangles of wall below it. ry: 1 when the ridge goes from front to back. a: the left or front end, b: the other end
+    crest: the ends where the wall goes up in steps above the slabs. walls: the ends that are not inside another part"""
+    w, d = (y1-y0, x1-x0) if ry else (x1-x0, y1-y0); M = Matrix.Rotation(PI/2*ry, 3, 'Z'); c = V(((x0+x1)/2, (y0+y1)/2, h)); P = lambda x, y, z: c+M @ V((x, y, z)); m = rise/(d/2); e = {q: -.3 if q in crest else over if q in walls else 0 for q in 'ab'}; a, b = -w/2-e['a'], w/2+e['b']; run = d/2+eave
+    for s in (-1, 1): q = [P(x, s*y, z) for x, y, z in ((a, run, rise-run*m), (b, run, rise-run*m), (b, 0, rise), (a, 0, rise))]; flags(*(q if s < 0 else [q[1], q[0], q[3], q[2]]), **k)
+    cap and crown(P(a, 0, rise-.02), P(b, 0, rise-.02), h=.3)
+    for q, s in (('a', -1), ('b', 1)):
+        if q in walls: gable_wall(P(s*w/2, -s*d/2, 0), M @ V((0, s, 0)), d, rise, 'piled')
+        if q in crest:
+            n = max(3, round(d/2/.5)); g = (d/2+.1)/n
+            for t in (-1, 1):
+                for i in range(n): y = d/2+.1-g*(i+.5); z = rise-y*m; box('piled', P(s*(w/2-.2), t*y, z-.35-g*m/2), (.44, g+.01, .35+g*m+.34), M, tone(.88, 1), ('bottom',)); box('flag', P(s*(w/2-.2), t*(y+.02), z+g*m/2+.33), (.54, g+.1, .09), M, flag_tone())
+def tent_roof(x0, y0, x1, y1, h, rise, over=.34, **k):  # four sides that meet in one point
+    cx, cy = (x0+x1)/2, (y0+y1)/2; w, d = (x1-x0)/2, (y1-y0)/2; z = h-over*rise/w; C = [(cx-w-over, cy-d-over), (cx+w+over, cy-d-over), (cx+w+over, cy+d+over), (cx-w-over, cy+d+over)]; t = V((cx, cy, h+rise))
+    for p, q in zip(C, C[1:]+C[:1]): u = (V((*q, z))-V((*p, z))).normalized()*.02; flags((*p, z), (*q, z), t+u, t-u, **k)
+    for p in C:                         # flat stones on the edges between the sides
+        p = V((*p, z)); e = (t-p); L = e.length; n_ = round(L/.6)
+        for i in range(n_): beam(p+e*(i+.05)/n_+V((0, 0, .17)), p+e*(i+1.02)/n_+V((0, 0, .15)), .34, .1, 'flag', t=flag_tone())
+    box('boulder', (cx, cy, h+rise-.05), (.62, .62, .2), Matrix.Rotation(.4, 3, 'Z'), tone(.85, 1)); loft('boulder', [ring(cx, cy, .2, h+rise+.14, 6), ring(cx, cy, .22, h+rise+.3, 6), ring(cx, cy, .1, h+rise+.48, 6)], [.02]*3)
+def lean_slab(S, x, w, d, hi, lo, door=None, win=None):      # a low room that leans on the wall S
+    P = S.P; O = Side(P(x-w/2, 0, d), S.u, w, lo, 'piled', **{**STONY, 'proud': 4}); door is not None and O.door(door, .9, 1.7, **SD); win is not None and O.window(win, .9, .42, .45, **SO); O.build(); foot_stones(O); L, R_ = x-w/2, x+w/2
+    face('piled', [P(R_, 0, d), P(R_, 0, 0), P(R_, hi, 0), P(R_, lo, d)], tone(.92, 1, .01), P(R_, 0, d), -S.n, 2); face('piled', [P(L, 0, 0), P(L, 0, d), P(L, lo, d), P(L, hi, 0)], tone(.92, 1, .01), P(L, 0, 0), S.n, 5); m = (hi-lo)/d; flags(P(L-.2, lo-.3*m, d+.3), P(R_+.2, lo-.3*m, d+.3), P(R_+.2, hi, 0), P(L-.2, hi, 0))
+def stack(x, y, z0, z1, w=.8, d=None, lid=True):     # a chimney of the same stones, with a slab on four stones so that the snow stays out
+    d = d or w; loft('piled', [rect(x, y, w, d, z0), rect(x, y, w*.92, d*.92, z1)], tri=False, t=(.9, 1), top=False); box('flag', (x, y, z1-.01), (w*1.18, d*1.18, .1), None, flag_tone()); box('dark', (x, y, z1+.09), (w*.5, d*.5, .012), t=(1, 1, 1))
+    if lid: [box('boulder', (x+a*w*.36, y+b*d*.36, z1+.09), (.17, .17, .24), None, tone(.8, 1), ('bottom', 'top')) for a in (-1, 1) for b in (-1, 1)]; box('flag', (x, y, z1+.32), (w*1.12, d*1.12, .1), Matrix.Rotation(rnd.uniform(-.08, .08), 3, 'Y'), flag_tone())
+def stone_wall(*pts, h=.95, w=.46, cap=True):      # the wall of a yard, from the stones that lay there
+    for p, q in zip(pts, pts[1:]):
+        n = max(1, round(h/.4)); z = h/n; [stone_beam('boulder', (*p, z*(i+.5)), (*q, z*(i+.5)), w-.06*i, z+.02, long=.8, j=.045, t=(.76, 1), core=False) for i in range(n)]
+        if cap: crown((*p, h-.02), (*q, h-.02), w*.95, .12, .7)
+def loose(x, y, s=.4, z=0): a = rnd.random(); n = rnd.choice((5, 6)); k = s*.62; loft('boulder', [ring(x, y, k*.9, z, n, a), ring(x, y, k, z+s*.28, n, a+.3), ring(x, y, k*.55, z+s*.62, n, a+.5)], [s*.06, s*.12, s*.06], t=(.76, 1), ends=True)
+def spare(x, y, n=5, ry=0, s=.9):       # slabs for the next repair of the roof
+    for i in range(n): box('flag', (x+rnd.uniform(-.06, .06), y+rnd.uniform(-.06, .06), .1*i), (s*rnd.uniform(.85, 1.1), s*.7*rnd.uniform(.85, 1.1), .09), Matrix.Rotation(ry+rnd.uniform(-.2, .2), 3, 'Z'), flag_tone())
+def leaning(P, x, n=3, e=.1, h=.95):    # slabs that lean on a wall
+    for i in range(n): a, w = x+.16*i, rnd.uniform(.6, .85); q = [P(a-w/2, 0, e+.34+.1*i), P(a+w/2, 0, e+.34+.1*i), P(a+w/2, h*rnd.uniform(.85, 1.05), e+.1*i), P(a-w/2, h*rnd.uniform(.85, 1.05), e+.1*i)]; c = flag_tone(); n_ = (q[1]-q[0]).cross(q[3]-q[0]).normalized()*.08; face('flag', q, c, q[0]); [face('flag', (q[k]-n_, q[(k+1) % 4]-n_, q[(k+1) % 4], q[k]), tuple(.75*v for v in c), q[0]) for k in range(4)]
+def cut_blocks(x, y, ry=0): M = Matrix.Rotation(ry, 3, 'Z'); [box('boulder', V((x, y, 0))+M @ V(p), s, M, tone(.92, 1)) for p, s in (((0, 0, 0), (1.1, .6, .5)), ((.1, .72, 0), (1.0, .6, .5)), ((.05, .3, .5), (.95, .6, .45)))]
+def wheel(p, a, r=.62, t=.22):          # a mill stone. p: the middle, a: the way that it looks
+    p, a = V(p), V(a).normalized(); x = a.cross(V((0, 0, 1))).normalized(); y = x.cross(a); R_ = lambda k, e: [p+a*e+(x*math.cos(i/12*math.tau)+y*math.sin(i/12*math.tau))*k for i in range(12)]; A, B = R_(r, t/2), R_(r, -t/2); f = lambda q, n, c, m='boulder': face(m, q if (q[1]-q[0]).cross(q[2]-q[0]).dot(n) > 0 else q[::-1], c); f(A, a, tone(.9, 1)); f(B, -a, tone(.8, .9)); [f([A[i], A[(i+1) % 12], B[(i+1) % 12], B[i]], A[i]+A[(i+1) % 12]-A[6+i-12]-A[7+i-12], tone(.8, 1)) for i in range(12)]; [f(R_(r*.2, s*(t/2+.01)), a*s, (1, 1, 1), 'dark') for s in (-1, 1)]
+def stair(P, M, x0, z, s=1, d=1.1, tread=.28):       # a stair of stone along a wall, with slabs as steps. Returns the place of the door
+    n = round(z/.22); o = P(x0, 0, d); u = P(1, 0, 0)-P(0, 0, 0); e_ = P(0, 0, 1)-P(0, 0, 0); X = [x0+s*tread*i for i in range(n)]+[x0+s*(tread*(n-1)+1.3)]
+    for i in range(n):
+        a, b = X[i], X[i+1]; h = z*(i+1)/n-.08; q = [P(a, 0, d), P(b, 0, d), P(b, h, d), P(a, h, d)]; face('piled', q if s > 0 else q[::-1], (.95, .95, .95), o, u); f = [P(a, 0, 0), P(a, 0, d), P(a, h, d), P(a, h, 0)]; face('piled', f if s > 0 else f[::-1], (.8, .8, .8), o, e_)
+        box('flag', P((a+b)/2, h, d/2+.02), (abs(b-a)+.05, d+.06, .09), M, flag_tone(), ('bottom', 'back'))
+    q = [P(X[-1], 0, d), P(X[-1], 0, 0), P(X[-1], z-.08, 0), P(X[-1], z-.08, d)]; face('piled', q if s > 0 else q[::-1], (.9, .9, .9), o, e_); return x0+s*(tread*(n-1)+.64)
+def store_door(S, x, w=1.6, h=2.0):     # two leaves of old boards below one long stone
+    S.holes.append((x-w/2, 0, w, h, 'dark')); P = S.P; [boards(P, S.M, x+a*w/4, .04, w/2-.03, h-.06, -.1, 'plank', 3, strips=(.16, .5, .84)) for a in (-1, 1)]; bar(P, x-w/2-.35, x+w/2+.35, h+.16, h=.32, d=.3, mat='boulder'); [beam(P(x+a*(w/2+.1), 0, .03), P(x+a*(w/2+.1), h, .03), .22, .2, 'boulder') for a in (-1, 1)]; box('flag', P(x, 0, .35), (w+.5, .7, .1), S.M, flag_tone())
+def stone_seat(x, y, l=1.5, ry=0): seat(x, y, l, 0, ry, 'boulder')
+def carrier(P, x, e=.2):                # a frame that a person carries on the back, with its load
+    for a in (-.22, .22): beam(P(x+a, 0, e+.28), P(x+a*.8, 1.25, e), .05, .05, 'bark')
+    [beam(P(x-.24, z, e+.28-.22*z), P(x+.24, z, e+.28-.22*z), .045, .05, 'bark') for z in (.3, .7, 1.1)]; p = P(x, .2, e+.5); box('linen', p, (.5, .36, .5), t=tone(.72, .9)); q = P(x, .71, e+.42); box('hide', q, (.52, .32, .26), t=tone(.8, 1)); [beam(P(x+a, .2, e+.69), P(x+a, .98, e+.6), .03, .03, 'rope', ends=False) for a in (-.14, .14)]
+def crag(x, y, rx, ry, h, n=12, flat_=None, lean_=(0, 0), over=0, top_=.45, a=0):      # bare rock in layers. flat_: nothing of it comes in front of this y. lean_: how far the top is from the middle of the foot. over: how far the upper part hangs out to the front
+    K = [rnd.uniform(.86, 1.1) for _ in range(n)]; zs = [0]; R_ = []
+    while zs[-1] < h-.7: zs.append(zs[-1]+rnd.uniform(.55, 1.25))
+    zs[-1] = h if h-zs[-1] < .5 else zs[-1]; zs[-1] < h and zs.append(h); q = 1.0
+    def level(z, k): t = z/h; L = [V((x+lean_[0]*t+rx*k*c*K[i]*rnd.uniform(.95, 1.05), y+lean_[1]*t+ry*k*b*K[i]*rnd.uniform(.95, 1.05)-over*math.sin(PI*min(1, max(0, t-.35)/.6))*(b < 0), z+rnd.uniform(-.1, .1)*(z > 0))) for i in range(n) for c, b in [(math.cos((i+a)/n*math.tau), math.sin((i+a)/n*math.tau))]]; f = None if flat_ is None else flat_-over*math.sin(PI*min(1, max(0, t-.35)/.6)); [setattr(p, 'y', max(p.y, f+rnd.uniform(0, .12))) for p in L if f is not None]; return L
+    for z0, z1 in zip(zs, zs[1:]):      # each layer is steep, and a narrow step lies above it
+        k1 = 1-(1-top_)*(z1/h)**1.9; R_ += [level(z0, q), level(z1, (q*2+k1)/3)]; q = k1*rnd.uniform(.95, 1.0)
+    loft('crag', R_, 0, t=(.78, 1), tri=True)
+def thin_room(v):                       # one room. No earth for the walls, and no straw for the roof
+    w, d, H = ((4.9, 4.9, 2.3), (4.7, 5.2, 2.35), (5.0, 5.0, 2.0), (5.2, 4.6, 2.1))[v]; x, y = w/2, d/2; S = stone_walls(-x, -y, x, y, H); F, R_, B, L = [S[k] for k in 'FRBL']
+    if v == 0: F.door(1.6, .95, 1.8, **SD); F.window(3.6, 1.1, .45, .5, **SO); R_.window(2.6, 1.1, .42, .45, **SO); stone_up(S); tent_roof(-x, -y, x, y, H, 1.75); stack(1.35, 1.2, H+.3, H+2.1, .75); spare(2.0, -y-.75, 4, .2); loose(-2.1, -y-.5, .42); quoins(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1), (x, y, -1, -1))
+    if v == 1:                          # the wall goes up in steps on the side of the wind, and the hearth is in that wall
+        F.door(3.0, .95, 1.85, **SD); F.window(1.2, 1.15, .42, .5, **SO); R_.window(3.2, 1.1, .45, .5, **SO); L.window(2.4, 1.1, .42, .45, **SO); stone_up(S); slab_roof(-x, -y, x, y, H, 1.75, 1, crest='b'); P = F.P; face('dark', [P(w/2-.17, H+.5, .02), P(w/2+.17, H+.5, .02), P(w/2+.17, H+.85, .02), P(w/2-.17, H+.85, .02)], (1, 1, 1)); bar(P, w/2-.4, w/2+.4, H+.95, .04, .16, .2, 'boulder'); stack(0, y-.42, H+1.2, H+2.75, .95, .7); leaning(R_.P, 1.1, 3); quoins(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1)); stone_seat(-1.9, -y-.45, 1.2)
+    if v == 2:                          # no beam at all: the slabs of the roof go around in rings, each a little further in
+        F.door(2.5, .95, 1.7, **SD); R_.window(2.5, 1.05, .4, .42, **SO); stone_up(S); n = 12; N = 16; P = lambda r, i, z: V((max(-1, min(1, 1.25*math.cos(i/N*math.tau)))*r, max(-1, min(1, 1.25*math.sin(i/N*math.tau)))*r, z)); rr = lambda k: (x+.28)*(1-(k/n)**1.55*.9); zz = lambda k: H-.06+2.35*(k/n)**.86
+        for k in range(n):
+            r0, r1, z0, z1 = rr(k), rr(k+1)-.22, zz(k), zz(k+1); q = max(1, round(k/3)); a0 = rnd.uniform(0, .9)*(k > 2); i = 0
+            while i < N:
+                s = rnd.choice((1, 1, 2)) if k < 5 else 2; s = min(s, N-i); e = rnd.uniform(-.05, .1); A, E, C, D = P(r0+e, i+a0, z0), P(r0+e+rnd.uniform(-.05, .05), i+s+a0, z0), P(r1, i+s+a0, z1+.05), P(r1, i+a0, z1+.05); mid = P(r0+e+.05, i+s/2+a0, z0) if s == 2 else None; c = flag_tone(); up = V((0, 0, z1-z0+.02)); O_ = [A, mid, E] if mid else [A, E]; kw = dict(u0=rnd.uniform(0, 19)); face('flag', [q_+up for q_ in O_]+[C, D], c, **kw); [face('flag', (p, q_, q_+up, p+up), tuple(.72*v_ for v_ in c), **kw) for p, q_ in zip(O_, O_[1:])]; [face('flag', [A_, V((D_.x, D_.y, z0)), D_, A_+up][::t_], tuple(.6*v_ for v_ in c), **kw) for A_, D_ in ((A, D), (E, C)) for t_ in (1, -1)]; i += s
+        face('flag', [V((a_*(x+.1), b_*(y+.1), H-.04)) for a_, b_ in ((-1, -1), (-1, 1), (1, 1), (1, -1))], (.5, .47, .43)); loose(0, 0, .5, H+2.1); stone_wall((x+.1, -y-.1), (x+1.0, -y-1.3), (x+.5, -y-2.5), (1.0, -y-2.9), h=.8); loose(-1.9, -y-.6, .5); loose(-2.5, -y-.9, .34); jar(-.75, -y-.45)
+    if v == 3:                          # the roof has one side only, so it needs only short poles. The back is to the wind
+        hi = 3.55; n = hi-H; F.door(3.6, .95, 1.75, **SD); F.window(1.5, 1.05, .45, .45, **SO); F.window(2.3, 1.05, .32, .45, **SO); L.window(1.6, 1.1, .4, .45, **SO); stone_up(S); Side((x, y, H), (-1, 0, 0), w, n, 'piled', **{**STONY, 'proud': 5}).build(); m = n/d
+        for s in (-1, 1): q = [V((s*x, -y, H)), V((s*x, y, H)), V((s*x, y, hi))]; face('piled', q if s > 0 else [q[1], q[0], q[2]], tone(.9, 1), q[0], (0, s, 0))
+        flags((-x-.2, -y-.45, H-.45*m), (x+.2, -y-.45, H-.45*m), (x+.2, y+.05, hi), (-x-.2, y+.05, hi)); crown((-x-.2, y-.12, hi-.05), (x+.2, y-.12, hi-.05), h=.28); stack(-1.5, 1.2, H+.7, H+2.3, .8); [loose(a_, -.9+.25*i, .42, H+.62+.07*i+.0) for i, a_ in enumerate((-.4, .9, 2.0))]; lean_slab(R_, 2.9, 2.6, 1.5, 2.0, 1.45, door=1.3); stone_seat(-.9, -y-.5, 1.3); quoins(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1))
+def thin_normal(v):                     # two rows of rooms in a corner. The stones of the field make the wall of the yard
+    H = (2.4, 2.35, 2.5, 2.3)[v]; r = (1.3, 1.35, 1.35, 1.3)[v]
+    if v == 0:
+        S = stone_walls(-5.5, .9, 5.5, 4.9, H); T = stone_walls(-5.5, -4.6, -1.5, .9, H); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(6.2, 1.0, 1.9, **SD); [F.window(a, 1.1, .45, .5, **SO) for a in (4.8, 8.2, 9.6)]; B.window(3, 1.15, .42, .45, **SO); B.window(7.6, 1.15, .42, .45, **SO); R_.window(2.0, 1.1, .45, .5, **SO); T['R'].door(3.6, .95, 1.8, **SD); T['F'].window(2.0, 1.1, .5, .55, shut='r', **SO); T['L'].window(2.2, 1.15, .42, .45, **SO); stone_up(S); stone_up(T, 'B')
+        slab_roof(-5.5, .9, 5.5, 4.9, H, r); slab_roof(-5.5, -4.6, -1.5, 2.9, H, r, 1, walls='a'); stack(3.6, 3.6, H+.5, H+2.5, .85); stone_wall((5.4, .7), (5.5, -2.0), (5.3, -4.7), (2.2, -4.9)); stone_wall((.7, -4.9), (-1.4, -4.6)); quoins(H-.05, (-5.5, -4.6, 1, 1), (-1.5, -4.6, -1, 1), (5.5, .9, -1, 1), (5.5, 4.9, -1, -1)); spare(4.3, -3.9, 5, .5); stone_seat(3.3, .45, 1.5); line_of((-1.2, -2.9), (4.9, -2.2), [(.3, .47, .95), (.52, .66, 1.25), (.7, .9, .85)], h=1.9, posts=(0, 1)); jar(.1, .4)
+    if v == 1:                          # Permol: the people cut mill stones in their yard
+        S = stone_walls(-5.4, 1.0, 5.4, 5.0, H); T = stone_walls(1.5, -4.4, 5.4, 1.0, H-.25); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(2.6, 1.0, 1.9, **SD); [F.window(a, 1.1, .45, .5, **SO) for a in (1.1, 4.4, 5.7)]; L.window(2.0, 1.1, .45, .5, **SO); B.window(2.6, 1.15, .42, .45, **SO); B.window(6.6, 1.15, .42, .45, **SO); R_.window(2.2, 1.15, .42, .5, **SO); q = T['L']; q.holes.append((1.2, 0, 2.3, 1.85, 'dark')); bar(q.P, .95, 3.75, 1.97, .05, .2, .26, 'boulder'); T['F'].window(1.9, 1.05, .5, .55, shut='l', **SO); T['R'].window(2.8, 1.1, .42, .45, **SO); stone_up(S); stone_up(T, 'B')
+        slab_roof(-5.4, 1.0, 5.4, 5.0, H, r, crest='a'); slab_roof(1.5, -4.4, 5.4, 3.0, H-.25, r-.02, 1, walls='a'); stack(-3.2, 3.9, H+.3, H+2.6, .9); stone_wall((-5.3, .8), (-5.6, -1.9), (-4.9, -4.3), (-2.6, -4.8)); stone_wall((-.9, -4.7), (1.4, -4.3)); wheel((-1.2, -.2, .62), (.25, -1, .28)); wheel((-3.5, -1.6, .13), (0, .02, 1)); wheel((-3.45, -1.55, .36), (0, -.03, 1), .58); cut_blocks(-4.0, -3.2, .2); loose(-2.0, -1.9, .36); loose(-1.6, -2.3, .26); quoins(H-.05, (-5.4, 1.0, 1, 1), (5.4, 5.0, -1, -1)); quoins(H-.3, (1.5, -4.4, 1, 1), (5.4, -4.4, -1, 1))
+    if v == 2:                          # Cadorle: the front turns to the road, and the yard behind it is out of the snow wind
+        S = stone_walls(-5.5, -4.8, 4.9, -.8, H); T = stone_walls(.9, -.8, 4.9, 5.0, H+.2); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(3.4, 1.0, 1.9, **SD); [F.window(a, 1.15, .48, .55, shut=k, **SO) for a, k in ((1.5, 'l'), (5.4, ''), (7.0, ''), (8.9, 'r'))]; L.window(2.0, 1.15, .42, .5, **SO); R_.window(2.0, 1.15, .42, .5, **SO); B.door(7.4, .95, 1.85, **SD); T['R'].window(2.0, 1.2, .45, .5, **SO); T['R'].window(4.2, 1.2, .45, .5, **SO); T['L'].door(3.2, .95, 1.85, **SD); T['B'].window(2, 1.2, .42, .5, **SO); stone_up(S); stone_up(T, 'F')
+        slab_roof(-5.5, -4.8, 4.9, -.8, H, r, crest='ab'); slab_roof(.9, -2.8, 4.9, 5.0, H+.2, r, 1, walls='b'); stack(-4.7, -2.3, H+.9, H+2.9, 1.0, .8); stack(2.9, 3.4, H+1.0, H+2.9, .8); stone_wall((-5.3, -.7), (-5.6, 2.2), (-5.2, 4.8), (-2.2, 5.2)); stone_wall((-.7, 5.2), (.8, 4.9)); wood_pile(-3.9, .0, 6, 4, .9, 0, 'bark', .1); stone_seat(-.6, -5.25, 1.6); loose(4.2, -5.4, .4); quoins(H-.05, (-5.5, -4.8, 1, 1), (4.9, -4.8, -1, 1), (-5.5, -.8, 1, -1)); quoins(H+.15, (4.9, 5.0, -1, -1))
+    if v == 3:                          # the walls of an old wing stand open now. The family keeps its garden there, where the stones hold the soil
+        S = stone_walls(-5.3, .6, 2.6, 4.6, H); T = stone_walls(-5.3, -4.6, -1.3, .6, H-.1); F, R_, B, L = [S[k] for k in 'FRBL']; F.door(5.4, 1.0, 1.85, **SD); F.window(6.9, 1.1, .45, .5, **SO); B.window(2.2, 1.1, .42, .45, **SO); B.window(5.4, 1.1, .42, .45, **SO); L.window(2.2, 1.1, .42, .45, **SO); T['F'].door(2.6, .95, 1.8, **SD); T['F'].window(1.1, 1.05, .42, .45, **SO); T['L'].window(2.6, 1.1, .42, .45, **SO); T['R'].window(2.6, 1.1, .45, .5, **SO); stone_up(S); stone_up(T, 'B'); slab_roof(-5.3, .6, 2.6, 4.6, H, r); slab_roof(-5.3, -4.6, -1.3, 2.6, H-.1, r-.03, 1, walls='a', crest='a'); stack(1.2, 2.6, H+.9, H+2.6, .8)
+        for a_, b_, hs in (((2.7, 4.35), (5.4, 4.35), (1.9, 1.2)), ((5.4, 4.35), (5.5, .8), (1.3, .7)), ((5.5, .8), (2.8, .75), (.7, 1.1))): A, E = V((*a_, 0)), V((*b_, 0)); k = 3; [stone_wall(tuple(A.lerp(E, i/k))[:2], tuple(A.lerp(E, (i+1)/k))[:2], h=hs[0]+(hs[1]-hs[0])*(i+.5)/k, w=.5, cap=False) for i in range(k)]
+        ground(2.7, .8, 5.4, 4.3, mat='soil'); garden(4.0, 2.55, 2.2, 2.9, 4); stone_wall((-1.2, -4.5), (.6, -4.8), (3.4, -4.3)); stone_wall((4.9, -3.6), (5.4, -1.6), (5.6, .6)); loose(2.2, -.5, .36); stone_seat(-.5, .15, 1.3); jar(1.3, .2); loose(4.2, -4.3, .5); quoins(H-.1, (2.6, .6, -1, 1)); quoins(H-.15, (-5.3, -4.6, 1, 1), (-1.3, -4.6, -1, 1))
+def thin_guests(v):                     # the people who carry the food sleep in the wide front room. The family lives behind it
+    H = (2.6, 2.5, 2.7, 2.55)[v]; X = (6.0, 5.8, 6.1, 5.9)[v]; r = 1.5; xa = (-2.25, 1.0, -4.6, -1.6)[v]; xb = xa+4.4; k = dict(size=(1.25, .8), row=.72); c_ = dict(cells=1.5, proud=12); S = stone_walls(-X, -4.9, X, -.4, H, **c_); T = stone_walls(xa, -.4, xb, 5.3, H-.15, **c_); F, R_, B, L = [S[k] for k in 'FRBL']; w = lambda s, *q: [s.window(a, 1.2, .48, .55, shut=k, **SO) for a, k in q]
+    T['B'].window(2.2, 1.15, .45, .5, **SO); T['L' if v in (1, 3) else 'R'].door(3.4, .95, 1.85, **SD); w(T['R' if v in (1, 3) else 'L'], (2.0, ''), (4.2, '')); w(R_, (2.25, '')); w(L, (2.25, ''))
+    door = (6.0, 3.2, 8.2, 5.2)[v]; store_door(F, door, 1.5, 2.05); w(F, *((a, k) for a, k in ((1.4, 'l'), (3.2, ''), (5.0, ''), (6.9, ''), (8.6, 'r'), (10.4, '')) if abs(a-door) > 1.3)); stone_up(S); stone_up(T, 'F'); slab_roof(-X, -4.9, X, -.4, H, r, crest=('', 'ab', 'b', '')[v], **k); slab_roof(xa, -2.65, xb, 5.3, H-.15, r-.03, 1, walls='b', crest=('b', '', '', 'b')[v], **k); P = F.P
+    quoins(H-.05, (-X, -4.9, 1, 1), (X, -4.9, -1, 1), (X, -.4, -1, -1)); quoins(H-.2, (xb, 5.3, -1, -1))
+    if v == 0: stack(-4.9, -2.65, H+1.0, H+3.0, 1.0); stack(4.9, -2.65, H+1.0, H+3.0, 1.0); stone_seat(3.0, -5.45, 2.2); stone_seat(-3.2, -5.45, 2.0); carrier(P, 7.7); carrier(P, 8.3); stone_wall((-5.8, -.2), (-5.9, 2.6), (-5.3, 4.9), (-2.4, 5.2))
+    if v == 1:                          # Cadorle: one huge chimney shows the way in the snow
+        loft('piled', [rect(-3.9, -5.3, 2.5, 1.0, 0), rect(-3.9, -5.3, 2.4, .95, 2.2), rect(-3.9, -5.2, 1.5, .95, 3.2), rect(-3.9, -5.2, 1.35, .9, 6.6)], tri=False, t=(.9, 1), top=False); stack(-3.9, -5.2, 6.5, 6.75, 1.35, .9); foot = Side((-5.15, -5.8, 0), (1, 0, 0), 2.5, 1, 'piled'); foot_stones(foot); [carrier(P, a) for a in (5.3, 5.95, 6.6)]; stone_seat(4.0, -5.45, 2.0); wood_pile(3.0, -5.3, 5, 3, .8, 0, 'bark', .1); stone_wall((-5.6, -.2), (-5.7, 2.4), (-4.6, 4.2), (-1.4, 4.4), (.9, 4.3), h=1.1)
+    if v == 2:                          # Gadolz: salt goes out, and grain comes in
+        stack(5.2, -1.6, H+.7, H+3.1, 1.1, .9); stack(-2.4, 3.6, H+1.0, H+2.7, .8); [box('salted', (a, b, z), (.62, .42, .36), Matrix.Rotation(q, 3, 'Z'), tone(.84, .97)) for a, b, z, q in ((-4.6, -5.6, 0, .05), (-3.9, -5.55, 0, -.04), (-3.2, -5.6, 0, .08), (-4.3, -5.58, .36, .02), (-3.55, -5.6, .36, -.08), (-3.9, -5.6, .72, .1))]; goods(-1.6, -5.6, 'ss', .75); sack(-1.25, -5.35, .5); stone_seat(4.6, -5.45, 1.8); carrier(P, 9.9); lean_slab(R_, 2.3, 3.0, 1.6, 2.2, 1.6, door=1.0); stone_wall((.1, 5.2), (3.4, 5.3), (5.4, 4.2), (5.9, 1.6), (5.9, -.2))
+    if v == 3:                          # the roof goes on over the front, so that the loads stay dry
+        lo, hi = 2.0, H-.05; y0 = -7.1; flags((-4.2, y0-.3, lo-.06), (3.6, y0-.3, lo-.06), (3.6, -4.95, hi+.02), (-4.2, -4.95, hi+.02)); [loft('piled', [rect(a, y0, .6, .6, 0), rect(a, y0, .52, .52, lo-.2)], tri=False, t=(.9, 1)) for a in (-3.8, -.3, 3.2)]; [beam((a-.1, y0, lo-.1), (b+.1, y0, lo-.1), .24, .2, 'bark') for a, b in ((-3.9, -.3), (-.3, 3.3))]; [beam((a, y0, lo-.05), (a, -4.9, hi-.1), .14, .14, 'bark') for a in (-3.8, -2.1, -.3, 1.5, 3.2)]; goods(-3.2, -5.7, 'sscs', .8); [carrier(P, a) for a in (7.3, 7.95)]; stack(4.8, -2.65, H+1.0, H+3.0, 1.0); stack(-5.1, -1.6, H+.6, H+2.7, .8); stone_seat(4.7, -5.5, 1.5); stone_wall((3.0, 5.0), (5.2, 4.6), (5.8, 2.4), (5.7, -.2))
+def thin_rock(v):                       # the rock is the back wall. It stops the wind, and it stays warm after the sun is gone
+    if v == 3:                          # Permol: the old quarry has straight steps, and the house stands on the lowest one
+        H, hi, x0, x1, y0, y1 = 2.25, 3.7, -4.6, 4.2, -2.6, 1.3; rows = ((1.3, 3.0, 3.85, (-6.6, -3.1, .4, 3.0, 6.2)), (2.9, 4.6, 5.6, (-6.9, -4.2, -.6, 2.4, 4.9)), (4.5, 5.9, 6.7, (-6.2, -2.2, 1.0, 3.6)))
+        for a, b, z, X in rows:
+            for p, q in zip(X, X[1:]): e, k = rnd.uniform(-.25, .2), z*rnd.uniform(.9, 1.05); e = 0 if a < 2 and q > x0 and p < x1 else e; loft('crag', [rect((p+q)/2, (a+b)/2+e/2, q-p+.02, b-a-e, g*k, 2, 1) for g in (0, .5, 1)], [.03, .07, .05], t=(.8, 1), ends=True)
+        crag(-.6, 6.6, 6.9, 2.3, 7.4, 14, lean_=(.3, .2), top_=.6); [loose(a, b, s) for a, b, s in ((-5.6, .4, .7), (-6.1, -.5, .5), (5.3, .5, .6), (5.0, -.5, .36))]; cut_blocks(5.4, -2.0, .15); leaning(at((-4.6, -2.6, 0), (1, 0, 0))[0], 7.9, 3)
+    else:
+        H, hi, x0, x1, y0, y1 = ((2.2, 3.6, -4.6, 4.4, -2.5, 1.3), (2.3, 3.3, -3.6, 4.8, -2.7, 1.0), (2.3, 3.8, -4.1, 3.9, -2.4, 1.5))[v]; g = y1-.45
+        if v == 0: crag(.2, 4.0, 6.6, 3.9, 6.9, 15, g, (-1.4, .4), top_=.3); crag(5.9, 1.3, 1.6, 1.7, 2.5, 9, lean_=(.1, .4)); crag(-6.0, 1.9, 1.5, 1.9, 3.3, 9, lean_=(.5, .5)); loose(-5.6, -.9, .7); loose(-5.2, -1.6, .42)
+        if v == 1: crag(.5, 4.2, 6.3, 3.9, 6.6, 15, g, (.4, 0), over=1.5, top_=.5); crag(-5.4, .2, 1.8, 2.2, 3.5, 10, lean_=(.3, .6))      # the rock hangs over, so the roof is short and dry
+        if v == 2: crag(-5.9, 1.5, 2.4, 4.2, 5.8, 12, lean_=(.2, .9), top_=.35); crag(5.9, 1.9, 2.3, 3.8, 4.7, 12, lean_=(.2, .6), top_=.4); crag(.1, 4.3, 4.9, 3.1, 4.9, 12, g, (.1, .4), top_=.5)      # the house closes the gap between two rocks
+    S = stone_walls(x0, y0, x1, y1, H); F, R_, L = S['F'], S['R'], S['L']; l = x1-x0; m = (hi-H)/(y1-y0)
+    for s, x in ((-1, x0), (1, x1)): q = [V((x, y0, H)), V((x, y1, H)), V((x, y1, hi))]; face('piled', q if s > 0 else [q[1], q[0], q[2]], tone(.9, 1), q[0], (0, s, 0))
+    Side((x1, y1-.02, H-.1), (-1, 0, 0), l, hi-H+.08, 'piled', proud=3).build()
+    F.door((2.8, 5.6, 4.9, 6.4)[v], 1.0, 1.85, **SD); [F.window(a, 1.1, .46, .52, shut=k, **SO) for a, k in (((1.2, ''), (5.0, ''), (7.2, 'r')), ((1.5, 'l'), (3.3, ''), (7.2, '')), ((1.6, ''), (2.9, ''), (6.7, 'l')), ((1.3, ''), (3.0, 'l'), (4.6, '')))[v]]; v in (1, 3) and R_.window(1.8, 1.1, .42, .45, **SO); stone_up(S, 'B'); flags((x0-.2, y0-.42, H-.42*m), (x1+.2, y0-.42, H-.42*m), (x1+.2, y1, hi), (x0-.2, y1, hi)); quoins(H-.05, (x0, y0, 1, 1), (x1, y0, -1, 1))
+    c = ((2.9, .5), (-2.2, -.9), (-2.4, .6), (-3.3, .5))[v]; stack(*c, H+(c[1]-y0)*m-.1, H+(c[1]-y0)*m+(1.6, 1.25, 1.7, 1.7)[v], .85)
+    if v == 0: stone_seat(0, -3.0, 1.8); stone_wall((4.5, -2.6), (5.2, -4.0), (4.0, -5.2), (1.6, -5.4)); stone_wall((-.4, -5.4), (-3.4, -5.1), (-4.9, -3.9), (-4.8, -2.7)); spare(3.6, -3.6, 4, .4)
+    if v == 1: lean_slab(R_, 1.9, 2.8, 1.7, 2.2, 1.6, door=1.4); jar(-.6, -3.2); jar(-.1, -3.35, 0, .8); loose(-5.2, -2.8, .6); loose(-4.4, -3.4, .36)
+    if v == 2: stone_seat(2.9, -2.9, 1.5); wood_pile(-2.6, -2.95, 5, 3, .8, 0, 'bark', .1); loose(-3.2, -3.9, .5); loose(3.6, -3.9, .42); loose(4.1, -3.4, .3)
+    if v == 3: stone_seat(-2.3, -3.1, 1.6); wheel((3.4, -4.3, .13), (0, .02, 1)); loose(2.4, -4.5, .3)
+def carved(S, z, ks='FRBL'):            # a pattern that only a rich house has: large and small stones in turn
+    for k in ks:
+        w = S[k]; n = round(w.w/.5) | 1; g = (w.w+.16)/n; [box('boulder', w.P(-.08+g*(i+.5), z+(0 if i % 2 else .06), .05), (g-.03, .18+.06*(i % 2), .36 if i % 2 else .22), w.M, tone(.96, 1) if i % 2 else tone(.72, .8), ('back',)) for i in range(n)]
+def thin_store(v):                      # bread comes from weeks away. The store is below, without windows, and the family lives above it
+    u = 2.35; w, d, H, r = ((6.0, 8.0, 4.7, 1.9), (8.0, 6.0, 4.7, 1.9), (6.2, 7.8, 4.9, 1.95), (6.0, 7.8, 4.6, 1.85))[v]; x, y = w/2, d/2; S = stone_walls(-x, -y, x, y, H); F, R_, B, L = [S[k] for k in 'FRBL']; W_ = lambda s, *q: [s.window(a, u+.95, .55, .7, shut=k, **SO) for a, k in q]; up = lambda s, a: (s.door(a, .95, 1.85, z=u, **{**SD, 'step': None}))
+    if v == 0:                          # the stair goes up at the front
+        a = stair(F.P, F.M, .2, u, 1, 1.15); up(F, a); W_(F, (1.3, 'l'), (5.1, 'r')); store_door(R_, 2.6, 1.5, 1.95); W_(R_, (1.6, ''), (4.1, 'lr'), (6.5, '')); W_(B, (1.7, ''), (4.3, '')); W_(L, (2.2, ''), (5.6, '')); stone_up(S); slab_roof(-x, -y, x, y, H, r, 1, crest='a'); stack(1.3, 2.2, H+.7, H+2.9, .95); goods(x+.55, -y+4.1, 's'); sack(x+.5, -y+4.8); carved(S, u-.1, 'RBL')
+    if v == 1:                          # the long side is on the street, and both end walls go up in steps
+        store_door(F, 5.6, 1.7, 2.0); W_(F, (1.3, 'lr'), (3.2, ''), (5.6, 'lr'), (7.1, '')); a = stair(L.P, L.M, 5.6, u, -1, 1.1); up(L, a); W_(R_, (1.8, ''), (4.2, 'l')); W_(B, (1.8, ''), (4.0, ''), (6.3, '')); stone_up(S); slab_roof(-x, -y, x, y, H, r, crest='ab'); stack(x-.75, 0, H+1.2, H+3.2, 1.0, .9); stack(-1.6, 1.2, H+.8, H+2.7, .75); carved(S, u-.1, 'FRB'); stone_seat(-2.2, -y-.5, 1.8); goods(3.3, -y-.6, 'sb', .7)
+    if v == 2:                          # a beam in the front lifts the sacks to a second store below the roof
+        store_door(F, 3.1, 1.7, 2.0); W_(F, (1.2, 'l'), (5.0, 'r')); P = F.P; a = stair(R_.P, R_.M, .4, u, 1, 1.15); up(R_, a); W_(R_, (1.6, ''), (6.6, 'r')); W_(B, (1.7, ''), (4.4, '')); W_(L, (2.0, ''), (5.6, 'l')); stone_up(S); slab_roof(-x, -y, x, y, H, r, 1); hatch(P, F.M, w/2, H+.1, .8, .85, 'plank'); hoist(P, w/2, H+1.3, 1.3, 2.6); stack(-1.5, 1.8, H+.8, H+3.0, .95); goods(-2.3, -y-.6, 'sc', .8); goods(1.9, -y-.5, 's'); carved(S, u-.1, 'FRBL')
+    if v == 3:                          # a low room for the animal that turns the mill leans on the store
+        store_door(F, 1.9, 1.6, 2.0); W_(F, (1.5, ''), (3.1, 'lr'), (4.7, '')); a = stair(B.P, B.M, 4.9, u, -1, 1.1); up(B, a); W_(R_, (1.6, ''), (4.0, 'l'), (6.3, '')); W_(L, (2.0, ''), (5.6, '')); stone_up(S); slab_roof(-x, -y, x, y, H, r, 1, crest='b'); stack(.1, y-.5, H+1.3, H+3.1, 1.05, .8); lean_slab(R_, 2.9, 4.4, 2.6, 2.3, 1.7, door=3.2, win=1.2); wheel((.9, -y-.3, .62), (.1, -1, .25)); goods(-2.4, -y-.5, 's'); carved(S, u-.1, 'FL'); stone_wall((-x, -y-.2), (-x-.4, -y-2.0), (-x+1.0, -y-3.2), (1.2, -y-3.3))
+    quoins(H-.05, (-x, -y, 1, 1), (x, -y, -1, 1), (x, y, -1, -1))
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -1662,8 +1852,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'neresol-cities': (['lava', 'plaster', 'tile', 'ridge', 'glass', 'leavesfire', 'soil', 'black', 'door', 'linen', 'rubble', 'bark', 'clay', 'rope', 'lit', 'end', 'sack', *BASIC], [('narrow', tile_narrow, ()), ('normal', tile_normal, ()), ('rented-floors', tile_high, ()), ('furnace', tile_furnace, ()), ('noble', tile_noble, (1,))]),
     'medrenne': (['log', 'logpale', 'turf', 'sods', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', *BASIC], [('square', clan_square, ()), ('normal', clan_normal, ()), ('grew', clan_grew, ()), ('slope', clan_slope, ()), ('work-roof', clan_work, ())]),
     'mirova-towns': (['pale', 'cutpale', 'lime', 'salted', 'mat', 'red', 'linen', 'olive', 'plank', 'bark', 'end', 'clay', 'fish', 'fishred', 'rope', 'sack', 'door', *BASIC], [('one-room', alone_room, ()), ('normal', roof_house, ()), ('corner-yard', yard_house, ()), ('drinking', drink_house, ()), ('mended', broken_house, ())]),
-    'mirova-companies': (['reeds', 'shag', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies')             # the lands that lose their hidden faces
+    'mirova-companies': (['reeds', 'shag', 'rope', 'red', 'linen', 'hide', 'cutpale', 'salted', 'drift', 'plank', 'bark', 'end', 'clay', 'black', 'lit', 'fish', 'fishred', 'sack', *BASIC], [('round', reeds_round, ()), ('normal', reeds_normal, ()), ('three-joined', reeds_three, ()), ('shade', reeds_shade, ()), ('raft', reeds_raft, ())]),
+    'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:
