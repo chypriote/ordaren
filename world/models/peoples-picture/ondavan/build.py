@@ -1,10 +1,12 @@
-# The Ondavan of dry Tranelle: six bodies with three faces each, a guard and a bandit. One .blend and one .glb for the region.
-# Run: blender -b --factory-startup -P build.py -- <out folder>, then paint.py with the same folder.
-import bpy, bmesh, math, random, sys, os
+# The Ondavan of a land: six bodies with three faces each, a guard and a bandit. One .blend and one .glb for each land.
+# Run: blender -b --factory-startup -P build.py -- <out folder> [land], then paint.py with the same.
+# The lands are tranelle-dry (also Valmor), tranelle-water, varagne, neresol, medrenne and mirova.
+import bpy, bmesh, json, math, random, sys, os
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = argv[0]
+LAND = argv[1] if len(argv) > 1 else 'tranelle-dry'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -103,6 +105,9 @@ def arm_guard(name, side, el, wr, mats):
 '''
 GUARD = r'''
 COAT = shades('guard coat', (122, 36, 18), .08, .92)
+if LAND != 'tranelle-dry':
+    square = 'hide' if LAND == 'medrenne' else 'robe'
+    COAT = shades(f'g {square} guard', tuple(c * .85 for c in SPEC['colors'][square]), .08, .92)
 sheet('Coat', lambda a: 384, lambda a: 815 + 14 * math.sin(a * 3), 24, 8, 15, 1.2, 10, COAT)
 for py in (432, 478, 526, 678, 730, 778): band('Coat stitches', py, 3.2, 18 + (py - 384) / 43, [COAT[0]])
 ribbon('Coat edge', [(.16, 392), (.1, 480), (.06, 560), (.04, 610)], [.1] * 4, 22, [COAT[3]])
@@ -194,6 +199,11 @@ def warp(p, spec):
             ny, nz = ny * math.cos(a) - dz * math.sin(a), pivot + ny * math.sin(a) + dz * math.cos(a)
     return Vector((nx, ny, nz))
 
+if LAND != 'tranelle-dry':
+    FURS['white'] = (152, 146, 136)       # the wiki gives grey fur, not white
+    COLORS = json.load(open(os.path.join(HERE, 'picture', 'lands.json')))[LAND]
+    for spec in SPECS: spec.update(land=LAND, colors=COLORS)
+
 for i, spec in enumerate(SPECS):
     spec['eyes'] = dict(EYES[i % 6]); spec['nose'] = dict(NOSES[(i + i // 6 * 2 + 1) % 6]); spec['mouth'] = MOUTHS[(i * 5 + i // 6 + 3) % 6]
     if spec['body'] == 'child':
@@ -242,4 +252,4 @@ for spec in SPECS:
     print('FIGURE', spec['name'], 'TRIANGLES', tris, 'TOP', round(top, 2), flush=True)
 
 sc.render.filepath = ''
-bpy.ops.wm.save_as_mainfile(filepath=OUT + '/flat.blend', compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/flat-{LAND}.blend', compress=True)
