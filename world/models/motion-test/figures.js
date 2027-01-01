@@ -30,7 +30,7 @@ async function load(url, WIDE, choose, drape = /^$/) {
   const parts = meshes.map((mesh) => {
     mesh.geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld); mesh.position.set(0, 0, 0); mesh.quaternion.identity(); mesh.scale.set(1, 1, 1); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);
     const name = (mesh.userData.name || mesh.name).replace(/_\d+$/, '').replace(/_/g, ' ') /* one part can be many meshes, as Fold_1 */;
-    return { mesh, weights: choose(name, mesh), hands: /^Body/.test(name), drape: drape.test(name) };
+    return { mesh, weights: choose(name, mesh), hands: /^(Body|Sleeve)/.test(name), body: /^Body/.test(name), drape: drape.test(name) };
   });
   return { group, parts, J };
 }
@@ -76,7 +76,7 @@ export async function ondavan() {
     return weights;
   }, /^(Robe skirt|Overlap|Fold|Robe top)$/);
   // the legs under the skirt are thinner than in the file, so that they do not come through the cloth
-  for (const { mesh } of parts.filter((p) => p.hands)) {
+  for (const { mesh } of parts.filter((p) => p.hands && p.body)) {
     const a = mesh.geometry.attributes.position, p = new T.Vector3();
     for (let i = 0; i < a.count; i++) {
       p.fromBufferAttribute(a, i); if (p.y < .36 || p.y > .9 || Math.abs(p.x) > .22) continue;

@@ -27,14 +27,21 @@ export function rig(joints, parts, sword) {
   }
   const line = new T.Line3(), c = V();
   const near = (p, names) => { const w = names.map((n) => { line.set(...seg[n]); return [n, 1 / (line.closestPointToPoint(p, true, c).distanceTo(p) + .012) ** 7]; }).sort((a, b) => b[1] - a[1]).slice(0, 3), sum = w.reduce((t, x) => t + x[1], 0); return w.map(([n, v]) => [n, v / sum]); };
-  // the fingers of a hand go with the finger bones; the wrist bends over a short length, so that it does not break into pieces
-  const finger = (p) => { for (const [s, x] of SIDES) { if (p.x * x < .22) continue; const w = J['wri' + s], d = J['knu' + s].clone().sub(w), len = d.length(); d.normalize(); const q = p.clone().sub(w), t = q.dot(d); if (t < -.1 || q.addScaledVector(d, -t).length() > .09) continue;
-    if (t >= len) return [[(t < w.distanceTo(J['mid' + s]) ? 'finger' : 'tip') + s, 1]];
-    const k = Math.max(0, Math.min(1, (t + .04) / .08)); return [['farm' + s, 1 - k], ['hand' + s, k]]; } };
+  // a point of an arm follows only the bones of that arm, and each joint bends over a short length, so that the arm does not tear
+  const step = (x) => clamp(x / .1 + .5);
+  const arm = (p) => { for (const [s, x] of SIDES) {
+    if (p.x * x < .2 || p.y > J['sho' + s].y + .05) continue;
+    const [S, E, W, K, M] = ['sho', 'elb', 'wri', 'knu', 'mid'].map((n) => J[n + s]), along = (a, b) => { const d = b.clone().sub(a), len = d.length(), t = p.clone().sub(a).dot(d.normalize()); return { t, len, off: p.clone().sub(a).addScaledVector(d, -Math.max(-.05, Math.min(len + .05, t))).length() }; };
+    const u = along(S, E), f = along(E, W), h = along(W, K);
+    if (Math.min(u.off, f.off, h.off) > .1) continue;
+    if (h.t >= h.len && h.off < .1) return [[(h.t < W.distanceTo(M) ? 'finger' : 'tip') + s, 1]];
+    if (h.t > -.05 && h.off <= f.off) { const k = step(h.t); return [['farm' + s, 1 - k], ['hand' + s, k]]; }
+    if (f.t > .05 || f.off < u.off) { const k = step(f.t); return [['uarm' + s, 1 - k], ['farm' + s, k]]; }
+    const k = step(u.t); return [['chest', 1 - k], ['uarm' + s, k]]; } };
 
   const skinned = parts.map(({ mesh, weights, hands, drape }) => {
     const pos = mesh.geometry.attributes.position, still = Float32Array.from(pos.array), w = [], p = V();
-    for (let i = 0; i < pos.count; i++) { p.fromArray(still, i * 3); w.push((hands && finger(p)) || (typeof weights == 'function' ? weights(p, near) : [[weights, 1]])); }
+    for (let i = 0; i < pos.count; i++) { p.fromArray(still, i * 3); w.push((hands && arm(p)) || (typeof weights == 'function' ? weights(p, near) : [[weights, 1]])); }
     mesh.frustumCulled = false;
     return { mesh, pos, still, w, drape };
   });
@@ -55,7 +62,7 @@ export function rig(joints, parts, sword) {
     });
     let grip;
     SIDES.forEach(([k, x]) => {
-      const armed = k == 'R' && sword, sho = on('chest', 'sho' + k), pole = V(x * .35, -.5, -1).applyQuaternion(qc), l1 = len('sho' + k, 'elb' + k), l2 = len('elb' + k, 'wri' + k);
+      const armed = k == 'R' && sword, sho = on('chest', 'sho' + k), low = clamp((sho.y - (k == 'R' ? s.grip : s.free)[1] - .3) / .2), pole = V(x * .7, -.8, -.4).lerp(V(x * .15, 0, -1), low).applyQuaternion(qc) /* a hanging arm bends back, a raised arm bends out */, l1 = len('sho' + k, 'elb' + k), l2 = len('elb' + k, 'wri' + k);
       let elb, wri, q, blade;
       if (armed) { // the handle lies across the palm, so the hand follows from the blade and the forearm
         blade = V(...s.blade).normalize(); const G = V(...s.grip), hold = V(-x * .035, -len('wri' + k, 'knu' + k) * .85, 0);
