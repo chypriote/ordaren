@@ -282,6 +282,8 @@ Version 58 (2027-01-01): the town Fivegio. Run `python3 v58.py` once in `build/`
 
 Version 59 (2027-01-01): rivers flow on from dry ground. Run `python3 v59.py` once in `build/`, on the files of version 58. It takes about a minute. 44 rivers get a short last piece to a river or a lake, and 8 get a longer valley, up to 83 km long. `heights.py` digs the bed along each new line. Rivers that end in the crevices, in lava or at a volcano stay as they are, because the water sinks into the rock.
 
+Version 60 (2027-01-01): the last rivers. Run `python3 v60.py` once in `build/`, on the files of version 59. It takes about a minute. Seven rivers join a river or a lake beside them. Where the other river lies higher, the ground of the joining river rises to it. The river of Valmor and two small ones end in a small new lake without a way out, because no water is near. Run `relief.py` after it.
+
 ## The numbers of the towns
 
 `python globe/town_numbers.py` gives each town and city its people, fields, food and money in `base/first-day/places.csv`, and counts the carts on the roads without a name in `base/first-day/roads.csv`. Run it again when a town or a road moves, comes or goes. It takes about 30 seconds.
