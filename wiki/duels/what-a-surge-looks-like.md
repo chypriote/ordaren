@@ -65,6 +65,18 @@ The first attack against the first defense:
 - **The swords:** The blades cross for a moment. The part near the guard of the parrying sword catches the front half of the other one, and carries its point past the body. Then the attacker steps back.
 - **Only the magic reaches the enemy.** The swords stay away from the armor, also when the attack goes through.
 
+### Defenses with no solid shape (proposal)
+
+Leaves, smoke, dust, the fan, rings and sparks of lightning, and stillness have no solid body. Each school of attack meets each of them in one way, with all its five attacks. The fan, the rings and the sparks share one way, in their own shapes.
+
+| Defense | Wood attacks | Fire attacks | Earth attacks | Metal attacks | Water attacks |
+|---|---|---|---|---|---|
+| Wood: leaves | The branches tangle in the leaves and grow into one knot | The green leaves turn black, steam comes out, and the fire dies | The leaves take the force, and the stones drop out of them | The sap boils, and the leaves burst | The frost melts, the leaves drink it and flowers open |
+| Fire: smoke | The wood catches fire in the smoke, and the fire climbs back along it | Both eat the same air and go out with a bang | The fire in the smoke eats the force, and the stones fall glowing | The lightning climbs up the hot smoke into the sky | A hiss, and the smoke falls down as black flakes |
+| Earth: dust | Roots go through the dust into the ground and open it | The dust glows and falls as glowing sand | The blow dies in the dust, and the stones sink | The lightning burns inside the dust and runs into the ground | The dust takes the water and falls as mud |
+| Metal: fan, rings or sparks | The lightning cuts the wood to chips | The hot air pulls the lightning up, and the fire goes through | Each shock makes the lightning brighter | The lightning jumps from one line to the next and loses its way | The lines ring, and the frost falls off them |
+| Water: stillness | The wood freezes, hangs in the air and falls | The fire turns to steam | The stone breaks the stillness, and everything drops at once | The lightning stops in the air and shines like a white tree | Everything freezes into one block, and it breaks at once |
+
 ## The animations of each school (proposal)
 
 The animations of the five schools are proposals. Nico has not accepted them yet. Each school has five attacks and five defenses, and each one grows from small to large. The full table of the 50 animations is on [Surge animation table](surge-animation-table.md). The open question is on [Open points](../worldbuilding/to-do/open-points.md). The code that draws them is in [world/models/surges](../../world/models/surges/).

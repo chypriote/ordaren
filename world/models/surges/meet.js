@@ -1,7 +1,7 @@
 // How an attack meets a defense: both surges, and what their materials do to each other.
-import { V, clamp, sm, Branches, Bolt } from './fx.js'; import { Surge } from './surge.js'; import { meetDefault, fade, SAY } from './default.js';
-const mix = (a, b, x) => a + (b - a) * x, SIZE = { small: 0, middle: .5, large: 1 };
-// Which surges use the picture of their two schools: the numbers of the attacks, the numbers of the defenses. All other pairs use default.js until they have their own picture
+import { V, clamp, sm, Branches, Bolt } from './fx.js'; import { mix, bump, line, h, ring, steam, LOOSE, loose, looseText } from './loose.js'; import { Surge } from './surge.js'; import { meetDefault, fade, SAY } from './default.js';
+const SIZE = { small: 0, middle: .5, large: 1 };
+// Which surges use the picture of their two schools: the numbers of the attacks, the numbers of the defenses. Pairs with a loose defense use loose.js. All other pairs use default.js until they have their own picture
 const USE = {
   'wood wood': ['134', '14'], 'wood fire': ['134', '1234'], 'wood earth': ['134', '145'], 'wood metal': ['1234', '12'], 'wood water': ['134', '1234'],
   'fire wood': ['12345', '1234'], 'fire fire': ['12345', '1234'], 'fire earth': ['12345', '1245'], 'fire metal': ['12345', '12'], 'fire water': ['12345', '1234'],
@@ -24,15 +24,9 @@ export const OTHER = {
   metal: { wood: 'The sap boils, and the wood bursts from inside.', earth: 'The stone leads the lightning into the ground.', metal: 'The lightning jumps from blade to blade and loses its way.' },
   water: { wood: 'The frost melts, the wood drinks it and opens flowers.', fire: 'A hiss, and the fire falls down as black crust.', earth: 'The ice climbs the stone and falls off.', metal: 'The metal rings, and the frost falls off it.' } };
 const heat = (m, f) => m && ((t) => { m.userData.u.uH.value = .6 * f(t); });
-const bump = (t, a, b, c) => sm((t - a) / b) * (1 - sm((t - a - b - c) / .3));
 // the needles of the defense
 const needles = (D) => D.so.needles?.l || [], shake = (l, t0, amp) => l.forEach((i, k) => { const m = i.move; i.move = (t, O, x) => { m?.(t, O, x); const u = t - t0; if (u > 0 && u < .8) { const a = Math.exp(-u * 4) * amp; O.position.x += Math.sin(t * 95 + k) * a; O.position.y += Math.cos(t * 83 + k * 2) * a; } }; });
 const early = (l, t) => { for (const i of l) if (i.die == null || i.die > t) i.die = t; };
-const ring = (M, t0, p, r0, r1, dur, c, w = .05) => { if (r1 < .6) return; const b = new Bolt(400); b.u.c.value.set(c); M.bolts.push({ b, still: 5, f: (t) => { const u = (t - t0) / dur; if (u < 0 || u > 1) return null; const r = mix(r0, r1, 1 - (1 - u) ** 2), q = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * 6.2832; q.push(V(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, p.z)); } return [[q, w, (1 - u) ** 1.3, 0, 0]]; } }); };
-const steam = (M, n, p, sp, t0, dur, size, o = {}) => { for (let i = 0; i < n; i++) M.smoke(t0 + M.R() * dur, p.clone().add(V(M.r(sp.x), M.r(sp.y), M.r(sp.z))), V(M.r(.6), M.r(.5, 1.6), M.r(.6)), size * M.r(.7, 1.3), { c1: 0xd2dadd, dense: .3, life: M.r(.5, 1), ...o }); };
-const line = (M, f, still) => { const b = new Bolt(3000); M.bolts.push({ b, still, f }); return b; };
-const h = (k, i) => Math.abs(Math.sin((k + 1) * 78.233 + i * 12.9898) * 43758.5453) % 1;
-
 // the parts of a surge, whatever its shape: the end of its branches, a value of their shader, its stones, and points on it
 const stop = (b, t) => { if (b) b.end = t; }, uni = (b, k, x) => { if (b) b.u[k].value = x; }, stones = (D) => D.so.wall || D.so.heap || D.so.big || D.so.rock;
 const spots = (M, X, k, v) => X.pts || (X.br[k] ? Array.from({ length: Math.min(270, Math.floor(X.br[k].c.length / 24)) }, (_, i, c = X.br[k].c, j = Math.floor(i * c.length / 24 / Math.min(270, Math.floor(c.length / 24))) * 24) => [V(c[j], c[j + 1], c[j + 2])]) : Array.from({ length: M.n(30, 160) }, () => [v.P.clone().add(V(M.r(mix(.1, .5, X.s)), M.r(mix(.1, .5, X.s)), k == 'a' ? -M.R() : M.r(.1)))]));
@@ -75,12 +69,12 @@ const CUT = {
 
 export class Meeting {
   constructor(a, d, sizeA, sizeD, c) { // c: T0, H, G, D, E, at, blade, num: [a, d], other: [a, d], bone, geo and body of both
-    const [na, nd] = c.num ?? [1, 1], plain = !fits(a, d, na, nd);
-    c.H.z = Math.min(c.H.z, c.D.z - .54); const [res] = TEXT[a][d], sa = SIZE[sizeA], sd = SIZE[sizeD], zD = c.H.z + .12, T0 = c.T0, P = V(c.H.x * .75, clamp(c.H.y - .1, .9, 1.5), zD), through = res == 'break', base = { T0, H: c.H, D: c.D, blade: c.blade, at: c.at, res }, v = { T0, H: c.H, G: c.G, E: c.E, P, zD, end: T0 + 1.25 }, cut = !plain && CUT[a + ' ' + d]?.(v) || [], keep = (f) => (S) => { if (f) S.puffs.l = S.puffs.l.filter((p) => p[18] != 0 || f(p)); };
+    const [na, nd] = c.num ?? [1, 1], own = fits(a, d, na, nd), soft = !own && !!LOOSE[d][nd], plain = !own && !soft;
+    c.H.z = Math.min(c.H.z, c.D.z - .54); const [res] = TEXT[a][d], sa = SIZE[sizeA], sd = SIZE[sizeD], zD = c.H.z + .12, T0 = c.T0, P = V(c.H.x * .75, clamp(c.H.y - .1, .9, 1.5), zD), through = res == 'break', base = { T0, H: c.H, D: c.D, blade: c.blade, at: c.at, res }, v = { T0, H: c.H, G: c.G, E: c.E, P, zD, end: T0 + 1.25 }, cut = (own ? CUT[a + ' ' + d]?.(v) : soft && a == 'fire' && !through && [(p) => p[12] < T0 + .1, null]) || [], keep = (f) => (S) => { if (f) S.puffs.l = S.puffs.l.filter((p) => p[18] != 0 || f(p)); };
     const wide = !through && sa - sd > .3; // a small defense opens a gap as wide as the body
     this.A = new Surge(a, 'attack', sa, false, { ...base, G: through ? c.G : zD + .1, E: through ? c.E : P, num: na, body: c.body[0], foe: { bone: c.bone[1], geo: c.geo[1] }, other: c.other[0], bone: c.bone[0], geo: c.geo[0], stopZ: through ? null : zD, wide, realG: c.G, tune: keep(na == 1 && cut[0]) });
     this.D = new Surge(d, 'defense', sd, false, { ...base, G: c.G, E: c.E, num: nd, body: c.body[1], foe: { bone: c.bone[0], geo: c.geo[0] }, other: c.other[1], bone: c.bone[1], geo: c.geo[1], tune: keep((nd == 1 || a == 'fire' && nd != 4) && cut[1]) }); this.A.num = na; this.D.num = nd; v.tipD = this.D.tip(1, T0, .6);
-    this.M = new Surge(a, 'attack', (sa + sd) / 2, false, { ...base, G: c.G, E: c.E, only: (M) => { if (plain) meetDefault(M, this.A, this.D, v, a, d, res); else { MEET[a + ' ' + d](M, this.A, this.D, v); if (through ? nd > 1 && a + d != 'firemetal' : na > 1) fade(M, through ? this.D : this.A, v, through); if (!through && nd > 1 && (a + d == 'earthearth' || a + d == 'waterwater')) fade(M, this.D, v, true, a == 'water' ? .24 : 0); } } }); this.plain = plain; this.text = plain ? SAY[res] : na + nd == 2 ? TEXT[a][d][1] : OTHER[a][d] || TEXT[a][d][1]; this.all = [this.A, this.D, this.M]; this.res = res; this.T0 = T0; this.shake = Math.max(...this.all.map((x) => x.shake)); this.lights = [...this.M.lights, ...this.A.lights, ...this.D.lights]; }
+    this.M = new Surge(a, 'attack', (sa + sd) / 2, false, { ...base, G: c.G, E: c.E, only: (M) => { if (plain) meetDefault(M, this.A, this.D, v, a, d, res); else { if (soft) loose(M, this.A, this.D, v, a, d, nd); else MEET[a + ' ' + d](M, this.A, this.D, v); if (through ? nd > 1 && a + d != 'firemetal' : na > 1) fade(M, through ? this.D : this.A, v, through); if (!through && nd > 1 && (a + d == 'earthearth' || a + d == 'waterwater')) fade(M, this.D, v, true, a == 'water' ? .24 : 0); } } }); this.plain = plain; this.text = plain ? SAY[res] : soft ? looseText(a, d, nd) : na + nd == 2 ? TEXT[a][d][1] : OTHER[a][d] || TEXT[a][d][1]; this.all = [this.A, this.D, this.M]; this.res = res; this.T0 = T0; this.shake = Math.max(...this.all.map((x) => x.shake)); this.lights = [...this.M.lights, ...this.A.lights, ...this.D.lights]; }
   set(t) { for (const x of this.all) x.set(t); }
   dim() { return 0; }
   free() { for (const x of this.all) x.free(); }
