@@ -2,13 +2,13 @@
 <!-- Seven houses, made in Blender from the pictures that Nico chose. Run: python3 -m http.server in the root of the repository. -->
 <html lang="en"><head><meta charset="utf-8"><title>Houses in the new style</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../lib/ui.css">
+<link rel="stylesheet" href="../../lib/ui.css">
 <style>body{background:#e0ddd8}#ways{display:flex;flex-wrap:wrap;gap:12px}</style></head><body>
 <canvas id="c" aria-label="Seven houses in 3D. Drag to turn, scroll to zoom."></canvas>
 <header id="head"><div id="note"><h1>Seven houses</h1><p>Back row: Tranelle on the water, Medrenne, Varagne. Front row: dry Tranelle, Neresol, Sorenai, Olmiri on the side of a tree (the tree is not in the model). Drag to turn.</p><p id="ways">On the Olmiri house:</p></div></header>
-<script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
-import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as T from 'three'; import { OrbitControls } from '../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
 scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-30, 50, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 10, far: 150 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
