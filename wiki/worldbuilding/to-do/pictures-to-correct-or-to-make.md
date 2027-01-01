@@ -24,8 +24,6 @@ The corrected pictures are on the pages of their subjects, and so are all older 
 - **[Jaemire](../../nature/plants/jaemire.md):** dry, salty ground, and no sea.
 - **[The Mere](../../nature/the-mere.md):** the giant stands high above the lake. It has only bands, and no large round storm. Still different: the floors stand about 4 m above the mud, and in truth 12 m. Nico keeps the picture.
 - **[The Dry Sea](../../nature/the-dry-sea.md):** the view is to the north, so the giant is there and the ice is not. The second moon is yellow and in front of the giant.
-- **[Naspor](../../animals/the-farmlands/naspor.md):** the picture is there. Still different: it shows four eyes, and in truth there are five.
-- **[Vesparo](../../animals/the-farmlands/vesparo.md):** the picture is there. Still different: it does not show all six wings or the small beak.
 - **[Orgomur](../../animals/beasts/orgomur.md):** the picture is there. Still different: it shows trees close to the beast that bend in the wind. Near it, everything points down.
 - **[Eolur](../../animals/beasts/eolur.md):** the picture is there. Still different: the legs have only one bend each, the crooked legs, tubes and stalks are missing, and the organs do not show in the clear sac.
 - **[Levren](../../animals/the-grassland-and-the-old-low-range/levren.md):** the picture is there. Still different: the eyes are small and dark, and in truth they are amber and glow in the dark.
