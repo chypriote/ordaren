@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Vector as V, Matrix
 from PIL import Image
 from scipy import ndimage
-W, DEN, PAD = 2048, 102.4, 6           # the image is 20 m wide
+PI = math.pi; W, DEN, PAD = 2048, 102.4, 6           # the image is 20 m wide
 COURSE = .32                            # height of a row of bricks
 rnd = random.Random(4); R = np.random.default_rng(4)
 lin = lambda c: np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
@@ -30,11 +30,38 @@ def stones(name, colors, rows, course, widths, joint=.74, light=1.14, split=.3, 
             q[:1] *= joint; q[:, :1] *= joint+.05; q[-1:] *= light; q[-2:-1] *= 1+(light-1)*.45; q[:, -1:] *= 1+(light-1)*.5
             im[y0:y1, x % W] = q
     return im*(1 + rough*noise(h, W, 1, 3) + rough*.9*noise(h, W, 6, 14))[..., None], True
-def straw(colors, high=3.2, soft=4.2):
-    h = round(high*DEN); n = .5*noise(h, W, 40, 1.2) + .6*noise(h, W, 70, 3) + .25*noise(h, W, 14, .8) + .35*noise(h, W, 90, 14)
-    a, b, c = map(hexc, colors); t = np.clip(n/soft+.5, 0, 1)[..., None]
-    return np.where(t < .5, a+(b-a)*t*2, b+(c-b)*(t*2-1)), True
+def straw(colors, high=2.7, soft=4.2, rows=3):
+    'straw in rows of bundles. The cut ends of a row lie on the row below it'
+    h = round(high*DEN); C = h//rows; im = np.ones((h, W, 3)); colors = [hexc(c) for c in colors]; blend = noise(h, W, 50, 30); blend2 = np.clip(ndimage.gaussian_filter1d(R.standard_normal(W), 40, mode='wrap')*9, -1.5, 1.5)
+    fine = .6*noise(h, W, 26, .8) + .5*noise(h, W, 45, 1.8) + .25*noise(h, W, 8, .7)
+    for r in range(rows):               # r = 0 is the lowest row; the image goes up
+        x = 0
+        while x < W:
+            w = min(rnd.randint(6, 22), W-x); w = W-x if W-x-w < 6 else w; m = blend[r*C, x] + rnd.uniform(-.3, .3); m = min(1, max(-1, m*.7)); c = colors[1] + (colors[2 if m > 0 else 0]-colors[1])*abs(m)
+            low = r*C + round(9*blend2[x])+rnd.randint(-9, 9); top = (r+1)*C + 24; u = np.linspace(-1, 1, w); y = np.arange(low, top)
+            b = np.ones((len(y), w, 1))*c*rnd.uniform(.96, 1.03)*(1 - .08*abs(u)**3)[None, :, None]; d = (y-low)[:, None, None]
+            b *= np.where(d < 2, .8, np.where(d < 7, 1.09, 1)) ; b *= 1 - .17*np.clip((d-(C-22))/26, 0, 1); im[y % h, x:x+w] = b; x += w
+    return np.clip(im*(1.1+.12*fine)[..., None], 0, 1), True
 def even(c, high=2, grain=.03): h = round(high*DEN); return hexc(c)*(1 + grain*noise(h, W, 2, 4) + grain*noise(h, W, 9, 24))[..., None], 'fit'
+def clay(c, high=3.2):
+    'earth that hands put on a wall: smears, bits of straw and thin cracks'
+    h = round(high*DEN); im = hexc(c)*(1 + .05*noise(h, W, 3, 11) + .055*noise(h, W, 13, 34) + .03*noise(h, W, 1, 1.5))[..., None]
+    def line(x, y, a, n, k):
+        for _ in range(n): im[int(y) % h, int(x) % W] *= k; x += math.cos(a); y += math.sin(a)
+        return x, y
+    for _ in range(2600): line(rnd.uniform(0, W), rnd.uniform(0, h), rnd.uniform(0, PI), rnd.randint(3, 9), rnd.choice((.8, .86, 1.16, 1.2)))
+    for _ in range(46):                 # cracks
+        x, y, a = rnd.uniform(0, W), rnd.uniform(0, h), rnd.uniform(0, math.tau)
+        for _ in range(rnd.randint(3, 8)): a += rnd.uniform(-.8, .8); x, y = line(x, y, a, rnd.randint(6, 16), .7)
+    return im, True
+def rock(c, high=.85):
+    'cut stone with the marks of the chisel, small holes and a few cracks'
+    h = round(high*DEN); n = noise(h, W, 1, 1.2); im = hexc(c)*(1 + .035*n + .045*noise(h, W, 5, 7) + .035*noise(h, W, 16, 22))[..., None]
+    im[noise(h, W, 1.3, 1.6) > 2.2] *= .78; im[noise(h, W, 1.2, 1.8) > 2.3] *= 1.14
+    for _ in range(60):
+        x, y, a = rnd.uniform(0, W), rnd.uniform(0, h), rnd.uniform(0, math.tau)
+        for _ in range(rnd.randint(8, 26)): im[int(y) % h, int(x) % W] *= .76; a += rnd.uniform(-.4, .4); x += math.cos(a); y += math.sin(a)
+    return im, 'fit'
 def wood(c, flake=None):
     h = round(.5*DEN); n = .6*noise(h, W, 1.3, 50) + .5*noise(h, W, 3.5, 90) + .25*noise(h, W, .8, 16)
     im = hexc(c)*(1 + .15*n)[..., None]
@@ -71,10 +98,10 @@ MAKE = dict(
     tan=lambda: stones('tan', ('#b88a5a', '#ab7d4e', '#c29566', '#b28352', '#a37648'), 10, .34, (.6, .8, 1.0, 1.25), .74, 1.14, .3, .05),
     salt=lambda: stones('salt', ('#d7d1c9', '#cfc9c1', '#e1dad2', '#c8c2bb'), 8, .4, (.7, .8, .9), .78, 1.06, .2, .03, .012, .4),
     thatch=lambda: straw(('#9c713d', '#bd8f4f', '#d4ab66')), olive=lambda: straw(('#8a7048', '#a58a58', '#bd9d68')), brown=lambda: straw(('#765c38', '#8f7145', '#a68656')),
-    moss=lambda: straw(('#87854a', '#958a50', '#aa8b5c'), 3.2, 4.6),
-    earth=lambda: even('#d8ab6e', 2, .014), sand=lambda: even('#d8bd96'), ground=lambda: even('#d3bd8c', 1.5), vault=lambda: even('#d9d3cc', 1.5, .012),
+    moss=lambda: straw(('#87834e', '#948855', '#a5895c'), 3.2, 4.6),
+    earth=lambda: clay('#d8ab6e'), sand=lambda: even('#d8bd96'), ground=lambda: even('#d3bd8c', 1.5), vault=lambda: even('#d9d3cc', 1.5, .012),
     wood=lambda: wood('#6f4c2e'), woodlight=lambda: wood('#8a6540'), door=lambda: wood('#8d5a30'), blue=lambda: wood('#6c5235', '#56707c'), plank=lambda: wood('#857868'), log=lambda: wood('#6a4b34'), bark=lambda: wood('#7d5f46'),
-    block=lambda: plain('#9d523e'), cut=lambda: plain('#c7c5bd'), cutwarm=lambda: plain('#c4b8a9'), cutcastle=lambda: plain('#83878b'), cutfort=lambda: plain('#8b8277'), cutsalt=lambda: plain('#d9d3cc', .015, 1.08), rubble=lambda: plain('#857a6e'), black=lambda: plain('#4a4541'),
+    block=lambda: plain('#9d523e'), cut=lambda: rock('#c7c5bd'), cutwarm=lambda: rock('#c4b8a9'), cutcastle=lambda: rock('#83878b'), cutfort=lambda: rock('#8b8277'), cutsalt=lambda: plain('#d9d3cc', .015, 1.08), rubble=lambda: rock('#857a6e'), brownstone=lambda: rock('#806a5b'), black=lambda: plain('#4a4541'),
     iron=lambda: plain('#4b4b4d', .05, 1.5), dark=lambda: plain('#26221c', .03, 1), rope=lambda: plain('#b59c70', .08), leaf=lambda: plain('#6d8c46', .05, 1.15), lit=lambda: plain('#ffbe55', .05, 1.05), end=lambda: plain('#bb8e5c', .06, 1.1),
     valmor=lambda: banner_paint('valmor'), severast=lambda: banner_paint('severast'), nagarast=lambda: banner_paint('nagarast'), quintavorn=lambda: banner_paint('quintavorn'))
 BAND = {}
@@ -135,6 +162,28 @@ def box(mat, c, s, M=None, t=None, skip=()):
              left=((-1, 1, 0), (-1, -1, 0), (-1, -1, 1), (-1, 1, 1)), top=((-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)), bottom=((-1, 1, 0), (1, 1, 0), (1, -1, 0), (-1, -1, 0)))
     for k, q in F.items():
         if k not in skip: face(mat, [P(*p) for p in q], t, (c.x, c.y, 0) if BAND[mat][2] else None, (0, 0, 1) if (mat in ('wood', 'blue') or mat == 'woodlight' and s[2] > s[0]) and k not in ('top', 'bottom') else None, off)
+def rough(mat, A, B, t=None, j=.03):
+    'a block between two ends of four points (in the order of beam), with uneven corners and a broken front'
+    A, B = [[V(p)+V([rnd.uniform(-j, j) for _ in range(3)]) for p in q] for q in (A, B)]; t = t or tone(.84, 1, .01)
+    for i in range(4):
+        a, b, c, d = A[(i+1) % 4], A[i], B[i], B[(i+1) % 4]; m = (a+b+c+d)/4 + (b-a).cross(d-a).normalized()*rnd.uniform(0, j)*1.3 + (c-b)*rnd.uniform(-.25, .25)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)): f = rnd.uniform(.9, 1); face(mat, (p, q, m), tuple(f*x for x in t))
+    face(mat, A, t); face(mat, B[::-1], t)
+def stone_beam(mat, a, b, w, d, up=(0, 0, 1), long=1.5, j=.03, t=None):
+    'a row of rough stones from a to b. w: width, d: height along up'
+    a, b = V(a), V(b); L = (b-a).length; z = (b-a)/L; up = V(up); x = z.cross(up).normalized(); y = x.cross(z); k = 0; beam(a, b, w*.86, d*.66, mat, up, (.45, .45, .45))
+    while k < L-.01:
+        l = min(long*rnd.uniform(.7, 1.3), L-k); l = L-k if L-k-l < long*.45 else l; e = [[a+z*q+x*sx*w/2+y*sy*d/2 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for q in (k+.01, k+l-.01)]; rough(mat, *e, t and tone(*t, .01), j); k += l
+def sword(P, x, z, a, mat, long=2.6, broken=0, e=.14):
+    'a sword cut in stone. x, z: its middle; a: where the point shows; broken: how much of the blade is gone'
+    c, s = math.cos(a), math.sin(a); Q = lambda l, w, h=0: P(x+l*c-w*s, z+l*s+w*c, e+h); t = tone(.97, 1, .005); g = -long*.24; tip = long/2; w = .19
+    end = tip-.3 if not broken else tip-broken; L = [(g, w), (end, w*.8)]
+    for k in (-1, 1):
+        f = [Q(g, 0, .11), Q(end, 0, .1), Q(end, k*w*.8), Q(g, k*w)]; r = [Q(g, k*w), Q(end, k*w*.8), Q(end, k*w*.8, -e), Q(g, k*w, -e)]; v = tuple((.8 if k > 0 else 1)*q for q in t)
+        face(mat, f if k > 0 else f[::-1], v); face(mat, r if k > 0 else r[::-1], tuple(.6*q for q in t))
+        if not broken: p = [Q(end, 0, .1), Q(tip, 0), Q(end, k*w*.8)]; face(mat, p if k > 0 else p[::-1], v)
+    if broken: face(mat, [Q(end, -w*.8), Q(end, w*.8), Q(end, 0, .1)], tuple(.7*q for q in t))
+    up = P(0, 0, 1)-P(0, 0); beam(Q(g, -.42, .03), Q(g, .42, .03), .17, .26, mat, up, t); beam(Q(g, 0, .02), Q(-tip+.1, 0, .02), .14, .2, mat, up, t); beam(Q(-tip+.14, 0, .02), Q(-tip-.1, 0, .02), .27, .26, mat, up, t)
 def at(o, u):                           # a place on a wall: along u, height z, e out of the wall
     o = V(o); u = V(u).normalized(); n = u.cross(V((0, 0, 1))); M = Matrix((u, -n, (0, 0, 1))).transposed(); return (lambda x, z, e=0: o+u*x+V((0, 0, z))+n*e), M, n
 def boards(P, M, x, z, w, h, e=.05, mat='wood', n=3, t=.07, strips=(.17, .8), strip=None):
@@ -201,7 +250,7 @@ def gable_wall(o, u, w, rise, mat='brick', t=None, z0=0, holes=()):
     'the triangle of wall below a roof'
     o = V(o); u = V(u).normalized(); face(mat, [o, o+u*w, o+u*w/2+V((0, 0, rise))], t or tone(.92, 1, .01), V((o.x, o.y, z0)), u, rnd.uniform(0, 15))
 def mix(color): k = rnd.random(); w = rnd.uniform(-.03, .03); return tuple(max(0, min(1, a+(b-a)*k+w*s)) for a, b, s in zip(*color, (1, 0, -1)))
-STRAW = ((.76, .68, .58), (1, 1, 1)); MOSS = ((.7, .8, .54), (1, .85, .74)); SLATE = ((.77, .78, .79), (1, 1, 1))
+STRAW = ((.76, .68, .58), (1, 1, 1)); MOSS = ((.74, .8, .6), (1, .88, .78)); SLATE = ((.77, .78, .79), (1, 1, 1))
 def slope(a, b, c, d, th, mat='thatch', color=STRAW, cell=1.55, cells=None, lump=.1, hem=.08, under=(.5, .46, .4)):
     'one side of a roof. a, b: the lower edge, seen from outside; c, d: the upper edge. The facets lie th above it'
     a, b, c, d = map(V, (a, b, c, d)); n = (b-a).cross(d-a).normalized(); down = ((a+b)/2-(c+d)/2).normalized(); L = ((a+b)/2-(c+d)/2).length; wide = max((b-a).length, (c-d).length)

@@ -49,12 +49,11 @@ def gate_equal():
 def gate_unequal():
     def tower(x, h):
         loft('brick', [rect(x, 0, 4, 4.4, 0), rect(x, 0, 3.8, 4.2, h)], tri=False, t=(.94, 1), top=False)
-        loft('rubble', [rect(x, 0, 4.8, 5.2, 0, 3, 3), rect(x, 0, 4.5, 4.9, .55, 3, 3), rect(x, 0, 4.05, 4.45, .95, 3, 3)], [0, .1, .05], t=(.8, 1), top=False)
-        for a in (-1, 1):
-            for b in (-1, 1): z = .9; 
+        for a in (-1, 1):               # a town does not pay for more cut stone: feet, and a few stones where a corner was mended
             for b in (-1, 1):
-                z = .9
-                while z < h-.1: k = min(rnd.uniform(.5, .8), h-z); q = 1-.05*z/h; box('rubble', (x+a*1.83*q, b*2.03*q, z), (.5, .5, k-.015), t=tone(.82, 1, .01), skip=('top', 'bottom')); z += k
+                loft('brownstone', [rect(x+a*q, b*(q+.2), w, w, z) for q, w, z in (((1.78, 1.45, 0), (1.76, 1.3, .5), (1.72, .7, 1.05+.15*a*b)) if a*x > 0 else ((1.58, 1.1, 0), (1.57, 1.05, .5), (1.72, .6, .95)))], [0, .07, .04], t=(.78, 1), ends=False)
+                for z, n in ((h*.3+.7*a*b, 3), (h*.62-.5*a, 2)) if h > 8 else (((h*.45+.6*b, 3),) if a != b else ()):
+                    for _ in range(n): k = rnd.uniform(.42, .62); q = 1-.05*z/h; w = rnd.uniform(.42, .62); box('brownstone', (x+a*(2.03*q-w/2), b*(2.23*q-.27), z), (w, .54, k-.015), t=tone(.82, 1, .01)); z += k
     for x, h in ((-4.2, 9.6), (4.2, 6.72)): tower(x, h)
     f = lambda w, d, z: rect(-4.2, 0, w, d, z, 3, 3); z = 9.5
     cone('olive', [f(5.5, 5.9, z), f(4.5, 4.9, z+1.5), f(3.1, 3.4, z+3.3), f(1.5, 1.7, z+4.6), f(.5, .5, z+5.0)], ((.66, .63, .5), (1, .98, .94)), .1, th=.35)
@@ -62,14 +61,14 @@ def gate_unequal():
     loft('brick', [rect(4.2, 0, 3.8, 4.2, 6.72), rect(4.2, 0, 4.4, 4.8, 7.0), rect(4.2, 0, 4.4, 4.8, 7.68)], tri=False, t=(.9, 1), o=(0, 0, 0))
     for q in (((2.3, -2.15), (6.1, -2.15)), ((2.3, 2.15), (6.1, 2.15))): merlons('block', *q, 7.66, .62, .6, .45, .75)
     for q in (((2.25, -2.15), (2.25, 2.15)), ((6.15, -2.15), (6.15, 2.15))): merlons('block', *q, 7.66, .62, .6, .45, .75, False)
-    X = 2.32; ARC = arch_points(1.7, 2.3, 3.75, 8, .1); arch_wall(X, -.75, .75, 4.3, ARC, stone='rubble', n=11, w=.45); box('woodlight', (0, 0, 4.3), (2*X+.1, 2.5, .2))
+    X = 2.32; ARC = arch_points(1.7, 2.3, 3.75, 8, .1); arch_wall(X, -.75, .75, 4.3, ARC, stone='block', n=11, w=.45); box('woodlight', (0, 0, 4.3), (2*X+.1, 2.5, .2))
     for a in (-1.6, 0, 1.6): beam((a, -1.45, 4.22), (a, 1.45, 4.22), .2, .2)
     for y in (-1.15, 1.15):
         for z in (4.95, 5.4): beam((-X, y, z), (X, y, z), .12, .14, 'woodlight')
         for a in (-2.1, -1.05, 0, 1.05, 2.1): beam((a, y, 4.5), (a, y, 5.55), .16)
     banner(at((-4.2, -2.12, 0), (1, 0, 0))[0], 0, 8.2, 1.45, 3.1, e=.34, tip=.5); leaves(1.66, -.98, ARC, 84, 'door', 'wood')
-    P, M, _ = at((4.2, 2.15, 0), (-1, 0, 0)); low_door(P, M, .1, .48); P, M, _ = at((-4.2, 2.15, 0), (-1, 0, 0)); low_door(P, M, -.2, .48)
-    for x, h in ((-4.2, 6.6), (4.2, 4.9)): P = at((x, 2.05, 0), (-1, 0, 0))[0]; box('dark', P(0, h, .05), (.3, .2, 1.2), t=(1, 1, 1)); bar(P, -.4, .4, h+1.28, .1, mat='rubble')
+    P, M, _ = at((4.2, 2.15, 0), (-1, 0, 0)); low_door(P, M, .1, .06, stone='block'); P, M, _ = at((-4.2, 2.15, 0), (-1, 0, 0)); low_door(P, M, -.2, .06, stone='block')
+    for x, h in ((-4.2, 6.6), (4.2, 4.9)): P = at((x, 2.05, 0), (-1, 0, 0))[0]; box('dark', P(0, h, .05), (.3, .2, 1.2), t=(1, 1, 1)); bar(P, -.4, .4, h+1.28, .1, mat='block')
     steps((-6.1, -.2, 0), 8, -1, n=6, high=8); steps((6.1, .3, 0), -8, 1, n=5, high=6)
 def gate_round():
     CX = 4.3
@@ -118,7 +117,7 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
         for t in ((a, m0, m1), (m0, b, m2), (m0, m2, m1), (m1, m2, c)): face(stone, t, tone(.9, 1, .01), V((-s*W_/2, y, 0)), (s, 0, 0))
         for a in (-1, 1):               # the flat stones along the gable, a little higher than the roof
             k = 7; L0, L1 = V((a*(W_/2+.85), 0, H-.55)), V((0, 0, H+R_+.55))
-            for i in range(k): p, q = L0.lerp(L1, i/k+.002), L0.lerp(L1, (i+1)/k-.002); w = rnd.uniform(.66, .78); beam((p.x, y+s*.15, p.z), (q.x, y+s*.15, q.z), .95, w, cut, up=(a*R_, 0, W_/2))
+            for i in range(k): p, q = L0.lerp(L1, i/k+.002), L0.lerp(L1, (i+1)/k-.002); w = rnd.uniform(.62, .8); stone_beam(cut, (p.x, y+s*.15, p.z), (q.x, y+s*.15, q.z), rnd.uniform(.9, 1.02), w, (a*R_, 0, W_/2), 9, .045)
         box(cut, (0, y+s*.15, H+R_+.42), (.9, 1.0, .5))
         if s < 0:
             if back == 1: pointed(P, 0, H+.9, 1.1, 3.3, cut)
@@ -136,14 +135,15 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
     if houses: low_house(houses*(W_/2), 3, houses*PI/2, 12.5, olive=olive)
     else: low_house(0, D/2, PI, 9.5, olive=olive)
     for i, w in enumerate((11, 9.8, 8.6)): box(cut, (0, y0-2.35+i*.3, i*.3), (w, 4.1-i*.6, .3), t=tone(.92, 1, .01))
-    P = front; fl = .9
+    P = front; fl = .9; crossed_swords(P, order, stone, cut)
     if form == 'four':
         arched_door(P, 2.5, 3.7, fl, 'door', cut, stones_=9)
         for a in (-5.8, -2.4, 2.4, 5.8):
             r = .58 if poor else .68; c = P(a, 0, 1.45); q = lambda r, z: ring(c.x, c.y, r, z, 8)
-            box(cut, (c.x, c.y, 0), (2*r+.75, 2*r+.75, fl), t=tone(.9, 1, .01)); loft(cut, [q(r+.28, fl), q(r+.24, fl+.5), q(r, fl+.85), q(r*.9, 5), q(r*.82, H-1.35), q(r+.24, H-.75), q(r+.32, H-.35)], [0, .02, .02, .05, .02, .02, 0], t=(.86, 1))
-        k = -W_/2-.5
-        while k < W_/2+.4: w = min(2.0, W_/2+.5-k); box(cut, (k+w/2, y0-1.05, H-.35), (w-.02, 2.2, .8*rnd.uniform(.98, 1.03)), t=tone(.9, 1, .01)); k += w
+            box(cut, (c.x, c.y, 0), (2*r+.75, 2*r+.75, fl), t=tone(.9, 1, .01)); loft(cut, [q(r+.28, fl), q(r+.24, fl+.5), q(r, fl+.85), q(r*.97, 2.9), q(r*.93, 4.2), q(r*.9, 5.6), q(r*.86, 7.1), q(r*.82, H-1.35), q(r+.24, H-.75), q(r+.32, H-.35)], [0, .02, .02, .03, .03, .03, .03, .02, .02, 0], t=(.86, 1))
+        X = W_/2+.5; c = y0-1.05        # the stone beam on the columns: long stones, a row of teeth, and stones that stand out above them
+        stone_beam(cut, (-X, c, H-.13), (X, c, H-.13), 2.05, .44, long=2.1, j=.04); stone_beam(cut, (-X+.05, c, H+.17), (X-.05, c, H+.17), 1.85, .2, long=3, j=.01, t=(.66, .74)); stone_beam(cut, (-X-.12, c, H+.38), (X+.12, c, H+.38), 2.5, .26, long=1.25, j=.04)
+        [box(cut, (a*.66, c-.98, H+.08), (.34, .24, .19), t=tone(.84, 1, .01), skip=('top', 'back')) for a in range(-10, 11)]
         for a in (-1, 1): banner(P, a*4.1, 7.9, 1.6, 3.9, order, e=.5, tip=.45)
         if poor:
             for q in ((-1.9, 6.1, 2.4, 1.7), (4.1, 1.3, 2.3, 1.5), (-3.2, 11.0, 2.6, 1.4), (.6, 14.1, 1.6, 1.3)): patch(P, FM, *q)
@@ -152,6 +152,16 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
         voussoirs(P, pts, cut, 17, 1.15, 1.15)
         for a in (-1, 1): banner(P, a*5.72, 8.0, 1.4, 4.2, order, e=.3, tip=.6, tails=True)
         banner(P, 0, 8.1, 1.45, 3.3, order, e=.16, tip=.4)
+def crossed_swords(P, order, stone, cut):
+    'the sign of the knights on the front triangle, above the ground line of it. Each hall has its own'
+    z, r = {'severast': (12.75, 1.6), 'nagarast': (12.35, 1.42), 'quintavorn': (12.6, 1.5)}[order]; n = 14; C = [(r*math.cos(i/n*math.tau), z+r*math.sin(i/n*math.tau)) for i in range(n)]
+    face(stone, [P(x, y, .1) for x, y in C], (.58, .58, .6))
+    for i in range(n):                  # the ring around it
+        if order == 'nagarast' and i in (2, 3, 10): continue
+        a, b = (i+.03)/n*math.tau, (i+.97)/n*math.tau; q = lambda a, k: [P(k*math.cos(a), z+k*math.sin(a), e) for e in (0, .26)]; o, p = (q(a, r*.94), q(a, r*1.17)), (q(b, r*.94), q(b, r*1.17)); rough(cut, [o[0][0], o[1][0], o[1][1], o[0][1]], [p[0][0], p[1][0], p[1][1], p[0][1]], None, .015)
+    if order == 'severast': sword(P, 0, z, PI*.27, cut, 2.9); sword(P, 0, z, PI*.73, cut, 2.9, e=.3)
+    elif order == 'nagarast': sword(P, 0, z, -PI*.27, cut, 2.5); sword(P, 0, z, -PI*.73, cut, 2.5, .75, e=.3)      # poor knights: nobody mended it
+    else: sword(P, -.1, z-.1, PI*.2, cut, 2.7); sword(P, .1, z-.1, PI*.8, cut, 2.7, e=.26); sword(P, 0, z+.1, PI/2, cut, 3.0, e=.38)
 def patch(P, M, x, z, w, h):            # a hole in the stone, closed with bricks
     n = round(h/COURSE); z = round(z/COURSE)*COURSE
     for i in range(n): k = 1-abs(i-(n-1)/2)/n*.9; a, b = -w/2*k+rnd.uniform(-.25, .25), w/2*k+rnd.uniform(-.25, .25); box('brick', P(x+(a+b)/2, z+i*COURSE, .04), (b-a, .2, COURSE), M, tone(.86, 1, .01), ('back',))
@@ -417,41 +427,43 @@ def olmiri():
             for k in range(3): p = L[i]; a = rnd.uniform(0, math.tau); d = V((math.cos(a), math.sin(a), rnd.uniform(-.5, .3))).normalized(); e = d.cross(V((0, 0, 1))).normalized(); q = [p, p+d*.34+e*.25, p+d*.68-V((0, 0, .14)), p+d*.34-e*.25]; t = tone(.8, 1, .06); face('leaf', q, t); face('leaf', q[::-1], t)
     part('')
 def sorenai():
-    L, R_, H = 6.4, 2.2, 1.6; n = 10; sec = [(-R_, 0), (-R_, H)]+[(-R_*math.cos(i/n*PI), H+1.95*math.sin(i/n*PI)) for i in range(1, n)]+[(R_, H), (R_, 0)]
-    big = lambda k: [(y*k, z if z <= H else H+(z-H)*k) for y, z in sec]
+    L, R_, H, UP = 9.2, 2.5, .95, 1.25      # half in the ground, so that it looks like broken salt from far away. UP: the height of the vault above the walls
+    r0 = (R_*R_+UP*UP)/(2*UP); a0 = math.asin(R_/r0); arc_ = lambda f, k=1.: (r0*k*math.sin(a0*f), H+UP-r0+r0*k*math.cos(a0*f)); n = 10; sec = [(-R_, 0), (-R_, H)]+[arc_(-1+2*i/n) for i in range(1, n)]+[(R_, H), (R_, 0)]
     for s in (-1, 1):                   # the two end walls
-        P = at((s*(L/2-.15), 0, 0), (0, s, 0))[0]; A = [(s*a, b) for a, b in sec]; A = A if s > 0 else A; up = sorted(sec[1:-1]); t = tone(.95, 1, .005); hole = (-.45, .45, 1.35) if s < 0 else None; o = P(-3, 0); xs = sorted({*(round(a, 4) for a, b in sec), *((-.45, .45) if hole else ())}); top = lambda x: float(np.interp(x, [a for a, b in sec[1:-1]], [b for a, b in sec[1:-1]]))
+        P = at((s*(L/2-.15), 0, 0), (0, s, 0))[0]; A = [(s*a, b) for a, b in sec]; A = A if s > 0 else A; up = sorted(sec[1:-1]); t = tone(.95, 1, .005); hole = (-.45, .45, 1.3) if s < 0 else None; o = P(-3, 0); xs = sorted({*(round(a, 4) for a, b in sec), *((-.45, .45) if hole else ())}); top = lambda x: float(np.interp(x, [a for a, b in sec[1:-1]], [b for a, b in sec[1:-1]]))
         for a, b in zip(xs, xs[1:]):
             z = hole[2] if hole and a >= -.46 and b <= .46 else 0; face('salt', [P(a, z), P(b, z), P(b, top(b)), P(a, top(a))], t, o, (0, s, 0))
-        if hole: [face('salt', [P(x, 0), P(x, 1.35), P(x, 1.35, -.5), P(x, 0, -.5)][::int(-k)], (.66, .66, .68)) for x, k in ((-.45, 1), (.45, -1))]; face('salt', [P(-.45, 1.35), P(.45, 1.35), P(.45, 1.35, -.5), P(-.45, 1.35, -.5)], (.55, .55, .56)); face('dark', [P(-.45, 0, -.5), P(.45, 0, -.5), P(.45, 1.35, -.5), P(-.45, 1.35, -.5)], (1, 1, 1))
-        else: box('dark', P(.3, 2.7, .0), (.5, .03, .09), at((0, 0, 0), (0, s, 0))[1], t=(1, 1, 1)); bar(P, -.1, .7, 2.84, .0, .09, .1, 'cutsalt')
+        if hole: [face('salt', [P(x, 0), P(x, 1.3), P(x, 1.3, -.5), P(x, 0, -.5)][::int(-k)], (.66, .66, .68)) for x, k in ((-.45, 1), (.45, -1))]; face('salt', [P(-.45, 1.3), P(.45, 1.3), P(.45, 1.3, -.5), P(-.45, 1.3, -.5)], (.55, .55, .56)); face('dark', [P(-.45, 0, -.5), P(.45, 0, -.5), P(.45, 1.3, -.5), P(-.45, 1.3, -.5)], (1, 1, 1))
+        else: box('dark', P(.3, 1.6, .0), (.5, .03, .09), at((0, 0, 0), (0, s, 0))[1], t=(1, 1, 1)); bar(P, -.1, .7, 1.74, .0, .09, .1, 'cutsalt')
         C, rows, B_ = ROWS['salt']; q = [(a-.15, b) for a, b in sec]
-        for _ in range(9): x, r = rnd.uniform(-1.6, 1.2), rnd.randint(3, 7); z = r*C; w = rnd.choice((.7, .8)); ok = z+C < top(x)-.25 and z+C < top(x+w)-.25 and (not hole or z > 1.5 or x > .6 or x+w < -.6) and (hole or abs(z-2.7) > .5); ok and box('cutsalt', P(x+w/2, z, .03), (w-.02, .08, C-.02), at((0, 0, 0), (0, s, 0))[1], tone(.92, 1, .005))
-        m = 13; arc = [(-R_*1.03, 0), (-R_*1.03, H)]+[(-R_*1.03*math.cos(i/12*PI), H+2.0*math.sin(i/12*PI)) for i in range(1, 12)]+[(R_*1.03, H), (R_*1.03, 0)]; voussoirs(P, arc, 'cutsalt', 17, .34, .2, .3, True)
+        for _ in range(9): x, r = rnd.uniform(-1.6, 1.2), rnd.randint(1, 4); z = r*C; w = rnd.choice((.7, .8)); ok = z+C < top(x)-.25 and z+C < top(x+w)-.25 and (not hole or z > 1.35 or x > .6 or x+w < -.6) and (hole or abs(z-1.6) > .5); ok and box('cutsalt', P(x+w/2, z, .03), (w-.02, .08, C-.02), at((0, 0, 0), (0, s, 0))[1], tone(.92, 1, .005))
+        arc = [(-R_*1.02, 0), (-R_*1.02, H-.05)]+[arc_(-1+i/6, 1.012) for i in range(13)]+[(R_*1.02, H-.05), (R_*1.02, 0)]; voussoirs(P, arc, 'cutsalt', 17, .3, .2, .3, True)
     for s in (-1, 1): Side((-s*L/2, s*-R_, 0), (s, 0, 0), L, H, 'salt', proud=6, edge=.03).build()
-    xs = [-L/2+L*i/8 for i in range(9)]; V_ = [(-R_*1.06*math.cos(i/8*PI), H+2.14*math.sin(i/8*PI)) for i in range(9)]; V_[0] = (-R_*1.1, H-.12); V_[-1] = (R_*1.1, H-.12); G = [[V((x, y*(1+rnd.uniform(-.018, .018)), z+rnd.uniform(-.035, .035))) for y, z in V_] for x in xs]
-    for a, b in zip(G, G[1:]):
-        for j in range(8):
-            p, q, r, t_ = a[j], b[j], b[j+1], a[j+1]
-            for t in ((p, q, r), (p, r, t_)) if rnd.random() < .5 else ((p, q, t_), (q, r, t_)): face('vault', t, tone(.88, 1, .006))
-    for y, s in ((-1, 1), (1, -1)): q = [(-s*L/2, y*R_, H-.12), (s*L/2, y*R_, H-.12), (s*L/2, y*R_*1.1, H-.12), (-s*L/2, y*R_*1.1, H-.12)]; face('vault', q[::-1], (.7, .7, .7))
+    xs = [-L/2+L*i/11 for i in range(12)]; m = 6
+    for x0, x1 in zip(xs, xs[1:]):      # the vault: one arch of salt blocks beside the other, each a little higher or lower
+        k = rnd.uniform(1.03, 1.055); G = [[V((x, *arc_((-1+2*i/m)*1.06, k+rnd.uniform(-.006, .006)))) for i in range(m+1)] for x in (x0, x1)]; t0 = rnd.uniform(.93, 1)
+        for i in range(m):
+            p, q, r, t_ = G[0][i], G[1][i], G[1][i+1], G[0][i+1]
+            for t in ((p, q, r), (p, r, t_)) if rnd.random() < .5 else ((p, q, t_), (q, r, t_)): face('vault', t, tuple(t0*c for c in tone(.88, 1, .006)))
+        for g, s in ((G[0], -1), (G[1], 1)):    # the side of the arch, where it is higher than its neighbor
+            for a, b in zip(g, g[1:]): c, d = [V((p.x, p.y*.96, p.z-.11)) for p in (a, b)]; q = (a, b, d, c); face('vault', q if s < 0 else q[::-1], (.68, .68, .68))
     face('sand', [(-L/2+.7, .5, .02), (-L/2-.3, .5, .02), (-L/2-.3, -.5, .02), (-L/2+.7, -.5, .02)], tone(.8, .9, .01))
-    P = at((-L/2, -R_, 0), (1, 0, 0))[0]; box('dark', P(1.1, 1.25, .0), (.5, .03, .09), t=(1, 1, 1))
+    P = at((-L/2, -R_, 0), (1, 0, 0))[0]; box('dark', P(1.1, .6, .0), (.5, .03, .09), t=(1, 1, 1))
     N, K = 26, 4; A0 = [i/N*math.tau for i in range(N)]                         # the sand that the wind brings. It leaves the door open
     def hill(a):
-        x, y = math.cos(a), math.sin(a); d = abs(math.atan2(math.sin(a-PI), math.cos(a-PI))); door_ = min(1, max(0, (d-.16)/.35)); h = 1.15+.45*math.sin(a*2+.7)+.25*math.sin(a*3+2); return h*door_
+        x, y = math.cos(a), math.sin(a); d = abs(math.atan2(math.sin(a-PI), math.cos(a-PI))); door_ = min(1, max(0, (d-.16)/.35)); h = .62+.3*math.sin(a*2+.7)+.2*math.sin(a*3+2); return h*door_
     inner = []
     for a in A0:
         x, y = math.cos(a), math.sin(a); k = min((L/2)/max(abs(x), 1e-6), R_/max(abs(y), 1e-6)); inner.append(V((x*k, y*k, 0)))
     rows = []
     for k in range(K+1):
         f_ = k/K; row = []
-        for i, a in enumerate(A0): d = V((math.cos(a), math.sin(a), 0)); w = 1.9+.35*math.sin(a*3+1); h = hill(a); z = h*(1-f_)**1.25*(1 if k else 1) ; p = inner[i]*(.93 if k == 0 else 1)+d*w*f_; j = .09 if 0 < k < K else 0; row.append(p+V((rnd.uniform(-j, j), rnd.uniform(-j, j), max(0, z+rnd.uniform(-j, j)*min(1, h)))))
+        for i, a in enumerate(A0): d = V((math.cos(a), math.sin(a), 0)); w = 2.3+.4*math.sin(a*3+1); h = hill(a); z = h*(1-f_)**1.25*(1 if k else 1) ; p = inner[i]*(.93 if k == 0 else 1)+d*w*f_; j = .09 if 0 < k < K else 0; row.append(p+V((rnd.uniform(-j, j), rnd.uniform(-j, j), max(0, z+rnd.uniform(-j, j)*min(1, h)))))
         rows.append(row)
     for a, b in zip(rows[::-1], rows[-2::-1]):
         for i in range(N): j = (i+1) % N; p, q, r, t_ = a[i], a[j], b[j], b[i]; [face('sand', t, tone(.84, 1, .015)) for t in (((p, q, r), (p, r, t_)) if rnd.random() < .5 else ((p, q, t_), (q, r, t_)))]
 def varagne():
-    H, T = 2.56, 1.9; kw = dict(mat='earth', lump=.05, cells=2.4, proud=0); w = dict(mat='wood', frame='wood')
+    H, T = 2.56, 1.9; kw = dict(mat='earth', lump=.07, cells=1.7, proud=0, t=(.93, 1)); w = dict(mat='wood', frame='wood')
     # two wings of 4.4 m: one along the back, one along the right side. The yard is in the corner
     X0, X1, Y0, Y1, D = -6.8, 6.8, -6.3, 6.4, 4.4; yi, xi = Y1-D, X1-D
     S = [Side((X0, yi, 0), (1, 0, 0), xi-X0, H, **kw), Side((xi, yi, 0), (0, -1, 0), yi-Y0, H, **kw), Side((xi, Y0, 0), (1, 0, 0), D, H, **kw), Side((X1, Y0, 0), (0, 1, 0), Y1-Y0, H, **kw), Side((X1, Y1, 0), (-1, 0, 0), X1-X0, H, **kw), Side((X0, Y1, 0), (0, -1, 0), D, H, **kw)]
@@ -465,8 +477,8 @@ def varagne():
     for a, b, u in (((X0-o+.15, yi-e+.1), (X0-o+.15, Y1+e-.1), 0), ((xi-e+.1, Y0-o+.15), (X1+e-.1, Y0-o+.15), 1)):
         a, b = V((*a, z0)), V((*b, z0)); c = (a+b)/2+V((0, 0, rz-z0)); [beam(p-V((0, 0, .08)), c-V((0, 0, .08)), .18, .22) for p in (a, b)]
     def yard(a, b, h=1.25):
-        a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1))); M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed(); c = (a+b)/2; l = (b-a).length; k = 0; m_ = max(1, round(l/2.3))
-        for i in range(m_): box('earth', a+u*l*(i+.5)/m_, (l/m_, .42, h), M, tone(.9, 1, .01), ('bottom',)); 
+        a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1))); M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed(); c = (a+b)/2; l = (b-a).length; k = 0; m_ = max(1, round(l/1.5))
+        for i in range(m_): box('earth', a+u*l*(i+.5)/m_, (l/m_, rnd.uniform(.4, .44), h+rnd.uniform(-.015, .015)), M, tone(.86, 1, .012), ('bottom',))
         box('earth', c, (l+.02, .6, .26), M, tone(.84, .92), ('bottom',))
     for s in S: box('earth', s.P(s.w/2, 0, .06), (s.w+.24, .2, .26), s.M, tone(.84, .92), ('bottom', 'back')) if not any(h[1] < .1 for h in s.holes) else None
     G0, G1 = -3.2, -1.2; yard((X0+.21, yi), (X0+.21, Y0)); yard((X0, Y0+.21), (G0, Y0+.21)); yard((G1, Y0+.21), (xi, Y0+.21)); [box('earth', (x, Y0+.21, 0), (.56, .56, 1.6), t=tone(.92, 1)) for x in (G0, G1)]
@@ -476,7 +488,7 @@ def varagne():
         for j in range(ny): a, b, c, d = g[i, j], g[i+1, j], g[i+1, j+1], g[i, j+1]; [face('earth', t, tone(.78, .94, .02)) for t in ((a, b, c), (a, c, d))]
 GATE = ['brick', 'block', 'valmor', *BASIC]; HALL = ['brick', 'slate', 'door', 'block', *BASIC]; INN = ['brick', 'block', 'rubble', 'lit', 'rope', *BASIC]
 MODELS = {
-    'valmor/gate-two-houses': (gate_houses, GATE+['thatch', 'blue']), 'valmor/gate-two-equal-towers': (gate_equal, GATE+['olive', 'door']), 'valmor/gate-high-and-low-tower': (gate_unequal, GATE+['olive', 'rubble', 'door']), 'valmor/gate-round-towers': (gate_round, GATE+['thatch', 'rubble', 'door']),
+    'valmor/gate-two-houses': (gate_houses, GATE+['thatch', 'blue']), 'valmor/gate-two-equal-towers': (gate_equal, GATE+['olive', 'door']), 'valmor/gate-high-and-low-tower': (gate_unequal, GATE+['olive', 'brownstone', 'door']), 'valmor/gate-round-towers': (gate_round, GATE+['thatch', 'rubble', 'door']),
     'valmor/hall-severast': (lambda: hall('severast', 'four', 'stone', 'cut', 'right'), HALL+['stone', 'cut', 'severast', 'thatch']), 'valmor/hall-nagarast': (lambda: hall('nagarast', 'four', 'stone', 'cut', 'left', True), HALL+['stone', 'cut', 'nagarast', 'thatch']), 'valmor/hall-quintavorn': (lambda: hall('quintavorn', 'arch', 'warm', 'cutwarm', 'back', olive=True, back=2), HALL+['warm', 'cutwarm', 'quintavorn', 'olive']),
     'valmor/castle-of-the-count': (castle, ['castle', 'cutcastle', 'slate', 'brown', 'ground', 'brick', 'block', 'plank', 'door', 'rubble', 'rope', *BASIC]), 'valmor/wall-of-the-fortress': (fortress_wall, ['fort', 'cutfort', 'door', *BASIC]),
     'valmor/inn-owner-behind': (lambda: inn('behind'), INN+['olive']), 'valmor/inn-owner-behind-middle': (lambda: inn('middle'), INN+['thatch']), 'valmor/inn-owner-in-one-line': (lambda: inn('line'), INN+['olive']), 'valmor/inn-owner-toward-road': (lambda: inn('road'), INN+['thatch']),
