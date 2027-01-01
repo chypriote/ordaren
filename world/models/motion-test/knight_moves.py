@@ -25,6 +25,43 @@ def stand(t):  # t: 0 to 1, one breath
                 R=(0, -.02, -8, 0, 0), L=(.035, .09, 18, 0, 0), grip=(-.43, .79 + .012 * a, .08 + .008 * b), free=(.43, .85 + .012 * a, .06 + .01 * b))
 MOVES = (('stand', stand, 48), ('walk', walk, 28))
 
+# ---------- cut and parry: a few poses each, from a guard and back to it, with both feet planted
+guard = dict(base, hips=(-.02, -.07, 0), yaw=-8, tw=-8, ln=4, R=(-.05, -.13, -32, 0, 0), L=(.04, .15, 4, 0, 0), grip=(-.34, 1.02, .34), blade=(.12, .62, .78), free=(.34, 1.0, .24))
+def key(**k): return dict(guard, **k)
+CUT = ((0, guard),
+       (6, key(grip=(-.43, 1.3, .24), blade=(-.15, .98, .05), free=(.3, 1.1, .3), tw=-14)),
+       (13, key(hips=(-.05, -.085, -.04), yaw=-10, tw=-22, ln=-3, grip=(-.45, 1.52, .08), blade=(-.15, .72, -.68), free=(.28, 1.2, .32))),
+       (16, key(hips=(-.05, -.085, -.04), yaw=-10, tw=-22, ln=-3, grip=(-.45, 1.53, .06), blade=(-.15, .68, -.72), free=(.28, 1.2, .32))),
+       (19, key(hips=(.0, -.09, .05), yaw=-10, tw=-2, ln=8, grip=(-.46, 1.36, .4), blade=(.35, .7, .62), free=(.38, 1.04, .18))),
+       (21, key(hips=(.01, -.1, .07), yaw=-11, tw=6, ln=11, grip=(-.44, 1.22, .46), blade=(.4, .35, .85), free=(.41, 1.0, .11))),
+       (23, key(hips=(.02, -.11, .09), yaw=-12, tw=14, ln=13, grip=(-.34, 1.04, .46), blade=(.45, -.04, .89), free=(.44, .96, .04))),
+       (26, key(hips=(.02, -.12, .09), yaw=-12, tw=20, ln=14, grip=(-.35, .9, .42), blade=(.65, -.25, .72), free=(.45, .95, 0))),
+       (31, key(hips=(.01, -.11, .07), yaw=-11, tw=16, ln=12, grip=(-.36, .92, .42), blade=(.62, -.16, .77), free=(.44, .96, .04))),
+       (44, guard))
+PARRY = ((0, guard),
+         (5, key(hips=(-.02, -.08, -.01), tw=-12, grip=(-.3, 1.2, .42), blade=(.55, .8, .22), free=(.36, 1.02, .22))),
+         (9, key(hips=(-.02, -.085, -.02), tw=-4, ln=3, grip=(-.22, 1.3, .44), blade=(.8, .56, .2), free=(.4, 1.04, .18))),
+         (12, key(hips=(-.04, -.11, -.08), tw=-12, ln=-2, grip=(-.25, 1.25, .34), blade=(.74, .66, .14), free=(.42, 1.06, .16))),
+         (19, key(hips=(-.03, -.09, -.05), tw=-10, ln=1, grip=(-.24, 1.26, .38), blade=(.76, .62, .18), free=(.4, 1.04, .18))),
+         (34, guard))
+def between(keys, f):  # a smooth curve through the poses: it stops where two poses are the same
+    times = [t for t, _ in keys]; i = max(0, min(len(keys) - 2, sum(t <= f for t in times) - 1)); t0, t1 = times[i], times[i + 1]; u = clamp((f - t0) / (t1 - t0))
+    def mix(get):
+        p0, p1 = get(i), get(i + 1)
+        def slope(j):
+            if j <= 0 or j >= len(keys) - 1: return 0
+            a, b, c = get(j - 1), get(j), get(j + 1)
+            return 0 if (b - a) * (c - b) <= 0 else (c - a) / (times[j + 1] - times[j - 1])
+        m0, m1, h = slope(i) * (t1 - t0), slope(i + 1) * (t1 - t0), u
+        return p0 * (2*h**3 - 3*h**2 + 1) + m0 * (h**3 - 2*h**2 + h) + p1 * (-2*h**3 + 3*h**2) + m1 * (h**3 - h**2)
+    out = {}
+    for name, v in keys[0][1].items():
+        if isinstance(v, tuple): out[name] = tuple(mix(lambda j: keys[j][1][name][n]) for n in range(len(v)))
+        elif isinstance(v, (int, float)): out[name] = mix(lambda j: keys[j][1][name])
+    return out
+ONCE = (('cut', CUT), ('parry', PARRY))
+
+def evaluated_plate(k): return joined([evaluated(o) for o in meshes if o.vertex_groups[0].name == 'shoulder' + k])
 def crossings():
     named = lambda *starts: [o for o in meshes if o.name.startswith(starts)]
     of = lambda objs: joined([evaluated(o) for o in objs])
@@ -34,13 +71,60 @@ def crossings():
     if not cloth.overlap(of(named('Metal band 3', 'Belt plate', 'Vest', 'Hips'))): out['cloth-off-belt'] = 1
     out['cloth-legs'] = len(cloth.overlap(of(named('Rush tier', 'Knee', 'Leg', 'Ankle'))))
     points, polys = evaluated(sword); blade = tree([sword.matrix_world @ v for v in points], polys); out['sword'] = len(blade.overlap(of([o for o in meshes if not o.name.startswith(('Hand', 'Finger', 'Thumb', 'Gauntlet'))])))
+    out['arm-body'] = sum(len(of([o for o in named('Gauntlet', 'Elbow', 'Hand') if side(o) == k]).overlap(of(named('Vest', 'Helmet', 'Rush tier', 'Bevor')))) for k in 'RL')
     out['hand-skirt'] = len(of(named('Hand', 'Finger', 'Thumb')).overlap(of(named('Rush tier', 'Front cloth'))))
     return out
 
 if __name__ == '__main__':
     OUT = sys.argv[sys.argv.index('--') + 1]; draw = '--check' not in sys.argv
     sc.render.resolution_x, sc.render.resolution_y = 440, 560; cam.data.ortho_scale = 2.15; sc.cycles.samples = 8
+    def render(name, f):
+        for i, deg in enumerate((0, 45, 90, 180)):
+            a = math.radians(deg); cam.location = (math.sin(a) * 6, -math.cos(a) * 6, 1.05); cam.rotation_euler = (math.radians(90), 0, a)
+            sc.render.filepath = os.path.join(OUT, f'{name}_{f:02d}_{i}.png'); bpy.ops.render.render(write_still=True)
+    only = os.environ.get('ONLY', 'stand walk cut parry').split()
+    for name, keys in ONCE:
+        if name not in only: continue
+        n = keys[-1][0] + 1; ways = []; settings = []; solved = []
+        for t, s in keys:  # where the wrist is and how it is turned in each pose
+            pose(s); q, wri = FREE_NOW
+            if solved and q.dot(Quaternion(solved[-1][1]['wrist'])) < 0: q = -q
+            solved.append((t, dict(s, grip=wri, wrist=tuple(q))))
+        keys = tuple(solved)
+        for t, s in keys:  # each shoulder plate goes smoothly from its setting in one pose to that in the next
+            found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) for k in 'RL' for j in range(4)}))
+        at = lambda f: {k: tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
+        per = {}
+        for k, x in SIDES:  # one setting for the whole movement where one is free in every frame: then the plate is still
+            def free(v):
+                for f in range(n):
+                    pose(between(keys, f), fixed={'R': at(f)['R'], 'L': at(f)['L'], k: v})
+                    if arm_of(k)[0].overlap(evaluated_plate(k)): return False
+                return True
+            one = next((v for v in sorted({tuple(found_[k + str(j)] for j in range(4)) for _, found_ in settings} | {tuple(float(a) for a in pose(between(keys, f))[k][1]) for f in range(0, n, 2)}, key=sum) if free(v)), None)
+            if one:
+                for _, found_ in settings: found_.update({k + str(j): one[j] for j in range(4)})
+            else:  # no one setting is free: follow the arm, but evenly, so that the plate does not shake
+                raw = [[float(a) for a in pose(between(keys, f))[k][1]] for f in range(n)]
+                for _ in range(3): raw = [[sum(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) / 5 for j in range(4)] for f in range(n)]
+                per[k] = raw
+            print('PLATE', name, k, one)
+        at = lambda f: {k: tuple(per[k][f]) if k in per else tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
+        for f in range(n): s = between(keys, f); pose(s, fixed=at(f)); ways.append(legs(turn(s['yaw'] + s['tw'] * .15))[1])
+        shapes = hang(ways, 4, .04); worst = {}; last = None; jump = {}
+        for f in range(n):
+            pose(between(keys, f), shapes[f], at(f))
+            for k2, v in crossings().items():
+                if v: worst.setdefault(k2, []).append((f, v))
+            now = {b: rig.pose.bones[b].matrix.to_quaternion() for b in ('uarmR', 'farmR', 'handR', 'shoulderR', 'shoulderL')}
+            if last:
+                for b in now: jump[b] = max(jump.get(b, 0), round(min(a := math.degrees(now[b].rotation_difference(last[b]).angle), 360 - a)))
+            last = now
+            if draw: render(name, f)
+        print('CHECK', name, n, 'frames', {k: (len(v), v[:8]) for k, v in worst.items()} or 'no crossings')
+        print('CHECK', name, 'largest turn in one frame', jump)
     for name, move, n in MOVES:
+        if name not in only: continue
         worst = {}
         ways, seen = [], []
         for f in range(n):
@@ -61,8 +145,5 @@ if __name__ == '__main__':
             pose(move(f / n), shapes[f], fixed)
             for key, v in crossings().items():
                 if v: worst.setdefault(key, []).append((f, v))
-            if draw:
-                for i, deg in enumerate((0, 45, 90, 180)):
-                    a = math.radians(deg); cam.location = (math.sin(a) * 6, -math.cos(a) * 6, .95); cam.rotation_euler = (math.radians(90), 0, a)
-                    sc.render.filepath = os.path.join(OUT, f'{name}_{f:02d}_{i}.png'); bpy.ops.render.render(write_still=True)
+            if draw: render(name, f)
         print('CHECK', name, n, 'frames', {k: (len(v), v[:6]) for k, v in worst.items()} or 'no crossings')

@@ -203,6 +203,7 @@ def clear(k, x, chest, fixed=None):  # fixed: one setting for a whole movement, 
     return best[0][0], best[3:]
 
 def blade_of(turned): return turned @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((0, 0, 1)))  # where the blade points, from how the right hand turned
+FREE_NOW = []
 WRIST_NOW = [None]  # how the right hand stands against its forearm in the last pose
 def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; without it, the cloth comes to rest
     D, at = {}, {}
@@ -235,7 +236,7 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
         pole = chest @ Vector((x * .7, .4, -.8)).lerp(Vector((x * .15, 1, 0)), low)  # a hanging arm bends back, a raised arm bends out
         l1, l2 = length('sho' + k, 'elb' + k), length('elb' + k, 'wri' + k)
         hand0 = along(J['knu' + k] - J['wri' + k], FRONT)
-        if armed and not s.get('carry'):  # the grip lies across the palm, so the hand follows from the blade and the forearm
+        if armed and not s.get('carry') and 'wrist' not in s:  # the grip lies across the palm, so the hand follows from the blade and the forearm
             blade = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
             hold = hand0.inverted() @ (J['grip' + k] - J['wri' + k])
             wri = T.copy()
@@ -244,13 +245,16 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
             elb, wri = two_bones(sho, wri, l1, l2, pole); grip = wri + q @ hold; hinge = blade
         else:
             elb, wri = two_bones(sho, T, l1, l2, pole); hinge = chest @ FRONT
+        if armed and 'wrist' in s: hinge = sho - elb  # between the poses of a strike the elbow leads the forearm
         farm = along(wri - elb, hinge)
         if not armed: q = farm
+        elif 'wrist' in s:  # the wrist goes evenly from one pose to the next, and the sword follows
+            q = farm @ Quaternion(s['wrist']).normalized(); grip = wri + q @ hand0.inverted() @ (J['grip' + k] - J['wri' + k])
         elif s.get('carry'):  # the sword is carried with a still wrist: it swings with the forearm
             q = farm @ WRIST; grip = wri + q @ hand0.inverted() @ (J['grip' + k] - J['wri' + k]); blade = q @ FRONT
-        if armed: WRIST_NOW[0] = farm.inverted() @ q
+        if armed: WRIST_NOW[0] = farm.inverted() @ q; FREE_NOW[:] = [along(wri - elb, sho - elb).inverted() @ q, (wri.x, wri.z, -wri.y)]
         rest_u, rest_f = along(J['elb' + k] - J['sho' + k], FRONT), along(J['wri' + k] - J['elb' + k], FRONT)
-        qu = along(elb - sho, hinge) @ rest_u.inverted()
+        qu = along(elb - sho, wri - elb if armed and 'wrist' in s else hinge) @ rest_u.inverted()
         put('shoulder' + k, sho, chest)  # clear() turns it out of the way of the arm
         put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
     for name, *_ in BONES:
@@ -260,7 +264,7 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
     drape(q, top, shape or hang([way] * 20, 6, .12)[-1])
     s['way'] = way
     d = Vector((s['blade'][0], -s['blade'][2], s['blade'][1])).normalized()
-    if s.get('carry'): d = blade_of(D['handR'])
+    if s.get('carry') or 'wrist' in s: d = blade_of(D['handR'])
     flat = q_right = D['handR'] @ (along(J['knuR'] - J['wriR'], FRONT) @ Vector((1, 0, 0)))
     flat = (flat - d * flat.dot(d)).normalized()
     sword.matrix_world = Matrix.Translation(grip) @ Matrix((flat, d.cross(flat), d)).transposed().to_4x4() @ Matrix.Translation((0, 0, -GRIP))
