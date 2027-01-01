@@ -45,11 +45,7 @@ A surge for attack meets a surge for defense, and each material does what it doe
 
 The other surges meet as the table shows when the same thing can happen to them. A flower or a tree drinks the frost as the net does, and a heap of stones leads lightning into the ground as the wall does.
 
-All other pairs meet in a simple way until they have [their own animation](../worldbuilding/to-do/meetings-of-surges-to-make-later.md):
-
-- **The defense stops the attack:** The attack bursts where it meets the defense, and falls apart into small pieces.
-- **The defense grows from the attack:** The attack bursts in the same way. Its pieces fly into the defense, which shines brighter for a moment.
-- **The attack goes through:** The defense opens where the attack hits it, and falls apart from there.
+All other pairs also show what the two materials do to each other, in the shape of the attack.
 
 The first attack against the first defense:
 
