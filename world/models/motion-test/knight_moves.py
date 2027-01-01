@@ -16,27 +16,22 @@ def foot(x, p):  # one leg over a step: 60 % on the ground going back, 40 % in t
 def walk(t):  # t: 0 to 1, two steps
     c, b = math.cos(2 * math.pi * t), math.cos(4 * math.pi * t)
     return dict(base, hips=(0, -.048 - .014 * b, 0), tw=-7 * c, ln=4, R=foot(0, t % 1), L=foot(0, (t + .5) % 1),
-                grip=(-.37, .765 - .008 * b, .045 - .05 * c), free=(.37, .86 - .008 * b, .06 + .12 * c))
+                grip=(-.43, .8 - .008 * b, .045 - .05 * c), free=(.42, .85 - .008 * b, .06 + .12 * c))
 def stand(t):  # t: 0 to 1, one breath
     a = math.sin(2 * math.pi * t)
-    return dict(base, hips=(0, -.012 + .005 * a, 0), ln=1 - .9 * a, grip=(-.37, .75 + .006 * a, .1), free=(.37, .86 + .006 * a, .06))
+    return dict(base, hips=(0, -.012 + .005 * a, 0), ln=1 - .9 * a, grip=(-.43, .79 + .006 * a, .08), free=(.42, .85 + .006 * a, .05))
 MOVES = (('stand', stand, 48), ('walk', walk, 28))
 
 def crossings():
-    knight = [o for o in meshes]
-    part = lambda *names: [o for o in knight if o.name.split('.')[0] in names]
-    mine = lambda k, objs: [o for o in objs if o.vertex_groups and o.vertex_groups[0].name.endswith(k)]
+    named = lambda *starts: [o for o in meshes if o.name.startswith(starts)]
     of = lambda objs: joined([evaluated(o) for o in objs])
+    cloth = of(named('Front cloth'))
     out = {}
-    out['arm-plate'] = sum(len(of([bpy.data.objects['Arm' + k]] + mine(k, part('Forearm plate', 'Elbow piece'))).overlap(
-        of([o for o in knight if o.vertex_groups and o.vertex_groups[0].name == 'shoulder' + k]))) for k in 'RL')
-    if not of(part('Front cloth')).overlap(of(part('Belt'))): out['cloth-off-belt'] = 1
-    out['cloth-legs'] = len(of(part('Front cloth')).overlap(of(part('Robe skirt', 'Knee piece', 'Leg wrap', 'Shin') + [bpy.data.objects['LegR'], bpy.data.objects['LegL']])))
-    blade = joined([([o.matrix_world @ v.co for v in o.data.vertices], [list(f.vertices) for f in o.data.polygons]) for o in sword.children if o.name in ('Blade', 'Point')])
-    out['sword'] = len(blade.overlap(of(knight)))
-    o = bpy.data.objects['Body']; points, polys = evaluated(o)
-    hands = [f for f in polys if all(abs(o.data.vertices[i].co.x - J['pelvis'].x) > .19 and o.data.vertices[i].co.z < .9 for i in f)]
-    out['hand-skirt'] = len(tree(points, hands).overlap(of(part('Robe skirt', 'Front cloth'))))
+    out['arm-plate'] = sum(len(arm_of(k)[0].overlap(of([o for o in meshes if o.vertex_groups[0].name == 'shoulder' + k]))) for k in 'RL')
+    if not cloth.overlap(of(named('Metal band 3', 'Belt plate', 'Vest', 'Hips'))): out['cloth-off-belt'] = 1
+    out['cloth-legs'] = len(cloth.overlap(of(named('Rush tier', 'Knee', 'Leg', 'Ankle'))))
+    points, polys = evaluated(sword); blade = tree([sword.matrix_world @ v for v in points], polys); out['sword'] = len(blade.overlap(of([o for o in meshes if not o.name.startswith(('Hand', 'Finger', 'Thumb', 'Gauntlet'))])))
+    out['hand-skirt'] = len(of(named('Hand', 'Finger', 'Thumb')).overlap(of(named('Rush tier', 'Front cloth'))))
     return out
 
 if __name__ == '__main__':
