@@ -32,7 +32,7 @@ for (const row of people) {
 
 // A fighter carries food for this many days, for the way there and back.
 const CARRIES = FOOD * 60;
-// Each army has a caravan with its weapons, tents and tools: one cart for so many fighters.
+// Each army has army carts with its weapons, tents and tools: one cart for so many fighters.
 const FIGHTERS_FOR_A_CART = 50;
 
 const SEATS = Object.fromEntries(people.filter(({ role }) => role.startsWith('Leader of ')).map(({ group, lives_in }) => [group, lives_in]));
@@ -70,7 +70,7 @@ export function army(name, km, now = {}) {
   const fighters = { farmers: place.fighters_in_a_war - place.always_ready - paid, soldiers: (km ? 0 : +place.always_ready) + paid };
   if (order) Object.assign(fighters, { knights: order.knights - bearers.length, swords: bearers.length });
 
-  // A caravan walks with the army. On a long way, more people must pull carts with food, and they do not fight.
+  // Army carts walk with the army. On a long way, more people must pull carts with food, and they do not fight.
   const days = km / ARMY;
   const pull = km ? pullers(days) : 0;
   const everybody = Object.values(fighters).reduce((all, n) => all + n, 0);

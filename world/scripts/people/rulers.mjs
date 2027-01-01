@@ -71,7 +71,7 @@ export function wakes({ folk, lands }, town, seed) {
 }
 
 // These things happen in all towns all the time, and no ruler decides about them.
-const EACH_DAY = new Set(['keeps', 'shares', 'raid', 'hunger', 'a judgement', 'a judge says that the judgement was wrong', 'a sickness in a town', 'a bandit brings the cart back', 'a well is sweet again',
+const EACH_DAY = new Set(['keeps', 'shares', 'raid', 'an army on the way', 'hunger', 'a judgement', 'a judge says that the judgement was wrong', 'a sickness in a town', 'a bandit brings the cart back', 'a well is sweet again',
   'twins take turns as one guard', 'three villages call an old one their own', 'two villages pay for a wedding', 'hunters come to the road', 'a Levren waits at the road', 'a champion loses to a cook', 'too many Pascol']);
 export const touched = (event) => (EACH_DAY.has(event.what) ? [] : [event.land, event.other, event.to, event.who].filter((name) => PLACE[name]));
 
