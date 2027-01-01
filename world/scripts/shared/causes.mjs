@@ -54,7 +54,13 @@ const CAUSES = {
   keeps: (one, { last, region }) => first(last(HARVEST, region(one.to), 0), last(WARS, one.to, 1)),
   raid: (one, { last }) => last('bandits', one.region, 10),
   rising: (one, { last }) => (one.hanged ? last('a judgement', one.land, 0) : last('hunger', one.land, 0)),
+  'a lender takes the sales': (one, { last }) => last('hunger', one.land, 10),
+  'a debtor says no': (one, { last }) => last('a lender takes the sales', one.land, Infinity),
+  'a debt brings a quarrel': (one, { last }) => first(last('a debtor says no', one.land, Infinity), last('hunger', one.land, 10)),
+  'a debt is refused': (one, { seat }) => seat(one.land, 3),
   attack(one, { last, seat, against }) {
+    if (one.debt) return first(last(['a debt brings a quarrel', 'a debt is refused'], one.land, Infinity), against(one.who, one.land));
+    if (one.grain) return first(last('hunger', one.who, 3), against(one.who, one.land));
     if (one.wish) return last(one.wish, one.land, 0);
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
