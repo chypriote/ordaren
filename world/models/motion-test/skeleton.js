@@ -1,6 +1,7 @@
 // A skeleton made for the bodies of the new style. Metres; a figure stands facing +z, its left is +x.
 // A figure gives its joints as it stands. A pose says where the hips, the feet, the sword and the free hand go.
 import * as T from 'three';
+import { cloth } from './cloth.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D = Math.PI / 180, X = V(1, 0, 0), Z = V(0, 0, 1);
 const euler = (yaw, pitch, roll = 0) => new T.Quaternion().setFromEuler(new T.Euler(pitch * D, yaw * D, roll * D, 'YXZ'));
 const rotZ = (deg) => new T.Quaternion().setFromAxisAngle(Z, deg * D);
@@ -15,7 +16,7 @@ const SIDES = [['R', -1], ['L', 1]], clamp = (x) => Math.max(0, Math.min(1, x));
 
 // joints: pelvis belly chest neck head top, and for R and L: sho elb wri knu mid tip hip knee ank toe
 // parts: { mesh, weights: a bone name or (point, near) => [[bone, share]], hands: true for the mesh that holds the fingers }
-export function rig(joints, parts, sword) {
+export function rig(joints, parts, sword, thick = .1) {
   const J = Object.fromEntries(Object.entries(joints).map(([n, p]) => [n, V(...p)]));
   const bind = {}, seg = {}, set = (n, a, b, q = new T.Quaternion()) => { bind[n] = { p: J[a], q, inv: q.clone().invert() }; seg[n] = [J[a], J[b]]; };
   set('pelvis', 'pelvis', 'belly'); set('belly', 'belly', 'chest'); set('chest', 'chest', 'neck'); set('neck', 'neck', 'head'); set('head', 'head', 'top');
@@ -39,13 +40,14 @@ export function rig(joints, parts, sword) {
     if (f.t > .05 || f.off < u.off) { const k = step(f.t); return [['uarm' + s, 1 - k], ['farm' + s, k]]; }
     const k = step(u.t); return [['chest', 1 - k], ['uarm' + s, k]]; } };
 
-  const skinned = parts.map(({ mesh, weights, hands, drape }) => {
+  const skinned = parts.map(({ mesh, weights, hands, hold }) => {
     const pos = mesh.geometry.attributes.position, still = Float32Array.from(pos.array), w = [], p = V();
     for (let i = 0; i < pos.count; i++) { p.fromArray(still, i * 3); w.push((hands && arm(p)) || (typeof weights == 'function' ? weights(p, near) : [[weights, 1]])); }
     mesh.frustumCulled = false;
-    return { mesh, pos, still, w, drape };
+    return { mesh, pos, still, w, hold };
   });
 
+  const loose = skinned.filter((m) => m.hold), sim = loose.length && cloth(loose.map((m) => ({ still: m.still, faces: m.mesh.geometry.index?.array ?? [...Array(m.pos.count).keys()], hold: m.hold })));
   const len = (a, b) => J[a].distanceTo(J[b]);
   return function pose(s) {
     const at = {}, put = (n, p, q) => { at[n] = { p, q, D: q.clone().multiply(bind[n].inv), from: bind[n].p }; };
@@ -77,26 +79,19 @@ export function rig(joints, parts, sword) {
       const curl = armed ? [80, 95] : [12, 18];
       put('finger' + k, on('hand' + k, 'knu' + k), q.clone().multiply(rotZ(-x * curl[0]))); put('tip' + k, on('finger' + k, 'mid' + k), at['finger' + k].q.clone().multiply(rotZ(-x * curl[1])));
     });
-    // a skirt lies over the legs: its front goes forward with a leg and its back goes back with it
-    const legs = SIDES.map(([k]) => [at['thigh' + k].p, at['shin' + k].p, at['foot' + k].p]);
-    const over = (p, restZ) => {
-      if (p.y > at.pelvis.p.y) return;
-      const front = clamp(restZ / .1), back = clamp(-restZ / .1); let ahead = 0, behind = 0; // the sides of the skirt stay
-      for (const leg of legs) {
-        const [a, b] = p.y > leg[1].y ? [leg[0], leg[1]] : [leg[1], leg[2]], u = clamp((a.y - p.y) / (a.y - b.y || 1)), x = a.x + (b.x - a.x) * u, z = a.z + (b.z - a.z) * u, near = Math.exp(-(((p.x - x) / .13) ** 2));
-        ahead = Math.max(ahead, (z + .135 - p.z) * near); behind = Math.max(behind, (p.z - z + .135) * near);
-      }
-      p.z += ahead * front - behind * back;
-    };
+    const legs = SIDES.flatMap(([k]) => [[at['thigh' + k].p, at['shin' + k].p, thick], [at['shin' + k].p, at['foot' + k].p, thick * .8]]);
     const v = V(), out = V();
-    for (const { mesh, pos, still, w, drape } of skinned) {
+    for (const { mesh, pos, still, w } of skinned) {
       for (let i = 0; i < pos.count; i++) {
         out.set(0, 0, 0);
         for (const [n, k] of w[i]) { const a = at[n]; v.fromArray(still, i * 3).sub(a.from).applyQuaternion(a.D).add(a.p); out.addScaledVector(v, k); }
-        if (drape) over(out, still[i * 3 + 2]);
         pos.setXYZ(i, out.x, out.y, out.z);
       }
       pos.needsUpdate = true; mesh.geometry.computeVertexNormals();
+    }
+    if (sim) {
+      const get = sim(loose.flatMap((m) => [...m.pos.array]), legs);
+      loose.forEach(({ mesh, pos }, piece) => { for (let i = 0; i < pos.count; i++) { get(piece, i, out); pos.setXYZ(i, out.x, out.y, out.z); } pos.needsUpdate = true; mesh.geometry.computeVertexNormals(); });
     }
     if (sword) {
       const d = V(...s.blade).normalize(), f = X.clone().applyQuaternion(at.handR.q); f.addScaledVector(d, -f.dot(d)).normalize();

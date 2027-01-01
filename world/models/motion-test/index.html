@@ -18,7 +18,7 @@ const cam = new T.PerspectiveCamera(20, 1, .1, 100); cam.position.set(0, 1.5, 9)
 const orbit = new OrbitControls(cam, R.domElement); orbit.target.set(0, .95, 0); orbit.minDistance = 2; orbit.maxDistance = 20; orbit.maxPolarAngle = 1.6;
 const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 2 * Math.atan(Math.max(1.4, 2 / cam.aspect) / 9) * 180 / Math.PI; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
 const figures = [await knight(), await ondavan()];
-figures.forEach((f, i) => { f.group.position.x = i ? .85 : -.85; f.group.rotation.y = i ? .35 : .45; scene.add(f.group); });
+figures.forEach((f, i) => { f.group.position.x = i ? .85 : -.85; f.group.rotation.y = i ? .35 : .9; scene.add(f.group); });
 // [name, seconds, knight, Ondavan]
 const PARTS = [['Stand', 3, stand(true), stand(false)], ['Walk', 4.8, walk(true), walk(false)], ['The knight cuts', cut.len + .3, cut, stand(false)], ['The knight parries and answers', parry.len + .3, parry, stand(false)]];
 const total = PARTS.reduce((s, p) => s + p[1], 0);

@@ -5,8 +5,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { second } from '../knights-picture/knights.js';
 import { rig } from './skeleton.js';
 const clamp = (x) => Math.max(0, Math.min(1, x));
-// a skirt goes with the hips at the top and with the legs lower down
-const skirt = (top, bottom, most = .75) => (p) => { const k = clamp((top - p.y) / (top - bottom)) * most, l = clamp(p.x / .2 + .5); return [['pelvis', 1 - k], ['thighL', k * l], ['thighR', k * (1 - l)]]; };
 const side = (p, names) => names.map((n) => n + (p.x < 0 ? 'R' : 'L'));
 
 // the sword of knight 2, in metres
@@ -19,8 +17,11 @@ function blade() {
   return { group, grip, q: new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(flat, d, new T.Vector3().crossVectors(flat, d))) };
 }
 
+// cloth that hangs from a height: firm there and above, free well below it
+const hang = (top, long) => (y) => clamp(1 - (top - y) / long);
+
 // a .glb figure: its meshes in world space, each with the bones that it follows
-async function load(url, WIDE, choose, drape = /^$/) {
+async function load(url, WIDE, choose, holds = () => null) {
   const { scene } = await new GLTFLoader().loadAsync(url);
   const meshes = []; scene.traverse((o) => { if (o.isMesh) meshes.push(o); }); scene.updateMatrixWorld(true);
   const J = { pelvis: [-.01, .93, 0], belly: [-.01, 1.04, 0], chest: [-.01, 1.18, 0], neck: [-.01, 1.43, 0], head: [-.02, 1.52, .03], top: [-.02, 1.7, .04] };
@@ -30,7 +31,7 @@ async function load(url, WIDE, choose, drape = /^$/) {
   const parts = meshes.map((mesh) => {
     mesh.geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld); mesh.position.set(0, 0, 0); mesh.quaternion.identity(); mesh.scale.set(1, 1, 1); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);
     const name = (mesh.userData.name || mesh.name).replace(/_\d+$/, '').replace(/_/g, ' ') /* one part can be many meshes, as Fold_1 */;
-    return { mesh, weights: choose(name, mesh), hands: /^(Body|Sleeve)/.test(name), body: /^Body/.test(name), drape: drape.test(name) };
+    return { mesh, weights: choose(name, mesh), hands: /^(Body|Sleeve)/.test(name), body: /^Body/.test(name), hold: holds(name) };
   });
   return { group, parts, J };
 }
@@ -49,14 +50,15 @@ export async function knight() {
     if (/Boot cuff|^Shin|Leg wrap|Knee/.test(name)) return one('shin');
     if (/^Boot/.test(name)) return one('foot');
     if (/^Thigh/.test(name)) return one('thigh');
-    if (/Robe skirt|Overlap|Front cloth/.test(name)) return skirt(.95, .35);
+    if (/Robe skirt|Overlap|Front cloth/.test(name)) return 'pelvis';
     if (/Vest|Metal band|Stud|Belt|Sash/.test(name)) return (p, near) => near(p, ['pelvis', 'belly', 'chest']);
-    if (/Robe top|Fold|Collar/.test(name)) return (p, near) => p.y < .95 ? skirt(.95, .35)(p) : near(p, ['pelvis', 'belly', 'chest']);
+    if (/Robe top|Fold|Collar/.test(name)) return (p, near) => p.y < 1.02 ? [['pelvis', 1]] : near(p, ['pelvis', 'belly', 'chest']);
     if (name == 'Sleeve') return (p, near) => near(p, ['chest', ...side(p, ['uarm'])]);
     return body;
-  });
+  }, (name) => name == 'Front cloth' ? hang(.99, .25) : /^(Robe skirt|Overlap|Robe top|Fold)$/.test(name) ? hang(.98, .2) : null);
+  thin(parts, J, .66);
   const sword = blade(), whole = new T.Group(); whole.add(group, sword.group);
-  return { group: whole, pose: rig(J, parts, sword) };
+  return { group: whole, pose: rig(J, parts, sword, .11) };
 }
 
 export async function ondavan() {
@@ -74,16 +76,20 @@ export async function ondavan() {
     else if (name == 'Fur') weights = (p, near) => p.y > 1.4 ? [['head', 1]] : near(p, ['chest', ...side(p, ['farm', 'hand'])]);
     else weights = body;
     return weights;
-  }, /^(Robe skirt|Overlap|Fold|Robe top)$/);
-  // the legs under the skirt are thinner than in the file, so that they do not come through the cloth
+  }, (name) => /^(Robe skirt|Overlap|Fold|Robe top)$/.test(name) ? hang(1, .3) : name == 'Sash end' ? hang(.96, .1) : null);
+  thin(parts, J, .36);
+  return { group, pose: rig(J, parts, null, .085) };
+}
+
+// the legs under a skirt are thinner than in the file, so that they do not come through the cloth
+function thin(parts, J, low) {
   for (const { mesh } of parts.filter((p) => p.hands && p.body)) {
     const a = mesh.geometry.attributes.position, p = new T.Vector3();
     for (let i = 0; i < a.count; i++) {
-      p.fromBufferAttribute(a, i); if (p.y < .36 || p.y > .9 || Math.abs(p.x) > .22) continue;
+      p.fromBufferAttribute(a, i); if (p.y < low || p.y > .98 || Math.abs(p.x) > .22) continue;
       const s = p.x < -.01 ? 'R' : 'L', [top, end] = p.y > J['knee' + s][1] ? ['hip', 'knee'] : ['knee', 'ank'], u = (J[top + s][1] - p.y) / (J[top + s][1] - J[end + s][1]);
-      const x = J[top + s][0] + (J[end + s][0] - J[top + s][0]) * u, z = J[top + s][2] + (J[end + s][2] - J[top + s][2]) * u, k = .3 + .7 * Math.max(0, (.46 - p.y) / .1);
+      const x = J[top + s][0] + (J[end + s][0] - J[top + s][0]) * u, z = J[top + s][2] + (J[end + s][2] - J[top + s][2]) * u, k = .3 + .7 * Math.max(0, (low + .1 - p.y) / .1, (p.y - .9) / .08);
       a.setXYZ(i, x + (p.x - x) * k, p.y, z + (p.z - z) * k);
     }
   }
-  return { group, pose: rig(J, parts) };
 }
