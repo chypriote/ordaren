@@ -32,7 +32,7 @@ half = [(373, 752), (361, 763), (357, 787), (341, 810), (319, 830), (311, 856), 
 W.append(S.rings('Silver', 'silver', [[(x, d+(4 if d > 0 else -4)*(abs(x-373) < 1 and abs(d) > 30), r) for x, r in sc(shield, q, c)] for d, q in ((38, .5), (37, .82), (42, .89), (28, 1), (-28, 1), (-42, .89), (-37, .82), (-38, .5))], flow=False))
 W.append(S.knot('Silver', 'silver', [(842, 332, 414, 24), (880, 328, 418, 30), (910, 342, 404, 28), (928, 350, 397, 23), (936, 354, 393, 18, .7, 0)], 4))
 SIL = S.union('Silver', 'silver', W)
-S.gem('blue', 373, 858, [(38, 34), (37.5, 44), (25, 57)], n=10, point=6)
+S.stone('blue', 373, 858, 38, 40)
 for sy in (1, -1):
     for a, r in ((350, 820), (336, 838), (328, 861), (339, 883), (353, 903)):
         for x in (a, 746-a): S.ball('Pearl', 'pearl', x, r, 7.2, S.depth(SIL, x, r, sy, 38)-sy*3.5)

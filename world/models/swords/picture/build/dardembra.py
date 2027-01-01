@@ -21,7 +21,7 @@ for tip, a, m, b in (((254, 729), (348, 799), (330, 812), (311, 827)), ((144, 85
 S.union('Star', 'metal', W)
 for sy in (1, -1):
     c = lambda q, y: [(C[0]+q*math.sin(k*math.pi/10), sy*y, C[1]-q*math.cos(k*math.pi/10)) for k in range(20)]; S.rings('Setting', 'rim', list(map(list, zip(*[c(41.5, -31), c(40.5, -37), c(37.5, -37), c(36.5, -31)]))), loop=True, flow=False)
-S.gem('stone', *C, [(37, 31), (36, 36), (21.5, 43)], n=10, point=.8)
+S.stone('stone', *C, 38, 31)
 # ---------- grip and pommel
 S.turned('Grip', 'leather', 372, [(r, 22, 18.5) for r in (905, 950, 995, 1040, 1085, 1132)])
 S.straps('Strap', 'strap', 372, 905, 1124, 21, 17.5, 67, 13, thick=3.2, starts=2, phase=0)
