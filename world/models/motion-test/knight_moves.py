@@ -85,12 +85,7 @@ if __name__ == '__main__':
     only = os.environ.get('ONLY', 'stand walk cut parry').split()
     for name, keys in ONCE:
         if name not in only: continue
-        n = keys[-1][0] + 1; ways = []; settings = []; solved = []
-        for t, s in keys:  # where the wrist is and how it is turned in each pose
-            pose(s); q, wri = FREE_NOW
-            if solved and q.dot(Quaternion(solved[-1][1]['wrist'])) < 0: q = -q
-            solved.append((t, dict(s, grip=wri, wrist=tuple(q))))
-        keys = tuple(solved)
+        n = keys[-1][0] + 1; ways = []; settings = []
         for t, s in keys:  # each shoulder plate goes smoothly from its setting in one pose to that in the next
             found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) for k in 'RL' for j in range(4)}))
         at = lambda f: {k: tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
