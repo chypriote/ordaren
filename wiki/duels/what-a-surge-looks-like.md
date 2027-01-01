@@ -77,6 +77,18 @@ Leaves, smoke, dust, the fan, rings and sparks of lightning, and stillness have 
 | Metal: fan, rings or sparks | The lightning cuts the wood to chips | The hot air pulls the lightning up, and the fire goes through | Each shock makes the lightning brighter | The lightning jumps from one line to the next and loses its way | The lines ring, and the frost falls off them |
 | Water: stillness | The wood freezes, hangs in the air and falls | The fire turns to steam | The stone breaks the stillness, and everything drops at once | The lightning stops in the air and shines like a white tree | Everything freezes into one block, and it breaks at once |
 
+### Attacks with an odd shape (proposal)
+
+Thorns, leaves, sand, weight, rings and swords hit in their own shapes. What happens there is what the two schools do to each other. Rings are sound and swords are steel, so they have their own way:
+
+| Defense | Rings | Swords |
+|---|---|---|
+| Wood | The sound shakes the wood to splinters | The swords cut through the wood |
+| Fire | The hot air carries the rings up into the sky | The swords glow, bend and fall as drops |
+| Earth | The stone takes the sound and hums until it dies | The swords stick in the stone and fade |
+| Metal | The two sounds meet and cancel each other | The swords ring on the metal and fly off |
+| Water | The ice rings with the sound and shines | The swords freeze in the ice and shine there |
+
 ## The animations of each school (proposal)
 
 The animations of the five schools are proposals. Nico has not accepted them yet. Each school has five attacks and five defenses, and each one grows from small to large. The full table of the 50 animations is on [Surge animation table](surge-animation-table.md). The open question is on [Open points](../worldbuilding/to-do/open-points.md). The code that draws them is in [world/models/surges](../../world/models/surges/).

@@ -9,7 +9,7 @@ aliases: ["Meetings of surges to make later"]
 
 [Chapter 19: Sources, files and pictures](../../chapters/19-sources-files-and-pictures.md)
 
-Each school has five surges for attack and five for defense, so there are 625 different [meetings](../../duels/what-a-surge-looks-like.md#when-two-surges-meet). 465 of them show what the two materials do to each other. The 160 pairs on this page still use the simple meeting. Each one needs its own animation at a later date.
+Each school has five surges for attack and five for defense, so there are 625 different [meetings](../../duels/what-a-surge-looks-like.md#when-two-surges-meet). 559 of them show what the two materials do to each other. The 66 pairs on this page still use the simple meeting. Each one needs its own animation at a later date.
 
 When a pair gets its animation, take it off this page and add its numbers to the list at the top of `world/models/surges/meet.js`.
 
@@ -17,31 +17,22 @@ When a pair gets its animation, take it off this page and add its numbers to the
 
 | Defense | Pairs | Which ones |
 |---|---|---|
-| Wood | 14 | Thorns and Leaves: against Net, Bark, Flower and Tree. Branches, Vines and Roots: against Bark and Flower. |
-| Fire | 8 | Thorns and Leaves: against Ribbon, Glow, Curtain and Counter. |
-| Earth | 11 | Thorns and Leaves: against Wall, Plates, Heap and Hand. Branches, Vines and Roots: against Plates. |
-| Metal | 2 | Leaves: against Needles and Mirror. |
-| Water | 8 | Thorns and Leaves: against Shield, Wall of mist, Fountain and Ring of water. |
+| Wood | 6 | Branches, Vines and Roots: against Bark and Flower. |
+| Earth | 3 | Branches, Vines and Roots: against Plates. |
 
 ## Earth attacks
 
 | Defense | Pairs | Which ones |
 |---|---|---|
-| Wood | 12 | Hammer, Stones and Sand: against Net, Bark, Flower and Tree. |
-| Fire | 4 | Weight: against Ribbon, Glow, Curtain and Counter. |
-| Earth | 8 | Sand and Weight: against Wall, Plates, Heap and Hand. |
-| Metal | 2 | Sand: against Needles and Mirror. |
-| Water | 15 | Each attack: against Wall of mist, Fountain and Ring of water. |
+| Wood | 8 | Hammer and Stones: against Net, Bark, Flower and Tree. |
+| Water | 9 | Slabs, Hammer and Stones: against Wall of mist, Fountain and Ring of water. |
 
 ## Metal attacks
 
 | Defense | Pairs | Which ones |
 |---|---|---|
-| Wood | 8 | Rings and Swords: against Net, Bark, Flower and Tree. |
-| Fire | 11 | Rings and Swords: against Ribbon, Glow, Curtain and Counter. Lightning, Ball of lightning and Threads of light: against Glow. |
-| Earth | 8 | Rings and Swords: against Wall, Plates, Heap and Hand. |
-| Metal | 4 | Rings and Swords: against Needles and Mirror. |
-| Water | 17 | Rings and Swords: against Shield, Wall of mist, Fountain and Ring of water. Lightning, Ball of lightning and Threads of light: against Wall of mist, Fountain and Ring of water. |
+| Fire | 3 | Lightning, Ball of lightning and Threads of light: against Glow. |
+| Water | 9 | Lightning, Ball of lightning and Threads of light: against Wall of mist, Fountain and Ring of water. |
 
 ## Water attacks
 
