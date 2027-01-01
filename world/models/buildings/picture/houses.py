@@ -2338,6 +2338,222 @@ def ore_house(v):                       # the trader buys the ore of the rims an
     if v == 2: lumps(-X+1.0, y1+1.3, .8, .65); lumps(-X+1.6, y1+3.0, .7, .5, 'coal'); scale_of(-2.2, y0-1.3); [basket_of(-X+.5+.7*i, y0-.6) for i in range(2)]
     if v == 3: ore_cart(-3.4, y0-2.3, .3); lumps(g+1.3, y1+3.9, .7, .5, n=5)
 def basket_of(x, y, r=.3, h=.42): loft('rope', [ring(x, y, r*.8, 0, 9), ring(x, y, r, h, 9)], tri=False, t=(.6, .8), top=False); loft('ore', [ring(x, y, r*.95, h-.06, 7), ring(x, y, r*.5, h+.12, 7), ring(x, y, .04, h+.18, 7)], [0, .03, 0], t=(.66, .95))
+# ---------- The Olmiri. Round houses of bark and fallen wood, tied to the tree. The piece of the tree is a part of its own, with the name of the house and -tree
+MAKE['oldbark'] = lambda: wood('#786b5b', '#908472'); MAKE['barkslab'] = lambda: wood('#7a654f', '#94826b'); MAKE['cushion'] = lambda: clay('#85835c', 1.2); MAKE['treebark'] = lambda: wood('#d3cfc3', '#b9b4a6'); MAKE['bloom'] = lambda: plain('#e6e2da', .06, 1.1); MAKE['albileaf'] = lambda: wood('#4d8f88', '#6aaba0'); MAKE['bigleaf'] = lambda: wood('#56704c', '#6a8459')
+WEATHER = ((.78, .76, .72), (1, .98, .94)); ROPES = ((.72, .68, .62), (.94, .92, .88)); INDIGO, CRIMSON, COPPER = (.3, .36, .68), (.66, .2, .24), (.78, .46, .26)
+def away(a): return V((math.cos(a), math.sin(a), 0))
+def facing(c, a, r, z=0): d = away(a); return at(V(c)+d*r+V((0, 0, z)), V((0, 0, 1)).cross(d))       # a place on a round wall
+def cord(a, b, sag=0, w=.045, n=1):     # a rope
+    a, b = V(a), V(b); L = [a.lerp(b, i/n)-V((0, 0, sag*4*(i/n)*(1-i/n))) for i in range(n+1)]; [beam(p, q, w, w, 'rope', ends=False) for p, q in zip(L, L[1:])]
+def stick(a, b, r=.05, mat='oldbark', bend=.06, n=5, taper=.75, parts=None):     # fallen wood is never straight
+    a, b = V(a), V(b); m = parts or max(2, round((b-a).length/1.0)); q = lambda: V([rnd.uniform(-bend, bend) for _ in range(3)]); tube([a]+[a.lerp(b, i/m)+q() for i in range(1, m)]+[b], r, mat, WEATHER, n, taper=taper)
+def limb(pts, radii, n=11, mat='treebark', color=((.84, .84, .82), (1, 1, .97)), ends=(1, 1)):     # a root or a branch of the living tree, with the long folds of its bark
+    pts = [V(p) for p in pts]; side = None; ph = rnd.uniform(0, 6); fold = [rnd.uniform(-.14, .16) for _ in range(n)]; G = []; c = [mix(color) for _ in range(n)]
+    for i, (p, r) in enumerate(zip(pts, radii)):
+        z = (pts[min(i+1, len(pts)-1)]-pts[max(i-1, 0)]).normalized(); x = z.cross(V((.2, .1, 1))) if side is None else side-z*side.dot(z); side = x.normalized(); y = z.cross(side); G.append([dry_foot(p+(side*math.cos(j/n*math.tau+i*.16)+y*math.sin(j/n*math.tau+i*.16))*r*(1+fold[j]+rnd.uniform(-.05, .05))) for j in range(n)])
+    for i, (A, B) in enumerate(zip(G, G[1:])):
+        for j in range(n):
+            k = (j+1) % n; d = pts[i+1]-pts[i]; w = .8 if fold[j] < -.05 else 1
+            for f in ((A[j], A[k], B[k]), (A[j], B[k], B[j])):
+                if max(q.z for q in f) < .01: continue
+                u = rnd.uniform(.93, 1.03)*w; face(mat, f, tuple(min(1, v*u) for v in c[j]), pts[0], d, j*.9, j*.37)
+    for e, R_, s in ((0, G[0][::-1], 1), (1, G[-1], 1)): ends[e] and max(q.z for q in R_) > .2 and face(mat, R_, (1, .86, .68) if mat == 'treebark' else (1, .9, .7))
+    return pts
+def dry_foot(q): return V((q.x, q.y, max(0, q.z)))      # a root goes into the ground
+def under(L, x):                        # the place on a branch at this x
+    L = [V(p) for p in L]
+    for p, q in zip(L[::-1][1:], L[::-1]):
+        if min(p.x, q.x) <= x <= max(p.x, q.x): return p.lerp(q, (x-p.x)/(q.x-p.x))
+    return min((L[0], L[-1]), key=lambda p: abs(p.x-x))
+def feet_(x, y, r, a0, n=5): [limb([(x+r*.45*math.cos(a), y+r*.45*math.sin(a), r*.95), (x+r*1.1*math.cos(a), y+r*1.1*math.sin(a), r*.3), (x+r*k*math.cos(a+.2), y+r*k*math.sin(a+.2), -.05)], [r*.5, r*.3, r*.1], 7, ends=(0, 0)) for i in range(n) for a, k in [(a0+i/n*math.tau+rnd.uniform(-.25, .25), rnd.uniform(1.5, 2.1))]]
+def spray_(p, d, n=11, size=.5):        # the turquoise leaves of the sacred tree
+    p, d = V(p), V(d).normalized(); tube((p-d*.3, p+d*.9), .035, 'treebark', ((.7, .7, .66), (.9, .9, .86)), 4, taper=.4)
+    for i in range(n): q = p+d*rnd.uniform(-.1, .95); e = (d*.7+V([rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-.7, .5)])).normalized(); w = e.cross(V((rnd.uniform(-.3, .3), .2, 1))).normalized()*size*.27; l = size*rnd.uniform(.8, 1.2); f = [q, q+e*l*.5+w, q+e*l-V((0, 0, .08)), q+e*l*.5-w]; t = tone(.78, 1, .04); face('albileaf', f, t, None, e); face('albileaf', f[::-1], tuple(.75*v for v in t), None, e)
+def with_tree(make): k = NOW[0]; part(k+'-tree'); make(); part(k)
+def bark_wall(c, prof, n=20, mat='oldbark', arc=None, inside=False):     # pieces of bark beside each other, each with its own color. arc: from and to which angle the wall goes
+    a0, a1 = arc or (0, math.tau); c = V(c); off = [rnd.uniform(-.035, .045) for _ in range(n)]; A = [a0+(a1-a0)*i/n+(rnd.uniform(-.1, .1)*(a1-a0)/n if 0 < i < n else 0) for i in range(n+1)]; A[-1] = a1; q = lambda i, k, e: c+away(A[i])*(prof[k][0]+e)+V((0, 0, prof[k][1]))
+    for i in range(n):
+        t = tone(.72, 1, .02); u0 = rnd.uniform(0, 12); e = off[i]
+        for k in range(len(prof)-1):
+            u_ = lambda i_, k_, g, e_: c+away(A[i_]+g)*(prof[k_][0]+e_)+V((0, 0, prof[k_][1])); g = .035 if arc is None or i < n-1 else 0; face(mat, (u_(i, k, -g, e), u_(i+1, k, g, e), u_(i+1, k+1, g, e), u_(i, k+1, -g, e)), tuple(v*rnd.uniform(.95, 1.02) for v in t), c, (0, 0, 1), u0); inside and face(mat, (q(i+1, k, e-.06), q(i, k, e-.06), q(i, k+1, e-.06), q(i+1, k+1, e-.06)), (.5, .46, .42), c, (0, 0, 1), u0)
+def hoop(c, r, z, w=.05, n=18, mat='rope', arc=None): a0, a1 = arc or (0, math.tau); L = [V(c)+away(a0+(a1-a0)*i/n)*r+V((0, 0, z)) for i in range(n+1)]; [beam(p, q, w, w*1.3, mat, ends=False) for p, q in zip(L, L[1:])]
+def round_frame(P, z, R_, w=.15, n=10, mat='barkslab', tall=1): f = lambda i: P(R_*math.cos(i/n*math.tau), z+R_*tall*math.sin(i/n*math.tau), .05); o = P(0, 0, 1)-P(0, 0, 0); [beam(f(i)*1.06-f(i+1)*.06, f(i+1)*1.06-f(i)*.06, w*1.25, w, mat, up=o, t=tone(.74, 1), ends=False) for i in range(n)]
+def round_door(c, a, r, z=.86, R_=.76, kind='boards', color=None):      # doors are low: an Olmiri is about 1.4 m tall
+    P, M, d = facing(c, a, r); N = 12; disc = lambda e, k=1: [P(R_*k*math.cos(i/N*math.tau), z+R_*k*math.sin(i/N*math.tau), e) for i in range(N)]
+    if kind == 'boards':
+        for i in range(5): x0, x1 = (-1+i*.4)*R_+.01, (-.6+i*.4)*R_-.01; h = lambda x: math.sqrt(max(0, R_*R_-x*x)); q = [P(x, z+y, .05) for x, y in ((x0, -h(x0)), (x1, -h(x1)), (x1, h(x1)), (x0, h(x0)))]; face('barkslab', q, tone(.74, 1), None, (0, 0, 1), rnd.uniform(0, 9))
+        for y in (-.38, .36): beam(P(-R_*.84, z+R_*y, .09), P(R_*.84, z+R_*y, .09), .05, .1, 'oldbark', t=tone(.66, .85))
+        cord(P(R_*.5, z+.05, .1), P(R_*.5, z-.14, .12), w=.05)
+    else:                               # a cloth closes the door
+        face('dark', disc(.03), (1, 1, 1)); X = [-R_*.96, -R_*.55, -R_*.18, R_*.2]; zt = lambda x: math.sqrt(max(0, R_*R_-x*x)); c_ = color or (1, 1, 1)
+        for i, (x0, x1) in enumerate(zip(X, X[1:])): w = (.84, 1)[i % 2]; e0, e1 = ((.08, .15), (.15, .08))[i % 2]; face('linen', [P(x0, z-zt(x0)*.96, e0), P(x1, z-zt(x1)*.9, e1), P(x1, z+zt(x1)*.98, e1), P(x0, z+zt(x0)*.98, e0)], tuple(v*w for v in c_))
+    round_frame(P, z, R_+.03, .17, 12)
+def round_window(c, a, r, z=1.25, R_=.26, lit=True): P = facing(c, a, r)[0]; face('lit' if lit else 'dark', [P(R_*math.cos(i/8*math.tau), z+R_*math.sin(i/8*math.tau), .055) for i in range(8)], (.95, .74, .5) if lit else (1, 1, 1)); round_frame(P, z, R_+.02, .1, 8); beam(P(0, z-R_, .07), P(0, z+R_, .07), .035, .035, 'oldbark'); beam(P(-R_, z, .07), P(R_, z, .07), .035, .035, 'oldbark')
+SHAPES = dict(cone=lambda t: (1-t, t), bell=lambda t: (1-t, .5*t+.5*t*t), dome=lambda t: (math.cos(t*PI/2), math.sin(t*PI/2)))
+def moss_tone(): k = rnd.random(); return tuple(a*b for a, b in zip(tone(.72, 1, .02), (1, .93, .84) if k < .3 else (.86, .9, .82) if k < .65 else (.97, .97, .92)))
+def bark_roof(c, R_, H, rows=5, shape='cone', moss=.45, n0=15, wall=None, lean_=(0, 0), top=True, t1=.93, t0=0, poles_=9, hang_=8):
+    """rows of bark hang over each other, and moss grows on them. c: the middle, at the height of the edge. moss: how much of it
+    wall: radius and height of the wall below, for the poles that carry the roof"""
+    c = V(c); F = SHAPES[shape]; a_ = rnd.uniform(0, math.tau); side = lambda a, t: math.sin(a+a_)*.6+math.sin(2.3*a+a_*2+t*3)*.5+t*.35
+    def at_(a, t, e=0): r, z = F(min(t, 1)) if t > 0 else (1-t, F(.02)[1]/.02*t); k = max(0, t); return c+away(a)*r*R_+V((lean_[0]*k, lean_[1]*k, z*H))+(away(a)*H+V((0, 0, R_))).normalized()*e
+    for k in range(rows):
+        b, q = t0+(t1-t0)*k/rows, t0+(t1-t0)*(k+1)/rows+.05; r = F(b)[0]; n = max(7, round(n0*(.35+.65*r))); s = rnd.random()
+        for i in range(n):
+            g0, g1 = (i+s+rnd.uniform(-.1, .1))/n*math.tau, (i+1.2+s+rnd.uniform(-.06, .1))/n*math.tau; mossy = side((g0+g1)/2, b)+rnd.uniform(-.75, .75) > 1.25-moss*2.2; x = rnd.uniform(.0, .5)*(t1-t0)/rows; e = rnd.uniform(.06, .13)+(.09 if mossy else 0); th = .11 if mossy else .07
+            L = [at_(g0, b-x*rnd.uniform(.3, 1), e), at_((g0+g1)/2+rnd.uniform(-.05, .05), b-x-.02, e+.02), at_(g1, b-x*rnd.uniform(.3, 1), e)]; U = [at_(g1, q, .015), at_(g0, q, .015)]; m = 'cushion' if mossy else 'barkslab'; t = moss_tone() if mossy else tone(.68, 1, .025); low = [p-V((0, 0, th)) for p in L]
+            d = (U[0]+U[1]-L[0]-L[2]); face(m, [L[0], L[1], U[1]], tuple(v*.96 for v in t), None, d, rnd.uniform(0, 12)); face(m, [L[1], U[0], U[1]], t, None, d, rnd.uniform(0, 12)); face(m, [L[1], L[2], U[0]], tuple(v*.92 for v in t), None, d, rnd.uniform(0, 12)); [face(m, [low[j], low[j+1], L[j+1], L[j]], tuple(.62*v for v in t)) for j in (0, 1)]
+            if mossy:                   # the moss hangs over the edge
+                for j in (0, 1): p0, p1 = L[j].lerp(L[j+1], rnd.uniform(.0, .3)), L[j].lerp(L[j+1], rnd.uniform(.6, .95)); o = (p0+p1)/2-d.normalized()*rnd.uniform(.12, .3)-V((0, 0, .09)); face('cushion', [p0, o, p1], tuple(.9*v for v in t), None, d)
+            if k == 0: face('barkslab', [low[2], low[1], low[0], U[1]-V((0, 0, .1)), U[0]-V((0, 0, .1))], (.46, .42, .38), None, d)
+    if wall:
+        N = 16; lo = [at_(i/N*math.tau, .01, -.05) for i in range(N)]; hi = [c*1+away(i/N*math.tau)*wall[0]*.97+V((0, 0, wall[1]-c.z)) for i in range(N)]; [face('barkslab', (lo[(i+1) % N], lo[i], hi[i], hi[(i+1) % N]), tone(.4, .5), None, away(i/N*math.tau)) for i in range(N)]
+        for i in range(poles_): a = (i+.5)/poles_*math.tau; tube((c+away(a)*wall[0]*.9+V((0, 0, wall[1]-c.z-.08)), at_(a, -.03, -.1)), .055, 'oldbark', WEATHER, 4)
+    for _ in range(hang_): a = rnd.uniform(0, math.tau); p = at_(a, -.01, .02); l = rnd.uniform(.25, .75); w = V((0, 0, 1)).cross(away(a))*rnd.uniform(.05, .11); t = moss_tone(); q = [p-w, p+w, p+w*.2-V((0, 0, l))]; face('cushion', q[::-1], t); face('cushion', q, tuple(.8*v for v in t))
+    if top: p = at_(0, 1)*.5+at_(PI, 1)*.5; r = R_*F(t1)[0]+.1; z = at_(0, t1).z; loft('barkslab', [ring(p.x, p.y, r, z-.02, 8), ring(p.x, p.y, r*.62, z+.2, 8), ring(p.x, p.y, r*.5, z+.3, 8), ring(p.x, p.y, r*.66, z+.5, 8)], [.02, .01, .0, .04], t=(.66, .95)); tube([V((p.x, p.y, z+.22)), V((p.x, p.y, z+.3))], r*.62, 'rope', ROPES, 8); [face('barkslab', [V((p.x, p.y, z+.5))+away(g)*r*.6-away(g+PI/2)*.07, V((p.x, p.y, z+.5))+away(g)*r*.6+away(g+PI/2)*.07, V((p.x, p.y, z+rnd.uniform(.72, .95)))+away(g)*r*.75][::s_], tone(.7, 1)) for g in np.arange(7)/7*math.tau for s_ in (1, -1)]
+def tufts(c, R_, H, shape, n=6):        # cushions of moss on a roof
+    for _ in range(n): a = rnd.uniform(0, math.tau); t = rnd.uniform(.08, .7); r, z = SHAPES[shape](t); p = V(c)+away(a)*r*R_+V((0, 0, z*H+.05)); k = rnd.uniform(.3, .55); g = rnd.random(); loft('cushion', [ring(p.x, p.y, k, p.z-.2, 7, g), ring(p.x, p.y, k*.85, p.z+k*.2, 7, g), ring(p.x, p.y, k*.35, p.z+k*.42, 7, g)], [.07, .07, .03], (moss_tone(), moss_tone()), ends=True)
+def deck(c, R_, a=0, w=.34, arc=None, th=.09):   # a floor of split wood. The ends of the boards are not even
+    c = V(c); M = Matrix.Rotation(a, 3, 'Z'); n = round(2*R_/w)
+    for i in range(n):
+        x0, x1 = -R_+2*R_*i/n+.012, -R_+2*R_*(i+1)/n-.012; x = (x0+x1)/2; h = math.sqrt(max(.02, R_*R_-x*x)); y0, y1 = -h+rnd.uniform(-.14, .06), h+rnd.uniform(-.06, .14)
+        if arc: y0 = max(y0, arc)
+        if y1-y0 < .2: continue
+        box('barkslab' if rnd.random() < .6 else 'oldbark', c+M @ V((x, (y0+y1)/2, -th+rnd.uniform(-.015, .015))), (x1-x0, y1-y0, th), M, tone(.7, 1))
+def logs_below(c, R_, a=0, n=3, r=.13, z=-.22): c = V(c); M = Matrix.Rotation(a, 3, 'Z'); [stick(c+M @ V((-math.sqrt(R_*R_-y*y)-.12, y, z)), c+M @ V((math.sqrt(R_*R_-y*y)+.16, y, z)), r, bend=.03, n=6, taper=.85) for y in [R_*(-.66+1.32*i/(n-1)) for i in range(n)]]
+def rail_round(c, R_, arc=(0, math.tau), h=.72, step=.85, skip=()):     # crooked posts with ropes. skip: angles where people pass
+    c = V(c); o_ = .68/R_; arc = (skip[0]+o_, skip[0]+math.tau-o_) if skip and arc[1]-arc[0] > 6.2 else arc; n = max(2, round((arc[1]-arc[0])*R_/step)); A = [arc[0]+(arc[1]-arc[0])*i/n for i in range(n+(arc[1]-arc[0] < 6.2))]; T = [c+away(a)*R_+V((rnd.uniform(-.05, .05), rnd.uniform(-.05, .05), h*rnd.uniform(.94, 1.15))) for a in A]; near = lambda a: any(abs((a-s+PI) % math.tau-PI) < .6/R_ for s in skip)
+    [tube((c+away(a)*R_-V((0, 0, .1)), t), .045, 'oldbark', WEATHER, 4) for a, t in zip(A, T)]
+    for i in range(len(A)-(arc[1]-arc[0] < 6.2)):
+        j = (i+1) % len(A)
+        if near(A[i]+(arc[1]-arc[0])/n/2): continue
+        for k in (.94, .5): p, q = (c+away(A[m])*R_ for m in (i, j)); cord(p.lerp(T[i], k), q.lerp(T[j], k), rnd.uniform(.03, .1), .04, 2)
+def climb(a, b, w=.46):                 # a ladder of rope
+    a, b = V(a), V(b); u = (b-a).cross(V((0, 0, 1))); u = (u if u.length > .1 else V((1, 0, 0))).normalized()*w/2; [cord(a+u*s, b+u*s*.9, w=.05) for s in (-1, 1)]; n = round((b-a).length/.34); [beam(a.lerp(b, (i+.5)/n)-u*1.25, a.lerp(b, (i+.5)/n)+u*1.25, .055, .055, 'oldbark', t=tone(.75, 1), ends=False) for i in range(n)]
+def climb_net(a, b, c, d, m=5, n=9, belly=.35):  # a net. a, b: its upper corners. c, d: its lower corners
+    a, b, c, d = map(V, (a, b, c, d)); out = (b-a).cross(c-a).normalized(); G = lambda i, j: a.lerp(b, i/m).lerp(c.lerp(d, i/m), j/n)+out*math.sin(j/n*PI)*belly; [beam(G(i, j), G(i, j+1), .04, .04, 'rope', ends=False) for i in range(m+1) for j in range(n)]; [beam(G(i, j), G(i+1, j), .035, .035, 'rope', ends=False) for i in range(m) for j in range(1, n+1)]
+def bark_basket(x, y, z=0, r=.24, h=.36, full=None):
+    loft('barkslab', [ring(x, y, r*.78, z, 8), ring(x, y, r, z+h, 8)], tri=False, top=False, t=(.7, 1)); tube([V((x, y, z+h*.72)), V((x, y, z+h*.84))], r*1.03, 'rope', ROPES, 8, False); face('dark', ring(x, y, r*.96, z+h*.9, 8), (1, 1, 1)); full and [fruit(x+k*r*.45*math.cos(g), y+k*r*.45*math.sin(g), z+h*.72, .13) for k, g in ((1, .4), (1, 2.5), (1, 4.6))]
+def fruit(x, y, z, r=.15): loft('bloom', [ring(x, y, r*.5, z, 6), ring(x, y, r, z+r*.8, 6, .9), ring(x, y, r*.75, z+r*1.5, 6), ring(x, y, r*.2, z+r*1.9, 6)], color=((.52, .36, .2), (.66, .5, .26)))      # the fruit of the giant tree
+def lift_(x, y, z, top, r=.34):         # a basket on a rope for loads and for old people
+    cord((x, y, top), (x, y, z+1.05)); [cord((x, y, z+1.05), (x+r*math.cos(g), y+r*math.sin(g), z+.5), w=.035) for g in (.5, 2.6, 4.7)]; bark_basket(x, y, z, r, .5)
+def lantern_(p, drop=.3):               # a lamp in the shell of a fruit
+    p = V(p); q = p-V((0, 0, drop)); cord(p, q, w=.025); loft('barkslab', [ring(q.x, q.y, .13, q.z-.09, 6), ring(q.x, q.y, .03, q.z+.03, 6)], tri=False, t=(.7, .9), bottom=True); loft('lit', [ring(q.x, q.y, .05, q.z-.3, 6), ring(q.x, q.y, .11, q.z-.2, 6), ring(q.x, q.y, .1, q.z-.09, 6)], tri=False, t=(.9, 1), top=False, bottom=True)
+def flowers_(p, color, l=.45):          # shade flowers dry with the heads down
+    p = V(p); cord(p, p-V((0, 0, .12)), w=.03); q = p-V((0, 0, .1))
+    for g in np.arange(5)/5*math.tau+rnd.random(): e = q+away(g)*.15-V((0, 0, l*rnd.uniform(.8, 1.1))); beam(q, e, .018, .018, 'bigleaf', ends=False); m = away(g+1.57)*.07; t = mix((color, tuple(min(1, 1.25*v) for v in color))); f = [e-m, e-V((0, 0, .12))+away(g)*.05, e+m, e+V((0, 0, .07))]; face('bloom', f, t); face('bloom', f[::-1], tuple(.8*v for v in t))
+def bow_(p, a=0, h=1.35, lean_=.25):    # a bow that grew on the living tree
+    p = V(p); u = away(a); L = [p+u*(.2*math.sin(i/6*PI)+lean_*i/6)+V((0, 0, h*i/6)) for i in range(7)]; tube(L, .028, 'barkslab', ((.9, .74, .55), (1, .88, .7)), 4, taper=1); beam(L[0], L[-1], .012, .012, 'linen', ends=False)
+def plates_(x, y, z, n=4, ry=0):        # flat pieces of bark, for armor and for walls
+    for i in range(n): M = Matrix.Rotation(ry+rnd.uniform(-.2, .2), 3, 'Z'); box('barkslab', (x+rnd.uniform(-.05, .05), y+rnd.uniform(-.05, .05), z+.055*i), (rnd.uniform(.45, .6), rnd.uniform(.7, .95), .045), M, tone(.7, 1))
+def stump_(x, y, z=0, r=.26, h=.38): loft('oldbark', [ring(x, y, r*1.05, z, 8), ring(x, y, r, z+h, 8)], [.02, .01], t=(.72, 1), top=False, ends=True); face('treebark', ring(x, y, r*.98, z+h, 8), (.9, .74, .55))
+def vine_(p, l=2.0, n=None):            # it grows down from the floor or from a branch
+    p = V(p); n = n or max(2, round(l/.5)); L = [p]
+    for i in range(n): L.append(L[-1]+V((rnd.uniform(-.1, .1), rnd.uniform(-.1, .1), -l/n)))
+    tube(L, .03, 'bigleaf', ((.6, .62, .5), (.8, .82, .66)), 3, False)
+    for q in L[1:]:
+        for g in (rnd.uniform(0, 3), rnd.uniform(3, 6)): d = away(g); e = away(g+1.57)*rnd.uniform(.09, .15); f = [q, q+d*.16+e-V((0, 0, .06)), q+d*.38-V((0, 0, .22)), q+d*.16-e-V((0, 0, .06))]; t = tone(.8, 1, .05); face('bigleaf', f, t, None, d); face('bigleaf', f[::-1], tuple(.8*v for v in t), None, d)
+def leaf_roof(c, a, l=2.4, w=1.5, fall=.5):      # one leaf of the giant tree keeps the rain off a place
+    c = V(c); d = away(a); s = away(a+PI/2); R_ = [(0, .12), (.25, .8), (.6, 1), (.85, .6), (1.04, .04)]; P = lambda k, q: c+d*l*k+s*w/2*q-V((0, 0, fall*k*k+abs(q)*.16-.0))
+    for (k, p), (m, q) in zip(R_, R_[1:]):
+        for g in (1, -1): f = [P(k, 0), P(m, 0), P(m, q*g), P(k, p*g)]; f = f if g > 0 else f[::-1]; t = tone(.82, 1, .03); face('bigleaf', f, t, None, d+s*g*.7); face('bigleaf', f[::-1], tuple(.66*v for v in t), None, d+s*g*.7)
+    tube([P(k, 0)+V((0, 0, .02)) for k in (-.12, .3, .65, 1)], .035, 'bigleaf', ((.84, .86, .7), (1, 1, .86)), 4, taper=.4)
+def ropes_up(c, r, z, tops): [(cord(V(c)+away(a)*r+V((0, 0, z)), t, w=.06), tie(V(t), (1, .2, 0), .07)) for a, t in tops]     # the ropes that carry a house
+FRONT = -PI/2
+def small_round(v):                     # for one or two people. It hangs only on ropes and one branch
+    z, r = (4.0, 4.3, 3.8, 4.2)[v], (1.75, 1.7, 1.8, 1.7)[v]; c = (0, 0, z); f = (FRONT, FRONT+.35, FRONT-.3, FRONT)[v]; W = ([(r*.94, 0), (r, .8), (r*.97, 1.85)], [(r*.78, -.1), (r, .9), (r*1.02, 1.8)], [(r*1.02, 0), (r*.98, 1.0), (r*.86, 1.7)], [(r*.9, 0), (r*.98, 1.0), (r, 2.05)])[v]; top_ = z+W[-1][1]
+    deck(c, (2.3, 2.15, 2.35, 2.25)[v], (0, .5, -.3, 1.57)[v]); logs_below(c, 2.0, (.1, 1.2, -.5, .3)[v], 2, .11); bark_wall(c, W, (18, 17, 18, 16)[v]); [hoop(c, W[1][0]+.06, h) for h in ((.55, 1.3), (.9,), (.5, 1.1), (.8, 1.5))[v]]
+    if v == 2: round_door(c, f, r-.02, .8, .74, 'cloth', (.62, .7, .8))
+    else: round_door(c, f, r*(.99, .97, 1, .97)[v], .84)
+    [round_window(c, f+a, r*(1, 1.0, .99, .99)[v], 1.2, .24) for a in ((1.15, 3.4), (1.2, -1.25), (-1.3, 2.9), (1.1, -2.6))[v]]; rail_round(c, (2.2, 2.05, 2.25, 2.15)[v], skip=(f,), step=.95)
+    e = (c[0], c[1], top_-.16); S_ = ('cone', 'bell', 'dome', 'cone')[v]; R_ = (2.65, 2.75, 2.55, 2.5)[v]; H = (2.5, 2.9, 1.9, 1.3)[v]; bark_roof(e, R_, H, (5, 6, 5, 3)[v], S_, (.45, .3, .62, .4)[v], 14, (r, top_), t1=.93 if v != 3 else .62, top=v != 3); tufts(e, R_, H, S_, (4, 3, 7, 2)[v])
+    if v == 3: k = (c[0], c[1], top_+.95); bark_wall(c, [(.95, 2.3), (.9, 3.2)], 10); bark_roof(k, 1.45, 1.5, 3, 'bell', .5, 10, (.9, z+3.2), poles_=6, hang_=3)
+    g = f; d = away(g); P = lambda a, q, h=0: V(c)+away(a)*q+V((0, 0, h))
+    if v == 0: climb(P(g, 3.0, -z), P(g, 2.3, -.05)); lantern_(P(f+.55, 2.35, 1.5)); bark_basket(*P(f+.95, 1.98).xy, z); bow_(P(f-.75, 1.95), f+PI, 1.3, .1); [vine_(P(a, 2.2, -.1), l) for a, l in ((.6, 1.6), (2.4, 2.3))]; flowers_(P(f-.45, 2.3, 1.62), INDIGO)
+    if v == 1: climb_net(P(f+.25, 2.2, -.05), P(f-.35, 2.2, -.05), P(f+.3, 3.5, -z+.05), P(f-.4, 3.5, -z+.05), 4, 9); [flowers_(P(f+a, 2.3, 1.55), CRIMSON) for a in (.5, .7, -.6)]; coil(*P(f-.8, 1.85).xy, z, .2); vine_(P(1.9, 2.1, -.1), 2.4); lantern_(P(f-.35, 2.4, 1.6))
+    if v == 2: lift_(*P(f+.8, 2.85).xy, .9, z+2.5); stick(P(f+.8, 1.5, 2.1), P(f+.8, 3.0, 2.55), .06); climb(P(f, 2.55, -z), P(f, 2.4, -.05)); stump_(*P(f-.75, 1.98).xy, z, .17, .3); [vine_(P(a, 2.3, -.1), l) for a, l in ((0, 1.2), (1.4, 2.2), (3.2, 1.6))]; lantern_(P(f-.5, 2.2, 1.35))
+    if v == 3: climb(P(f, 2.9, -z), P(f, 2.3, -.05)); leaf_roof(P(f, 1.5, 1.95), f, 1.7, 1.9, .45); [stick(P(f+a, 2.1, 0), P(f+a, 2.6, 1.75), .04) for a in (.42, -.42)]; plates_(*P(f+.9, 1.95).xy, z, 3, .4); vine_(P(2.0, 2.2, -.1), 1.8); lantern_(P(f+.35, 2.3, 1.6))
+    s = (1, -1, 1, -1)[v]; h = top_+(3.7, 4.2, 3.1, 4.0)[v]; A = [(s*3.9, 3.4, -.1), (s*3.5, 3.2, 2.0), (s*3.0, 3.0, 4.2), (s*2.9, 2.7, 6.3), (s*2.3, 2.1, h-.6), (s*.8, 1.5, h+.05), (-s*1.2, 1.35, h+.2), (-s*2.9, 1.2, h+.7)]
+    T = [(a, under(A, x)-V((0, 0, .1))) for a, x, y, h in (((.5, .7, 1.3, 3.5), (2.6, -.9, 1.5, 3.5), (-.6, 1.2, .9, 3.5)), ((.2, 1.4, .3, 3.9), (1.8, .1, .9, 4.0), (3.3, -1.4, 1.5, 4.1)), ((.7, .5, 1.6, 2.9), (2.3, -.7, 1.7, 2.9), (3.6, -1.6, 1.3, 2.9)), ((.3, 1.2, 1.2, 3.8), (2.8, -1.0, 1.4, 3.8), (1.5, .1, 1.3, 3.8)))[v]]; ropes_up(c, (2.1, 2.0, 2.15, 2.05)[v], -.1, T)
+    def tree():
+        limb(A, [1.25, .95, .8, .7, .5, .34, .26, .14], 11); feet_(s*3.9, 3.4, 1.15, .4); spray_(under(A, -s*2.8), (-s, -.3, .5)); spray_(under(A, -s*1.9), (-s*.3, 1, .3)); spray_(under(A, s*2.2), (.3, .8, .9))
+        limb([(s*3.1, 2.9, z-1.9), (s*1.9, 1.3, z-1.0), (0, .1, z-.58), (-s*1.6, -.5, z-.55), (-s*2.9, -.9, z-.25)], [.5, .36, .29, .24, .12], 9); [vine_(under(A, -s*x), l) for x, l in ((1.9, 1.3), (2.6, 2.2))]
+    with_tree(tree)
+def woven_(a, b):                       # a cloth in its frame, with colored bands
+    o = (b-a).cross(V((0, 0, 1))).normalized()*.03; H_ = [.3, .52, .6, .86, .94, 1.0, 1.38]
+    for h0, h1, t in zip(H_, H_[1:], ((.9, .86, .78), INDIGO, (.9, .86, .78), CRIMSON, (.9, .86, .78), (.84, .8, .72))): f = [a.lerp(b, k)+V((0, 0, h)) for k, h in ((.1, h0), (.9, h0), (.9, h1), (.1, h1))]; face('linen', [p+o for p in f], t); face('linen', [p-o for p in f[::-1]], tuple(.8*v for v in t))
+def work_things(c, r, f, v, z):         # people work below the edge of the roof, because it rains almost all the time
+    P = lambda a, q, h=0: V(c)+away(a)*q+V((0, 0, h))
+    if v == 0: plates_(*P(f+.85, r).xy, z, 5, .3); bow_(P(f+.55, r+.15), f+PI, 1.35, .15); bow_(P(f+.68, r+.1), f+PI, 1.3, .2); stump_(*P(f+1.15, r).xy, z, .2, .34); bark_basket(*P(f-.8, r).xy, z, .26, .4, True); [flowers_(P(f-a, r+.5, 1.75), INDIGO) for a in (.55, .7, .9, 1.05)]; lantern_(P(f+.4, r+.6, 1.85))
+    if v == 1: a, b = P(f+.6, r+.2), P(f+1.2, r+.2); [stick(p, p+V((0, 0, 1.5)), .045) for p in (a, b)]; stick(a+V((0, 0, 1.4)), b+V((0, 0, 1.4)), .04); woven_(a, b); coil(*P(f-.7, r).xy, z, .24); coil(*P(f-1.0, r+.1).xy, z, .2); bark_basket(*P(f-1.35, r).xy, z, .28, .4); lantern_(P(f-.42, r+.6, 1.85)); stump_(*P(f+1.45, r+.1).xy, z, .2, .34)
+    if v == 2: [bark_basket(*P(f+a, r+.05).xy, z, .27, .38, a < 1) for a in (.7, .98, 1.3)]; [flowers_(P(f-a, r+.55, 1.75), COPPER) for a in (.5, .65, .82, 1.0, 1.2)]; lantern_(P(f+.42, r+.6, 1.8)); lantern_(P(f-.35, r+.6, 1.8)); plates_(*P(f-1.0, r).xy, z, 3, 1)
+    if v == 3: stump_(*P(f+.7, r).xy, z, .24, .42); bark_basket(*P(f+1.0, r+.05).xy, z, .24, .36, True); bow_(P(f-.6, r+.1), f+PI, 1.35, .15); [flowers_(P(f+a, r+.5, 1.75), INDIGO) for a in (.5, .85, 1.1)]; lantern_(P(f-.4, r+.6, 1.85)); plates_(*P(f-.95, r+.05).xy, z, 4, .2)
+def braces(c, pts, z=-.3, r=.17):       # crooked wood leans on the trunk below the floor
+    for (x, y), (p, q, h) in pts: a, b = V((p, q, h)), V(c)+V((x, y, z)); m = a.lerp(b, .5)+V((0, .25, -.25)); tube((a, a.lerp(m, .6), m, m.lerp(b, .6), b), r, 'oldbark', WEATHER, 6, taper=.7)
+def normal_round(v, c=None, f=None, tree=True):  # one family. The roof goes far over the floor
+    c = c or (0, 0, (4.6, 4.9, 4.4, 4.7)[v]); z = c[2]; r = (2.5, 2.45, 2.55, 2.5)[v]; f = (FRONT+.1, FRONT-.15, FRONT, FRONT+.3)[v] if f is None else f; W = ([(r*.9, 0), (r, .9), (r*.97, 2.05)], [(r, 0), (r*.98, 2.1)], [(r*.97, 0), (r, 1.9)], [(r*.86, 0), (r, 1.0), (r*.9, 2.0)])[v]; top_ = z+W[-1][1]; R_ = (3.55, 3.6, 3.65, 3.5)[v]; P = lambda a, q, h=0: V(c)+away(a)*q+V((0, 0, h))
+    deck(c, R_, (0, .6, 1.57, -.4)[v], .4); logs_below(c, R_*.94, (1.57, .2, .1, .9)[v], 3, .14)
+    if v == 2:                          # the front is open, and people work in the dry room
+        g = 1.0; bark_wall(c, W, 15, arc=(f+g, f+math.tau-g), inside=True); bark_wall(c, [(r*1.0, 0), (r*1.02, .6)], 5, arc=(f-g, f-.28), inside=True); [stick(P(f+a, r, 0), P(f+a, r, 2.0), .1, n=6) for a in (-g, g, -.28, .3)]; face('dark', [P(f+PI/2+i/10*PI, r*.97, 2.0) for i in range(11)][::-1], (1, 1, 1)); stump_(.5, -.4, z, .3, .5); plates_(-.5, .2, z, 5, .5); bark_basket(1.0, .7, z, .3, .45); [round_window(c, f+a, r, 1.2, .26) for a in (1.6, -1.7, 2.9)]
+    else: bark_wall(c, W, 22); [hoop(c, W[1][0]+.05 if len(W) > 2 else r+.05, h, .055, 20) for h in ((.5, 1.35), (.35, 1.0, 1.65), (), (.8,))[v]]; round_door(c, f, r*(.98, .99, 1, .96)[v], .88, .8, 'cloth' if v == 1 else 'boards', (.78, .56, .42)); [round_window(c, f+a, r*(1, .995, 1, 1)[v], 1.3, .28) for a in ((1.0, -1.05, 2.6, -2.4), (.95, 2.0, -1.2), (), (.9, -.95, 2.5))[v]]
+    rail_round(c, R_-.1, skip=(f,), step=1.05); e = (c[0], c[1], top_-(.3, .3, .3, -.1)[v]); S_ = ('cone', 'bell', 'cone', 'dome')[v]; H = (3.4, 3.2, 3.1, 2.7)[v]; E = (4.1, 4.15, 4.2, 4.0)[v]; bark_roof(e, E, H, (6, 4, 6, 6)[v], S_, (.42, .38, .28, .6)[v], 19 if tree else (15, 13, 15, 15)[v], (r, top_), t1=(.94, .66, .94, .94)[v], top=v != 1, hang_=14 if tree else 8); tufts(e, E, H, S_, (6, 3, 3, 9)[v] if tree else 3)
+    if v == 1: bark_wall(c, [(1.25, 3.2), (1.2, 4.15)], 12); [round_window(c, a, 1.24, 3.75, .17) for a in (f, f+1.6, f-1.6)]; bark_roof((c[0], c[1], z+3.95), 1.95, 1.7, 4 if tree else 3, 'bell', .5, 12, (1.2, z+4.1), poles_=7, hang_=4)    # the smoke leaves between the two roofs
+    work_things(c, 3.02, f, v, z)
+    if not tree: return
+    [vine_(P(a, R_, -.12), l) for a, l in ((.4, 1.6), (2.0, 2.6), (3.5, 1.3), (5.9, .9))]; h = z+W[-1][1]+H+1.3
+    if v == 0: climb(P(f, 4.4, -z), P(f, R_, -.05)); lift_(*P(f+1.3, 4.3).xy, 1.1, z+1.9); stick(P(f+1.3, 2.6, 1.6), P(f+1.3, 4.5, 1.95), .07)
+    if v == 1: climb_net(P(f+.2, R_-.05, -.05), P(f-.3, R_-.05, -.05), P(f+.25, 5.0, -z+.05), P(f-.32, 5.0, -z+.05), 5, 10)
+    if v == 2: climb(P(f+.9, 4.2, -z), P(f+.9, R_, -.05)); leaf_roof(P(f, 2.5, 1.95), f, 2.2, 2.0, .5)
+    if v == 3: climb(P(f, 4.3, -z), P(f, R_, -.05)); lift_(*P(f-1.35, 4.2).xy, .4, z+1.9); stick(P(f-1.35, 2.6, 1.6), P(f-1.35, 4.4, 1.95), .07)
+    s = (1, -1, -1, 1)[v]; braces(c, [((x, y), (x*.45+s*.5, 3.9, z-3.0+abs(x)*.2)) for x, y in ((-2.2, -.8), (-.4, -1.7), (1.9, -1.0))]); A = [(s*.4, 4.9, h-1.3), (-s*.2, 4.0, h-.3), (-s*1.2, 3.4, h+.15), (-s*2.9, 2.8, h+.6), (-s*4.2, 2.4, h+1.3)]; B = [(s*.9, 4.8, h-.9), (s*1.5, 3.6, h-.05), (s*2.7, 2.9, h+.5)]; T = [under(A if x*s < .3 else B, x)-V((0, 0, .1)) for x in (-1.5, .1*-s, 1.5)]; ropes_up(c, R_-.1, -.1, list(zip((2.6, 1.4, .5), T)))
+    def piece():
+        limb([(s*1.6, 6.0, -.1), (s*1.0, 5.6, 1.6), (s*.5, 5.3, 3.6), (s*.2, 5.1, 6.0), (s*.6, 4.9, h-1.4), (s*1.2, 4.9, h+.8)], [2.3, 1.8, 1.55, 1.4, 1.2, .9], 14); limb(A, [.75, .5, .36, .26, .12], 9); limb(B, [.5, .32, .14], 8, ends=(0, 1)); [vine_(under(A, -s*x), l) for x, l in ((1.8, 1.4), (2.6, 2.2))]; feet_(s*1.6, 6.0, 2.1, .2, 6); spray_(A[-1], (-s, -.3, .5), 13, .6); spray_(under(A, -s*2.6), (-s*.3, 1, .4), 12, .6); spray_(B[-1], (s, -.2, .5), 13, .6)
+    with_tree(piece)
+def two_rounds(v):                      # a child has a family, so a second round goes next to the first. It hangs on its own ropes
+    z = (4.6, 4.5, 4.9, 4.4)[v]; c = (0, 0, z); a = (-.15, PI+.25, -.55, PI-.35)[v]; dz = (.55, -.75, .9, -.3)[v]; D = (5.3, 5.2, 5.4, 5.2)[v]; f = (FRONT-.35, FRONT+.3, FRONT-.5, FRONT+.2)[v]; q = V((D*math.cos(a), D*math.sin(a), z+dz)); r = 1.75; normal_round((0, 3, 1, 0)[v], c, f, False)
+    deck(q, 2.2, a+1.2); logs_below(q, 2.0, a+.4, 2, .11); g = (FRONT+.3, FRONT-.25, FRONT+.1, FRONT-.4)[v]; W = ([(r*.84, -.05), (r, .9), (r*1.02, 1.8)], [(r, 0), (r*.96, 1.75)], [(r*.9, 0), (r, 1.0), (r*.92, 1.85)], [(r*.95, 0), (r*.98, 1.8)])[v]; bark_wall(q, W, 16); hoop(q, r+.05, .9); round_door(q, g, r*.98, .82, .74, 'boards' if v % 2 else 'cloth', (.55, .66, .62)); [round_window(q, g+b, r*.99, 1.2, .23) for b in (1.2, -1.3)]
+    e = q+V((0, 0, W[-1][1]-.16)); S_ = ('bell', 'cone', 'dome', 'bell')[v]; H = (2.5, 2.2, 1.9, 2.6)[v]; bark_roof(e, 2.45, H, 5 if v != 2 else 4, S_, (.3, .55, .5, .35)[v], 12, (r, q.z+W[-1][1]), poles_=7, hang_=6); rail_round(q, 2.1, skip=(a+PI, g), step=1.1)
+    u = away(a); s = away(a+PI/2); A, B = V(c)+u*3.45-V((0, 0, .06)), q-u*2.1-V((0, 0, .06)); n = max(3, round((B-A).length/.24)); [box('barkslab', A.lerp(B, (i+.5)/n)-V((0, 0, .03)), (.2, .95, .06), Matrix.Rotation(a, 3, 'Z'), tone(.7, 1)) for i in range(n)]; [cord(A+s*k*.46+V((0, 0, h)), B+s*k*.46+V((0, 0, h)), .03, .045) for k in (-1, 1) for h in (0, .7)]
+    lantern_(q+away(g+.5)*2.25+V((0, 0, 1.5))); [vine_(q+away(b)*2.1-V((0, 0, .1)), l) for b, l in ((1.2, 1.5), (a+.5, 2.2))]; [vine_(V(c)+away(b)*3.5-V((0, 0, .1)), l) for b, l in ((2.2, 2.2), (4.2, 1.0))]; P = lambda b, k, h=0: V(c)+away(b)*k+V((0, 0, h)); climb(P(f, 4.35, -z), P(f, 3.5, -.05))
+    k = 1 if math.cos(a) > 0 else -1; h = z+6.7; A = [(0, 4.9, h-1.2), (k*.8, 3.8, h-.15), (k*2.4, 3.0, h+.3), (k*4.6, 2.65, h+.42), (k*6.6, 2.3, h+.9), (k*7.6, 2.1, h+1.5)]; B = [(-k*.1, 4.9, h-.9), (-k*.7, 3.7, h), (-k*1.8, 3.1, h+.2), (-k*3.2, 2.7, h+.9)]; T = [under(B if x < 0 else A, x*k)-V((0, 0, .1)) for x in (-1.4, .6, 1.5)]; ropes_up(c, 3.4, -.1, list(zip((2.6, 1.5, .55) if k > 0 else (.55, 1.5, 2.6), T))); ropes_up(q, 2.05, -.1, [(g_, under(A, q.x+x)-V((0, 0, .1))) for g_, x in ((2.5, -.9), (.6, .9), (1.57, 0))]); braces(c, [((x, y), (x*.45, 3.9, z-2.9)) for x, y in ((-2.1, -.9), (1.9, -1.0))])
+    def piece(): limb([(-k*1.4, 6.0, -.1), (-k*.9, 5.6, 1.6), (-k*.4, 5.3, 3.6), (0, 5.1, 6.0), (k*.1, 4.9, h-1.0), (-k*.4, 4.9, h+1.2)], [2.3, 1.8, 1.55, 1.4, 1.2, .85], 14); limb(A, [.8, .55, .42, .32, .2, .09], 9); limb(B, [.55, .36, .26, .11], 8, ends=(0, 1)); feet_(-k*1.4, 6.0, 2.1, .2, 6); [spray_(p, d_, 12, .6) for p, d_ in ((A[-1], (k, -.3, .5)), (under(A, k*5.2), (k*.3, 1, .4)), (under(A, k*3.2), (k*.4, .9, .5)), (B[-1], (-k, -.2, .5)))]; [vine_(under(A, k*x), l) for x, l in ((3.4, 1.5), (6.4, 2.0))]
+    with_tree(piece)
+def root_house(v):                      # the floor stands on short posts of dead wood, so the rain runs off below it
+    z = (1.1, 1.5, 1.25, .95)[v]; c = V((0, 0, z)); r = (2.5, 2.45, 2.5, 2.55)[v]; f = (FRONT-.2, FRONT+.35, FRONT+.1, FRONT-.4)[v]; R_ = 3.3; P = lambda a, q, h=0: c+away(a)*q+V((0, 0, h)); deck(c, R_, (.3, 1.2, 0, -.6)[v], .4); logs_below(c, 3.1, (.3+1.57, 1.2+1.57, 1.57, 1.0)[v], 3, .14)
+    for i in range(9): a = i/9*math.tau+.2; p = P(a, 2.85); stick((p.x+rnd.uniform(-.1, .1), p.y+rnd.uniform(-.1, .1), -.05), (p.x, p.y, z-.12), rnd.uniform(.11, .17), n=6, taper=.9, parts=2)
+    W = ([(r*.95, 0), (r, 1.0), (r*.94, 2.0)], [(r*.98, 0), (r, 2.1)], [(r*.9, 0), (r, 1.1), (r*1.0, 2.0)], [(r, 0), (r*.96, 1.0), (r*.84, 1.9)])[v]; bark_wall(c, W, 21); [hoop(c, r+.05, h, .055, 20) for h in ((.7, 1.4), (.5, 1.1, 1.7), (1.0,), (.45, 1.0))[v]]; round_door(c, f, r*(.985, .99, .97, .985)[v], .88, .8, 'cloth' if v == 2 else 'boards', (.8, .72, .5)); [round_window(c, f+a, r*(1, .995, 1, .97)[v], 1.25, .28) for a in ((1.0, -1.1, 2.4), (1.1, -.95, -2.3), (.95, 2.2, -1.5), (1.2, -1.2, 2.9))[v]]
+    top_ = z+W[-1][1]; e = (0, 0, top_-(.3, .25, .1, .3)[v]); S_ = ('bell', 'cone', 'dome', 'cone')[v]; H = (3.3, 2.9, 2.6, 3.5)[v]; E = (3.95, 3.9, 3.9, 4.0)[v]; bark_roof(e, E, H, 6, S_, (.5, .32, .66, .42)[v], 18, (r, top_), hang_=14, lean_=((0, 0), (.3, 0), (0, 0), (-.35, .2))[v]); tufts(e, E, H, S_, (6, 4, 9, 5)[v]); rail_round(c, R_-.08, skip=(f,), step=1.1)
+    m = round(z/.24)
+    for i in range(m): p = P(f, R_+.18+.3*(m-1-i), -z+.24*i); t = away(f+PI/2)*rnd.uniform(.5, .62); tube((p-t+V((0, 0, .1)), p+t+V((0, 0, .1))), .14, 'oldbark', WEATHER, 6)     # steps of round wood
+    work_things(c, 2.92, f, (2, 0, 3, 1)[v], z); Q = lambda a, q: P(a, q).xy
+    if v == 0: [bark_basket(*Q(f+a, 4.3), 0, .3, .42, a > 1) for a in (.75, 1.0)]; stump_(*Q(f-.7, 4.5), 0, .3, .4)
+    if v == 1: [stick((*Q(f-.8-.06*i, 4.3+.17*i), .12), (*Q(f-1.35-.03*i, 4.4+.17*i), .12), .11) for i in range(3)]; plates_(*Q(f+.8, 4.3), 0, 6, .3)
+    if v == 2: leaf_roof(P(f, 2.4, 2.0), f, 2.5, 2.1, .6); stump_(*Q(f+.75, 4.4), 0, .28, .42); stump_(*Q(f+.95, 4.6), 0, .22, .36)
+    if v == 3: a, b = P(f+.75, 4.6, -z), P(f+1.2, 4.9, -z); [stick(p, p+V((0, 0, 1.7)), .05) for p in (a, b)]; stick(a+V((0, 0, 1.6)), b+V((0, 0, 1.6)), .045); [flowers_(a.lerp(b, k)+V((0, 0, 1.58)), CRIMSON, .6) for k in (.15, .38, .62, .85)]; bark_basket(*Q(f+.95, 4.3), 0, .3, .42)
+    s = (1, -1, 1, -1)[v]; ropes_up(c, R_-.1, 1.9, [(.9 if s > 0 else 2.24, V((s*2.6, 3.6, 4.6)))]) if v in (1, 3) else None
+    def piece():                        # the root is as high as a house
+        if v == 0: limb([(-7.0, -.6, -.5), (-5.4, 1.6, .35), (-3.9, 3.6, 1.0), (-1.6, 4.9, 2.0), (1.2, 5.6, 3.5), (3.6, 6.0, 5.6), (4.8, 6.2, 8.2)], [.5, .85, 1.1, 1.35, 1.6, 1.8, 1.9], 13); limb([(2.0, 5.4, 3.0), (3.9, 4.2, 1.6), (5.0, 2.4, .6), (5.6, .6, -.2)], [1.0, .8, .6, .3], 10, ends=(0, 1))
+        if v == 1: limb([(6.4, -1.4, -.4), (5.2, 1.0, .3), (4.0, 3.0, 1.3), (2.0, 4.6, 3.0), (-.6, 5.2, 4.8), (-3.2, 5.4, 6.2), (-4.8, 5.6, 8.4)], [.4, .75, 1.0, 1.3, 1.5, 1.7, 1.8], 13); limb([(-2.6, 5.2, 5.8), (-4.2, 4.2, 3.6), (-5.0, 2.6, 1.5), (-5.4, .6, .2), (-5.6, -.8, -.4)], [1.1, .95, .8, .6, .3], 10, ends=(0, 1))
+        if v == 2: limb([(-5.6, 5.6, -.4), (-4.2, 4.9, 1.6), (-2.2, 4.5, 3.4), (.4, 4.4, 4.0), (2.8, 4.5, 3.2), (4.6, 4.7, 1.4), (5.6, 4.9, -.4)], [.8, 1.05, 1.2, 1.25, 1.15, 1.0, .8], 13); limb([(.2, 4.8, 3.6), (.8, 5.8, 5.4), (1.0, 6.6, 8.0)], [1.3, 1.5, 1.7], 12, ends=(0, 1))
+        if v == 3: limb([(-6.6, -2.2, -.3), (-5.4, -.2, .3), (-4.5, 1.8, .9), (-3.2, 3.8, 2.2), (-1.4, 5.0, 4.2), (-.2, 5.6, 6.4), (.2, 5.8, 8.6)], [.35, .6, .85, 1.1, 1.4, 1.7, 1.85], 13); limb([(.2, 5.2, 4.4), (1.9, 4.6, 2.4), (3.6, 3.7, .9), (5.0, 2.6, -.2)], [1.1, .9, .7, .35], 10, ends=(0, 1))
+    with_tree(piece)
+def hanging_fruit(v):                   # it hangs like a fruit below a branch. In a wind, it swings
+    z = (2.6, 3.0, 2.4, 2.8)[v]; c = V((0, 0, z)); f = (FRONT, FRONT+.3, FRONT-.3, FRONT+.15)[v]; B = ([(.25, 0), (1.05, .35), (1.62, 1.05), (1.75, 1.8), (1.5, 2.6), (.95, 3.3), (.35, 3.85)], [(.5, 0), (1.35, .3), (1.72, 1.0), (1.72, 1.9), (1.6, 2.5)], [(.12, -.35), (.8, .25), (1.45, .95), (1.75, 1.8), (1.68, 2.5), (1.15, 3.2), (.4, 3.7)], [(.3, 0), (1.2, .4), (1.7, 1.2), (1.62, 2.1), (1.1, 2.95), (.45, 3.6), (.22, 4.0)])[v]; n = 18; tw = (.05, 0, .16, -.1)[v]; E = [[c+away((i+.5)/n*math.tau+tw*k)*(r+e)+V((0, 0, h)) for k, (r, h) in enumerate(B)] for i in range(n) for e in (0,)]; off = [rnd.uniform(-.03, .05) for _ in range(n)]
+    for i in range(n):                  # long pieces of bark from the top to the bottom. Each one goes a little over the next
+        t = tone(.7, 1, .025); u0 = rnd.uniform(0, 12); m = 'oldbark' if i % 3 else 'barkslab'; Q = lambda g, k: c+away((i+g)/n*math.tau+tw*k)*(B[k][0]+off[i])+V((0, 0, B[k][1]))
+        for k in range(len(B)-1): a, b, p, q = Q(.38, k), Q(1.62, k), Q(1.62, k+1), Q(.38, k+1); w = tuple(x*rnd.uniform(.94, 1.02) for x in t); [face(m, g, w, c, q-a, u0) for g in ((a, b, p), (a, p, q))]
+    face('oldbark', [E[i][0] for i in range(n)][::-1], (.5, .47, .43)); R_ = lambda h: float(np.interp(h, [q for _, q in B], [p for p, _ in B])); [hoop(c, R_(h)+.07, h, .07, 18) for h in ((.55, 2.45, 3.0), (.4, 2.3), (.5, 1.2, 2.75), (.5, 2.3, 3.2))[v]]
+    h = (1.35, 1.2, 1.55, 1.45)[v]; y = h-.78; round_door(c, f, R_(h)-.03, h, .72, 'cloth' if v in (1, 2) else 'boards', ((1, 1, 1), (.72, .46, .4), (.6, .7, .8), (1, 1, 1))[v]); [round_window(c, f+a, R_(h+.35)-.03, h+.35, .25) for a in ((1.2, -1.3, 2.8), (1.15, -1.2), (1.3, -1.1, 3.0), (1.1, 2.5, -1.4))[v]]; P = lambda a, q, e=0: c+away(a)*q+V((0, 0, e))
+    M = Matrix.Rotation(f, 3, 'Z'); [box('barkslab', P(f, R_(y)+.1+.26*i, y-.12), (.23, 1.5-.16*i, .08), M, tone(.72, 1)) for i in range(4)]; [cord(P(f, R_(y)+.95, y-.1)+away(f+PI/2)*s*.45, P(f+s*.35, R_(2.3)+.05, 2.35), .0, .045) for s in (-1, 1)]; [stick(P(f+s*.3, R_(.3)+.05, .35), P(f, R_(y)+.9, y-.16)+away(f+PI/2)*s*.4, .05, bend=.03) for s in (-1, 1)]     # a small floor before the door
+    if v == 1: bark_roof(P(0, 0, 2.35), 2.35, 1.9, 5, 'dome', .55, 13, (1.55, c.z+2.45), poles_=8, hang_=8, top=False, t1=.9); tufts(P(0, 0, 2.35), 2.35, 1.9, 'dome', 5); H = 4.15
+    else: H = B[-1][1]; r = (1.35, 0, 1.5, 1.2)[v]; bark_roof(P(0, 0, H-.95), r, 1.25, 3, 'bell', (.5, 0, .35, .6)[v], 10, None, hang_=5, top=False)
+    tip = P(0, 0, H+.35); loft('barkslab', [ring(0, 0, .3, tip.z-.35, 8), ring(0, 0, .16, tip.z, 8), ring(0, 0, .22, tip.z+.25, 8)], [.02, 0, .03], t=(.7, .95)); hoop((0, 0, 0), .2, tip.z, .09, 8); D = (2.0, 1.6, 2.2, 1.8)[v]; X = V((0, 0, tip.z+D)); [cord(tip+away(g)*.1-V((0, 0, .1)), X+away(g)*.16, w=.07) for g in (0, 2.1, 4.2)]; [hoop((0, .0, 0), .3, X.z+.1*i-.1, .06, 8) for i in range(2)]
+    climb(P(f, R_(y)+1.5, -z), P(f, R_(y)+1.0, y-.1)); lantern_(P(f+.55, R_(2.2)+.25, 2.1), .25); stick(P(f+.55, R_(2.2)-.1, 2.1), P(f+.55, R_(2.2)+.35, 2.15), .04); [vine_(P(a, R_(.6), .4), l) for a, l in ((.3, 1.1), (1.9, 1.7), (3.3, .9))]
+    if v == 0: [flowers_(P(f-.6-.2*i, R_(2.45)+.16, 2.4), INDIGO) for i in range(3)]
+    if v == 1: bow_(P(f-.5, 1.75, .5), f+PI, 1.3, .1); lift_(*P(f+1.5, 2.35).xy, .5, z+2.6)
+    if v == 2: [flowers_(P(f+.9+.2*i, R_(2.7)+.16, 2.7), COPPER) for i in range(3)]
+    if v == 3: coil(*P(f, R_(y)+.75, 0).xy, z+y-.04, .17)
+    def piece(): s = (1, -1, 1, -1)[v]; z_ = X.z+.28; A = limb([(s*4.6, 1.6, z_-1.3), (s*3.0, .9, z_-.35), (s*1.2, .2, z_+.02), (0, 0, z_), (-s*1.6, -.2, z_+.25), (-s*3.2, -.7, z_+.8)], [.55, .42, .33, .29, .22, .09], 10, color=((.5, .44, .36), (.66, .58, .48))); limb([(-s*1.0, -.1, z_+.15), (-s*1.8, .6, z_+.7), (-s*2.3, 1.1, z_+1.5)], [.16, .11, .05], 7, color=((.5, .44, .36), (.66, .58, .48))); [leaf_roof((-s*a, b, z_+e), g, 1.7, .95, .5) for a, b, e, g in ((3.1, -.7, .8, PI/2+s*1.2), (2.2, 1.0, 1.4, 1.2), (2.9, -.6, .7, -1.2), (2.2, 1.1, 1.5, PI/2+s*1.9))]; [vine_(under(A, -s*a), l) for a, l in ((1.4, 1.5), (2.3, 1.0))]
+    with_tree(piece)
 def drop_hidden(K, n=400):              # takes out the faces that no one can see: from them, no line reaches the open air
     from mathutils.bvhtree import BVHTree
     P, F = [], []; out = {}
@@ -2373,8 +2589,9 @@ LANDS = {'tranelle-dry': (['raw', 'tan', 'brick', 'clay', 'block', 'thatch', 'le
     'thin-soil': (['piled', 'flag', 'boulder', 'crag', 'plank', 'bark', 'end', 'rope', 'linen', 'hide', 'soil', 'leaf', 'clay', 'salted', 'sack', 'door', *BASIC], [('one-room', thin_room, ()), ('normal', thin_normal, ()), ('guests', thin_guests, ()), ('rock', thin_rock, ()), ('store', thin_store, ())]),
     'steppe': (['pelt', 'thorn', 'mound', 'shag', 'reeds', 'boulder', 'rope', 'bark', 'lit', 'sack', *BASIC], [('small', small_tent, ()), ('normal', family_tent, ()), ('joined', joined_tents, ()), ('mound', mound_tent, ()), ('seeds', seed_tent, ())]),
     'strongholds': (['grey', 'slates', 'cutgrey', 'oldwood', 'painted', 'ore', 'coal', 'steel', 'crag', 'pool', 'hide', 'lit', 'end', 'rope', 'door', *BASIC], [('narrow', dressed(gap_house, (.86, OCHRE), (.78, BLUE), (1, RED), (.78, GREEN)), ()), ('normal', dressed(work_house, (.86, BLUE), (1, GREEN), (.78, OCHRE), (1, RED)), ()),
-        ('smithy', dressed(smithy, (.86, RED), (.78, GREEN), (.78, BLUE), (1, OCHRE)), ()), ('end', dressed(end_house, (.78, RED), (1, BLUE), (.86, GREEN), (1, OCHRE)), ()), ('trader', dressed(ore_house, (.86, GREEN), (1, RED), (.78, OCHRE), (.86, BLUE)), ())])}
-LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds')             # the lands that lose their hidden faces
+        ('smithy', dressed(smithy, (.86, RED), (.78, GREEN), (.78, BLUE), (1, OCHRE)), ()), ('end', dressed(end_house, (.78, RED), (1, BLUE), (.86, GREEN), (1, OCHRE)), ()), ('trader', dressed(ore_house, (.86, GREEN), (1, RED), (.78, OCHRE), (.86, BLUE)), ())]),
+    'olmiri': (['oldbark', 'barkslab', 'cushion', 'treebark', 'bigleaf', 'albileaf', 'bloom', 'linen', 'rope', 'lit', 'end', *BASIC], [('small', small_round, ()), ('normal', normal_round, ()), ('two-rounds', two_rounds, ()), ('on-root', root_house, ()), ('hanging', hanging_fruit, ())])}
+LIGHT = ('neresol-cities', 'medrenne', 'mirova-towns', 'mirova-companies', 'thin-soil', 'steppe', 'strongholds', 'olmiri')             # the lands that lose their hidden faces
 if __name__ == '__main__':
     import build as BUILD
     for land in sys.argv[2:] or LANDS:

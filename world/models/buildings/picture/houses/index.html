@@ -29,13 +29,14 @@ const lands = {
   'mirova-companies': ['Mirova, companies', { round: 'Round hut', normal: 'Normal hut', 'three-joined': 'Three huts joined', shade: 'Shade roof', raft: 'Hut on its raft' }],
   'thin-soil': ['Small towns on thin soil', { 'one-room': 'One room', normal: 'Normal house', guests: 'House with a room for guests', rock: 'House against the rock', store: 'House with a full store' }],
   steppe: ['Families of the steppe', { small: 'Small tent', normal: 'Normal tent', joined: 'Two tents joined', mound: 'Tent at an empty mound', seeds: 'Tent with a seed roof' }],
-  strongholds: ['Towns at the strongholds', { narrow: 'Narrow house', normal: 'Normal house', smithy: 'Smithy', end: 'End house', trader: 'House of an ore trader' }] };
+  strongholds: ['Towns at the strongholds', { narrow: 'Narrow house', normal: 'Normal house', smithy: 'Smithy', end: 'End house', trader: 'House of an ore trader' }],
+  olmiri: ['Olmiri', { small: 'Small house', normal: 'Normal house', 'two-rounds': 'Two round houses', 'on-root': 'House on a root', hanging: 'Hanging house' }] };
 const loader = new GLTFLoader(), files = {}, made = {}; let shown, land;
 window.show = async (place, name = Object.keys(lands[place][1])[0], turn = .45, up = .35) => {
   const key = `${place}/${name}`, all = (await (files[place] ??= loader.loadAsync(`${place}.glb`))).scene;
   if (!made[key]) { // the four models side by side
     const row = made[key] = new T.Group(); let x = 0;
-    for (const k of 'abcd') { const h = all.getObjectByName(`${name}-${k}`), b = new T.Box3().setFromObject(h); h.position.x = x - b.min.x; x += b.max.x - b.min.x + 4; row.add(h); }
+    for (const k of 'abcd') { const h = all.getObjectByName(`${name}-${k}`), tree = all.getObjectByName(`${name}-${k}-tree`); if (tree) h.attach(tree); const b = new T.Box3().setFromObject(h); h.position.x = x - b.min.x; x += b.max.x - b.min.x + 4; row.add(h); }
   }
   if (land !== place) { land = place; list.replaceChildren(...Object.entries(lands[place][1]).map(([n, label]) => button(n, label, () => show(place, n)))); size(); }
   if (shown) scene.remove(shown); scene.add(shown = made[key]);
