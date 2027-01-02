@@ -165,9 +165,21 @@ def lying(mat, z):
     for x, y, dz in ((-.52, -.23, 0), (-.5, .25, 0), (.2, -.24, 0), (.22, .22, 0), (.72, 0, 0), (-.2, .02, .24), (.42, .0, .24)):
         pillow(mat, (x, y, z+.16+dz), .36, .24, .16, rnd.uniform(-.25, .25))
 
-def mats(z, mat='mat', w=1.8, d=1.0):
-    kit.box(mat, (0, 0, z), (w, d, .05), t=tone(.85, 1))
-    for x in (-w*.3, w*.3): tube('cord', [(x, -d/2-.02, z-.02), (x, -d*.4, z+.07), (x, d*.4, z+.07), (x, d/2+.02, z-.02)], .022, 4)
+def cover(mat, z, top):
+    'a cloth over a load: it lies on the load, hangs over the sides and is tied with two cords'
+    X = (-1.07, -1.02, -.7, -.34, .02, .38, .7, .84)
+    rows = []
+    for i, x in enumerate(X):
+        end = i in (0, len(X)-1); h = top*(.55 if end else 1) + rnd.uniform(-.045, .045)
+        over = max(h*.8, .39)
+        rows.append([V((x+rnd.uniform(-.02, .02), y+rnd.uniform(-.012, .012), z+q)) for y, q in (
+            (-.615, .17+rnd.uniform(-.06, .06)), (-.59, .39), (-.4, over if end else h*.96), (-.13, h+rnd.uniform(-.02, .06)), (.16, h+rnd.uniform(-.02, .06)), (.4, over if end else h*.96), (.59, .39), (.615, .17+rnd.uniform(-.06, .06)))])
+    for A, B in zip(rows, rows[1:]):
+        for j in range(7):
+            for f in ((A[j], B[j], B[j+1]), (A[j], B[j+1], A[j+1])):
+                kit.face(mat, f, tone(.8, 1.)); kit.face(mat, [q - V((0, 0, .012)) for q in f[::-1]], tone(.5, .65))
+    for i in (2, 5):
+        tube('cord', [q + V((0, 0, .022)) + V((0, .018 if q.y > 0 else -.018, 0)) for q in rows[i]] , .022, 5)
 
 def basket(x, y, z, h, what, r=.24):
     rows = [ring((x, y, z+q*h), (1, 0, 0), (0, 1, 0), r*w, r*w, 9) for q, w in ((0, .74), (.5, .96), (1, 1.04))]
@@ -213,24 +225,54 @@ def chest(x, z, w, h=.4, d=.6, y=0, mat='wood'):
 
 GLOWS = (('green', '#5fbf8a'), ('amber', '#d89a3c'), ('blue', '#5a9fd0'))
 def stones(name, spots):
-    'stones that glow, each color in its own part'
+    'rough stones that lie in straw. Each color has its own place and its own part. spots: x, y, height, half width, half depth'
     for i, (color, hexa) in enumerate(GLOWS):
         kit.part(f'{name} {color} stones'); kit.GLOW[f'{name} {color} stones'] = hexa
         t = tuple(kit.hexc(hexa))
-        for x, y, z, w in spots:
-            cx = x + (-.28, .0, .28)[i]*w; r = .1*w; top = V((cx, y+rnd.uniform(-.06, .06), z+(.32, .4, .28)[i]*w))
-            base = ring((cx, y, z), (1, 0, 0), (0, 1, 0), r, r, 5); waist = ring((cx, y, z+(top.z-z)*.62), (1, 0, 0), (0, 1, 0), r*1.15, r*1.15, 5, .2)
-            for k in range(5):
-                j = (k+1) % 5
-                for f in ((base[k], base[j], waist[j], waist[k]), (waist[k], waist[j], top)):
-                    q = rnd.uniform(.75, 1.); kit.face('gem', f, tuple(c*q for c in t))
+        for x, y, z, w, d in spots:
+            cx = x + (i-1)*w*.66
+            for k in range(13):
+                up = k >= 9; r = rnd.uniform(.05, .072)
+                c = V((cx + rnd.uniform(-1, 1)*w*(.12 if up else .22), y + rnd.uniform(-1, 1)*d*(.35 if up else .78), z + r*.6 + (.075 if up else 0)))
+                a = V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-.2, .9))).normalized(); b = a.orthogonal().normalized(); e = a.cross(b)
+                mid = [c + b*math.cos(q/5*math.tau)*r*rnd.uniform(.7, 1.1) + e*math.sin(q/5*math.tau)*r*rnd.uniform(.7, 1.1) for q in range(5)]
+                p0, p1 = c - a*r*rnd.uniform(.8, 1.2), c + a*r*rnd.uniform(1.1, 1.7)
+                for q in range(5):
+                    n = (q+1) % 5
+                    for f in ((mid[n], mid[q], p0), (mid[q], mid[n], p1)):
+                        v = rnd.uniform(.42, 1.); kit.face('gem', f, tuple(m*v for m in t))
     kit.part(name)
+
+def open_chest(x, z, w, d=.66, h=.24):
+    'an open chest with straw inside, three places in it and its lid tipped back'
+    kit.box('wood', (x, 0, z), (w, d, .05), t=tone())
+    for y in (-d/2+.025, d/2-.025): kit.box('wood', (x, y, z), (w, .05, h), t=tone(.84, 1))
+    for dx in (-w/2+.025, w/2-.025): kit.box('wood', (x+dx, 0, z), (.05, d-.1, h), t=tone(.84, 1))
+    for dx in (-w/6, w/6): kit.box('dwood', (x+dx, 0, z), (.03, d-.1, h-.01), t=tone())
+    for dx in (-w/2+.06, w/2-.06): kit.box('iron', (x+dx, 0, z-.005), (.045, d+.025, h*.55), t=tone())
+    kit.box('dwood', (x, 0, z+.05), (w-.1, d-.1, .09), t=tone(.6, .75))
+    for i in range(int(70*w)):         # straw
+        a = V((x+rnd.uniform(-w/2+.09, w/2-.09), rnd.uniform(-d/2+.09, d/2-.09), z+.15+rnd.uniform(0, .02))); ang = rnd.uniform(0, math.tau)
+        b = a + V((math.cos(ang)*.09, math.sin(ang)*.09, rnd.uniform(-.01, .02)))
+        tube('cord', [a, b], .008, 3, caps=False)
+    # the lid, tipped back
+    kit.face('wood', [V((x-w/2, d/2, z+h)), V((x+w/2, d/2, z+h)), V((x+w/2, d/2+.16, z+h+.42)), V((x-w/2, d/2+.16, z+h+.42))], tone(.8, 1), along=(1, 0, 0))
+    kit.face('dwood', [V((x-w/2, d/2+.03, z+h)), V((x-w/2, d/2+.19, z+h+.42)), V((x+w/2, d/2+.19, z+h+.42)), V((x+w/2, d/2+.03, z+h))], tone(.8, 1), along=(1, 0, 0))
+
+def load_stones(v, name, z=.93):
+    if v == 0: chests = [(0, 1.15)]
+    elif v == 1: chests = [(-.5, .82), (.45, .82)]
+    else: chests = [(0, 1.5)]
+    for x, w in chests: open_chest(x, z, w)
+    if v == 2:
+        for y in (-.4, .4): kit.box('leather', (0, y, z), (1.7, .07, .2), t=tone())
+    stones(name, [(x, 0, z+.13, w/2-.06, .25) for x, w in chests])
 
 def load_grain(v, name, z=.93):
     if v == 0: lying('sack', z)
     elif v == 1: standing('sack', z)
     elif v == 2:
-        standing('sack', z, .4); mats(z+.46)
+        standing('sack', z, .42); cover('sack', z, .52)
     else:
         baskets('grain', z, .42)
 
@@ -267,15 +309,6 @@ def load_wood(v, name, z=.93):
         top = {0: .76, 1: .84, 2: .52}[v]
         for x in ties: tube('cord', [(x, -.52, z), (x, -.46, z+top*.55), (x, -.15, z+top), (x, .15, z+top), (x, .46, z+top*.55), (x, .52, z)], .024, 5)
 
-def load_stones(v, name, z=.93):
-    if v == 0: chests = [(0, 1.0)]
-    elif v == 1: chests = [(-.45, .65), (.45, .65)]
-    else: chests = [(0, 1.15)]
-    for x, w in chests: chest(x, z, w, .38)
-    if v == 2:
-        for y in (-.36, .36): kit.box('leather', (0, y, z), (1.35, .1, .44), t=tone())
-    stones(name, [(x, 0, z+.38, w) for x, w in chests])
-
 def load_salt(v, name, z=.93):
     if v == 0:
         for x, h in ((-.55, 0), (0, 0), (.55, 0), (-.28, .225), (.28, .225)):
@@ -285,9 +318,10 @@ def load_salt(v, name, z=.93):
         for i in range(3):
             for x in (-.55, 0, .55): block(x, 0, z+i*.19, .5, .7-i*.12, .18, rnd.uniform(-.05, .05))
     else:
-        for x in (-.5, 0, .5):
-            for y in (-.22, .22): block(x, y, z, .46, .39, .22, rnd.uniform(-.04, .04))
-        mats(z+.25, 'mat', 1.7, .95)
+        for x in (-.55, -.02, .51):
+            for y in (-.22, .22):
+                for h in (0, .22): block(x, y, z+h, .48, .39, .21, rnd.uniform(-.04, .04))
+        cover('linen', z, .47)
 
 def load_linen(v, name, z=.93):
     if v == 0:
@@ -326,7 +360,7 @@ def load_fish(v, name, z=.93):
         for i in range(5):
             for x in (-.6, -.05, .5):
                 for y in (-.22, .22): fish((x, y, z+.03+i*.065), rnd.uniform(-.2, .2)+PI*(i % 2), .33)
-        mats(z+.4)
+        cover('linen', z, .45)
 
 def load_charcoal(v, name, z=.93):
     if v == 0:
@@ -521,8 +555,8 @@ def tent():
             for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])): kit.face('red', f, t); kit.face('red', [v - V((.008, 0, 0)) for v in f[::-1]], t)
 
 WOOD = ('wood', 'dwood', 'iron', 'cord', 'red', 'weave')
-USES = {'grain': ('sack', 'mat', 'weave', 'grain'), 'ore': ('weave', 'ore'), 'wood': ('bark', 'end'), 'stones': ('leather', 'gem'), 'salt': ('salt', 'linen', 'mat'),
-        'linen': ('linen', 'clay', 'leather'), 'fish': ('fish', 'weave', 'mat'), 'charcoal': ('sack', 'coal', 'weave'), 'spices': ('clay', 'leather')}
+USES = {'grain': ('sack', 'weave', 'grain'), 'ore': ('weave', 'ore'), 'wood': ('bark', 'end'), 'stones': ('leather', 'gem'), 'salt': ('salt', 'linen', 'mat'),
+        'linen': ('linen', 'clay', 'leather'), 'fish': ('fish', 'weave', 'linen'), 'charcoal': ('sack', 'coal', 'weave'), 'spices': ('clay', 'leather')}
 MODELS = {
     **{f'carts-{g}': (lambda g=g: carts(g), WOOD + USES[g]) for g in LOADS},
     'carts-house-goods': (house_goods, WOOD[:-1] + ('sack', 'linen', 'clay', 'leather')),
