@@ -320,7 +320,7 @@ impl Folk {
                 self.set_seat_word(seat, seat_field::WAS_LORD, NULL);
                 let numbers = [f64::from(self.seats[seat].land), f64::from(was), self.number(holder), self.year - self.seats[seat].free];
                 Event::new(Kind::ALordAgain, numbers).tell();
-            } else if self.lord(seat)
+            } else if self.seats[seat].how == FIRST_CHILD && self.lord(seat)
                 && !truthy(self.seats[seat].regent)
                 && !self.children_of(self.all[holder].id).into_iter().any(|i| self.all[i].alive())
                 && luck.happens(rules.gives_away * more(self.all[holder].stats[LOYALTY], rules.loyal, 8.0) * more(self.age(holder), rules.no_child_comes, 12.0))
@@ -397,7 +397,7 @@ impl Folk {
         let (id, title, holder, since) = (js::join(4, name), js::join(5, name), self.all[leader].id, self.year);
         self.seats.push(Seat {
             id, title, land: name, place: near, how: FIRST_CHILD, holder, since, weak: 0.0, regent: UNDEFINED, behind: UNDEFINED, with: UNDEFINED, was_lord: UNDEFINED,
-            free: f64::NAN, votes: f64::NAN, out_of_reach: f64::NAN, flags: RULES_TOWN,
+            free: f64::NAN, votes: f64::NAN, out_of_reach: f64::NAN, houses: f64::NAN, flags: RULES_TOWN,
         });
         js::new_seat(id, title, name, near, holder, since);
         for &one in &group {

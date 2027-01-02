@@ -78,7 +78,9 @@ function ransom(food, { winner, loser }, luck, tell) {
   const about = { land: loser, other: winner, title: seat.title, who: one.id };
   // The first heir is often a child, but a brother or a sister of the ruler can want the seat too.
   const wants = (heir) => heir.ambition - heir.loyalty;
-  const [heir] = seat.how.startsWith('first') ? heirs(folk, seat).filter((other) => isAdult(folk, other)).sort((a, b) => wants(b) - wants(a)) : [];
+  // Where the oldest follows, only the next oldest can want it.
+  const grown = seat.how.startsWith('first') || seat.how === 'the oldest' ? heirs(folk, seat).filter((other) => isAdult(folk, other)) : [];
+  const [heir] = seat.how === 'the oldest' ? grown : grown.sort((a, b) => wants(b) - wants(a));
   if (heir && luck.happens(Math.min(0.9, LIKES_THE_SEAT * Math.max(0, 1 + wants(heir))))) {
     flees(folk, one, seat);
     // Years later, this enemy helps the prisoner to come back.

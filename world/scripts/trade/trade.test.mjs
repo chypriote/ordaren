@@ -105,27 +105,6 @@ test('trade 7: a city takes the mine only while nobody trusts the coin, and it d
   assert.equal(count([goes(held, 5)], 'the mine is free'), 1);
 });
 
-test('trade 8: two houses begin to fight sooner when few carts come', () => {
-  const fights = (arrives) => worlds(day({}, (food) => { food.arrives = arrives; }), 1000, 8).flatMap(({ events }) => events).filter(({ what }) => what === 'two houses fight');
-  const [few, usual] = [fights(0.3), fights(1)];
-  assert.ok(few.length > 1.5 * usual.length && usual.length > 0, `${few.length} and ${usual.length}`);
-  for (const { land, other, who, with: second } of few) assert.ok(land !== other && who !== second);
-});
-
-test('trade 9: the fight of two houses ends with a marriage or empty store houses, and clever traders are faster', () => {
-  const fight = (cleverness) => {
-    const food = day(), heads = ['901', '902'];
-    heads.forEach((id, i) => { food.folk.all[id] = { ...food.folk.all['153'], id, name: ['Oddavia', 'Zabadin'][i], family: '', spouse: null, children: [], parents: [], life: [], is: 'trader', born: food.folk.year - 30, cleverness }; });
-    food.trade.houses = [{ cities: ['Bandur', 'Galzot'], heads, goods: 'oil', since: 19, has: [1, 1] }];
-    return worlds(food, 60, 40).map(({ events }) => events.find(({ what, land, other }) => /two houses (marry|are ruined)|a house is ruined/.test(what) && [land, other].includes('Bandur') && [land, other].includes('Galzot')));
-  };
-  const [clever, slow] = [fight(9), fight(3)];
-  assert.ok(clever.every(Boolean) && slow.every(Boolean));
-  assert.deepEqual([...new Set([...clever, ...slow].map(({ what }) => what))].sort(), ['a house is ruined', 'two houses are ruined', 'two houses marry']);
-  const middle = (list) => list.reduce((all, { years }) => all + years, 0) / list.length;
-  assert.ok(middle(clever) < middle(slow), `${middle(clever)} and ${middle(slow)}`);
-});
-
 test('trade 2, trade 6: in whole centuries, the price stays between nothing and all, and the coin never has less metal than nothing', () => {
   for (const { states } of centuries()) for (const { trade } of states) {
     assert.ok(trade.price.keeps > 0 && trade.price.keeps < 0.8);

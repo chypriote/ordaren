@@ -97,6 +97,8 @@ Money is metal, and it counts by weight. Nobody asks who made a coin. The farthe
 > "I weigh it. If you want to tell me about it, that costs nothing."
 > — a money changer from Benarve
 
+Guilds sell the goods of the towns. Each marks its carts with a round stamp: the middle shows the good, and the colors and the border show the family.
+
 A town without coins gets no grain. It borrows from a neighbor who has enough, and a debt that nobody pays can end in war.
 
 ## The three peoples side by side
