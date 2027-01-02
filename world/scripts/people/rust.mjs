@@ -12,6 +12,7 @@ const words = [
   'Olmiri', 'Ondavan', 'None', 'cabal', 'apprentice', 'priest', 'bearer', 'wizard', 'slave', 'brigand', 'watch', 'court', 'birth', 'letters', 'paid', 'murder', 'love', 'deal', 'peace',
   'Mirova', 'Piassut', 'Timpoz', 'Coflens', 'Narmay', 'old age', 'a sickness', 'a duel', 'a rising', 'an execution', 'a battle', 'the birth of a child', 'revenge', 'Old age', 'Forgets things',
   'Killed for the seat', 'Wants the seat back', 'Saw how the people drove out the ruler before', 'The family took away the one they loved', 'the cook', 'the clerk', 'the healer', 'the keeper of the keys',
+  'the oldest', 'the heads choose', 'the leader of a rising', 'council', 'named by a lord',
 ];
 const known = new Map(words.map((text, i) => [text, i]));
 const UNDEFINED = -1, NULL = -2, NO_FIELD = -3;
@@ -77,6 +78,7 @@ function writeFolk(people, listed, folk, args) {
     put(word(seat.id)); put(word(seat.title)); put(word(seat.land)); put(word(seat.place)); put(word(seat.how)); put(word(seat.holder));
     put(count(seat.since)); put(count(seat.weak)); put(word(seat.regent)); put(word(seat.behind)); put(word(seat.with)); put(word(seat.wasLord)); put(count(seat.free));
     put(count(votes?.[seat.land] ?? seat.votes)); put(count(outOfReach?.[seat.land]));
+    put(count(tuned.seats?.houses(seat.land)));
     put((seat.rules ? 1 : 0) | (seat.noble ? 2 : 0) | (seat.office ? 4 : 0) | (seat.grove ? 8 : 0));
   }
   room();
@@ -150,10 +152,12 @@ const KINDS = [
   (a) => ({ what: 'a marriage', land: text(a[0]), other: text(a[1]), who: text(a[2]), with: text(a[3]), promised: text(a[4]), hate: a[5], peace: a[6] }),
   // 40. No news.
   () => null,
+  (a) => ({ what: 'a head fights', land: text(a[0]), title: text(a[1]), who: text(a[2]), loser: text(a[3]), end: fight(a[4]), byDuel: Boolean(a[5]) }),
+  (a) => ({ what: 'the government changes', land: text(a[0]), title: text(a[1]), before: text(a[2]), how: text(a[3]) }),
 ];
 
 // The words that Rust puts together.
-const JOINED = [(w) => `Lost ${w}`, (w) => `Won the fight for the seat: ${w}`, (w) => `of ${w}`, (w) => `speaker of ${w}`, (w) => `${w} new`, (w) => `lord of ${w}`];
+const JOINED = [(w) => `Lost ${w}`, (w) => `Won the fight for the seat: ${w}`, (w) => `of ${w}`, (w) => `speaker of ${w}`, (w) => `${w} new`, (w) => `lord of ${w}`, (w) => `house of ${w}`, (w) => `Head of a house of ${w}`];
 const roads = new Map();
 // The call that runs now.
 let now;
@@ -211,6 +215,7 @@ const imports = (wasm) => {
     set_seat: (i, field, value) => { now.folk.seats[i][SEAT_FIELDS[field]] = value; },
     set_seat_word: (i, field, value) => { now.folk.seats[i][SEAT_FIELDS[field]] = text(value); },
     unset_seat: (i, field) => { delete now.folk.seats[i][SEAT_FIELDS[field]]; },
+    new_house: (id, title, land, place, holder, since) => { now.folk.seats.push({ id: text(id), title: text(title), land: text(land), place: text(place), how: 'first child', noble: true, holder: text(holder), since, weak: 0 }); },
     new_seat: (id, title, land, place, holder, since) => { now.folk.seats.push({ id: text(id), title: text(title), land: text(land), place: text(place), how: 'first child', rules: true, holder: text(holder), since, weak: 0 }); },
 
     claim: (who, seat, since) => { now.folk.claims.push({ who: text(who), seat: text(seat), since }); },
@@ -263,7 +268,7 @@ function write(wasm, values) {
 const engines = [];
 let depth = 0;
 
-export const OP = { year: 0, newPerson: 1, household: 2, fillSeats: 3, follow: 4, election: 5, overthrow: 6, comesBack: 7, endOfRegent: 8, court: 9, heart: 10, comesOut: 11, realmsBreak: 12, withoutALord: 13, anotherFather: 14, nothing: 15 };
+export const OP = { year: 0, newPerson: 1, household: 2, fillSeats: 3, follow: 4, election: 5, overthrow: 6, comesBack: 7, endOfRegent: 8, court: 9, heart: 10, comesOut: 11, realmsBreak: 12, withoutALord: 13, anotherFather: 14, nothing: 15, houses: 16 };
 
 // Lets Rust do one thing with folk. "others" are people who are not in folk.all. "args" writes what the thing needs.
 export function play(op, folk, { luck, tell = () => {}, mood, quarrel, more, others = [], args = () => {} }) {

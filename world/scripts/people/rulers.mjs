@@ -6,7 +6,7 @@ import { chance } from '../shared/chance.mjs';
 import { danger } from './generations.mjs';
 import { household, newPerson, STATS } from './people.mjs';
 import { PLACE } from '../shared/roads.mjs';
-import { seatOfTown } from './seats.mjs';
+import { houses, seatOfTown } from './seats.mjs';
 
 const FIRST_YEAR = 1041;
 // The wiki says who decides there, and it is not one person: all houses, some families, the oldest, or nobody.
@@ -96,4 +96,6 @@ export function cityRulers(folk, lands) {
       household(folk, holder, luck);
     });
   }
+  // Where a town votes or its heads choose, it has houses by its size.
+  for (const seat of folk.seats.filter(({ how }) => how === 'election' || how === 'the heads choose')) houses(folk, seat, firstDay.at('houses', seat.land));
 }

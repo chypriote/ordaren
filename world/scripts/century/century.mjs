@@ -56,6 +56,7 @@ const isGreat = ({ title }) => /^(duke|count|lord|Rules|Keeps the|Leader of|Head
 // What the chronicle tells about the people with a name. The rest happens too, but it stays small.
 const PEOPLE = {
   'heirs fight': (one) => isGreat(one) && `${one.names.before}, ${seatName(one.title)}, is dead. ${one.names[one.who === one.heir ? 'who' : 'loser']} is the heir, but ${one.names[one.who === one.heir ? 'loser' : 'who']} wants the seat too. ${one.byDuel ? 'A duel decides it' : 'They fight for it at night'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
+  'a head fights': (one) => isGreat(one) && `${one.names.loser} and ${one.names.who}, heads of houses of ${one.land}, both want the seat. ${one.byDuel ? 'A duel decides it' : 'They fight for it at night'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
   'a child follows': (one) => /^duke/.test(one.title) && `${one.names.before}, ${seatName(one.title)}, is dead. ${one.names.who} is still a child, so ${one.names.regent} rules until the child is grown up.`,
   'the regent does not leave': (one) => isGreat(one) && `${one.names.child} is grown up, but ${one.names.regent}, who decided in ${one.land} for the child, does not leave. ${one.byDuel ? 'They fight a duel' : 'They fight in the house'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
   'the family ends': (one) => isLord(one) && `${one.names.before}, ${seatName(one.title)}, is dead, and nobody of the family is left. ${one.names.who}, the strongest knight of the court, takes the seat.`,

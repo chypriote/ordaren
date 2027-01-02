@@ -32,7 +32,7 @@ The code in [`world/`](https://github.com/chypriote/ordaren/tree/main/world) def
 | [People](../../base/first-day/people.csv) | Every person with a name on the first day: family, faith, stats, sword, and what they hate, promised and know. "parents", "married_to" and "hates" give the "id" of other people |
 | [Guilds](../../base/first-day/guilds.csv) | The city, the good and, where it is a person with a name, the head of each guild. The others get a head from chance |
 | [Family names](../../base/first-day/family-names.csv) | Where each family came from, and when |
-| [Groups of places](../../base/first-day/groups-of-places.csv) | The farm cities, the free towns around the Mere, the towns on stilts, the groves and the towns of the orders |
+| [Groups of places](../../base/first-day/groups-of-places.csv) | The farm cities, the free towns around the Mere, the towns on stilts, the groves, the towns of the orders, and the towns where the oldest follows or the heads choose |
 | [Clans of the Dry Sea](../../base/first-day/clans-of-the-dry-sea.csv) | Where each clan with a name lives, and where its water comes from |
 | [Wood cutters](../../base/first-day/wood-cutters.csv) | Which town sends wood cutters to which grove, the part of the wood of the Mere that they bring, and how near they are. At 1, they stand at the houses |
 | [Single numbers](../../base/first-day/numbers.csv) | How many people live in the Dry Sea |
