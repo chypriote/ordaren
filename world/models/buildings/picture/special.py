@@ -1,4 +1,5 @@
 # The special buildings outside Valmor in the new style. python3 special.py <out folder> [name ...]
+# The folder special holds the files. The page special/index.html shows them. Like houses.py, it forks to drop hidden faces.
 # The parts and the paint are in kit.py and houses.py. Meters, z up, front toward -y.
 import functools, os, sys; sys.path.insert(0, os.environ.get('KIT', os.path.dirname(os.path.abspath(__file__))))
 from houses import *
@@ -395,8 +396,6 @@ def school(wall, roof, pillar, floor, yard, n=24, z=0, pil=16, roof_color=STRAW,
     y0, y1, X = O-.15, O+3.6, 5.6
     for a_, b_ in (((-X, y1), (-X, y0-1.4)), ((X, y0-1.4), (X, y1)), ((X, y1), (-X, y1))):
         o = V((*a_, z)); u = V((*b_, z))-o; face(wall, [o, o+u, o+u+V((0, 0, H)), o+V((0, 0, H))], tone(.9, 1), o, u.normalized(), rnd.uniform(0, 12))
-        if b_[1] == y1 or a_[1] == y1 and b_[0] != a_[0]: pass
-    for x, s in ((-X, -1), (X, 1)): gable_wall((x, y0+.3 if s < 0 else y1-3.0+.0, z+H), (0, 1 if s > 0 else -1, 0), 0.01, .01, wall)
     for x, y, s in ((-X, y1, -1), (X, y0-.7, 1)): gable_wall((x, y, z+H), (0, s, 0), y1-y0+.7, 1.5, wall)
     gable((0, (y0-.7+y1)/2, z+H), 2*X, y1-y0+.7, 1.5, mat=roof, color=roof_color, over=.4, eave=.35, th=.24)
     for x in (-3.2, 0, 3.2): box('dark', (x, y1+.03, z+1.2), (.7, .06, .8), t=(1, 1, 1)); box('woodlight', (x, y1+.06, z+2.02), (1.0, .14, .14))
@@ -483,7 +482,7 @@ def horn_on_a_rock():
 def horn_on_the_store():
     'on the coast the shore is high already, so a few short posts are enough'
     Z = HOUSES.UP
-    loft('crag', [rect(0, 0, 2*W_+0, d, z, 5, 3) if False else rect(0, 0, w, d, z, 5, 3) for w, d, z in ((19, 11, 0), (17.6, 9.6, 4), (18, 10, 8), (16.6, 8.6, Z))], [0, .6, .6, 0], t=(.72, 1))
+    loft('crag', [rect(0, 0, w, d, z, 5, 3) for w, d, z in ((19, 11, 0), (17.6, 9.6, 4), (18, 10, 8), (16.6, 8.6, Z))], [0, .6, .6, 0], t=(.72, 1))
     S = [Side((-7.5, -3.5, Z), (1, 0, 0), 15, 4.2, mat='rimcut', proud=12, z0=Z), Side((7.5, -3.5, Z), (0, 1, 0), 7, 4.2, mat='rimcut', proud=5, z0=Z),
          Side((7.5, 3.5, Z), (-1, 0, 0), 15, 4.2, mat='rimcut', proud=12, z0=Z), Side((-7.5, 3.5, Z), (0, -1, 0), 7, 4.2, mat='rimcut', proud=5, z0=Z)]
     for x in (2.5, 7.5, 12.5): S[0].door(x, 2.2, 2.6, mat='door', frame='wood', step=None)
@@ -778,7 +777,7 @@ def council_around_the_water():
         a, b = i/20*math.tau, (i+1)/20*math.tau; beam((5.2*math.cos(a), 5.2*math.sin(a), .3), (5.2*math.cos(b), 5.2*math.sin(b), .3), .55, .55, 'cut')
     yard_floor('water', 5.0, .22, 20, t=(.85, 1)); loft('cut', [ring(0, 0, 1.7, 0, 12), ring(0, 0, 1.55, .8, 12)], t=(.82, 1), tri=False)
 
-OVEN = ['lava', 'cut', 'black', 'soil', 'lit', 'tan', 'plank', *BASIC]; COUNCIL = ['lava', 'plaster', 'tile', 'cut', 'rimblock', 'dark' if False else 'black', *BASIC]
+OVEN = ['lava', 'cut', 'black', 'soil', 'lit', 'tan', 'plank', *BASIC]; COUNCIL = ['lava', 'plaster', 'tile', 'cut', 'rimblock', 'black', *BASIC]
 IN = ['thatch', 'rubble', *BASIC]
 INNS = {}
 for _pos, _n in (('behind', 'owner-behind'), ('middle', 'owner-behind-middle'), ('line', 'owner-in-one-line'), ('road', 'owner-toward-road')):
@@ -887,15 +886,12 @@ def castle_on_the_crater_rim():
         for i in range(9): j = (i+1) % 9; [face('rim', f, tone(.76, 1)) for f in ((A[i], A[j], B[j]), (A[i], B[j], B[i]))]
     for i in range(9): face('ground', [(0, 0, Z), rings_[-1][i], rings_[-1][(i+1) % 9]], tone(.85, 1))
     for i in range(9):
-        a, b = R_[i], R_[(i+1) % 9]
-        if i == 7: a = (3, -17.4)
-        if i == 8: b = (-3, -17.7)
-        if i != 8 or True: curtain((a[0], a[1]) if i != 7 else R_[7], (b[0], b[1]) if i != 7 else (3.5, -17.4), 6, 1.6, 'rim', Z) if i != 7 else None
+        if i != 7: curtain(R_[i], R_[(i+1) % 9], 6, 1.6, 'rim', Z)       # the gate stands in the eighth side
     curtain(R_[7], (5, -17.6), 6, 1.6, 'rim', Z); curtain((-5, -17.9), R_[8], 6, 1.6, 'rim', Z)
     gate_house(0, -17.8, 0, 11, 4.6, 8, 'rim', Z, 'olive', ((.66, .63, .5), (1, .98, .94)))
     for i in range(24): box('rimblock', (0, -41+i*.82, 0), (4, .84, .4+i*.375), t=tone(.84, 1))
     kw = dict(mat='rim', roof='olive', color=((.66, .63, .5), (1, .98, .94)), z=Z)
-    grain_store(-7, 7, 21, 11, .12, Z, 'rim'); block_house(11, 8, 9, 9.6, 7, 4.4, -.12, windows=3, chim=True, **kw); block_house(-14, -6, 6, 8, 3, 2.4, .2, **kw); draw_well(4, -6, 1.2)
+    grain_store(-7, 7, 21, 11, .12, Z, 'rim'); block_house(11, 8, 9, 9.6, 7, 4.4, -.12, windows=3, chim=True, **kw); block_house(-14, -6, 6, 8, 3, 2.4, .2, **kw); loft('rubble', [ring(4, -6, 1.2, Z, 10), ring(4, -6, 1.15, Z+.85, 10)], t=(.84, 1), top=False); face('dark', ring(4, -6, .9, Z+.82, 10), (1, 1, 1))
 
 def castle_with_one_house():
     'a lord with few villages: the grain lies below, and the family lives above it'
@@ -1107,7 +1103,6 @@ def bridge(length, n, deck, spring, pier=3.4, mat='fort', gap=None, toll=False):
         broken = i == gap; mid = x+span/2; rise = min(span/2, deck(mid)-spring-1.1)
         arc = [(mid-span/2*math.cos(k/8*PI), spring+rise*math.sin(k/8*PI)) for k in range(9)]
         for s in (-1, 1):
-            side(s*W_, s, [(x, 0), (x, 0), (x, spring)]) if False else None
             for k, ((p, q), (r, u)) in enumerate(zip(arc, arc[1:])):
                 if broken and 1 < k < 6: continue
                 side(s*W_, s, [(p, q), (r, u), (r, deck(r)+.9), (p, deck(p)+.9)])
