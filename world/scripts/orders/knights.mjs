@@ -5,6 +5,7 @@ import { firstDay } from '../shared/lists.mjs';
 import { ARMY } from '../shared/roads.mjs';
 import { isAlive } from '../people/people.mjs';
 import { dies } from '../people/seats.mjs';
+import { wins } from './lost.mjs';
 
 const places = firstDay('places');
 
@@ -29,7 +30,7 @@ export function side(food, name, { share = 1, km = 0, walls = 0, farmers = false
   return { name, fighters, days, carts: Math.round(everybody * pull), bearers, leader: isAlive(folk.all[seat.holder]) ? folk.all[seat.holder] : null, training: order.training, loyalty: order.obeys, hope: order.hope, walls: walls === 'home' ? order.defense : walls };
 }
 
-// Lets two sides of orders or towns fight, and takes the dead out of the orders. The winner can take the swords of the dead.
+// Lets two sides of orders or towns fight, and takes the dead out of the orders. The winner takes the swords of the dead.
 export function fights(food, comes, waits, luck) {
   const fight = battle(comes, waits, luck);
   const dead = {};
@@ -43,9 +44,7 @@ export function fights(food, comes, waits, luck) {
     for (const { id, name } of [...side.bearers, ...(side.leader ? [side.leader] : [])]) {
       const one = food.folk.all[id];
       if (!end.fallen.includes(name) || !isAlive(one)) continue;
-      // The last sword of an order stays in it.
-      const last = !Object.values(food.folk.all).some((other) => other !== one && isAlive(other) && other.sword && other.order === side.name);
-      if (food.orders.all[fight.winner] && !last && luck.happens(0.5)) one.order = fight.winner;
+      if (fight.winner !== side.name) wins(food, one, fight.winner, luck.at('sword', one.id));
       dies(food.folk, one, 'a battle');
     }
   }

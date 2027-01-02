@@ -3,6 +3,7 @@
 import { kilometers, positionOf } from '../../../names/regions.mjs';
 import { army, march } from '../war/army.mjs';
 import { side } from '../orders/knights.mjs';
+import { lies } from '../orders/lost.mjs';
 import { CITIES } from '../shared/lists.mjs';
 import { isAlive, newPerson } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
@@ -83,6 +84,7 @@ export function comes(food, name, place, luck, tell) {
   order.white = 0;
   order.fame *= 0.5;
   tell({ ...about, fights, limb: Boolean(lost?.limb), dead: lost ? lost.dead : 0 });
+  for (const one of lost?.swords ?? []) lies(food, one, place, luck.at('sword', one.id), tell, name);
   if (lost?.limb) goes(food, name, place, luck);
   leaves(food, order, place, luck, tell);
 }
@@ -120,15 +122,14 @@ function fight(food, name, sides, luck) {
     const land = food.lands.find((one) => one.name === who);
     if (land) land.people -= Math.round(sum(Object.values(fighters), (n) => n) * part);
   }
-  // It goes to the living swords first. The sword is gone with its knight.
-  let swords = 0;
+  // It goes to the living swords first. The sword lies where its knight fell.
+  const swords = [];
   for (const { id } of bearers) {
     const one = folk.all[id];
     // The last two of an order hold their swords back.
     const others = bearersOf(food, one.order).length;
     if (!isAlive(one) || others < 2 || !luck.happens(part * more(others, FEW, 8))) continue;
-    one.sword = '';
-    swords++;
+    swords.push(one);
     dies(folk, one, 'a huge beast');
   }
   return { limb, swords, dead: Math.round(many * part) };
@@ -160,10 +161,11 @@ function damage(food, luck, tell) {
     const sides = [...names.map((name) => side(food, name, { share: 0.6, km: Math.min(NEAR, km(seatOfOrder(food, name))) })), ...lords.map((name) => army(name, km(name), today(food)))];
     if (sides.length) {
       const armies = [...marchOf(food, place, ...names), ...march(place, ...lords)];
-      const { limb, dead } = fight(food, beast, sides, luck);
+      const { limb, dead, swords } = fight(food, beast, sides, luck);
       // One ultimate of each element, and the knights do not let it rest.
       const dies = limb && magic.art?.flows === 5 && names.includes(magic.art.order);
       tell({ what: 'people fight a beast', armies, land: names[0] ?? lords[0], members: names, lords, limb, dead, dies, art: dies ? magic.art.order : null, ...about });
+      for (const one of swords) lies(food, one, place, luck.at('sword', one.id), tell, beast);
       if (dies) { delete beasts.live[beast]; beasts.walks = null; return; }
       if (limb) return goes(food, beast, place, luck);
     }

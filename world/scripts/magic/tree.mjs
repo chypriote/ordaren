@@ -45,8 +45,8 @@ function punish(food, members, luck, tell) {
   if (!luck.happens(more(compare(comes, waits), DARE, 6))) return;
   const armies = marchOf(food, place, ...members), leader = leaderOf(food, cut.order), first = leaderOf(food, members[0]);
   const fight = battle(comes, waits, luck), won = fight.winner === ALL;
-  losses(food, { members }, comes, fight.sides[0]);
-  losses(food, { members: [cut.order] }, waits, fight.sides[1]);
+  losses(food, { members }, comes, fight.sides[0], won ? null : cut.order, luck);
+  losses(food, { members: [cut.order] }, waits, fight.sides[1], won ? members[0] : null, luck);
   cut.answer = 'punish';
   for (const name of [...members, cut.order]) orders.all[name].tired = Math.max(orders.all[name].tired, year + REST);
   for (const name of members) feel(food, name, cut.order, 3);

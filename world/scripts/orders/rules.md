@@ -46,6 +46,12 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 - **orders 35. A poor order, a far camp and each lost hunt make the next hunt less likely.** A knight whom an order takes in is safe.
 - **orders 36. A hunt is a fight.** The hunters must first beat the company, or get the knight out of the town: the ruler gives the knight up, or the order attacks. Then a knight of the order fights the one who left, sometimes to death. The winner keeps the sword.
 
+## Great swords
+
+- **orders 37. The side that kills a bearer takes the sword,** in a duel or a battle, and also bandits. An order gives it to another of its knights. Others carry it themselves, and all orders hunt them. Also the last sword of an order can go this way. After a death at home, the order keeps the sword.
+- **orders 38. Everybody comes to a sword that lies,** when a huge beast kills its bearer. Orders, lords, companies and brigands start at once, and who has the shortest way is there first, most of the time. It has a new bearer in the same year.
+- **orders 39. A sword that nobody can get to dies** after 100 to 150 years.
+
 ## Together
 
 - **orders 19. All orders together close their roads** against a ruler who wants a part of the tolls.
