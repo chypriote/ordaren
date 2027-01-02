@@ -4,7 +4,7 @@ For [issue 483](https://github.com/chypriote/ordaren/issues/483). Make one pictu
 
 ## Material sheet
 
-Make one picture with this prompt, as wide as possible (3:2). The swatches are cut from it.
+The six swatches are in [`materials/creatures/`](../../materials/creatures/): `coat`, `wrinkled`, `bumps`, `wing`, `shell` and `crystal`. They come from one picture with this prompt.
 
 ```text
 One material sheet for painted low-poly 3D game models: six square texture swatches in a grid of 3 columns and 2 rows, each exactly the same size, separated by thin white lines. Each swatch is a flat surface seen straight from the front, fills its square fully, tiles with itself, and is painted with large, soft facets that differ a little in tone and a light grain. Even flat light, no shadows, no shine, no objects, no animals, no text, no labels. Muted, slightly desaturated colours.
