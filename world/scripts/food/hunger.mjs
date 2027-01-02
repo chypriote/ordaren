@@ -154,7 +154,7 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
   // A company counts in the army of the ruler who pays it, or of the other side when its captain changes.
   const strength = (side) => size(army(side, 0, now)) + (helps[side] ?? []).reduce((all, one) => all + size(one), 0);
   const hires = empty || aim.villages ? [] : hired(food, lands, [who.name, land.name], strength, own.at('companies'));
-  for (const { company, side } of hires) (helps[side] ??= []).push(companyArmy(company, land.name));
+  for (const { company, side, offer } of hires) if (!offer || offer.fights) (helps[side] ??= []).push(companyArmy(company, land.name));
   const leaders = food.folk ? Object.fromEntries([who.name, land.name].map((name) => [name, leads(food.folk, name)])) : {};
   // Each army walks to the fight. For villages, the two armies meet halfway on the same road.
   const roads = {}, walk = (name, to) => onTheWay(food, name, to, own.at('way', name));
@@ -186,10 +186,10 @@ export function fightFor(food, lands, who, land, aim, luck, { hungry = false, em
     return [[name, whole - theirs.reduce((sum, [, n]) => sum + n, 0)], ...theirs];
   }));
   const companies = hires.map((hire) => {
-    const { company, by, side, changes } = hire, dead = lost[company.name] ?? 0;
+    const { company, by, side, changes, offer } = hire, dead = lost[company.name] ?? 0;
     delete lost[company.name];
     settle(food, lands, hire, dead);
-    return { company: company.name, by, side, changes };
+    return { company: company.name, by, side, changes, ...(offer && { offer: { from: offer.from, takes: offer.takes, fights: offer.fights } }) };
   });
   for (const [name, { friend, enemy }] of Object.entries(against)) { feel(food, name, friend, -1); feel(food, name, enemy, 0.5); }
   // The protector of the town comes from a stronghold, and everybody who helps comes from home. Two who fight for villages meet halfway.
