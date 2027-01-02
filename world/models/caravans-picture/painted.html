@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- The painted carts, raft, boats and tent, made by build.py. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Carts, boats and tents in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/ui.css">
+<style>body{background:#e0ddd8}#list{display:flex;flex-wrap:wrap;gap:6px;max-width:none}</style></head><body>
+<canvas id="c" aria-label="Carts, boats and tents in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Carts, boats and tents</h1><p>Drag to turn, scroll to zoom. The inns are with the <a href="../buildings/picture/valmor/index.html">special buildings of Valmor</a>.</p><p id="list"></p></div></header>
+<script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-12, 22, 16); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 70 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(25, 1, .5, 900); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const size = () => { const top = document.getElementById('head').offsetHeight, h = Math.max(200, innerHeight - top); Object.assign(R.domElement.style, { top: `${top}px`, height: `${h}px` }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, h, false); cam.aspect = innerWidth / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const models = { 'carts-grain': 'Grain', 'carts-ore': 'Ore', 'carts-wood': 'Wood', 'carts-stones': 'Stones', 'carts-salt': 'Salt', 'carts-linen': 'Linen and oil', 'carts-fish': 'Fish', 'carts-charcoal': 'Charcoal', 'carts-spices': 'Spices', 'carts-house-goods': 'House goods', raft: 'Raft', 'boat-guard': 'Boat of the guards', 'boat-towed': 'Boat that people pull', 'tent-army': 'Army tent' };
+const loader = new GLTFLoader(), made = {}; let shown;
+window.show = async (name) => {
+  const model = await (made[name] ??= loader.loadAsync(`glb/${name}.glb`).then((f) => f.scene));
+  if (shown) scene.remove(shown); scene.add(shown = model);
+  shown.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+  const d = r / Math.sin(cam.fov * Math.PI / 360) * Math.max(.75, .9 / cam.aspect);
+  orbit.target.copy(c); cam.position.set(c.x + d * .6, c.y + d * .45, c.z + d * .66);
+  for (const e of list.children) e.setAttribute('aria-pressed', e.dataset.name === name);
+  history.replaceState(null, '', '#' + name);
+};
+const list = document.getElementById('list');
+list.append(...Object.entries(models).map(([name, label]) => { const e = document.createElement('button'); e.dataset.name = name; e.textContent = label; e.onclick = () => show(name); return e; }));
+size(); const start = location.hash.slice(1); await show(models[start] ? start : 'carts-grain');
+window.ready = 1;
+</script></body></html>

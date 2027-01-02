@@ -424,7 +424,10 @@ def save(out, img, front=None):
             for j in range(1, len(pts)-1): fs.append((k, k+j, k+j+1)); uvs += [uv[0], uv[j], uv[j+1]]; cs += [t]*3
         me = D.meshes.new(p or name); me.from_pydata(vs, [], fs); u = me.uv_layers.new(name='paint').data; u.foreach_set('uv', np.array([(a, v/H) for a, v in uvs], 'f4').ravel())
         c = me.color_attributes.new('tone', 'FLOAT_COLOR', 'CORNER'); c.data.foreach_set('color', np.array([(*lin(np.array(t)), 1) for t in cs], 'f4').ravel()); me.materials.append(m)
+        if p in GLOW:
+            g = m.copy(); gb = g.node_tree.nodes['Principled BSDF']; gb.inputs['Emission Color'].default_value = (*lin(hexc(GLOW[p])), 1); gb.inputs['Emission Strength'].default_value = .7; me.materials[0] = g
         ob = D.objects.new(p or name, me); ob.location = o; bpy.context.scene.collection.objects.link(ob); n += len(fs)
     bpy.ops.export_scene.gltf(filepath=out, export_image_format='JPEG', export_image_quality=92, export_vertex_color='MATERIAL')
     os.remove(png); print(name, n, 'triangles,', len(PARTS), 'parts, image', img.shape[1], 'x', H, os.path.getsize(out)//1024, 'KB')
 HINGE = {}
+GLOW = {}                                # the color of the light of a part that glows

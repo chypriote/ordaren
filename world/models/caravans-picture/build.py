@@ -1,4 +1,4 @@
-# Makes the painted carts, boats and tents: python3 build.py <out folder> (needs pip install bpy numpy scipy pillow).
+# Makes the painted carts, raft, boats and tent: python3 build.py <out folder> (needs pip install bpy numpy scipy pillow).
 # It takes the shapes and the paint tools of the buildings, and the material pictures of Nico.
 # Meters, z up. A cart, a boat and a door look toward +x.
 import math, os, sys
@@ -21,9 +21,49 @@ def picture(name, size, light=1.):
     return make
 
 kit.MAKE.update(
-    wood=picture('characters/plain/wood', 1.7, 1.15), dwood=picture('characters/plain/wood', 1.4, .75), iron=picture('characters/plain/iron', 1., 1.15),
-    sack=picture('travel/sackcloth', .7), reed=picture('travel/reed-bundle', 1.5), cord=picture('characters/tranelle-water/cord', .14),
-    canvas=picture('characters/plain/undyed', 1.2), red=picture('characters/mirova/robe', .6))
+    wood=picture('characters/plain/wood', 1.7, 1.45), dwood=picture('characters/plain/wood', 1.4, 1.), iron=picture('characters/plain/iron', 1., 1.15),
+    sack=picture('travel/sackcloth', .7), reed=picture('travel/reed-bundle', 2.4), cord=picture('characters/tranelle-water/cord', .14),
+    canvas=picture('characters/plain/undyed', 1.2), red=picture('characters/mirova/robe', .6),
+    linen=picture('characters/plain/undyed', .8, .94), leather=picture('characters/medrenne/tan', .6, .8), weave=picture('characters/tranelle-water/sole', .45, .9),
+    mat=picture('characters/tranelle-water/reed', .6), slats=picture('characters/mirova/reed', 1.), bark=picture('travel/bark', .6, 1.15),
+    ore=lambda: kit.rock('#6d6660'), coal=lambda: kit.plain('#2b2724', .08, 1.3), salt=lambda: kit.plain('#f3f0e6', .025, 1.04), fish=lambda: kit.plain('#9d9a91', .06, 1.2),
+    clay=lambda: kit.plain('#a86145', .04, 1.15), grain=lambda: kit.plain('#d29d58', .09, 1.15), gem=lambda: kit.plain('#f3f0e6', .02, 1.1))
+
+def log_end():
+    'the round cut end of a log, many times side by side'
+    h = 256; im = np.asarray(Image.open(f'{MATERIALS}/travel/log-end.jpg').convert('RGB').resize((h, h), Image.LANCZOS))/255.
+    return np.tile(im, (1, kit.W//h, 1)), False
+kit.MAKE['end'] = log_end
+
+def cap(c, axis, r, n):
+    'the end of a log: a disc with the picture of the cut wood'
+    c = V(c); d = V(axis).normalized(); side = d.cross(V((0, 0, 1))).normalized(); up = side.cross(d)
+    y, h, _ = kit.BAND['end']; t = tone(.9, 1)
+    uv = lambda a: (h/2 + math.cos(a)*h*.47, y + h/2 + math.sin(a)*h*.47)
+    for i in range(n):
+        a, b = i/n*math.tau, (i+1)/n*math.tau
+        P = [c, c + side*math.cos(a)*r + up*math.sin(a)*r, c + side*math.cos(b)*r + up*math.sin(b)*r]
+        kit.put(P, [(h/2, y+h/2), uv(a), uv(b)], 'end', t)
+
+def log(a, b, r0, r1=None, n=8):
+    a, b = V(a), V(b); d = (b-a).normalized(); side = d.cross(V((0, 0, 1))).normalized(); up = side.cross(d); r1 = r1 or r0
+    A, B = ring(a, side, up, r0, r0, n), ring(b, side, up, r1, r1, n)
+    for i in range(n):
+        j = (i+1) % n; t = tone(.8, 1)
+        for f in ((A[i], A[j], B[j]), (A[i], B[j], B[i])): kit.face('bark', f, t, along=d, u0=i*.9)
+    cap(a, -d, r0, n); cap(b, d, r1, n)
+
+def lump(mat, c, r, shade=(.8, 1.)):
+    'a stone or a small thing with facets. r: one size, or a size for each way'
+    c = V(c); r = r if isinstance(r, tuple) else (r, r, r); turn = rnd.uniform(0, math.tau)
+    rows = []
+    for z, w in ((-.9, .5), (-.25, 1.), (.45, .85), (.95, .35)):
+        row = []
+        for i in range(7):
+            a = turn + i/7*math.tau; q = rnd.uniform(.78, 1.18)
+            row.append(c + V((math.cos(a)*r[0]*w*q, math.sin(a)*r[1]*w*q, z*r[2]*rnd.uniform(.85, 1.1))))
+        rows.append(row)
+    skin(mat, rows, shade=shade, cap0=True, cap1=True)
 
 def tone(a=.88, b=1.): return kit.tone(a, b, .01)
 
@@ -56,13 +96,13 @@ def tube(mat, points, radius, n=6, jit=0., along=None, shade=(.88, 1.), caps=Tru
     skin(mat, rings, along, jit, shade, caps, caps)
 
 # ---------- the cart with sacks of grain
-def sack(c, h, r, turn, lean=(0, 0)):
+def sack(c, h, r, turn, lean=(0, 0), mat='sack'):
     'a standing sack: a full belly, a tied neck and the loose end of the cloth'
     c = V(c); a = V((math.cos(turn), math.sin(turn), 0)); b = V((-a.y, a.x, 0)); top = V((lean[0], lean[1], 0))
     rows = ((0, .78, .66), (.07, 1.05, .9), (.34, 1.12, 1.), (.66, .98, .86), (.84, .66, .56), (.93, .3, .27), (1.0, .4, .22), (1.08, .55, .14))
     rings = [ring(c + V((0, 0, z*h)) + top*z*z, a, b, x*r, y*r, 9, .5) for z, x, y in rows]
-    skin('sack', rings[:6], a, r*.06, (.86, 1.), cap0=True)
-    skin('sack', rings[5:], a, r*.05, (.8, .95), cap1=True)
+    skin(mat, rings[:6], a, r*.06, (.86, 1.), cap0=True)
+    skin(mat, rings[5:], a, r*.05, (.8, .95), cap1=True)
     tube('cord', ring(c + V((0, 0, .935*h)) + top*.87, a, b, .34*r, .3*r, 9) + [ring(c + V((0, 0, .935*h)) + top*.87, a, b, .34*r, .3*r, 9)[0]], .022, 4, caps=False)
 
 def wheel(name, y, R=.68, z=.74):
@@ -85,8 +125,10 @@ def wheel(name, y, R=.68, z=.74):
         tube(mat, [(0, y-w*s, z), (0, y+w*s, z)], r, 8)
     kit.part('')
 
-def cart():
-    for s, name in ((-1, 'wheel right'), (1, 'wheel left')): wheel(name, s*.76)
+def cart(name, sides=1):
+    'an empty cart in the part name. sides: 0 and 1 boards, 2 high boards, 3 woven'
+    for s, side in ((-1, 'wheel right'), (1, 'wheel left')): wheel(f'{name} {side}', s*.76)
+    kit.part(name)
     tube('iron', [(0, -.74, .74), (0, .74, .74)], .045, 8)
     for i in range(5):                  # the floor of the bed, five planks
         y = -.44 + i*.22; kit.beam((-1.04, y, .9), (1.02+rnd.uniform(-.02, .02), y, .9), .212, .07, 'wood', t=tone(.8, 1))
@@ -94,16 +136,309 @@ def cart():
         tube('dwood', [(-1.0, y, .82), (.9, y, .82), (1.55, y, .9), (2.3, y*.92, 1.0)], [.065, .065, .055, .042], 6)
     kit.beam((2.16, -.5, .995), (2.16, .5, .995), .08, .08, 'dwood')                  # the bar that the puller pushes
     for x in (-.96, .96): kit.beam((x, -.56, .84), (x, .56, .84), .09, .08, 'dwood')
-    for y in (-.54, .54):               # low sides: posts and two boards
-        for x in (-.98, -.33, .33, .98): kit.beam((x, y, .84), (x, y*1.03, 1.27), .065, .065, 'dwood', up=(0, 1, 0))
-        for z in (1.02, 1.18): kit.beam((-1.03, y*.93, z), (1.03, y*.93, z+rnd.uniform(-.01, .01)), .035, .11, 'wood', t=tone(.8, 1))
-    for x in (-1.0,):                   # the board at the back
-        for z in (1.02, 1.18): kit.beam((x, -.52, z), (x, .52, z), .035, .11, 'wood', t=tone(.8, 1))
+    top = 1.43 if sides == 2 else 1.27
+    for y in (-.54, .54):               # low sides: posts, and boards or a weave
+        for x in (-.98, -.33, .33, .98): kit.beam((x, y, .84), (x, y*1.03, top), .065, .065, 'dwood', up=(0, 1, 0))
+        if sides == 3:
+            for x0, x1 in ((-.98, -.33), (-.33, .33), (.33, .98)): kit.beam((x0, y*.95, 1.09), (x1, y*.95, 1.09), .05, .27, 'weave', t=tone())
+            kit.beam((-1.03, y*.96, 1.25), (1.03, y*.96, 1.25), .065, .05, 'dwood')
+        else:
+            for z in (1.02, 1.18, 1.34)[:3 if sides == 2 else 2]: kit.beam((-1.03, y*.93, z), (1.03, y*.93, z+rnd.uniform(-.01, .01)), .035, .11, 'wood', t=tone(.8, 1))
+    for z in (1.02, 1.18, 1.34)[:3 if sides == 2 else 2]: kit.beam((-1.0, -.52, z), (-1.0, .52, z), .035, .11, 'wood', t=tone(.8, 1))       # the board at the back
     # the pull strap: a red band from the bar, which goes over a shoulder
     tube('red', [(2.18, .34, 1.01), (1.94, .24, .96), (1.72, .08, .9), (1.68, -.08, .9), (1.94, -.24, .96), (2.18, -.34, 1.01)], .026, 4)
-    for x, y, h, r, turn, lean in ((-.68, -.24, .58, .23, .2, (-.02, -.03)), (-.66, .25, .52, .24, -.4, (-.05, .02)), (-.18, -.23, .54, .24, .9, (.02, -.04)),
-                                   (-.14, .24, .6, .23, .1, (0, .03)), (.33, -.25, .5, .23, -.3, (.03, -.02)), (.36, .22, .56, .24, .6, (.02, .03)), (.78, -.02, .45, .22, 1.5, (.1, .02))):
-        sack((x, y, .93), h, r, turn, lean)
+
+# ---------- the loads. Each one lies on a floor at the height z
+def sacks(mat, spots, z):
+    for x, y, h, r in spots: sack((x, y, z), h, r, rnd.uniform(-1, 1.5), (rnd.uniform(-.05, .05), rnd.uniform(-.04, .04)), mat)
+
+def standing(mat, z, h=.55, xs=(-.64, -.15, .34, .78), r=.23):
+    sacks(mat, [(x+rnd.uniform(-.02, .02), y, h*rnd.uniform(.88, 1.08), r*(.94 if x > .7 else 1)) for x in xs for y in (-.23, .23)], z)
+
+def pillow(mat, c, sx, sy, sz, turn=0.):
+    'a full sack that lies, tied at one end'
+    c = V(c); a = V((math.cos(turn), math.sin(turn), 0)); b = V((-a.y, a.x, 0)); w = V((0, 0, 1))
+    rows = ((-1.0, .35, .35), (-.86, .88, .8), (-.4, 1.05, 1.0), (.3, 1.0, 1.0), (.75, .8, .74), (.9, .3, .3), (1.0, .42, .4))
+    skin(mat, [ring(c + a*u*sx, b, w, v*sy, q*sz, 8, .5) for u, v, q in rows], a, min(sy, sz)*.07, (.84, 1.), True, True)
+
+def lying(mat, z):
+    for x, y, dz in ((-.52, -.23, 0), (-.5, .25, 0), (.2, -.24, 0), (.22, .22, 0), (.72, 0, 0), (-.2, .02, .24), (.42, .0, .24)):
+        pillow(mat, (x, y, z+.16+dz), .36, .24, .16, rnd.uniform(-.25, .25))
+
+def mats(z, mat='mat', w=1.8, d=1.0):
+    kit.box(mat, (0, 0, z), (w, d, .05), t=tone(.85, 1))
+    for x in (-w*.3, w*.3): tube('cord', [(x, -d/2-.02, z-.02), (x, -d*.4, z+.07), (x, d*.4, z+.07), (x, d/2+.02, z-.02)], .022, 4)
+
+def basket(x, y, z, h, what, r=.24):
+    rows = [ring((x, y, z+q*h), (1, 0, 0), (0, 1, 0), r*w, r*w, 9) for q, w in ((0, .74), (.5, .96), (1, 1.04))]
+    skin('weave', rows, (1, 0, 0), .006, (.82, 1.), cap0=True)
+    tube('cord', rows[-1] + [rows[-1][0]], .025, 4, caps=False)
+    top = z + h
+    if what == 'fish':
+        for i in range(6): fish((x+rnd.uniform(-.1, .1), y+rnd.uniform(-.1, .1), top+.01+i*.012), rnd.uniform(0, math.tau), .18)
+    else:
+        lump(what, (x, y, top-.02), (r*.85, r*.85, .1))
+        for i in range(5): lump(what, (x+rnd.uniform(-.13, .13), y+rnd.uniform(-.13, .13), top+.04+rnd.uniform(0, .05)), .075)
+
+def baskets(what, z, h, xs=(-.62, -.1, .42), r=.24):
+    for x in xs:
+        for y in (-.25, .25): basket(x+rnd.uniform(-.02, .02), y, z, h*rnd.uniform(.94, 1.05), what, r)
+
+def fish(c, turn, s=.24):
+    c = V(c); a = V((math.cos(turn), math.sin(turn), 0)); b = V((-a.y, a.x, 0)); w = V((0, 0, 1))
+    skin('fish', [ring(c + a*u*s, b, w, v*s, v*s*.4, 6) for u, v in ((-1, .03), (-.55, .24), (.15, .3), (.72, .09), (.8, .05))], a, shade=(.72, 1.), cap0=True)
+    for f in ((c+a*s*.76, c+a*s*1.12+b*s*.24, c+a*s*1.12-b*s*.24),):
+        kit.face('fish', f, tone(.7, .85)); kit.face('fish', [v - w*.006 for v in f[::-1]], tone(.6, .7))
+
+def jar(x, y, z, r, h):
+    rows = [ring((x, y, z+q*h), (1, 0, 0), (0, 1, 0), r*w, r*w, 9) for q, w in ((0, .66), (.25, .95), (.62, 1.), (.84, .55), (.92, .42), (1, .5))]
+    skin('clay', rows, (1, 0, 0), .004, (.82, 1.), cap0=True, cap1=True)
+    tube('leather', [(x, y, z+h-.005), (x, y, z+h+.045)], r*.46, 9)
+    tube('cord', [*ring((x, y, z+.9*h), (1, 0, 0), (0, 1, 0), r*.48, r*.48, 9), ring((x, y, z+.9*h), (1, 0, 0), (0, 1, 0), r*.48, r*.48, 9)[0]], .012, 4, caps=False)
+
+def bolt(a, b, r):
+    'a roll of linen'
+    a, b = V(a), V(b); d = (b-a).normalized()
+    tube('linen', [a, a+d*.04, b-d*.04, b], [r*.88, r, r, r*.88], 9, .004, d, (.86, 1.))
+    tube('cord', [a.lerp(b, .3) - d*.015, a.lerp(b, .3) + d*.015], r*1.05, 9, caps=False)
+    tube('cord', [a.lerp(b, .7) - d*.015, a.lerp(b, .7) + d*.015], r*1.05, 9, caps=False)
+
+def block(x, y, z, w, d, h, turn=0.):
+    kit.box('salt', (x, y, z), (w, d, h), kit.Matrix.Rotation(turn, 3, 'Z'), tone(.84, 1))
+
+def chest(x, z, w, h=.4, d=.6, y=0, mat='wood'):
+    kit.box(mat, (x, y, z), (w, d, h), t=tone(.84, 1))
+    for dx in (-w/2+.035, w/2-.035): kit.box('iron', (x+dx, y, z-.005), (.05, d+.03, h+.02), t=tone())
+    for dz in (.03, h-.04): kit.box('dwood', (x, y, z+dz), (w+.02, d+.025, .05), t=tone())
+
+GLOWS = (('green', '#5fbf8a'), ('amber', '#d89a3c'), ('blue', '#5a9fd0'))
+def stones(name, spots):
+    'stones that glow, each color in its own part'
+    for i, (color, hexa) in enumerate(GLOWS):
+        kit.part(f'{name} {color} stones'); kit.GLOW[f'{name} {color} stones'] = hexa
+        t = tuple(kit.hexc(hexa))
+        for x, y, z, w in spots:
+            cx = x + (-.28, .0, .28)[i]*w; r = .1*w; top = V((cx, y+rnd.uniform(-.06, .06), z+(.32, .4, .28)[i]*w))
+            base = ring((cx, y, z), (1, 0, 0), (0, 1, 0), r, r, 5); waist = ring((cx, y, z+(top.z-z)*.62), (1, 0, 0), (0, 1, 0), r*1.15, r*1.15, 5, .2)
+            for k in range(5):
+                j = (k+1) % 5
+                for f in ((base[k], base[j], waist[j], waist[k]), (waist[k], waist[j], top)):
+                    q = rnd.uniform(.75, 1.); kit.face('gem', f, tuple(c*q for c in t))
+    kit.part(name)
+
+def load_grain(v, name, z=.93):
+    if v == 0: lying('sack', z)
+    elif v == 1: standing('sack', z)
+    elif v == 2:
+        standing('sack', z, .4); mats(z+.46)
+    else:
+        baskets('grain', z, .42)
+
+def load_ore(v, name, z=.93):
+    if v == 0: baskets('ore', z, .36)
+    elif v == 1:
+        for y in (-.47, .47): kit.beam((-.92, y, z+.17), (.92, y, z+.17), .06, .34, 'dwood')
+        for x in (-.9, .9): kit.beam((x, -.47, z+.17), (x, .47, z+.17), .06, .34, 'dwood')
+        for i in range(46):
+            x, y = rnd.uniform(-.74, .74), rnd.uniform(-.33, .33); lump('ore', (x, y, z+.12+rnd.uniform(0, .16)+.16*(1-abs(x))*(1-abs(y)*2)), rnd.uniform(.11, .17))
+    elif v == 2: baskets('ore', z, .56, (-.5, .2), .29)
+    else:
+        for x, y, h, sx in ((-.55, -.14, .24, .4), (.1, .18, .22, .38), (.62, -.1, .22, .34), (-.1, -.05, .52, .34)): lump('ore', (x, y, z+h), (sx, .28, .24))
+        for x in (-.4, .45): tube('cord', [(x, -.53, z), (x, -.32, z+.5), (x, 0, z+.72), (x, .32, z+.5), (x, .53, z)], .025, 5)
+
+def load_wood(v, name, z=.93):
+    if v == 0:
+        for h, ys in ((.13, (-.3, 0, .3)), (.37, (-.16, .16)), (.6, (0,))):
+            for y in ys: log((-1.35+rnd.uniform(-.08, .08), y, z+h), (1.1+rnd.uniform(-.08, .08), y, z+h), .14, .125)
+        ties = (-.75, .55)
+    elif v == 1:
+        for y, h in ((-.23, .22), (.23, .22), (0, .58)): log((-1.5+rnd.uniform(-.1, .1), y, z+h), (1.2+rnd.uniform(-.1, .1), y, z+h), .23, .19, 10)
+        ties = (-.8, .6)
+    elif v == 2:
+        for i in range(6):
+            for y in (-.3, 0, .3):
+                x = -.1+rnd.uniform(-.07, .07); kit.beam((x-1.15, y, z+.045+i*.085), (x+1.15, y, z+.045+i*.085), .285, .075, 'wood', t=tone(.76, 1.))
+        ties = (-.8, .6)
+    else:
+        for row in range(4):
+            for i in range(7 - row % 2):
+                x = -.75 + i*.25 + (row % 2)*.125; log((x, -.5+rnd.uniform(-.03, .03), z+.11+row*.19), (x, .5+rnd.uniform(-.03, .03), z+.11+row*.19), .11, .11, 7)
+    if v < 3:
+        top = {0: .76, 1: .84, 2: .52}[v]
+        for x in ties: tube('cord', [(x, -.52, z), (x, -.46, z+top*.55), (x, -.15, z+top), (x, .15, z+top), (x, .46, z+top*.55), (x, .52, z)], .024, 5)
+
+def load_stones(v, name, z=.93):
+    if v == 0: chests = [(0, 1.0)]
+    elif v == 1: chests = [(-.45, .65), (.45, .65)]
+    else: chests = [(0, 1.15)]
+    for x, w in chests: chest(x, z, w, .38)
+    if v == 2:
+        for y in (-.36, .36): kit.box('leather', (0, y, z), (1.35, .1, .44), t=tone())
+    stones(name, [(x, 0, z+.38, w) for x, w in chests])
+
+def load_salt(v, name, z=.93):
+    if v == 0:
+        for x, h in ((-.55, 0), (0, 0), (.55, 0), (-.28, .225), (.28, .225)):
+            for y in (-.22, .22): block(x, y, z+h, .48, .39, .22, rnd.uniform(-.08, .08))
+    elif v == 1: standing('linen', z, .42)
+    elif v == 2:
+        for i in range(3):
+            for x in (-.55, 0, .55): block(x, 0, z+i*.19, .5, .7-i*.12, .18, rnd.uniform(-.05, .05))
+    else:
+        for x in (-.5, 0, .5):
+            for y in (-.22, .22): block(x, y, z, .46, .39, .22, rnd.uniform(-.04, .04))
+        mats(z+.25, 'mat', 1.7, .95)
+
+def load_linen(v, name, z=.93):
+    if v == 0:
+        for y, h in ((-.22, .17), (.15, .17), (-.04, .45)): bolt((-.85, y, z+h), (.25, y, z+h), .17)
+        for y in (-.24, .24): jar(.65, y, z, .22, .58)
+    elif v == 1:
+        for x in (-.65, -.2, .25, .7):
+            for y in (-.25, .25): jar(x, y, z, .205, .52*rnd.uniform(.95, 1.05))
+    elif v == 2:
+        for h in (.17, .48):
+            for x in (-.65, -.21, .23, .67): bolt((x, -.46, z+h), (x, .46, z+h), .17)
+    else:
+        for x, y in ((-.55, -.23), (-.55, .23), (.05, -.23), (.05, .23)): pillow('linen', (x, y, z+.2), .34, .25, .2, rnd.uniform(-.15, .15))
+        for y in (-.24, .24): jar(.68, y, z, .22, .58)
+
+def load_fish(v, name, z=.93):
+    if v == 0:                          # dried fish in two tied piles
+        for i in range(8):
+            for y in (-.25, .25):
+                for x in (-.45, .15, .68):
+                    if i < 7 - 2*(x > .5): fish((x+rnd.uniform(-.06, .06), y+rnd.uniform(-.05, .05), z+.03+i*.065), rnd.uniform(-.25, .25) + PI*(i % 2), .33)
+        for x in (-.4, .35): tube('cord', [(x, -.5, z), (x, -.3, z+.52), (x, 0, z+.6), (x, .3, z+.52), (x, .5, z)], .02, 5)
+    elif v == 1: baskets('fish', z, .42)
+    elif v == 2:                        # a rack with fish on lines
+        for x in (-.82, .82):
+            for y in (-.45, .45): tube('dwood', [(x, y, z), (x, y, z+.98)], .035, 6)
+        for y in (-.45, -.15, .15, .45):
+            tube('dwood', [(-.88, y, z+.92), (.88, y, z+.92)], .025, 6)
+            for k in range(6):
+                x = -.65 + k*.26; c = V((x, y, z+.62))
+                tube('cord', [(x, y, z+.9), (x, y, z+.8)], .008, 4)
+                skin('fish', [ring(c + V((0, 0, u*.2)), (1, 0, 0), (0, 1, 0), w*.2, w*.07, 6) for u, w in ((-1, .05), (-.6, .3), (.1, .34), (.75, .12), (.9, .06))], (0, 0, 1), shade=(.7, 1.))
+                for f in ((c+V((0, 0, .18)), c+V((.07, 0, .26)), c+V((-.07, 0, .26))),):
+                    kit.face('fish', f, tone(.7, .85)); kit.face('fish', [q + V((0, .006, 0)) for q in f[::-1]], tone(.6, .7))
+    else:
+        for i in range(5):
+            for x in (-.6, -.05, .5):
+                for y in (-.22, .22): fish((x, y, z+.03+i*.065), rnd.uniform(-.2, .2)+PI*(i % 2), .33)
+        mats(z+.4)
+
+def load_charcoal(v, name, z=.93):
+    if v == 0:
+        standing('sack', z, .6, (-.55, 0, .55), .25)
+        for x in (-.55, 0, .55):
+            for y in (-.23, .23): lump('coal', (x, y, z+.68), (.1, .1, .07))
+    elif v == 1: baskets('coal', z, .5)
+    else:
+        for y, h in ((-.23, .24), (.23, .24), (0, .64)):
+            tube('sack', [(-.75, y, z+h), (-.68, y, z+h), (.6, y, z+h), (.7, y, z+h)], [.17, .24, .23, .2], 8, .012, (1, 0, 0), (.6, .8))
+            for i in range(6): lump('coal', (.74+rnd.uniform(-.02, .06), y+rnd.uniform(-.11, .11), z+h+rnd.uniform(-.12, .12)), .08)
+            for x in (-.45, .35): tube('cord', [(x-.015, y, z+h), (x+.015, y, z+h)], .255, 8, caps=False)
+
+def load_spices(v, name, z=.93):
+    if v == 0:
+        kit.box('dwood', (0, 0, z), (1.55, .84, .12), t=tone())
+        for x in (-.48, -.16, .16, .48):
+            for y in (-.2, .2): jar(x, y, z+.11, .135, .3)
+    elif v == 1:
+        for x, y, h in ((-.5, -.2, 0), (.08, .18, 0), (.62, -.1, 0), (-.2, -.03, .33)): chest(x, z+h, .48, .32, .42, y)
+    else:
+        for x, y in ((-.62, -.22), (-.6, .24), (-.08, -.2), (-.02, .24), (.5, .02)): jar(x, y, z, .23*rnd.uniform(.94, 1.06), .42)
+
+LOADS = {'grain': (load_grain, 4), 'ore': (load_ore, 4), 'wood': (load_wood, 4), 'stones': (load_stones, 3), 'salt': (load_salt, 4),
+         'linen': (load_linen, 4), 'fish': (load_fish, 4), 'charcoal': (load_charcoal, 3), 'spices': (load_spices, 3)}
+SIDES = (0, 1, 2, 3)
+
+def move(parts, y):
+    'moves finished parts to the side, so that the models of one file stand in a row'
+    for p in parts:
+        kit.PARTS[p] = [([(a, b+y, c) for a, b, c in pts], uv, m, t) for pts, uv, m, t in kit.PARTS[p]]
+        if p in kit.HINGE: kit.HINGE[p] = kit.HINGE[p] + V((0, y, 0))
+
+def carts(good):
+    make, n = LOADS[good]
+    for v in range(n):
+        before = set(kit.PARTS); name = f'{good} {v+1}'
+        cart(name, SIDES[v]); make(v, name); move([p for p in kit.PARTS if p not in before], (v-(n-1)/2)*2.6)
+    kit.part('')
+
+# ---------- carts of people who move house
+def goods(v, z=.93):
+    if v == 0:
+        chest(-.55, z, .7, .5); chest(-.55, z+.5, .55, .35); bolt((-.2, .28, z+.18), (.75, .28, z+.18), .18); pillow('sack', (.35, -.2, z+.22), .34, .24, .22); jar(.78, -.22, z, .18, .42)
+        for y in (-.2, .1): bolt((-.8, y, z+.93), (-.3, y, z+.93), .09)
+    elif v == 1:
+        for h in (.17, .48): bolt((-.85, 0, z+h), (.1, 0, z+h), .18)
+        for y in (-.24, .24): jar(.55, y, z, .2, .5)
+        for y in (-.4, .4): tube('dwood', [(-.8, y, z+.05), (.9, y, z+.76)], .04, 6)
+        pillow('linen', (-.4, 0, z+.72), .35, .3, .15)
+    else:
+        chest(.5, z, .6, .55); standing('sack', z, .45, (-.6,), .25); pillow('sack', (-.02, 0, z+.18), .3, .36, .18, PI/2)
+        jar(.05, -.3, z+.34, .14, .3); pillow('linen', (.5, 0, z+.68), .34, .3, .15, .2)
+
+def house_goods():
+    for v in range(3):
+        before = set(kit.PARTS); name = f'house goods {v+1}'
+        cart(name, (1, 0, 2)[v]); goods(v); move([p for p in kit.PARTS if p not in before], (v-1)*2.6)
+    kit.part('')
+
+# ---------- the raft on the Mere
+def raft():
+    for i in range(9):
+        y = -1.3 + i*.325; log((-3.0-rnd.uniform(0, .25), y, .14), (3.0+rnd.uniform(0, .25), y, .14), .17, .155, 8)
+    for x in (-2.3, 0, 2.3):            # cross beams, tied to each log
+        kit.beam((x, -1.5, .34), (x, 1.5, .34), .14, .1, 'wood', t=tone())
+        for i in range(0, 9, 2): y = -1.3 + i*.325; tube('cord', [(x-.1, y, .26), (x-.04, y, .41), (x+.04, y, .41), (x+.1, y, .26)], .028, 4)
+    tube('dwood', [(0, 0, .2), (0, 0, 4.15)], [.095, .06], 8)
+    for i in range(6):                  # the sail of reed slats, which stands out in the wind
+        z0, z1 = 1.14 + i*.43, 1.14 + (i+1)*.43; bow = lambda k: .14 + math.sin(k/6*PI)*.24
+        for y0, y1 in ((-1.18, -.4), (-.4, .4), (.4, 1.18)):
+            q = [V((bow(i), y0, z0)), V((bow(i), y1, z0)), V((bow(i+1), y1, z1)), V((bow(i+1), y0, z1))]; t = tone(.86, 1)
+            for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])): kit.face('slats', f, t, along=(0, 1, 0)); kit.face('slats', [p - V((.012, 0, 0)) for p in f[::-1]], tone(.7, .85), along=(0, 1, 0))
+    for z in (1.14, 3.72): tube('dwood', [(.14, -1.27, z), (.14, 1.27, z)], .045, 7)
+    for y in (-1.15, 1.15): tube('cord', [(0, 0, 4.05), (.14, y, 3.72)], .014, 4); tube('cord', [(.14, y, 1.14), (-1.4, y*.9, .4)], .014, 4)
+    for x in (-3.0,):                   # the post and the long oar at the back
+        tube('dwood', [(-2.75, .55, .3), (-2.75, .55, .95)], .06, 7)
+        tube('dwood', [(-2.0, .45, 1.15), (-4.1, .75, -.02)], .038, 6)
+        kit.beam((-3.65, .685, .22), (-4.3, .78, -.13), .34, .04, 'wood', up=(0, 0, 1), t=tone())
+    before = set(kit.PARTS); kit.part('load')
+    standing('sack', .33, .55)
+    kit.PARTS['load'] = [([(a+1.8, b, c) for a, b, c in pts], uv, m, t) for pts, uv, m, t in kit.PARTS['load']]
+    kit.part('')
+
+# ---------- the boat that people pull up a river
+def towed():
+    rows = ((-2.75, .34, .42, .86), (-2.3, .68, .16, .72), (-1.5, .86, .05, .65), (0, .9, .03, .63), (1.5, .86, .05, .65), (2.35, .6, .22, .74), (2.9, .2, .52, .95))
+    sec = lambda x, w, b, e: [V((x, -w, e)), V((x, -w*.95, b+(e-b)*.45)), V((x, -w*.72, b)), V((x, 0, b-.02)), V((x, w*.72, b)), V((x, w*.95, b+(e-b)*.45)), V((x, w, e))]
+    S = [sec(*r) for r in rows]
+    for i in range(len(S)-1):           # the planks, outside and inside
+        for j in range(6):
+            q = [S[i][j], S[i][j+1], S[i+1][j+1], S[i+1][j]]; t = tone(.76, 1.)
+            inner = [p + (V((p.x, 0, 1.1)) - p).normalized()*.05 for p in q]
+            for f in ((0, 3, 2), (0, 2, 1)): kit.face('wood', [q[k] for k in f], t, along=(1, 0, 0), u0=i*.8)
+            t = tone(.6, .82)
+            for f in ((0, 1, 2), (0, 2, 3)): kit.face('wood', [inner[k] for k in f], t, along=(1, 0, 0), u0=i*.8)
+    for j in (0, 6):
+        tube('dwood', [s[j] for s in S], .065, 6)
+    for end in (S[0], S[-1]):
+        c = sum(end, V((0, 0, 0)))/len(end)
+        for j in range(6):
+            f = [end[j], end[j+1], c]; f = f if end is S[0] else f[::-1]; kit.face('wood', f, tone(.7, .9)); kit.face('wood', [p + V((.01 if end is S[0] else -.01, 0, 0)) for p in f[::-1]], tone(.6, .8))
+        kit.face('wood', [end[0], end[6], c] if end is S[-1] else [end[6], end[0], c], tone(.8, 1))
+        tube('dwood', [end[3] + V((0, 0, -.03)), end[3].lerp(c, .6), c + V((0, 0, .32))], .07, 6)
+    for i in range(-3, 4): kit.beam((-2.2, i*.17, .2+abs(i)*.012), (2.2, i*.17, .2+abs(i)*.012), .165, .05, 'dwood', t=tone(.8, 1))
+    for x in (-2.0, 2.2):
+        w = np.interp(x, [r[0] for r in rows], [r[1] for r in rows]); kit.beam((x, -w, .66), (x, w, .66), .2, .06, 'wood')
+    tube('dwood', [(1.2, 0, .2), (1.2, 0, 1.65)], .065, 8)                           # the post for the tow line
+    tube('cord', [*ring((1.2, 0, 1.52), (1, 0, 0), (0, 1, 0), .075, .075, 8), ring((1.2, 0, 1.52), (1, 0, 0), (0, 1, 0), .075, .075, 8)[0]], .022, 4, caps=False)
+    tube('dwood', [(-1.7, .3, 1.3), (-3.0, 1.0, -.15)], .035, 6); kit.beam((-2.72, .85, .16), (-3.25, 1.14, -.4), .24, .04, 'wood', t=tone())
+    tube('cord', [(1.25, 0, 1.52), (3.4, .5, 1.25), (5.0, 1.2, 1.18)], .022, 5)
+    kit.part('load'); standing('sack', .23, .55, (-1.1, -.6, -.1, .4), .24); kit.part('')
 
 # ---------- the fast reed boat of the guard
 # x, half width, height of the keel, height of the edge
@@ -185,8 +520,14 @@ def tent():
             t = tone(.82, 1)
             for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])): kit.face('red', f, t); kit.face('red', [v - V((.008, 0, 0)) for v in f[::-1]], t)
 
+WOOD = ('wood', 'dwood', 'iron', 'cord', 'red', 'weave')
+USES = {'grain': ('sack', 'mat', 'weave', 'grain'), 'ore': ('weave', 'ore'), 'wood': ('bark', 'end'), 'stones': ('leather', 'gem'), 'salt': ('salt', 'linen', 'mat'),
+        'linen': ('linen', 'clay', 'leather'), 'fish': ('fish', 'weave', 'mat'), 'charcoal': ('sack', 'coal', 'weave'), 'spices': ('clay', 'leather')}
 MODELS = {
-    'cart-grain': (cart, ('wood', 'dwood', 'iron', 'sack', 'cord', 'red')),
+    **{f'carts-{g}': (lambda g=g: carts(g), WOOD + USES[g]) for g in LOADS},
+    'carts-house-goods': (house_goods, WOOD[:-1] + ('sack', 'linen', 'clay', 'leather')),
+    'raft': (raft, ('bark', 'end', 'wood', 'dwood', 'cord', 'slats', 'sack')),
+    'boat-towed': (towed, ('wood', 'dwood', 'cord', 'sack')),
     'boat-guard': (boat, ('reed', 'cord', 'wood', 'dwood')),
     'tent-army': (tent, ('canvas', 'dwood', 'cord', 'red')),
 }
@@ -194,4 +535,7 @@ MODELS = {
 if __name__ == '__main__':
     out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
     for name, (make, bands) in MODELS.items():
-        img = kit.start(7, bands); make(); kit.save(f'{out}/{name}.glb', img)
+        if sys.argv[2:] and name not in sys.argv[2:]: continue
+        img = kit.start(7, tuple(dict.fromkeys(bands))); kit.GLOW.clear(); make()
+        for p in [p for p, F in kit.PARTS.items() if not F]: del kit.PARTS[p]
+        kit.save(f'{out}/{name}.glb', img)
