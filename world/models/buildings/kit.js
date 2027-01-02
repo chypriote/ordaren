@@ -39,6 +39,8 @@ let parts, at = new T.Matrix4();
 const v3 = p => new T.Vector3(...p);
 export function put(geo, mat, local) { const g = geo.index ? geo.toNonIndexed() : geo; if (local) g.applyMatrix4(local); g.applyMatrix4(at); (parts.get(mat) ?? parts.set(mat, []).get(mat)).push(g) }
 const mv = (x, y, z, ry = 0, rx = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1));
+// the place and turn that on() has set, for a model that is not drawn here
+export const here = () => at.clone();
 export function on(x, y, z, ry, f) { const o = at; at = o.clone().multiply(mv(x, y, z, ry)); f(); at = o }
 export function build(f) {
   parts = new Map(); at = new T.Matrix4(); f();

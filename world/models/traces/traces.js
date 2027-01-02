@@ -118,11 +118,12 @@ function make(t, poor) {
   const c = narmay(); reseed(900 + t * 2 + poor);
   // the people of the city do not change in this test: only the marked houses get another state
   let k = 0; const marked = [];
-  c.put = c.put.filter(h => { const kind = near(h, [-62, 55], 30) ? 'fire' : near(h, [-62, -88], 30) ? 'hunger' : null; if (!kind) return true; const s = stateOf(kind, t, poor, k++); if (s) marked.push([h, s]); if (s == 'boarded') h.wash = '#8f938f'; return !s || s == 'boarded' });
+  c.put = c.put.filter(h => { const kind = near(h, [-62, 55], 30) ? 'fire' : near(h, [-62, -88], 30) ? 'hunger' : null; if (!kind) return true; const s = stateOf(kind, t, poor, k++); if (s) marked.push([h, s]); if (s == 'boarded') h.wash = '#8f938f', h.code = true; /* the boards fit the openings of the code house */ return !s || s == 'boarded' });
   // read the doors and windows now: a model cannot be built while the city is built
   for (const h of c.put) if (h.wash) h.holes = holesOf(h);
   // the bridge is the first job of the model: draw it again
   c.jobs[0] = () => bridge(c, t, poor);
+  c.art = c.art.filter(a => a.name != 'bridge-low-and-long');
 
   // the siege: a hole, or new stone where the hole was
   const open = t == 0 || (t == 1 && poor);

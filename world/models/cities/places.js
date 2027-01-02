@@ -12,7 +12,6 @@ import * as M2 from './mere.js';
 import * as S2 from './sorenai.js';
 import * as G2 from './groves.js';
 import { solvano, vauquet, campouvre } from './varagne.js';
-import { loadSpecial } from '../buildings/painted.js';
 import { City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), cutS = M('block', '#a39b88'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), cols = ['#7d5a4a', '#5a6a58', '#8a6a3a', '#58606c', '#6d5a3c'];
 export const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
@@ -24,9 +23,6 @@ export const cloths = ['#c2873a', '#8f3a4a', '#6d7f56', '#58708a', '#b58d6a'];
 const bridge = (x0, x1, n, W, top, y0, m = stone) => { const d = arcD(x0, x1, top, y0), p = Array.from({ length: n + 1 }, (_, i) => mix(x0 + 4, x1 - 4, i / n)); span(p, W, d, 2.2, 0, 1.3, m, -6); strip(x0 - 2, x1 + 2, -W / 2, W / 2, d, M('slab', '#a39b88'), .1, 3); for (const s of [-1, 1]) parapet(x0, x1, s * (W / 2 - .25), d, 1, .5, m); return d };
 
 // ---- Foscar
-await loadSpecial('school-tranelle', 'school-varagne', 'school-neresol', 'school-mere', 'hall-divided-in-two', 'hall-of-belisond', 'hall-of-luctarond', 'castle-of-foscar', 'castle-of-a-duke', 'kiln-one-oven',
-  'bridge-with-a-toll-house', 'bridge-high-in-the-middle', 'bridge-low-and-long', 'council-yard-with-steps', 'council-on-a-slope', 'council-around-the-water', 'tank-three-vaults', 'horn-four-posts',
-  'mill-in-the-stream', 'mill-two-wheels', 'mill-below-a-pond', 'mill-broken', 'inn-varagne-owner-behind', 'inn-varagne-owner-toward-road', 'inn-varagne-owner-in-one-line');
 function foscar() {
   const c = new City({ size: 262, seed: 23, base: '#8a9458', soil: '#9a8461', roadC: '#af9468', foot: stone, cut: '#75624a', waterC: '#54858a', h: (x, z) => 3 + smooth((x + 60) / 320) * 24 * (1 + .25 * noise(z / 90, 3)) + noise(x / 60, z / 60) * 2.2 * smooth((Math.hypot(x - 25, z) - 90) / 90) + smooth((-150 - x) / 130) * 8,
     rivers: [{ p: [[-122, -300], [-106, -200], [-101, -90], [-99, 0], [-106, 110], [-101, 210], [-97, 300]], w: 21, y: 0, bank: 9 }] });

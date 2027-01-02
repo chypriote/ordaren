@@ -2,6 +2,15 @@
 import { P, M, C, build, on, lie, box, quad, tri, gable, hip, shed, cyl, tube, ring, ball, mound, rod, disc, soup, door, win, person, rnd, reseed } from './kit.js';
 import * as B from './buildings.js';
 import * as H from './houses.js';
+import * as T from 'three';
+import { loadHouses, stamp, stampHouse, withPainted } from './painted.js';
+import { trees as loadTrees, paint } from '../lib/trees.js';
+await loadHouses('dry', 'varagne', 'medrenne');
+const TREES = Object.fromEntries((await loadTrees(T, 'olmari', 'corazzi')).map((t, i) => [['olmari', 'corazzi'][i], { ...t, parts: [[t.geo, paint(T, t)]] }]));
+// wide: the share of the painted width, so that the houses and platforms under a crown still show
+const tree = (kind, x, z, h, turn = 0, wide = 1) => { const k = h / TREES[kind].size[1]; stamp(TREES[kind].parts, x, 0, z, turn, [k * wide, k, k * wide]) };
+// the houses of a town: the first three plans of the land, which are the small ones
+const PLAIN = { dry: [0, 1, 3], varagne: [0, 1, 2] };
 const I = Math.PI, { sand, road, beam, dark, clay, wet, cart, well, brick, brick2, reed } = B, { log, turf, logEnd, smoke, earth, straw, fresh, rush, bark, moss, rope, floorO, linen, skin, skin2, stack, logHall } = H;
 const leafs = ['#4f6f3f', '#5f8049', '#43603c', '#6f8f50'].map(c => M('turf', c)), copper = C('#b5673a'), red = C('#a8324a'), blue = C('#35457f'), fruit = C('#8a5a30');
 const r = (a = 1, b = 0) => b + (a - b) * rnd();
@@ -15,24 +24,14 @@ function tuft(p, s, n = 9) {
     const x = add3(m, w), y = add3(m, w, -1); x[1] += k * .1; y[1] += k * .1; L[Math.floor(rnd() * 4)].push(...o, ...m, ...x, ...m, ...e, ...x, ...o, ...y, ...m, ...m, ...y, ...e) }
   L.forEach((v, i) => soup(v, leafs[i]));
 }
-// Olmari: layers of branches with open air between them. arms: [height share, angle, length] of extra branches
-function olmari(x, z, h, sd, arms = [], low = .3) {
-  reseed(sd); on(x, 0, z, 0, () => {
-    const R = h * .058; tube(R * .3, R, h * .94, bark, 0, 0, 0, 18);
-    for (let i = 0; i < 9; i++) { const a = i / 9 * I * 2 + r(.4), l = R * r(3.6, 2.2); limb([Math.cos(a) * R * .7, R * 1.5, Math.sin(a) * R * .7], [Math.cos(a) * l, -.3, Math.sin(a) * l], R * .34, R * .13) }
-    const arm = (y, a, l, t) => { const d = [Math.cos(a), r(.22, .06), Math.sin(a)], e = [d[0] * l, y + d[1] * l, d[2] * l]; limb([0, y, 0], e, R * t, R * t * .35);
-      for (let i = 1; i <= 4; i++) { const f = .35 + i * .16, q = [d[0] * l * f, y + d[1] * l * f + R * .2, d[2] * l * f], b = a + (i % 2 ? 1 : -1) * r(1, .6), k = l * (1.05 - f) * r(.8, .5) + h * .03, g = [q[0] + Math.cos(b) * k, q[1] + r(.2, 0) * k, q[2] + Math.sin(b) * k]; limb(q, g, R * t * .4, R * .07); tuft(g, h * .085); tuft(q.map((v, j) => (v + g[j]) / 2), h * .06, 5) } tuft(e, h * .09, 11); if (rnd() < .5) { rod([e[0], e[1], e[2]], [e[0], e[1] - h * .07, e[2]], .05, rope); ball(.35, fruit, e[0], e[1] - h * .07, e[2]) } };
-    let a = r(6); [[.3, 4, .36], [.44, 5, .4], [.57, 5, .36], [.7, 6, .3], [.82, 5, .23], [.92, 4, .14]].forEach(([f, n, l], j) => { if (f < low) return; a += 1.1; for (let i = 0; i < n; i++) arm(h * f + r(2, -2), a + i / n * I * 2 + r(.3, -.3), h * l * r(1.1, .85), .32 - j * .035) });
-    for (const [f, q, l] of arms) arm(h * f, q, l, .36);
-  });
-}
-const corazzi = (x, z, h) => { cyl(h * .012, h * .028, h, M('bark', '#8d8272'), x, 0, z, 8); for (const f of [.7, .82, .92, 1]) tuft([x, h * f, z], h * (.3 - f * .12), 7) };
+const olmari = (x, z, h, sd) => tree('olmari', x, z, h, sd, .62);
+const corazzi = (x, z, h) => tree('corazzi', x, z, h, x);
 const thorn = (x, z) => { const g = C('#8b8a80'); cyl(.08, .16, 2.4, g, x, 0, z, 6); for (let i = 0; i < 7; i++) { const a = r(6.3), y = r(2.3, 1.2); rod([x, y, z], [x + Math.cos(a) * 1.6, y + r(1.5, .6), z + Math.sin(a) * 1.6], .05, g) } tuft([x, 3.2, z], 1.1, 5) };
 const flowers = (x, z, R, c, n = 40) => { for (let i = 0; i < n; i++) { const a = r(6.3), q = Math.sqrt(rnd()) * R, X = x + Math.cos(a) * q, Z = z + Math.sin(a) * q, h = r(1.2, .5); rod([X, 0, Z], [X, h, Z], .05, C('#40583a')); ball(r(.34, .2), c, X, h, Z) } };
 const roundHut = (x, y, z, R = 2.4) => { H.disk(R + 1.6, y, x, z); H.roundHouse(R, y, x, z); };
 const rail = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2); for (const s of [-.7, .7]) for (const u of [0, 1.1]) { let o; for (let i = 0; i <= n; i++) { const t = i / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * I) * 1.6 + u, a[2] + (b[2] - a[2]) * t + s]; if (o) rod(o, q, .05, rope); if (!u && s < 0) rod(q, [q[0], q[1], q[2] + 1.4], .09, fresh); o = q } } };
 const olmiro = (x, z, y = 0) => person(x, z, '#5f7a4a', y, null, 1.4);
-const box2 = (x, z, w, d, ry, h, wall, roof, k = .42) => on(x, 0, z, ry, () => { box(w, h, d, wall); gable(w, d, w * k, roof, wall, 0, h, 0, .5); door(0, d / 2 + .02); win(-w * .3, h * .55, d / 2 + .02); win(w * .3, h * .55, d / 2 + .02); if (h > 4) for (const s of [-1, 1]) win(s * w * .22, h - 1, d / 2 + .02) });
+const box2 = (x, z, ry, land, room = 11) => stampHouse(land, PLAIN[land], x, z, ry, room);
 const stump = (x, z, R) => { cyl(R, R * 1.25, 1.1, bark, x, 0, z, 14); disc2(x, 1.12, z, R * .96) }, disc2 = (x, y, z, R) => ring(0, R, C('#d2ab72'), y, x, z);
 
 // ---- Fierpel. North is -z. The road goes through the hall along x
@@ -53,8 +52,8 @@ function fierpel() {
   const frame = (x, z, ry) => on(x, 0, z, ry, () => { for (const s of [-1.3, 1.3]) rod([s, 0, 0], [s, 2.6, 0], .08, logEnd); for (const y of [.5, 2.5]) rod([-1.3, y, 0], [1.3, y, 0], .07, logEnd); box(2, 1.7, .05, rnd() < .5 ? skin : skin2, 0, .65, 0) });
   for (let i = 0; i < 9; i++) frame(12 + (i % 3) * 4, -9 - Math.floor(i / 3) * 5, .5 + r(.3)); for (let i = 0; i < 4; i++) frame(-12 - i * 3.6, -8 - i, -.4);
   // the town: log houses in the north, earth houses in the south
-  for (const [x, z, ry] of [[-30, -26, .3], [34, -30, -.4], [-12, -52, 1.4], [22, -54, 1.2]]) on(x, 0, z, ry, () => { logHall(7, 18, 2.3, 2.9, [-5, 3]); door(0, 9.05) });
-  for (const [x, z, ry] of [[-26, 18, P], [-27, 33, P], [22, 17, -P], [25, 32, -P], [-6, 52, I], [10, 53, I], [40, 16, I]]) box2(x, z, 6.5, 9, ry, 3, earth, straw, .45);
+  for (const [x, z, ry] of [[-30, -26, .3], [34, -30, -.4], [-12, -52, 1.4], [22, -54, 1.2]]) stampHouse('medrenne', [1, 2], x, z, ry, 20);
+  for (const [x, z, ry] of [[-26, 18, P], [-27, 33, P], [22, 17, -P], [25, 32, -P], [-6, 52, I], [10, 53, I], [40, 16, I]]) box2(x, z, ry, 'varagne');
   reseed(9); for (let i = 0; i < 26; i++) { const a = r(6.3), q = r(88, 62); thorn(Math.cos(a) * q, Math.sin(a) * q - 12) } stack(-22, -9, log); stack(-22, -13, log);
   cart(16, 1.2, P + .1); cart(-14, -1.6, -P); cart(22, 5.5, .4); well(-15, 9);
   for (const [x, z] of [[-3, -1.8], [1, -1.6], [4, -1.7], [13, -5], [10, -14], [-10, -7]]) person(x, z, '#5d4a3a', 0, '#4e3d2e'); for (const [x, z] of [[-1, 1.6], [2.5, 1.5], [5, 2], [15, 4], [-12, 5], [-9, 14]]) person(x, z, ['#5f7f45', '#8a6a3a', '#7a8f55'][Math.abs(x | 0) % 3]);
@@ -84,7 +83,7 @@ function vassarn() {
   for (const [x, z, h, s] of [[-52, -44, 66, 31], [-96, -58, 74, 38], [-58, -96, 70, 45], [-112, -106, 72, 90], [-140, -52, 68, 91], [-6, -112, 64, 92], [-160, -112, 74, 93], [-66, -150, 70, 94]]) olmari(x, z, h, s, s == 31 ? [[.4, .72, 30]] : []);
   box(52, .05, 1400, C('#b5ab98'), 116, -.02, 0, .05); box(26, .06, 1400, wet, 122, 0, 0, .05); box(9, 1.6, 84, B.greyD, 90, 0, 22, .05); box(9.4, .25, 84, B.cut, 90, 1.6, 22, .05);
   const boat = (x, z, ry) => on(x, .3, z, ry, () => { box(3.4, .9, 11, fresh); for (const s of [-1, 1]) tri([[-1.7, .9, s * 5.5], [1.7, .9, s * 5.5], [0, 1.1, s * 8.2]], fresh), tri([[-1.7, 0, s * 5.5], [1.7, 0, s * 5.5], [0, 1.1, s * 8.2]], fresh); box(2.6, 1, 6, M('mat', '#b59c68'), 0, .9) }); boat(100, -8, .06); boat(100.5, 14, .02); boat(114, 40, .2); boat(124, -30, -.1); boat(98.5, 40, .05); boat(127, 78, .05);
-  reseed(8); for (const [x, z, ry] of [[-12, 58, P], [12, 59, -P], [-12, 71, P], [12, 72, -P], [-12, 84, P], [12, 85, -P], [-12, 97, P], [12, 98, -P], [-28, 62, 0], [-41, 58, 0], [-28, 79, 0], [-42, 76, 0], [-28, 95, 0], [28, 62, 0], [42, 56, 0], [29, 79, 0], [43, 74, 0], [57, 66, 0], [29, 96, 0], [44, 92, 0], [58, 85, 0], [58, 44, P], [70, 52, P], [58, 28, P], [71, 34, P], [60, 10, P], [73, 14, P], [71, -6, P]]) { const up = rnd() < .3; box2(x + r(1), z + r(1), 6.6, 9.5, ry, up ? 5.6 : 2.9, rnd() < .5 ? brick : brick2, reed, .5) }
+  reseed(8); for (const [x, z, ry] of [[-12, 58, P], [12, 59, -P], [-12, 71, P], [12, 72, -P], [-12, 84, P], [12, 85, -P], [-12, 97, P], [12, 98, -P], [-28, 62, 0], [-41, 58, 0], [-28, 79, 0], [-42, 76, 0], [-28, 95, 0], [28, 62, 0], [42, 56, 0], [29, 79, 0], [43, 74, 0], [57, 66, 0], [29, 96, 0], [44, 92, 0], [58, 85, 0], [58, 44, P], [70, 52, P], [58, 28, P], [71, 34, P], [60, 10, P], [73, 14, P], [71, -6, P]]) { box2(x + r(1), z + r(1), ry, 'dry') }
   box(5, .05, 70, sand, 0, 0, 78); box(92, .05, 4.6, sand, 44, 0, 50); cart(30, 50.4, P); cart(78, 49, P); cart(-1, 74, 0);
   for (const [x, z, h = 0] of [[92, 26, 1.8], [91, 18, 1.8], [90, 4, 1.8], [62, 51], [20, 49], [84, 50]]) person(x, z, '#8a4b2c', h);
 }
@@ -102,7 +101,7 @@ function tagnova() {
   for (let i = 0; i < 34; i++) { const x = -200 + i * 7 + r(3), z = -78 + r(7, -7); rod([x, .4, z], [x + r(16, 10), .4, z + r(3, -3)], r(1.2, .6), bark) }
   for (const [X, Z] of [[34, -62], [34, 58], [16, 60]]) for (let i = 0; i < 5; i++) for (let k = 0; k < 5 - i; k++) rod([X - 8, 1 + i * 1.8, Z + k * 2.1 + i], [X + 8, 1 + i * 1.8, Z + k * 2.1 + i], 1, bark);
   // the town lies on both sides of the row, and the stumps behind it
-  reseed(8); for (let i = 0; i < 42; i++) { const x = -88 + (i % 14) * 9.6, k = Math.floor(i / 14), z = k == 0 ? 27 : k == 1 ? -27 : (i % 2 ? 44 : -44), up = rnd() < .35; if (rnd() < .1) continue; box2(x + r(1), z + r(1.5), 6.6, 9.5, z > 0 ? I : 0, up ? 5.4 : 3, yellow, rnd() < .5 ? reed : rush, .5) }
+  reseed(8); for (let i = 0; i < 42; i++) { const x = -88 + (i % 14) * 9.6, k = Math.floor(i / 14), z = k == 0 ? 27 : k == 1 ? -27 : (i % 2 ? 44 : -44); if (rnd() < .1) continue; box2(x + r(1), z + r(1.5), z > 0 ? I : 0, 'dry', 9.5) }
   for (let i = 0; i < 90; i++) { const x = r(30, -215), z = (rnd() < .6 ? 1 : -1) * r(150, 60); if (z < -60 && z > -96 || x > -2 && z < 75) continue; stump(x, z, r(2.6, .9)) } for (let i = 0; i < 26; i++) stump(r(-100, -165), (i % 2 ? 1 : -1) * r(56, 18), r(2.6, 1.2));
   box(150, .05, 5, sand, -30, 0, 17); box(150, .05, 5, sand, -30, 0, -17); for (const [x, z, a] of [[20, 17, P], [-20, -17, P], [-50, 17, P]]) cart(x, z, a);
   for (const [x, z, h = 0] of [[52, 14, 2.05], [51, 22, 2.05], [53, -12, 2.05], [70, 6, 2], [30, 17], [10, 16], [-14, -16], [-40, 17], [26, -16]]) person(x, z, '#8a4b2c', h);
@@ -131,12 +130,12 @@ function attenport() {
   // the head lies next to the road. The inn leans on it
   on(8, 2.6, -11.5, -.5, () => crownHead(3.4)); on(20.5, 0, -13.5, 0, () => { box(17, 3, 7.5, earth); on(0, 0, 0, P, () => gable(7.5, 17, 3.4, straw, earth, 0, 3, 0, .6)); door(-2, 3.8); for (const x of [-6, 2.5, 6]) win(x, 1.7, 3.8); box(6, .12, 1, beam, 3, .7, 5) });
   // the town: pressed earth, and the lower rows of the walls are pieces of the kings
-  for (const [x, z, ry, st] of [[2, 14, I, 1], [12, 15, I, 0], [22, 14, I, 1], [32, 15, I, 0], [42, 14, I, 1], [38, -14, 0, 0], [48, -13, 0, 1], [58, -14, 0, 0], [54, 15, I, 0], [66, 14, I, 1], [16, 31, P, 0], [30, 32, -P, 1], [46, 31, P, 0], [24, -31, 0, 1], [40, -30, 0, 0], [54, -31, P, 0], [70, -15, 0, 1]]) { box2(x, z, 6.6, 9, ry, 3, earth, straw, .45); if (st) on(x, 0, z, ry, () => { for (const s of [-1, 1]) box(.5, 1.1, 9.2, kingS, s * 3.2, 0, 0); for (const s of [-1, 1]) box(2.4, 1.1, .5, kingS, s * 2, 0, 4.45) }) }
+  for (const [x, z, ry, st] of [[2, 14, I, 1], [12, 15, I, 0], [22, 14, I, 1], [32, 15, I, 0], [42, 14, I, 1], [38, -14, 0, 0], [48, -13, 0, 1], [58, -14, 0, 0], [54, 15, I, 0], [66, 14, I, 1], [16, 31, P, 0], [30, 32, -P, 1], [46, 31, P, 0], [24, -31, 0, 1], [40, -30, 0, 0], [54, -31, P, 0], [70, -15, 0, 1]]) { const p = box2(x, z, ry, 'varagne', 10); if (st) on(x, 0, z, ry, () => { for (const s of [-1, 1]) box(.5, 1.1, p.d * .8, kingS, s * p.w * .46, 0, 0) }) }
   well(-6, 9); H.stack(3, 24, log); cart(-8, 2.4, P); cart(-48, -.6, P); cart(-53, .8, P); cart(-58, -.4, P); cart(14, -5.4, 0);
   reseed(14); for (let i = 0; i < 34; i++) { const x = r(130, -150), z = (i % 2 ? 1 : -1) * r(95, 44); thorn(x, z) }
   for (const [x, z] of [[-46, 1], [-51, -1.6], [-56, 1.8], [-44, -1.2], [-9, 6], [-4, 5.5], [2, -5], [12, -7], [24, -6], [30, 5], [44, -4]]) person(x, z, ['#8a6a3a', '#5f7f45', '#a5603a'][(x * x) % 3 | 0]);
 }
-const L = (k, n, size, why, f, dist, az, o) => ({ k, n, v: [{ n: 'Model', size, why, make: () => build(f), dist, az, ...o }] });
+const L = (k, n, size, why, f, dist, az, o) => ({ k, n, v: [{ n: 'Model', size, why, make: () => withPainted(f), dist, az, ...o }] });
 
 export { olmari, box2, kingStanding, kingBroken, corazzi };
 export const list = [
