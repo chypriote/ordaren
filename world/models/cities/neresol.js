@@ -159,3 +159,15 @@ export function bevvig() {
   paintSlope(c, (x, z, s) => s > .62 ? (noise(x / 8, z / 8) > 0 ? '#a08a66' : '#94805f') : null, 2.5);
   c.thin(8000); c.farm(150, ['#5d8c3a', '#6b9440', '#8aa04a', '#d8b13f', '#cfa63a', '#4f7d35'], { lot: -.9, w: [18, 32], ok: (x, z) => G(x, z) > 4 }); c.farm(40, ['#c9ad62', '#bfa25c', '#d0b56c'], { lot: -.1, ok: (x, z) => G(x, z) < 0 && G(x, z) > -26 }); c.woods(150, { heap: 5, s: [3.2, 5.6], c: ['#5b7a3c', '#6b8440', '#4f6b34'], ok: (x, z) => G(x, z) > 2 }); c.woods(50, { heap: 1, s: [1.4, 2.4], c: ['#8a8a52', '#97935a'], ok: (x, z) => G(x, z) < -20 }); c.arms = ['bevvig', '#2f5f7d', ...M0, 58]; return c;
 }
+
+// ---- Grafolt: on the richest ground of Neresol, with the arena for duels at the side of the city
+export function grafolt() {
+  const c = new City({ ...ner, size: 272, step: 2.4, seed: 223, hs: .82, base: '#97a34c', h: (x, z) => noise(x / 80, z / 80) * 2.4 + smooth((-x - 90) / 220) * 10 + 2 });
+  const A = c.area = [[-126, -78], [-80, -124], [-6, -136], [62, -118], [86, -70], [140, -62], [172, -10], [164, 46], [116, 74], [78, 70], [52, 116], [-20, 132], [-90, 108], [-132, 44]], R = (p, w, o) => c.street(p, w, o), M0 = [-22, 2];
+  R([M0, [-80, -6], [-130, -14], [-200, -36], head(285, 330)], 6.6); R([M0, [-26, -64], [-16, -136], [-6, -220], head(2, 330)], 6); R([M0, [-14, 70], [-24, 132], [-46, 220], head(190, 330)], 6); R([M0, [40, 4], [80, 2], [93, 2]], 7.5, i); R([[93, 2], [96, -44], [140, -44], [200, -70], head(70, 330)], 5.6);
+  R([[-96, -54], [-30, -40], [46, -52]], 4.6, i); R([[-92, 62], [-22, 52], [46, 58]], 4.6, i);
+  c.at(128, 2, I / 2, () => cityModel('arena'), 50, 62, 1); evening(c, ...M0, .1, 10, 13, 10, 1); c.set('council-yard-with-steps', -62, 34, .2, .7, 30, 30); c.set('school-neresol', 34, 88, .3, .6, 21, 21);
+  banked(c, 22, -96, 0); banked(c, -56, -84, .3); forge(c, -104, 22, 1.4); forge(c, 52, -26, -.4); tombs(c, -176, 66, .4, 6);
+  lanes(c, { gap: 25, a: .1, warp: 7, min: 13 }); c.wall(A, { ...wallN }); fill(c, 'nercity', 188, { share: [5, 7, 3, 3, 1], small: [6, 3, 0, 0, 0], out: 14, outShare: [4, 7, 1, 1, 0], gardens: 38 }); c.thin(9600);
+  c.farm(340, grainN, { lot: -.45 }); c.woods(90, { heap: 6, s: [3.4, 5.6], c: ['#4f6b34', '#5b7a3c', '#6b8440'] }); c.arms = ['grafolt', '#8a5a2a', ...M0, 58]; return c;
+}

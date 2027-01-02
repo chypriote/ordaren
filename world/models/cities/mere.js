@@ -156,3 +156,20 @@ export function selmarc() {
   mudPaint(c, land); paintSlope(c, (x, z, s) => { const d = land(x, z); return d > -4 && d < 14 && s > .4 ? (noise(x / 6, z / 6) > 0 ? '#8d7567' : '#87715f') : null }, 2.2);
   const wood = (x, z) => x < -150 + noise(z / 34, 5) * 40 && land(x, z) > 20; c.thin(7000); c.farm(110, crops, { lot: -.35, ok: (x, z) => land(x, z) > 20 && !wood(x, z) }); c.woods(320, { heap: 9, s: [8, 14], c: ['#3f5a34', '#48663a', '#54703f'], ok: wood }); c.woods(60, { heap: 5, s: [3, 5], ok: (x, z) => land(x, z) > 14 }); reeds(c, sh, { n: 700, a: 0, b: 12, side: 1, h: 3, ok: (x, z) => land(x, z) < 0 && (z < -110 || x < -20) }); c.arms = ['selmarc', '#3a5a3f', -78, 24, 60]; return c;
 }
+
+// ---- Ilena: a great island with a forest, stilts all around, and the rock in the mud with its halls
+export function ilena() {
+  const mk = l => curve([...l, l[0]], 5), isle = mk([[-210, -70], [-160, -150], [-70, -168], [10, -130], [38, -70], [26, -6], [50, 60], [10, 118], [-70, 150], [-150, 128], [-206, 60]]), D = (x, z) => inside(x, z, isle) ? lineD(x, z, isle) : -lineD(x, z, isle), T = [142, 26];
+  const c = new City({ ...coastC, size: 262, step: 2.2, seed: 229, hs: .86, h: (x, z) => { const d = D(x, z) + noise(x / 11, z / 11) * 2.4; return d < 0 ? noise(x / 16, z / 16) * .5 - .2 : 9.4 * smooth(d / 12) + smooth((d - 30) / 110) * 12 * (1 + .3 * noise(x / 50, z / 50)) } });
+  const R = (p, w, o) => c.street(p, w, o), M0 = [-26, 2], town = c.area = [[-96, -62], [-30, -96], [14, -74], [34, -18], [30, 44], [-4, 82], [-66, 92], [-108, 40]];
+  R([M0, [-70, -6], [-120, -30], [-160, -20]], 5, i); R([M0, [-34, -60], [-70, -110]], 4.4, i); R([M0, [-30, 60], [-66, 100]], 4.4, i); R([M0, [4, 10], [24, 12]], 5.4, i);
+  c.at(...T, 0, () => cityModel('tide-rock'), 82, 76, 1.5);
+  // from the island to the rock, and roads on stilts around the shore
+  walk(c, [[24, 12], [60, 30], [94, 10], [T[0] - 3, T[1] - 31]], 3.6); walk(c, [[24, 12], [56, -20], [74, -76], [50, -124], [10, -152]], 3.4); walk(c, [[60, 30], [78, 72], [58, 118], [14, 146], [-40, 172]], 3.4); walk(c, [[74, -76], [122, -96], [176, -104]], 3); walk(c, [[78, 72], [120, 96], [170, 104]], 3);
+  square(c, ...M0, .2, 9, 6.5, 6, 3); c.set('school-mere', -96, 44, .4, .58, 19, 19); c.at(-66, -46, .3, scale, 12, 11, .85);
+  c.houses('water', 52, { area: [[34, -140], [128, -150], [196, -96], [150, -44], [96, -18], [74, 70], [180, 74], [176, 130], [92, 160], [-30, 196], [-20, 140], [30, 100], [44, 40], [32, -70]], gap: .5, share: [5, 8, 3, 3, 1] });
+  lanes(c, { gap: 24, a: .3, warp: 9, w: 3.6, min: 10, area: town }); c.houses('coast', 34, { gap: .3, share: [5, 7, 3, 2, 1] }); c.thin(3700);
+  c.jobs.push(() => { for (const [x, z, a, k] of [[206, -20, .4, 0], [196, 44, 2, 1], [120, -130, 1, 0], [70, 180, .3, 2], [-200, 150, 1.2, 1]]) raftM(x, z, a, k) });
+  mudPaint(c, D); paintSlope(c, (x, z, s) => { const d = D(x, z); return d > -4 && d < 14 && s > .4 ? (noise(x / 6, z / 6) > 0 ? '#8d7567' : '#87715f') : null }, 2.2);
+  const wood = (x, z) => D(x, z) > 14 && !inside(x, z, town); c.woods(420, { heap: 9, s: [7, 12], c: ['#3f5a34', '#48663a', '#54703f'], ok: wood }); c.farm(40, crops, { lot: -.35, ok: (x, z) => D(x, z) > 18 && !wood(x, z) }); reeds(c, isle, { n: 500, a: -14, b: 0, side: 1, h: 3, ok: (x, z) => D(x, z) < 0 && x < 0 }); c.arms = ['ilena', '#2f5a6a', ...M0, 54]; return c;
+}

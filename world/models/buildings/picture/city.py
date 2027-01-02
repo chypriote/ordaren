@@ -131,11 +131,68 @@ def gate_roof_thatch(): gate_roof('thatch', STRAW)
 def gate_roof_slate(): gate_roof('slate', GREYROOF)
 def gate_roof_tile(): gate_roof('tile', GREYROOF)
 
+# ---------- Piangra: the university, a closed yard with a lecture hall and a tall tower of books. 46 x 42
+def university():
+    walls(0, 13, 32, 13, 12, 'king'); gables(0, 13, 32, 13, 12, 5, 'king', 'slate', GREYROOF, over=.8, th=.4, cell=3.6)
+    for k in range(6):
+        x = -13+k*5.2; box('dark', (x, 6.45, 3), (1.5, .1, 6.5)); box('king', (x+2.6, 6, 0), (1, 1.2, 10), t=tone(.9, 1), skip=('bottom',))
+    door(0, 6.5, 3, 4.5)
+    for s in (-1, 1):                                   # the rooms of the students, with an open walk before them
+        walls(s*18, -6, 9, 25, 7, 'earth'); gables(s*18, -6, 25, 9, 7, 3, 'earth', 'thatch', STRAW, PI/2, over=.6, cell=1.8)
+        for y in range(-16, 7, 4):
+            box('dark', (s*13.45, y, 4.4), (.1, 1.1, 1.4)); box('king', (s*11.4, y, 0), (.7, .7, 3.4), t=tone(.9, 1))
+        box('wood', (s*12.5, -5, 3.4), (3, 24, .35), t=tone(.8, .95))
+    for a in (-1, 1): walls(a*9, -19, 9, 3, 6, 'king'); box('slate', (a*9, -19, 6), (9.6, 3.6, .5), t=tone(.85, 1))
+    for a in (-1, 1): box('king', (a*3.4, -19, 0), (2.4, 4, 9), t=tone(.9, 1), skip=('bottom',))
+    box('king', (0, -19, 5.5), (4.6, 4, 3.5), t=tone(.88, 1)); hip(0, -19, 9.4, 4, 9, 3, .5, th=.3, mat='slate', color=GREYROOF)
+    walls(12, 22, 9, 9, 27, 'king'); box('king', (12, 22, 27), (10.4, 10.4, .8), t=tone(.88, 1)); hip(12, 22, 9, 9, 27.8, 7, .6, th=.35, mat='slate', color=GREYROOF)
+    for z in (6, 12, 18, 23): box('dark', (12, 17.45, z), (1.2, .1, 2.2)); box('dark', (16.55, 22, z), (.1, 1.2, 2.2))
+    box('cut', (0, -6, -.1), (3.2, 24, .25)); box('cut', (0, -6, 0), (4, 4, 1.1)); box('stone', (0, -6, 1.1), (1.2, 1.2, 3.4), t=tone(.9, 1))
+
+# ---------- Grafolt: the arena for duels, oval, with steps to sit on. 58 x 46
+def arena():
+    n = 30; ring = lambda rx, ry, k, z: V((rx*math.cos(2*PI*k/n), ry*math.sin(2*PI*k/n), z))
+    def band(mat, rx0, ry0, z0, rx1, ry1, z1, k, tn): face(mat, [ring(rx0, ry0, k, z0), ring(rx0, ry0, k+1, z0), ring(rx1, ry1, k+1, z1), ring(rx1, ry1, k, z1)], tone(*tn))
+    face('earth', [ring(15, 10, k, .15) for k in range(n)], (1, 1, 1))
+    for k in range(n):
+        gate = k in (n*3//4-1, n*3//4, n//4-1, n//4)
+        if gate: continue
+        band('lava', 29, 23, 0, 29, 23, 11, k, (.86, 1)); band('plaster', 29, 23, 11, 27.6, 21.6, 11.4, k, (.85, 1)); band('lava', 27.6, 21.6, 11.4, 27.6, 21.6, 8.6, k, (.75, .9))
+        for i in range(4):                              # four rows of seats
+            a, b, z = 15+i*3.15, 10+i*2.9, 2.2+i*1.7
+            band('lava', a, b, z-1.7 if i else 0, a, b, z, k, (.7, .85)); band('stone', a, b, z, a+3.15, b+2.9, z, k, (.88, 1))
+        for m, z in ((k+.22, .4), (k+.22, 5.6)):         # the openings of the outer wall
+            face('dark', [ring(29.08, 23.08, m, z), ring(29.08, 23.08, m+.56, z), ring(29.08, 23.08, m+.56, z+3.4), ring(29.08, 23.08, m+.28, z+4.4), ring(29.08, 23.08, m, z+3.4)], (1, 1, 1))
+    for s in (-1, 1):                                   # the two gates, with roofs of tiles
+        for a in (-1, 1): walls(a*8, s*18.5, 4.6, 10, 13, 'lava'); hip(a*8, s*18.5, 4.6, 10, 13, 2.4, .5, th=.25, mat='tile', color=STRAW)
+        box('lava', (0, s*22, 7.5), (11.4, 2.4, 3.6), t=tone(.86, 1))
+
+# ---------- Ilena: a rock in the mud with houses around it and a great hall on top. 50 x 44, 34 m high
+def tide_rock():
+    n = 13; sides = [(rnd.uniform(.86, 1.12)) for _ in range(n)]
+    def ring(r, z, k): k %= n; a = 2*PI*k/n; return V((r*1.12*sides[k]*math.cos(a), r*sides[k]*math.sin(a), z))
+    steps = [(23, -1), (21.5, 5), (17, 5.4), (15.5, 12), (11.5, 12.4), (10, 20), (7.5, 20.4)]
+    for (r0, z0), (r1, z1) in zip(steps, steps[1:]):
+        for k in range(n): face('rim', [ring(r0, z0, k), ring(r0, z0, k+1), ring(r1, z1, k+1), ring(r1, z1, k)], tone(.62 if z1-z0 > 1 else .9, .85 if z1-z0 > 1 else 1))
+    face('rim', [ring(7.5, 20.4, k) for k in range(n)], tone(.85, 1))
+    for r, z, count, skip in ((19.3, 5.3, 12, (9,)), (13.4, 12.3, 9, (2,))):     # two rings of houses on the ledges
+        for i in range(count):
+            if i in skip: continue
+            a = 2*PI*(i+.5)/count; k = a/(2*PI)*n; s = sides[int(k) % n]*(1-(k % 1))+sides[(int(k)+1) % n]*(k % 1)
+            x, y = r*1.12*s*math.cos(a)*.97, r*s*math.sin(a)*.97; w = rnd.uniform(4, 5.6); h = rnd.uniform(3, 4.6); ry = a+PI/2
+            walls(x, y, w, 3.6, h, 'rimcut' if i % 3 else 'brick', z, ry); gables(x, y, w, 3.6, z+h, 1.9, 'rimcut', 'thatch', STRAW, ry, over=.35, th=.25, cell=1.8)
+    walls(0, 0, 11, 8, 8, 'rimcut', 20.3); gables(0, 0, 11, 8, 28.3, 4.4, 'rimcut', 'slate', GREYROOF, over=.6, cell=2.4)
+    walls(4.4, 1.5, 4, 4, 14, 'rimcut', 20.3); hip(4.4, 1.5, 4, 4, 34.3, 4, .4, th=.25, mat='slate', color=GREYROOF)
+    for x in (-3.4, -.6): box('dark', (x, -4.05, 23), (1.1, .1, 2.8))
+    for i in range(16):                                  # the stair from the mud to the first ledge
+        box('rimcut', (-1.5+i*.15, -24.5+i*.28, -1), (3.4, .6, 1+i*.4), t=tone(.85, 1), skip=('bottom',))
+
 VARAGNE = ['king', 'earth', 'thatch', 'stone', 'cut', 'slate', 'door', 'plank', *BASIC]
 NERESOL = ['plaster', 'lava', 'tile', 'stone', 'cut', 'door', 'plank', *BASIC]
 DUCHY = ['stone', 'cut', 'slate', 'brick', 'thatch', 'door', *BASIC]
 MERE = ['rim', 'rimcut', 'slate', 'brick', 'thatch', 'door', *BASIC]
 CITY = {
+    'university': (university, ['king', 'earth', 'thatch', 'stone', 'cut', 'slate', 'door', 'plank', *BASIC]), 'arena': (arena, ['lava', 'plaster', 'tile', 'stone', 'earth', 'door', *BASIC]), 'tide-rock': (tide_rock, MERE),
     'kings-hall': (kings_hall, VARAGNE), 'kings-hall-without-roof': (kings_hall_without_roof, VARAGNE), 'family-house': (family_house, VARAGNE), 'granary': (granary, VARAGNE),
     'scale-house': (scale_house, VARAGNE), 'guard-house': (guard_house, VARAGNE), 'gate-roof-thatch': (gate_roof_thatch, VARAGNE), 'gate-roof-slate': (gate_roof_slate, VARAGNE),
     'tall-house-neresol': (tall_house_neresol, NERESOL), 'smithy-neresol': (smithy_neresol, NERESOL), 'tomb': (tomb, NERESOL), 'gate-roof-tile': (gate_roof_tile, NERESOL),

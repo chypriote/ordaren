@@ -3,6 +3,7 @@ import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
+import { cityModel } from '../buildings/painted.js';
 import { head, folk, boat, stall, king, wallOf, kingsHall, family, granary, scaleHouse, span, grain, dark, plank, beam, sack, stone, cutS, cols, cloths } from './varagne.js';
 import { scatter } from './market.js';
 import { lanes, fill, paintSlope, guardHouse, near, reeds, offset, smoke, wallEnd, across, plankBridge } from './common.js';
@@ -108,4 +109,19 @@ export function labrig() {
   c.jobs.push(() => { for (let k = 0; k < 26; k++) { const x = r(60, -150), z = r(190, 60); if (D(x, z) < -26 && lineD(x, z, shore) > 24) boat(x, z, r(6), k % 3 == 0, .1, k % 4 == 1) } for (let k = 0; k < 16; k++) { const j = Math.floor((.24 + .3 * k / 16) * shore.length), a = shore[j], b = shore[j + 1], x = a[0], z = a[1] - 6; if (c.put.some(h => Math.hypot(h.x - x, h.z - z) < 8)) continue; on(x, c.y(x, z), z, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), () => { for (const s of [-3, 0, 3]) rod([s, 0, 0], [s, 2.6, 0], .14, beam); rod([-3.4, 2.5, 0], [3.4, 2.5, 0], .1, beam); quad([[-3, 2.4, 0], [3, 2.4, 0], [3, .6, .5], [-3, .6, .5]], M('mat', k % 2 ? '#8d8a6a' : '#6f7f86')) }) } });
   wallEnd(c, [-172, 56], [-143, 66], { m: wallOf.m, foot: wallOf.foot, cap: wallOf.cap, h: wallOf.h }); wallEnd(c, [97, 123], [68, 136], { m: wallOf.m, foot: wallOf.foot, cap: wallOf.cap, h: wallOf.h }); c.wall(A, { ...wallOf, open: (x, z) => D(x, z) < 13 || z > 100 && x < 95 || x < -160 && z > 57 }); fill(c, 'vcity', 174, { share: [8, 9, 2, 0, .7], out: 18, gardens: 50 }); c.thin(9000); reeds(c, shore, { n: 600, a: -8, b: 3, ok: (x, z) => x < -170 || x > 80 });
   c.farm(260, grain, { lot: -.35, ok: (x, z) => D(x, z) > 14 }); c.woods(240, { heap: 8, s: [3.4, 6], ok: (x, z) => D(x, z) > 10 }); c.paint.push(({ fill, line }) => { fill(W, '#948f6c'); line(shore, 12, '#bba977') }); c.arms = ['labrig', '#2f6d8c', -20, -6, 58]; return c;
+}
+
+// ---- Piangra: the largest city of Varagne, on the soft plain west of the great lake, with the university
+export function piangra() {
+  const shore = curve([[236, -320], [214, -224], [232, -130], [204, -50], [212, 40], [240, 118], [214, 210], [226, 320]], 5), W = [...shore, [330, 320], [330, -320]], D = (x, z) => inside(x, z, W) ? -lineD(x, z, shore) : lineD(x, z, shore);
+  const c = new City({ ...base, size: 282, step: 2.5, seed: 211, hs: .8, base: '#98a056', waterC: '#4f8a94', lakes: [{ p: W.map(([x, z]) => [clamp(x, -280, 280), clamp(z, -280, 280)]), y: 0 }], h: (x, z) => { const d = D(x, z); return d < 0 ? Math.max(-9, d * .22) - .4 : 2.4 * smooth(d / 10) + noise(x / 70, z / 70) * 1.6 * smooth((d - 40) / 60) + smooth((-130 - x) / 160) * 5 } });
+  const A = c.area = [[-132, -62], [-100, -114], [-42, -138], [36, -134], [92, -104], [124, -52], [132, 12], [112, 70], [74, 112], [8, 132], [-60, 120], [-112, 84], [-136, 20]], R = (p, w, o) => c.street(p, w, o), M0 = [-6, 14];
+  R([M0, [-70, 22], [-154, 24], [-220, 8], head(270, 340)], 6.6); R([M0, [-14, -50], [-34, -150], [-52, -220], head(350, 340)], 6); R([M0, [4, 80], [12, 152], [34, 230], head(170, 340)], 6); R([M0, [70, 6], [148, 14], [196, 18]], 6, i);
+  R([[-104, -46], [-30, -38], [46, -30], [104, -40]], 4.6, i); R([[-96, 72], [-20, 66], [50, 76], [98, 60]], 4.6, i);
+  c.at(24, -86, 0, () => cityModel('university'), 52, 48, 1); square(c, ...M0, .08, 13, 10, 10, 2); c.at(-42, 40, .1, scaleHouse, 11, 10, .85); c.set('school-varagne', -96, -14, .4, .64, 17, 17);
+  for (const [x, z, a] of [[64, 40, .1], [80, 40, .1], [96, 40, .1]]) c.at(x, z, a, () => granary(2), 15, 11, .68);
+  // the landing places on the lake, where the grain leaves
+  for (const z of [-26, 18, 64]) c.jobs.push(() => on(208 - (z > 50 ? -14 : 4), 0, z, I / 2, () => { box(3.4, .5, 34, plank, 0, 2.2, 14); for (let q = 2; q < 30; q += 6) for (const s of [-1, 1]) rod([s * 1.4, -6, q], [s * 1.4, 3.4, q], .24, beam); boat(4.6, 18, .05, 0, .1); boat(-4.6, 24, I, 1, .1) }));
+  lanes(c, { gap: 24, a: .15, warp: 9, min: 13 }); c.wall(A, { ...wallOf }); fill(c, 'vcity', 216, { share: [6, 9, 3, 2, 1], out: 18, gardens: 40 }); c.thin(11150);
+  c.farm(330, grain, { lot: -.4, ok: (x, z) => D(x, z) > 14 }); c.woods(140, { heap: 8, s: [3.4, 6], ok: (x, z) => D(x, z) > 30 }); reeds(c, shore, { n: 600, a: -8, b: 3, ok: (x, z) => Math.abs(z) > 100 }); c.paint.push(({ fill, line }) => { fill(W, '#948f6c'); line(shore, 12, '#bba977') }); c.arms = ['piangra', '#4a5c8a', ...M0, 60]; return c;
 }
