@@ -145,6 +145,20 @@ export function hired(food, lands, [who, town], strength, luck) {
   return hires;
 }
 
+// A company without a job that the coins can pay, a famous one first. A guild hires it for a short errand, so it pays
+// a part of the price of a war, and the company can come from far away.
+const ERRAND = 0.1, FAR_FOR_ERRAND = 1500;
+export function forHire(food, city, coins) {
+  const land = landIn(food.lands, city), pays = (one) => ERRAND * wage(food, one, land);
+  const company = food.companies.filter((one) => one.job === undefined && km(one.camp, city) < FAR_FOR_ERRAND && coins > pays(one))
+    .sort((one, two) => two.fame - one.fame)[0];
+  return company && { company, pays: pays(company) };
+}
+export function paidFor(company, pays) {
+  company.coins += pays;
+  served(company);
+}
+
 // The army of a company, which walks to the fight.
 export const companyArmy = (company, to) => ({
   name: company.name, fighters: { farmers: 0, soldiers: company.many }, days: km(company.camp, to) / ARMY, carts: 0, bearers: [], leader: null, training: 6, loyalty: 4, hope: 6, walls: 0,
