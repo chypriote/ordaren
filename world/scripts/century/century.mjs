@@ -49,18 +49,18 @@ const newRuler = ({ by, names, land }) => ({
 const loses = (end, name) => (end === 'dies' ? `${name} dies.` : `${name} flees to Mirova, and wants to come back.`);
 // "count of Valmor", "keeper of the gate of Solvano"
 const seatName = (title) => title.replace(/^Keeps/, 'keeper of').replace(/^Rules /, 'ruler of ').replace(/^One of.*/, 'one of the ruling families').replace(/^(Head|Leader|Mayor|Main)/, (word) => word.toLowerCase());
-const isLord = ({ title }) => /^(duke|count|lord)\b/.test(title);
+const isLord = ({ title }) => /^(emperor|king|duke|count|lord)\b/.test(title);
 const goodsName = (good) => good.replaceAll('_', ' ');
-const isGreat = ({ title }) => /^(duke|count|lord|Rules|Keeps the|Leader of|Head of)\b/.test(title);
+const isGreat = ({ title }) => /^(emperor|king|duke|count|lord|Rules|Keeps the|Leader of|Head of)\b/.test(title);
 
 // What the chronicle tells about the people with a name. The rest happens too, but it stays small.
 const PEOPLE = {
-  'the government changes': (one) => `In ${one.land}, ${{ 'first child': 'one family keeps the seat from now on', council: 'the heads of the houses rule together from now on', 'the heads choose': 'the heads of the houses choose the ruler from now on', election: 'the people vote again', 'the oldest': 'the oldest of the family follows again' }[one.how] ?? 'the old way of the seat comes back'}.`,
+  'the government changes': (one) => `In ${one.land}, ${{ 'first child': 'one family keeps the seat from now on', council: 'the heads of the houses rule together from now on', 'the heads choose': 'the heads of the houses choose the ruler from now on', election: 'the people vote from now on', 'the oldest': 'the oldest of the family follows from now on', 'first daughter': 'one family keeps the seat from now on', 'the town chooses': 'the town lives without a lord, and chooses a speaker' }[one.how]}.`,
   'a lord names a mayor': (one) => `${one.other} holds ${one.land}, and names ${one.names.who} mayor. ${{ dies: `${one.names.before} is executed${one.heirs ? ', and so are the grown heirs' : ''}.`, flees: `${one.names.before} flees to ${one.to ?? 'Mirova'}.` }[one.end] ?? `${one.names.before} goes home.`}`,
   'a mayor is driven out': (one) => `${one.land} drives out ${one.names.before}, the mayor of ${one.other}. ${one.back ? `${one.names.who} of the old family has the seat again.` : `${one.names.who} rules now.`}`,
   'heirs fight': (one) => isGreat(one) && `${one.names.before}, ${seatName(one.title)}, is dead. ${one.names[one.who === one.heir ? 'who' : 'loser']} is the heir, but ${one.names[one.who === one.heir ? 'loser' : 'who']} wants the seat too. ${one.byDuel ? 'A duel decides it' : 'They fight for it at night'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
   'a head fights': (one) => isGreat(one) && `${one.names.loser} and ${one.names.who}, heads of houses of ${one.land}, both want the seat. ${one.byDuel ? 'A duel decides it' : 'They fight for it at night'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
-  'a child follows': (one) => /^duke/.test(one.title) && `${one.names.before}, ${seatName(one.title)}, is dead. ${one.names.who} is still a child, so ${one.names.regent} rules until the child is grown up.`,
+  'a child follows': (one) => /^(emperor|king|duke)\b/.test(one.title) && `${one.names.before}, ${seatName(one.title)}, is dead. ${one.names.who} is still a child, so ${one.names.regent} rules until the child is grown up.`,
   'the regent does not leave': (one) => isGreat(one) && `${one.names.child} is grown up, but ${one.names.regent}, who decided in ${one.land} for the child, does not leave. ${one.byDuel ? 'They fight a duel' : 'They fight in the house'}, and ${one.names.who} wins. ${loses(one.end, one.names.loser)}`,
   'the family ends': (one) => isLord(one) && `${one.names.before}, ${seatName(one.title)}, is dead, and nobody of the family is left. ${one.names.who}, the strongest knight of the court, takes the seat.`,
   'one ruler for two': (one) => `${one.names.who} rules ${one.other}, and now also inherits ${one.land}.`,
@@ -230,7 +230,7 @@ const KINGS = {
   'a pact ends': (one) => one.why === 'a new ruler' && `${one.names.who} rules ${one.land} now, and does not swear to help ${one.other} again.`,
   'a lord leaves the coalition': (one) => `${list([...one.lords, one.bought])} come together against ${ruler(one)}. But the ruler offers ${one.gives} to ${one.bought}, which takes the town and goes home. ${one.falls ? 'The others are too few now, and go home too' : 'The others stay, and trust nobody anymore'}.`,
   'the crown goes on': (one) => `${one.old}, who ruled ${one.realm}, is dead. ${one.names.who} takes the crown${one.further ? ', and wants to go further' : ''}.`,
-  'the crown is gone': (one) => `${one.realm} is gone after ${one.years > 1 ? `${one.years} years` : 'a year'}, and each town rules itself.`,
+  'the crown is gone': (one) => `${one.gives ? `${one.called} gives up the crown. ` : ''}${one.realm} is gone after ${one.years > 1 ? `${one.years} years` : 'a year'}, and each town rules itself.`,
   'the others unite': (one) => `${list(one.lords)} come together against ${ruler(one)}. ${left(one.broken)}${round(one.dead)} people die at ${one.place}. ${one.won ? `${one.towns.length ? `${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free. ` : ''}${one.falls ? `This time they do not stop at the border, and ${one.names.who} is dead.` : 'Then they all go home.'}` : `${one.names.who} wins, and the others go home.`}`,
   'towns leave a realm': (one) => one.why === 'hunger' ? `${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} hungry, and ${ruler(one, ',')} sends no bread. ${one.towns.length > 1 ? 'They do' : 'The town does'} not obey anymore.` : one.realm && `First no fighters come to ${one.names.who} of ${one.realm}, then no grain, then no letter. ${list(one.towns)} ${one.towns.length > 1 ? 'are' : 'is'} free, and nobody decided it.`,
   'the sea people burn the rafts': (one) => `The fishing families of ${list(one.lords)} do not want one ruler in every harbour. They burn the rafts and the grain of ${one.realm ? `${one.names.who} of ${one.realm}` : one.names.who}, and row away before the army comes.`,

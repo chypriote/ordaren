@@ -4,7 +4,7 @@ use crate::events::{Event, Kind};
 use crate::folk::{Claim, Folk, Lost, Luck, seat_field, AMBITION, CLEVERNESS, COURAGE, LOYALTY, STRENGTH};
 use crate::folk::{GROVE, NOBLE, RULES_TOWN, Seat, text};
 use crate::js;
-use crate::math::{less, more, round};
+use crate::math::{less, round};
 use crate::people::New;
 use crate::words::*;
 
@@ -435,53 +435,6 @@ impl Folk {
         self.tell_they_choose(seat, before, quiet);
     }
 
-    /// The leader of a rising is dead. An ambitious one leaves the seat to the family, and a clever one to a council or to the
-    /// heads of the houses. Else a grown person of the town with a name follows, or a new one.
-    fn after_a_leader(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
-        let old = self.who(self.seats[seat].holder);
-        let (land, home) = (self.seats[seat].land, self.seats[seat].place);
-        let rules = self.rules.seats;
-        let how = if luck.happens(more(self.all[old].stats[AMBITION], rules.ambitious, rules.steep_ambition)) {
-            Some(FIRST_CHILD)
-        } else if luck.happens(more(self.all[old].stats[CLEVERNESS], rules.clever, rules.steep_clever)) {
-            Some(if luck.happens(0.5) { COUNCIL } else { HEADS_CHOOSE })
-        } else {
-            None
-        };
-        if let Some(how) = how {
-            self.seats[seat].how = how;
-            self.set_seat_word(seat, seat_field::HOW, how);
-            if how == COUNCIL {
-                self.seats[seat].title = js::join(3, land);
-                self.set_seat_word(seat, seat_field::TITLE, self.seats[seat].title);
-            }
-            if !quiet {
-                Event::new(Kind::TheGovernmentChanges, [land, self.seats[seat].title, self.all[old].id, how].map(f64::from)).tell();
-            }
-            return self.follow(seat, luck, quiet, f64::NAN);
-        }
-        let named: Vec<usize> = self
-            .order
-            .iter()
-            .copied()
-            .filter(|&i| {
-                let one = &self.all[i];
-                one.group == land && self.adult(i) && !one.fled() && !truthy(one.sword) && !truthy(one.is) && self.seats_of(one.id).next().is_none()
-            })
-            .collect();
-        let next = if named.is_empty() {
-            let years = round(luck.near(22.0, 45.0));
-            let one = self.new_person(luck, New { home, group: land, years, ..New::default() });
-            self.household(one, luck);
-            one
-        } else {
-            named[(luck.next() * named.len() as f64) as usize]
-        };
-        let before = self.seats[seat].holder;
-        self.sit(seat, next);
-        self.tell_they_choose(seat, before, quiet);
-    }
-
     /// The lord who has the town names a new mayor.
     fn lord_names(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
         let before = self.seats[seat].holder;
@@ -511,7 +464,6 @@ impl Folk {
             LEADER_NAMES => self.leader_names(seat, luck, quiet),
             HEADS_CHOOSE => self.heads_choose(seat, luck, quiet),
             COUNCIL => self.council_speaks(seat, luck, quiet),
-            RISING_LEADER => self.after_a_leader(seat, luck, quiet),
             NAMED_BY_A_LORD => self.lord_names(seat, luck, quiet),
             _ => panic!("nobody knows how this seat goes on"),
         }
@@ -688,7 +640,7 @@ impl Folk {
 
 /// A title that starts with the word duke, count or lord.
 pub fn is_lord(title: &str) -> bool {
-    ["duke", "count", "lord"]
+    ["emperor", "king", "duke", "count", "lord"]
         .iter()
         .any(|rank| title.strip_prefix(rank).is_some_and(|rest| !rest.starts_with(|c: char| c.is_ascii_alphanumeric() || c == '_')))
 }
