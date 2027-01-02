@@ -3,10 +3,12 @@
 import bpy, os, sys, traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TRIANGLES, PAINT = 1600, 1024      # the most triangles of one house, and the size of the shared image
+TRIANGLES, PAINT = 900, 512      # the most triangles of one house, and the size of the shared image
+THIN = dict(olmiri=3500, sorenai=3500)    # leaves, ropes and small stones of salt break up with fewer
 
 
 def far(land):
+    most = THIN.get(land, TRIANGLES)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, 'houses', land + '.glb'))
     for o in [o for o in bpy.context.scene.objects if o.type == 'MESH']:
@@ -15,8 +17,8 @@ def far(land):
         bpy.ops.mesh.remove_doubles(threshold=.01)
         bpy.ops.object.mode_set(mode='OBJECT')
         o.data.calc_loop_triangles(); n = len(o.data.loop_triangles)
-        if n > TRIANGLES:
-            m = o.modifiers.new('far', 'DECIMATE'); m.ratio = TRIANGLES / n; m.use_collapse_triangulate = True
+        if n > most:
+            m = o.modifiers.new('far', 'DECIMATE'); m.ratio = most / n; m.use_collapse_triangulate = True
             bpy.ops.object.modifier_apply(modifier=m.name)
     for im in bpy.data.images:
         if im.size[0] > PAINT:

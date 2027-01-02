@@ -4,7 +4,6 @@ import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import * as W from '../buildings/west.js';
-import { schoolEarth } from '../buildings/versions.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
 import { across, plankBridge, wallEnd } from './common.js';
 const I = Math.PI, earth = H.earth, straw = H.straw, wall = W.kWall, cutS = W.kCut, roof = W.kRoof, statue = W.kStatue, dark = C('#2b221b'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), stone = M('stone', '#938d80'), cols = ['#7d5a4a', '#5f7f45', '#8a6a3a', '#58606c', '#9b4e2c'], cloths = ['#c2873a', '#8f3a4a', '#6d7f56', '#58708a', '#b58d6a'];
@@ -48,12 +47,12 @@ export function solvano() {
   // council hall with the empty seat, and three more halls of the kings
   c.at(-6, -16 + 4, -P, () => kingsHall(20, 34, 17), 26, 17, .72); c.no.push({ x: -34, z: 14, w: 26, d: 26, ry: 0 });
   c.at(2, 34, I + P, () => kingsHall(15, 34, 13), 27, 14, .7); c.at(-56, -98, -.3, () => kingsHall(16, 36, 13, 1), 15, 28, .7); c.at(6, -84, P, () => kingsHall(14, 30, 12), 24, 13, .7); c.at(-58, 128, P, () => kingsHall(15, 32, 12, 1), 25, 13, .7);
-  c.at(-62, -8, .3, scaleHouse, 12, 10, .9); c.at(-64, 47, -P, () => granary(4), 14, 36, .8); c.at(48, -84, P, schoolEarth, 20, 20, .72);
+  c.at(-62, -8, .3, scaleHouse, 12, 10, .9); c.at(-64, 47, -P, () => granary(4), 14, 36, .8); c.set('school-varagne', 48, -84, P, .72, 20, 20);
   c.jobs.push(() => on(-34, c.y(-34, 14) + .1, 14, 0, () => { market(8, 9, 8); B.well(3, 1); king(-9, 0, -P, 7, 2); king(9, -1, P, 7, 4); B.cart(1, -4, P) })); for (const [x, z, a, p] of [[-24, -84, P, 3], [-36, -84, -P, 2], [-34, 74, P, 4], [-18, 86, -P, 1]]) c.at(x, z, a, () => king(0, 0, 0, 7, p), 4, 4);
   c.at(26, -190 + 6, -.4, () => family(), 14, 10, .8); c.wall(A, { ...wallOf, open: (x, z) => land(x, z) < 10 || z > 0 && x < -70 && z < 80 || z > 150 });
   // the city goes down to the stream. The stream closes this side, so the old south wall is gone, and its stone foot is in the houses
   wallEnd(c, [90.4, 151], [93, 172], { m: wallOf.m, foot: wallOf.foot, cap: wallOf.cap, h: wallOf.h });
-  for (const [x, z, a, g] of [[158, 142, .55, 1], [58, 164, .12, 0], [-54, 180, .2, 0]]) c.at(x, z, a, () => mill(g), 14, 12, .85);
+  for (const [x, z, a, g] of [[158, 142, .55, 1], [58, 164, .12, 0], [-54, 180, .2, 0]]) c.set(g ? 'mill-two-wheels' : 'mill-in-the-stream', x, z, a, .85, 14, 12);
   c.jobs.push(() => on(-12, .4, 181, P + .04, () => span(-11, 11, 6, 3.4, 4.6)));
   c.houses('vcity', 290, { gap: .3 }); c.houses('vcity', 290 - c.put.length, { gap: .2, share: [4, 1, 0, 0, 0] }); R([[-40, 214], [-4, 212], [44, 200], [76, 192]], 4.2, i); across(c, 'vcity', 26, [[-56, 206], [-14, 194], [40, 186], [86, 180], [92, 206], [56, 226], [16, 246], [-26, 244], [-54, 230]], [6, 8, 2, 0, .4]); c.outside('vcity', 24, 80, [4, 9, 2, 0, 0]); c.gardens(70);
   c.paint.push(({ g, fill, line }) => { fill(lake, '#9a9470'); line(shore, 14, '#bba977'); for (let i = 0; i < 500; i++) { const k = Math.floor(rnd() * shore.length), [x, z] = shore[k]; if (z > -24 && z < 70) continue; g.fillStyle = 'rgba(96,116,60,.5)'; g.beginPath(); g.ellipse(x + r(7, -5), z + r(6, -6), r(4, 1.4), r(2.4, 1), rnd() * 3, 0, 7); g.fill() } });
@@ -79,7 +78,7 @@ export function vauquet() {
   R([[px, -34], [34, -30], [52, -40], [70, -34], [84, -38]], 3.6, i); R([[px, 36], [32, 42], [48, 34], [70, 40]], 3.6, i); R([[px, 68], [36, 72], [54, 64], [76, 74]], 3.6, i); R([[px, 98], [38, 102], [56, 94], [76, 100]], 3.6, i); R([[52, -40], [46, -18], [54, 4], [46, 34], [52, 64], [44, 82], [54, 112]], 3.8, i); R([[74, -34], [72, -14], [78, 0]], 3.4, i);
   c.at(px, pz, 0, () => W.palaceYards(1), 80, 54, .58, -.5); const row = [[-34, 2], [-10, 4], [18, 1], [26 + 28, 3], [80, 2]]; row.forEach(([z, p], k) => { for (const s of [-1, 1]) if (k != 2 || s > 0) c.at(px + s * 6.6, z + (s > 0 ? 3 : 0), -s * P, () => king(0, 0, 0, 6.4, [p, (p + 1) % 4 + 1][s > 0 ? 1 : 0]), 4, 4) });
   // the old market at the well, older than the palace
-  c.no.push({ x: -22, z: 8, w: 20, d: 17, ry: .2 }); c.jobs.push(() => on(-22, c.y(-22, 8) + .1, 8, .2, () => { market(6, 7, 6, 2); B.well(0, 0) })); c.at(px + 14, 84, -P, scaleHouse, 10, 11, .8); c.at(0, 97, -.1, () => granary(3), 24, 12, .75); c.at(66, 16, -.3, schoolEarth, 18, 18, .66); c.at(px + 13, 118, -P, () => family(), 9, 13, .75);
+  c.no.push({ x: -22, z: 8, w: 20, d: 17, ry: .2 }); c.jobs.push(() => on(-22, c.y(-22, 8) + .1, 8, .2, () => { market(6, 7, 6, 2); B.well(0, 0) })); c.at(px + 14, 84, -P, scaleHouse, 10, 11, .8); c.at(0, 97, -.1, () => granary(3), 24, 12, .75); c.set('school-varagne', 66, 16, -.3, .66, 18, 18); c.at(px + 13, 118, -P, () => family(), 9, 13, .75);
   c.wall(A, wallOf);
   plankBridge(c, RV, Wq(66, 10)[0], 10, 19, 3.6, 5.4); for (const z of [-150, 146]) c.jobs.push(() => { const q = RV.reduce((a, b) => Math.abs(a[1] - z) < Math.abs(b[1] - z) ? a : b); on(q[0], 1, z, 0, () => { box(15, .5, 3.4, plank, 0, 3.6); for (const x of [-4, 4]) for (const s of [-1, 1]) rod([x, -2, s * 1.4], [x, 4.8, s * 1.4], .22, beam) }) });
   c.houses('vcity', 136, { gap: .3, share: [9, 7, 2, 0, 1] }); c.houses('vcity', 136 - c.put.length, { gap: .2, share: [4, 1, 0, 0, 0] }); across(c, 'vcity', 42, [Wq(76, -74), Wq(76, -30), Wq(77, 10), Wq(76, 50), Wq(77, 90), Wq(104, 82), Wq(124, 54), Wq(130, 6), Wq(126, -44), Wq(106, -72)], [8, 6, 1.4, 0, .4]); c.outside('vcity', 26, 90, [5, 9, 2, 0, 0]); c.gardens(60, { s: [2.2, 3.4] });
@@ -109,7 +108,7 @@ export function campouvre() {
   c.jobs.push(() => { box(9, 2.6, 26, plank, 84, 1.4, -72); for (const z of [-82, -72, -62]) { rod([88, -4, z], [88, 5, z], .3, beam); boat(92, z + 3, .05, z != -72, .1) } boat(112, -108, -.2, 1, .1); boat(96, 130, .4, 1, .1); boat(74, 170, .5, 1, .1); boat(148, 146, -.4, 1, .1) });
   // the bridge: about 205 units long here
   c.jobs.push(() => scaled(bx, .3, 0, 0, k, () => W.bothBridge(1))); c.block(-2, 0, 30, 26); c.block(50, 0, 84, 28); c.block(202, 0, 60, 30);
-  c.at(8, 30 - 5, 0, scaleHouse, 11, 10, .85); c.at(-2, 80, P, schoolEarth, 19, 19, .7); c.at(-152, 72, P, () => granary(4), 13, 35, .78); c.at(-188, -14 + 34, P, () => family(), 9, 12, .8);
+  c.at(8, 30 - 5, 0, scaleHouse, 11, 10, .85); c.set('school-varagne', -2, 80, P, .7, 19, 19); c.at(-152, 72, P, () => granary(4), 13, 35, .78); c.at(-188, -14 + 34, P, () => family(), 9, 12, .8);
   const guard = (x, z, ry) => c.at(x, z, ry, () => { box(9, 10, 8, stone, 0, -1); box(9.6, .6, 8.6, cutS, 0, 9); hip(9, 8, 3.4, B.slab, 0, 9.4, 0, .5); for (const u of [-2.4, 2.4]) for (const y of [2, 5.6]) box(.8, 1.4, .2, dark, u, y, 4.05); box(1.6, 2.5, .2, dark, 0, -.2, 4.06); box(7, 4, 6, stone, 7.4, -1); on(7.4, 0, 0, P, () => gable(6, 7, 2, B.slab, stone, 0, 3, 0, .4)) }, 15, 9, .85); guard(236, 26, .4);
   c.wall(A, { ...wallOf, open: (x, z) => Math.abs(z) < 24 && x > 60 || x > 74 && z < -58 && z > -86 });
   c.houses('vcity', 176, { gap: .3, share: [8, 8, 2.4, .5, .8] }); c.houses('vcity', 176 - c.put.length, { gap: .2, share: [4, 1, 0, 0, 0] }); c.outside('vcity', 10, 34, [4, 9, 2, 0, 0]); across(c, 'vcity', 44, E2, [7, 8, 2, 0, .6]); c.gardens(60);
