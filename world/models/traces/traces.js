@@ -80,7 +80,7 @@ function broken(parts, half, high) {
 }
 
 function make(t, poor) {
-  const c = narmay(), list = []; reseed(900 + t * 2 + poor);
+  const c = narmay(), list = []; c.town = 'Narmay'; reseed(900 + t * 2 + poor);
   // one copy of a painted model. s: a size or three. lift: above the ground. rx: how far it lies over. y: a height instead of the ground
   const put = (name, x, z, ry = 0, s = 1, lift = 0, rx = 0, color, y) => list.push({ name, x, z, ry, s, lift, rx, color, y });
   // the people of the city do not change in this test: only the marked houses get another state

@@ -5,12 +5,17 @@ import * as H from '../buildings/houses.js';
 import { span, strip, parapet } from '../buildings/west.js';
 import { cityModel } from '../buildings/painted.js';
 import { City, painted, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
+import { scatter } from './market.js';
 import { head, folk, boat, stall, sack, plank, beam, dark, cols, cloths } from './varagne.js';
 import { lanes, fill, paintSlope, near, reeds, offset, smoke } from './common.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), newS = M('block', '#b9b2a2'), cutS = M('block', '#a39b88'), slab = M('slab', '#a39b88'), i = { inner: 1 }, ore = M('stone', '#8a4f38'), pole = C('#6b523a'), deck = M('plank', '#8a6a48');
 const dry = { base: '#8a9458', soil: '#9a8461', roadC: '#af9468', foot: stone, cut: '#75624a', waterC: '#54858a', opaque: 1 }, crops = ['#c9b04e', '#b8a349', '#8fa04a', '#7b9145', '#a98f55', '#d2bc62'], high = { h: 7, m: stone, towers: 1, top: 4.5, roof: B.slab, gateRoof: B.slab }, shareD = [5, 8, 4, 2, 1];
 const forge = (c, x, z, ry, m = stone) => c.at(x, z, ry, () => { cityModel(m == H.rim ? 'smithy-mere' : 'smithy-stone'); person(1, 6, cols[1]); person(3.8, 7, cols[3]); smoke(3.4, 12, -1.8, 8, 1.1) }, 13, 13, .85);
-const square = (c, x, z, ry, w = 12, d = 9, n = 8, k = 0) => { c.block(x, z, w * 2 + 4, d * 2 + 3, ry); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => { for (let q = 0; q < n; q++) { const s = q % 2 ? 1 : -1; stall(-w + 1.5 + (q >> 1) * (2 * w - 3) / Math.max(1, (n >> 1) - 1), s * (d - 2) + r(1, -1), s > 0 ? I : 0, cloths[(q + k) % 5]) } folk(n * 3, w, d - 3); B.well(0, 0); B.cart(5, 1, .7) })) };
+const square = (c, x, z, ry, w = 12, d = 9, n = 8, k = 0) => { c.block(x, z, w * 2 + 4, d * 2 + 3, ry); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => {
+  // Caldrun and Selmarc keep their two rows: their markets change apart from this
+  if (c.town === 'Caldrun' || c.town === 'Selmarc') for (let q = 0; q < n; q++) { const s = q % 2 ? 1 : -1; stall(-w + 1.5 + (q >> 1) * (2 * w - 3) / Math.max(1, (n >> 1) - 1), s * (d - 2) + r(1, -1), s > 0 ? I : 0) }
+  else scatter(c, x, z, ry, n, w, d, { keep: [[0, 0, 3.5], [5, 1, 2]] });
+  folk(n, w * .5, d * .5); B.well(0, 0); B.cart(5, 1, .7) })) };
 const store = (c, x, z, ry, s = .62) => c.at(x, z, ry, () => cityModel('store'), 17, 9, s);
 // a crane with an arm over the water (+z)
 const crane = (x, y, z, ry, d = 6) => on(x, y, z, ry, () => { rod([0, -1, 0], [0, 9, 0], .42, beam); rod([0, 8.4, -3], [0, 11, 8], .3, beam); rod([0, 4.4, .3], [0, 9.4, 4], .2, beam); for (const s of [-1, 1]) rod([0, 6.4, 0], [s * 3, 0, -3], .18, beam); rod([0, 10.9, 7.8], [0, 10.9 - d, 7.8], .08, beam); box(1.8, 1.4, 1.8, sack, 0, 9.6 - d, 7.8); person(1.4, -2, cols[2]) });
