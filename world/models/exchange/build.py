@@ -20,7 +20,7 @@ def blade():  # the ends of the blade, from above the crossguard to the point
     return s.matrix_world @ Vector((0, 0, g['GRIP'] + .15)), s.matrix_world @ Vector((0, 0, top)), top
 
 # ---------- the poses, after the stances in the wiki: fire waits low and then lifts the sword, water stands side-on with a long arm
-DISTANCE, STEP = 3.2, .8  # from one knight to the other when they start, and how far the cut steps forward
+DISTANCE, STEP = 2.9, .55  # from one knight to the other when they start, and how far the cut steps forward
 def pos(R, L, **k):  # a pose: the feet as (x, forward, turn, lift, pitch)
     return dict(base, R=R, L=L, **k)
 def forward(p, dz, dr=None):  # the same pose, dz further to the front; dr: how far the right foot has come
@@ -30,10 +30,10 @@ def forward(p, dz, dr=None):  # the same pose, dz further to the front; dr: how 
 F = ((-.05, -.18, -32, 0, 0), (.04, .22, 4, 0, 0))
 fire = pos(*F, hips=(-.02, -.11, .03), yaw=-8, tw=-8, ln=11, grip=(-.34, .93, .22), blade=(.08, .62, .78), free=(.38, 1.0, .24))
 # the breath in: the blade rises above the head, and the body waits there
-up = pos(*F, hips=(-.06, -.085, -.09), yaw=-12, tw=-25, ln=-6, grip=(-.48, 1.52, .06), blade=(-.15, .68, -.72), free=(.34, 1.14, .36))
-top = dict(up, hips=(-.06, -.09, -.1), tw=-27, ln=-7, grip=(-.48, 1.53, .04), blade=(-.15, .62, -.77))
-stride = pos((F[0][0], F[0][1], F[0][2], 0, 14), (F[1][0], F[1][1], F[1][2], .13, -10), hips=(-.01, -.07, .02), yaw=-8, tw=-6, ln=8, grip=(-.47, 1.31, .49), blade=(0, .92, .38), free=(.42, 1.08, .28))
-down = pos(*F, hips=(.03, -.17, .14), yaw=-4, tw=20, ln=24, grip=(-.3, .95, .52), blade=(0, .06, 1), free=(.44, 1.0, .14))
+up = pos(*F, hips=(-.06, -.085, -.09), yaw=-16, tw=-34, ln=-10, grip=(-.48, 1.52, .06), blade=(-.15, .68, -.72), free=(.22, 1.3, .52))
+top = dict(up, hips=(-.06, -.09, -.1), tw=-38, ln=-12, grip=(-.48, 1.53, .04), blade=(-.15, .62, -.77))
+stride = pos((F[0][0], F[0][1], F[0][2], 0, 14), (F[1][0], F[1][1], F[1][2], .13, -10), hips=(-.01, -.07, .02), yaw=-8, tw=0, ln=12, grip=(-.47, 1.31, .49), blade=(0, .92, .38), free=(.42, 1.08, .28))
+down = pos(*F, hips=(.03, -.17, .14), yaw=2, tw=34, ln=31, grip=(-.3, .95, .52), blade=(0, .06, 1), free=(.55, .98, -.22))
 swing = pos(*F, hips=(-.04, -.08, -.04), yaw=-9, tw=-18, ln=0, grip=(-.45, 1.3, .24), blade=(-.15, .98, .08), free=(.34, 1.1, .34))
 TOP = 46  # the frame in which the sword above the head starts to come down; the parry starts with it
 CUT = ((0, fire), (10, fire), (19, swing), (28, up), (TOP, top), (52, forward(stride, STEP * .55, 0)), (59, forward(down, STEP, STEP * .4)), (64, forward(down, STEP, STEP * .9)))
@@ -41,11 +41,12 @@ CUT = ((0, fire), (10, fire), (19, swing), (28, up), (TOP, top), (52, forward(st
 def hand(yaw): a = math.radians(yaw); return (.42 * math.cos(a) + .05 * math.sin(a), .85, -.42 * math.sin(a) + .05 * math.cos(a))
 # water: side-on, a long arm, the hilt near the shoulder, and the point draws small circles
 W = ((-.02, .2, -20, 0, 0), (.06, -.2, 60, 0, 0))
-water = pos(*W, hips=(0, -.08, 0), yaw=38, tw=8, ln=2, grip=(-.16, 1.08, .38), blade=(.15, .8, .58), free=hand(38))
-def circle(a): return dict(water, blade=(.15 + .07 * math.cos(a), .8 + .05 * math.sin(a), .58 - .06 * math.sin(a)))
+water = pos(*W, hips=(0, -.08, 0), yaw=38, tw=8, ln=2, grip=(-.21, 1.08, .42), blade=(.15, .8, .58), free=hand(38))
+def circle(a): return dict(water, hips=(.008 * math.sin(a / 2), -.08 - .008 * math.sin(a), 0), tw=8 - 2.5 * math.sin(a / 2), ln=2 + 1.5 * math.sin(a), free=(water['free'][0] + .03 * math.cos(a / 2), water['free'][1] + .03 * math.sin(a), water['free'][2]), blade=(.15 + .07 * math.cos(a), .8 + .05 * math.sin(a), .58 - .06 * math.sin(a)))
 # the parry: the blade lies across, on the way of the blow, and the body turns with it
-block = pos(*W, hips=(-.03, -.11, -.08), yaw=24, tw=-6, ln=-2, grip=(-.32, 1.08, .5), blade=(.9, .38, .2), free=hand(24))
-over = pos(*W, hips=(-.015, -.095, -.04), yaw=31, tw=1, ln=0, grip=(-.26, 1.1, .5), blade=(.5, .82, .28), free=hand(31))  # on the way the point goes over the top
+block = pos(*W, hips=(-.03, -.11, -.08), yaw=24, tw=-16, ln=7, grip=(-.32, 1.08, .5), blade=(.9, .38, .2), free=(.54, 1.08, -.16))
+give = dict(block, hips=(-.04, -.15, -.17), tw=-22, ln=-8, grip=(-.33, 1.08, .46), free=(.62, 1.18, -.26))
+over = pos(*W, hips=(-.015, -.095, -.04), yaw=34, tw=17, ln=-5, grip=(-.26, 1.1, .5), blade=(.5, .82, .28), free=hand(31))  # on the way the point goes over the top
 
 def frames(keys, name):  # every frame of a movement: the bones and the sword
     n, at, shapes = once(keys, name); out = []
@@ -58,7 +59,7 @@ def frames(keys, name):  # every frame of a movement: the bones and the sword
 # the water stands before the blow, turns into the parry, holds it and stands again. hit: the frame of the blow
 def parry(hit):
     wait = tuple((f, circle(f / 12 * math.pi / 2)) for f in range(0, TOP, 6))
-    return wait + ((TOP, water), (TOP + 4, over), (hit - 6, block), (hit + 16, block), (hit + 30, over), (hit + 46, water))
+    return wait + ((TOP, water), (TOP + 4, over), (hit - 6, block), (hit, block), (hit + 4, give), (hit + 16, block), (hit + 30, over), (hit + 46, water))
 
 # the surge of water grows in front of the sword that parries, so the cut stops there
 sword = take(*SWORDS['parry']); wall = DISTANCE - max(x['reach'] for x in frames(parry(57), 'parry')[57 - 5:57 + 17]) - .05
