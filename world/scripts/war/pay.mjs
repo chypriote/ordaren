@@ -9,7 +9,7 @@ import { isAlive, newPerson } from '../people/people.mjs';
 import { flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { captainLeads } from '../people/deeds.mjs';
 import { found } from '../companies/companies.mjs';
-import { coinsOf, crevicesOf, moves } from '../trade/chest.mjs';
+import { coinsOf, crevicesOf, fills, moves, rulersCoins } from '../trade/chest.mjs';
 import { metalCart } from '../trade/market.mjs';
 import { warLoan } from '../trade/debts.mjs';
 import { guildCoins, guildsIn, taxesOf } from '../trade/guilds.mjs';
@@ -22,6 +22,7 @@ const km = (one, two) => way(one, two)?.km ?? Infinity;
 const LEAST = 0.1, MOST = 0.3, FAIR = 0.2, LOVE = 2;
 // A winner takes this part of the chest of a town at once.
 const LARGE = 0.3;
+const ORDER_CUT = 0.5;
 // A soldier and one more person eat from the pay. For arms, a soldier needs this part of a cart of metal in a year.
 const MOUTHS = 2, ARMS = 0.05;
 // A cart of grain at the gate of a farm city, in grams of Astrel: the price 1 of food/price.mjs.
@@ -36,15 +37,30 @@ export const payOf = (land) => MOUTHS * EATS / CART * FARM_CART * (land.price ??
 export const takes = (loser, winner) => moves(loser, winner, LARGE * coinsOf(loser), 'a taken chest');
 
 // A ruler who has this much this year can pay for a thing, and then the coins are used up.
-export const canSpend = (land) => Math.max(0, share(land.ruler) * coinsOf(land) - (land.spent ?? 0));
+export const canSpend = (land) => Math.max(0, share(land.ruler) * rulersCoins(land) - (land.spent ?? 0));
 export const spend = (land, grams) => { land.spent = (land.spent ?? 0) + grams; };
+// The part of the ruler in a normal year, and what is left of it after the ransom and the soldiers of this year.
+export const partOf = (land) => share(land.ruler) * rulersCoins(land);
+export const leftOfPart = (land) => Math.max(0, canSpend(land) - (land.used ?? 0));
 
-// A hired knight of a duel gets the coins, and the order spends them in the crevices.
+// A ruler, or somebody of the family, pays a named person. The coins are used up, and go to the town of that person.
+// Rule: war 42, trade 32.
+export function paysPerson(food, land, one, grams) {
+  const home = landIn(food.lands, one.home) ?? land;
+  spend(land, grams);
+  if (home !== land) moves(land, home, grams, 'purses');
+  fills(home, one, grams);
+}
+
+// A hired knight of a duel gets the coins. The order takes a half, and the knight keeps the rest.
 export function paysDuel(food, duel) {
-  for (const { costs, lord } of duel?.champions ?? []) {
+  for (const { costs, lord, id } of duel?.champions ?? []) {
     const land = costs && landIn(food.lands, lord);
     if (!land?.ruler) continue;
-    moves(land, crevicesOf(food), Math.min(costs, coinsOf(land)), 'duels');
+    const paid = Math.min(costs, coinsOf(land)), knight = food.folk.all[id];
+    moves(land, crevicesOf(food), paid, 'duels');
+    // A knight without a living sword has no name in the lists, so the whole fee stays with the order.
+    if (knight && !knight.dead) fills(crevicesOf(food), knight, paid * (1 - ORDER_CUT));
     spend(land, costs);
   }
 }
@@ -93,7 +109,7 @@ export function payYear(food, luck, tell) {
     const towns = lands.map((land) => {
       // The ruler takes only the tax from the coins of a guild (trade 25).
       const guilds = sum(guildsIn(food, land.name), (guild) => guildCoins(food, guild));
-      let budget = share(ruler) * (coinsOf(land) - guilds) + taxesOf(food, land.name) - (land.spent ?? 0);
+      let budget = share(ruler) * (rulersCoins(land) - guilds) + taxesOf(food, land.name) - (land.spent ?? 0);
       budget = ransoms(food, land, Math.max(0, budget));
       // A loyal ruler pays against hunger first, and an ambitious one pays the fighters first.
       if (ruler.loyalty >= ruler.ambition && land.hungry) budget -= land.owed ?? 0;
@@ -102,7 +118,7 @@ export function payYear(food, luck, tell) {
       if (custom) budget += warLoan(food, land, farmers(land) * pay - Math.max(0, budget), own.at('loan', land.name));
       const can = custom ? Math.floor(Math.min(farmers(land), Math.max(0, budget) / pay)) : 0;
       land.spent = 0;
-      land.used = share(ruler) * coinsOf(land) - Math.max(0, budget);
+      land.used = share(ruler) * rulersCoins(land) - Math.max(0, budget);
       return { land, pay, have, can };
     });
     if (!custom) {

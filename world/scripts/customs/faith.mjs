@@ -95,7 +95,7 @@ function speaks(food, luck, tell) {
       for (const town of Object.keys(faith.shares)) grows(food, town, name, town === land.name ? 0.1 : 0.03 * less(km(town, land.name), NEAR, 8));
     }
     if (how === 'falls') {
-      overthrow(folk, land.name, luck, (next) => { about.next = next.who; about.end = next.end; });
+      overthrow(folk, land.name, luck, (next) => { about.next = next.who; about.end = next.end; about.by = next.by; });
       obey(land, 2);
       if (luck.happens(BELIEVERS_RULE)) { faith.rules[land.name] = { faith: name, since: food.year, who: one.id }; about.rules = true; }
     }

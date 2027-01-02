@@ -21,3 +21,5 @@ A company is a large group with a captain and a name. Mercenaries and brigands a
 - **companies 15. A company without a job moves its camp** to where the chances are. A company with a well at Mirova seldom leaves it.
 - **companies 16. A company with too few people ends.** A famous one can lose more people.
 - **companies 17. A clan of the Sorenai robs metal carts,** because its wells need hard metal.
+- **companies 18. The enemy can pay a hired company to stay out,** once. A clever ruler tries it more often, and more against a large company. The price is more than the wage, less for a captain with little loyalty, and more when the side that hired the company will probably win. The first ruler still pays the wage.
+- **companies 19. A loyal captain often refuses, and gets honour.** A captain also takes the coins more often when the side that hired the company will probably lose. Who takes them loses much honour and gets fame. A captain with little loyalty can take both payments and still fight.

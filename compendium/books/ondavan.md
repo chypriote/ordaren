@@ -12,7 +12,7 @@ Most people of the world are Ondavan. They live around the [Mere](the-lands.md#t
 | Home | The Mere, the farm valleys, the small sea and the cold land |
 | Food | Bread, leaves, roots, petals, and fish at the Mere |
 | Who rules | Lords, councils, companies or clans. It depends on the region |
-| Who fights for pay | Companies, each with a captain and a banner. Some guard a town, and some rob the roads |
+| Who fights for pay | Companies, each with a captain and a banner. Some guard a town, some rob the roads, and some take coins not to fight |
 | Weapons | Swords and spears of good steel |
 
 ## Body and clothes
