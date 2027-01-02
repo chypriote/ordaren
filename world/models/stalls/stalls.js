@@ -119,3 +119,16 @@ export function lamp() {
   for (const name of ['lamp', 'lamp_light']) { const o = scene.getObjectByName(name).clone(); g.add(o); }
   return shadows(g);
 }
+// the lamp as [geometry, material] pairs, for a page that places its models with stamp() of buildings/painted.js
+export function lampParts() {
+  const glass = meshes('lamp_light')[0], g = new T.BufferGeometry(), a = glass.geometry.attributes;
+  g.setIndex(glass.geometry.index);
+  for (const name of ['position', 'normal', 'uv', 'color']) {
+    const v = [];
+    for (let i = 0; i < a[name].count; i++) for (let c = 0; c < a[name].itemSize; c++) v.push(a[name].getComponent(i, c));
+    g.setAttribute(name, new T.Float32BufferAttribute(v, a[name].itemSize));
+  }
+  g.applyMatrix4(glass.matrixWorld);
+  const { geo, map } = merged({ shape: 'lamp', goods: [] });
+  return [[geo, material(map)], [g, glass.material]];
+}
