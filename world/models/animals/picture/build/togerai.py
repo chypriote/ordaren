@@ -6,6 +6,7 @@ A = Animal('togerai', 785, 1030, (1143-428)/5.8, seed=13)
 TAN, TAN2, HEAD, LEG = hexa('#c9a477'), hexa('#b48f64'), hexa('#7a644f'), hexa('#57382a')
 CRY = [hexa('#b4bec5'), hexa('#c9d6dc'), hexa('#9fadb8')]; AMBER = hexa('#c59a68')
 SHELL, STONE = ('shell', .25, 1.4), ('crystal', .3, 1.2)
+A.lower(900, 86)
 def flat(c): return lambda *a: c
 def half(x): return curve([(550,55), (650,70), (750,73), (850,68), (950,54), (1050,34), (1143,8)], x)
 mid = lambda x: curve([(550,862), (850,872), (1000,888), (1143,912)], x)

@@ -26,7 +26,17 @@ class Animal:
     'A point is (x, row, side) in pixels of the side view, which looks to the left; side is to the left of the animal.'
     def __init__(s, name, cx, ground, ppm, seed=1):
         s.name, s.cx, s.ground, s.ppm = name, cx, ground, ppm; s.rng = np.random.default_rng(seed); s.parts = []; s.mats = {}
-    def P(s, x, row, side=0): return Vector(((s.cx-x)/s.ppm, side/s.ppm, (s.ground-row)/s.ppm))
+    low = None
+    def lower(s, hip, drop):
+        'the body comes nearer to the ground: all above the row of the hips goes down, and the legs below it get shorter'
+        s.low = hip, drop
+    def down(s, row):
+        if not s.low: return row
+        hip, d = s.low; return row+d if row < hip else hip+d+(row-hip)*(s.ground-hip-d)/(s.ground-hip)
+    def up(s, row):
+        if not s.low: return row
+        hip, d = s.low; return row-d if row < hip+d else hip+(row-hip-d)*(s.ground-hip)/(s.ground-hip-d)
+    def P(s, x, row, side=0): return Vector(((s.cx-x)/s.ppm, side/s.ppm, (s.ground-s.down(row))/s.ppm))
     def material(s, sheet, strength, size):
         'size: meters for one sheet'
         if sheet not in s.mats:
@@ -44,7 +54,7 @@ class Animal:
         bm.to_mesh(me); bm.free()
         m, size = s.material(*mat); me.materials.append(m); col = me.color_attributes.new('tone', 'FLOAT_COLOR', 'CORNER'); uv = me.uv_layers.new(name='UVMap')
         for p in me.polygons:
-            c = p.center; n = p.normal; k = color(s.cx-c.x*s.ppm, s.ground-c.z*s.ppm, c.y*s.ppm, n)*(1+s.rng.uniform(-jit, jit))
+            c = p.center; n = p.normal; k = color(s.cx-c.x*s.ppm, s.up(s.ground-c.z*s.ppm), c.y*s.ppm, n)*(1+s.rng.uniform(-jit, jit))
             ax = int(np.argmax(np.abs(n))); u, w = [i for i in range(3) if i != ax]; off = s.rng.uniform(0, 1, 2)
             for li in p.loop_indices:
                 v = me.vertices[me.loops[li].vertex_index].co; col.data[li].color = (*(k/.8), 1); uv.data[li].uv = (v[u]/size+off[0], v[w]/size+off[1])
@@ -67,7 +77,7 @@ class Animal:
                 F += [(a[i], b[i], a[j]), (b[i], b[j], a[j])] if k % 2 == 0 else [(a[i], b[i], b[j]), (a[i], b[j], a[j])]
         F += [tuple(I[0]), tuple(I[-1])]
         if floor is not None:
-            for v in V: v.z = max(v.z, (s.ground-floor)/s.ppm)
+            for v in V: v.z = max(v.z, (s.ground-s.down(floor))/s.ppm)
         return s.solid(V, F, color, mat, jit, name)
     def cone(s, base, tip, r, color, mat, n=4, name='cone'):
         'base, tip: points in meters; r in pixels'

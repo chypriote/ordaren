@@ -5,6 +5,7 @@ from creaturekit import *
 A = Animal('noborai', 900, 1012, (1280-525)/5.1, seed=11)
 GREEN, DARKG, RIM, LEG, UNDER = hexa('#808253'), hexa('#676b42'), hexa('#746757'), hexa('#6d604c'), hexa('#484034')
 SHELL = ('shell', .35, 1.6)
+A.lower(890, 94)
 def flat(c): return lambda *a: c
 def plate(x, row, side, n): return RIM if row > 846 else mix(GREEN, DARKG, abs(side)/110)
 A.loft([(690,868,22,50), (760,865,30,80), (900,868,32,92), (1050,868,24,70), (1140,865,12,34)], flat(UNDER), SHELL, n=10, name='under')

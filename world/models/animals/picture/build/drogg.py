@@ -5,6 +5,7 @@ from creaturekit import *
 A = Animal('drogg', 815, 1015, (1140-490)/1.6, seed=19)
 BONE, SHADE, JOINT, CLAW = hexa('#d4cab8'), hexa('#bcae95'), hexa('#8f816d'), hexa('#877966')
 SHELL = ('shell', .18, .9)
+A.lower(880, 78)
 def flat(c): return lambda *a: c
 def pale(x, row, side, n): return mix(BONE, SHADE, (row-870)/70)
 top = lambda x: curve([(630,752), (700,712), (780,696), (860,697), (940,716), (1000,745), (1060,790), (1140,868)], x)
