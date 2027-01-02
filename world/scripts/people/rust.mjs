@@ -12,7 +12,7 @@ const words = [
   'Olmiri', 'Ondavan', 'None', 'cabal', 'apprentice', 'priest', 'bearer', 'wizard', 'slave', 'brigand', 'watch', 'court', 'birth', 'letters', 'paid', 'murder', 'love', 'deal', 'peace',
   'Mirova', 'Piassut', 'Timpoz', 'Coflens', 'Narmay', 'old age', 'a sickness', 'a duel', 'a rising', 'an execution', 'a battle', 'the birth of a child', 'revenge', 'Old age', 'Forgets things',
   'Killed for the seat', 'Wants the seat back', 'Saw how the people drove out the ruler before', 'The family took away the one they loved', 'the cook', 'the clerk', 'the healer', 'the keeper of the keys',
-  'the oldest', 'the heads choose', 'the leader of a rising', 'council', 'named by a lord',
+  'the oldest', 'the heads choose', 'council', 'named by a lord',
 ];
 const known = new Map(words.map((text, i) => [text, i]));
 const UNDEFINED = -1, NULL = -2, NO_FIELD = -3;
@@ -154,7 +154,6 @@ const KINDS = [
   // 40. No news.
   () => null,
   (a) => ({ what: 'a head fights', land: text(a[0]), title: text(a[1]), who: text(a[2]), loser: text(a[3]), end: fight(a[4]), byDuel: Boolean(a[5]) }),
-  (a) => ({ what: 'the government changes', land: text(a[0]), title: text(a[1]), before: text(a[2]), how: text(a[3]) }),
 ];
 
 // The words that Rust puts together.

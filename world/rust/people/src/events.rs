@@ -16,7 +16,7 @@ pub enum Kind {
     AMarriage, APromisedMarriage,
     /// No news, which a caller of the thin functions still hears.
     Nothing,
-    AHeadFights, TheGovernmentChanges,
+    AHeadFights,
 }
 
 impl Event {
