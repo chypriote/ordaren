@@ -106,7 +106,7 @@ test('realms 3: a town has one ruler, and each ruler of towns has a realm', () =
   for (const { food } of reigns) for (const { name, holder } of food.lands) if (holder) assert.ok(food.kings[holder] && holder !== name, `${name} and ${holder}`);
 });
 
-test('realms 3: an elected mayor with a crown ends the elections, and they come back when the crown is gone', () => {
+test('realms 3: an elected mayor with a crown ends the elections, also when the crown is gone', () => {
   const elects = (food, town) => food.folk.seats.some(({ land, how }) => land === town && how === 'election');
   for (const { food } of reigns) for (const { lord, crown, votes } of Object.values(food.kings)) if (crown && votes) assert.ok(!elects(food, lord), lord);
   // A mayor with a crown whom no other town obeys anymore.
@@ -115,7 +115,8 @@ test('realms 3: an elected mayor with a crown ends the elections, and they come 
     realms.Zommar = { lord: 'Zommar', who: decides(folk, 'Zommar').id, called: 'the mayor', since: 5, small: [], wars: 0, calm: 60, rest: 60, crown: 10, votes: true, name: 'the realm' };
   });
   assert.ok(events.some(({ what, land, votes }) => what === 'the crown is gone' && land === 'Zommar' && votes));
-  assert.ok(elects(food, 'Zommar'));
+  // The town chooses its way again in people/government.mjs, not here.
+  assert.ok(!elects(food, 'Zommar'));
 });
 
 test('realms 1: only a brave and very ambitious ruler begins, and seldom a mayor', () => {

@@ -316,7 +316,7 @@ impl Folk {
         let (id, title, since) = (js::join(6, holder), js::join(7, land), self.year);
         self.seats.push(Seat {
             id, title, land, place, how: FIRST_CHILD, holder, since, weak: 0.0, regent: UNDEFINED, behind: UNDEFINED, with: UNDEFINED, was_lord: UNDEFINED,
-            free: f64::NAN, votes: f64::NAN, out_of_reach: f64::NAN, houses: f64::NAN, flags: NOBLE,
+            free: f64::NAN, votes: f64::NAN, out_of_reach: f64::NAN, houses: f64::NAN, old: UNDEFINED, flags: NOBLE,
         });
         js::new_house(id, title, land, place, holder, since);
     }

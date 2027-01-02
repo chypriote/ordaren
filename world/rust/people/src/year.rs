@@ -322,6 +322,16 @@ impl Folk {
                 }
             }
         }
+        for seat in &self.seats {
+            if let Some(old) = self.find(seat.old) {
+                stay(self, seat.old);
+                down(self, seat.old, 2, &mut stay);
+                for &parent in &self.all[old].parents {
+                    stay(self, parent);
+                    down(self, parent, 2, &mut stay);
+                }
+            }
+        }
         for &i in &self.order {
             let one = &self.all[i];
             if one.alive() && (one.hero || truthy(one.sword) || truthy(one.is) || one.promised.is_some() || !one.grudges.is_empty()) {

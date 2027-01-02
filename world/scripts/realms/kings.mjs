@@ -244,9 +244,9 @@ function crown(food, realm, luck, tell) {
   if (realm.crown || !luck.happens(more(shareOf(food, realm.lord), landOf(food, realm.lord).region === 'Neresol' ? CROWN_IN_NERESOL : CROWN, 12))) return;
   const { folk, year } = food;
   const seat = seatOfTown(folk, realm.lord);
-  Object.assign(realm, { crown: year, name: nameOfRealm(food, realm.lord, luck), votes: seat.how === 'election' });
-  // Who was elected for five years does not go away anymore.
-  if (realm.votes) seat.how = 'first child';
+  Object.assign(realm, { crown: year, name: nameOfRealm(food, realm.lord, luck), votes: seat.how === 'election', before: seat.how });
+  // Who was elected or chosen does not go away anymore.
+  if (!['first child', 'first daughter'].includes(seat.how)) seat.how = 'first child';
   for (const land of food.lands) if (land.holder === realm.lord) land.until = Math.max(land.until, year + rule({ town: land.name }, km(realm.lord, land.name), luck).years);
   tell({ what: 'a crown', land: realm.lord, who: realm.who, realm: realm.name, towns: heldBy(food, realm.lord), votes: realm.votes, region: landOf(food, realm.lord).region });
 }
@@ -438,9 +438,7 @@ function ends(food, realm, tell) {
   const { lord } = realm;
   free(food, realm, heldBy(food, lord));
   for (const one of Object.values(food.orders.all)) if (one.king === lord) one.king = null;
-  const seat = seatOfTown(food.folk, lord);
-  if (realm.votes && seat.how === 'first child') seat.how = 'election';
-  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, votes: realm.votes });
+  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, was: realm.before });
   delete food.kings[lord];
 }
 
