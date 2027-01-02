@@ -28,16 +28,15 @@ MOVES = (('stand', stand, 48), ('walk', walk, 28))
 # ---------- cut and parry: a few poses each, from a guard and back to it, with both feet planted
 guard = dict(base, hips=(-.02, -.07, 0), yaw=-8, tw=-8, ln=4, R=(-.05, -.13, -32, 0, 0), L=(.04, .15, 4, 0, 0), grip=(-.34, 1.02, .34), blade=(.12, .62, .78), free=(.34, 1.0, .24))
 def key(**k): return dict(guard, **k)
-CUT = ((0, guard),
-       (6, key(grip=(-.43, 1.3, .24), blade=(-.15, .98, .05), free=(.3, 1.1, .3), tw=-14)),
-       (13, key(hips=(-.05, -.085, -.04), yaw=-10, tw=-22, ln=-3, grip=(-.45, 1.52, .08), blade=(-.15, .72, -.68), free=(.28, 1.2, .32))),
-       (16, key(hips=(-.05, -.085, -.04), yaw=-10, tw=-22, ln=-3, grip=(-.45, 1.53, .06), blade=(-.15, .68, -.72), free=(.28, 1.2, .32))),
-       (19, key(hips=(-.01, -.09, .04), yaw=-8, tw=-6, ln=7, grip=(-.4, 1.36, .42), blade=(0, .97, .25), free=(.38, 1.04, .18))),
-       (21, key(hips=(.0, -.1, .08), yaw=-8, tw=2, ln=11, grip=(-.36, 1.2, .5), blade=(0, .87, .5), free=(.46, 1.0, .08))),
-       (23, key(hips=(.01, -.11, .11), yaw=-8, tw=8, ln=14, grip=(-.33, 1.02, .5), blade=(0, .57, .82), free=(.44, .96, .04))),
-       (26, key(hips=(.01, -.12, .11), yaw=-8, tw=10, ln=15, grip=(-.3, .85, .42), blade=(0, .03, 1), free=(.45, .95, 0))),
-       (31, key(hips=(.0, -.11, .09), yaw=-8, tw=9, ln=13, grip=(-.3, .86, .42), blade=(0, .07, 1), free=(.44, .96, .04))),
-       (44, guard))
+CUT = ((0, guard),  # a slow wind-up, a short wait, then a fast strike with the whole body
+       (7, key(hips=(-.04, -.08, -.04), grip=(-.44, 1.32, .2), blade=(-.15, .98, .05), free=(.34, 1.1, .34), tw=-18, ln=0)),
+       (15, key(hips=(-.06, -.085, -.09), yaw=-12, tw=-25, ln=-6, grip=(-.48, 1.52, .06), blade=(-.15, .68, -.72), free=(.34, 1.14, .36))),
+       (19, key(hips=(-.06, -.09, -.1), yaw=-12, tw=-27, ln=-7, grip=(-.48, 1.53, .04), blade=(-.15, .62, -.77), free=(.34, 1.14, .36))),
+       (22, key(hips=(-.01, -.1, .06), yaw=-8, tw=-4, ln=9, grip=(-.43, 1.31, .49), blade=(0, .92, .38), free=(.45, 1.04, .14))),
+       (25, key(hips=(.03, -.16, .16), yaw=-4, tw=20, ln=24, grip=(-.3, .82, .48), blade=(0, .0, 1), free=(.5, 1.0, -.14))),
+       (28, key(hips=(.03, -.17, .16), yaw=-4, tw=24, ln=26, grip=(-.3, .74, .4), blade=(0, -.22, .98), free=(.5, 1.0, -.18))),
+       (34, key(hips=(.025, -.155, .15), yaw=-5, tw=21, ln=23, grip=(-.3, .77, .41), blade=(0, -.16, .99), free=(.49, .99, -.14))),
+       (50, guard))
 PARRY = ((0, guard),
          (5, key(hips=(-.02, -.08, -.01), tw=-12, grip=(-.3, 1.2, .42), blade=(.55, .8, .22), free=(.36, 1.02, .22))),
          (9, key(hips=(-.02, -.085, -.02), tw=-4, ln=3, grip=(-.22, 1.3, .44), blade=(.8, .56, .2), free=(.4, 1.04, .18))),
@@ -101,7 +100,8 @@ if __name__ == '__main__':
                 for _, found_ in settings: found_.update({k + str(j): one[j] for j in range(4)})
             else:  # no one setting is free: follow the arm, but evenly, so that the plate does not shake
                 raw = [[float(a) for a in pose(between(keys, f))[k][1]] for f in range(n)]
-                for _ in range(3): raw = [[sum(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) / 5 for j in range(4)] for f in range(n)]
+                raw = [[max(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) if j == 2 else raw[f][j] for j in range(4)] for f in range(n)]  # the lift first takes the most of its neighbours, so that the even path does not drop below it
+                for _ in range(1): raw = [[sum(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) / 5 for j in range(4)] for f in range(n)]
                 per[k] = raw
             print('PLATE', name, k, one)
         at = lambda f: {k: tuple(per[k][f]) if k in per else tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
