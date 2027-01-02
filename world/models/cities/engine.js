@@ -10,7 +10,7 @@ import { openMarket } from './market.js';
 import * as B from '../buildings/buildings.js';
 import * as HOUSE from '../buildings/houses.js';
 await loadHouses('dry', 'water', 'coast', 'vcity', 'nervil', 'nercity', 'olmiri', 'sorenai');
-await loadSpecial(...['kings-hall', 'kings-hall-without-roof', 'family-house', 'granary', 'scale-house', 'guard-house', 'gate-roof-thatch', 'gate-roof-slate', 'gate-roof-tile', 'tall-house-neresol', 'smithy-neresol', 'smithy-stone', 'smithy-mere', 'tomb', 'store', 'small-castle', 'small-castle-mere', 'scale-mere', 'university', 'arena', 'tide-rock'].map(n => '../city/' + n),
+await loadSpecial(...['kings-hall', 'kings-hall-without-roof', 'family-house', 'granary', 'scale-house', 'guard-house', 'gate-roof-thatch', 'gate-roof-slate', 'gate-roof-tile', 'tall-house-neresol', 'smithy-neresol', 'smithy-stone', 'smithy-mere', 'tomb', 'store', 'small-castle', 'small-castle-mere', 'scale-mere', 'university', 'arena', 'tide-rock', 'levee', 'raft-slip', 'stone-ring'].map(n => '../city/' + n),
   'school-tranelle', 'school-varagne', 'school-neresol', 'school-mere', 'hall-divided-in-two', 'hall-of-belisond', 'hall-of-luctarond', 'castle-of-foscar', 'castle-of-a-duke', 'kiln-one-oven',
   'bridge-with-a-toll-house', 'bridge-high-in-the-middle', 'bridge-low-and-long', 'council-yard-with-steps', 'council-on-a-slope', 'council-around-the-water', 'tank-three-vaults', 'horn-four-posts',
   'mill-in-the-stream', 'mill-two-wheels', 'mill-below-a-pond', 'mill-broken', 'council-at-the-market', 'scale-two-houses-one-roof', 'inn-varagne-owner-behind', 'inn-varagne-owner-toward-road', 'inn-varagne-owner-in-one-line');

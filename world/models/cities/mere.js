@@ -1,5 +1,5 @@
 // The duchies Ferrun, Coflens and Narmay, and Caldrun and Selmarc on the coast of the Mere
-import { P, M, C, on, box, quad, gable, hip, cyl, ball, mound, rod, ring, disc, tube, person, rnd } from '../buildings/kit.js';
+import { P, M, C, on, box, quad, gable, hip, cyl, ball, mound, rod, ring, disc, tube, person, rnd, scaled } from '../buildings/kit.js';
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import { span, strip, parapet } from '../buildings/west.js';
@@ -173,3 +173,48 @@ export function ilena() {
   mudPaint(c, D); paintSlope(c, (x, z, s) => { const d = D(x, z); return d > -4 && d < 14 && s > .4 ? (noise(x / 6, z / 6) > 0 ? '#8d7567' : '#87715f') : null }, 2.2);
   const wood = (x, z) => D(x, z) > 14 && !inside(x, z, town); c.woods(420, { heap: 9, s: [7, 12], c: ['#3f5a34', '#48663a', '#54703f'], ok: wood }); c.farm(40, crops, { lot: -.35, ok: (x, z) => D(x, z) > 18 && !wood(x, z) }); reeds(c, isle, { n: 500, a: -14, b: 0, side: 1, h: 3, ok: (x, z) => D(x, z) < 0 && x < 0 }); c.arms = ['ilena', '#2f5a6a', ...M0, 54]; return c;
 }
+
+// ---- the other island cities of the Mere: an island, the mud around it, and stilt houses around the shore
+const island = (o) => {
+  const mk = l => curve([...l, l[0]], 5), isle = mk(o.isle), D = (x, z) => inside(x, z, isle) ? lineD(x, z, isle) : -lineD(x, z, isle);
+  const c = new City({ ...coastC, size: 262, step: 2.2, seed: o.seed, hs: .86, h: (x, z) => { const d = D(x, z) + noise(x / 11, z / 11) * 2.4, lake = o.lake ? smooth((o.lake[2] + 12 - Math.hypot(x - o.lake[0], z - o.lake[1])) / 12) : 0; return d < 0 ? noise(x / 16, z / 16) * .5 - .2 : mix(9.4 * smooth(d / 12) + smooth((d - 30) / 110) * o.hill * (1 + .3 * noise(x / 50, z / 50)), 2, lake) }, ...(o.lake ? { lakes: [{ p: Array.from({ length: 24 }, (_, k) => [o.lake[0] + Math.sin(k / 24 * 6.283) * o.lake[2] * (1 + .2 * Math.sin(k)), o.lake[1] + Math.cos(k / 24 * 6.283) * o.lake[2]]), y: 4.6 }] } : {}) });
+  const town = c.area = o.town, R = (p, w) => c.street(p, w, i), M0 = o.market;
+  for (const p of o.streets) R(p, 4.6); for (const p of o.roads) walk(c, p, 3.4);
+  square(c, ...M0, .2, 9, 6.5, 6, 3); o.build(c, D);
+  c.houses('water', o.water, { area: o.mud, gap: .5, share: [5, 8, 3, 3, 1] });
+  lanes(c, { gap: 24, a: .3, warp: 9, w: 3.6, min: 10, area: town }); c.houses('coast', o.firm, { gap: .3, share: [5, 7, 3, 2, 1] }); c.thin(o.people);
+  c.jobs.push(() => { for (const [x, z, a, k] of o.rafts) raftM(x, z, a, k) });
+  mudPaint(c, D); paintSlope(c, (x, z, s) => { const d = D(x, z); return d > -4 && d < 14 && s > .4 ? (noise(x / 6, z / 6) > 0 ? '#8d7567' : '#87715f') : null }, 2.2);
+  if (o.woods) c.woods(o.woods, { heap: 9, s: [7, 12], c: ['#3f5a34', '#48663a', '#54703f'], ok: (x, z) => D(x, z) > 14 && !inside(x, z, town) });
+  c.farm(o.fields, crops, { lot: -.35, ok: (x, z) => D(x, z) > 18 && !(o.lake && Math.hypot(x - o.lake[0], z - o.lake[1]) < o.lake[2] + 10) }); reeds(c, isle, { n: 400, a: -14, b: 0, side: 1, h: 3, ok: (x, z) => D(x, z) < 0 && x < 0 }); if (o.arms) c.arms = [o.arms, o.color, ...M0, 54]; return c;
+};
+
+// Madrel: the rocks in the north-west break the waves, and the great levee joins them
+export const madrel = () => island({ seed: 233, people: 3850, hill: 8, market: [10, 10], arms: null, color: '#3a5a6a', fields: 30, water: 58, firm: 30,
+  isle: [[-70, -50], [-10, -80], [62, -64], [96, -8], [84, 52], [30, 84], [-40, 70], [-80, 14]], town: [[-46, -34], [0, -56], [50, -42], [70, 0], [56, 40], [12, 56], [-30, 44], [-54, 4]],
+  streets: [[[10, 10], [-20, -8], [-50, -14]], [[10, 10], [36, -16], [54, -36]], [[10, 10], [24, 40], [20, 56]]],
+  roads: [[[20, 60], [22, 92], [12, 130], [-20, 168]], [[72, 20], [104, 26], [140, 20], [178, 34], [214, 70]], [[22, 92], [66, 104], [110, 96], [140, 60], [140, 20]], [[140, 20], [132, -30], [150, -74], [190, -96]]],
+  mud: [[40, 70], [100, 40], [210, 40], [220, 120], [80, 160], [-30, 180], [-20, 100], [110, -110], [200, -110], [180, 0], [100, -10]],
+  rafts: [[120, 60, .6, 1], [180, -30, 2, 0], [-10, 130, 1.4, 2], [70, 140, .2, 0]],
+  build: c => { const p = curve([[-196, 70], [-184, -20], [-148, -96], [-84, -148], [0, -166], [66, -146]], 21); for (let k = 1; k < p.length; k++) { const [a, b] = [p[k - 1], p[k]]; c.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), () => cityModel('levee', 0, 0, 0, 0, [Math.hypot(b[0] - a[0], b[1] - a[1]) / 23, 1, 1])) }
+    c.jobs.push(() => { for (const [x, z, s] of [[-198, 78, 12], [-188, -34, 8], [-120, -128, 10], [4, -170, 9], [78, -142, 13]]) for (let k = 0; k < 5; k++) { const q = s * (1 - k * .14); on(x + r(7, -7), q * .35, z + r(7, -7), r(6.283), () => scaled(0, 0, 0, 0, [q, q * .9, q], () => ball(1, stone, 0, 0, 0))) } });
+    walk(c, [[-46, -34], [-84, -80], [-92, -120], [-84, -146]], 3.4) } });
+
+// Porzate: the west side of a large island with a lake; people build rafts on long slips
+export const porzate = () => island({ seed: 239, people: 2550, hill: 11, market: [-30, 6], arms: null, color: '#5a6a3a', fields: 50, water: 36, firm: 30, woods: 120, lake: [96, -6, 44],
+  isle: [[-80, -70], [0, -130], [130, -140], [220, -50], [210, 80], [110, 150], [0, 130], [-70, 60]], town: [[-66, -50], [-16, -84], [30, -62], [40, -4], [34, 50], [-10, 78], [-56, 40]],
+  streets: [[[-30, 6], [-52, -14], [-70, -30]], [[-30, 6], [-2, -30], [20, -56]], [[-30, 6], [-20, 40], [0, 70]], [[-30, 6], [10, 6], [44, -4]]],
+  roads: [[[-66, -30], [-96, -50], [-120, -96], [-110, -150], [-70, -180]], [[-96, -50], [-140, -40], [-190, -50]], [[-56, 40], [-84, 70], [-92, 120], [-60, 160], [-10, 190]], [[-84, 70], [-130, 84], [-180, 116]]],
+  mud: [[-230, -190], [-40, -200], [-70, -100], [-90, -40], [-80, 50], [-40, 110], [10, 190], [-100, 210], [-230, 150]],
+  rafts: [[-190, 20, 1.4, 0], [-170, -110, .4, 2], [-60, 200, 1.8, 1]],
+  build: c => { for (const [x, z] of [[-84, -6], [-88, 16], [-86, 38]]) c.at(x, z, -I / 2 + r(.08, -.08), () => cityModel('raft-slip'), 15, 35, .9) } });
+
+// Bosmez: a great island with a forest, and round platforms of stone in the mud, with channels between them
+export const bosmez = () => island({ seed: 241, people: 3350, hill: 14, market: [36, -4], arms: 'bosmez', color: '#6a4a2a', fields: 36, water: 30, firm: 30, woods: 420,
+  isle: [[-30, -110], [80, -150], [190, -100], [214, 20], [160, 120], [50, 146], [-20, 90], [-40, -20]], town: [[-18, -76], [40, -96], [92, -66], [98, 10], [70, 70], [16, 74], [-22, 30]],
+  streets: [[[36, -4], [10, -10], [-26, -14]], [[36, -4], [54, -40], [76, -66]], [[36, -4], [40, 30], [30, 70]]],
+  roads: [[[-30, 130], [20, 172], [90, 172], [150, 150]], [[-26, -14], [-60, -10], [-88, -30]], [[-60, -10], [-76, 34], [-70, 66]], [[30, 74], [4, 110], [-30, 130]], [[-22, -70], [-52, -100], [-66, -130]]],
+  mud: [[-40, -130], [30, -200], [140, -200], [20, -140], [-20, -120], [40, 160], [150, 150], [100, 210], [-20, 200]],
+  rafts: [[-170, 10, .3, 1], [-100, 140, 1.2, 0], [40, 190, .8, 2]],
+  build: c => { const rings = [[-104, -40, 1.1], [-140, -4, .8], [-100, 22, .75], [-84, 74, 1], [-132, 58, .7], [-82, -140, .85], [-130, -96, 1], [-48, 146, .8]]; for (const [x, z, s] of rings) c.at(x, z, r(6.283), () => cityModel('stone-ring'), 27 * s, 27 * s, s);
+    for (const [a, b] of [[0, 1], [0, 2], [2, 3], [3, 4], [6, 1], [5, 6], [3, 7]]) walk(c, [[rings[a][0], rings[a][1]], [(rings[a][0] + rings[b][0]) / 2 + 4, (rings[a][1] + rings[b][1]) / 2], [rings[b][0], rings[b][1]]], 2.6) } });

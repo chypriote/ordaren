@@ -192,11 +192,45 @@ def tide_rock():
     for i in range(16):                                  # the stair from the mud to the first ledge
         box('rimcut', (-1.5+i*.15, -24.5+i*.28, -1), (3.4, .6, 1+i*.4), t=tone(.85, 1), skip=('bottom',))
 
+# ---------- Madrel: a part of the great levee, 24 m long. Rough stone below, a walk of cut stone on top
+def levee():
+    A = [(-12, -6.5), (12, -6.5)]; B = [(-12, -3), (12, -3)]; C = [(-12, 3), (12, 3)]; D = [(-12, 6), (12, 6)]
+    rows = [[V((x, y, -1)) for x, y in A], [V((x, y, 11)) for x, y in B], [V((x, y, 11)) for x, y in C], [V((x, y, -1)) for x, y in D]]
+    for lo, hi, mat in ((0, 1, 'rim'), (1, 2, 'rimcut'), (2, 3, 'rim')):
+        for k in range(6):
+            u, w = k/6, (k+1)/6
+            face(mat, [rows[lo][0].lerp(rows[lo][1], u), rows[lo][0].lerp(rows[lo][1], w), rows[hi][0].lerp(rows[hi][1], w), rows[hi][0].lerp(rows[hi][1], u)], tone(.75, 1))
+    for s in (-1, 1): face('rim', [rows[i][(s+1)//2] for i in range(4)][::s], tone(.7, .85))
+    for i in range(26): box('rim', (rnd.uniform(-11, 11), rnd.choice((-1, 1))*rnd.uniform(5.5, 8), -.6), (rnd.uniform(1.6, 3.4),)*2+(rnd.uniform(1.2, 2.8),), t=tone(.6, .85))
+
+# ---------- Porzate: a raft slip, a long slope of logs with a raft half built. 14 x 34
+def raft_slip():
+    for s in (-1, 1):
+        beam((s*5, -16, 9.6), (s*5, 16, .4), .9, .9)
+        for k in range(6):
+            y = -16+k*6.4; z = 9.6-k*6.4*.2875; box('wood', (s*5, y, -1), (.9, .9, z+1), t=tone(.7, .9))
+    for k in range(13):
+        y = -15+k*2.5; z = 9.9-(y+16)*.2875; beam((-6, y, z), (6, y, z), .5, .5)
+    for i in range(7 if rnd.random() < .5 else 5):                # the logs of the raft on the slip
+        x = -4.2+i*1.4; beam((x, -9, 8.6), (x+rnd.uniform(-.2, .2), 5, 4.6), 1.1, 1.1)
+    for i in range(6): beam((-6.6, 12+i*.2, .5+i*.9), (6.6, 12+i*.2, .5+i*.9), .9, .9) if i < 2 else beam((7.4, -10+i*3, .6), (7.4, 2+i*3, .6), 1, 1)
+
+# ---------- Bosmez: a round platform of stone in the mud, with a house or two. 22 wide, the floor at 10
+def stone_ring():
+    n = 16; at = lambda q, k, z: V((q*math.cos(2*PI*k/n), q*math.sin(2*PI*k/n), z))
+    for k in range(n):
+        face('rim', [at(12.6, k, -1), at(12.6, k+1, -1), at(11, k+1, 10), at(11, k, 10)], tone(.7, .95))
+        face('rimcut', [at(11.4, k, 10), at(11.4, k+1, 10), at(11.4, k+1, 10.8), at(11.4, k, 10.8)], tone(.85, 1))
+    face('rimcut', [at(11.2, k, 10.6) for k in range(n)], tone(.9, 1))
+    walls(-2, 2, 8, 5.4, 4, 'brick', 10.6, .4); gables(-2, 2, 8, 5.4, 14.6, 2.6, 'brick', 'thatch', STRAW, .4, over=.5, th=.28, cell=1.8)
+    walls(4, -4, 5, 4.4, 3.2, 'rimcut', 10.6, -.7); gables(4, -4, 5, 4.4, 13.8, 2, 'rimcut', 'thatch', STRAW, -.7, over=.4, th=.25, cell=1.8)
+
 VARAGNE = ['king', 'earth', 'thatch', 'stone', 'cut', 'slate', 'door', 'plank', *BASIC]
 NERESOL = ['plaster', 'lava', 'tile', 'stone', 'cut', 'door', 'plank', *BASIC]
 DUCHY = ['stone', 'cut', 'slate', 'brick', 'thatch', 'door', *BASIC]
 MERE = ['rim', 'rimcut', 'slate', 'brick', 'thatch', 'door', *BASIC]
 CITY = {
+    'levee': (levee, MERE), 'raft-slip': (raft_slip, MERE), 'stone-ring': (stone_ring, MERE),
     'university': (university, ['king', 'earth', 'thatch', 'stone', 'cut', 'slate', 'door', 'plank', *BASIC]), 'arena': (arena, ['lava', 'plaster', 'tile', 'stone', 'earth', 'door', *BASIC]), 'tide-rock': (tide_rock, MERE),
     'kings-hall': (kings_hall, VARAGNE), 'kings-hall-without-roof': (kings_hall_without_roof, VARAGNE), 'family-house': (family_house, VARAGNE), 'granary': (granary, VARAGNE),
     'scale-house': (scale_house, VARAGNE), 'guard-house': (guard_house, VARAGNE), 'gate-roof-thatch': (gate_roof_thatch, VARAGNE), 'gate-roof-slate': (gate_roof_slate, VARAGNE),
