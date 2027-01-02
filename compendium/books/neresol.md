@@ -38,7 +38,7 @@ The houses have two or three floors, and those of the proudest noble families ha
 
 Each city has a cemetery outside it. A rich family has its own tomb, with its names on it. All others share large tombs of lava stone, without names.
 
-Every five years, each city elects a council and a mayor. An alliance of a city is sworn for some years, and a new mayor does not end it early. Each person who owns a house has one vote and says it aloud. They do this in the open, because after the [great shaking](history.md#the-great-shaking) nobody wanted a high roof over so many people. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
+Every five years, each city elects a council and a mayor, unless a rising or a war ends this. An alliance of a city is sworn for some years, and a new mayor does not end it early. Each person who owns a house has one vote and says it aloud. They do this in the open, because after the [great shaking](history.md#the-great-shaking) nobody wanted a high roof over so many people. Before that, the families bid for it: a new roof, a paid debt, a good marriage. Everybody hears later who kept a promise.
 
 In the evening, the market is open, with oil lamps in cages. In the deep night there is frost, and the streets are empty.
 

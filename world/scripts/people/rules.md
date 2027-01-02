@@ -18,6 +18,17 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 - **people 46. In [Caldrun](../../../wiki/places/tranelle/mere-north-east/caldrun.md) and [Tagnova](../../../wiki/places/tranelle/mere-north-east/tagnova.md), the heads of the houses choose one of themselves** for life. A town with heads or an election has more houses when it is larger: the root of its people in 400, and 2 at the least. A head who does not get the seat can fight for it, also in Neresol. After a rising, the heads choose again.
 - **people 47. The leader of a rising** rules for life. A very ambitious one leaves the seat to the first child, and a very clever one to a council or to the heads. Else a grown person of the town follows. A council is the heads together, and one of them speaks.
 - **people 48. A mayor whom a lord names** rules for life, and then the lord names the next one.
+
+## When the way changes
+
+Only a break changes the way: a rising, a conquest, a seat taken by force, the end of a family, a town that is free again, and a crown that is gone. A normal death changes nothing. The way of each town can change, also in Neresol and on the islands. The orders and the clans of Medrenne keep their ways. The longer a way has lasted, the less often it changes.
+
+- **people 49. After a rising,** a very ambitious leader founds a family, and a very clever one sets up a council or heads who choose. Else the way stays. When the people take an heir, nothing changes.
+- **people 50. A captain, a company or brigands** who take a town: a very ambitious one founds a family. In a town with a lord's mayor, the way from before comes back.
+- **people 51. A lord, an order or a league that takes a town by force** can name a mayor, more often with much ambition and a great quarrel. The mayor is a head of a house of the town, or one of the lord's people, and is very loyal to the lord. With a great quarrel, the old ruler is executed, and with a very great one the grown heirs too. A ruler who lives flees to [Mirova](../../../wiki/nature/mirova.md) or to a town that is a friend. A ruler who opens the gate keeps the seat.
+- **people 52. A town that is free again drives out the mayor.** The old way returns if somebody of the old family lives. Else the town chooses as after a rising.
+- **people 53. When a family ends,** the heads of the houses can set up a council.
+- **people 54. When a crown is gone,** a very ambitious ruler keeps the seat in the family, and a very clever one sets up a council or heads who choose. Else the way from before the crown comes back.
 - **people 9. The bearers of an order duel** until all others give up, and sometimes one dies.
 - **people 10. A dead bearer's sword goes to another knight of the order.** Also an order without a bearer gets a leader this way.
 - **people 11. A child gets a regent,** the other parent or the nearest adult relative. Neighbors see a weak time. When the child is grown up, an ambitious regent does not always leave.
