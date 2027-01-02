@@ -11,7 +11,7 @@ await loadHouses('dry', 'water', 'coast', 'vcity', 'nervil', 'nercity', 'olmiri'
 await loadSpecial(...['kings-hall', 'kings-hall-without-roof', 'family-house', 'granary', 'scale-house', 'guard-house', 'gate-roof-thatch', 'gate-roof-slate', 'gate-roof-tile', 'tall-house-neresol', 'smithy-neresol', 'smithy-stone', 'smithy-mere', 'tomb', 'store', 'small-castle', 'small-castle-mere', 'scale-mere'].map(n => '../city/' + n),
   'school-tranelle', 'school-varagne', 'school-neresol', 'school-mere', 'hall-divided-in-two', 'hall-of-belisond', 'hall-of-luctarond', 'castle-of-foscar', 'castle-of-a-duke', 'kiln-one-oven',
   'bridge-with-a-toll-house', 'bridge-high-in-the-middle', 'bridge-low-and-long', 'council-yard-with-steps', 'council-on-a-slope', 'council-around-the-water', 'tank-three-vaults', 'horn-four-posts',
-  'mill-in-the-stream', 'mill-two-wheels', 'mill-below-a-pond', 'mill-broken', 'inn-varagne-owner-behind', 'inn-varagne-owner-toward-road', 'inn-varagne-owner-in-one-line');
+  'mill-in-the-stream', 'mill-two-wheels', 'mill-below-a-pond', 'mill-broken', 'council-at-the-market', 'scale-two-houses-one-roof', 'inn-varagne-owner-behind', 'inn-varagne-owner-toward-road', 'inn-varagne-owner-in-one-line');
 import { soften } from '../lib/wallpaint.js';
 // city walls get the paint without detail in place of the drawn stones of kit.js
 export const painted = m => soften(T, m);
