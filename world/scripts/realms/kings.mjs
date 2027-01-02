@@ -11,6 +11,7 @@ import { firstDay, landIn } from '../shared/lists.mjs';
 import { age, change, fullName, isAlive } from '../people/people.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { ARMY, PLACE, way } from '../shared/roads.mjs';
+import { isCity } from '../people/rulers.mjs';
 import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { attracts, rate as rateAim, towns } from '../war/target.mjs';
 import { attack, course, rule } from '../war/war.mjs';
@@ -117,6 +118,8 @@ function save(food, { need, work }) {
 // What a town saves for the war of its ruler.
 export const saves = ({ kings }, town) => Object.values(kings).find(({ plan }) => plan?.need[town] !== undefined)?.plan;
 
+// A king goes against another king of the region so much more often.
+const AGAINST_A_KING = 4;
 // Who already has the crown also looks past the border of the own region.
 // Rules: realms 2, realms 5, realms 20, war 41.
 function goes(food, realm, luck, tell, planned) {
@@ -142,7 +145,7 @@ function goes(food, realm, luck, tell, planned) {
     const onTheWay = near.through.filter((place) => aims.includes(place) && !homes.includes(place));
     const aim = rateAim({ town, km: near.far, ratio, hate: quarrel(food, lord, land?.holder ?? town), onTheWay });
     const bread = Boolean(!planned && land?.hungry && !land.holder && luck.happens(FOR_BREAD * less(near.far, FAR_FOR_BREAD) * more(home.store / home.full, FULL)));
-    return { ...aim, comes, bread, wish: (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * caution(food, lord, town) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler, home) };
+    return { ...aim, comes, bread, wish: (rivals(food, lord, land?.holder ?? town) ? AGAINST_A_KING : 1) * (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * caution(food, lord, town) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler, home) };
   }).filter((aim) => aim?.wish);
   if (!list.length) return;
   const aim = luck.pick(list, ({ wish }) => wish ** 2);
@@ -214,6 +217,7 @@ function goes(food, realm, luck, tell, planned) {
   }
   const leader = food.folk.all[realm.who];
   change(food.folk, leader, 'courage', end.won ? 1 : -1, end.won ? 'Won a war' : 'Lost a war');
+  if (!end.won) realm.lost = year;
   feel(food, lord, aim.town, 1);
   for (const { name, region } of lands) if (end.won && region === home.region && name !== lord) feel(food, lord, name, 0.3);
   // The scripts do not count the people of a small town, so its dead only stand in the story.
@@ -233,20 +237,28 @@ function waitsAt(food, town, who, helps = []) {
   return others.length ? { ...join(town, [side, ...others]), leader: side.leader } : side;
 }
 
-// With so many of the people of a region, a crown comes in one of two years. In Neresol, the noble families of nearly all cities must say yes.
-const CROWN = 0.49, CROWN_IN_NERESOL = 0.7;
 export const shareOf = (food, lord) => {
   const region = food.lands.filter((land) => land.region === landOf(food, lord).region);
   return sum(region.filter(({ name, holder }) => name === lord || holder === lord), (land) => land.people) / sum(region, (land) => land.people);
 };
+// A ruler takes a crown most often with so many cities. A region without a city counts its places: most often with so many of them.
+// Then the crown comes in some years.
+const CROWN_CITIES = 3, CROWN_PLACES = 0.5, CROWNS = 0.08;
+// The cities of a realm, and the part of the places of its region that obey.
+function reachOf(food, lord) {
+  const homes = [lord, ...heldBy(food, lord)], region = food.lands.filter((land) => land.region === landOf(food, lord).region);
+  return { cities: region.some(({ name }) => isCity(name)) ? homes.filter(isCity).length : null, places: region.filter(({ name }) => homes.includes(name)).length / region.length };
+}
 // Rules: realms 3, realms 4.
 function crown(food, realm, luck, tell) {
-  if (realm.crown || !luck.happens(more(shareOf(food, realm.lord), landOf(food, realm.lord).region === 'Neresol' ? CROWN_IN_NERESOL : CROWN, 12))) return;
+  if (realm.crown) return;
+  const { cities, places } = reachOf(food, realm.lord);
+  if (!luck.happens(CROWNS * (cities === null ? more(places, CROWN_PLACES, 12) : more(cities, CROWN_CITIES, 8)))) return;
   const { folk, year } = food;
   const seat = seatOfTown(folk, realm.lord);
-  Object.assign(realm, { crown: year, name: nameOfRealm(food, realm.lord, luck), votes: seat.how === 'election', before: seat.how });
+  Object.assign(realm, { crown: year, name: nameOfRealm(food, realm.lord, luck), votes: seat.how === 'election' });
   // Who was elected or chosen does not go away anymore.
-  if (!['first child', 'first daughter'].includes(seat.how)) seat.how = 'first child';
+  if (!['first child', 'first daughter'].includes(seat.how)) Object.assign(seat, { how: 'first child', typeSince: year });
   for (const land of food.lands) if (land.holder === realm.lord) land.until = Math.max(land.until, year + rule({ town: land.name }, km(realm.lord, land.name), luck).years);
   tell({ what: 'a crown', land: realm.lord, who: realm.who, realm: realm.name, towns: heldBy(food, realm.lord), votes: realm.votes, region: landOf(food, realm.lord).region });
 }
@@ -319,7 +331,7 @@ function othersUnite(food, realm, luck, tell) {
   if (!won) return tell({ ...about, towns: [] });
   const towns = again ? holds : holds.toSorted((one, two) => near(one) - near(two)).slice(0, Math.ceil(holds.length * luck.near(0.4, 1)));
   free(food, realm, towns);
-  realm.freed = year;
+  Object.assign(realm, { freed: year, lost: year });
   const falls = again && luck.happens(0.75);
   tell({ ...about, towns, falls });
   if (falls) dies(folk, folk.all[realm.who], 'a battle');
@@ -434,16 +446,59 @@ function oneLeader(food, luck, tell) {
 
 const begins = ({ name, ruler }, year) => ({ lord: name, who: ruler.id, called: fullName(ruler), since: year, began: year, small: [], wars: 0, calm: 0, rest: 0, crown: null, name: null });
 
-function ends(food, realm, tell) {
+function ends(food, realm, tell, gives) {
   const { lord } = realm;
   free(food, realm, heldBy(food, lord));
   for (const one of Object.values(food.orders.all)) if (one.king === lord) one.king = null;
-  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, votes: realm.votes, was: realm.before });
+  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, votes: realm.votes, ...(gives && { gives: true }) });
   delete food.kings[lord];
 }
 
-// A crown means less and less when fewer people obey it.
-const LOST = 0.24, GIVES_BACK = 0.7;
+// A king gives the crown up when things are dire: few cities or places obey, a lost war, or a hungry or risen city of the own. A very
+// ambitious one holds on longer.
+const GIVES_UP = 0.1, FEW_CITIES = 1.5, FEW_PLACES = 0.25, SINCE_A_LOSS = 3, HOLDS_ON = 8, GIVES_BACK = 0.7;
+// Rule: realms 22.
+function givesUp(food, realm, luck) {
+  const { cities, places } = reachOf(food, realm.lord);
+  const dire = (cities === null ? less(places, FEW_PLACES, 8) : less(cities, FEW_CITIES))
+    + (realm.lost ? less(food.year - realm.lost, SINCE_A_LOSS) : 0)
+    + (landOf(food, realm.lord).hungry ? 1 : 0)
+    + (food.news.some(({ what, land }) => what === 'rising' && land === realm.lord) ? 1 : 0);
+  return luck.happens(GIVES_UP * dire * less(food.folk.all[realm.who].ambition, HOLDS_ON));
+}
+// Two kings in one region each want the other crown gone.
+const RIVALS = 0.5;
+const rivals = (food, one, two) => one !== two && Boolean(food.kings[one]?.crown && food.kings[two]?.crown) && landOf(food, one).region === landOf(food, two).region;
+
+// The title of a ruler follows how far the rule goes, and the crown. Mayors, speakers, clan leaders and keepers keep their title
+// until they get a crown.
+const RANKS = ['lord', 'count', 'duke'], REACH = { count: 300, duke: 600 };
+function titleOf(food, seat, plain) {
+  const { land } = seat, realm = food.kings[land];
+  if (realm?.crown) {
+    const home = landOf(food, land).region;
+    return `${heldBy(food, land).some((town) => landOf(food, town) && landOf(food, town).region !== home) ? 'emperor' : 'king'} of ${land}`;
+  }
+  const own = RANKS.indexOf(plain.split(' ')[0]);
+  if (own < 0 || !realm) return plain;
+  const far = Math.max(0, ...heldBy(food, land).map((town) => km(land, town)));
+  const reach = far >= REACH.duke ? 2 : far >= REACH.count ? 1 : 0;
+  return reach > own ? `${RANKS[reach]} of ${land}` : plain;
+}
+// Rule: realms 23.
+export function titles(food) {
+  const ruling = new Set(food.lands.map(({ name }) => seatOfTown(food.folk, name)).filter((seat) => seat && !seat.order && !seat.grove && !seat.band));
+  for (const seat of food.folk.seats) {
+    if (!ruling.has(seat) && !seat.plain) continue;
+    const plain = seat.plain ?? seat.title;
+    const title = ruling.has(seat) ? titleOf(food, seat, plain) : plain;
+    // The keeper of the grain stays the one who rules the town.
+    if (title !== plain) Object.assign(seat, { plain, rules: true });
+    else delete seat.plain;
+    seat.title = title;
+  }
+}
+
 // Rules: realms 1, realms 7.
 export function kings(food, all, tell) {
   const { folk, lands, year } = food;
@@ -490,7 +545,9 @@ export function kings(food, all, tell) {
     }
     crown(food, realm, luck, tell);
     order(food, realm, luck, tell);
-    if (realm.crown && luck.happens(less(shareOf(food, realm.lord), LOST, 14))) ends(food, realm, tell);
-    else if (!heldBy(food, realm.lord).length && !realm.plan && year >= realm.rest && year > realm.since + 5) ends(food, realm, tell);
+    for (const other of Object.keys(food.kings)) if (rivals(food, realm.lord, other)) feel(food, realm.lord, other, RIVALS);
+    if (realm.crown && givesUp(food, realm, luck)) ends(food, realm, tell, true);
+    // A crown does not go away by itself.
+    else if (!realm.crown && !heldBy(food, realm.lord).length && !realm.plan && year >= realm.rest && year > realm.since + 5) ends(food, realm, tell);
   }
 }

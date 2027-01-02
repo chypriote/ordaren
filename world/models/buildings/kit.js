@@ -37,7 +37,7 @@ export const C = col => cache[col] ??= new T.MeshLambertMaterial({ color: col, s
 // ---- parts: collected in `parts`, moved by the matrix `at`, merged by build()
 let parts, at = new T.Matrix4();
 const v3 = p => new T.Vector3(...p);
-function put(geo, mat, local) { const g = geo.index ? geo.toNonIndexed() : geo; if (local) g.applyMatrix4(local); g.applyMatrix4(at); (parts.get(mat) ?? parts.set(mat, []).get(mat)).push(g) }
+export function put(geo, mat, local) { const g = geo.index ? geo.toNonIndexed() : geo; if (local) g.applyMatrix4(local); g.applyMatrix4(at); (parts.get(mat) ?? parts.set(mat, []).get(mat)).push(g) }
 const mv = (x, y, z, ry = 0, rx = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1));
 export function on(x, y, z, ry, f) { const o = at; at = o.clone().multiply(mv(x, y, z, ry)); f(); at = o }
 export function build(f) {
@@ -45,7 +45,7 @@ export function build(f) {
   const G = new T.Group();
   for (const [mat, gs] of parts) {
     const n = gs.reduce((s, g) => s + g.attributes.position.count, 0), out = new T.BufferGeometry();
-    for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2]]) { const a = new Float32Array(n * s); let o = 0; for (const g of gs) { a.set(g.attributes[k].array, o); o += g.attributes[k].array.length } out.setAttribute(k, new T.BufferAttribute(a, s)) }
+    for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2], ...(mat.vertexColors ? [['color', 3]] : [])]) { const a = new Float32Array(n * s); let o = 0; for (const g of gs) { a.set(g.attributes[k].array, o); o += g.attributes[k].array.length } out.setAttribute(k, new T.BufferAttribute(a, s)) }
     const m = new T.Mesh(out, mat); m.castShadow = m.receiveShadow = true; G.add(m);
   }
   return G;

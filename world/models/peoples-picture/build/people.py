@@ -49,7 +49,7 @@ def locks(name, mat, top, low, n, r, mirror=False, span=(0, 2*math.pi), jag=.02,
         L = lock(p, q, e, o, np.linalg.norm(top(a+st/2)-top(a-st/2))*.62, r*rg.uniform(.8, 1.2)) if np.linalg.norm(q-p) > .03 else []; T += [t if np.cross(np.array(t[1])-t[0], np.array(t[2])-t[0])@o > 0 else t[::-1] for t in L]
     add(name, mat, T, mirror)
 
-PATTERN = os.environ.get('PATTERN', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'materials', 'patterned'))
+PATTERN = os.environ.get('PATTERN', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'materials', 'characters', 'patterned'))
 # ---------- who stands in a land: six bodies with three faces each, a guard, a bandit and the others
 SKINS = ['#aa6c47', '#8a5337', '#ba7f58']
 FURS = dict(brown=('#4a2e20', '#5a3822'), dark=('#2c201c', '#34241c'), russet=('#70361c', '#7c3e20'), grey=('#7c756c', '#867e74'), white=('#9e978c', '#a69f94'))      # hair, fur of the arms
