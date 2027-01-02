@@ -8,7 +8,7 @@ import { faithYear, firstFaith, givesUp } from '../customs/faith.mjs';
 import { aYear, fillSeats, withNames } from '../people/generations.mjs';
 import { aimFor, attacked, feel, fightFor, follows, goal, help, quarrel, raid, rises } from './hunger.mjs';
 import { CITIES, copied, firstDay, RULE } from '../shared/lists.mjs';
-import { kings, saves } from '../realms/kings.mjs';
+import { kings, saves, titles } from '../realms/kings.mjs';
 import { firstMagic, magicYear } from '../magic/magic.mjs';
 import { crowdsYear, stands } from './crowds.mjs';
 import { landYear } from './land.mjs';
@@ -510,6 +510,7 @@ export function harvest(before, seed, wars = before.wars) {
   storyYear(food, [...events], own('story'), tellFolk);
   for (const event of events) for (const town of touched(event)) wakes(food, town, seed);
   government(food, events, own('government'), tell);
+  titles(food);
   findRulers();
   presetYear(food);
   // Traders believe a new price only when it stays.

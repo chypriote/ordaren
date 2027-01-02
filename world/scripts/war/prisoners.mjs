@@ -56,7 +56,7 @@ function stateOf(food, winner, loser) {
 // Rule: war 23.
 export function ransomOf(food, { winner, loser, title }) {
   const { years, hate, poor } = stateOf(food, winner, loser);
-  const usual = title.startsWith('duke') || food.kings[loser]?.crown ? DUKE : COUNT;
+  const usual = /^(emperor|king|duke)\b/.test(title) || food.kings[loser]?.crown ? DUKE : COUNT;
   return Math.round(usual * (0.4 + 0.12 * hate) * (1 + EACH_YEAR * Math.sqrt(years)) * (1.3 - 0.8 * poor) / 1000) * 1000;
 }
 
