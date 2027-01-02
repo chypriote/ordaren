@@ -49,7 +49,7 @@ def stone_roof(n=8):
             x += w
     beam((X0, 0, H+RISE+.25), (X1, 0, H+RISE+.25), 1.1, .45, 'cut', t=(.9, .9, .9))
 
-def army_shell():
+def army_shell(roof=True):
     for s in (-1, 1):                               # the two long walls with their buttresses and high windows
         y = s*W/2
         o = V((-L/2, y, 0)) if s < 0 else V((L/2, y, 0)); u = V((-s, 0, 0))
@@ -68,16 +68,16 @@ def army_shell():
     for s in (-1, 1):                               # the two ends: a gable with a round top, and one gate
         x = s*L/2; n = 8
         arc = [V((x, -(W/2)*math.cos(i/n*PI), H+RISE*math.sin(i/n*PI))) for i in range(n+1)]
-        pts = [V((x, -W/2, 0)), V((x, W/2, 0)), *arc[::-1]]
+        pts = [V((x, -W/2, 0)), V((x, W/2, 0)), *(arc[::-1] if roof else [V((x, W/2, H+3.4)), V((x, 4, H+2.2)), V((x, 1, H+4.6)), V((x, -5, H+1.2)), V((x, -W/2, H+2.6))])]
         face('king', pts if s > 0 else pts[::-1], tone(.9, 1), V((x, 0, 0)), (0, s, 0))
         end_arch(x, 5.4, 8, s, 'dark')
-        for i in range(n+1):
+        for i in range(n+1 if roof else 0):
             p = V((x+s*.1, -(W/2+.3)*math.cos(i/n*PI), H+(RISE+.35)*math.sin(i/n*PI)))
             if i: beam(q, p, .8, .55, 'cut', up=(1, 0, 0), t=(.9, .9, .9))
             q = p
         disc = [V((x+s*.08, 2.2*math.cos(i/10*math.tau), 14.2+2.2*math.sin(i/10*math.tau))) for i in range(10)]
-        face('dark', disc if s > 0 else disc[::-1], (1, 1, 1))
-    stone_roof()
+        if roof: face('dark', disc if s > 0 else disc[::-1], (1, 1, 1))
+    if roof: stone_roof()
 
 def awning(x, y, w, side, color, z=5.2):
     'a cloth on two poles before a door'
@@ -127,12 +127,270 @@ def grain_market():
     for x in (-5, 25):                              # a beam with a rope lifts the sacks to a high door
         beam((x, -W/2+.3, 9.6), (x, -W/2-2, 9.6), .25, .3, 'wood'); beam((x, -W/2-1.8, 9.5), (x, -W/2-1.8, 3.2), .05, .05, 'rope', up=(0, 1, 0)); sack(x, -W/2-1.8, 2.5)
 
+
+def gates_open(side_list=(-1, 1), mat='dark'):
+    for x in GATES:
+        for s in side_list:
+            y = s*W/2; arch(x, y, 5.4, 7.6, s, mat)
+            P = at((0, y, 0), (-s, 0, 0))[0]
+            voussoir_ring(lambda a, z, e=0, P=P, x=x, s=s: P(a - s*x, z, e), 5.4, 7.6)
+
+def roof_z(y): return H+RISE*math.sqrt(max(0, 1-(y/(W/2+.5))**2))
+
+def sleeping_hall():
+    'caravans stop here: fires below the roof, washing, and a stair to the beds above'
+    army_shell(); gates_open()
+    for x, y in ((-31, -3), (-18, 3.5), (-2, -3.5), (13, 3), (29, -2.5)):      # smoke holes of the fires
+        z = roof_z(y); box('king', (x, y, z-.6), (1.5, 1.5, 2.3), t=tone(.82, .95), skip=('bottom',)); box('cut', (x, y, z+1.7), (1.9, 1.9, .3)); box('dark', (x, y, z+2.0), (.9, .9, .05), t=(1, 1, 1))
+    for s in (-1, 1):
+        for x in BAYS:                              # warm light behind the windows
+            pts = [V((x+a, s*W/2+s*.09, z)) for a, z in ((-.7, 6.4), (.7, 6.4), (.7, 8.2), (-.7, 8.2))]
+            if rnd.random() < .6: face('lit', pts if s < 0 else pts[::-1], (.9, .9, .9))
+    for x0, x1 in ((-34, -26), (-8, 0), (22, 32)):  # washing on lines
+        for X in (x0, x1): beam((X, -W/2-4.5, 0), (X, -W/2-4.5, 3.4), .18, .18, 'wood', up=(0, 1, 0))
+        beam((x0, -W/2-4.5, 3.3), (x1, -W/2-4.5, 3.3), .06, .06, 'rope')
+        x = x0+.5
+        while x < x1-1.2:
+            w = rnd.uniform(.8, 1.4); h = rnd.uniform(1, 1.9); c = rnd.choice(('red', 'ochre', 'sack'))
+            q = [V((x, -W/2-4.5, 3.3)), V((x+w, -W/2-4.5, 3.3)), V((x+w, -W/2-4.3, 3.3-h)), V((x, -W/2-4.3, 3.3-h))]
+            face(c, q[::-1], tone(.85, 1)); face(c, q, tone(.85, 1)); x += w+.3
+    for i in range(14): box('cut', (41.2, -8.6+i*.75, 0), (2.2, .78, (i+1)*.42), t=tone(.84, 1), skip=('bottom',))      # the stair at the end
+    box('cut', (41.2, 2.4, 5.6), (2.2, 2.4, .35)); box('dark', (40.08, 2.4, 5.95), (.1, 1.3, 2.3), t=(1, 1, 1)); box('cut', (40.3, 2.4, 8.35), (.5, 1.9, .35))
+    for x in (-35, 5, 35): lean_house(x, W/2+.1, 7.4, 1)
+    lean_house(5, -W/2-.1, 7.4, -1)
+    for x in (-24, 10, 16):                          # benches, casks and bedding
+        box('wood', (x, -W/2-2.4, .45), (3, .8, .18)); [box('wood', (x+a, -W/2-2.4, 0), (.18, .7, .45)) for a in (-1.3, 1.3)]
+        for i in range(3): cask(x+2.2+i*.75, -W/2-2+rnd.uniform(-.2, .2))
+    loft('stone' if 'stone' in BAND else 'king', [ring(36, -W/2-5, 1.2, 0, 10), ring(36, -W/2-5, 1.15, 1, 10)], 0, top=False); face('dark', ring(36, -W/2-5, .95, .8, 10), (1, 1, 1))
+    for a in (-1.2, 1.2): beam((36+a, -W/2-5, 0), (36+a, -W/2-5, 2.6), .18, .18, 'wood', up=(0, 1, 0))
+    beam((34.7, -W/2-5, 2.5), (37.3, -W/2-5, 2.5), .18, .18, 'wood')
+
+def bank():
+    'traders keep their coins here: the gates are walled up to one low door, and bars close the windows'
+    army_shell()
+    for x in GATES:
+        for s in (-1, 1):
+            y = s*W/2; arch(x, y, 5.4, 7.6, s, 'earth', .1)
+            P = at((0, y, 0), (-s, 0, 0))[0]
+            voussoir_ring(lambda a, z, e=0, P=P, x=x, s=s: P(a - s*x, z, e), 5.4, 7.6)
+    for x in GATES:                                  # the one low door of each gate
+        arch(x, -W/2, 2.2, 3.4, -1, 'dark', .16)
+        for a in (-1.35, 1.35): box('cut', (x+a, -W/2-.35, 0), (.5, .5, 3), t=tone(.86, 1))
+        box('cut', (x, -W/2-.35, 3.4), (3.6, .55, .5)); box('iron', (x+.75, -W/2-.25, 0), (.7, .12, 3))
+    for s in (-1, 1):
+        for x in BAYS:
+            y = s*W/2+s*.18
+            for a in (-.7, 0, .7): beam((x+a, y, 6.1), (x+a, y, 9.2 if a == 0 else 8.6), .14, .14, 'iron', up=(0, 1, 0))
+            beam((x-1.2, y, 7.3), (x+1.2, y, 7.3), .14, .14, 'iron')
+    for x in (-19, -11, 11, 19):                     # a low wall before the doors, so that one person at a time goes in
+        walls(x, -W/2-3.6, 1, 4.4, 1.3, 'king'); box('cut', (x, -W/2-3.6, 1.3), (1.3, 4.6, .25))
+    for x in (-27, 2, 27):                           # stone counters
+        box('king', (x, -W/2-3, 0), (3.4, 1.1, 1), t=tone(.88, 1)); box('cut', (x, -W/2-3, 1), (3.7, 1.35, .22))
+        box('wood', (x-.8, -W/2-3, 1.22), (.9, .6, .5)); box('iron', (x-.8, -W/2-3, 1.72), (.95, .65, .12))
+    for x in (-6, 6):                                # the watch beside the middle
+        walls(x, -W/2-2.4, 2.6, 2.4, 3, 'king'); hip(x, -W/2-2.4, 2.6, 2.4, 3, 1.3, .4, th=.25, mat='slate', color=GREYROOF); box('dark', (x, -W/2-3.65, 0), (1, .06, 2.1), t=(1, 1, 1))
+
+def hall_without_roof():
+    'the vault fell long ago. People built houses on the old floor, on top of the walls'
+    army_shell(False); gates_open()
+    face('earth', [V((-L/2, -W/2, H)), V((L/2, -W/2, H)), V((L/2, W/2, H)), V((-L/2, W/2, H))], tone(.8, .95))
+    for s in (-1, 1):                                # what is left of the foot of the vault
+        x = -L/2+.7
+        while x < L/2-1:
+            w = rnd.uniform(2.4, 4.4); w = min(w, L/2-.7-x)
+            if rnd.random() < .8: box('king', (x+w/2, s*(W/2-.65), H), (w-.05, 1.3, rnd.uniform(.6, 3.4)), t=tone(.84, 1), skip=('bottom',))
+            x += w
+    for k, x in enumerate((-33, -24.5, -15, -6, 3.5, 12, 21.5, 31)):
+        y = (-1 if k % 2 else 1)*rnd.uniform(.5, 2.5); w = rnd.uniform(5.6, 7.4); d = rnd.uniform(4.8, 6); h = 2.7
+        walls(x, y, w, d, h, 'earth', H); gables(x, y, w+.4, d, H+h, 1.9, 'earth', 'thatch', STRAW, over=.45, th=.3, cell=1.7)
+        door(x-1, y-d/2, 1.1, 1.9, z=H); box('dark', (x+1.4, y-d/2-.04, H+1), (.9, .06, .8))
+    for i in range(16): box('cut', (41.2, -9+i*.7, 0), (2.2, .73, (i+1)*H/16), t=tone(.84, 1), skip=('bottom',))
+    box('cut', (40.6, 3, H-.3), (3.2, 2.4, .35))
+    for x in (-35, -25, 5, 35): lean_house(x, -W/2-.1, 7.4, -1)
+    for x in (-5, 25): lean_house(x, W/2+.1, 7.4, 1)
+
+# ---------- Campouvre: the bridge of the kings, 410 m long with two floors, and what is left of the giant king
+# It goes along x. y is to the other shore here (the code model has z to the front, so y = -z there)
+def Q(x, y, z): return V((x, -z, y))                       # from the measures of the code model: height y, z to the front
+def flat(mat, pts, out, t=None, **k):
+    'a face that looks the way of out'
+    p = [V(q) for q in pts]; n = (p[1]-p[0]).cross(p[-1]-p[0])
+    face(mat, p if n.dot(V(out)) >= 0 else p[::-1], t or tone(.86, 1), **k)
+def block(mat, x, y, z, w, h, d, ry=0, t=None): box(mat, Q(x, y, z), (w, d, h), Matrix.Rotation(ry, 3, 'Z'), t or tone(.86, 1), ('bottom',))
+
+def bridge_arches(piers, wide, deck, foot, spring, top, base, n=8, cut=True):
+    'piers with arches between them. deck(x): the height of the road'
+    for x in piers:
+        h = deck(x); block('king', x, base, 0, foot, h-base-1, wide)
+        if cut:                                             # the sharp front and back of a pier, that parts the water
+            for s in (-1, 1):
+                z = s*wide/2; tipz = z+s*foot*.8; q = min(h-3, 9)
+                for a in (-1, 1):
+                    flat('king', [Q(x+a*foot/2, base, z), Q(x, base, tipz), Q(x, q, tipz), Q(x+a*foot/2, q, z)], (a, -s, 0))
+                    flat('cut', [Q(x+a*foot/2, q, z), Q(x, q, tipz), Q(x, q+3, z)], (a, -s, 1))
+    for i in range(len(piers)-1):
+        a, b = piers[i]+foot/2, piers[i+1]-foot/2; c, r = (a+b)/2, (b-a)/2; crown = deck(c)-top; low = min(spring, crown-1)
+        f = lambda x: low+(crown-low)*math.sqrt(max(0, 1-((x-c)/r)**2))
+        xs = [c-r*math.cos(k/n*PI) for k in range(n+1)]
+        for x0, x1 in zip(xs, xs[1:]):
+            u, v = min(f(x0), deck(x0)-.6), min(f(x1), deck(x1)-.6)
+            for s in (-1, 1):
+                z = s*wide/2
+                flat('king', [Q(x0, u, z), Q(x1, v, z), Q(x1, deck(x1), z), Q(x0, deck(x0), z)], (0, -s, 0), o=Q(0, 0, z), along=(1, 0, 0))
+                w = s*(wide/2+.3); flat('cut', [Q(x0, u, w), Q(x1, v, w), Q(x1, v+1.2, w), Q(x0, u+1.2, w)], (0, -s, 0), tone(.88, 1))
+            flat('king', [Q(x0, u, -wide/2-.3), Q(x1, v, -wide/2-.3), Q(x1, v, wide/2+.3), Q(x0, u, wide/2+.3)], (0, 0, -1), (.62, .6, .58))
+
+def rail(x0, x1, z, deck, h=1.4, t=.8, step=17, gap=lambda x: False):
+    x = x0
+    while x < x1-.1:
+        y = min(x1, x+step); p, q = deck(x), deck(y)
+        if not gap(x):
+            tn = tone(.84, 1)
+            for s in (-1, 1): flat('king', [Q(x, p, z+s*t/2), Q(y, q, z+s*t/2), Q(y, q+h, z+s*t/2), Q(x, p+h, z+s*t/2)], (0, -s, 0), tn)
+            flat('cut', [Q(x, p+h, z-t/2), Q(y, q+h, z-t/2), Q(y, q+h, z+t/2), Q(x, p+h, z+t/2)], (0, 0, 1))
+            for X, Y, s in ((x, p, -1), (y, q, 1)): flat('king', [Q(X, Y, z-t/2), Q(X, Y, z+t/2), Q(X, Y+h, z+t/2), Q(X, Y+h, z-t/2)], (s, 0, 0), tn)
+        x = y
+
+STATUE = (.84, 1)
+def figure(x, y, z, h, ry, part=1, king=False, pose=0):
+    'a knight of the guard or a king, of stone. part: 1 whole, 2 without a head, 4 only the feet. It looks to +z of the code model'
+    s = h/10; M = Matrix.Rotation(ry, 3, 'Z'); o = Q(x, y, z)
+    P = lambda a, b, c: o+M @ V((a*s, -c*s, b*s))            # a: to the side, b: up, c: to the front
+    def tub(rings, n=6, m='cut'): loft(m, [[P(a*math.cos((i+.5)/n*math.tau), b, -c*math.sin((i+.5)/n*math.tau)+dz) for i in range(n)] for a, b, c, dz in rings], 0, t=STATUE, top=True, tri=False)
+    limb = lambda p, q, w: beam(P(*p), P(*q), w*s, w*s, 'cut', up=(0, 0, 1) if abs(q[1]-p[1]) < abs(q[0]-p[0])+abs(q[2]-p[2]) else M @ V((0, 1, 0)), t=tone(*STATUE), ends=False)
+    if king:
+        if part == 4:
+            for q in (-1, 1): block_at = P(q*1.1, .4, .2); box('cut', P(q*1.1, 0, .2), (1.1*s, 2.2*s, .8*s), M, tone(*STATUE), ('bottom',))
+            return
+        tub(((2.2, 0, 2.0, 0), (1.35, 5.2, 1.2, 0)), 12)
+        for i in range(0, 12, 2): a = i/12*math.tau; limb((2.15*math.cos(a), .1, 1.95*math.sin(a)), (1.35*math.cos(a), 5.1, 1.2*math.sin(a)), .3)
+    else:
+        for q in (-1, 1):
+            box('cut', P(q*.75, 0, .3), (.9*s, 1.7*s, .5*s), M, tone(*STATUE), ('bottom',))
+            if part != 4: tub(((.46, .3, .46, 0), (.6, 2.7, .6, 0), (.5, 4.2, .5, 0)), 5) if q < 0 else None
+        if part == 4:
+            for q in (-1, 1): box('cut', P(q*.75, .5, 0), (.8*s, .8*s, 1.3*s), M, tone(*STATUE), ('bottom',))
+            return
+        box('cut', P(.65, .3, 0), (.95*s, .95*s, 3.9*s), M, tone(*STATUE), ('bottom',))
+        tub(((1.5, 3.9, 1.2, 0), (1.0, 5.3, .8, 0)), 6)
+        flat('cut', [P(-1.3, 6.9, -.7), P(1.3, 6.9, -.7), P(1.8, .4, -1.5), P(-1.8, .4, -1.5)], M @ V((0, 1, 0)), tone(.74, .9))
+    tub(((.95, 5.2, .75, 0), (1.35, 7, 1.0, 0), (.55, 7.6, .55, 0)), 6)
+    for q in (-1, 1):
+        if pose == 1 and q > 0: limb((1.55, 6.9, 0), (2.3, 6.3, .8), .8); limb((2.3, 6.3, .8), (2.4, 8.8, 1.5), .65)                     # one hand up
+        elif pose == 2: limb((q*1.55, 6.9, 0), (q*1.6, 5.2, .6), .8); limb((q*1.6, 5.2, .6), (q*.4, 5.6, 2.1), .65)                      # both hands hold a bowl
+        else: limb((q*1.55, 6.9, 0), (q*1.65, 5.0, .5), .8); limb((q*1.65, 5.0, .5), (q*.2, 4.7, 1.75), .65)                             # both hands on the sword
+    if pose == 2: tub(((.5, 5.4, .5, 2.2), (1.05, 6.1, 1.05, 2.2)), 7)
+    else: limb((0, .2, 1.85), (0, 4.5, 1.85), .55); limb((-1.05, 4.45, 1.85), (1.05, 4.45, 1.85), .32); limb((0, 4.5, 1.85), (0, 5.9, 1.85), .3)
+    if part == 1:
+        tub(((.6, 7.4, .6, 0), (.78, 8.3, .78, .05), (.55, 9.3, .55, 0)), 7)
+        box('cut', P(0, 8.0, .72), (.2*s, .22*s, .6*s), M, tone(*STATUE))
+        if king:
+            tub(((.9, 9.0, .9, 0), (.95, 9.35, .95, 0)), 8)
+            for i in range(9 if pose != 1 else 6):
+                a = i/(9 if pose != 1 else 6)*math.tau; limb((.85*math.cos(a), 9.3, .85*math.sin(a)), (1.25*math.cos(a), 10.4, 1.25*math.sin(a)), .18)
+        else: box('cut', P(0, 8.9, -.1), (.14*s, 1.5*s, .8*s), M, tone(*STATUE), ('bottom',)); box('dark', P(0, 8.35, .76), (.8*s, .06*s, .12*s), M, (1, 1, 1))
+
+def giant_head(x, y, z, s, ry):
+    M = Matrix.Rotation(ry, 3, 'Z'); o = Q(x, y, z); P = lambda a, b, c: o+M @ V((a*s, -c*s, b*s))
+    n = 14; rings = [(.55, -.9), (.62, -.3), (.86, .45), (.84, 1.1), (.9, 1.3), (.6, 1.9), (.12, 2.1)]
+    loft('cut', [[P(r*math.cos(i/n*math.tau), b, -r*math.sin(i/n*math.tau)) for i in range(n)] for r, b in rings], .06*s, t=STATUE)
+    box('cut', P(0, .3, .88), (.24*s, .36*s, .55*s), M, tone(*STATUE)); box('cut', P(0, .8, .8), (1.15*s, .3*s, .18*s), M, tone(*STATUE))
+    for q in (-1, 1): box('dark', P(q*.32, .58, .86), (.26*s, .05*s, .1*s), M, (1, 1, 1))
+    box('dark', P(0, .06, .8), (.44*s, .05*s, .07*s), M, (1, 1, 1))
+    for i in range(-2, 3): beam(P(i*.2, 0, .7), P(i*.14, -.75, .7), .15*s, .15*s, 'cut', up=M @ V((0, 1, 0)), t=tone(.8, .95))
+    loft('cut', [[P(r*math.cos(i/n*math.tau), b, -r*math.sin(i/n*math.tau)) for i in range(n)] for r, b in ((.97, 1.05), (1.0, 1.4))], 0, t=(.9, 1), top=False)
+    for i in range(11):                                      # the rays of Estevar
+        a = i/11*math.tau; beam(P(.95*math.cos(a), 1.35, .95*math.sin(a)), P(1.35*math.cos(a), 2.15, 1.35*math.sin(a)), .16*s, .16*s, 'cut', up=M @ V((0, 1, 0)), t=tone(.9, 1), taper=.25)
+
+def legs():
+    'the giant looks to the other shore: his legs stand on both sides of the road, in a robe'
+    for s in (-1, 1):
+        zc = -s*24.5; top = 44                               # the leg on the side s
+        block('king', 3, 13, zc, 26, 5, 17); block('cut', 3, 17.4, zc, 27, 1, 18)
+        R_ = lambda y: 7.7-y*.02; lean = lambda y: s*y*.4    # the legs come together above
+        n = 18; rings = []
+        for k in range(8):
+            y = 5+k*(top-5)/7
+            rings.append([V((R_(y)*(.86 if i % 2 else 1.05)*math.cos(i/n*math.tau)*.92, -(zc+lean(y))+R_(y)*(.86 if i % 2 else 1.05)*math.sin(i/n*math.tau), 13+y)) for i in range(n)])
+        loft('cut', rings, .18, t=(.8, 1), top=True, tri=False)
+        for i in range(5):                                   # the toes, that look out below the robe
+            block('cut', 12, 18.2, zc-5.6+i*2.8, 7, 2.4-abs(i-1.6)*.2, 2.6); block('cut', 15.4, 18.2, zc-5.6+i*2.8, 2, 1.8, 2.2, .5)
+        block('cut', 7, 18.2, zc, 8, 4, 14)
+    n = 28                                                   # the hips. The rest fell
+    ell = lambda i, y, k: V((math.sin(i/n*math.tau)*8.4*k*(.93 if i % 2 else 1.03), -math.cos(i/n*math.tau)*14*k*(.93 if i % 2 else 1.03), 13+y))
+    broken = lambda i: 57+((i % n)*5 % 9)*.8-5*math.cos((i % n)/n*math.tau-.6)
+    loft('cut', [[ell(i, y+(i % 2 if y == 36 else 0), k) for i in range(n)] for y, k in ((36, 1.02), (46, 1.03))], 0, t=(.8, 1), top=False, tri=False)
+    for i in range(n): flat('cut', [ell(i, 46, 1.03), ell(i+1, 46, 1.03), ell(i+1, broken(i+1), .86), ell(i, broken(i), .86)], ell(i+.5, 0, 1)-V((0, 0, 13)), tone(.8, 1))
+    flat('cut', [ell(i, 36, 1.0) for i in range(n)], (0, 0, -1), (.6, .58, .55)); flat('cut', [ell(i, 45.6, .86) for i in range(n)], (0, 0, 1), (.7, .68, .64))
+    for i in range(n): beam(ell(i, 45.4, 1.07), ell(i+1, 45.4, 1.07), 1.3, 1.3, 'cut', t=tone(.9, 1), ends=False)
+    for i in range(12): box('cut', (-4+rnd.random()*8, -9+rnd.random()*18, 58), (4+rnd.random()*4, 4+rnd.random()*5, 5+rnd.random()*6), Matrix.Rotation(rnd.random(), 3, 'Z'), tone(.75, 1), ('bottom',))
+
+def bridge():
+    W, w = 32, 16
+    lo = lambda x: 13-max(0, (abs(x)-150)/55)*13
+    p1 = [-155+i*31 for i in range(11)]; p2 = [-155+i*15.5 for i in range(21)]
+    bridge_arches(p1, W, lo, 6, 0, 2.6, -14, 7)
+    for s in (-1, 1):                                        # the ramps at both ends
+        for q in (-1, 1): flat('king', [Q(s*205, 0, q*W/2), Q(s*158, 0, q*W/2), Q(s*158, lo(158), q*W/2)], (0, -q, 0))
+    xs = [-205, -150]+[-150+i*25 for i in range(1, 12)]+[150, 205]; xs = sorted(set(xs))
+    for a, b in zip(xs, xs[1:]):
+        if a < -150 or b > 150: flat('slate', [Q(a, lo(a)+.1, -W/2), Q(b, lo(b)+.1, -W/2), Q(b, lo(b)+.1, W/2), Q(a, lo(a)+.1, W/2)], (0, 0, 1), (.9, .88, .84))
+        else:
+            for z0, z1, t in ((-W/2, 8.6, (.86, .84, .8)), (8.6, 15, (1, .97, .9))): flat('slate', [Q(a, 13.1, z0), Q(b, 13.1, z0), Q(b, 13.1, z1), Q(a, 13.1, z1)], (0, 0, 1), tuple(c*rnd.uniform(.94, 1) for c in t))
+    for s in (-1, 1): rail(-205, 205, s*W/2, lo)
+    bridge_arches(p2, w, lambda x: 33, 3.4, 21, 2.4, 13, 5, False)
+    x = -157
+    while x < 156: block('cut', x+7.85, 32.6, 0, 15.65, .6, w+2, t=tone(.86, 1)); x += 15.7
+    for s in (-1, 1):
+        rail(-157, 157, s*w/2, lambda x: 33.2, 1.3, .6, 12.08, lambda x: (round((x+157)/12.08)*3+s) % 13 == 4)
+        for i in range(11):
+            if i == 5: continue
+            X = -150+i*30; block('cut', X, 33.2, s*6.4, 2, 1.4, 2); figure(X, 34.6, s*6.4, 6, PI if s > 0 else 0, (1, 1, 2, 1, 1, 4)[(i*5+(1 if s > 0 else 0)) % 6], pose=(0, 0, 0, 1)[(i+s) % 4])
+    for s in (-1, 1):                                        # the towers at both ends of the upper floor
+        block('king', s*163, 0, 0, 13, 38, 24); block('cut', s*163, 38, 0, 14, .9, 25)
+        if s > 0: gable((s*163, 0, 38.9), 24, 13, 5, PI/2, over=.4, eave=.4, th=.3, mat='slate', color=GREYROOF, cap=False, trim=None, cell=4)
+        else:
+            for k in range(6): block('king', s*163+rnd.uniform(-5, 5), 38.9, -10+k*4, 2.6, rnd.uniform(1, 4), 3)
+        for q in (-1, 1): flat('dark', [Q(s*163+a, 13+b, q*12.05) for a, b in ((-2, 0), (2, 0), (2, 7), (0, 9), (-2, 7))], (0, -q, 0), (1, 1, 1))
+        flat('dark', [Q(s*156.45, 33.2+b, a) for a, b in ((-1.5, 0), (1.5, 0), (1.5, 3.4), (0, 4.4), (-1.5, 3.4))], (-s, 0, 0), (1, 1, 1))
+    for i in range(20):                                      # shops in the arches of the upper floor
+        if i % 5 == 3: continue
+        x = -147+i*15.5; block('earth' if i % 2 else 'door', x, 13.2, 7.4, 9.6, 4.6, .5)
+        flat('dark', [Q(x-2+a, 13.2+b, 7.68) for a, b in ((-1.5, 0), (1.5, 0), (1.5, 2.6), (-1.5, 2.6))], (0, -1, 0), (1, 1, 1))
+        flat(('red', 'thatch', 'thatch', 'ochre')[i % 4], [Q(x-4.6, 16.6, 7.7), Q(x+4.6, 16.6, 7.7), Q(x+4.6, 15.8, 10.4), Q(x-4.6, 15.8, 10.4)], (0, 0, 1))
+        block('wood', x+2, 13.2, 9, 2.6, .9, 1)
+    for q in (-1, 1):                                        # the guard on the piers
+        for i in range(11):
+            x = -155+i*31; y = lo(x)
+            if not y: continue
+            block('king', x, -1, q*18.6, 5.4, y+1.6, 5.4); block('cut', x, y+.6, q*18.6, 6, .7, 6)
+            figure(x, y+1.3, q*18.6, 9.5, PI if q > 0 else 0, (1, 1, 1, 2, 1, 1, 4, 1)[(i*3+(0 if q > 0 else 5)) % 8], pose=(0, 0, 1, 0, 0)[(i*2+q) % 5])
+    block('king', 0, -14, 0, 30, 27, W+44); block('cut', 0, 11.4, 0, 31.5, 1.6, W+46)      # the base of the giant
+    for s in (-1, 1):
+        z = s*(W/2+22)
+        for a in (-1, 1):
+            flat('king', [Q(a*15, -14, z), Q(0, -14, z+s*16), Q(0, 13, z+s*16), Q(a*15, 13, z)], (a, -s, 0))
+            flat('cut', [Q(a*15, 13, z), Q(0, 13, z+s*16), Q(0, 19, z)], (a, -s, 1))
+    legs()
+    giant_head(6, 3.6, 84, 9, .5)
+    M = Matrix.Rotation(.7, 3, 'Z'); o = Q(-10, 0, -84)      # his arm and hand, in the river
+    box('cut', o, (26, 9, 7), M, tone(.8, 1), ('bottom',))
+    for i in range(4): beam(o+M @ V((12, 3.2-i*2.2, 3.4)), o+M @ V((23, 3.4-i*2.4, 1)), 1.6, 1.6, 'cut', t=tone(.82, 1))
+    for i in range(8): block('cut', rnd.uniform(-40, 36), -.5, (1 if i % 2 else -1)*rnd.uniform(58, 98), 4+rnd.random()*6, 2+rnd.random()*4, 3+rnd.random()*5, rnd.random()*3)
+    for e in (-1, 1):                                        # two kings at each entrance
+        for q in (-1, 1):
+            block('king', e*211, -1, q*21, 10, 7, 10); block('cut', e*211, 5.6, q*21, 11, 1, 11)
+            figure(e*211, 6.6, q*21, 17, e*PI/2, 1 if e*q > 0 else 2, True, 0 if q > 0 else 2 if e > 0 else 1)
+
 MAKE['grain'] = lambda: plain('#c9a84f', .09, 1.05)
 MAKE['red'] = lambda: plain('#9b4632', .05, 1.05)
 MAKE['ochre'] = lambda: plain('#c49a4c', .05, 1.05)
 AWNING = ('red', 'ochre')
 CAMPOUVRE = [*[n for n in VARAGNE if n != 'stone'], 'sack', 'rope', 'grain', 'red', 'ochre']
-SINGLE = {'army-hall-grain-market': (grain_market, CAMPOUVRE)}
+SINGLE = {'army-hall-grain-market': (grain_market, CAMPOUVRE),
+          'army-hall-sleeping': (sleeping_hall, [*[n for n in CAMPOUVRE if n != 'grain'], 'lit']), 'army-hall-bank': (bank, CAMPOUVRE),
+          'army-hall-without-roof': (hall_without_roof, CAMPOUVRE),
+          'bridge-of-the-kings': (bridge, [*[n for n in CAMPOUVRE if n not in ('sack', 'rope', 'grain')]])}
 
 if __name__ == '__main__':
     for name in sys.argv[2:] or SINGLE:
