@@ -81,3 +81,10 @@ test('people 54: after a crown, the town draws its way again', () => {
   assert.ok(gone.filter(({ seat }) => seat.how === 'first child').length < 10);
   assert.ok(new Set(gone.map(({ seat }) => seat.how)).size >= 4);
 });
+
+test('people 49: a town that the people founded is not on the map, and counts at the place where they settled', () => {
+  const founded = (place) => (food) => food.folk.seats.push({ ...seatOfTown(food.folk, 'Zommar'), id: 'founded', land: 'Ultimar', place });
+  for (const place of ['Zommar', 'the crevices']) {
+    assert.doesNotThrow(() => after('Zommar', { what: 'rising', land: 'Zommar', how: 'falls', next: { by: 'rebel' } }, 1, founded(place)));
+  }
+});
