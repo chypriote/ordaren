@@ -64,14 +64,15 @@ const changed = (seat, before, tell) => tell({ what: 'the government changes', l
 
 // How many of the near towns have each way.
 function nearWays(folk, seat) {
-  const near = folk.seats.filter((one) => one !== seat && one.land !== seat.land && one.rules && one.how in WAYS && (way(seat.land, one.land)?.km ?? Infinity) < FRIEND_NEAR);
+  // A town that the people founded is not on the map, so each seat counts at its place.
+  const near = folk.seats.filter((one) => one !== seat && one.land !== seat.land && one.rules && one.how in WAYS && PLACE[seat.place] && PLACE[one.place] && way(seat.place, one.place).km < FRIEND_NEAR);
   return (how) => (near.length ? near.filter((one) => one.how === how).length / near.length : 0);
 }
 
 // A leader comes to power, and the town draws its way. "leader" is the one who sits on the seat now, or the stats of one who can
 // take it.
 function newWay(folk, seat, leader, luck, tell) {
-  const island = PLACE[seat.land].k.includes('on an island'), share = nearWays(folk, seat), before = seat.holder;
+  const island = Boolean(PLACE[seat.place]?.k.includes('on an island')), share = nearWays(folk, seat), before = seat.holder;
   const ways = Object.keys(WAYS).filter((how) => how !== (island ? 'first child' : 'first daughter'));
   const how = luck.pick(ways, (one) => more(leader[WAYS[one]], STRONG) * (1 + NEAR_TOWNS * share(one)) * (one === seat.how ? AVOIDED + age(folk, seat) / FORGOTTEN : 1));
   if (!retype(folk, seat, how, luck)) return;

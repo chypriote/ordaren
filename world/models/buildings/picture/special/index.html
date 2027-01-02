@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- The special buildings outside Valmor, made by ../special.py. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Special buildings in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../../lib/ui.css">
+<style>body{background:#e0ddd8}#list{display:flex;flex-wrap:wrap;gap:6px;max-height:30vh;overflow:auto}</style></head><body>
+<canvas id="c" aria-label="One special building in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>Special buildings</h1><p>Drag to turn, scroll to zoom.</p><p id="list"></p></div></header>
+<script type="importmap">{"imports":{"three":"../../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-45, 70, 60); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 55, bottom: -55, near: 10, far: 220 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(1200, 1200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(30, 1, .5, 3000); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const size = () => { R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const names = {
+  'castle-of-a-duke': 'Castle of a duke',
+  'castle-on-the-crater-rim': 'Castle on the crater rim',
+  'castle-with-one-house': 'Castle with one house',
+  'stronghold-on-a-spur': 'Stronghold on a spur',
+  'stronghold-on-both-slopes': 'Stronghold on both slopes',
+  'stronghold-on-one-slope': 'Stronghold on one slope',
+  'stronghold-on-the-plain': 'Stronghold on the plain',
+  'hall-divided-in-two': 'Hall divided in two',
+  'hall-of-a-poor-order': 'Hall of a poor order',
+  'inn-medrenne-owner-behind': 'Inn medrenne owner behind',
+  'inn-medrenne-owner-behind-middle': 'Inn medrenne owner behind middle',
+  'inn-medrenne-owner-in-one-line': 'Inn medrenne owner in one line',
+  'inn-medrenne-owner-toward-road': 'Inn medrenne owner toward road',
+  'inn-mere-owner-at-the-end': 'Inn mere owner at the end',
+  'inn-mere-owner-behind': 'Inn mere owner behind',
+  'inn-mere-owner-on-own-stilts': 'Inn mere owner on own stilts',
+  'inn-mere-owner-toward-the-ladder': 'Inn mere owner toward the ladder',
+  'inn-neresol-owner-behind': 'Inn neresol owner behind',
+  'inn-neresol-owner-behind-middle': 'Inn neresol owner behind middle',
+  'inn-neresol-owner-in-one-line': 'Inn neresol owner in one line',
+  'inn-neresol-owner-toward-road': 'Inn neresol owner toward road',
+  'inn-varagne-owner-behind': 'Inn varagne owner behind',
+  'inn-varagne-owner-behind-middle': 'Inn varagne owner behind middle',
+  'inn-varagne-owner-in-one-line': 'Inn varagne owner in one line',
+  'inn-varagne-owner-toward-road': 'Inn varagne owner toward road',
+  'kiln-in-the-slope': 'Kiln in the slope',
+  'kiln-long-oven': 'Kiln long oven',
+  'kiln-one-oven': 'Kiln one oven',
+  'kiln-two-ovens': 'Kiln two ovens',
+  'school-medrenne': 'School medrenne',
+  'school-mere': 'School mere',
+  'school-neresol': 'School neresol',
+  'school-tranelle': 'School tranelle',
+  'school-varagne': 'School varagne',
+  'harbour-one-long-floor': 'Harbour one long floor',
+  'harbour-small-landing-place': 'Harbour small landing place',
+  'harbour-three-floors': 'Harbour three floors',
+  'harbour-two-arms': 'Harbour two arms',
+  'scale-beside-the-store': 'Scale beside the store',
+  'scale-for-heavy-loads': 'Scale for heavy loads',
+  'scale-half-stone-half-planks': 'Scale half stone half planks',
+  'scale-two-houses-one-roof': 'Scale two houses one roof',
+  'horn-four-posts': 'Horn four posts',
+  'horn-on-a-rock': 'Horn on a rock',
+  'horn-on-the-store': 'Horn on the store',
+  'horn-one-trunk': 'Horn one trunk',
+  'mill-below-a-pond': 'Mill below a pond',
+  'mill-broken': 'Mill broken',
+  'mill-in-the-stream': 'Mill in the stream',
+  'mill-two-wheels': 'Mill two wheels',
+  'bridge-high-in-the-middle': 'Bridge high in the middle',
+  'bridge-low-and-long': 'Bridge low and long',
+  'bridge-mended-with-wood': 'Bridge mended with wood',
+  'bridge-with-a-toll-house': 'Bridge with a toll house',
+  'oven-in-the-old-lava': 'Oven in the old lava',
+  'oven-ring-of-seats': 'Oven ring of seats',
+  'oven-two-mouths': 'Oven two mouths',
+  'oven-with-a-roof': 'Oven with a roof',
+  'council-around-the-water': 'Council around the water',
+  'council-at-the-market': 'Council at the market',
+  'council-on-a-slope': 'Council on a slope',
+  'council-yard-with-steps': 'Council yard with steps',
+  'trading-post-of-barlegne': 'Trading post of barlegne',
+  'trading-post-of-fincrev': 'Trading post of fincrev',
+  'tank-in-the-lava-tube': 'Tank in the lava tube',
+  'tank-long-vault': 'Tank long vault',
+  'tank-of-a-poor-village': 'Tank of a poor village',
+  'tank-three-vaults': 'Tank three vaults',
+};
+const loader = new GLTFLoader(), made = {}; let shown;
+window.show = async (name, turn = .6, up = .35) => {
+  made[name] ??= (await loader.loadAsync(`${name}.glb`)).scene;
+  if (shown) scene.remove(shown); scene.add(shown = made[name]);
+  shown.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+  const d = r / Math.sin(cam.fov * Math.PI / 360) * Math.max(.9, .9 / cam.aspect);
+  const q = Math.max(30, r); Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q, far: q * 5 }); sun.position.set(-q * .8, q * 1.3, q * 1.1); sun.shadow.camera.updateProjectionMatrix();
+  orbit.target.copy(c); cam.position.set(c.x + d * Math.sin(turn) * Math.cos(up), c.y + d * Math.sin(up), c.z + d * Math.cos(turn) * Math.cos(up));
+  for (const e of list.children) e.setAttribute('aria-pressed', e.dataset.name === name);
+  history.replaceState(null, '', '#' + name);
+};
+const list = document.getElementById('list');
+for (const [name, label] of Object.entries(names)) { const e = document.createElement('button'); e.dataset.name = name; e.textContent = label; e.onclick = () => show(name); list.append(e); }
+await show(names[location.hash.slice(1)] ? location.hash.slice(1) : 'castle-of-a-duke');
+window.ready = 1;
+</script></body></html>
