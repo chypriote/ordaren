@@ -115,7 +115,7 @@ function bridge(c, t, poor) {
 }
 
 function make(t, poor) {
-  const c = narmay(); reseed(900 + t * 2 + poor);
+  const c = narmay(); c.town = 'Narmay'; reseed(900 + t * 2 + poor);
   // the people of the city do not change in this test: only the marked houses get another state
   let k = 0; const marked = [];
   c.put = c.put.filter(h => { const kind = near(h, [-62, 55], 30) ? 'fire' : near(h, [-62, -88], 30) ? 'hunger' : null; if (!kind) return true; const s = stateOf(kind, t, poor, k++); if (s) marked.push([h, s]); if (s == 'boarded') h.wash = '#8f938f', h.code = true; /* the boards fit the openings of the code house */ return !s || s == 'boarded' });
