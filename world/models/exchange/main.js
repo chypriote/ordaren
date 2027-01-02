@@ -44,7 +44,7 @@ async function start() {
   cam = new T.PerspectiveCamera(40, 1, .08, 1500); orbit = new OrbitControls(cam, $('#c')); orbit.enableDamping = true; orbit.minDistance = 1; orbit.maxDistance = 22; orbit.maxPolarAngle = 1.56; place = road(); scene.add(place);
   knights = await Promise.all([knight(0, times), knight(1, times)]);
   const T0 = times.hit - .02, H = V(...times.point), D = at(1, 'pelvis', times.hit);
-  X = new Meeting(...SCHOOL, 'large', 'large', { T0, H, G: D.z, D, E: at(1, 'chest', times.hit), at, blade, num: [1, 1], other: [null, null], body: knights.map((k) => k.root), bone: knights.map((k) => k.bone), geo: knights.map((k) => k.geo) }); for (const x of X.all) scene.add(x.root);
+  X = new Meeting(...SCHOOL, 'large', 'large', { T0, ready: times.ready, H, G: D.z, D, E: at(1, 'chest', times.hit), at, blade, num: [1, 1], other: [null, null], body: knights.map((k) => k.root), bone: knights.map((k) => k.bone), geo: knights.map((k) => k.geo) }); for (const x of X.all) scene.add(x.root);
   $('#name').textContent = `${LIST[SCHOOL[0]].attack[0][0]} against ${LIST[SCHOOL[1]].defense[0][0].toLowerCase()}`; $('#note').textContent = X.text;
   orbit.target.set(0, 1.15, times.distance / 2); cam.position.set(-6.8, 3, -.8); size(); addEventListener('resize', size);
   $('#time').max = END; $('#time').oninput = (e) => { S.t = +e.target.value; S.play = false; sync(); }; $('#play').onclick = () => { S.play = !S.play; sync(); }; document.querySelectorAll('[data-speed]').forEach((b) => b.onclick = () => { S.speed = +b.dataset.speed; sync(); }); sync(); document.body.classList.remove('busy');
