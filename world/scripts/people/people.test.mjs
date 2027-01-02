@@ -8,7 +8,7 @@ import { court } from './court.mjs';
 import { aYear, CHILD, danger, USUAL, YOUNG } from './generations.mjs';
 import { heart, wrongs } from './heart.mjs';
 import { firstPeople, isAlive, STATS } from './people.mjs';
-import { decides, dies, follow, heirs, overthrow, seatOfTown } from './seats.mjs';
+import { decides, dies, follow, heirs, housesOf, overthrow, seatOfTown } from './seats.mjs';
 import { many, once } from '../shared/runs.mjs';
 
 test('people 2: people die as often as the numbers of the script say', () => {
@@ -42,6 +42,54 @@ test('people 6, people 11: the first child follows, then a brother or a sister, 
   follow(folk, seat, chance(1), () => {});
   assert.equal(seat.holder, second.id);
   assert.equal(decides(folk, 'Ferrun').name, 'Marvino');
+});
+
+// The town after its ruler dies, with what happens.
+function after(town, seed, before = () => {}) {
+  const folk = firstPeople(), seat = seatOfTown(folk, town), events = [];
+  before(folk, seat);
+  const old = folk.all[seat.holder];
+  dies(folk, old, 'a sickness');
+  follow(folk, seat, chance(seed), (event) => events.push(event));
+  const heads = folk.seats.filter(({ land, noble }) => land === town && noble);
+  return { folk, seat, old, events, heads, next: folk.all[seat.holder] };
+}
+
+test('people 6: in Malfan and Ulonda the oldest of the family follows, also a cousin', () => {
+  for (const town of ['Malfan', 'Ulonda']) assert.equal(seatOfTown(firstPeople(), town).how, 'the oldest');
+  const folk = firstPeople(), seat = seatOfTown(folk, 'Malfan');
+  const family = heirs(folk, seat);
+  assert.deepEqual(family, family.toSorted((one, two) => one.born - two.born));
+  const ruler = folk.all[seat.holder], parent = folk.all[ruler.parents[0]];
+  const cousin = { id: 'cousin', born: 950, parents: ['uncle'], children: [] };
+  Object.assign(folk.all, { grandparent: { id: 'grandparent', dead: 1000, parents: [], children: [parent.id, 'uncle'] }, uncle: { id: 'uncle', dead: 1020, parents: ['grandparent'], children: ['cousin'] }, cousin });
+  parent.parents = ['grandparent'];
+  assert.equal(heirs(folk, seat)[0], cousin);
+});
+
+test('people 46: in Caldrun and Tagnova the heads of the houses choose one of themselves', () => {
+  assert.deepEqual([housesOf('Caldrun'), housesOf('Tagnova'), housesOf('Girest')], [4, 2, 6]);
+  const ends = many.slice(0, 100).map((seed) => after('Caldrun', seed));
+  for (const { heads, next } of ends) {
+    assert.equal(heads.length, 4);
+    assert.ok(heads.some(({ holder }) => holder === next.id));
+  }
+  assert.ok(ends.some(({ events }) => events.some(({ what }) => what === 'a head fights')));
+  assert.ok(ends.some(({ events }) => !events.some(({ what }) => what === 'a head fights')));
+});
+
+test('people 47: a leader of a rising leaves the seat to the family, to the heads, or to somebody of the town', () => {
+  const ends = many.slice(0, 300).map((seed) => after('Malfan', seed, (folk, seat) => { seat.how = 'the leader of a rising'; Object.assign(folk.all[seat.holder], { ambition: 8, cleverness: 8 }); }));
+  assert.deepEqual(new Set(ends.map(({ seat }) => seat.how)), new Set(['first child', 'council', 'the heads choose', 'the leader of a rising']));
+  assert.ok(ends.filter(({ seat }) => seat.how === 'council').every(({ seat, heads, next }) => seat.title === 'speaker of Malfan' && heads.some(({ holder }) => holder === next.id)));
+  const dull = many.slice(0, 100).map((seed) => after('Malfan', seed, (folk, seat) => { seat.how = 'the leader of a rising'; Object.assign(folk.all[seat.holder], { ambition: 1, cleverness: 1 }); }));
+  assert.ok(dull.every(({ seat, next, old }) => seat.how === 'the leader of a rising' && next !== old));
+});
+
+test('people 48: the lord of a town names a new mayor, and nobody of the family', () => {
+  const { next, old, events } = after('Malfan', 1, (folk, seat) => { seat.how = 'named by a lord'; });
+  assert.deepEqual([next.parents, events.map(({ what }) => what)], [[], ['the leader names']]);
+  assert.notEqual(next, old);
 });
 
 test('people 7: only women follow in the fishing families', () => {

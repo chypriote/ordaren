@@ -288,6 +288,8 @@ const CAUSES = {
   'the family ends': follows,
   'the bearers duel': follows,
   'they choose': follows,
+  'a head fights': follows,
+  'the government changes': follows,
   'the best fighter leads': follows,
   'the leader names': follows,
 };

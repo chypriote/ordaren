@@ -98,6 +98,11 @@ pub extern "C" fn play(what: u32, seed: u32, state: u32) -> usize {
             let child = read.count();
             folk.another_father(child, &mut luck);
         }
+        15 => {}
+        16 => {
+            let seat = read.count();
+            folk.heads_of(seat, &mut luck);
+        }
         _ => {}
     }
     STATE.set(luck.roll.0);
