@@ -71,6 +71,7 @@ const CLAIM_YEARS = 60;
 // The ways by which the family on the seat is a ruling family.
 export const RULING = ['first child', 'the oldest', 'the heads choose', 'the leader of a rising'];
 // A larger town has more houses of heads, by the root of its people. Two at the least, because one cannot vote.
+// Rule: people 46.
 const PEOPLE_FOR_A_HOUSE = 400, FEWEST_HOUSES = 2;
 const peopleOf = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 export const housesOf = (town) => (peopleOf[town] ? Math.max(FEWEST_HOUSES, Math.round(Math.sqrt(peopleOf[town] / PEOPLE_FOR_A_HOUSE))) : undefined);
@@ -87,7 +88,7 @@ const placeOfSeat = (folk, seat) => folk.seats.indexOf(seat);
 
 // The one who sits on the seat is dead or has fled. The ways of each land decide who is next.
 // The rules are in world/rust/people: heirs fight, a new family, a town chooses, the bearers duel.
-// Rules: people 9, people 12, people 15.
+// Rules: people 9, people 12, people 15, people 46, people 47, people 48.
 export function follow(folk, seat, luck, tell, mood) {
   play(OP.follow, folk, { luck, tell, args: (put) => { put(placeOfSeat(folk, seat)); put(mood ?? NaN); } });
 }
