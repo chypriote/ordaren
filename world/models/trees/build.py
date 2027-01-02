@@ -61,10 +61,10 @@ def tube(M, pts, radii, sides, dens, moss=0, tone=1):
                 if rnd.random() < moss: col = col*np.array((.72, 1.05, .62))
                 M.tri([q[j] for j in t], [st[j] for j in t], col)
 
-def skeleton(kind):
+def skeleton(kind, seed='a'):
     'the limbs of a giant tree, each as one list of points, and the places of its leaves and fruit'
-    tmp = os.path.join(tempfile.gettempdir(), kind+'.json')
-    subprocess.run(['node', os.path.join(HERE, 'skeleton.mjs'), tmp, kind], check=True)
+    tmp = os.path.join(tempfile.gettempdir(), kind+seed+'.json')
+    subprocess.run(['node', os.path.join(HERE, 'skeleton.mjs'), tmp, kind, seed], check=True)
     S = json.load(open(tmp)); chains = []
     for a, b, ra, rb in S['caps']:                 # join the pieces of one limb
         a, b = np.array(a), np.array(b)
@@ -116,7 +116,7 @@ PHI = (1+5**.5)/2
 ICO_V = [unit(np.array(v, float)) for v in ((-1, PHI, 0), (1, PHI, 0), (-1, -PHI, 0), (1, -PHI, 0), (0, -1, PHI), (0, 1, PHI), (0, -1, -PHI), (0, 1, -PHI), (PHI, 0, -1), (PHI, 0, 1), (-PHI, 0, -1), (-PHI, 0, 1))]
 ICO_F = ((0,11,5),(0,5,1),(0,1,7),(0,7,10),(0,10,11),(1,5,9),(5,11,4),(11,10,2),(10,7,6),(7,1,8),(3,9,4),(3,4,2),(3,2,6),(3,6,8),(3,8,9),(4,9,5),(2,4,11),(6,2,10),(8,6,7),(9,8,1))
 
-def lump(M, c, r, flat=.75, fine=True, loose=22, leaf=(.22, .32), tint=(2.0, 2.15, 1.7), shade=1.3):
+def lump(M, c, r, flat=.75, fine=True, loose=22, leaf=(.22, .32), tint=(2.0, 2.15, 1.7), shade=1.3, region=MASS):
     'a clump of leaves: a rough ball with flat faces, and loose leaves that break its outline'
     V, F = list(ICO_V), []; mids = {}
     def mid(a, b):
@@ -128,12 +128,12 @@ def lump(M, c, r, flat=.75, fine=True, loose=22, leaf=(.22, .32), tint=(2.0, 2.1
     F = F or ICO_F
     P = [c+v*r*rnd.uniform(.8, 1.15)*np.array((1, flat, 1)) for v in V]
     for f in F:
-        uv = M.patch(MASS, r*.62/1.9, r*.55/1.9); up = np.mean([V[i][1] for i in f])
+        uv = M.patch(region, r*.62/1.9, r*.55/1.9); up = np.mean([V[i][1] for i in f])
         M.tri([P[i] for i in f], [uv(0, 1), uv(1, 1), uv(.5, 0)], grey(rnd.uniform(shade, shade+.2)+.25*up))
     for i in [rnd.randrange(len(P)) for _ in range(int(r*loose))]:  # one leaf that sticks out. Its stem is inside the clump
         d = unit(P[i]-c); w = unit(np.cross(d, (rnd.random()-.5, 1, rnd.random()-.5))); l = rnd.uniform(*leaf)
         stem, mid, tip = P[i]-d*.08, P[i]+d*l*.25, P[i]+d*l*.7
-        x, y, W, H = MASS; u, v = x+.5*W, y+.5*H; col = np.array(tint)*rnd.uniform(.8, 1.1)*(1+.15*d[1])
+        x, y, W, H = region; u, v = x+.5*W, y+.5*H; col = np.array(tint)*rnd.uniform(.8, 1.1)*(1+.15*d[1])
         M.tri([stem, mid+w*l*.32, tip], [(u, v)]*3, col, .5); M.tri([stem, tip, mid-w*l*.32], [(u, v)]*3, col*.9, .5)
 
 def village(M):
@@ -146,22 +146,24 @@ def village(M):
         start = v(0, 1.75+rnd.uniform(0, .5), 0); tube(M, [start, (start+c)/2+(0, .2, 0), c], [.1, .07, .04], 5, 1.6)
     for c, r in crown: lump(M, c, r, .78)
 
-def olmalbi(M):
-    'the sacred tree: white strands that turn around each other, and clouds of small turquoise leaves'
-    S, chains = skeleton('olmalbi'); ends = []
+def olmalbi(M, seed='a', cell=7.5, bare=None):
+    'the sacred tree: white strands that turn around each other, and clouds of small turquoise leaves. bare: a side where one large branch has no leaves'
+    S, chains = skeleton('olmalbi', seed); ends = []
     for pts, radii in chains:
         big = max(radii); sides = 9 if big > 3 else 7 if big > 1.6 else 5
         if len(pts) > 5: pts, radii = pts[::2]+([pts[-1]] if len(pts) % 2 == 0 else []), radii[::2]+([radii[-1]] if len(radii) % 2 == 0 else [])
         tube(M, pts, radii, sides, 14, .05 if pts[0][1] < 25 else 0, 1.05); ends += pts
     ends = np.array(ends); L = np.array(S['leaves']); size = np.linalg.norm(L[:, :3], axis=1); cells = {}
-    for p in L[size > .8][:, 12:15]: cells.setdefault(tuple((p//7.5).astype(int)), []).append(p)
+    for p in L[size > .8][:, 12:15]:
+        if bare and abs((math.atan2(p[0], p[2])-bare[0]+math.pi) % math.tau-math.pi) < bare[1] and math.hypot(p[0], p[2]) > 9 and p[1] < 104: continue
+        cells.setdefault(tuple((p//cell).astype(int)), []).append(p)
     crown = []
     for ps in cells.values():
-        c = np.mean(ps, axis=0); j = int(np.linalg.norm(ends-c, axis=1).argmin()); r = min(5.2, 2.6+len(ps)*.16)
+        c = np.mean(ps, axis=0); j = int(np.linalg.norm(ends-c, axis=1).argmin()); r = min(5.2, 2.6+len(ps)*.16)*cell/7.5
         if np.linalg.norm(ends[j]-c) > r*.6: tube(M, [ends[j], (ends[j]+c)/2+(0, .8, 0), c], [.36, .24, .12], 3, 14, tone=1.2)
         lump(M, c, r, .62, fine=False, loose=2.4, leaf=(1.6, 2.6), tint=(1.5, 1.7, 1.7), shade=1.25); crown.append(c)
     crown = np.array(crown); cols = {}
-    for p in L[size <= .5][:, 12:15]: cols.setdefault(tuple(np.round(p[[0, 2]]/1.2).astype(int)), []).append(p)
+    for p in L[size <= .5][:, 12:15][::1 if cell < 8 else 3]: cols.setdefault(tuple(np.round(p[[0, 2]]/1.2).astype(int)), []).append(p)
     for ps in cols.values():                       # strands of small leaves that hang from the crown
         ps = sorted(ps, key=lambda p: -p[1]); top = ps[0]; above = crown[crown[:, 1] > top[1]]
         if not len(above): continue
@@ -173,7 +175,29 @@ def olmalbi(M):
 
 V3 = lambda *a: np.array(a, float)
 
-def grispino(M):
+def village_far(M):
+    'the village tree for a far view'
+    v = lambda *a: np.array(a, float)
+    tube(M, [v(0, -.05, 0), v(.06, 1.2, 0), v(0, 2.8, 0)], [.28, .17, .11], 4, 1.6)
+    for c, r in [(v(.1, 3.9, 0), 1.15), (v(-.95, 3.05, .25), .92), (v(.9, 2.95, -.4), .88), (v(.25, 3.05, .9), .84), (v(-.3, 3.2, -.85), .84)]:
+        tube(M, [v(0, 2.2, 0), c], [.08, .04], 3, 1.6); lump(M, c, r, .82, fine=False, loose=0)
+
+def olmari_far(M, seed='a', cell=9.0, thin=1.0):
+    'the giant tree for a far view: the same limbs, and one clump for the leaves of each part of the crown'
+    S, chains = skeleton('olmari', seed); ends = []
+    for pts, radii in chains:
+        if max(radii) < thin: continue
+        pts, radii = pts[::3]+[pts[-1]], radii[::3]+[radii[-1]]
+        tube(M, pts, radii, 6 if max(radii) > 4 else 3, 13); ends += pts
+    ends = np.array(ends); cells = {}
+    for p in np.array(S['leaves'])[:, 12:15]: cells.setdefault(tuple((p//(cell, cell*.7, cell)).astype(int)), []).append(p)
+    for ps in cells.values():
+        if len(ps) < 5: continue
+        c = np.mean(ps, axis=0); j = int(np.linalg.norm(ends-c, axis=1).argmin()); r = cell*.72
+        if np.linalg.norm(ends[j]-c) > r*.5: tube(M, [ends[j], c], [.4, .15], 3, 13, tone=.8)
+        lump(M, c, r, .34, fine=False, loose=0, region=LEAF, shade=2.6)
+
+def grispino(M, far=False):
     'a small thorn tree, 3 to 5 m: grey bark, few leaves and long thorns'
     def thorns(a, b, n, r):
         for _ in range(n):
@@ -188,11 +212,12 @@ def grispino(M):
         pts = [p]
         for _ in range(3): d = unit(d+V3(rnd.uniform(-.6, .6), rnd.uniform(-.25, .45), rnd.uniform(-.6, .6))); pts.append(pts[-1]+d*l/3)
         tube(M, pts, [r, r*.85, r*.7, r*.5], 5 if r > .05 else 3, 1.2)
-        for a, b in zip(pts, pts[1:]): thorns(a, b, 2, min(.022, r*.6))
-        if depth < 2:
+        if not far:
+            for a, b in zip(pts, pts[1:]): thorns(a, b, 2, min(.022, r*.6))
+        if depth < (1 if far else 2):
             for i, k in ((1, -1), (2, 1), (3, 0)):
                 side = unit(np.cross(d, V3(0, 1, .2)))*k; branch(pts[i], unit(d*.5+side+V3(0, rnd.uniform(.1, .7), 0)), l*.65, r*(.55 if k else .45), depth+1)
-        else: tuft(pts[-1]); rnd.random() < .5 and tuft(pts[-2])
+        else: tuft(pts[-1]); (far or rnd.random() < .5) and tuft(pts[-2])
     trunk = [V3(0, -.05, 0), V3(.02, .3, 0), V3(-.22, .8, .05), V3(-.05, 1.35, -.04), V3(.16, 1.8, .03), V3(.08, 2.2, 0)]
     tube(M, trunk, [.3, .18, .15, .13, .11, .09], 7, 1.2)
     for a in (.2, 1.6, 3.1, 4.6, 5.6): m = V3(math.cos(a), 0, math.sin(a)); tube(M, [V3(0, .28, 0), m*.25+(0, .06, 0), m*rnd.uniform(.5, .75)-(0, .03, 0)], [.1, .06, .015], 5, 1.2)
@@ -232,7 +257,14 @@ def glb(M, path, image):
     open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28+len(t)+len(buf))+struct.pack('<II', len(t), 0x4E4F534A)+t+struct.pack('<II', len(buf), 0x004E4942)+buf)
     q = np.ptp(p, axis=0); print(name, len(p)//3, 'triangles', 'size', q.round(1).tolist(), os.path.getsize(path)//1024, 'KB')
 
-TREES = (('olmari', olmari, 'travel/bark.jpg', 'leaves-green'), ('village-tree', village, 'travel/bark.jpg', 'leaves-green'), ('olmalbi', olmalbi, 'trees/bark-white.jpg', 'leaves-turquoise'),
-         ('grispino', grispino, 'trees/bark-grey.jpg', 'leaves-green'), ('corazzi', corazzi, 'trees/bark-metal.jpg', 'leaves-green'))
+from functools import partial
+B, G, T_ = 'travel/bark.jpg', 'leaves-green', 'leaves-turquoise'
+TREES = [('olmari', olmari, B, G), ('village-tree', village, B, G), ('olmalbi', olmalbi, 'trees/bark-white.jpg', T_), ('grispino', grispino, 'trees/bark-grey.jpg', G), ('corazzi', corazzi, 'trees/bark-metal.jpg', G),
+         # lighter copies for views where thousands of trees stand
+         ('village-tree-far', village_far, B, G), ('olmari-far', partial(olmari_far, cell=15.0, thin=1.8), B, G), ('olmari-distant', partial(olmari_far, cell=28.0, thin=3.0), B, G), ('grispino-far', partial(grispino, far=True), 'trees/bark-grey.jpg', G),
+         ('olmari-grove-0', partial(olmari_far, seed='far0'), B, G), ('olmari-grove-1', partial(olmari_far, seed='far1'), B, G)]
+# the sacred tree of each grove has its own shape, because its houses and bridges stand against it
+for grove, seed, bare in (('umbraprim', 'a', (-1.8, .8)), ('pluvisem', 'c', None), ('acolinoi', 'd', None), ('tornasel', 'b', None), ('fermafoi', 'e', None), ('nebianova', 'f', None)):
+    TREES.append(('olmalbi-'+grove, partial(olmalbi, seed=seed, cell=10.5, bare=bare), 'trees/bark-white.jpg', T_))
 for name, make, bark, leaves in TREES:
-    rnd.seed(name); M = Mesh(); make(M); glb(M, os.path.join(HERE, name+'.glb'), atlas(bark, leaves))
+    rnd.seed(name); M = Mesh(); make(M); glb(M, os.path.join(HERE, name+'.glb'), atlas(bark, leaves).resize((1024, 1024)) if name not in ('olmari', 'olmalbi', 'village-tree', 'grispino', 'corazzi') else atlas(bark, leaves))
