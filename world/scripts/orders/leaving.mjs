@@ -15,7 +15,9 @@ import { bearersOf, leaderOf, seatOfOrder } from './splits.mjs';
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const NEAR = 900, LOYAL = 5.5;
 const SECRETS = ['a dead sword', 'paid bandits', 'a broken road'];
-export const isSecret = (why) => SECRETS.includes(why);
+const isSecret = (why) => SECRETS.includes(why);
+// Knights who leave a poor or a dead order, or who are passed over, do not shake the ones who stay.
+export const isOrdinary = (why) => ['no pay', 'passed over', 'the order is dead'].includes(why);
 
 // An order is honorable while its leader of today is loyal, and no secret of this leader has come out.
 // Rule: orders 33.
