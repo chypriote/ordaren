@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>One exchange with great swords</title>
+<meta name="claude:search" content="3D view of one exchange of a sword fight: two knights in plate armor with great swords, a cut of fire against a parry of water on a ruined stone road.">
+<link rel="stylesheet" href="../lib/ui.css">
+<style>
+body{background:#17140f}#load{display:none}body.busy #load{position:fixed;inset:0;display:grid;place-content:center;background:var(--bg);z-index:9}
+.seg{display:flex;gap:6px}
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head><body class="busy">
+<canvas id="c" aria-label="3D view of two knights, their great swords and two surges"></canvas>
+<header id="head"><div id="say"><h1 id="name"></h1><p id="note"></p></div></header>
+<div id="panel"><div id="bar" class="bar"><button id="play"></button><input id="time" type="range" min="0" step=".01" value="0" aria-label="Time"><span id="clock"></span><div class="seg"><button data-speed="1">1×</button><button data-speed="0.5">½×</button><button data-speed="0.25">¼×</button></div></div></div>
+<div id="load"><span id="what">Preparing the knights</span></div>
+<script type="module" src="../lib/ui.js"></script>
+<script type="module" src="./main.js"></script>
+</body></html>
