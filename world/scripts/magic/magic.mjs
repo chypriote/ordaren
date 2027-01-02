@@ -251,6 +251,8 @@ function famousSwords(food, luck, tell) {
     const sword = isAlive(one) && one.sword?.match(/\((.+)\)/)?.[1];
     if (!sword) continue;
     const owner = orders.all[one.order];
+    // Who has left the orders carries the sword where nobody sees it.
+    if (!owner) continue;
     if (!magic.known[sword]) {
       if (!luck.happens(RECOGNIZED)) continue;
       magic.known[sword] = { since: food.year, owners: [one.name] };

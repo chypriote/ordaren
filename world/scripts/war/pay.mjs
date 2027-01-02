@@ -5,7 +5,7 @@ import { firstDay, landIn } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { has } from '../customs/customs.mjs';
-import { newPerson } from '../people/people.mjs';
+import { isAlive, newPerson } from '../people/people.mjs';
 import { flees, seatOfTown, sit, WEAK_YEARS } from '../people/seats.mjs';
 import { captainLeads } from '../people/deeds.mjs';
 import { found } from '../companies/companies.mjs';
@@ -136,7 +136,9 @@ function unpaidAct(food, seat, towns, unpaid, luck, tell) {
     one.land.soldiers -= one.gone;
   }
   delete seat.unpaid;
-  const captain = newPerson(food.folk, luck, { home: seat.name, group: `the soldiers of ${seat.name}`, is: 'captain', years: Math.round(luck.near(22, 40)), ambition: Math.round(luck.near(3, 10)), courage: Math.round(luck.near(4, 10)), cleverness: Math.round(luck.near(2, 9)) });
+  // A knight who leads the soldiers of this town leads them now too.
+  const knight = food.folk.all[seat.captain];
+  const captain = knight && isAlive(knight) ? knight : newPerson(food.folk, luck, { home: seat.name, group: `the soldiers of ${seat.name}`, is: 'captain', years: Math.round(luck.near(22, 40)), ambition: Math.round(luck.near(3, 10)), courage: Math.round(luck.near(4, 10)), cleverness: Math.round(luck.near(2, 9)) });
   const guards = +(places[seat.name]?.always_ready ?? 1);
   // A clever captain dares only with many more soldiers than guards.
   const sits = seatOfTown(food.folk, seat.name);

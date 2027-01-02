@@ -10,6 +10,7 @@ import { dies } from '../people/seats.mjs';
 import { despair } from '../towns/state.mjs';
 import { newOrderState } from './state.mjs';
 import { fights, side } from './knights.mjs';
+import { depart } from './leaving.mjs';
 import { seatOf } from '../war/army.mjs';
 
 export const leaderOf = (food, name) => food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.holder];
@@ -188,6 +189,7 @@ export function endings(food, luck, tell) {
     const how = luck.pick(['teach', 'sell', 'leave'], (one) => ({ teach: leader.loyalty, sell: 11 - leader.loyalty, leave: 4 })[one]);
     end(food, order, luck);
     tell({ what: 'an order dies', land: order.name, who: leader.id, how, knights: Math.round(order.knights), place: order.posts[0] });
+    if (order.knights >= 1) depart(food, order, Math.round(order.knights), 'the order is dead', luck.at('go', order.name), tell);
     if (!orders.watch && luck.happens(0.25)) beginWatch(food, luck, tell, order.name, 'their order is dead');
   }
 }
@@ -207,7 +209,9 @@ export function truths(food, luck, tell) {
     // Its fame came from this sword.
     if (secret.what === 'a dead sword') order.known = Math.min(order.known, 5);
     if (secret.against) feel(food, order.name, secret.against, 2);
-    tell({ what: 'knights leave', land: order.name, who: leaderOf(food, order.name)?.id, why: secret.what, sword: secret.sword, other: secret.against, road: secret.road, leave });
+    // Who left over a secret is hunted by this leader, and the order is honorable again only under a new one.
+    order.shamed = leaderOf(food, order.name)?.id;
+    if (leave >= 1) depart(food, order, leave, secret.what, luck.at('go', order.name), tell, { sword: secret.sword, other: secret.against, road: secret.road });
     if (!orders.watch && luck.happens(0.35)) beginWatch(food, luck, tell, order.name, 'they do not want to serve a lie');
     return false;
   });

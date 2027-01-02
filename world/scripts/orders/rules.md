@@ -37,6 +37,15 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 - **orders 17. A few knights can begin the [watch](../../../wiki/history/the-beasts.md#five-orders-keep-the-watch) again,** in an empty tower in the south where no caravan goes.
 - **orders 18. Other secrets of the first day** are about roads, wells, slave hunts and grain. Each one comes out one time, or never.
 
+## Knights who leave
+
+- **orders 31. Knights leave an order,** and one of them has a name and leads them. Poor knights leave a few each year, and go in a group when there are enough of them. Knights also leave when a secret comes out, more often the loyal ones, and when their order is dead. A sword bearer leaves much more seldom than a knight without a sword. A knight with a sword, living or dead, takes it.
+- **orders 32. An ambitious knight leaves who is passed over for a sword,** living or dead.
+- **orders 33. A loyal knight goes to an honorable order or company, or leads the soldiers of a town.** An order is honorable while its leader of today is loyal and no secret of this leader has come out. Most orders take a trained knight, and each takes a knight who brings a sword. A knight with little loyalty goes to a [company](../companies/rules.md). With no company near, the knight starts one and draws many people.
+- **orders 34. All orders hunt a knight with a sword,** living or dead. For a knight without a sword, only the old order comes. A disloyal leader hunts who left over a secret, most of all over a dead sword.
+- **orders 35. A poor order, a far camp and each lost hunt make the next hunt less likely.** A knight whom an order takes in is safe.
+- **orders 36. A hunt is a fight.** The hunters must first beat the company, or get the knight out of the town: the ruler gives the knight up, or the order attacks. Then a knight of the order fights the one who left, sometimes to death. The winner keeps the sword.
+
 ## Together
 
 - **orders 19. All orders together close their roads** against a ruler who wants a part of the tolls.
