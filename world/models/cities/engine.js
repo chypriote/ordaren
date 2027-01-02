@@ -5,6 +5,7 @@ import { lands } from '../buildings/houses.js';
 import { more } from '../buildings/models.js';
 import { trees, paint } from '../lib/trees.js';
 import { loadHouses, loadSpecial, house, special, cityModel, withPainted } from '../buildings/painted.js';
+import { openMarket } from './market.js';
 import * as B from '../buildings/buildings.js';
 import * as HOUSE from '../buildings/houses.js';
 await loadHouses('dry', 'water', 'coast', 'vcity', 'nervil', 'nercity', 'olmiri', 'sorenai');
@@ -86,7 +87,7 @@ export class City {
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   make() {
-    const G = withPainted(() => { for (const f of this.jobs) f() }); for (const m of G.children) if (m.material.userData.air) m.castShadow = false; const n = this.n, S = this.size, pos = [], uv = [], ix = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = i * this.step - S, z = j * this.step - S; pos.push(x, this.grid[j * (n + 1) + i], z); uv.push((x + S) / 2 / S, 1 - (z + S) / 2 / S); if (i < n && j < n) { const a = j * (n + 1) + i; ix.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2) } }
+    openMarket(this.town); const G = withPainted(() => { for (const f of this.jobs) f() }); for (const m of G.children) if (m.material.userData.air) m.castShadow = false; const n = this.n, S = this.size, pos = [], uv = [], ix = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = i * this.step - S, z = j * this.step - S; pos.push(x, this.grid[j * (n + 1) + i], z); uv.push((x + S) / 2 / S, 1 - (z + S) / 2 / S); if (i < n && j < n) { const a = j * (n + 1) + i; ix.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2) } }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshLambertMaterial({ map: this.tex() })); m.receiveShadow = m.castShadow = true; G.add(m);
     // the sides of the block of ground
     const side = [], low = Math.min(...this.grid) - 10; for (const [a, b] of [[i => i, i => 0], [i => n, i => i], [i => n - i, i => n], [i => 0, i => n - i]]) for (let i = 0; i < n; i++) { const p = [a(i), b(i)], q = [a(i + 1), b(i + 1)], f = ([i, j]) => [i * this.step - S, this.grid[j * (n + 1) + i], j * this.step - S], u = f(p), v = f(q); side.push(...u, ...v, v[0], low, v[2], ...u, v[0], low, v[2], u[0], low, u[2]) } const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(side, 3)); sg.computeVertexNormals(); G.add(new T.Mesh(sg, new T.MeshLambertMaterial({ color: this.cut ?? '#7d684a', side: T.DoubleSide })));

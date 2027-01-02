@@ -6,12 +6,12 @@ import * as H from '../buildings/houses.js';
 import * as W from '../buildings/west.js';
 import { cityModel } from '../buildings/painted.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
+import { stall } from './market.js';
 import { across, plankBridge, wallEnd } from './common.js';
 const I = Math.PI, earth = H.earth, straw = H.straw, wall = W.kWall, cutS = W.kCut, roof = W.kRoof, statue = W.kStatue, dark = C('#2b221b'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), stone = M('stone', '#938d80'), cols = ['#7d5a4a', '#5f7f45', '#8a6a3a', '#58606c', '#9b4e2c'], cloths = ['#c2873a', '#8f3a4a', '#6d7f56', '#58708a', '#b58d6a'];
 const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
 const folk = (n, w, d) => { for (let i = 0; i < n; i++) person(r(w, -w), r(d, -d), cols[i % 5]) };
 const boat = (x, z, ry = 0, load = 1, y = 0, sail) => on(x, y, z, ry, () => { box(3.6, .6, 9, plank); quad([[-1.8, 0, 4.5], [1.8, 0, 4.5], [.4, 1.2, 6.6], [-.4, 1.2, 6.6]], plank); if (load) for (let i = 0; i < 6; i++) ball(.75, i % 2 ? sack : M('thatch', '#bfa055'), (i % 2 - .5) * 1.6, 1.1, -2.6 + (i >> 1) * 2); if (sail) { rod([0, .4, 1.4], [0, 9, 1.4], .2, beam); quad([[-2.6, 2.4, 1.6], [2.6, 2.4, 1.6], [2.4, 8.4, 1.6], [-2.4, 8.4, 1.6]], M('mat', '#cdbf9c')) } person(0, 3.6, '#4f5d3a', .6) });
-const stall = (x, z, ry, c) => on(x, 0, z, ry, () => { for (const a of [-1, 1]) for (const b of [-1, 1]) rod([a * 1.9, 0, b * 1.2], [a * 1.9, 2.4, b * 1.2], .1, beam); quad([[-2.3, 2.2, 1.8], [2.3, 2.2, 1.8], [2.3, 3, -1.6], [-2.3, 3, -1.6]], M('mat', c)); box(3.4, .9, .9, beam, 0, 0, .8) });
 const king = (x, z, ry, h, p, s = 1) => on(x, 0, z, ry, () => { box(h * .4, h * .3, h * .4, cutS, 0, -.6); on(0, h * .3 - .6, 0, 0, () => W.king(h, p)) });
 const wallOf = { h: 5.6, t: 1.9, m: earth, foot: stone, cap: straw, gm: stone, gateRoof: straw };
 // a hall of the kings, w wide and d deep, with its door to +z. bare: the roof fell in, and homes stand inside
@@ -20,7 +20,7 @@ const kingsHall = (w, d, h, bare) => bare ? cityModel('kings-hall-without-roof',
 const family = (w = 13, d = 9) => cityModel('family-house', 0, 0, 0, 0, [w / 13, 1, d / 9]);
 const granary = n => { for (let i = 0; i < n; i++) cityModel('granary', i * 9 - (n - 1) * 4.5, 0, 0) };
 const scaleHouse = () => { cityModel('scale-house'); person(1.6, 2.4, cols[1]); person(-1.4, -2, cols[0]) };
-const market = (n, w, d, k = 0) => { for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; stall(-w + (i >> 1) * (2 * w / Math.max(1, (n >> 1) - 1)) + s, s * d + r(1, -1), s > 0 ? I : 0, cloths[(i + k) % 5]) } folk(n * 3, w, d - 2) };
+const market = (n, w, d, k = 0) => { for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; stall(-w + (i >> 1) * (2 * w / Math.max(1, (n >> 1) - 1)) + s, s * d + r(1, -1), s > 0 ? I : 0) } folk(n * 3, w, d - 2) };
 const span = (x0, x1, w, y0, top) => { const d = W.arcD(x0, x1, top, y0); W.span(Array.from({ length: 4 }, (_, i) => mix(x0 + 3, x1 - 3, i / 3)), w, d, 1.8, 0, 1.2, stone, -4); W.strip(x0 - 2, x1 + 2, -w / 2, w / 2, d, W.kPave, .1, 2); for (const s of [-1, 1]) W.parapet(x0, x1, s * (w / 2 - .25), d, .9, .45, stone) };
 const grain = ['#cdb257', '#c2a64c', '#b99c4a', '#a8a552', '#8f9e4c', '#b08f58', '#d6bf6c'];
 
@@ -98,7 +98,7 @@ export function campouvre() {
   // the army halls: three on each side, and one more behind them
   const hall = (x, z, open, o = {}) => { c.at(x, z, o.ry ?? 0, () => W.armyHall(open), o.ry ? 15 : 52, o.ry ? 52 : 15, .62) }; for (const [x, z, o] of [[-50, -17, 0], [-110, -17, 1], [-168, -17, 0], [-50, 17, 0], [-110, 17, 0], [-168, 17, 0]]) hall(x, z, o);
   c.jobs.push(() => { for (let q = 0; q < 7; q++) for (const s of [-1, 1]) { const x = -22 - q * 29 + (s > 0 ? 0 : 1.4) + (q % 3 ? 0 : 1.4); if (x < -196) continue; on(x, c.y(x, s * 8.2), s * 8.2, s > 0 ? I : 0, () => king(0, 0, 0, 7, [2, 3, 1, 4, 2, 4, 3, 2][(q * 3 + (s > 0 ? 1 : 4)) % 8])) } });
-  c.jobs.push(() => { for (const x of [-34, -66, -95, -125, -154]) for (const s of [-1, 1]) if ((x * s) % 5 != 1) on(x + s * 3, c.y(x, 0) + .1, s * 5, 0, () => { stall(0, 0, s > 0 ? I : 0, cloths[Math.abs(x + s * 7) % 5]); folk(4, 6, 2) }); for (const [x, z] of [[-20, 1], [-78, -1], [-140, 1.4]]) on(x, c.y(x, z) + .1, z, 0, () => B.cart(0, 0, P)) });
+  c.jobs.push(() => { for (const x of [-34, -66, -95, -125, -154]) for (const s of [-1, 1]) if ((x * s) % 5 != 1) on(x + s * 3, c.y(x, 0) + .1, s * 5, 0, () => { stall(0, 0, s > 0 ? I : 0); folk(4, 6, 2) }); for (const [x, z] of [[-20, 1], [-78, -1], [-140, 1.4]]) on(x, c.y(x, z) + .1, z, 0, () => B.cart(0, 0, P)) });
   // lanes around the halls: houses for the people who work there
   for (const s of [-1, 1]) { R([[-192, s * 32], [-140, s * 33], [-80, s * 32], [-22, s * 34]], 4.6, i); for (const x of [-80, -139]) R([[x, s * 6], [x, s * 34], [x + 2, s * 64], [x - 3, s * 92]], 4.4, i); R([[-184, s * 56], [-138, s * 62], [-78, s * 60], [-20, s * 62]], 4.4, i) } R([[-170, 80], [-138, 86], [-80, 84], [-28, 92], [24, 98], [58, 84]], 4.2, i); R([[-128, -88], [-82, -86], [-40, -92], [-6, -90]], 4.2, i); R([[-24, 6], [-20, 34], [-22, 62], [-24, 104]], 4.6, i); R([[-20, 34], [20, 38], [66, 36]], 4.4, i); R([[-20, 62], [24, 66], [66, 62]], 4.2, i); R([[22, 24], [22, 66], [26, 112]], 4.2, i); R([[52, 24], [50, 62], [46, 96]], 4, i);
   // the old market town: a knot of bent lanes at the place where people crossed the river before the bridge
