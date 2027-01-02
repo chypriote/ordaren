@@ -130,6 +130,7 @@ Each script decides one thing.
 | `orders/league.mjs` | When several orders raise their tolls together, how the lords unite against them, and how they found a realm and what it attacks |
 | `orders/passes.mjs` | When a strong ruler drives the knights out of the passes, and how long it lasts |
 | `orders/knights.mjs` | How many knights and soldiers of an order come to a fight, and who of them dies |
+| `orders/lost.mjs` | Who gets a great sword whose bearer is killed |
 | `orders/secrets.mjs` | When a secret of the first day about roads, wells, coins, slave hunts or grain comes out |
 | `magic/magic.mjs` | What happens with wizards, schools of magic, old books and rooms, famous swords, and the first new great sword |
 | `magic/tree.mjs` | What the other orders do after one of them cut a sacred tree |

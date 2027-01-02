@@ -141,6 +141,8 @@ const ORDERS = {
     const where = { order: `join${s} ${one.into}`, town: `go${many ? '' : 'es'} to ${one.into}, where ${one.names.who} leads the soldiers`, company: one.made ? `start${s} a new company` : `join${s} the company ${one.into}`, bandits: `join${s} the bandits` }[one.goes];
     return `${why}. ${who} ${where}.${one.takes ? ` ${one.names.who} takes a ${one.takes} sword along.` : ''}`;
   },
+  'a lost sword is taken': (one) => `A great sword of ${one.other} lies at ${one.place}. Everybody who hears of it comes at once, and ${one.names.who} of ${one.land} is there first.`,
+  'a lost sword dies': (one) => `The great sword of ${one.land} at ${one.place} was out of reach for too long. It is dead.`,
   'a hunt': (one) => (one.won === false && one.dead === undefined ? `Knights of ${one.land} come for ${one.names.who}, and cannot get near.` : `${one.names.with} of ${one.land} hunts ${one.names.who}. ${one.won ? `${one.names.who} ${one.dead ? 'dies' : 'gives up'}${one.sword ? `, and the sword goes back to ${one.land}` : ''}.` : `${one.names.who} wins${one.dead ? `, and ${one.names.with} dies` : ''}.`}`),
   'an order breaks': (one) => `${list(one.places)} ${one.places.length > 1 ? 'do' : 'does'} not obey ${list(one.homes)} anymore. ${one.names.who} starts a new order there, ${one.name}, with knights of ${list(one.from)}.${one.early ? ' A letter was found, so they had to start too early, with few people.' : ''}`,
   'a war between brothers': (one) => `${one.land} sends its knights to ${one.place}, against ${one.other}. ${one.won ? `${one.other} loses, and is gone.` : `${one.far ? `The way is long, and ${one.land} loses` : `${one.land} loses`}. ${one.other} stays.`}`,

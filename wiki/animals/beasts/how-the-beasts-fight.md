@@ -14,7 +14,7 @@ A huge beast does not fight like a monster. It goes for magic, and what it alway
 ## What all seven do
 
 1. **They want magic, not people.** The changed body of each beast decides how it reaches the magic. A beast does not know that people are different from the other things in the world.
-2. **They go first to a living sword that somebody uses.** The beast does not take the magic out of the sword. It eats the knight, and the sword is gone with the knight. Not all beasts have a mouth.
+2. **They go first to a living sword that somebody uses.** The beast does not take the magic out of the sword. It eats the knight, and [the sword lies there](../../duels/the-great-swords.md) until somebody takes it. Not all beasts have a mouth.
 3. **An attack triggers them,** and so does strong magic very near. Pain makes a beast do more of what it already does.
 4. **A normal blow with a living sword feeds them.** A beast takes in magic and never lets it go.
 5. **A surge makes them weak for a short time.** It does not feed them. For Undamur, Zurragan and Domurdom, only surges and ultimates work. Issurit also becomes weaker when the fight is long, and Ur when it eats much sound.

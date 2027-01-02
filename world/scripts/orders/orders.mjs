@@ -211,7 +211,8 @@ function takeRoad(food, order, gives, luck) {
     return { ...event, won: true, empty: true };
   }
   feel(food, order.name, holds, 1);
-  if (luck.happens(less(quarrel(food, order.name, holds), TOO_MUCH_HATE))) {
+  // An order without a living sword sends no knight to a duel.
+  if (luck.happens(less(quarrel(food, order.name, holds), TOO_MUCH_HATE)) && [order.name, holds].every((name) => bearersOf(food, name).length)) {
     const [one, two] = [order.name, holds].map((name) => luck.pick(bearersOf(food, name)));
     const won = duel({ ...one, name: 'one' }, { ...two, name: 'two' }, luck).winner === 'one';
     learn(one, two);

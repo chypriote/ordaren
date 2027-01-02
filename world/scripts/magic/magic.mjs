@@ -9,6 +9,7 @@ import { dies, WEAK_YEARS } from '../people/seats.mjs';
 import { bearersOf, leaderOf, marchOf, seatOfOrder } from '../orders/splits.mjs';
 import { learn } from '../war/training.mjs';
 import { famous } from '../orders/state.mjs';
+import { wins } from '../orders/lost.mjs';
 import { push } from '../century/story.mjs';
 import { treeYear } from './tree.mjs';
 
@@ -276,7 +277,8 @@ function famousSwords(food, luck, tell) {
     tell({ what: 'a famous sword', land: next.name, other: owner.name, who: best.id, before: one.id, sword, byDuel, won, many: owners.length });
     if (fight?.end === 'dies') {
       const lost = fight.winner === 'wants' ? one : best;
-      if (bearersOf(food, lost.order).length > 1) dies(folk, lost, 'a duel');
+      wins(food, lost, (lost === one ? best : one).order, luck);
+      dies(folk, lost, 'a duel');
     }
     return;
   }
