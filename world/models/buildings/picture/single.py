@@ -448,6 +448,96 @@ def bridge():
             block('king', e*211, -1, q*21, 10, 7, 10); block('cut', e*211, 5.6, q*21, 11, 1, 11)
             figure(e*211, 6.6, q*21, 17, e*PI/2, 1 if e*q > 0 else 2, True, 0 if q > 0 else 2 if e > 0 else 1)
 
+# ---------- Neresol: the buildings that one city has
+def tube_(mat, x, z, r0, r1, y0, y1, n=12, t=(.86, 1), top=False, jit=.06):
+    'a round wall around (x, z) of the code model'
+    loft(mat, [ring(x, -z, r0, y0, n), ring(x, -z, r1, y1, n)], jit, t=t, top=top, ends=True)
+def cone_roof(x, z, r, y, h, mat='tile', n=12):
+    loft(mat, [ring(x, -z, r, y, n), ring(x, -z, r*.55, y+h*.55, n), ring(x, -z, .18, y+h, n)], [0, .1, 0], t=(.82, 1))
+def front_arch(x, y, z, w, h, mat='dark', n=6, t=(1, 1, 1)):
+    r = w/2; sp = y+h-r
+    flat(mat, [Q(x-r, y, z), Q(x+r, y, z), *[Q(x+r*math.cos(i/n*PI), sp+r*math.sin(i/n*PI), z) for i in range(n+1)]], (0, -1, 0), t)
+def arch_stones(x, y, z, w, h, n=7, t=.6):
+    r = w/2+t/2; sp = y+h-w/2; pts = [Q(x-r*math.cos(i/n*PI), sp+r*math.sin(i/n*PI), z) for i in range(n+1)]
+    for a, b in zip(pts, pts[1:]): beam(a, b, t, t, 'cut', up=(0, 1, 0), t=tone(.85, 1), ends=False)
+
+def grain_stores():
+    'eight round towers around an open yard. A round wall holds best when the ground shakes'
+    face('stone', ring(0, 0, 19, .15, 24), (.92, .86, .74))
+    for k in range(8):
+        a = k/9*math.tau+.35; x, z = 19*math.cos(a), 19*math.sin(a); h = 17 if k % 3 else 14
+        mat, t = ('lava', (.9, 1)) if k % 4 == 1 else ('plaster', rnd.choice(((.9, 1), (.8, .92), (.86, .96))))
+        tube_('lava', x, z, 6.1, 5.9, -1, 1.6, 10)                                    # a foot of lava stone
+        tube_(mat, x, z, 5.8, 5.4, 1.6, h, 11, t=t)
+        tube_('cut', x, z, 5.75, 5.75, h-1.1, h-.5, jit=0)
+        cone_roof(x, z, 6.6, h-.7, 5.6, n=11)
+        box('lava', Q(x, h+4.4, z), (.8, .8, 1.2), t=tone(.8, .95))
+        for q in range(8):                                                           # the stair around the tower
+            b = a+PI+(q-3.5)*.22
+            beam(Q(x+6*math.cos(b), q*1.4+.4, z+6*math.sin(b)), Q(x+6*math.cos(b+.22), q*1.4+1.8, z+6*math.sin(b+.22)), 1, .22, 'plank', up=(0, 0, 1))
+        c = a+PI+.75; d = Q(x+5.62*math.cos(c), 10.2, z+5.62*math.sin(c))
+        M = Matrix.Rotation(PI/2-c, 3, 'Z'); box('dark', d, (1.6, .3, 2.2), M, (1, 1, 1)); box('door', d+V((0, 0, -10.2)), (1.8, .5, 2.4), M, tone(.75, .9))
+    for i in range(10): sack(rnd.uniform(-7, 7), rnd.uniform(-7, 7))
+
+def bakehouse():
+    'the bakers share one house, because an oven that stays hot needs less wood'
+    W_, H_, D = 64, 7, 15
+    for k in range(8):                                                               # the long wall in eight parts, one for each oven
+        x = -28+k*8
+        block('plaster', x, 0, 0, 8.02, H_, D, t=rnd.choice(((1, .98, .93), (.88, .85, .8), (.93, .9, .86), (.82, .8, .76))))
+    block('lava', 0, -.6, 0, W_+.3, 1.9, D+.3)
+    for s in (-1, 1): flat('plaster', [Q(s*32, H_, -7.5), Q(s*32, H_, 7.5), Q(s*32, H_+5, 0)], (s, 0, 0))
+    for s in (-1, 1):
+        a = (-32.8, -8.4, 6.6); n = 16
+        for k in range(n):                                                           # the tiles in strips with their own tone
+            x0, x1 = -32.8+65.6*k/n, -32.8+65.6*(k+1)/n
+            flat('tile', [Q(x0, 6.65, s*8.4), Q(x1, 6.65, s*8.4), Q(x1, 12.1, 0), Q(x0, 12.1, 0)], (0, -s, 1), tone(.82, 1), along=(1, 0, 0), u0=k*2.3)
+        beam(Q(-32.8, 6.5, s*8.3), Q(32.8, 6.5, s*8.3), .3, .3, 'plank')
+    beam(Q(-33, 12.15, 0), Q(33, 12.15, 0), .6, .4, 'cut', t=(.9, .9, .9))
+    for k in range(8):
+        x = -28+k*8
+        tube_('lava', x, -6, 1.7, 1.2, 6, 15.6, 8); tube_('cut', x, -6, 1.45, 1.45, 15.4, 16, 8, jit=0); face('dark', ring(x, 6, 1.0, 16.02, 8), (1, 1, 1))
+        front_arch(x, 0, 7.62, 3.4, 3.6); arch_stones(x, 0, 7.75, 3.4, 3.6)
+        front_arch(x, .2, 7.66, 2, 1.8, 'lit', 5, (1, .8, .6))
+        if k % 2: front_arch(x+3.2, 3.6, 7.62, 1, 1.6)
+        block('plank', x, 1.4, 10.4, 4, .4, 3)
+        for q in (-1.7, 1.7): block('wood', x+q, 0, 10.4, .3, 1.4, 2.6)
+        for q in range(5): block('sack', x-1.5+q*.75, 1.8, 10.2+rnd.uniform(-.5, .5), .6, .35, .6, t=(1, .86, .66))
+    for x in (-36, 36):                                                              # wood for the ovens
+        for q in range(14): beam(Q(x-2.4, .4+(q >> 2)*.75, -5+(q % 4)*.9), Q(x+2.4, .4+(q >> 2)*.75, -5+(q % 4)*.9), .7, .7, 'wood', up=(0, 0, 1))
+
+def mould_house():
+    'a thick, round house with one door and one chimney. Moltren is melted where nobody can carry it away'
+    tube_('lava', 0, 0, 13, 11.4, -1, 8, 20, (.8, 1))
+    tube_('cut', 0, 0, 11.7, 11.7, 7.4, 8.8, 20, jit=0)
+    loft('tile', [ring(0, 0, 11.9, 8.5, 20), ring(0, 0, 7, 11.4, 20), ring(0, 0, 1.6, 13.6, 20)], [0, .15, 0], t=(.8, 1), top=True)
+    tube_('lava', 0, -5, 2.6, 1.7, 7, 19, 10); tube_('cut', 0, -5, 2.1, 2.1, 18.6, 19.5, 10, jit=0); face('dark', ring(0, 5, 1.5, 19.52, 10), (1, 1, 1))
+    block('cut', 0, -1, 11.6, 6, 6.6, 2.8); block('tile', 0, 5.6, 11.8, 6.8, .5, 3.4)
+    front_arch(0, 0, 13.02, 2.8, 4); front_arch(0, 0, 13.06, 2.2, 3.6, 'door', 6, (.75, .7, .65)); arch_stones(0, 0, 13.1, 2.8, 4, 8, .7)
+    for y in (1.2, 2.4): beam(Q(-1.05, y, 13.14), Q(1.05, y, 13.14), .22, .1, 'iron', up=(0, 1, 0))
+    for i in range(14):                                                              # barred slits high in the wall
+        a = i/14*math.tau+.1
+        if abs(math.sin(a)-1) < .15: continue
+        M = Matrix.Rotation(PI/2-a, 3, 'Z'); box('dark', Q(11.75*math.cos(a), 4.6, 11.75*math.sin(a)), (.6, .25, 1.6), M, (1, 1, 1))
+    for i in range(9): box('lava', Q(-13+rnd.uniform(-1.4, 1.4), 0, 4+rnd.uniform(-2, 2)), (1.4, 1.4, rnd.uniform(.5, 1.2)), Matrix.Rotation(rnd.random(), 3, 'Z'), tone(.75, 1))
+
+def spring_house():
+    'low arches at the foot of the slope. The water comes out below them and runs into the channels'
+    block('lava', 0, -1, -4, 40, 6.5, 10); block('cut', 0, 5.5, -4, 41, 1.2, 11)
+    loft('earth', [[Q(a, 6.6, b) for a, b in ((-19.5, -1), (19.5, -1), (19.5, -9), (-19.5, -9))], [Q(a, y, b) for a, y, b in ((-17, 7.6, -3.5), (17, 7.6, -3.5), (17, 8.4, -8.6), (-17, 8.4, -8.6))]], .25, ((.52, .68, .36), (.62, .76, .42)), True)
+    for i in range(16): box('cut', Q(-19+i*2.5+rnd.uniform(-.5, .5), 6.7, -.4), (rnd.uniform(1, 2), 1.2, rnd.uniform(.5, 1)), Matrix.Rotation(rnd.uniform(-.3, .3), 3, 'Z'), tone(.75, .95))
+    for k in range(6):
+        x = -16.5+k*6.6
+        front_arch(x, 0, 1.04, 4.4, 4.4); arch_stones(x, 0, 1.15, 4.4, 4.4, 8, .8)
+        front_arch(x, 0, 1.08, 4.4, .9, 'water', 2, (.7, .8, .9))
+        block('water', x, -.1, 3, 3, .45, 5)
+        for q in (-1.75, 1.75): block('cut', x+q, -.3, 3.2, .5, 1, 4.6)
+    block('water', 0, -.1, 7, 40, .45, 3.4)
+    for z in (4.9, 9.1):
+        x = -21
+        while x < 20.9: w = min(rnd.uniform(2.4, 3.8), 21-x); block('cut', x+w/2, -.3, z, w-.05, rnd.uniform(.95, 1.1), .8); x += w
+    loft('earth', [[Q(24*math.cos(i/14*math.tau), 0, -11-8*math.sin(i/14*math.tau)) for i in range(14)], [Q(18*math.cos(i/14*math.tau), 5.5, -11-5*math.sin(i/14*math.tau)) for i in range(14)], [Q(8*math.cos(i/14*math.tau), 7.2, -12-2*math.sin(i/14*math.tau)) for i in range(14)]], .6, ((.52, .68, .36), (.62, .76, .42)), True)
+
 MAKE['grain'] = lambda: plain('#c9a84f', .09, 1.05)
 MAKE['red'] = lambda: plain('#9b4632', .05, 1.05)
 MAKE['ochre'] = lambda: plain('#c49a4c', .05, 1.05)
@@ -456,6 +546,8 @@ CAMPOUVRE = [*[n for n in VARAGNE if n != 'stone'], 'sack', 'rope', 'grain', 're
 SINGLE = {'army-hall-grain-market': (grain_market, CAMPOUVRE),
           'army-hall-sleeping': (sleeping_hall, [*[n for n in CAMPOUVRE if n != 'grain'], 'lit']), 'army-hall-bank': (bank, CAMPOUVRE),
           'army-hall-without-roof': (hall_without_roof, CAMPOUVRE),
+          'grain-stores-of-zommar': (grain_stores, [*NERESOL, 'sack']), 'bakehouse-of-bandur': (bakehouse, [*NERESOL, 'sack', 'wood', 'lit'] if 'wood' not in NERESOL else [*NERESOL, 'sack', 'lit']),
+          'house-of-the-moulds': (mould_house, NERESOL), 'spring-house-of-bevvig': (spring_house, [*NERESOL, 'water', 'earth']),
           'bridge-of-the-kings': (bridge, [*[n for n in CAMPOUVRE if n not in ('sack', 'rope', 'grain')], 'rubble'])}
 
 if __name__ == '__main__':
