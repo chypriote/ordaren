@@ -1,51 +1,65 @@
-# Zurragan, the Storm carrier: a torn body in a storm 540 m wide, and twelve limbs like forks of lightning.
-# The storm cloud is a part of its own: hide the node "cloud" to see the body.
+# Zurragan, the Storm carrier: nobody sees a body. A long storm, and legs of lightning that reach the ground.
+# The storm cloud is a part of its own: hide the node "cloud" to see what is inside.
 # blender --background --python zurragan.py -- <out folder>
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beastkit import *
-A = Beast('zurragan', seed=17)
-SLATE, NIGHT, MID, PALE, TIP = (hexa(h) for h in ('#3d4750', '#262b31', '#5c6b78', '#9db4c4', '#dce8ee'))
-CLOUD, CLOUD2, UNDER = (hexa(h) for h in ('#6a717a', '#858b91', '#444a54'))
-SHRED, SKY = ('wing', .3, 40), ('wrinkled', .2, 120)
+A = Beast('zurragan', seed=31)
+HOT, PALE, MID, DEEP = (hexa(h) for h in ('#f3f7ff', '#c8dcf2', '#7f9ec6', '#3b4664'))
+CLOUD, CLOUD2, UNDER, RAIN = (hexa(h) for h in ('#454b57', '#6d7480', '#252a34', '#8c9db0'))
+BOLT, SKY = ('wing', .12, 40), ('wrinkled', .25, 120)
 V3 = Vector
-def dark(c, n): return mix(NIGHT, SLATE, A.rng.uniform(0, 1.3))
-# the body: an upright knot of ragged shreds
-for x, y, z, r in ((0, 0, 150, 30), (6, -8, 185, 24), (-5, 7, 212, 19), (3, 0, 122, 21), (-10, 4, 165, 20)):
-    A.rock(V3((x, y, z-r)), V3((x, y, z+r)), r*.8, dark, SHRED, n=11, prof=(.2, .85, 1.0, .8, .2), wob=.34, name='knot')
-for i in range(230):
-    z = A.rng.uniform(100, 232); a = A.rng.uniform(0, 6.283); d = V3((math.cos(a), math.sin(a), A.rng.uniform(-.7, .7))).normalized()
-    rad = float(np.interp(z, (100, 150, 190, 232), (14, 30, 24, 8))); root = V3((0, 0, z))+d*rad*.55
-    tip = root+d*A.rng.uniform(12, 36)+V3((A.rng.uniform(-9, 9), A.rng.uniform(-9, 9), A.rng.uniform(-14, 10)))
-    side = d.orthogonal().normalized()*A.rng.uniform(3, 8); mid = root.lerp(tip, .5)
-    A.mesh([root+side, root-side, tip, mid+d.cross(side).normalized()*2.5], [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], dark, SHRED, name='shred')
-# twelve limbs, each one bent sharply some times, dark at the body and pale at the ground
-def limb(c, n):
-    t = min(1, max(0, (170-c.z)/170)) if c.z < 120 else .12
-    r = math.hypot(c.x, c.y)/150; t = max(0, min(1, r*.75+(1-c.z/200)*.35))
-    return mix(mix(NIGHT, MID, t*2), TIP, t*2-1)
-def zig(pts, r0, r1, name='limb'):
-    A.line(pts, [r0+(r1-r0)*k/(len(pts)-1) for k in range(len(pts))], limb, SHRED, n=5, jit=.07, wob=.16, floor=0, name=name)
-for i in range(12):
-    a = 2*math.pi*(i+A.rng.uniform(-.28, .28))/12; f = V3((math.cos(a), math.sin(a), 0)); side = V3((-f.y, f.x, 0))
-    z0 = A.rng.uniform(125, 205); reach = A.rng.uniform(100, 165); high = z0+A.rng.uniform(-5, 55)
-    P = [f*12+V3((0, 0, z0))]
-    for k, (u, z) in enumerate(((.24, (z0+high)/2+14), (.34, high-6), (.56, high+4), (.66, high*.68), (.84, high*.52), (.84, high*.27), (1.0, 0))):
-        P.append(f*reach*u+side*A.rng.uniform(-11, 11)+V3((0, 0, z+(A.rng.uniform(-9, 9) if z else -1))))
-    zig(P, 7.5, .5)
-    for k in (3, 5):
-        if A.rng.uniform() < .8:
-            p = P[k]; q = p+f*A.rng.uniform(8, 26)+side*A.rng.uniform(-28, 28)+V3((0, 0, A.rng.uniform(-18, 26)))
-            zig([p, p.lerp(q, .45)+side*A.rng.uniform(-8, 8), q], 2.6, .25, name='fork')
-# the storm: lumps with a flat dark underside, over the body
-def cloud(c, n): return mix(mix(CLOUD, CLOUD2, n.z), UNDER, -n.z+(262-c.z)/30)
-LUMPS = [(0, 0, 100)]+[(math.cos(i*.9)*120, math.sin(i*.9)*120, A.rng.uniform(72, 96)) for i in range(7)]+[(math.cos(i*.7+.3)*210, math.sin(i*.7+.3)*210, A.rng.uniform(44, 68)) for i in range(9)]
-for x, y, r in LUMPS:
-    z = 262+A.rng.uniform(-16, 22)
-    rings = [A.ring(V3((x, y, z+r*dz)), V3((0, 0, 1)), V3((1, 0, 0)), r*q, r*q, 13, turn=.5*(k % 2), wob=.14) for k, (dz, q) in enumerate(((-.2, .4), (-.1, .9), (.24, 1.06), (.62, .78), (.9, .3)))]
-    A.skin(rings, cloud, SKY, jit=.05, name='cloud')
-# the shape inside the cloud is about 216 m wide, as on the page of the living beasts
+def glow(t): return lambda c, n: mix(mix(PALE, HOT, A.rng.uniform(0, 1)), MID, t)
+def bolt(a, b, steps, jag, r0, r1, color, forks, name='glow'):
+    'a stroke of lightning from a to b: straight pieces with sharp turns, and thinner strokes that leave it'
+    P = [a]
+    for k in range(1, steps):
+        P.append(a.lerp(b, k/steps+A.rng.uniform(-.35, .35)/steps)+V3((A.rng.uniform(-jag, jag), A.rng.uniform(-jag, jag), A.rng.uniform(-jag, jag)*.35)))
+    P.append(b)
+    for k, (p, q) in enumerate(zip(P, P[1:])):
+        A.line([p, q], [r0+(r1-r0)*k/steps, r0+(r1-r0)*(k+1)/steps], color, BOLT, n=4, wob=0, jit=.03, name=name)
+    for k in range(1, steps):
+        if forks and A.rng.uniform() < .55:
+            p = P[k]; out = V3((p.x, p.y, 0)).normalized()
+            q = p+out*A.rng.uniform(15, 55)+V3((A.rng.uniform(-30, 30), A.rng.uniform(-30, 30), -A.rng.uniform(15, 60)))
+            q.z = max(q.z, 4)
+            bolt(p, q, 4, 9, (r0+(r1-r0)*k/steps)*.55, .15, glow(.45), forks-1, 'glow')
+    return P
+# no one heart: the strokes start along the body, which is long, and the legs stand in two rows under it
+def heart(x): return V3((x, 0, 205-abs(x)*.05))
+# ten great legs, five on each side
+for sd in (1, -1):
+    for i in range(5):
+        x = -260+i*130+sd*22+A.rng.uniform(-18, 18); h = heart(x*.92)
+        knee = V3((x+A.rng.uniform(-25, 35), sd*A.rng.uniform(70, 110), A.rng.uniform(150, 215)))
+        foot = V3((x+A.rng.uniform(-40, 40), sd*A.rng.uniform(115, 180), 0))
+        bolt(h+V3((0, sd*12, 0)), knee, 4, 11, 7.5, 5.2, glow(.1), 0)
+        bolt(knee, foot, 8, 17, 5.2, 1.1, glow(0), 2)
+        a = math.atan2(foot.y, foot.x)
+        for k in range(5):
+            b = a+2*math.pi*k/5; bolt(foot+V3((0, 0, 2)), foot+V3((math.cos(b)*A.rng.uniform(9, 24), math.sin(b)*A.rng.uniform(9, 24), .6)), 3, 4, 1.4, .1, glow(.3), 0, 'glow')
+# the spine: a broken stroke from end to end, and thin strokes that hint at a shape
+spine = [V3((-330+k*110, A.rng.uniform(-18, 18), 215+A.rng.uniform(-14, 18))) for k in range(7)]
+for p, q in zip(spine, spine[1:]): bolt(p, q, 4, 10, 5, 4, glow(.3), 0)
+for i in range(20):
+    x = A.rng.uniform(-280, 280)
+    bolt(heart(x)+V3((0, 0, A.rng.uniform(-10, 30))), V3((x+A.rng.uniform(-70, 70), A.rng.uniform(-110, 110), A.rng.uniform(95, 240))), 6, 13, 2.6, .2, glow(.65), 0, 'glow')
+# the storm: a tall dark cell with a flat underside that spreads at the top
+def cloud(c, n): return mix(mix(CLOUD, CLOUD2, n.z*.7+(c.z-280)/200), UNDER, -n.z+(240-c.z)/45)
+def puff(x, y, z, r, flat=1.0, round_=False):
+    'a round mass of the cloud'
+    rings = [A.ring(V3((x, y, z+r*dz*flat)), V3((0, 0, 1)), V3((1, 0, 0)), r*q, r*q, 12, turn=.5*(k % 2), wob=.16)
+             for k, (dz, q) in enumerate(((-.78, .2), (-.55, .72), (-.08, 1.04), (.4, .94), (.76, .6), (.96, .12)) if round_ else ((-.3, .35), (-.22, .85), (.08, 1.05), (.45, .9), (.74, .55), (.86, .12)))]
+    A.skin(rings, cloud, SKY, jit=.06, name='cloud')
+for k, (count, ring, z, r) in enumerate(((1, 0, 240, 105), (8, 130, 238, 72), (10, 212, 250, 52), (7, 90, 288, 88), (1, 0, 325, 100), (8, 145, 292, 66), (4, 70, 345, 64))):
+    for i in range(count):
+        a = 2*math.pi*(i+A.rng.uniform(-.25, .25))/count+k
+        puff(math.cos(a)*ring*1.9, math.sin(a)*ring*.72, z+A.rng.uniform(-9, 12), r*A.rng.uniform(.85, 1.15), .9 if k < 3 else 1.0, k >= 3)
+# the rain falls only below itself
+for i in range(190):
+    a = A.rng.uniform(0, 6.283); d = math.sqrt(A.rng.uniform())*215; p = V3((math.cos(a)*d*1.9, math.sin(a)*d*.72, A.rng.uniform(10, 200)))
+    L = A.rng.uniform(16, 34); s = V3((.55, 0, 0))
+    A.mesh([p-s, p+s, p+V3((L*.22, 0, L))], [(0, 1, 2)], lambda *a: RAIN, SKY, name='rain', closed=False)
+# saved at a quarter size, so that the paint of its large surfaces fits in one image: big.py makes it large again
 from mathutils import Matrix
-for o in A.parts:
-    if not o.name.startswith('cloud'): o.data.transform(Matrix.Scale(.66, 4))
-    else: o.data.transform(Matrix.Translation((0, 0, -95)))
+for o in A.parts: o.data.transform(Matrix.Scale(.25, 4))
 A.save()

@@ -26,6 +26,7 @@ const loader = new GLTFLoader(), made = {}; let shown, name = 'undamur', what = 
 window.show = async () => {
   const key = name + what, model = await (made[key] ??= loader.loadAsync(`${key}.glb`).then((f) => f.scene));
   if (key !== name + what) return;
+  scene.background.set(name === 'zurragan' && !what ? 0x8d939c : 0xe0ddd8);
   if (shown) scene.remove(shown); scene.add(shown = model);
   shown.traverse((o) => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } if (o.name === 'cloud') o.visible = cloudy; });
   const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
