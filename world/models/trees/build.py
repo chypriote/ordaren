@@ -73,7 +73,10 @@ def olmari(M):
     for pts, radii in chains:
         big = max(radii); sides = 11 if big > 4 else 7 if big > 1.8 else 5
         if big > 1.8 and len(pts) > 4: pts, radii = pts[::2]+([pts[-1]] if len(pts) % 2 == 0 else []), radii[::2]+([radii[-1]] if len(radii) % 2 == 0 else [])
-        if pts[0][1] < 8 and pts[-1][1] < 3: radii = [radii[0]*1.5]+list(radii[1:])       # a root is wide where it leaves the trunk
+        if pts[-1][1] < 3 and pts[0][1] > pts[-1][1]:     # a root: a thick buttress that starts high inside the trunk
+            p, n = pts[0], len(radii)
+            radii = [r*(2.3-1.2*i/n) for i, r in enumerate(radii)]
+            pts = [p*(.4, 1, .4)+(0, 8, 0)]+list(pts); radii = [radii[0]*.6]+radii; sides = 7
         tube(M, pts, radii, sides, 13, .22 if pts[0][1] < 40 else .1); ends += pts
     ends = np.array(ends)
     L = [np.array(m).reshape(4, 4).T for m in S['leaves']]
@@ -86,8 +89,8 @@ def olmari(M):
         stem, left, mid, right, tip = P(0, 0, 0), P(-.24, -.45, .1), P(0, -.5, .02), P(.24, -.45, .1), P(0, -1, -.08)
         x, y, W, H = LEAF; st = lambda a, b: (x+a*W, y+b*H)     # the leaf of the picture points up
         S_, Lf, Md, Rt, Tp = st(.5, .99), st(.06, .5), st(.5, .5), st(.94, .5), st(.5, .03)
-        t = rnd.uniform(1.25, 1.75); col = grey(t)*np.array((1.05, 1.03, .9) if rnd.random() < .18 else (1, 1, 1))
-        for tri, uv in (((stem, left, mid), (S_, Lf, Md)), ((stem, mid, right), (S_, Md, Rt)), ((left, tip, mid), (Lf, Tp, Md)), ((mid, tip, right), (Md, Tp, Rt))): M.tri(list(tri), list(uv), col*rnd.uniform(.9, 1.1), .6)
+        t = rnd.uniform(3.0, 4.0); col = grey(t)*np.array((1.05, 1.03, .9) if rnd.random() < .18 else (1, 1, 1))
+        for tri, uv in (((stem, left, mid), (S_, Lf, Md)), ((stem, mid, right), (S_, Md, Rt)), ((left, tip, mid), (Lf, Tp, Md)), ((mid, tip, right), (Md, Tp, Rt))): M.tri(list(tri), list(uv), col*rnd.uniform(.9, 1.1), .8)
     for _ in range(30):                            # lianas
         m = L[rnd.randrange(len(L))]; p = m[:3, 3]
         if p[1] < 20: continue
