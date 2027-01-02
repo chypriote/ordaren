@@ -1,7 +1,7 @@
 // Decides who gets a great sword whose bearer is killed: the winner, or who comes first to a sword that lies.
 import { newPerson } from '../people/people.mjs';
 import { way } from '../shared/roads.mjs';
-import { bearersOf, seatOfOrder } from './splits.mjs';
+import { seatOfOrder } from './splits.mjs';
 
 // A new knight with the sword, outside all orders, so all orders hunt this one.
 function carries(food, winner, sword, home, luck) {
@@ -13,10 +13,10 @@ function carries(food, winner, sword, home, luck) {
 }
 
 // Takes the sword of "one", who is about to die. The one goes to a winning order, which gives the sword to another knight
-// (people 10). Other winners carry it: "by", who killed and has none, or a new knight. The last sword of an order stays in it.
+// (people 10). Other winners carry it: "by", who killed and has none, or a new knight.
 // Rule: orders 37.
 export function wins(food, one, winner, luck, by) {
-  if (!one.sword || (one.order && bearersOf(food, one.order).length < 2)) return;
+  if (!one.sword) return;
   if (food.orders.all[winner]) { one.order = winner; return; }
   if (by && !by.sword) by.sword = one.sword;
   else carries(food, winner, one.sword, one.home, luck);

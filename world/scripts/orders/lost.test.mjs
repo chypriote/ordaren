@@ -24,13 +24,18 @@ test('orders 37: the side that kills a bearer takes the sword', () => {
     const [heir] = heirs(food, sword);
     assert.ok(!one.sword && heir && !heir.order);
   }
+  // Also the last sword of an order.
+  const alone = start(), [last, ...others] = bearersOf(alone, 'Severast');
+  for (const other of others) other.sword = '';
+  wins(alone, last, 'Belisond', chance(1));
+  assert.equal(last.order, 'Belisond');
   // Knights die in a battle, and no sword of them stays in their order when the other order wins.
   let fallen = 0;
   for (const seed of many.slice(0, 200)) {
     const food = start(), before = bearersOf(food, 'Severast');
     const { won } = fights(food, side(food, 'Belisond'), side(food, 'Severast'), chance(seed));
     const dead = before.filter((one) => !isAlive(one));
-    if (!won || !dead.length || !bearersOf(food, 'Severast').length) continue;
+    if (!won || !dead.length) continue;
     fallen += dead.length;
     assert.ok(dead.every((one) => one.order === 'Belisond'));
   }
