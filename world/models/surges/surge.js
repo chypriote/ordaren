@@ -47,7 +47,7 @@ export class Surge {
   // the whole blade shines, burns, freezes: a thin shell over the steel. The size changes only how long and how bright
   lit(school) {
     this.school_ = school;
-    const [a, b] = LOOK[school], len = this.blade(this.who, 0).len, t0 = this.T0 - .55, t1 = this.T0 + (this.sp ? .75 : mix(.35, .65, this.s));
+    const [a, b] = LOOK[school], len = this.blade(this.who, 0).len, t0 = Math.max(this.T0 - .55, this.side == 'defense' && this.ready || 0), t1 = this.T0 + (this.sp ? .75 : mix(.35, .65, this.s));
     this.lit_ = (t) => sm((t - t0) / .4) * (1 - sm((t - t1) / .35));
     const m = this.shell = new T.Mesh(this.geo, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: { a: { value: 0 }, t: { value: 0 }, L: { value: len }, c0: { value: new T.Color(a) }, c1: { value: new T.Color(b) }, k: { value: ['wood', 'fire', 'earth', 'metal', 'water'].indexOf(school) } }, vertexShader: 'varying vec3 q;void main(){q=position;vec3 p=position;p.x*=1.08;p.z+=sign(p.z)*.005;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: `varying vec3 q;uniform float a,t,L,k;uniform vec3 c0,c1;${NOISE}
       void main(){float y=q.y/L,o=smoothstep(-.12,.12,y)*a,n=fb(vec3(q.x*16.,q.y*(k<1.5&&k>.5?9.:14.)-(k<1.5&&k>.5?t*7.:0.),q.z*16.+t*(k>2.5&&k<3.5?9.:.6)));vec3 c=mix(c1,c0,smoothstep(.35,.72,n));float h=1.,d=.75;

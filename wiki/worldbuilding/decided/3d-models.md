@@ -33,6 +33,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 - [Regular swords](../../../world/models/swords/regular/index.html)
 - [Surges](../../../world/models/surges/index.html)
 - [The five ultimates](../../../world/models/surges/ultimate.html)
+- [One exchange with great swords](../../../world/models/exchange/index.html)
 
 ## Buildings and towns
 

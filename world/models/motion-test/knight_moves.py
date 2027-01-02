@@ -84,6 +84,31 @@ def person_crossings():
     out['legs-robe'] = len(of(named('Leg', 'Cord')).overlap(of(named('Robe skirt'))))
     return out
 
+def once(keys, name):  # a movement that is played once: how many frames, the shoulder plates and the front cloth of each
+    n = keys[-1][0] + 1; ways = []; settings = []
+    for t, s in keys:  # each shoulder plate goes smoothly from its setting in one pose to that in the next
+        found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) if PLATED else 0 for k in 'RL' for j in range(4)}))
+    at = lambda f: {k: tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
+    per = {}
+    for k, x in SIDES if PLATED else ():  # one setting for the whole movement where one is free in every frame: then the plate is still
+        def free(v):
+            for f in range(n):
+                pose(between(keys, f), fixed={'R': at(f)['R'], 'L': at(f)['L'], k: v})
+                if arm_of(k)[0].overlap(evaluated_plate(k)): return False
+            return True
+        one = next((v for v in sorted({tuple(found_[k + str(j)] for j in range(4)) for _, found_ in settings} | {tuple(float(a) for a in pose(between(keys, f))[k][1]) for f in range(0, n, 2)}, key=sum) if free(v)), None)
+        if one:
+            for _, found_ in settings: found_.update({k + str(j): one[j] for j in range(4)})
+        else:  # no one setting is free: follow the arm, but evenly, so that the plate does not shake
+            raw = [[float(a) for a in pose(between(keys, f))[k][1]] for f in range(n)]
+            raw = [[max(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) if j == 2 else raw[f][j] for j in range(4)] for f in range(n)]  # the lift first takes the most of its neighbours, so that the even path does not drop below it
+            for _ in range(1): raw = [[sum(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) / 5 for j in range(4)] for f in range(n)]
+            per[k] = raw
+        print('PLATE', name, k, one)
+    at = lambda f: {k: tuple(per[k][f]) if k in per else tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
+    for f in range(n): s = between(keys, f); pose(s, fixed=at(f)); ways.append(legs(turn(s['yaw'] + s['tw'] * .15))[1])
+    return n, at, hang(ways, 4, .04)
+
 if __name__ == '__main__':
     OUT = sys.argv[sys.argv.index('--') + 1]; draw = '--check' not in sys.argv
     sc.render.resolution_x, sc.render.resolution_y = 440, 560; cam.data.ortho_scale = 2.15; sc.cycles.samples = 8
@@ -94,29 +119,7 @@ if __name__ == '__main__':
     only = os.environ.get('ONLY', 'stand walk cut parry').split()
     for name, keys in ONCE:
         if name not in only: continue
-        n = keys[-1][0] + 1; ways = []; settings = []
-        for t, s in keys:  # each shoulder plate goes smoothly from its setting in one pose to that in the next
-            found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) if PLATED else 0 for k in 'RL' for j in range(4)}))
-        at = lambda f: {k: tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
-        per = {}
-        for k, x in SIDES if PLATED else ():  # one setting for the whole movement where one is free in every frame: then the plate is still
-            def free(v):
-                for f in range(n):
-                    pose(between(keys, f), fixed={'R': at(f)['R'], 'L': at(f)['L'], k: v})
-                    if arm_of(k)[0].overlap(evaluated_plate(k)): return False
-                return True
-            one = next((v for v in sorted({tuple(found_[k + str(j)] for j in range(4)) for _, found_ in settings} | {tuple(float(a) for a in pose(between(keys, f))[k][1]) for f in range(0, n, 2)}, key=sum) if free(v)), None)
-            if one:
-                for _, found_ in settings: found_.update({k + str(j): one[j] for j in range(4)})
-            else:  # no one setting is free: follow the arm, but evenly, so that the plate does not shake
-                raw = [[float(a) for a in pose(between(keys, f))[k][1]] for f in range(n)]
-                raw = [[max(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) if j == 2 else raw[f][j] for j in range(4)] for f in range(n)]  # the lift first takes the most of its neighbours, so that the even path does not drop below it
-                for _ in range(1): raw = [[sum(raw[max(0, min(n - 1, f + d))][j] for d in (-2, -1, 0, 1, 2)) / 5 for j in range(4)] for f in range(n)]
-                per[k] = raw
-            print('PLATE', name, k, one)
-        at = lambda f: {k: tuple(per[k][f]) if k in per else tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
-        for f in range(n): s = between(keys, f); pose(s, fixed=at(f)); ways.append(legs(turn(s['yaw'] + s['tw'] * .15))[1])
-        shapes = hang(ways, 4, .04); worst = {}; last = None; jump = {}
+        n, at, shapes = once(keys, name); worst = {}; last = None; jump = {}
         for f in range(n):
             pose(between(keys, f), shapes[f], at(f))
             for k2, v in crossings().items():
