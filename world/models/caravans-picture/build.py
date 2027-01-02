@@ -25,6 +25,8 @@ kit.MAKE.update(
     sack=picture('travel/sackcloth', .7), reed=picture('travel/reed-bundle', 2.4), cord=picture('characters/tranelle-water/cord', .14),
     canvas=picture('characters/plain/undyed', 1.2), red=picture('characters/mirova/robe', .6),
     linen=picture('characters/plain/undyed', .8, .94), leather=picture('characters/medrenne/tan', .6, .8), weave=picture('characters/tranelle-water/sole', .45, .9),
+    moss=lambda: kit.plain('#567737', .09, 1.2), root=lambda: kit.plain('#e7d8a6', .05, 1.1), bean=lambda: kit.plain('#969d89', .08, 1.2),
+    brown=lambda: kit.plain('#7c3e20', .08, 1.25), stem=lambda: kit.plain('#c3a785', .05, 1.1), split=picture('characters/plain/wood', 1.2, 1.9),
     mat=picture('characters/tranelle-water/reed', .6), slats=picture('characters/mirova/reed', 1.), bark=picture('travel/bark', .6, 1.15),
     ore=lambda: kit.rock('#6d6660'), coal=lambda: kit.plain('#2b2724', .08, 1.3), salt=lambda: kit.plain('#f3f0e6', .025, 1.04), fish=lambda: kit.plain('#9d9a91', .06, 1.2),
     clay=lambda: kit.plain('#a86145', .04, 1.15), grain=lambda: kit.plain('#d29d58', .09, 1.15), gem=lambda: kit.plain('#f3f0e6', .02, 1.1))
@@ -384,7 +386,156 @@ def load_spices(v, name, z=.93):
     else:
         for x, y in ((-.62, -.22), (-.6, .24), (-.08, -.2), (-.02, .24), (.5, .02)): jar(x, y, z, .23*rnd.uniform(.94, 1.06), .42)
 
-LOADS = {'grain': (load_grain, 4), 'ore': (load_ore, 4), 'wood': (load_wood, 4), 'stones': (load_stones, 3), 'salt': (load_salt, 4),
+def mats(z, mat='mat', w=1.8, d=1.0):
+    'a flat reed mat'
+    kit.box(mat, (0, 0, z), (w, d, .05), t=tone(.85, 1))
+
+def cake(c, r, h):
+    'a dried cake of water moss'
+    c = V(c); turn = rnd.uniform(0, 1)
+    rows = [ring(c + V((0, 0, q*h)), (1, 0, 0), (0, 1, 0), r*w, r*w, 9, turn) for q, w in ((0, .86), (.3, 1.), (.75, .97), (1, .8))]
+    skin('moss', rows, (1, 0, 0), r*.05, (.66, 1.), True, True)
+
+def heap(what, x, y, z, n=9, r=.24):
+    'a basket whose goods stand above its edge'
+    basket(x, y, z, .36, what)
+
+def load_moss(v, name, z=.93):
+    if v == 0:                          # piles of cakes on the floor, with mats between them
+        for k in range(3):
+            mats(z+.025+k*.17, 'mat', 1.8, .96)
+            for x in (-.6, -.2, .2, .6):
+                for y in (-.23, .23):
+                    for i in range(2): cake((x+rnd.uniform(-.02, .02), y+rnd.uniform(-.02, .02), z+.05+k*.17+i*.06), .175, .058)
+    elif v == 1:                        # cakes in baskets
+        for x in (-.62, -.1, .42):
+            for y in (-.25, .25):
+                basket(x, y, z, .32, 'moss')
+                for i in range(3): cake((x+rnd.uniform(-.03, .03), y+rnd.uniform(-.03, .03), z+.37+i*.06), .16, .055)
+    else:                               # tied stacks
+        for x in (-.66, -.22, .22, .66):
+            for y in (-.23, .23):
+                n = rnd.randint(6, 8)
+                for i in range(n): cake((x+rnd.uniform(-.015, .015), y+rnd.uniform(-.015, .015), z+i*.062), .185, .06)
+                tube('cord', [(x-.195, y, z), (x-.195, y, z+n*.062), (x, y, z+n*.062+.02), (x+.195, y, z+n*.062), (x+.195, y, z)], .014, 4)
+
+def root(c, turn, long=.34, thick=.065, tilt=0.):
+    'a thick pale root with a side root and the cut green top'
+    c = V(c); a = V((math.cos(turn)*math.cos(tilt), math.sin(turn)*math.cos(tilt), math.sin(tilt))); b = a.orthogonal().normalized()
+    pts = [c - a*long*.5, c - a*long*.3, c + a*long*.05 + b*.01, c + a*long*.5 + b*.03]
+    tube('root', pts, [thick*.75, thick, thick*.6, .008], 6, .006, a, (.8, 1.))
+    tube('root', [c, c + a*long*.2 + b*thick, c + a*long*.38 + b*thick*1.7], [thick*.4, thick*.25, .006], 4, 0, a, (.75, .95))
+    tube('moss', [c - a*long*.5, c - a*long*.6], [thick*.45, thick*.3], 5, .008, a, (.7, 1.))
+
+def load_bulbs(v, name, z=.93):
+    if v == 0:                          # loose between high boards
+        for y in (-.47, .47): kit.beam((-.94, y, z+.17), (.94, y, z+.17), .05, .34, 'dwood')
+        for x in (-.92, .92): kit.beam((x, -.47, z+.17), (x, .47, z+.17), .05, .34, 'dwood')
+        for i in range(85):
+            x, y = rnd.uniform(-.7, .7), rnd.uniform(-.3, .3)
+            root((x, y, z+.07+rnd.uniform(0, .22)+.14*(1-abs(x))*(1-abs(y)*2)), rnd.uniform(0, math.tau), rnd.uniform(.28, .4), .062, rnd.uniform(-.25, .25))
+    elif v == 1:
+        for x in (-.62, -.1, .42):
+            for y in (-.25, .25):
+                rows = [ring((x, y, z+q*.34), (1, 0, 0), (0, 1, 0), .24*w, .24*w, 9) for q, w in ((0, .74), (.5, .96), (1, 1.04))]
+                skin('weave', rows, (1, 0, 0), .006, (.82, 1.), cap0=True)
+                tube('cord', rows[-1] + [rows[-1][0]], .025, 4, caps=False)
+                for i in range(11): root((x+rnd.uniform(-.13, .13), y+rnd.uniform(-.13, .13), z+.34+rnd.uniform(0, .08)), rnd.uniform(0, math.tau), .3, .055, rnd.uniform(.1, .9))
+    else:                               # long roots in rows, tied
+        for k in range(4):
+            for i in range(8 - k):
+                for x in (-.48, .4): root((x+rnd.uniform(-.04, .04), -.34+i*.095+k*.048, z+.06+k*.095), PI*(k % 2)+rnd.uniform(-.08, .08), .62, .055)
+        for x in (-.5, .42): tube('cord', [(x, -.46, z), (x, -.34, z+.3), (x, 0, z+.48), (x, .34, z+.3), (x, .46, z)], .022, 5)
+
+def beans(c, r, n):
+    c = V(c)
+    for i in range(n):
+        a = rnd.uniform(0, math.tau); d = math.sqrt(rnd.random())*r
+        lump('bean', c + V((math.cos(a)*d, math.sin(a)*d, (r-d)*.35 + rnd.uniform(0, .015))), (.036, .028, .022), (.75, 1.))
+
+def open_sack(x, y, z, h, r=.23):
+    'a sack with its edge turned down, full of beans'
+    rows = [ring((x, y, z+q*h), (1, 0, 0), (0, 1, 0), r*w, r*w, 9, .5) for q, w in ((0, .8), (.25, 1.08), (.7, 1.), (.92, .9), (1, 1.04), (.86, 1.12))]
+    skin('sack', rows, (1, 0, 0), r*.05, (.82, 1.), cap0=True)
+    lump('bean', (x, y, z+h*.9), (r*.86, r*.86, .06)); beans((x, y, z+h*.94), r*.82, 26)
+
+def load_beans(v, name, z=.93):
+    if v == 0:
+        for x in (-.64, -.14, .36):
+            for y in (-.24, .24): open_sack(x, y, z, .48*rnd.uniform(.92, 1.06))
+    elif v == 1:
+        lying('sack', z); open_sack(.74, -.26, z, .42, .19); open_sack(.76, .24, z, .4, .19)
+    else:                               # a wide bin of loose beans
+        for y in (-.47, .47): kit.beam((-.92, y, z+.15), (.92, y, z+.15), .06, .3, 'dwood')
+        for x in (-.9, 0, .9): kit.beam((x, -.47, z+.15), (x, .47, z+.15), .06, .3, 'dwood')
+        for x in (-.45, .45):
+            lump('bean', (x, 0, z+.19), (.46, .5, .1)); beans((x, 0, z+.27), .4, 110)
+
+def fungus(c, r, tip=0.):
+    'a dried cap on a short stem'
+    c = V(c); a = V((rnd.uniform(-1, 1)*tip, rnd.uniform(-1, 1)*tip, 1)).normalized(); b = a.orthogonal().normalized(); e = a.cross(b)
+    tube('stem', [c - a*r*.6, c], r*.28, 5, 0, a)
+    rows = [ring(c + a*r*q, b, e, r*w, r*w, 8) for q, w in ((-.05, 1.), (.12, 1.05), (.42, .68), (.55, .18))]
+    skin('brown', rows, b, r*.07, (.62, 1.), False, True); kit.face('stem', rows[0][::-1], tone(.6, .8))
+
+def load_fungus(v, name, z=.93):
+    if v == 0:
+        for x in (-.62, -.1, .42):
+            for y in (-.25, .25):
+                basket(x, y, z, .36, 'brown')
+                for i in range(12): fungus((x+rnd.uniform(-.15, .15), y+rnd.uniform(-.15, .15), z+.4+rnd.uniform(0, .09)), rnd.uniform(.06, .095), .8)
+    elif v == 1:                        # a rack with strings of caps
+        for x in (-.82, .82):
+            for y in (-.45, .45): tube('dwood', [(x, y, z), (x, y, z+.98)], .035, 6)
+        for y in (-.45, -.15, .15, .45):
+            tube('dwood', [(-.88, y, z+.92), (.88, y, z+.92)], .025, 6)
+            for x in (-.62, -.31, 0, .31, .62):
+                tube('cord', [(x, y, z+.9), (x, y, z+.34)], .008, 4)
+                for k in range(4): fungus((x, y, z+.76-k*.13+rnd.uniform(-.02, .02)), rnd.uniform(.065, .085), .25)
+    else:                               # flat trays, one above the other
+        for k, w in enumerate((1.8, 1.55, 1.3)):
+            base = z + k*.24
+            kit.box('wood', (0, 0, base), (w, .9, .04), t=tone())
+            for y in (-.43, .43): kit.beam((-w/2, y, base+.07), (w/2, y, base+.07), .04, .07, 'dwood')
+            for x in (-w/2, w/2): kit.beam((x, -.43, base+.07), (x, .43, base+.07), .04, .07, 'dwood')
+            if k < 2:
+                for x in (-w/2+.2, w/2-.2):
+                    for y in (-.43, .43): kit.beam((x, y, base+.07), (x, y, base+.25), .06, .06, 'dwood', up=(0, 1, 0))
+            for i in range(int(w*14) if k == 2 else int(w*7)):
+                fungus((rnd.uniform(-w/2+.09, w/2-.09), rnd.uniform(-.34, .34), base+.07), rnd.uniform(.06, .09), .5)
+
+def stick(a, b, r):
+    'a short split piece of fire wood: two pale faces and the bark'
+    a, b = V(a), V(b); d = (b-a).normalized(); s = d.orthogonal().normalized(); u = d.cross(s); turn = rnd.uniform(0, math.tau)
+    at = lambda p, q: p + s*math.cos(turn+q)*r + u*math.sin(turn+q)*r
+    A, B = [a, at(a, 0), at(a, .7), at(a, 1.4)], [b, at(b, 0), at(b, .7), at(b, 1.4)]
+    t = tone(.8, 1)
+    for i, mat in ((0, 'split'), (1, 'bark'), (2, 'bark'), (3, 'split')):
+        j = (i+1) % 4; kit.face(mat, (A[i], A[j], B[j], B[i]), t, along=d, u0=rnd.uniform(0, 5))
+    for f in (A, B[::-1]): kit.face('split', (f[0], f[2], f[1]), tone(.9, 1)); kit.face('split', (f[0], f[3], f[2]), tone(.9, 1))
+
+def load_firewood(v, name, z=.93):
+    if v == 0:                          # stacked across the cart
+        for row in range(6):
+            for i in range(15 - row % 2):
+                x = -.88 + i*.126 + (row % 2)*.063; y = rnd.uniform(-.04, .04)
+                stick((x, -.45+y, z+.03+row*.095), (x, .45+y, z+.03+row*.095), .085)
+        for x in (-.98, .98):
+            for y in (-.4, .4): kit.beam((x, y, z), (x, y, z+.66), .06, .06, 'dwood', up=(0, 1, 0))
+    elif v == 1:                        # tied bundles
+        for x, y, h in ((-.58, -.24, 0), (-.58, .24, 0), (.05, -.24, 0), (.05, .24, 0), (.66, 0, 0), (-.28, 0, .27), (.34, 0, .27)):
+            x0 = x - .27
+            for dy, dz in ((-.13, .07), (0, .06), (.13, .07), (-.08, .17), (.07, .17), (0, .27), (-.16, .15), (.16, .15)):
+                q = rnd.uniform(-.03, .03); stick((x0+q, y+dy, z+h+dz), (x0+.54+q, y+dy, z+h+dz), .09)
+            for xx in (x-.15, x+.15): tube('cord', [(xx, y-.23, z+h+.02), (xx, y-.2, z+h+.2), (xx, y, z+h+.34), (xx, y+.2, z+h+.2), (xx, y+.23, z+h+.02)], .016, 4)
+    else:                               # a loose pile
+        for i in range(120):
+            c = V((rnd.uniform(-.68, .68), rnd.uniform(-.26, .26), 0)); c.z = z+.07+rnd.uniform(0, .25)+.2*(1-abs(c.x))*(1-abs(c.y)*2)
+            d = V((rnd.uniform(.6, 1), rnd.uniform(-.5, .5), rnd.uniform(-.2, .2))).normalized()*.22
+            stick(c-d, c+d, .08)
+
+LOADS = {'moss': (load_moss, 3), 'bulbs': (load_bulbs, 3), 'beans': (load_beans, 3), 'fungus': (load_fungus, 3), 'firewood': (load_firewood, 3),
+         'grain': (load_grain, 4), 'ore': (load_ore, 4), 'wood': (load_wood, 4), 'stones': (load_stones, 3), 'salt': (load_salt, 4),
          'linen': (load_linen, 4), 'fish': (load_fish, 4), 'charcoal': (load_charcoal, 3), 'spices': (load_spices, 3)}
 SIDES = (0, 1, 2, 3)
 
@@ -556,6 +707,7 @@ def tent():
 
 WOOD = ('wood', 'dwood', 'iron', 'cord', 'red', 'weave')
 USES = {'grain': ('sack', 'weave', 'grain'), 'ore': ('weave', 'ore'), 'wood': ('bark', 'end'), 'stones': ('leather', 'gem'), 'salt': ('salt', 'linen', 'mat'),
+        'moss': ('moss', 'mat'), 'bulbs': ('root', 'moss'), 'beans': ('sack', 'bean'), 'fungus': ('brown', 'stem'), 'firewood': ('bark', 'split'),
         'linen': ('linen', 'clay', 'leather'), 'fish': ('fish', 'weave', 'linen'), 'charcoal': ('sack', 'coal', 'weave'), 'spices': ('clay', 'leather')}
 MODELS = {
     **{f'carts-{g}': (lambda g=g: carts(g), WOOD + USES[g]) for g in LOADS},

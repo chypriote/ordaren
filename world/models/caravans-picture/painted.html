@@ -16,7 +16,7 @@ const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ o
 const cam = new T.PerspectiveCamera(25, 1, .5, 900); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
 const size = () => { const top = document.getElementById('head').offsetHeight, h = Math.max(200, innerHeight - top); Object.assign(R.domElement.style, { top: `${top}px`, height: `${h}px` }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, h, false); cam.aspect = innerWidth / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size);
 R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
-const models = { 'carts-grain': 'Grain', 'carts-ore': 'Ore', 'carts-wood': 'Wood', 'carts-stones': 'Stones', 'carts-salt': 'Salt', 'carts-linen': 'Linen and oil', 'carts-fish': 'Fish', 'carts-charcoal': 'Charcoal', 'carts-spices': 'Spices', 'carts-house-goods': 'House goods', raft: 'Raft', 'boat-guard': 'Boat of the guards', 'boat-towed': 'Boat that people pull', 'tent-army': 'Army tent' };
+const models = { 'carts-grain': 'Grain', 'carts-ore': 'Ore', 'carts-wood': 'Timber', 'carts-firewood': 'Fire wood', 'carts-moss': 'Moss cakes', 'carts-bulbs': 'Root bulbs', 'carts-beans': 'Lava beans', 'carts-fungus': 'Wood fungus', 'carts-stones': 'Stones', 'carts-salt': 'Salt', 'carts-linen': 'Linen and oil', 'carts-fish': 'Fish', 'carts-charcoal': 'Charcoal', 'carts-spices': 'Spices', 'carts-house-goods': 'House goods', raft: 'Raft', 'boat-guard': 'Boat of the guards', 'boat-towed': 'Boat that people pull', 'tent-army': 'Army tent' };
 const loader = new GLTFLoader(), made = {}; let shown;
 window.show = async (name) => {
   const model = await (made[name] ??= loader.loadAsync(`glb/${name}.glb`).then((f) => f.scene));
