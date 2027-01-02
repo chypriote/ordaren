@@ -1,6 +1,6 @@
 # The special buildings outside Valmor in the new style. python3 special.py <out folder> [name ...]
 # The parts and the paint are in kit.py and houses.py. Meters, z up, front toward -y.
-import os, sys; sys.path.insert(0, os.environ.get('KIT', os.path.dirname(os.path.abspath(__file__))))
+import functools, os, sys; sys.path.insert(0, os.environ.get('KIT', os.path.dirname(os.path.abspath(__file__))))
 from houses import *
 import build as BUILD_
 import houses as HOUSES
@@ -551,6 +551,242 @@ def tank_poor():
 
 KILN = ['brick', 'block', 'raw', 'thatch', 'earth', 'lit', *BASIC]; HORN = ['thatch', 'plank', 'rope', 'bark', *BASIC]; TANK = ['saltblock', 'blownsalt', *BASIC]
 SCHOOL = ['thatch', 'cut', 'stone', *BASIC]
+# ---------- halls of the orders outside Valmor
+def two_signs():
+    'the banner of Quintavorn, and that of Tessalorn beside it in the same rows, so the image is not too high'
+    im, rep = banner_paint('quintavorn'); im = np.array(im); h = len(im)
+    t = np.ones((h, 164, 3))*hexc('#163046'); a = Image.open(ARMS % 'tessalorn').convert('RGBA').resize((150, 150)); q = np.asarray(a)/255; y = (h-150)//2; k = q[..., 3:]
+    t[y:y+150, 7:157] = t[y:y+150, 7:157]*(1-k)+q[..., :3]*k; im[:, 170:334] = t[::-1]
+    return im, rep
+
+MAKE['two-signs'] = two_signs
+
+def hall_divided():
+    'each half keeps its own door. A wall goes through the middle of the room and out to the steps'
+    BUILD_.hall('quintavorn', 'four', 'stone', 'cut', 'right')
+    D = 30; y0 = -D/2; P = at((0, y0, 0), (1, 0, 0))[0]
+    for k in range(9): stone_beam('cut', P(-1.55, .9+k*.46+.23, .18), P(1.55, .9+k*.46+.23, .18), .5, .44, long=.95, j=.03)       # the great door is closed
+    for k in range(8): box('stone', (0, y0-2.2, .9+k*.36), (.7, 3.3-k*.1, .35), t=tone(.84, 1))
+    box('cut', (0, y0-2.2, 3.78), (.85, 2.7, .2))
+    for x in (-4.1, 4.1): arched_door(P, 1.5, 2.6, .9, 'door', 'cut', stones_=7, ringw=.32)
+    n = len(PARTS['']); banner(P, -4.1, 7.9, 1.64, 3.95, 'quintavorn', e=.56, tip=.45)
+    PARTS[''][n:] = [(pts, [(u+170/W, v) for u, v in uv] if mat == 'quintavorn' else uv, mat, c) for pts, uv, mat, c in PARTS[''][n:]]
+
+def hall_poor():
+    'a poor order sells the stones of its hall and fills the holes with brick'
+    BUILD_.hall('quintavorn', 'four', 'stone', 'cut', 'right', poor=True)
+
+# ---------- the inns outside Valmor: one long house of 18 x 7 m, and the place of the owner, about 8 x 5 m, at one of four places
+OWNER = dict(behind=(5.0, 6.0, 0), middle=(0, 6.0, 0), line=(13.0, 0, 0), road=(-5.5, -6.0, 0))
+
+def inn_well(x, y):
+    draw_well(x, y)
+    for dx in (3, 8):
+        for dy in (-1.8, 1.8): beam((x+dx, y+dy, 0), (x+dx, y+dy, 2.3), .18, .18)
+    for dy in (-1.8, 1.8): beam((x+2.8, y+dy, 2.35), (x+8.2, y+dy, 2.35), .16, .18)
+
+def inn_neresol(pos):
+    'the walls must stay low, so the guests sleep on the flat roof below cloths'
+    S = body(-9, -3.5, 9, 3.5, 2.7, 'lava', proud=14, **LAVA); F, R_, B, L = S['F'], S['R'], S['B'], S['L']
+    dx = dict(behind=4.0, middle=9.0, line=7.0, road=12.0)[pos]; F.door(dx, 1.5, 2.1, **LD)
+    for x in (2.0, 6.4, 10.6, 15.4):
+        if abs(x-dx) > 1.6: F.window(x, 1.05, .8, .8, shut='lr' if x < 9 else 'r', **LW)
+    B.window(3.0, 1.1, .6, .6, shut='c', **LW); B.window(14.5, 1.1, .6, .6, shut='l', **LW); R_.window(3.5, 1.1, .6, .6, **LW); set_up(S)
+    flat(-9, -3.5, 9, 3.5, 2.7, step=1.1)
+    for i in range(10): box('black', (-10.4+i*.36, 1.2, 0), (.38, 1.2, (i+1)*.33), t=tone(.75, 1))       # the stair to the roof
+    for x, c in ((-6, 0), (-.6, 1), (4.8, 2)):
+        C = [(x-2.2, -2.6), (x+2.2, -2.6), (x+2.2, 2.6), (x-2.2, 2.6)]
+        for a, b in C: beam((a, b, 3.1), (a, b, 5.0+rnd.uniform(-.1, .1)), .09, .09)
+        top = [V((C[0][0], C[0][1], 5.0)), V((C[1][0], C[1][1], 5.0)), V((C[2][0], C[2][1], 5.0)), V((C[3][0], C[3][1], 5.0))]; m = V((x, 0, 4.7)); col = [(.86, .5, .4), (.9, .85, .68), (.62, .68, .52)][c]
+        for a, b in zip(top, top[1:]+top[:1]): face('linen', [a, b, m], col); face('linen', [b, a, m], tuple(.7*v for v in col))
+    ox, oy, _ = OWNER[pos]; O = body(ox-4, oy-2.5, ox+4, oy+2.5, 2.4, 'lava', proud=5, **LAVA)
+    O['F' if pos == 'road' else 'B'].door(3.0, 1.1, 1.95, **LD); O['R'].window(2.2, 1.05, .6, .6, **LW); set_up(O); flat(ox-4, oy-2.5, ox+4, oy+2.5, 2.4, over=.4, step=1.1)
+    inn_well(-6, -9.0 if pos != 'road' else 8.5)
+
+def inn_varagne(pos):
+    'the poles are short, so each room is only 4 m wide. The inn is 20 m long, with two floors and a wall around the yard'
+    kw = dict(mat='earth', lump=.07, cells=1.7, proud=0, t=(.93, 1)); W_ = dict(mat='wood', frame='wood')
+    X, Y, H = 10.0, 2.2, 5.4; S = four_walls(X, Y, 0, H, **kw); F, R_, B, L = S
+    dx = dict(behind=6.0, middle=9.5, line=8.0, road=14.0)[pos]; F.door(dx, 2.0, 2.4, step=None, **W_)
+    for x in (2.0, 4.4, 12.4, 16.4, 18.2):
+        if abs(x-dx) > 1.8: F.window(x, 1.1, .8, .9, shut='c' if x > 10 else 'lr', **W_)
+    for x in (2.4, 5.4, 8.4, 11.4, 14.4, 17.4): F.window(x, 3.6, .6, .75, shut='l', **W_); B.window(x+.3, 3.6, .6, .75, shut='c', **W_)
+    B.door(5.0, 1.2, 2.1, step=None, **W_); R_.window(2.2, 3.6, .6, .75, **W_)
+    for s in S: s.build()
+    beam((-X-.1, -Y-.06, 2.75), (X+.1, -Y-.06, 2.75), .18, .22); mill_roof_(X, Y, H, 2.2)
+    stair_ = 11
+    for i in range(stair_): box('earth', (X+.75, 2.0-i*.4, 0), (1.3, .42, 2.8*(i+1)/stair_), t=tone(.82, 1))
+    box('dark', (X+.06, -2.0, 2.8), (.08, 1.0, 1.9), t=(1, 1, 1))
+    ox, oy = dict(behind=(6.0, 7.0), middle=(0, 7.0), line=(16.0, 0), road=(-5.0, -6.4))[pos]
+    O = [Side((ox-4, oy-2.2, 0), (1, 0, 0), 8, 2.7, **kw), Side((ox+4, oy-2.2, 0), (0, 1, 0), 4.4, 2.7, **kw), Side((ox+4, oy+2.2, 0), (-1, 0, 0), 8, 2.7, **kw), Side((ox-4, oy+2.2, 0), (0, -1, 0), 4.4, 2.7, **kw)]
+    O[0 if pos == 'road' else 2].door(3.0, 1.1, 2.0, step=None, **W_); O[3].window(1.8, 1.1, .6, .7, **W_)
+    for s in O: s.build()
+    for x, u in ((ox-4, -1), (ox+4, 1)): gable_wall((x, oy-2.2*u, 2.7), (0, u, 0), 4.4, 1.7, 'earth')
+    gable((ox, oy, 2.7), 8, 4.4, 1.7, over=.45, eave=.5)
+    yb = 13.0
+    for a, b in (((-11, Y), (-11, yb)), ((-11, yb), (11, yb)), ((11, yb), (11, Y))):
+        a, b = V((*a, 0)), V((*b, 0)); u = (b-a).normalized(); M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed(); l = (b-a).length; n = max(1, round(l/2.2))
+        for i in range(n): c = a+u*l*(i+.5)/n; box('earth', c, (l/n+.01, .45, 1.9+rnd.uniform(-.06, .06)), M, tone(.86, 1), ('bottom',)); box('thatch', c+V((0, 0, 1.9)), (l/n, .68, .22), M, tone(.8, 1))
+    inn_well(-7.5, 10.0)
+
+def mill_roof_(X, Y, Z, RISE):
+    gable_wall((-X, Y, Z), (0, -1, 0), 2*Y, RISE, 'earth'); gable_wall((X, -Y, Z), (0, 1, 0), 2*Y, RISE, 'earth'); gable((0, 0, Z), 2*X, 2*Y, RISE, over=.6, eave=.65)
+
+def inn_medrenne(pos):
+    'short logs with posts between them, and a roof of grass'
+    S = log_house(-9, -3.5, 9, 3.5, 2.6); F = S['F']
+    dx = dict(behind=4.0, middle=9.0, line=7.0, road=12.0)[pos]; F.door(dx, 1.5)
+    for x in (2.0, 6.4, 10.8, 15.6):
+        if abs(x-dx) > 1.7: F.window(x, shut='l' if x > 9 else '')
+    S['B'].window(3.5, shut='c'); S['B'].window(14.0); S['L'].window(3.5); finish_logs(S, 2.8, 'LR'); turfed(-9, -3.5, 9, 3.5, 2.6, 2.8, ry=0)
+    ox, oy, _ = OWNER[pos]; O = log_house(ox-4, oy-2.5, ox+4, oy+2.5, 2.2, 'logpale'); O['F' if pos == 'road' else 'B'].door(3.0); O['R'].window(2.5); finish_logs(O, 1.8, 'LR'); turfed(ox-4, oy-2.5, ox+4, oy+2.5, 2.2, 1.8, ry=0)
+    for i in range(9): box('woodlight', (-10.8, 1.6-i*.4, .28*i), (1.3, .36, .12), t=tone(.75, 1))       # the stair to the sleeping room
+    for y in (1.6, -1.6): beam((-11.4, y, 0), (-11.4, y, .3+.28*(1.6-y)/.4), .12, .12)
+    inn_well(-6, -9.0 if pos != 'road' else 8.5)
+
+def inn_mere(pos):
+    'the stilts carry only one floor, so the beds are behind the main room'
+    Z = HOUSES.UP
+    X0, X1, Y0, Y1 = dict(end=(-10, 14.5, -5.5, 5.5), back=(-10, 10, -5.5, 10.0), ladder=(-10, 10, -10.0, 5.5), apart=(-10, 10, -5.5, 5.5))[pos]
+    platform(X0, Y0, X1, Y1, most=3.6)
+    S = shell(-9, -3.2, 6.5, 3.4, 2.6); S['F'].door(8.0, 1.4, 2.1)
+    for x in (2.0, 5.0, 11.0, 13.6): S['F'].window(x, shut='lr')
+    for x in (3.0, 9.0, 13.0): S['B'].window(x, w=.65, shut='c')
+    finish(S, 2.0, 'LR'); reeds(-9, -3.2, 6.5, 3.4, 2.6, 2.0, poles=(.6,))
+    ox, oy = dict(end=(10.4, 0), back=(4.0, 7.0), ladder=(5.5, -7.0), apart=(17.0, 0))[pos]
+    if pos == 'apart': platform(13.4, -4.2, 20.6, 4.2, mat='fresh', deck='fresh', most=3.4); [box('plank', (10+3.4*(i+.5)/9, 0, Z-.1), (.36, 1.4, .1), t=tone(.74, 1)) for i in range(9)]; [beam((10, s*.72, Z+.9), (13.4, s*.72, Z+.9), .07, .07, 'rope') for s in (-1, 1)]; [beam((x, s*.72, Z), (x, s*.72, Z+.95), .09, .09) for x in (10, 13.4) for s in (-1, 1)]
+    O = shell(ox-2.6, oy-2.4, ox+2.6, oy+2.4, 2.2, 'fresh' if pos == 'apart' else 'plank'); O['F'].door(1.6); O['F'].window(3.8, w=.6); finish(O, 1.5, 'LR'); reeds(ox-2.6, oy-2.4, ox+2.6, oy+2.4, 2.2, 1.5)
+    ladder(-3.0, Y0); rail((-1.9, Y0+.15), (X1-.15, Y0+.15)); rail((X0+.15, Y0+.15), (-4.1, Y0+.15)); rail((X0+.15, Y1-.15), (X0+.15, Y0+.15))
+
+# ---------- village ovens of Neresol, of lava stone, with a seat of stone for each house
+def dome_oven(x, y, r, h, mouths=(-PI/2,), n=14):
+    loft('lava', [ring(x, y, r*1.08, 0, n), ring(x, y, r*1.05, h*.25, n), ring(x, y, r*.93, h*.55, n), ring(x, y, r*.66, h*.83, n), ring(x, y, r*.22, h, n)], [0, .06, .07, .06, .03], t=(.72, 1))
+    for a in mouths:
+        d = V((math.cos(a), math.sin(a), 0)); s = V((-d.y, d.x, 0)); P = at(V((x, y, 0))+d*(r*1.14), s)[0]
+        face('dark', [P(-.6, .35), P(.6, .35), P(.6, .95), P(0, 1.35), P(-.6, .95)], (1, 1, 1)); face('lit', [P(-.35, .38, .02), P(.35, .38, .02), P(.2, .72, .02), P(-.2, .72, .02)], (1, .75, .5))
+        voussoirs(P, [(-.62, .35), (-.62, .95), (0, 1.4), (.62, .95), (.62, .35)], 'black', 9, .3, .2, .35); box('black', P(0, 0, -.2), (1.7, .9, .35), Matrix((s, -d, (0, 0, 1))).transposed())
+    chimney(x, y, h-.25, h+1.0, .7, 'lava', 'black')
+
+def seat(x, y, a):
+    'one seat for one house. a: the way from the oven to the seat'
+    M = Matrix.Rotation(a+PI/2, 3, 'Z'); box('lava', (x, y, 0), (.62+rnd.uniform(-.08, .08), .5, .42+rnd.uniform(-.06, .06)), M, tone(.72, 1), ('bottom',))
+
+def seat_rings(radii, a0=0, a1=math.tau, gaps=(), step=1.05, cx=0, cy=0):
+    for k, r in enumerate(radii):
+        n = int(r*(a1-a0)/step)
+        for i in range(n):
+            a = a0+(a1-a0)*(i+.5*(k % 2)+.25)/n
+            if not any(abs(math.atan2(math.sin(a-g), math.cos(a-g))) < .17 for g in gaps): seat(cx+r*math.cos(a), cy+r*math.sin(a), a)
+
+def yard_floor(mat, r, z=.05, n=24, cx=0, cy=0, t=(.8, 1)):
+    for i in range(n): face(mat, [(cx, cy, z), (cx+r*math.cos(i/n*math.tau), cy+r*math.sin(i/n*math.tau), z), (cx+r*math.cos((i+1)/n*math.tau), cy+r*math.sin((i+1)/n*math.tau), z)], tone(*t))
+
+def loaves(x, y, n): box('plank', (x, y, .5), (n*.5, .6, .1)); [beam((x+a, y, 0), (x+a, y, .5), .14, .14) for a in (-n*.22, n*.22)]; [loft('tan', [ring(x-n*.22+i*.45, y, .2, .6, 7), ring(x-n*.22+i*.45, y, .14, .76, 7)], t=(.8, 1)) for i in range(n)]
+
+def oven_ring(): yard_floor('soil', 10.2); dome_oven(0, 0, 2.5, 2.3); seat_rings((7.0, 8.3, 9.6), gaps=(-PI/2, PI/2)); loaves(3.6, -3.0, 4); loaves(-3.8, -2.6, 3)
+def oven_in_the_lava():
+    'the rock behind the oven stays warm for a long time'
+    yard_floor('soil', 10.0, cy=-.5)
+    loft('lava', [rect(0, 7.8, 18, 5.6, 0, 7, 2), rect(0, 8.2, 16.4, 4.8, 2.4, 7, 2), rect(.6, 8.6, 13, 3.6, 4.4, 7, 2), rect(1.2, 9.0, 7.0, 2.2, 5.8, 7, 2)], [0, .8, .75, .5], t=(.62, 1))
+    box('lava', (0, 3.9, 0), (7, 2.8, 2.6), t=tone(.75, 1)); dome_oven(0, 3.4, 2.6, 2.8, n=12); seat_rings((6.6, 7.9), PI, math.tau, gaps=(PI*1.5,), cy=3.0); loaves(-4.2, .6, 4)
+def oven_with_a_roof():
+    'near the volcanoes ash falls, so mats on loose beams cover the seats'
+    yard_floor('soil', 11.5); dome_oven(0, 3.0, 2.4, 2.2)
+    for x in (-8.6, -4.6, 4.6, 8.6):
+        for y in (-7.4, -2.4, 2.6, 7.6): beam((x, y, 0), (x, y, 3.0), .22, .22, 'bark')
+        beam((x, -8, 3.05), (x, 8.2, 3.05), .2, .22, 'woodlight')
+    for s in (-1, 1):
+        for i in range(12):
+            y = -7.9+i*1.35; beam((s*3.9, y, 3.2), (s*9.1, y, 3.2), .14, .14, 'woodlight')
+            if i < 11 and (s, i) not in ((1, 9), (-1, 2)): box('mat', (s*6.6+rnd.uniform(-.15, .15), y+.67, 3.28), (4.9, 1.36, .07), t=tone(.74, 1))
+    for x in (-7.9, -6.6, -5.3, 5.3, 6.6, 7.9):
+        for i in range(9): seat(x+rnd.uniform(-.1, .1), -6.4+i*1.35, 0 if x > 0 else PI)
+    for x in (-3, -1, 1, 3): [seat(x+rnd.uniform(-.1, .1), y, -PI/2) for y in (-4.2, -5.8, -7.4)]
+    loaves(3.2, .2, 4); loaves(-3.4, .4, 3)
+def oven_two_mouths():
+    'two villages eat here, so the oven has two mouths'
+    yard_floor('soil', 11.5)
+    box('lava', (0, 0, 0), (5, 7.6, 1.1), t=tone(.8, 1))
+    for y in (-2.9, 0, 2.9): dome_oven(0, y, 2.4, 2.7, ((-PI/2,) if y < 0 else (PI/2,) if y > 0 else ()), 12)
+    seat_rings((8.6, 10.0), -1.1, 1.1); seat_rings((8.6, 10.0), PI-1.1, PI+1.1); loaves(-3.6, -6.0, 4); loaves(3.6, 6.0, 4)
+
+# ---------- council houses of Neresol: one floor, lava stone with light plaster, roofs of tiles, and an open place where the people vote
+def wing_of_rooms(x, y, ry, L, w=6.0, h=3.4, porch=True, door=True, cell=2.2, bay=3.2, win=3.4):
+    'a row of rooms. ry: 0 when the front looks toward -y'
+    M = Matrix.Rotation(ry, 3, 'Z'); Q = lambda a, b, z=0: V((x, y, z))+M @ V((a, b, 0)); u, v = M @ V((1, 0, 0)), M @ V((0, 1, 0))
+    F, R_, B, Lw = Side(Q(-L/2, -w/2, .9), u, L, h-.9, mat='plaster', proud=0), Side(Q(L/2, -w/2, .9), v, w, h-.9, mat='plaster', proud=0), Side(Q(L/2, w/2, .9), -u, L, h-.9, mat='plaster', proud=0), Side(Q(-L/2, w/2, .9), -v, w, h-.9, mat='plaster', proud=0)
+    n = int(L/win)
+    for i in range(n):
+        a = (i+.5)*L/n; F.window(a, .3, .9, 1.2, mat='wood', frame='wood', shut='lr' if i % 2 else 'c'); B.window(a, .5, .8, 1.0, mat='wood', frame='wood')
+    for s in (F, R_, B, Lw): s.build()
+    M2 = M
+    box('lava', Q(0, 0), (L+.14, w+.14, .9), M2, tone(.75, 1), ('bottom',))
+    for a, d in ((-L/2, -1), (L/2, 1)): gable_wall(Q(a, -d*w/2, h), v*d, w, w*.26, 'plaster')
+    gable((x, y, h), L, w, w*.26, ry, over=.5, eave=.6, th=.2, mat='tile', color=((.82, .8, .78), (1, 1, 1)), cell=cell, lump=.04, hem=.03)
+    if door: box('dark', Q(0, -w/2-.06, 0), (1.5, .1, 2.4), M, (1, 1, 1)); box('woodlight', Q(0, -w/2-.1, 2.4), (2.0, .18, .2), M)
+    if porch:
+        k = round(L/bay)
+        for i in range(k+1): p = Q(-L/2+.3+i*(L-.6)/k, -w/2-2.4); loft('lava', [ring(p.x, p.y, .28, 0, 6), ring(p.x, p.y, .24, 2.7, 6)], t=(.8, 1), tri=False); box('black', p+V((0, 0, 2.66)), (.62, .62, .16), M)
+        slope(Q(-L/2-.2, -w/2-2.9, 2.85), Q(L/2+.2, -w/2-2.9, 2.85), Q(L/2+.2, -w/2+.05, 3.35), Q(-L/2-.2, -w/2+.05, 3.35), .14, 'tile', ((.82, .8, .78), (1, 1, 1)), cell=cell, lump=.02, hem=.02)
+        beam(Q(-L/2, -w/2-2.4, 2.86), Q(L/2, -w/2-2.4, 2.86), .2, .24)
+
+def pave(x0, y0, x1, y1, mat='rimblock', step=2.6, z=.06):
+    nx, ny = round((x1-x0)/step), round((y1-y0)/step)
+    for i in range(nx):
+        for j in range(ny): face(mat, [(x0+(x1-x0)*a/nx, y0+(y1-y0)*b/ny, z) for a, b in ((i, j), (i+1, j), (i+1, j+1), (i, j+1))], tone(.76, 1))
+
+def stone_steps(cx, cy, ry, L, n=5, deep=.8, high=.42):
+    'steps to sit on. The lowest one is at (cx, cy) and they rise toward +y before the turn'
+    M = Matrix.Rotation(ry, 3, 'Z')
+    for k in range(n):
+        m = max(1, round(L/2.4))
+        for i in range(m): box('lava' if k % 2 else 'cut', V((cx, cy, 0))+M @ V((-L/2+L*(i+.5)/m, k*deep, 0)), (L/m-.02, deep, high*(k+1)), M, tone(.74, 1), ('bottom',))
+
+def council_yard():
+    pave(-15, -13, 15, 15)
+    wing_of_rooms(0, 18.4, 0, 32)
+    stone_steps(0, -13.4, PI, 24); stone_steps(-15.4, 0, PI/2, 22); stone_steps(15.4, 0, -PI/2, 22)
+    box('cut', (0, 9.0, 0), (1.8, 1.8, .7))
+def council_on_a_slope():
+    'the slope carries the steps, so they cost little'
+    yard_floor('rimblock', 9.0, n=20)
+    n = 16
+    for k in range(7):
+        r0, r1, h = 9+k*1.15, 9+(k+1)*1.15, .55*(k+1); mat = 'lava' if k % 2 else 'cut'
+        for i in range(n):
+            a, b = PI+PI*i/n, PI+PI*(i+1)/n; P = lambda r, q, z: V((r*math.cos(q), r*math.sin(q), z)); tt = tone(.74, 1)
+            face(mat, [P(r0, a, h), P(r1, a, h), P(r1, b, h), P(r0, b, h)], tt); outward(mat, [P(r0, a, h-.55), P(r0, b, h-.55), P(r0, b, h), P(r0, a, h)], -P(1, (a+b)/2, 0), tuple(.8*v for v in tt))
+            if k == 6: outward('earth', [P(r1, a, 0), P(r1, b, 0), P(r1, b, h), P(r1, a, h)], P(1, (a+b)/2, 0), tone(.7, .9))
+        for q, s in ((PI, 1), (math.tau, -1)): outward('earth', [V((r0*math.cos(q), 0, 0)), V((r1*math.cos(q), 0, 0)), V((r1*math.cos(q), 0, h)), V((r0*math.cos(q), 0, h))], (0, 1, 0), tone(.7, .9))
+    wing_of_rooms(0, 10.5, 0, 30); box('cut', (0, 0, 0), (1.8, 1.8, .8))
+def council_at_the_market():
+    'each family that wants the mayor speaks from the stage'
+    pave(-19, -14, 19, 3)
+    wing_of_rooms(0, 11.0, 0, 36, 7, 4.4, porch=False)
+    for i in range(11): box('lava', (-14+28*(i+.5)/11, 4.6, 0), (28/11-.02, 5.6, 1.6), t=tone(.75, 1), skip=('bottom',)); box('cut', (-14+28*(i+.5)/11, 4.5, 1.6), (28/11-.02, 6.0, .22), t=tone(.84, 1))
+    for s in (-1, 1):
+        for i in range(5): box('cut', (s*(14.4+(4-i)*.42), 4.6, 0), (.44, 3.4, .36*(i+1)), t=tone(.8, 1))
+        for x in (6.5, 13): beam((s*x, 7.0, 1.8), (s*x, 7.0, 4.9), .18, .18); loft('lit', [ring(s*x, 6.8, .18, 4.4, 6), ring(s*x, 6.8, .12, 4.85, 6)], t=(.9, 1))
+def council_around_the_water():
+    'a channel of the spring house goes through the yard, and people wait in the shade of the arches'
+    pave(-14, -14, 14, 14, step=4.0)
+    k = dict(cell=4.4, bay=5.0, win=6.0)
+    wing_of_rooms(0, 17.2, 0, 34, **k); wing_of_rooms(-17.2, -1.0, PI/2, 30, **k); wing_of_rooms(17.2, -1.0, -PI/2, 30, **k)
+    for x in (-8.5, 8.5): wing_of_rooms(x, -17.0, PI, 11, 5, porch=False, door=False, cell=4.0, win=5.0)
+    for i in range(24): y = -20+i*1.5; box('water', (0, y+.75, .02), (1.9, 1.5, .1), t=tone(.85, 1)); [box('cut', (s*1.15, y+.75, 0), (.4, 1.48, .34), t=tone(.82, 1)) for s in (-1, 1)] if abs(y+.75) > 5.2 else None
+    for i in range(20):
+        a, b = i/20*math.tau, (i+1)/20*math.tau; beam((5.2*math.cos(a), 5.2*math.sin(a), .3), (5.2*math.cos(b), 5.2*math.sin(b), .3), .55, .55, 'cut')
+    yard_floor('water', 5.0, .22, 20, t=(.85, 1)); loft('cut', [ring(0, 0, 1.7, 0, 12), ring(0, 0, 1.55, .8, 12)], t=(.82, 1), tri=False)
+
+OVEN = ['lava', 'cut', 'black', 'soil', 'lit', 'tan', 'plank', *BASIC]; COUNCIL = ['lava', 'plaster', 'tile', 'cut', 'rimblock', 'dark' if False else 'black', *BASIC]
+IN = ['thatch', 'rubble', *BASIC]
+INNS = {}
+for _pos, _n in (('behind', 'owner-behind'), ('middle', 'owner-behind-middle'), ('line', 'owner-in-one-line'), ('road', 'owner-toward-road')):
+    INNS['inn-neresol-'+_n] = (functools.partial(inn_neresol, _pos), ['lava', 'thatch', 'brown', 'black', 'linen', 'leaf', 'clay', 'end', 'bark', 'rubble', 'rope', *BASIC])
+    INNS['inn-varagne-'+_n] = (functools.partial(inn_varagne, _pos), ['earth', 'thatch', 'rubble', 'rope', 'door', *BASIC])
+    INNS['inn-medrenne-'+_n] = (functools.partial(inn_medrenne, _pos), ['log', 'logpale', 'turf', 'sods', 'hide', 'field', 'moss', 'door', 'bark', 'end', 'leaf', 'rubble', 'rope', *BASIC])
+for _pos, _n in (('end', 'owner-at-the-end'), ('back', 'owner-behind'), ('ladder', 'owner-toward-the-ladder'), ('apart', 'owner-on-own-stilts')):
+    INNS['inn-mere-'+_n] = (functools.partial(inn_mere, _pos), ['plank', 'fresh', 'bark', 'moss', 'thatch', 'rope', 'door', *BASIC])
 SPECIAL = {
     'mill-in-the-stream': (mill_in_stream, MILL),
     'mill-below-a-pond': (mill_below_pond, MILL+['crag', 'plank', 'water']),
@@ -565,8 +801,17 @@ SPECIAL = {
     'school-neresol': (school_neresol, SCHOOL+['lava', 'soil']), 'school-medrenne': (school_medrenne, ['turf', 'cut', 'stone', 'log', 'logpale', 'field', *BASIC]),
     'horn-four-posts': (horn_four_posts, HORN), 'horn-one-trunk': (horn_one_trunk, HORN), 'horn-on-a-rock': (horn_on_a_rock, HORN+['crag', 'rimcut', 'rimblock', 'door']), 'horn-on-the-store': (horn_on_the_store, HORN+['crag', 'rimcut', 'door']),
     'tank-long-vault': (tank_long, TANK), 'tank-three-vaults': (tank_three, TANK), 'tank-in-the-lava-tube': (tank_in_the_lava, TANK+['lava']), 'tank-of-a-poor-village': (tank_poor, TANK)}
+HALL = ['brick', 'slate', 'door', 'block', 'stone', 'cut', 'quintavorn', 'thatch', *BASIC]
+SPECIAL.update(INNS)
+SPECIAL.update({'hall-divided-in-two': (hall_divided, ['two-signs' if n == 'quintavorn' else n for n in HALL]), 'hall-of-a-poor-order': (hall_poor, HALL),
+    'oven-ring-of-seats': (oven_ring, OVEN), 'oven-in-the-old-lava': (oven_in_the_lava, OVEN), 'oven-with-a-roof': (oven_with_a_roof, OVEN+['mat', 'bark']), 'oven-two-mouths': (oven_two_mouths, OVEN),
+    'council-yard-with-steps': (council_yard, COUNCIL), 'council-on-a-slope': (council_on_a_slope, COUNCIL+['earth']), 'council-at-the-market': (council_at_the_market, COUNCIL+['lit']), 'council-around-the-water': (council_around_the_water, COUNCIL+['water'])})
+
 if __name__ == '__main__':
     for name in sys.argv[2:] or SPECIAL:
-        make, paints = SPECIAL[name]; img = start(name, paints); rnd.seed(name); make()
+        make, paints = SPECIAL[name]; old = MAKE['quintavorn']
+        if 'two-signs' in paints: MAKE['quintavorn'] = two_signs; paints = ['quintavorn' if n == 'two-signs' else n for n in paints]
+        img = start(name, paints); rnd.seed(name); make(); MAKE['quintavorn'] = old
+        if name.startswith(('inn-medrenne', 'inn-mere', 'council-around')): HOUSES.drop_hidden(PARTS[''])       # they lose their hidden faces, as the houses do
         os.makedirs(sys.argv[1], exist_ok=True); save(os.path.abspath(os.path.join(sys.argv[1], name+'.glb')), img)
         print(name, sum(len(f[0])-2 for p in PARTS.values() for f in p), 'triangles')
