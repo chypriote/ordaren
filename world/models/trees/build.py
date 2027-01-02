@@ -69,7 +69,7 @@ def olmari(M):
         a, b = np.array(a), np.array(b)
         if chains and np.allclose(chains[-1][0][-1], a): chains[-1][0].append(b); chains[-1][1].append(rb)
         else: chains.append(([a, b], [ra, rb]))
-    ends = []
+    ends, held = [], []
     for pts, radii in chains:
         big = max(radii); sides = 11 if big > 4 else 7 if big > 1.8 else 5
         if big > 1.8 and len(pts) > 4: pts, radii = pts[::2]+([pts[-1]] if len(pts) % 2 == 0 else []), radii[::2]+([radii[-1]] if len(radii) % 2 == 0 else [])
@@ -77,27 +77,33 @@ def olmari(M):
             p, n = pts[0], len(radii)
             radii = [r*(2.3-1.2*i/n) for i, r in enumerate(radii)]
             pts = [p*(.4, 1, .4)+(0, 8, 0)]+list(pts); radii = [radii[0]*.6]+radii; sides = 7
-        tube(M, pts, radii, sides, 13, .22 if pts[0][1] < 40 else .1); ends += pts
+        tube(M, pts, radii, sides, 13, .22 if pts[0][1] < 40 else .1); ends += pts; held += pts
     ends = np.array(ends)
     L = [np.array(m).reshape(4, 4).T for m in S['leaves']]
     for i in range(0, len(L), 9):                  # each spray of leaves hangs on a thin branch
         at = np.mean([m[:3, 3] for m in L[i:i+9]], axis=0); d = np.linalg.norm(ends-at, axis=1); j = int(d.argmin())
+        held.append(at if d[j] > 1.2 else ends[j])
         if d[j] > 1.2: tube(M, [ends[j], (ends[j]+at)/2+(0, .6, 0), at], [.24, .17, .09], 3, 9, tone=.72)
     for i, m in enumerate(L):
         if i % 2: continue
-        k = 1.22; P = lambda x, y, z: (m @ np.array((x*k, y*k, z*k, 1)))[:3]
+        at = np.mean([q[:3, 3] for q in L[i-i % 9:i-i % 9+9]], axis=0); move = (at-m[:3, 3])*.92    # the stem of each leaf is at the end of its branch
+        k = 1.22; P = lambda x, y, z: (m @ np.array((x*k, y*k, z*k, 1)))[:3]+move
         stem, left, mid, right, tip = P(0, 0, 0), P(-.24, -.45, .1), P(0, -.5, .02), P(.24, -.45, .1), P(0, -1, -.08)
         x, y, W, H = LEAF; st = lambda a, b: (x+a*W, y+b*H)     # the leaf of the picture points up
         S_, Lf, Md, Rt, Tp = st(.5, .99), st(.06, .5), st(.5, .5), st(.94, .5), st(.5, .03)
         t = rnd.uniform(3.0, 4.0); col = grey(t)*np.array((1.05, 1.03, .9) if rnd.random() < .18 else (1, 1, 1))
         for tri, uv in (((stem, left, mid), (S_, Lf, Md)), ((stem, mid, right), (S_, Md, Rt)), ((left, tip, mid), (Lf, Tp, Md)), ((mid, tip, right), (Md, Tp, Rt))): M.tri(list(tri), list(uv), col*rnd.uniform(.9, 1.1), .8)
+    held = np.array(held); held = held[held[:, 1] > 20]
+    def above(p):
+        'the nearest point of wood above p, so that a thing hangs from it'
+        h = held[held[:, 1] > p[1]+3]; return h[np.hypot(h[:, 0]-p[0], h[:, 2]-p[2]).argmin()] if len(h) else None
     for _ in range(30):                            # lianas
-        m = L[rnd.randrange(len(L))]; p = m[:3, 3]
-        if p[1] < 20: continue
-        h = min(p[1]-6, rnd.uniform(8, 24)); q = p-(0, h*.5, 0)+(rnd.uniform(-1, 1), 0, rnd.uniform(-1, 1))
-        tube(M, [p, q, p-(0, h, 0)], [.11, .1, .07], 3, 9, 1, 1.1)
+        top = held[rnd.randrange(len(held))]; h = min(top[1]-6, rnd.uniform(8, 24)); q = top-(0, h*.5, 0)+(rnd.uniform(-1, 1), 0, rnd.uniform(-1, 1))
+        tube(M, [top, q, top-(0, h, 0)], [.11, .1, .07], 3, 9, 1, 1.1)
     for f in S['fruit'][::3]:                      # the fruit, 30 cm, on a long stalk
-        p = np.array(f); tube(M, [p+(0, 6, 0), p], [.06, .06], 3, 9); 
+        top = above(np.array(f))
+        if top is None: continue
+        p = np.array((top[0], f[1], top[2])); tube(M, [top, p], [.08, .06], 3, 9)
         for a, b, c in ICO_F:
             uv = M.patch(BARK, .05, .05); M.tri([p+ICO_V[i]*.55 for i in (a, b, c)], [uv(0, 0), uv(1, 0), uv(0, 1)], np.array((1.6, 1.2, .75))*rnd.uniform(.85, 1.15))
 
@@ -118,11 +124,11 @@ def lump(M, c, r, flat=.75):
     for f in F:
         uv = M.patch(MASS, r*.62/1.9, r*.55/1.9); up = np.mean([V[i][1] for i in f])
         M.tri([P[i] for i in f], [uv(0, 1), uv(1, 1), uv(.5, 0)], grey(rnd.uniform(1.3, 1.5)+.25*up))
-    for _ in range(int(r*20)):                     # one loose leaf
-        d = unit(np.array((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1)))); p = c+d*r*np.array((1, flat, 1))*1.02
-        a = unit(np.cross(d, (rnd.random()-.5, 1, rnd.random()-.5))); b = np.cross(d, a); l = rnd.uniform(.24, .36); o = d*rnd.uniform(0, .07)
+    for i in rnd.sample(range(len(P)), int(r*22)):  # one leaf that sticks out. Its stem is inside the clump
+        d = unit(P[i]-c); w = unit(np.cross(d, (rnd.random()-.5, 1, rnd.random()-.5))); l = rnd.uniform(.22, .32)
+        stem, mid, tip = P[i]-d*.08, P[i]+d*l*.25, P[i]+d*l*.7
         x, y, W, H = MASS; u, v = x+.5*W, y+.5*H; col = np.array((2.0, 2.15, 1.7))*rnd.uniform(.8, 1.1)*(1+.15*d[1])
-        M.tri([p-a*l*.5, p+b*l*.34+o*.5, p+a*l*.5+o], [(u, v)]*3, col, .5); M.tri([p-a*l*.5, p+a*l*.5+o, p-b*l*.34+o*.5], [(u, v)]*3, col*.9, .5)
+        M.tri([stem, mid+w*l*.32, tip], [(u, v)]*3, col, .5); M.tri([stem, tip, mid-w*l*.32], [(u, v)]*3, col*.9, .5)
 
 def village(M):
     'an ordinary broad tree, about 5 m'
