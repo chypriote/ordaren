@@ -82,8 +82,9 @@ hit = next(f for f in range(TOP + 1, 64) if -reached(f)[1].y >= wall)
 a, b = reached(hit); p = a.lerp(b, max(0, min(1, (wall + a.y) / (a.y - b.y))))
 # the cut stops at the shield: it springs back, and the knight holds there before it stands again
 done = lambda s: dict(forward(s, STEP), hips=(s['hips'][0], s['hips'][1], s['hips'][2] + STEP))
-gather = dict(forward(fire, STEP), hips=(-.02, -.13, .03 + STEP), tw=4, ln=16, grip=(-.4, 1.12, .34 + STEP))  # it draws the sword back
-STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, plain(CUT, hit)), (hit + 7, plain(CUT, hit - 2)), (hit + 22, gather), (hit + 38, forward(fire, STEP)), (hit + 52, forward(fire, STEP)))
+gather = dict(forward(fire, STEP), hips=(-.02, -.13, .03 + STEP), tw=4, ln=16, grip=(-.46, 1.12, .34 + STEP))  # it draws the sword back
+back = forward(dict(fire, grip=(-.42, .95, .26)), STEP)  # the wait again, with the sword clear of the right arm
+STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, plain(CUT, hit)), (hit + 7, plain(CUT, hit - 2)), (hit + 22, gather), (hit + 38, back), (hit + 52, back))
 PARRY = parry(hit)
 times = dict(distance=DISTANCE, hit=hit / 24, ready=(hit - 6) / 24, end=(hit + 52) / 24, point=[p.x, p.z, wall - .12], swords={})
 for who, keys in (('attack', STOPPED), ('parry', PARRY)):
