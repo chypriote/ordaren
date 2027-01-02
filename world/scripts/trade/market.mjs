@@ -22,6 +22,8 @@ const GOODS = firstDay('goods').filter((row) => +row.kg_for_a_person_in_a_year).
 const SECOND_FOOD = 'dried_fish';
 // The part of its need that a place with the best fields has from its day leaves. They wilt, so they are never the whole food.
 const DAY_LEAVES = 1 / 3;
+// A rich or large place also wants the second foods that it does not grow: of each one, this part of its need for a second food.
+const VARIETY = 1 / 5;
 // A place of this many people wants half of the most that its coins let it want of comfort goods (tier 2) and of luxury goods (tier 3).
 const WANTS_AT = { 2: 3000, 3: 10000 };
 // A soft metal does the work of the hard one, but not for so long. So a buyer compares them by the work of a cart.
@@ -165,7 +167,7 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
     const wealth = coinsOf(land) / land.people / rich, base = land.people * need * wantOf(land.name, first), shut = closed && onWater(land.name);
     // Everybody wants the survival goods, and the rich more of them. Wealth and size decide how much a place wants of the others.
     // Rule: trade 33.
-    let wish = base * (tier === 1 ? Math.max(1, wealth) : wealth * (first === LUXURY ? wealth : 1) * 2 * more(land.people, WANTS_AT[tier], 2));
+    let wish = base * (tier === 1 ? 1 + wealth / 4 : wealth * (first === LUXURY ? wealth : 1) * 2 * more(land.people, WANTS_AT[tier], 2));
     // A place misses only what it wants, and never more than a usual place.
     const wants = Math.min(wish, base);
     // What nobody sells is eaten first, so more of the rest can go to the market.
@@ -177,6 +179,12 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
       if (makesNow > own && !shut && usual) sends.push({ land, i, at: where[i], name, lasts, usual, ask: land.asks?.[name] ?? usual, has: makesNow - own, asked: 0 });
     }
     if (wish > 1e-9 && !shut) buys.push({ land, i, at: where[i], wants: wish });
+    // A varied diet is a luxury.
+    // Rule: trade 34.
+    const variety = VARIETY * base * wealth * 2 * more(land.people, WANTS_AT[3], 2);
+    if (first === SECOND_FOOD && variety > 1e-9 && !shut) {
+      for (const { name, usual } of kinds) if (usual && !hands(land, name)) buys.push({ land, i, at: where[i], wants: variety, only: name });
+    }
   });
   // A held town sends metal to the towns of its holder first, and they pay nothing.
   // Rule: trade 23.
@@ -201,22 +209,24 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
   const likes = new Float64Array(sends.length), orders = [];
   for (const buyer of buys) {
     let all = 0, pays = 0;
-    sends.forEach(({ land, at: from, ask, has, lasts }, j) => {
+    sends.forEach(({ land, name, at: from, ask, has, lasts }, j) => {
+      likes[j] = 0;
+      if (buyer.only && buyer.only !== name) return;
       const price = (ask + KM_COSTS * km[buyer.at * many + from]) * (1 + adds[from * many + buyer.at]) / lasts, times = price / usual, cube = times * times * times;
       const like = has * lasts / (cube * cube) * (land.region === buyer.land.region ? 1 : passes);
       likes[j] = like; all += like; pays += like * price;
     });
     if (!(all > 0)) continue;
     // Who finds the good dear buys less of it, but not much less of what every house needs.
-    const wants = buyer.wants * (usual / (pays / all)) ** stops;
+    const wants = buyer.wants * (usual / (pays / all)) ** (buyer.only ? 1 : stops);
     const list = new Float64Array(sends.length);
     sends.forEach((seller, j) => { seller.asked += list[j] = wants * likes[j] / all / seller.lasts; });
     orders.push([buyer, list]);
   }
-  for (const [{ i, at: to }, list] of orders) {
+  for (const [{ i, at: to, only }, list] of orders) {
     sends.forEach((seller, j) => {
       const loads = list[j] *= Math.min(1, seller.has / seller.asked || 0);
-      put(seller.i, i, loads, loads * (seller.ask + KM_COSTS * km[to * many + seller.at]) * (1 + adds[seller.at * many + to]), seller.name);
+      put(seller.i, i, loads, loads * (seller.ask + KM_COSTS * km[to * many + seller.at]) * (1 + adds[seller.at * many + to]), seller.name, !!only);
     });
   }
   // Many buyers make a good dearer, and a poor maker asks for less.
@@ -225,9 +235,9 @@ function carts({ many, km, at }, lands, adds, kinds, { makes, rich }, { passes, 
     const goal = usual * Math.sqrt(MORE_THAN_ENOUGH * asked / has) * Math.sqrt(Math.sqrt(Math.max(0.01, richer(land))));
     land.asks = { ...land.asks, [name]: round(ask + FOLLOWS * (goal - ask)) };
   }
-  return (paid) => {
+  return (paid, paidLuxury) => {
     for (const [buyer, seller, loads] of gifts) { buyer.wares[seller.name].buys += loads; seller.land.wares[seller.name].sells += loads; }
-    for (const [{ land, i }, list] of orders) sends.forEach((seller, j) => { const loads = list[j] * paid[i]; land.wares[seller.name].buys += loads; seller.land.wares[seller.name].sells += loads; });
+    for (const [{ land, i, only }, list] of orders) sends.forEach((seller, j) => { const loads = list[j] * (only ? paidLuxury : paid)[i]; land.wares[seller.name].buys += loads; seller.land.wares[seller.name].sells += loads; });
   };
 }
 
@@ -290,7 +300,7 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
   const listOf = ([{ tier }]) => (tier === 1 ? 1 : 2);
   const sales = KINDS_OF_GOODS.map((kinds) => {
     const list = listOf(kinds) === 1 ? basic : other;
-    return [carts(map, lands, markets.adds, kinds, market, { passes, closed, wars: new Set(wars) }, (from, to, loads, grams) => { list[to * many + from] += grams; }), listOf(kinds)];
+    return [carts(map, lands, markets.adds, kinds, market, { passes, closed, wars: new Set(wars) }, (from, to, loads, grams, luxury) => { (luxury ? other : list)[to * many + from] += grams; }), listOf(kinds)];
   });
   const chests = lands.map(coinsOf), all = sum(chests, (coins) => coins) - coinsOf(crevices), others = OTHER_STONES / 2;
   const column = index.get(crevices);
@@ -315,7 +325,7 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
       return owes[k][i] ? Math.min(1, Math.max(0, can) / owes[k][i]) : 1;
     }));
   }
-  for (const [count, list] of sales) count(paid[list]);
+  for (const [count, list] of sales) count(paid[list], paid[2]);
   for (const land of lands) if (land !== crevices) misses(land);
   lands.forEach((land, i) => { land.owed = Math.round(owes[0][i] * (1 - paid[0][i])); });
   market.unpaid = sum(lands, ({ owed }) => owed);

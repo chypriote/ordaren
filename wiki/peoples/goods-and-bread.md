@@ -30,7 +30,7 @@ A prisoner or a slave is not a good. Who sells one only gets the price.
 | --- | --- | --- |
 | 1. Survival | Bread, a second food, fire wood, salt | Everybody |
 | 2. Comfort | Linen and oil, the metals, charcoal, wood for building | More with more coins and more people |
-| 3. Luxury | The grains of other lands, spices, meat | Rich and large places |
+| 3. Luxury | The grains of other lands, spices, meat, second foods that the place does not grow | Rich and large places |
 
 A place buys bread first, then the survival goods. It feels no lack of a thing that it does not want. Fire wood costs nothing: people gather it in the woods near them, or burn dry grass and the stems of [Olessa](../nature/plants/olessa.md).
 

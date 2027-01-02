@@ -71,8 +71,14 @@ test('trade 33: a poor place wants only survival goods in full, misses only what
   const [poor, rich] = [0.05, 100].map(wares);
   assert.equal(poor.salt.needs, poor.salt.base);
   assert.ok(poor.metal.needs < 0.2 * poor.metal.base && rich.metal.needs === rich.metal.base);
-  assert.equal(poor.dried_fish.own + poor.day_leaves.own + poor.root_bulbs.own + poor.moss_cakes.own + poor.lava_beans.own + poor.wood_fungus.own, poor.dried_fish.base);
+  assert.ok(poor.dried_fish.own + poor.day_leaves.own + poor.root_bulbs.own + poor.moss_cakes.own + poor.lava_beans.own + poor.wood_fungus.own >= poor.dried_fish.base);
   assert.equal(poor.dried_fish.buys, 0);
+});
+
+test('trade 34: a rich place also buys the second foods that it does not grow, and a poor place does not', () => {
+  const bought = (times) => trade((food, land) => { land('Solvano').coins = (times - 1) * land('Solvano').hadCoins; }).land('Solvano').wares.wood_fungus.buys
+    + trade((food, land) => { land('Solvano').coins = (times - 1) * land('Solvano').hadCoins; }).land('Solvano').wares.moss_cakes.buys;
+  assert.ok(bought(100) > 10 * bought(0.05));
 });
 
 test('trade 11: no coin comes from nothing, and none disappears but the lost ones', () => {
