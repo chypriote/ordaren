@@ -26,14 +26,37 @@ def voussoir_ring(P, w, h, n=7, t=.8):
     r = w/2; sp = h-r
     voussoirs(lambda x, y, e=0: P(x, sp+y, e), arch_points(r, 0, r, 8), 'cut', n, t, .2)
 
-def stone_roof(n=8, cols=14):
-    'a vault of large stone slabs over the whole hall'
-    arc = [(-(W/2+.5)*math.cos(i/n*PI), H+RISE*math.sin(i/n*PI)) for i in range(n+1)]
-    xs = [-L/2-.4+(L+.8)*k/cols for k in range(cols+1)]
-    G = [[V((x+(rnd.uniform(-.6, .6) if 0 < k < cols else 0), y*(1+(rnd.uniform(-.012, .012) if 0 < i < n else 0)), z+(rnd.uniform(-.15, .15) if 0 < i < n else 0))) for k, x in enumerate(xs)] for i, (y, z) in enumerate(arc)]
+def stone_roof(n=8):
+    'a vault of stone slabs in courses. Each course lies over the one below it. Moss grows low down, and people mended holes with what they had'
+    arc = [V((0, -(W/2+.5)*math.cos(i/n*PI), H+RISE*math.sin(i/n*PI))) for i in range(n+1)]
+    X0, X1 = -L/2-.4, L/2+.4
     for i in range(n):
-        for k in range(cols): face('slate', (G[i][k], G[i][k+1], G[i+1][k+1], G[i+1][k]), tone(.8, 1, .015), along=(1, 0, 0), u0=k*1.7)
-    beam((-L/2-.4, 0, H+RISE+.15), (L/2+.4, 0, H+RISE+.15), 1.1, .45, 'cut', t=(.9, .9, .9))
+        low, high = (arc[i], arc[i+1]) if i < n/2 else (arc[i+1], arc[i])     # the lower edge of the course
+        out = (low+high)/2-V((0, 0, H-4)); out.x = 0; out.normalize()
+        x = X0
+        while x < X1-.01:
+            w = rnd.uniform(1.8, 6.5); w = X1-x if X1-x-w < 1.8 else w
+            mat, t = 'slate', rnd.choice(((.95, .95, .94), (.88, .89, .9), (.82, .83, .83), (.92, .89, .83), (.86, .84, .8)))
+            k = rnd.random()
+            if k < .13: mat, t = 'king', (.8, .78, .75)                        # a newer slab of pale stone
+            elif k < .34 and min(i, n-1-i) < 2: t = (.76, .84, .62)            # moss, on the lower courses
+            elif k < .39: t = (.7, .68, .65)                                     # a dark, wet slab
+            lift = out*rnd.uniform(.16, .34)
+            a, b = V((x+.03, low.y, low.z))+lift, V((x+w-.03, low.y, low.z))+lift
+            c, d = V((x+w-.03, high.y, high.z))+out*.04, V((x+.03, high.y, high.z))+out*.04
+            for p in (a, b): p.z += rnd.uniform(-.3, .3); p.y += rnd.uniform(-.12, .12)
+            turn = i >= n/2
+            face(mat, (b, a, d, c) if turn else (a, b, c, d), t, along=(1, 0, 0), u0=rnd.uniform(0, 15), v0=rnd.uniform(0, 2))
+            e, f = a-lift, b-lift
+            face(mat, (a, b, f, e) if turn else (b, a, e, f), tuple(.6*q for q in t), along=(1, 0, 0))
+            x += w
+    for x, i, w, h in ((-27, 1, 4.5, 2), (31, 5, 3.5, 1)):       # mended with thatch
+        pts = [arc[i+j]+(arc[i+j]-V((0, 0, H-4))).normalized()*.5 for j in range(h+1)]
+        for j in range(h):
+            a, b = V((x+rnd.uniform(-.5, .5), pts[j].y, pts[j].z)), V((x+w+rnd.uniform(-.5, .5), pts[j].y, pts[j].z))
+            c, d = V((x+w-rnd.uniform(0, 1), pts[j+1].y, pts[j+1].z)), V((x+rnd.uniform(0, 1), pts[j+1].y, pts[j+1].z))
+            face('thatch', (a, b, c, d), mix(STRAW), along=(1, 0, 0), u0=rnd.uniform(0, 15))
+    beam((X0, 0, H+RISE+.25), (X1, 0, H+RISE+.25), 1.1, .45, 'cut', t=(.9, .9, .9))
 
 def army_shell():
     for s in (-1, 1):                               # the two long walls with their buttresses and high windows
