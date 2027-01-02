@@ -144,6 +144,10 @@ function paysTax(food, guild, luck, tell) {
   if (land) movesTo(food, guild, land, 'tax', tell);
 }
 
+// A grown child of a person who can marry, a new one when there is none.
+const child = (food, luck, parent, woman) => childrenOf(food.folk, parent.id).find((kid) => isAdult(food.folk, kid) && !kid.spouse && kid.woman === woman)
+  ?? newPerson(food.folk, luck.at(parent.id), { home: parent.home, group: parent.group, family: parent.family, parents: [parent], years: Math.round(luck.near(18, 26)), woman });
+
 // Two guilds compete when they sell the same good and are near. The head chooses by character.
 const COMPETE = 0.06, NEAR = 1200, SAYS_NO = 0.5, COMES_OUT = 0.4, RICH = 0.075;
 const km = (one, two) => (one === two ? 0 : way(one, two)?.km ?? Infinity);
@@ -175,9 +179,7 @@ function competes(food, one, two, luck, tell) {
   }
   // Rule: trade 31.
   if (how === 'a marriage') {
-    const child = (parent, woman) => childrenOf(folk, parent.id).find((kid) => isAdult(folk, kid) && !kid.spouse && kid.woman === woman)
-      ?? newPerson(folk, luck.at(parent.id), { home: parent.home, group: parent.group, family: parent.family, parents: [parent], years: Math.round(luck.near(18, 26)), woman });
-    const [bride, groom] = [child(rival, true), child(head, false)];
+    const [bride, groom] = [child(food, luck, rival, true), child(food, luck, head, false)];
     marry(folk, groom, bride);
     one.part = round(one.part + two.part * coinsOf(landIn(food.lands, two.city)) / Math.max(1, coinsOf(landIn(food.lands, one.city))));
     moves(landIn(food.lands, two.city), landIn(food.lands, one.city), guildCoins(food, two), 'a guild moves');
@@ -250,9 +252,9 @@ function builds(food, guild, tell) {
 }
 function marriesNoble(food, guild, luck, tell) {
   const { folk } = food, noble = folk.seats.find(({ land, noble }) => noble && land === guild.city);
-  const free = (id) => childrenOf(folk, id).filter((one) => isAdult(folk, one) && !one.spouse);
-  const kid = free(guild.head)[0], match = kid && noble && free(noble.holder).find((one) => one.woman !== kid.woman);
-  if (!match) return false;
+  if (!noble || noble.holder === guild.head) return false;
+  const woman = luck.at('woman').happens(0.5);
+  const kid = child(food, luck, headOf(food, guild), woman), match = child(food, luck, folk.all[noble.holder], !woman);
   marry(folk, match, kid);
   tell({ what: 'a guild marries a noble', land: guild.city, who: kid.id, with: match.id });
   return true;
@@ -265,9 +267,9 @@ function spends(food, guild, luck, tell) {
   ways.some((_, i) => ways[(first + i) % ways.length]());
 }
 
-// Only a rich guild can hire a company.
+// Only a guild that is rich enough to pay a company can hire it.
 function hires(food, guild) {
-  const found = guild.part >= RICH && forHire(food, guild.city, guildCoins(food, guild));
+  const found = forHire(food, guild.city, guildCoins(food, guild));
   if (!found) return null;
   guildGets(food, guild, -found.pays, 'companies');
   paidFor(found.company, found.pays);
@@ -280,7 +282,7 @@ export function answers(food, debt, tell) {
   const guild = guildOf(food, debt.to), town = landIn(food.lands, debt.by);
   if (!guild || !town) return;
   const head = headOf(food, guild), about = { land: guild.city, other: town.name, who: head.id, goods: guild.good };
-  const company = head.ambition > Math.max(HARD, head.loyalty) && hires(food, guild);
+  const company = head.ambition > head.loyalty && hires(food, guild);
   if (company) {
     const grams = Math.min(debt.grams, coinsOf(town));
     gets(town, -grams, 'debts');
@@ -301,8 +303,6 @@ export function answers(food, debt, tell) {
 
 // A guild with many hired hands asks an order for a lower toll. The order quarrels with its town.
 const MANY_HANDS = 5000, REFUSES = 0.03;
-// A head with more ambition than this hires fighters for a debt.
-const HARD = 7;
 // Rule: trade 30.
 function refusesToll(food, guild, luck, tell) {
   const head = headOf(food, guild), land = landIn(food.lands, guild.city);
@@ -317,7 +317,7 @@ function refusesToll(food, guild, luck, tell) {
 }
 
 // An ambitious head takes over the town with the debts of the ruler or with a company, when the people are very unhappy. The guild stays.
-const TAKES = 0.15, UNHAPPY = 3.5;
+const TAKES = 0.04, UNHAPPY = 3.5;
 // Rule: trade 28.
 function takesOver(food, guild, luck, tell) {
   const land = landIn(food.lands, guild.city), head = headOf(food, guild), seat = seatOfTown(food.folk, guild.city);
