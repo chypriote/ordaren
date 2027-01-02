@@ -287,6 +287,8 @@ const CAUSES = {
   'they choose': follows,
   'a head fights': follows,
   'the government changes': follows,
+  'a lord names a mayor': follows,
+  'a mayor is driven out': follows,
   'the best fighter leads': follows,
   'the leader names': follows,
 };

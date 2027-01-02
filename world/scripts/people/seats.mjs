@@ -78,7 +78,7 @@ const PEOPLE_FOR_A_HOUSE = 400, FEWEST_HOUSES = 2;
 const peopleOf = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 export const housesOf = (town) => (peopleOf[town] ? Math.max(FEWEST_HOUSES, Math.round(Math.sqrt(peopleOf[town] / PEOPLE_FOR_A_HOUSE))) : undefined);
 // How often the leader of a rising leaves the seat to the family or to the heads: half of the time with this stat, and how fast it grows.
-const AMBITIOUS = 8, STEEP_AMBITION = 8, CLEVER = 8, STEEP_CLEVER = 8;
+export const AMBITIOUS = 8, STEEP_AMBITION = 8, CLEVER = 8, STEEP_CLEVER = 8;
 export const VOTES = Object.fromEntries(CITIES.Neresol.map((city) => [city, { Mezzau: 2, Girest: 3, Ruvalda: 3, Bevvig: 4 }[city] ?? 1]));
 
 tune('seats', {

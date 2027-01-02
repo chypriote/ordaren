@@ -80,6 +80,7 @@ function writeFolk(people, listed, folk, args) {
     put(count(votes?.[seat.land] ?? seat.votes)); put(count(outOfReach?.[seat.land]));
     put(count(tuned.seats?.houses(seat.land)));
     put((seat.rules ? 1 : 0) | (seat.noble ? 2 : 0) | (seat.office ? 4 : 0) | (seat.grove ? 8 : 0));
+    put(word(seat.before?.who));
   }
   room();
   for (const { who, seat, since } of claims) { room(); put(word(who)); put(word(seat)); put(count(since)); }

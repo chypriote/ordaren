@@ -60,6 +60,7 @@ import { less, more } from '../shared/scales.mjs';
 import { numbered } from '../shared/causes.mjs';
 import { firstTroubles, troublesYear } from '../troubles/troubles.mjs';
 import { heroesYear } from '../heroes/heroes.mjs';
+import { government } from '../people/government.mjs';
 import { presetYear } from '../century/presets.mjs';
 
 const FIRST_YEAR = 1041;
@@ -508,6 +509,7 @@ export function harvest(before, seed, wars = before.wars) {
   scarsYear(food, events, own('scars'), tellFolk);
   storyYear(food, [...events], own('story'), tellFolk);
   for (const event of events) for (const town of touched(event)) wakes(food, town, seed);
+  government(food, events, own('government'), tell);
   findRulers();
   presetYear(food);
   // Traders believe a new price only when it stays.
