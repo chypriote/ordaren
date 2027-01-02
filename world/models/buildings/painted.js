@@ -42,21 +42,6 @@ export async function loadHouses(...lands) {
 }
 export const house = (land, plan, model) => houses[land]?.[plan][model];
 
-// a strip of the paint of the painted buildings, for a roof that code draws. One image is 20 m wide. ts: meters of one texture place of kit.js
-export function roofPaint(name, high, ts, color = '#ffffff') {
-  const map = new T.TextureLoader().load(new URL('../lib/paint/' + name + '.jpg', import.meta.url).href);
-  map.wrapS = map.wrapT = T.RepeatWrapping; map.colorSpace = T.SRGBColorSpace; map.repeat.set(ts / 20, ts / high);
-  return new T.MeshLambertMaterial({ map, color, side: T.DoubleSide });
-}
-
-// make the paint of a loaded special building darker where(x) is true
-export function shade(name, [r, g, b], where = () => true) {
-  for (const [geo] of specials[name]) {
-    const p = geo.attributes.position, c = geo.attributes.color;
-    for (let i = 0; i < p.count; i++) if (where(p.getX(i))) c.setXYZ(i, c.getX(i) * r, c.getY(i) * g, c.getZ(i) * b);
-  }
-}
-
 // a special building keeps its own origin: the middle of its ground
 export async function loadSpecial(...names) {
   await Promise.all(names.map(async n => { specials[n] = parts((await load('special/' + n)).scene) }));
