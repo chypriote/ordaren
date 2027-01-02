@@ -94,7 +94,7 @@ Each picture goes on the page of its subject. Show the land or water that gives 
 - **[Erbaut](../../places/varagne/west-valleys-north/erbaut.md):** Show a town at 103.2° W, 15.8° N. There is some land to farm. Put it on the page of Erbaut.
 - **[Grafolt](../../places/neresol/middle-valleys/grafolt.md):** Show a farm city at 116.8° E, 2.1° N. No other place gives as much food. Put it on the page of Grafolt.
 - **[Selriv](../../places/medrenne/selriv.md):** Show a town at 178.7° E, 15.7° N. A forest grows on steep, poor ground. Put it on the page of Selriv.
-- **[Asola](../../places/varagne/great-lake-south/asola.md):** Show a town at 174.1° W, 20° S. The river gives some land in the steppe. Put it on the page of Asola.
+- **[Asola](../../places/varagne/great-lake-south/asola.md):** Show a town at 173° W, 20.2° S. The river gives some land in the steppe. Put it on the page of Asola.
 - **[Gamner](../../places/neresol/volcano-side/gamner.md):** Show a farm city at 87.5° E, 4.6° S. There is much land beside the river. Put it on the page of Gamner.
 - **[Tettozo](../../places/tranelle/lorn-valley-and-east/tettozo.md):** Show a farm city at 41.7° E, 7.04° N. No other place is near. Put it on the page of Tettozo.
 - **[Valbien](../../places/neresol/southern-valleys/valbien.md):** Show a farm city at 119.8° E, 10.9° S. The farm valleys of the south-east give much food. Put it on the page of Valbien.

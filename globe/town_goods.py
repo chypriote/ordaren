@@ -24,17 +24,6 @@ def near(x, half, sharp=2):
     return 1 / (1 + (np.asarray(x) / half) ** sharp)
 
 
-def painted_woods():
-    """where the pictures of the globe show woods, one value for each cell of 4096 x 2048"""
-    picture = np.zeros((2048, 4096, 3), int)
-    for x in range(8):
-        for y in range(4):
-            tile = Image.open(t.ROOT / f'globe/page/t/3_{x}_{y}.webp').convert('RGB').resize((512, 512))
-            picture[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = np.asarray(tile)
-    r, green, b = picture.transpose(2, 0, 1)
-    return (green < 112) & (r < 95) & (green > r + 12) & (green > b + 8)       # the dark green of the trees
-
-
 def goods(g):
     """the rows of goods-of-places.csv"""
     y, x = np.mgrid[0:g.H, 0:g.W]
@@ -75,7 +64,7 @@ def goods(g):
     make['moss_cakes'] = near(to('the Mere', 'Mirova'), 40, 4)
     make['root_bulbs'] = near(to('good soil'), 40, 4)
     make['lava_beans'] = near(to('lava', 'volcanoes', 'lava tableland'), 60, 4)    # on old lava
-    painted = painted_woods().ravel()[np.ravel_multi_index(((y.ravel() * 2048) // g.H, (x.ravel() * 4096) // g.W), (2048, 4096))]
+    painted = c.painted_woods().ravel()[np.ravel_multi_index(((y.ravel() * 2048) // g.H, (x.ravel() * 4096) // g.W), (2048, 4096))]
     make['wood_fungus'] = np.minimum(1, 10 * np.array([painted[k].mean() for k in cKDTree(at).query_ball_point(here, 100)]))
     make['charcoal'] = near(to('burnt woodland'), 60, 4)                          # from the dead roots of the long war
     groves = [n for n, f in folder.items() if f == 'groves']

@@ -258,6 +258,18 @@ GRADIENT_RADIUS = 30    # km radius for elevation gradient measurement
 FIELD_RADIUS = 50       # km radius for field potential capacity
 SALT_WATER = [LAND[n] for n in ('the Mere', 'Mirova')]
 DEFENSE_ELEV = 200      # m above surroundings to count as defensible high ground
+WOOD_RADIUS = 100       # km in which people gather their fire wood
+
+
+def painted_woods():
+    """where the pictures of the globe show woods, one value for each cell of 4096 x 2048"""
+    picture = np.zeros((2048, 4096, 3), int)
+    for x in range(8):
+        for y in range(4):
+            tile = Image.open(HERE / f'page/t/3_{x}_{y}.webp').convert('RGB').resize((512, 512))
+            picture[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = np.asarray(tile)
+    r, green, b = picture.transpose(2, 0, 1)
+    return (green < 112) & (r < 95) & (green > r + 12) & (green > b + 8)       # the dark green of the trees
 
 
 def xyz(q):
@@ -822,6 +834,10 @@ class Land:
         y, x = np.mgrid[0:g.H, 0:g.W]
         self.cells = cKDTree(xyz(np.stack([(x.ravel() + .5) * 360 / g.W - 180, 90 - (y.ravel() + .5) * 180 / g.H], 1)))
         self.soil = soil[g.land.ravel()]
+        # the share of woods in blocks of about 20 km, or a search of 100 km takes too long for each cell of the globe
+        self.woods = painted_woods().reshape(512, 4, 1024, 4).mean((1, 3)).ravel()
+        wy, wx = np.mgrid[0:512, 0:1024]
+        self.wood_cells = cKDTree(xyz(np.stack([(wx.ravel() + .5) * 360 / 1024 - 180, 90 - (wy.ravel() + .5) * 180 / 512], 1)))
         rows = [r for r in json.loads((HERE / 'build/rivers.json').read_text()) if len(r[0]) > 1]
         lines = [np.stack([(q[:, 0] + .5) * 360 / 4096 - 180, 90 - (q[:, 1] + .5) * 180 / 2048], 1)
                  for q in (np.array(r[0], float) for r in rows)]
@@ -974,9 +990,12 @@ class Land:
                                     0)
         # fields count up to 500 km of bank, fish up to 30 km of shore, trade up to 3 towns. Water counts in full at 7 km,
         # and not at all at 20. Dry ground is penalized. New parameters add nuance.
+        f['woods'] = _neighbor_mean(self.woods, *packed_neighbors(within(self.wood_cells, WOOD_RADIUS)), np.inf)
         f['score'] = (3 * np.minimum(1, f['soil']) + np.minimum(4, f['fields'] / 125) + np.minimum(2, f['fish'] / 15) +
                       np.clip((20 - f['water']) / 13, 0, 1) + .5 * f['meet'] + f['mouth'] + 2 * f['shore'] + .5 * f['wide'] +
                       f['defense'] + METAL * f['metal'] + np.minimum(3, f['trade']) / 6 - .5 * f['dry'] +
+                      # BONUS: woods for fire near the town: in full from 5% of the land within WOOD_RADIUS
+                      .5 * np.clip(f['woods'] / .05, 0, 1) +
                       # BONUS: terrain accessibility: easier terrain = higher score (0 to 1)
                       1.0 * np.clip((3 - f['access']) / 2, 0, 1) +
                       # BONUS: elevation gradient: flatter is better (0 to 1)
@@ -1042,7 +1061,7 @@ def describe(has):
     extra += ['dry'] * (0 < has['dry'] <= .3) + ['very dry'] * (.3 < has['dry'] <= .7) + ['extremely dry'] * (has['dry'] > .7)
     extra += ['easy going'] * (has['access'] < 1.5) + ['flat'] * (has['gradient'] < 50)
     extra += ['high ground'] * (has['terrain_def'] > DEFENSE_ELEV) + ['rich fields'] * (has['field_cap'] > 500)
-    extra += ['fresh water'] * (has['fresh_dist'] < 10)
+    extra += ['fresh water'] * (has['fresh_dist'] < 10) + ['woods'] * (has['woods'] >= .05)
     # penalties
     extra += ['steep'] * (has['gradient'] > 100) + ['hard going'] * (has['access'] > 2)
     extra += ['far from fresh water'] * (has['fresh_dist'] > 50) + ['poor soil'] * (has['soil'] < 0.3)
