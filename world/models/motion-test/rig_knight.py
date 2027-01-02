@@ -52,11 +52,6 @@ for o in meshes:
     m = o.matrix_world.copy(); o.parent = None; o.data = o.data.copy(); o.data.transform(m); o.matrix_world = Matrix()
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001); bm.to_mesh(o.data); bm.free()
     o.data.polygons.foreach_set('use_smooth', [False] * len(o.data.polygons))
-if PERSON:  # the four fingers are one part: each becomes its own, as the knight has them
-    for o in [o for o in meshes if o.name == 'Finger.R']:
-        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
-        bpy.ops.mesh.separate(type='LOOSE')
-    meshes = [o for o in bpy.data.objects if o.type == 'MESH']
 
 # ---------- the sword hand: the painted fingers hang open, so they go round the grip here
 def close_fist():
@@ -66,28 +61,38 @@ def close_fist():
     flat = lambda v: v - axis * v.dot(axis)
     out = flat(middle([v.co for v in named['Hand.R'].data.vertices]) - grip).normalized(); side = axis.cross(out)
     angle = lambda v: math.atan2(flat(v - grip).dot(side), flat(v - grip).dot(out))
-    for name, o in named.items():
-        if not name.startswith(('Finger', 'Thumb')): continue
-        points = sorted((v.co.copy() for v in o.data.vertices), key=lambda p: -p.z)
-        root, tip = middle(points[:4]), middle(points[-4:])
-        a0 = angle(root); way = 1 if math.sin(angle(tip) - a0) > 0 else -1
-        if name.startswith('Thumb'): a0, way, sweep = angle(root), -1 if way > 0 else 1, 150
-        else: sweep = 270
-        at = (root - grip).dot(axis); wide, thick = .0135, .011
-        layer = o.data.uv_layers.active  # the paint of the finger: each new face takes the paint of an old one
-        name_of_paint = layer.name if layer else None; paint = [[layer.data[i].uv.copy() for i in p.loop_indices] for p in o.data.polygons] if layer else []
-        bm = bmesh.new(); rings = []
-        for i in range(5):
-            a = a0 + way * math.radians(sweep * i / 4); r = out * math.cos(a) + side * math.sin(a)
-            rings.append([bm.verts.new(grip + axis * (at + w * wide * (1 - .04 * i)) + r * (.035 + t * thick)) for w, t in ((-1, 1), (1, 1), (1, -1), (-1, -1))])
+    curl.frame = grip, axis, out, side
+    fingers = [o for name, o in sorted(named.items()) if name.startswith('Finger')]
+    thumb = named['Thumb.R']
+    # the four fingers are one solid fist: side by side, each round the grip, with no gap between them
+    ends = [v.co for o in fingers for v in o.data.vertices]
+    along_grip = [(v - grip).dot(axis) for v in ends]; lo, hi = min(along_grip), max(along_grip); slot = (hi - lo) / 4
+    start = angle(middle([v for v in ends if v.z > max(q.z for q in ends) - .012]))
+    turns = angle(middle([v for v in ends if v.z < min(q.z for q in ends) + .012])) - start
+    way = 1 if math.sin(turns) > 0 else -1
+    curl(fingers[0], [(lo + slot * (i + .5), start, way * 260, slot * .5, .029 - .001 * abs(i - 1.5), .013) for i in range(4)])
+    for o in fingers[1:]: meshes.remove(o); bpy.data.objects.remove(o)
+    root = max((v.co for v in thumb.data.vertices), key=lambda v: v.z)
+    curl(thumb, [((root - grip).dot(axis), angle(root), -way * 150, .016, .036, .013)])  # the thumb closes over the fingers
+def curl(o, digits):  # one finger for each (place on the grip, start angle, sweep, half width, distance from the grip, half thickness)
+    grip, axis, out, side = curl.frame
+    layer = o.data.uv_layers.active  # the paint of the finger: each new face takes the paint of an old one
+    name_of_paint = layer.name if layer else None; paint = [[layer.data[i].uv.copy() for i in p.loop_indices] for p in o.data.polygons] if layer else []
+    bm = bmesh.new()
+    for at, start, sweep, wide, far, thick in digits:
+        rings = []
+        for i in range(7):
+            a = start + math.radians(sweep * i / 6); r = out * math.cos(a) + side * math.sin(a); thin = 1 - .25 * (i / 6) ** 3
+            rings.append([bm.verts.new(grip + axis * (at + w * wide * thin) + r * (far + t * thick * thin)) for w, t in ((-1, .6), (-.6, 1), (.6, 1), (1, .6), (1, -1), (-1, -1))])
         for A, B in zip(rings, rings[1:]):
-            for i in range(4): bm.faces.new((A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i]))
-        bm.faces.new(rings[0]); bm.faces.new(rings[-1][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        if paint:
-            uvs = bm.loops.layers.uv.new(name_of_paint)
-            for n, face in enumerate(bm.faces):
-                for k, loop in enumerate(face.loops): uv = paint[n % len(paint)]; loop[uvs].uv = uv[k % len(uv)]
-        bm.to_mesh(o.data); bm.free()
+            for i in range(6): bm.faces.new((A[i], A[(i + 1) % 6], B[(i + 1) % 6], B[i]))
+        bm.faces.new(rings[0]); bm.faces.new(rings[-1][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if paint:
+        uvs = bm.loops.layers.uv.new(name_of_paint)
+        for n, face in enumerate(bm.faces):
+            for k, loop in enumerate(face.loops): uv = paint[n % len(paint)]; loop[uvs].uv = uv[k % len(uv)]
+    bm.to_mesh(o.data); bm.free()
 close_fist()
 
 # ---------- the skeleton
