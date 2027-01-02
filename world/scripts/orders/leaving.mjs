@@ -27,7 +27,7 @@ export const honorable = (food, order) => {
 // A sword bearer leaves much more seldom than a knight without a sword. About one of three of the others has a dead sword.
 const BEARER_GOES = 0.15, HAS_A_DEAD_SWORD = 0.3;
 // The knight who leads the ones who go. Who leaves over a secret is more often loyal.
-function first(food, order, many, why, luck) {
+function first(food, order, many, why, luck, stats = {}) {
   const secret = isSecret(why);
   const bearers = why === 'passed over' || why === 'the order is dead' ? [] : bearersOf(food, order.name).filter(({ id }) => !food.folk.seats.some(({ holder }) => holder === id));
   if (bearers.length > 1 && luck.happens(BEARER_GOES * Math.min(1, many / Math.max(1, order.knights) * 5))) {
@@ -35,7 +35,7 @@ function first(food, order, many, why, luck) {
   }
   const stat = (low, high) => Math.round(luck.near(low, high));
   const passed = why === 'passed over';
-  const one = newPerson(food.folk, luck, { home: seatOfOrder(food, order.name) ?? order.posts[0], group: order.name, is: 'knight', years: stat(22, 45), ambition: passed ? stat(7, 10) : stat(2, 9), courage: stat(4, 10), loyalty: secret ? stat(5, 10) : stat(1, 10), cleverness: stat(2, 9), strength: stat(5, 10) });
+  const one = newPerson(food.folk, luck, { home: seatOfOrder(food, order.name) ?? order.posts[0], group: order.name, is: 'knight', years: stat(22, 45), ambition: passed ? stat(7, 10) : stat(2, 9), courage: stat(4, 10), loyalty: secret ? stat(5, 10) : stat(1, 10), cleverness: stat(2, 9), strength: stat(5, 10), ...stats });
   if (!passed && luck.happens(HAS_A_DEAD_SWORD)) one.deadSword = true;
   return one;
 }
@@ -90,8 +90,8 @@ function goes(food, order, one, many, luck, tell) {
 
 // Some knights leave an order. One of them has a name, and leads them.
 // Rule: orders 31.
-export function depart(food, order, many, why, luck, tell, about = {}) {
-  const one = first(food, order, many, why, luck);
+export function depart(food, order, many, why, luck, tell, about = {}, stats = {}) {
+  const one = first(food, order, many, why, luck, stats);
   const takes = one.sword ? 'living' : one.deadSword ? 'dead' : '';
   // A company that starts here is told after the knights.
   const started = [];
@@ -101,9 +101,9 @@ export function depart(food, order, many, why, luck, tell, about = {}) {
   for (const event of started) tell(event);
 }
 
-const NO_PAY = 12, PASSED = 0.02, PASSED_OVER_A_DEAD_SWORD = 0.03;
+const NO_PAY = 12, PASSED = 0.013, PASSED_OVER_A_DEAD_SWORD = 0.02;
 // Poor knights leave a few each year, and go in a group when there are enough of them. An ambitious knight leaves when another one
-// gets the sword of a dead bearer.
+// gets the sword of a dead bearer, more often one with little loyalty.
 // Rules: orders 31, orders 32.
 function leaves(food, luck, tell) {
   for (const order of Object.values(food.orders.all)) {
@@ -118,7 +118,8 @@ function leaves(food, luck, tell) {
     const passed = own.at('passed');
     for (let i = 0; i < news + 1; i++) {
       const chance = i < news ? PASSED : PASSED_OVER_A_DEAD_SWORD * order.knights / 100;
-      if (passed.at(i).happens(chance)) depart(food, order, 1, 'passed over', passed.at(i, 'goes'), tell);
+      const roll = passed.at(i), loyalty = Math.round(roll.near(1, 10));
+      if (roll.happens(chance * less(loyalty, 5))) depart(food, order, 1, 'passed over', passed.at(i, 'goes'), tell, {}, { loyalty });
     }
   }
 }

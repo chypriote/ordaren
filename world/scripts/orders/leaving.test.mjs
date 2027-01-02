@@ -36,7 +36,8 @@ test('orders 32: an ambitious knight leaves who is passed over for a sword', () 
     for (const order of Object.values(food.orders.all)) order.had = [];
     leavings(food, luck.at(year), (event) => events.push(event));
   }
-  assert.ok(events.some(({ why }) => why === 'passed over'));
+  const passed = events.filter(({ why }) => why === 'passed over').map(({ who }) => food.folk.all[who].loyalty);
+  assert.ok(passed.length && passed.filter((loyalty) => loyalty <= 5).length > 0.6 * passed.length);
 });
 
 test('orders 33: a loyal knight goes to an order, a company or a town, and a knight with little loyalty to a company', () => {
