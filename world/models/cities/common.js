@@ -2,6 +2,7 @@
 import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring, disc, person, rnd } from '../buildings/kit.js';
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
+import { cityModel } from '../buildings/painted.js';
 import { clamp, smooth, mix, noise, r, curve, inside, lineD, segD, painted } from './engine.js';
 const I = Math.PI;
 export const offset = (p, d) => p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [q[0] - (b[1] - a[1]) / L * d, q[1] + (b[0] - a[0]) / L * d] });
@@ -22,7 +23,7 @@ export const wallEnd = (c, p, q, { m, foot, h = 6, t = 2.2, tower = 1, cap } = {
 // color of a slope: rock where it is steep
 export const paintSlope = (c, f, step = 2) => c.paint.push(({ g }) => { const S = c.size; g.globalAlpha = .92; for (let z = -S + 1; z < S; z += step) for (let x = -S + 1; x < S; x += step) { const s = Math.hypot(c.y(x + 1.5, z) - c.y(x - 1.5, z), c.y(x, z + 1.5) - c.y(x, z - 1.5)) / 3, q = f(x, z, s, c.y(x, z)); if (q) { g.fillStyle = q; g.beginPath(); g.ellipse(x + noise(x * 1.7, z * 2.3) * step * .5, z + noise(z * 1.9, x * 2.1) * step * .5, step * .86, step * .74, x * 7 + z * 3, 0, 7); g.fill() } } g.globalAlpha = 1 });
 // a guard house of an order: grey stone, small, with a room for the horn
-export const guardHouse = () => { const s = B.grey; box(9, 11, 8, s, 0, -2); box(9.6, .6, 8.6, B.cut, 0, 9); hip(9, 8, 3.4, B.slab, 0, 9.4, 0, .5); for (const u of [-2.4, 2.4]) for (const y of [2, 5.6]) { box(.8, 1.4, .2, B.dark, u, y, 4.05); box(.8, 1.4, .2, B.dark, u, y, -4.05) } box(1.7, 2.6, .2, B.dark, 0, -.1, 4.06); box(7, 5, 6, s, 7.4, -2); on(7.4, 0, 0, P, () => gable(6, 7, 2, B.slab, s, 0, 3, 0, .4)); person(-2, 6, '#5a5f66') };
+export const guardHouse = () => { cityModel('guard-house'); person(-2, 6, '#5a5f66') };
 // an inn of the farm valleys: three wings around a yard, open to the road (+z)
 export const inn = (wallM = H.earth, roofM = H.straw) => { const w = (L, x, z, ry, h) => on(x, 0, z, ry, () => { box(6, h, L, wallM); gable(6, L, 2.6, roofM, wallM, 0, h, 0, .6); for (let i = 0; i < L / 4 - 1; i++) for (const s of [-1, 1]) box(.16, 1.1, .9, B.dark, s * 3.03, h - 1.8, -L / 2 + 3 + i * 4) }); w(26, 0, -8, P, 6); w(16, -10, 3, 0, 3.4); w(16, 10, 3, 0, 5.6); B.gate(0, 0, -4.9, 0, 3, 3.6); B.well(3, 5); B.cart(-3, 7, .4); for (let i = 0; i < 6; i++) person(r(6, -6), r(12, 0), ['#7d5a4a', '#5f7f45', '#8a6a3a'][i % 3]) };
 const SMK = Object.assign(C('#dcd8cf').clone(), { transparent: true, opacity: .34, depthWrite: false }); SMK.userData.air = 1;

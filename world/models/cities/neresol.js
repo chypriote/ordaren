@@ -3,6 +3,7 @@ import { P, M, C, on, box, quad, gable, hip, cyl, ball, mound, rod, ring, disc, 
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import { span, strip, parapet, arcD } from '../buildings/west.js';
+import { cityModel } from '../buildings/painted.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
 import { head, folk, boat, stall, sack, plank, beam, dark, cols, cloths } from './varagne.js';
 import { lanes, fill, paintSlope, near, reeds, offset, smoke, wallEnd, across } from './common.js';
@@ -11,10 +12,10 @@ export const ner = { base: '#8f9a4c', soil: '#a68f6b', roadC: '#b99e74', foot: l
 const bridge = (x0, x1, n, W, top, y0, m = lava) => { const d = arcD(x0, x1, top, y0), p = Array.from({ length: n + 1 }, (_, i) => mix(x0 + 4, x1 - 4, i / n)); span(p, W, d, 2.2, 0, 1.3, m, -6); strip(x0 - 2, x1 + 2, -W / 2, W / 2, d, slab, .1, 3); for (const s of [-1, 1]) parapet(x0, x1, s * (W / 2 - .25), d, 1, .5, m); return d };
 // the evening market: stalls with lamps
 const evening = (c, x, z, ry = 0, n = 10, w = 13, d = 9, k = 0) => { c.block(x, z, w * 2 + 5, d * 2 + 4, ry); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => { for (let q = 0; q < n; q++) { const s = q % 2 ? 1 : -1, X = -w + 1 + (q >> 1) * (2 * w - 2) / Math.max(1, (n >> 1) - 1), Z = s * (d - 2) + r(1, -1); stall(X, Z, s > 0 ? I : 0, cloths[(q + k) % 5]); box(.7, .9, .7, glow, X + 2.4, 2.6, Z + 1); rod([X + 2.4, 0, Z + 1], [X + 2.4, 2.7, Z + 1], .1, dark) } folk(n * 3, w, d - 3); B.well(0, 0) })) };
-const tombs = (c, x, z, ry, n = 7) => c.at(x, z, ry, () => { box(n * 7 + 2, .3, 15, M('earth', '#8d8a5a'), 0, -.2); for (let k = 0; k < n; k++) { const h = 3 + rnd() * 1.6; on(-n * 3.5 + 3.5 + k * 7, 0, k % 2 ? 3 : -2.4, 0, () => { box(4.4, h, 6, lava); gable(4.4, 6, 1.6, cutS, lava, 0, h, 0, .4, .5); box(1.3, 2, .2, dark, 0, 0, 3.05); box(2.4, .5, .3, cutS, 0, 2.2, 3.05); if (k % 3 == 0) ball(.7, cutS, 0, h + 2.2, 3) }) } }, n * 7 + 2, 16, .8);
+const tombs = (c, x, z, ry, n = 7) => c.at(x, z, ry, () => { box(n * 7 + 2, .3, 15, M('earth', '#8d8a5a'), 0, -.2); for (let k = 0; k < n; k++) cityModel('tomb', -n * 3.5 + 3.5 + k * 7, 0, k % 2 ? 3 : -2.4, 0, [1, .8 + rnd() * .35, 1]) }, n * 7 + 2, 16, .8);
 const bakery = (c, x, z) => c.jobs.push(() => smoke(x, c.y(x, z) + 11, z, 5, .9));
-const banked = (c, x, z, ry = 0, w = 16, d = 9, s = .8) => c.at(x, z, ry, () => { for (const [X, W, h] of [[-w / 4, w / 2, 9], [w / 4, w / 2, 6]]) { box(W, h, d, plaster, X); box(W + .1, 1, d + .1, lava, X); on(X, 0, 0, P, () => gable(d, W, 2.6, tile, plaster, 0, h, 0, .5, .2)); for (let y = 2.2; y < h; y += 3) for (const q of [-.25, .25]) for (const u of [-1, 1]) box(1, 1.3, .2, dark, X + q * W, y, u * (d / 2 + .03)) } }, w, d, s);
-const forge = (c, x, z, ry) => c.at(x, z, ry, () => { box(9, 4.4, 8, lava); on(0, 0, 0, P, () => gable(8, 9, 2.4, tile, lava, 0, 4.4, 0, .6, .2)); box(4, 3, .3, dark, -1.4, 0, 4.02); ball(.8, H.fire ?? glow, -1.4, .9, 3.6); cyl(1, 1.5, 11, lava, 3.2, 0, -1.6, 10); box(1, 1, 1.8, C('#4d5054'), 2.6, 0, 6); person(1, 6, cols[1]); person(3.8, 7, cols[3]); smoke(3.2, 11.6, -1.6, 7, 1) }, 12, 12, .85);
+const banked = (c, x, z, ry = 0, w = 16, d = 9, s = .8) => c.at(x, z, ry, () => cityModel('tall-house-neresol', 0, 0, 0, 0, [w / 16, 1, d / 9]), w, d, s);
+const forge = (c, x, z, ry) => c.at(x, z, ry, () => { cityModel('smithy-neresol'); person(1, 6, cols[1]); person(3.8, 7, cols[3]); smoke(3.2, 11.6, -1.6, 7, 1) }, 12, 12, .85);
 const ditches = (c, list, w = 2.4) => { const D = list.map(q => c.street(q, 3, { bare: 1, inner: 1, c: 'none' }).p); c.paint.push(({ line }) => { for (const q of D) line(q, w + 2, '#9c8a62'); for (const q of D) line(q, w, '#4e8f9c') }) };
 const paved = (c, p, from = 0) => c.jobs.push(() => { for (let k = from; k < p.length - 1; k++) { const [a, b] = [p[k], p[k + 1]], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (Math.abs(x) > c.size - 2 || Math.abs(z) > c.size - 2) break; on(x, Math.max(c.y(...a), c.y(...b), c.y(x, z)) - .5, z, Math.atan2(b[0] - a[0], b[1] - a[1]), () => { box(6.6, .7, l + .1, cutS); for (const s of [-1, 1]) box(.7, 1, l + .1, lava, s * 3.4) }) } });
 const poly = (cx, cz, l) => l.map(([a, d]) => [cx + Math.sin(a * I / 180) * d, cz - Math.cos(a * I / 180) * d]);

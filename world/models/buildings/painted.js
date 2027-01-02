@@ -64,6 +64,8 @@ let list;
 export function stamp(parts, x = 0, y = 0, z = 0, ry = 0, s = 1) {
   list.push([parts, here().multiply(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), ry), new T.Vector3(...(s.length ? s : [s, s, s]))))]);
 }
+// a building of picture/city, inside build() or on()
+export const cityModel = (name, x = 0, y = 0, z = 0, ry = 0, s = 1) => stamp(specials['../city/' + name], x, y, z, ry, s);
 // one of the four models of one of the plans of a land, small enough for a plot of `room` meters
 export function stampHouse(land, plans, x = 0, z = 0, ry = 0, room = 11) {
   const h = house(land, plans[Math.floor(rnd() * plans.length)], Math.floor(rnd() * 4)), s = Math.min(1, room / Math.max(h.w, h.d));
