@@ -13,6 +13,7 @@ import * as M2 from './mere.js';
 import * as S2 from './sorenai.js';
 import * as G2 from './groves.js';
 import { solvano, vauquet, campouvre } from './varagne.js';
+import { loadSpecial } from '../buildings/painted.js';
 import { City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), cutS = M('block', '#a39b88'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), cols = ['#7d5a4a', '#5a6a58', '#8a6a3a', '#58606c', '#6d5a3c'];
 export const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
@@ -24,13 +25,13 @@ export const cloths = ['#c2873a', '#8f3a4a', '#6d7f56', '#58708a', '#b58d6a'];
 const bridge = (x0, x1, n, W, top, y0, m = stone) => { const d = arcD(x0, x1, top, y0), p = Array.from({ length: n + 1 }, (_, i) => mix(x0 + 4, x1 - 4, i / n)); span(p, W, d, 2.2, 0, 1.3, m, -6); strip(x0 - 2, x1 + 2, -W / 2, W / 2, d, M('slab', '#a39b88'), .1, 3); for (const s of [-1, 1]) parapet(x0, x1, s * (W / 2 - .25), d, 1, .5, m); return d };
 
 // ---- Foscar
+await loadSpecial('school-tranelle', 'hall-divided-in-two', 'kiln-one-oven', 'bridge-with-a-toll-house');
 function foscarCastle() { // two gates in one line: the road of the bridge goes through the yard
   const g = B.grey, W = 42, D = 28, z = 10; for (const s of [-1, 1]) { on(0, 0, s * D, s > 0 ? 0 : I, () => { box(2 * W + 2, 11, 2.2, g, 0, -4); B.teeth(2 * W, 7.2, g, 0, .9) }); for (const [a, b] of [[-D, z - 7], [z + 7, D]]) on(s * W, 0, (a + b) / 2, s * P, () => { box(b - a + 2, 11, 2.2, g, 0, -4); B.teeth(b - a, 7.2, g, 0, .9) }); V.gateHouse(s * W, z, s * P, 10.5) }
   on(-25, 0, 21, P, () => V.store(9, 26, 9)); on(22, 0, 21, P, () => V.store(9, 26, 9)); on(-4, 0, -3, 0, () => { box(80, 5, 1.6, g); }); B.gate(0, 0, -2.1, 0, 3, 3.8);
   on(6, 0, -17, P, () => { box(11, 8.6, 34, B.brick); gable(11, 34, 5, B.reed, B.brick, 0, 8.6, 0, .5) }); for (const y of [2.4, 6.2]) for (let i = 0; i < 7; i++) win(-8 + i * 4.6, y, -11.4, 0, 1.2, 1.4); on(-20, 0, -15, 0, () => { box(9, 7.4, 16, B.brick2); gable(9, 16, 4, B.reed, B.brick2, 0, 7.4, 0, .5) });
   V.watch(34, -20, 26, 8); B.chimney(-3, -20, 15.4); B.chimney(15, -20, 15.4); B.cart(-14, 9, 1.4); B.cart(8, 12, 1.7); B.well(-34, -12); for (let i = 0; i < 9; i++) person(r(30, -30), r(14, 4), cols[i % 5]);
 }
-const kilnHill = (x, y, z) => on(x, y, z, 0, () => { mound(4.6, 3.6, 4.6, M('earth', '#4b4036'), 0, 0); for (let i = 0; i < 5; i++) box(.5, .5, 4, M('bark', '#5f4a36'), 6 + (i % 3) * .6, (i > 2) * .5, 1 + (i > 2) * .1); E.smoke(0, 4, 0); person(4.6, 4, '#4a4038') });
 function foscar() {
   const c = new City({ size: 262, seed: 23, base: '#8a9458', soil: '#9a8461', roadC: '#af9468', foot: stone, cut: '#75624a', waterC: '#54858a', h: (x, z) => 3 + smooth((x + 60) / 320) * 24 * (1 + .25 * noise(z / 90, 3)) + noise(x / 60, z / 60) * 2.2 * smooth((Math.hypot(x - 25, z) - 90) / 90) + smooth((-150 - x) / 130) * 8,
     rivers: [{ p: [[-122, -300], [-106, -200], [-101, -90], [-99, 0], [-106, 110], [-101, 210], [-97, 300]], w: 21, y: 0, bank: 9 }] });
@@ -41,15 +42,16 @@ function foscar() {
   const i = { inner: 1 }; R([[-62, -70], [-24, -60], [14, -56], [48, -60], [72, -66]], 4.4, i); R([[-60, 70], [-20, 60], [14, 56], [50, 50], [74, 40]], 4.4, i); R([[-60, -122], [-56, -80], [-60, -50], [-58, -30]], 4.4, i); R([[-60, 118], [-54, 80], [-58, 50], [-54, 34]], 4.4, i); R([[-30, -128], [-24, -90], [-26, -60], [-22, -40]], 4, i); R([[-24, 128], [-26, 90], [-20, 60], [-20, 46]], 4, i); R([[52, -96], [46, -58], [50, 0], [46, 50], [40, 80]], 4.4, i); R([[72, -72], [74, -4], [70, 52]], 4, i); R([[-56, -98], [-24, -96], [18, -94], [46, -86]], 3.8, i); R([[-54, 98], [-24, 96], [12, 92], [38, 82]], 3.8, i); R([[-60, -46], [-24, -42], [10, -36]], 3.8, i); R([[30, -56], [28, -2], [30, 54]], 3.8, i);
   c.at(-44, by - 6, 0, () => foscarCastle(), 58, 40, .62, .4); c.no.push({ x: 10, z: 5, w: 30, d: 26, ry: 0 });
   // two halls opposite each other, and the divided one
-  c.at(-3, -20, 0, () => stoneHall({ form: 'arch', a: '#e0a526', b: '#0b4a3d' }), 13, 22, .68); c.at(-4, 32, I, () => stoneHall({ a: '#f3e6c4', b: '#7a2413' }), 13, 22, .68); c.at(38, 22, I + P, () => stoneHall({ form: 'two', a: ['#33536e', '#6b7f3f'], b: ['#d8dcd8', '#e0cf9a'], poor: [1, .45] }), 22, 13, .68);
+  c.at(-3, -20, 0, () => stoneHall({ form: 'arch', a: '#e0a526', b: '#0b4a3d' }), 13, 22, .68); c.at(-4, 32, I, () => stoneHall({ a: '#f3e6c4', b: '#7a2413' }), 13, 22, .68); c.set('hall-divided-in-two', 38, 22, I + P, .68, 22, 13);
   c.jobs.push(() => { const y = c.y(12, 6); on(12, y + .1, 6, 0, () => { [[-7, -7, 0], [0, -8, 0], [8, -7, 0], [-6, 8, I], [2, 9, I], [9, 8, I], [12, 1, -P]].forEach(([x, z, a], i) => stall(x, z, a, cloths[i % 5])); folk(26, 11, 9); B.well(0, 0); B.cart(5, 2, .7) }) });
-  c.jobs.push(() => on(0, 0, by, 0, () => { bridge(-126, -72, 8, 5.4, 4.6, 3.2); on(-122, 3.2, 0, 0, () => { for (const q of [-1, 1]) box(4.6, 7, 3.6, stone, 0, -1, q * 4.6); box(4.6, 2, 6, stone, 0, 4.2, 0); hip(4.6, 13, 2.4, B.slab, 0, 6.2, 0, .5) }); on(-100, 4.4, 0, 0, () => { B.cart(6, .8, P); person(2, -1, cols[0]); person(-5, 1, cols[1]) }) }));
-  c.at(60, 36, -.2, B.school, 21, 21, .68); // the school
+  c.jobs.push(() => on(0, 0, by, 0, () => { on(-100, 4.4, 0, 0, () => { B.cart(6, .8, P); person(2, -1, cols[0]); person(-5, 1, cols[1]) }) }));
+  c.set('bridge-with-a-toll-house', -99, by, I, .5, 0, 0, 2.1); // its toll house stands on the west end
+  c.set('school-tranelle', 60, 36, -.2, .68, 21, 21); // the school
   // boats come down the river and unload above the bridge
   c.jobs.push(() => { box(11, 3.6, 46, stone, -74.5, -1, -44); for (const z of [-60, -44, -30]) { for (let i = 0; i < 5; i++) ball(.9, i % 2 ? sack : B.wood, -74 + (i % 2) * 2, 3.3, z - 2 + i * 1.3); rod([-78, 2.6, z + 5], [-78, 10, z + 5], .3, beam); rod([-78, 9.6, z + 5], [-85, 11.4, z + 5], .24, beam); rod([-85, 11.3, z + 5], [-85, 4, z + 5], .07, beam); person(-76, z + 3, cols[2], 2.6); boat(-84, z, .06, z != -44, .1) } boat(-96, -100, .1, 1, .1); boat(-104, -170, .1, 1, .1); boat(-92, -84, .3, 1, .1) }); c.no.push({ x: -74, z: -44, w: 14, d: 48, ry: 0 });
   const castleAt = (x, z) => Math.abs(x + 44) < 30 && Math.abs(z) < 21 || x < -66 && z > -70 && z < -17; c.wall(A, { h: 7, m: stone, towers: 1, top: 4.5, roof: B.slab, gateRoof: B.slab, open: castleAt });
   c.houses('dry', 148, { gap: .4 }); c.outside('dry', 12);
-  c.farm(190, ['#c9b04e', '#b8a349', '#8fa04a', '#7b9145', '#a98f55', '#d2bc62'], { lot: -.08, ok: (x, z) => x > -70 || x < -135 }); for (const [x, z] of [[170, -70], [182, -58], [-190, 90], [150, 120], [-200, -150]]) c.jobs.push(() => kilnHill(x, c.y(x, z), z)), c.no.push({ x, z, w: 20, d: 18, ry: 0 });
+  c.farm(190, ['#c9b04e', '#b8a349', '#8fa04a', '#7b9145', '#a98f55', '#d2bc62'], { lot: -.08, ok: (x, z) => x > -70 || x < -135 }); for (const [x, z] of [[170, -70], [182, -58], [-190, 90], [150, 120], [-200, -150]]) c.set('kiln-one-oven', x, z, 0, .65, 20, 18);
   c.woods(620, { heap: 20, s: [4, 7.5] }); c.arms = ['foscar', '#2f4a63', -44, 2, 60]; return c;
 }
 

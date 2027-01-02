@@ -31,7 +31,7 @@ function paint(kind, base) {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
 const cache = {};
-export const M = (kind, col) => cache[kind + col] ??= new T.MeshLambertMaterial({ map: paint(kind, col), side: T.DoubleSide });
+export const M = (kind, col) => cache[kind + col] ??= Object.assign(new T.MeshLambertMaterial({ map: paint(kind, col), side: T.DoubleSide }), { userData: { col } });
 export const C = col => cache[col] ??= new T.MeshLambertMaterial({ color: col, side: T.DoubleSide });
 
 // ---- parts: collected in `parts`, moved by the matrix `at`, merged by build()

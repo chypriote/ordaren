@@ -4,6 +4,12 @@ import { P, M, C, build, on, box, quad, hip, cyl, tube, rnd, reseed, vary, soup,
 import { lands } from '../buildings/houses.js';
 import { more } from '../buildings/models.js';
 import { trees, paint } from '../lib/trees.js';
+import { loadHouses, house, special } from '../buildings/painted.js';
+await loadHouses('dry');
+import { wallPaint } from '../lib/wallpaint.js';
+// city walls get the paint without detail in place of the drawn stones of kit.js
+const soft = {};
+export const painted = m => m?.userData.col ? soft[m.uuid] ??= new T.MeshLambertMaterial({ map: wallPaint(T, m.userData.col), side: T.DoubleSide }) : m;
 const [VT] = await trees(T, 'village-tree-far');
 export const U = 3.2, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => (t = clamp(t), t * t * (3 - 2 * t)), mix = (a, b, t) => a + (b - a) * t, r = (a = 1, b = 0) => b + (a - b) * rnd();
 export const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)); return [Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t), t] };
@@ -16,8 +22,8 @@ const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
 export const noise = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = smooth(x - i), v = smooth(z - j); return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v) * 2 - 1 };
 
 // ---- the accepted houses: 5 classes for each land, 4 models of each class
-const N = 4, kind = (l, i, q) => { const o = l.v[i]; if (!q) return o; const { s, m, l: L, r, b, f } = more[l.k][i][q - 1]; return { ...o, w: (o.w + L + r) * s[0], d: (o.d + b + f) * s[2], dx: (L - r) / 2 * s[0] * (m ? -1 : 1), dz: (b - f) / 2 * s[2] } };
-const models = {}, model = (l, i, t, q) => models[[l.k, i, t, q]] ??= (() => { reseed(11 + i + q * 31); if (!q) return build(() => l.v[i].f(t)); const x = more[l.k][i][q - 1], o = kind(l, i, q); return vary(build(() => { x.n || l.v[i].f(t); x.e() }), x.s, x.m, o.dx, o.dz) })();
+const N = 4, kind = (l, i, q) => { const o = l.v[i], p = house(l.k, i, q); if (p) return { w: p.w * .85, d: p.d * .85, often: o.often }; /* yards and roof edges may touch */ if (!q) return o; const { s, m, l: L, r, b, f } = more[l.k][i][q - 1]; return { ...o, w: (o.w + L + r) * s[0], d: (o.d + b + f) * s[2], dx: (L - r) / 2 * s[0] * (m ? -1 : 1), dz: (b - f) / 2 * s[2] } };
+const models = {}, model = (l, i, t, q) => models[[l.k, i, t, q]] ??= (() => { const p = house(l.k, i, q); if (p) return { children: p.parts.map(([geometry, material]) => ({ geometry, material })) }; reseed(11 + i + q * 31); if (!q) return build(() => l.v[i].f(t)); const x = more[l.k][i][q - 1], o = kind(l, i, q); return vary(build(() => { x.n || l.v[i].f(t); x.e() }), x.s, x.m, o.dx, o.dz) })();
 const corners = (o, e = 0) => { const c = Math.cos(o.ry), s = Math.sin(o.ry), a = o.w / 2 + e, b = o.d / 2 + e; return [[-a, -b], [a, -b], [a, b], [-a, b]].map(([x, z]) => [o.x + x * c + z * s, o.z - x * s + z * c]) };
 const hit = (a, b, gap) => { if (Math.hypot(a.x - b.x, a.z - b.z) > (Math.hypot(a.w, a.d) + Math.hypot(b.w, b.d)) / 2 + gap) return false; const A = corners(a, gap / 2), B = corners(b, gap / 2); for (const o of [a.ry, a.ry + P, b.ry, b.ry + P]) { const u = Math.cos(o), v = -Math.sin(o), f = q => q.map(([x, z]) => x * u + z * v), p = f(A), q = f(B); if (Math.max(...p) < Math.min(...q) || Math.max(...q) < Math.min(...p)) return false } return true };
 
@@ -31,6 +37,8 @@ export class City {
   y(x, z) { const n = this.n, a = clamp((x + this.size) / this.step, 0, n - .001), b = clamp((z + this.size) / this.step, 0, n - .001), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, g = this.grid, k = j * (n + 1) + i, p = g[k], q = g[k + 1], s = g[k + n + 1], t = g[k + n + 2]; return u + v < 1 ? p + (q - p) * u + (s - p) * v : t + (s - t) * (1 - u) + (q - t) * (1 - v) }
   wet(x, z, e = 0) { return this.rivers.some(v => lineD(x, z, v.p) < v.w + e) || this.lakes.some(v => inside(x, z, v.p)) }
   street(p, w = 4.6, o = {}) { const s = { p: curve(p), w, ...o }; this.streets.push(s); return s }
+  // a painted special building. w, d: the ground that it takes
+  set(name, x, z, ry, s = 1, w = 0, d = w, y) { if (w) this.block(x, z, w, d, ry); (this.art ??= []).push({ name, x, z, ry, s, y }) }
   block(x, z, w, d = w, ry = 0) { this.no.push({ x, z, w, d, ry }) }
   at(x, z, ry, f, w = 0, d = w, s = 1, dy = 0) { if (w) this.block(x, z, w, d, ry); this.jobs.push(() => scaledAt(x, this.y(x, z) + dy, z, ry, s, f)) }
   free(o, gap = .5, area = this.area) {
@@ -48,6 +56,7 @@ export class City {
   outside(k, n, near0 = 34, share) { const a = this.area, w = this.walled; const o = { streets: this.streets.filter(s => !s.inner && !s.bare).map(s => ({ ...s, p: s.p.filter(([x, z]) => !inside(x, z, a) && lineD(x, z, [...a, a[0]]) > 9 && lineD(x, z, [...a, a[0]]) < near0) })).filter(s => s.p.length > 8), area: [[-this.size, -this.size], [this.size, -this.size], [this.size, this.size], [-this.size, this.size]], air: 5, only: 1, share }; return this.houses(k, n, o) }
   // a wall around the area. A street that crosses it gets a gate
   wall(p, {  h = 7, t = 2.2, m, towers = 0, top = 4.5, roof, gateRoof, open = () => false, gm = m, foot, cap, mend } = {}) {
+    [m, gm, foot, cap] = [m, gm, foot, cap].map(painted); const patch = mend; if (patch) mend = (x, z) => painted(patch(x, z));
     this.walled = 1; this.jobs.push(() => { for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), gates = []; for (const s of this.streets) if (!s.inner) for (let k = 1; k < s.p.length; k++) { const [c, d] = [s.p[k - 1], s.p[k]], D = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]); if (!D) continue; const u = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / D, v = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / D; if (u >= 0 && u <= 1 && v >= 0 && v < 1) gates.push(u * L) }
         const n = Math.ceil(L / 7); for (let k = 0; k < n; k++) { const s = (k + .5) * L / n, x = a[0] + (b[0] - a[0]) * s / L, z = a[1] + (b[1] - a[1]) * s / L; if (gates.some(g => Math.abs(g - s) < 4.6) || open(x, z)) continue; on(x, this.y(x, z) - 4, z, ry, () => { box(L / n + .5, h + 4, t, mend?.(x, z) ?? m); if (foot) box(L / n + .5, 6.2, t + .8, foot); if (cap) box(L / n + .5, .7, t + 1.1, cap, 0, h + 4); else for (let q = 0; q < 3; q++) box(L / n / 5, 1, t, m, (q - 1) * L / n / 3, h + 4) }) }
         for (const g of gates) { const x = a[0] + (b[0] - a[0]) * g / L, z = a[1] + (b[1] - a[1]) * g / L; if (open(x, z)) continue; on(x, this.y(x, z) - 1, z, ry, () => { for (const s of [-1, 1]) box(4, h + 5, 5, gm, s * 4.4); box(5, h - 1.6, 4.4, gm, 0, 6.4); hip(13, 5, 2.8, gateRoof, 0, h + 5, 0, .6); for (const s of [-1, 1]) box(4.7, 5.6, .2, C('#2b221b'), 0, .8, s * 1.9) }) }
@@ -81,6 +90,7 @@ export class City {
     G.add(build(() => { for (const h of this.put) if (h.deep > .5) on(h.x, h.y - h.deep - .6, h.z, h.ry, () => box(h.w * .94, h.deep + .62, h.d * .94, this.foot)) }));
     { const bushes = this.tree.filter(t => t[4]), grown = this.tree.filter(t => !t[4]); if (grown.length) { const e = new T.InstancedMesh(VT.geo, paint(T, VT), grown.length), white = new T.Color('#fff'); grown.forEach(([x, z, s, c], i) => { const k = s * .32; e.setMatrixAt(i, mt.compose(new T.Vector3(x, this.y(x, z) - .1, z), new T.Quaternion().setFromAxisAngle(up, hash(x, z) * 6.28), new T.Vector3(k, k, k))); e.setColorAt(i, new T.Color(c).multiplyScalar(3.4 * (.88 + hash(z, x) * .25)).lerp(white, .55)) }); e.castShadow = e.receiveShadow = true; e.computeBoundingSphere(); G.add(e) }
       if (bushes.length) { const a = new T.IcosahedronGeometry(1, 1), b = new T.CylinderGeometry(.12, .2, 1, 5), e = new T.InstancedMesh(a, new T.MeshLambertMaterial({ flatShading: true }), bushes.length * 3), f = new T.InstancedMesh(b, C('#6b523a'), bushes.length); bushes.forEach(([x, z, s, c], i) => { const y = this.y(x, z); f.setMatrixAt(i, mt.compose(new T.Vector3(x, y + s * .4, z), new T.Quaternion(), new T.Vector3(s * .8, s, s * .8))); for (let q = 0; q < 3; q++) { const k = hash(x + q, z) * 6.28, o = q ? .34 : 0; e.setMatrixAt(i * 3 + q, mt.compose(new T.Vector3(x + Math.cos(k) * s * o, y + s * (q ? .85 : 1.12), z + Math.sin(k) * s * o), new T.Quaternion().setFromAxisAngle(up, k), new T.Vector3(s * .5, s * .42, s * .5))); e.setColorAt(i * 3 + q, new T.Color(c).multiplyScalar(.88 + hash(z + q, x) * .25)) } }); for (const q of [e, f]) { q.castShadow = q.receiveShadow = true; q.computeBoundingSphere(); G.add(q) } } }
+    for (const a of this.art ?? []) for (const [geometry, material] of special(a.name)) { const e = new T.Mesh(geometry, material); e.position.set(a.x, a.y ?? this.y(a.x, a.z), a.z); e.rotation.y = a.ry; e.scale.setScalar(a.s); e.castShadow = e.receiveShadow = true; G.add(e) }
     G.userData.count = this.put.length; return G;
   }
 }
