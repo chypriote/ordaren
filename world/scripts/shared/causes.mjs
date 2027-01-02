@@ -191,6 +191,7 @@ const CAUSES = {
 
   'a beast walks': (one, { last }) => last(['an order collects white stones', 'white stones are sold'], one.land),
   'people fight a beast': (one, { last }) => last('a beast walks', one.beast, 10),
+  'a lost sword is taken': (one, { last }) => last(['people fight a beast', 'a beast walks'], one.beast, 10),
   'a beast goes back': (one, { last }) => last('a beast walks', one.beast, 10),
   'an order without a home': (one, { last }) => last('a beast walks', one.place, 1),
   'new soil': (one, { last }) => last('the Tremor walks', '', Infinity),

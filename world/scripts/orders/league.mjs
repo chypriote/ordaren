@@ -1,5 +1,6 @@
 // Decides when several orders stand together: they raise the tolls on the same day, the lords unite against them,
 // and sometimes the orders found a realm of their own.
+import { wins } from './lost.mjs';
 import { placeName, withChance } from '../../../names/names.mjs';
 import { defence, join, march, protectorOf } from '../war/army.mjs';
 import { battle, compare } from '../war/battle.mjs';
@@ -37,8 +38,8 @@ export function together(food, { members, name }, place, share, atHome = false) 
   return join(name, members.map((order) => (atHome && seatOfOrder(food, order) === place ? side(food, order, { share: 0.9, walls: 'home', farmers: true }) : side(food, order, { share, km: Math.min(3000, km(seatOfOrder(food, order), place)) }))));
 }
 
-// Takes the dead out of the orders, each one by its number.
-export function losses(food, { members }, came, end) {
+// Takes the dead out of the orders, each one by its number. "winner" is the order or town that takes the swords of the dead.
+export function losses(food, { members }, came, end, winner, luck) {
   for (const kind of ['knights', 'soldiers']) {
     const lives = came.fighters[kind] ? end.left.fighters[kind] / came.fighters[kind] : 1;
     for (const order of members.map((name) => food.orders.all[name])) {
@@ -46,7 +47,12 @@ export function losses(food, { members }, came, end) {
       order[what] = Math.round(order[what] * (0.4 + 0.6 * lives));
     }
   }
-  for (const { id, name } of came.bearers) if (end.fallen.includes(name) && isAlive(food.folk.all[id])) dies(food.folk, food.folk.all[id], 'a battle');
+  for (const { id, name } of came.bearers) {
+    const one = food.folk.all[id];
+    if (!end.fallen.includes(name) || !isAlive(one)) continue;
+    if (winner) wins(food, one, winner, luck.at('sword', id));
+    dies(food.folk, one, 'a battle');
+  }
 }
 
 // Rule: orders 20.
@@ -119,7 +125,7 @@ function lordsUnite(food, luck, tell) {
   const fight = battle(comes, waits, luck);
   league.wars++;
   league.rest = year + 3;
-  losses(food, league, waits, fight.sides[1]);
+  losses(food, league, waits, fight.sides[1], fight.winner === 'the lords' ? came[0] : null, luck);
   for (const lord of came) lands.find(({ name }) => name === lord).people -= Math.round(fight.sides[0].dead / came.length);
   const won = fight.winner === 'the lords';
   tell({ what: 'the lords unite', armies, land: league.first, members: league.members, lords: came, place, won, realm: league.realm, dead: fight.sides[0].dead + fight.sides[1].dead });
@@ -148,7 +154,7 @@ function invades(food, luck, tell) {
   const comes = together(food, league, aim.town, 0.7);
   const armies = marchOf(food, aim.town, ...league.members);
   const fight = battle(comes, defence(aim.town, today(food)), luck);
-  losses(food, league, comes, fight.sides[0]);
+  losses(food, league, comes, fight.sides[0], fight.winner === league.name ? null : aim.town, luck);
   const won = fight.winner === league.name;
   const land = lands.find(({ name }) => name === aim.town);
   if (land) land.people -= fight.sides[1].dead;

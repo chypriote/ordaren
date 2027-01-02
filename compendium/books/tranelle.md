@@ -38,7 +38,7 @@ On firm ground, dukes and counts own the land. A lord gives a piece of it to a k
 
 A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. The lord must pay and feed the farmers who fight, or they go home. A noble who is caught goes home for a ransom of Astrel. The winner sets the price, and hate and a long war make it dear. A farmer has no fixed ransom. Sometimes the other lord buys the farmers back. If not, they work for the winner for some harvests, or a slave caravan takes them west to the crevices.
 
-These court knights wear a breastplate and a helmet, with the arms of the lord painted on them, and they have no great sword. The farmers come in their own clothes, with the night wrap tied on the chest. In the battle, everybody looks for the banner. The [orders](the-knights.md) do not join their wars.
+These court knights wear a breastplate and a helmet, with the arms of the lord painted on them, and almost none of them has a great sword. The farmers come in their own clothes, with the night wrap tied on the chest. In the battle, everybody looks for the banner. The [orders](the-knights.md) do not join their wars.
 
 Sometimes two people decide a whole war in a duel. A lord who fights in person wins more honor. Many send a knight of the court or pay a knight of an order. A knight with a living sword always brings a second person, whom the order calls the squire. The lord pays for both. About half of these duels end with a death. The winner is famous after it, and the lord gives land for it.
 

@@ -20,6 +20,14 @@ A great sword joins a magical stone with the wood of an [Olmalbi](../nature/plan
 - **The element:** The core of the stone decides it. If the core has several colors, the largest one becomes the element, and the others make the sword more powerful. A white core holds all five and is the purest. It makes the most powerful swords, but chance decides the element, and nobody knows it before the sword is made.
 - **How many:** Before the long peace, about 600 years ago, the orders had about 400 living swords, several for each element. Today they have about 150. All come from the time of the wizards, and nobody makes them now.
 
+**Who takes a sword**
+
+A great sword is the most valuable thing in the world, and everybody wants it, also a dead one.
+
+- **A bearer who is killed:** In a duel, a battle or an attack of bandits, the winner takes the sword.
+- **A sword that lies:** When a [huge beast](../animals/beasts/the-seven.md) kills a bearer, everybody who hears of it comes at once. Who is near is there first, most of the time. A sword that nobody can get to dies after 100 to 150 years.
+- **A death at home:** The order keeps the sword.
+
 **Why it stays a secret**
 
 - **The step that nobody can copy.** While the cut tree dies, its wood must close around the stone. The wizards did this with their magic. Today only a Tassur can make living wood grow. A stranger who hears all the steps still cannot make a sword.

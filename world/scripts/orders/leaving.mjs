@@ -10,6 +10,7 @@ import { today } from '../towns/state.mjs';
 import { defence } from '../war/army.mjs';
 import { duel } from '../war/duel.mjs';
 import { fights, side } from './knights.mjs';
+import { lostSwords, wins } from './lost.mjs';
 import { bearersOf, leaderOf, seatOfOrder } from './splits.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
@@ -171,7 +172,12 @@ function hunt(food, order, one, run, at, luck, tell) {
   tell({ ...about, won, dead });
   if (!won) {
     run.lost++;
-    if (dead) dies(food.folk, hunter, 'a hunt');
+    if (dead) {
+      // The one who is hunted takes the hunter's sword too, and another knight of the same side carries it.
+      const town = food.lands.find(({ captain }) => captain === one.id)?.name;
+      wins(food, hunter, one.company ?? town ?? (food.orders.all[one.group] ? 'the brigands' : one.group), luck.at('sword'), one);
+      dies(food.folk, hunter, 'a hunt');
+    }
     return false;
   }
   if (one.sword) {
@@ -188,6 +194,7 @@ function hunt(food, order, one, run, at, luck, tell) {
 // One year of knights who leave, and of the ones who hunt them.
 export function leavings(food, luck, tell) {
   leaves(food, luck.at('leave'), tell);
+  lostSwords(food, luck.at('lost'), tell);
   const list = (food.orders.runaways ??= []);
   // A living sword outside all orders is also hunted, whoever carries it.
   for (const one of Object.values(food.folk.all)) if (one.sword && !one.order && isAlive(one) && !list.some(({ who }) => who === one.id)) list.push({ who: one.id, from: '', why: '', since: food.year, lost: 0 });
