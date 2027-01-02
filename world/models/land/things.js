@@ -4,7 +4,9 @@ const[OFAR,ODIS,VT,VF,GF,SAC]=await trees(T,'olmari-far','olmari-distant','villa
 // the parts of a painted file that stay together, as one geometry. dz moves them sideways
 const one=async(path,pick=()=>true,dz=0)=>{const l=(await glb(T,path)).filter(p=>pick(p.name)),out=new T.BufferGeometry;const gs=l.map(p=>p.geo.toNonIndexed().translate(p.at[0],p.at[1],p.at[2]+dz));for(const k of['position','normal','uv','color']){const a=new Float32Array(gs.reduce((n,g)=>n+g.attributes[k].array.length,0));let o=0;for(const g of gs){a.set(g.attributes[k].array,o);o+=g.attributes[k].array.length}out.setAttribute(k,new T.BufferAttribute(a,gs[0].attributes[k].itemSize))}out.userData.map=l[0].map;return out};
 const[BUSH,DEAD,BRED,BORANGE,BBLUE,FERN,LAVA,ROCK,ROCKB,CRYSTAL,REEDS,GRASS,HUT]=await Promise.all(['bush-small','dead-tree','broad-red','broad-orange','broad-blue','metal-fern','rock-lava','rock','rock-brown','crystals','reeds','grass','grove-hut'].map(n=>one('land/painted/'+n)));
-const[INN,RAFT,CART]=await Promise.all([one('buildings/picture/special/inn-varagne-owner-behind'),one('caravans-picture/glb/raft'),one('caravans-picture/glb/carts-grain',n=>/^grain 1( |$)/.test(n),-3.9)]);
+// the outpost: an inn and two houses of the villages of Varagne. The inn is moved so that its middle is at 0
+const[HOME,HOME2]=await Promise.all(['normal-a','two-children-a'].map(n=>one('buildings/picture/far/varagne-villages',p=>p===n)));
+const[INN,RAFT,CART]=await Promise.all([one('buildings/picture/special/inn-varagne-owner-behind',undefined,5.1),one('caravans-picture/glb/raft'),one('caravans-picture/glb/carts-grain',n=>/^grain 1( |$)/.test(n),-3.9)]);
 // small copies of painted Ondavan (walkers.py). They look to +x, as the walkers go
 const BODY=await Promise.all(['man-1','woman-1','man-2','woman-2','old-man','guard'].map(async n=>(await one('land/people/'+n)).rotateY(Math.PI/2)));
 const painted=(t,k)=>{const g=t.geo.clone().scale(k,k,k);g.userData.map=t.map;return g};
@@ -21,7 +23,7 @@ const merge=gs=>{const out=new T.BufferGeometry;gs=gs.map(g=>g.index?g.toNonInde
 const stilt=()=>mk(b=>{b.box('#6d563f',0,6,0,13,.4,11);for(const x of[-5.8,0,5.8])for(const z of[-4.8,0,4.8])b.add(cyl(.22,.28,22,5),'#4d3d2f',x,-4.5,z);b.box('#75604a',0,8,0,8.6,3.8,6.4);b.box('#e8b765',4.33,8.3,1.4,.06,1,.9);b.box('#e8b765',1.6,8.3,3.23,.9,1,.06);const s=new T.CylinderGeometry(.01,5.2,4.2,4,1);s.rotateY(Math.PI/4);b.add(s,'#7e6c4d',0,12,0,Q(0,0,0),1.35,1,1.05);for(const z of[-.8,.8])b.add(cyl(.08,.08,16,4),'#5b4836',7,-2,z);for(let k=-10;k<6;k++)b.box('#5b4836',7,k,0,.12,.12,1.7)});
 // the wall and towers of the outpost, with the soft paint of walls that code draws. One image covers 3 m
 const wall=()=>{R=rng('wall');const list=[];const block=(x,y,z,w,h,d,a=0)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed(),uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));uv.setXY(i,uv.getX(i)*(nx>.5?d:w)/3,uv.getY(i)*(ny>.5?d:h)/3)}const v=r(1.06,.94);g.setAttribute('color',new T.BufferAttribute(new Float32Array(uv.count*3).fill(v),3));g.userData.map=wallPaint(T,'#8a8172');list.push(g.rotateY(a).translate(x,y,z))};
-for(let k=0;k<26;k++){const a=k*.2417;if(k==0||k==13)continue;block(Math.cos(a)*34,1.4,Math.sin(a)*34,8.6,5.2,1.6,-a+1.5708)}for(const s of[-1,1])for(const e of[-1,1]){block(s*34,3,e*5.4,4,9.5,4);block(s*34,8,e*5.4,4.6,.7,4.6)}return merge(list)};
+for(let k=0;k<26;k++){const a=k*.2417;if(k==0||k==13)continue;block(Math.cos(a)*30,1.4,Math.sin(a)*30,7.6,5.2,1.6,-a+1.5708)}for(const s of[-1,1])for(const e of[-1,1]){block(s*30,3,e*5.4,4,9.5,4);block(s*30,8,e*5.4,4.6,.7,4.6)}return merge(list)};
 
 export function makeThings(scene,sun){
   const G={},g=(n,f)=>G[n]||(G[n]=f());const uni={focus:{value:new T.Vector2},eye:{value:new T.Vector3},bend:{value:1},glow:{value:0},grain:{value:null}};
@@ -64,7 +66,7 @@ wq=modelMatrix*wq;float dq=max(0.,distance(wq.xz,uF)-6000.);mvPosition.xyz-=(vie
   const place=(geo,list,glow='')=>{if(!list.length)return;const m=new T.InstancedMesh(geo,mat(0,glow,0,geo.userData.map),list.length);const[x0,,z0]=list[0];list.forEach(([x,y,z,a=0,s=1],i)=>{M4.compose(V(x-x0,y,z-z0),Q(0,a,0),V(s,s,s));m.setMatrixAt(i,M4)});m.position.set(x0,0,z0);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);fix.push(m);return m};
   return{uni,patch,clear,plumes,steamMat,place,
     reset(){clear();plumes([]);fix.forEach(m=>{scene.remove(m);m.dispose()});fix=[];walk=[]},
-    G:{sacred:()=>g('sac',sacred),stilt:()=>g('st',stilt),raft:()=>RAFT,cart:()=>CART,wall:()=>g('wl',wall),poor:i=>g('po'+i,()=>poor(i).geo),house:i=>g('ho'+i,()=>house(i).geo),inn:()=>INN,body:i=>BODY[i%6]},
+    G:{sacred:()=>g('sac',sacred),stilt:()=>g('st',stilt),raft:()=>RAFT,cart:()=>CART,wall:()=>g('wl',wall),poor:i=>g('po'+i,()=>poor(i).geo),house:i=>g('ho'+i,()=>house(i).geo),inn:()=>INN,home:i=>[HOME,HOME2][i],body:i=>BODY[i%6]},
     walkers:w=>{walk=w},
     step(L,dt,t,rel){steamMat.uniforms.t.value=t;steamMat.uniforms.k.value=rel;for(const w of walk)w(dt,t)},
     // makes the tiles of plants that are close enough. big: larger and fewer, for the miniature
