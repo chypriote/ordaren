@@ -220,7 +220,7 @@ function rivals(food, luck, tell) {
   }
 }
 
-// A rich guild lends, buys votes in Neresol, pays for a large building, or marries into a noble family.
+// A rich guild lends, pays for a large building, or marries into a noble family. In Neresol, its head pays for votes (towns/votes.mjs).
 const SPENDS_ON = 0.15, LENDS = 0.3, COSTS = 0.04;
 function lendsTo(food, guild, luck, tell) {
   const town = food.lands.filter((land) => land.ruler?.id && (land.owed > 0 || land.hungry) && land.ruler.id !== guild.head && km(guild.city, land.name) < NEAR)
@@ -232,14 +232,6 @@ function lendsTo(food, guild, luck, tell) {
   gets(town, grams, 'debts');
   food.debts.push({ by: town.name, to: guild.id, grams, late: 0, step: 0, ruler: town.ruler.id });
   tell({ what: 'a guild lends', land: guild.city, other: town.name, who: guild.head, grams });
-  return true;
-}
-function buysVotes(food, guild, tell) {
-  const seat = seatOfTown(food.folk, guild.city);
-  if (seat?.how !== 'election' || food.year % 5 !== seat.votes || seat.holder === guild.head) return false;
-  sit(food.folk, seat, headOf(food, guild));
-  guild.part = round(guild.part - COSTS);
-  tell({ what: 'a guild buys the votes', land: guild.city, who: guild.head });
   return true;
 }
 function builds(food, guild, tell) {
@@ -262,7 +254,7 @@ function marriesNoble(food, guild, luck, tell) {
 // Rule: trade 24.
 function spends(food, guild, luck, tell) {
   if (guild.part < RICH || !luck.happens(SPENDS_ON * more(food.year, CALM))) return;
-  const ways = [() => lendsTo(food, guild, luck, tell), () => buysVotes(food, guild, tell), () => builds(food, guild, tell), () => marriesNoble(food, guild, luck, tell)];
+  const ways = [() => lendsTo(food, guild, luck, tell), () => builds(food, guild, tell), () => marriesNoble(food, guild, luck, tell)];
   const first = Math.floor(luck.at('way').next() * ways.length);
   ways.some((_, i) => ways[(first + i) % ways.length]());
 }

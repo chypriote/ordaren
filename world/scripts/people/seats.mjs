@@ -64,6 +64,8 @@ const WITHOUT_A_LORD = 0.15, OUT_OF_REACH = { Vetroner: 0.6, Ferrun: 0.05, Fosca
 // The best sword bearers of an order duel until all others give up.
 const WANT_TO_LEAD = 3;
 const CLOSE = 2.5;
+// So many points the largest bid of an election adds, next to ambition, cleverness and chance.
+const BIDS = 3;
 // A mother or a father pushes the own child aside less often than another relative.
 const OWN_CHILD = 0.3;
 // Somebody who was driven out can come back for so many years.
@@ -80,7 +82,7 @@ export const AMBITIOUS = 8, STEEP_AMBITION = 8, CLEVER = 8, STEEP_CLEVER = 8;
 export const VOTES = Object.fromEntries(CITIES.Neresol.map((city) => [city, { Mezzau: 2, Girest: 3, Ruvalda: 3, Bevvig: 4 }[city] ?? 1]));
 
 tune('seats', {
-  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO), AMBITIOUS, STEEP_AMBITION, CLEVER, STEEP_CLEVER],
+  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO), AMBITIOUS, STEEP_AMBITION, CLEVER, STEEP_CLEVER, BIDS],
   votes: VOTES, outOfReach: OUT_OF_REACH, shore: MIROVA_SHORE, duel, houses: housesOf,
 });
 
@@ -93,7 +95,7 @@ export function follow(folk, seat, luck, tell, mood) {
   play(OP.follow, folk, { luck, tell, args: (put) => { put(placeOfSeat(folk, seat)); put(mood ?? NaN); } });
 }
 
-// The families bid for the votes. "mood" is how much the people love the mayor of today, from 1 to 10.
+// The families bid for the votes, and pay (towns/votes.mjs). "mood" is how much the people love the mayor of today, from 1 to 10.
 // Rule: people 8.
 export function election(folk, seat, luck, tell, mood = 5) {
   play(OP.election, folk, { luck, tell, args: (put) => { put(placeOfSeat(folk, seat)); put(mood); } });

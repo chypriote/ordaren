@@ -41,6 +41,8 @@ unsafe extern "C" {
 
     pub fn tell(kind: u32, place: *const f64, length: usize);
     pub safe fn mood(town: Word) -> f64;
+    pub safe fn rival(town: Word, place: u32) -> Word;
+    pub safe fn bid(town: Word, candidate: Word, ambition: f64, roll: f64) -> f64;
     pub safe fn quarrel(one: Word, two: Word) -> f64;
     pub safe fn km(one: Word, two: Word) -> f64;
     pub safe fn way(one: Word, two: Word) -> f64;
