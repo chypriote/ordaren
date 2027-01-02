@@ -23,6 +23,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Roads and water
 
 - [Caravans, rafts and armies](../../../world/models/caravans-picture/index.html)
+- [Carts, boats and tents in the new art style](../../../world/models/caravans-picture/painted.html)
 
 ## Swords and surges
 
