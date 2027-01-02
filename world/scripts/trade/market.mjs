@@ -6,6 +6,7 @@ import { firstDay, landIn } from '../shared/lists.mjs';
 import { citiesOnTheWay, PLACE, way } from '../shared/roads.mjs';
 import { FOR_OTHER_USES as OTHER_STONES } from '../food/mines.mjs';
 import { letsIn } from '../towns/state.mjs';
+import { more } from '../shared/scales.mjs';
 import { depends, lordOf } from './trade.mjs';
 import { coinsOf, crevicesOf, gets, moves, richer } from './chest.mjs';
 
@@ -254,6 +255,10 @@ function misses(land) {
   land.lack = Object.fromEntries(Object.entries(now).map(([good, part]) => [good, round((land.lack?.[good] ?? 0) + FEELS * (part - (land.lack?.[good] ?? 0)))]));
 }
 
+// Each town has hired hands who guard its caravans, more in a larger town. So bandits get less.
+const HANDS = 0.3, LARGE_TOWN = 5000;
+export const hiredHands = ({ people }) => HANDS * more(people, LARGE_TOWN, 2);
+
 // Half a year of trade. "grain" are the carts that food/price.mjs sent: who sells, who buys, the tons that arrive, and the price of a cart at the two gates and on the way.
 // "stones" are the stones that the fields of each land got, and "wars" the lands where an army stands. "wares" of a land says in carts what it makes and needs, what it has
 // of its own, and what it buys and sells. What it needs and does not have, it lacks.
@@ -325,6 +330,8 @@ export function marketYear(food, lands, { grain, stones, wars = [], passes = 1, 
     if (kept) gets(seller, -kept, 'market cities');
     // Rule: trade 13.
     robbed *= food.bandits[seller.region] / food.firstBandits[seller.region];
+    // Rule: trade 27.
+    if (seller !== crevices) robbed *= 1 - hiredHands(seller);
     gets(seller, -robbed, 'bandits');
     market.robbers[seller.region] = (market.robbers[seller.region] ?? 0) + robbed;
     // The city that makes the price of the grain keeps its part.

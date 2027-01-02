@@ -22,7 +22,11 @@ const [YOUNGEST, OLDEST] = [25, 60], [HEIR, OLD_HEIR] = [18, 40];
 const WITH_NAME = ['varagne', 'neresol'], [SHORTEST, LONGEST] = [6, 10];
 function familyOf(town, luck) {
   const [{ region }] = nearestRegions({ longitude: PLACE[town].x, latitude: PLACE[town].y });
-  if (!WITH_NAME.includes(region)) return '';
+  return WITH_NAME.includes(region) ? wornName(town, luck) : '';
+}
+// A family name from the village that a family left.
+export function wornName(town, luck) {
+  const [{ region }] = nearestRegions({ longitude: PLACE[town].x, latitude: PLACE[town].y });
   for (;;) {
     const { words } = placeName({ place: town, seed: Math.floor(luck.next() * 2 ** 32) });
     const forms = formsOf(`ven ${words}`, region).filter((name) => name.length >= SHORTEST && name.length <= LONGEST);
