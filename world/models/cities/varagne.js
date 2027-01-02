@@ -4,7 +4,7 @@ import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import * as W from '../buildings/west.js';
-import { cityModel } from '../buildings/painted.js';
+import { cityModel, stamp, special } from '../buildings/painted.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
 import { stall, scatter } from './market.js';
 import { across, plankBridge, wallEnd } from './common.js';
@@ -95,7 +95,7 @@ export function campouvre() {
   R([[-6, 0], [-60, 0], [-120, 0], [-186, 0]], 13, i); R([[-180, 0], [-206, 2], [-232, 30], [-262, 90], head(223, 380)], 6.6); R([[212, 0], [240, 10], [300, 60]], 6.6); R([[-22, -6], [-20, -50], [0, -92], [22, -132], [44, -190], head(18, 330)], 6);
   const E2 = [[212, -92], [250, -84], [272, -40], [276, 20], [262, 74], [226, 96], [192, 84], [186, 34], [214, 18], [214, -18], [184, -34], [190, -70]]; R([[218, 2], [226, -34], [218, -86]], 4.8, i); R([[220, 4], [212, 44], [222, 90]], 4.8, i); R([[226, -34], [252, -30], [270, -26]], 4, i); R([[222, -62], [250, -66]], 4, i); R([[196, -44], [226, -40]], 4, i); R([[212, 44], [240, 48], [264, 46]], 4, i); R([[194, 62], [216, 66], [250, 74]], 4, i); R([[252, -66], [250, -8], [252, 10]], 4, i);
   // the army halls: three on each side, and one more behind them
-  const hall = (x, z, open, o = {}) => { c.at(x, z, o.ry ?? 0, () => W.armyHall(open), o.ry ? 15 : 52, o.ry ? 52 : 15, .62) }; for (const [x, z, o] of [[-50, -17, 0], [-110, -17, 1], [-168, -17, 0], [-50, 17, 0], [-110, 17, 0], [-168, 17, 0]]) hall(x, z, o);
+  const hall = (x, z, open, o = {}) => { c.at(x, z, o.ry ?? 0, () => open === 2 ? stamp(special('../single/army-hall-grain-market')) : W.armyHall(open), o.ry ? 15 : 52, o.ry ? 52 : 15, .62) }; for (const [x, z, o] of [[-50, -17, 2], [-110, -17, 1], [-168, -17, 0], [-50, 17, 0], [-110, 17, 0], [-168, 17, 0]]) hall(x, z, o);
   c.jobs.push(() => { for (let q = 0; q < 7; q++) for (const s of [-1, 1]) { const x = -22 - q * 29 + (s > 0 ? 0 : 1.4) + (q % 3 ? 0 : 1.4); if (x < -196) continue; on(x, c.y(x, s * 8.2), s * 8.2, s > 0 ? I : 0, () => king(0, 0, 0, 7, [2, 3, 1, 4, 2, 4, 3, 2][(q * 3 + (s > 0 ? 1 : 4)) % 8])) } });
   c.jobs.push(() => { for (const x of [-34, -66, -95, -125, -154]) for (const s of [-1, 1]) if ((x * s) % 5 != 1) { const q = k => (Math.sin((x * 7 + s * 3 + k) * 12.9898) * 43758.5453 % 1 + 1) % 1, X = x + s * 3 + q(1) * 14 - 7, Z = s * (5 + q(2) * 3); on(X, c.y(X, Z) + .1, Z, (s > 0 ? I : 0) + q(3) - .5, () => { stall(0, 0, 0); folk(4, 4, 2) }) }; for (const [x, z] of [[-20, 1], [-78, -1], [-140, 1.4]]) on(x, c.y(x, z) + .1, z, 0, () => B.cart(0, 0, P)) });
   // lanes around the halls: houses for the people who work there
