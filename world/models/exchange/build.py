@@ -38,10 +38,11 @@ swing = pos(*F, hips=(-.04, -.08, -.04), yaw=-9, tw=-18, ln=0, grip=(-.45, 1.3, 
 CUT = ((0, fire), (10, fire), (19, swing), (28, up), (46, top), (50, forward(stride, STEP * .55, 0)), (54, forward(down, STEP, STEP * .4)), (58, forward(down, STEP, STEP * .9)))
 # water: side-on, a long arm, the hilt near the shoulder, and the point draws small circles
 W = ((-.02, .2, -20, 0, 0), (.06, -.2, 60, 0, 0))
-water = pos(*W, hips=(0, -.08, 0), yaw=38, tw=8, ln=2, grip=(-.22, 1.22, .5), blade=(.06, .3, .95), free=(.4, 1.0, -.16))
-def circle(a): return dict(water, grip=(-.22 + .04 * math.cos(a), 1.22 + .04 * math.sin(a), .5), blade=(.06 + .07 * math.cos(a), .3 + .07 * math.sin(a), .95))
+water = pos(*W, hips=(0, -.08, 0), yaw=38, tw=8, ln=2, grip=(-.16, 1.08, .38), blade=(.15, .8, .58), free=(.4, 1.0, -.16))
+def circle(a): return dict(water, blade=(.15 + .07 * math.cos(a), .8 + .05 * math.sin(a), .58 - .06 * math.sin(a)))
 # the parry: the blade lies across, on the way of the blow, and the body turns with it
-block = pos(*W, hips=(-.03, -.11, -.08), yaw=24, tw=-6, ln=-2, grip=(-.24, 1.28, .36), blade=(.76, .62, .18), free=(.42, 1.06, .1))
+block = pos(*W, hips=(-.03, -.11, -.08), yaw=24, tw=-6, ln=-2, grip=(-.3, 1.18, .44), blade=(.7, .7, .16), free=(.42, 1.06, .1))
+over = pos(*W, hips=(-.015, -.095, -.04), yaw=31, tw=1, ln=0, grip=(-.23, 1.15, .42), blade=(.42, .88, .26), free=(.41, 1.03, -.03))  # on the way the point goes over the top
 
 def frames(keys, name):  # every frame of a movement: the bones and the sword
     n, at, shapes = once(keys, name); out = []
@@ -53,11 +54,11 @@ def frames(keys, name):  # every frame of a movement: the bones and the sword
 
 # the water stands before the blow, turns into the parry, holds it and stands again. hit: the frame of the blow
 def parry(hit):
-    wait = tuple((f, circle(f / 12 * math.pi / 2)) for f in range(0, hit - 16, 6))
-    return wait + ((hit - 16, water), (hit - 7, block), (hit + 16, block), (hit + 36, water))
+    wait = tuple((f, circle(f / 12 * math.pi / 2)) for f in range(0, hit - 30, 6))
+    return wait + ((hit - 30, water), (hit - 18, over), (hit - 5, block), (hit + 16, block), (hit + 30, over), (hit + 46, water))
 
 # the surge of water grows in front of the sword that parries, so the cut stops there
-sword = take(*SWORDS['parry']); wall = DISTANCE - max(x['reach'] for x in frames(parry(54), 'parry')[54 - 7:54 + 17]) - .08
+sword = take(*SWORDS['parry']); wall = DISTANCE - max(x['reach'] for x in frames(parry(54), 'parry')[54 - 9:54 + 17]) - .08
 sword = take(*SWORDS['attack'])
 def reached(f):
     pose(between(CUT, f)); a, b, _ = blade(); return a, b
@@ -65,9 +66,9 @@ hit = next(f for f in range(47, 59) if -reached(f)[1].y >= wall)
 a, b = reached(hit); p = a.lerp(b, max(0, min(1, (wall + a.y) / (a.y - b.y))))
 # the cut stops at the shield: it springs back, and the knight holds there before it stands again
 done = lambda s: dict(forward(s, STEP), hips=(s['hips'][0], s['hips'][1], s['hips'][2] + STEP))
-STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, between(CUT, hit)), (hit + 5, between(CUT, hit - 2)), (hit + 16, between(CUT, hit - 2)), (hit + 36, forward(fire, STEP)))
+STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, between(CUT, hit)), (hit + 7, between(CUT, hit - 2)), (hit + 18, between(CUT, hit - 2)), (hit + 36, forward(fire, STEP)))
 PARRY = parry(hit)
-times = dict(distance=DISTANCE, hit=hit / 24, end=(hit + 44) / 24, point=[p.x, p.z, wall - .12], swords={})
+times = dict(distance=DISTANCE, hit=hit / 24, end=(hit + 52) / 24, point=[p.x, p.z, wall - .12], swords={})
 for who, keys in (('attack', STOPPED), ('parry', PARRY)):
     sword = take(*SWORDS[who]); times['swords'][who] = dict(grip=SWORDS[who][1], top=blade()[2])
     got = frames(keys, who)
