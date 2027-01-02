@@ -15,6 +15,7 @@ A company is a large group of fighters with a captain, a name and a banner. Merc
 - **How it lives.** It eats from its own coins. With no coins it robs or loses people.
 - **Work.** A ruler who is at war hires a near company. A town with much trade pays one to stay and protect the region. A company can take slave hunting as a job.
 - **Robbery.** A company robs grain, coins and metal carts. It does not take a town with a robbery.
+- **Pay to stay out.** When a ruler hires a company for a war, the enemy can pay it more to stay out. Each side pays once. Orders do not pay. A loyal captain often says no and gains honour. A captain who takes the coins loses much honour and becomes infamous. A captain with little loyalty can take both payments and fight all the same.
 - **Loyalty.** A captain with little loyalty can change sides before a battle, or take the town that pays the company.
 - **The end.** A company ends when it takes a town, or when it has too few people. A famous one can lose more people and still live.
 - **Camps.** The camp is near a town, an inn or a village, and it moves to where the chances are. The four [companies of Mirova](tranelle-the-companies-of-mirova.md) keep their wells.

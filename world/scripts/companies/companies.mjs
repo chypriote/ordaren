@@ -138,7 +138,26 @@ export function hired(food, lands, [who, town], strength, luck) {
     const changes = own.happens(less(loyalty, 4, 6) * more(strength(enemy) / strength(side), 1.5));
     hires.push({ company, by: side, side: changes ? enemy : side, changes, pays: wage(food, company, land) });
   }
+  for (const hire of hires) if (!hire.changes) paysOff(food, lands, hire, hires, [who, town], strength, luck.at('off', hire.by));
   return hires;
+}
+
+const PAYS_OFF = 0.5, LARGE = 0.3, LEAST = 1.2, SPAN = 0.8, CHEATS = 0.6;
+// The enemy can pay a hired company to stay out, once. A loyal captain often says no, and one with little loyalty can take the coins and fight.
+// Rules: companies 18, companies 19.
+function paysOff(food, lands, hire, hires, sides, strength, luck) {
+  const { company, by, pays } = hire, from = sides.find((side) => side !== by), land = landIn(lands, from);
+  if (!land?.ruler) return;
+  if (!luck.happens(PAYS_OFF * more(land.ruler.cleverness, 5, 3) * more(company.many / Math.max(1, strength(from)), LARGE, 2))) return;
+  const fighters = (side) => strength(side) + sum(hires.filter((one) => one.side === side), (one) => one.company.many);
+  // How likely the side that hired the company wins.
+  const chances = fighters(by) / Math.max(1, fighters(by) + fighters(from));
+  const { loyalty } = captain(food, company, luck);
+  const price = pays * (LEAST + SPAN * (loyalty / 10 + chances) / 2);
+  const owes = sum(hires.filter((one) => one.by === from), (one) => one.pays);
+  if (canSpend(land) <= price + owes) return;
+  const takes = luck.happens(less(loyalty, 6) * less(chances, 0.6));
+  hire.offer = { from, price, takes, fights: !takes || luck.happens(CHEATS * less(loyalty, 4)) };
 }
 
 // A company without a job that the coins can pay, a famous one first. A guild hires it for a short errand, so it pays
@@ -160,15 +179,26 @@ export const companyArmy = (company, to) => ({
   name: company.name, fighters: { farmers: 0, soldiers: company.many }, days: km(company.camp, to) / ARMY, carts: 0, bearers: [], leader: null, training: 6, loyalty: 4, hope: 6, walls: 0,
 });
 
-// After the war, the ruler pays, and the dead of the company are gone.
-export function settle(food, lands, { company, by, pays }, dead) {
-  const land = landIn(lands, by);
-  const paid = Math.min(pays, coinsOf(land));
-  gets(land, -paid, 'companies');
-  spend(land, paid);
-  company.coins += paid;
+// After the war, the ruler pays, and the enemy pays too when the captain took its offer. The dead of the company are gone.
+// A captain who takes the offer loses honour and gets fame. One who says no gets more honour.
+export function settle(food, lands, { company, by, pays, offer }, dead) {
+  const pay = (name, value) => {
+    const land = landIn(lands, name), paid = Math.min(value, coinsOf(land));
+    gets(land, -paid, 'companies');
+    spend(land, paid);
+    company.coins += paid;
+  };
+  pay(by, pays);
   company.many = Math.max(0, company.many - dead);
+  if (offer?.takes) {
+    pay(offer.from, offer.price);
+    company.honour = Math.max(1, company.honour - 3);
+    company.fame = Math.min(10, company.fame + 1);
+    company.idle = 0;
+    return;
+  }
   served(company);
+  if (offer) company.honour = Math.min(10, company.honour + 1);
 }
 
 const PROTECTS = 0.12, YEARS = 3, RICH_TRADE = 1.1, CALMS = 0.1, DEAD = [0.1, 0.3];
