@@ -2,12 +2,11 @@
 # The knight and the movements are those of motion-test/. Run: python3 build.py   (needs pip install bpy)
 import bpy, json, math, os, sys
 from mathutils import Vector, Matrix
-from mathutils.geometry import intersect_line_line
 EX = os.path.dirname(os.path.abspath(__file__))
 sys.argv = ['build', '--', EX]
 moves = os.path.join(EX, '../motion-test/knight_moves.py')
 exec(compile(open(moves).read(), moves, 'exec'), g := dict(__file__=moves, __name__='moves'))
-pose, between, once, turn, legs, CUT, PARRY, guard, meshes, rig, sc = (g[k] for k in 'pose between once turn legs CUT PARRY guard meshes rig sc'.split())
+pose, between, once, base, meshes, rig, sc = (g[k] for k in 'pose between once base meshes rig sc'.split())
 
 # the great swords, and where the middle of the hand is on each, from the end of the pommel: right under the crossguard
 SWORDS = {'attack': ('fire-1', .29), 'parry': ('water-1', .19)}
@@ -20,47 +19,61 @@ def blade():  # the ends of the blade, from above the crossguard to the point
     s = g['sword']; top = max(v.co.z for v in s.data.vertices)
     return s.matrix_world @ Vector((0, 0, g['GRIP'] + .15)), s.matrix_world @ Vector((0, 0, top)), top
 
+# ---------- the poses, after the stances in the wiki: fire waits low and then lifts the sword, water stands side-on with a long arm
+DISTANCE, STEP = 2.9, .8  # from one knight to the other when they start, and how far the cut steps forward
+def pos(R, L, **k):  # a pose: the feet as (x, forward, turn, lift, pitch)
+    return dict(base, R=R, L=L, **k)
+def forward(p, dz, dr=None):  # the same pose, dz further to the front; dr: how far the right foot has come
+    move = lambda v, by: (v[0], v[1], v[2] + by)
+    return dict(p, hips=move(p['hips'], dz), grip=move(p['grip'], dz), free=move(p['free'], dz), L=(p['L'][0], p['L'][1] + dz) + p['L'][2:], R=(p['R'][0], p['R'][1] + (dz if dr is None else dr)) + p['R'][2:])
+# fire: the front knee bent, the body forward, the hilt at the hip and the point up at the enemy
+F = ((-.05, -.18, -32, 0, 0), (.04, .22, 4, 0, 0))
+fire = pos(*F, hips=(-.02, -.11, .03), yaw=-8, tw=-8, ln=11, grip=(-.34, .93, .22), blade=(.08, .62, .78), free=(.38, 1.0, .24))
+# the breath in: the blade rises above the head, and the body waits there
+up = pos(*F, hips=(-.06, -.085, -.09), yaw=-12, tw=-25, ln=-6, grip=(-.48, 1.52, .06), blade=(-.15, .68, -.72), free=(.34, 1.14, .36))
+top = dict(up, hips=(-.06, -.09, -.1), tw=-27, ln=-7, grip=(-.48, 1.53, .04), blade=(-.15, .62, -.77))
+stride = pos((F[0][0], F[0][1], F[0][2], 0, 14), (F[1][0], F[1][1], F[1][2], .13, -10), hips=(-.01, -.07, .02), yaw=-8, tw=-6, ln=8, grip=(-.47, 1.31, .49), blade=(0, .92, .38), free=(.42, 1.08, .28))
+down = pos(*F, hips=(.03, -.17, .14), yaw=-4, tw=20, ln=24, grip=(-.3, .95, .52), blade=(0, .06, 1), free=(.44, 1.0, .14))
+swing = pos(*F, hips=(-.04, -.08, -.04), yaw=-9, tw=-18, ln=0, grip=(-.45, 1.3, .24), blade=(-.15, .98, .08), free=(.34, 1.1, .34))
+CUT = ((0, fire), (10, fire), (19, swing), (28, up), (46, top), (50, forward(stride, STEP * .55, 0)), (54, forward(down, STEP, STEP * .4)), (58, forward(down, STEP, STEP * .9)))
+# water: side-on, a long arm, the hilt near the shoulder, and the point draws small circles
+W = ((-.02, .2, -20, 0, 0), (.06, -.2, 60, 0, 0))
+water = pos(*W, hips=(0, -.08, 0), yaw=38, tw=8, ln=2, grip=(-.22, 1.22, .5), blade=(.06, .3, .95), free=(.4, 1.0, -.16))
+def circle(a): return dict(water, grip=(-.22 + .04 * math.cos(a), 1.22 + .04 * math.sin(a), .5), blade=(.06 + .07 * math.cos(a), .3 + .07 * math.sin(a), .95))
+# the parry: the blade lies across, on the way of the blow, and the body turns with it
+block = pos(*W, hips=(-.03, -.11, -.08), yaw=24, tw=-6, ln=-2, grip=(-.24, 1.28, .36), blade=(.76, .62, .18), free=(.42, 1.06, .1))
+
 def frames(keys, name):  # every frame of a movement: the bones and the sword
     n, at, shapes = once(keys, name); out = []
     for f in range(n):
         pose(between(keys, f), shapes[f], at(f))
-        crossed = g['crossings']()
-        out.append(dict(bones={b.name: b.matrix_basis.copy() for b in rig.pose.bones}, sword=g['sword'].matrix_world.copy(), blade=blade()[:2], crossed=crossed))
+        s = g['sword']; reach = max(-(s.matrix_world @ v.co).y for v in s.data.vertices)  # how far to the front the sword goes
+        out.append(dict(bones={b.name: b.matrix_basis.copy() for b in rig.pose.bones}, sword=s.matrix_world.copy(), blade=blade()[:2], reach=reach, crossed=g['crossings']()))
     return out
 
-# where the two blades are nearest, with the defender turned around, d in front of the attacker
-def nearest(a, b, d):
-    back = Matrix.Translation((0, -d, 0)) @ Matrix.Rotation(math.pi, 4, 'Z'); b0, b1 = back @ b[0], back @ b[1]
-    p, q = intersect_line_line(a[0], a[1], b0, b1) or (a[0], b0)
-    def on(x, s0, s1): u = max(0, min(1, (x - s0).dot(s1 - s0) / (s1 - s0).length_squared)); return s0.lerp(s1, u)
-    p = on(p, *a); q = on(q, b0, b1); p = on(q, *a)
-    return (p - q).length, p, q
-HOLD = 12  # the frame of the parry that stands against the blow
-def meeting(cut, stand):  # the distance at which the cut first meets the parry high on its way down
-    best = None
-    for d in (x / 20 for x in range(36, 64)):
-        for f in range(19, 29):
-            gap, p, q = nearest(cut[f]['blade'], stand[HOLD]['blade'], d)
-            if gap < .06:
-                score = abs(p.z - 1.45) + abs(f - 23) * .05 + gap
-                if best is None or score < best[0]: best = (score, d, f, p, q)
-                break
-    return best[1:]
+# the water stands before the blow, turns into the parry, holds it and stands again. hit: the frame of the blow
+def parry(hit):
+    wait = tuple((f, circle(f / 12 * math.pi / 2)) for f in range(0, hit - 16, 6))
+    return wait + ((hit - 16, water), (hit - 7, block), (hit + 16, block), (hit + 36, water))
 
-sword = take(*SWORDS['parry']); stand = frames(PARRY, 'parry')
-sword = take(*SWORDS['attack']); d, hit, p, q = meeting(frames(CUT, 'cut'), stand)
-# the cut stops at the parry: it springs back and returns to the guard
-STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, between(CUT, hit)), (hit + 4, between(CUT, hit - 2)), (hit + 9, between(CUT, hit - 3)), (hit + 24, guard))
-times = dict(distance=d, hit=hit / 24, point=[(p.x + q.x) / 2, (p.z + q.z) / 2, -(p.y + q.y) / 2], swords={})
+# the surge of water grows in front of the sword that parries, so the cut stops there
+sword = take(*SWORDS['parry']); wall = DISTANCE - max(x['reach'] for x in frames(parry(54), 'parry')[54 - 7:54 + 17]) - .08
+sword = take(*SWORDS['attack'])
+def reached(f):
+    pose(between(CUT, f)); a, b, _ = blade(); return a, b
+hit = next(f for f in range(47, 59) if -reached(f)[1].y >= wall)
+a, b = reached(hit); p = a.lerp(b, max(0, min(1, (wall + a.y) / (a.y - b.y))))
+# the cut stops at the shield: it springs back, and the knight holds there before it stands again
+done = lambda s: dict(forward(s, STEP), hips=(s['hips'][0], s['hips'][1], s['hips'][2] + STEP))
+STOPPED = tuple(k for k in CUT if k[0] < hit) + ((hit, between(CUT, hit)), (hit + 5, between(CUT, hit - 2)), (hit + 16, between(CUT, hit - 2)), (hit + 36, forward(fire, STEP)))
+PARRY = parry(hit)
+times = dict(distance=DISTANCE, hit=hit / 24, end=(hit + 44) / 24, point=[p.x, p.z, wall - .12], swords={})
 for who, keys in (('attack', STOPPED), ('parry', PARRY)):
-    sword = take(*SWORDS[who]); top = blade()[2]
-    times['swords'][who] = dict(grip=SWORDS[who][1], top=top)
-    got = frames(keys, 'cut' if who == 'attack' else 'parry')
+    sword = take(*SWORDS[who]); times['swords'][who] = dict(grip=SWORDS[who][1], top=blade()[2])
+    got = frames(keys, who)
     print('CHECK', who, {f: x['crossed'] for f, x in enumerate(got) if any(x['crossed'].values())} or 'no crossings')
     # keys are written after all poses, so that a written key cannot move the next pose
     rig.animation_data_clear(); sword.animation_data_clear(); sword.rotation_mode = 'QUATERNION'
-    late = hit - HOLD if who == 'parry' else 0
-    if late > 0: got = [got[0]] * late + got
     for f, x in enumerate(got):
         for b in rig.pose.bones:
             b.rotation_mode = 'QUATERNION'; b.matrix_basis = x['bones'][b.name]
