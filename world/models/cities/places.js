@@ -12,7 +12,7 @@ import * as S2 from './sorenai.js';
 import * as G2 from './groves.js';
 import { solvano, vauquet, campouvre } from './varagne.js';
 import { cityModel } from '../buildings/painted.js';
-import { City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
+import { painted, City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), cutS = M('block', '#a39b88'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), cols = ['#7d5a4a', '#5a6a58', '#8a6a3a', '#58606c', '#6d5a3c'];
 export const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
 export const folk = (n, w, d) => { for (let i = 0; i < n; i++) person(r(w, -w), r(d, -d), cols[i % 5]) };
@@ -97,9 +97,9 @@ function girest() {
 }
 
 // ---- Anganato
-export const wallS = M('block', '#cbb9a6'), wallD = M('stone', '#bba791'), rockC = [M('plaster', '#b9a48d'), M('plaster', '#c4b09a')], pink = C('#e79a98'), crust = M('plaster', '#efe3dc');
+export const wallS = painted(M('block', '#cbb9a6')), wallD = painted(M('stone', '#bba791')), rockC = [M('plaster', '#b9a48d'), M('plaster', '#c4b09a')], pink = C('#e79a98'), crustM = M('earth', '#e3d5c6'), pinkM = M('earth', '#d98884');
 export const net = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = 'rgba(244,240,232,.95)'; g.lineWidth = 3; for (let i = 0; i <= 128; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 9, 64); g.lineTo(i, 128); g.moveTo(0, i); g.lineTo(64, i + 7); g.lineTo(128, i); g.stroke() } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; const m = new T.MeshLambertMaterial({ map: t, transparent: true, side: T.DoubleSide, depthWrite: false }); m.userData.air = 1; return m })();
-export const globe = (x, y, z, s, open) => { ball(s, crust, x, y + s * .5, z); if (open) { disc(s * .8, pink, x, y + s * .7, z + s * .72); ball(s * .35, C('#d8736f'), x, y + s * .7, z + s * .66) } };
+export const globe = (x, y, z, s, open) => { scaled(x, y + s * .5, z, r(6.3), [s * 1.1, s * .85, s], () => rock(crustM)); if (open) scaled(x, y + s * 1.1, z, r(6.3), [s * .6, s * .35, s * .6], () => rock(pinkM)) };
 // a net that catches mist: a sack of cords below a cross bar. The water runs to its tip and drops into a jar
 export const mist = (x, y, z, h, ry) => on(x, y, z, ry, () => { const w = 3.1, t = h - .8; rod([-.1, -1, -.5], [.15, h, -.5], .2, beam); rod([-w - .3, t, -.4], [w + .3, t + .3, -.4], .12, beam); const n = 6, m = 6, q = (i, j) => { const u = i / n * 2 - 1, v = j / m, k = 1 - v ** 1.7 * .86; return [u * w * k, t - v * (h * .66) - (1 - u * u) * .9 * (1 - v), -.3 + Math.sin(v * I) * 1.7 * (1 - u * u * .7)] }; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) quad([q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j + 1)], net); cyl(.75, .55, 1.4, M('plaster', '#8a5f42'), 0, 0, .3, 10); for (const s of [-1, 1]) rod([0, h - .4, -.5], [s * 3.4, 0, -3.4], .035, beam) });
 function anganato() {
