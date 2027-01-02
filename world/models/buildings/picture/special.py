@@ -807,11 +807,358 @@ SPECIAL.update({'hall-divided-in-two': (hall_divided, ['two-signs' if n == 'quin
     'oven-ring-of-seats': (oven_ring, OVEN), 'oven-in-the-old-lava': (oven_in_the_lava, OVEN), 'oven-with-a-roof': (oven_with_a_roof, OVEN+['mat', 'bark']), 'oven-two-mouths': (oven_two_mouths, OVEN),
     'council-yard-with-steps': (council_yard, COUNCIL), 'council-on-a-slope': (council_on_a_slope, COUNCIL+['earth']), 'council-at-the-market': (council_at_the_market, COUNCIL+['lit']), 'council-around-the-water': (council_around_the_water, COUNCIL+['water'])})
 
+GREYROOF = ((.77, .78, .79), (1, 1, 1))
+# ---------- large places: walls, plain houses, and the castles
+def block_house(x, y, w, d, h, rise, ry=0, z=0, mat='castle', roof='slate', color=GREYROOF, windows=2, door=True, cell=6.0, chim=False):
+    'a house seen from far: plain walls, small dark openings, one roof. ry: 0 when the long side w goes along x'
+    M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, z)); Q = lambda a, b, k=0: c+M @ V((a, b, k)); u, v = M @ V((1, 0, 0)), M @ V((0, 1, 0))
+    for o, a, L, out in ((Q(-w/2, -d/2), u, w, -v), (Q(w/2, -d/2), v, d, u), (Q(w/2, d/2), -u, w, v), (Q(-w/2, d/2), -v, d, -u)):
+        face(mat, [o, o+a*L, o+a*L+V((0, 0, h)), o+V((0, 0, h))], tone(.85, 1), o, a, rnd.uniform(0, 12))
+        for i in range(windows if L == w else 0):
+            p = o+a*(L*(i+.5)/windows)+out*.05+V((0, 0, h*.55)); face('dark', [p-a*.3, p+a*.3, p+a*.3+V((0, 0, .9)), p-a*.3+V((0, 0, .9))], (1, 1, 1))
+    if door: p = Q(0, -d/2-.06); face('door', [p-u*.8, p+u*.8, p+u*.8+V((0, 0, 2.2)), p-u*.8+V((0, 0, 2.2))], (1, 1, 1), p, u)
+    gable_wall(Q(-w/2, d/2, h), -v, d, rise, mat); gable_wall(Q(w/2, -d/2, h), v, d, rise, mat)
+    gable((x, y, z+h), w, d, rise, ry, over=.5, eave=.55, th=.25, mat=roof, color=color, cell=cell, lump=.08, trim=None, cap=False)
+    if chim: p = Q(w*.3, d*.15); box(mat, p+V((0, 0, h+rise*.4)), (1.0, 1.0, rise*.9), M, tone(.8, 1))
+
+def curtain(a, b, h, thick=2.0, mat='castle', z=0, teeth_=True, size=1.4):
+    'a wall from a to b, with teeth'
+    a, b = V((*a, z)), V((*b, z)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1))); L = (b-a).length; k = max(1, round(L/7))
+    for i in range(k):
+        p, q = a+u*L*i/k, a+u*L*(i+1)/k
+        for s in (-1, 1):
+            f = [p+n*s*thick/2, q+n*s*thick/2]; face(mat, [f[0], f[1], f[1]+V((0, 0, h)), f[0]+V((0, 0, h))][::s], tone(.82, 1), f[0], u, rnd.uniform(0, 12))
+        face(mat, [p+n*thick/2+V((0, 0, h)), q+n*thick/2+V((0, 0, h)), q-n*thick/2+V((0, 0, h)), p-n*thick/2+V((0, 0, h))][::-1], tone(.85, 1), p, u)
+    for p, s in ((a, -1), (b, 1)): outward(mat, [p+n*thick/2, p-n*thick/2, p-n*thick/2+V((0, 0, h)), p+n*thick/2+V((0, 0, h))], u*s, tone(.8, .95))
+    if teeth_:
+        M = Matrix((u, V((-u.y, u.x, 0)), (0, 0, 1))).transposed(); m = int(L/(size*2.1))
+        for i in range(m): box(mat, a+u*L*(i+.5)/m+n*(thick/2-.3)+V((0, 0, h)), (size, .6, 1.1), M, tone(.86, 1), ('bottom',))
+
+def gate_house(x, y, ry, w=13, d=5, h=9, mat='castle', z=0, roof='slate', color=GREYROOF):
+    M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, z)); side = (w-4)/2
+    for s in (-1, 1): box(mat, c+M @ V((s*(2+side/2), 0, 0)), (side, d, h), M, tone(.86, 1), ('bottom',))
+    box(mat, c+M @ V((0, 0, 4.4)), (4.0, d, h-4.4), M, tone(.86, 1))
+    for s in (-1, 1):
+        P = at(c+M @ V((0, s*d/2, 0)), M @ V((-s, 0, 0)))[0]; face('dark', [P(-2, 0, -.4), P(2, 0, -.4), P(2, 4.4, -.4), P(-2, 4.4, -.4)], (1, 1, 1))
+        for a in (-1, 1): face('door', [P(a*2, 0, .05), P(a*.9, 0, 1.1), P(a*.9, 3.9, 1.1), P(a*2, 3.9, .05)][::a], tone(.8, 1), P(0, 0), (0, 0, 1))
+        bar(P, -2.4, 2.4, 4.6, .1, .45, .4, 'block' if 'block' in BAND else 'wood')
+    gable((x, y, z+h), w, d, 2.4, ry, over=.5, eave=.5, th=.25, mat=roof, color=color, cell=3.5, lump=.08, trim=None, cap=False)
+
+def watch_tower(x, y, w, h, z=0, mat='castle', roof=True):
+    loft(mat, [rect(x, y, w+1.2, w+1.2, z, 2, 2), rect(x, y, w, w, z+2.2, 2, 2), rect(x, y, w, w, z+h, 2, 2)], 0, t=(.84, 1), tri=False, top=True)
+    for k in range(4):
+        a = k*PI/2; M = Matrix.Rotation(a, 3, 'Z'); c = V((x, y, z+h))
+        for i in (-1, 0, 1): box(mat, c+M @ V((i*w*.36, -w/2+.35, 0)), (w*.18, .7, 1.2), M, tone(.86, 1), ('bottom',))
+        P = at(V((x, y, z))+M @ V((0, -w/2, 0)), M @ V((1, 0, 0)))[0]
+        for q in (h*.45, h*.78): face('dark', [P(-.25, q, .05), P(.25, q, .05), P(.25, q+1.4, .05), P(-.25, q+1.4, .05)], (1, 1, 1))
+    if roof: loft('slates' if 'slates' in BAND else 'slate', [rect(x, y, w*.8, w*.8, z+h+.2), rect(x, y, .3, .3, z+h+w*.6)], t=(.8, 1), tri=False)
+
+def grain_store(x, y, w, d, ry=0, z=0, mat='castle'):
+    'the largest building of a castle: thick walls, openings only high up, and a stair to a high door'
+    M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, z))
+    block_house(x, y, w, d, 10, d*.38, ry, z, mat, windows=0, door=False)
+    for s in (-1, 1):
+        for i in range(int(w/5)+1): box(mat, c+M @ V((-w/2+.8+i*(w-1.6)/int(w/5), s*(d/2+.5), 0)), (1.4, 1.1, 8), M, tone(.8, .95), ('bottom',))
+        for i in range(int(w/5)): p = c+M @ V((-w/2+.8+(i+.5)*(w-1.6)/int(w/5), s*(d/2+.05), 8.2)); u = M @ V((s*-1, 0, 0)); face('dark', [p-u*.35, p+u*.35, p+u*.35+V((0, 0, .6)), p-u*.35+V((0, 0, .6))], (1, 1, 1))
+    for i in range(9): box('rubble', c+M @ V((w/2+.9, d/2-.6-i*.55, 0)), (1.6, .56, (i+1)*.4), M, tone(.85, 1), ('bottom',))
+    p = c+M @ V((w/2+.08, -d/2+3.2, 3.6)); u = M @ V((0, 1, 0)); face('door', [p-u*.9, p+u*.9, p+u*.9+V((0, 0, 2.4)), p-u*.9+V((0, 0, 2.4))], (1, 1, 1), p, u)
+
+def ground_slab(x0, y0, x1, y1, mat='ground'):
+    ground(x0, y0, x1, y1, step=8.0, mat=mat)
+
+def castle_of_a_duke():
+    'two stores, and a wall between them and the home'
+    W_, D_ = 42, 28; ground_slab(-W_-1, -D_-1, W_+1, D_+1)
+    for a, b in (((-W_, D_), (-W_, -D_)), ((W_, -D_), (W_, D_)), ((W_, D_), (-W_, D_)), ((-W_, -D_), (-6.5, -D_)), ((6.5, -D_), (W_, -D_))): curtain(a, b, 7)
+    gate_house(0, -D_, 0)
+    grain_store(-24, 15, 26, 13); grain_store(-31, -8, 20, 11, PI/2)
+    curtain((6, -D_), (6, 3), 5, 1.6); curtain((6, 13), (6, D_), 5, 1.6); gate_house(6, 8, PI/2, 10, 3, 6)
+    block_house(23, 17, 34, 11, 8.6, 4.6, mat='brick', roof='brown', color=STRAW, windows=7, chim=True)
+    for x in (14, 34): block_house(x, 7, 14, 8.6, 7.4, 3.8, PI/2, mat='brick', roof='brown', color=STRAW, windows=3)
+    watch_tower(36, -21, 7, 23)
+    for x, y, ry in ((38, -6, PI/2), (26, -23, 0), (-14, -23, 0), (-2, 22, 0)): block_house(x, y, 8, 6, 5.2, 2.6, ry, mat='brick', roof='brown', color=STRAW)
+    draw_well(-6, -8, 1.4)
+
+def castle_on_the_crater_rim():
+    'there is little firm ground, so the wall follows the rock'
+    R_ = [(-20, -13), (-23, 2), (-16, 16), (0, 20), (17, 17), (25, 4), (21, -11), (7, -17), (-7, -18)]; Z = 9.0
+    rings_ = [[V((x*k+(rnd.uniform(-1.2, 1.2) if z < Z else 0), y*k+(rnd.uniform(-1.2, 1.2) if z < Z else 0), z)) for x, y in R_] for k, z in ((1.5, 0), (1.25, 4.4), (1.1, Z))]
+    for A, B in zip(rings_, rings_[1:]):
+        for i in range(9): j = (i+1) % 9; [face('rim', f, tone(.76, 1)) for f in ((A[i], A[j], B[j]), (A[i], B[j], B[i]))]
+    for i in range(9): face('ground', [(0, 0, Z), rings_[-1][i], rings_[-1][(i+1) % 9]], tone(.85, 1))
+    for i in range(9):
+        a, b = R_[i], R_[(i+1) % 9]
+        if i == 7: a = (3, -17.4)
+        if i == 8: b = (-3, -17.7)
+        if i != 8 or True: curtain((a[0], a[1]) if i != 7 else R_[7], (b[0], b[1]) if i != 7 else (3.5, -17.4), 6, 1.6, 'rim', Z) if i != 7 else None
+    curtain(R_[7], (5, -17.6), 6, 1.6, 'rim', Z); curtain((-5, -17.9), R_[8], 6, 1.6, 'rim', Z)
+    gate_house(0, -17.8, 0, 11, 4.6, 8, 'rim', Z, 'olive', ((.66, .63, .5), (1, .98, .94)))
+    for i in range(24): box('rimblock', (0, -41+i*.82, 0), (4, .84, .4+i*.375), t=tone(.84, 1))
+    kw = dict(mat='rim', roof='olive', color=((.66, .63, .5), (1, .98, .94)), z=Z)
+    grain_store(-7, 7, 21, 11, .12, Z, 'rim'); block_house(11, 8, 9, 9.6, 7, 4.4, -.12, windows=3, chim=True, **kw); block_house(-14, -6, 6, 8, 3, 2.4, .2, **kw); draw_well(4, -6, 1.2)
+
+def castle_with_one_house():
+    'a lord with few villages: the grain lies below, and the family lives above it'
+    W_ = 19; ground_slab(-W_-1, -W_-1, W_+1, W_+1)
+    for a, b in (((-W_, W_), (-W_, -W_)), ((W_, -W_), (W_, W_)), ((W_, W_), (-W_, W_)), ((-W_, -W_), (-4.5, -W_)), ((4.5, -W_), (W_, -W_))): curtain(a, b, 4, 1.6)
+    gate_house(0, -W_, 0, 9, 4, 6)
+    cx, cy = -3, 4
+    block_house(cx, cy, 19, 16, 10, .01, windows=0, door=True)
+    for i in range(4):
+        for s in (-1, 1): box('castle', (cx-8.6+i*17.2/3, cy+s*8.4, 0), (1.4, 1.2, 8.4), t=tone(.8, .95), skip=('bottom',))
+    block_house(cx, cy, 19.6, 16.6, 10, 6.5, z=10, mat='brick', roof='brown', color=STRAW, windows=5, door=False, cell=4.0, chim=True)
+    for i in range(26): box('rubble', (cx+19.4-9.9-.0+1.4, cy-9+i*.5, 0), (1.8, .52, .4*(i+1)), t=tone(.85, 1), skip=('bottom',))
+    box('wood', (cx, cy, 26.4), (3, 3, 2.6), t=tone(.8, 1)); loft('brown', [rect(cx, cy, 3.8, 3.8, 29), rect(cx, cy, .2, .2, 31)], t=(.8, 1), tri=False)
+    for x, y, ry in ((-14, -11, PI/2), (13, 12, PI/2), (12, -12, 0)): block_house(x, y, 7, 5.6, 2.7, 2.2, ry, mat='brick', roof='brown', color=STRAW)
+    draw_well(9, -7, 1.2)
+
+# ---------- main strongholds of the orders: a wall at both ends of a narrow place, three rows of houses, and a high tower
+HOUSE_ = dict(mat='grey', roof='slates', color=GREYROOF)
+def gate_wall(x, y0, y1, h=11):
+    'a wall of 11 m that closes the valley, with a gate house over the road (the road goes along x, at y = 0)'
+    curtain((x, y0), (x, -8), h, 3, 'grey'); curtain((x, 8), (x, y1), h, 3, 'grey'); gate_house(x, 0, PI/2, 16, 6, 14, 'grey', 0, 'slates')
+    for s in (-1, 1):
+        P = at((x+s*3.35, 0, 0), (0, s, 0))[0]
+        for k in range(5): beam(P(-1.8+k*.9, 4.3, 0), P(-1.8+k*.9, 7.6, 0), .16, .16, 'wood')
+        beam(P(-2, 5.4, 0), P(2, 5.4, 0), .16, .16, 'wood'); beam(P(0, 7.6, 0), P(0, 9.5, 0), .07, .07, 'rope')
+
+def mountain(X, y0, y1, z1, s=1, cols=14):
+    'the flank of the mountain, from y0 at the ground to y1 at the height z1'
+    rows = [[V((-X+2*X*i/cols+(rnd.uniform(-3, 3) if 0 < i < cols else 0), s*(y0+(y1-y0)*f+(rnd.uniform(-2.5, 2.5) if f else 0)), z1*f**1.15+(rnd.uniform(-2, 2) if f else 0))) for i in range(cols+1)] for f in (0, .2, .4, .6, .8, 1)]
+    for A, B in zip(rows, rows[1:]):
+        for i in range(cols):
+            for f in ((A[i], A[i+1], B[i+1]), (A[i], B[i+1], B[i])): outward('crag', list(f), (0, -s, 1), tone(.7, 1))
+    back = lambda p: V((p.x, s*(y1+14), 0))
+    for a, b in zip(rows[-1], rows[-1][1:]): outward('crag', [a, b, back(b), back(a)], (0, s, 1), tone(.65, .85))
+    for i, o in ((0, -1), (cols, 1)):
+        col = [r[i] for r in rows]
+        for a, b in zip(col, col[1:]+[back(col[-1])]): outward('crag', [V((a.x, s*(y1+14), 0)), a, b], (o, 0, 0), tone(.65, .85))
+
+def row_of_houses(y, z, x0, x1, n, w=11, d=8, h=8, face_=0):
+    for i in range(n):
+        x = x0+(x1-x0)*(i+.5)/n; hh = h*rnd.uniform(.85, 1.2)
+        box('grey', (x, y, z-6), (w+.8, d+.8, 6), t=tone(.7, .9), skip=('bottom',))
+        block_house(x+rnd.uniform(-.8, .8), y+rnd.uniform(-.6, .6), w*rnd.uniform(.88, 1.05), d, hh, d*.42, face_, z, windows=3, chim=i % 2 == 0, **HOUSE_)
+
+def high_tower(x, y, z, h):
+    loft('crag', [rect(x, y, 17, 14, 0, 3, 3), rect(x, y, 13, 11, z*.6, 3, 3), rect(x, y, 10.6, 9.6, z, 3, 3)], [0, 1.2, 0], t=(.7, 1))
+    watch_tower(x, y, 8.6, h, z, 'grey')
+
+def stronghold_on_one_slope():
+    ground_slab(-70, -24, 70, 30)
+    mountain(68, 16, 58, 62)
+    gate_wall(-52, -24, 30); gate_wall(52, -24, 30)
+    block_house(-16, 12, 30, 14, 12, 7, mat='grey', roof='slates', windows=5, cell=5)
+    row_of_houses(12, 1, 4, 44, 3); row_of_houses(25, 11, -40, 38, 6); row_of_houses(36, 22, -30, 32, 4)
+    high_tower(44, 42, 40, 26); block_house(-34, -15, 14, 8, 6, 3, **HOUSE_)
+    for i in range(34): box('rimblock', (30+i*.4, 16+i*.8, i*1.18), (2.4, .9, .5), Matrix.Rotation(-.45, 3, 'Z'), tone(.75, 1))
+
+def stronghold_on_both_slopes():
+    ground_slab(-70, -22, 70, 22)
+    mountain(68, 20, 58, 52); mountain(68, 20, 52, 40, -1)
+    gate_wall(-52, -22, 22); gate_wall(52, -22, 22)
+    block_house(-12, 15, 30, 14, 12, 7, mat='grey', roof='slates', windows=5, cell=5); row_of_houses(16, 1, 8, 44, 3)
+    row_of_houses(28, 10, -38, 40, 5)
+    row_of_houses(-16, 1, -42, 42, 5, face_=PI); row_of_houses(-28, 10, -34, 36, 4, face_=PI)
+    high_tower(36, 36, 34, 24)
+
+def stronghold_on_a_spur():
+    'the road goes around the foot of the mountain, and the houses stand above the bend'
+    ground_slab(-66, -34, 66, 14)
+    mountain(40, 2, 48, 58)
+    gate_wall(-52, -34, 14, 11); gate_wall(52, -34, 14, 11)
+    block_house(-8, 2, 28, 13, 12, 7, mat='grey', roof='slates', windows=5, cell=5)
+    row_of_houses(13, 10, -28, 30, 4); row_of_houses(24, 20, -24, 24, 4); row_of_houses(34, 31, -14, 16, 2)
+    high_tower(10, 42, 44, 22)
+    for x, y in ((-30, -8), (24, -6)): block_house(x, y, 12, 8, 6, 3.2, **HOUSE_)
+
+def stronghold_on_the_plain():
+    'no mountain helps, so a wall goes around all houses and the tower stands in the middle'
+    W_, D_ = 52, 40; ground_slab(-W_-2, -D_-2, W_+2, D_+2)
+    curtain((W_, D_), (-W_, D_), 11, 2.4, 'grey'); curtain((-W_, -D_), (W_, -D_), 11, 2.4, 'grey')
+    for x in (-W_, W_): curtain((x, -D_), (x, -8), 11, 2.4, 'grey'); curtain((x, 8), (x, D_), 11, 2.4, 'grey'); gate_house(x, 0, PI/2, 16, 7, 14, 'grey', 0, 'slates')
+    box('grey', (0, 13.6, 0), (15, 15, 9), t=(.9, .9, .9), skip=('bottom',)); watch_tower(0, 13.6, 10, 41, 9, 'grey')
+    block_house(-29, 26, 30, 14, 12, 7, mat='grey', roof='slates', windows=5, cell=5)
+    for x, y, w in ((27, 28, 26), (-33, -28, 14), (-14, -28, 12), (42, -28, 12), (10, -29, 10), (27, -29, 12), (-42, 12, 12), (40, 13, 12), (-22, 12, 10)):
+        block_house(x, y, w, 9, 9*rnd.uniform(.85, 1.25), 4, windows=max(2, w//5), chim=True, **HOUSE_)
+
+# ---------- trading posts of Medrenne: a wall around 34 long houses of short logs with grass on the roofs
+def log_wall(a, b, h=5.0, z=0):
+    a, b = V((*a, z)), V((*b, z)); u = (b-a).normalized(); n = u.cross(V((0, 0, 1))); L = (b-a).length; m = round(L/3.2)
+    for i in range(m):
+        p, q = a+u*L*i/m, a+u*L*(i+1)/m; hh = h*rnd.uniform(.95, 1.05)
+        for s in (-1, 1): f = [p+n*s*.3, q+n*s*.3, q+n*s*.3+V((0, 0, hh)), p+n*s*.3+V((0, 0, hh))]; face('log', f[::s], tone(.72, 1), p, (0, 0, 1), rnd.uniform(0, 12))
+        face('end', [p+n*.3+V((0, 0, hh)), q+n*.3+V((0, 0, hh)), q-n*.3+V((0, 0, hh)), p-n*.3+V((0, 0, hh))][::-1], tone(.7, .9))
+        loft('log', [ring(p.x, p.y, .5, z, 5), ring(p.x, p.y, .46, z+hh+.4, 5), ring(p.x, p.y, .04, z+hh+1.0, 5)], t=(.7, 1), tri=False)
+
+def long_house(x, y, ry, L=18, z=0):
+    'a long house of short logs with a roof of grass. Its door is at one end'
+    M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, z)); Q = lambda a, b, k=0: c+M @ V((a, b, k)); w, h, r = 6.6, 2.4, 2.4
+    for o, e in ((Q(-w/2, -L/2), Q(w/2, -L/2)), (Q(w/2, -L/2), Q(w/2, L/2)), (Q(w/2, L/2), Q(-w/2, L/2)), (Q(-w/2, L/2), Q(-w/2, -L/2))): face('log', [o, e, e+V((0, 0, h)), o+V((0, 0, h))], tone(.72, 1), o, (e-o).normalized(), rnd.uniform(0, 12))
+    for s in (-1, 1):
+        gable_wall(Q(-s*w/2, s*L/2, h), M @ V((s, 0, 0)), w, r, 'log')
+        face('turf', [Q(s*(w/2+.6), -L/2-.5, h-.35), Q(s*(w/2+.6), L/2+.5, h-.35), Q(0, L/2+.5, h+r+.15), Q(0, -L/2-.5, h+r+.15)][::s], tone(.75, 1), c, M @ V((0, 1, 0)), rnd.uniform(0, 12))
+        face('dark', [Q(s*(w/2+.6), -L/2-.5, h-.35), Q(s*(w/2+.6), L/2+.5, h-.35), Q(0, L/2+.5, h+r+.05), Q(0, -L/2-.5, h+r+.05)][::-s], (.9, .9, .9))
+    p = Q(0, -L/2-.06); u = M @ V((1, 0, 0)); face('door', [p-u*.7, p+u*.7, p+u*.7+V((0, 0, 2)), p-u*.7+V((0, 0, 2))], tone(.6, .9), p, u)
+
+def post_houses():
+    n = 0
+    for y, k in ((-38, 9), (-17, 8), (17, 8), (38, 9)):
+        for i in range(k): long_house(-40+80*(i+.5)/k+rnd.uniform(-.7, .7), y+rnd.uniform(-1, 1), 0 if y < 0 else PI, rnd.uniform(15, 18)); n += 1
+    assert n == 34
+
+def log_gate(x, y, ry, z=0):
+    M = Matrix.Rotation(ry, 3, 'Z'); c = V((x, y, z))
+    for s in (-1, 1):
+        q = c+M @ V((s*4.6, 0, 0)); box('log', q, (3.6, 4.0, 7), M, tone(.8, 1), ('bottom',)); gable((q.x, q.y, z+7), 3.6, 4.0, 1.5, ry, over=.4, eave=.4, th=.2, mat='turf', color=MOSS, cell=2.5, trim=None, cap=False)
+        box('door', c+M @ V((s*2.2, -1.9, 0)), (.3, 2.4, 4.4), M, tone(.7, 1))
+    box('wood', c+M @ V((0, 0, 4.8)), (6, 1.6, .9), M, tone(.8, 1))
+
+def post_barlegne():
+    'the rivers bring the wood, so the wall is of logs'
+    ground_slab(-56, -61, 61, 61, 'field')
+    for a, b in (((-55, -60), (55, -60)), ((55, -60), (55, -8)), ((55, 8), (55, 60)), ((55, 60), (-55, 60)), ((-55, 60), (-55, 8)), ((-55, -8), (-55, -60))): log_wall(a, b)
+    log_gate(-55, 0, -PI/2); log_gate(55, 0, PI/2); post_houses()
+def post_fincrev():
+    'miners and bandits come out of the crevices, so the wall has a foot of stone and a tower on each corner'
+    ground_slab(-59, -59, 59, 59, 'field'); W_ = 58
+    for a, b in (((-W_, -W_), (W_, -W_)), ((W_, -W_), (W_, -8)), ((W_, 8), (W_, W_)), ((W_, W_), (-W_, W_)), ((-W_, W_), (-W_, 8)), ((-W_, -8), (-W_, -W_))):
+        curtain(a, b, 2.4, 1.6, 'rubble', teeth_=False); log_wall(a, b, 3.4, 2.4)
+    for x in (-W_, W_):
+        log_gate(x, 0, PI/2 if x > 0 else -PI/2)
+        for y in (-W_, W_):
+            box('rubble', (x, y, 0), (7, 7, 3), t=tone(.85, 1), skip=('bottom',)); box('log', (x, y, 3), (5.6, 5.6, 6.4), t=tone(.8, 1)); gable((x, y, 9.4), 5.6, 5.6, 2.4, over=.7, eave=.7, th=.22, mat='turf', color=MOSS, cell=3, trim=None, cap=False)
+    post_houses()
+
+# ---------- harbours of the Mere: a floor on stilts, 12 m above the mud, beside the firm ground of the upper town
+def firm_ground(x0, x1, y0=0, y1=14):
+    w = x1-x0; cx = (x0+x1)/2; Z = HOUSES.UP
+    loft('crag', [rect(cx, (y0+y1)/2-1.2, w+2.4, y1-y0+2.4, 0, max(4, int(w/8)), 2), rect(cx, (y0+y1)/2-.4, w+1.0, y1-y0+.6, Z*.5, max(4, int(w/8)), 2), rect(cx, (y0+y1)/2, w, y1-y0, Z-.16, max(4, int(w/8)), 2)], [0, .7, 0], t=(.72, 1), top=True)
+def store_house(x, y, w, d=8, h=4.2, z=None):
+    Z = HOUSES.UP if z is None else z
+    block_house(x, y, w, d, h, d*.34, 0, Z, 'rimcut', 'thatch', STRAW, windows=max(1, int(w//5)), cell=3.5)
+def crane(x, y, out=(0, -1), z=None):
+    'a post with an arm. People walk inside the wheel to turn it'
+    Z = HOUSES.UP if z is None else z; o = V((*out, 0)); s = V((-o.y, o.x, 0)); c = V((x, y, Z))
+    beam(c, c+V((0, 0, 7)), .45, .45, 'wood'); tip = c+o*5+V((0, 0, 7.4)); beam(c+V((0, 0, 6.6))-o*1.4, tip, .3, .34, 'wood'); beam(c+V((0, 0, 3.6)), c+o*3+V((0, 0, 6.9)), .2, .2, 'wood')
+    beam(tip, tip-V((0, 0, 4.5)), .07, .07, 'rope'); box('door', tip-V((0, 0, 5.4)), (1.1, 1.1, .9), t=tone(.8, 1))
+    m = c-o*1.9+V((0, 0, 1.75))
+    for k in (-.55, .55):
+        P = [m+s*k+o*1.6*math.cos(i/12*math.tau)+V((0, 0, 1.6*math.sin(i/12*math.tau))) for i in range(12)]
+        for i in range(12): beam(P[i], P[(i+1) % 12], .14, .16, 'woodlight')
+        for i in range(0, 12, 3): beam(m+s*k, P[i], .1, .1, 'woodlight')
+    for i in range(12): p = m+o*1.5*math.cos(i/12*math.tau)+V((0, 0, 1.5*math.sin(i/12*math.tau))); beam(p-s*.55, p+s*.55, .16, .08, 'woodlight')
+    beam(m-s*.8, m+s*.8, .22, .22, 'wood')
+def log_road(x, y0, z0, run, w=4.0):
+    'logs side by side that go down the slope to the mud'
+    n = int(math.hypot(run, z0)/1.0)
+    for i in range(n):
+        f = (i+.5)/n; beam((x-w/2, y0-run*f, z0*(1-f)), (x+w/2, y0-run*f, z0*(1-f)), .55, .55, 'bark')
+    for s in (-1, 1):
+        beam((x+s*w*.4, y0, z0-.45), (x+s*w*.4, y0-run, -.45), .3, .3, 'wood')
+        for f in (.2, .45, .7): beam((x+s*w*.4, y0-run*f, 0), (x+s*w*.4, y0-run*f, z0*(1-f)-.4), .3, .3, 'bark')
+
+def harbour_long():
+    'rafts load only while the water is high, so the floor is long'
+    firm_ground(-31, 31, 0, 13); platform(-30, -21, 30, -.2, most=7.5)
+    for x in (-19, 0, 19): store_house(x, 7.0, 15)
+    for x in (-21, 0, 21): crane(x, -17.5)
+    log_road(36, 0, HOUSES.UP, 26)
+    rail((-30, -21), (-23.5, -21)); ladder(-27, -21)
+def harbour_two_arms():
+    'between the arms the water is calm'
+    firm_ground(-32, 32, 0, 13)
+    for s in (-1, 1): platform(s*20 if s > 0 else -30, -43, 30 if s > 0 else -20, -.2, most=7.0); crane(s*22.5, -34, (-s, 0))
+    platform(-20, -7, 20, -.2, most=8.0); store_house(-14, 7.0, 18); store_house(16, 7.0, 16); crane(0, -4)
+    log_road(37, 0, HOUSES.UP, 26); ladder(-25, -43)
+def harbour_three_floors():
+    'the lower floors load before and after the high water, and at low water they are the stair to the market'
+    firm_ground(-26, 26, 0, 13)
+    for k, (z, y0, y1) in enumerate(((12.0, -7.0, -.2), (8.0, -14.0, -7.2), (4.0, -21.0, -14.2))):
+        for x in [-24+8*i for i in range(7)]:
+            for y in (y0+.6, y1-.6): loft('bark', [ring(x, y, .22, 0, 6), ring(x, y, .19, z-.2, 6)], t=(.75, 1), top=False)
+        for x in [-24+8*i for i in range(6)]: beam((x, y0+.5, .4), (x+8, y0+.5, z-.4), .14, .16, 'bark')
+        for y in (y0+.6, y1-.6): beam((-24.4, y, z-.32), (24.4, y, z-.32), .22, .26, 'wood')
+        for i in range(48): box('plank', (-24+i+.5, (y0+y1)/2, z-.18), (.96, y1-y0+rnd.uniform(0, .15), .17), t=tone(.74, 1))
+    for z, y in ((12.0, -7.0), (8.0, -14.0), (4.0, -21.0)):
+        for i in range(10): box('woodlight', (-20 if z != 8 else 20, y-.1-i*.34, z-.4*(i+1)), (3.0, .4, .16), t=tone(.75, 1))
+    store_house(-11, 7.0, 18); store_house(12, 7.0, 16); crane(6, -4.5); crane(-6, -18, z=4.0)
+def harbour_small():
+    'few rafts come, and the wooden road of the shore goes across the floor'
+    firm_ground(-11, 11, 0, 11); platform(-10, -20, 10, -.2, most=5.0); store_house(-2, 5.6, 11, 7); crane(5, -15.5)
+    for i in range(34): beam((-14+i*.84, -8.4, HOUSES.UP+.05), (-14+i*.84, -4.4, HOUSES.UP+.05), .45, .3, 'bark')
+    ladder(-5, -20); rail((-10, -20), (-6.2, -20)); rail((-3.8, -20), (3, -20))
+
+# ---------- bridges of the cities: 6.4 m wide, with pointed feet against the water
+def bridge(length, n, deck, spring, pier=3.4, mat='fort', gap=None, toll=False):
+    'deck: the height of the road at x. spring: the height where the arches begin. gap: the arch that a flood broke'
+    W_ = 3.2; span = (length-pier*(n+1))/n; x = -length/2
+    def side(y, s, pts): outward(mat, [V((a, y, b)) for a, b in pts], (0, s, 0), tone(.82, 1), (0, y, 0), (1, 0, 0), rnd.uniform(0, 12))
+    for i in range(n+1):
+        a, b = x, x+pier
+        for s in (-1, 1):
+            side(s*W_, s, [(a, 0), (b, 0), (b, deck(b)+.9), (a, deck(a)+.9)])
+            tip = V(((a+b)/2, s*(W_+2.6), 0)); top = deck((a+b)/2)*.55
+            for p, q in ((V((a, s*W_, 0)), tip), (tip, V((b, s*W_, 0)))):
+                outward(mat, [p, q, q+V((0, 0, top)), p+V((0, 0, top))], (q.x-p.x and (-(q.y-p.y)*s), s*abs(q.x-p.x), 0), tone(.75, .95))
+            outward('cutfort', [V((a, s*W_, top)), tip+V((0, 0, top)), V((b, s*W_, top))], (0, 0, 1), tone(.8, 1))
+        x = b
+        if i == n: break
+        broken = i == gap; mid = x+span/2; rise = min(span/2, deck(mid)-spring-1.1)
+        arc = [(mid-span/2*math.cos(k/8*PI), spring+rise*math.sin(k/8*PI)) for k in range(9)]
+        for s in (-1, 1):
+            side(s*W_, s, [(x, 0), (x, 0), (x, spring)]) if False else None
+            for k, ((p, q), (r, u)) in enumerate(zip(arc, arc[1:])):
+                if broken and 1 < k < 6: continue
+                side(s*W_, s, [(p, q), (r, u), (r, deck(r)+.9), (p, deck(p)+.9)])
+            if not broken: voussoirs(at((0, s*W_, 0), (-s, 0, 0))[0], [(-s*a_, b_) for a_, b_ in arc][::1] if s < 0 else [(-a_, b_) for a_, b_ in arc][::-1], 'cutfort', 11, .55, .12)
+        for k, ((p, q), (r, u)) in enumerate(zip(arc, arc[1:])):
+            if not (broken and 1 < k < 6): outward(mat, [V((p, -W_, q)), V((p, W_, q)), V((r, W_, u)), V((r, -W_, u))], (mid-(p+r)/2, 0, -1), tone(.65, .85))
+        if broken:
+            for y in (-2.4, -.8, .8, 2.4): beam((arc[2][0]-1.4, y, deck(arc[2][0])-.2), (arc[6][0]+1.4, y, deck(arc[6][0])-.2), .4, .45, 'wood')
+            for k in range(int((arc[6][0]-arc[2][0]+2)/.5)): a_ = arc[2][0]-1+k*.5; box('plank', (a_, 0, deck(a_)+.02), (.46, 6.2, .14), t=tone(.74, 1))
+        x += span
+    m = int(length/4)
+    for i in range(m):
+        a, b = -length/2+length*i/m, -length/2+length*(i+1)/m
+        if gap is not None:
+            g0 = -length/2+pier+gap*(span+pier); 
+            if g0+span*.12 < (a+b)/2 < g0+span*.88: continue
+        face('rimblock', [V((a, -W_, deck(a))), V((b, -W_, deck(b))), V((b, W_, deck(b))), V((a, W_, deck(a)))], tone(.8, 1))
+        for s in (-1, 1):
+            face('cutfort', [V((a, s*W_, deck(a)+.9)), V((b, s*W_, deck(b)+.9)), V((b, s*(W_-.45), deck(b)+.9)), V((a, s*(W_-.45), deck(a)+.9))][::-s], tone(.85, 1))
+            outward(mat, [V((a, s*(W_-.45), deck(a))), V((b, s*(W_-.45), deck(b))), V((b, s*(W_-.45), deck(b)+.9)), V((a, s*(W_-.45), deck(a)+.9))], (0, -s, 0), tone(.8, 1))
+    for s in (-1, 1): outward(mat, [V((s*length/2, -W_, 0)), V((s*length/2, W_, 0)), V((s*length/2, W_, deck(s*length/2))), V((s*length/2, -W_, deck(s*length/2)))], (s, 0, 0), tone(.8, .95))
+
+def hump(low, high, L): return lambda x: low+(high-low)*max(0, 1-(2*x/L)**2)
+def bridge_low_and_long(): bridge(164, 9, lambda x: 5.0, .8)
+def bridge_high_in_the_middle(): bridge(132, 5, hump(4.5, 15.0, 132), 1.2, 4.6)
+def bridge_with_a_toll_house():
+    bridge(148, 8, lambda x: 4.6, .6, 4.4)
+    block_house(52, 0, 10, 13, 7, 4.5, PI/2, 4.6, 'brick', 'slate', GREYROOF, windows=3, door=False, cell=4)
+    for s in (-1, 1): P = at((52+s*6.5, 0, 4.6), (0, s, 0))[0]; face('dark', [P(-2, 0, .06), P(2, 0, .06), P(2, 3.6, .06), P(-2, 3.6, .06)], (1, 1, 1))
+    gate_house(77, 0, PI/2, 12, 5, 11, 'fort')
+def bridge_mended_with_wood(): bridge(140, 6, hump(5.0, 8.0, 140), 1.0, 4.0, gap=2)
+
+LARGE = ['brick', 'slate', 'door', 'block', 'rubble', 'rope', *BASIC]
+STRONG = ['door', 'rope', *BASIC]
+BIG_ONES = {
+    'castle-of-a-duke': (castle_of_a_duke, ['castle', 'brown', 'ground', *LARGE]), 'castle-on-the-crater-rim': (castle_on_the_crater_rim, ['rim', 'rimblock', 'olive', 'ground', *LARGE]),
+    'castle-with-one-house': (castle_with_one_house, ['castle', 'brown', 'ground', *LARGE]),
+    'stronghold-on-one-slope': (stronghold_on_one_slope, ['grey', 'slates', 'crag', 'rimblock', 'ground', *STRONG]), 'stronghold-on-both-slopes': (stronghold_on_both_slopes, ['grey', 'slates', 'crag', 'ground', *STRONG]),
+    'stronghold-on-a-spur': (stronghold_on_a_spur, ['grey', 'slates', 'crag', 'ground', *STRONG]), 'stronghold-on-the-plain': (stronghold_on_the_plain, ['grey', 'slates', 'crag', 'ground', *STRONG]),
+    'trading-post-of-barlegne': (post_barlegne, ['log', 'turf', 'field', 'end', 'door', *BASIC]), 'trading-post-of-fincrev': (post_fincrev, ['log', 'turf', 'field', 'end', 'rubble', 'door', *BASIC]),
+    'harbour-one-long-floor': (harbour_long, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]), 'harbour-two-arms': (harbour_two_arms, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]),
+    'harbour-three-floors': (harbour_three_floors, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]), 'harbour-small-landing-place': (harbour_small, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]),
+    'bridge-low-and-long': (bridge_low_and_long, ['fort', 'cutfort', 'rimblock', *BASIC]), 'bridge-high-in-the-middle': (bridge_high_in_the_middle, ['fort', 'cutfort', 'rimblock', *BASIC]),
+    'bridge-with-a-toll-house': (bridge_with_a_toll_house, ['fort', 'cutfort', 'rimblock', 'brick', 'slate', 'door', 'block', 'rubble', *BASIC]), 'bridge-mended-with-wood': (bridge_mended_with_wood, ['fort', 'cutfort', 'rimblock', 'plank', *BASIC])}
+SPECIAL.update(BIG_ONES)
+
 if __name__ == '__main__':
     for name in sys.argv[2:] or SPECIAL:
         make, paints = SPECIAL[name]; old = MAKE['quintavorn']
         if 'two-signs' in paints: MAKE['quintavorn'] = two_signs; paints = ['quintavorn' if n == 'two-signs' else n for n in paints]
         img = start(name, paints); rnd.seed(name); make(); MAKE['quintavorn'] = old
-        if name.startswith(('inn-medrenne', 'inn-mere', 'council-around')): HOUSES.drop_hidden(PARTS[''])       # they lose their hidden faces, as the houses do
+        if name.startswith(('inn-medrenne', 'inn-mere', 'council-around', 'stronghold', 'harbour')): HOUSES.drop_hidden(PARTS[''])       # they lose their hidden faces, as the houses do
         os.makedirs(sys.argv[1], exist_ok=True); save(os.path.abspath(os.path.join(sys.argv[1], name+'.glb')), img)
         print(name, sum(len(f[0])-2 for p in PARTS.values() for f in p), 'triangles')
