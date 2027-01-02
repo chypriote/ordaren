@@ -438,7 +438,7 @@ function ends(food, realm, tell) {
   const { lord } = realm;
   free(food, realm, heldBy(food, lord));
   for (const one of Object.values(food.orders.all)) if (one.king === lord) one.king = null;
-  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, was: realm.before });
+  if (realm.crown) tell({ what: 'the crown is gone', land: lord, called: realm.called, realm: realm.name, years: food.year - realm.crown, votes: realm.votes, was: realm.before });
   delete food.kings[lord];
 }
 
