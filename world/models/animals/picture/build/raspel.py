@@ -5,13 +5,13 @@ from creaturekit import *
 A = Animal('raspel', 930, 1113, (1113-652)/.58, seed=3)
 BLUE, DARK, LIGHT, TAN, LIP = hexa('#6f828d'), hexa('#52656f'), hexa('#8a9aa2'), hexa('#a98a5e'), hexa('#c7a26c')
 ORANGE, CLAW = hexa('#b8563a'), hexa('#57514a')
-SKIN, FIN = ('bumps', .3, .45), ('wing', .6, .3)
+SKIN, FIN = ('bumps', .16, .7), ('wing', .6, .3)
 def flat(c): return lambda *a: c
 def body(x, row, side, n):
     c = mix(mix(BLUE, LIGHT, (n.z-.5)*1.5), DARK, -n.z*.8)
-    line = curve([(545, 850), (650, 880), (720, 915), (800, 968), (900, 985), (1000, 968), (1100, 985), (1170, 1000)], x)
+    line = curve([(545, 830), (585, 838), (650, 872), (720, 915), (800, 968), (900, 985), (1000, 968), (1100, 985), (1170, 1000)], x)
     return TAN if row > line else c
-B = A.loft([(556,862,30,90), (598,852,78,146), (650,850,97,172), (708,855,120,192), (785,862,145,202), (872,862,166,202), (962,870,155,196), (1040,885,131,175), (1102,906,104,138), (1145,932,66,84), (1168,945,18,20)], body, SKIN, n=15, wob=.045, jit=.07, name='body')
+B = A.loft([(556,862,30,90), (598,852,78,146), (650,850,97,172), (708,855,120,192), (785,862,145,202), (872,862,166,202), (962,870,155,196), (1040,885,131,175), (1102,906,104,138), (1145,932,66,84), (1168,945,18,20)], body, SKIN, n=12, wob=.06, jit=.09, name='body')
 def mouth(turn, row):
     'the place on the head at a turn from straight ahead, a little outside the skin'
     t = math.radians(turn); d = Vector((math.cos(t), math.sin(t), 0)); c = A.P(760, row)
@@ -19,26 +19,29 @@ def mouth(turn, row):
     return (A.cx-(h+d*.008).x*A.ppm, (h+d*.008).y*A.ppm) if h else (760, 0)
 for drop, r, c in ((0, 17, LIP), (17, 6, hexa('#4a3524')), (31, 12, LIP*.85)):
     path = []
-    for turn, row in ((-82, 882), (-60, 868), (-40, 852), (-24, 841), (-8, 834), (8, 834), (24, 841), (40, 852), (60, 868), (82, 882)):
+    for turn, row in ((-82, 882), (-60, 868), (-40, 852), (-24, 836), (-8, 822), (8, 822), (24, 836), (40, 852), (60, 868), (82, 882)):
         x, w = mouth(turn, row+drop); path.append((x, row+drop, r, r, w))
     for i in (0, -1): path[i] = (*path[i][:2], r*.4, r*.4, path[i][4])
     A.loft(path, flat(c), SKIN, n=6, name='lip')
 for sd in (1, -1):
-    h, nr = A.hit(B, 648, 772, sd*320, (0, -sd, 0)); nr = (nr+Vector((.35, 0, .2))).normalized()
-    A.cone(h-nr*.02, h+nr*.02, 40, flat(BLUE*.85), SKIN, n=8, name='lid')
-    o = h+nr*.012
-    A.cone(o, o+nr*.012, 27, flat(hexa('#c58a2c')), SKIN, n=8, name='eye')
-    A.cone(o+nr*.008, o+nr*.014, 11, flat(hexa('#231a10')), SKIN, n=4, name='eye')
+    h, nr = A.hit(B, 300, 776, sd*96, (-1, 0, 0))
+    out = Vector((.86, sd*.46, .22)).normalized()
+    A.cone(h-out*.012, h+out*.014, 44, flat(BLUE*.92), SKIN, n=8, name='socket')
+    A.eye(h+out*.016, out, 25, hexa('#c98c34'), BLUE*.86, SKIN, shut=.34, tilt=.02)
+    brow = [(h.x-.04, h.y*.6, h.z+.022), (h.x+.002, h.y*.86, h.z+.037), (h.x+.004, h.y*1.12, h.z+.036), (h.x-.04, h.y*1.35, h.z+.016)]
+    A.loft([(A.cx-x*A.ppm, A.ground-z*A.ppm, w, w, y*A.ppm) for (x, y, z), w in zip(brow, (4, 11, 11, 4))], flat(BLUE*1.02), SKIN, n=5, name='brow')
+    h, nr = A.hit(B, 300, 806, sd*34, (-1, 0, 0))
+    A.cone(h-nr*.004, h+nr*.006, 8, flat(DARK*.5), SKIN, n=4, name='nostril')
     for x, side in ((800, 70), (845, 112), (905, 78), (965, 120), (1035, 70), (1085, 95)):
         h, nr = A.hit(B, x, 300, sd*side, (0, 0, -1))
         if h: A.cone(h-nr*.006, h+nr*.022, 15, flat(LIGHT*.9), SKIN, n=5, name='bump')
 crest = [(727,702), (768,680), (831,655), (898,652), (962,660), (1022,682), (1078,712), (1120,760), (1158,812), (1174,865), (1181,912), (1179,950), (1166,990)]
 for k, (tx, ty) in enumerate(crest):
-    t = A.P(tx, ty); c = A.P(870, 880); inward = (c-t).normalized()
+    t = A.P(tx, ty-8); c = A.P(870, 880); inward = (c-t).normalized()
     bm = bmesh.new(); bm.from_mesh(B.data); tree = BVHTree.FromBMesh(bm); bm.free()
     root = tree.ray_cast(t, inward)[0] or tree.find_nearest(t)[0]
-    d = (t-root); along = d.cross(Vector((0, 1, 0))).normalized(); w = (30 if k < 2 else 38)/A.ppm
-    a, b = root+along*w+inward*.012, root-along*w+inward*.012; l, r = root+Vector((0, 17/A.ppm, 0)), root-Vector((0, 17/A.ppm, 0))
+    d = (t-root); along = d.cross(Vector((0, 1, 0))).normalized(); w = (36 if k < 2 else 48)/A.ppm
+    a, b = root+along*w+inward*.012, root-along*w+inward*.012; l, r = root+Vector((0, 26/A.ppm, 0)), root-Vector((0, 26/A.ppm, 0))
     V = [a, l, b, r]+[v.lerp(t, .5) for v in (a, l, b, r)]+[t]
     low = [(i, (i+1) % 4, 4+(i+1) % 4, 4+i) for i in range(4)]
     A.solid(V, low+[(0, 3, 2, 1), (4, 5, 6, 7)], flat(BLUE*.95), SKIN, name='spine')

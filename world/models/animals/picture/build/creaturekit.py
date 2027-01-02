@@ -76,6 +76,21 @@ class Animal:
         'the place where a ray from the point meets the part'
         bm = bmesh.new(); bm.from_mesh(part.data); t = BVHTree.FromBMesh(bm); bm.free()
         h, n, *_ = t.ray_cast(s.P(x, row, side), Vector(way)); return h, n
+    def eye(s, at, out, r, iris, lid, mat, shut=.35, tilt=0):
+        '''an almond eye at a point in meters that looks out: an iris with a level slit and a heavy upper lid.
+        r: half width in pixels; shut: how much of the eye the lid covers; tilt: the inner end of the lid goes down'''
+        n = out.normalized(); u = Vector((0, 0, 1)).cross(n).normalized(); v = n.cross(u); k = r/s.ppm; inner = 1 if u.y*at.y < 0 else -1
+        P = lambda a, b, c: at+u*a*k+v*b*k+n*c*k
+        def pane(pts, high, color, name):
+            V = [P(a, b, .06) for a, b in pts]+[P(0, sum(b for a, b in pts)/len(pts), high)]
+            s.solid(V, [(i, (i+1) % len(pts), len(pts)) for i in range(len(pts))], lambda *a: color, mat, jit=.02, name=name, closed=False)
+        pane([(-1.25, 0), (-.6, .82), (.6, .82), (1.25, 0), (.6, -.82), (-.6, -.82)], .1, hexa('#2b211a'), 'eye-rim')
+        pane([(-1, 0), (-.5, .64), (.5, .64), (1, 0), (.5, -.64), (-.5, -.64)], .34, iris, 'eye')
+        pane([(-.6, -.04), (0, .13), (.6, -.04), (0, -.2)], .44, hexa('#16100b'), 'eye-slit')
+        y = .64-shut*1.28; a, b = y+tilt*inner, y-tilt*inner
+        V = [P(-1.35, .05, .05), P(-.7, 1.05, .2), P(.7, 1.05, .2), P(1.35, .05, .05), P(.65, a*.5+b*.5, .62), P(-.65, a*.5+b*.5, .62)]
+        V[4], V[5] = P(.65, b, .62), P(-.65, a, .62)
+        s.solid(V, [(0, 1, 5), (1, 2, 5), (2, 4, 5), (2, 3, 4)], lambda *a: lid, mat, jit=.02, name='eye-lid', closed=False)
     def save(s):
         os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, s.name+'.glb')
         bpy.ops.export_scene.gltf(filepath=path, export_image_format='JPEG', export_image_quality=92, export_yup=True)
