@@ -131,7 +131,7 @@ def gate_roof_thatch(): gate_roof('thatch', STRAW)
 def gate_roof_slate(): gate_roof('slate', GREYROOF)
 def gate_roof_tile(): gate_roof('tile', GREYROOF)
 
-# ---------- Piangra: the university. Round cloisters like those of the schools, of three sizes, with a lecture hall and a tower of books. 64 x 58
+# ---------- Piangra: the university. A T-shaped hall: the stem is a way to round cloisters like those of the schools. 56 x 60
 def cloister(cx, cy, r, gate, n=16):
     'a ring of roof on plain pillars around an open yard. gate: the side that stays open'
     at = lambda q, k, z: V((cx+q*math.cos(2*PI*k/n), cy+q*math.sin(2*PI*k/n), z))
@@ -145,14 +145,23 @@ def cloister(cx, cy, r, gate, n=16):
         for m in (k, k+.5): p = at(r-3.4, m, 0); box('king', p, (.6, .6, 3.9), t=tone(.9, 1), skip=('bottom',))
     box('cut', (cx, cy, 0), (1.8, 1.8, 1.1), t=tone(.9, 1))
 def university():
-    walls(2, 17, 30, 12, 12, 'king'); gables(2, 17, 30, 12, 12, 5, 'king', 'slate', GREYROOF, over=.8, th=.4, cell=3.6)
-    for k in range(6):
-        x = -10.5+k*5; box('dark', (x, 10.95, 3), (1.5, .1, 6.5)); box('king', (x+2.5, 10.5, 0), (1, 1.2, 10), t=tone(.9, 1), skip=('bottom',))
-    door(2, 11, 3, 4.5)
-    walls(22, 20, 9, 9, 27, 'king'); box('king', (22, 20, 27), (10.4, 10.4, .8), t=tone(.88, 1)); hip(22, 20, 9, 9, 27.8, 7, .6, th=.35, mat='slate', color=GREYROOF)
-    for z in (6, 12, 18, 23): box('dark', (22, 15.45, z), (1.2, .1, 2.2)); box('dark', (26.55, 20, z), (.1, 1.2, 2.2))
-    cloister(-18, -6, 14, 12, 20); cloister(11, -12, 11, 12, 18); cloister(29, -1, 7.5, 9, 14)
-    box('cut', (-2, -16, -.1), (5, 22, .25))
+    # the top of the T: two floors
+    walls(0, 24, 40, 12, 14, 'king'); box('cut', (0, 24, 7), (40.6, 12.6, .5), t=tone(.9, 1))
+    gables(0, 24, 40, 12, 14, 5, 'king', 'slate', GREYROOF, over=.8, th=.4, cell=3.6)
+    for k in range(8):
+        x = -17.5+k*5
+        if abs(x) > 5:
+            for z, h in ((2, 3.6), (9, 3.4)): box('dark', (x, 17.95, z), (1.5, .1, h))
+        else: box('dark', (x, 17.95, 10), (1.5, .1, 3))
+        for z, h in ((2, 3.6), (9, 3.4)): box('dark', (x, 30.05, z), (1.5, .1, h))
+    # the stem: a long hall that is the way to all the cloisters
+    walls(0, -4, 9, 44, 8, 'king'); gables(0, -4, 44, 9, 8, 3.6, 'king', 'slate', GREYROOF, PI/2, over=.7, th=.35, cell=3.2)
+    door(0, -26, 3.4, 4.6)
+    for y in range(-23, 16, 6):
+        for s in (-1, 1): box('dark', (s*4.55, y, 5), (.1, 1.4, 2))
+    walls(23.5, 24, 8, 8, 27, 'king'); box('king', (23.5, 24, 27), (9.4, 9.4, .8), t=tone(.88, 1)); hip(23.5, 24, 8, 8, 27.8, 6.5, .6, th=.35, mat='slate', color=GREYROOF)
+    for z in (6, 12, 18, 23): box('dark', (23.5, 19.95, z), (1.2, .1, 2.2)); box('dark', (27.55, 24, z), (.1, 1.2, 2.2))
+    cloister(-16, -13, 12, 0, 18); cloister(-12, 8, 8, 0, 14); cloister(15, -1, 11, 8, 16); cloister(11, -20, 7, 6, 12)
 
 # ---------- Grafolt: the arena for duels, oval, with steps to sit on. 58 x 46
 def arena():
