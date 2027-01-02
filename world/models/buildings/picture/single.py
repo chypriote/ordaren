@@ -241,7 +241,7 @@ def bridge_arches(piers, wide, deck, foot, spring, top, base, n=8, cut=True):
                 w = s*(wide/2+.3); flat('cut', [Q(x0, u, w), Q(x1, v, w), Q(x1, v+1.2, w), Q(x0, u+1.2, w)], (0, -s, 0), tone(.88, 1))
             flat('king', [Q(x0, u, -wide/2-.3), Q(x1, v, -wide/2-.3), Q(x1, v, wide/2+.3), Q(x0, u, wide/2+.3)], (0, 0, -1), (.62, .6, .58))
 
-def rail(x0, x1, z, deck, h=1.4, t=.8, step=17, gap=lambda x: False):
+def rail(x0, x1, z, deck, h=1.4, t=.8, step=24, gap=lambda x: False):
     x = x0
     while x < x1-.1:
         y = min(x1, x+step); p, q = deck(x), deck(y)
@@ -326,6 +326,39 @@ def legs():
     for i in range(n): beam(ell(i, 45.4, 1.07), ell(i+1, 45.4, 1.07), 1.3, 1.3, 'cut', t=tone(.9, 1), ends=False)
     for i in range(12): box('cut', (-4+rnd.random()*8, -9+rnd.random()*18, 58), (4+rnd.random()*4, 4+rnd.random()*5, 5+rnd.random()*6), Matrix.Rotation(rnd.random(), 3, 'Z'), tone(.75, 1), ('bottom',))
 
+def tower_front(s):
+    'the face that people see first: a tall open gate with a king on each side, the rays of Estevar and an open gallery'
+    X = s*163
+    P = lambda out, y, z: Q(X+s*out, y, z)
+    look = (s, 0, 0)
+    def panel(out, pts, mat='dark', t=(1, 1, 1)): flat(mat, [P(out, y, z) for z, y in pts], look, t)
+    def bar_(x0, x1, y0, y1, z0, z1, mat='cut', t=None): block(mat, X+s*(x0+x1)/2, y0, (z0+z1)/2, x1-x0, y1-y0, z1-z0, t=t or tone(.9, 1))
+    arc = lambda r, y, n=8: [(-r*math.cos(i/n*PI), y+r*math.sin(i/n*PI)) for i in range(n+1)]
+    r, sp = 4.6, 17.5
+    panel(7.2, [(-r, 8), (r, 8), *arc(r, sp)[::-1]])                                  # the dark inside of the gate
+    for z in (-1, 1): bar_(6.3, 8.2, 7.6, sp, z*r-.8*(z < 0), z*r+.8*(z > 0), 'king', (1, .98, .94))
+    for (a, b), (c, d) in zip(arc(r+.6, sp), arc(r+.6, sp)[1:]):                      # the stones of the arch, proud of the wall
+        beam(P(7.7, b, a), P(7.7, d, c), 1.2, 1.1, 'cut', up=(s, 0, 0), t=tone(.9, 1))
+    for z in (-2.3, 2.3): panel(7.28, [(z-2.2, 8), (z+2.2, 8), (z+2.2, 14.5), (z-2.2, 14.5)] if z > 0 else [(z-2.2, 8), (z-1.2, 8), (z-1.2, 14.5), (z-2.2, 14.5)], 'door', (.8, .76, .7))      # one leaf stands open
+    for z in (-8.6, 8.6):                                                              # a king in a niche on each side
+        panel(6.6, [(z-2.1, 14.5), (z+2.1, 14.5), *[(z+a, y) for a, y in arc(2.1, 22, 5)[::-1]]], 'dark', (1.6, 1.5, 1.4))
+        bar_(6.3, 8.4, 13.4, 14.5, z-2.4, z+2.4); bar_(6.3, 8, 24.4, 25.1, z-2.6, z+2.6)
+        figure(X+s*7.4, 14.5, z, 8.2, s*PI/2, 1, True, 0 if z*s > 0 else 2)
+    sun = lambda rr, a: (rr*math.cos(a), 24.3+rr*math.sin(a))
+    panel(7.5, [sun(1.5, i/10*math.tau) for i in range(10)], 'ochre', (1, .96, .85))
+    for i in range(9):
+        a = i/8*PI; (z0, y0), (z1, y1), (z2, y2) = sun(1.9, a-.1), sun(1.9, a+.1), sun(3.6 if i % 2 == 0 else 2.9, a)
+        panel(7.45, [(z0, y0), (z1, y1), (z2, y2)], 'ochre', (.95, .9, .8))
+    bar_(6, 8.6, 27.4, 28.3, -9.6, 9.6)                                               # the floor of the gallery
+    for z in (-9, -3, 3, 9):
+        bar_(7.5, 8.3, 28.3, 34.2, z-.45, z+.45)
+    for z in (-6, 0, 6):
+        panel(6.4, [(z-2.55, 28.3), (z+2.55, 28.3), *[(z+a, y) for a, y in arc(2.55, 32.6, 6)[::-1]]])
+        for (a, b), (c, d) in zip(arc(2.7, 32.6, 5), arc(2.7, 32.6, 5)[1:]): beam(P(7.9, b, z+a), P(7.9, d, z+c), .6, .8, 'cut', up=(s, 0, 0), t=tone(.9, 1), ends=False)
+    bar_(6, 8.5, 35.4, 36.2, -9.6, 9.6)
+    for z in (-5.5, 5.5):                                                              # a long banner on each side of the gate
+        panel(8.35, [(z-.9, 16), (z, 17.2), (z+.9, 16), (z+.9, 26.8), (z-.9, 26.8)], 'red', (.9, .85, .85))
+
 def bridge():
     W, w = 32, 16
     lo = lambda x: 13-max(0, (abs(x)-150)/55)*13
@@ -345,7 +378,7 @@ def bridge():
     for s in (-1, 1):
         rail(-157, 157, s*w/2, lambda x: 33.2, 1.3, .6, 12.08, lambda x: (round((x+157)/12.08)*3+s) % 13 == 4)
         for i in range(11):
-            if i == 5: continue
+            if i in (2, 5, 8): continue                      # some of the guard fell
             X = -150+i*30; block('cut', X, 33.2, s*6.4, 2, 1.4, 2); figure(X, 34.6, s*6.4, 6, PI if s > 0 else 0, (1, 1, 2, 1, 1, 4)[(i*5+(1 if s > 0 else 0)) % 6], pose=(0, 0, 0, 1)[(i+s) % 4])
     for s in (-1, 1):                                        # the towers at both ends of the upper floor
         X = s*163
@@ -356,7 +389,8 @@ def bridge():
             flat('dark', [Q(X+a, 13+b, q*12.08) for a, b in ((-2, 0), (2, 0), (2, 7), (0, 9), (-2, 7))], (0, -q, 0), (1, 1, 1))
             for a in (-3.6, 0, 3.6):                          # narrow windows high up
                 flat('dark', [Q(X+a+c, 29+d, q*11.86) for c, d in ((-.45, 0), (.45, 0), (.45, 2.6), (0, 3.3), (-.45, 2.6))], (0, -q, 0), (1, 1, 1))
-        for e in (-1, 1):
+        tower_front(s)
+        for e in (-s,):
             for z in (-7, 0, 7): flat('dark', [Q(X+e*6.36, 29+d, z+c) for c, d in ((-.45, 0), (.45, 0), (.45, 2.6), (0, 3.3), (-.45, 2.6))], (e, 0, 0), (1, 1, 1))
         flat('dark', [Q(s*156.45, 33.2+b, a) for a, b in ((-1.5, 0), (1.5, 0), (1.5, 3.4), (0, 4.4), (-1.5, 3.4))], (-s, 0, 0), (1, 1, 1))
         if s > 0:                                            # a steep roof with four sides, and a point at both ends of the ridge
@@ -378,7 +412,7 @@ def bridge():
     for q in (-1, 1):                                        # the guard on the piers
         for i in range(11):
             x = -155+i*31; y = lo(x)
-            if not y: continue
+            if not y or (i, q) in ((2, -1), (7, -1), (4, 1)): continue
             block('king', x, -1, q*18.6, 5.4, y+1.6, 5.4); block('cut', x, y+.6, q*18.6, 6, .7, 6)
             figure(x, y+1.3, q*18.6, 9.5, PI if q > 0 else 0, (1, 1, 1, 2, 1, 1, 4, 1)[(i*3+(0 if q > 0 else 5)) % 8], pose=(0, 0, 1, 0, 0)[(i*2+q) % 5])
     block('king', 0, -14, 0, 30, 27, W+44); block('cut', 0, 11.4, 0, 31.5, 1.6, W+46)      # the base of the giant
@@ -408,7 +442,7 @@ def bridge():
     M = Matrix.Rotation(.7, 3, 'Z'); o = Q(-10, 0, -84)      # his arm and hand, in the river
     box('cut', o, (26, 9, 7), M, tone(.8, 1), ('bottom',))
     for i in range(4): beam(o+M @ V((12, 3.2-i*2.2, 3.4)), o+M @ V((23, 3.4-i*2.4, 1)), 1.6, 1.6, 'cut', t=tone(.82, 1))
-    for i in range(8): block('cut', rnd.uniform(-40, 36), -.5, (1 if i % 2 else -1)*rnd.uniform(58, 98), 4+rnd.random()*6, 2+rnd.random()*4, 3+rnd.random()*5, rnd.random()*3)
+    for i in range(6): block('cut', rnd.uniform(-40, 36), -.5, (1 if i % 2 else -1)*rnd.uniform(58, 98), 4+rnd.random()*6, 2+rnd.random()*4, 3+rnd.random()*5, rnd.random()*3)
     for e in (-1, 1):                                        # two kings at each entrance
         for q in (-1, 1):
             block('king', e*211, -1, q*21, 10, 7, 10); block('cut', e*211, 5.6, q*21, 11, 1, 11)
