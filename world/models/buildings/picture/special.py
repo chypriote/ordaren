@@ -4,6 +4,7 @@
 import functools, os, sys; sys.path.insert(0, os.environ.get('KIT', os.path.dirname(os.path.abspath(__file__))))
 from houses import *
 import build as BUILD_
+from shrink import shrink
 import houses as HOUSES
 HOUSES.BUILD = BUILD_
 
@@ -541,7 +542,7 @@ def tank_in_the_lava():
         z += h
     face('dark', [P(-.65, 0, -.3), P(.65, 0, -.3), P(.65, 1.55, -.3), P(-.65, 1.55, -.3)], (1, 1, 1)); box('saltblock', P(0, 1.5, .05), (1.7, .4, .3))
     top = sum(O[-1], V((0, 0, 0)))/len(O[-1])          # the far end of the tube is full of old lava
-    for i in range(n): outward('lava', [top, O[-1][i], O[-1][i+1]], (0, 1, 0), tone(.7, .95))
+    for a, b in zip(O[-1], O[-1][1:]+O[-1][:1]): outward('lava', [top, a, b], (0, 1, 0), tone(.7, .95))       # down to the ground too
     line = [row[3]+V((0, 0, .15)) for row in O][::-1]+[V((-6.4, -2.2, .25))]      # the channel from the crater lies on the rock
     for a, b in zip(line, line[1:]): beam(a, b, .8, .24, 'saltblock')
 def tank_poor():
@@ -918,17 +919,20 @@ def gate_wall(x, y0, y1, h=11):
         for k in range(5): beam(P(-1.8+k*.9, 4.3, 0), P(-1.8+k*.9, 7.6, 0), .16, .16, 'wood')
         beam(P(-2, 5.4, 0), P(2, 5.4, 0), .16, .16, 'wood'); beam(P(0, 7.6, 0), P(0, 9.5, 0), .07, .07, 'rope')
 
-def mountain(X, y0, y1, z1, s=1, cols=14):
+MAKE['mountain'] = lambda: rock('#837d75', 2.6)       # no rows, so a large facet has no stripes
+
+def mountain(X, y0, y1, z1, s=1, cols=18):
     'the flank of the mountain, from y0 at the ground to y1 at the height z1'
-    rows = [[V((-X+2*X*i/cols+(rnd.uniform(-3, 3) if 0 < i < cols else 0), s*(y0+(y1-y0)*f+(rnd.uniform(-2.5, 2.5) if f else 0)), z1*f**1.15+(rnd.uniform(-2, 2) if f else 0))) for i in range(cols+1)] for f in (0, .2, .4, .6, .8, 1)]
-    for A, B in zip(rows, rows[1:]):
-        for i in range(cols):
-            for f in ((A[i], A[i+1], B[i+1]), (A[i], B[i+1], B[i])): outward('crag', list(f), (0, -s, 1), tone(.7, 1))
-    back = lambda p: V((p.x, s*(y1+14), 0))
-    for a, b in zip(rows[-1], rows[-1][1:]): outward('crag', [a, b, back(b), back(a)], (0, s, 1), tone(.65, .85))
+    F = (0, .12, .25, .38, .5, .63, .76, .88, 1)
+    rows = [[V((-X+2*X*i/cols+(rnd.uniform(-2.6, 2.6) if 0 < i < cols else 0), s*(y0+(y1-y0)*f+(rnd.uniform(-2.2, 2.2) if f else 0)), z1*f**1.15+(rnd.uniform(-2, 2) if f else 0))) for i in range(cols+1)] for f in F]
+    back = [[V((p.x+(rnd.uniform(-2, 2) if 0 < i < cols else 0), s*(y1+14*f+(rnd.uniform(-2, 2) if 0 < f < 1 else 0)), p.z*(1-f))) for i, p in enumerate(rows[-1])] for f in (0, .25, .5, .75, 1)]
+    for grid, way in ((rows, (0, -s, 1)), (back, (0, s, 1))):
+        for A, B in zip(grid, grid[1:]):
+            for i in range(cols):
+                for f in ((A[i], A[i+1], B[i+1]), (A[i], B[i+1], B[i])): outward('mountain', list(f), way, tone(.68, 1))
     for i, o in ((0, -1), (cols, 1)):
-        col = [r[i] for r in rows]
-        for a, b in zip(col, col[1:]+[back(col[-1])]): outward('crag', [V((a.x, s*(y1+14), 0)), a, b], (o, 0, 0), tone(.65, .85))
+        edge = [r[i] for r in rows]+[r[i] for r in back[1:]]; foot = V((o*X, s*y1, 0))
+        for a, b in zip(edge, edge[1:]): outward('mountain', [foot, a, b], (o, 0, 0), tone(.65, .9))
 
 def row_of_houses(y, z, x0, x1, n, w=11, d=8, h=8, face_=0):
     for i in range(n):
@@ -1136,7 +1140,7 @@ def bridge_with_a_toll_house():
 def bridge_mended_with_wood(): bridge(140, 6, hump(5.0, 8.0, 140), 1.0, 4.0, gap=2)
 
 LARGE = ['brick', 'slate', 'door', 'block', 'rubble', 'rope', *BASIC]
-STRONG = ['door', 'rope', *BASIC]
+STRONG = ['mountain', 'door', 'rope', *BASIC]
 BIG_ONES = {
     'castle-of-a-duke': (castle_of_a_duke, ['castle', 'brown', 'ground', *LARGE]), 'castle-on-the-crater-rim': (castle_on_the_crater_rim, ['rim', 'rimblock', 'olive', 'ground', *LARGE]),
     'castle-with-one-house': (castle_with_one_house, ['castle', 'brown', 'ground', *LARGE]),
@@ -1149,11 +1153,22 @@ BIG_ONES = {
     'bridge-with-a-toll-house': (bridge_with_a_toll_house, ['fort', 'cutfort', 'rimblock', 'brick', 'slate', 'door', 'block', 'rubble', *BASIC]), 'bridge-mended-with-wood': (bridge_mended_with_wood, ['fort', 'cutfort', 'rimblock', 'plank', *BASIC])}
 SPECIAL.update(BIG_ONES)
 
+def families():
+    'gives models whose paints fit together one list of paints, so that they share one image. An image is at most 2048 pixels high'
+    sets = {n: {'quintavorn' if p == 'two-signs' else p for p in paints} for n, (_, paints) in SPECIAL.items()}
+    high = {p: len(MAKE[p]()[0])+2*PAD for p in set().union(*sets.values())}; size = lambda s: sum(high[p] for p in s)
+    F = []
+    for n in sorted(sets, key=lambda n: (-size(sets[n]), n)):
+        fit = [f for f in F if size(f | sets[n]) <= 2048]
+        if fit: min(fit, key=lambda f: size(sets[n]-f)).update(sets[n])
+        else: F.append(set(sets[n]))
+    return {n: sorted(next(f for f in F if s <= f)) for n, s in sets.items()}
+
 if __name__ == '__main__':
+    MAKE['quintavorn'] = two_signs; FAMILY = families()     # the banner of Quintavorn stays at the same place in it
     for name in sys.argv[2:] or SPECIAL:
-        make, paints = SPECIAL[name]; old = MAKE['quintavorn']
-        if 'two-signs' in paints: MAKE['quintavorn'] = two_signs; paints = ['quintavorn' if n == 'two-signs' else n for n in paints]
-        img = start(name, paints); rnd.seed(name); make(); MAKE['quintavorn'] = old
+        make, paints = SPECIAL[name][0], FAMILY[name]
+        img = start(','.join(paints), paints); rnd.seed(name); make()
         if name.startswith(('inn-medrenne', 'inn-mere', 'council-around', 'stronghold', 'harbour')): HOUSES.drop_hidden(PARTS[''])       # they lose their hidden faces, as the houses do
-        os.makedirs(sys.argv[1], exist_ok=True); save(os.path.abspath(os.path.join(sys.argv[1], name+'.glb')), img)
+        os.makedirs(sys.argv[1], exist_ok=True); save(os.path.abspath(os.path.join(sys.argv[1], name+'.glb')), img); shrink(os.path.join(sys.argv[1], name+'.glb'))
         print(name, sum(len(f[0])-2 for p in PARTS.values() for f in p), 'triangles')
