@@ -1,6 +1,9 @@
 // Three more models for each class of house, made from the first one in houses.js.
 // v(size, mirrored, parts, place): size = [width, height, length]; parts are drawn on the first model; place = metres of ground they add (l left, r right, b back, f front); n: 1 = parts replace the first model
-import { P, M, C, on, box, quad, gable, shed, cyl, ball, rod, vault, mound, hip, parts2, dome, disc, arch, door, win, person, stilts, ladder } from './kit.js';
+import { P, M, C, on, box, quad, gable, shed, cyl, ball, rod, vault, mound, hip, parts2, dome, disc, arch, door, win, person, stilts, ladder, put } from './kit.js';
+import * as T from 'three';
+import { trees, paint } from '../lib/trees.js';
+const [VT] = await trees(T, 'village-tree'), VTm = paint(T, VT);
 import * as H from './houses.js';
 const { F, pile, deck, plank, fresh, reed, reedNew, leafW, brick, mud, rush, leafD, earth, straw, well, lava, gold, beam, tile, plaster, log, turf, logEnd, smoke, pale, mat, hoop, grey, slab, bark, oldBark, white, moss, floorO, rope, glow, fire, salt, blown, rim, rimCut, rock, rockSlab, linen, skin, skin2, grassMat, thorn, moundM, lowRoof, flatHut, wing, logHall, flat, steps, reedHut, roundHouse, disk, tie, brace, saltDoor, stack, tent, flap, cart, rail } = H;
 const v = (s, m, e, place = {}) => ({ s, m, e, l: 0, r: 0, b: 0, f: 0, ...place }), I = Math.PI;
@@ -22,7 +25,7 @@ const bench = (x, z, ry, w, m) => box(w, .45, .5, m, x, 0, z, ry);
 const stair = (x, z, ry, n, m, rise = .32) => on(x, 0, z, ry, () => { for (let i = 0; i < n; i++) box(.42, rise * (i + 1), 1.05, m, i * .42) });
 const garden = (x, z, w, d, c = '#6f8a3c') => { quad([[x - w / 2, .06, z + d / 2], [x + w / 2, .06, z + d / 2], [x + w / 2, .06, z - d / 2], [x - w / 2, .06, z - d / 2]], C('#6d5638')); const n = Math.floor(w / .8), k = Math.floor(d / .8); for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) ball(.24, C(c), x - w / 2 + .4 + i * .8, .16, z - d / 2 + .4 + j * .8) };
 const fence = (m, h, ...pts) => { for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i], L = Math.hypot(c - a, d - b); box(L + .4, h, .45, m, (a + c) / 2, 0, (b + d) / 2, -Math.atan2(d - b, c - a)) } };
-const tree = (x, z, h = 4) => { cyl(.12, .2, h * .5, C('#6b523a'), x, 0, z, 8); for (const [a, b, c, r] of [[0, .62, 0, .26], [.17, .55, .1, .2], [-.15, .58, -.1, .2], [0, .8, 0, .19]]) ball(r * h, C('#6c7f45'), x + a * h, b * h, z + c * h) };
+const tree = (x, z, h = 4) => put(VT.geo.clone(), VTm, new T.Matrix4().makeTranslation(x, 0, z).multiply(new T.Matrix4().makeRotationY(x * 7 + z)).scale(new T.Vector3(h / 5, h / 5, h / 5)));
 const cover = (x, y, z, w, d, h, m) => { for (const a of [-1, 1]) for (const b of [-1, 1]) rod([x + a * w / 2, y, z + b * d / 2], [x + a * w / 2, y + h, z + b * d / 2], .07, beam); box(w + .5, .12, d + .5, m, x, y + h, z) };
 const line = (x0, z0, x1, z1, h = 2) => { rod([x0, 0, z0], [x0, h, z0], .06, beam); rod([x1, 0, z1], [x1, h, z1], .06, beam); rod([x0, h - .05, z0], [x1, h - .05, z1], .03, rope); for (let i = 1; i < 5; i++) box(.7, .9, .05, C(['#e9e2cc', '#b9a57c', '#8fa07a', '#d9c7a0'][i - 1]), x0 + (x1 - x0) * i / 5, h - .98, z0 + (z1 - z0) * i / 5, -Math.atan2(z1 - z0, x1 - x0)) };
 const platform = (w, d, x, z, y = F, m = deck) => { stilts(w - .3, d - .3, y, pile, x, z); box(w, .3, d, m, x, y, z) };
