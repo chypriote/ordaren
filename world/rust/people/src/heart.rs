@@ -10,7 +10,7 @@ use crate::words::*;
 impl Folk {
     /// The seats of the ruling families.
     pub fn houses(&self) -> Vec<usize> {
-        (0..self.seats.len()).filter(|&s| self.seats[s].has(RULES_TOWN) && self.seats[s].how == FIRST_CHILD).collect()
+        (0..self.seats.len()).filter(|&s| self.seats[s].has(RULES_TOWN) && [FIRST_CHILD, THE_OLDEST, HEADS_CHOOSE, RISING_LEADER].contains(&self.seats[s].how)).collect()
     }
     pub fn homes_apart(&self, one: usize, two: usize) -> f64 {
         let (one, two) = (self.all[one].home, self.all[two].home);

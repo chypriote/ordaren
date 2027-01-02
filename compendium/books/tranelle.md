@@ -19,7 +19,7 @@ At high tide, a family lowers its dead from a raft at its fishing place, in a re
 
 A lord on the coast has walls, a harbour and no rafts. The people of the water have the rafts and no fields. So the lord pays them with grain and wood, and they carry the goods.
 
-At most harbours, the first child of the lord takes the seat after the lord. In Malfan and Ulonda, the oldest of the family takes it. In Caldrun and Tagnova, the heads of the houses choose a head for life.
+At most harbours, the first child of the lord takes the seat after the lord. In Malfan and Ulonda, the oldest of the family takes it. In Caldrun and Tagnova, the heads of the houses choose one of themselves for life.
 
 A lord who protects a town sends a keeper there. The keeper guards the town and collects what it owes, but does not rule it.
 

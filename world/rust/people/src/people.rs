@@ -281,6 +281,15 @@ impl Folk {
         for &parent in &self.all[self.who(seat.holder)].parents {
             self.down(parent, seat.how == FIRST_DAUGHTER, seat.holder, &mut found);
         }
+        // The oldest of the whole family follows, so uncles, aunts and cousins count too.
+        if seat.how == THE_OLDEST {
+            for &parent in &self.all[self.who(seat.holder)].parents {
+                for &grandparent in self.find(parent).map_or(&[][..], |one| &self.all[one].parents) {
+                    self.down(grandparent, false, seat.holder, &mut found);
+                }
+            }
+            found.sort_by(|&one, &two| self.all[one].born.total_cmp(&self.all[two].born));
+        }
         found
     }
     fn down(&self, id: Word, daughters: bool, holder: Word, found: &mut Vec<usize>) {

@@ -5,7 +5,7 @@ import { chance } from '../shared/chance.mjs';
 import { firstFood } from '../food/food.mjs';
 import { STATS } from './people.mjs';
 import { asleep, isCity, NO_RULER, touched, wakes } from './rulers.mjs';
-import { seatOfTown } from './seats.mjs';
+import { housesOf, seatOfTown } from './seats.mjs';
 
 const first = firstFood();
 const familyOf = ({ folk }, holder) => Object.values(folk.all).filter(({ parents, spouse }) => parents.includes(holder) || spouse === holder);
@@ -15,7 +15,8 @@ test('people 43: each city has its rulers and their families from the first day'
   assert.ok(cities.length > 20);
   for (const { name, region } of cities) {
     const seats = first.folk.seats.filter(({ land }) => land === name);
-    assert.equal(seats.length, region === 'Tranelle' ? 1 : 4, name);
+    const votes = region === 'Neresol' || ['Caldrun', 'Tagnova'].includes(name);
+    assert.equal(seats.length, votes ? 1 + housesOf(name) : region === 'Tranelle' ? 1 : 4, name);
     assert.ok(seatOfTown(first.folk, name), name);
   }
   const holders = cities.flatMap(({ name }) => first.folk.seats.filter(({ land }) => land === name)).map(({ holder }) => holder);
