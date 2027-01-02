@@ -9,6 +9,7 @@ body{background:#1d1a17}#fps{font-size:14px;color:var(--dim)}
 <div id="panel"><div class="r" role="group" aria-label="Style of the picture"><b>Picture</b><button data-mood="clear" aria-pressed="true">Clear air</button><button data-mood="grand" aria-pressed="false">Low sun</button></div>
 <div class="r" role="group" aria-label="Place"><b>Go to</b>
 <button data-go="town">Town</button><button data-go="market">Market</button><button data-go="folk">Group</button><button data-go="people">Crowd</button><button data-go="hall">Knights</button><button data-go="fort">Fortress</button><button id="night" aria-pressed="false">Night</button><button id="lens" aria-pressed="true">Blur</button><span id="fps"></span></div></div>
+<script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="../lib/ui.js"></script>
 <script type="module">
 import*as town from'./town.js';

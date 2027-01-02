@@ -20,12 +20,16 @@ function after(town, event, seed, change = () => {}) {
 const ofMany = ['council', 'the heads choose'];
 const rises = (town, stats) => many.slice(0, 100).map((seed) => after(town, { what: 'rising', land: town, how: 'falls', next: { by: 'rebel' } }, seed, (food, seat, old) => Object.assign(old, stats)));
 
-test('people 49: after a rising, an ambitious leader founds a family, a clever one a rule of many, and others keep the way', () => {
-  const dull = rises('Zommar', {});
-  assert.ok(dull.some(({ seat }) => seat.how === 'first child') && dull.some(({ seat }) => ofMany.includes(seat.how)) && dull.some(({ seat }) => seat.how === 'election'));
-  assert.ok(rises('Ferrun', { ambition: 1, cleverness: 1 }).every(({ seat }) => seat.how === 'first child'));
-  const clever = rises('Ferrun', { ambition: 1, cleverness: 10 }).filter(({ seat }) => ofMany.includes(seat.how));
-  assert.ok(clever.length > 20 && clever.every(({ events }) => events[0].what === 'the government changes'));
+test('people 49: after a rising, one draw picks the way, and seldom the way before when it is new', () => {
+  const ways = (runs) => runs.map(({ seat }) => seat.how);
+  const share = (runs, ...how) => ways(runs).filter((one) => how.includes(one)).length;
+  const ambitious = rises('Ferrun', { ambition: 10, loyalty: 1, cleverness: 1 }), loyal = rises('Ferrun', { ambition: 1, loyalty: 10, cleverness: 1 });
+  const clever = rises('Ferrun', { ambition: 1, loyalty: 1, cleverness: 10 });
+  assert.ok(share(ambitious, 'first child') > 60 && share(loyal, 'the oldest') > 60, `${share(ambitious, 'first child')} and ${share(loyal, 'the oldest')}`);
+  assert.ok(share(clever, ...ofMany, 'election', 'the town chooses') > 80);
+  assert.equal(new Set(ways(clever)).size >= 4, true);
+  const fresh = many.slice(0, 100).map((seed) => after('Ferrun', { what: 'rising', land: 'Ferrun', how: 'falls', next: { by: 'rebel' } }, seed, (food, seat, old) => { seat.typeSince = 1041; Object.assign(old, { ambition: 10 }); }));
+  assert.ok(share(fresh, 'first child') < share(rises('Ferrun', { ambition: 10 }), 'first child'));
   // The people take an heir, so nothing breaks.
   const heir = after('Ferrun', { what: 'rising', land: 'Ferrun', how: 'falls', next: { by: 'heir' } }, 1, (food, seat, old) => Object.assign(old, { cleverness: 10 }));
   assert.equal(heir.seat.how, 'first child');
@@ -72,9 +76,15 @@ test('people 53: when a family ends, the heads of the houses can set up a counci
   assert.ok(ends.filter(({ seat }) => seat.how === 'first child').length > ends.length / 2);
 });
 
-test('people 54: after a crown, the old way comes back, except with a very ambitious or a very clever ruler', () => {
-  const gone = (stats) => many.slice(0, 60).map((seed) => after('Zommar', { what: 'the crown is gone', land: 'Zommar', was: 'election' }, seed, (food, seat, old) => { seat.how = 'first child'; Object.assign(old, stats); }));
-  assert.ok(gone({ ambition: 1, cleverness: 1 }).every(({ seat }) => seat.how === 'election' && seat.title === 'Mayor of Zommar'));
-  assert.ok(gone({ ambition: 10 }).filter(({ seat }) => seat.how === 'first child').length > 40);
-  assert.ok(gone({ ambition: 1, cleverness: 10 }).filter(({ seat }) => ofMany.includes(seat.how)).length > 40);
+test('people 54: after a crown, the town draws its way again', () => {
+  const gone = many.slice(0, 100).map((seed) => after('Zommar', { what: 'the crown is gone', land: 'Zommar' }, seed, (food, seat) => Object.assign(seat, { how: 'first child', typeSince: 1041 })));
+  assert.ok(gone.filter(({ seat }) => seat.how === 'first child').length < 10);
+  assert.ok(new Set(gone.map(({ seat }) => seat.how)).size >= 4);
+});
+
+test('people 49: a town that the people founded is not on the map, and counts at the place where they settled', () => {
+  const founded = (place) => (food) => food.folk.seats.push({ ...seatOfTown(food.folk, 'Zommar'), id: 'founded', land: 'Ultimar', place });
+  for (const place of ['Zommar', 'the crevices']) {
+    assert.doesNotThrow(() => after('Zommar', { what: 'rising', land: 'Zommar', how: 'falls', next: { by: 'rebel' } }, 1, founded(place)));
+  }
 });

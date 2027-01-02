@@ -9,6 +9,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Beasts and animals
 
 - [The seven huge beasts](../../../world/models/beasts/index.html)
+- [The seven huge beasts and their trails in the new art style](../../../world/models/beasts/picture/index.html)
 - [Two huge beasts fight](../../../world/models/beasts/fights.html)
 - [Animals that hunt on the roads](../../../world/models/hunters/index.html)
 - [Animals seen from near](../../../world/models/animals/index.html)
@@ -23,6 +24,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Roads and water
 
 - [Caravans, rafts and armies](../../../world/models/caravans-picture/index.html)
+- [Carts, boats and tents in the new art style](../../../world/models/caravans-picture/painted.html)
 
 ## Swords and surges
 
@@ -35,11 +37,12 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 ## Buildings and towns
 
-- [Houses](../../../world/models/buildings/houses.html)
+- [Houses](../../../world/models/buildings/picture/houses/index.html)
 - [Houses in the new art style](../../../world/models/buildings/picture/index.html)
 - [Special buildings](../../../world/models/buildings/special.html)
 - [Common houses in the new art style](../../../world/models/buildings/picture/houses/index.html)
 - [Special buildings of Valmor in the new art style](../../../world/models/buildings/picture/valmor/index.html)
+- [Special buildings outside Valmor in the new art style](../../../world/models/buildings/picture/special/index.html)
 - [Towns as miniatures](../../../world/models/buildings/towns.html)
 - [Valmor](../../../world/models/valmor/index.html)
 

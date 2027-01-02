@@ -115,7 +115,7 @@ A [school](../knights/the-schools.md) has a round yard, 15 m wide and open to th
 
 The children walk and dance the old traditions around the altar, and nobody knows why anymore. The dances wore a ring into the ground. In the cloister, the children sit in the shade or out of the rain and repeat what a priest reads aloud.
 
-The plan is the same in all lands, and the material is that of the land. On the Mere, the yard is a floor of planks on stilts, with few stones on the altar, because everything must be light. In Medrenne the logs are short, so the ring has twelve straight sides.
+Each city of the Ondavan has a school. The plan is the same in all lands, and the material is that of the land. On the Mere, the yard is a floor of planks on stilts, with few stones on the altar, because everything must be light. In Medrenne the logs are short, so the ring has twelve straight sides.
 
 One school is different: in the hidden town [Grassaut](../places/other/grassaut.md), the people still cast magic in theirs. It stands in a round shaft in the rock.
 

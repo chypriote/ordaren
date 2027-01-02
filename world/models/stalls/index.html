@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- The painted market stalls: each shape with each set of goods, and the stalls of each town as stalls.js picks them. Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>Market stalls in the new style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#e0ddd8;color:#26221c;font:15px system-ui,sans-serif}canvas{display:block}#head{position:fixed;left:12px;right:12px;top:8px}#head h1{font-size:19px;margin:0 0 4px}#head p{margin:0 0 6px}#list{display:flex;flex-wrap:wrap;gap:4px}button{font:inherit;padding:2px 8px;border:1px solid #9d9a91;border-radius:4px;background:#f3f0e6;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#26221c;color:#f3f0e6}</style></head><body>
+<canvas id="c" aria-label="Market stalls in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><h1>Market stalls</h1><p id="note"></p><div id="list"></div></header>
+<script type="importmap">{"imports":{"three":"../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../lib/OrbitControls.js'; import { loadStalls, stall, lamp, townStalls, SHAPES, TOWNS, goodsOf } from './stalls.js';
+const R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); R.shadowMap.enabled = true;
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, innerHeight);
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9)); const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.position.set(-12, 22, 16); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16 }); scene.add(sun);
+const floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(22, innerWidth / innerHeight, .5, 900); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const addEvent = () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); }; addEventListener('resize', addEvent);
+const list = document.getElementById('list'), note = document.getElementById('note'); let shown;
+const nice = (k) => k.replace(/[-_]/g, ' ');
+function row(items, per, gap = 5.4, deep = 6.5) {
+  const g = new T.Group(), lines = Math.ceil(items.length / per);
+  items.forEach((o, i) => { o.position.x = (i % per - (per - 1) / 2) * gap; o.position.z = (Math.floor(i / per) - (lines - 1) / 2) * deep; g.add(o); });
+  return [g, per * gap, lines * deep];
+}
+function show(name) {
+  if (shown) scene.remove(shown);
+  let g, w, d;
+  if (name === 'Shapes') {
+    const goods = [['orzina', 'linen_and_oil'], ['debru', 'wood'], ['bread', 'spices'], ['dried_fish', 'salt'], ['charcoal', 'beans'], ['cacino', 'bulbs'], ['metal', 'colored_stones'], ['sazur']];
+    [g, w, d] = row(Object.keys(SHAPES).map((shape, i) => stall({ shape, goods: goods[i] })), 4);
+    const l = lamp(); l.position.set(5.0, 0, -2.4); g.add(l);
+    note.textContent = 'Linen roof, straw roof, stone counter, reed mat roof. Bark roof, lean-to, mat, hand cart.';
+  } else {
+    const picks = townStalls(name, 10);
+    [g, w, d] = row(picks.map((p) => stall(p)), 5);
+    const top = Object.entries(goodsOf(name)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => nice(k));
+    note.textContent = `Ten stalls of ${name}. Most goods: ${top.join(', ')}.`;
+  }
+  scene.add(shown = g);
+  const half = Math.tan(cam.fov * Math.PI / 360), far = Math.max(w * .54 / (half * cam.aspect), d * .6 / half);
+  orbit.target.set(0, .8, 0); cam.position.set(far * .16, .8 + far * .5, far * .85);
+  for (const e of list.children) e.setAttribute('aria-pressed', e.textContent === name);
+  history.replaceState(null, '', '#' + name);
+}
+await loadStalls();
+list.append(...['Shapes', ...TOWNS].map((name) => { const e = document.createElement('button'); e.textContent = name; e.onclick = () => show(name); return e; }));
+const start = location.hash.slice(1); show(TOWNS.includes(start) ? start : 'Shapes');
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+</script></body></html>

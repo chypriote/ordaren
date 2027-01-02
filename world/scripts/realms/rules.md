@@ -6,7 +6,7 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 
 - **realms 1. A brave and very ambitious ruler begins,** more often a young one. After the age of about 40, it becomes rare. A mayor does it seldom, because the noble families must agree. Nobody does it in the first five years.
 - **realms 2. Four ways to win a town.** The army fights, two people fight a [duel](../war/rules.md), a town without hope opens its gate, or a hungry town obeys for bread. The last one is the old way of Estevar: a ruler with full stores sends grain, and the town bends the knee.
-- **realms 3. A crown.** The more people of the region obey, the sooner the ruler takes it, most often with nearly half of them. In Neresol, it is most often nearly two thirds, because the noble families of nearly all cities must say yes. If the ruler was elected, there are no more elections until the crown is gone. When only a quarter of the people still obey, the crown is soon gone.
+- **realms 3. A crown.** A ruler takes it most often with 3 cities, the own city included: seldom with 2, and almost surely with 4. In a region without a city, most often with half of the places. Then it still takes some years. If the ruler was elected, there are no more elections while the ruler has the crown. Several rulers of one region can be kings. Their quarrel grows fast, and war between them is much more likely.
 - **realms 4. The [name generator](../../../names/README.md) makes the name of the realm** on the day of the crown.
 - **realms 5. A ruler with a crown looks farther,** past the border of the own region, and can force an order to pay a part of its tolls.
 - **realms 6. The cities of Neresol trust nobody for long.** But after a great shaking, in a hunger, or when another region has a king, they can choose one leader for all. This leader gives the power back after two years, or keeps it.
@@ -23,6 +23,8 @@ How a ruler unites towns, takes a crown and loses it, and how the others answer.
 - **realms 12. The sea people** of Lumera, Madrel and Porzate do not want one lord in every harbour, because a king sets high prices. They burn the rafts and the grain of a realm, more often when it is large.
 - **realms 13. Each held town needs a guard,** and each guard is missing in the army. So an army is never the sum of all towns.
 - **realms 14. A realm rests** after a war, longer when it has lost more fighters: about 2 years after few dead, and 3 to 6 years after it lost 3 of 10. A town that is small for the army costs only weeks. So a strong ruler can take several near towns in one year. After each war against the others, it also rests for 3 to 6 years.
+- **realms 22. A crown does not go away by itself.** A king gives it up when things are dire. This is more likely when few cities or places obey, after a lost war, and when the own city is hungry or rises. A very ambitious king holds on longer.
+- **realms 23. The title follows how far the rule goes.** A lord is a count when a town that obeys is 300 km away, and a duke from 600 km. With a crown, the ruler is king, and emperor when a town of a second region obeys. Mayors, speakers, clan leaders and keepers keep their title until they get a crown.
 
 ## A coalition
 

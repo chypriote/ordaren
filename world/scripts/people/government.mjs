@@ -6,15 +6,22 @@ import { less, more } from '../shared/scales.mjs';
 import { PLACE, way } from '../shared/roads.mjs';
 import { change, fullName, isAdult, isAlive, newPerson } from './people.mjs';
 import { withNames } from './generations.mjs';
-import { AMBITIOUS, CLEVER, dies, flees, follow, heirs, houses, leads, seatOfTown, sit, STEEP_AMBITION, STEEP_CLEVER } from './seats.mjs';
+import { dies, flees, follow, heirs, houses, leads, seatOfTown, sit } from './seats.mjs';
 
 const NAMED = 'named by a lord';
-const VOTES = ['election', 'the heads choose', 'council'];
+// A captain with this ambition founds a family half of the time, and how fast it grows.
+const AMBITIOUS = 8, STEEP_AMBITION = 8;
+const VOTES = ['election', 'the heads choose', 'council', 'the town chooses'];
 // The ways by which one family keeps the seat.
 const FAMILY = ['first child', 'first daughter', 'the oldest'];
+// After a rising, one draw picks the way. Each way grows with one stat of the leader, and with the near towns that have it. The way
+// before weighs little when it is new, and as much as the others after so many years.
+const WAYS = { 'first child': 'ambition', 'first daughter': 'ambition', 'the oldest': 'loyalty', council: 'cleverness', 'the heads choose': 'cleverness', election: 'cleverness', 'the town chooses': 'cleverness' };
+const STRONG = 7, NEAR_TOWNS = 4, AVOIDED = 0.1, FORGOTTEN = 50;
 // A way that lasted so many years changes half as often. Those of the first day have lasted so long already.
 const LASTS = 100, LASTED_BEFORE = 60, FIRST_YEAR = 1041;
-const lasted = (folk, seat) => less(folk.year - (seat.typeSince ?? FIRST_YEAR - LASTED_BEFORE), LASTS, 1);
+const age = (folk, seat) => folk.year - (seat.typeSince ?? FIRST_YEAR - LASTED_BEFORE);
+const lasted = (folk, seat) => less(age(folk, seat), LASTS, 1);
 // A lord who takes a town by force names a mayor, more often with much ambition and a great quarrel. With a great quarrel the old
 // ruler dies, and with a very great one the grown heirs too.
 const NAMES = 0.6, AMBITIOUS_LORD = 6, KILLS = [6, 8], KILLS_HEIRS = [8.5, 16];
@@ -29,7 +36,7 @@ const townSeat = (folk, town) => {
 };
 
 function titleFor({ title, lordTitle, land }, how) {
-  if (how === 'council') return `speaker of ${land}`;
+  if (how === 'council' || how === 'the town chooses') return `speaker of ${land}`;
   if (how === 'election') return `Mayor of ${land}`;
   return /^(speaker|Mayor) /.test(title) ? lordTitle ?? `lord of ${land}` : title;
 }
@@ -37,36 +44,42 @@ function titleFor({ title, lordTitle, land }, how) {
 // The seat follows a new way from now on.
 function retype(folk, seat, how, luck) {
   if (seat.how === how) return false;
+  // The title of the office, without the rank that a ruler got by a wide rule or a crown.
+  if (seat.plain) seat.title = seat.plain;
+  delete seat.plain;
   if (!/^(speaker|Mayor) /.test(seat.title)) seat.lordTitle = seat.title;
   Object.assign(seat, { title: titleFor(seat, how), how, typeSince: folk.year, rules: true });
   delete seat.wasLord;
-  if (how === 'the heads choose' || how === 'council') houses(folk, seat, luck.at('houses'));
+  if (how === 'election') seat.votes ??= Math.floor(5 * luck.at('votes').next());
+  if (['election', 'the heads choose', 'council'].includes(how)) houses(folk, seat, luck.at('houses'));
   return true;
 }
 
 const stat = (luck, from) => Math.round(luck.near(from, 10));
+// The one who leads where a town votes or its heads choose.
+const anybody = (luck) => ({ ambition: stat(luck, 3), loyalty: stat(luck, 5), cleverness: stat(luck, 2), courage: stat(luck, 6) });
 const newLeader = (folk, seat, luck, stats) => newPerson(folk, luck, { home: seat.land, group: seat.land, years: Math.round(luck.near(22, 45)), woman: seat.how === 'first daughter' ? true : undefined, ...stats });
-
-// A council, or heads who choose. Gives false where the town has one of them already.
-function ofMany(folk, seat, luck) {
-  if (!retype(folk, seat, luck.happens(0.5) ? 'council' : 'the heads choose', luck)) return false;
-  follow(folk, seat, luck.at('follow'), () => {});
-  return true;
-}
 
 const changed = (seat, before, tell) => tell({ what: 'the government changes', land: seat.land, title: seat.title, before, how: seat.how, who: seat.holder });
 
-// A leader comes to power. A very ambitious one founds a family, and a very clever one sets up a council or heads who choose.
-// Else the way stays. "leader" is the one who sits on the seat now, or the stats of one who can take it.
+// How many of the near towns have each way.
+function nearWays(folk, seat) {
+  // A town that the people founded is not on the map, so each seat counts at its place.
+  const near = folk.seats.filter((one) => one !== seat && one.land !== seat.land && one.rules && one.how in WAYS && PLACE[seat.place] && PLACE[one.place] && way(seat.place, one.place).km < FRIEND_NEAR);
+  return (how) => (near.length ? near.filter((one) => one.how === how).length / near.length : 0);
+}
+
+// A leader comes to power, and the town draws its way. "leader" is the one who sits on the seat now, or the stats of one who can
+// take it.
 function newWay(folk, seat, leader, luck, tell) {
-  const often = lasted(folk, seat), before = seat.holder;
-  if (luck.happens(often * more(leader.ambition, AMBITIOUS, STEEP_AMBITION))) {
-    // The oldest of a family is not the way of a new one.
-    if (FAMILY.includes(seat.how) && seat.how !== 'the oldest') return;
-    const one = leader.id ? leader : newLeader(folk, seat, luck.at('leader'), leader);
-    retype(folk, seat, 'first child', luck);
-    sit(folk, seat, one);
-  } else if (!luck.happens(often * more(leader.cleverness, CLEVER, STEEP_CLEVER)) || !ofMany(folk, seat, luck)) return;
+  const island = Boolean(PLACE[seat.place]?.k.includes('on an island')), share = nearWays(folk, seat), before = seat.holder;
+  const ways = Object.keys(WAYS).filter((how) => how !== (island ? 'first child' : 'first daughter'));
+  const how = luck.pick(ways, (one) => more(leader[WAYS[one]], STRONG) * (1 + NEAR_TOWNS * share(one)) * (one === seat.how ? AVOIDED + age(folk, seat) / FORGOTTEN : 1));
+  if (!retype(folk, seat, how, luck)) return;
+  if (FAMILY.includes(how)) {
+    const fits = leader.id && (how !== 'first daughter' || leader.woman);
+    sit(folk, seat, fits ? leader : newLeader(folk, seat, luck.at('leader'), leader));
+  } else follow(folk, seat, luck.at('follow'), () => {});
   changed(seat, before, tell);
 }
 
@@ -77,7 +90,7 @@ function afterARising(food, { land, next, what, by }, luck, tell) {
   // The people take an heir of the old ruler. Nothing breaks.
   if (!seat || (what === 'rising' ? next.by : by) === 'heir') return;
   const rebel = !VOTES.includes(seat.how);
-  newWay(folk, seat, rebel ? folk.all[seat.holder] : { ambition: stat(luck, 3), cleverness: stat(luck, 2), courage: stat(luck, 6) }, luck, tell);
+  newWay(folk, seat, rebel ? folk.all[seat.holder] : anybody(luck), luck, tell);
 }
 
 // A captain who takes a town with a lord's mayor brings back the way that it had before.
@@ -126,7 +139,7 @@ function conquest(food, town, winner, luck, tell) {
   if (!luck.happens(NAMES * lasted(folk, seat) * more(lord.ambition, AMBITIOUS_LORD) * (0.5 + hate / 10))) return;
   const old = folk.all[seat.holder], replaced = seat.how === NAMED;
   // The way of the town before the first lord's mayor stays in memory.
-  if (!replaced) seat.before = { how: seat.how, title: seat.title, who: old.id };
+  if (!replaced) seat.before = { how: seat.how, title: seat.plain ?? seat.title, who: old.id };
   const family = [old, ...heirs(folk, replaced ? { how: seat.before.how, holder: seat.before.who } : seat)];
   let end, to, dead = 0;
   // The mayor of another lord only goes home.
@@ -161,6 +174,7 @@ function freed(food, land, seat, luck, tell) {
   const back = family.find(({ id }) => id === mayor) ?? family.find((one) => isAlive(one) && isAdult(folk, one) && !one.sword);
   delete seat.before;
   delete seat.lord;
+  delete seat.plain;
   Object.assign(seat, { how: before.how, title: before.title, typeSince: folk.year });
   if (land.holder === lord) land.holder = null;
   const votes = VOTES.includes(seat.how);
@@ -172,7 +186,7 @@ function freed(food, land, seat, luck, tell) {
   sit(folk, seat, one);
   if (votes) follow(folk, seat, luck.at('follow'), () => {});
   // Nobody of the old family is left, so the town chooses as after a rising.
-  if (!back) newWay(folk, seat, votes ? { ambition: stat(luck, 3), cleverness: stat(luck, 2), courage: stat(luck, 6) } : one, luck, tell);
+  if (!back) newWay(folk, seat, votes ? anybody(luck) : one, luck, tell);
   tell({ what: 'a mayor is driven out', land: land.name, other: lord, title: seat.title, before: mayor, who: seat.holder, back: Boolean(back) });
 }
 
@@ -186,17 +200,12 @@ function afterAFamily(food, town, luck, tell) {
   tell({ what: 'the government changes', land: town, title: seat.title, before, how: seat.how, who: seat.holder });
 }
 
-// After a crown, the town chooses its way again. A very ambitious ruler keeps the seat in the family, and a very clever one
-// sets up a council or heads who choose. Else the way from before the crown comes back.
+// After a crown, the town draws its way again.
 // Rule: people 54.
-function afterACrown(food, { land: town, was: before }, luck, tell) {
-  const { folk } = food;
-  const seat = townSeat(folk, town);
-  if (!seat || landIn(food.lands, town)?.holder || !before || seat.how === NAMED) return;
-  const ruler = folk.all[seat.holder], holder = seat.holder;
-  if (luck.happens(more(ruler.ambition, AMBITIOUS, STEEP_AMBITION))) return;
-  const many = luck.happens(more(ruler.cleverness, CLEVER, STEEP_CLEVER)) && ofMany(folk, seat, luck);
-  if (many || retype(folk, seat, before, luck)) changed(seat, holder, tell);
+function afterACrown(food, { land: town }, luck, tell) {
+  const seat = townSeat(food.folk, town);
+  if (!seat || landIn(food.lands, town)?.holder || seat.how === NAMED) return;
+  newWay(food.folk, seat, food.folk.all[seat.holder], luck, tell);
 }
 
 // Reads what happened in this half of the year, and changes the ways of the towns.

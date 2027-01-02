@@ -34,7 +34,7 @@ At low tide, there is a market on the open mud. When the horn blows, everybody p
 
 ## At the duke's
 
-On firm ground, dukes and counts own the land. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war. Away from the water, people bury their dead in ground that nobody farms. After a battle, the winner burns the dead, or buries them where there is no wood.
+On firm ground, dukes and counts own the land. A lord who comes to rule far towns is called by a higher name, and one who rules several cities can wear a crown. A lord gives a piece of it to a knight, and the knight fights for the lord. Farmers work the fields, and each house sends one person to war. Away from the water, people bury their dead in ground that nobody farms. After a battle, the winner burns the dead, or buries them where there is no wood.
 
 A war starts after a harvest and stops when the fields need the farmers. There are two harvests, so there are two times for war in each year. The lord must pay and feed the farmers who fight, or they go home. A noble who is caught goes home for a ransom of Astrel. The winner sets the price, and hate and a long war make it dear. A farmer has no fixed ransom. Sometimes the other lord buys the farmers back. If not, they work for the winner for some harvests, or a slave caravan takes them west to the crevices.
 
