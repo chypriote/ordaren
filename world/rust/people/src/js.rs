@@ -30,6 +30,8 @@ unsafe extern "C" {
     pub safe fn unset_seat(seat: usize, field: u32);
     pub safe fn new_seat(id: Word, title: Word, land: Word, place: Word, holder: Word, since: f64);
 
+    pub safe fn new_house(id: Word, title: Word, land: Word, place: Word, holder: Word, since: f64);
+
     pub safe fn claim(who: Word, seat: Word, since: f64);
     pub safe fn claim_who(claim: usize, who: Word);
     pub safe fn lose(land: Word, name: Word, family: Word, woman: i32, born: f64, since: f64);

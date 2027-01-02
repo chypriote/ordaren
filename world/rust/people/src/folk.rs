@@ -280,6 +280,8 @@ pub struct Seat {
     pub votes: f64,
     /// NaN when the town is not named in OUT_OF_REACH.
     pub out_of_reach: f64,
+    /// How many houses of heads the town has, by its size.
+    pub houses: f64,
     pub flags: u32,
 }
 
@@ -291,8 +293,8 @@ impl Seat {
         let [id, title, land, place, how, holder] = std::array::from_fn(|_| read.word());
         let (since, weak) = (read.number(), read.number());
         let [regent, behind, with, was_lord] = std::array::from_fn(|_| read.word());
-        let (free, votes, out_of_reach, flags) = (read.number(), read.number(), read.number(), read.number() as u32);
-        Seat { id, title, land, place, how, holder, since, weak, regent, behind, with, was_lord, free, votes, out_of_reach, flags }
+        let (free, votes, out_of_reach, houses, flags) = (read.number(), read.number(), read.number(), read.number(), read.number() as u32);
+        Seat { id, title, land, place, how, holder, since, weak, regent, behind, with, was_lord, free, votes, out_of_reach, houses, flags }
     }
 }
 

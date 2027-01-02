@@ -2,9 +2,9 @@
 
 use crate::events::{Event, Kind};
 use crate::folk::{Claim, Folk, Lost, Luck, seat_field, AMBITION, CLEVERNESS, COURAGE, LOYALTY, STRENGTH};
-use crate::folk::{GROVE, NOBLE, RULES_TOWN, text};
+use crate::folk::{GROVE, NOBLE, RULES_TOWN, Seat, text};
 use crate::js;
-use crate::math::{less, round};
+use crate::math::{less, more, round};
 use crate::people::New;
 use crate::words::*;
 
@@ -180,6 +180,7 @@ impl Folk {
     /// The families bid for the votes. "mood" is how much the people love the mayor of today, from 1 to 10.
     pub fn election(&mut self, seat: usize, luck: &mut Luck, quiet: bool, mood: f64) {
         let land = self.seats[seat].land;
+        let heads = self.heads_of(seat, luck);
         let nobles: Vec<usize> = self
             .seats
             .iter()
@@ -232,6 +233,7 @@ impl Folk {
             let numbers = [land, self.seats[seat].title, before, self.all[winner].id].map(f64::from);
             Event::new(Kind::AnElection, [numbers[0], numbers[1], numbers[2], numbers[3], f64::from(again), f64::from(noble), f64::from(close)]).tell();
         }
+        self.a_head_fights(seat, &heads, luck, quiet);
     }
 
     fn choose(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
@@ -309,10 +311,166 @@ impl Folk {
         }
     }
 
+    fn add_house(&mut self, seat: usize, holder: Word) {
+        let (land, place) = (self.seats[seat].land, self.seats[seat].place);
+        let (id, title, since) = (js::join(6, holder), js::join(7, land), self.year);
+        self.seats.push(Seat {
+            id, title, land, place, how: FIRST_CHILD, holder, since, weak: 0.0, regent: UNDEFINED, behind: UNDEFINED, with: UNDEFINED, was_lord: UNDEFINED,
+            free: f64::NAN, votes: f64::NAN, out_of_reach: f64::NAN, houses: f64::NAN, flags: NOBLE,
+        });
+        js::new_house(id, title, land, place, holder, since);
+    }
+
+    /// The heads of the houses of the town. A town with too few houses gets them now, by its size. Where the heads choose,
+    /// the family of the one on the seat is one of the houses.
+    pub fn heads_of(&mut self, seat: usize, luck: &mut Luck) -> Vec<usize> {
+        let (land, home, how) = (self.seats[seat].land, self.seats[seat].place, self.seats[seat].how);
+        let of_town = |folk: &Folk| (0..folk.seats.len()).filter(|&s| folk.seats[s].has(NOBLE) && folk.seats[s].land == land).collect::<Vec<_>>();
+        let mut many = of_town(self).len();
+        let lord = self.who(self.seats[seat].holder);
+        if how == HEADS_CHOOSE && many == 0 && self.seats[seat].houses >= 1.0 {
+            self.add_house(seat, self.all[lord].id);
+            many += 1;
+        }
+        while (many as f64) < self.seats[seat].houses {
+            let years = round(luck.near(25.0, 50.0));
+            let people = self.all[lord].people;
+            let head = self.new_person(luck, New { home, group: land, people, years, ..New::default() });
+            self.household(head, luck);
+            self.add_house(seat, self.all[head].id);
+            many += 1;
+        }
+        let mut heads = Vec::new();
+        for house in of_town(self) {
+            let holder = self.who(self.seats[house].holder);
+            if !self.all[holder].alive() || self.all[holder].fled() {
+                self.follow(house, luck, true, f64::NAN);
+            }
+            let head = self.who(self.seats[house].holder);
+            if self.adult(head) && !self.all[head].fled() && !heads.contains(&head) {
+                heads.push(head);
+            }
+        }
+        heads
+    }
+
+    /// A head of a house who did not get the seat can fight for it.
+    fn a_head_fights(&mut self, seat: usize, heads: &[usize], luck: &mut Luck, quiet: bool) {
+        let holds = self.who(self.seats[seat].holder);
+        let rival = heads.iter().copied().find(|&one| one != holds && self.adult(one) && !self.all[one].fled() && luck.happens(self.wants_it(one)));
+        let Some(rival) = rival else { return };
+        let Fought { winner, loser, dies, by_duel } = self.fight(seat, holds, rival, luck);
+        if winner == rival {
+            self.sit(seat, rival);
+        }
+        self.weaken(seat);
+        if !quiet {
+            let id = |i: usize| f64::from(self.all[i].id);
+            let [land, title] = [self.seats[seat].land, self.seats[seat].title].map(f64::from);
+            Event::new(Kind::AHeadFights, [land, title, id(winner), id(loser), f64::from(dies), f64::from(by_duel)]).tell();
+        }
+    }
+
+    fn tell_they_choose(&self, seat: usize, before: Word, quiet: bool) {
+        if !quiet {
+            let numbers = [self.seats[seat].land, self.seats[seat].title, before, self.seats[seat].holder].map(f64::from);
+            Event::new(Kind::TheyChoose, [numbers[0], numbers[1], numbers[2], numbers[3], 0.0]).tell();
+        }
+    }
+
+    /// The heads of the houses choose one of themselves for life.
+    fn heads_choose(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
+        let before = self.seats[seat].holder;
+        let heads = self.heads_of(seat, luck);
+        let best = pick_best(&heads, |i| self.all[i].stats[COURAGE] + self.all[i].stats[LOYALTY] + self.all[i].stats[CLEVERNESS] + luck.near(0.0, 5.0));
+        let best = best.unwrap_or_else(|| {
+            let (home, group) = (self.seats[seat].place, self.seats[seat].land);
+            self.new_person(luck, New { home, group, years: 35.0, ..New::default() })
+        });
+        self.sit(seat, best);
+        self.tell_they_choose(seat, before, quiet);
+        self.a_head_fights(seat, &heads, luck, quiet);
+    }
+
+    /// The heads rule together, and one of them speaks for the town.
+    fn council_speaks(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
+        let before = self.seats[seat].holder;
+        let heads = self.heads_of(seat, luck);
+        let best = pick_best(&heads, |i| self.all[i].stats[CLEVERNESS] + luck.near(0.0, 5.0));
+        let best = best.unwrap_or_else(|| {
+            let (home, group) = (self.seats[seat].place, self.seats[seat].land);
+            self.new_person(luck, New { home, group, years: 35.0, ..New::default() })
+        });
+        self.sit(seat, best);
+        self.tell_they_choose(seat, before, quiet);
+    }
+
+    /// The leader of a rising is dead. An ambitious one leaves the seat to the family, and a clever one to a council or to the
+    /// heads of the houses. Else a grown person of the town with a name follows, or a new one.
+    fn after_a_leader(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
+        let old = self.who(self.seats[seat].holder);
+        let (land, home) = (self.seats[seat].land, self.seats[seat].place);
+        let rules = self.rules.seats;
+        let how = if luck.happens(more(self.all[old].stats[AMBITION], rules.ambitious, rules.steep_ambition)) {
+            Some(FIRST_CHILD)
+        } else if luck.happens(more(self.all[old].stats[CLEVERNESS], rules.clever, rules.steep_clever)) {
+            Some(if luck.happens(0.5) { COUNCIL } else { HEADS_CHOOSE })
+        } else {
+            None
+        };
+        if let Some(how) = how {
+            self.seats[seat].how = how;
+            self.set_seat_word(seat, seat_field::HOW, how);
+            if how == COUNCIL {
+                self.seats[seat].title = js::join(3, land);
+                self.set_seat_word(seat, seat_field::TITLE, self.seats[seat].title);
+            }
+            if !quiet {
+                Event::new(Kind::TheGovernmentChanges, [land, self.seats[seat].title, self.all[old].id, how].map(f64::from)).tell();
+            }
+            return self.follow(seat, luck, quiet, f64::NAN);
+        }
+        let named: Vec<usize> = self
+            .order
+            .iter()
+            .copied()
+            .filter(|&i| {
+                let one = &self.all[i];
+                one.group == land && self.adult(i) && !one.fled() && !truthy(one.sword) && !truthy(one.is) && self.seats_of(one.id).next().is_none()
+            })
+            .collect();
+        let next = if named.is_empty() {
+            let years = round(luck.near(22.0, 45.0));
+            let one = self.new_person(luck, New { home, group: land, years, ..New::default() });
+            self.household(one, luck);
+            one
+        } else {
+            named[(luck.next() * named.len() as f64) as usize]
+        };
+        let before = self.seats[seat].holder;
+        self.sit(seat, next);
+        self.tell_they_choose(seat, before, quiet);
+    }
+
+    /// The lord who has the town names a new mayor.
+    fn lord_names(&mut self, seat: usize, luck: &mut Luck, quiet: bool) {
+        let before = self.seats[seat].holder;
+        let (land, home) = (self.seats[seat].land, self.seats[seat].place);
+        let years = round(luck.near(30.0, 50.0));
+        let mut stats = [None; 5];
+        stats[LOYALTY] = Some(round(luck.near(6.0, 10.0)));
+        let one = self.new_person(luck, New { home, group: land, years, stats, ..New::default() });
+        self.household(one, luck);
+        self.sit(seat, one);
+        if !quiet {
+            Event::new(Kind::TheLeaderNames, [land, self.seats[seat].title, before, self.seats[seat].holder].map(f64::from)).tell();
+        }
+    }
+
     /// The one who sits on the seat is dead or has fled. The ways of each land decide who is next.
     pub fn follow(&mut self, seat: usize, luck: &mut Luck, quiet: bool, mood: f64) {
         match self.seats[seat].how {
-            FIRST_CHILD | FIRST_DAUGHTER => {
+            FIRST_CHILD | FIRST_DAUGHTER | THE_OLDEST => {
                 let list = self.heirs(seat);
                 if list.is_empty() { self.new_family(seat, luck, quiet) } else { self.heir_takes(seat, &list, luck, quiet) }
             }
@@ -321,6 +479,10 @@ impl Folk {
             BEST_FIGHTER => self.best_fighter(seat, luck, quiet),
             BEARERS_DUEL => self.bearers_duel(seat, luck, quiet),
             LEADER_NAMES => self.leader_names(seat, luck, quiet),
+            HEADS_CHOOSE => self.heads_choose(seat, luck, quiet),
+            COUNCIL => self.council_speaks(seat, luck, quiet),
+            RISING_LEADER => self.after_a_leader(seat, luck, quiet),
+            NAMED_BY_A_LORD => self.lord_names(seat, luck, quiet),
             _ => panic!("nobody knows how this seat goes on"),
         }
     }
@@ -355,6 +517,11 @@ impl Folk {
         let tell = |who: Word, by: f64| Event::new(Kind::ThePeopleTakeTheSeat, [about[0], about[1], about[2], end, f64::from(who), by]).tell();
         if self.seats[seat].how == ELECTION {
             self.election(seat, luck, true, 5.0);
+            return tell(self.seats[seat].holder, 0.0);
+        }
+        // Where the heads choose, they choose again.
+        if [HEADS_CHOOSE, COUNCIL].contains(&self.seats[seat].how) {
+            self.follow(seat, luck, true, f64::NAN);
             return tell(self.seats[seat].holder, 0.0);
         }
         let heir = self.heirs(seat).into_iter().find(|&i| self.adult(i));

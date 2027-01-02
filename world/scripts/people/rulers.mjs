@@ -6,7 +6,7 @@ import { chance } from '../shared/chance.mjs';
 import { danger } from './generations.mjs';
 import { household, newPerson, STATS } from './people.mjs';
 import { PLACE } from '../shared/roads.mjs';
-import { seatOfTown } from './seats.mjs';
+import { houses, seatOfTown } from './seats.mjs';
 
 const FIRST_YEAR = 1041;
 // The wiki says who decides there, and it is not one person: all houses, some families, the oldest, or nobody.
@@ -22,7 +22,11 @@ const [YOUNGEST, OLDEST] = [25, 60], [HEIR, OLD_HEIR] = [18, 40];
 const WITH_NAME = ['varagne', 'neresol'], [SHORTEST, LONGEST] = [6, 10];
 function familyOf(town, luck) {
   const [{ region }] = nearestRegions({ longitude: PLACE[town].x, latitude: PLACE[town].y });
-  if (!WITH_NAME.includes(region)) return '';
+  return WITH_NAME.includes(region) ? wornName(town, luck) : '';
+}
+// A family name from the village that a family left.
+export function wornName(town, luck) {
+  const [{ region }] = nearestRegions({ longitude: PLACE[town].x, latitude: PLACE[town].y });
   for (;;) {
     const { words } = placeName({ place: town, seed: Math.floor(luck.next() * 2 ** 32) });
     const forms = formsOf(`ven ${words}`, region).filter((name) => name.length >= SHORTEST && name.length <= LONGEST);
@@ -92,4 +96,6 @@ export function cityRulers(folk, lands) {
       household(folk, holder, luck);
     });
   }
+  // Where a town votes or its heads choose, it has houses by its size.
+  for (const seat of folk.seats.filter(({ how }) => how === 'election' || how === 'the heads choose')) houses(folk, seat, firstDay.at('houses', seat.land));
 }

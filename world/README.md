@@ -26,7 +26,7 @@ Almost everything can change: each ruler, border, order, company, clan, town, cu
 | [Food](scripts/food/rules.md) | Harvests, stones, trade with grain, and hunger |
 | [War](scripts/war/rules.md) | Who attacks whom, battles, duels, training and sieges |
 | [Protection](scripts/protection/rules.md) | What a protected town gives, how it gets free, and who takes in whom |
-| [Trade](scripts/trade/rules.md) | How goods and coins move between the towns, who makes the price of the grain, what a thin coin does, and how trading houses ruin each other |
+| [Trade](scripts/trade/rules.md) | How goods and coins move between the towns, who makes the price of the grain, what a thin coin does, and how guilds live and fall |
 | [Clans](scripts/clans/rules.md) | How the clans of Medrenne and the Dry Sea eat, drink, fight, walk away, die and return |
 | [Forest](scripts/forest/rules.md) | How the groves of the Olmiri live, how near the wood cutters come, and what a beam costs |
 | [Villages](scripts/villages/rules.md) | How the villages around the Mere live that have no lord |
@@ -99,7 +99,8 @@ Each script decides one thing.
 | `food/towns.mjs` | What each town and city of the globe eats, and which farm villages feed it |
 | `trade/market.mjs` | Which town buys each good from whom, what the coins pay, who keeps a part on the way, what the orders and bandits spend, and the new metal |
 | `trade/chest.mjs` | The chest of each town on the first day, and how coins go from one chest to another |
-| `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and which trading houses ruin each other |
+| `trade/guilds.mjs` | Where a guild begins, how two guilds compete, what a rich one does, and how it falls |
+| `trade/trade.mjs` | Which city makes the price of the grain and what the others do about it, if people trust the Venross, and what the guilds do |
 | `clans/medrenne.mjs` | If the clans of Medrenne have enough food, who fights for a field, who marries, who walks away, and when they stand together against a lord |
 | `clans/drysea.mjs` | How much water each clan of the Dry Sea has, who shares it, who fights or walks for it, whom the slave hunters find, and which clan dies or returns |
 | `clans/band.mjs` | How many fighters a clan has, and who falls in a fight |
