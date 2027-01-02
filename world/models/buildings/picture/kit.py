@@ -85,6 +85,12 @@ def banner_paint(name):
     w, h = w*2, h*2; yy, xx = np.mgrid[:h, :w]; u, v = (xx+.5)/w, (yy+.5)/h     # v goes up; twice the size, then smaller
     if name == 'valmor':
         im = np.ones((h, w, 3))*hexc('#4a2e6b'); x, y = u-.5, (v-.56)*h/w; im[np.minimum(abs(x-y*.84), abs(x+y*.84)) < .1] = hexc('#f3f0e6')*.93
+    elif name in ('belisond', 'luctarond'):
+        field, charge, other = dict(belisond=('#f2efe3', '#171616', '#7fb0d2'), luctarond=('#15263f', '#f2efe3', '#15263f'))[name]
+        im = np.ones((h, w, 3))*hexc(field); im[v < .36] = hexc(other)
+        A = np.array(Image.open(ARMS % name).convert('RGB').resize((600, 720), Image.LANCZOS)).astype(int)
+        m = (A.max(2) < 90) if name == 'belisond' else (A.min(2) > 150); m = m[60:600, 50:550]; ys, xs = np.nonzero(m); m = m[ys.min():ys.max()+1, xs.min():xs.max()+1]; s = min(w*.86/m.shape[1], h*.56/m.shape[0]); W_, H_ = int(m.shape[1]*s), int(m.shape[0]*s)
+        m = np.array(Image.fromarray((m*255).astype('u1')).resize((W_, H_), Image.LANCZOS))[::-1]/255; x0, y0 = (w-W_)//2, int(h*.64-H_/2); im[y0:y0+H_, x0:x0+W_] += (hexc(charge)-im[y0:y0+H_, x0:x0+W_])*m[..., None]
     else:
         field, charge, other = dict(severast=('#962822', '#e9d4a0', '#26221c'), nagarast=('#26221f', '#bec0c4', '#8d2323'), quintavorn=('#e7d8a6', '#171616', '#671521'))[name]
         im = np.ones((h, w, 3))*hexc(field); im[(v < .32) if name != 'quintavorn' else (v-.18 < (.64)*(u))] = hexc(other)
@@ -112,7 +118,8 @@ MAKE = dict(
     wood=lambda: wood('#6f4c2e'), woodlight=lambda: wood('#8a6540'), door=lambda: wood('#8d5a30'), blue=lambda: wood('#6c5235', '#56707c'), plank=lambda: wood('#857868'), log=lambda: wood('#6a4b34'), bark=lambda: wood('#7d5f46'),
     block=lambda: plain('#9d523e'), cut=lambda: rock('#c7c5bd'), cutwarm=lambda: rock('#c4b8a9'), cutcastle=lambda: rock('#83878b'), cutfort=lambda: rock('#8b8277'), cutsalt=lambda: plain('#d9d3cc', .015, 1.08), rubble=lambda: rock('#857a6e'), brownstone=lambda: rock('#806a5b'), black=lambda: plain('#4a4541'),
     iron=lambda: plain('#4b4b4d', .05, 1.5), dark=lambda: plain('#26221c', .03, 1), rope=lambda: plain('#b59c70', .08), leaf=lambda: plain('#6d8c46', .05, 1.15), lit=lambda: plain('#ffbe55', .05, 1.05), end=lambda: plain('#bb8e5c', .06, 1.1),
-    valmor=lambda: banner_paint('valmor'), severast=lambda: banner_paint('severast'), nagarast=lambda: banner_paint('nagarast'), quintavorn=lambda: banner_paint('quintavorn'))
+    valmor=lambda: banner_paint('valmor'), severast=lambda: banner_paint('severast'), nagarast=lambda: banner_paint('nagarast'), quintavorn=lambda: banner_paint('quintavorn'),
+    belisond=lambda: banner_paint('belisond'), luctarond=lambda: banner_paint('luctarond'))
 BAND = {}
 BIG = {}                                # paint that is larger than usual, for a roof that people see from far away
 def paint(names):

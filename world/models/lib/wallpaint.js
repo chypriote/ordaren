@@ -24,3 +24,7 @@ export function wallPaint(T, color) {
   made.set(color, map);
   return map;
 }
+
+// the same paint for a material of kit.js, which keeps its color in userData.col
+const soft = {};
+export const soften = (T, m) => m?.userData.col ? soft[m.uuid] ??= new T.MeshLambertMaterial({ map: wallPaint(T, m.userData.col), side: T.DoubleSide }) : m;

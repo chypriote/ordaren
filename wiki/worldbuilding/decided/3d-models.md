@@ -35,7 +35,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 
 ## Buildings and towns
 
-- [Houses](../../../world/models/buildings/houses.html)
+- [Houses](../../../world/models/buildings/picture/houses/index.html)
 - [Houses in the new art style](../../../world/models/buildings/picture/index.html)
 - [Special buildings](../../../world/models/buildings/special.html)
 - [Common houses in the new art style](../../../world/models/buildings/picture/houses/index.html)

@@ -1,7 +1,6 @@
 // The cities Shionate and Oremul. Anganato is in places.js
 import { P, M, C, on, scaled, box, quad, cyl, ball, mound, rod, ring, disc, vault, person, rnd } from '../buildings/kit.js';
 import * as H from '../buildings/houses.js';
-import * as E from '../buildings/east.js';
 import { globe, rock } from './places.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
 import { paintSlope, near, offset } from './common.js';
@@ -26,7 +25,7 @@ export function shionate() {
   // the work today: people cut blocks out of the lowest step, and draw them up
   c.jobs.push(() => { for (const [X, Z, y] of [[-80, -48, 12.5], [88, -130, 8], [-8, -108, 8], [-150, -84, 4]]) { for (let k = 0; k < 14; k++) { const x = X + r(15, -15), z = Z + r(9, -9); box(2.4, 1.3, 1.5, salt, x, -y, z, r(3)); if (k % 2) who(x + 2.4, z + .6, -y, k) } for (let k = 0; k < 5; k++) on(X - 12 + k * 3, -y, Z - 9, 0, () => { for (let q = 0; q < 3 - (k % 2); q++) box(2.4, 1.3, 1.5, salt, 0, q * 1.32) }) } for (const [x, z, a] of [[84, -60, .1], [81, -84, .1], [94, -118, -.6], [-20, -66, .2], [-14, -20, 0]]) on(x, c.y(x, z), z, a, () => { box(2.6, .3, 5, beam, 0, .2); for (let q = 0; q < 4; q++) box(1.2, 1.1, 2, salt, q % 2 ? .65 : -.65, .5, q > 1 ? 1.2 : -1.2); for (const s of [-1, 1]) { rod([s * .8, .5, 2.4], [s * .8, 1.4, 6], .06, beam); who(s * .9, 6.4, 0, s) } }) });
   // the wells at the edge, below slabs. The tank of the clan
-  for (const [x, z, o] of [[-8, 38, 1], [44, 40], [-62, 52], [98, 36], [-104, 48], [34, 78, 1], [-20, 84]]) c.houses && cover(c, x, z, o); c.at(-78, 82, .3, E.tankThree, 24, 20, .7, -3.6);
+  for (const [x, z, o] of [[-8, 38, 1], [44, 40], [-62, 52], [98, 36], [-104, 48], [34, 78, 1], [-20, 84]]) c.houses && cover(c, x, z, o); c.set('tank-three-vaults', -78, 82, .3, .7, 24, 20);
   c.houses('sorenai', 34, { area: [[-160, 24], [-90, 20], [-30, 12], [30, 18], [90, 6], [160, -2], [180, 50], [110, 130], [20, 160], [-60, 140], [-150, 80]], gap: .8, air: 2.4 });
   globes(c, [[-126, 70, 34, 24], [118, 64, 32, 22], [56, 134, 26, 20], [-34, 134, 24, 18], [150, -36, 22, 16], [-128, -20, 16, 14], [150, 120, 24, 22]], (x, z) => deep(x, z) == 0);
   c.paint.push(({ fill, g }) => { fill([...shore, [400, -400], [-400, -400]], '#e9e1d8'); g.fillStyle = 'rgba(255,255,255,.5)'; for (let k = 0; k < 260; k++) { const x = r(208, -208), z = r(-24, -208); g.beginPath(); g.ellipse(x, z, r(16, 4), r(5, 2), r(3), 0, 7); g.fill() } plates(g, 208, 6500, (x, z) => land(x, z) < -5 && deep(x, z) == 0, 'rgba(196,178,160,.38)') }); paintSlope(c, (x, z, s) => { const p = deep(x, z); return p && s > .7 ? (noise(x / 3, z / 3) > 0 ? '#d9cdc2' : '#cbbcaf') : p ? ['#e6ddd4', '#dccfc4', '#f1ebe5'][Math.floor(p / 4.2) % 3] : null }, 1.8);
@@ -48,7 +47,7 @@ export function oremul() {
     // racks where the shrimp dry
     for (const [x, z, a] of [[-58, 66, .3], [-60, 84, .2], [-66, 20, 0], [-58, -30, .3], [-48, -78, .2], [-52, -96, .2]]) on(x, c.y(x, z), z, a, () => { for (const s of [-4, 0, 4]) for (const q of [-1, 1]) rod([s, 0, q], [s, 2.4, q], .1, beam); box(9, .12, 2.6, M('mat', '#c8b490'), 0, 2.3); for (let k = 0; k < 26; k++) box(r(.9, .4), .14, .3, red[k % 3], r(4.2, -4.2), 2.42, r(1.1, -1.1), r(3)); who(2, 2.6, 0, 1) }) }); for (const [x, z] of [[-58, 66], [-60, 84], [-66, 20], [-58, -30], [-48, -78], [-52, -96]]) c.block(x, z, 10, 5);
   // the water of the warm season stays in tanks below blown salt
-  c.at(30, 62, .25, E.tankThree, 24, 20, .78, -3.6); c.at(-14, 52 + 44, -.2, E.tankThree, 24, 20, .62, -3.2); for (const [x, z, o] of [[-22, 6, 1], [76, 40], [30, -20]]) cover(c, x, z, o);
+  c.set('tank-three-vaults', 30, 62, .25, .78, 24, 20); c.set('tank-three-vaults', -14, 96, -.2, .62, 24, 20); for (const [x, z, o] of [[-22, 6, 1], [76, 40], [30, -20]]) cover(c, x, z, o);
   c.houses('sorenai', 62, { area: [[-66, 170], [-20, 176], [60, 120], [130, 70], [140, -40], [80, -110], [20, -160], [-50, -150], [-52, -60], [-60, 40]], gap: .8, air: 2 });
   // black stones of an old volcano between the houses
   c.jobs.push(() => { for (let k = 0; k < 46; k++) { const x = r(205, -205), z = r(205, -205); if (OD(x, z) < 16 || lineD(x, z, nowC) < 18 || c.streets.some(s => lineD(x, z, s.p) < 7) || c.put.some(h => Math.hypot(h.x - x, h.z - z) < 11)) continue; const s = r(5, 1.6); scaled(x, c.y(x, z), z, r(3), [s * 1.3, s * .8, s], () => rock(k % 2 ? M('plaster', '#5f5650') : M('plaster', '#73675e'))) } });

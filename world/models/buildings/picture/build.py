@@ -154,12 +154,12 @@ def hall(order, form, stone, cut, side, poor=False, olive=False, back=1):
         banner(P, 0, 8.1, 1.45, 3.3, order, e=.16, tip=.4)
 def crossed_swords(P, order, stone, cut):
     'the sign of the knights on the front triangle, above the ground line of it. Each hall has its own'
-    z, r = {'severast': (12.75, 1.6), 'nagarast': (12.35, 1.42), 'quintavorn': (12.6, 1.5)}[order]; n = 14; C = [(r*math.cos(i/n*math.tau), z+r*math.sin(i/n*math.tau)) for i in range(n)]
+    z, r = {'severast': (12.75, 1.6), 'nagarast': (12.35, 1.42), 'quintavorn': (12.6, 1.5), 'belisond': (12.75, 1.6), 'luctarond': (12.75, 1.6)}[order]; n = 14; C = [(r*math.cos(i/n*math.tau), z+r*math.sin(i/n*math.tau)) for i in range(n)]
     face(stone, [P(x, y, .1) for x, y in C], (.58, .58, .6))
     for i in range(n):                  # the ring around it
         if order == 'nagarast' and i in (2, 3, 10): continue
         a, b = (i+.03)/n*math.tau, (i+.97)/n*math.tau; q = lambda a, k: [P(k*math.cos(a), z+k*math.sin(a), e) for e in (0, .26)]; o, p = (q(a, r*.94), q(a, r*1.17)), (q(b, r*.94), q(b, r*1.17)); rough(cut, [o[0][0], o[1][0], o[1][1], o[0][1]], [p[0][0], p[1][0], p[1][1], p[0][1]], None, .015)
-    if order == 'severast': sword(P, 0, z, PI*.27, cut, 2.9); sword(P, 0, z, PI*.73, cut, 2.9, e=.3)
+    if order in ('severast', 'belisond', 'luctarond'): sword(P, 0, z, PI*.27, cut, 2.9); sword(P, 0, z, PI*.73, cut, 2.9, e=.3)
     elif order == 'nagarast': sword(P, 0, z, -PI*.27, cut, 2.5); sword(P, 0, z, -PI*.73, cut, 2.5, .62, e=.3)      # poor knights: nobody mended it
     else: sword(P, -.1, z-.1, PI*.2, cut, 2.7); sword(P, .1, z-.1, PI*.8, cut, 2.7, e=.26); sword(P, 0, z+.1, PI/2, cut, 3.0, e=.38)
 def patch(P, M, x, z, w, h):            # a hole in the stone, closed with bricks

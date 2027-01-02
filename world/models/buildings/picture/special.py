@@ -571,10 +571,16 @@ def hall_divided():
     for x in (-4.1, 4.1): arched_door(P, 1.5, 2.6, .9, 'door', 'cut', stones_=7, ringw=.32)
     n = len(PARTS['']); banner(P, -4.1, 7.9, 1.64, 3.95, 'quintavorn', e=.56, tip=.45)
     PARTS[''][n:] = [(pts, [(u+170/W, v) for u, v in uv] if mat == 'quintavorn' else uv, mat, c) for pts, uv, mat, c in PARTS[''][n:]]
+    greyer()
 
 def hall_poor():
     'a poor order sells the stones of its hall and fills the holes with brick'
     BUILD_.hall('quintavorn', 'four', 'stone', 'cut', 'right', poor=True)
+
+def greyer(k=(.77, .78, .82)):      # the stone and the slates of Foscar are grey, darker than those of Valmor. Brick and thatch stay
+    PARTS[''] = [(pts, uv, mat, ([tuple(a*b for a, b in zip(q, k)) for q in c] if isinstance(c[0], (tuple, list)) else tuple(a*b for a, b in zip(c, k))) if mat in ('stone', 'cut', 'slate', 'block', 'castle') else c) for pts, uv, mat, c in PARTS['']]
+def hall_belisond(): BUILD_.hall('belisond', 'arch', 'stone', 'cut', 'right'); greyer()
+def hall_luctarond(): BUILD_.hall('luctarond', 'four', 'stone', 'cut', 'left'); greyer()
 
 # ---------- the inns outside Valmor: one long house of 18 x 7 m, and the place of the owner, about 8 x 5 m, at one of four places
 OWNER = dict(behind=(5.0, 6.0, 0), middle=(0, 6.0, 0), line=(13.0, 0, 0), road=(-5.5, -6.0, 0))
@@ -1151,7 +1157,22 @@ BIG_ONES = {
     'harbour-three-floors': (harbour_three_floors, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]), 'harbour-small-landing-place': (harbour_small, ['crag', 'rimcut', 'thatch', 'plank', 'fresh', 'bark', 'door', 'rope', *BASIC]),
     'bridge-low-and-long': (bridge_low_and_long, ['fort', 'cutfort', 'rimblock', *BASIC]), 'bridge-high-in-the-middle': (bridge_high_in_the_middle, ['fort', 'cutfort', 'rimblock', *BASIC]),
     'bridge-with-a-toll-house': (bridge_with_a_toll_house, ['fort', 'cutfort', 'rimblock', 'brick', 'slate', 'door', 'block', 'rubble', *BASIC]), 'bridge-mended-with-wood': (bridge_mended_with_wood, ['fort', 'cutfort', 'rimblock', 'plank', *BASIC])}
+def castle_of_foscar():
+    'two gates in one line: the road of the bridge goes through the yard. A house and a wall divide the yard'
+    W_, D_, G = 42, 28, -10
+    for a, b in (((-W_, D_), (-W_, G+7)), ((-W_, G-7), (-W_, -D_)), ((W_, -D_), (W_, G-7)), ((W_, G+7), (W_, D_)), ((W_, D_), (-W_, D_)), ((-W_, -D_), (W_, -D_))): curtain(a, b, 7)
+    for x in (-W_, W_): gate_house(x, G, PI/2)
+    for x, y in ((-W_, D_), (W_, D_), (-W_, -D_)): watch_tower(x, y, 7, 11)
+    curtain((-W_, 3), (-6.5, 3), 5, 1.6); curtain((6.5, 3), (36, 3), 5, 1.6); gate_house(0, 3, 0, 13, 3, 6)
+    grain_store(-24, -21, 26, 10); grain_store(22, -21, 24, 10)
+    block_house(6, 17, 34, 11, 8.6, 4.6, mat='brick', roof='brown', color=STRAW, windows=7, chim=True)
+    block_house(-22, 15, 9, 16, 7.4, 3.8, mat='brick', roof='brown', color=STRAW, windows=2)
+    watch_tower(34, 20, 8, 26)
+    for x, y, ry in ((37, -4, PI/2), (-37, 14, PI/2)): block_house(x, y, 8, 6, 5.2, 2.6, ry, mat='brick', roof='brown', color=STRAW)
+    draw_well(-34, 10, 1.4)
+BIG_ONES.update({'castle-of-foscar': (castle_of_foscar, ['castle', 'brown', *LARGE])})
 SPECIAL.update(BIG_ONES)
+SPECIAL.update({'hall-of-belisond': (hall_belisond, [*[n for n in HALL if n != 'quintavorn'], 'belisond']), 'hall-of-luctarond': (hall_luctarond, [*[n for n in HALL if n != 'quintavorn'], 'luctarond'])})
 
 def families():
     'gives models whose paints fit together one list of paints, so that they share one image. An image is at most 2048 pixels high'
