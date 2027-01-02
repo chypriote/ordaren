@@ -73,17 +73,37 @@ def scale_half_and_half():
     gable_wall((-W2, -D2, Z+H), (1, 0, 0), 2*W2, RISE, 'rimcut', z0=Z)
     # the water side: a wall of planks with a door
     B = Planks((W2, D2), (-1, 0, 0), 2*W2, H); B.door(4.0, 1.4, 2.2); B.window(1.4, w=.6, h=.7); B.window(6.6, w=.6, h=.7); B.build(RISE)
+    # each side mends with what it has at hand, so stone and wood go into each other
+    for x0, s, z0, lengths in ((-W2, 1, 0, (2.4, 1.9, 1.1, 1.3, .6)), (W2, -1, 1.9, (.5, 1.0, 1.7, 1.4, 2.2, .9))):     # boards from the corners into the wall of stone
+        for i, L in enumerate(lengths): box('plank', (x0+s*L/2, -D2-.07, Z+z0+i*.235), (L, .08, .23), t=tone(.76, 1))
+    for x0, s in ((W2, -1), (-W2, 1)):   # courses of stone at the corners of the wall of planks
+        for k, L in enumerate((2.3, 1.8, 2.0, 1.2, 1.4, .7) if s < 0 else (1.5, 1.9, .9, .5)):
+            n = max(1, round(L/.65))
+            for i in range(n): box('rimblock', (x0+s*L*(i+.5)/n, D2+.04, Z+k*.34), (L/n-.02, .26, .33), t=tone(.82, 1))
+    for i in range(16):                 # slabs that go on into the floor of boards, and boards that mend the floor of slabs
+        x = -3.5+rnd.randrange(8)+rnd.uniform(-.2, .2)
+        box('rimblock', (x, rnd.uniform(.15, 1.5), Z-.08), (rnd.uniform(.5, .9), rnd.uniform(.4, .7), .1), t=tone(.8, 1))
+    for x, y, L in ((-2.6, -1.1, 1.9), (-2.25, -1.2, 1.6), (2.7, -.6, 1.3), (1.2, -2.9, 1.2)): box('plank', (x, y, Z-.04), (.33, L, .07), t=tone(.74, 1))
+    # below: stones at the foot of the stilts, and beams that hold the rock
+    for x, y, h in ((-3.6, .7, 3.4), (-1.9, .6, 2.0), (.2, .8, 1.1), (3.7, .6, 2.6), (3.6, 2.4, 1.0)):
+        loft('crag', [ring(x, y, 1.15, 0, 7), ring(x, y-.1, .85, h*.6, 7), ring(x, y-.2, .35, h, 7)], [0, .25, .15], t=(.72, 1))
+    for x in (-4.45, 4.45):
+        for z0, z1 in ((3.0, 5.6), (7.4, 9.9)): beam((x, .3, z0), (x*.93, -3.4, z1), .16, .2, 'bark')
+        beam((x*.95, -3.6, 9.9), (x*.95, .3, 9.9), .18, .22, 'bark')
     # the two long sides are open, so each side sees the other one weigh. A low wall, posts, and shutters that stand open
     for s in (-1, 1):
         x = s*(W2-.15)
-        for y, mat in ((-3.75, 'rimblock'), (-.18, 'rimblock')):
-            for k in range(int(H/.42)): box(mat, (x+rnd.uniform(-.015, .015), y, Z+k*.42), (.42, .5, .4), t=tone(.84, 1))
+        ends = (2.6, 1.5, .55) if s < 0 else (1.15, 2.35, -.35)      # where the stone of each course stops and the planks start
+        for y, n in ((-3.75, 7 if s < 0 else 5), (-.18, 3 if s < 0 else 6)):      # piers: stone below, and wood where the stone stops
+            for k in range(n): box('rimblock', (x+rnd.uniform(-.015, .015), y, Z+k*.42), (.42, .5, .4), t=tone(.84, 1))
+            if n*.42 < H-.3: beam((x, y, Z+n*.42), (x, y, Z+H), .3, .3, 'wood')
         for y in (.18, 2.0, 3.82): beam((x, y, Z), (x, y, Z+H), .22, .22, 'wood')
-        for k in range(3):
-            for i, y in enumerate((-2.9, -1.96, -1.02)): box('rimcut', (x, y+(.06 if k == 1 else 0), Z+k*.33), (.34, .92, .32), t=tone(.84, 1))
-        box('rimblock', (x, -1.96, Z+.99), (.46, 3.1, .1))
-        for z in (.12, .38, .64, .9): box('plank', (x, 2.0, Z+z-.12), (.1, 3.45, .24), t=tone(.76, 1))
-        box('woodlight', (x, 2.0, Z+1.02), (.28, 3.5, .08))
+        for k, e in enumerate(ends):
+            n = max(1, round((e+3.5)/.9))
+            for i in range(n): w = (e+3.5)/n; box('rimcut', (x, -3.5+w*(i+.5), Z+k*.33), (.34, w-.02, .32), t=tone(.84, 1))
+            box('plank', (x, (e+3.73)/2, Z+k*.33), (.1, 3.73-e, .31), t=tone(.76, 1))
+        box('rimblock', (x, (ends[2]-3.5)/2, Z+.99), (.46, ends[2]+3.5, .1)); box('woodlight', (x, (ends[2]+3.75)/2, Z+1.02), (.28, 3.75-ends[2], .08))
+        for k in range(3 if s < 0 else 2): box('rimblock', (x, 3.82, Z+k*.42), (.4, .44, .4), t=tone(.84, 1))       # the far posts stand on stones
         beam((x, -D2, Z+H-.1), (x, D2, Z+H-.1), .26, .24, 'wood')
         for a, b, mat in ((-3.45, -2.0, 'door'), (-1.92, -.47, 'door'), (.32, 1.9, 'plank'), (2.12, 3.7, 'plank')):     # shutters, up like a small roof
             z = Z+H-.24; n = 4; out = s*(W2+.72)
