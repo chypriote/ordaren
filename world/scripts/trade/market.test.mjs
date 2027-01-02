@@ -66,6 +66,21 @@ test('trade 16: a town feels a missing good more with each half year, and what i
   assert.ok(stale({ store: 100, people: 1000, lack: { salt: 1 } }) > stale({ store: 100, people: 1000 }));
 });
 
+test('trade 33: a poor place wants only survival goods in full, misses only what it wants, and eats its own second food', () => {
+  const wares = (times) => trade((food, land) => { land('Solvano').coins = (times - 1) * land('Solvano').hadCoins; }, { closed: false }).land('Solvano').wares;
+  const [poor, rich] = [0.05, 100].map(wares);
+  assert.equal(poor.salt.needs, poor.salt.base);
+  assert.ok(poor.metal.needs < 0.2 * poor.metal.base && rich.metal.needs === rich.metal.base);
+  assert.ok(poor.dried_fish.own + poor.day_leaves.own + poor.root_bulbs.own + poor.moss_cakes.own + poor.lava_beans.own + poor.wood_fungus.own >= poor.dried_fish.base);
+  assert.equal(poor.dried_fish.buys, 0);
+});
+
+test('trade 34: a rich place also buys the second foods that it does not grow, and a poor place does not', () => {
+  const bought = (times) => trade((food, land) => { land('Solvano').coins = (times - 1) * land('Solvano').hadCoins; }).land('Solvano').wares.wood_fungus.buys
+    + trade((food, land) => { land('Solvano').coins = (times - 1) * land('Solvano').hadCoins; }).land('Solvano').wares.moss_cakes.buys;
+  assert.ok(bought(100) > 10 * bought(0.05));
+});
+
 test('trade 11: no coin comes from nothing, and none disappears but the lost ones', () => {
   for (const food of played) assert.ok(Math.abs(allCoins(food) - allCoins(played[0]) - food.market.found + food.market.lost) < 2, `year ${food.year}`);
   for (const food of played) for (const land of food.lands) assert.ok(coinsOf(land) >= 0 && Number.isFinite(land.coins), land.name);

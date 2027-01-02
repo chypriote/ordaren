@@ -15,9 +15,13 @@ const MINES = Object.groupBy(firstDay('mining-villages'), ({ town }) => town), M
 const MINERS = 8000, IN_A_CAMP = 25, strongholds = places.filter(({ place }) => ['fort', 'knight', 'post'].includes(PLACE[place]?.t));
 const perFarmer = (region) => { const { people, coins_in_grams_of_astrel: coins } = farmVillage(region); return coins / people; };
 
+// The first day's chests, which first-coins.mjs wrote.
+const CHESTS = Object.fromEntries(firstDay('chests').map((row) => [row.land, +row.coins_in_grams_of_astrel]));
 // The chest of a land on the first day: its town and its villages.
 // Rule: trade 11.
-export function firstChest({ name, region, people: all }) {
+export const firstChest = (land) => CHESTS[land.name] ?? plainChest(land);
+// The chest before first-coins.mjs runs: the coins of the town and of its villages in the lists.
+export function plainChest({ name, region, people: all }) {
   if (name === 'the crevices') {
     const edge = all - MINERS - sum(strongholds, (row) => +row.people);
     return sum(strongholds, (row) => +row.coins_in_grams_of_astrel) + MINERS / IN_A_CAMP * coinsIn('Miner camp') + edge * perFarmer('Tranelle');

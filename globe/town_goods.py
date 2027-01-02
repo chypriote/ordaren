@@ -6,6 +6,7 @@ The ground around a place decides it: its own fields, and the land within a walk
 or when a town moves. It needs numpy, numba, scipy and Pillow."""
 import csv
 import numpy as np
+from PIL import Image
 from scipy.spatial import cKDTree
 import check as c, town_numbers as t
 
@@ -59,6 +60,12 @@ def goods(g):
     woods = np.isin(ground, [c.LAND['great forest'], c.LAND['burnt woodland']])
     make['wood'] = np.minimum(1, 2 * np.array([woods[k].mean() for k in around]))
     make['dried_fish'] = near(to('the Mere', 'Mirova', 'a lake'), 40, 4)
+    make['day_leaves'] = grows                                                    # at home, on the own fields
+    make['moss_cakes'] = near(to('the Mere', 'Mirova'), 40, 4)
+    make['root_bulbs'] = near(to('good soil'), 40, 4)
+    make['lava_beans'] = near(to('lava', 'volcanoes', 'lava tableland'), 60, 4)    # on old lava
+    painted = c.painted_woods().ravel()[np.ravel_multi_index(((y.ravel() * 2048) // g.H, (x.ravel() * 4096) // g.W), (2048, 4096))]
+    make['wood_fungus'] = np.minimum(1, 10 * np.array([painted[k].mean() for k in cKDTree(at).query_ball_point(here, 100)]))
     make['charcoal'] = near(to('burnt woodland'), 60, 4)                          # from the dead roots of the long war
     groves = [n for n, f in folder.items() if f == 'groves']
     make['spices'] = np.maximum(beside(groves, 250), near(to('Mirova'), 60, 4))  # the Olmiri sell a little, and the reeds of Mirova give the rest
