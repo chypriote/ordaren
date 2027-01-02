@@ -37,7 +37,10 @@ export const C = col => cache[col] ??= new T.MeshLambertMaterial({ color: col, s
 // ---- parts: collected in `parts`, moved by the matrix `at`, merged by build()
 let parts, at = new T.Matrix4();
 const v3 = p => new T.Vector3(...p);
-export function put(geo, mat, local) { const g = geo.index ? geo.toNonIndexed() : geo; if (local) g.applyMatrix4(local); g.applyMatrix4(at); (parts.get(mat) ?? parts.set(mat, []).get(mat)).push(g) }
+let skin = null;
+// while f runs, each material that is a key of the map is drawn with its value: this paints one building
+export function dress(map, f) { const o = skin; skin = map; f(); skin = o }
+export function put(geo, mat, local) { mat = skin?.get(mat) ?? mat; const g = geo.index ? geo.toNonIndexed() : geo; if (local) g.applyMatrix4(local); g.applyMatrix4(at); (parts.get(mat) ?? parts.set(mat, []).get(mat)).push(g) }
 const mv = (x, y, z, ry = 0, rx = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1));
 export function on(x, y, z, ry, f) { const o = at; at = o.clone().multiply(mv(x, y, z, ry)); f(); at = o }
 export function build(f) {

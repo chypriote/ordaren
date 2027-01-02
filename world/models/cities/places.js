@@ -1,6 +1,6 @@
 // Foscar, Girest, Anganato, and the list of all places. north = -z, east = +x
 import * as T from 'three';
-import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring, door, win, person, rnd, vault, disc, soup } from '../buildings/kit.js';
+import { P, M, C, TS, dress, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring, door, win, person, rnd, vault, disc, soup } from '../buildings/kit.js';
 import * as B from '../buildings/buildings.js';
 import * as V from '../buildings/versions.js';
 import * as E from '../buildings/east.js';
@@ -13,7 +13,7 @@ import * as M2 from './mere.js';
 import * as S2 from './sorenai.js';
 import * as G2 from './groves.js';
 import { solvano, vauquet, campouvre } from './varagne.js';
-import { loadSpecial } from '../buildings/painted.js';
+import { loadSpecial, roofPaint, shade } from '../buildings/painted.js';
 import { City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), cutS = M('block', '#a39b88'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), cols = ['#7d5a4a', '#5a6a58', '#8a6a3a', '#58606c', '#6d5a3c'];
 export const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
@@ -26,6 +26,10 @@ const bridge = (x0, x1, n, W, top, y0, m = stone) => { const d = arcD(x0, x1, to
 
 // ---- Foscar
 await loadSpecial('school-tranelle', 'hall-divided-in-two', 'kiln-one-oven', 'bridge-with-a-toll-house');
+// the painted hall is of pale stone. It gets the grey of the other halls. The house that leans on it (x over 7.8) stays
+shade('hall-divided-in-two', [.55, .57, .63], x => x < 7.8);
+// the roofs of the duke's castle and of the halls get the paint of the other roofs
+const roofs = new Map([[B.reed, roofPaint('thatch', 2.4, TS)], [B.slab, roofPaint('slate', 1.9, TS, '#b4bac4')], [M('thatch', '#b79a58'), roofPaint('thatch', 2.4, TS)], [M('slab', '#6f7478'), roofPaint('slate', 1.9, TS, '#b4bac4')]]);
 function foscarCastle() { // two gates in one line: the road of the bridge goes through the yard
   const g = B.grey, W = 42, D = 28, z = 10; for (const s of [-1, 1]) { on(0, 0, s * D, s > 0 ? 0 : I, () => { box(2 * W + 2, 11, 2.2, g, 0, -4); B.teeth(2 * W, 7.2, g, 0, .9) }); for (const [a, b] of [[-D, z - 7], [z + 7, D]]) on(s * W, 0, (a + b) / 2, s * P, () => { box(b - a + 2, 11, 2.2, g, 0, -4); B.teeth(b - a, 7.2, g, 0, .9) }); V.gateHouse(s * W, z, s * P, 10.5) }
   on(-25, 0, 21, P, () => V.store(9, 26, 9)); on(22, 0, 21, P, () => V.store(9, 26, 9)); on(-4, 0, -3, 0, () => { box(80, 5, 1.6, g); }); B.gate(0, 0, -2.1, 0, 3, 3.8);
@@ -40,9 +44,9 @@ function foscar() {
   const R = (p, w, o) => c.street(p, w, o), M0 = [10, 4]; R([head(314, 380, -150, by), [-225, -70], [-165, -8], [-132, by], [-120, by]], 6, { bare: 1 }); R([[-126, by], [-74, by]], 5, { bare: 1, c: 'rgba(0,0,0,0)' }); R([[-78, by], [-14, by], M0], 7, { bare: 1 });
   R([M0, [10, -44], [22, -124], [34, -190], head(6, 300, 10)], 6); R([M0, [14, 50], [10, 130], [40, 200], head(164, 300, 10)], 6); R([M0, [50, 0], [94, -6], [180, 8], [300, 0]], 6);
   const i = { inner: 1 }; R([[-62, -70], [-24, -60], [14, -56], [48, -60], [72, -66]], 4.4, i); R([[-60, 70], [-20, 60], [14, 56], [50, 50], [74, 40]], 4.4, i); R([[-60, -122], [-56, -80], [-60, -50], [-58, -30]], 4.4, i); R([[-60, 118], [-54, 80], [-58, 50], [-54, 34]], 4.4, i); R([[-30, -128], [-24, -90], [-26, -60], [-22, -40]], 4, i); R([[-24, 128], [-26, 90], [-20, 60], [-20, 46]], 4, i); R([[52, -96], [46, -58], [50, 0], [46, 50], [40, 80]], 4.4, i); R([[72, -72], [74, -4], [70, 52]], 4, i); R([[-56, -98], [-24, -96], [18, -94], [46, -86]], 3.8, i); R([[-54, 98], [-24, 96], [12, 92], [38, 82]], 3.8, i); R([[-60, -46], [-24, -42], [10, -36]], 3.8, i); R([[30, -56], [28, -2], [30, 54]], 3.8, i);
-  c.at(-44, by - 6, 0, () => foscarCastle(), 58, 40, .62, .4); c.no.push({ x: 10, z: 5, w: 30, d: 26, ry: 0 });
+  c.at(-44, by - 6, 0, () => dress(roofs, foscarCastle), 58, 40, .62, .4); c.no.push({ x: 10, z: 5, w: 30, d: 26, ry: 0 });
   // two halls opposite each other, and the divided one
-  c.at(-3, -20, 0, () => stoneHall({ form: 'arch', a: '#e0a526', b: '#0b4a3d' }), 13, 22, .68); c.at(-4, 32, I, () => stoneHall({ a: '#f3e6c4', b: '#7a2413' }), 13, 22, .68); c.set('hall-divided-in-two', 38, 22, I + P, .68, 22, 13);
+  c.at(-3, -20, 0, () => dress(roofs, () => stoneHall({ form: 'arch', a: '#e0a526', b: '#0b4a3d' })), 13, 22, .68); c.at(-4, 32, I, () => dress(roofs, () => stoneHall({ a: '#f3e6c4', b: '#7a2413' })), 13, 22, .68); c.set('hall-divided-in-two', 38, 22, I + P, .68, 22, 13);
   c.jobs.push(() => { const y = c.y(12, 6); on(12, y + .1, 6, 0, () => { [[-7, -7, 0], [0, -8, 0], [8, -7, 0], [-6, 8, I], [2, 9, I], [9, 8, I], [12, 1, -P]].forEach(([x, z, a], i) => stall(x, z, a, cloths[i % 5])); folk(26, 11, 9); B.well(0, 0); B.cart(5, 2, .7) }) });
   c.jobs.push(() => on(0, 0, by, 0, () => { on(-100, 4.4, 0, 0, () => { B.cart(6, .8, P); person(2, -1, cols[0]); person(-5, 1, cols[1]) }) }));
   c.set('bridge-with-a-toll-house', -99, by, I, .5, 0, 0, 2.1); // its toll house stands on the west end
