@@ -71,18 +71,16 @@ const OWN_CHILD = 0.3;
 // Somebody who was driven out can come back for so many years.
 const CLAIM_YEARS = 60;
 // The ways by which the family on the seat is a ruling family.
-export const RULING = ['first child', 'the oldest', 'the heads choose', 'the leader of a rising'];
+export const RULING = ['first child', 'the oldest', 'the heads choose'];
 // A larger town has more houses of heads, by the root of its people. Two at the least, because one cannot vote.
 // Rule: people 46.
 const PEOPLE_FOR_A_HOUSE = 400, FEWEST_HOUSES = 2;
 const peopleOf = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.people]));
 export const housesOf = (town) => (peopleOf[town] ? Math.max(FEWEST_HOUSES, Math.round(Math.sqrt(peopleOf[town] / PEOPLE_FOR_A_HOUSE))) : undefined);
-// How often the leader of a rising leaves the seat to the family or to the heads: half of the time with this stat, and how fast it grows.
-export const AMBITIOUS = 8, STEEP_AMBITION = 8, CLEVER = 8, STEEP_CLEVER = 8;
 export const VOTES = Object.fromEntries(CITIES.Neresol.map((city) => [city, { Mezzau: 2, Girest: 3, Ruvalda: 3, Bevvig: 4 }[city] ?? 1]));
 
 tune('seats', {
-  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO), AMBITIOUS, STEEP_AMBITION, CLEVER, STEEP_CLEVER, BIDS],
+  numbers: (word) => [WEAK_YEARS, WANT_TO_LEAD, CLOSE, WITHOUT_A_LORD, OWN_CHILD, CLAIM_YEARS, word(FLEES_TO), BIDS],
   votes: VOTES, outOfReach: OUT_OF_REACH, shore: MIROVA_SHORE, duel, houses: housesOf,
 });
 
@@ -90,7 +88,7 @@ const placeOfSeat = (folk, seat) => folk.seats.indexOf(seat);
 
 // The one who sits on the seat is dead or has fled. The ways of each land decide who is next.
 // The rules are in world/rust/people: heirs fight, a new family, a town chooses, the bearers duel.
-// Rules: people 9, people 12, people 15, people 46, people 47, people 48.
+// Rules: people 9, people 12, people 15, people 46, people 48.
 export function follow(folk, seat, luck, tell, mood) {
   play(OP.follow, folk, { luck, tell, args: (put) => { put(placeOfSeat(folk, seat)); put(mood ?? NaN); } });
 }

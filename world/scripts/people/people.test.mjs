@@ -78,14 +78,6 @@ test('people 46: in Caldrun and Tagnova the heads of the houses choose one of th
   assert.ok(ends.some(({ events }) => !events.some(({ what }) => what === 'a head fights')));
 });
 
-test('people 47: a leader of a rising leaves the seat to the family, to the heads, or to somebody of the town', () => {
-  const ends = many.slice(0, 300).map((seed) => after('Malfan', seed, (folk, seat) => { seat.how = 'the leader of a rising'; Object.assign(folk.all[seat.holder], { ambition: 8, cleverness: 8 }); }));
-  assert.deepEqual(new Set(ends.map(({ seat }) => seat.how)), new Set(['first child', 'council', 'the heads choose', 'the leader of a rising']));
-  assert.ok(ends.filter(({ seat }) => seat.how === 'council').every(({ seat, heads, next }) => seat.title === 'speaker of Malfan' && heads.some(({ holder }) => holder === next.id)));
-  const dull = many.slice(0, 100).map((seed) => after('Malfan', seed, (folk, seat) => { seat.how = 'the leader of a rising'; Object.assign(folk.all[seat.holder], { ambition: 1, cleverness: 1 }); }));
-  assert.ok(dull.every(({ seat, next, old }) => seat.how === 'the leader of a rising' && next !== old));
-});
-
 test('people 48: the lord of a town names a new mayor, and nobody of the family', () => {
   const { next, old, events } = after('Malfan', 1, (folk, seat) => { seat.how = 'named by a lord'; });
   assert.deepEqual([next.parents, events.map(({ what }) => what)], [[], ['the leader names']]);

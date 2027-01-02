@@ -1,5 +1,5 @@
 // A piece of ground for each beast, and one village for the size. The village is a placeholder.
-import*as T from'../lib/three.min.js';import{rng,smooth}from'../lib/small.js';import{noise,V}from'../lib/sdf.js';import{std,U}from'./skin.js';import{Bake,poor,house,farTree,stump,cyl,ball,Q,X1,Y1,Z1}from'../lib/shapes.js';
+import*as T from'../lib/three.min.js';import{rng,smooth}from'../lib/small.js';import{noise,V}from'../lib/sdf.js';import{std,U}from'./skin.js';import{Bake,poor,house,farTree,stump,cyl,ball,Q,X1,Y1,Z1}from'../lib/shapes.js';import{trees}from'../lib/trees.js';const[VF]=await trees(T,'village-tree-far');
 const fb=(x,z)=>noise(x,3,z)*.55+noise(x*2.1,7,z*2.1)*.28+noise(x*4.3,9,z*4.3)*.17;
 // a, b: two colours of the ground, k: cracks 0..1 and their size, hot: glow in the cracks
 export const LANDS={
@@ -31,7 +31,7 @@ export function makeLand(k,path,free=()=>false){ // free: a place without trees 
   // stones
   {const n=k=='white'?160:900,m=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),std({color:new T.Color(L.a).multiplyScalar(k=='white'?.8:.72),flatShading:true}),n),M=new T.Matrix4;for(let i=0;i<n;i++){const a=q()*6.28,d=70+q()**1.6*path*4,x=Math.cos(a)*d,z=Math.sin(a)*d,s=free(x,z)?.35:.5+q()**4*6;M.compose(V(x,h(x,z)+s*.05,z),new T.Quaternion().setFromEuler(new T.Euler(q()*.5,q()*6,q()*.5)),V(s,s*.55,s*.8));m.setMatrixAt(i,M)}m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m)}
   const inst=(geo,at,o)=>{const m=new T.InstancedMesh(geo,std({vertexColors:true,...o}),at.length),M=new T.Matrix4;at.forEach(([x,z,a,s=1,y=0],i)=>m.setMatrixAt(i,M.compose(V(x,h(x,z)+y,z),Q(Y1,a),V(s,s,s))));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
-  if(L.trees)for(let v=0;v<3;v++){const at=[];while(at.length<(L.trees=='stump'?26:150)){const a=q()*6.28,d=80+q()**1.4*path*5,x=Math.cos(a)*d,z=Math.sin(a)*d;if(free(x,z))continue;if(noise(x/150+v*9,1,z/150)<.5&&L.trees!='stump')continue;if(h(x,z)<-2||k=='crevice'&&d<path*1.5&&d>path*.8)continue;at.push([x,z,q()*6,(L.trees=='stump'?1.6:1.3)+q()])}inst((L.trees=='stump'?stump():farTree(v)).geo,at)}
+  if(L.trees)for(let v=0;v<3;v++){const at=[];while(at.length<(L.trees=='stump'?26:150)){const a=q()*6.28,d=80+q()**1.4*path*5,x=Math.cos(a)*d,z=Math.sin(a)*d;if(free(x,z))continue;if(noise(x/150+v*9,1,z/150)<.5&&L.trees!='stump')continue;if(h(x,z)<-2||k=='crevice'&&d<path*1.5&&d>path*.8)continue;at.push([x,z,q()*6,(L.trees=='stump'?1.6:1.3)+q()])}L.trees=='stump'?inst(stump().geo,at):inst(VF.geo,at.map(([x,z,a,s])=>[x,z,a,s*1.15]),{map:VF.map,side:T.DoubleSide})}
   // the village: about 26 houses along two crooked lanes
   const spots=[];for(let i=0;i<400&&spots.length<26;i++){const arm=i%3,t=8+q()*54,a=[.35,2.5,4.4][arm]+t*.006*(arm-1),sd=q()<.5?-1:1,x=Math.cos(a)*t-Math.sin(a)*sd*(8.5+q()*3),z=Math.sin(a)*t+Math.cos(a)*sd*(8.5+q()*3);if(spots.some(s=>Math.hypot(s[0]-x,s[1]-z)<11.5)||Math.hypot(x,z)<11)continue;spots.push([x,z,Math.atan2(sd*Math.sin(a),-sd*Math.cos(a))+Math.PI+(q()-.5)*.25])}
   const salt=k=='salt'||k=='white',kinds=salt?[0,1,2].map(saltHouse):k=='lava'?[0,1,2].map(poorSlate):[0,1,2,3].map(i=>poor(i).geo);

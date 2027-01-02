@@ -3,13 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isAlive } from '../people/people.mjs';
-import { decides } from '../people/seats.mjs';
+import { decides, seatOfTown } from '../people/seats.mjs';
 import { chance } from '../shared/chance.mjs';
 import { way } from '../shared/roads.mjs';
 import { army, size } from '../war/army.mjs';
 import { coalition } from './coalition.mjs';
 import { risk, year } from './hold.mjs';
-import { armyOf, kings, plans } from './kings.mjs';
+import { armyOf, kings, plans, titles } from './kings.mjs';
 import { harvest } from '../food/food.mjs';
 import { SLOW, alone, centuries, day, many, rulers, yearWith } from '../shared/runs.mjs';
 
@@ -110,13 +110,43 @@ test('realms 3: an elected mayor with a crown ends the elections, also when the 
   const elects = (food, town) => food.folk.seats.some(({ land, how }) => land === town && how === 'election');
   for (const { food } of reigns) for (const { lord, crown, votes } of Object.values(food.kings)) if (crown && votes) assert.ok(!elects(food, lord), lord);
   // A mayor with a crown whom no other town obeys anymore.
-  const { food, events } = yearWith(1, [], kings, ({ folk, kings: realms }) => {
-    folk.seats.find(({ land, how }) => land === 'Zommar' && how === 'election').how = 'first child';
-    realms.Zommar = { lord: 'Zommar', who: decides(folk, 'Zommar').id, called: 'the mayor', since: 5, small: [], wars: 0, calm: 60, rest: 60, crown: 10, votes: true, name: 'the realm' };
-  });
-  assert.ok(events.some(({ what, land, votes }) => what === 'the crown is gone' && land === 'Zommar' && votes));
+  const runs = many.slice(0, 200).map((seed) => mayorKing(seed));
+  const gone = runs.filter(({ events }) => events.some(({ what, land, votes }) => what === 'the crown is gone' && land === 'Zommar' && votes));
+  assert.ok(gone.length);
   // The town chooses its way again in people/government.mjs, not here.
-  assert.ok(!elects(food, 'Zommar'));
+  assert.ok(gone.every(({ food }) => !elects(food, 'Zommar')));
+});
+
+const mayorKing = (seed, change = () => {}) => yearWith(seed, [], kings, (food) => {
+  const { folk, kings: realms } = food;
+  folk.seats.find(({ land, how }) => land === 'Zommar' && how === 'election').how = 'first child';
+  realms.Zommar = { lord: 'Zommar', who: decides(folk, 'Zommar').id, called: 'the mayor', since: 5, small: [], wars: 0, calm: 60, rest: 60, crown: 10, votes: true, name: 'the realm' };
+  change(food);
+});
+
+test('realms 22: a king gives up the crown when things are dire, and a very ambitious one holds on longer', () => {
+  const gives = (ambition, change = () => {}) => many.slice(0, 300).filter((seed) => mayorKing(seed, (food) => { food.folk.all[food.kings.Zommar.who].ambition = ambition; change(food); }).events.some(({ what, gives }) => what === 'the crown is gone' && gives)).length;
+  const hungry = (food) => { food.lands.find(({ name }) => name === 'Zommar').hungry = true; food.kings.Zommar.lost = food.year; };
+  assert.ok(gives(1, hungry) > gives(1) && gives(1, hungry) > 2 * gives(10, hungry), `${gives(1, hungry)}, ${gives(1)} and ${gives(10, hungry)}`);
+});
+
+test('realms 23: the title follows how far the rule goes, and the crown', () => {
+  const food = structuredClone(day);
+  rulers(food, chance(1), () => {});
+  const seat = () => seatOfTown(food.folk, 'Selmarc'), land = (name) => food.lands.find((one) => one.name === name);
+  const title = () => { titles(food); return seat().title; };
+  assert.equal(title(), 'lord of Selmarc');
+  food.kings.Selmarc = { lord: 'Selmarc', small: [], crown: null };
+  land('Bomola').holder = 'Selmarc';
+  assert.equal(title(), 'lord of Selmarc');
+  land('Lirost').holder = 'Selmarc';
+  assert.match(title(), /^(count|duke) of Selmarc$/);
+  food.kings.Selmarc.crown = 5;
+  assert.equal(title(), 'king of Selmarc');
+  land('Zommar').holder = 'Selmarc';
+  assert.equal(title(), 'emperor of Selmarc');
+  delete food.kings.Selmarc;
+  assert.equal(title(), 'lord of Selmarc');
 });
 
 test('realms 1: only a brave and very ambitious ruler begins, and seldom a mayor', () => {
