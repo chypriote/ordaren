@@ -206,6 +206,24 @@ def grove_hut():
         beam(p, p+V((0, 0, 1.0)), .14, .14, 'log')
         if i not in (8, 9): beam(p+V((0, 0, .95)), q+V((0, 0, .95)), .1, .12, 'wood')
 
+MAKE['yellow'] = lambda: plain('#d29d58', .05, 1.3)
+MAKE['white'] = lambda: plain('#f3f0e6', .03, 1.05)
+def flowers(mat):
+    'a small bush with flowers on it'
+    bush_small()
+    for _ in range(22):
+        x, y, z, r, h = rnd.choice(((0, 0, 1.1, 1.25, 1.05), (1.1, .5, .7, .85, .75), (-.9, -.6, .65, .8, .7)))
+        d = V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(.1, 1))).normalized()
+        lumps(mat, (x+d.x*r*1.12, y+d.y*r*1.12, z+d.z*h*1.12), .17, .17, .14, .2, (.9, 1.05), fine=False)
+def bush_yellow(): flowers('yellow')
+def bush_white(): flowers('white')
+def rush():
+    'one clump of rushes, light, because a marsh has thousands'
+    for i in range(11):
+        a = i*2.4; h = rnd.uniform(1.1, 2.1); o = V((math.cos(a)*i*.022, math.sin(a)*i*.022, -.05)); top = o+V((math.cos(a)*h*.2, math.sin(a)*h*.2, h))
+        beam(o, top, .07, .05, 'reed', up=(0, 1, 0), t=tone(.78, 1.1, .05), ends=False, taper=.2)
+        if i % 5 == 0: lumps('scorched', top, .05, .05, .15, .1, fine=False)
+
 MODELS = {
     'burnt-house': (burnt_house, ['brick', 'block', 'char', 'ash', 'dark']),
     'burnt-trunk': (burnt_trunk, ['char', 'trunk', 'splinter', 'leaves', 'reed', 'scorched', 'grey']),
@@ -213,6 +231,7 @@ MODELS = {
     'bush-small': (bush_small, None), 'fallen-tree': (fallen_tree, None),
     'dead-tree': (dead_tree, 'LAND'), 'broad-red': (broad_red, 'LAND'), 'broad-orange': (broad_orange, 'LAND'), 'broad-blue': (broad_blue, 'LAND'),
     'metal-fern': (metal_fern, 'LAND'), 'grass': (grass, 'LAND'), 'rock-brown': (rock_brown, 'LAND'), 'rock-lava': (rock_lava, 'LAND'), 'crystals': (crystals, 'LAND'),
+    'bush-yellow': (bush_yellow, ['leaves', 'trunk', 'yellow']), 'bush-white': (bush_white, ['leaves', 'trunk', 'white']), 'rush': (rush, None),
     'grove-hut': (grove_hut, ['log', 'wood', 'thatch', 'dark'])}
 PLANTS = MODELS['burnt-trunk'][1]       # the plants and stones share an image
 OTHER = ['dead', 'red', 'orange', 'blue', 'fern', 'grass', 'brownrock', 'blackrock', 'crystal', 'crystaltip']
