@@ -224,6 +224,12 @@ def rush():
         beam(o, top, .07, .05, 'reed', up=(0, 1, 0), t=tone(.78, 1.1, .05), ends=False, taper=.2)
         if i % 5 == 0: lumps('scorched', top, .05, .05, .15, .1, fine=False)
 
+def bush_far():
+    'a bush that you see from far, as in the cities: three lumps and two stems'
+    for a in (.6, 3.4): limb((0, 0, -.1), (math.cos(a)*.6, math.sin(a)*.6, .9), .14, .07, 'trunk', 4)
+    for x, y, z, r, h in ((0, 0, 1.2, 1.35, 1.15), (1.15, .5, .75, .9, .8), (-.95, -.65, .7, .85, .75)):
+        lumps('leaves', (x, y, z), r, r, h, .3, (.76, 1.08), floor=.04, fine=False)
+
 MODELS = {
     'burnt-house': (burnt_house, ['brick', 'block', 'char', 'ash', 'dark']),
     'burnt-trunk': (burnt_trunk, ['char', 'trunk', 'splinter', 'leaves', 'reed', 'scorched', 'grey']),
@@ -232,6 +238,7 @@ MODELS = {
     'dead-tree': (dead_tree, 'LAND'), 'broad-red': (broad_red, 'LAND'), 'broad-orange': (broad_orange, 'LAND'), 'broad-blue': (broad_blue, 'LAND'),
     'metal-fern': (metal_fern, 'LAND'), 'grass': (grass, 'LAND'), 'rock-brown': (rock_brown, 'LAND'), 'rock-lava': (rock_lava, 'LAND'), 'crystals': (crystals, 'LAND'),
     'bush-yellow': (bush_yellow, ['leaves', 'trunk', 'yellow']), 'bush-white': (bush_white, ['leaves', 'trunk', 'white']), 'rush': (rush, None),
+    'bush-far': (bush_far, None),
     'grove-hut': (grove_hut, ['log', 'wood', 'thatch', 'dark'])}
 PLANTS = MODELS['burnt-trunk'][1]       # the plants and stones share an image
 OTHER = ['dead', 'red', 'orange', 'blue', 'fern', 'grass', 'brownrock', 'blackrock', 'crystal', 'crystaltip']
