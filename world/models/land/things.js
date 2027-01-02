@@ -1,8 +1,7 @@
 // Trees, plants, stones, houses, people, steam. Metres. Trees, plants, stones, the inn, carts and rafts are painted .glb files.
-import*as T from'../lib/three.min.js';import{Bake,V,cyl,ball,poor,house,seed as mseed}from'../lib/shapes.js';import{hash,ss,mix,cl,vn}from'./land.js';import{rng}from'../lib/small.js';import{trees}from'../lib/trees.js';import{glb}from'../lib/glb.js';import{wallPaint}from'../lib/wallpaint.js';
+import*as T from'../lib/three.min.js';import{Bake,V,cyl,ball,poor,house,seed as mseed}from'../lib/shapes.js';import{hash,ss,mix,cl,vn}from'./land.js';import{rng}from'../lib/small.js';import{trees}from'../lib/trees.js';import{one as join}from'../lib/glb.js';import{wallPaint}from'../lib/wallpaint.js';
 const[OFAR,ODIS,VT,VF,GF,SAC]=await trees(T,'olmari-far','olmari-distant','village-tree','village-tree-far','grispino-far','olmalbi');
-// the parts of a painted file that stay together, as one geometry. dz moves them sideways
-const one=async(path,pick=()=>true,dz=0)=>{const l=(await glb(T,path)).filter(p=>pick(p.name)),out=new T.BufferGeometry;const gs=l.map(p=>p.geo.toNonIndexed().translate(p.at[0],p.at[1],p.at[2]+dz));for(const k of['position','normal','uv','color']){const a=new Float32Array(gs.reduce((n,g)=>n+g.attributes[k].array.length,0));let o=0;for(const g of gs){a.set(g.attributes[k].array,o);o+=g.attributes[k].array.length}out.setAttribute(k,new T.BufferAttribute(a,gs[0].attributes[k].itemSize))}out.userData.map=l[0].map;return out};
+const one=async(path,pick,dz)=>{const p=await join(T,path,pick,dz);p.geo.userData.map=p.map;return p.geo};
 const[BUSH,DEAD,BRED,BORANGE,BBLUE,FERN,LAVA,ROCK,ROCKB,CRYSTAL,REEDS,GRASS,HUT]=await Promise.all(['bush-small','dead-tree','broad-red','broad-orange','broad-blue','metal-fern','rock-lava','rock','rock-brown','crystals','reeds','grass','grove-hut'].map(n=>one('land/painted/'+n)));
 // the outpost: an inn and two houses of the villages of Varagne. The inn is moved so that its middle is at 0
 const[HOME,HOME2]=await Promise.all(['normal-a','two-children-a'].map(n=>one('buildings/picture/far/varagne-villages',p=>p===n)));

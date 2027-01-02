@@ -41,3 +41,16 @@ export async function glb(T, path) {
   }
   return parts;
 }
+
+// the parts of a file that stay together, as one geometry with its image. dz moves them sideways
+export async function one(T, path, pick = () => true, dz = 0) {
+  const list = (await glb(T, path)).filter(p => pick(p.name)), geo = new T.BufferGeometry;
+  const all = list.map(p => p.geo.toNonIndexed().translate(p.at[0], p.at[1], p.at[2] + dz));
+  for (const key of ['position', 'normal', 'uv', 'color']) {
+    const a = new Float32Array(all.reduce((n, g) => n + g.attributes[key].array.length, 0)); let o = 0;
+    for (const g of all) { a.set(g.attributes[key].array, o); o += g.attributes[key].array.length }
+    geo.setAttribute(key, new T.BufferAttribute(a, all[0].attributes[key].itemSize));
+  }
+  geo.userData.map = list[0].map; geo.computeBoundingBox(); geo.computeBoundingSphere();
+  return { geo, map: list[0].map };
+}
