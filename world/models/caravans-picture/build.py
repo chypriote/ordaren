@@ -26,7 +26,7 @@ kit.MAKE.update(
     canvas=picture('characters/plain/undyed', 1.2), red=picture('characters/mirova/robe', .6),
     linen=picture('characters/plain/undyed', .8, .94), leather=picture('characters/medrenne/tan', .6, .8), weave=picture('characters/tranelle-water/sole', .45, .9),
     moss=lambda: kit.plain('#567737', .09, 1.2), root=lambda: kit.plain('#e7d8a6', .05, 1.1), bean=lambda: kit.plain('#969d89', .08, 1.2),
-    brown=lambda: kit.plain('#7c3e20', .08, 1.25), stem=lambda: kit.plain('#c3a785', .05, 1.1), split=picture('characters/plain/wood', 1.2, 1.9),
+    brown=lambda: kit.plain('#c3a785', .08, 1.15), stem=lambda: kit.plain('#e7d8a6', .05, 1.1), split=picture('characters/plain/wood', 1.2, 1.9),
     mat=picture('characters/tranelle-water/reed', .6), slats=picture('characters/mirova/reed', 1.), bark=picture('travel/bark', .6, 1.15),
     ore=lambda: kit.rock('#6d6660'), coal=lambda: kit.plain('#2b2724', .08, 1.3), salt=lambda: kit.plain('#f3f0e6', .025, 1.04), fish=lambda: kit.plain('#9d9a91', .06, 1.2),
     clay=lambda: kit.plain('#a86145', .04, 1.15), grain=lambda: kit.plain('#d29d58', .09, 1.15), gem=lambda: kit.plain('#f3f0e6', .02, 1.1))
@@ -472,17 +472,24 @@ def load_beans(v, name, z=.93):
             lump('bean', (x, 0, z+.19), (.46, .5, .1)); beans((x, 0, z+.27), .4, 110)
 
 def fungus(c, r, tip=0.):
-    'a dried cap on a short stem'
-    c = V(c); a = V((rnd.uniform(-1, 1)*tip, rnd.uniform(-1, 1)*tip, 1)).normalized(); b = a.orthogonal().normalized(); e = a.cross(b)
-    tube('stem', [c - a*r*.6, c], r*.28, 5, 0, a)
-    rows = [ring(c + a*r*q, b, e, r*w, r*w, 8) for q, w in ((-.05, 1.), (.12, 1.05), (.42, .68), (.55, .18))]
-    skin('brown', rows, b, r*.07, (.62, 1.), False, True); kit.face('stem', rows[0][::-1], tone(.6, .8))
+    'a dried shelf fungus: a flat half round, cream with a tan band near its thick side'
+    c = V(c); turn = rnd.uniform(0, math.tau)
+    n = V((rnd.uniform(-1, 1)*tip, rnd.uniform(-1, 1)*tip, 1)).normalized(); a = V((math.cos(turn), math.sin(turn), 0)); a = (a - n*a.dot(n)).normalized(); b = n.cross(a)
+    r *= 1.15
+    def arc(q, h): return [c + a*math.cos(t)*r*q*rnd.uniform(.92, 1.08) + b*math.sin(t)*r*q*rnd.uniform(.92, 1.08) + n*h for t in (-1.75, -1.1, -.4, .35, 1.05, 1.75)]
+    back = c - a*r*.1 + n*r*.3; mid, rim, low = arc(.55, r*.26), arc(1., r*.08), arc(.9, -r*.03)
+    for k in range(5):
+        kit.face('brown', (back, mid[k], mid[k+1]), tone(.8, 1.))
+        for f in ((mid[k], rim[k], rim[k+1]), (mid[k], rim[k+1], mid[k+1]), (rim[k], low[k], low[k+1]), (rim[k], low[k+1], rim[k+1])): kit.face('stem', f, tone(.86, 1.))
+        kit.face('stem', (c - a*r*.1, low[k+1], low[k]), tone(.7, .85))
+    for k in (0, 5):
+        for f in ((back, rim[k], mid[k]), (back, c - a*r*.1, rim[k]), (c - a*r*.1, low[k], rim[k])): kit.face('stem', f if k else f[::-1], tone(.75, .9))
 
 def load_fungus(v, name, z=.93):
     if v == 0:
         for x in (-.62, -.1, .42):
             for y in (-.25, .25):
-                basket(x, y, z, .36, 'brown')
+                basket(x, y, z, .36, 'stem')
                 for i in range(12): fungus((x+rnd.uniform(-.15, .15), y+rnd.uniform(-.15, .15), z+.4+rnd.uniform(0, .09)), rnd.uniform(.06, .095), .8)
     elif v == 1:                        # a rack with strings of caps
         for x in (-.82, .82):
@@ -501,7 +508,7 @@ def load_fungus(v, name, z=.93):
             if k < 2:
                 for x in (-w/2+.2, w/2-.2):
                     for y in (-.43, .43): kit.beam((x, y, base+.07), (x, y, base+.25), .06, .06, 'dwood', up=(0, 1, 0))
-            for i in range(int(w*14) if k == 2 else int(w*7)):
+            for i in range(int(w*30) if k == 2 else int(w*7)):
                 fungus((rnd.uniform(-w/2+.09, w/2-.09), rnd.uniform(-.34, .34), base+.07), rnd.uniform(.06, .09), .5)
 
 def stick(a, b, r):
