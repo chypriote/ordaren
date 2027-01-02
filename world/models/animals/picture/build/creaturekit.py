@@ -126,6 +126,17 @@ class Animal:
         edge = [(0, j) for j in range(w)]+[(i, w-1) for i in range(1, h)]+[(h-1, j) for j in range(w-2, -1, -1)]+[(i, 0) for i in range(h-2, 0, -1)]
         for (a, b), (c, d) in zip(edge, edge[1:]+edge[:1]): F.append((a*w+b, c*w+d, h*w+c*w+d, h*w+a*w+b))
         return s.solid(V, F, color, mat, jit, name, closed=False)
+    def fuse(s, parts, voxel, faces, color, mat, jit=.03, name='skin'):
+        'one skin around parts that cross each other, with fewer and larger facets. voxel: meters'
+        bm = bmesh.new()
+        for o in parts: bm.from_mesh(o.data)
+        me = bpy.data.meshes.new('f'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('f', me); bpy.context.scene.collection.objects.link(o)
+        for p in parts: s.parts.remove(p); bpy.data.objects.remove(p)
+        r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel
+        dg = bpy.context.evaluated_depsgraph_get(); n = len(o.evaluated_get(dg).data.polygons)*2
+        d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, faces/n); dg = bpy.context.evaluated_depsgraph_get()
+        e = o.evaluated_get(dg).data; V = [v.co.copy() for v in e.vertices]; F = [tuple(p.vertices) for p in e.polygons]; bpy.data.objects.remove(o)
+        return s.solid(V, F, color, mat, jit, name)
     def save(s):
         os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, s.name+'.glb')
         bpy.ops.export_scene.gltf(filepath=path, export_image_format='JPEG', export_image_quality=92, export_yup=True)

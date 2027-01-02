@@ -17,8 +17,8 @@ for sd in (1, -1):
     A.tube([(488,914,sd*18,9), (456,933,sd*34,7), (434,928,sd*30,5), (428,908,sd*16,1.5)], flat(LEG), SHELL, n=4, name='mouth')
     for i in range(6):
         x = 592+i*74; foot = x+(i-2.5)*26; knee = (x+foot)/2
-        A.tube([(x,905,sd*55,13), (knee,884,sd*150,11)], flat(LEG*1.1), SHELL, n=5, name='leg-top')
-        A.tube([(knee,884,sd*150,11), (foot,985,sd*188,7)], flat(LEG), SHELL, n=5, name='leg-low')
+        A.tube([(x,905,sd*55,13), (knee,826,sd*142,11)], flat(LEG*1.1), SHELL, n=5, name='leg-top')
+        A.tube([(knee,826,sd*142,11), (foot,985,sd*188,7)], flat(LEG), SHELL, n=5, name='leg-low')
         A.tube([(foot,985,sd*188,7), (foot-4,1022,sd*204,4), (foot+16,1027,sd*208,1)], flat(LEG*.8), SHELL, n=4, name='claw')
 def crystal(base, tip, r, color):
     a, b = A.P(*base), A.P(*tip); d = (b-a).normalized(); u = d.orthogonal().normalized(); w = d.cross(u); t = A.rng.uniform(0, 1)
