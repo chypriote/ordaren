@@ -113,3 +113,40 @@ test('companies 17: a clan of the Sorenai robs metal carts', () => {
     return events.length > 0;
   }));
 });
+
+// Ferrun can pay the company that Foscar hires. "loyalty" is that of the captain, "ferrun" and "foscar" are the fighters of each side.
+const offers = (loyalty, ferrun = 200, foscar = 200) => [...Array(150).keys()].map((seed) => {
+  const set = first({}, (food, land) => {
+    land.coins = 1e7;
+    const other = landIn(food.lands, 'Ferrun');
+    other.ruler = food.folk.all[seatOfTown(food.folk, 'Ferrun').holder];
+    other.coins = 1e7;
+    other.ruler.cleverness = 10;
+  });
+  captain(set.food, set.one, chance(seed)).loyalty = loyalty;
+  const hire = hired(set.food, set.food.lands, ['Foscar', 'Ferrun'], (side) => (side === 'Ferrun' ? ferrun : foscar), chance(seed))
+    .find(({ by, changes }) => by === 'Foscar' && !changes);
+  return { ...set, hire };
+}).filter(({ hire }) => hire?.offer);
+const part = (runs, what) => runs.filter(what).length / runs.length;
+
+test('companies 18: the enemy pays more than the wage, and less to a captain with little loyalty', () => {
+  const low = offers(1), high = offers(10);
+  assert.ok(low.length && high.length);
+  assert.ok([...low, ...high].every(({ hire }) => hire.offer.from === 'Ferrun' && hire.offer.price > hire.pays));
+  assert.ok(low[0].hire.offer.price / low[0].hire.pays < high[0].hire.offer.price / high[0].hire.pays);
+});
+
+test('companies 19: a loyal captain often refuses, and one with little loyalty can take the coins and fight', () => {
+  const takes = ({ hire }) => hire.offer.takes;
+  assert.ok(part(offers(1), takes) > part(offers(10), takes));
+  assert.ok(part(offers(5, 500, 100), takes) > part(offers(5, 100, 500), takes));
+  assert.ok(offers(1).some(({ hire }) => hire.offer.takes && hire.offer.fights));
+  const { food, one, hire } = offers(1).find(({ hire }) => hire.offer.takes);
+  const coins = one.coins;
+  settle(food, food.lands, hire, 0);
+  assert.ok(one.coins > coins + hire.pays && one.honour === 2 && one.fame === 6);
+  const refused = offers(10).find(({ hire }) => !hire.offer.takes);
+  settle(refused.food, refused.food.lands, refused.hire, 0);
+  assert.ok(refused.one.honour === 7);
+});

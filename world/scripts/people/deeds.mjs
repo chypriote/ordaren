@@ -9,6 +9,7 @@ import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { seatOfOrder } from '../orders/splits.mjs';
 import { seatOf } from '../war/army.mjs';
+import { leftOfPart, partOf, paysPerson } from '../war/pay.mjs';
 import { poverty } from '../war/prisoners.mjs';
 import { comesOut } from './court.mjs';
 import { homesApart, wrongs } from './heart.mjs';
@@ -163,6 +164,10 @@ function afraid(folk, { what, who, land }) {
 }
 const KNOWS = ['a cook', 'a clerk', 'a healer', 'the keeper of the keys'];
 const THREATENS = 0.01, SELLS_IT = 0.01, AN_ENEMY = 4;
+const price = (what) => +firstDay('prices').find((row) => row.what === what).in_grams_of_astrel;
+// A ruler with a 100 times larger part pays a 10 times higher price. At a middle part, it is the price of the list.
+const SILENCE = price('Silence of a servant'), MIDDLE_PART = 2000;
+const silence = (land) => SILENCE * Math.sqrt(partOf(land) / MIDDLE_PART);
 // Who finds a secret can also sell it to the town that hates the ruler most, and this town says it aloud.
 // Rule: people 39.
 function sells(food, secret, seat, ruler, luck, tell) {
@@ -185,10 +190,12 @@ export function threats(food, luck, tell) {
     if (!own.happens(THREATENS * fresh(food, 'a threat', seat.land))) continue;
     const one = newPerson(folk, own, { home: seat.place, group: seat.land, years: Math.round(own.near(20, 55)), job: own.pick(KNOWS), ambition: Math.round(own.near(5, 10)), loyalty: Math.round(own.near(1, 5)) });
     // A clever ruler pays, a brave one says no, and one without loyalty has the person killed.
-    const end = own.pick(['pays', 'refuses', 'kills'], (how) => ({ pays: ruler.cleverness, refuses: ruler.courage, kills: 11 - ruler.loyalty })[how]);
+    // Only a ruler with enough left of the own part can pay.
+    const town = landOf(food, seat.land), grams = town?.ruler ? silence(town) : Infinity;
+    const ways = town?.ruler && leftOfPart(town) >= grams ? ['pays', 'refuses', 'kills'] : ['refuses', 'kills'];
+    const end = own.pick(ways, (how) => ({ pays: ruler.cleverness, refuses: ruler.courage, kills: 11 - ruler.loyalty })[how]);
     tell({ what: 'a threat', land: seat.land, who: one.id, holds: ruler.id, job: one.job, end, about: secret.what });
-    // The farmers bring the money for the silence, and each year of it makes them angrier.
-    if (end === 'pays') obeys(landOf(food, seat.land), -1);
+    if (end === 'pays') paysPerson(food, town, one, grams);
     if (end === 'kills') { dies(folk, one, 'murder'); change(folk, ruler, 'loyalty', -1, 'Had a servant killed'); }
     if (end === 'refuses') comesOut(folk, secret, own.at('comes out'), (event) => event && tell(event));
   }
@@ -199,12 +206,21 @@ const FAR_FOR_A_KILLER = 2000, DEADLY = 7, PAYS = 0.08;
 // In a family feud, who does not dare to go pays somebody. An old hate moves less.
 const PAYS_IN_A_FEUD = 0.04, FORGETS = 25;
 const KILLS = 0.5, CAUGHT_AFTER = 0.3, CAUGHT_BEFORE = 0.7, TALKS = 0.6, KNOWN = 4;
+// A larger town guards its ruler better. Four times the guards make the price two times as high.
+const KILLER = price('Killer for hire'), MIDDLE_GUARDS = 30;
+const GUARDS = Object.fromEntries(firstDay('places').map((row) => [row.place, +row.always_ready]));
+const killer = (target) => KILLER * Math.sqrt((1 + (GUARDS[target.group] ?? MIDDLE_GUARDS)) / (1 + MIDDLE_GUARDS));
+const canHire = (food, payer, target) => {
+  const land = landOf(food, payer.group);
+  return Boolean(land?.ruler) && leftOfPart(land) >= killer(target);
+};
 // One person takes the coins, and goes alone, or says no.
 function sends(food, own, payer, target, tell, feud) {
   const { folk } = food;
   const from = payer.group, to = target.group, no = refuses(own.at('the coins'));
   if (no) return saysNo(food, own.at('says no'), tell, no, { land: from, other: to, holds: payer.id, with: target.id, about: 'a murder', ...feud });
-  const killer = newPerson(folk, own, { home: payer.home, years: Math.round(own.near(20, 45)), courage: Math.round(own.near(6, 10)), loyalty: Math.round(own.near(1, 5)) });
+  const hired = newPerson(folk, own, { home: payer.home, years: Math.round(own.near(20, 45)), courage: Math.round(own.near(6, 10)), loyalty: Math.round(own.near(1, 5)) });
+  paysPerson(food, landOf(food, from), hired, killer(target));
   const killed = own.happens(KILLS);
   const known = own.happens(killed ? CAUGHT_AFTER : CAUGHT_BEFORE) && own.happens(TALKS);
   if (killed) dies(folk, target, 'murder');
@@ -212,7 +228,7 @@ function sends(food, own, payer, target, tell, feud) {
   if (known && from !== to) feel(food, from, to, KNOWN);
   if (known) obeys(landOf(food, from), -1);
   else if (killed) folk.secrets.push({ what: 'paid', who: payer.id, land: to, from, since: folk.year, victim: target.name, of: target.id });
-  tell({ what: 'a paid murder', land: to, other: from, who: payer.id, with: killer.id, before: target.id, killed, known, ...feud });
+  tell({ what: 'a paid murder', land: to, other: from, who: payer.id, with: hired.id, before: target.id, killed, known, ...feud });
 }
 
 // Only who belongs to the family of a ruler has the coins for it.
@@ -227,6 +243,7 @@ export function killers(food, luck, tell) {
       if (!isAlive(target) || target.fled) continue;
       const grown = folk.year - Math.max(hate.since, one.born + 18);
       if (!own.happens(PAYS_IN_A_FEUD * (11 - one.courage) / 5 * (11 - one.loyalty) / 5 * less(grown, FORGETS) * less(homesApart(one, target), FAR_FOR_A_KILLER))) continue;
+      if (!canHire(food, one, target)) continue;
       one.grudges = one.grudges.filter((other) => other !== hate);
       sends(food, own, one, target, tell, { of: hate.of });
       return;
@@ -242,7 +259,7 @@ export function killers(food, luck, tell) {
       const target = hates.has(to.name) && to !== from && rulerOf(food, to.name);
       if (!target || target === payer) continue;
       const own = luck.at(from.name, to.name);
-      if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER))) continue;
+      if (!own.happens(wants * more(quarrel(food, from.name, to.name), DEADLY, 8) * less(km(from.name, to.name), FAR_FOR_A_KILLER)) || !canHire(food, payer, target)) continue;
       sends(food, own, payer, target, tell);
       return;
     }

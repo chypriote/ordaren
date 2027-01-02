@@ -14,9 +14,14 @@ import { targets } from './target.mjs';
 import { learn, trainingOf } from './training.mjs';
 
 const places = firstDay('places');
-const bearers = Object.values(firstPeople().all).filter(({ sword }) => sword).map(({ name, group, home, strength, courage, cleverness, training, sword }) => ({ name, order: group, lives: home, strength, courage, cleverness, training, sword }));
+const bearers = Object.values(firstPeople().all).filter(({ sword }) => sword).map(({ id, name, group, home, strength, courage, cleverness, training, sword }) => ({ id, name, order: group, lives: home, strength, courage, cleverness, training, sword }));
 const price = (what) => +firstDay('prices').find((row) => row.what === what).in_grams_of_astrel;
 const KNIGHT_COSTS = price('Duel by a knight of an order'), SWORD_COSTS = price('Duel by a knight with a living sword and a second knight');
+// A famous order asks more, and so does a knight with much training. The prices are for a middle order and a usual knight of the kind.
+const FAME = Object.fromEntries(firstDay('stats-that-are-not-5').filter(({ stat }) => stat === 'fame').map(({ who, value }) => [who, +value]));
+const MIDDLE_FAME = 5, USUAL_SWORD_TRAINING = bearers.reduce((sum, { training }) => sum + training, 0) / bearers.length;
+const asks = (base, knight, usual, now) => Math.round(base * (10 + (now[knight.order]?.fame ?? FAME[knight.order] ?? MIDDLE_FAME)) / (10 + MIDDLE_FAME) * knight.training / usual);
+
 // A lord does not pay more than this part of all coins for one duel.
 const PAYS = 0.05;
 
@@ -43,23 +48,25 @@ export function courtKnight(lord, luck, name = newName(lord, luck)) {
 
 // The nearer an order lives, the more often a lord asks there. No order sends two people against each other.
 // Rule: war 13.
-function hired(lord, against, luck) {
+function hired(lord, against, luck, now) {
   const coins = +(places.find(({ place }) => place === lord)?.coins_in_grams_of_astrel ?? 0) * PAYS;
-  if (coins < KNIGHT_COSTS) return null;
   const near = luck.pick(bearers.filter(({ name, order }) => name !== against.name && order !== against.order), ({ lives }) => 1 / (way(lord, lives)?.km || Infinity) ** 2);
   // An order never sends a living sword with one knight only. The second one is called a squire, but is there to bring the sword home.
-  if (coins >= SWORD_COSTS) return { ...near, is: 'hired', lord, costs: SWORD_COSTS, squire: newName(near.lives, luck) };
-  return { name: newName(near.lives, luck, [against.name]), order: near.order, is: 'hired', lord, costs: KNIGHT_COSTS, ...KNIGHT, deadSword: luck.happens(HAS_A_DEAD_SWORD) };
+  const sword = asks(SWORD_COSTS, near, USUAL_SWORD_TRAINING, now);
+  if (coins >= sword) return { ...near, is: 'hired', lord, costs: sword, squire: newName(near.lives, luck) };
+  const costs = asks(KNIGHT_COSTS, { ...KNIGHT, order: near.order }, KNIGHT.training, now);
+  if (coins < costs) return null;
+  return { name: newName(near.lives, luck, [against.name]), order: near.order, is: 'hired', lord, costs, ...KNIGHT, deadSword: luck.happens(HAS_A_DEAD_SWORD) };
 }
 
 // An order sends its best sword bearer. A lord fights in person, which brings more honor, or pays a knight of an order, or sends a knight of the court.
 // Rule: war 12.
-export function champion(side, against, luck) {
+export function champion(side, against, luck, now = {}) {
   if (side.bearers.length) return { ...[...side.bearers, side.leader].reduce((best, one) => (skill(one) > skill(best) ? one : best)), is: 'order', order: side.name };
   const court = side.champion ?? courtKnight(side.name, luck, newName(side.name, luck, [against.name]));
   const better = skill(side.leader) > skill(court);
   if (luck.happens(0.04 * side.leader.courage + (better ? 0.2 : 0))) return { ...side.leader, is: 'ruler' };
-  return (luck.happens(0.5) && hired(side.name, against, luck)) || (court.name === against.name ? courtKnight(side.name, luck, newName(side.name, luck, [against.name])) : court);
+  return (luck.happens(0.5) && hired(side.name, against, luck, now)) || (court.name === against.name ? courtKnight(side.name, luck, newName(side.name, luck, [against.name])) : court);
 }
 
 export const called = ({ name, is, lord, order, costs, squire }, side) => {

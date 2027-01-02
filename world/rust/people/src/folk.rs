@@ -282,6 +282,8 @@ pub struct Seat {
     pub out_of_reach: f64,
     /// How many houses of heads the town has, by its size.
     pub houses: f64,
+    /// The ruler before a lord named a mayor. The world keeps the family in mind.
+    pub old: Word,
     pub flags: u32,
 }
 
@@ -294,7 +296,8 @@ impl Seat {
         let (since, weak) = (read.number(), read.number());
         let [regent, behind, with, was_lord] = std::array::from_fn(|_| read.word());
         let (free, votes, out_of_reach, houses, flags) = (read.number(), read.number(), read.number(), read.number(), read.number() as u32);
-        Seat { id, title, land, place, how, holder, since, weak, regent, behind, with, was_lord, free, votes, out_of_reach, houses, flags }
+        let old = read.word();
+        Seat { id, title, land, place, how, holder, since, weak, regent, behind, with, was_lord, free, votes, out_of_reach, houses, old, flags }
     }
 }
 
