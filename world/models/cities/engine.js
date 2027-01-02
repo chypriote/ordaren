@@ -4,6 +4,7 @@ import { P, M, C, build, on, box, quad, hip, cyl, tube, rnd, reseed, vary, soup,
 import { lands } from '../buildings/houses.js';
 import { more } from '../buildings/models.js';
 import { trees, paint } from '../lib/trees.js';
+import { glb } from '../lib/glb.js';
 import { loadHouses, loadSpecial, house, special, cityModel, withPainted } from '../buildings/painted.js';
 import { openMarket } from './market.js';
 import * as B from '../buildings/buildings.js';
@@ -17,6 +18,7 @@ import { soften } from '../lib/wallpaint.js';
 // city walls get the paint without detail in place of the drawn stones of kit.js
 export const painted = m => soften(T, m);
 const [VT] = await trees(T, 'village-tree-far');
+const PLANT = Object.fromEntries(await Promise.all(['bush-far', 'rush', 'burnt-trunk'].map(async n => [n, (await glb(T, 'land/painted/' + n))[0]])));
 export const U = 3.2, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => (t = clamp(t), t * t * (3 - 2 * t)), mix = (a, b, t) => a + (b - a) * t, r = (a = 1, b = 0) => b + (a - b) * rnd();
 export const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)); return [Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t), t] };
 export const lineD = (x, z, p) => { let m = 1e9; for (let i = 1; i < p.length; i++) m = Math.min(m, segD(x, z, p[i - 1], p[i])[0]); return m };
@@ -36,7 +38,7 @@ const hit = (a, b, gap) => { if (Math.hypot(a.x - b.x, a.z - b.z) > (Math.hypot(
 export class City {
   // o: size (half of the ground), h(x, z), rivers [{ p, w, y }], lakes [{ p, y }], base color
   constructor(o) {
-    Object.assign(this, { size: 300, step: 3, rivers: [], lakes: [], streets: [], put: [], no: [], jobs: [], fields: [], paint: [], tree: [], base: '#8f9660', ...o }); reseed(o.seed ?? 5);
+    Object.assign(this, { size: 300, step: 3, rivers: [], lakes: [], streets: [], put: [], no: [], jobs: [], plants: [], fields: [], paint: [], tree: [], base: '#8f9660', ...o }); reseed(o.seed ?? 5);
     for (const v of this.rivers) v.p = curve(v.p, 6); const n = this.n = Math.round(this.size * 2 / this.step); this.grid = new Float32Array((n + 1) ** 2);
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = i * this.step - this.size, z = j * this.step - this.size; let y = o.h(x, z); for (const v of this.rivers) { const d = lineD(x, z, v.p), t = smooth((d - v.w * .72) / (v.bank ?? v.w * .55)); y = mix(v.y - 3, y, t) } this.grid[j * (n + 1) + i] = y }
   }
@@ -97,7 +99,9 @@ export class City {
     const by = new Map(), mt = new T.Matrix4(), up = new T.Vector3(0, 1, 0), foot = []; for (const h of this.put) { const k = [h.l.k, h.i, h.t, h.q, h.code] + ''; by.has(k) || by.set(k, []); by.get(k).push(h) } for (const l of by.values()) for (const c of model(l[0].l, l[0].i, l[0].t, l[0].q, l[0].code).children) { const e = new T.InstancedMesh(c.geometry, c.material, l.length); l.forEach((h, i) => { const y = corners(h).map(([x, z]) => this.y(x, z)); h.y ??= Math.max(...y) - .25; e.setMatrixAt(i, mt.compose(new T.Vector3(h.x, h.y, h.z), new T.Quaternion().setFromAxisAngle(up, h.ry), new T.Vector3(1, 1, 1).multiplyScalar(this.hs ?? 1))); h.tint ??= .84 + hash(h.x, h.z) * .24; e.setColorAt(i, h.wash ? new T.Color(h.wash) : new T.Color(h.tint, h.tint, h.tint)); h.deep = h.air ? 0 : h.y - Math.min(...y) }); e.castShadow = e.receiveShadow = true; e.computeBoundingSphere(); G.add(e) }
     G.add(build(() => { for (const h of this.put) if (h.deep > .5) on(h.x, h.y - h.deep - .6, h.z, h.ry, () => box(h.w * .94, h.deep + .62, h.d * .94, this.foot)) }));
     { const bushes = this.tree.filter(t => t[4]), grown = this.tree.filter(t => !t[4]); if (grown.length) { const e = new T.InstancedMesh(VT.geo, paint(T, VT), grown.length), white = new T.Color('#fff'); grown.forEach(([x, z, s, c], i) => { const k = s * .32; e.setMatrixAt(i, mt.compose(new T.Vector3(x, this.y(x, z) - .1, z), new T.Quaternion().setFromAxisAngle(up, hash(x, z) * 6.28), new T.Vector3(k, k, k))); e.setColorAt(i, new T.Color(c).multiplyScalar(3.4 * (.88 + hash(z, x) * .25)).lerp(white, .55)) }); e.castShadow = e.receiveShadow = true; e.computeBoundingSphere(); G.add(e) }
-      if (bushes.length) { const a = new T.IcosahedronGeometry(1, 1), b = new T.CylinderGeometry(.12, .2, 1, 5), e = new T.InstancedMesh(a, new T.MeshLambertMaterial({ flatShading: true }), bushes.length * 3), f = new T.InstancedMesh(b, C('#6b523a'), bushes.length); bushes.forEach(([x, z, s, c], i) => { const y = this.y(x, z); f.setMatrixAt(i, mt.compose(new T.Vector3(x, y + s * .4, z), new T.Quaternion(), new T.Vector3(s * .8, s, s * .8))); for (let q = 0; q < 3; q++) { const k = hash(x + q, z) * 6.28, o = q ? .34 : 0; e.setMatrixAt(i * 3 + q, mt.compose(new T.Vector3(x + Math.cos(k) * s * o, y + s * (q ? .85 : 1.12), z + Math.sin(k) * s * o), new T.Quaternion().setFromAxisAngle(up, k), new T.Vector3(s * .5, s * .42, s * .5))); e.setColorAt(i * 3 + q, new T.Color(c).multiplyScalar(.88 + hash(z + q, x) * .25)) } }); for (const q of [e, f]) { q.castShadow = q.receiveShadow = true; q.computeBoundingSphere(); G.add(q) } } }
+      for (const [x, z, s, c] of bushes) this.plants.push(['bush-far', x, this.y(x, z) - .05, z, [s * .36, s * .6, s * .36], hash(x, z) * 6.28, new T.Color(c).multiplyScalar(3.4 * (.88 + hash(z, x) * .25)).lerp(new T.Color('#fff'), .55)]) }
+    // bushes, rushes and burnt trunks: painted models, drawn as copies
+    { const by = new Map(); for (const q of this.plants) { by.has(q[0]) || by.set(q[0], []); by.get(q[0]).push(q) } for (const [name, l] of by) { const p = PLANT[name], e = new T.InstancedMesh(p.geo, paint(T, p), l.length), white = new T.Color('#fff'); l.forEach(([, x, y, z, s, a, c], i) => { e.setMatrixAt(i, mt.compose(new T.Vector3(x, y, z), new T.Quaternion().setFromAxisAngle(up, a), new T.Vector3(...s))); e.setColorAt(i, c ? new T.Color(c) : white) }); e.castShadow = name != 'rush'; e.receiveShadow = true; e.computeBoundingSphere(); G.add(e) } }
     for (const a of this.art ?? []) for (const [geometry, material] of a.parts ?? special(a.name)) { const e = new T.Mesh(geometry, material); e.position.set(a.x, a.y ?? this.y(a.x, a.z), a.z); e.rotation.y = a.ry; e.scale.setScalar(a.s); e.castShadow = e.receiveShadow = true; G.add(e) }
     G.userData.count = this.put.length; return G;
   }

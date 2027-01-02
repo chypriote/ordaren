@@ -1,32 +1,30 @@
-// Trees, rocks, houses, people, steam. All made with code, in metres.
-import*as T from'../lib/three.min.js';import{Bake,V,cyl,ball,poor,house,inn,seed as mseed}from'../lib/shapes.js';import{hash,ss,mix,cl,vn}from'./land.js';import{rng}from'../lib/small.js';import{trees}from'../lib/trees.js';
+// Trees, plants, stones, houses, people, steam. Metres. Trees, plants, stones, the inn, carts and rafts are painted .glb files.
+import*as T from'../lib/three.min.js';import{Bake,V,cyl,ball,seed as mseed}from'../lib/shapes.js';import{hash,ss,mix,cl,vn}from'./land.js';import{rng}from'../lib/small.js';import{trees}from'../lib/trees.js';import{one as join}from'../lib/glb.js';import{wallPaint}from'../lib/wallpaint.js';
 const[OFAR,ODIS,VT,VF,GF,SAC]=await trees(T,'olmari-far','olmari-distant','village-tree','village-tree-far','grispino-far','olmalbi');
+const one=async(path,pick,dz)=>{const p=await join(T,path,pick,dz);p.geo.userData.map=p.map;return p.geo};
+const[BUSH,DEAD,BRED,BORANGE,BBLUE,FERN,LAVA,ROCK,ROCKB,CRYSTAL,REEDS,GRASS,HUT]=await Promise.all(['bush-small','dead-tree','broad-red','broad-orange','broad-blue','metal-fern','rock-lava','rock','rock-brown','crystals','reeds','grass','grove-hut'].map(n=>one('land/painted/'+n)));
+// the outpost: an inn and two houses of the villages of Varagne. The inn is moved so that its middle is at 0
+const[HOME,HOME2]=await Promise.all(['normal-a','two-children-a'].map(n=>one('buildings/picture/far/varagne-villages',p=>p===n)));
+// the houses of the villages of Neresol, and a stilt house of the Mere, whose floor is 12 m above its feet
+const VILLAGE=await Promise.all(['square-a','normal-a','corner-a','took-in-a'].map(n=>one('buildings/picture/far/neresol-villages',p=>p===n)));
+const STILT=await one('buildings/picture/far/tranelle-water',p=>p==='square-a');
+const[INN,RAFT,CART]=await Promise.all([one('buildings/picture/special/inn-varagne-owner-behind',undefined,5.1),one('caravans-picture/glb/raft'),one('caravans-picture/glb/carts-grain',n=>/^grain 1( |$)/.test(n),-3.9)]);
+// small copies of painted Ondavan (walkers.py). They look to +x, as the walkers go
+const BODY=await Promise.all(['man-1','woman-1','man-2','woman-2','old-man','guard'].map(async n=>(await one('land/people/'+n)).rotateY(Math.PI/2)));
 const painted=(t,k)=>{const g=t.geo.clone().scale(k,k,k);g.userData.map=t.map;return g};
 const Q=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z)),Y=V(0,1,0);let R=rng('t');const r=(a=1,b=0)=>b+(a-b)*R();
 const limb=(b,c,A,B,ra,rb,k=6)=>{const d=B.clone().sub(A),l=d.length();b.add(cyl(rb,ra,l,k,true),c,(A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2,new T.Quaternion().setFromUnitVectors(Y,d.normalize()))};
-const LF=[0,1].map(d=>[0,1,2,3].map(i=>{const g=ball(1,d),p=g.attributes.position;for(let k=0;k<p.count;k++){const f=.78+.44*hash(Math.round(p.getX(k)*50),Math.round(p.getY(k)*50)+Math.round(p.getZ(k)*50)*97,i);p.setXYZ(k,p.getX(k)*f,p.getY(k)*f,p.getZ(k)*f)}g.computeVertexNormals();return g}));let lk=0;
-const leaf=(b,c,x,y,z,a,sy=.7,d=1)=>b.add(LF[d][lk++&3].clone().scale(a,a,a),c,x,y,z,Q(r(3),r(3),r(3)),1,sy,1,.05);
 const mk=f=>{R=rng(''+f);mseed(''+f);const b=new Bake;f(b);return b.geo()};
-const far=(c,h,w)=>mk(b=>{limb(b,'#5d4a38',V(0,-.4,0),V(0,h*.7,0),.3,.15,3);leaf(b,c,0,h*.68,0,w,.8,0);leaf(b,c,w*.45,h*.6,w*.3,w*.8,.7,0)});
-const shrub=(i,cs)=>mk(b=>{for(let k=0;k<i*7;k++)R();for(let k=0;k<4;k++){const a=k*1.7+r(1),l=r(2.6,.4);leaf(b,cs[k%cs.length],Math.cos(a)*l,2+r(2.4),Math.sin(a)*l,2.2+r(1.2),.8,k?0:1)}});
-const broad=(i,cs)=>mk(b=>{for(let k=0;k<i*5;k++)R();for(let k=0;k<9;k++){const a=k*.7+r(.3),l=2.2+r(1.6);b.add(new T.ConeGeometry(.55,l,4),cs[k%cs.length],Math.cos(a)*l*.42,.9+r(.7),Math.sin(a)*l*.42,new T.Quaternion().setFromUnitVectors(Y,V(Math.cos(a),.65,Math.sin(a)).normalize()),1,1,.3)}});
-const dead=()=>mk(b=>{const t='#6a645b';limb(b,t,V(0,-.4,0),V(.2,3.4,0),.24,.1,5);for(let k=0;k<5;k++){const a=k*1.4;limb(b,t,V(.1,1.5+k*.35,0),V(Math.cos(a)*1.4,2.8+k*.4,Math.sin(a)*1.4),.09,.02,3)}});
-const rock=(c,i)=>mk(b=>{for(let k=0;k<i*3;k++)R();const g=ball(1,1),p=g.attributes.position;for(let k=0;k<p.count;k++){const n=1+.35*vn(p.getX(k)*1.3+i*7,p.getY(k)*1.3+p.getZ(k),4);p.setXYZ(k,p.getX(k)*n,p.getY(k)*n*.7,p.getZ(k)*n)}const q=g.toNonIndexed();q.computeVertexNormals();b.add(q,c)});
-const fern=()=>mk(b=>{for(let k=0;k<13;k++){const a=k*.483*2.6,up=.35+(k%3)*.35,l=1.5+r(.5),A=V(0,.1,0),d=V(Math.cos(a),up,Math.sin(a)).normalize(),M=A.clone().addScaledVector(d,l*.6),e=M.clone().add(V(Math.cos(a)*l*.5,-.05,Math.sin(a)*l*.5));for(const[P,O,w]of[[A,M,.16],[M,e,.13]]){const D=O.clone().sub(P),L=D.length();b.add(new T.ConeGeometry(w,L*1.15,4),k%2?'#c9d6da':'#9fb3ba',(P.x+O.x)/2,(P.y+O.y)/2,(P.z+O.z)/2,new T.Quaternion().setFromUnitVectors(Y,D.normalize()),1.6,1,.35)}}});
-const reeds=()=>mk(b=>{for(let k=0;k<12;k++){const a=r(6.28),l=r(1.1),h=1+r(.9);b.add(new T.ConeGeometry(.06,h,3),k%4?'#7f8a48':'#cfc39a',Math.cos(a)*l,h/2-.1,Math.sin(a)*l,Q(r(.3,-.3),0,r(.3,-.3)))}});
-const tuft=()=>mk(b=>{for(let k=0;k<7;k++){const a=r(6.28),l=r(.35),h=.35+r(.4);b.add(new T.ConeGeometry(.05,h,3),k%3?'#9aa052':'#c4b26c',Math.cos(a)*l,h/2-.04,Math.sin(a)*l,Q(r(.5,-.5),0,r(.5,-.5)))}});
-const crystal=()=>mk(b=>{for(let k=0;k<7;k++){const a=k*.9+r(.4),h=2+r(3.4)*(k?1:1.6),d=V(Math.cos(a)*.7*(k?1:.1),1,Math.sin(a)*.7*(k?1:.1)).normalize(),q=new T.Quaternion().setFromUnitVectors(Y,d);b.add(cyl(.34,.42,h,6),k%2?'#6fe0dc':'#3fb9c4',d.x*h/2,d.y*h/2,d.z*h/2,q);b.add(new T.ConeGeometry(.34,.7,6),'#c8fbf5',d.x*(h+.35),d.y*(h+.35),d.z*(h+.35),q)}});
 // the sacred tree, 135 m, with the platforms of a grove. Each platform hangs on struts to the trunk
 const sacred=()=>{const b=new Bake;R=rng('sacred');
   const tree=painted(SAC,.9),probe=new T.Mesh(tree,new T.MeshBasicMaterial({side:T.DoubleSide})),ray=new T.Raycaster();
   // a platform stands against the bark of the tree
   const reach=(a,y)=>{ray.set(V(Math.cos(a)*90,y,Math.sin(a)*90),V(-Math.cos(a),0,-Math.sin(a)));const h=ray.intersectObject(probe)[0];return h?Math.min(30,90-h.distance):9};
-  const hut=(x,y,z)=>{b.add(cyl(5.2,5,.5,12),'#7a5a3b',x,y,z);b.add(cyl(3.1,3.1,3,10),'#8d6a45',x,y+1.7,z);b.add(new T.ConeGeometry(4.7,3.2,12),'#a98d5c',x,y+4.7,z);for(let k=0;k<5;k++)limb(b,'#6a4e35',V(x+Math.cos(k*1.26)*4.4,y,z+Math.sin(k*1.26)*4.4),V(x*.6,y-9,z*.6),.25,.25,4)};for(let k=0;k<9;k++){const a=k*1.35,l=11.5-(k*.4);const y=17+k*4.4,d=Math.max(l,reach(a,y)+4);hut(Math.cos(a)*d,y,Math.sin(a)*d)}return[b.geo(),tree]};
-const stilt=()=>mk(b=>{b.box('#6d563f',0,6,0,13,.4,11);for(const x of[-5.8,0,5.8])for(const z of[-4.8,0,4.8])b.add(cyl(.22,.28,22,5),'#4d3d2f',x,-4.5,z);b.box('#75604a',0,8,0,8.6,3.8,6.4);b.box('#e8b765',4.33,8.3,1.4,.06,1,.9);b.box('#e8b765',1.6,8.3,3.23,.9,1,.06);const s=new T.CylinderGeometry(.01,5.2,4.2,4,1);s.rotateY(Math.PI/4);b.add(s,'#7e6c4d',0,12,0,Q(0,0,0),1.35,1,1.05);for(const z of[-.8,.8])b.add(cyl(.08,.08,16,4),'#5b4836',7,-2,z);for(let k=-10;k<6;k++)b.box('#5b4836',7,k,0,.12,.12,1.7)});
-const raft=()=>mk(b=>{for(let k=0;k<7;k++)b.add(cyl(.3,.3,9,6),k%2?'#7a5f42':'#69513a',0,.1,-1.8+k*.6,Q(0,0,1.5708));b.box('#a98f66',-1,1,0,3,1.4,2.2);b.box('#8a6f4c',1.8,.8,.3,1.5,1,1.6)});
-const cart=()=>mk(b=>{b.box('#7b5e3e',0,1,0,3,.7,1.6);b.add(cyl(.95,.95,2.7,9),'#d9cca9',0,1.6,0,Q(0,0,1.5708),1,1,1.0);for(const x of[-.95,.95])for(const z of[-.92,.92])b.add(cyl(.55,.55,.14,10),'#4d3a28',x,.55,z,Q(1.5708,0,0));b.box('#6a5036',2.4,.9,.45,2,.09,.09);b.box('#6a5036',2.4,.9,-.45,2,.09,.09)});
-const body=(c,hat)=>mk(b=>{b.add(new T.ConeGeometry(.36,1.3,8),c,0,.72,0);b.add(ball(.21,1),c,0,1.22,0,Q(0,0,0),1,.8,1.15);b.add(ball(.16,1),'#6d4a30',-.02,1.5,0);b.add(ball(.115,1),'#d8ab84',.06,1.52,0);if(hat)b.add(new T.ConeGeometry(.42,.2,12),'#d0b06c',0,1.69,0);for(const z of[-.1,.1])b.add(ball(.09,0),'#8a6245',.08,.06,z,Q(0,0,0),1.6,.6,.9)});
-const wall=()=>mk(b=>{for(let k=0;k<26;k++){const a=k*.2417;if(k==0||k==13)continue;b.box(k%2?'#8a8172':'#7c7365',Math.cos(a)*34,1.4,Math.sin(a)*34,8.6,5.2,1.6,Q(0,-a+1.5708,0));}for(const s of[-1,1])for(const e of[-1,1])b.box('#8f8677',s*34,3,e*5.4,4,9.5,4)});
+  const huts=[],hut=(x,y,z,a)=>{huts.push(HUT.clone().rotateY(-a+Math.PI/2).translate(x,y,z));for(let k=0;k<5;k++)limb(b,'#6a4e35',V(x+Math.cos(k*1.26)*4.4,y,z+Math.sin(k*1.26)*4.4),V(x*.6,y-9,z*.6),.25,.25,4)};for(let k=0;k<9;k++){const a=k*1.35,l=11.5-(k*.4);const y=17+k*4.4,d=Math.max(l,reach(a,y)+4);hut(Math.cos(a)*d,y,Math.sin(a)*d,a)}return[b.geo(),tree,merge(huts)]};
+const merge=gs=>{const out=new T.BufferGeometry;gs=gs.map(g=>g.index?g.toNonIndexed():g);for(const k of['position','normal','uv','color']){const a=new Float32Array(gs.reduce((n,g)=>n+g.attributes[k].array.length,0));let o=0;for(const g of gs){a.set(g.attributes[k].array,o);o+=g.attributes[k].array.length}out.setAttribute(k,new T.BufferAttribute(a,gs[0].attributes[k].itemSize))}out.userData.map=gs[0].userData.map||HUT.userData.map;return out};
+// the wall and towers of the outpost, with the soft paint of walls that code draws. One image covers 3 m
+const wall=()=>{R=rng('wall');const list=[];const block=(x,y,z,w,h,d,a=0)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed(),uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));uv.setXY(i,uv.getX(i)*(nx>.5?d:w)/3,uv.getY(i)*(ny>.5?d:h)/3)}const v=r(1.06,.94);g.setAttribute('color',new T.BufferAttribute(new Float32Array(uv.count*3).fill(v),3));g.userData.map=wallPaint(T,'#8a8172');list.push(g.rotateY(a).translate(x,y,z))};
+for(let k=0;k<26;k++){const a=k*.2417;if(k==0||k==13)continue;block(Math.cos(a)*30,1.4,Math.sin(a)*30,7.6,5.2,1.6,-a+1.5708)}for(const s of[-1,1])for(const e of[-1,1]){block(s*30,3,e*5.4,4,9.5,4);block(s*30,8,e*5.4,4.6,.7,4.6)}return merge(list)};
 
 export function makeThings(scene,sun){
   const G={},g=(n,f)=>G[n]||(G[n]=f());const uni={focus:{value:new T.Vector2},eye:{value:new T.Vector3},bend:{value:1},glow:{value:0},grain:{value:null}};
@@ -47,14 +45,14 @@ wq=modelMatrix*wq;float dq=max(0.,distance(wq.xz,uF)-6000.);mvPosition.xyz-=(vie
   const LAY=[
     {g:46,R:4600,near:800,m:()=>[0,1,2].map(i=>g('olf'+i,()=>painted(ODIS,[.86,.92,1][i]))),pick:pOl},
     {g:46,R:800,near:-1,m:()=>[0,1,2].map(i=>g('ol'+i,()=>painted(OFAR,[.86,.92,1][i]))),pick:pOl},
-    {g:17,R:700,m:()=>[0,1].map(i=>g('sh'+i,()=>shrub(i,['#364b33','#435a3a','#2d4030']))).concat([g('b0',()=>broad(0,['#8e2f34','#a4433a','#6b2730'])),g('b1',()=>broad(1,['#b0713a','#8d5530','#c48a4a'])),g('b2',()=>broad(2,['#33548c','#2c466f','#54709c']))]),pick:(o,h,e,q,p)=>o.big&&o.fo>.3&&e<.6&&o.wat<-3&&o.road<-3&&(p<.8?[q*1.99|0,1+q*1.6]:[2+(q*2.99|0),.9+q])},
-    {g:24,R:4000,near:520,m:()=>[0,1].map(i=>g('rof'+i,()=>painted(VF,1.55+i*.12))).concat([g('smf',()=>painted(GF,1.15)),g('smf1',()=>painted(GF,1.05)),g('def',()=>far('#6a645b',4,.3))]),pick:pTr},
-    {g:24,R:520,near:-1,m:()=>[0,1].map(i=>g('ro'+i,()=>painted(VT,1.65+i*.15))).concat([g('sm',()=>painted(GF,1)),g('sm1',()=>painted(GF,1.2)),g('de',dead)]),pick:pTr},
-    {g:7,R:600,m:()=>[g('fe',fern),g('rl',()=>rock('#332d2a',1))],pick:(o,h,e,q,p,E,N)=>o.lava>.4&&o.glow<.02&&o.road<-3&&(p<.30*ss(0,.4,vn(E/130,N/130,5)+.1)?[0,.8+q*.8]:p>.9&&[1,.6+q*1.8])},
-    {g:14,R:900,m:()=>[g('r0',()=>rock('#6d6457',2)),g('r1',()=>rock('#554c44',3))],pick:(o,h,e,q,p)=>o.lava<.3&&!o.mud&&o.pool<-2&&o.wat<-1&&o.road<-3&&!o.fld&&(o.sd<0||o.lake<0)&&p<.02+.16*o.rift*ss(.1,.4,e)+.22*(o.dep>900)+.12*ss(.3,.5,e)&&[o.rift>.4?1:0,.4+q*q*2.8]},
-    {g:42,R:4200,m:()=>[g('cr',crystal)],glow:'(.25+uG*1.2)',pick:(o,h,e,q,p)=>o.dep>60&&e>.42&&o.pool<-5&&p<.16&&[0,1.4+q*4,1]},
-    {g:4,R:300,m:()=>[g('re',reeds)],pick:(o,h,e,q,p,E,N)=>o.lake==0&&o.sd>-90&&o.sd<70&&o.road<-2&&p<ss(-.1,.5,vn(E/40,N/40,8))&&[0,.7+q*.6]},
-    {g:3.4,R:190,m:()=>[g('tu',tuft)],pick:(o,h,e,q,p,E,N)=>!o.big&&e<.4&&o.lava<.15&&!o.mud&&o.dep<20&&o.wat<0&&o.road<-.4&&!o.fld&&(o.sd<0||o.lake<0)&&p<.25+.5*vn(E/18,N/18,8)&&[0,.6+q*.9]}];
+    {g:17,R:700,m:()=>[BUSH,g('sh1',()=>painted({geo:BUSH,map:BUSH.userData.map},1.25)),BRED,BORANGE,BBLUE],pick:(o,h,e,q,p)=>o.big&&o.fo>.3&&e<.6&&o.wat<-3&&o.road<-3&&(p<.8?[q*1.99|0,1+q*1.6]:[2+(q*2.99|0),.9+q])},
+    {g:24,R:4000,near:520,m:()=>[0,1].map(i=>g('rof'+i,()=>painted(VF,1.55+i*.12))).concat([g('smf',()=>painted(GF,1.15)),g('smf1',()=>painted(GF,1.05)),g('def',()=>painted({geo:DEAD,map:DEAD.userData.map},.7))]),pick:pTr},
+    {g:24,R:520,near:-1,m:()=>[0,1].map(i=>g('ro'+i,()=>painted(VT,1.65+i*.15))).concat([g('sm',()=>painted(GF,1)),g('sm1',()=>painted(GF,1.2)),DEAD]),pick:pTr},
+    {g:7,R:600,m:()=>[FERN,LAVA],pick:(o,h,e,q,p,E,N)=>o.lava>.4&&o.glow<.02&&o.road<-3&&(p<.30*ss(0,.4,vn(E/130,N/130,5)+.1)?[0,.8+q*.8]:p>.9&&[1,.6+q*1.8])},
+    {g:14,R:900,m:()=>[ROCK,ROCKB],pick:(o,h,e,q,p)=>o.lava<.3&&!o.mud&&o.pool<-2&&o.wat<-1&&o.road<-3&&!o.fld&&(o.sd<0||o.lake<0)&&p<.02+.16*o.rift*ss(.1,.4,e)+.22*(o.dep>900)+.12*ss(.3,.5,e)&&[o.rift>.4?1:0,.4+q*q*2.8]},
+    {g:42,R:4200,m:()=>[CRYSTAL],glow:'(.25+uG*1.2)',pick:(o,h,e,q,p)=>o.dep>60&&e>.42&&o.pool<-5&&p<.16&&[0,1.4+q*4,1]},
+    {g:4,R:300,m:()=>[REEDS],pick:(o,h,e,q,p,E,N)=>o.lake==0&&o.sd>-90&&o.sd<70&&o.road<-2&&p<ss(-.1,.5,vn(E/40,N/40,8))&&[0,.7+q*.6]},
+    {g:3.4,R:190,m:()=>[GRASS],pick:(o,h,e,q,p,E,N)=>!o.big&&e<.4&&o.lava<.15&&!o.mud&&o.dep<20&&o.wat<0&&o.road<-.4&&!o.fld&&(o.sd<0||o.lake<0)&&p<.25+.5*vn(E/18,N/18,8)&&[0,.6+q*.9]}];
   const tiles=new Map,grp=new T.Group;scene.add(grp);const M4=new T.Matrix4,qq=new T.Quaternion,eu=new T.Euler,U=V(0,1,0);
   const CC=new T.Color,build=(L,l,i,j,z,rel,sz)=>{const j0=j;const S=l.g*z*32,E0=i*S,N0=j*S,lists=l.m().map(()=>[]),cell=Math.min(12,l.g*.6);for(let b=0;b<32;b++)for(let a=0;a<32;a++){const q=hash(i*32+a,j*32+b,41),p=hash(i*32+a,j*32+b,42),E=E0+(a+hash(i*32+a,j*32+b,43))*l.g*z,N=N0+(b+hash(i*32+a,j*32+b,44))*l.g*z,h=L.at(E,N,cell),o=L.o;o.big=L.big;const keep=[o.wat,o.road];const save={...o},d=Math.max(2,l.g*.25),e0=L.at(E+d,N,cell)-h,e1=L.at(E,N+d,cell)-h,e=1-1/Math.sqrt(1+(e0*e0+e1*e1)/d/d),t=l.pick(save,h,e*1.6,q,p,E,N);if(!t)continue;if(L.clear&&L.clear(E,N,l.g))continue;lists[t[0]].push([E,h*rel,N,t[1]*sz,hash(a,b+i,45)*6.283,t[2]?[-e0/d,-e1/d]:null])}
     const out=[];l.m().forEach((geo,k)=>{const A=lists[k];if(!A.length)return;const m=new T.InstancedMesh(geo,mat(l.R*z,l.glow,(l.near||0)*z,geo.userData.map),A.length);m.castShadow=l.g>8&&!(l.near>0&&l.g<30)&&l.g!=17;m.receiveShadow=true;A.forEach(([E,y,N,s,t,n],x)=>{if(n){qq.setFromUnitVectors(U,V(n[0]*1.1,.35,-n[1]*1.1).normalize())}else qq.setFromEuler(eu.set(0,t,0));M4.compose(V(E-E0,y-.15*s,-(N-N0)),qq,V(s,s*(.88+.24*((t*7)%1)),s));m.setMatrixAt(x,M4);const j=hash(x,i*7+j0,k)-.5,u=hash(x,i*5+j0,k+9)-.5;m.setColorAt(x,CC.setRGB(1+j*.42+u*.2,1+j*.38,1+j*.4-u*.16))});m.position.set(E0,0,-N0);m.computeBoundingSphere();grp.add(m);out.push(m)});return out};
@@ -69,7 +67,7 @@ wq=modelMatrix*wq;float dq=max(0.,distance(wq.xz,uF)-6000.);mvPosition.xyz-=(vie
   const place=(geo,list,glow='')=>{if(!list.length)return;const m=new T.InstancedMesh(geo,mat(0,glow,0,geo.userData.map),list.length);const[x0,,z0]=list[0];list.forEach(([x,y,z,a=0,s=1],i)=>{M4.compose(V(x-x0,y,z-z0),Q(0,a,0),V(s,s,s));m.setMatrixAt(i,M4)});m.position.set(x0,0,z0);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);fix.push(m);return m};
   return{uni,patch,clear,plumes,steamMat,place,
     reset(){clear();plumes([]);fix.forEach(m=>{scene.remove(m);m.dispose()});fix=[];walk=[]},
-    G:{sacred:()=>g('sac',sacred),stilt:()=>g('st',stilt),raft:()=>g('rf',raft),cart:()=>g('ct',cart),wall:()=>g('wl',wall),poor:i=>g('po'+i,()=>poor(i).geo),house:i=>g('ho'+i,()=>house(i).geo),inn:()=>g('in',()=>inn().geo),body:i=>g('bo'+i,()=>body(['#a9573c','#4f7390','#8a8048','#7d5a78','#b8904d','#566b4a'][i%6],i%3!=1))},
+    G:{sacred:()=>g('sac',sacred),stilt:()=>STILT,raft:()=>RAFT,cart:()=>CART,wall:()=>g('wl',wall),village:i=>VILLAGE[i],inn:()=>INN,home:i=>[HOME,HOME2][i],body:i=>BODY[i%6]},
     walkers:w=>{walk=w},
     step(L,dt,t,rel){steamMat.uniforms.t.value=t;steamMat.uniforms.k.value=rel;for(const w of walk)w(dt,t)},
     // makes the tiles of plants that are close enough. big: larger and fewer, for the miniature
