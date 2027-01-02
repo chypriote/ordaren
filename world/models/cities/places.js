@@ -13,7 +13,7 @@ import * as G2 from './groves.js';
 import { solvano, vauquet, campouvre } from './varagne.js';
 import { cityModel } from '../buildings/painted.js';
 import { City, U, clamp, smooth, mix, noise, r, curve, oval, inside, lineD, banner } from './engine.js';
-import { stall } from './market.js';
+import { scatter } from './market.js';
 const I = Math.PI, stone = M('stone', '#8d8a80'), cutS = M('block', '#a39b88'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), cols = ['#7d5a4a', '#5a6a58', '#8a6a3a', '#58606c', '#6d5a3c'];
 export const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
 export const folk = (n, w, d) => { for (let i = 0; i < n; i++) person(r(w, -w), r(d, -d), cols[i % 5]) };
@@ -33,7 +33,7 @@ function foscar() {
   c.set('castle-of-foscar', -44, 0, 0, .62, 58, 40); c.no.push({ x: 10, z: 5, w: 30, d: 26, ry: 0 });
   // two halls opposite each other, and the divided one
   c.set('hall-of-belisond', -3, -20, 0, .68, 13, 22); c.set('hall-of-luctarond', -4, 32, I, .68, 13, 22); c.set('hall-divided-in-two', 38, 22, I + P, .68, 22, 13);
-  c.jobs.push(() => { const y = c.y(12, 6); on(12, y + .1, 6, 0, () => { [[-7, -7, 0], [0, -8, 0], [8, -7, 0], [-6, 8, I], [2, 9, I], [9, 8, I], [12, 1, -P]].forEach(([x, z, a], i) => stall(x, z, a)); folk(26, 11, 9); B.well(0, 0); B.cart(5, 2, .7) }) });
+  c.jobs.push(() => { const y = c.y(12, 6); on(12, y + .1, 6, 0, () => { scatter(c, 12, 6, 0, 7, 11, 9, { keep: [[0, 0, 3.5], [5, 2, 2]] }); folk(10, 6, 5); B.well(0, 0); B.cart(5, 2, .7) }) });
   c.jobs.push(() => on(0, 0, by, 0, () => { on(-100, 4.4, 0, 0, () => { B.cart(6, .8, P); person(2, -1, cols[0]); person(-5, 1, cols[1]) }) }));
   c.set('bridge-with-a-toll-house', -99, by, I, .5, 0, 0, 2.1); // its toll house stands on the west end
   c.set('school-tranelle', 60, 36, -.2, .68, 21, 21); // the school
@@ -65,7 +65,7 @@ function girest() {
   // the stair to the crater and its channel
   const s0 = [11, -108], dir = [K[0].x - s0[0], K[0].z - s0[1]], L = Math.hypot(...dir), top = L - 20; dir[0] /= L; dir[1] /= L; c.jobs.push(() => { const ry = Math.atan2(-dir[0], -dir[1]), n = 74, w = C('#7fc0cc'); let y = 0; for (let k = 0; k < n; k++) { const t = k / n * top, x = s0[0] + dir[0] * t, z = s0[1] + dir[1] * t; y = Math.max(y, c.y(x, z), c.y(x + dir[0] * top / n, z + dir[1] * top / n) - .3); on(x, y, z, ry, () => { box(3.6, 3.4, top / n + .1, cutS, -.6, -2.9); box(2.6, 3.5, top / n + .1, lava, 2.6, -2.9); box(1.3, 3.56, top / n + .12, w, 2.6, -2.9); if (k % 6 == 0) person(-.4, 0, cols[k % 5], .5) }) } }); c.no.push({ x: s0[0] + dir[0] * L / 2, z: s0[1] + dir[1] * L / 2, w: 12, d: L, ry: Math.atan2(-dir[0], -dir[1]) });
   c.at(12, -100, 0, () => { ring(0, 5.4, cutS, .5); cyl(5.4, 5.6, 2, cutS, 0, -1.6); cyl(4.6, 4.6, .12, C('#4f8792'), 0, .5, 0, 24) }, 12, 12); c.no.push({ x: 4, z: -14, w: 26, d: 22, ry: 0 });
-  c.jobs.push(() => on(4, c.y(4, -14) + .1, -14, 0, () => { [[-9, -7, 0], [9, -7, 0], [-9, 8, I], [8, 8, I]].forEach(([x, z, a], i) => stall(x, z, a)); folk(24, 11, 8); B.well(0, 1) }));
+  c.jobs.push(() => on(4, c.y(4, -14) + .1, -14, 0, () => { scatter(c, 4, -14, 0, 4, 11, 9, { keep: [[0, 1, 3]] }); folk(12, 6, 5); B.well(0, 1) }));
   // the council on the slope
   c.set('council-on-a-slope', 62, -96, I, .82, 26, 27);
   c.set('school-neresol', -66, -30, .2, .6, 21, 21);

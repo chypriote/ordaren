@@ -12,7 +12,7 @@ const I = Math.PI, { lava, tile, plaster, glow } = H, cutS = M('block', '#a39b88
 export const ner = { base: '#8f9a4c', soil: '#a68f6b', roadC: '#b99e74', foot: lava, cut: '#54463a', waterC: '#4e8f9c', opaque: 1 }, grainN = ['#d8b13f', '#cfa63a', '#e0bd55', '#5d8c3a', '#6b9440', '#8aa04a', '#4f7d35'], wallN = { h: 6, m: lava, gateRoof: tile };
 const bridge = (x0, x1, n, W, top, y0, m = lava) => { const d = arcD(x0, x1, top, y0), p = Array.from({ length: n + 1 }, (_, i) => mix(x0 + 4, x1 - 4, i / n)); span(p, W, d, 2.2, 0, 1.3, m, -6); strip(x0 - 2, x1 + 2, -W / 2, W / 2, d, slab, .1, 3); for (const s of [-1, 1]) parapet(x0, x1, s * (W / 2 - .25), d, 1, .5, m); return d };
 // the evening market: stalls with lamps
-const evening = (c, x, z, ry = 0, n = 10, w = 13, d = 9, k = 0) => { c.block(x, z, w * 2 + 5, d * 2 + 4, ry); const own = c.no.at(-1); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => { scatter(c, x, z, ry, n, w, d, { own, lamps: true }); folk(n, w * .5, d * .5); B.well(0, 0) })) };
+const evening = (c, x, z, ry = 0, n = 10, w = 13, d = 9, k = 0) => { c.block(x, z, w * 2 + 5, d * 2 + 4, ry); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => { scatter(c, x, z, ry, n, w, d, { lamps: true }); folk(n, w * .5, d * .5); B.well(0, 0) })) };
 const tombs = (c, x, z, ry, n = 7) => c.at(x, z, ry, () => { box(n * 7 + 2, .3, 15, M('earth', '#8d8a5a'), 0, -.2); for (let k = 0; k < n; k++) cityModel('tomb', -n * 3.5 + 3.5 + k * 7, 0, k % 2 ? 3 : -2.4, 0, [1, .8 + rnd() * .35, 1]) }, n * 7 + 2, 16, .8);
 const bakery = (c, x, z) => c.jobs.push(() => smoke(x, c.y(x, z) + 11, z, 5, .9));
 const banked = (c, x, z, ry = 0, w = 16, d = 9, s = .8) => c.at(x, z, ry, () => cityModel('tall-house-neresol', 0, 0, 0, 0, [w / 16, 1, d / 9]), w, d, s);

@@ -6,7 +6,7 @@ import * as H from '../buildings/houses.js';
 import * as W from '../buildings/west.js';
 import { cityModel } from '../buildings/painted.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
-import { stall } from './market.js';
+import { stall, scatter } from './market.js';
 import { across, plankBridge, wallEnd } from './common.js';
 const I = Math.PI, earth = H.earth, straw = H.straw, wall = W.kWall, cutS = W.kCut, roof = W.kRoof, statue = W.kStatue, dark = C('#2b221b'), plank = M('plank', '#8b7350'), beam = C('#5b4630'), sack = M('plaster', '#c9b48a'), stone = M('stone', '#938d80'), cols = ['#7d5a4a', '#5f7f45', '#8a6a3a', '#58606c', '#9b4e2c'], cloths = ['#c2873a', '#8f3a4a', '#6d7f56', '#58708a', '#b58d6a'];
 const head = (a, d, x = 0, z = 0) => [x + Math.sin(a * I / 180) * d, z - Math.cos(a * I / 180) * d];
@@ -20,7 +20,6 @@ const kingsHall = (w, d, h, bare) => bare ? cityModel('kings-hall-without-roof',
 const family = (w = 13, d = 9) => cityModel('family-house', 0, 0, 0, 0, [w / 13, 1, d / 9]);
 const granary = n => { for (let i = 0; i < n; i++) cityModel('granary', i * 9 - (n - 1) * 4.5, 0, 0) };
 const scaleHouse = () => { cityModel('scale-house'); person(1.6, 2.4, cols[1]); person(-1.4, -2, cols[0]) };
-const market = (n, w, d, k = 0) => { for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; stall(-w + (i >> 1) * (2 * w / Math.max(1, (n >> 1) - 1)) + s, s * d + r(1, -1), s > 0 ? I : 0) } folk(n * 3, w, d - 2) };
 const span = (x0, x1, w, y0, top) => { const d = W.arcD(x0, x1, top, y0); W.span(Array.from({ length: 4 }, (_, i) => mix(x0 + 3, x1 - 3, i / 3)), w, d, 1.8, 0, 1.2, stone, -4); W.strip(x0 - 2, x1 + 2, -w / 2, w / 2, d, W.kPave, .1, 2); for (const s of [-1, 1]) W.parapet(x0, x1, s * (w / 2 - .25), d, .9, .45, stone) };
 const grain = ['#cdb257', '#c2a64c', '#b99c4a', '#a8a552', '#8f9e4c', '#b08f58', '#d6bf6c'];
 
@@ -46,7 +45,7 @@ export function solvano() {
   c.at(-6, -16 + 4, -P, () => kingsHall(20, 34, 17), 26, 17, .72); c.no.push({ x: -34, z: 14, w: 26, d: 26, ry: 0 });
   c.at(2, 34, I + P, () => kingsHall(15, 34, 13), 27, 14, .7); c.at(-56, -98, -.3, () => kingsHall(16, 36, 13, 1), 15, 28, .7); c.at(6, -84, P, () => kingsHall(14, 30, 12), 24, 13, .7); c.at(-58, 128, P, () => kingsHall(15, 32, 12, 1), 25, 13, .7);
   c.at(-62, -8, .3, scaleHouse, 12, 10, .9); c.at(-64, 47, -P, () => granary(4), 14, 36, .8); c.set('school-varagne', 48, -84, P, .72, 20, 20);
-  c.jobs.push(() => on(-34, c.y(-34, 14) + .1, 14, 0, () => { market(8, 9, 8); B.well(3, 1); king(-9, 0, -P, 7, 2); king(9, -1, P, 7, 4); B.cart(1, -4, P) })); for (const [x, z, a, p] of [[-24, -84, P, 3], [-36, -84, -P, 2], [-34, 74, P, 4], [-18, 86, -P, 1]]) c.at(x, z, a, () => king(0, 0, 0, 7, p), 4, 4);
+  c.jobs.push(() => on(-34, c.y(-34, 14) + .1, 14, 0, () => { scatter(c, -34, 14, 0, 8, 9, 8, { keep: [[3, 1, 2], [-9, 0, 2.5], [9, -1, 2.5], [1, -4, 2]] }); folk(8, 5, 4); B.well(3, 1); king(-9, 0, -P, 7, 2); king(9, -1, P, 7, 4); B.cart(1, -4, P) })); for (const [x, z, a, p] of [[-24, -84, P, 3], [-36, -84, -P, 2], [-34, 74, P, 4], [-18, 86, -P, 1]]) c.at(x, z, a, () => king(0, 0, 0, 7, p), 4, 4);
   c.at(26, -190 + 6, -.4, () => family(), 14, 10, .8); c.wall(A, { ...wallOf, open: (x, z) => land(x, z) < 10 || z > 0 && x < -70 && z < 80 || z > 150 });
   // the city goes down to the stream. The stream closes this side, so the old south wall is gone, and its stone foot is in the houses
   wallEnd(c, [90.4, 151], [93, 172], { m: wallOf.m, foot: wallOf.foot, cap: wallOf.cap, h: wallOf.h });
@@ -76,7 +75,7 @@ export function vauquet() {
   R([[px, -34], [34, -30], [52, -40], [70, -34], [84, -38]], 3.6, i); R([[px, 36], [32, 42], [48, 34], [70, 40]], 3.6, i); R([[px, 68], [36, 72], [54, 64], [76, 74]], 3.6, i); R([[px, 98], [38, 102], [56, 94], [76, 100]], 3.6, i); R([[52, -40], [46, -18], [54, 4], [46, 34], [52, 64], [44, 82], [54, 112]], 3.8, i); R([[74, -34], [72, -14], [78, 0]], 3.4, i);
   c.at(px, pz, 0, () => W.palaceYards(1), 80, 54, .58, -.5); const row = [[-34, 2], [-10, 4], [18, 1], [26 + 28, 3], [80, 2]]; row.forEach(([z, p], k) => { for (const s of [-1, 1]) if (k != 2 || s > 0) c.at(px + s * 6.6, z + (s > 0 ? 3 : 0), -s * P, () => king(0, 0, 0, 6.4, [p, (p + 1) % 4 + 1][s > 0 ? 1 : 0]), 4, 4) });
   // the old market at the well, older than the palace
-  c.no.push({ x: -22, z: 8, w: 20, d: 17, ry: .2 }); c.jobs.push(() => on(-22, c.y(-22, 8) + .1, 8, .2, () => { market(6, 7, 6, 2); B.well(0, 0) })); c.at(px + 14, 84, -P, scaleHouse, 10, 11, .8); c.at(0, 97, -.1, () => granary(3), 24, 12, .75); c.set('school-varagne', 66, 16, -.3, .66, 18, 18); c.at(px + 13, 118, -P, () => family(), 9, 13, .75);
+  c.no.push({ x: -22, z: 8, w: 20, d: 17, ry: .2 }); c.jobs.push(() => on(-22, c.y(-22, 8) + .1, 8, .2, () => { scatter(c, -22, 8, .2, 6, 7, 6); folk(6, 4, 3); B.well(0, 0) })); c.at(px + 14, 84, -P, scaleHouse, 10, 11, .8); c.at(0, 97, -.1, () => granary(3), 24, 12, .75); c.set('school-varagne', 66, 16, -.3, .66, 18, 18); c.at(px + 13, 118, -P, () => family(), 9, 13, .75);
   c.wall(A, wallOf);
   plankBridge(c, RV, Wq(66, 10)[0], 10, 19, 3.6, 5.4); for (const z of [-150, 146]) c.jobs.push(() => { const q = RV.reduce((a, b) => Math.abs(a[1] - z) < Math.abs(b[1] - z) ? a : b); on(q[0], 1, z, 0, () => { box(15, .5, 3.4, plank, 0, 3.6); for (const x of [-4, 4]) for (const s of [-1, 1]) rod([x, -2, s * 1.4], [x, 4.8, s * 1.4], .22, beam) }) });
   c.houses('vcity', 136, { gap: .3, share: [9, 7, 2, 0, 1] }); c.houses('vcity', 136 - c.put.length, { gap: .2, share: [4, 1, 0, 0, 0] }); across(c, 'vcity', 42, [Wq(76, -74), Wq(76, -30), Wq(77, 10), Wq(76, 50), Wq(77, 90), Wq(104, 82), Wq(124, 54), Wq(130, 6), Wq(126, -44), Wq(106, -72)], [8, 6, 1.4, 0, .4]); c.outside('vcity', 26, 90, [5, 9, 2, 0, 0]); c.gardens(60, { s: [2.2, 3.4] });
@@ -98,11 +97,11 @@ export function campouvre() {
   // the army halls: three on each side, and one more behind them
   const hall = (x, z, open, o = {}) => { c.at(x, z, o.ry ?? 0, () => W.armyHall(open), o.ry ? 15 : 52, o.ry ? 52 : 15, .62) }; for (const [x, z, o] of [[-50, -17, 0], [-110, -17, 1], [-168, -17, 0], [-50, 17, 0], [-110, 17, 0], [-168, 17, 0]]) hall(x, z, o);
   c.jobs.push(() => { for (let q = 0; q < 7; q++) for (const s of [-1, 1]) { const x = -22 - q * 29 + (s > 0 ? 0 : 1.4) + (q % 3 ? 0 : 1.4); if (x < -196) continue; on(x, c.y(x, s * 8.2), s * 8.2, s > 0 ? I : 0, () => king(0, 0, 0, 7, [2, 3, 1, 4, 2, 4, 3, 2][(q * 3 + (s > 0 ? 1 : 4)) % 8])) } });
-  c.jobs.push(() => { for (const x of [-34, -66, -95, -125, -154]) for (const s of [-1, 1]) if ((x * s) % 5 != 1) on(x + s * 3, c.y(x, 0) + .1, s * 5, 0, () => { stall(0, 0, s > 0 ? I : 0); folk(4, 6, 2) }); for (const [x, z] of [[-20, 1], [-78, -1], [-140, 1.4]]) on(x, c.y(x, z) + .1, z, 0, () => B.cart(0, 0, P)) });
+  c.jobs.push(() => { for (const x of [-34, -66, -95, -125, -154]) for (const s of [-1, 1]) if ((x * s) % 5 != 1) { const q = k => (Math.sin((x * 7 + s * 3 + k) * 12.9898) * 43758.5453 % 1 + 1) % 1, X = x + s * 3 + q(1) * 14 - 7, Z = s * (5 + q(2) * 3); on(X, c.y(X, Z) + .1, Z, (s > 0 ? I : 0) + q(3) - .5, () => { stall(0, 0, 0); folk(4, 4, 2) }) }; for (const [x, z] of [[-20, 1], [-78, -1], [-140, 1.4]]) on(x, c.y(x, z) + .1, z, 0, () => B.cart(0, 0, P)) });
   // lanes around the halls: houses for the people who work there
   for (const s of [-1, 1]) { R([[-192, s * 32], [-140, s * 33], [-80, s * 32], [-22, s * 34]], 4.6, i); for (const x of [-80, -139]) R([[x, s * 6], [x, s * 34], [x + 2, s * 64], [x - 3, s * 92]], 4.4, i); R([[-184, s * 56], [-138, s * 62], [-78, s * 60], [-20, s * 62]], 4.4, i) } R([[-170, 80], [-138, 86], [-80, 84], [-28, 92], [24, 98], [58, 84]], 4.2, i); R([[-128, -88], [-82, -86], [-40, -92], [-6, -90]], 4.2, i); R([[-24, 6], [-20, 34], [-22, 62], [-24, 104]], 4.6, i); R([[-20, 34], [20, 38], [66, 36]], 4.4, i); R([[-20, 62], [24, 66], [66, 62]], 4.2, i); R([[22, 24], [22, 66], [26, 112]], 4.2, i); R([[52, 24], [50, 62], [46, 96]], 4, i);
   // the old market town: a knot of bent lanes at the place where people crossed the river before the bridge
-  const o = [44, -72]; R([[70, -34], [52, -42], [48, -58], o], 3.5, i); R([o, [26, -66], [12, -76], [0, -92]], 3.5, i); R([o, [56, -86], [52, -106], [62, -124]], 3.5, i); R([o, [36, -92], [40, -112], [30, -128]], 3.5, i); R([[74, -62], [60, -68], o], 3.5, i); R([[-20, -40], [2, -44], [20, -36], [36, -44], [48, -58]], 3.6, i); R([[26, -66], [18, -50], [20, -36]], 3.2, i); R([[36, -92], [18, -98], [6, -112]], 3.2, i); R([[56, -86], [70, -92], [78, -106]], 3.2, i); R([[2, -44], [-2, -62], [12, -76]], 3.2, i); c.no.push({ x: o[0], z: o[1], w: 15, d: 13, ry: .2 }); c.jobs.push(() => on(o[0], c.y(...o) + .1, o[1], .2, () => { market(4, 4.6, 5, 1); B.well(0, 0) }));
+  const o = [44, -72]; R([[70, -34], [52, -42], [48, -58], o], 3.5, i); R([o, [26, -66], [12, -76], [0, -92]], 3.5, i); R([o, [56, -86], [52, -106], [62, -124]], 3.5, i); R([o, [36, -92], [40, -112], [30, -128]], 3.5, i); R([[74, -62], [60, -68], o], 3.5, i); R([[-20, -40], [2, -44], [20, -36], [36, -44], [48, -58]], 3.6, i); R([[26, -66], [18, -50], [20, -36]], 3.2, i); R([[36, -92], [18, -98], [6, -112]], 3.2, i); R([[56, -86], [70, -92], [78, -106]], 3.2, i); R([[2, -44], [-2, -62], [12, -76]], 3.2, i); c.no.push({ x: o[0], z: o[1], w: 15, d: 13, ry: .2 }); c.jobs.push(() => on(o[0], c.y(...o) + .1, o[1], .2, () => { scatter(c, o[0], o[1], .2, 4, 6, 6); folk(4, 3, 3); B.well(0, 0) }));
   c.jobs.push(() => { box(9, 2.6, 26, plank, 84, 1.4, -72); for (const z of [-82, -72, -62]) { rod([88, -4, z], [88, 5, z], .3, beam); boat(92, z + 3, .05, z != -72, .1) } boat(112, -108, -.2, 1, .1); boat(96, 130, .4, 1, .1); boat(74, 170, .5, 1, .1); boat(148, 146, -.4, 1, .1) });
   // the bridge: about 205 units long here
   c.jobs.push(() => scaled(bx, .3, 0, 0, k, () => W.bothBridge(1))); c.block(-2, 0, 30, 26); c.block(50, 0, 84, 28); c.block(202, 0, 60, 30);
@@ -112,4 +111,4 @@ export function campouvre() {
   c.houses('vcity', 176, { gap: .3, share: [8, 8, 2.4, .5, .8] }); c.houses('vcity', 176 - c.put.length, { gap: .2, share: [4, 1, 0, 0, 0] }); c.outside('vcity', 10, 34, [4, 9, 2, 0, 0]); across(c, 'vcity', 44, E2, [7, 8, 2, 0, .6]); c.gardens(60);
   c.thin(10000); c.farm(270, grain, { lot: -.3, ok: (x, z) => !(x > 180 && Math.abs(z) < 34) }); c.woods(330, { heap: 12, s: [3.6, 6.8] }); c.arms = ['campouvre', '#5a1d24', -80, 0, 62]; return c;
 }
-export { head, folk, boat, stall, king, wallOf, kingsHall, family, granary, scaleHouse, market, span, grain, wall, cutS, roof, dark, plank, beam, sack, stone, cols, cloths };
+export { head, folk, boat, stall, king, wallOf, kingsHall, family, granary, scaleHouse, span, grain, wall, cutS, roof, dark, plank, beam, sack, stone, cols, cloths };

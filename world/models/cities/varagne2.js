@@ -3,10 +3,15 @@ import { P, M, C, on, scaled, box, quad, gable, hip, cyl, ball, mound, rod, ring
 import * as B from '../buildings/buildings.js';
 import * as H from '../buildings/houses.js';
 import { City, clamp, smooth, mix, noise, r, curve, inside, lineD } from './engine.js';
-import { head, folk, boat, stall, king, wallOf, kingsHall, family, granary, scaleHouse, market, span, grain, dark, plank, beam, sack, stone, cutS, cols, cloths } from './varagne.js';
+import { head, folk, boat, stall, king, wallOf, kingsHall, family, granary, scaleHouse, span, grain, dark, plank, beam, sack, stone, cutS, cols, cloths } from './varagne.js';
+import { scatter } from './market.js';
 import { lanes, fill, paintSlope, guardHouse, near, reeds, offset, smoke, wallEnd, across, plankBridge } from './common.js';
 const I = Math.PI, earth = H.earth, straw = H.straw, base = { soil: '#b9a57c', opaque: 1, roadC: '#cbb386', foot: stone, cut: '#7b6748' }, share = [7, 9, 2.6, .3, 1], i = { inner: 1 };
-const square = (c, x, z, ry, w, d, n = 6, k = 0, f) => { c.no.push({ x, z, w: w * 2 + 3, d: d * 2 + 3, ry }); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => { market(n, w - 2, d - 1.5, k); f ? f() : B.well(0, 0) })) };
+const square = (c, x, z, ry, w, d, n = 6, k = 0, f) => { c.no.push({ x, z, w: w * 2 + 3, d: d * 2 + 3, ry }); c.jobs.push(() => on(x, c.y(x, z) + .1, z, ry, () => {
+  // Benarve keeps its two rows: its market changes apart from this
+  if (c.town === 'Benarve') for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; stall(-w + 2 + (i >> 1) * (2 * w - 4) / Math.max(1, (n >> 1) - 1) + s, s * (d - 1.5) + r(1, -1), s > 0 ? I : 0) }
+  else scatter(c, x, z, ry, n, w - 2, d - 1.5);
+  folk(n, w * .5, d * .5); f ? f() : B.well(0, 0) })) };
 
 // ---- Benarve: a round old core at the springs. The new part grew toward the roads to the crevices
 export function benarve() {
@@ -60,7 +65,7 @@ export function maigel() {
   R([[60, 31], [60, 0], [60, -28], [62, -52], [64, -66]], 4.6); R([[-104, -64], [-52, -66], [-10, -69], [40, -66], [64, -67], [108, -70], [146, -66]], 4.4, i);
   // stores in the cliff: rows of small doors with ladders
   c.jobs.push(() => { for (let k = 0; k < 30; k++) for (let q = 0; q < 3; q++) { const s = -96 + k * 6.6 + (q % 2) * 2.4 + noise(k, q) * 1.6; if ((k * 7 + q * 5) % 9 == 0) continue; const y0 = 23 + q * 9 + noise(k / 3, q) * 1.6; let t = 80; for (; t < 106; t += .3) { const [x, z] = L(s, t); if (c.y(x, z) > y0 + 1) break } const [x, z] = L(s, t); on(x, y0, z, -Math.atan2(u[1], u[0]), () => { box(3.4, 3.6, 3, M('plaster', '#a08a6c'), 0, -.4, .7); box(2, 2.4, .3, M('plank', '#5b4630'), 0, .1, -.9); box(3.8, .4, 3.2, plank, 0, -.5, -1.6); if ((k + q) % 3 != 1) { const drop = q ? 9 : y0 - 13.4; for (const e of [-.55, .55]) rod([1.3 + e, -drop, -3.4], [1.3 + e, .8, -2.6], .13, beam); for (let h = -drop + .8; h < .5; h += 1.1) rod([.75, h, -3.4 + (h + drop) / drop * .8], [1.85, h, -3.4 + (h + drop) / drop * .8], .09, beam) } if (k % 5 == q) person(-.8, -1.9, cols[k % 5], -.1) }) } });
-  const sq = (s, t) => L(s, t), ry = -Math.atan2(u[1], u[0]); c.no.push({ x: sq(8, 36)[0], z: sq(8, 36)[1], w: 27, d: 18, ry }); c.jobs.push(() => { const [x, z] = sq(8, 38); on(x, c.y(x, z) + .1, z, ry, () => { market(8, 10, 6, 2); B.well(0, 1) }) });
+  const sq = (s, t) => L(s, t), ry = -Math.atan2(u[1], u[0]); c.no.push({ x: sq(8, 36)[0], z: sq(8, 36)[1], w: 27, d: 18, ry }); c.jobs.push(() => { const [x, z] = sq(8, 38); on(x, c.y(x, z) + .1, z, ry, () => { scatter(c, x, z, ry, 8, 10, 6, { keep: [[0, 1, 2.5]] }); folk(8, 5, 3); B.well(0, 1) }) });
   c.at(...sq(-20, 48), ry, scaleHouse, 11, 9, .8); c.at(...sq(36, 44), ry + P, () => kingsHall(13, 28, 11), 23, 11, .66); c.set('school-varagne', ...sq(-66, 45), ry, .6, 16, 16); c.at(...sq(-138, 48), ry + P, () => family(), 9, 13, .75); c.at(...sq(86, 48), ry + .2, () => king(0, 0, 0, 7, 2), 4, 4);
   for (const s of [-150, 150]) wallEnd(c, L(s, 70), L(s, 95), { m: wallOf.m, foot: wallOf.foot, cap: wallOf.cap, h: wallOf.h ?? 7 }); c.wall(A, { ...wallOf, open: (x, z) => st(x, z)[1] - bend(st(x, z)[0]) > 78 }); fill(c, 'vcity', 128, { share: [9, 8, 2, .3, .7], out: 14, gardens: 24 }); across(c, 'vcity', 42, [[-108, -52], [-60, -56], [0, -58], [60, -55], [150, -56], [148, -84], [60, -86], [0, -86], [-106, -80]].map(q => L(...q)), [8, 7, 1, 0, .3]);
   for (const s of [-150, 60]) c.jobs.push(() => { const [x, z] = L(s, -28 + Math.sin((s + 390) / 52 * 1.9) * 9), g = near(c.rivers[0].p, x, z); on(g.x, 0, g.z, Math.atan2(-g.nz, g.nx), () => { box(22, .5, 3.6, plank, 0, 3.4); for (const q of [-7, 0, 7]) for (const e of [-1, 1]) rod([q, -3, e * 1.5], [q, 4.6, e * 1.5], .22, beam) }) }); c.set('mill-below-a-pond', ...L(118, -12), ry + I, .8, 13, 11);
