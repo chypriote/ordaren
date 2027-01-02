@@ -131,23 +131,28 @@ def gate_roof_thatch(): gate_roof('thatch', STRAW)
 def gate_roof_slate(): gate_roof('slate', GREYROOF)
 def gate_roof_tile(): gate_roof('tile', GREYROOF)
 
-# ---------- Piangra: the university, a closed yard with a lecture hall and a tall tower of books. 46 x 42
+# ---------- Piangra: the university. Round cloisters like those of the schools, of three sizes, with a lecture hall and a tower of books. 64 x 58
+def cloister(cx, cy, r, gate, n=16):
+    'a ring of roof on plain pillars around an open yard. gate: the side that stays open'
+    at = lambda q, k, z: V((cx+q*math.cos(2*PI*k/n), cy+q*math.sin(2*PI*k/n), z))
+    face('cut', [at(r-3.4, k, .12) for k in range(n)], (.9, .9, .9))
+    for k in range(n):
+        if k == gate % n: continue
+        a, b = at(r, k, 0), at(r, k+1, 0)
+        face('earth', [a, b, at(r, k+1, 4.4), at(r, k, 4.4)], tone(.85, 1)); face('earth', [at(r-.6, k+1, 0), at(r-.6, k, 0), at(r-.6, k, 4.4), at(r-.6, k+1, 4.4)], tone(.65, .8))
+        face('slate', [at(r+.5, k, 4.3), at(r+.5, k+1, 4.3), at(r-1.7, k+1, 5.8), at(r-1.7, k, 5.8)], tone(.85, 1))
+        face('slate', [at(r-1.7, k, 5.8), at(r-1.7, k+1, 5.8), at(r-3.9, k+1, 3.8), at(r-3.9, k, 3.8)], tone(.75, .92))
+        for m in (k, k+.5): p = at(r-3.4, m, 0); box('king', p, (.6, .6, 3.9), t=tone(.9, 1), skip=('bottom',))
+    box('cut', (cx, cy, 0), (1.8, 1.8, 1.1), t=tone(.9, 1))
 def university():
-    walls(0, 13, 32, 13, 12, 'king'); gables(0, 13, 32, 13, 12, 5, 'king', 'slate', GREYROOF, over=.8, th=.4, cell=3.6)
+    walls(2, 17, 30, 12, 12, 'king'); gables(2, 17, 30, 12, 12, 5, 'king', 'slate', GREYROOF, over=.8, th=.4, cell=3.6)
     for k in range(6):
-        x = -13+k*5.2; box('dark', (x, 6.45, 3), (1.5, .1, 6.5)); box('king', (x+2.6, 6, 0), (1, 1.2, 10), t=tone(.9, 1), skip=('bottom',))
-    door(0, 6.5, 3, 4.5)
-    for s in (-1, 1):                                   # the rooms of the students, with an open walk before them
-        walls(s*18, -6, 9, 25, 7, 'earth'); gables(s*18, -6, 25, 9, 7, 3, 'earth', 'thatch', STRAW, PI/2, over=.6, cell=1.8)
-        for y in range(-16, 7, 4):
-            box('dark', (s*13.45, y, 4.4), (.1, 1.1, 1.4)); box('king', (s*11.4, y, 0), (.7, .7, 3.4), t=tone(.9, 1))
-        box('wood', (s*12.5, -5, 3.4), (3, 24, .35), t=tone(.8, .95))
-    for a in (-1, 1): walls(a*9, -19, 9, 3, 6, 'king'); box('slate', (a*9, -19, 6), (9.6, 3.6, .5), t=tone(.85, 1))
-    for a in (-1, 1): box('king', (a*3.4, -19, 0), (2.4, 4, 9), t=tone(.9, 1), skip=('bottom',))
-    box('king', (0, -19, 5.5), (4.6, 4, 3.5), t=tone(.88, 1)); hip(0, -19, 9.4, 4, 9, 3, .5, th=.3, mat='slate', color=GREYROOF)
-    walls(12, 22, 9, 9, 27, 'king'); box('king', (12, 22, 27), (10.4, 10.4, .8), t=tone(.88, 1)); hip(12, 22, 9, 9, 27.8, 7, .6, th=.35, mat='slate', color=GREYROOF)
-    for z in (6, 12, 18, 23): box('dark', (12, 17.45, z), (1.2, .1, 2.2)); box('dark', (16.55, 22, z), (.1, 1.2, 2.2))
-    box('cut', (0, -6, -.1), (3.2, 24, .25)); box('cut', (0, -6, 0), (4, 4, 1.1)); box('stone', (0, -6, 1.1), (1.2, 1.2, 3.4), t=tone(.9, 1))
+        x = -10.5+k*5; box('dark', (x, 10.95, 3), (1.5, .1, 6.5)); box('king', (x+2.5, 10.5, 0), (1, 1.2, 10), t=tone(.9, 1), skip=('bottom',))
+    door(2, 11, 3, 4.5)
+    walls(22, 20, 9, 9, 27, 'king'); box('king', (22, 20, 27), (10.4, 10.4, .8), t=tone(.88, 1)); hip(22, 20, 9, 9, 27.8, 7, .6, th=.35, mat='slate', color=GREYROOF)
+    for z in (6, 12, 18, 23): box('dark', (22, 15.45, z), (1.2, .1, 2.2)); box('dark', (26.55, 20, z), (.1, 1.2, 2.2))
+    cloister(-18, -6, 14, 12, 20); cloister(11, -12, 11, 12, 18); cloister(29, -1, 7.5, 9, 14)
+    box('cut', (-2, -16, -.1), (5, 22, .25))
 
 # ---------- Grafolt: the arena for duels, oval, with steps to sit on. 58 x 46
 def arena():
