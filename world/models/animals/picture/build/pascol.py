@@ -7,7 +7,7 @@ BROWN, DARK, WARM, PINK, NAIL = hexa('#7b5742'), hexa('#644537'), hexa('#8a5f48'
 SKIN = ('wrinkled', .35, .9)
 def flat(c): return lambda *a: c
 def hide(x, row, side, n): return mix(mix(mix(BROWN, DARK*.85, (n.z-.25)*1.4), WARM*1.15, -n.z*.7+(n.x > .2)*.25), DARK*.8, (row-1040)/80)
-A.loft([(835,800,122,118), (900,795,165,160), (940,798,208,188), (1030,800,232,212), (1140,800,236,215), (1250,800,210,196), (1345,808,155,145), (1398,820,60,62)], hide, SKIN, n=12, wob=.018, jit=.03, name='body')
+B = A.loft([(835,800,122,118), (900,795,165,160), (940,798,208,188), (1030,800,232,212), (1140,800,236,215), (1250,800,210,196), (1345,808,155,145), (1398,820,60,62)], hide, SKIN, n=12, wob=.018, jit=.03, name='body')
 H = A.loft([(862,808,112,108), (805,820,100,86), (760,852,86,72), (722,906,62,50), (700,965,40,34), (702,1012,32,28), (712,1046,25,26), (724,1056,8,10)], hide, SKIN, n=9, wob=.02, jit=.03, name='head')
 def ring(x, row, a, b, r, color, tilt=0, arc=(-2.3, 2.3), name='crease'):
     'a ridge or a crease of skin that goes over the back from one side to the other. a, b: half height and width'
@@ -44,9 +44,21 @@ for sd in (1, -1):
             A.cone(A.P(foot[0]-26+abs(d)*.3, 1128, sd*115+d), A.P(foot[0]-66+abs(d)*.6, 1149, sd*115+d*1.15), 19, flat(NAIL), SKIN, n=5, name='nail')
     # the fold of skin: it hangs from the shoulder and stands off the body, dark behind and pink at the edge
     rows = [((962,668,188), (1040,676,200)), ((972,745,226), (1092,775,262)), ((984,850,240), (1160,890,300)), ((1015,950,240), (1155,958,296)), ((1072,1045,230), (1108,1052,238))]
-    G = [[(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, sd*(a[2]+(b[2]-a[2])*t+(14 if 0 < t < 1 else 0))) for t in (0, .35, .7, 1)] for a, b in rows]
+    def skin(x, row, far):
+        'how far the side of the body is from the middle at a point, in pixels'
+        h = A.hit(B, x, row, sd*900, (0, -sd, 0))[0]
+        return abs(h.y)*A.ppm if h else far
+    # the front edge grows out of the body, and only the back edge and the tip stand off it
+    G, far = [], 150
+    for k, (a, b) in enumerate(rows):
+        line = []
+        for t in (0, .35, .7, 1):
+            x, row = a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t
+            far = skin(x, row, far if k else 150)
+            line.append((x, row, sd*(far-6+(0, 22, 40, 52)[int(t*3+.1)]*(.35+k*.2))))
+        G.append(line)
     A.sheet(G, lambda x, row, side, n: mix(BROWN*1.18, PINK*.75, (row-900)/220), SKIN, thick=16, jit=.03, name='fold')
     for column, color, r in ((3, PINK, (7, 13, 16, 13, 5)), (0, DARK*.75, (4, 7, 8, 7, 3))):
-        A.tube([(x, row, side+sd*(8 if column else 12), q) for (x, row, side), q in zip([g[column] for g in G], r)], flat(color), SKIN, n=5, name='fold-edge')
+        A.tube([(x, row, side+sd*(6 if column else 4), q) for (x, row, side), q in zip([g[column] for g in G], r)], flat(color), SKIN, n=5, name='fold-edge')
 A.tube([(1372,712,0,28), (1420,738,0,24), (1446,802,0,4)], flat(DARK), SKIN, n=6, name='tail')
 A.save()
