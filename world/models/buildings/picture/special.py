@@ -305,6 +305,252 @@ def scale_beside_the_store():
 
 SCALE = ['crag', 'rimcut', 'rimblock', 'thatch', 'plank', 'fresh', 'bark', 'bronze', 'door', *BASIC]
 MILL = ['stone', 'cut', 'earth', 'thatch', 'door', *BASIC]
+def outward(mat, pts, away, *a):
+    'a flat face whose front looks the way of away'
+    n = (pts[1]-pts[0]).cross(pts[2]-pts[0])
+    face(mat, pts if n.dot(V(away)) > 0 else pts[::-1], *a)
+
+# ---------- brick kilns: round brick ovens near clay, and long roofs where the bricks dry
+def kiln_oven(x, y, R_=3.0, H=5.0, door=-PI/2, n=16):
+    loft('brick', [ring(x, y, R_*1.05, 0, n), ring(x, y, R_, .8, n), ring(x, y, R_*.93, H*.5, n), ring(x, y, R_*.78, H*.76, n), ring(x, y, R_*.52, H*.93, n), ring(x, y, R_*.26, H, n)], [0, .05, .06, .06, .05, 0], t=(.78, 1), tri=True)
+    for z, r in ((.8, 1.02), (H*.5, .95)): loft('block', [ring(x, y, R_*r, z, n), ring(x, y, R_*r*.995, z+.28, n)], t=(.8, 1), tri=False, top=False)
+    loft('brick', [ring(x, y, R_*.24, H-.05, 8), ring(x, y, R_*.22, H+.7, 8)], t=(.7, .9), tri=False, top=False); face('dark', ring(x, y, R_*.22, H+.66, 8), (1, 1, 1))
+    d = V((math.cos(door), math.sin(door), 0)); s = V((-d.y, d.x, 0)); M = Matrix((s, -d, (0, 0, 1))).transposed(); c = V((x, y, 0))+d*(R_*.98)
+    box('brick', c, (1.9, .9, 2.1), M, tone(.8, 1)); P = at(c+d*.46, s)[0]
+    face('dark', [P(-.6, 0), P(.6, 0), P(.6, 1.15), P(0, 1.6), P(-.6, 1.15)], (1, 1, 1)); face('lit', [P(-.38, .05, .02), P(.38, .05, .02), P(.24, .62, .02), P(0, .9, .02), P(-.24, .62, .02)], (1, .75, .5))
+    voussoirs(P, [(-.62, 0), (-.62, 1.15), (0, 1.66), (.62, 1.15), (.62, 0)], 'block', 9, .28, .12, .1)
+
+def drying_roof(x0, x1, y, w=4.4):
+    'a long roof of rushes on posts. Below it lie the bricks that are not burnt yet'
+    n = max(2, round((x1-x0)/2.8))
+    for i in range(n+1):
+        x = x0+(x1-x0)*i/n
+        for s in (-1, 1): beam((x, y+s*w*.45, 0), (x, y+s*w*.45, 2.1), .2, .2)
+        beam((x, y-w*.5, 2.05), (x, y+w*.5, 2.05), .14, .16)
+    for s in (-1, 1): beam((x0-.2, y+s*w*.45, 2.12), (x1+.2, y+s*w*.45, 2.12), .16, .16)
+    gable(((x0+x1)/2, y, 2.15), x1-x0, w*.9, 1.4, over=.4, eave=.35, th=.3)
+    for i in range(int((x1-x0)/1.25)):
+        for k in range(rnd.randint(1, 4)):
+            for s in (-1, 1): box('raw', (x0+.75+i*1.25+rnd.uniform(-.03, .03), y+s*.75, k*.2), (.95, .55, .18), t=tone(.82, 1))
+
+def clay_pit(x, y):
+    loft('earth', [ring(x, y, 2.4, 0, 9), ring(x, y, 1.5, .55, 9), ring(x, y, .8, .9, 9)], [0, .15, .1], t=(.6, .8))
+
+def kiln_one(): kiln_oven(-5.0, 0); drying_roof(-.8, 10.0, .4); clay_pit(-2.4, 4.0)
+def kiln_two():
+    kiln_oven(-9.0, 0, 3.0, 5.0); kiln_oven(-2.2, 1.2, 2.5, 4.3); drying_roof(1.8, 11.0, .4); clay_pit(-5.6, 5.0)
+    for i in range(5):
+        for k in range(3-i//2): box('brick', (-8.6+i*.6, -4.6, k*.24), (.55, .9, .22), t=tone(.8, 1))       # burnt bricks, ready to go
+def kiln_in_the_slope():
+    'people fill it from above and take the bricks out below'
+    loft('earth', [rect(-1.2, 4.4, 14, 9.0, 0, 5, 3), rect(-1.2, 5.0, 13, 7.4, 2.2, 5, 3), rect(-1.2, 5.4, 11.6, 6.4, 4.1, 5, 3)], [0, .45, .3], t=(.7, .95))
+    kiln_oven(0, 0, 3.1, 5.0); drying_roof(4.6, 13.4, -1.0)
+    for x in (-1.0, 1.0): beam((x, 3.2, 4.25), (x, 1.9, 4.35), .14, .14)
+    for i in range(6): box('woodlight', (0, 3.15-i*.25, 4.2+i*.03), (2.2, .23, .1), t=tone(.75, 1))       # the planks from the slope to the mouth above
+    for i in range(12): a = -2.6; box('wood', (-7.4+i*.16, -.6+i*.5, i*.36), (1.5, .55, .18), t=tone(.7, .95))
+def kiln_long():
+    'a long vault with fire holes on the side, for a town that builds much'
+    L, Y = 17.0, 3.0
+    for s in (-1, 1): Side((-L/2 if s < 0 else L/2, s*Y, 0), (-s, 0, 0), L, 1.6, mat='brick', proud=8).build()
+    A = [(-Y*math.cos(i/8*PI), 1.6+2.6*math.sin(i/8*PI)) for i in range(9)]; n = 10
+    for i in range(n):
+        x0, x1 = -L/2+L*i/n, -L/2+L*(i+1)/n; k = rnd.uniform(.985, 1.015)
+        for (a, b), (c, d) in zip(A, A[1:]): outward('brick', [V((x0, a*k, b*k)), V((x0, c*k, d*k)), V((x1, c*k, d*k)), V((x1, a*k, b*k))], (0, a+c, b+d-3.2), tone(.8, 1), None, (1, 0, 0), rnd.uniform(0, 9))
+    for s in (-1, 1):
+        E = [V((s*L/2, a, b)) for a, b in A]
+        for a, b in zip(E, E[1:]): outward('brick', [V((s*L/2, 0, 0)), a, b], (s, 0, 0), tone(.75, .9), None, (0, 1, 0))
+        for y in (-Y, Y): outward('brick', [V((s*L/2, 0, 0)), V((s*L/2, y, 0)), V((s*L/2, y, 1.6))], (s, 0, 0), tone(.75, .9), None, (0, 1, 0))
+    for x in (-6, -3, 0, 3, 6):
+        box('block', (x, -Y-.08, .1), (1.0, .2, .9), t=tone(.8, 1)); box('dark', (x, -Y-.2, .18), (.6, .06, .6), t=(1, 1, 1)); box('lit', (x, -Y-.24, .22), (.4, .04, .28), t=(1, .7, .45))
+    for x in (-6.8, -2.3, 2.3, 6.8): box('block', (x, 0, 3.9), (.35, 3.2, .45), t=tone(.8, 1))
+    chimney(L/2+1.0, 0, 0, 9.0, 1.5, 'brick', 'block'); drying_roof(-9, 7, -8.0)
+
+# ---------- schools of the priests: a round yard of 15 m, a cloister of 3 m around it, and the altar in the middle
+def school(wall, roof, pillar, floor, yard, n=24, z=0, pil=16, roof_color=STRAW, thick=.42, a0=-PI/2):
+    R_, O, H = 7.5, 10.6, 3.1
+    P = lambda r, a, h: V((r*math.cos(a), r*math.sin(a), z+h))
+    gap = math.tau/n if n < 16 else math.tau/24*1.6                      # the way in, toward -y
+    A = [a0+gap/2+(math.tau-gap)*i/(n-1 if n < 16 else n) for i in range((n if n < 16 else n+1))]
+    for a, b in zip(A, A[1:]):
+        t = tone(.9, 1, .01); o = P(O, a, 0); u = P(O, b, 0)-o
+        face(wall, [P(O, a, 0), P(O, b, 0), P(O, b, H), P(O, a, H)], t, o, u, rnd.uniform(0, 12))
+        face(wall, [P(O-thick, b, 0), P(O-thick, a, 0), P(O-thick, a, H), P(O-thick, b, H)], tuple(.85*c for c in t), o, -u, rnd.uniform(0, 12))
+        face(wall, [P(O, a, H), P(O, b, H), P(O-thick, b, H), P(O-thick, a, H)], tone(.85, 1), o, u)
+        slope(P(R_-.45, b, 2.45), P(R_-.45, a, 2.45), P(O+.35, a, 3.2), P(O+.35, b, 3.2), .2, roof, roof_color, cells=(1, 1) if n < 16 else (1, 2), lump=.03, hem=.04)
+        beam(P(R_, a, 2.4), P(R_, b, 2.4), .16, .2, 'wood')
+        face(floor, [P(R_, a, .16), P(O-thick, a, .16), P(O-thick, b, .16), P(R_, b, .16)], tone(.82, 1), None, u)
+        face(floor, [P(R_, a, 0), P(R_, a, .16), P(R_, b, .16), P(R_, b, 0)], tone(.7, .85), None, u)
+    for a, s in ((A[0], 1), (A[-1], -1)):        # the ends of the wall at the way in
+        face(wall, [P(O, a, 0), P(O, a, H), P(O-thick, a, H), P(O-thick, a, 0)][::s], tone(.8, .95)); beam(P(O-.2, a, 0), P(O-.2, a, H+.15), .5, .5, 'wood')
+    for i in range(pil):
+        a = a0+gap/2+(math.tau-gap)*(i+.5)/pil; pillar(P(R_, a, .16))
+    N = 24                                       # the yard, and the ring that the dances wore into the ground
+    rr = (1.9, 3.9, 5.5, R_-.02)
+    for i in range(N):
+        a, b = i/N*math.tau, (i+1)/N*math.tau; face(yard, [P(0, 0, .04), P(rr[0], a, .04), P(rr[0], b, .04)], tone(.85, 1))
+        for k, (r0, r1) in enumerate(zip(rr, rr[1:])): face(yard, [P(r0, a, .04 if k != 2 else .04), P(r1, a, .04), P(r1, b, .04), P(r0, b, .04)], tone(.62, .72) if k == 1 else tone(.85, 1))
+    loft('cut', [ring(0, 0, 1.4, z, 12), ring(0, 0, 1.3, z+.35, 12)], t=(.82, 1), tri=False); loft('cut', [ring(0, 0, .9, z+.35, 10), ring(0, 0, .85, z+1.2, 10)], t=(.82, 1), tri=False)
+    for i in range(6): a = i*1.9; loft('stone', [ring(.45*math.cos(a), .45*math.sin(a), .22, z+1.2, 6), ring(.45*math.cos(a), .45*math.sin(a), .12, z+1.45+.05*(i % 3), 6)], [0, .05], t=(.7, 1))
+    # the rooms of the priests and the room for the books, on the far side
+    y0, y1, X = O-.15, O+3.6, 5.6
+    for a_, b_ in (((-X, y1), (-X, y0-1.4)), ((X, y0-1.4), (X, y1)), ((X, y1), (-X, y1))):
+        o = V((*a_, z)); u = V((*b_, z))-o; face(wall, [o, o+u, o+u+V((0, 0, H)), o+V((0, 0, H))], tone(.9, 1), o, u.normalized(), rnd.uniform(0, 12))
+        if b_[1] == y1 or a_[1] == y1 and b_[0] != a_[0]: pass
+    for x, s in ((-X, -1), (X, 1)): gable_wall((x, y0+.3 if s < 0 else y1-3.0+.0, z+H), (0, 1 if s > 0 else -1, 0), 0.01, .01, wall)
+    for x, y, s in ((-X, y1, -1), (X, y0-.7, 1)): gable_wall((x, y, z+H), (0, s, 0), y1-y0+.7, 1.5, wall)
+    gable((0, (y0-.7+y1)/2, z+H), 2*X, y1-y0+.7, 1.5, mat=roof, color=roof_color, over=.4, eave=.35, th=.24)
+    for x in (-3.2, 0, 3.2): box('dark', (x, y1+.03, z+1.2), (.7, .06, .8), t=(1, 1, 1)); box('woodlight', (x, y1+.06, z+2.02), (1.0, .14, .14))
+
+def post_of(mat, w=.4, sides=4, cap='wood', h=2.25):
+    def make(p): loft(mat, [ring(p.x, p.y, w*.72, p.z, sides, .5), ring(p.x, p.y, w*.66, p.z+h, sides, .5)], t=(.82, 1), tri=False); box(cap, p+V((0, 0, h-.06)), (w*1.25, w*1.25, .14))
+    return make
+
+def school_tranelle(): school('brick', 'thatch', post_of('block', .36), 'block', 'tan')
+def school_varagne(): school('earth', 'thatch', post_of('earth', .62), 'earth', 'clay')
+def school_neresol(): school('lava', 'thatch', post_of('lava', .5), 'lava', 'soil')
+def school_medrenne(): school('log', 'turf', post_of('log', .36, 8), 'logpale', 'field', n=12, pil=12, roof_color=MOSS)
+def school_mere():
+    'on stilts, with a floor of planks and few stones on the altar, because everything must be light'
+    platform(-11.6, -11.6, 11.6, 14.6, most=3.9)
+    school('plank', 'thatch', post_of('bark', .24, 6), 'woodlight', 'plank', z=HOUSES.UP, thick=.14)
+    ladder(-1.5, -11.6)
+
+# ---------- horns of the tide watch: a horn of wood, 4 m long, on a stand that turns
+def horn(x, y, z, ang=-PI/2):
+    d = V((math.cos(ang), math.sin(ang), 0)); s = V((-d.y, d.x, 0)); c = V((x, y, z))
+    loft('wood', [ring(x, y, .32, z, 8), ring(x, y, .22, z+.75, 8)], t=(.7, 1))
+    pts = [(-2.0, .07, 1.05), (-1.0, .11, 1.0), (.2, .17, .97), (1.2, .26, 1.0), (1.75, .36, 1.07), (2.0, .52, 1.14)]
+    R_ = [[c+d*q+V((0, 0, h))+s*r*math.cos(i/8*math.tau)+V((0, 0, r*math.sin(i/8*math.tau))) for i in range(8)] for q, r, h in pts]
+    for A, B in zip(R_, R_[1:]):
+        for i in range(8): j = (i+1) % 8; face('woodlight', (A[i], A[j], B[j], B[i]), tone(.75, 1), None, d)
+    face('dark', R_[-1], (1, 1, 1))
+    for k in (1, 3, 4):
+        for i in range(8): beam(R_[k][i], R_[k][(i+1) % 8], .07, .07, 'iron')
+
+def horn_roof(x, y, z, w=3.4, d=5.0, h=2.3):
+    for a in (-1, 1):
+        for b in (-1, 1): beam((x+a*w*.45, y+b*d*.38, z), (x+a*w*.45, y+b*d*.38, z+h), .16, .16)
+        beam((x+a*w*.45, y-d*.45, z+h), (x+a*w*.45, y+d*.45, z+h), .16, .18)
+    gable((x, y, z+h+.05), d*.8, w, 1.2, PI/2, over=.4, eave=.4, th=.25)
+
+def watch_floor(x, y, z, w, d):
+    for i in range(int(w/.4)): box('plank', (x-w/2+.2+i*(w-.4)/(int(w/.4)-1), y, z-.14), ((w-.4)/(int(w/.4)-1)-.02, d, .14), t=tone(.74, 1))
+    for a in (-1, 1): beam((x-w/2, y+a*(d/2-.2), z-.26), (x+w/2, y+a*(d/2-.2), z-.26), .2, .22)
+    C = [(-w/2+.1, -d/2+.1), (w/2-.1, -d/2+.1), (w/2-.1, d/2-.1), (-w/2+.1, d/2-.1)]
+    for i in (0, 1, 2, 3):
+        a, b = V((x+C[i][0], y+C[i][1], z)), V((x+C[(i+1) % 4][0], y+C[(i+1) % 4][1], z))
+        for k in range(3): p = a.lerp(b, k/3); beam(p, p+V((0, 0, 1.0)), .09, .09)
+        beam(a+V((0, 0, .95)), b+V((0, 0, .95)), .07, .09, 'woodlight')
+
+def long_ladder(x, y, z, lean=2.2):
+    a, b = V((x, y-lean, 0)), V((x, y, z+.9))
+    for s in (-1, 1): beam(a+V((s*.4, 0, 0)), b+V((s*.36, 0, 0)), .11, .11, 'woodlight')
+    n = int(z/.38)
+    for i in range(1, n+2): p = a.lerp(b, i/(n+3)); beam(p-V((.43, 0, 0)), p+V((.43, 0, 0)), .06, .06, 'wood', ends=False)
+
+def horn_four_posts():
+    Z = 17.0
+    for a in (-1, 1):
+        for b in (-1, 1): beam((a*3.2, b*3.2, 0), (a*2.1, b*2.1, Z), .42, .42, 'bark')
+    for z0, z1 in ((.6, 5.6), (5.6, 10.6), (10.6, 16.4)):
+        q = lambda z, a, b: V((a*(3.2-1.1*z/Z), b*(3.2-1.1*z/Z), z))
+        for c0, c1 in (((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1), (-1, -1))): beam(q(z0, *c0), q(z1, *c1), .14, .14); beam(q(z1, *c0), q(z1, *c1), .16, .16)
+    watch_floor(0, 0, Z, 5.2, 5.2); horn_roof(0, 0, Z); horn(0, 0, Z); long_ladder(0, -2.7, Z)
+
+def horn_one_trunk():
+    'one thick trunk is quicker to replace than four posts'
+    Z = 17.0
+    loft('bark', [ring(0, 0, r, z, 10) for z, r in ((0, .9), (1.0, .68), (9, .55), (Z-.3, .46), (Z+3.4, .3))], [0, .05, .05, .04, 0], t=(.72, 1))
+    for i in range(3):
+        a = i*math.tau/3+.5; p = V((9*math.cos(a), 9*math.sin(a), 0)); beam(p, (0, 0, Z-1.6), .1, .1, 'rope'); loft('wood', [ring(p.x, p.y, .22, 0, 6), ring(p.x, p.y, .18, .8, 6)], t=(.7, 1))
+    for x in (-1.5, 1.5):
+        for y in (-1.6, 1.6): beam((0, 0, Z-2.4), (x, y, Z-.3), .18, .18)
+    watch_floor(0, 0, Z, 4.2, 4.4); horn(0, -1.2, Z, -PI/2); horn_roof(0, 0, Z+.02, 3.2, 3.6, 2.5); long_ladder(0, -2.3, Z)
+
+def horn_on_a_rock():
+    'no Tarlin eats stone, so this is the oldest place of the town'
+    loft('crag', [ring(0, 0, r, z, 9) for z, r in ((0, 7.0), (4.6, 5.9), (9.4, 5.1), (13.9, 4.3))], [0, .9, .8, .3], t=(.7, 1))
+    Z = 14.0
+    S = [Side((-3.0, -1.6, Z), (1, 0, 0), 2.8, 2.1, mat='rimcut', proud=4, z0=Z), Side((-.2, -1.6, Z), (0, 1, 0), 3.4, 2.1, mat='rimcut', proud=4, z0=Z),
+         Side((-.2, 1.8, Z), (-1, 0, 0), 2.8, 2.1, mat='rimcut', proud=4, z0=Z), Side((-3.0, 1.8, Z), (0, -1, 0), 3.4, 2.1, mat='rimcut', proud=4, z0=Z)]
+    S[0].door(1.4, .9, 1.7, mat='door', frame='wood', step=None); S[3].window(1.7, 1.0, .5, .5, mat='wood', frame='wood')
+    for s in S: s.build()
+    for y in (-1.6, 1.8): gable_wall((-3.0 if y < 0 else -.2, y, Z+2.1), (1 if y < 0 else -1, 0, 0), 2.8, 1.0, 'rimcut', z0=Z)
+    gable((-1.6, .1, Z+2.1), 3.4, 2.8, 1.0, PI/2, over=.35, eave=.35, th=.25)
+    horn(1.9, 0, Z, -.3)
+    for i in range(20): a = i*.16; box('rimblock', (-1.2+4.9*math.cos(-2.4+a*.9)*(1+.02*i), 4.9*math.sin(-2.4+a*.9)+0, .2+i*.66), (1.5, .7, .24), Matrix.Rotation(-2.4+a*.9, 3, 'Z'), tone(.75, 1))
+
+def horn_on_the_store():
+    'on the coast the shore is high already, so a few short posts are enough'
+    Z = HOUSES.UP
+    loft('crag', [rect(0, 0, 2*W_+0, d, z, 5, 3) if False else rect(0, 0, w, d, z, 5, 3) for w, d, z in ((19, 11, 0), (17.6, 9.6, 4), (18, 10, 8), (16.6, 8.6, Z))], [0, .6, .6, 0], t=(.72, 1))
+    S = [Side((-7.5, -3.5, Z), (1, 0, 0), 15, 4.2, mat='rimcut', proud=12, z0=Z), Side((7.5, -3.5, Z), (0, 1, 0), 7, 4.2, mat='rimcut', proud=5, z0=Z),
+         Side((7.5, 3.5, Z), (-1, 0, 0), 15, 4.2, mat='rimcut', proud=12, z0=Z), Side((-7.5, 3.5, Z), (0, -1, 0), 7, 4.2, mat='rimcut', proud=5, z0=Z)]
+    for x in (2.5, 7.5, 12.5): S[0].door(x, 2.2, 2.6, mat='door', frame='wood', step=None)
+    for s in S: s.build()
+    for x, s in ((-7.5, -1), (7.5, 1)): gable_wall((x, -3.5*s, Z+4.2), (0, s, 0), 7, 2.6, 'rimcut', z0=Z)
+    gable((0, 0, Z+4.2), 15, 7, 2.6, over=.5, eave=.5)
+    y = 19.0
+    for a in (-1.8, 1.8):
+        for b in (-1.7, 1.7): beam((5.0+a, b, Z+4.2+2.6*(1-abs(b)/3.5)), (5.0+a, b, y), .26, .26)
+    watch_floor(5.0, 0, y, 4.4, 4.4); horn(5.0, 0, y); horn_roof(5.0, 0, y)
+
+# ---------- water tanks of the Sorenai: vaults of salt blocks, half in the ground. Wind blows salt over them
+def salt_drift(cx, cy, rx, ry_, h, hole=-PI/2, n=30):
+    'salt that the wind brings. It leaves the door open'
+    rows = []
+    for k, (f, zz) in enumerate(((1.0, h), (1.18, h*.5), (1.45, .02))):
+        row = []
+        for i in range(n):
+            a = i/n*math.tau; x, y = math.cos(a), math.sin(a); m = (abs(x)**4+abs(y)**4)**.25; open_ = min(1, max(0, (abs(math.atan2(math.sin(a-hole), math.cos(a-hole)))-.16)/.4))
+            z = zz*open_*(1+.35*math.sin(a*3+1)) if k < 2 else .02; row.append(V((cx+x/m*rx*(f if k else .97), cy+y/m*ry_*(f if k else .97), z)))
+        rows.append(row)
+    for a, b in zip(rows[::-1], rows[-2::-1]):
+        for i in range(n): j = (i+1) % n; p, q, r, s = a[i], a[j], b[j], b[i]; [face('blownsalt', f, tone(.86, 1, .012)) for f in ((p, q, r), (p, r, s))]
+
+def vault_along_x(x0, y, L, R_=2.5, H=.55, UP=1.45, ends=(True, True), door=None):
+    salt_vault((x0, y, 0), (1, 0, 0), L, R_, H, UP, w=2.0, step=1.6)
+    if ends[0]: salt_end((x0, y, 0), (-1, 0, 0), R_, H, UP, C=.9)
+    if ends[1]: salt_end((x0+L, y, 0), (1, 0, 0), R_, H, UP, C=.9)
+
+def water_door(x, y, L=1.6, H=.9, UP=.55):
+    salt_porch((x, y, 0), (0, -1, 0), L, .6, H, UP, 'open')
+
+def tank_long():
+    vault_along_x(-12.5, 0, 25, 2.5); water_door(-6.0, -2.1); salt_drift(0, 0, 12.6, 2.55, 1.0, hole=-1.92)
+    for x in (-8, 0, 8): loft('saltblock', [ring(x, 0, .32, 2.0, 6), ring(x, 0, .22, 2.6, 6)], t=(.8, 1)); face('dark', ring(x, 0, .18, 2.62, 6), (1, 1, 1))
+def tank_three():
+    for y in (-4.0, 0, 4.0): vault_along_x(-10, y, 20, 2.15, .6, 1.35)
+    water_door(-4.0, -5.7, 1.8); salt_drift(0, 0, 10.1, 6.1, 1.05, hole=-1.9)
+    for x in (-6, 2, 7): loft('saltblock', [ring(x, 0, .32, 1.85, 6), ring(x, 0, .22, 2.45, 6)], t=(.8, 1)); face('dark', ring(x, 0, .18, 2.47, 6), (1, 1, 1))
+def tank_in_the_lava():
+    'at an old volcano a wall of salt closes the tube, and the water comes down from the crater'
+    n = 14
+    def arch(y, R_, H): return [V((-R_*math.cos(i/n*PI), y+rnd.uniform(-.25, .25)*(0 < i < n), H*math.sin(i/n*PI)**.8)) for i in range(n+1)]
+    O = [arch(y, r, h) for y, r, h in ((0, 8.4, 7.6), (6, 9.6, 8.8), (13, 10.0, 10.5), (20, 7.0, 13.0), (25, 2.5, 14.5))]
+    for A, B in zip(O, O[1:]):
+        for i in range(n): p, q, r, s = A[i], A[i+1], B[i+1], B[i]; [outward('lava', list(f), sum(f, V((0, 0, 0)))/3-V((0, sum(v.y for v in f)/3, -1)), tone(.72, 1)) for f in ((p, q, r), (p, r, s))]
+    inner = arch(0, 4.0, 4.2)
+    for i in range(n): outward('lava', [O[0][i], O[0][i+1], inner[i+1], inner[i]], (0, -1, 0), tone(.7, .95))
+    P = at((0, .5, 0), (1, 0, 0))[0]; z = 0
+    while z < 4.1:
+        h = rnd.uniform(.4, .5); half = 4.0*math.sqrt(max(0, 1-(min(z+h*.5, 4.15)/4.2)**2.5)); x = -half
+        while x < half-.15:
+            x1 = min(half, x+rnd.uniform(.6, 1.0))
+            if not (z < 1.5 and x1 > -.6 and x < .6): tile_([P(x, z), P(x1, z), P(x1, z+h), P(x, z+h)], V((0, -1, 0)), rnd.uniform(.03, .1), salt_tone())
+            x = x1
+        z += h
+    face('dark', [P(-.65, 0, -.3), P(.65, 0, -.3), P(.65, 1.55, -.3), P(-.65, 1.55, -.3)], (1, 1, 1)); box('saltblock', P(0, 1.5, .05), (1.7, .4, .3))
+    top = sum(O[-1], V((0, 0, 0)))/len(O[-1])          # the far end of the tube is full of old lava
+    for i in range(n): outward('lava', [top, O[-1][i], O[-1][i+1]], (0, 1, 0), tone(.7, .95))
+    line = [row[3]+V((0, 0, .15)) for row in O][::-1]+[V((-6.4, -2.2, .25))]      # the channel from the crater lies on the rock
+    for a, b in zip(line, line[1:]): beam(a, b, .8, .24, 'saltblock')
+def tank_poor():
+    'the clan shows it to strangers, so slave hunters believe that this is all'
+    vault_along_x(-2.3, 0, 4.6, 1.3, .35, .85); water_door(0, -1.1, 1.1, .5, .35); salt_drift(0, 0, 2.4, 1.35, .55)
+
+KILN = ['brick', 'block', 'raw', 'thatch', 'earth', 'lit', *BASIC]; HORN = ['thatch', 'plank', 'rope', 'bark', *BASIC]; TANK = ['saltblock', 'blownsalt', *BASIC]
+SCHOOL = ['thatch', 'cut', 'stone', *BASIC]
 SPECIAL = {
     'mill-in-the-stream': (mill_in_stream, MILL),
     'mill-below-a-pond': (mill_below_pond, MILL+['crag', 'plank', 'water']),
@@ -313,7 +559,12 @@ SPECIAL = {
     'scale-half-stone-half-planks': (scale_half_and_half, SCALE),
     'scale-two-houses-one-roof': (scale_two_houses, SCALE),
     'scale-for-heavy-loads': (scale_for_heavy_loads, SCALE+['stone', 'rope']),
-    'scale-beside-the-store': (scale_beside_the_store, SCALE)}
+    'scale-beside-the-store': (scale_beside_the_store, SCALE),
+    'kiln-one-oven': (kiln_one, KILN), 'kiln-two-ovens': (kiln_two, KILN), 'kiln-in-the-slope': (kiln_in_the_slope, KILN), 'kiln-long-oven': (kiln_long, KILN),
+    'school-tranelle': (school_tranelle, SCHOOL+['brick', 'block', 'tan']), 'school-mere': (school_mere, SCHOOL+['plank', 'bark', 'fresh']), 'school-varagne': (school_varagne, SCHOOL+['earth', 'clay']),
+    'school-neresol': (school_neresol, SCHOOL+['lava', 'soil']), 'school-medrenne': (school_medrenne, ['turf', 'cut', 'stone', 'log', 'logpale', 'field', *BASIC]),
+    'horn-four-posts': (horn_four_posts, HORN), 'horn-one-trunk': (horn_one_trunk, HORN), 'horn-on-a-rock': (horn_on_a_rock, HORN+['crag', 'rimcut', 'rimblock', 'door']), 'horn-on-the-store': (horn_on_the_store, HORN+['crag', 'rimcut', 'door']),
+    'tank-long-vault': (tank_long, TANK), 'tank-three-vaults': (tank_three, TANK), 'tank-in-the-lava-tube': (tank_in_the_lava, TANK+['lava']), 'tank-of-a-poor-village': (tank_poor, TANK)}
 if __name__ == '__main__':
     for name in sys.argv[2:] or SPECIAL:
         make, paints = SPECIAL[name]; img = start(name, paints); rnd.seed(name); make()
