@@ -247,6 +247,8 @@ const imports = (wasm) => {
     },
     state: () => scratch.save(),
     // Bit 1: the first one wins. Bit 2: somebody dies.
+    rival: (town, k) => word(tuned.votes?.rival(now.folk, text(town), k) ?? null),
+    bid: (town, candidate, ambition, roll) => tuned.votes?.bid(now.folk, text(town), text(candidate), ambition, roll) ?? 0,
     duel: (one, two, roll) => {
       const end = tuned.seats.duel({ ...person(one), name: 'one' }, { ...person(two), name: 'two' }, { next: () => roll });
       return (end.winner === 'one' ? 1 : 0) | (end.end === 'dies' ? 2 : 0);

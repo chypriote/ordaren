@@ -47,6 +47,7 @@ import { companiesYear, firstCompanies } from '../companies/companies.mjs';
 import { despair, firstState, stateYear } from '../towns/state.mjs';
 import { deedsYear } from '../people/deeds.mjs';
 import { carry, emptiesPurses, firstChest, richer } from '../trade/chest.mjs';
+import { fillsPurses, livesIn } from '../towns/votes.mjs';
 import { affords, attackForGrain, borrowForBread, debtYear, loot } from '../trade/debts.mjs';
 import { firstMarket, marketYear } from '../trade/market.mjs';
 import { protectionYear } from '../protection/protection.mjs';
@@ -237,6 +238,8 @@ export function harvest(before, seed, wars = before.wars) {
   };
   const tellDeed = (event) => { if (!event) return; tellFolk(event); felt(event); };
   food.lands = lands;
+  livesIn(food);
+  fillsPurses(food, sky, own('the purses'));
   medrenneEats(food, sky, tell);
   freeEat(food, sky, own('the hungry of the villages'), tell);
   placesEat(food, sky, own('the hungry of the new towns'), tell);

@@ -20,7 +20,7 @@ macro_rules! group {
 
 group!(People { adult from_the_parents wants_more wants_more_steep is_false is_false_steep });
 group!(Training { home school order court guard duel child stays knows_no_living_sword first_sword school_age adult pupil rules knight_training knight_cleverness knight_loyalty });
-group!(Seats { weak_years want_to_lead close without_a_lord own_child claim_years flees_to ambitious steep_ambition clever steep_clever });
+group!(Seats { weak_years want_to_lead close without_a_lord own_child claim_years flees_to ambitious steep_ambition clever steep_clever bids });
 group!(Heart {
     loves young an_enemy near war_in_the_house a_large_quarrel sends_home no_child too_old friends loyal neighbors same_age no_quarrel many_friends
     promises child_from child_to breaks revenge brave forgets forgives good has_guards others_fight new_life

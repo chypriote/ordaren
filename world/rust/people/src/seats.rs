@@ -24,6 +24,12 @@ struct Fought {
     by_duel: bool,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum Wants {
+    Person(usize),
+    Trader(usize),
+}
+
 impl Folk {
     /// Two people fight for a seat. The one who sits there has the guards.
     fn fight(&mut self, seat: usize, holds: usize, wants: usize, luck: &mut Luck) -> Fought {
@@ -189,15 +195,11 @@ impl Folk {
             .collect();
         let now = self.who(self.seats[seat].holder);
         let traders: [[f64; 2]; 2] = std::array::from_fn(|_| [round(luck.near(4.0, 9.0)), round(luck.near(4.0, 9.0))]);
-        #[derive(Clone, Copy, PartialEq)]
-        enum Wants {
-            Person(usize),
-            Trader(usize),
-        }
+        let bourgeois: [Wants; 2] = std::array::from_fn(|k| self.find(js::rival(land, k as u32)).map_or(Wants::Trader(k), Wants::Person));
         let mut want: Vec<Wants> = Vec::new();
         let able = |i: usize| self.all[i].alive() && self.age(i) >= 25.0 && !self.all[i].fled();
         let sitting = (self.all[now].alive() && !self.all[now].fled()).then_some(now);
-        for one in nobles.iter().copied().filter(|&i| able(i)).chain(sitting).map(Wants::Person).chain([Wants::Trader(0), Wants::Trader(1)]) {
+        for one in nobles.iter().copied().filter(|&i| able(i)).chain(sitting).map(Wants::Person).chain(bourgeois) {
             if !want.contains(&one) {
                 want.push(one);
             }
@@ -212,6 +214,34 @@ impl Folk {
                 (one, ambition + cleverness + if one == Wants::Person(now) { mood - 3.0 } else { 0.0 } + luck.near(0.0, 10.0))
             })
             .collect();
+        // Each candidate pays for the votes, and a family pays only once. The largest bid adds the most.
+        let mut paid: Vec<(Word, f64)> = Vec::new();
+        // The bids have their own rolls, so they change nothing else.
+        let mut rolls = luck.at(&["bids"]);
+        let bids: Vec<f64> = want
+            .iter()
+            .map(|&one| {
+                let (who, owner, ambition) = match one {
+                    Wants::Person(i) => {
+                        let family = self.all[i].family;
+                        (self.all[i].id, if truthy(family) { family } else { self.all[i].id }, self.all[i].stats[AMBITION])
+                    }
+                    Wants::Trader(i) => (EMPTY, EMPTY, traders[i][0]),
+                };
+                if let Some(&(_, grams)) = paid.iter().find(|&&(paid, _)| owner != EMPTY && paid == owner) {
+                    return grams;
+                }
+                let grams = js::bid(land, who, ambition, rolls.next());
+                paid.push((owner, grams));
+                grams
+            })
+            .collect();
+        let most = bids.iter().copied().fold(0.0, f64::max);
+        if most > 0.0 {
+            for ((_, points), grams) in points.iter_mut().zip(bids) {
+                *points += self.rules.seats.bids * grams / most;
+            }
+        }
         points.sort_by(|one, two| two.1.total_cmp(&one.1));
         let close = points[0].1 - points[1].1 < self.rules.seats.close;
         let winner = match points[0].0 {
