@@ -49,7 +49,7 @@ class Animal:
             for li in p.loop_indices:
                 v = me.vertices[me.loops[li].vertex_index].co; col.data[li].color = (*(k/.8), 1); uv.data[li].uv = (v[u]/size+off[0], v[w]/size+off[1])
         o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); s.parts.append(o); return o
-    def loft(s, R, color, mat, n=10, wob=.035, jit=.04, turn=0, name='part'):
+    def loft(s, R, color, mat, n=10, wob=.035, jit=.04, turn=0, name='part', floor=None):
         'R: stations (x, row, half height across the way, half width[, side]). A ring turns with the way of the line through the stations.'
         V, F, I = [], [], []; last = None; C = [s.P(r[0], r[1], r[4] if len(r) > 4 else 0) for r in R]
         for k, r in enumerate(R):
@@ -66,6 +66,8 @@ class Animal:
                 j = (i+1) % n
                 F += [(a[i], b[i], a[j]), (b[i], b[j], a[j])] if k % 2 == 0 else [(a[i], b[i], b[j]), (a[i], b[j], a[j])]
         F += [tuple(I[0]), tuple(I[-1])]
+        if floor is not None:
+            for v in V: v.z = max(v.z, (s.ground-floor)/s.ppm)
         return s.solid(V, F, color, mat, jit, name)
     def cone(s, base, tip, r, color, mat, n=4, name='cone'):
         'base, tip: points in meters; r in pixels'
@@ -91,6 +93,29 @@ class Animal:
         V = [P(-1.35, .05, .05), P(-.7, 1.05, .2), P(.7, 1.05, .2), P(1.35, .05, .05), P(.65, a*.5+b*.5, .62), P(-.65, a*.5+b*.5, .62)]
         V[4], V[5] = P(.65, b, .62), P(-.65, a, .62)
         s.solid(V, [(0, 1, 5), (1, 2, 5), (2, 4, 5), (2, 3, 4)], lambda *a: lid, mat, jit=.02, name='eye-lid', closed=False)
+    def tube(s, R, color, mat, n=6, jit=.04, name='tube'):
+        'a tube that may go any way: R is (x, row, side, radius)'
+        C = [s.P(*r[:3]) for r in R]; V, F, I = [], [], []; u = None
+        for k, r in enumerate(R):
+            t = (C[min(k+1, len(R)-1)]-C[max(k-1, 0)]).normalized(); u = t.orthogonal() if u is None else u-t*u.dot(t); u.normalize(); w = t.cross(u)
+            I.append(list(range(len(V), len(V)+n))); V += [C[k]+(u*math.cos(2*math.pi*i/n)+w*math.sin(2*math.pi*i/n))*r[3]/s.ppm for i in range(n)]
+        for a, b in zip(I, I[1:]):
+            for i in range(n): j = (i+1) % n; F += [(a[i], b[i], a[j]), (b[i], b[j], a[j])]
+        return s.solid(V, F+[tuple(I[0]), tuple(I[-1])], color, mat, jit, name)
+    def sheet(s, G, color, mat, thick=5, jit=.04, name='sheet'):
+        'a thin skin through a grid of points (x, row, side): rows of the same length. thick: pixels'
+        P = [[s.P(*p) for p in r] for r in G]; h, w = len(P), len(P[0]); N = []
+        for i in range(h):
+            for j in range(w):
+                a = P[min(i+1, h-1)][j]-P[max(i-1, 0)][j]; b = P[i][min(j+1, w-1)]-P[i][max(j-1, 0)]; n = a.cross(b); N.append(n.normalized() if n.length > 1e-9 else Vector((1, 0, 0)))
+        V = [P[i][j]+N[i*w+j]*q*thick/2/s.ppm for q in (1, -1) for i in range(h) for j in range(w)]; F = []
+        for o in (0, h*w):
+            for i in range(h-1):
+                for j in range(w-1):
+                    q = (o+i*w+j, o+(i+1)*w+j, o+(i+1)*w+j+1, o+i*w+j+1); F.append(q if o == 0 else q[::-1])
+        edge = [(0, j) for j in range(w)]+[(i, w-1) for i in range(1, h)]+[(h-1, j) for j in range(w-2, -1, -1)]+[(i, 0) for i in range(h-2, 0, -1)]
+        for (a, b), (c, d) in zip(edge, edge[1:]+edge[:1]): F.append((a*w+b, c*w+d, h*w+c*w+d, h*w+a*w+b))
+        return s.solid(V, F, color, mat, jit, name, closed=False)
     def save(s):
         os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, s.name+'.glb')
         bpy.ops.export_scene.gltf(filepath=path, export_image_format='JPEG', export_image_quality=92, export_yup=True)
