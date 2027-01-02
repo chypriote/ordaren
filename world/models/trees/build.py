@@ -169,11 +169,15 @@ def olmalbi(M, seed='a', cell=7.5, bare=None):
     for ps in cols.values():                       # strands of small leaves that hang from the crown
         ps = sorted(ps, key=lambda p: -p[1]); top = ps[0]; above = crown[crown[:, 1] > top[1]]
         if not len(above): continue
-        c = above[np.linalg.norm(above-top, axis=1).argmin()]; end = ps[-1]-(0, .4, 0); tube(M, [c, top, end], [.08, .06, .04], 3, 14)
+        c = above[np.linalg.norm(above-top, axis=1).argmin()]
+        if np.linalg.norm(c-top) > 5: continue          # a strand that is far from the crown shows as a bare thread
+        end = top+(ps[-1]-top)*min(1, 7/max(top[1]-ps[-1][1], 7))-(0, .4, 0); tube(M, [c, top, end], [.09, .07, .05], 3, 14)
         for p in ps:
             p = top+(end-top)*((top[1]-p[1])/max(top[1]-end[1], .1))      # the leaf is on its strand
-            x, y, W, H = MASS; uv = [(x+.5*W, y+.5*H)]*3; col = np.array((1.8, 2.0, 2.0))*rnd.uniform(.8, 1.1); a = unit(np.array((rnd.gauss(0, 1), 0, rnd.gauss(0, 1))))*.35
-            M.tri([p+(0, .6, 0), p+a, p-(0, .6, 0)], uv, col); M.tri([p+(0, .6, 0), p-(0, .6, 0), p-a], uv, col)
+            x, y, W, H = MASS; uv = [(x+.5*W, y+.5*H)]*3
+            for q in (p, p+(0, .8, 0)):     # two leaves, so that the strand is thick with them
+                col = np.array((1.8, 2.0, 2.0))*rnd.uniform(.8, 1.1); a = unit(np.array((rnd.gauss(0, 1), 0, rnd.gauss(0, 1))))*.7
+                M.tri([q+(0, .8, 0), q+a, q-(0, .8, 0)], uv, col); M.tri([q+(0, .8, 0), q-(0, .8, 0), q-a], uv, col)
 
 V3 = lambda *a: np.array(a, float)
 
@@ -285,7 +289,7 @@ TREES = [('olmari', olmari, B, G), ('village-tree', village, B, G), ('olmalbi', 
 for grove, seed, bare in (('umbraprim', 'a', (-1.8, .8)), ('pluvisem', 'c', None), ('acolinoi', 'd', None), ('tornasel', 'b', None), ('fermafoi', 'e', None), ('nebianova', 'f', None)):
     TREES.append(('olmalbi-'+grove, partial(olmalbi, seed=seed, cell=10.5, bare=bare), 'trees/bark-white.jpg', T_))
 made = set()
-for name, make, bark, leaves in TREES:
+for name, make, bark, leaves in [t for t in TREES if len(__import__('sys').argv) < 2 or t[0].startswith(__import__('sys').argv[1])]:
     image = 'paint-%s.jpg' % {'travel/bark.jpg': 'green', 'trees/bark-white.jpg': 'white', 'trees/bark-grey.jpg': 'grey', 'trees/bark-metal.jpg': 'metal'}[bark]
     if image not in made: brighten(atlas(bark, leaves), leaves).save(os.path.join(HERE, image), quality=88); made.add(image)
     rnd.seed(name); M = Mesh(); make(M); glb(M, os.path.join(HERE, name+'.glb'), image, leaves)
