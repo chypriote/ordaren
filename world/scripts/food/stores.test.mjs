@@ -2,21 +2,22 @@
 // node --test world/scripts/food/stores.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SLOW, many, years } from '../shared/runs.mjs';
-import { harvest } from './food.mjs';
+import { availableParallelism } from 'node:os';
+import { SLOW, many } from '../shared/runs.mjs';
+import { history } from './history.mjs';
 
-test('food 1: ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty', SLOW, () => {
-  const hard = (events) => events.filter(({ what, region, miss }) => what === 'hunger' && region === 'Tranelle' && miss > 0.05).length;
-  const isLow = ({ lands }) => lands.filter(({ pays, store, full }) => pays && store < 0.6 * full).length >= 3;
-  // One history for each seed gives all three answers. The first 40 go on to the year 25.
-  const worlds = many.slice(0, 80).map((seed, i) => {
-    const { luck, food, events } = years(seed, 12);
-    const low = isLow(food);
-    if (i >= 40) return { low };
-    const early = hard(events.filter(({ year }) => year <= 8));
-    for (let half = 0, now = food; half < 2 * 13; half++) { const end = harvest(now, luck); now = end.food; events.push(...end.events); }
-    return { low, early, late: hard(events) };
-  });
+// Plays the seeds, one on each processor, and keeps their order. The first 40 go on to the year 25.
+async function worldsOf(seeds) {
+  const waits = seeds.entries(), worlds = [];
+  await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+    for (const [i, seed] of waits) worlds[i] = await history(seed, i < 40);
+  }));
+  return worlds;
+}
+
+test('food 1: ten calm years, the stores of Varagne open after about ten years, and hunger comes to the Mere after about twenty', SLOW, async () => {
+  // One history for each seed gives all three answers.
+  const worlds = await worldsOf(many.slice(0, 80));
   assert.ok(worlds.filter(({ early }) => early).length < 8);
   assert.ok(worlds.filter(({ late }) => late).length > 28);
   const low = worlds.filter((world) => world.low);

@@ -56,7 +56,7 @@ export const carry = (from, to, people) => to && moves(from, to, coinsOf(from) *
 export const crevicesOf = ({ lands }) => landIn(lands, 'the crevices');
 
 // A named person who is paid keeps the coins in a purse, a part of the chest of the town where the person is.
-// Rule: trade 24.
+// Rule: trade 32.
 export function fills(land, { id, family }, grams) {
   land.purses = { ...land.purses, [id]: { family, grams: grams + (land.purses?.[id]?.grams ?? 0) } };
 }
@@ -65,7 +65,7 @@ export function fills(land, { id, family }, grams) {
 export const rulersCoins = (land) => Object.values(land.purses ?? {}).reduce((coins, { family, grams }) => (family && family === land.ruler?.family ? coins : coins - grams), coinsOf(land));
 
 // After a death, the coins are the town's again. It is the town where the person dies.
-// Rule: trade 24.
+// Rule: trade 32.
 export function emptiesPurses({ lands, folk }) {
   for (const land of lands) {
     for (const [id, { grams }] of Object.entries(land.purses ?? {})) {

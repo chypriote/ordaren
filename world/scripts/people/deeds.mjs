@@ -15,7 +15,7 @@ import { comesOut } from './court.mjs';
 import { homesApart, wrongs } from './heart.mjs';
 import { age, change, childrenOf, isAdult, isAlive, isFalse, newPerson, seatsOf, wantsMore } from './people.mjs';
 import { refuses, saysNo } from './refuses.mjs';
-import { dies, flees, heirs, seatOfTown, sit, WEAK_YEARS } from './seats.mjs';
+import { dies, flees, heirs, seatOfTown, sit, WEAK_YEARS, RULING } from './seats.mjs';
 
 const km = (one, two) => way(one, two)?.km ?? Infinity;
 const landOf = ({ lands }, town) => landIn(lands, town);
@@ -313,7 +313,7 @@ const PRIEST = 0.02, CLEVER = 6.5, YOUNG = [15, 28];
 // Rule: people 38.
 export function priests(food, luck, tell) {
   const { folk } = food;
-  for (const seat of folk.seats.filter(({ rules, how }) => rules && how === 'first child')) {
+  for (const seat of folk.seats.filter(({ rules, how }) => rules && RULING.includes(how))) {
     const [first] = heirs(folk, seat);
     for (const one of childrenOf(folk, seat.holder)) {
       const years = age(folk, one);

@@ -1,6 +1,6 @@
 // The people with a name: who they are on the first day, how a new one appears, and how life changes them.
 import { personName, withChance } from '../../../names/names.mjs';
-import { copied, firstDay } from '../shared/lists.mjs';
+import { copied, firstDay, inGroup } from '../shared/lists.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { teacherOf, trainingOf } from '../war/training.mjs';
 import { OP, play, tune } from './rust.mjs';
@@ -41,6 +41,9 @@ const NAMES_OF = { Mirova: 'Piassut' };
 const isOndavanClan = new Set(firstDay('people').filter(({ role }) => role.startsWith('Leader of the clan')).map(({ group }) => group));
 const namePlace = (home) => NAMES_OF[home] ?? (isOndavanClan.has(home) ? 'Barlegne' : home);
 
+// The lords of some towns do not go to the first child.
+const OWN_WAY = Object.fromEntries(['the oldest', 'the heads choose'].flatMap((way) => inGroup(way).map((town) => [town, way])));
+
 export const firstPeople = copied(() => {
   const all = {}, seats = [];
   for (const row of firstDay('people')) {
@@ -56,7 +59,7 @@ export const firstPeople = copied(() => {
     const [, how, kind] = SEATS.find(([what]) => what.test(row.role)) ?? [];
     if (how) {
       const title = row.role.replace(/, (sits in the council|sword bearer|a rich trader|from a noble family)$/, '').replace(/ this year$/, '');
-      seats.push({ id: `${row.group} ${seats.length}`, title, land: row.group, place: row.lives_in, how, ...kind, holder: one.id, since: 1041 - Math.max(0, Math.round((age - 24) / 2)), weak: 0 });
+      seats.push({ id: `${row.group} ${seats.length}`, title, land: row.group, place: row.lives_in, how: kind.rules ? OWN_WAY[row.group] ?? how : how, ...kind, holder: one.id, since: 1041 - Math.max(0, Math.round((age - 24) / 2)), weak: 0 });
     } else one.is = /^(Wizard|Pupil)/.test(row.role) ? 'wizard' : /in the cabal$/.test(row.role) ? 'cabal' : /^Apprentice/.test(row.role) ? 'apprentice' : /^Slave/.test(row.role) ? 'slave' : row.sword ? 'bearer' : '';
   }
   // Brothers and sisters have the same parents, whose names the list does not give.

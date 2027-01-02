@@ -12,9 +12,12 @@ Who the people with a name are, how they live, and who follows on a seat. The [f
 
 ## Who follows
 
-- **people 6. The first child follows** in Tranelle and in the offices of Varagne. If there is no child, a brother or sister follows, then their children.
+- **people 6. The first child follows** in Tranelle and in the offices of Varagne. If there is no child, a brother or sister follows, then their children. In [Malfan](../../../wiki/places/tranelle/mere-west/malfan.md) and [Ulonda](../../../wiki/places/tranelle/mere-south-east/ulonda.md), the oldest of the family follows: cousins count too.
 - **people 7. On the islands, the first daughter follows,** and only women sit on these seats.
 - **people 8. A city of Neresol elects,** and the noble families bid for the votes. A clan of Medrenne chooses.
+- **people 46. In [Caldrun](../../../wiki/places/tranelle/mere-north-east/caldrun.md) and [Tagnova](../../../wiki/places/tranelle/mere-north-east/tagnova.md), the heads of the houses choose one of themselves** for life. A town with heads or an election has more houses when it is larger: the root of its people in 400, and 2 at the least. A head who does not get the seat can fight for it, also in Neresol. After a rising, the heads choose again.
+- **people 47. The leader of a rising** rules for life. A very ambitious one leaves the seat to the first child, and a very clever one to a council or to the heads. Else a grown person of the town follows. A council is the heads together, and one of them speaks.
+- **people 48. A mayor whom a lord names** rules for life, and then the lord names the next one.
 - **people 9. The bearers of an order duel** until all others give up, and sometimes one dies.
 - **people 10. A dead bearer's sword goes to another knight of the order.** Also an order without a bearer gets a leader this way.
 - **people 11. A child gets a regent,** the other parent or the nearest adult relative. Neighbors see a weak time. When the child is grown up, an ambitious regent does not always leave.

@@ -36,6 +36,7 @@ import { firstRoads } from '../orders/tolls.mjs';
 import { drySeaYear, firstDrySea } from '../clans/drysea.mjs';
 import { firstMedrenne, medrenneEats, medrenneYear } from '../clans/medrenne.mjs';
 import { earns, firstTrade, paid, tradeYear } from '../trade/trade.mjs';
+import { firstGuilds } from '../trade/guilds.mjs';
 import { firstForest, forestYear } from '../forest/forest.mjs';
 import { firstFree, freeEat, freeYear } from '../villages/free.mjs';
 import { firstPlaces, placesEat, placesYear } from '../places/places.mjs';
@@ -205,7 +206,9 @@ function firstLands() {
 const firstBandits = Object.fromEntries(Object.entries(BANDS).map(([region, name]) => [region, +bands.find((row) => row.name === name).fighters]));
 // Rule: protection 10.
 const firstPacts = () => firstDay('ties').filter(({ tie }) => tie === 'alliance').map(({ town, city }) => ({ towns: [city, town], kind: 'defence', against: null, why: 'the way', since: 0, rulers: [] }));
-export const firstFood = copied(() => { const lands = firstLands(), folk = firstPeople(); cityRulers(folk, lands); for (const land of lands) if (land.ruler && !seatOfTown(folk, land.name)) land.ruler = asleep(land.name, FIRST_YEAR) ?? COUNCIL; return { year: 1, half: 1, memory: {}, usualCarts: sum(lands, ({ buys }) => buys) / 2, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, feelings: {}, pacts: firstPacts(), fought: {}, wars: [], folk, roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, scars: [], story: firstStory(), peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), debts: [], clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), places: firstPlaces(), seekers: [], troubles: firstTroubles(), market: firstMarket(lands, firstOrders()), companies: firstCompanies(), arrives: 1, passes: 1 }; });
+export const firstFood = copied(() => { const lands = firstLands(), folk = firstPeople(); cityRulers(folk, lands); for (const land of lands) if (land.ruler && !seatOfTown(folk, land.name)) land.ruler = asleep(land.name, FIRST_YEAR) ?? COUNCIL; const food = { year: 1, half: 1, memory: {}, usualCarts: sum(lands, ({ buys }) => buys) / 2, lands, faith: firstFaith(lands), sick: firstSickness(), customs: firstCustoms(), news: [], mines: firstMines(), bandits: { ...firstBandits }, firstBandits, feelings: {}, pacts: firstPacts(), fought: {}, wars: [], folk, roads: firstRoads(), orders: firstOrders(), secrets: firstSecrets(), magic: firstMagic(), beasts: firstBeasts(), kings: {}, scars: [], story: firstStory(), peaces: [], lies: [], martyrs: [], upstarts: [], fallen: [], closed: 0, wary: 0, trade: firstTrade(), debts: [], clans: { medrenne: firstMedrenne(), drySea: firstDrySea() }, forest: firstForest(), free: firstFree(), places: firstPlaces(), seekers: [], troubles: firstTroubles(), market: firstMarket(lands, firstOrders()), companies: firstCompanies(), arrives: 1, passes: 1 };
+  firstGuilds(food);
+  return food; });
 
 // One harvest, and the half year until the next one. "wars" are the names of the lands where an army stood before this harvest.
 // Rule: food 14.

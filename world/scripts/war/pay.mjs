@@ -12,6 +12,7 @@ import { found } from '../companies/companies.mjs';
 import { coinsOf, crevicesOf, fills, moves, rulersCoins } from '../trade/chest.mjs';
 import { metalCart } from '../trade/market.mjs';
 import { warLoan } from '../trade/debts.mjs';
+import { guildCoins, guildsIn, taxesOf } from '../trade/guilds.mjs';
 
 const places = Object.fromEntries(firstDay('places').map((row) => [row.place, row]));
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
@@ -43,7 +44,7 @@ export const partOf = (land) => share(land.ruler) * rulersCoins(land);
 export const leftOfPart = (land) => Math.max(0, canSpend(land) - (land.used ?? 0));
 
 // A ruler, or somebody of the family, pays a named person. The coins are used up, and go to the town of that person.
-// Rule: war 42, trade 24.
+// Rule: war 42, trade 32.
 export function paysPerson(food, land, one, grams) {
   const home = landIn(food.lands, one.home) ?? land;
   spend(land, grams);
@@ -106,7 +107,9 @@ export function payYear(food, luck, tell) {
     const seat = landIn(food.lands, name), { ruler } = seat, own = luck.at(name);
     const custom = has(food, 'armies that fight all year', name);
     const towns = lands.map((land) => {
-      let budget = share(ruler) * rulersCoins(land) - (land.spent ?? 0);
+      // The ruler takes only the tax from the coins of a guild (trade 25).
+      const guilds = sum(guildsIn(food, land.name), (guild) => guildCoins(food, guild));
+      let budget = share(ruler) * (rulersCoins(land) - guilds) + taxesOf(food, land.name) - (land.spent ?? 0);
       budget = ransoms(food, land, Math.max(0, budget));
       // A loyal ruler pays against hunger first, and an ambitious one pays the fighters first.
       if (ruler.loyalty >= ruler.ambition && land.hungry) budget -= land.owed ?? 0;

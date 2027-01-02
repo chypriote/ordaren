@@ -6,7 +6,7 @@ import { firstFood } from '../food/food.mjs';
 import { landIn } from '../shared/lists.mjs';
 import { coinsOf, emptiesPurses, rulersCoins } from '../trade/chest.mjs';
 
-test('trade 24: a ruler takes nothing from the purse of another family, and after a death the coins are the town\'s again', () => {
+test('trade 32: a ruler takes nothing from the purse of another family, and after a death the coins are the town\'s again', () => {
   const food = firstFood(), land = landIn(food.lands, 'Foscar'), had = coinsOf(land);
   food.folk.all.x = { id: 'x', home: 'Ferrun' };
   land.purses = { x: { family: 'Other', grams: 100 } };

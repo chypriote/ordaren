@@ -5,7 +5,7 @@
 const HARVEST = ['bad harvest', 'very bad harvest'];
 const WARS = ['attack', 'a realm grows', 'the others unite', 'an order takes a town', 'two orders fight', 'the lords unite', 'the realm of the knights attacks', 'brigands attack a town', 'a war at the edge of the forest', 'a town takes the mine', 'the orders punish one of them', 'the orders hunt together'];
 // These bring two together. All other events that name two set them against each other.
-const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two houses marry', 'a clan shares its water', 'free villages swear to a lord', 'under protection', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
+const FRIENDLY = ['shares', 'two rulers become friends', 'two houses promise their children', 'somebody forgives', 'a pact', 'a marriage', 'letters become a peace', 'two guilds marry', 'a clan shares its water', 'free villages swear to a lord', 'under protection', 'the forest opens', 'a peace with one hard sentence', ...HARVEST];
 // Who dies or loses the seat in each kind of event.
 const LOSES = {
   attack: (one) => (one.fallen ?? []).map((name) => one.leaders?.[name]?.id),
@@ -200,9 +200,7 @@ const CAUSES = {
   'the mine is free': (one, { last }) => last('a town takes the mine', '', Infinity),
   'the coin is good again': (one, { last }) => last('the thin coins', '', Infinity),
   'a town takes the mine': (one, { last }) => last('the thin coins', ''),
-  'two houses marry': (one, { last }) => last('two houses fight', one.land),
-  'a house is ruined': (one, { last }) => last('two houses fight', one.land),
-  'two houses are ruined': (one, { last }) => last('two houses fight', one.land),
+  'a guild takes over': (one, { last }) => last('a guild lends', one.land, Infinity),
 
   'a new custom': (one, { last }) => ({
     'the children divide the land': () => last('a realm breaks at a death', one.land, 1),
@@ -287,6 +285,8 @@ const CAUSES = {
   'the family ends': follows,
   'the bearers duel': follows,
   'they choose': follows,
+  'a head fights': follows,
+  'the government changes': follows,
   'the best fighter leads': follows,
   'the leader names': follows,
 };

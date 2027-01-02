@@ -8,6 +8,7 @@ import { power } from '../protection/protection.mjs';
 import { less, more } from '../shared/scales.mjs';
 import { way } from '../shared/roads.mjs';
 import { coinsOf, gets } from './chest.mjs';
+import { answers, guildCoins, guildGets, guildOf } from './guilds.mjs';
 import { FARM_CART, SPENDS } from './market.mjs';
 
 const sum = (list, what) => list.reduce((all, one) => all + what(one), 0);
@@ -16,17 +17,18 @@ const round = (number) => +number.toFixed(3);
 // A borrower or a lender is a land or an order. The coins of the orders count for the crevices, so a loan of an order moves "market.orders" too.
 const landOf = (food, name) => food.lands.find((land) => land.name === name);
 const orderOf = (food, name) => food.orders?.all[name];
-const homeOf = (food, name) => (name === 'the crevices' ? 'Nocant' : orderOf(food, name)?.posts[0] ?? name);
-const chestOf = (food, name) => { const order = orderOf(food, name); return order ? order.coins : coinsOf(landOf(food, name)); };
+const homeOf = (food, name) => (name === 'the crevices' ? 'Nocant' : guildOf(food, name)?.city ?? orderOf(food, name)?.posts[0] ?? name);
+const chestOf = (food, name) => { const order = orderOf(food, name), guild = guildOf(food, name); return order ? order.coins : guild ? guildCoins(food, guild) : coinsOf(landOf(food, name)); };
 function put(food, name, grams) {
-  const order = orderOf(food, name);
+  const order = orderOf(food, name), guild = guildOf(food, name);
+  if (guild) return guildGets(food, guild, grams, 'debts');
   if (!order) return gets(landOf(food, name), grams, 'debts');
   order.coins += grams;
   food.market.orders += grams;
 }
 const pays = (food, from, to, grams) => { put(food, from, -grams); put(food, to, grams); };
 // The ruler of a town, or nothing for the crevices and the orders.
-const rulerOf = (food, name) => landOf(food, name)?.ruler;
+const rulerOf = (food, name) => landOf(food, name)?.ruler ?? food.folk.all[guildOf(food, name)?.head];
 
 // The coins that a land has for bread in half a year, and the tons of grain that they buy. Before the first harvest, no town knows
 // what it earns, and the year before the first day was a normal one. So nobody lacks coins then.
@@ -182,7 +184,7 @@ function rises(food, debt, luck, tell) {
     return null;
   }
   if (debt.step === 2) {
-    // Nobody protects an order, and an order protects nobody. A town that already obeys skips this step.
+    // Nobody protects an order or a guild, and they protect nobody. A town that already obeys skips this step.
     if (!town?.ruler || !lord?.ruler || town.holder || town.protector || lord.holder || lord.protector) return rises(food, debt, luck, tell);
     const accepts = luck.happens(ACCEPTS * less(quarrel(food, debt.by, debt.to), 3, 3) * more(power(food.lands, debt.to) / power(food.lands, debt.by), 2, 2));
     if (accepts) {
@@ -194,6 +196,9 @@ function rises(food, debt, luck, tell) {
     }
     return null;
   }
+  // A guild has no army. It answers with its goods.
+  // Rule: trade 26.
+  if (guildOf(food, debt.to)) { answers(food, debt, tell); return null; }
   feel(food, debt.by, debt.to, 3);
   if (town) tell({ what: 'a debt brings a quarrel', land: debt.by, other: debt.to, who });
   return marches(food, debt, luck);
@@ -209,7 +214,7 @@ export function debtYear(food, luck, tell) {
   for (const debt of food.debts) {
     const town = landOf(food, debt.by), own = luck.at(debt.by, debt.to);
     // A debt ends when an order dies or a town is gone, because nobody is left to pay or to ask.
-    if (![debt.by, debt.to].every((name) => landOf(food, name) ?? orderOf(food, name))) continue;
+    if (![debt.by, debt.to].every((name) => landOf(food, name) ?? orderOf(food, name) ?? guildOf(food, name))) continue;
     // A debt ends when the lender takes the town.
     if (town && town.holder === debt.to) continue;
     let paid = 0;
@@ -221,10 +226,14 @@ export function debtYear(food, luck, tell) {
         debt.refused = true;
         debt.step = 3;
         debt.late = 0;
-        feel(food, debt.by, debt.to, 4);
-        tell({ what: 'a debt is refused', land: debt.by, other: debt.to, who: ruler });
-        const attack = marches(food, debt, own.at('refused'));
-        if (attack) attacks.push(attack);
+        const guild = guildOf(food, debt.to);
+        if (guild) answers(food, debt, tell);
+        else {
+          feel(food, debt.by, debt.to, 4);
+          tell({ what: 'a debt is refused', land: debt.by, other: debt.to, who: ruler });
+          const attack = marches(food, debt, own.at('refused'));
+          if (attack) attacks.push(attack);
+        }
       }
     }
     const order = orderOf(food, debt.by), chest = chestOf(food, debt.by);
@@ -239,7 +248,8 @@ export function debtYear(food, luck, tell) {
     }
     debt.grams = round(debt.grams - paid);
     if (debt.grams < 1) {
-      feel(food, debt.by, debt.to, -2);
+      // Coins that a company took make no friends.
+      if (!debt.collected) feel(food, debt.by, debt.to, -2);
       continue;
     }
     open.push(debt);

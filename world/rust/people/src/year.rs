@@ -100,7 +100,7 @@ impl Folk {
         let free: Vec<usize> = self.order.iter().copied().filter(|&i| self.single(i)).collect();
         let mut first = std::collections::HashSet::new();
         for s in 0..self.seats.len() {
-            if self.seats[s].how == FIRST_CHILD || self.seats[s].how == FIRST_DAUGHTER {
+            if [FIRST_CHILD, FIRST_DAUGHTER, THE_OLDEST].contains(&self.seats[s].how) {
                 first.insert(self.seats[s].holder);
                 if let Some(&heir) = self.heirs(s).first() {
                     first.insert(self.all[heir].id);
@@ -313,6 +313,13 @@ impl Folk {
             down(self, seat.holder, 2, &mut stay);
             for &parent in &holder.parents {
                 down(self, parent, 2, &mut stay);
+                // Where the oldest follows, the cousins count too.
+                if seat.how == THE_OLDEST {
+                    for grandparent in self.find(parent).into_iter().flat_map(|one| self.all[one].parents.clone()) {
+                        stay(self, grandparent);
+                        down(self, grandparent, 2, &mut stay);
+                    }
+                }
             }
         }
         for &i in &self.order {
