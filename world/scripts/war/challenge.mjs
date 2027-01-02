@@ -15,12 +15,12 @@ const toTheDeath = (champions, forTown) => (forTown ? 0 : 0.15) + 0.15 * champio
 const SQUIRE_IS_FASTER = 0.8;
 
 // Rules: war 12, war 13.
-export function challenge(attacker, defender, luck, forTown = false) {
+export function challenge(attacker, defender, luck, forTown = false, now = {}) {
   if (!attacker.leader || !defender.leader) return null;
   if (!luck.happens(accepts(attacker, defender) * accepts(defender, attacker))) return null;
   const sides = [attacker, defender];
-  const first = champion(attacker, { name: defender.leader.name }, luck);
-  const champions = [first, champion(defender, first, luck)];
+  const first = champion(attacker, { name: defender.leader.name }, luck, now);
+  const champions = [first, champion(defender, first, luck, now)];
   const fight = duel(...champions, luck, luck.happens(toTheDeath(champions, forTown)));
   const won = champions.findIndex(({ name }) => name === fight.winner);
   const lost = sides[1 - won];

@@ -36,12 +36,12 @@ export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, h
     return leaders[side.name] ? { ...own, leader: leaders[side.name] } : own;
   };
   const weak = (side) => (hungry ? { ...led(side), hope: Math.max(1, side.hope - 2), foodDays: HUNGRY_DAYS } : led(side));
-  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(empty ? leaves(defence(aim.town, now)) : defence(aim.town, now)), aim.town, aim.km, luck) };
+  if (!aim.villages) return { aim, ...attack(led(arrives(who, aim.town, aim.km, holds, now)), weak(empty ? leaves(defence(aim.town, now)) : defence(aim.town, now)), aim.town, aim.km, luck, now) };
 
   const [comes, waits] = [led(army(who, aim.km, now)), weak(army(aim.town, aim.km, now))];
   // So far from home, everybody pulls a cart with food, and nobody is left to fight.
   if (!size(comes) || !size(waits)) return { aim, how: 'stays at home', won: false };
-  const duel = challenge(comes, waits, luck);
+  const duel = challenge(comes, waits, luck, false, now);
   if (duel?.kept) return { aim, how: 'duel', duel, villages: VILLAGES, won: duel.winner === who };
   const fight = battle(...afterBrokenPromise(duel, comes, waits), luck);
   const won = fight.winner === who;
@@ -55,14 +55,14 @@ export function war(who, holds, luck, { now = {}, aim = luck.pick(targets(who, h
   const share = (1 - pullers(2 * comes.days)) / (1 - pullers(comes.days));
   const goesOn = { ...winner, days: 2 * comes.days, fighters: part(winner.fighters, share) };
   const behindWalls = { ...loser, days: 0, carts: 0, walls: guards.walls, fighters: { ...loser.fighters, soldiers: guards.fighters.soldiers } };
-  return { ...first, then: attack(goesOn, behindWalls, aim.town, 2 * aim.km, luck) };
+  return { ...first, then: attack(goesOn, behindWalls, aim.town, 2 * aim.km, luck, now) };
 }
 
-export function attack(comes, waits, town, km, luck) {
+export function attack(comes, waits, town, km, luck, now = {}) {
   // An army that is too weak for the walls and too small to close the town does not go there.
   const how = compare(comes, waits) >= STORMS ? 'storm' : size(comes) * (1 - supply(km)) > size(waits) ? 'siege' : 'stays at home';
   if (how === 'stays at home') return { how, won: false };
-  const duel = challenge(comes, waits, luck, true);
+  const duel = challenge(comes, waits, luck, true, now);
   if (duel?.kept) return { how: 'duel', duel, won: duel.winner === comes.name };
   if (how === 'siege') {
     // Places on the way attack the carts to the camp.

@@ -61,7 +61,10 @@ test('people 33: a threatened ruler pays, kills, or lets the secret come out', (
   const of = (end) => all.find((event) => event.end === end);
   const before = yearWith(1, [], () => {}).food;
   assert.equal(of('pays').food.folk.secrets.length, 1);
-  assert.equal(landOf(of('pays').food, 'Coflens').obeys, landOf(before, 'Coflens').obeys - 1);
+  // The ruler pays from the own part, so the people do not love the ruler less. The one who threatened keeps the coins.
+  const paid = of('pays'), town = landOf(paid.food, 'Coflens');
+  assert.equal(town.obeys, landOf(before, 'Coflens').obeys);
+  assert.ok(town.spent > 0 && town.purses[paid.who].grams === town.spent);
   assert.ok(of('kills').food.folk.all[of('kills').who].dead && of('kills').food.folk.secrets.length === 1);
   assert.equal(of('refuses').food.folk.secrets.length, 0);
 });
