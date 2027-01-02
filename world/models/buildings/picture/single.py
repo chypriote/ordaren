@@ -221,7 +221,7 @@ def block(mat, x, y, z, w, h, d, ry=0, t=None): box(mat, Q(x, y, z), (w, d, h), 
 def bridge_arches(piers, wide, deck, foot, spring, top, base, n=8, cut=True):
     'piers with arches between them. deck(x): the height of the road'
     for x in piers:
-        h = deck(x); block('king', x, base, 0, foot, h-base-1, wide)
+        h = deck(x); block('king', x, base, 0, foot, h-base-1, wide, t=rnd.choice(((1, .98, .94), (.9, .87, .82), (.82, .8, .77), (.95, .9, .82))))
         if cut:                                             # the sharp front and back of a pier, that parts the water
             for s in (-1, 1):
                 z = s*wide/2; tipz = z+s*foot*.8; q = min(h-3, 9)
@@ -232,11 +232,12 @@ def bridge_arches(piers, wide, deck, foot, spring, top, base, n=8, cut=True):
         a, b = piers[i]+foot/2, piers[i+1]-foot/2; c, r = (a+b)/2, (b-a)/2; crown = deck(c)-top; low = min(spring, crown-1)
         f = lambda x: low+(crown-low)*math.sqrt(max(0, 1-((x-c)/r)**2))
         xs = [c-r*math.cos(k/n*PI) for k in range(n+1)]
+        own = rnd.choice(((1, .98, .94), (.9, .87, .82), (.83, .81, .78), (.96, .9, .81), (.88, .88, .86)))
         for x0, x1 in zip(xs, xs[1:]):
             u, v = min(f(x0), deck(x0)-.6), min(f(x1), deck(x1)-.6)
             for s in (-1, 1):
                 z = s*wide/2
-                flat('king', [Q(x0, u, z), Q(x1, v, z), Q(x1, deck(x1), z), Q(x0, deck(x0), z)], (0, -s, 0), o=Q(0, 0, z), along=(1, 0, 0))
+                flat('king', [Q(x0, u, z), Q(x1, v, z), Q(x1, deck(x1), z), Q(x0, deck(x0), z)], (0, -s, 0), tuple(q*rnd.uniform(.95, 1) for q in own), o=Q(0, 0, z), along=(1, 0, 0))
                 w = s*(wide/2+.3); flat('cut', [Q(x0, u, w), Q(x1, v, w), Q(x1, v+1.2, w), Q(x0, u+1.2, w)], (0, -s, 0), tone(.88, 1))
             flat('king', [Q(x0, u, -wide/2-.3), Q(x1, v, -wide/2-.3), Q(x1, v, wide/2+.3), Q(x0, u, wide/2+.3)], (0, 0, -1), (.62, .6, .58))
 
@@ -256,7 +257,7 @@ def figure(x, y, z, h, ry, part=1, king=False, pose=0):
     'a knight of the guard or a king, of stone. part: 1 whole, 2 without a head, 4 only the feet. It looks to +z of the code model'
     s = h/10; M = Matrix.Rotation(ry, 3, 'Z'); o = Q(x, y, z)
     P = lambda a, b, c: o+M @ V((a*s, -c*s, b*s))            # a: to the side, b: up, c: to the front
-    def tub(rings, n=6, m='cut'): loft(m, [[P(a*math.cos((i+.5)/n*math.tau), b, -c*math.sin((i+.5)/n*math.tau)+dz) for i in range(n)] for a, b, c, dz in rings], 0, t=STATUE, top=True, tri=False)
+    def tub(rings, n=6, m='cut', top=False): loft(m, [[P(a*math.cos((i+.5)/n*math.tau), b, -c*math.sin((i+.5)/n*math.tau)+dz) for i in range(n)] for a, b, c, dz in rings], 0, t=STATUE, top=top, tri=False)
     limb = lambda p, q, w: beam(P(*p), P(*q), w*s, w*s, 'cut', up=(0, 0, 1) if abs(q[1]-p[1]) < abs(q[0]-p[0])+abs(q[2]-p[2]) else M @ V((0, 1, 0)), t=tone(*STATUE), ends=False)
     if king:
         if part == 4:
@@ -329,7 +330,7 @@ def bridge():
     W, w = 32, 16
     lo = lambda x: 13-max(0, (abs(x)-150)/55)*13
     p1 = [-155+i*31 for i in range(11)]; p2 = [-155+i*15.5 for i in range(21)]
-    bridge_arches(p1, W, lo, 6, 0, 2.6, -14, 7)
+    bridge_arches(p1, W, lo, 6, 0, 2.6, -14, 6)
     for s in (-1, 1):                                        # the ramps at both ends
         for q in (-1, 1): flat('king', [Q(s*205, 0, q*W/2), Q(s*158, 0, q*W/2), Q(s*158, lo(158), q*W/2)], (0, -q, 0))
     xs = [-205, -150]+[-150+i*25 for i in range(1, 12)]+[150, 205]; xs = sorted(set(xs))
@@ -338,7 +339,7 @@ def bridge():
         else:
             for z0, z1, t in ((-W/2, 8.6, (.86, .84, .8)), (8.6, 15, (1, .97, .9))): flat('slate', [Q(a, 13.1, z0), Q(b, 13.1, z0), Q(b, 13.1, z1), Q(a, 13.1, z1)], (0, 0, 1), tuple(c*rnd.uniform(.94, 1) for c in t))
     for s in (-1, 1): rail(-205, 205, s*W/2, lo)
-    bridge_arches(p2, w, lambda x: 33, 3.4, 21, 2.4, 13, 5, False)
+    bridge_arches(p2, w, lambda x: 33, 3.4, 21, 2.4, 13, 4, False)
     x = -157
     while x < 156: block('cut', x+7.85, 32.6, 0, 15.65, .6, w+2, t=tone(.86, 1)); x += 15.7
     for s in (-1, 1):
@@ -347,12 +348,27 @@ def bridge():
             if i == 5: continue
             X = -150+i*30; block('cut', X, 33.2, s*6.4, 2, 1.4, 2); figure(X, 34.6, s*6.4, 6, PI if s > 0 else 0, (1, 1, 2, 1, 1, 4)[(i*5+(1 if s > 0 else 0)) % 6], pose=(0, 0, 0, 1)[(i+s) % 4])
     for s in (-1, 1):                                        # the towers at both ends of the upper floor
-        block('king', s*163, 0, 0, 13, 38, 24); block('cut', s*163, 38, 0, 14, .9, 25)
-        if s > 0: gable((s*163, 0, 38.9), 24, 13, 5, PI/2, over=.4, eave=.4, th=.3, mat='slate', color=GREYROOF, cap=False, trim=None, cell=4)
-        else:
-            for k in range(6): block('king', s*163+rnd.uniform(-5, 5), 38.9, -10+k*4, 2.6, rnd.uniform(1, 4), 3)
-        for q in (-1, 1): flat('dark', [Q(s*163+a, 13+b, q*12.05) for a, b in ((-2, 0), (2, 0), (2, 7), (0, 9), (-2, 7))], (0, -q, 0), (1, 1, 1))
+        X = s*163
+        block('rubble', X, 0, 0, 14.2, 13, 25.2, t=(.9, .88, .84))                                  # a rough foot, up to the road
+        block('king', X, 13, 0, 13, 12, 24, t=(.94, .93, .9)); block('king', X, 25, 0, 12.6, 13, 23.6, t=(1, .98, .94))
+        for y, h in ((12.6, .9), (24.7, .7), (37.4, 1)): block('cut', X, y, 0, 13.8, h, 24.8, t=tone(.86, .96))
+        for q in (-1, 1):
+            flat('dark', [Q(X+a, 13+b, q*12.08) for a, b in ((-2, 0), (2, 0), (2, 7), (0, 9), (-2, 7))], (0, -q, 0), (1, 1, 1))
+            for a in (-3.6, 0, 3.6):                          # narrow windows high up
+                flat('dark', [Q(X+a+c, 29+d, q*11.86) for c, d in ((-.45, 0), (.45, 0), (.45, 2.6), (0, 3.3), (-.45, 2.6))], (0, -q, 0), (1, 1, 1))
+        for e in (-1, 1):
+            for z in (-7, 0, 7): flat('dark', [Q(X+e*6.36, 29+d, z+c) for c, d in ((-.45, 0), (.45, 0), (.45, 2.6), (0, 3.3), (-.45, 2.6))], (e, 0, 0), (1, 1, 1))
         flat('dark', [Q(s*156.45, 33.2+b, a) for a, b in ((-1.5, 0), (1.5, 0), (1.5, 3.4), (0, 4.4), (-1.5, 3.4))], (-s, 0, 0), (1, 1, 1))
+        if s > 0:                                            # a steep roof with four sides, and a point at both ends of the ridge
+            e = [Q(X-7.6, 38.2, -13.1), Q(X+7.6, 38.2, -13.1), Q(X+7.6, 38.2, 13.1), Q(X-7.6, 38.2, 13.1)]; r0, r1 = Q(X, 47.5, -6), Q(X, 47.5, 6)
+            for q in ((e[0], e[1], r0), (e[1], e[2], r1, r0), (e[2], e[3], r1), (e[3], e[0], r0, r1)):
+                m = sum(q, V((0, 0, 0)))/len(q); flat('slate', q, m-Q(X, 36, 0), tone(.82, .95))
+            flat('dark', e, (0, 0, -1), (.8, .8, .8))
+            beam(r0, r1, .7, .5, 'cut', t=(.9, .9, .9))
+            for i in range(4): beam(e[i], r0 if i < 2 else r1, .55, .35, 'cut', t=(.85, .85, .85), ends=False)
+            for z in (-6, 6): block('cut', X, 47.4, z, .7, 2, .7)
+        else:                                                # this roof fell
+            for k in range(7): block('king', X+rnd.uniform(-4.6, 4.6), 38.4, -10+k*3.4, 2.6, rnd.uniform(.8, 4.5), 3.2)
     for i in range(20):                                      # shops in the arches of the upper floor
         if i % 5 == 3: continue
         x = -147+i*15.5; block('earth' if i % 2 else 'door', x, 13.2, 7.4, 9.6, 4.6, .5)
@@ -371,6 +387,22 @@ def bridge():
         for a in (-1, 1):
             flat('king', [Q(a*15, -14, z), Q(0, -14, z+s*16), Q(0, 13, z+s*16), Q(a*15, 13, z)], (a, -s, 0))
             flat('cut', [Q(a*15, 13, z), Q(0, 13, z+s*16), Q(0, 19, z)], (a, -s, 1))
+    for s in (-1, 1):
+        z = s*W/2
+        x = -205
+        while x < 204:                                       # the band of cut stone below the parapet
+            y = min(204.9, x+19); beam(Q(x, lo(x)-.5, z+s*.35), Q(y, lo(y)-.5, z+s*.35), .7, .7, 'cut', t=tone(.8, .98), ends=False); x = y
+        for i, x in enumerate(p1):
+            if lo(x) > 6:                                     # wet, dark stone at the foot of each pier
+                flat('rubble', [Q(x-3.05, -14, z+s*.06), Q(x+3.05, -14, z+s*.06), Q(x+3.05, rnd.uniform(1.5, 3.5), z+s*.06), Q(x-3.05, rnd.uniform(1.5, 3.5), z+s*.06)], (0, -s, 0), (.6, .64, .52))
+        for i in range(14):                                  # places where people repaired the wall with other stone
+            k = rnd.randrange(len(p1)); x = p1[k]+rnd.uniform(-1, 1); w, h = rnd.uniform(2.2, 4.4), rnd.uniform(1.6, 4); y = rnd.uniform(2.5, max(3, lo(x)-h-1.2))
+            mat, t = rnd.choice((('rubble', (1, .95, .88)), ('cut', (.9, .86, .8)), ('earth', (.8, .74, .68)), ('rubble', (.72, .7, .68))))
+            flat(mat, [Q(x-w/2, y, z+s*.1), Q(x+w/2, y+rnd.uniform(-.3, .3), z+s*.1), Q(x+w/2-rnd.uniform(0, .8), y+h, z+s*.1), Q(x-w/2+rnd.uniform(0, .8), y+h+rnd.uniform(-.4, .4), z+s*.1)], (0, -s, 0), t)
+        for i, x in enumerate(p2):                           # flat pillars on the upper floor, and the stains of rain below the road
+            if i % 2: block('cut', x, 21, s*(w/2+.25), 1.5, 11.6, .5, t=tone(.78, .94))
+            X = x+rnd.uniform(3, 12); n = rnd.uniform(3, 7)
+            if X < 150: flat('king', [Q(X, 32.3, s*(w/2+.38)), Q(X+rnd.uniform(1, 2.4), 32.3, s*(w/2+.38)), Q(X+.8, 32.3-n, s*(w/2+.38))], (0, -s, 0), (.62, .6, .55))
     legs()
     giant_head(6, 3.6, 84, 9, .5)
     M = Matrix.Rotation(.7, 3, 'Z'); o = Q(-10, 0, -84)      # his arm and hand, in the river
@@ -390,7 +422,7 @@ CAMPOUVRE = [*[n for n in VARAGNE if n != 'stone'], 'sack', 'rope', 'grain', 're
 SINGLE = {'army-hall-grain-market': (grain_market, CAMPOUVRE),
           'army-hall-sleeping': (sleeping_hall, [*[n for n in CAMPOUVRE if n != 'grain'], 'lit']), 'army-hall-bank': (bank, CAMPOUVRE),
           'army-hall-without-roof': (hall_without_roof, CAMPOUVRE),
-          'bridge-of-the-kings': (bridge, [*[n for n in CAMPOUVRE if n not in ('sack', 'rope', 'grain')]])}
+          'bridge-of-the-kings': (bridge, [*[n for n in CAMPOUVRE if n not in ('sack', 'rope', 'grain')], 'rubble'])}
 
 if __name__ == '__main__':
     for name in sys.argv[2:] or SINGLE:
