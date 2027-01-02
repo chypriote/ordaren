@@ -1,12 +1,17 @@
 # Gives the painted knight a skeleton so that it can move: joined surfaces, bones, weights. The sword is the long sword.
+# With FIGURE=ondavan it does the same for the man of dry Tranelle, built by peoples-picture/build/people.py.
 # Run with Blender: blender -b -P rig_knight.py -- <folder for the results>
-import bpy, bmesh, itertools, math, os, sys
+import bpy, bmesh, itertools, math, os, subprocess, sys, tempfile
 from mathutils import Vector, Matrix, Quaternion, Euler
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[sys.argv.index('--') + 1]
-bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, '../knights/picture/knight.blend'))
+FIGURE = os.environ.get('FIGURE', 'knight'); PERSON = FIGURE != 'knight'
+if PERSON:  # only the .blend of the builder knows the parts of a person
+    built = tempfile.mkdtemp(); subprocess.run([sys.executable, os.path.join(HERE, '../peoples-picture/build/people.py'), built, 'tranelle-dry', 'Man 1'], check=True, stdout=subprocess.DEVNULL)
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(built, 'tranelle-dry.blend'))
+else: bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, '../knights/picture/knight.blend'))
 clamp = lambda v: max(0.0, min(1.0, v))
 
 # ---------- joints, as the figure stands (x to its left, y to the back, z up; the builder of the knight has the same measures)
@@ -16,6 +21,30 @@ for s, x in SIDES:
     for n, (a, b, c) in dict(sho=(.175, .026, 1.33), elb=(.297, .045, 1.07), wri=(.353, -.02, .83), knu=(.383, -.035, .72), grip=(.352, -.035, .70),
                              hip=(.11, 0, .9), knee=(.155, -.015, .5), ank=(.178, .01, .16), toe=(.21, -.17, .03)).items():
         J[n + s] = Vector((a * x, b, c))
+SHIFT = {s: Vector((0, 0, 0)) for s, _ in SIDES}  # the hands of the movements are placed for the knight; a narrower body holds them nearer
+if PERSON:
+    for s, x in SIDES:
+        for n, (a, b, c) in dict(sho=(.165, .005, 1.365), elb=(.262, .008, 1.04), wri=(.288, -.012, .80), knu=(.293, -.035, .672), grip=(.264, -.04, .657),
+                                 hip=(.085, 0, .9), knee=(.10, 0, .5), ank=(.11, .01, .1), toe=(.14, -.15, .03)).items():
+            J[n + s] = Vector((a * x, b, c))
+        SHIFT[s] = Vector((-x * .055, 0, 0))
+
+# ---------- a person is one body: cut it into its parts, and the parts of the limbs into two sides
+LIMBS = ('Sleeve', 'Arm', 'Hand', 'Finger', 'Thumb', 'Leg', 'Foot', 'Toe', 'Cord', 'Sole', 'Strap')
+def cut_into_parts():
+    body = next(o for o in bpy.data.objects if o.type == 'MESH' and len(o.vertex_groups) > 1)
+    for o in [o for o in bpy.data.objects if o.type == 'MESH' and o != body]: bpy.data.objects.remove(o)  # spear, shield and belt
+    names = {g.index: g.name for g in body.vertex_groups}; old = body.data; uvs = old.uv_layers.active.data; found = {}
+    for f in old.polygons:
+        g = names[old.vertices[f.vertices[0]].groups[0].group]
+        right = g.startswith(LIMBS) and f.center.x < 0
+        if not (right and g in ('Finger end', 'Thumb end')): found.setdefault(g + ('.R' if right else ''), []).append(f)  # the closed fist has its own ends
+    for name, faces in found.items():
+        me = bpy.data.meshes.new(name); me.from_pydata([old.vertices[i].co.copy() for f in faces for i in f.vertices], [], [(3 * k, 3 * k + 1, 3 * k + 2) for k in range(len(faces))])
+        layer = me.uv_layers.new(name='paint'); layer.data.foreach_set('uv', [c for f in faces for i in f.loop_indices for c in uvs[i].uv]); me.materials.append(old.materials[0])
+        bpy.context.collection.objects.link(bpy.data.objects.new(name, me))
+    bpy.data.objects.remove(body)
+if PERSON: cut_into_parts()
 
 # ---------- one joined surface for each part: the file holds every face loose, so a bent part tore apart
 meshes = [o for o in bpy.data.objects if o.type == 'MESH']
@@ -23,6 +52,11 @@ for o in meshes:
     m = o.matrix_world.copy(); o.parent = None; o.data = o.data.copy(); o.data.transform(m); o.matrix_world = Matrix()
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001); bm.to_mesh(o.data); bm.free()
     o.data.polygons.foreach_set('use_smooth', [False] * len(o.data.polygons))
+if PERSON:  # the four fingers are one part: each becomes its own, as the knight has them
+    for o in [o for o in meshes if o.name == 'Finger.R']:
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+        bpy.ops.mesh.separate(type='LOOSE')
+    meshes = [o for o in bpy.data.objects if o.type == 'MESH']
 
 # ---------- the sword hand: the painted fingers hang open, so they go round the grip here
 def close_fist():
@@ -124,9 +158,26 @@ def rule(o):
     if n.startswith(('Belt', 'Cross strap', 'Metal band 3')): return one('pelvis')
     return lambda p: torso(Vector((p.x, p.y, min(p.z, 1.3))))  # vest, neck, bands and studs
 
+def robe(p):  # the long robe follows the thighs, and below the knee partly the shins
+    k = clamp((.99 - p.z) / .3) * .85; low = clamp((.55 - p.z) / .25) * (.95 if p.y > .02 else .55)  # the back of the hem goes back with the shins
+    left = clamp(p.x / .2 + .5)
+    return {'pelvis': 1 - k, 'thighL': k * (1 - low) * left, 'thighR': k * (1 - low) * (1 - left), 'shinL': k * low * left, 'shinR': k * low * (1 - left)}
+def person_rule(o):
+    n, s = part_of(o), side(o); one = lambda bone: (lambda p: {bone: 1})
+    if n.startswith(('Face', 'Head', 'Brow', 'Eye', 'Lid', 'Iris', 'Pupil', 'Lip', 'Mouth', 'Nostril', 'Ear', 'Hat', 'Mane')): return one('head')
+    if n.startswith(('Sleeve', 'Arm')): return arm_weights(s)
+    if n.startswith(('Hand', 'Finger', 'Thumb')): return one('hand' + s)
+    if n == 'Leg': return leg_weights(s)
+    if n == 'Cord': return one('shin' + s)
+    if n.startswith(('Foot', 'Toe', 'Sole', 'Strap')): return one('foot' + s)
+    if n.startswith('Robe') and n != 'Robe top': return robe
+    if n.startswith(('Sash', 'Knot')): return one('pelvis')
+    return lambda p: torso(Vector((p.x, p.y, min(p.z, 1.3))))  # the top of the robe, the collar and the wraps
+if PERSON: rule = person_rule
+
 # more points where a part bends
 for o in meshes:
-    if o.name.startswith(('Front cloth', 'Upper arm', 'Leg.', 'Rush tier', 'Hips')) or o.name == 'Leg':
+    if o.name.startswith(('Front cloth', 'Upper arm', 'Leg.', 'Rush tier', 'Hips')) or o.name == 'Leg' or PERSON and part_of(o) in ('Robe skirt', 'Robe inside', 'Sleeve', 'Arm'):
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=3 if o.name.startswith('Front cloth') else 1, use_grid_fill=True); bm.to_mesh(o.data); bm.free()
 for o in meshes:
     r = rule(o); groups = {}
@@ -214,6 +265,7 @@ def arm_of(k):  # the arm that must stay clear of the plates, and the points of 
     return joined([(points, [f for f in polys if min(t[i] for i in f) > .06])] + others), [points[i] for i, v in enumerate(t) if .06 < v < .17]
 def setting(k, x, chest, sho, roll, pitch, up, out):  # the turn and the place of a shoulder plate
     return sho + chest @ Vector((x * out, 0, up)), chest @ Quaternion((1, 0, 0), math.radians(pitch)) @ Quaternion((0, 1, 0), math.radians(-x * roll))
+PLATED = any(o.name.startswith('Shoulder') for o in meshes)
 def clear(k, x, chest, fixed=None):  # fixed: one setting for a whole movement, so that the plate does not jump
     sho = rig.pose.bones['uarm' + k].head.copy(); elb = rig.pose.bones['farm' + k].head.copy()
     swing = (J['elb' + k] - J['sho' + k]).rotation_difference(chest.inverted() @ (elb - sho))
@@ -265,7 +317,7 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
     chest = D['chest']
     for k, x in SIDES:
         sho = on('chest', 'sho' + k); armed = k == 'R'; target = s['grip'] if armed else s['free']
-        T = Vector((target[0] * 1.0, -target[2], target[1]))
+        T = Vector((target[0] * 1.0, -target[2], target[1])) + SHIFT[k]
         low = clamp((sho.z - T.z - .3) / .2)
         pole = chest @ Vector((x * .7, .4, -.8)).lerp(Vector((x * .15, 1, 0)), low)  # a hanging arm bends back, a raised arm bends out
         l1, l2 = length('sho' + k, 'elb' + k), length('elb' + k, 'wri' + k)
@@ -290,7 +342,7 @@ def pose(s, shape=None, fixed=None):  # shape: the front cloth at this moment; w
         put('uarm' + k, sho, qu); put('farm' + k, elb, farm @ rest_f.inverted()); put('hand' + k, wri, q @ hand0.inverted())
     for name, *_ in BONES:
         if name not in CHAIN: place(name, at[name], D[name])
-    crossed = {k: clear(k, x, D['chest'], fixed and fixed[k]) for k, x in SIDES}
+    crossed = {k: clear(k, x, D['chest'], fixed and fixed[k]) for k, x in SIDES} if PLATED else {}
     q = turn(yaw + hy); top, way = legs(q)
     drape(q, top, shape or hang([way] * 20, 6, .12)[-1])
     s['way'] = way
@@ -323,4 +375,4 @@ for name, s in POSES.items():
         a = math.radians(deg); cam.location = (math.sin(a) * 6, -math.cos(a) * 6, 1.0); cam.rotation_euler = (math.radians(90), 0, a)
         sc.render.filepath = os.path.join(OUT, f'{name}_{i}.png'); bpy.ops.render.render(write_still=True)
 pose(POSES['stand'])
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'knight-rigged.blend'), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f'{FIGURE}-rigged.blend'), compress=True)

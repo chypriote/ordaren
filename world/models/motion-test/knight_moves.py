@@ -1,4 +1,4 @@
-# Stand and walk of the rigged knight, written as code. Checks every frame for crossings and draws it.
+# Stand, walk, cut and parry of the rigged knight, or with FIGURE=ondavan of the Ondavan, written as code. Checks every frame for crossings and draws it.
 # Run with Blender: blender -b -P knight_moves.py -- <folder for the frames>
 import bpy, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +62,7 @@ ONCE = (('cut', CUT), ('parry', PARRY))
 
 def evaluated_plate(k): return joined([evaluated(o) for o in meshes if o.vertex_groups[0].name == 'shoulder' + k])
 def crossings():
+    if PERSON: return person_crossings()
     named = lambda *starts: [o for o in meshes if o.name.startswith(starts)]
     of = lambda objs: joined([evaluated(o) for o in objs])
     cloth = of(named('Front cloth'))
@@ -72,6 +73,15 @@ def crossings():
     points, polys = evaluated(sword); blade = tree([sword.matrix_world @ v for v in points], polys); out['sword'] = len(blade.overlap(of([o for o in meshes if not o.name.startswith(('Hand', 'Finger', 'Thumb', 'Gauntlet'))])))
     out['arm-body'] = sum(len(of([o for o in named('Gauntlet', 'Elbow', 'Hand') if side(o) == k]).overlap(of(named('Vest', 'Helmet', 'Rush tier', 'Bevor')))) for k in 'RL')
     out['hand-skirt'] = len(of(named('Hand', 'Finger', 'Thumb')).overlap(of(named('Rush tier', 'Front cloth'))))
+    return out
+
+def person_crossings():
+    of = lambda objs: joined([evaluated(o) for o in objs])
+    named = lambda *starts: [o for o in meshes if o.name.startswith(starts)]
+    points, polys = evaluated(sword); blade = tree([sword.matrix_world @ v for v in points], polys)
+    out = {'sword': len(blade.overlap(of([o for o in meshes if not o.name.startswith(('Hand', 'Finger', 'Thumb'))])))}
+    out['hand-body'] = len(of(named('Hand', 'Finger', 'Thumb')).overlap(of(named('Robe top', 'Robe skirt', 'Wrap', 'Head', 'Face', 'Hat'))))
+    out['legs-robe'] = len(of(named('Leg', 'Cord')).overlap(of(named('Robe skirt'))))
     return out
 
 if __name__ == '__main__':
@@ -86,10 +96,10 @@ if __name__ == '__main__':
         if name not in only: continue
         n = keys[-1][0] + 1; ways = []; settings = []
         for t, s in keys:  # each shoulder plate goes smoothly from its setting in one pose to that in the next
-            found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) for k in 'RL' for j in range(4)}))
+            found = pose(between(keys, t)); settings.append((t, {k + str(j): float(found[k][1][j]) if PLATED else 0 for k in 'RL' for j in range(4)}))
         at = lambda f: {k: tuple(between(settings, f)[k + str(j)] for j in range(4)) for k in 'RL'}
         per = {}
-        for k, x in SIDES:  # one setting for the whole movement where one is free in every frame: then the plate is still
+        for k, x in SIDES if PLATED else ():  # one setting for the whole movement where one is free in every frame: then the plate is still
             def free(v):
                 for f in range(n):
                     pose(between(keys, f), fixed={'R': at(f)['R'], 'L': at(f)['L'], k: v})
@@ -125,7 +135,7 @@ if __name__ == '__main__':
         for f in range(n):
             s = move(f / n); found = pose(s); ways.append(s['way']); seen.append({k: v[1] for k, v in found.items()})
         fixed = {}
-        for k, x in SIDES:  # one setting of each shoulder plate for the whole movement: the smallest one that is clear in every frame
+        for k, x in SIDES if PLATED else ():  # one setting of each shoulder plate for the whole movement: the smallest one that is clear in every frame
             tries = sorted({(0, 0, 0, 0), *(v[k] for v in seen)}, key=lambda v: (v[0] + abs(v[1])) / 200 + (v[2] + v[3]) * 5)
             def crossed_at(v):
                 total = 0
