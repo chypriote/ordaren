@@ -49,7 +49,7 @@ How the orders earn their money, take roads and towns, break, end, and stand tog
 ## Great swords
 
 - **orders 37. The side that kills a bearer takes the sword,** in a duel or a battle, and also bandits. An order gives it to another of its knights. Others carry it themselves, and all orders hunt them. The last sword of an order stays in it. After a death at home, the order keeps the sword.
-- **orders 38. Everybody comes to a sword that lies,** when a huge beast kills its bearer. Orders, lords and companies start at once, and who has the shortest way is there first, most of the time. It has a new bearer in the same year.
+- **orders 38. Everybody comes to a sword that lies,** when a huge beast kills its bearer. Orders, lords, companies and brigands start at once, and who has the shortest way is there first, most of the time. It has a new bearer in the same year.
 - **orders 39. A sword that nobody can get to dies** after 100 to 150 years.
 
 ## Together

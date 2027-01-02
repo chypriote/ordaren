@@ -30,6 +30,7 @@ function taken(food, lost, luck, tell) {
     ...Object.keys(food.orders.all).map((name) => ({ name, from: seatOfOrder(food, name) })),
     ...food.lands.filter(({ ruler }) => ruler).map(({ name }) => ({ name, from: name })),
     ...(food.companies ?? []).map(({ name, camp }) => ({ name, from: camp })),
+    ...(food.orders.nests ?? []).map(({ name, place }) => ({ name, from: place })),
   ];
   if (!comers.length) return false;
   const { name, from } = luck.pick(comers, (comer) => 1 / (100 + way(comer.from, lost.place).km) ** 2);
