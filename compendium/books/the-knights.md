@@ -52,6 +52,8 @@ Most new knights went to a school first. Its strange rules seem to help.
 - **Sword bearers** carry a living great sword. Only about one knight in eight does.
 - **The leader** rules for life. When the leader dies, the sword bearers fight for the place, one against one, until somebody gives up.
 
+A knight can leave an order. When a knight takes a sword along, every order comes looking.
+
 ## Customs that nobody explains
 
 - Before a storm, the knights bury their swords in the ground.

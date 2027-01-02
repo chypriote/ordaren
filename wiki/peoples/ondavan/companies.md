@@ -11,7 +11,7 @@ aliases: [Companies, Mercenaries, Brigands]
 
 A company is a large group of fighters with a captain, a name and a banner. Mercenaries and brigands are one kind of company, and its deeds move it between the two. The lands of the [Ondavan](../ondavan.md) and the crevices have companies. The Sorenai keep their clans, and the Olmiri have no companies. Bands of 4 to 30 are only bandits.
 
-- **How one starts.** Soldiers get no pay, a band wins against a trouble, or a captain gathers bandits.
+- **How one starts.** Soldiers get no pay, a band wins against a trouble, a captain gathers bandits, or [knights leave their order](../../knights/what-all-orders-share.md).
 - **How it lives.** It eats from its own coins. With no coins it robs or loses people.
 - **Work.** A ruler who is at war hires a near company. A town with much trade pays one to stay and protect the region. A company can take slave hunting as a job.
 - **Robbery.** A company robs grain, coins and metal carts. It does not take a town with a robbery.
