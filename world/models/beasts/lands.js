@@ -1,5 +1,5 @@
 // A piece of ground for each beast, and one village for the size. The village is a placeholder.
-import*as T from'../lib/three.min.js';import{rng,smooth}from'../lib/small.js';import{noise,V}from'../lib/sdf.js';import{std,U}from'./skin.js';import{Bake,poor,house,farTree,cyl,ball,Q,X1,Y1,Z1}from'../lib/shapes.js';import{trees}from'../lib/trees.js';const[VF]=await trees(T,'village-tree-far');
+import*as T from'../lib/three.min.js';import{rng,smooth}from'../lib/small.js';import{noise,V}from'../lib/sdf.js';import{std,U}from'./skin.js';import{Bake,poor,house,cyl,ball,Q,X1,Y1,Z1}from'../lib/shapes.js';import{trees}from'../lib/trees.js';const[VF]=await trees(T,'village-tree-far');
 import{glb}from'../lib/glb.js';const[SNAG]=await glb(T,'land/painted/burnt-trunk');
 const fb=(x,z)=>noise(x,3,z)*.55+noise(x*2.1,7,z*2.1)*.28+noise(x*4.3,9,z*4.3)*.17;
 // a, b: two colours of the ground, k: cracks 0..1 and their size, hot: glow in the cracks
