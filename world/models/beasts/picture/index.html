@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- The painted beasts and their trails, made by build/. The old pictures are shots of ../index.html.
+     Run: python3 -m http.server in the root of the repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>The huge beasts in the painted style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>body{background:#e0ddd8;margin:0}#list,#what{display:flex;flex-wrap:wrap;gap:6px;max-width:none}
+#c{position:fixed;left:0;bottom:0}figure{position:fixed;right:12px;bottom:12px;margin:0;width:min(34vw,520px)}figure img{width:100%;display:block;border-radius:8px}figcaption{color:#26221c;font-size:13px;padding-top:4px}</style></head><body>
+<canvas id="c" aria-label="A huge beast in 3D. Drag to turn, scroll to zoom."></canvas>
+<header id="head"><div id="note"><h1>The huge beasts</h1><p>New painted model, with the old animated one at the lower right. <a href="../index.html">The old page</a>.</p><p id="list"></p><p id="what"><button data-w="">Beast</button><button data-w="-trail">Trail</button><button id="cloud">Cloud</button></p></div></header>
+<figure><img id="old" alt="The old model"><figcaption>The old model</figcaption></figure>
+<script type="importmap">{"imports":{"three":"../../lib/three.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import { OrbitControls } from '../../lib/OrbitControls.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const $ = (id) => document.getElementById(id);
+const R = new T.WebGLRenderer({ canvas: $('c'), antialias: true, logarithmicDepthBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(); scene.background = new T.Color(0xe0ddd8);
+scene.add(new T.HemisphereLight(0xfdfaf5, 0x6d6660, 1.9));
+const sun = new T.DirectionalLight(0xfff1dd, 2.1); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0004; scene.add(sun, sun.target);
+const floor = new T.Mesh(new T.PlaneGeometry(4000, 4000), new T.ShadowMaterial({ opacity: .2 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.05; floor.receiveShadow = true; scene.add(floor);
+const cam = new T.PerspectiveCamera(25, 1, 1, 9000); const orbit = new OrbitControls(cam, R.domElement); orbit.maxPolarAngle = 1.55;
+const size = () => { const h = Math.max(200, innerHeight - $('head').offsetHeight); R.domElement.style.height = `${h}px`; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, h, false); cam.aspect = innerWidth / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size);
+R.setAnimationLoop(() => { orbit.update(); R.render(scene, cam); });
+const beasts = { undamur: 'Undamur', zurragan: 'Zurragan', issurit: 'Issurit', ur: 'Ur', amuruma: 'Amuruma', eolur: 'Eolur', domurdom: 'Domurdom' };
+const loader = new GLTFLoader(), made = {}; let shown, name = 'undamur', what = '', cloudy = true;
+window.show = async () => {
+  const key = name + what, model = await (made[key] ??= loader.loadAsync(`${key}.glb`).then((f) => f.scene));
+  if (key !== name + what) return;
+  scene.background.set(name === 'zurragan' && !what ? 0x8d939c : 0xe0ddd8);
+  if (shown) scene.remove(shown); scene.add(shown = model);
+  shown.traverse((o) => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } if (o.name === 'cloud') o.visible = cloudy; });
+  const b = new T.Box3().setFromObject(shown), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+  const d = r / Math.sin(cam.fov * Math.PI / 360) * Math.max(.8, .9 / cam.aspect);
+  orbit.target.copy(c); cam.position.set(c.x + d * .72, c.y + d * (what ? .7 : .26), c.z + d * .64);
+  sun.position.set(c.x - r * .6, c.y + r * 2, c.z + r); sun.target.position.copy(c); Object.assign(sun.shadow.camera, { left: -r * 1.4, right: r * 1.4, top: r * 1.4, bottom: -r * 1.4, near: r * .1, far: r * 5 }); sun.shadow.camera.updateProjectionMatrix();
+  $('old').src = `old/${name}.jpg`;
+  for (const e of $('list').children) e.setAttribute('aria-pressed', e.dataset.name === name);
+  for (const e of $('what').querySelectorAll('[data-w]')) e.setAttribute('aria-pressed', e.dataset.w === what);
+  $('cloud').hidden = name !== 'zurragan' || what !== ''; $('cloud').setAttribute('aria-pressed', cloudy);
+  history.replaceState(null, '', '#' + name + what);
+};
+$('list').append(...Object.entries(beasts).map(([k, label]) => { const e = document.createElement('button'); e.dataset.name = k; e.textContent = label; e.onclick = () => { name = k; show(); }; return e; }));
+for (const e of $('what').querySelectorAll('[data-w]')) e.onclick = () => { what = e.dataset.w; show(); };
+$('cloud').onclick = () => { cloudy = !cloudy; show(); };
+const [, h, t] = location.hash.match(/^#(\w+)(-trail)?$/) ?? []; if (beasts[h]) { name = h; what = t ?? ''; }
+size(); show().then(size);
+</script></body></html>
