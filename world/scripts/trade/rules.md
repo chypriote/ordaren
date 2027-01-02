@@ -29,6 +29,7 @@ How goods and coins move between the towns, who makes the price of the grain in 
 - **trade 14. New metal comes only from its own ground.** [`new-metal.csv`](../../../base/first-day/new-metal.csv) says where and how much. People also lose and bury a small part of all coins each year.
 - **trade 15. The scripts remember what each town trades.** They keep the chest of each town and why it changed in this year, what it sells and lacks, and what it did not pay. They can also count the carts of each good on each road. [`cards.mjs`](cards.mjs) writes the trade of the first year for the cards of the globe.
 - **trade 16. A town feels what it does not have.** It is small at first, and larger with each year that the good stays away. Without metal, its weapons and tools are worse. Without charcoal, its smiths make less. Without wood, its stilts sink and fewer houses are built. Without salt, it dries less fish and its store rots faster. Without dried fish, a town with little grain is hungry sooner. Without linen and oil, people lose hope, and without the grains of other homes, the feast of Molpane gives less hope. Without spices, the noble families love their ruler less.
+- **trade 24. A named person who is paid has a purse,** for silence, for a murder or for a duel. The purse is a part of the chest of the person's town, and a ruler takes nothing from it, except from the own family. A hired knight with a name gets a half of the fee, and the order the rest. After a death, the coins are the town's again.
 
 ## Debts
 

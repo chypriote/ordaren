@@ -45,7 +45,7 @@ import { payYear, paysDuel, takes } from '../war/pay.mjs';
 import { companiesYear, firstCompanies } from '../companies/companies.mjs';
 import { despair, firstState, stateYear } from '../towns/state.mjs';
 import { deedsYear } from '../people/deeds.mjs';
-import { carry, firstChest, richer } from '../trade/chest.mjs';
+import { carry, emptiesPurses, firstChest, richer } from '../trade/chest.mjs';
 import { affords, attackForGrain, borrowForBread, debtYear, loot } from '../trade/debts.mjs';
 import { firstMarket, marketYear } from '../trade/market.mjs';
 import { protectionYear } from '../protection/protection.mjs';
@@ -275,6 +275,7 @@ export function harvest(before, seed, wars = before.wars) {
     findRulers();
     judgements(food, own('judges'), tell);
     fillSeats(folk, own('seats'), tellFolk, mood);
+    emptiesPurses(food);
   } else drySeaYear(food, own('the Dry Sea'), tellFolk); // The water from the ice comes at the start of the second half year.
   seekersHalf(food, own('seekers'), tellFolk);
   findRulers();
