@@ -34,3 +34,11 @@ class Beast(Animal):
         d = (b-a).normalized(); u = d.orthogonal().normalized(); m = len(prof)-1
         rings = [s.ring(a+(b-a)*(k/m), d, u, r*q, r*q, n, turn=.5*(k % 2), wob=wob) for k, q in enumerate(prof)]
         return s.skin(rings, color, mat, floor=floor, name=name)
+
+    def line(s, pts, radii, color, mat, n=6, jit=.05, wob=.05, floor=None, name='line'):
+        'a tube through points in meters, with one radius at each point'
+        R = []; u = None
+        for k, (p, r) in enumerate(zip(pts, radii)):
+            t = (pts[min(k+1, len(pts)-1)]-pts[max(k-1, 0)]).normalized(); u = t.orthogonal() if u is None else u-t*u.dot(t); u.normalize()
+            R.append(s.ring(p, t, u, r, r, n, turn=.5*(k % 2), wob=wob))
+        return s.skin(R, color, mat, floor=floor, jit=jit, name=name)

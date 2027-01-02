@@ -9,6 +9,7 @@ The models are in [world/models](../../../world/models/README.md), one layer ben
 ## Beasts and animals
 
 - [The seven huge beasts](../../../world/models/beasts/index.html)
+- [The seven huge beasts and their trails in the new art style](../../../world/models/beasts/picture/index.html)
 - [Two huge beasts fight](../../../world/models/beasts/fights.html)
 - [Animals that hunt on the roads](../../../world/models/hunters/index.html)
 - [Animals seen from near](../../../world/models/animals/index.html)
