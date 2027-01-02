@@ -58,14 +58,14 @@ def splinters(ring_, mat, high):
         a, b = ring_[i], ring_[(i+1) % n]; m = (a+b)/2*.86 + c*.14 + V((0, 0, rnd.uniform(.25, 1)*high))
         face(mat, (a, b, m), tone(.8, 1), a, (0, 0, 1)); face(mat, (b, c, m), tone(.75, 1), b, (0, 0, 1)); face(mat, (c, a, m), tone(.75, 1), c, (0, 0, 1))
 
-def burnt_trunk():
-    top = limb((0, 0, -.3), (.18, .05, 2.6), .42, .29, 'char', 7, top=False)
-    top = limb((.18, .05, 2.6), (.08, -.1, 4.6), .29, .19, 'char', 7, top=False)
-    splinters(top, 'char', 1.1)
+def burnt_trunk(mat='char'):
+    top = limb((0, 0, -.3), (.18, .05, 2.6), .42, .29, mat, 7, top=False)
+    top = limb((.18, .05, 2.6), (.08, -.1, 4.6), .29, .19, mat, 7, top=False)
+    splinters(top, mat, 1.1)
     for a, z, l, up in ((.4, 2.2, 1.5, .9), (2.6, 3.1, 1.2, .7), (4.4, 3.8, .9, .8)):
-        s = V((.14, 0, z)); e = s+V((math.cos(a)*l, math.sin(a)*l, l*up)); splinters(limb(s, e, .15, .07, 'char', 5, top=False), 'char', .3)
+        s = V((.14, 0, z)); e = s+V((math.cos(a)*l, math.sin(a)*l, l*up)); splinters(limb(s, e, .15, .07, mat, 5, top=False), mat, .3)
     for i in range(4):
-        a = i*1.6+.3; limb((0, 0, .35), (math.cos(a)*.85, math.sin(a)*.85, -.08), .17, .05, 'char', 5)
+        a = i*1.6+.3; limb((0, 0, .35), (math.cos(a)*.85, math.sin(a)*.85, -.08), .17, .05, mat, 5)
 
 def stump():
     top = limb((0, 0, -.2), (0, 0, .75), .55, .4, 'trunk', 9, top=False); splinters(top, 'splinter', .55)
@@ -77,16 +77,16 @@ def bush():
         a = i*.9; limb((0, 0, -.1), (math.cos(a)*1.5, math.sin(a)*1.5, 1.6), .16, .06, 'trunk', 4)
     for x, y, z, r, h in ((0, 0, 2.2, 1.7, 1.55), (1.75, .5, 1.35, 1.35, 1.25), (-1.65, .7, 1.4, 1.4, 1.3), (-.5, -1.55, 1.2, 1.25, 1.15), (.95, -1.15, 1.6, 1.15, 1.15), (.2, 1.3, 2.0, 1.2, 1.2)):
         lumps('leaves', (x, y, z), r, r, h, .2, (.82, 1.12), floor=.05)
-        for k in range(6):             # small tufts break the outline
+        for k in range(3):             # small tufts break the outline
             d = V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-.35, 1))).normalized()
             lumps('leaves', (x+d.x*r, y+d.y*r, max(.25, z+d.z*h)), .5, .5, .44, .42, (.86, 1.18), floor=.03, fine=False)
 
 def reeds():
-    for i in range(46):
+    for i in range(30):
         a, d = rnd.uniform(0, math.tau), rnd.uniform(0, 1)**.5*.9; x, y = math.cos(a)*d, math.sin(a)*d; h = rnd.uniform(1.1, 2.1)*(1-d*.25)
         lean = V((x*.22+rnd.uniform(-.12, .12), y*.22+rnd.uniform(-.12, .12), h)); base = V((x, y, -.1)); w = rnd.uniform(.035, .06)
         beam(base, base+lean, w, w*.6, 'reed', up=(0, 1, 0), t=tone(.8, 1.08, .04), ends=False, taper=.25)
-        if i % 5 == 0: lumps('scorched', base+lean*.96, .05, .05, .16, .1)
+        if i % 5 == 0: lumps('scorched', base+lean*.96, .05, .05, .16, .1, fine=False)
 
 def rock_():
     lumps('grey', (0, 0, .42), 1.05, .85, .68, .26, (.82, 1.06), floor=0)
@@ -129,16 +129,98 @@ def burnt_house():
         lumps('brick', (x, y, .08), .4, .32, .2, .4, (.35, .7), floor=0)
 MAKE['ash'] = lambda: rock('#424236', 1.6)
 
+MAKE['dead'] = sheet('travel/bark.jpg', 256, (1.02, 1.04, 1.06), True)
+for n, c in (('red', '#8d2323'), ('orange', '#a97138'), ('blue', '#3a5684'), ('fern', '#9fb3ba'), ('grass', '#8f8c48')):
+    MAKE[n] = lambda c=c: wood(c)
+MAKE['brownrock'] = lambda: rock('#6c5235', 1.6)
+MAKE['blackrock'] = lambda: rock('#3a3431', 1.6)
+MAKE['crystal'] = lambda: plain('#3fb9c4', .07, 1.5)
+MAKE['crystaltip'] = lambda: plain('#c8fbf5', .05, 1.1)
+
+def dead_tree(): burnt_trunk('dead')
+
+def fallen_tree():
+    'a tree that broke: the stump stands, and the trunk lies beside it'
+    top = limb((-2.6, 0, -.2), (-2.5, 0, .9), .5, .38, 'trunk', 8, top=False); splinters(top, 'splinter', .7)
+    limb((-1.5, .3, .42), (1.2, .55, .36), .38, .3, 'trunk', 8, top=False)
+    end = limb((1.2, .55, .36), (3.6, .35, .24), .3, .17, 'trunk', 7, top=False); splinters(end, 'splinter', .25)
+    face('splinter', [V((-1.5, .3, .42)) + V((0, math.cos(i/8*math.tau)*.36, math.sin(i/8*math.tau)*.36)) for i in range(8)][::-1], tone(.85, 1))
+    for a, b in (((.2, .45, .5), (.9, 1.7, 1.1)), ((1.7, .5, .45), (2.5, -.7, .9)), ((2.6, .45, .3), (3.4, 1.4, .6))): limb(a, b, .13, .05, 'trunk', 5)
+
+def bush_small():
+    for x, y, z, r, h in ((0, 0, 1.1, 1.25, 1.05), (1.1, .5, .7, .85, .75), (-.9, -.6, .65, .8, .7)):
+        lumps('leaves', (x, y, z), r, r, h, .22, (.72, 1.0), floor=.04)
+        for k in range(5):
+            d = V((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-.3, 1))).normalized()
+            lumps('leaves', (x+d.x*r, y+d.y*r, max(.2, z+d.z*h)), .38, .38, .32, .42, (.8, 1.1), floor=.03, fine=False)
+
+def blade(mat, a, b, c, w):
+    'a flat leaf from a over b to its point c, w wide at b'
+    a, b, c = V(a), V(b), V(c); side = (c-a).cross(V((0, 0, 1))).normalized()*w/2; t = tone(.82, 1.08, .02)
+    face(mat, (a-side*.4, a+side*.4, b+side, b-side), t, a, b-a); face(mat, (b-side, b+side, c), tuple(.93*x for x in t), a, b-a)
+
+def broad(mat):
+    'a plant of nine wide leaves'
+    for k in range(9):
+        a = k*.7+rnd.uniform(0, .3); l = 2.2+rnd.uniform(0, 1.6); d = V((math.cos(a), math.sin(a), 0)); z = .9+rnd.uniform(0, .7)
+        blade(mat, (0, 0, -.05), d*l*.5 + V((0, 0, z*1.25)), d*l*.95 + V((0, 0, z*.75)), .85)
+def broad_red(): broad('red')
+def broad_orange(): broad('orange')
+def broad_blue(): broad('blue')
+
+def metal_fern():
+    for k in range(13):
+        a = k*.483*2.6; up = .35+(k % 3)*.35; l = 1.5+rnd.uniform(0, .5); d = V((math.cos(a), math.sin(a), up)).normalized()
+        mid = V((0, 0, .1)) + d*l*.6; end = mid + V((math.cos(a)*l*.5, math.sin(a)*l*.5, -.05))
+        blade('fern', (0, 0, .05), mid, end, .34)
+        for q in (.3, .55, .8):       # the small leaves along the stem
+            o = V((0, 0, .05)).lerp(mid, q); s_ = d.cross(V((0, 0, 1))).normalized()
+            for side in (-1, 1): blade('fern', o, o+s_*side*.2+d*.12, o+s_*side*.38+d*.3, .14)
+
+def grass():
+    for k in range(11):
+        a = rnd.uniform(0, math.tau); l = rnd.uniform(0, .38); h = .35+rnd.uniform(0, .45); o = V((math.cos(a)*l, math.sin(a)*l, -.04))
+        lean = V((math.cos(a)*.22, math.sin(a)*.22, h)); blade('grass', o, o+lean*.55, o+lean+V((math.cos(a)*.08, math.sin(a)*.08, 0)), .09)
+
+def rock_brown():
+    lumps('brownrock', (0, 0, .42), 1.0, .9, .72, .28, (.82, 1.06), floor=0); lumps('brownrock', (-.9, .3, .16), .38, .34, .3, .32, (.76, 1), floor=0)
+def rock_lava():
+    lumps('blackrock', (0, 0, .38), 1.05, .95, .62, .4, (.75, 1.1), floor=0); lumps('blackrock', (.8, .45, .2), .5, .45, .4, .45, (.7, 1.05), floor=0)
+
+def crystals():
+    for k in range(7):
+        a = k*.9+rnd.uniform(0, .4); h = 2+rnd.uniform(0, 3.4)*(1 if k else 1.6); d = V((math.cos(a)*.7*(1 if k else .1), math.sin(a)*.7*(1 if k else .1), 1)).normalized()
+        end = limb(d*-.2, d*h, .42, .34, 'crystal', 6, (.8, 1.1), top=False); tip = d*(h+.75)
+        for i in range(6): face('crystaltip', (end[i], end[(i+1) % 6], tip), tone(.85, 1), end[i], d)
+
+def grove_hut():
+    'a round hut on a platform of a grove. The base of the platform is at 0'
+    loft('log', [ring(0, 0, 5.0, -.25, 12), ring(0, 0, 5.2, .25, 12)], .05, tri=False, bottom=True, t=(.8, 1))
+    loft('wood', [ring(0, 0, 3.15, .25, 10), ring(0, 0, 3.05, 3.2, 10)], .04, tri=False, top=False, t=(.82, 1.05))
+    P, M, _ = at((0, -3.06, .25), (1, 0, 0)); box('dark', P(0, 0, .04), (1.15, .1, 2.15), M, (1, 1, 1))
+    for a in (-1, 1): beam(P(a*.7, 0, .1), P(a*.7, 2.3, .1), .2, .16, 'log')
+    beam(P(-.95, 2.35, .1), P(.95, 2.35, .1), .2, .22, 'log')
+    cone('thatch', [ring(0, 0, 4.7, 3.0, 12), ring(0, 0, 2.6, 4.9, 12), ring(0, 0, .12, 6.5, 12)], STRAW, .12)
+    for i in range(12):
+        a = i/12*math.tau; p = V((math.cos(a)*4.9, math.sin(a)*4.9, .25)); q = V((math.cos(a+math.tau/12)*4.9, math.sin(a+math.tau/12)*4.9, .25))
+        beam(p, p+V((0, 0, 1.0)), .14, .14, 'log')
+        if i not in (8, 9): beam(p+V((0, 0, .95)), q+V((0, 0, .95)), .1, .12, 'wood')
+
 MODELS = {
     'burnt-house': (burnt_house, ['brick', 'block', 'char', 'ash', 'dark']),
     'burnt-trunk': (burnt_trunk, ['char', 'trunk', 'splinter', 'leaves', 'reed', 'scorched', 'grey']),
-    'stump': (stump, None), 'bush': (bush, None), 'reeds': (reeds, None), 'rock': (rock_, None)}
-PLANTS = MODELS['burnt-trunk'][1]       # the plants and stones share one image
+    'stump': (stump, None), 'bush': (bush, None), 'reeds': (reeds, None), 'rock': (rock_, None),
+    'bush-small': (bush_small, None), 'fallen-tree': (fallen_tree, None),
+    'dead-tree': (dead_tree, 'LAND'), 'broad-red': (broad_red, 'LAND'), 'broad-orange': (broad_orange, 'LAND'), 'broad-blue': (broad_blue, 'LAND'),
+    'metal-fern': (metal_fern, 'LAND'), 'grass': (grass, 'LAND'), 'rock-brown': (rock_brown, 'LAND'), 'rock-lava': (rock_lava, 'LAND'), 'crystals': (crystals, 'LAND'),
+    'grove-hut': (grove_hut, ['log', 'wood', 'thatch', 'dark'])}
+PLANTS = MODELS['burnt-trunk'][1]       # the plants and stones share an image
+OTHER = ['dead', 'red', 'orange', 'blue', 'fern', 'grass', 'brownrock', 'blackrock', 'crystal', 'crystaltip']
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for name in sys.argv[2:] or MODELS:
-        make, paints = MODELS[name]; paints = paints or PLANTS
+        make, paints = MODELS[name]; paints = OTHER if paints == 'LAND' else paints or PLANTS
         img = start(','.join(paints), paints); rnd.seed(name); make()
         path = os.path.abspath(os.path.join(out, name+'.glb')); save(path, img); shrink(path)
         print(name, sum(len(f[0])-2 for p in PARTS.values() for f in p), 'triangles', flush=True)
