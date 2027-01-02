@@ -17,7 +17,23 @@ const W = 700, H = 880; // canvas; coats in the wiki are 350x440
 const SHIELD = 'M12 10 H688 V505 C688 685 545 802 350 870 C155 802 12 685 12 505 Z';
 const BORDER = 'M44 42 H656 V500 C656 655 535 762 350 828 C165 762 44 655 44 500 Z';
 const SHIELD_AREA = 512842; // measured on the canvas
+// A company has a banner: a straight top, long sides, and one deep notch at the bottom. Patterns are squeezed to its width.
+const BANNER = 'M110 10 H590 V870 L350 560 L110 870 Z';
+const BANNER_FIT = `translate(110,0) scale(${480 / 700},1)`;
 const OUTLINE = '#2b2620';
+// The gouache paint of a banner: uneven tone, brush strokes, paper that shows through, and edges drawn by hand.
+const layer = (name, freq, seed, rgb, alpha) =>
+  `<feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="3" seed="${seed}"/>` +
+  `<feColorMatrix type="matrix" values="0 0 0 0 ${rgb[0]}  0 0 0 0 ${rgb[1]}  0 0 0 0 ${rgb[2]}  ${alpha}"/>` +
+  `<feComposite in2="SourceGraphic" operator="in" result="${name}"/>`;
+const PAINT = `<filter id="paint" color-interpolation-filters="sRGB" x="-2%" y="-2%" width="104%" height="104%">` +
+  layer('dark', '0.009 0.014', 3, [0.05, 0.03, 0.02], '0.45 0 0 0 -0.2') +
+  layer('light', '0.018 0.012', 11, [1, 0.97, 0.9], '0.4 0 0 0 -0.18') +
+  layer('stroke', '0.35 0.04', 5, [1, 0.97, 0.9], '0.9 0 0 0 -0.43') +
+  layer('paper', '0.28', 9, [0.93, 0.89, 0.82], '3 0 0 0 -2.0') +
+  `<feMerge result="painted"><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/><feMergeNode in="stroke"/><feMergeNode in="paper"/></feMerge>` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="hand"/>` +
+  `<feDisplacementMap in="painted" in2="hand" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 const PAPER = '#ece4d0';
 
 // Heraldry colors from the wiki rules page, values as in the order arms.
@@ -115,6 +131,25 @@ export function patternSvg(pat) {
       const y = H * (pat.at ?? 0.02), h = H * 0.045, gap = W * 0.08;
       return rect(0, y, W / 2 - gap / 2, h, c) + rect(W / 2 + gap / 2, y, W / 2 - gap / 2, h, c);
     }
+    case 'zigzag':
+    case 'waves': { // stripes across, every second one in the color
+      const n = pat.count ?? 3, h = H / (2 * n - 1), a = h * 0.4;
+      const edge = (y) => (kind === 'waves'
+        ? `Q ${W / 8} ${y - a} ${W / 4} ${y} T ${W / 2} ${y} T ${3 * W / 4} ${y} T ${W} ${y}`
+        : [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `L${i * W / 8} ${y + (i % 2 ? -a : 0)}`).join(' '));
+      const back = (y) => (kind === 'waves'
+        ? `Q ${7 * W / 8} ${y + a} ${3 * W / 4} ${y} T ${W / 2} ${y} T ${W / 4} ${y} T 0 ${y}`
+        : [7, 6, 5, 4, 3, 2, 1, 0].map((i) => `L${i * W / 8} ${y + (i % 2 ? -a : 0)}`).join(' '));
+      return Array.from({ length: n - 1 }, (_, i) => {
+        const top = (2 * i + 1) * h;
+        return `<path d="M0 ${top} ${edge(top)} L${W} ${top + h} ${back(top + h)} Z" fill="${c}"/>`;
+      }).join('');
+    }
+    case 'rays': {
+      const n = pat.count ?? 8, x = W / 2, y = H * (pat.cy ?? 0.4), far = W + H;
+      const at = (i) => `${(x + far * Math.cos(i * Math.PI / n)).toFixed(0)} ${(y + far * Math.sin(i * Math.PI / n)).toFixed(0)}`;
+      return Array.from({ length: n }, (_, i) => `<path d="M${x} ${y} L${at(2 * i)} L${at(2 * i + 1)} Z" fill="${c}"/>`).join('');
+    }
     default: throw new Error(`unknown pattern kind ${kind}`);
   }
 }
@@ -127,7 +162,7 @@ const SYMBOLS = JSON.parse(readFileSync(join(here, 'symbols.json'), 'utf8'));
 // padding. Sparse signs grow, solid signs shrink. Giving max_w/max_h
 // instead fits the symbol into that box, as the orders spec does.
 // Ink area and ink box per symbol file are measured in symbols.json.
-export function symbolSvg(sym, baseDir, defaultInk = 0.20, capW = 0.78) {
+export function symbolSvg(sym, baseDir, defaultInk = 0.20, capW = 0.78, capH = 0.80) {
   if (!sym) return '';
   const path = resolve(baseDir, sym.file);
   const svg = readFileSync(path, 'utf8');
@@ -147,7 +182,7 @@ export function symbolSvg(sym, baseDir, defaultInk = 0.20, capW = 0.78) {
   } else {
     if (!meta) throw new Error(`no measured ink for ${basename(path)}; add it to symbols.json or give max_w/max_h`);
     scale = Math.sqrt((sym.ink ?? defaultInk) * SHIELD_AREA / meta.ink);
-    scale = Math.min(scale, W * capW / gw, H * 0.80 / gh);
+    scale = Math.min(scale, W * capW / gw, H * capH / gh);
   }
   // Thin dark outline around the sign, constant width on the canvas.
   body = body.replaceAll(`fill="${col}"`,
@@ -164,6 +199,8 @@ const outline = svg => svg.replace(/(<(?:rect|path|circle) [^>]*?)(\/>)/g,
 // One coat as an SVG string. Options: grain (default true), paper
 // (default true; false leaves the outside of the shield clear).
 export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {}) {
+  const banner = spec.shape === 'banner';
+  const shape = banner ? BANNER : SHIELD;
   if (spec.halves) {
     // Two coats side by side, as after a wedding: each half is its own
     // coat (field, pattern, marks, symbol), clipped to its half.
@@ -190,17 +227,26 @@ export function armsSvg(spec, baseDir = here, { grain = true, paper = true } = {
   const field = rect(0, 0, W, H, color(spec.field));
   const pat = outline(patternSvg(spec.pattern) +
     (spec.marks ?? []).map(patternSvg).join(''));
-  const layers = field + pat + symbolSvg(spec.symbol, baseDir);
+  const layers = banner
+    ? `<g transform="${BANNER_FIT}">${field}${pat}</g>${symbolSvg(spec.symbol && { cy: 0.34, ...spec.symbol }, baseDir, 0.12, 0.48, 0.48)}`
+    : field + pat + symbolSvg(spec.symbol, baseDir);
   const grainLayer = grain
     ? `<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7"/>` +
       `<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0.9 0.9 0 -0.9"/></filter>` +
       `<rect width="${W}" height="${H}" filter="url(#g)" opacity="0.30" clip-path="url(#s)"/>`
     : '';
+  if (banner) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<defs><clipPath id="s"><path d="${shape}"/></clipPath>${grain ? PAINT : ''}</defs>` +
+      (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
+      `<g${grain ? ' filter="url(#paint)"' : ''}><g clip-path="url(#s)">${layers}</g>` +
+      `<path d="${shape}" fill="none" stroke="${OUTLINE}" stroke-width="11" stroke-linejoin="round"/></g></svg>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
-    `<defs><clipPath id="s"><path d="${SHIELD}"/></clipPath></defs>` +
+    `<defs><clipPath id="s"><path d="${shape}"/></clipPath></defs>` +
     (paper ? `<rect width="${W}" height="${H}" fill="${PAPER}"/>` : '') +
     `<g clip-path="url(#s)">${layers}</g>${grainLayer}` +
-    `<path d="${SHIELD}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
+    `<path d="${shape}" fill="none" stroke="${OUTLINE}" stroke-width="5"/></svg>`;
 }
 
 

@@ -12,6 +12,7 @@ Most people of the world are Ondavan. They live around the [Mere](the-lands.md#t
 | Home | The Mere, the farm valleys, the small sea and the cold land |
 | Food | Bread, leaves, roots, petals, and fish at the Mere |
 | Who rules | Lords, councils, companies or clans. It depends on the region |
+| Who fights for pay | Companies, each with a captain and a banner. Some guard a town, and some rob the roads |
 | Weapons | Swords and spears of good steel |
 
 ## Body and clothes
@@ -95,6 +96,8 @@ Money is metal, and it counts by weight. Nobody asks who made a coin. The farthe
 
 > "I weigh it. If you want to tell me about it, that costs nothing."
 > — a money changer from Benarve
+
+A town without coins gets no grain. It borrows from a neighbor who has enough, and a debt that nobody pays can end in war.
 
 ## The three peoples side by side
 

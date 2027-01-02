@@ -15,6 +15,7 @@ import { dies, leads, seatOfTown } from '../people/seats.mjs';
 import { attracts, rate as rateAim, towns } from '../war/target.mjs';
 import { attack, course, rule } from '../war/war.mjs';
 import { marchOf } from '../orders/splits.mjs';
+import { caution, cutsSiege, fed, onTheWay } from '../war/supply.mjs';
 import { fought, prisoners } from '../war/prisoners.mjs';
 import { gets } from '../trade/chest.mjs';
 import { paysDuel, takes } from '../war/pay.mjs';
@@ -141,7 +142,7 @@ function goes(food, realm, luck, tell, planned) {
     const onTheWay = near.through.filter((place) => aims.includes(place) && !homes.includes(place));
     const aim = rateAim({ town, km: near.far, ratio, hate: quarrel(food, lord, land?.holder ?? town), onTheWay });
     const bread = Boolean(!planned && land?.hungry && !land.holder && luck.happens(FOR_BREAD * less(near.far, FAR_FOR_BREAD) * more(home.store / home.full, FULL)));
-    return { ...aim, comes, bread, wish: (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler) };
+    return { ...aim, comes, bread, wish: (aim.wish + (bread ? 0.5 : 0)) * keepsWord(food, lord, town, home.ruler.loyalty) * caution(food, lord, town) * Math.sqrt(land ? land.people : people[town]) * attracts(land ?? { name: town, people: 1, atFirst: 1 }, home.ruler, home) };
   }).filter((aim) => aim?.wish);
   if (!list.length) return;
   const aim = luck.pick(list, ({ wish }) => wish ** 2);
@@ -153,7 +154,19 @@ function goes(food, realm, luck, tell, planned) {
     return tell({ what: 'a war is planned', land: lord, other: aim.town, who: realm.who, realm: realm.name });
   }
   const { helps, against, broken: words, refused } = called(food, lands, [lord, aim.town], luck.at(year, 'pacts'));
-  if (helps[lord]) aim.comes = { ...join(lord, [aim.comes, ...helps[lord]]), leader: aim.comes.leader };
+  // Each army walks to the town, unless the town only opens its gate for bread.
+  const marchTo = (name) => onTheWay(food, name, aim.town, luck.at(year, 'way', name));
+  if (!aim.bread) {
+    const way = marchTo(lord);
+    if (way.home) return;
+    aim.comes = fed(aim.comes, way, () => cutsSiege(food, aim.comes, lord, aim.town, luck.at(year, 'camp')));
+    for (const [side, armies] of Object.entries(helps)) helps[side] = armies.flatMap((one) => {
+      const theirs = marchTo(one.name);
+      if (theirs.home) { delete against[one.name]; return []; }
+      return [fed(one, theirs)];
+    });
+  }
+  if (helps[lord]) aim.comes = { ...join(lord, [aim.comes, ...helps[lord]]), leader: aim.comes.leader, siege: aim.comes.siege, cuts: aim.comes.cuts };
   const waits = waitsAt(food, aim.town, lord, helps[aim.town]);
   const end = aim.bread ? { how: 'bread', won: true } : luck.happens(OPENS * bows(home) * more(aim.ratio, NO_HOPE, 8) * (1 - 0.5 ** (2 * holds.length))) ? { how: 'opens', won: true } : attack(aim.comes, waits, aim.town, aim.km, luck);
   if (end.how === 'stays at home') return;

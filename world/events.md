@@ -1,6 +1,6 @@
 # Kinds of events
 
-What *can* happen in the living world: 117 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](README.md#rules) say what makes an event likely, and chance decides when it comes.
+What *can* happen in the living world: 116 kinds in nine families, and a tenth group of small everyday events. Nothing here is a fact of today. The [rules](README.md#rules) say what makes an event likely, and chance decides when it comes.
 
 The themes come from many fantasy books and games, and nothing is copied. [The research](https://github.com/chypriote/ordaren/blob/feature/project-thread-u09g72/wayfinder/research/events-of-the-world.md) names them.
 
@@ -90,7 +90,6 @@ The themes come from many fantasy books and games, and nothing is copied. [The r
 | D3 ★ | An order rules a town | The orders want land and soldiers | The town pays, rises, or likes it | The other orders do the same | [Fincrev](../wiki/places/medrenne/fincrev.md), [Vorbort](../wiki/places/tranelle/lorn-valley-and-east/vorbort.md), [Valmor](../wiki/places/tranelle/sarn-valley-and-west/valmor.md) |
 | D4 ★ | Two rich orders fight in the open | Both want one road | One takes the stones of the other, so its stack is double | A smell that reaches a beast | [Belisond](../wiki/knights/belisond.md) and [Luctarond](../wiki/knights/luctarond.md) |
 | D5 ★ | All orders close their roads against one ruler | A king who wants a gate | The realm starves, or the orders do | A second memory that they can act together | The crevices |
-| D6 ● | An order has two leaders | The duel has no clear end, or somebody helped | Two halls, two seals, and each knight must choose | A sword bearer who chose wrong | Any order, at the death of a leader |
 | D7 ★ | A few knights begin the watch again | A beast walked, or one of them read why the towers were built | They stand where no caravan goes, take no toll and are hungry. People laugh, and later they do not | A ninth order, small, with an old reason | The empty towers of Nagarast in the south |
 | D8 ● | Knights leave because of a truth | They learn that the famous swords are dead, or who paid the bandits | They put the swords on the stairs and go | Good fighters without a master | Severast or Luctarond |
 | D9 ● | An order takes in a Sorenai or an Olmiri | Too few knights, and one stranger who wakes a sword | The order holds, or half of it leaves | A road to the south, or to the forest | A poor order |

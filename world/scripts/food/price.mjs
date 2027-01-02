@@ -104,7 +104,7 @@ const wayOf = (at, city) => {
 // nobody wants its carts, and they stay at home), how dear bread is for the buyers of each town, compared with a year of full stores,
 // the tons that each town sells, and the tons that come over the border of a region. "deal" hears who sells how many tons to whom, and from how far.
 // Rules: food 28, food 29.
-export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passes = 1, closed = false, deal = () => {} }) {
+export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passes = 1, closed = false, deal = () => {}, affords = () => Infinity }) {
   const now = new Map(), later = new Map(), loads = new Map(), sold = new Map(), sells = new Map();
   const add = (map, land, tons) => map.set(land, (map.get(land) ?? 0) + tons);
   const dear = (land) => price.get(land.name) / land.usual;
@@ -124,7 +124,11 @@ export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passe
   // A town plans what it needs each year, so these carts are on the way in time. When food is missing, somebody must call them.
   // Who buys for the store waits until those who eat the grain now have it.
   const buyers = lands.filter((land) => !shut(land)).flatMap((land) => {
-    const plans = land.buys / 2, stock = fills(land), calls = Math.max(0, left.get(land) - plans - stock);
+    let plans = land.buys / 2, stock = fills(land), calls = Math.max(0, left.get(land) - plans - stock);
+    // No cart comes without coins. The store gets only what is left of them.
+    const can = affords(land), eaten = plans + calls;
+    if (eaten > can) [plans, calls, stock] = [plans * can / eaten, calls * can / eaten, 0];
+    else stock = Math.min(stock, can - eaten);
     return spots(land.name).flatMap(({ at, part }) => [{ land, at, wants: plans * part }, { land, at, wants: calls * part, calls: true }, { land, at, wants: stock * part, stock: true }]).filter(({ wants }) => wants > CART);
   });
   const sellers = [...sends].filter(([, tons]) => tons > 0).map(([city, tons]) => ({ city, tons, left: tons, worth: 0 }));
@@ -183,7 +187,9 @@ export function carts(lands, { sends, lacks, fills = () => 0, eats, price, passe
   for (const { city, land, far, gain } of offers) {
     const has = spare(city) - (loads.get(city) ?? 0) - (sends.get(city) ?? 0);
     if (!(has > 0 && left.get(land) > 0)) continue;
-    const gone = send(city, land, has * more(gain, GAIN), far);
+    const rest = affords(land) - (now.get(land) ?? 0) - (later.get(land) ?? 0);
+    if (!(rest > 0)) continue;
+    const gone = send(city, land, Math.min(has * more(gain, GAIN), rest / uneaten(far)), far);
     add(loads, city, gone);
     add(sells, city, gone);
     if (gone > 0) deal(city, land, gone * uneaten(far), far);

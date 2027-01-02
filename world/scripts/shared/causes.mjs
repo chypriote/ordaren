@@ -14,7 +14,7 @@ const LOSES = {
   'nobody pays the ransom': (one) => [one.who], 'a lost heir': (one) => [one.holds], 'brigands attack a town': (one) => [one.before, one.who],
   'a monk speaks against a ruler': (one) => [one.before], rising: (one) => [one.next?.before], 'a wedding with knives': (one) => [one.before],
   'strangers stay one winter': (one) => (one.end === 'hanged' ? [one.who] : []), 'a mayor against the council': (one) => (one.closes ? [] : [one.before]),
-  'one leader again': (one) => [one.loser], 'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
+  'a student comes back': (one) => [one.holds], 'a famous sword': (one) => [one.before],
   revenge: (one) => (one.end === 'kills' ? [one.holds] : one.end === 'dies' ? [one.who] : []),
   'a paid murder': (one) => (one.killed ? [one.before] : []),
   'a trap at the peace meeting': (one) => (one.drinks ? [one.with] : []),
@@ -54,7 +54,13 @@ const CAUSES = {
   keeps: (one, { last, region }) => first(last(HARVEST, region(one.to), 0), last(WARS, one.to, 1)),
   raid: (one, { last }) => last('bandits', one.region, 10),
   rising: (one, { last }) => (one.hanged ? last('a judgement', one.land, 0) : last('hunger', one.land, 0)),
+  'a lender takes the sales': (one, { last }) => last('hunger', one.land, 10),
+  'a debtor says no': (one, { last }) => last('a lender takes the sales', one.land, Infinity),
+  'a debt brings a quarrel': (one, { last }) => first(last('a debtor says no', one.land, Infinity), last('hunger', one.land, 10)),
+  'a debt is refused': (one, { seat }) => seat(one.land, 3),
   attack(one, { last, seat, against }) {
+    if (one.debt) return first(last(['a debt brings a quarrel', 'a debt is refused'], one.land, Infinity), against(one.who, one.land));
+    if (one.grain) return first(last('hunger', one.who, 3), against(one.who, one.land));
     if (one.wish) return last(one.wish, one.land, 0);
     if ('hates' in one) return first(last(WARS, one.empty, 0), last(WARS, one.land, 0));
     if (one.ally) return last('a pact', one.who, Infinity);
@@ -62,6 +68,8 @@ const CAUSES = {
     if (one.back) return last('a town leaves its protector', one.land, 0);
     if (one.way) return last('a town refuses', one.land, 0);
     if (one.hungry) return last('hunger', one.land, 0);
+    // A war for metal can start without any quarrel. Then the ruler alone decided, and no earlier event leads to it.
+    if (one.metal) return first(against(one.who, one.land), seat(one.who, 5), 'chance');
     const revenge = last('a ruler wants revenge', one.who, 5);
     return revenge && revenge === last('a ruler wants revenge', one.land, 5) ? revenge : first(seat(one.land, 5), against(one.who, one.land), last(WARS, one.land));
   },
@@ -93,15 +101,14 @@ const CAUSES = {
   'the roads open again': (one, { last }) => last('all roads close', one.land),
   'the pass is free': (one, { last }) => last('a ruler takes a pass', one.roads[0], Infinity),
   'a war between brothers': (one, { last }) => last('an order breaks', one.other, 0),
-  'an order breaks': (one, { last }) => (one.leaders ? last('two leaders', one.land) : undefined),
-  'two leaders': (one, { last }) => last('the bearers duel', one.land, 0),
-  'one leader again': (one, { last }) => last('two leaders', one.land),
   'knights leave': (one, { last }) => last(one.why === 'paid bandits' ? 'an order pays bandits' : 'an order breaks a road', one.land, Infinity),
   'the watch begins again': (one, { last }) => last(['an order dies', 'knights leave'], one.land, 0),
   'the watch ends': (one, { last }) => last('the watch begins again', '', Infinity),
   'the watch grows': (one, { last }) => last('the watch begins again', '', Infinity),
   'false knights': (one, { last }) => (one.end === 'rob' ? last(['an order dies', 'an order without a home'], one.land) : undefined),
   'the council takes the seat': (one, { last }) => last('two orders fight', one.land, 0),
+  'a company starts': (one, { last }) => last(['a company leaves', 'soldiers leave', 'a band settles'], one.land, 1),
+  'a company takes a town': (one, { last }) => last('a town hires a company', one.land, Infinity),
   'brigands move in': (one, { last }) => last(['an order dies', 'an order is taken in', 'an order without a home'], one.land),
   'brigands rob villages': (one, { last }) => last('brigands move in', one.place, Infinity),
   'brigands attack a town': (one, { last }) => last('brigands move in', one.place, Infinity),

@@ -1,7 +1,6 @@
-// Decides how an order begins, breaks and ends: a plot in a second stronghold, two leaders, a richer order that takes a poor one in,
+// Decides how an order begins, breaks and ends: a plot in a second stronghold, a richer order that takes a poor one in,
 // knights who leave because of a truth, false knights, and the few who begin the watch again.
 // The kinds come from the family "The knight orders" in events.md.
-import { duel } from '../war/duel.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { firstDay } from '../shared/lists.mjs';
 import { change, isAlive, newPerson } from '../people/people.mjs';
@@ -11,7 +10,6 @@ import { dies } from '../people/seats.mjs';
 import { despair } from '../towns/state.mjs';
 import { newOrderState } from './state.mjs';
 import { fights, side } from './knights.mjs';
-import { learn } from '../war/training.mjs';
 import { seatOf } from '../war/army.mjs';
 
 export const leaderOf = (food, name) => food.folk.all[food.folk.seats.find(({ title }) => title === `Leader of ${name}`)?.holder];
@@ -158,49 +156,6 @@ export function plots(food, luck, tell) {
     const old = orders.all[land] ? land : angry.name;
     const holder = bearersOf(food, old).find(({ id }) => !folk.seats.some((seat) => seat.holder === id)) ?? newPerson(folk, luck, { home: place, group: old, years: 35 });
     folk.seats.push({ id: `${place} again ${year} ${i}`, title: seat.title.replace(land, old), land: old, place, how: seat.how, order: true, holder: holder.id, since: folk.year, weak: 0 });
-  }
-}
-
-const NO_CLEAR_END = 0.02, ENDS = 0.35, MOST_BREAK = 0.35;
-// A small order does not break so easily.
-const TWO_HALLS = 30, TWO_ORDERS = 80;
-// Sometimes the duel for the seat has no clear end. Then there are two halls and two seals.
-// Rule: orders 15.
-export function twoLeaders(food, luck, tell, events) {
-  const { orders, folk } = food;
-  for (const { land } of events.filter(({ what }) => what === 'the bearers duel')) {
-    const order = orders.all[land];
-    if (!order || order.two || food.year < 4 || !luck.happens(NO_CLEAR_END * more(order.knights, TWO_HALLS))) continue;
-    const others = bearersOf(food, land).filter(({ id }) => id !== leaderOf(food, land).id);
-    if (!others.length) continue;
-    const second = others.reduce((best, one) => (one.ambition + one.courage > best.ambition + best.courage ? one : best));
-    order.two = { who: second.id, since: folk.year, part: luck.near(0.2, 0.5) };
-    tell({ what: 'two leaders', land, who: leaderOf(food, land).id, with: second.id });
-  }
-  for (const order of Object.values(orders.all)) {
-    if (!order.two || order.two.since === folk.year) continue;
-    const [first, second] = [leaderOf(food, order.name), folk.all[order.two.who]];
-    if (!isAlive(first) || !isAlive(second)) { order.two = null; continue; }
-    if (!luck.happens(ENDS)) continue;
-    const { part, since } = order.two;
-    order.two = null;
-    const about = { land: order.name, years: folk.year - since };
-    const place = order.posts.find((post) => post !== seatOfOrder(food, order.name) && strongholds.includes(post));
-    if (place && food.year >= FIRST_CALM && luck.happens(MOST_BREAK * more(order.knights, TWO_ORDERS))) {
-      const one = newOrder(food, luck, second, [{ order, places: [place] }], part);
-      feel(food, order.name, one.name, 5);
-      tell({ what: 'an order breaks', ...about, places: [place], from: [order.name], who: second.id, name: one.name, leaders: true });
-      continue;
-    }
-    const fight = duel({ ...first, name: 'first' }, { ...second, name: 'second' }, luck);
-    learn(first, second);
-    const [winner, loser] = fight.winner === 'first' ? [first, second] : [second, first];
-    const seat = folk.seats.find(({ title }) => title === `Leader of ${order.name}`);
-    Object.assign(seat, { holder: winner.id, since: folk.year });
-    if (fight.end === 'dies') dies(folk, loser, 'a duel');
-    const leave = Math.round(order.knights * (winner === first ? part : 1 - part) * 0.3);
-    order.knights -= leave;
-    tell({ what: 'one leader again', ...about, who: winner.id, loser: loser.id, end: fight.end, leave });
   }
 }
 
