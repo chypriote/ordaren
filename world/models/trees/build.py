@@ -1,7 +1,8 @@
 # The painted trees. python3 build.py  (needs numpy, pillow and node)
 # Writes one .glb for each tree: one part, one material and one image. Meters, y up, base on the ground.
+# The images are the paint-*.jpg files beside them. Trees with the same paint share one.
 # The two giant trees take their shape from the accepted ones in peoples-and-trees/trees.js, through skeleton.mjs.
-import io, json, math, os, random, struct, subprocess, tempfile
+import json, math, os, random, struct, subprocess, tempfile
 import numpy as np
 from PIL import Image
 
@@ -151,6 +152,7 @@ def olmalbi(M, seed='a', cell=7.5, bare=None):
     S, chains = skeleton('olmalbi', seed); ends = []
     for pts, radii in chains:
         big = max(radii); sides = 9 if big > 3 else 7 if big > 1.6 else 5
+        if cell > 8: sides = 6 if big > 3 else 4 if big > 1.6 else 3
         if len(pts) > 5: pts, radii = pts[::2]+([pts[-1]] if len(pts) % 2 == 0 else []), radii[::2]+([radii[-1]] if len(radii) % 2 == 0 else [])
         tube(M, pts, radii, sides, 14, .05 if pts[0][1] < 25 else 0, 1.05); ends += pts
     ends = np.array(ends); L = np.array(S['leaves']); size = np.linalg.norm(L[:, :3], axis=1); cells = {}
@@ -237,25 +239,41 @@ def corazzi(M):
         for p, r in ((end, 1.05), (mid+(0, .15, 0), .7)): lump(M, p, r*rnd.uniform(.85, 1.15), .65, loose=16, leaf=(.35, .55), tint=(1.6, 1.85, 1.4), shade=1.15)
     lump(M, V3(0, H+.2, 0), 1.0, .9, loose=16, leaf=(.35, .55), tint=(1.6, 1.85, 1.4), shade=1.15)
 
-def glb(M, path, image):
-    p = np.array(M.p, 'f4')
-    data = [p, np.array(M.n, 'f4'), np.array(M.uv, 'f4'), np.clip(np.array(M.c, 'f4'), 0, 4)]
+# The paint of a face is the image times its tone. A tone is stored from 0 to 1, so the image holds the rest: one gain for each region
+def gains(leaves): return ((LEAF, 3.8), (MASS, 1.8 if leaves == 'leaves-turquoise' else 2.4), (BARK, 1.4))
+def gain(uv, leaves): return np.where(uv[:, 1] >= .5, 1.4, np.where(uv[:, 0] < .5, 3.8, gains(leaves)[1][1]))
+
+def brighten(A, leaves):
+    a = (np.array(A, 'f4')/255)**2.2
+    for (x, y, W, H), g in gains(leaves):
+        q = a[int(y*2048):int((y+H)*2048), int(x*2048):int((x+W)*2048)]; q *= g
+    return Image.fromarray((np.clip(a, 0, 1)**(1/2.2)*255+.5).astype(np.uint8))
+
+def glb(M, path, image, leaves):
+    'the numbers are stored short (KHR_mesh_quantization), and trees with the same paint share one image file'
+    p = np.array(M.p, 'f4'); uv = np.array(M.uv, 'f4'); n = len(p)
+    mid = (p.max(0)+p.min(0))/2; step = float(np.ptp(p, axis=0).max())/65000
+    def pad(a, t): out = np.zeros((n, 4), t); out[:, :a.shape[1]] = a; return out
+    q = np.round((p-mid)/step).astype(np.int16)
+    data = [(pad(q, np.int16), 5122, 'VEC3', 8, False), (pad(np.round(np.array(M.n)*127), np.int8), 5120, 'VEC3', 4, True),
+            (np.round(np.clip(uv, 0, 1)*65535).astype(np.uint16), 5123, 'VEC2', 4, True),
+            (pad(np.round(np.clip(np.array(M.c)/gain(uv, leaves)[:, None], 0, 1)*255), np.uint8), 5121, 'VEC3', 4, True)]
     buf, views, acc = b'', [], []
-    for i, a in enumerate(data):
-        raw = a.tobytes(); views.append(dict(buffer=0, byteOffset=len(buf), byteLength=len(raw), target=34962)); buf += raw
-        d = dict(bufferView=i, componentType=5126, count=len(a), type='VEC%d' % a.shape[1])
-        if i == 0: d.update(min=a.min(0).tolist(), max=a.max(0).tolist())
+    for i, (a, kind, shape, stride, norm) in enumerate(data):
+        raw = a.tobytes(); views.append(dict(buffer=0, byteOffset=len(buf), byteLength=len(raw), byteStride=stride, target=34962)); buf += raw
+        d = dict(bufferView=i, componentType=kind, count=n, type=shape)
+        if norm: d['normalized'] = True
+        if i == 0: d.update(min=q.min(0).tolist(), max=q.max(0).tolist())
         acc.append(d)
-    b = io.BytesIO(); image.save(b, 'JPEG', quality=88); raw = b.getvalue(); views.append(dict(buffer=0, byteOffset=len(buf), byteLength=len(raw))); buf += raw+b'\0'*(-len(raw) % 4)
     name = os.path.splitext(os.path.basename(path))[0]
-    j = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=name)],
+    j = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=name, translation=mid.tolist(), scale=[step]*3)],
              meshes=[dict(name=name, primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2, COLOR_0=3), material=0)])],
              materials=[dict(name='painted', doubleSided=True, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=.95), extensions=dict(KHR_materials_specular=dict(specularFactor=.2)))],
-             extensionsUsed=['KHR_materials_specular'], textures=[dict(source=0, sampler=0)], samplers=[dict()], images=[dict(bufferView=4, mimeType='image/jpeg')],
+             extensionsUsed=['KHR_materials_specular', 'KHR_mesh_quantization'], extensionsRequired=['KHR_mesh_quantization'], textures=[dict(source=0, sampler=0)], samplers=[dict()], images=[dict(uri=image)],
              accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(buf))])
     t = json.dumps(j, separators=(',', ':')).encode(); t += b' '*(-len(t) % 4)
     open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28+len(t)+len(buf))+struct.pack('<II', len(t), 0x4E4F534A)+t+struct.pack('<II', len(buf), 0x004E4942)+buf)
-    q = np.ptp(p, axis=0); print(name, len(p)//3, 'triangles', 'size', q.round(1).tolist(), os.path.getsize(path)//1024, 'KB')
+    print(name, n//3, 'triangles', 'size', np.ptp(p, axis=0).round(1).tolist(), os.path.getsize(path)//1024, 'KB')
 
 from functools import partial
 B, G, T_ = 'travel/bark.jpg', 'leaves-green', 'leaves-turquoise'
@@ -266,5 +284,8 @@ TREES = [('olmari', olmari, B, G), ('village-tree', village, B, G), ('olmalbi', 
 # the sacred tree of each grove has its own shape, because its houses and bridges stand against it
 for grove, seed, bare in (('umbraprim', 'a', (-1.8, .8)), ('pluvisem', 'c', None), ('acolinoi', 'd', None), ('tornasel', 'b', None), ('fermafoi', 'e', None), ('nebianova', 'f', None)):
     TREES.append(('olmalbi-'+grove, partial(olmalbi, seed=seed, cell=10.5, bare=bare), 'trees/bark-white.jpg', T_))
+made = set()
 for name, make, bark, leaves in TREES:
-    rnd.seed(name); M = Mesh(); make(M); glb(M, os.path.join(HERE, name+'.glb'), atlas(bark, leaves).resize((1024, 1024)) if name not in ('olmari', 'olmalbi', 'village-tree', 'grispino', 'corazzi') else atlas(bark, leaves))
+    image = 'paint-%s.jpg' % {'travel/bark.jpg': 'green', 'trees/bark-white.jpg': 'white', 'trees/bark-grey.jpg': 'grey', 'trees/bark-metal.jpg': 'metal'}[bark]
+    if image not in made: brighten(atlas(bark, leaves), leaves).save(os.path.join(HERE, image), quality=88); made.add(image)
+    rnd.seed(name); M = Mesh(); make(M); glb(M, os.path.join(HERE, name+'.glb'), image, leaves)
