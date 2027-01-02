@@ -12,7 +12,7 @@ Most people live from plants, because [meat is poison](#meat). A plant opens in 
 
 ## What people eat
 
-- **[Ondavan](ondavan.md):** Bread of [Orzina](#orzina), [Debru](#debru) or [Cacino](#cacino), leaves of [Albela](#albela), roots of [Bulbora](#bulbora), petals and fruit of [Solfiora](#solfiora). At the [Mere](the-lands.md#the-mere) also fish and cakes of [Verdilla](#verdilla).
+- **[Ondavan](ondavan.md):** Bread of [Orzina](#orzina), [Debru](#debru) or [Cacino](#cacino), leaves of [Albela](#albela), roots of [Bulbora](#bulbora), petals and fruit of [Solfiora](#solfiora). At the [Mere](the-lands.md#the-mere) also fish and cakes of [Verdilla](#verdilla). Where woods grow, [Musilli](#musilli) from dead wood. On old lava, beans of [Mamerai](#mamerai).
 - **[Olmiri](olmiri.md):** The fruit of the [Olmari](#olmari), and flowers that they know by their smell.
 - **[Sorenai](sorenai.md):** Beans of [Mamerai](#mamerai), their own [salt globes](#marumizai), and red shrimps.
 
@@ -86,7 +86,7 @@ Flowers for the dark, in crimson, copper and deep blue. They open in the evening
 
 *Moss and fungus · Flat*
 
-It grows on everything that stands still, also in the high range and on cold lava. Many animals eat it.
+It grows on everything that stands still, also in the high range and on cold lava. Many animals eat it, and people eat what grows on dead wood.
 
 ### Pepali
 

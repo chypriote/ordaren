@@ -18,11 +18,34 @@ A good is a thing that people use up or wear out, that not every place can make,
 - **Each good moves like grain.** Traders with carts go to near and cheap sellers first. When many towns want a good, it gets dearer.
 - **The carts bring coins back.** A town that sells much gets rich and buys more. A town that buys more than it sells gets poor, and then it buys only bread. A town without coins gets [no grain](#debts).
 - **A market city on a busy road** keeps a part of the price of all that passes, and its ruler sets this part. An ambitious ruler raises it, most of all where no other road goes around the city. A clever ruler takes only so much that the carts still come. When a market is too dear, the carts take a longer way, or people buy somewhere else. When the road closes, the city loses this part.
-- **Spices** are for rich tables. All other goods are for every house.
+- **Spices** are for rich tables.
 - **A dear price stops people less for what every house needs.** For salt, wood, charcoal and dried fish, people pay more before they go without.
 - **The towns on the water** pay for their grain with dried fish.
 
 A prisoner or a slave is not a good. Who sells one only gets the price.
+
+## What a place wants
+
+| Tier | Goods | Who wants it |
+| --- | --- | --- |
+| 1. Survival | Bread, a second food, fire wood, salt | Everybody |
+| 2. Comfort | Linen and oil, the metals, charcoal, wood for building | More with more coins and more people |
+| 3. Luxury | The grains of other lands, spices, meat | Rich and large places |
+
+A place buys bread first, then the survival goods. It feels no lack of a thing that it does not want. Fire wood costs nothing: people gather it in the woods near them, or burn dry grass and the stems of [Olessa](../nature/plants/olessa.md).
+
+## The second food
+
+Each house eats a second food with its bread. A place that has its own eats it without coins and sells the rest.
+
+| Food | Where it comes from |
+| --- | --- |
+| Dried fish | The Mere, Mirova and the lakes |
+| [Moss cakes](../nature/plants/verdilla.md) | Stones on the shores of the Mere and Mirova |
+| [Root bulbs](../nature/plants/bulbora.md) | The farmlands |
+| [Day leaves](../nature/plants/albela.md) | The farmlands. They wilt, so nobody sells them |
+| [Lava beans](../nature/plants/mamerai.md) | Old lava |
+| [Wood fungus](../nature/plants/musilli.md) | Where woods grow |
 
 ## Debts
 
@@ -43,7 +66,7 @@ A town feels it when it has less of a good than it needs. The effect is small at
 | Wood | Stilts sink, and fewer houses are built |
 | Colored stone | Harvests are smaller |
 | Salt | Less fish is dried, and stores rot faster |
-| Dried fish | A town with little grain of its own is hungry sooner |
+| Second food | A town with little grain of its own is hungry sooner |
 | Linen and oil | People lose a little hope |
 | Spices | No meat for the rich, so the noble families love their ruler less |
 | The grains of other lands | No three-grain bread, so the feast of Molpane gives less hope |
