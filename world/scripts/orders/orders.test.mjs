@@ -81,7 +81,8 @@ test('orders 3: for a hundred years, no toll is taken two times, and each order 
     for (const { holds } of roads) assert.ok(Object.keys(holds).every((name) => names.includes(name)) && Object.values(holds).reduce((sum, share) => sum + share, 0) < 1.001);
     assert.ok(roads.every((part) => emptyPart(part) <= 1));
     const bearers = Object.values(folk.all).filter((one) => one.sword);
-    assert.ok(bearers.length <= 150 + magic.made && bearers.every(({ order }) => names.includes(order)));
+    // Who leaves an order takes the sword along, so it can be outside all orders.
+    assert.ok(bearers.length <= 150 + magic.made && bearers.every(({ order }) => !order || names.includes(order)));
     for (const [name, { knights, coins }] of Object.entries(orders.all)) {
       assert.equal(folk.seats.filter(({ title }) => title === `Leader of ${name}`).length, 1);
       assert.ok(knights > 0 && coins >= 0);

@@ -11,6 +11,7 @@ import { duel } from '../war/duel.mjs';
 import { feel, quarrel } from '../food/hunger.mjs';
 import { fights, side } from './knights.mjs';
 import { league } from './league.mjs';
+import { leavings } from './leaving.mjs';
 import { CITIES, firstDay, RULE } from '../shared/lists.mjs';
 import { passes } from './passes.mjs';
 import { change, isAlive, isFalse, newPerson, wantsMore } from '../people/people.mjs';
@@ -91,7 +92,9 @@ function count(food, luck) {
     order.knights += usualRecruits(order) * order.fame / order.usualFame * can * (order.more ? 1.6 : 1) * (order.strangers ? 1.2 : 1);
     if (poor) {
       // Knights without pay leave. Who has lived like this for years, stays longer.
-      order.knights *= 1 - Math.min(0.12, 0.2 * -rest / order.cost) * (order.pays > POOREST ? 1 : 0.3) * despair(order);
+      const gone = order.knights * Math.min(0.12, 0.2 * -rest / order.cost) * (order.pays > POOREST ? 1 : 0.3) * despair(order);
+      order.knights -= gone;
+      order.gone = (order.gone ?? 0) + gone;
       order.foot = Math.round(order.foot * 0.5);
       order.coins = 0;
     }
@@ -528,6 +531,7 @@ export function ordersYear(food, luck, tell, events = []) {
   orderStates(food);
   const gives = count(food, own('tolls'));
   truths(food, own('truths'), tell);
+  leavings(food, own('leaving'), tell);
   plots(food, own('plots'), tell);
   heldTowns(food, own('towns'), tell);
   closedRoads(food, own('roads'), tell);

@@ -45,10 +45,14 @@ export const newName = (food, camp, luck) => {
 const CROWDED = 5;
 export const room = (food, region) => less(food.companies.filter((one) => one.region === region).length, CROWDED, 3);
 
-export function found(food, { camp, region, many, why, honour = 4 }, luck, tell) {
+export function found(food, { camp, region, many, why, honour = 4, who }, luck, tell) {
   if (!REGIONS.includes(region) || !PLACE[camp] || !luck.happens(room(food, region))) return null;
   const company = { name: newName(food, camp, luck), camp, region, many, most: many, coins: 0, honour, fame: 2, since: food.year };
   food.companies.push(company);
+  if (who) {
+    company.who = who.id;
+    Object.assign(who, { is: 'captain', group: `the company ${company.name}`, home: camp, company: company.name });
+  }
   const one = captain(food, company, luck);
   tell({ what: 'a company starts', land: camp, company: company.name, who: one.id, many, why });
   return company;

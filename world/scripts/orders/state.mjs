@@ -1,5 +1,6 @@
 // The state of an order today: the same seven stats from 1 to 10 as a town has. Events move them, and quiet years move them back.
 import { firstState } from '../towns/state.mjs';
+import { isOrdinary } from './leaving.mjs';
 
 const limit = (n) => Math.min(10, Math.max(1, n));
 
@@ -40,7 +41,7 @@ const MOVES = {
   'the lords unite': ({ won, members, land, lords }) => [...(won ? fight(lords, members) : fight(members, lords)), [land, { defense: -1 }]],
   'an order breaks': ({ from }) => all(from, { hope: -1, obeys: -1, trust: -0.5 }),
   'a plot is found': ({ from }) => all(from, { obeys: -0.5, trust: -0.3 }),
-  'knights leave': ({ land, other }) => [[land, { obeys: -1, hope: -0.5 }], [other, { trust: -0.5 }]],
+  'knights leave': ({ land, other, why }) => (isOrdinary(why) ? [] : [[land, { obeys: -1, hope: -0.5 }], [other, { trust: -0.5 }]]),
   'an order breaks a road': ({ seen, other }) => (seen ? [[other, { trust: -1 }]] : []),
   'foot soldiers': ({ land }) => [[land, { obeys: -0.5 }]],
   'the tradition is broken': ({ land }) => [[land, { obeys: -0.5 }]],
